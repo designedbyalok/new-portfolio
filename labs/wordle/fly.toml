@@ -2,7 +2,7 @@
 # Subdomain: fly certs add guesswork.designedbyalok.com
 #            then add the DNS records `fly certs show` prints (a CNAME to <app>.fly.dev).
 app = "guesswork"
-primary_region = "bom"
+primary_region = "sin"
 
 [build]
 

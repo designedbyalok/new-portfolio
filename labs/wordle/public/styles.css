@@ -1706,3 +1706,55 @@ html.theme-glimm body { transition: none; }
 html { scrollbar-width: none; scrollbar-gutter: auto; }
 html::-webkit-scrollbar,
 body::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* ==========================================================================
+   Mobile browser fit
+   - The root carries the theme colour, so Safari/Chrome tint their top and
+     bottom bars to match and overscroll never shows a different colour.
+   - Phones centre the lobby vertically when there's spare height.
+   ========================================================================== */
+html { background-color: var(--bg); transition: background-color 0.3s ease; }
+html.theme-glimm, html.theme-ripple { transition: none; }
+
+@media (max-width: 640px) and (min-height: 640px) {
+  .lobby {
+    min-height: 100dvh;
+    justify-content: center;
+    padding-top: calc(env(safe-area-inset-top) + 64px);
+    padding-bottom: 0;
+  }
+}
+/* Side safe areas (landscape phones) */
+.lobby, .game {
+  padding-left: max(var(--side-pad, 16px), env(safe-area-inset-left));
+  padding-right: max(var(--side-pad, 16px), env(safe-area-inset-right));
+}
+.game { --side-pad: 12px; }
+@media (min-width: 641px) { .lobby { --side-pad: 24px; } }
+/* The ambient glow lives on the root (not body) so it fills the whole canvas,
+   including overscroll and the area under translucent browser bars. */
+html {
+  background:
+    radial-gradient(70% 45% at 0% 0%, color-mix(in oklab, var(--grad-a) var(--glow-a), transparent), transparent 70%),
+    radial-gradient(70% 45% at 100% 100%, color-mix(in oklab, var(--grad-c) var(--glow-b), transparent), transparent 70%),
+    radial-gradient(50% 30% at 85% 15%, color-mix(in oklab, var(--grad-b) var(--glow-c), transparent), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+  min-height: 100%;
+}
+body { background: transparent; }
+/* The pinned start button needs no backing strip; a flat fill there cut
+   through the ambient glow. */
+@media (max-width: 640px) { .cta-dock { background: none; } }
+
+/* ==========================================================================
+   Installed (home-screen) app
+   - No "back to portfolio" button: it would leave the app.
+   - No rubber-band overscroll or accidental text selection; inputs still select.
+   ========================================================================== */
+@media (display-mode: standalone), (display-mode: minimal-ui) {
+  #btn-portfolio { visibility: hidden; pointer-events: none; }
+  html, body { overscroll-behavior: none; }
+  body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  input, textarea { -webkit-user-select: text; user-select: text; }
+}

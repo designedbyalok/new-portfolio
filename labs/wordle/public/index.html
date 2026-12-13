@@ -4,12 +4,35 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
   <meta name="theme-color" id="meta-theme-color" content="#F5F5F0" />
-  <meta name="description" content="Guesswork — a turn-by-turn word game. Play solo, as a duo, or with up to eight friends over a link or on one screen." />
+  <meta name="description" content="Guess the word, one turn at a time. Play solo, as a duo, or with up to eight friends over a link or on one phone. Unlimited guesses, 4 to 8 letters, and hints." />
+
+  <!-- Share previews (Open Graph / X) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Guesswork" />
+  <meta property="og:title" content="Guesswork — a word game, turn by turn" />
+  <meta property="og:description" content="Guess the word, one turn at a time. Solo, duo, or up to eight friends over a link or on one phone." />
+  <meta property="og:url" content="https://guesswork.designedbyalok.com/" />
+  <meta property="og:image" content="https://guesswork.designedbyalok.com/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="GUESSWORK spelled in green, yellow and grey board tiles: a word game you play in turns" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Guesswork — a word game, turn by turn" />
+  <meta name="twitter:description" content="Guess the word, one turn at a time. Solo, duo, or up to eight friends." />
+  <meta name="twitter:image" content="https://guesswork.designedbyalok.com/og.png" />
+  <link rel="canonical" href="https://guesswork.designedbyalok.com/" />
+
+  <!-- Installable web app -->
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="application-name" content="Guesswork" />
+  <meta name="apple-mobile-web-app-title" content="Guesswork" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <link rel="manifest" href="/manifest.json" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180" />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/averia-serif-libre-latin-700-italic.woff2" crossorigin />
   <title>Guesswork — a word game, turn by turn</title>
@@ -18,8 +41,10 @@
     (function () {
       try {
         var saved = localStorage.getItem("theme");
-        if (saved === "light" || saved === "dark") document.documentElement.setAttribute("data-theme", saved);
-        else document.documentElement.setAttribute("data-theme", matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        var theme = saved === "light" || saved === "dark" ? saved : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        // Browser bars (status bar, Safari toolbar) take the page colour from the first paint.
+        document.getElementById("meta-theme-color").setAttribute("content", theme === "dark" ? "#1B1917" : "#F5F5F0");
       } catch (e) {}
     })();
   </script>

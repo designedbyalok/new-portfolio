@@ -32,6 +32,7 @@ const features = [
   title="Guesswork — Alok Kumar"
   description={summary}
   article={true}
+  image="/ideas/guesswork/og.png"
 >
   <div class="container container-content page detail-page gw-page" style="align-items: flex-start; justify-content: flex-start;">
     <TopBar />
@@ -62,10 +63,12 @@ const features = [
     </div>
 
     <figure class="gw-shots animate a5">
-      <img src="/ideas/guesswork/lobby.jpg" alt="Guesswork lobby: choose Solo, Duo, Group or Join, pick how you are playing and start" loading="lazy" decoding="async" width="508" height="1100" />
-      <img src="/ideas/guesswork/duo.jpg" alt="A pass-and-play duo game in progress, each row tagged with the player who guessed it" loading="lazy" decoding="async" width="508" height="1100" />
-      <img src="/ideas/guesswork/duo-dark.jpg" alt="The same game in dark mode" loading="lazy" decoding="async" width="508" height="1100" />
-      <figcaption>The lobby, a pass-and-play duo mid-round, and dark mode.</figcaption>
+      <div class="gw-shots-track">
+        <img src="/ideas/guesswork/lobby.jpg" alt="Guesswork lobby: choose Solo, Duo, Group or Join, pick how you are playing and start" loading="lazy" decoding="async" width="508" height="1100" />
+        <img src="/ideas/guesswork/duo.jpg" alt="A duo game mid-round: Maya's turn is highlighted opposite Alok, with the 0 vs 0 score, a revealed hint and rows tagged by player" loading="lazy" decoding="async" width="508" height="1100" />
+        <img src="/ideas/guesswork/duo-dark.jpg" alt="The same game in dark mode" loading="lazy" decoding="async" width="508" height="1100" />
+      </div>
+      <figcaption>The lobby, a duo face-off mid-round, and the same game in dark mode. All on a phone.</figcaption>
     </figure>
 
     <div class="prose animate a6">
@@ -181,6 +184,8 @@ const features = [
   .gw-shots {
     width: 100%;
     margin: 24px 0 0;
+  }
+  .gw-shots-track {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 12px;
@@ -193,7 +198,7 @@ const features = [
     border: 1px solid var(--border);
   }
   .gw-shots figcaption {
-    grid-column: 1 / -1;
+    margin-top: 10px;
     font-size: var(--text-sm);
     color: var(--fg-secondary);
     margin-top: 2px;
@@ -285,6 +290,23 @@ const features = [
 
   @media (max-width: 640px) {
     .gw-features { grid-template-columns: 1fr; }
-    .gw-shots { gap: 8px; }
+    /* Phones: a swipeable row of large screenshots instead of three thumbnails. */
+    .gw-shots-track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      margin-inline: calc(var(--container-pad-x) * -1);
+      padding-inline: var(--container-pad-x);
+      scroll-padding-inline: var(--container-pad-x);
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .gw-shots-track::-webkit-scrollbar { display: none; }
+    .gw-shots-track img {
+      flex: 0 0 72%;
+      scroll-snap-align: center;
+      border-radius: 16px;
+    }
   }
 </style>
