@@ -1789,3 +1789,372 @@ body::before {
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
   mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
 }
+
+/* ==========================================================================
+   The Thread
+   ========================================================================== */
+
+/* Lobby option card */
+.thread-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 14px 14px 12px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.thread-option:has(input:checked) {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--grad-brand) border-box;
+  box-shadow: var(--shadow-soft);
+}
+.thread-glyph { display: flex; align-items: flex-end; gap: 2px; flex-shrink: 0; }
+.thread-glyph i {
+  display: block;
+  width: 7px;
+  border-radius: 2px;
+  background: var(--t-correct);
+}
+.thread-glyph i:nth-child(1) { height: 12px; }
+.thread-glyph i:nth-child(2) { height: 16px; background: var(--t-present); }
+.thread-glyph i:nth-child(3) { height: 20px; }
+.thread-glyph i:nth-child(4) { height: 24px; background: var(--t-absent); }
+.thread-glyph i:nth-child(5) { height: 28px; }
+.thread-copy { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.thread-copy strong { font-size: 15px; font-weight: 600; }
+.thread-copy span { font-size: 13px; line-height: 1.4; color: var(--fg-secondary); }
+
+/* A thread fixes length and ladder: hide those settings while it's on. */
+.thread-on .length-config,
+.thread-on #lobby-length-pills,
+.thread-on #row-ladder { display: none; }
+
+/* In-game strip: five slots that fill as words are solved */
+.thread-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  animation: panelIn 0.45s var(--ease-out);
+}
+.ts-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.ts-title {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ts-label { font-size: 12px; color: var(--fg-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ts-slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+.ts-slot {
+  position: relative;
+  height: 34px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--tile-empty-border);
+  overflow: hidden;
+  transition: background-color 0.4s ease, border-color 0.4s ease, transform 0.4s var(--ease-spring);
+}
+.ts-slot.solved { background: var(--t-correct); border-color: transparent; color: #fff; }
+.ts-slot.revealed { background: var(--t-absent); border-color: transparent; color: #fff; }
+.ts-slot.current {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--grad-brand) border-box;
+}
+.ts-word { font-size: 10px; font-weight: 700; letter-spacing: 0.04em; animation: tagIn 0.5s var(--ease-spring) both; }
+.ts-dots { display: flex; gap: 2px; }
+.ts-dots i { width: 3px; height: 3px; border-radius: 50%; background: var(--fg-tertiary); }
+.ts-slot.current .ts-dots i { background: var(--fg); }
+.ts-len {
+  position: absolute;
+  right: 3px;
+  top: 1px;
+  font-size: 8px;
+  font-weight: 600;
+  opacity: 0.55;
+}
+@media (min-width: 641px) {
+  .ts-slot { height: 38px; }
+  .ts-word { font-size: 11px; }
+}
+
+/* Round-end sheet: theme panel */
+.thread-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: var(--grad-soft), var(--bg);
+}
+.thread-panel .eyebrow { margin-bottom: -4px; }
+.tp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tp-chip {
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #fff;
+  background: var(--t-correct);
+}
+.tp-chip.revealed { background: var(--t-absent); }
+.tp-chip.empty {
+  background: none;
+  color: var(--fg-tertiary);
+  border: 1.5px dashed var(--tile-empty-border);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.tp-lede { margin: 0; font-size: 15px; line-height: 1.45; color: var(--fg); }
+.tp-bonus {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--grad-brand);
+}
+.tp-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tp-option {
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-out), border-color 0.2s ease, background 0.2s ease;
+}
+.tp-option:not(:disabled):hover { border-color: var(--fg-tertiary); }
+.tp-option:not(:disabled):active { transform: scale(0.97); }
+.tp-option:disabled { cursor: default; opacity: 0.55; }
+.tp-option.chosen {
+  opacity: 1;
+  border-color: transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--grad-brand) border-box;
+}
+.tp-theme {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1.1;
+  margin-top: -6px;
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: textSwap 0.6s var(--ease-out);
+}
+.tp-results { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.tp-results li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 14px;
+}
+.tp-results li span:nth-child(2) { color: var(--fg-secondary); }
+.tp-results li.right strong { color: var(--t-correct); }
+.tp-results li.wrong strong { color: var(--fg-tertiary); }
+/* Theme round and results lead the sheet: the panel moves up under the title. */
+#modal-round-end .modal-card.thread-final .thread-panel { order: 1; }
+#modal-round-end .modal-card.thread-final .word-reveal-box,
+#modal-round-end .modal-card.thread-final .round-stats,
+#modal-round-end .modal-card.thread-final .round-scoreboard,
+#modal-round-end .modal-card.thread-final .multi-round-board { order: 2; }
+#modal-round-end .modal-card.thread-final .modal-actions { order: 3; }
+.ts-action {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--grad-b) 60%, transparent);
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   Compact game layout: the board gets the room.
+   Face-off is one slim row, the thread is a strip of five slots, the hint is
+   one line (tap to expand), and round/guess info rides in the tools row.
+   ========================================================================== */
+.game { gap: 6px; }
+
+/* Duo face-off: one row */
+.duel-hud:not(.multi-mode):not(.solo-mode) .players-strip {
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+}
+.duel-hud:not(.multi-mode) .player-card,
+.duel-hud:not(.multi-mode) .player-card.active-turn {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.duel-hud:not(.multi-mode) .player-card.player-1 { justify-content: flex-start; }
+.duel-hud:not(.multi-mode) .player-card.player-2 { justify-content: flex-end; }
+.duel-hud:not(.multi-mode) .player-card.player-2 .player-avatar { order: 2; }
+.duel-hud:not(.multi-mode) .player-card.player-2 .player-name-wrap { order: 1; align-items: flex-end; }
+.duel-hud:not(.multi-mode) .player-avatar,
+.duel-hud:not(.multi-mode) .player-card.active-turn .player-avatar {
+  width: 34px;
+  height: 34px;
+  font-size: 14px;
+  transform: none;
+}
+.duel-hud:not(.multi-mode) .player-card.active-turn .player-avatar {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--pc), 0 6px 18px -6px var(--pc);
+}
+.duel-hud:not(.multi-mode) .player-name-wrap { align-items: flex-start; gap: 0; min-width: 0; }
+.duel-hud:not(.multi-mode) .player-name { font-size: 14px; font-weight: 600; }
+.duel-hud:not(.multi-mode) .player-card.active-turn .player-name { color: var(--pc); }
+.duel-hud:not(.multi-mode) .player-sub {
+  padding: 0;
+  background: none !important;
+  font-size: 11px;
+  line-height: 1.2;
+}
+.duel-hud:not(.multi-mode) .player-card.active-turn .player-sub { color: var(--pc); }
+.duel-hud:not(.multi-mode) .round-tag,
+.duel-hud:not(.multi-mode) .attempts-tag { display: none; }
+.duel-hud .vs-score { gap: 8px; }
+.duel-hud .vs-score .player-score { font-size: 24px; line-height: 1; }
+.vs-score .vs { font-size: 13px; }
+
+/* Tools row carries the round/guess status for duos */
+.action-strip { min-height: 32px; gap: 8px; }
+.game-status {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.game:has(.duel-hud:not(.multi-mode):not(.solo-mode):not(.hidden)) .action-strip { justify-content: space-between; }
+.action-pill { height: 32px; padding: 0 11px; }
+.action-pill.action-icon { width: 32px; }
+
+/* Thread: just the five slots while words are in play */
+.thread-strip {
+  padding: 0;
+  border: 0;
+  background: none;
+  gap: 4px;
+}
+.thread-strip[data-phase="words"] .ts-head { display: none; }
+.ts-slots { gap: 4px; }
+.ts-slot { height: 26px; border-radius: 5px; }
+.ts-word { font-size: 9.5px; }
+.ts-len { font-size: 7px; top: 0; right: 2px; }
+@media (min-width: 641px) {
+  .ts-slot { height: 30px; }
+  .ts-word { font-size: 11px; }
+}
+
+/* Hint: newest one on a single line; tap to see them all */
+.hints-tray {
+  padding: 7px 10px;
+  gap: 4px;
+  cursor: pointer;
+}
+.hints-tray .hint-meter i { height: 2px; }
+.hints-tray:not(.expanded) .hint-item:not(:last-child) { display: none; }
+.hints-tray:not(.expanded) .hint-item:last-child span:last-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.hint-item { font-size: 13px; min-width: 0; }
+
+/* Phone keyboard: a little shorter so the board can grow */
+@media (max-width: 640px) {
+  .kb-key { height: clamp(44px, 6.4dvh, 54px); }
+  .keyboard { gap: 7px; }
+  .keyboard-dock { padding-top: 4px; }
+}
+.duel-hud:not(.multi-mode) .player-card.player-2,
+.duel-hud:not(.multi-mode) .player-card.player-2.active-turn {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: right;
+}
+
+/* ==========================================================================
+   Compact lobby (phones): the whole setup fits without scrolling.
+   ========================================================================== */
+@media (max-width: 640px) {
+  .lobby { gap: 14px; }
+  .setup { gap: 14px; }
+  .section { gap: 7px; }
+  .tab-panel { gap: 12px; }
+  .segmented > button { min-height: 34px; }
+
+  .conn-pill { padding: 9px 12px; }
+
+  .field-group { gap: 5px; }
+  .field-group label { font-size: 12px; }
+  .field-group input { height: 42px; font-size: 16px; }
+
+  .thread-option { padding: 10px 12px; gap: 12px; border-radius: 14px; }
+  .thread-glyph i { width: 5px; }
+  .thread-glyph i:nth-child(1) { height: 9px; }
+  .thread-glyph i:nth-child(2) { height: 12px; }
+  .thread-glyph i:nth-child(3) { height: 15px; }
+  .thread-glyph i:nth-child(4) { height: 18px; }
+  .thread-glyph i:nth-child(5) { height: 21px; }
+  .thread-copy strong { font-size: 14px; }
+  .thread-copy span { font-size: 12px; line-height: 1.35; }
+
+  .length-pill { padding: 0; height: 40px; }
+  .length-pill strong { font-size: 17px; }
+  .length-pill span { display: none; }
+
+  .toggle-list { margin-top: 0; }
+  .toggle-row { padding: 8px 0; }
+  .toggle-row strong { font-size: 14px; }
+  .toggle-row span { font-size: 12px; }
+
+  .count-pill { height: 36px; }
+  .cta-dock { padding-top: 8px; }
+  .cta-dock .btn-lg { height: 50px; }
+}

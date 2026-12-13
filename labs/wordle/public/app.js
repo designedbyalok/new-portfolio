@@ -380,12 +380,14 @@ function openModal(id) {
   void el.offsetWidth; // commit the closed state so the transition runs
   el.dataset.state = "open";
   requestAnimationFrame(() => el.querySelectorAll(".segmented").forEach((seg) => updateGlider(seg, true)));
+  if (id === "modal-round-end" && state.room?.thread) renderThreadStrip();
 }
 
 function closeModal(id) {
   const el = $(id);
   if (!el || el.classList.contains("hidden")) return;
   el.dataset.state = "closing";
+  if (id === "modal-round-end" && state.room?.thread) renderThreadStrip();
   const ms = reduceMotion.matches ? 0 : cssNumber("--sheet-ms", 420);
   clearTimeout(modalTimers.get(id));
   modalTimers.set(id, setTimeout(() => {
@@ -657,11 +659,114 @@ function renderGame(opts = {}) {
   renderTurnBanner();
   renderComplexityLadder();
   renderHintsTray();
+  renderThreadStrip();
   renderBoard(opts);
   if (!opts.skipKeyboardColors) {
     renderKeyboard();
   }
   syncRoomSettingsToggles();
+  // Keep the theme round in step as players pick (online and pass-and-play).
+  if (room.thread && $("modal-round-end").dataset.state === "open") {
+    renderThreadPanel(room);
+  }
+}
+
+// ---------- The Thread ----------
+
+const THREAD_WORDS = ["first", "second", "third", "fourth", "fifth"];
+
+function renderThreadStrip() {
+  const room = state.room;
+  const strip = $("thread-strip");
+  const t = room?.thread;
+  strip.classList.toggle("hidden", !t);
+  strip.dataset.phase = t ? t.phase : "";
+  // A thread sets each word's length, so the length picker is locked.
+  $("btn-complexity").disabled = Boolean(t);
+  if (!t) return;
+  const current = t.phase === "words" && room.status === "playing" ? t.step : -1;
+  const slots = t.lengths.map((len, i) => {
+    const slot = t.slots[i];
+    const cls = slot ? (slot.status === "won" ? "solved" : "revealed") : i === current ? "current" : "upcoming";
+    const body = slot
+      ? `<span class="ts-word">${escapeHtml(slot.word)}</span>`
+      : `<span class="ts-dots" aria-hidden="true">${"<i></i>".repeat(len)}</span>`;
+    return `<div class="ts-slot ${cls}" aria-label="${len}-letter word${slot ? `: ${escapeHtml(slot.word)}` : ""}">${body}<span class="ts-len">${len}</span></div>`;
+  }).join("");
+  const sheetOpen = $("modal-round-end").dataset.state === "open";
+  // During the theme round the strip always offers a way back to the picker
+  // (after a refresh, a rejoin, or closing the sheet).
+  const label = t.phase === "words"
+    ? `<span class="ts-label">Word ${t.step + 1} of ${t.total} · all share a theme</span>`
+    : t.phase === "theme"
+      ? (sheetOpen ? `<span class="ts-label">Name the theme</span>` : `<button type="button" class="ts-action" data-open-theme>Name the theme →</button>`)
+      : `<span class="ts-label">Theme: ${escapeHtml(t.theme || "")}</span>`;
+  strip.innerHTML = `<div class="ts-head"><span class="ts-title">The Thread</span>${label}</div><div class="ts-slots">${slots}</div>`;
+}
+
+function threadPicker(room) {
+  // Pass-and-play: the next player who hasn't picked. Online/solo: you.
+  const t = room.thread;
+  if (room.mode === "local") return room.players.find((p) => !t.pickedBy.includes(p.id)) || null;
+  return room.players.find((p) => p.id === state.playerId) || null;
+}
+
+function renderThreadPanel(room) {
+  const panel = $("thread-panel");
+  const t = room.thread;
+  panel.classList.toggle("hidden", !t);
+  panel.closest(".modal-card").classList.toggle("thread-final", Boolean(t && t.phase !== "words"));
+  document.querySelector("#modal-round-end .next-complexity-box").classList.toggle("hidden", Boolean(t));
+  const nextBtn = $("btn-next-round");
+  if (!t) {
+    nextBtn.classList.remove("hidden");
+    nextBtn.querySelector("span").textContent = "Next round";
+    return;
+  }
+
+  const chips = t.lengths.map((len, i) => {
+    const slot = t.slots[i];
+    return slot
+      ? `<span class="tp-chip ${slot.status}">${escapeHtml(slot.word)}</span>`
+      : `<span class="tp-chip empty">${len} letters</span>`;
+  }).join("");
+
+  let body = "";
+  if (t.phase === "words") {
+    const left = t.total - (t.step + 1);
+    body = `<p class="tp-lede">${left} more ${left === 1 ? "word" : "words"} on this thread. They all share one hidden theme.</p>`;
+    nextBtn.classList.remove("hidden");
+    nextBtn.querySelector("span").textContent = `Next word · ${t.lengths[t.step + 1]} letters`;
+  } else if (t.phase === "theme") {
+    nextBtn.classList.add("hidden");
+    const picker = threadPicker(room);
+    const mine = picker && !t.pickedBy.includes(picker.id);
+    const waiting = room.players.filter((p) => !t.pickedBy.includes(p.id)).map((p) => p.name);
+    const prompt = room.mode === "local" && picker
+      ? `Pass to <strong>${escapeHtml(picker.name)}</strong>: what ties these five together?`
+      : mine
+        ? "What ties these five together?"
+        : `Waiting for ${escapeHtml(waiting.join(", "))}…`;
+    body = `
+      <p class="tp-lede">${prompt} <span class="tp-bonus">+${t.bonus}</span></p>
+      <div class="tp-options">
+        ${t.options.map((o) => `<button type="button" class="tp-option" data-theme-option="${escapeHtml(o)}" ${mine ? "" : "disabled"}>${escapeHtml(o)}</button>`).join("")}
+      </div>`;
+  } else {
+    nextBtn.classList.remove("hidden");
+    nextBtn.querySelector("span").textContent = "Start a new thread";
+    const results = room.players.map((p) => {
+      const pick = t.picks?.[p.id];
+      const right = pick === t.theme;
+      return `<li class="${right ? "right" : "wrong"}"><span>${escapeHtml(room.mode === "solo" ? "You" : p.name)}</span><span>${pick ? escapeHtml(pick) : "—"}</span><strong>${right ? `+${t.bonus}` : "0"}</strong></li>`;
+    }).join("");
+    body = `
+      <p class="tp-lede">The thread was</p>
+      <div class="tp-theme">${escapeHtml(t.theme)}</div>
+      <ul class="tp-results">${results}</ul>`;
+  }
+  panel.innerHTML = `<span class="eyebrow">The Thread</span><div class="tp-chips">${chips}</div>${body}`;
+  renderRoundScores(room);
 }
 
 function computeRoundDuelStats(room) {
@@ -690,6 +795,8 @@ function renderPlayersStrip() {
   const maxP = room.maxPlayers || room.players.length;
   const isSolo = room.mode === "solo" || maxP === 1;
   const isMulti = !isSolo && maxP >= 3;
+  // Shown again below for duos; solo and group use the turn line instead.
+  $("game-status").classList.add("hidden");
   const duelHud = document.querySelector(".duel-hud");
   if (duelHud) {
     duelHud.classList.toggle("hidden", isSolo);
@@ -791,6 +898,14 @@ function renderPlayersStrip() {
   $("badge-round").textContent = `R${room.roundNumber}`;
   const attemptNo = room.status === "playing" ? room.guesses.length + 1 : room.guesses.length;
   $("badge-attempts").textContent = `Guess ${attemptNo}`;
+  const status = $("game-status");
+  const isDuo = !isSolo && !isMulti;
+  status.classList.toggle("hidden", !isDuo);
+  if (isDuo) {
+    status.textContent = room.thread && room.thread.phase === "words"
+      ? `Word ${room.thread.step + 1}/${room.thread.total} · Guess ${attemptNo}`
+      : `Round ${room.roundNumber} · Guess ${attemptNo}`;
+  }
   $("complexity-pill-label").textContent = `${room.wordLength}L`;
 }
 
@@ -852,7 +967,9 @@ function renderTurnBanner() {
     const solved = room.players[0]?.score ?? 0;
     const attemptNo = room.status === "playing" ? room.guesses.length + 1 : room.guesses.length;
     banner.classList.add("turn-p1");
-    textEl.textContent = `Round ${room.roundNumber} · Guess ${attemptNo} · ${solved} solved`;
+    textEl.textContent = room.thread && room.thread.phase === "words"
+      ? `Word ${room.thread.step + 1}/${room.thread.total} · Guess ${attemptNo} · ${solved} pts`
+      : `Round ${room.roundNumber} · Guess ${attemptNo} · ${solved} solved`;
     animateBannerText(textEl, prevText);
     return;
   }
@@ -1104,45 +1221,7 @@ function syncRoomSettingsToggles() {
   $("set-hardmode").checked = room.hardMode;
 }
 
-function showRoundEndModal(room) {
-  const isWon = room.status === "won";
-  const winner = room.players.find((p) => p.id === room.winnerId);
-
-  const badge = $("round-end-badge");
-  badge.textContent = isWon
-    ? `Round ${room.roundNumber} · Solved in ${room.guesses.length}`
-    : `Round ${room.roundNumber} · Revealed`;
-  badge.classList.toggle("won", isWon);
-
-  const isMe = winner && (room.mode === "solo" || (room.mode === "online" && winner.id === state.playerId));
-  $("round-end-title").textContent = isWon
-    ? (isMe ? "You cracked it" : `${winner ? winner.name : "Team"} cracked it`)
-    : "This one got away";
-
-  const wordEl = $("round-end-word");
-  wordEl.classList.toggle("lost", !isWon);
-  wordEl.innerHTML = Array.from(room.targetWord || "")
-    .map((ch, i) => `<span class="rw-tile${isWon ? " glimmer" : ""}" style="animation-delay:${0.12 + i * 0.07}s">${escapeHtml(ch)}</span>`)
-    .join("");
-
-  // Stat tiles (Quizlet / Runbuds result pattern)
-  let stats = $("round-stats");
-  if (!stats) {
-    stats = document.createElement("div");
-    stats.id = "round-stats";
-    stats.className = "round-stats";
-    document.querySelector("#modal-round-end .word-reveal-box").after(stats);
-  }
-  stats.innerHTML = [
-    [room.guesses.length, room.guesses.length === 1 ? "guess" : "guesses"],
-    [room.hintsRevealed, room.hintsRevealed === 1 ? "hint" : "hints"],
-    [room.wordLength, "letters"],
-  ].map(([n, l]) => `<div class="round-stat"><strong>${n}</strong><span>${l}</span></div>`).join("");
-  if (room.puzzleMeta) {
-    $("round-end-meta").textContent = `${room.puzzleMeta.category} · ${room.puzzleMeta.pos}`;
-    $("round-end-hint").textContent = room.puzzleMeta.hint;
-  }
-
+function renderRoundScores(room) {
   const scoreboard = $("round-scoreboard");
   const multiBoard = $("multi-round-board");
   const isMulti = (room.maxPlayers || room.players.length) >= 3;
@@ -1181,6 +1260,52 @@ function showRoundEndModal(room) {
     document.querySelector(".rs-player.p1").classList.toggle("leader", room.mode !== "solo" && s1 > s2);
     $("rs-p2-box").classList.toggle("leader", s2 > s1);
   }
+}
+
+function showRoundEndModal(room) {
+  const isWon = room.status === "won";
+  const winner = room.players.find((p) => p.id === room.winnerId);
+
+  const badge = $("round-end-badge");
+  const roundLabel = room.thread ? `Word ${room.thread.step + 1} of ${room.thread.total}` : `Round ${room.roundNumber}`;
+  badge.textContent = isWon
+    ? `${roundLabel} · Solved in ${room.guesses.length}`
+    : `${roundLabel} · Revealed`;
+  badge.classList.toggle("won", isWon);
+
+  const isMe = winner && (room.mode === "solo" || (room.mode === "online" && winner.id === state.playerId));
+  $("round-end-title").textContent = isWon
+    ? (isMe ? "You cracked it" : `${winner ? winner.name : "Team"} cracked it`)
+    : "This one got away";
+
+  const wordEl = $("round-end-word");
+  wordEl.classList.toggle("lost", !isWon);
+  wordEl.innerHTML = Array.from(room.targetWord || "")
+    .map((ch, i) => `<span class="rw-tile${isWon ? " glimmer" : ""}" style="animation-delay:${0.12 + i * 0.07}s">${escapeHtml(ch)}</span>`)
+    .join("");
+
+  // Stat tiles (Quizlet / Runbuds result pattern)
+  let stats = $("round-stats");
+  if (!stats) {
+    stats = document.createElement("div");
+    stats.id = "round-stats";
+    stats.className = "round-stats";
+    document.querySelector("#modal-round-end .word-reveal-box").after(stats);
+  }
+  stats.innerHTML = [
+    [room.guesses.length, room.guesses.length === 1 ? "guess" : "guesses"],
+    [room.hintsRevealed, room.hintsRevealed === 1 ? "hint" : "hints"],
+    [room.wordLength, "letters"],
+  ].map(([n, l]) => `<div class="round-stat"><strong>${n}</strong><span>${l}</span></div>`).join("");
+  if (room.puzzleMeta) {
+    // In a thread the category is withheld until the theme round is over.
+    $("round-end-meta").textContent = room.puzzleMeta.category
+      ? `${room.puzzleMeta.category} · ${room.puzzleMeta.pos}`
+      : room.puzzleMeta.pos;
+    $("round-end-hint").textContent = room.puzzleMeta.hint;
+  }
+
+  renderRoundScores(room);
 
   // Pre-select next complexity (auto +1L if progressiveMode enabled)
   state.nextRoundLength = room.progressiveMode
@@ -1188,6 +1313,7 @@ function showRoundEndModal(room) {
     : room.wordLength;
 
   renderNextLengthPills();
+  renderThreadPanel(room);
   openModal("modal-round-end");
 }
 
@@ -1318,6 +1444,11 @@ async function enterRoom(room, token, playerId) {
   saveRoomSession(room.code, token, playerId);
   connectWebSocket(room.code);
   renderGame();
+  // Rejoining a finished round (or a thread's theme round) brings back the
+  // sheet, which is where the next round is started from.
+  if (room.status !== "playing") {
+    setTimeout(() => showRoundEndModal(state.room), 250);
+  }
 }
 
 async function checkInitialRoomQuery() {
@@ -1423,7 +1554,9 @@ function updateLobbyUIState() {
   $("shared-create-options").classList.toggle("hidden", tab === "join");
 
   const label = $("btn-start-label");
-  if (tab === "solo") {
+  if (tab !== "join" && $("opt-thread").checked) {
+    label.textContent = tab !== "solo" && !isLocal ? "Create a thread room" : "Start a thread";
+  } else if (tab === "solo") {
     label.textContent = "Start playing";
   } else if (tab === "join") {
     label.textContent = "Join room";
@@ -1521,6 +1654,7 @@ function setupEventListeners() {
             wordLength: state.selectedLength,
             progressiveMode: $("opt-progressive").checked,
             hardMode: $("opt-hardmode").checked,
+            threadMode: $("opt-thread").checked,
           }),
         });
         await enterRoom(res.room, res.playerToken, res.playerId);
@@ -1538,6 +1672,7 @@ function setupEventListeners() {
               wordLength: state.selectedLength,
               progressiveMode: $("opt-progressive").checked,
               hardMode: $("opt-hardmode").checked,
+              threadMode: $("opt-thread").checked,
             }),
           });
           await enterRoom(res.room, res.playerToken, res.playerId);
@@ -1553,6 +1688,7 @@ function setupEventListeners() {
               wordLength: state.selectedLength,
               progressiveMode: $("opt-progressive").checked,
               hardMode: $("opt-hardmode").checked,
+              threadMode: $("opt-thread").checked,
             }),
           });
           await enterRoom(res.room, res.playerToken, res.playerId);
@@ -1674,7 +1810,7 @@ function setupEventListeners() {
               <span class="history-winner">${item.winnerName ? `<svg class="i i-sm"><use href="#i-award"/></svg>${escapeHtml(item.winnerName)}` : "Revealed"}</span>
             </div>
             <div class="history-item-sub">
-              ${item.attempts} guesses · ${item.hintsUsed} hints · ${escapeHtml(item.category)}: ${escapeHtml(item.hint)}
+              ${item.attempts} guesses · ${item.hintsUsed} hints · ${item.category ? `${escapeHtml(item.category)}: ` : ""}${escapeHtml(item.hint)}
             </div>
           </div>`,
         )
@@ -1762,6 +1898,56 @@ function setupEventListeners() {
       renderNextLengthPills();
     });
   });
+
+  $("hints-tray").addEventListener("click", () => {
+    $("hints-tray").classList.toggle("expanded");
+  });
+
+  $("thread-strip").addEventListener("click", (e) => {
+    if (e.target.closest("[data-open-theme]") && state.room) showRoundEndModal(state.room);
+  });
+
+  $("thread-panel").addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-theme-option]");
+    if (!btn || !state.room?.thread) return;
+    const picker = threadPicker(state.room);
+    btn.closest(".tp-options")?.querySelectorAll("button").forEach((b) => (b.disabled = true));
+    btn.classList.add("chosen");
+    try {
+      const res = await apiFetch(`/api/rooms/${state.room.code}/theme`, {
+        method: "POST",
+        body: JSON.stringify({
+          theme: btn.dataset.themeOption,
+          playerId: state.room.mode === "local" ? picker?.id : undefined,
+          playerToken: state.playerToken,
+        }),
+      });
+      handleIncomingRoomState(res.room);
+      const t = res.room.thread;
+      if (t?.phase === "done") {
+        // Celebrate a correct call: yours, or anyone's on a shared screen.
+        const picks = t.picks || {};
+        const celebrate = res.room.mode === "local"
+          ? Object.values(picks).includes(t.theme)
+          : picks[state.playerId] === t.theme;
+        if (celebrate) {
+          playWinChord();
+          spawnConfetti();
+        }
+      }
+    } catch (err) {
+      showToast(err.message);
+      renderThreadPanel(state.room);
+    }
+  });
+
+  const syncThreadOption = () => {
+    const on = $("opt-thread").checked;
+    $("shared-create-options").classList.toggle("thread-on", on);
+    updateLobbyUIState();
+  };
+  $("opt-thread").addEventListener("change", syncThreadOption);
+  syncThreadOption();
 
   $("btn-next-round").addEventListener("click", async () => {
     if (!state.room) return;

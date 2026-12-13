@@ -58,6 +58,43 @@ export interface RoundHistoryItem {
   hintsUsed: number;
 }
 
+// The Thread: five words climbing from 4 to 8 letters, all from one hidden
+// theme. After the fifth word every player names the theme for a bonus.
+export const THREAD_THEMES = [
+  "Food", "Animals", "Travel", "Science", "Nature", "Home", "Tech",
+  "Places", "Music", "Games", "Arts", "Weather", "Clothing",
+] as const;
+export const THREAD_LENGTHS: WordLength[] = [4, 5, 6, 7, 8];
+export const THREAD_BONUS = 2;
+export type ThreadPhase = "words" | "theme" | "done";
+
+export interface ThreadState {
+  theme: string;
+  options: string[];
+  words: PuzzleEntry[];
+  /** Index of the word being played, 0..4. */
+  step: number;
+  phase: ThreadPhase;
+  /** playerId → picked theme */
+  picks: Record<string, string>;
+  results: { status: "won" | "revealed"; winnerName: string | null }[];
+}
+
+export interface PublicThreadState {
+  step: number;
+  total: number;
+  phase: ThreadPhase;
+  lengths: WordLength[];
+  /** Solved/revealed words so far (null for the ones still to come). */
+  slots: ({ word: string; status: "won" | "revealed"; winnerName: string | null } | null)[];
+  options: string[] | null;
+  /** Who has picked (names only while picking; picks shown once done). */
+  pickedBy: string[];
+  picks: Record<string, string> | null;
+  theme: string | null;
+  bonus: number;
+}
+
 export interface Room {
   code: string;
   mode: GameMode;
@@ -78,6 +115,7 @@ export interface Room {
   history: RoundHistoryItem[];
   createdAt: number;
   updatedAt: number;
+  thread: ThreadState | null;
 }
 
 export interface PublicPlayer {
@@ -111,6 +149,7 @@ export interface PublicRoomState {
   keyboardState: Record<string, TileStatus>;
   availableLengths: WordLength[];
   puzzleCounts: Record<string, number>;
+  thread: PublicThreadState | null;
 }
 
 export interface WordBank {
@@ -306,6 +345,46 @@ export class GameManager {
     return chosen;
   }
 
+  /** Themes that have an unused word at every thread length. */
+  private threadThemes(usedWords: Set<string>): string[] {
+    return THREAD_THEMES.filter((theme) =>
+      THREAD_LENGTHS.every((L) =>
+        (this.bank.puzzles[String(L)] ?? []).some((p) => p.category === theme && !usedWords.has(p.word)),
+      ),
+    );
+  }
+
+  private buildThread(usedWords: Set<string>): ThreadState {
+    let themes = this.threadThemes(usedWords);
+    if (themes.length === 0) {
+      // Every theme exhausted in this room: let words come round again.
+      usedWords.clear();
+      themes = this.threadThemes(usedWords);
+    }
+    if (themes.length === 0) {
+      throw new GameError("No themes available for The Thread", 500, "NO_THREADS");
+    }
+    const theme = themes[crypto.randomInt(0, themes.length)];
+    const words = THREAD_LENGTHS.map((L) => {
+      const pool = (this.bank.puzzles[String(L)] ?? []).filter((p) => p.category === theme && !usedWords.has(p.word));
+      const chosen = pool[crypto.randomInt(0, pool.length)];
+      usedWords.add(chosen.word);
+      return chosen;
+    });
+    // Four choices: the real theme plus three others, shuffled.
+    const decoys = THREAD_THEMES.filter((t) => t !== theme).slice();
+    for (let i = decoys.length - 1; i > 0; i--) {
+      const j = crypto.randomInt(0, i + 1);
+      [decoys[i], decoys[j]] = [decoys[j], decoys[i]];
+    }
+    const options = [theme, ...decoys.slice(0, 3)];
+    for (let i = options.length - 1; i > 0; i--) {
+      const j = crypto.randomInt(0, i + 1);
+      [options[i], options[j]] = [options[j], options[i]];
+    }
+    return { theme, options, words, step: 0, phase: "words", picks: {}, results: [] };
+  }
+
   createRoom(opts: {
     mode?: GameMode;
     maxPlayers?: number;
@@ -315,6 +394,7 @@ export class GameManager {
     wordLength?: number;
     progressiveMode?: boolean;
     hardMode?: boolean;
+    threadMode?: boolean;
   }): { room: Room; playerToken: string; playerId: string } {
     const mode: GameMode =
       opts.mode === "local" ? "local" : opts.mode === "solo" ? "solo" : "online";
@@ -322,12 +402,17 @@ export class GameManager {
       mode === "solo"
         ? 1
         : Math.max(2, Math.min(8, Math.floor(Number(opts.maxPlayers) || 2)));
-    const wordLength: WordLength = isValidWordLength(opts.wordLength) ? opts.wordLength : 4;
-    const progressiveMode = opts.progressiveMode !== false;
+    const threadMode = opts.threadMode === true;
+    const usedWords = new Set<string>();
+    const thread = threadMode ? this.buildThread(usedWords) : null;
+    // A thread always climbs 4 → 8, so length and ladder are fixed.
+    const wordLength: WordLength = thread
+      ? THREAD_LENGTHS[0]
+      : isValidWordLength(opts.wordLength) ? opts.wordLength : 4;
+    const progressiveMode = thread ? true : opts.progressiveMode !== false;
     const hardMode = Boolean(opts.hardMode);
     const code = this.generateRoomCode();
-    const usedWords = new Set<string>();
-    const targetPuzzle = this.pickPuzzle(wordLength, usedWords);
+    const targetPuzzle = thread ? thread.words[0] : this.pickPuzzle(wordLength, usedWords);
 
     const p1Token = crypto.randomUUID();
     const providedNames = Array.isArray(opts.playerNames) ? opts.playerNames : [];
@@ -382,6 +467,7 @@ export class GameManager {
       history: [],
       createdAt: now,
       updatedAt: now,
+      thread,
     };
 
     this.rooms.set(code, room);
@@ -632,6 +718,9 @@ export class GameManager {
       }
       room.hardMode = opts.hardMode;
     }
+    if (opts.wordLength !== undefined && room.thread && opts.wordLength !== room.wordLength) {
+      throw new GameError("The Thread sets each word's length", 400, "THREAD_LENGTH_LOCKED");
+    }
     if (opts.wordLength !== undefined) {
       if (!isValidWordLength(opts.wordLength)) {
         throw new GameError("Word length must be between 4 and 8", 400, "INVALID_LENGTH");
@@ -663,6 +752,31 @@ export class GameManager {
     this.resolveActor(room, opts.playerToken);
     if (room.status === "playing") {
       throw new GameError("Finish or reveal the current word first", 400, "ROUND_IN_PROGRESS");
+    }
+
+    if (room.thread) {
+      const t = room.thread;
+      if (t.phase === "theme") {
+        throw new GameError("Name the thread's theme first", 400, "THREAD_THEME_PENDING");
+      }
+      if (t.phase === "done") {
+        // Start a fresh thread back at four letters.
+        room.thread = this.buildThread(room.usedWords);
+      } else {
+        t.step += 1;
+      }
+      const step = room.thread.step;
+      room.roundNumber += 1;
+      room.wordLength = THREAD_LENGTHS[step];
+      room.status = "playing";
+      room.guesses = [];
+      room.hintsRevealed = 0;
+      room.revealedLetterPos = null;
+      room.winnerId = null;
+      room.targetPuzzle = room.thread.words[step];
+      room.currentTurnIndex = (room.roundNumber - 1) % room.players.length;
+      room.updatedAt = Date.now();
+      return room;
     }
 
     let nextLength: WordLength = room.wordLength;
@@ -718,7 +832,54 @@ export class GameManager {
     return room;
   }
 
+  private advanceThread(room: Room, status: "won" | "revealed", winner: Player | null) {
+    const t = room.thread;
+    if (!t || t.phase !== "words") return;
+    t.results[t.step] = { status, winnerName: winner?.name ?? null };
+    if (t.step >= THREAD_LENGTHS.length - 1) {
+      t.phase = "theme";
+      t.picks = {};
+    }
+  }
+
+  /** A player names the thread's theme. When everyone has, the bonus is scored. */
+  submitThemePick(code: string, opts: { theme: string; playerToken?: string; playerId?: string }): Room {
+    const room = this.getRoom(code);
+    const t = room.thread;
+    if (!t || t.phase !== "theme") {
+      throw new GameError("There's no theme to name right now", 400, "NO_THEME_ROUND");
+    }
+    const theme = String(opts.theme ?? "");
+    if (!t.options.includes(theme)) {
+      throw new GameError("Pick one of the listed themes", 400, "INVALID_THEME");
+    }
+    let actor: Player;
+    if (room.mode === "local") {
+      // One shared screen: pick on behalf of a named player who hasn't picked yet.
+      const byId = room.players.find((p) => p.id === opts.playerId);
+      actor = byId ?? room.players.find((p) => !t.picks[p.id]) ?? room.players[0];
+    } else {
+      actor = this.resolveActor(room, opts.playerToken);
+    }
+    if (t.picks[actor.id]) {
+      throw new GameError("You've already named the theme", 400, "ALREADY_PICKED");
+    }
+    t.picks[actor.id] = theme;
+
+    // Everyone present has picked → score it.
+    const voters = room.players.filter((p) => room.mode !== "online" || p.connected || t.picks[p.id]);
+    if (voters.every((p) => t.picks[p.id])) {
+      for (const p of room.players) {
+        if (t.picks[p.id] === t.theme) p.score += THREAD_BONUS;
+      }
+      t.phase = "done";
+    }
+    room.updatedAt = Date.now();
+    return room;
+  }
+
   private recordRoundHistory(room: Room, status: "won" | "revealed", winner: Player | null) {
+    this.advanceThread(room, status, winner);
     room.history.push({
       roundNumber: room.roundNumber,
       wordLength: room.wordLength,
@@ -737,11 +898,19 @@ export class GameManager {
   private buildRevealedHints(room: Room): RevealedHint[] {
     const hints: RevealedHint[] = [];
     if (room.hintsRevealed >= 1) {
-      hints.push({
-        tier: 1,
-        label: "Category",
-        text: `${room.targetPuzzle.category} · ${room.targetPuzzle.pos}`,
-      });
+      hints.push(
+        room.thread
+          ? {
+              tier: 1,
+              label: "Word type",
+              text: `${room.targetPuzzle.pos} · starts with "${room.targetPuzzle.word[0]}"`,
+            }
+          : {
+              tier: 1,
+              label: "Category",
+              text: `${room.targetPuzzle.category} · ${room.targetPuzzle.pos}`,
+            },
+      );
     }
     if (room.hintsRevealed >= 2) {
       hints.push({
@@ -769,6 +938,15 @@ export class GameManager {
       puzzleCounts[String(len)] = this.bank.puzzles[String(len)]?.length ?? 0;
     }
 
+    // While a thread is in play its words' category IS the answer to the
+    // theme round, so it's kept off the wire until the theme is revealed.
+    const t = room.thread;
+    const hideThreadCategory = Boolean(t && t.phase !== "done");
+    const threadStartRound = t ? room.roundNumber - t.step : Infinity;
+    const history = hideThreadCategory
+      ? room.history.map((h) => (h.roundNumber >= threadStartRound ? { ...h, category: "" } : h))
+      : room.history;
+
     return {
       code: room.code,
       mode: room.mode,
@@ -795,15 +973,36 @@ export class GameManager {
       targetWord: roundFinished ? room.targetPuzzle.word : null,
       puzzleMeta: roundFinished
         ? {
-            category: room.targetPuzzle.category,
+            category: hideThreadCategory ? "" : room.targetPuzzle.category,
             pos: room.targetPuzzle.pos,
             hint: room.targetPuzzle.hint,
           }
         : null,
-      history: room.history,
+      history,
       keyboardState: computeKeyboardState(room.guesses),
       availableLengths: VALID_LENGTHS,
       puzzleCounts,
+      thread: this.publicThread(room),
+    };
+  }
+
+  private publicThread(room: Room): PublicThreadState | null {
+    const t = room.thread;
+    if (!t) return null;
+    const done = t.phase === "done";
+    return {
+      step: t.step,
+      total: THREAD_LENGTHS.length,
+      phase: t.phase,
+      lengths: THREAD_LENGTHS,
+      slots: THREAD_LENGTHS.map((_, i) =>
+        t.results[i] ? { word: t.words[i].word, ...t.results[i] } : null,
+      ),
+      options: t.phase === "words" ? null : t.options,
+      pickedBy: room.players.filter((p) => t.picks[p.id]).map((p) => p.id),
+      picks: done ? t.picks : null,
+      theme: done ? t.theme : null,
+      bonus: THREAD_BONUS,
     };
   }
 }

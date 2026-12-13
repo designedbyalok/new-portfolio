@@ -164,6 +164,7 @@ export function createServer(opts?: { port?: number; bank?: WordBank; publicDir?
               wordLength?: number;
               progressiveMode?: boolean;
               hardMode?: boolean;
+              threadMode?: boolean;
             }>(req);
             const created = manager.createRoom(body);
             return jsonResponse(
@@ -224,6 +225,17 @@ export function createServer(opts?: { port?: number; bank?: WordBank; publicDir?
             if (req.method === "POST" && action === "hint") {
               const body = await readJsonBody<{ playerToken?: string }>(req).catch(() => ({}));
               const room = manager.revealHint(code, extractToken(req, body));
+              broadcastRoom(code);
+              return jsonResponse({ room: manager.toPublicState(room) });
+            }
+
+            if (req.method === "POST" && action === "theme") {
+              const body = await readJsonBody<{ theme?: string; playerId?: string; playerToken?: string }>(req);
+              const room = manager.submitThemePick(code, {
+                theme: body.theme ?? "",
+                playerId: body.playerId,
+                playerToken: extractToken(req, body),
+              });
               broadcastRoom(code);
               return jsonResponse({ room: manager.toPublicState(room) });
             }

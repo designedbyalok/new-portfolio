@@ -234,7 +234,19 @@
 
           <!-- Word length & rules -->
           <div id="shared-create-options" class="section complexity-config">
-            <div class="config-header">
+            <label class="thread-option" for="opt-thread">
+              <span class="thread-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="thread-copy">
+                <strong>The Thread</strong>
+                <span>5 words, 4 → 8 letters, one hidden theme. Name it for +2.</span>
+              </span>
+              <span class="switch">
+                <input id="opt-thread" type="checkbox" />
+                <span class="switch-track"></span>
+              </span>
+            </label>
+
+            <div class="config-header length-config">
               <span class="eyebrow">Word length</span>
               <span id="complexity-desc" class="config-sub">4 letters · Warm-up</span>
             </div>
@@ -247,7 +259,7 @@
             </div>
 
             <div class="toggle-list">
-              <label class="toggle-row">
+              <label id="row-ladder" class="toggle-row">
                 <div>
                   <strong>Ladder up</strong>
                   <span>Add a letter every round, 4 → 8</span>
@@ -337,7 +349,11 @@
           <div id="multi-roster" class="multi-roster hidden"></div>
         </div>
 
+        <!-- The Thread: five slots that fill in as each word is solved -->
+        <div id="thread-strip" class="thread-strip hidden" aria-label="The Thread"></div>
+
         <div class="action-strip">
+          <span id="game-status" class="game-status hidden"></span>
           <div id="turn-banner" class="turn-banner turn-p1">
             <span id="turn-banner-dot" class="turn-dot"></span>
             <span id="turn-banner-text">Your turn</span>
@@ -406,6 +422,8 @@
         <div id="rs-p2-box" class="rs-player p2"><span id="rs-p2-name">Player 2</span><strong id="rs-p2-score">0</strong></div>
       </div>
       <div id="multi-round-board" class="multi-round-board hidden"></div>
+
+      <div id="thread-panel" class="thread-panel hidden" aria-live="polite"></div>
 
       <div class="next-complexity-box">
         <span class="eyebrow">Next word</span>

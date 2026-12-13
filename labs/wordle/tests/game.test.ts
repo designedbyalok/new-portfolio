@@ -361,3 +361,94 @@ describe("Unlimited Turns, Complexity & Multiplayer HTTP + WS", () => {
     expect(() => manager.joinRoom(online3.room.code, { playerName: "P4" })).toThrow();
   });
 });
+
+describe("The Thread", () => {
+  let bank: WordBank;
+  beforeAll(() => {
+    bank = loadWordBank();
+  });
+
+  const solveCurrent = (gm: GameManager, code: string, token: string) => {
+    const room = gm.getRoom(code);
+    return gm.submitGuess(code, { word: room.targetPuzzle.word, playerToken: token });
+  };
+
+  test("builds five themed words that climb from 4 to 8 letters", () => {
+    const gm = new GameManager(bank);
+    for (let i = 0; i < 20; i++) {
+      const { room } = gm.createRoom({ mode: "solo", threadMode: true, wordLength: 7, progressiveMode: false });
+      const t = room.thread!;
+      expect(t.words.map((w) => w.word.length)).toEqual([4, 5, 6, 7, 8]);
+      expect(new Set(t.words.map((w) => w.category))).toEqual(new Set([t.theme]));
+      expect(t.options).toHaveLength(4);
+      expect(t.options).toContain(t.theme);
+      expect(new Set(t.options).size).toBe(4);
+      // Length and ladder are fixed by the thread, whatever was asked for.
+      expect(room.wordLength).toBe(4);
+      expect(room.progressiveMode).toBe(true);
+      expect(room.targetPuzzle).toBe(t.words[0]);
+    }
+  });
+
+  test("locks word length and keeps the category out of hints", () => {
+    const gm = new GameManager(bank);
+    const { room, playerToken } = gm.createRoom({ mode: "solo", threadMode: true });
+    expect(() => gm.updateSettings(room.code, { playerToken, wordLength: 6 })).toThrow();
+    gm.revealHint(room.code, playerToken);
+    const hint = gm.toPublicState(room).hints[0];
+    expect(hint.label).toBe("Word type");
+    expect(hint.text.toLowerCase()).not.toContain(room.thread!.theme.toLowerCase());
+  });
+
+  test("plays five words, then a theme round that scores +2 for the right pick", () => {
+    const gm = new GameManager(bank);
+    const { room, playerToken } = gm.createRoom({ mode: "local", maxPlayers: 2, threadMode: true, playerNames: ["Ana", "Ben"] });
+    const code = room.code;
+    for (let step = 0; step < 5; step++) {
+      expect(room.wordLength).toBe(4 + step);
+      expect(room.thread!.phase).toBe("words");
+      solveCurrent(gm, code, playerToken);
+      if (step < 4) gm.startNextRound(code, { playerToken });
+    }
+    const t = room.thread!;
+    expect(t.phase).toBe("theme");
+    expect(gm.toPublicState(room).thread!.slots.every(Boolean)).toBe(true);
+    // The theme is hidden until everyone has picked.
+    expect(gm.toPublicState(room).thread!.theme).toBeNull();
+    expect(() => gm.startNextRound(code, { playerToken })).toThrow();
+    // ...and no word's category leaks it before the reveal.
+    const midState = gm.toPublicState(room);
+    expect(midState.puzzleMeta!.category).toBe("");
+    expect(midState.history.every((h) => h.category === "")).toBe(true);
+
+    const before = room.players.map((p) => p.score);
+    const wrong = t.options.find((o) => o !== t.theme)!;
+    gm.submitThemePick(code, { theme: t.theme, playerId: "p1" });
+    expect(t.phase).toBe("theme");
+    expect(() => gm.submitThemePick(code, { theme: t.theme, playerId: "p1" })).toThrow();
+    gm.submitThemePick(code, { theme: wrong, playerId: "p2" });
+    expect(t.phase).toBe("done");
+    expect(room.players[0].score).toBe(before[0] + 2);
+    expect(room.players[1].score).toBe(before[1]);
+    expect(gm.toPublicState(room).thread!.theme).toBe(t.theme);
+    expect(gm.toPublicState(room).history.at(-1)!.category).toBe(t.theme);
+
+    // A new thread starts back at four letters with a fresh set of words.
+    const oldWords = t.words.map((w) => w.word);
+    gm.startNextRound(code, { playerToken });
+    expect(room.wordLength).toBe(4);
+    expect(room.thread!.phase).toBe("words");
+    expect(room.thread!.step).toBe(0);
+    expect(room.thread!.words.some((w) => oldWords.includes(w.word))).toBe(false);
+  });
+
+  test("rejects a theme that isn't one of the choices", () => {
+    const gm = new GameManager(bank);
+    const { room, playerToken } = gm.createRoom({ mode: "solo", threadMode: true });
+    for (let step = 0; step < 5; step++) {
+      solveCurrent(gm, room.code, playerToken);
+      if (step < 4) gm.startNextRound(room.code, { playerToken });
+    }
+    expect(() => gm.submitThemePick(room.code, { theme: "Not a theme", playerToken })).toThrow();
+  });
+});
