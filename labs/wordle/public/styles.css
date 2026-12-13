@@ -3214,3 +3214,14 @@ body:not(.in-game):not(.on-cover)::before {
 
 /* An invitation has its own Join button: hide the setup's start button. */
 body:has(#invite-join-panel:not(.hidden)) .cta-dock { display: none; }
+
+/* Brand marks are filled glyphs, not outline icons. */
+.i-brand { fill: currentColor; stroke: none; }
+.st-icon .i-brand { width: 24px; height: 24px; }
+/* Messages and Telegram marks include their own shape: show them full size
+   in their brand colour, like the apps' icons. */
+.st-icon.st-full { background: none; }
+.st-icon.st-full .i-brand { width: 52px; height: 52px; }
+.st-messages.st-full { color: #34C759; }
+.st-telegram.st-full { color: #26A5E4; }
+.st-telegram .i { transform: none; }

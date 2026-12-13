@@ -1,7 +1,6 @@
 ---
-// Guesswork: the idea's own page: preview, the thinking behind it, the rules,
-// what's built in, and a way out to the game itself (which runs on its own
-// subdomain from labs/wordle, so it never weighs on this site).
+// Guesswork: the idea's own page, written as a short case study. The game
+// itself runs on its own subdomain (labs/wordle).
 import Layout from "../../layouts/Layout.astro";
 import TopBar from "../../components/TopBar.astro";
 import TableOfContents from "../../components/TableOfContents.astro";
@@ -12,21 +11,56 @@ const playUrl =
   (import.meta.env.DEV ? "http://localhost:3210" : "https://guesswork.designedbyalok.com");
 
 const summary =
-  "A word game you play in turns. It keeps the daily-word-puzzle feel everyone knows, but plays one shared board with friends, over a link or on one phone.";
+  "A word game for playing together. Everyone shares one board and takes turns, and the board keeps growing until someone gets the word.";
+
+// Feather icons (the same set the site and the game use), inlined.
+const icons: Record<string, string> = {
+  user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  userPlus: '<path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/>',
+  users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  play: '<polygon points="5 3 19 12 5 21 5 3"/>',
+  calendar: '<rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+  trending: '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>',
+  share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  logIn: '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/>',
+  repeat: '<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+  smartphone: '<rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>',
+  server: '<rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>',
+  book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  infinity: '<path d="M18.18 8.18a5.8 5.8 0 1 1 0 7.64L12 12l-6.18 3.82a5.8 5.8 0 1 1 0-7.64L12 12z"/>',
+  help: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+  shuffle: '<polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/>',
+};
+
+const matchSteps = [
+  { icon: "user", title: "You tap Find a player", text: "Your name goes into a queue. There's only ever one." },
+  { icon: "clock", title: "The app keeps checking", text: "Every second and a half, it asks whether anyone has turned up." },
+  { icon: "userPlus", title: "Someone else taps Find", text: "The server pairs them with whoever has been waiting longest." },
+  { icon: "users", title: "A room opens for the two of you", text: "The person who waited hosts, and the newcomer joins." },
+  { icon: "play", title: "You start playing", text: "A normal duo, four letters to begin with." },
+];
+
+const loopSteps = [
+  { icon: "calendar", title: "You play today's Daily Thread", text: "Five words with a hidden theme. Same puzzle for everyone." },
+  { icon: "trending", title: "Your streak goes up", text: "It's kept on your phone, so there's no account to make." },
+  { icon: "share", title: "You share the card", text: "To an Instagram Story, a WhatsApp chat, or a post on X." },
+  { icon: "link", title: "A friend taps the link", text: "It skips the cover and the setup screen." },
+  { icon: "logIn", title: "They're straight into today's puzzle", text: "And their own streak starts with it." },
+];
 
 const features = [
-  { title: "Solo, Duo or Group", text: "Play alone, head-to-head, or with up to eight players in one room." },
-  { title: "Share a link", text: "Every room gets a six-character code and an invite link. Friends join with their own name and turns sync live over WebSockets." },
-  { title: "Pass and play", text: "No second device? Everyone plays on one screen and the turn passes around the table." },
-  { title: "Unlimited attempts", text: "The board starts at six rows and keeps growing until someone gets it. Nobody gets locked out." },
-  { title: "4 → 8 letter ladder", text: "Pick a length from Warm-up (4) to Master (8), or let the ladder add a letter every round." },
-  { title: "Three tiers of hints", text: "A category, then a clue, then one letter placed on the board. Every word in the bank (around 1,600) was picked with its own hint." },
-  { title: "Live presence", text: "In online rooms you see when the other player is typing, and players reconnect after a refresh." },
-  { title: "Round recap", text: "Each round ends with the word, its meaning, the score, and a copyable emoji grid. Match history keeps every round." },
-  { title: "Made for phones", text: "The board sizes itself to the screen, the keyboard runs edge to edge, and menus are bottom sheets you can swipe away. Haptic taps, a key preview bubble and sounds made in the browser." },
-  { title: "Daily Thread", text: "One shared thread a day: the same five words for everyone, played solo. Finish it and share a spoiler-free grid of squares and your theme pick." },
-  { title: "Light, dark and system", text: "Switching themes plays a WebGL sweep in the brand gradient (built with glimm) that reveals the new theme behind it. There's also a colour-blind friendly high-contrast mode." },
+  { icon: "users", title: "Solo, duo or a group of up to eight", text: "Over a link, or passing one phone round." },
+  { icon: "shuffle", title: "Random matches", text: "For when none of your friends are around." },
+  { icon: "infinity", title: "No guess limit", text: "The board grows until someone gets it." },
+  { icon: "help", title: "Hints in three steps", text: "Word type, then a clue, then one letter." },
+  { icon: "calendar", title: "A daily puzzle and streaks", text: "One thread a day, with a card to share." },
+  { icon: "smartphone", title: "Built for phones first", text: "Full-width keyboard, bottom sheets, haptics." },
 ];
+
+const svg = (name: string, size = 18) =>
+  `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
 ---
 
 <Layout
@@ -63,145 +97,258 @@ const features = [
       <GuessworkPreview href={playUrl} label="Play" newTab wide />
     </div>
 
-    <figure class="gw-shots animate a5">
-      <div class="gw-shots-track">
-        <img src="/ideas/guesswork/lobby.jpg" alt="Guesswork lobby: today's Daily Thread card above Solo, Duo, Group and Join, then how you're playing, The Thread and the word length" loading="lazy" decoding="async" width="508" height="1100" />
-        <img src="/ideas/guesswork/duo.jpg" alt="A duo game mid-round: Maya's turn is highlighted opposite Alok, with the 0 vs 0 score, a revealed hint and rows tagged by player" loading="lazy" decoding="async" width="508" height="1100" />
-        <img src="/ideas/guesswork/duo-dark.jpg" alt="The same game in dark mode" loading="lazy" decoding="async" width="508" height="1100" />
-      </div>
-      <figcaption>The lobby with today's Daily Thread, a duo face-off mid-round, and the same game in dark mode. All on a phone.</figcaption>
-    </figure>
+    <article class="prose gw-article animate a6">
+      <p class="gw-kicker">In short</p>
+      <ul class="gw-intro">
+        <li><strong>What it is.</strong> A word game you play together, right in the browser.</li>
+        <li><strong>How it plays.</strong> Everyone guesses on one shared board, a turn each, with no limit on guesses.</li>
+        <li><strong>What's different.</strong> Two modes of its own, The Thread and The Insider, plus a daily puzzle you can share.</li>
+        <li><strong>How to try it.</strong> Send a friend the link, pass one phone around, or get paired with someone new.</li>
+      </ul>
 
-    <div class="prose animate a6">
-      <h2>Why I built it</h2>
+      <figure class="gw-shots">
+        <div class="gw-shots-track">
+          <img src="/ideas/guesswork/cover.jpg" alt="The cover screen: GUESSWORK in game tiles, two players taking turns in a short demo, and the ways to play" loading="lazy" decoding="async" width="508" height="1100" />
+          <img src="/ideas/guesswork/duo.jpg" alt="A duo mid-round: Maya's turn opposite Alok, a revealed hint, rows tagged by player" loading="lazy" decoding="async" width="508" height="1100" />
+          <img src="/ideas/guesswork/duo-dark.jpg" alt="The same game in dark mode" loading="lazy" decoding="async" width="508" height="1100" />
+        </div>
+        <figcaption>The cover, a game in progress, and the same game in dark mode.</figcaption>
+      </figure>
+
+      <h2>It started in a group chat</h2>
       <p>
-        Word puzzles became a daily habit for a lot of us, but they're played alone. The fun
-        part came afterwards, when we compared grids in the group chat. I wanted that
-        conversation to happen <em>during</em> the game, so the question became: what if we all
-        played the same board?
+        A lot of my friends play a word puzzle every morning, and the best part has never been the
+        puzzle. It's the group chat afterwards, when everyone posts their grid and argues about it.
+        I kept wondering why that bit happens after the game instead of during it.
+      </p>
+      <blockquote><p>So I tried the obvious thing: everyone plays the same board.</p></blockquote>
+      <p>
+        That one change broke a lot of the original rules. Six guesses is plenty alone, but shared
+        between two people it's three each, which is over before it starts. So there's no limit; the
+        board grows until someone solves it. If one person gets stuck, everyone waits, so I added
+        hints that give a little away at a time. And because a group is never all the same level,
+        words go from four letters up to eight.
       </p>
       <p>
-        That one change raised a set of design problems. With six tries, a shared board ends
-        after three turns each, so attempts had to be unlimited. A turn-based game is no fun if
-        one player is stuck, so I added hints in tiers: a little help at a time, instead of the
-        answer. And a mixed group needs a range of difficulty, so words climb from four
-        letters to eight.
-      </p>
-      <p>
-        I kept the parts everyone already knows: the green, yellow and grey tiles, the flip, the
-        full-width keyboard with its ENTER key. Nobody should need a tutorial. Everything new sits
-        around the board, in a quieter layer: who's playing, whose turn it is, how close each
-        player got.
+        What I didn't want to change was the feel. The green, yellow and grey tiles, the flip, the
+        keyboard across the bottom of the screen: anyone who's played the original knows how to play
+        this without being told. Everything new sits quietly around the board.
       </p>
 
       <h2>How to play</h2>
-      <p>Guess the hidden word. After each guess the tiles change colour to show how close you were.</p>
-
-      <div class="gw-rules not-prose">
+      <p>You're guessing a hidden word. After each guess, the tiles tell you how close you were.</p>
+      <div class="gw-rules">
         <div class="gw-rule">
           <div class="gw-tiles"><span class="gw-t gw-tc">W</span><span class="gw-t">E</span><span class="gw-t">A</span><span class="gw-t">R</span><span class="gw-t">Y</span></div>
-          <p><strong>Green</strong> means the letter is in the word, in the right spot.</p>
+          <span>Green means the letter is in the right spot.</span>
         </div>
         <div class="gw-rule">
           <div class="gw-tiles"><span class="gw-t">P</span><span class="gw-t gw-tp">I</span><span class="gw-t">L</span><span class="gw-t">L</span><span class="gw-t">S</span></div>
-          <p><strong>Yellow</strong> means it's in the word, in a different spot.</p>
+          <span>Yellow means it's in the word, but somewhere else.</span>
         </div>
         <div class="gw-rule">
           <div class="gw-tiles"><span class="gw-t">V</span><span class="gw-t">A</span><span class="gw-t">G</span><span class="gw-t gw-ta">U</span><span class="gw-t">E</span></div>
-          <p><strong>Grey</strong> means it isn't in the word at all.</p>
+          <span>Grey means it isn't in the word at all.</span>
         </div>
       </div>
+      <p>
+        Players take turns, one guess at a time, and every row shows who played it, so each guess is
+        a clue for the next person. Whoever solves the word wins the round. You can ask for up to three
+        hints per word, choose anything from four to eight letters, and turn on hard mode if you want
+        to be made to use what you've already found.
+      </p>
 
-      <ul>
-        <li><strong>Take turns.</strong> Players take one guess each, in order. Every row is tagged with the player who guessed it, so everyone builds on everyone else's clues.</li>
-        <li><strong>Solve it to score.</strong> Whoever guesses the word wins the round and a point. During the round, a meter tracks who has found more letters (a green is worth 2, a yellow 1).</li>
-        <li><strong>No limit on guesses.</strong> The board keeps adding rows until someone solves it, or the group gives up and reveals the word.</li>
-        <li><strong>Hints.</strong> Up to three per word, shared by the room: the category, then a clue, then one letter on the board.</li>
-        <li><strong>Word length.</strong> Choose 4 to 8 letters before the first guess. With the ladder on, each new round adds a letter.</li>
-        <li><strong>Hard mode.</strong> Optional. Any green or yellow letter you've found has to appear in your later guesses.</li>
+      <h2>Two modes I haven't seen anywhere else</h2>
+      <p>
+        Once a shared board worked, I wanted modes that only make sense because several people are
+        playing the same one.
+      </p>
+
+      <h3>The Thread</h3>
+      <div class="gw-pair">
+        <img src="/ideas/guesswork/thread-play.jpg" alt="The Thread in progress: DRAW, DRAMA and CANVAS solved, the seven-letter word being guessed" loading="lazy" decoding="async" width="508" height="1100" />
+        <img src="/ideas/guesswork/thread-theme.jpg" alt="The theme round: all five words solved and four themes to choose from" loading="lazy" decoding="async" width="508" height="1100" />
+      </div>
+      <p>
+        Five words in a row, getting longer from four letters to eight, and they all share a theme
+        nobody tells you about. Once all five are solved you get to name the theme for two extra points.
+        DRAW and DRAMA could be anything. By CANVAS you start to suspect, and ORIGAMI usually settles it.
+        To keep that fair, the hints talk about the type of word instead of its category, and the server
+        doesn't send the theme to anyone until the reveal.
+      </p>
+
+      <h3>The Insider</h3>
+      <div class="gw-pair">
+        <img src="/ideas/guesswork/insider-play.jpg" alt="Maya is the Insider: she holds the bar to see the word while the group guesses" loading="lazy" decoding="async" width="508" height="1100" />
+        <img src="/ideas/guesswork/insider-vote.jpg" alt="The vote at the end of the round: Maya was caught with two votes" loading="lazy" decoding="async" width="508" height="1100" />
+      </div>
+      <p>
+        This one needs at least three people. One of you is secretly shown the word and spends the
+        round trying to lead everyone else astray without getting caught. The tiles can't lie, so the
+        only trick available is a guess that looks clever and gives very little away. Because every row
+        is tagged with a name, the board ends up being the evidence, and after the round everyone votes.
+        The word is only ever sent to the Insider's phone, and it only shows while they hold it down.
+      </p>
+
+      <h2>Playing with a stranger</h2>
+      <p>
+        The trouble with a game for friends is that your friends are usually busy. If you open it on
+        your commute and nobody else is around, there was nothing to do except play alone. Now there's
+        a third way to play a duo: tap Random and the game finds you someone.
+      </p>
+      <div class="gw-pair">
+        <img src="/ideas/guesswork/match-finding.jpg" alt="The Finding a player sheet, with the number of people online" loading="lazy" decoding="async" width="508" height="1100" />
+        <img src="/ideas/guesswork/match-found.jpg" alt="Matched with Maya: a new game, Alok's turn first" loading="lazy" decoding="async" width="508" height="1100" />
+      </div>
+
+      <figure class="gw-figure" aria-label="What happens when you tap Find a player">
+        <figcaption class="gw-figure-title">What happens when you tap Find a player</figcaption>
+        <ol class="gw-steps">
+          {matchSteps.map((s) => (
+            <li>
+              <span class="gw-step-icon" set:html={svg(s.icon)} />
+              <span class="gw-step-body"><b>{s.title}</b><span>{s.text}</span></span>
+            </li>
+          ))}
+        </ol>
+        <p class="gw-figure-note">
+          <span class="gw-step-icon gw-step-icon-sm" set:html={svg("clock", 14)} />
+          If nobody shows up within 25 seconds, the sheet suggests inviting a friend or playing solo
+          while it keeps looking. Closing the page takes you out of the queue.
+        </p>
+      </figure>
+
+      <p>
+        <strong>I went with one queue instead of a list of open rooms.</strong> A room list feels
+        friendlier on paper, but with a handful of players it would usually have one or two rooms in it,
+        and picking between two rooms is just waiting with extra steps.
+      </p>
+      <p>
+        <strong>Waiting needed a way out.</strong> A spinner with no end starts to feel like a bug after
+        twenty seconds or so. That's why the sheet changes after 25 seconds and offers something else to
+        do, without dropping you from the queue.
+      </p>
+      <p>
+        <strong>Random games skip the settings.</strong> Everyone starts on four letters with the ladder
+        on, so two strangers never have to agree on anything before the first guess.
+      </p>
+
+      <h2>A reason to come back tomorrow</h2>
+      <p>
+        The original word game didn't grow through ads. Early players started typing out rows of
+        coloured squares by hand so they could show off a result without giving the word away, and the
+        game later turned that into a button. A brag that doesn't spoil anything turned out to be a very
+        good invitation.
+      </p>
+      <p>
+        I wanted the same thing for the Daily Thread, but in a shape that suits where people share now.
+        Finish the day's puzzle and you get a card sized for a Story, along with a smaller one for feeds
+        and chats.
+      </p>
+
+      <figure class="gw-card-feature">
+        <img src="/ideas/guesswork/streak-card.jpg" alt="The shareable streak card: a 7-day streak, the week as tiles, today's five words as bars, and the game's address" loading="lazy" decoding="async" width="414" height="742" />
+        <figcaption>
+          <b>The card, as it's shared.</b> Your streak, the last seven days, and today's five words
+          drawn as bars. No letters anywhere, so posting it in the morning won't spoil anyone's puzzle.
+        </figcaption>
+      </figure>
+
+      <figure class="gw-figure" aria-label="How one share brings in a new player">
+        <figcaption class="gw-figure-title">How one share brings in a new player</figcaption>
+        <ol class="gw-steps">
+          {loopSteps.map((s) => (
+            <li>
+              <span class="gw-step-icon" set:html={svg(s.icon)} />
+              <span class="gw-step-body"><b>{s.title}</b><span>{s.text}</span></span>
+            </li>
+          ))}
+        </ol>
+        <p class="gw-figure-note">
+          <span class="gw-step-icon gw-step-icon-sm" set:html={svg("repeat", 14)} />
+          The next day there's a new puzzle, and the same thing can happen from their phone.
+        </p>
+      </figure>
+
+      <p>
+        <strong>The link takes people straight to the puzzle.</strong> Someone who taps a friend's card
+        doesn't see the cover or the setup screen. Every screen before the first guess is another chance
+        to close the tab.
+      </p>
+      <p>
+        <strong>Instagram needed a workaround.</strong> It won't take a link from a website, so on a
+        phone the card goes through the system share menu, where Instagram Stories is one of the options.
+        On a laptop, the card is saved so you can post it from your phone.
+      </p>
+      <p>
+        <strong>Invites say who they're from.</strong> When you start a game with a link, the invite
+        sheet opens straight away with WhatsApp, Messages, Telegram and Instagram, and the message reads
+        like it came from you: "Alok invited you to a duo on Guesswork". When your friend opens the link,
+        the first thing they see is your name.
+      </p>
+      <div class="gw-pair">
+        <img src="/ideas/guesswork/streak-share.jpg" alt="The share sheet with the streak card and buttons for Instagram, WhatsApp, X, Save and More" loading="lazy" decoding="async" width="508" height="1100" />
+        <img src="/ideas/guesswork/invite.jpg" alt="The invite sheet: the room code, apps to send it with, and the message your friend receives" loading="lazy" decoding="async" width="508" height="1100" />
+      </div>
+
+      <h2>What's in it</h2>
+      <ul class="gw-features">
+        {features.map((f) => (
+          <li>
+            <span class="gw-step-icon" set:html={svg(f.icon)} />
+            <span class="gw-step-body"><b>{f.title}</b><span>{f.text}</span></span>
+          </li>
+        ))}
       </ul>
 
-      <h2>Two modes you won't find elsewhere</h2>
+      <h2>How it's built</h2>
+      <figure class="gw-figure gw-arch" aria-label="The three parts of Guesswork">
+        <figcaption class="gw-figure-title">Three parts, kept small</figcaption>
+        <div class="gw-arch-row">
+          <div class="gw-arch-box">
+            <span class="gw-step-icon" set:html={svg("smartphone")} />
+            <b>Your phone</b>
+            <span>Plain HTML, CSS and JavaScript. Your streaks and daily results are stored here.</span>
+          </div>
+          <div class="gw-arch-box">
+            <span class="gw-step-icon" set:html={svg("server")} />
+            <b>A small server</b>
+            <span>Bun, with a short API and a live connection for each room. It sleeps when nobody's playing.</span>
+          </div>
+          <div class="gw-arch-box">
+            <span class="gw-step-icon" set:html={svg("book")} />
+            <b>The word list</b>
+            <span>1,585 words with hand-written hints. The daily puzzle is picked from the date.</span>
+          </div>
+        </div>
+      </figure>
       <p>
-        Once the shared board worked, I wanted modes that only make sense because several people
-        play the same board. Each takes one rule of the original and bends it.
+        There's no framework and no database. The rules are in one file with tests around them, the
+        sounds are generated in the browser, and the page is light enough to load quickly on a phone
+        signal. It runs on its own subdomain, separate from this site, with limits on how much any one
+        visitor can do so a busy day can't take it down.
       </p>
-    </div>
 
-    <section class="gw-mode animate a6">
-      <div class="prose"><h3 class="gw-mode-title">The Thread</h3></div>
-      <div class="gw-mode-shots">
-        <img src="/ideas/guesswork/thread-play.jpg" alt="Daily Thread #1 in progress: DRAW, DRAMA and CANVAS solved in green slots, the seven-letter word being guessed with a word-type hint" loading="lazy" decoding="async" width="508" height="1100" />
-        <img src="/ideas/guesswork/thread-theme.jpg" alt="The theme round: all five words solved and four theme choices, Tech, Arts, Science and Music, worth +2" loading="lazy" decoding="async" width="508" height="1100" />
-      </div>
-      <div class="gw-mode-copy prose">
-        <p>
-          Five words in a row, from 4 letters up to 8, that all share one hidden theme. Each
-          word you solve fills a slot at the top of the screen. After the fifth, everyone picks
-          the theme from four choices, and a correct pick is worth +2.
-        </p>
-        <p>
-          The theme is the real puzzle. DRAW and DRAMA could be anything; by CANVAS and ORIGAMI
-          you start to suspect. To keep that guessing honest, a hint shows the word type
-          instead of the category, and the server holds the theme back until the reveal.
-        </p>
-        <p>
-          <strong>Daily Thread</strong> puts this on a calendar: one thread a day, the same for
-          everyone, with a grid of squares you can share without spoiling the words.
-        </p>
-      </div>
-    </section>
-
-    <section class="gw-mode animate a6">
-      <div class="prose"><h3 class="gw-mode-title">The Insider</h3></div>
-      <div class="gw-mode-shots">
-        <img src="/ideas/guesswork/insider-play.jpg" alt="Maya's screen as the Insider: she holds to see the word WELL while the group guesses BELL, TOLL, SELL, CELL and FELL" loading="lazy" decoding="async" width="508" height="1100" />
-        <img src="/ideas/guesswork/insider-vote.jpg" alt="The vote result: Caught! Maya was the Insider with two votes" loading="lazy" decoding="async" width="508" height="1100" />
-      </div>
-      <div class="gw-mode-copy prose">
-        <p>
-          For online groups of three or more. One player is secretly shown the word, and their
-          job is to steer the group wrong while looking helpful. Everyone else just plays.
-        </p>
-        <p>
-          The colours can't lie, so the Insider's only tool is a guess that looks smart but
-          reveals little. Every row is tagged with who played it, which makes the board the
-          evidence. When the round ends, everyone votes. Catch the Insider and each correct
-          voter scores; if they escape, the Insider takes three.
-        </p>
-        <p>
-          The word only ever reaches the Insider's device, and it stays hidden until they
-          press and hold, so nobody can glance at their screen.
-        </p>
-      </div>
-    </section>
-
-    <div class="prose animate a7">
-      <h2>What's built in</h2>
-    </div>
-
-    <ul class="gw-features animate a7">
-      {features.map((f) => (
-        <li>
-          <h3>{f.title}</h3>
-          <p>{f.text}</p>
-        </li>
-      ))}
-    </ul>
-
-    <div class="prose animate a7" style="margin-top: 8px;">
-      <h2>Under the hood</h2>
+      <h2>What I'd do next</h2>
       <p>
-        It's one small Bun server with no framework. It serves the page, a short REST API and a
-        WebSocket channel for each room, and the game rules live in a single engine file with
-        tests. The front end is plain HTML, CSS and JavaScript, and the sounds are generated
-        in the browser, so the game loads instantly on a phone. It runs separately from this
-        site on its own subdomain.
+        <strong>Streaks only live on one phone.</strong> That's what lets the game work without an account,
+        but it means a new phone starts you back at zero. I'd like a way to carry them over that doesn't
+        involve a sign-up.
       </p>
-    </div>
+      <p>
+        <strong>The word list could be much bigger.</strong> I've pulled about 2,700 candidates from an
+        open dictionary, but roughly four in ten pick the wrong meaning or an obscure word, so each one
+        needs reading before it goes in.
+      </p>
+      <p>
+        <strong>Random matches need people online at the same time.</strong> A set time each day, when
+        everyone knows others will be around, might help with that.
+      </p>
+    </article>
 
     <div class="gw-cta animate a8">
-      <p>The best way to understand it is to play a round with someone.</p>
+      <p class="gw-cta-title">It makes more sense once you've played a round.</p>
+      <p>Send it to a friend, or let it find you someone.</p>
       <a class="link-pill" href={playUrl} target="_blank" rel="noopener" aria-label="Play Guesswork (opens in a new tab)">
         <span class="pill-label">Play Guesswork</span> <span class="pill-icon">↗</span>
       </a>
@@ -238,63 +385,76 @@ const features = [
 
   .gw-hero { width: 100%; }
 
-  .gw-shots {
-    width: 100%;
-    margin: 24px 0 0;
-  }
-  .gw-shots-track {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-  }
-  .gw-shots img {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-  }
-  .gw-shots figcaption {
-    margin-top: 10px;
-    font-size: var(--text-sm);
-    color: var(--fg-secondary);
-    margin-top: 2px;
-  }
-
-  .prose {
-    max-width: 100% !important;
-    width: 100%;
-    margin-top: 40px;
-  }
-  .prose :global(h2) {
+  /* The article: one prose block, so the table of contents sees every heading */
+  .gw-article { max-width: 100% !important; width: 100%; margin-top: 36px; }
+  .gw-article :global(h2) {
     font-family: var(--font-serif);
     font-style: italic;
     font-weight: 500;
     letter-spacing: -0.02em;
   }
+  .gw-article :global(h3) { font-family: var(--font-serif); font-style: italic; font-weight: 500; }
+  .gw-article :global(blockquote) {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.3rem;
+    line-height: 1.4;
+  }
+  .gw-article .gw-kicker {
+    margin: 0 0 6px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--fg-tertiary);
+  }
+  .gw-article .gw-intro { margin-top: 0; }
+  .gw-article .gw-intro li { margin-bottom: 0.5em; }
 
+  /* Screenshots */
+  .gw-shots { width: 100%; }
+  .gw-shots-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .gw-shots img, .gw-pair img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+  }
+  .gw-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0 24px; }
+
+  /* The shared card, shown on its own */
+  .gw-card-feature {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 24px;
+    align-items: center;
+    margin: 28px 0;
+  }
+  .gw-card-feature img {
+    width: 100%;
+    height: auto;
+    border-radius: 18px;
+    box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.45);
+  }
+  .gw-card-feature figcaption { margin: 0; font-size: var(--text-sm); line-height: 1.6; color: var(--fg-secondary); }
+  .gw-card-feature figcaption b { color: var(--fg); font-weight: 600; }
+
+  /* Rules: the game's own tile colours, and only here */
   .gw-rules {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    margin: 1.5em 0;
-    padding: 20px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--tag-bg);
+    gap: 12px;
+    margin: 1.2em 0;
   }
-  .gw-rule { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-  .gw-rule p { margin: 0 !important; font-size: var(--text-sm); color: var(--fg-secondary) !important; }
+  .gw-rule { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: var(--text-sm); color: var(--fg-secondary); }
   .gw-tiles { display: flex; gap: 4px; }
   .gw-t {
-    width: 30px;
-    height: 30px;
-    display: grid;
-    place-items: center;
-    border-radius: 3px;
+    width: 30px; height: 30px;
+    display: grid; place-items: center;
+    border-radius: 4px;
     border: 2px solid var(--border);
-    font-size: 14px;
-    font-weight: 700;
+    font-size: 14px; font-weight: 700;
     color: var(--fg);
   }
   .gw-tc, .gw-tp, .gw-ta { color: #fff; border-color: transparent; }
@@ -302,109 +462,122 @@ const features = [
   .gw-tp { background: #c9b458; }
   .gw-ta { background: #787c7e; }
 
-  .gw-features {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-  .gw-features li {
-    padding: 16px;
+  /* Figures with steps: icon, then a line of text, joined by a hairline */
+  .gw-figure {
+    margin: 24px 0 28px;
+    padding: 20px 22px;
     border: 1px solid var(--border);
-    border-radius: 12px;
-    transition: background-color 0.2s ease;
+    border-radius: 16px;
   }
-  .gw-features li:hover { background: var(--hover-bg); }
-  .gw-features h3 {
-    margin: 0 0 4px;
-    font-size: var(--text-base);
+  .gw-figure .gw-figure-title {
+    margin: 0 0 14px;
+    font-size: var(--text-sm);
     font-weight: 500;
     color: var(--fg);
   }
-  .gw-features p {
+  .gw-steps { list-style: none; margin: 0; padding: 0; position: relative; }
+  .gw-steps > li {
+    position: relative;
+    display: flex;
+    gap: 14px;
+    padding: 0 0 16px;
     margin: 0;
-    font-size: var(--text-sm);
+  }
+  .gw-steps > li::before { content: none; display: none; }
+  .gw-steps > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 17px; top: 36px; bottom: 2px;
+    width: 1px;
+    background: var(--border);
+  }
+  .gw-step-icon {
+    width: 36px; height: 36px;
+    flex: none;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    color: var(--fg);
+    background: var(--bg);
+  }
+  .gw-step-icon-sm { width: 24px; height: 24px; color: var(--fg-secondary); }
+  .gw-step-body { display: flex; flex-direction: column; gap: 2px; padding-top: 6px; }
+  .gw-step-body b { font-size: var(--text-sm); font-weight: 500; color: var(--fg); }
+  .gw-step-body span { font-size: 13px; line-height: 1.5; color: var(--fg-secondary); }
+  .gw-figure-note {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 4px 0 0 !important;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
     line-height: 1.55;
-    color: var(--fg-secondary);
+    color: var(--fg-secondary) !important;
   }
 
+  /* Features: two quiet columns */
+  .gw-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 28px;
+    margin: 18px 0 8px !important;
+  }
+  .gw-features > li { display: flex; gap: 14px; padding: 0 !important; margin: 0 !important; }
+  .gw-features > li::before { content: none !important; display: none !important; }
+
+  /* How it's built */
+  .gw-arch-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .gw-arch-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--tag-bg);
+  }
+  .gw-arch-box .gw-step-icon { margin-bottom: 6px; }
+  .gw-arch-box b { font-size: var(--text-sm); font-weight: 500; color: var(--fg); }
+  .gw-arch-box > span:last-child { font-size: 13px; line-height: 1.5; color: var(--fg-secondary); }
+
+  /* Closing */
   .gw-cta {
     width: 100%;
-    margin-top: 48px;
-    padding: 32px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
+    margin-top: 40px;
+    padding: 32px 24px;
+    border-radius: 16px;
     background: var(--tag-bg);
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 6px;
     text-align: center;
   }
   .gw-cta p { margin: 0; color: var(--fg-secondary); }
+  .gw-cta .gw-cta-title { font-family: var(--font-serif); font-style: italic; font-size: 1.3rem; color: var(--fg); }
+  .gw-cta .link-pill { margin-top: 10px; }
 
-  @media (max-width: 640px) {
-    .gw-features { grid-template-columns: 1fr; }
-    /* Phones: a swipeable row of large screenshots instead of three thumbnails. */
-    .gw-shots-track {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      margin-inline: calc(var(--container-pad-x) * -1);
-      padding-inline: var(--container-pad-x);
-      scroll-padding-inline: var(--container-pad-x);
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
-    .gw-shots-track::-webkit-scrollbar { display: none; }
-    .gw-shots-track img {
-      flex: 0 0 72%;
-      scroll-snap-align: center;
-      border-radius: 16px;
-    }
-  }
-
-  .gw-mode {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    width: 100%;
-    margin: 8px 0 40px;
-  }
-  .gw-mode .gw-mode-title {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 1.5rem;
-    margin: 0;
-  }
-  .gw-mode-copy > :first-child { margin-top: 0; }
-  .gw-mode-shots {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-  .gw-mode-shots img {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-  }
+  /* Phones: screenshots swipe */
   @media (max-width: 720px) {
-    .gw-mode { gap: 16px; }
-    .gw-mode-shots {
+    .gw-shots-track, .gw-pair {
       display: flex;
+      gap: 12px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
-      gap: 12px;
-      margin: 0 -20px;
-      padding: 0 20px 4px;
+      margin-inline: calc(var(--container-pad-x, 20px) * -1);
+      padding-inline: var(--container-pad-x, 20px);
+      scroll-padding-inline: var(--container-pad-x, 20px);
       scrollbar-width: none;
     }
-    .gw-mode-shots::-webkit-scrollbar { display: none; }
-    .gw-mode-shots img { flex: 0 0 66%; scroll-snap-align: center; }
+    .gw-shots-track::-webkit-scrollbar, .gw-pair::-webkit-scrollbar { display: none; }
+    .gw-shots-track img, .gw-pair img { flex: 0 0 68%; scroll-snap-align: center; border-radius: 16px; }
+  }
+
+  /* Narrow article column: grids stack */
+  .gw-article { container-type: inline-size; }
+  @container (max-width: 560px) {
+    .gw-features, .gw-arch-row { grid-template-columns: 1fr; }
+    .gw-card-feature { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    .gw-card-feature img { max-width: 240px; }
   }
 </style>
