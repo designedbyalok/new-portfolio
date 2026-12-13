@@ -3225,3 +3225,39 @@ body:has(#invite-join-panel:not(.hidden)) .cta-dock { display: none; }
 .st-messages.st-full { color: #34C759; }
 .st-telegram.st-full { color: #26A5E4; }
 .st-telegram .i { transform: none; }
+
+/* ==========================================================================
+   Edges of the screen
+   The ambient glow reaches past the top and bottom of the screen in every
+   mode. Installed on the home screen, iOS can report a height that leaves
+   out the strip behind the home indicator, which left a band of plain
+   colour at the bottom.
+   ========================================================================== */
+body::before {
+  top: calc(-1 * env(safe-area-inset-top));
+  height: calc(100lvh + env(safe-area-inset-top) + env(safe-area-inset-bottom) + 40px);
+}
+
+/* ==========================================================================
+   Installed app (home screen)
+   iOS softens the strip just under the status bar, so the header sits a
+   little lower than the safe area, and everything below moves with it.
+   Controls at the bottom keep clear of the home indicator.
+   ========================================================================== */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  :root {
+    --app-top: calc(env(safe-area-inset-top) + 14px);
+    --app-bottom: calc(env(safe-area-inset-bottom) + 8px);
+  }
+  .chrome,
+  body.in-game .chrome { padding-top: var(--app-top); }
+  .cover { padding-top: calc(var(--app-top) + 52px); padding-bottom: var(--app-bottom); }
+  .lobby { padding-top: calc(var(--app-top) + clamp(60px, 8dvh, 84px)); }
+  .cta-dock,
+  body.lobby-overflow .cta-dock { padding-bottom: var(--app-bottom); }
+  .keyboard-dock { padding-bottom: var(--app-bottom); }
+  .round-over-bar { margin-bottom: var(--app-bottom); }
+  #modal-round-end .modal-card { --sheet-pad-b: var(--app-bottom); }
+  .modal-card { padding-bottom: var(--app-bottom); }
+  .toast-stack { top: calc(var(--app-top) + 60px); }
+}
