@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { createServer } from "../server";
 import {
+  DAILY_EPOCH,
   dailyNumber,
   evaluateGuess,
   GameManager,
@@ -583,7 +584,10 @@ describe("Daily Thread", () => {
   beforeAll(() => {
     bank = loadWordBank();
   });
-  const today = new Date().toISOString().slice(0, 10);
+  // Today in UTC, but never before launch day (just after launch, UTC can
+  // still be on the day before).
+  const utcToday = new Date().toISOString().slice(0, 10);
+  const today = utcToday < DAILY_EPOCH ? DAILY_EPOCH : utcToday;
 
   test("is the same thread for everyone on a given date", () => {
     const a = new GameManager(bank).createRoom({ mode: "solo", dailyDate: today }).room;
@@ -604,11 +608,11 @@ describe("Daily Thread", () => {
   });
 
   test("numbers days from launch and rejects bad or far-off dates", () => {
-    const launch = Date.parse("2026-12-13T12:00:00Z");
-    expect(dailyNumber("2026-12-13", launch)).toBe(1);
-    expect(dailyNumber("2026-12-14", launch)).toBe(2); // a day ahead: another time zone
-    expect(dailyNumber("2026-12-15", launch)).toBeNull(); // the future
-    expect(dailyNumber("2026-12-12", launch)).toBeNull(); // before launch
+    const launch = Date.parse("2026-12-14T12:00:00Z");
+    expect(dailyNumber("2026-12-14", launch)).toBe(1);
+    expect(dailyNumber("2026-12-15", launch)).toBe(2); // a day ahead: another time zone
+    expect(dailyNumber("2026-12-16", launch)).toBeNull(); // the future
+    expect(dailyNumber("2026-12-13", launch)).toBeNull(); // before launch
     expect(dailyNumber("not-a-date", launch)).toBeNull();
     const gm = new GameManager(bank);
     expect(() => gm.createRoom({ mode: "solo", dailyDate: "2030-01-01" })).toThrow();

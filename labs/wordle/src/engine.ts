@@ -70,7 +70,7 @@ export type ThreadPhase = "words" | "theme" | "done";
 
 // Daily Thread: one thread per calendar day, identical for everyone, built
 // from a seed made of the date. Numbered from launch day.
-export const DAILY_EPOCH = "2026-12-13";
+export const DAILY_EPOCH = "2026-12-14";
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** Deterministic integer picker from a string seed (FNV-1a → mulberry32). */

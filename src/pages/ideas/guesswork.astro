@@ -1,5 +1,5 @@
 ---
-// Guesswork — the idea's own page: preview, the thinking behind it, the rules,
+// Guesswork: the idea's own page: preview, the thinking behind it, the rules,
 // what's built in, and a way out to the game itself (which runs on its own
 // subdomain from labs/wordle, so it never weighs on this site).
 import Layout from "../../layouts/Layout.astro";
@@ -30,7 +30,7 @@ const features = [
 ---
 
 <Layout
-  title="Guesswork — Alok Kumar"
+  title="Guesswork · Alok Kumar"
   description={summary}
   article={true}
   image="/ideas/guesswork/og.png"
@@ -129,8 +129,12 @@ const features = [
     </div>
 
     <section class="gw-mode animate a6">
+      <div class="prose"><h3 class="gw-mode-title">The Thread</h3></div>
+      <div class="gw-mode-shots">
+        <img src="/ideas/guesswork/thread-play.jpg" alt="Daily Thread #1 in progress: DRAW, DRAMA and CANVAS solved in green slots, the seven-letter word being guessed with a word-type hint" loading="lazy" decoding="async" width="508" height="1100" />
+        <img src="/ideas/guesswork/thread-theme.jpg" alt="The theme round: all five words solved and four theme choices, Tech, Arts, Science and Music, worth +2" loading="lazy" decoding="async" width="508" height="1100" />
+      </div>
       <div class="gw-mode-copy prose">
-        <h3>The Thread</h3>
         <p>
           Five words in a row, from 4 letters up to 8, that all share one hidden theme. Each
           word you solve fills a slot at the top of the screen. After the fifth, everyone picks
@@ -146,15 +150,15 @@ const features = [
           everyone, with a grid of squares you can share without spoiling the words.
         </p>
       </div>
-      <div class="gw-mode-shots">
-        <img src="/ideas/guesswork/thread-play.jpg" alt="Daily Thread #1 in progress: DRAW, DRAMA and CANVAS solved in green slots, the seven-letter word being guessed with a word-type hint" loading="lazy" decoding="async" width="508" height="1100" />
-        <img src="/ideas/guesswork/thread-theme.jpg" alt="The theme round: all five words solved and four theme choices, Tech, Arts, Science and Music, worth +2" loading="lazy" decoding="async" width="508" height="1100" />
-      </div>
     </section>
 
     <section class="gw-mode animate a6">
+      <div class="prose"><h3 class="gw-mode-title">The Insider</h3></div>
+      <div class="gw-mode-shots">
+        <img src="/ideas/guesswork/insider-play.jpg" alt="Maya's screen as the Insider: she holds to see the word WELL while the group guesses BELL, TOLL, SELL, CELL and FELL" loading="lazy" decoding="async" width="508" height="1100" />
+        <img src="/ideas/guesswork/insider-vote.jpg" alt="The vote result: Caught! Maya was the Insider with two votes" loading="lazy" decoding="async" width="508" height="1100" />
+      </div>
       <div class="gw-mode-copy prose">
-        <h3>The Insider</h3>
         <p>
           For online groups of three or more. One player is secretly shown the word, and their
           job is to steer the group wrong while looking helpful. Everyone else just plays.
@@ -169,10 +173,6 @@ const features = [
           The word only ever reaches the Insider's device, and it stays hidden until they
           press and hold, so nobody can glance at their screen.
         </p>
-      </div>
-      <div class="gw-mode-shots">
-        <img src="/ideas/guesswork/insider-play.jpg" alt="Maya's screen as the Insider: she holds to see the word WELL while the group guesses BELL, TOLL, SELL, CELL and FELL" loading="lazy" decoding="async" width="508" height="1100" />
-        <img src="/ideas/guesswork/insider-vote.jpg" alt="The vote result: Caught! Maya was the Insider with two votes" loading="lazy" decoding="async" width="508" height="1100" />
       </div>
     </section>
 
@@ -368,18 +368,19 @@ const features = [
   }
 
   .gw-mode {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 28px;
-    align-items: center;
-    margin: 8px 0 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    margin: 8px 0 40px;
   }
-  .gw-mode-copy h3 {
+  .gw-mode .gw-mode-title {
     font-family: var(--font-serif);
     font-style: italic;
     font-size: 1.5rem;
-    margin: 0 0 8px;
+    margin: 0;
   }
+  .gw-mode-copy > :first-child { margin-top: 0; }
   .gw-mode-shots {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -393,7 +394,7 @@ const features = [
     border: 1px solid var(--border);
   }
   @media (max-width: 720px) {
-    .gw-mode { grid-template-columns: 1fr; gap: 16px; }
+    .gw-mode { gap: 16px; }
     .gw-mode-shots {
       display: flex;
       overflow-x: auto;

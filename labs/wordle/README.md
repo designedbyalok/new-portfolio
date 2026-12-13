@@ -1,6 +1,6 @@
 # Guesswork
 
-A turn-based word game for one to eight players — solo, shareable online rooms,
+A turn-based word game for one to eight players: solo, shareable online rooms,
 or pass-and-play on one screen. Unlimited attempts, a 4 → 8 letter ladder and
 three tiers of hints. Styled in the designedbyalok.com design language.
 
@@ -32,4 +32,4 @@ fly certs add guesswork.designedbyalok.com
 Then add the CNAME that `fly certs show guesswork.designedbyalok.com` prints at
 your DNS provider. Any Docker host works too (Railway, Render): build the
 `Dockerfile` and expose port 8080 with WebSockets enabled. Run a single
-instance — rooms are not shared across machines.
+instance; rooms are not shared across machines.

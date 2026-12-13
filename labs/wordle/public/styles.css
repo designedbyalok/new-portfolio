@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Guesswork — styled in the designedbyalok.com language.
+   Guesswork, styled in the designedbyalok.com language.
    Tokens mirror src/styles/global.css of the portfolio (warm paper / warm dark,
    IBM Plex Sans + Averia Serif Libre italic, Feather icons at 1.5 stroke).
    Motion tokens are exposed as CSS variables so DialKit (dev only, tune.js)
@@ -18,7 +18,7 @@
   --font-serif: "Averia Serif Libre", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Portfolio palette — light */
+  /* Portfolio palette: light */
   --bg: #F5F5F0;
   --fg: #181818;
   --fg-secondary: #6A6A6A;
@@ -233,7 +233,7 @@ body.in-game .brand-wrap { opacity: 1; }
   60% { transform: rotateX(-12deg); opacity: 1; }
   100% { transform: none; opacity: 1; }
 }
-/* The glimmer — a slow brand-tinted light sweep across solved tiles. */
+/* The glimmer: a slow brand-tinted light sweep across solved tiles. */
 .mini-tile.t-correct::after,
 .tile.glimmer::after {
   content: "";
@@ -746,7 +746,7 @@ body.in-game .main-shell { min-height: 0; }
 .action-pill:disabled { opacity: 0.4; cursor: default; }
 @media (hover: hover) { .action-pill:not(:disabled):hover { background: var(--hover-bg); } }
 
-/* Hint tray — a clue pill with a 3-step meter (Opal / Apple News pattern) */
+/* Hint tray: a clue pill with a 3-step meter (Opal / Apple News pattern) */
 .hints-tray {
   display: flex; flex-direction: column; gap: 6px;
   padding: 10px 12px;
@@ -849,7 +849,7 @@ body.in-game .main-shell { min-height: 0; }
 .board-row-wrap.enter { animation: rowIn 0.4s var(--ease-out) both; }
 @keyframes rowIn { from { opacity: 0; transform: translateY(8px); } }
 
-/* Keyboard — sits on a soft tray */
+/* Keyboard: sits on a soft tray */
 .keyboard-dock {
   position: relative;
   margin: 0 -12px;
@@ -1113,7 +1113,7 @@ body.in-game .main-shell { min-height: 0; }
 body.in-game .toast-stack { top: 38%; }
 
 /* ==========================================================================
-   Classic board layer — the cues that make it read as Wordle at a glance:
+   Classic board layer: the cues that make it read as Wordle at a glance:
    the familiar green / yellow / grey, square bold tiles, a centred title over
    a hairline, and a flat full-width keyboard with ENTER spelled out.
    Everything around the board stays in the portfolio language.
@@ -1521,7 +1521,7 @@ html.theme-ripple body { transition: none; }
 
 /* ---------- Brand gradients, ambient ----------
    Foldhealth purple from the top-left, Banyan orange from the bottom-right,
-   with a pink thread between — soft in light, a little deeper in dark. */
+   with a pink thread between, soft in light, a little deeper in dark. */
 :root { --glow-a: 9%; --glow-b: 8%; --glow-c: 4%; }
 :root[data-theme="dark"] { --glow-a: 16%; --glow-b: 12%; --glow-c: 6%; }
 body {
@@ -1743,9 +1743,28 @@ html {
   min-height: 100%;
 }
 body { background: transparent; }
-/* The pinned start button needs no backing strip; a flat fill there cut
-   through the ambient glow. */
-@media (max-width: 640px) { .cta-dock { background: none; } }
+/* The pinned start button sits on a strip of the page colour. Safari
+   (iOS 26+) tints its bottom toolbar from a fixed or sticky element at the
+   bottom edge; with a transparent strip it picked up the button's cream
+   fill instead. The ambient glow is already faded out at the bottom edge,
+   so a solid strip there matches it, and a short fade above hides the join. */
+@media (max-width: 640px) {
+  .cta-dock { background: none; }
+  /* Only when the setup is taller than the screen is the button pinned to
+     the bottom edge. Then (and only then) it sits on the page colour, which
+     Safari uses for its toolbar; the glow has faded out down there, and a
+     soft fade above hides the join. When everything fits, the strip stays
+     see-through so it never cuts across the glow. */
+  body.lobby-overflow .cta-dock { background-color: var(--bg); }
+  body.lobby-overflow .cta-dock::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 100%;
+    height: 32px;
+    pointer-events: none;
+    background: linear-gradient(to bottom, color-mix(in oklab, var(--bg) 0%, transparent), var(--bg));
+  }
+}
 
 /* ==========================================================================
    Installed (home-screen) app
@@ -2340,3 +2359,858 @@ body::before {
 }
 .daily-card.done .dc-action { color: var(--fg); background: var(--tag-bg); }
 .tp-share { align-self: flex-start; height: 38px; }
+
+/* ==========================================================================
+   Cover
+   The first screen: what the game is and the ways to play, then a way in.
+   It never scrolls: it is exactly one screen tall, and on shorter screens
+   the demo, then the mode descriptions, drop out.
+   ========================================================================== */
+body.on-cover .chrome .brand-wrap,
+body.on-cover #btn-help,
+body.on-cover #btn-theme { visibility: hidden; }
+body.on-cover .chrome { background: none; border-bottom-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+.cover {
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  padding:
+    max(64px, calc(env(safe-area-inset-top) + 56px))
+    20px
+    max(16px, env(safe-area-inset-bottom));
+}
+.cover-inner {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(12px, 2.4dvh, 26px);
+  min-height: 0;
+}
+
+/* Hero */
+.cover-hero { text-align: center; }
+.cover-eyebrow {
+  margin: 0 0 clamp(10px, 1.8dvh, 18px);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-secondary);
+}
+.cover-mark {
+  --cm: clamp(36px, min(13vw, 7.2dvh), 64px);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--cm) * 0.1);
+}
+.cm-row { display: flex; gap: calc(var(--cm) * 0.1); }
+.cm-row i {
+  width: var(--cm);
+  height: var(--cm);
+  display: grid;
+  place-items: center;
+  border-radius: calc(var(--cm) * 0.14);
+  font-style: normal;
+  font-weight: 700;
+  font-size: calc(var(--cm) * 0.5);
+  color: var(--t-ink);
+  animation: cmFlip 700ms var(--ease-out) both;
+}
+.cm-c { background: var(--t-correct); }
+.cm-p { background: var(--t-present); }
+.cm-a { background: var(--t-absent); }
+.cm-row:nth-child(1) i:nth-child(1) { animation-delay: 60ms; }
+.cm-row:nth-child(1) i:nth-child(2) { animation-delay: 130ms; }
+.cm-row:nth-child(1) i:nth-child(3) { animation-delay: 200ms; }
+.cm-row:nth-child(1) i:nth-child(4) { animation-delay: 270ms; }
+.cm-row:nth-child(1) i:nth-child(5) { animation-delay: 340ms; }
+.cm-row:nth-child(2) i:nth-child(1) { animation-delay: 430ms; }
+.cm-row:nth-child(2) i:nth-child(2) { animation-delay: 500ms; }
+.cm-row:nth-child(2) i:nth-child(3) { animation-delay: 570ms; }
+.cm-row:nth-child(2) i:nth-child(4) { animation-delay: 640ms; }
+@keyframes cmFlip {
+  0% { transform: perspective(400px) rotateX(-90deg); opacity: 0; }
+  60% { opacity: 1; }
+  100% { transform: perspective(400px) rotateX(0); opacity: 1; }
+}
+.cover-pitch {
+  margin: clamp(12px, 2.2dvh, 22px) 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(18px, 2.6dvh, 22px);
+  line-height: 1.35;
+  color: var(--fg);
+}
+
+/* The demo: two players take turns on one row each */
+.cover-demo {
+  position: relative;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cd-row { display: flex; align-items: center; gap: 8px; }
+.cd-who {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 11px; font-weight: 700;
+  color: #fff;
+  background: var(--who);
+  opacity: 0.35;
+  transition: opacity 240ms, box-shadow 240ms;
+}
+.cd-row.active .cd-who { opacity: 1; box-shadow: 0 0 0 3px color-mix(in oklab, var(--who) 28%, transparent); }
+.cd-tiles { display: flex; gap: 4px; }
+.cd-tiles i {
+  width: 30px; height: 30px;
+  display: grid; place-items: center;
+  border: 2px solid var(--tile-empty-border);
+  border-radius: 6px;
+  font-style: normal; font-weight: 700; font-size: 15px;
+  color: var(--fg);
+  transition: border-color 120ms;
+}
+.cd-tiles i.filled { border-color: var(--tile-filled-border); }
+.cd-tiles i.c, .cd-tiles i.p, .cd-tiles i.a { border-color: transparent; color: var(--t-ink); }
+.cd-tiles i.c { background: var(--t-correct); }
+.cd-tiles i.p { background: var(--t-present); }
+.cd-tiles i.a { background: var(--t-absent); }
+.cd-tiles i.flip { animation: cdFlip 420ms var(--ease-out); }
+@keyframes cdFlip { 0% { transform: rotateX(0); } 50% { transform: rotateX(90deg); } 100% { transform: rotateX(0); } }
+.cd-score {
+  position: absolute;
+  left: calc(100% + 10px);
+  bottom: 4px;
+  white-space: nowrap;
+  font-size: 12px; font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--p2);
+  opacity: 0;
+  transform: translateY(6px) scale(0.9);
+  transition: opacity 260ms, transform 360ms var(--ease-spring);
+}
+.cover-demo.won .cd-score { opacity: 1; transform: none; }
+
+/* Ways to play */
+.cover-modes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.cover-modes li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: clamp(8px, 1.3dvh, 12px) 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--surface) 70%, transparent);
+  animation: coverRise 600ms var(--ease-out) both;
+}
+.cover-modes li:nth-child(1) { animation-delay: 520ms; }
+.cover-modes li:nth-child(2) { animation-delay: 570ms; }
+.cover-modes li:nth-child(3) { animation-delay: 620ms; }
+.cover-modes li:nth-child(4) { animation-delay: 670ms; }
+.cover-modes li:nth-child(5) { animation-delay: 720ms; }
+.cover-modes li:nth-child(6) { animation-delay: 770ms; }
+.cover-modes li > .i { width: 18px; height: 18px; flex: none; color: var(--fg-secondary); }
+.cover-modes li > span:last-child { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.cover-modes strong { font-size: 14px; font-weight: 600; }
+.cover-modes strong, .cover-modes em { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cover-modes em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--fg-secondary);
+}
+.cm-thread { display: flex; align-items: flex-end; gap: 2px; width: 18px; height: 18px; flex: none; }
+.cm-thread i { flex: 1; border-radius: 1px; background: var(--t-correct); }
+.cm-thread i:nth-child(1) { height: 40%; }
+.cm-thread i:nth-child(2) { height: 55%; background: var(--t-present); }
+.cm-thread i:nth-child(3) { height: 70%; }
+.cm-thread i:nth-child(4) { height: 85%; background: var(--t-absent); }
+.cm-thread i:nth-child(5) { height: 100%; }
+@keyframes coverRise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* Way in */
+.cover-actions { display: flex; flex-direction: column; align-items: stretch; gap: 6px; animation: coverRise 600ms 820ms var(--ease-out) both; }
+.cover-enter { width: 100%; }
+.cover-daily {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.cover-daily .i { width: 16px; height: 16px; color: var(--grad-a); }
+.cover-daily:hover { background: var(--hover-bg); }
+.cover-credit {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--fg-secondary);
+  text-decoration: none;
+  animation: coverRise 600ms 900ms var(--ease-out) both;
+}
+.cover-credit strong { color: var(--fg); font-weight: 600; }
+.cover-credit .i { width: 12px; height: 12px; }
+.cover-credit:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Desktop: wider, three ways to play per row */
+@media (min-width: 720px) {
+  .cover-inner { max-width: 640px; justify-content: center; gap: clamp(18px, 3.4dvh, 34px); }
+  .cover-modes { grid-template-columns: repeat(3, 1fr); }
+  .cover-enter { max-width: 360px; align-self: center; }
+}
+
+/* Shorter screens: the demo goes first, then the mode descriptions. */
+@media (max-height: 780px) { .cover-demo { display: none; } }
+@media (max-height: 640px) {
+  .cover-modes em { display: none; }
+  .cover-pitch br { display: none; }
+}
+@media (max-height: 560px) {
+  .cover-eyebrow { display: none; }
+  .cover-modes li { padding: 7px 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-row i, .cover-modes li, .cover-actions, .cover-credit { animation: none; }
+}
+
+/* Designer credit: a quiet footer at the end of How to play */
+.credit-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--fg);
+  text-decoration: none;
+}
+.credit-logo { width: 32px; height: 32px; flex: none; border-radius: 8px; }
+.credit-text { display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.3; }
+.credit-text span { font-size: 12px; color: var(--fg-secondary); }
+.credit-text strong { font-size: 15px; font-weight: 600; }
+.credit-site {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--fg-secondary);
+  transition: color 0.2s ease;
+}
+.credit-site .i { width: 13px; height: 13px; transition: transform 0.3s var(--ease-spring); }
+.credit-footer:hover .credit-site { color: var(--fg); }
+.credit-footer:hover .credit-site .i { transform: translate(2px, -2px); }
+.cover-credit { gap: 8px; }
+.cover-credit .credit-logo { width: 22px; height: 22px; border-radius: 6px; }
+
+/* ==========================================================================
+   Round-end sheet: the way forward is always on screen
+   When the sheet is taller than the screen (the Thread's theme round on a
+   phone), its buttons stay pinned to the bottom edge of the sheet, with a
+   short fade above them so it's clear there's more to scroll.
+   ========================================================================== */
+#modal-round-end .modal-card { --sheet-pad-x: 24px; --sheet-pad-b: 24px; }
+#modal-round-end .modal-actions {
+  position: sticky;
+  bottom: calc(-1 * var(--sheet-pad-b));
+  z-index: 3;
+  margin: 0 calc(-1 * var(--sheet-pad-x)) calc(-1 * var(--sheet-pad-b));
+  padding: 12px var(--sheet-pad-x) var(--sheet-pad-b);
+  background: var(--surface);
+}
+#modal-round-end .modal-actions::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 100%;
+  height: 24px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--surface) 0%, transparent), var(--surface));
+}
+@media (max-width: 599px) {
+  #modal-round-end .modal-card { --sheet-pad-x: 20px; --sheet-pad-b: max(24px, env(safe-area-inset-bottom)); }
+}
+/* The theme round is about the five words, not the last one's stats. */
+#modal-round-end .modal-card.thread-final .round-stats { display: none; }
+
+/* ==========================================================================
+   Lobby heading and live player count
+   ========================================================================== */
+.lobby-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 2px;
+}
+.lobby-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(24px, 3.4dvh, 30px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.live-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  white-space: nowrap;
+}
+.live-count i {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--t-correct);
+  box-shadow: 0 0 0 0 color-mix(in oklab, var(--t-correct) 60%, transparent);
+  animation: livePulse 2.4s ease-out infinite;
+}
+@keyframes livePulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--t-correct) 55%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 7px color-mix(in oklab, var(--t-correct) 0%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) { .live-count i { animation: none; } }
+
+/* ==========================================================================
+   Round-end sheet, compact
+   One flat column: the word as tiles with its hint, one line of facts, a
+   slim score row, an inline length picker, then Share + Next word.
+   ========================================================================== */
+#modal-round-end .modal-card { gap: 14px; }
+#modal-round-end .modal-title { font-size: 26px; }
+
+/* The word: tiles and hint, no card around them */
+#modal-round-end .word-reveal-box {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  gap: 8px;
+}
+#modal-round-end .revealed-word .rw-tile {
+  width: clamp(28px, 9vw, 36px);
+  height: clamp(28px, 9vw, 36px);
+  font-size: clamp(14px, 4.4vw, 17px);
+  border-radius: 7px;
+}
+#modal-round-end .revealed-meta { margin-top: 2px; }
+#modal-round-end .revealed-hint { font-size: 14px; line-height: 1.4; }
+
+/* Facts: one quiet line */
+#modal-round-end .round-stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0;
+  margin-top: -4px;
+}
+#modal-round-end .round-stat {
+  display: inline;
+  flex: none;
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  animation: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+}
+#modal-round-end .round-stat + .round-stat::before {
+  content: "·";
+  margin: 0 8px;
+  color: var(--fg-tertiary);
+}
+
+/* Score: one slim row (head to head only) */
+#modal-round-end .round-scoreboard { gap: 8px; }
+#modal-round-end .rs-player {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 12px;
+}
+#modal-round-end .rs-player strong { font-size: 20px; }
+#modal-round-end .rs-divider { font-size: 12px; }
+#modal-round-end .solo-round .round-scoreboard { display: none; }
+
+/* Next word length: label and pills on one row */
+#modal-round-end .next-complexity-box {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+#modal-round-end .next-complexity-box .eyebrow { white-space: nowrap; }
+#modal-round-end .next-length-pills { display: flex; gap: 4px; }
+#modal-round-end .next-len-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+/* Actions: Share, then the way forward */
+#modal-round-end .modal-actions { grid-template-columns: auto 1fr; }
+#modal-round-end #btn-copy-summary { padding-inline: 16px; }
+
+/* Thread: the theme round is only the five words and the choice */
+#modal-round-end .thread-final .word-reveal-box,
+#modal-round-end .thread-final .round-stats,
+#modal-round-end .thread-final.solo-round .round-scoreboard { display: none; }
+#modal-round-end .theme-pending .modal-actions { display: none; }
+
+/* ==========================================================================
+   Continue bar: a round is over and its sheet was closed
+   It takes the keyboard's place, which has nothing to do until the next word.
+   ========================================================================== */
+body.round-over-closed .keyboard-dock { display: none; }
+.round-over-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 8px 12px max(14px, env(safe-area-inset-bottom));
+  padding: 12px 12px 12px 16px;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--grad-brand) border-box;
+  box-shadow: var(--shadow-soft);
+  animation: coverRise 420ms var(--ease-out) both;
+}
+.round-over-bar.hidden { display: none; }
+.rob-copy { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.rob-copy strong { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rob-copy span { font-size: 13px; color: var(--fg-secondary); }
+.round-over-bar .btn { flex: none; height: 44px; padding: 0 18px; gap: 6px; }
+@media (min-width: 600px) { .round-over-bar { width: min(560px, calc(100% - 24px)); margin-inline: auto; } }
+
+/* The Thread strip reopens the sheet too */
+#thread-strip.reopens { cursor: pointer; }
+#thread-strip.reopens .ts-slot.upcoming:first-of-type,
+#thread-strip.reopens .ts-slot.upcoming { outline: 1px dashed color-mix(in oklab, var(--grad-a) 45%, transparent); outline-offset: -1px; }
+
+/* Buttons never wrap their labels */
+.btn { white-space: nowrap; }
+#modal-round-end .modal-actions .btn { min-width: 0; }
+#modal-round-end #btn-next-round span { overflow: hidden; text-overflow: ellipsis; }
+
+/* ==========================================================================
+   Random match
+   ========================================================================== */
+.random-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+  padding: 12px 12px 12px 14px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--grad-brand) border-box;
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-out);
+}
+.random-card:active { transform: scale(0.985); }
+.random-card.hidden { display: none; }
+.rc-icon {
+  width: 36px; height: 36px; flex: none;
+  border-radius: 10px;
+  display: grid; place-items: center;
+  color: #fff;
+  background: var(--grad-brand);
+}
+.rc-icon .i { width: 18px; height: 18px; }
+.rc-copy { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
+.rc-copy strong { font-size: 15px; font-weight: 600; white-space: nowrap; }
+.rc-copy .live-count { padding: 0; border: 0; font-size: 12px; }
+.rc-action {
+  display: inline-flex; align-items: center; gap: 4px; flex: none;
+  height: 34px; padding: 0 14px;
+  border-radius: 999px;
+  background: var(--fg); color: var(--bg);
+  font-size: 14px; font-weight: 600;
+}
+.rc-action .i { width: 14px; height: 14px; }
+
+/* The wait sheet */
+.match-card { align-items: center; text-align: center; }
+.match-card .modal-title { padding-right: 0; }
+.match-card .modal-desc { max-width: 320px; margin-top: -6px; }
+.match-tiles { display: flex; gap: 6px; margin: 8px 0 4px; }
+.match-tiles i {
+  width: 34px; height: 34px;
+  border-radius: 7px;
+  border: 2px solid var(--tile-empty-border);
+  animation: matchPulse 1.6s var(--ease-out) infinite;
+}
+.match-tiles i:nth-child(2) { animation-delay: 0.12s; }
+.match-tiles i:nth-child(3) { animation-delay: 0.24s; }
+.match-tiles i:nth-child(4) { animation-delay: 0.36s; }
+.match-tiles i:nth-child(5) { animation-delay: 0.48s; }
+@keyframes matchPulse {
+  0%, 100% { background: transparent; border-color: var(--tile-empty-border); transform: none; }
+  30% { background: var(--t-correct); border-color: transparent; transform: translateY(-4px); }
+  55% { background: var(--t-present); border-color: transparent; transform: none; }
+}
+.match-card.idle .match-tiles i { animation-play-state: paused; }
+.match-card .live-count { margin: 0; }
+.match-idle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+.match-idle.hidden { display: none; }
+.match-cancel { align-self: center; min-width: 140px; }
+@media (prefers-reduced-motion: reduce) { .match-tiles i { animation: none; } }
+
+/* The lobby is anchored to the top under its heading, so switching between
+   Solo, Duo, Group and Join never moves the tabs. Tall screens get more
+   room above the heading instead of centring. */
+@media (max-width: 640px) and (min-height: 640px) {
+  .lobby { justify-content: flex-start; padding-top: calc(env(safe-area-inset-top) + clamp(68px, 9dvh, 92px)); }
+}
+@media (min-width: 641px) and (min-height: 720px) {
+  .lobby { justify-content: flex-start; padding-top: clamp(96px, 14dvh, 160px); }
+}
+
+/* ==========================================================================
+   Share your streak
+   ========================================================================== */
+.share-card-sheet { align-items: stretch; gap: 14px; }
+.share-preview {
+  display: grid;
+  place-items: center;
+  margin: 0 auto;
+  height: min(46dvh, 440px);
+  aspect-ratio: 9 / 16;
+  transition: aspect-ratio 0.35s var(--ease-out);
+}
+.share-preview[data-format="post"] { aspect-ratio: 4 / 5; height: min(40dvh, 380px); }
+.share-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 18px;
+  background: #1B1917;
+  box-shadow: 0 18px 50px -20px rgba(24, 16, 30, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  animation: coverRise 420ms var(--ease-out) both;
+}
+.share-format { width: 200px; align-self: center; }
+.share-format > button { min-height: 34px; font-size: 13px; }
+.share-targets { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.share-target {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.st-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  color: var(--fg);
+  transition: transform 0.2s var(--ease-spring);
+}
+.share-target:active .st-icon { transform: scale(0.92); }
+.share-target:hover .st-icon { transform: translateY(-2px); }
+.st-icon .i { width: 22px; height: 22px; }
+.st-instagram { color: #fff; background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+.st-whatsapp { color: #fff; background: #25D366; }
+.st-x { color: #fff; background: #000; }
+:root[data-theme="dark"] .st-x { background: #fff; color: #000; }
+.share-note { margin: 0; text-align: center; font-size: 12px; color: var(--fg-secondary); }
+
+/* ==========================================================================
+   Play style: game tiles
+   Each way to play is a small tilted tile. Unchosen tiles sit blank, like an
+   empty board square; choosing one flips it to its colour, like a reveal.
+   ========================================================================== */
+.conn-cards,
+.conn-cards:is(*) {
+  display: grid;
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.conn-pill.hidden { display: none; }
+.conn-cards .conn-pill {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 6px 12px;
+  text-align: center;
+  min-width: 0;
+}
+.conn-cards .conn-text { align-items: center; gap: 1px; min-width: 0; max-width: 100%; }
+.conn-cards .conn-text strong { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.conn-cards .conn-text span {
+  display: block;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--fg-secondary);
+  white-space: nowrap;
+}
+
+.play-tile {
+  --tilt: -6deg;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  border: 2px solid var(--tile-empty-border);
+  color: var(--fg-tertiary);
+  background: transparent;
+  transform: rotate(var(--tilt));
+  transition: transform 0.3s var(--ease-spring);
+}
+.conn-pill:nth-child(2) .play-tile { --tilt: 5deg; }
+.conn-pill:nth-child(3) .play-tile { --tilt: -4deg; }
+.play-tile .i { width: 20px; height: 20px; stroke-width: 2.2; }
+.conn-pill:hover .play-tile { transform: rotate(0deg) scale(1.05); }
+
+/* Chosen (and always-on tiles, like the cover's): filled with its colour */
+.conn-pill.active .play-tile,
+.play-tile.on {
+  border-color: transparent;
+  color: #fff;
+}
+.conn-pill.active .play-tile { animation: tileFlip 520ms var(--ease-out); }
+.conn-pill.active .pt-c, .play-tile.on.pt-c { background: var(--t-correct); }
+.conn-pill.active .pt-p, .play-tile.on.pt-p { background: var(--t-present); }
+.conn-pill.active .pt-a, .play-tile.on.pt-a { background: var(--t-absent); }
+.conn-pill.active .pt-r, .play-tile.on.pt-r { background: var(--grad-brand); }
+@keyframes tileFlip {
+  0% { transform: rotate(var(--tilt)) rotateX(0); }
+  45% { transform: rotate(var(--tilt)) rotateX(90deg); }
+  100% { transform: rotate(var(--tilt)) rotateX(0); }
+}
+@media (prefers-reduced-motion: reduce) { .conn-pill.active .play-tile { animation: none; } }
+
+/* Random: who's around, under the cards */
+.random-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 2px 2px 0;
+  font-size: 12px;
+  color: var(--fg-secondary);
+}
+.random-note.hidden { display: none; }
+.random-note .live-count { padding: 0; border: 0; }
+.random-note > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Cover: mode icons on small tiles */
+.cover-modes .play-tile { width: 30px; height: 30px; border-radius: 8px; --tilt: 0deg; }
+.cover-modes .play-tile .i { width: 16px; height: 16px; color: #fff; opacity: 1; }
+.cover-modes li:nth-child(odd) .play-tile { --tilt: -5deg; }
+.cover-modes li:nth-child(even) .play-tile { --tilt: 4deg; }
+
+.daily-card.pre-launch, .cover-daily.hidden { display: none; }
+
+/* ==========================================================================
+   Lobby: compact and steady
+   - The start button lives in one fixed place at the bottom of the screen in
+     every mode; only the middle changes.
+   - The Thread and The Insider are one slim "Twist" row, not two cards.
+   - Ladder up and Hard mode are two small switches side by side.
+   ========================================================================== */
+
+/* The start button: fixed to the bottom, on the page colour. The ambient
+   glow fades out just above it, so there's no edge between them. */
+.cta-dock,
+body.lobby-overflow .cta-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  margin: 0;
+  padding: 10px max(16px, calc((100vw - 528px) / 2)) max(14px, env(safe-area-inset-bottom));
+  background-color: var(--bg);
+}
+.cta-dock::before,
+body.lobby-overflow .cta-dock::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 100%;
+  height: 28px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--bg) 0%, transparent), var(--bg));
+}
+body.on-cover .cta-dock,
+body.in-game .cta-dock { display: none; }
+.lobby { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+body:not(.in-game):not(.on-cover) {
+  --glow-fade: linear-gradient(to bottom, transparent 0, #000 12%, #000 calc(100% - 210px), transparent calc(100% - 96px));
+}
+body:not(.in-game):not(.on-cover)::before {
+  -webkit-mask-image: var(--glow-fade);
+  mask-image: var(--glow-fade);
+}
+
+/* Twist: one slim row */
+.thread-option, .insider-option { display: none !important; }
+.twist { display: flex; flex-direction: column; gap: 6px; }
+.twist-seg > button { gap: 7px; white-space: nowrap; }
+.twist-seg > button.hidden { display: none; }
+.twist-note { margin: 0 4px; font-size: 12px; color: var(--fg-secondary); }
+.twist-glyph { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+.twist-glyph i { width: 3px; border-radius: 1px; background: currentColor; opacity: 0.85; }
+.tg-classic i { height: 9px; width: 9px; border-radius: 2px; background: var(--t-correct); opacity: 1; }
+.tg-classic i:nth-child(2) { background: var(--t-present); }
+.tg-classic i:nth-child(3) { background: var(--t-absent); }
+.tg-thread i:nth-child(1) { height: 40%; }
+.tg-thread i:nth-child(2) { height: 60%; }
+.tg-thread i:nth-child(3) { height: 80%; }
+.tg-thread i:nth-child(4) { height: 100%; }
+.twist-seg > button.active .tg-thread i { background: var(--t-correct); opacity: 1; }
+
+/* Ladder up + Hard mode: two small switches, side by side */
+.toggle-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  border-top: 0;
+  margin-top: 0;
+}
+.toggle-row {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  gap: 8px;
+}
+.toggle-row strong { font-size: 14px; white-space: nowrap; }
+.toggle-row div > span { display: none; }
+.thread-on .toggle-list { grid-template-columns: 1fr; }
+
+/* Players: label and count on one line */
+.multi-count-wrap {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.multi-count-wrap .config-header { flex-direction: column; align-items: flex-start; gap: 0; }
+.multi-count-wrap .count-pills { display: flex; gap: 4px; }
+.multi-count-wrap .count-pill { width: 34px; height: 34px; padding: 0; }
+
+/* Pass and play names: the player's colour dot sits inside the field, and
+   the "Player N" label is for screen readers only, so each row is half as tall. */
+.local-names-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.local-names-grid .field-group { position: relative; gap: 0; }
+.local-names-grid .field-group label {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  overflow: hidden;
+  font-size: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.local-names-grid .field-group label .dot { position: absolute; inset: 0; margin: 0; width: 10px; height: 10px; }
+.local-names-grid .field-group input { height: 42px; padding-left: 30px; font-size: 15px; }
+
+/* Shorter phones (Safari with its bars): slimmer play-style cards. */
+@media (max-width: 640px) and (max-height: 740px) {
+  .conn-cards .conn-pill { padding: 9px 6px 8px; gap: 5px; }
+  .conn-cards .conn-text span { display: none; }
+  .conn-cards .conn-text strong { font-size: 13px; }
+  .play-tile { width: 30px; height: 30px; border-radius: 8px; }
+  .play-tile .i { width: 16px; height: 16px; }
+}
+
+/* ==========================================================================
+   Invite sheet
+   ========================================================================== */
+#modal-share .modal-card { gap: 14px; }
+.invite-code-tiles { display: flex; justify-content: center; gap: 6px; }
+.invite-code-tiles i {
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  border-radius: 9px;
+  font-style: normal; font-weight: 700; font-size: 20px;
+  color: #fff;
+  background: var(--t-correct);
+  animation: cmFlip 600ms var(--ease-out) both;
+}
+.invite-code-tiles i.p { background: var(--t-present); }
+.invite-code-tiles i.a { background: var(--t-absent); }
+.st-messages { color: #fff; background: #0A84FF; }
+.st-telegram { color: #fff; background: #229ED9; }
+.st-telegram .i { transform: translateX(-1px); }
+.invite-message { display: flex; flex-direction: column; gap: 6px; }
+.invite-bubble {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 18px 18px 18px 6px;
+  background: var(--surface-2);
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  color: var(--fg);
+}
+#modal-share .share-link-box input { font-size: 13px; }
+
+/* An invitation has its own Join button: hide the setup's start button. */
+body:has(#invite-join-panel:not(.hidden)) .cta-dock { display: none; }

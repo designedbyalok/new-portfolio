@@ -14,8 +14,11 @@ primary_region = "sin"
   internal_port = 8080
   force_https = true
   # Rooms live in memory, so keep exactly one machine. Open WebSockets keep it
-  # awake; it sleeps when nobody is playing (rooms are lost on sleep).
-  auto_stop_machines = "stop"
+  # awake; when nobody is playing it suspends: memory (and so every room and
+  # half-played Daily) is snapshotted, and the next visit resumes it in well
+  # under a second. Fly never starts machines that don't exist, so cost is
+  # capped at this one small machine.
+  auto_stop_machines = "suspend"
   auto_start_machines = true
   min_machines_running = 0
   [http_service.concurrency]

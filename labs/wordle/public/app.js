@@ -313,7 +313,7 @@ function rippleTheme(apply, x, y) {
   vt.finished.finally(() => root.classList.remove("theme-ripple"));
 }
 
-// Gliding indicator for segmented controls — measures the active button and
+// Gliding indicator for segmented controls: measures the active button and
 // springs the glider to it (see .glider in styles.css).
 function updateGlider(seg, instant = false) {
   if (!seg) return;
@@ -381,6 +381,7 @@ function openModal(id) {
   el.dataset.state = "open";
   requestAnimationFrame(() => el.querySelectorAll(".segmented").forEach((seg) => updateGlider(seg, true)));
   if (id === "modal-round-end" && state.room?.thread) renderThreadStrip();
+  if (id === "modal-round-end") syncRoundOverBar();
 }
 
 function closeModal(id) {
@@ -390,11 +391,49 @@ function closeModal(id) {
   if (id === "modal-round-end" && state.room?.thread) renderThreadStrip();
   const ms = reduceMotion.matches ? 0 : cssNumber("--sheet-ms", 420);
   clearTimeout(modalTimers.get(id));
+  if (id === "modal-round-end") syncRoundOverBar();
   modalTimers.set(id, setTimeout(() => {
     el.classList.add("hidden");
     const card = el.querySelector(".modal-card");
     if (card) { card.style.transform = ""; card.style.transition = ""; }
   }, ms));
+}
+
+/**
+ * A round that's over with its sheet closed must still offer a way on: the
+ * keyboard (no use until the next word) gives way to a Continue bar, and the
+ * Thread strip reopens the sheet when tapped.
+ */
+function syncRoundOverBar() {
+  const room = state.room;
+  const bar = $("round-over-bar");
+  if (!bar) return;
+  const sheet = $("modal-round-end");
+  const sheetOpen = !sheet.classList.contains("hidden") && sheet.dataset.state !== "closing";
+  const over = Boolean(room && room.status !== "playing");
+  const show = over && !sheetOpen;
+  bar.classList.toggle("hidden", !show);
+  document.body.classList.toggle("round-over-closed", show);
+  $("thread-strip").classList.toggle("reopens", show && Boolean(room?.thread));
+  if (!show) return;
+  const t = room.thread;
+  let title = room.status === "won" ? "Word solved" : "Word revealed";
+  let sub = "See the result and play the next word";
+  if (t && t.phase === "words") {
+    title = `Word ${t.step + 1} of ${t.total} ${room.status === "won" ? "solved" : "revealed"}`;
+    sub = "Continue to the next word";
+  } else if (t && t.phase === "theme") {
+    title = "All five words done";
+    sub = "Name the theme for +2";
+  } else if (t && t.phase === "done") {
+    title = `Theme: ${t.theme || ""}`;
+    sub = "See your result or start a new thread";
+  } else if (room.insider && room.insider.phase === "vote") {
+    title = "Who was the Insider?";
+    sub = "Cast your vote to see the result";
+  }
+  $("rob-title").textContent = title;
+  $("rob-sub").textContent = sub;
 }
 
 function closeAllModals() {
@@ -420,6 +459,49 @@ function canCurrentUserAct() {
   const activePlayer = room.players[room.currentTurnIndex];
   if (!activePlayer) return false;
   return activePlayer.id === state.playerId;
+}
+
+/** "Alok invited you to a duo on Guesswork…": the message friends receive. */
+function inviteMessage(room, { withLink = true } = {}) {
+  const me = room.players.find((p) => p.id === state.playerId)?.name || "A friend";
+  const size = (room.maxPlayers || 2) === 2 ? "a duo" : `a ${room.maxPlayers}-player game`;
+  const what = room.insiderMode ? `${size} of The Insider` : room.thread ? `${size} of The Thread` : size;
+  const pitch = room.insiderMode
+    ? "One of us secretly knows the word. Can you spot who?"
+    : room.thread
+      ? "Five words, one hidden theme. Can you name it first?"
+      : "We take turns on one board, no guess limit. Think you can crack it first?";
+  const lines = [`${me} invited you to ${what} on Guesswork 🟩🟨⬛`, pitch];
+  if (withLink) lines.push(`Join: ${getShareUrl()}`, `Room code: ${room.code}`);
+  return lines.join("\n");
+}
+
+async function sendInvite(target) {
+  const room = state.room;
+  if (!room) return;
+  const url = getShareUrl();
+  const full = inviteMessage(room);
+  const short = inviteMessage(room, { withLink: false });
+  try {
+    if (target === "whatsapp") {
+      window.open(`https://wa.me/?text=${encodeURIComponent(full)}`, "_blank", "noopener");
+    } else if (target === "messages") {
+      // iOS and Android both understand sms: with a body.
+      location.href = `sms:?&body=${encodeURIComponent(full)}`;
+    } else if (target === "telegram") {
+      window.open(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(short)}`, "_blank", "noopener");
+    } else if (target === "instagram") {
+      // Instagram has no web link for DMs: use the system share sheet
+      // (Instagram is in it on phones), or copy the message to paste.
+      if (navigator.share && matchMedia("(pointer: coarse)").matches) { await navigator.share({ text: short, url }); return; }
+      copyText(full, "Copied. Paste it in an Instagram DM");
+    } else if (target === "more") {
+      if (navigator.share) { await navigator.share({ title: "Play Guesswork with me", text: short, url }); return; }
+      copyText(full, "Invite copied");
+    }
+  } catch {
+    // Share sheet closed: nothing to do.
+  }
 }
 
 function getShareUrl(hostOverride = null) {
@@ -596,6 +678,7 @@ function showGameView() {
   lobbyView.classList.add("hidden");
   gameView.classList.remove("hidden");
   $("btn-portfolio").classList.add("hidden");
+  $("btn-cover").classList.add("hidden");
   $("btn-home").classList.remove("hidden");
   $("btn-history").classList.remove("hidden");
   if (state.room?.mode === "online") {
@@ -624,7 +707,8 @@ function showLobbyView() {
   withTransition(() => {
     gameView.classList.add("hidden");
     lobbyView.classList.remove("hidden");
-    $("btn-portfolio").classList.remove("hidden");
+    $("btn-portfolio").classList.add("hidden");
+    $("btn-cover").classList.remove("hidden");
     $("btn-home").classList.add("hidden");
     $("btn-history").classList.add("hidden");
     $("btn-share-modal").classList.add("hidden");
@@ -667,6 +751,7 @@ function renderGame(opts = {}) {
     renderKeyboard();
   }
   syncRoomSettingsToggles();
+  syncRoundOverBar();
   // Keep the theme round in step as players pick (online and pass-and-play).
   if (room.thread && $("modal-round-end").dataset.state === "open") {
     renderThreadPanel(room);
@@ -783,7 +868,7 @@ function renderInsiderPanel(room) {
 // One shared thread a day. The puzzle is the player's local date; the server
 // builds the same thread for everyone. Results stay on this device.
 
-const DAILY_EPOCH = "2026-12-13";
+const DAILY_EPOCH = "2026-12-14";
 
 function localDate() {
   return new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD in local time
@@ -813,17 +898,155 @@ function dailyShareText(r) {
   ].join("\n");
 }
 
-async function shareDaily(r) {
-  const text = dailyShareText(r);
-  if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
-    try {
-      await navigator.share({ text });
-      return;
-    } catch {
-      // Cancelled or unavailable: fall back to copying.
-    }
+// ---------- Streaks and the share card ----------
+
+/** A calendar day in local time, `offset` days from today (noon avoids DST edges). */
+function dayKey(offset = 0) {
+  const d = new Date();
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + offset, 12).toLocaleDateString("en-CA");
+}
+
+/** Streak, best streak, days played, themes named and this week, from results on this device. */
+function dailyStats() {
+  const results = new Map();
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (!key || !key.startsWith("gw_daily_result_")) continue;
+    const date = key.slice("gw_daily_result_".length);
+    const r = dailyResult(date);
+    if (r) results.set(date, r);
   }
-  copyText(text, "Result copied");
+  // Current streak: consecutive days up to today (or yesterday, if today's
+  // thread isn't done yet, so the streak isn't shown as broken mid-day).
+  let streak = 0;
+  let offset = results.has(dayKey(0)) ? 0 : -1;
+  while (results.has(dayKey(offset))) { streak += 1; offset -= 1; }
+  // Best streak: the longest run of consecutive days.
+  const dates = [...results.keys()].sort();
+  let best = 0;
+  let run = 0;
+  let prev = null;
+  for (const date of dates) {
+    const t = Date.parse(`${date}T12:00:00Z`);
+    run = prev !== null && t - prev === 86400000 ? run + 1 : 1;
+    best = Math.max(best, run);
+    prev = t;
+  }
+  const letters = ["S", "M", "T", "W", "T", "F", "S"];
+  const week = [];
+  for (let i = -6; i <= 0; i++) {
+    const date = dayKey(i);
+    const r = results.get(date);
+    const day = new Date(`${date}T12:00:00`).getDay();
+    week.push({
+      label: letters[day],
+      today: i === 0,
+      state: r ? (r.themeCorrect ? "named" : "played") : (date < DAILY_EPOCH ? "before" : "missed"),
+    });
+  }
+  return {
+    streak,
+    best: Math.max(best, streak),
+    played: results.size,
+    themes: [...results.values()].filter((r) => r.themeCorrect).length,
+    week,
+  };
+}
+
+function inviteUrl() {
+  return `${location.origin}/?play=daily`;
+}
+
+function inviteText(stats, r) {
+  const squares = r ? r.slots.map((st) => (st === "won" ? "🟩" : "⬛")).join("") : "";
+  const lead = stats.streak > 1
+    ? `${stats.streak}-day streak on Guesswork's Daily Thread 🔥`
+    : `I cracked today's Daily Thread on Guesswork`;
+  return [`${lead}`, r ? `${squares}  Theme ${r.themeCorrect ? "✓" : "✗"}` : "", "Five words, one hidden theme. Can you name today's?"]
+    .filter(Boolean).join("\n");
+}
+
+const share = { format: "story", blobs: {}, result: null, stats: null };
+
+async function renderShareImage() {
+  const fmt = share.format;
+  $("modal-streak").querySelector(".share-preview").dataset.format = fmt;
+  if (!share.blobs[fmt]) {
+    const canvas = await window.GuessworkShareCard.draw(
+      { number: share.result?.number ?? dailyNumberFor(localDate()), ...share.stats, result: share.result },
+      fmt,
+    );
+    share.blobs[fmt] = await new Promise((res) => canvas.toBlob(res, "image/png"));
+  }
+  const img = $("share-image");
+  if (img.dataset.url) URL.revokeObjectURL(img.dataset.url);
+  img.dataset.url = URL.createObjectURL(share.blobs[fmt]);
+  img.src = img.dataset.url;
+}
+
+/** Opens the share sheet for today's Daily Thread result. */
+async function shareDaily(r) {
+  share.result = r;
+  share.stats = dailyStats();
+  share.blobs = {};
+  $("share-title").textContent = share.stats.streak > 1 ? `${share.stats.streak}-day streak` : "Share your thread";
+  openModal("modal-streak");
+  await renderShareImage();
+}
+
+function shareFile() {
+  return new File([share.blobs[share.format]], `guesswork-streak-${share.format}.png`, { type: "image/png" });
+}
+
+function canShareFiles() {
+  try {
+    return Boolean(navigator.canShare && navigator.canShare({ files: [shareFile()] }));
+  } catch {
+    return false;
+  }
+}
+
+function saveShareImage() {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(share.blobs[share.format]);
+  a.download = `guesswork-streak-${share.format}.png`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+async function shareTo(target) {
+  if (!share.blobs[share.format]) await renderShareImage();
+  const text = inviteText(share.stats, share.result);
+  const url = inviteUrl();
+  const touch = matchMedia("(pointer: coarse)").matches;
+  try {
+    if (target === "instagram") {
+      // Instagram takes images, not links: hand the card to the share sheet
+      // (pick Instagram Stories there), or save it to post from the app.
+      if (touch && canShareFiles()) { await navigator.share({ files: [shareFile()] }); return; }
+      saveShareImage();
+      showToast("Card saved. Add it to your Instagram story", 2600);
+    } else if (target === "whatsapp") {
+      if (touch && canShareFiles()) { await navigator.share({ files: [shareFile()], text: `${text}\n${url}` }); return; }
+      window.open(`https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`, "_blank", "noopener");
+    } else if (target === "x") {
+      window.open(`https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, "_blank", "noopener");
+    } else if (target === "save") {
+      saveShareImage();
+      showToast("Card saved", 1800);
+    } else if (target === "more") {
+      if (navigator.share) {
+        const data = canShareFiles() ? { files: [shareFile()], text: `${text}\n${url}` } : { text, url };
+        await navigator.share(data);
+      } else {
+        copyText(`${text}\n${url}`, "Copied with your invite link");
+      }
+    }
+  } catch {
+    // The person closed the system share sheet: nothing to do.
+  }
 }
 
 function renderDailyCard() {
@@ -831,6 +1054,9 @@ function renderDailyCard() {
   if (!card) return;
   const date = localDate();
   const number = dailyNumberFor(date);
+  // Before launch day in this time zone there's no Daily Thread yet.
+  card.classList.toggle("pre-launch", number < 1);
+  if (number < 1) { card.innerHTML = ""; return; }
   const done = dailyResult(date);
   const inProgress = !done && localStorage.getItem(`gw_daily_room_${date}`);
   card.classList.toggle("done", Boolean(done));
@@ -938,6 +1164,7 @@ function threadPicker(room) {
 }
 
 function renderThreadPanel(room) {
+  syncRoundEndLayout(room);
   const panel = $("thread-panel");
   const t = room.thread;
   panel.classList.toggle("hidden", !t);
@@ -991,19 +1218,19 @@ function renderThreadPanel(room) {
       }
     }
     nextBtn.classList.remove("hidden");
-    nextBtn.querySelector("span").textContent = room.daily ? "Keep playing: a random thread" : "Start a new thread";
+    nextBtn.querySelector("span").textContent = "New thread";
     if (room.daily) saveDailyResult(room);
     const results = room.players.map((p) => {
       const pick = t.picks?.[p.id];
       const right = pick === t.theme;
-      return `<li class="${right ? "right" : "wrong"}"><span>${escapeHtml(room.mode === "solo" ? "You" : p.name)}</span><span>${pick ? escapeHtml(pick) : "—"}</span><strong>${right ? `+${t.bonus}` : "0"}</strong></li>`;
+      return `<li class="${right ? "right" : "wrong"}"><span>${escapeHtml(room.mode === "solo" ? "You" : p.name)}</span><span>${pick ? escapeHtml(pick) : "No pick"}</span><strong>${right ? `+${t.bonus}` : "0"}</strong></li>`;
     }).join("");
     const dailyRes = room.daily ? dailyResult(room.daily.date) : null;
     body = `
       <p class="tp-lede">The thread was</p>
       <div class="tp-theme">${escapeHtml(t.theme)}</div>
       <ul class="tp-results">${results}</ul>
-      ${dailyRes ? `<button type="button" class="btn btn-outline tp-share" data-share-daily><svg class="i"><use href="#i-share"/></svg>Share Daily #${dailyRes.number}</button>` : ""}`;
+`;
   }
   panel.innerHTML = `<span class="eyebrow">${room.daily ? `Daily Thread #${room.daily.number}` : "The Thread"}</span><div class="tp-chips">${chips}</div>${body}`;
   renderRoundScores(room);
@@ -1535,11 +1762,13 @@ function showRoundEndModal(room) {
     stats.className = "round-stats";
     document.querySelector("#modal-round-end .word-reveal-box").after(stats);
   }
-  stats.innerHTML = [
-    [room.guesses.length, room.guesses.length === 1 ? "guess" : "guesses"],
-    [room.hintsRevealed, room.hintsRevealed === 1 ? "hint" : "hints"],
-    [room.wordLength, "letters"],
-  ].map(([n, l]) => `<div class="round-stat"><strong>${n}</strong><span>${l}</span></div>`).join("");
+  // One quiet line of facts instead of a row of stat boxes.
+  const facts = [
+    isWon ? `Solved in ${room.guesses.length}` : `${room.guesses.length} ${room.guesses.length === 1 ? "guess" : "guesses"}`,
+    `${room.hintsRevealed} ${room.hintsRevealed === 1 ? "hint" : "hints"}`,
+  ];
+  if (room.mode === "solo" && !room.thread) facts.push(`${room.players[0]?.score ?? 0} solved so far`);
+  stats.innerHTML = facts.map((f) => `<span class="round-stat">${escapeHtml(f)}</span>`).join("");
   if (room.puzzleMeta) {
     // In a thread the category is withheld until the theme round is over.
     $("round-end-meta").textContent = room.puzzleMeta.category
@@ -1558,7 +1787,16 @@ function showRoundEndModal(room) {
   renderNextLengthPills();
   renderThreadPanel(room);
   renderInsiderPanel(room);
+  syncRoundEndLayout(room);
   openModal("modal-round-end");
+}
+
+/** Classes that let the sheet drop what a given moment doesn't need. */
+function syncRoundEndLayout(room) {
+  const card = document.querySelector("#modal-round-end .modal-card");
+  if (!card || !room) return;
+  card.classList.toggle("solo-round", room.mode === "solo");
+  card.classList.toggle("theme-pending", Boolean(room.thread && room.thread.phase === "theme"));
 }
 
 function renderNextLengthPills() {
@@ -1574,7 +1812,7 @@ function buildEmojiSummary(room) {
   const winner = room.players.find((p) => p.id === room.winnerId);
   const header =
     `Guesswork · Round ${room.roundNumber} (${room.wordLength} letters)\n` +
-    `${roster} — ${winner ? `Solved by ${winner.name} in ${room.guesses.length} attempts` : "Revealed"}`;
+    `${roster} · ${winner ? `Solved by ${winner.name} in ${room.guesses.length} attempts` : "Revealed"}`;
 
   const rows = room.guesses.map((g, idx) => {
     const grid = g.evaluation.map((st) => emojiMap[st]).join("");
@@ -1663,15 +1901,147 @@ async function submitCurrentGuess() {
 }
 
 // Lobby & Room Actions
+// ---------- Live presence ----------
+// A random id per tab, never tied to a name; the server only counts them.
+const presenceId = (() => {
+  let id = sessionStorage.getItem("gw_presence_id");
+  if (!id) {
+    id = (crypto.randomUUID?.() || `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`);
+    sessionStorage.setItem("gw_presence_id", id);
+  }
+  return id;
+})();
+let presenceTimer = null;
+
+async function pingPresence() {
+  if (document.visibilityState === "hidden") return;
+  try {
+    const res = await fetch("/api/presence", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: presenceId }),
+    });
+    const { online } = await res.json();
+    showOnline(online);
+  } catch {
+    // Non-fatal: the pill just stays hidden.
+  }
+}
+
+function onlineText(online) {
+  const others = Math.max(0, Number(online) - 1);
+  if (others === 0) return "Just you right now";
+  return `${others.toLocaleString()} other${others === 1 ? "" : "s"} online`;
+}
+
+function showOnline(online) {
+  document.querySelectorAll(".live-count > span").forEach((el) => { el.textContent = onlineText(online); });
+}
+
+// ---------- Random match ----------
+const match = { ticket: null, timer: null, started: 0, active: false };
+
+function matchName() {
+  const typed = [$("online-p1-name"), $("solo-p1-name")].map((el) => el?.value.trim()).find(Boolean);
+  return typed || localStorage.getItem("wd_player_name") || "Player";
+}
+
+async function startRandomMatch() {
+  if (match.active) return;
+  match.active = true;
+  match.ticket = null;
+  match.started = Date.now();
+  $("match-title").textContent = "Finding a player";
+  $("match-desc").textContent = "You'll be paired with the next person who's looking. A duo, turn by turn.";
+  $("match-idle").classList.add("hidden");
+  $("modal-match").querySelector(".match-card").classList.remove("idle");
+  openModal("modal-match");
+  pollMatch();
+}
+
+async function pollMatch() {
+  if (!match.active) return;
+  try {
+    const res = await apiFetch("/api/match", {
+      method: "POST",
+      body: JSON.stringify({ name: matchName(), ticket: match.ticket }),
+    });
+    if (!match.active) return;
+    if (res.status === "matched") {
+      await finishMatch(res);
+      return;
+    }
+    match.ticket = res.ticket;
+    showOnline(res.online);
+    // Nobody yet: after a while, offer other ways to play (and keep looking).
+    if (Date.now() - match.started > 25_000) {
+      $("match-title").textContent = "No one's free just yet";
+      $("match-desc").textContent = "Still looking. Or invite a friend, or play solo while you wait.";
+      $("match-idle").classList.remove("hidden");
+      $("modal-match").querySelector(".match-card").classList.add("idle");
+    }
+  } catch (err) {
+    showToast(err?.message || "Couldn't reach matchmaking", 2200);
+    cancelRandomMatch();
+    return;
+  }
+  match.timer = setTimeout(pollMatch, 1500);
+}
+
+async function finishMatch(res) {
+  match.active = false;
+  clearTimeout(match.timer);
+  try {
+    const joined = await apiFetch(`/api/rooms/${res.code}/join`, {
+      method: "POST",
+      body: JSON.stringify({ playerToken: res.playerToken }),
+    });
+    closeModal("modal-match");
+    localStorage.setItem("wd_player_name", matchName());
+    sessionStorage.setItem("gw_entered", "1");
+    await enterRoom(joined.room, joined.playerToken, joined.playerId);
+    showToast(`Matched with ${res.opponent}`, 2200);
+    triggerHaptic([12, 40, 12]);
+  } catch (err) {
+    showToast(err?.message || "The match fell through, try again", 2200);
+    closeModal("modal-match");
+  }
+}
+
+function cancelRandomMatch() {
+  const ticket = match.ticket;
+  match.active = false;
+  match.ticket = null;
+  clearTimeout(match.timer);
+  if (ticket) {
+    fetch("/api/match/cancel", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ticket }),
+      keepalive: true,
+    }).catch(() => {});
+  }
+  closeModal("modal-match");
+}
+
+/** Marks when the setup is taller than the screen (its start button pinned). */
+function syncLobbyOverflow() {
+  const lobbyOn = !lobbyView.classList.contains("hidden") && !document.body.classList.contains("on-cover");
+  const over = lobbyOn && document.documentElement.scrollHeight > window.innerHeight + 2;
+  document.body.classList.toggle("lobby-overflow", over);
+}
+
+function startPresence() {
+  pingPresence();
+  clearInterval(presenceTimer);
+  presenceTimer = setInterval(pingPresence, 30_000);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pingPresence(); });
+}
+
 async function loadServerInfo() {
   try {
     const info = await apiFetch("/api/server-info");
     state.serverInfo = info;
-    const total = Object.values(info.puzzleCounts || {}).reduce((a, b) => a + Number(b), 0);
-    if (total > 0) {
-      $("wordbank-stats").innerHTML =
-        `<strong>${total.toLocaleString()}</strong> hand-picked words with hints, four to eight letters`;
-    }
   } catch {
     // Non-fatal
   }
@@ -1740,8 +2110,10 @@ async function checkInitialRoomQuery() {
     lobbySetupPanel.classList.add("hidden");
     $("invite-room-code").textContent = room.code;
     const hostName = room.players[0]?.name || "Player 1";
+    const kind = room.insiderMode ? "The Insider" : room.thread ? "The Thread" : (room.maxPlayers || 2) === 2 ? "a duo" : `a ${room.maxPlayers}-player game`;
+    $("invite-eyebrow").textContent = `${hostName} invited you`;
     $("invite-room-meta").textContent =
-      `${hostName} is hosting · ${room.players.length}/${room.maxPlayers || 2} players · ${room.wordLength} letters`;
+      `${kind[0].toUpperCase()}${kind.slice(1)} on Guesswork · ${room.players.length}/${room.maxPlayers || 2} joined · ${room.wordLength} letters`;
 
     const savedName = localStorage.getItem("wd_player_name") || "";
     $("invite-player-name").value = savedName;
@@ -1775,6 +2147,23 @@ function renderLocalNamesInputs() {
   }
 }
 
+const TWIST_NOTES = {
+  classic: "One word a round, with no guess limit.",
+  thread: "5 words, 4 to 8 letters, one hidden theme. Name it for +2.",
+  insider: "One player secretly knows the word. Spot them for points.",
+};
+
+function syncTwist(insiderAvailable) {
+  const twist = $("opt-insider").checked ? "insider" : $("opt-thread").checked ? "thread" : "classic";
+  document.querySelector('[data-twist="insider"]').classList.toggle("hidden", !insiderAvailable);
+  document.querySelectorAll("[data-twist]").forEach((b) => {
+    b.classList.toggle("active", b.dataset.twist === twist);
+    b.setAttribute("aria-checked", String(b.dataset.twist === twist));
+  });
+  $("twist-note").textContent = TWIST_NOTES[twist];
+  updateGlider(document.querySelector(".twist-seg"));
+}
+
 function updateLobbyUIState() {
   const tab = state.activeTab;
   document.querySelectorAll(".mode-tab").forEach((t) => {
@@ -1799,14 +2188,32 @@ function updateLobbyUIState() {
   }
 
   $("shared-create-options").classList.toggle("hidden", tab === "join");
+  // Show only what this mode needs: the Daily Thread is a solo puzzle, and
+  // matching with a random player is a one-on-one game.
+  $("daily-card").classList.toggle("hidden", tab !== "solo");
+  // Random opponents are one-on-one: the option lives in Duo only.
+  const randomPill = document.querySelector('[data-conn="random"]');
+  randomPill.classList.toggle("hidden", tab !== "duo");
+  if (tab !== "duo" && state.connStyle === "random") {
+    state.connStyle = "online";
+    document.querySelectorAll(".conn-pill").forEach((p) => p.classList.toggle("active", p.dataset.conn === "online"));
+  }
+  const isRandom = tab === "duo" && state.connStyle === "random";
+  $("random-note").classList.toggle("hidden", !isRandom);
+  // A random match uses fixed settings, so its word options are hidden.
+  if (isRandom) $("shared-create-options").classList.add("hidden");
 
   // The Insider is for online groups only (each player needs their own screen).
   const insiderAvailable = tab === "multi" && !isLocal;
   $("insider-option").classList.toggle("hidden", !insiderAvailable);
   if (!insiderAvailable) $("opt-insider").checked = false;
 
+  syncTwist(insiderAvailable);
+
   const label = $("btn-start-label");
-  if (insiderAvailable && $("opt-insider").checked) {
+  if (isRandom) {
+    label.textContent = "Find a player";
+  } else if (insiderAvailable && $("opt-insider").checked) {
     label.textContent = `Create a ${state.multiCount}-player Insider room`;
   } else if (tab !== "join" && $("opt-thread").checked) {
     label.textContent = tab !== "solo" && !isLocal ? "Create a thread room" : "Start a thread";
@@ -1815,7 +2222,7 @@ function updateLobbyUIState() {
   } else if (tab === "join") {
     label.textContent = "Join room";
   } else if (tab === "duo") {
-    label.textContent = isLocal ? "Start a duo" : "Create a duo room";
+    label.textContent = state.connStyle === "random" ? "Find a player" : isLocal ? "Start a duo" : "Create a duo room";
   } else {
     label.textContent = isLocal
       ? `Start a ${state.multiCount}-player game`
@@ -1884,6 +2291,10 @@ function setupEventListeners() {
   $("btn-start-game").addEventListener("click", async () => {
     const startBtn = $("btn-start-game");
     if (startBtn.classList.contains("is-loading")) return;
+    if (state.activeTab === "duo" && state.connStyle === "random") {
+      startRandomMatch();
+      return;
+    }
     startBtn.classList.add("is-loading");
     try {
       if (state.activeTab === "join") {
@@ -1931,6 +2342,8 @@ function setupEventListeners() {
             }),
           });
           await enterRoom(res.room, res.playerToken, res.playerId);
+          // A link room is only fun once friends are in: lead with the invite.
+          setTimeout(() => window.__openInvite?.(), 450);
         } else {
           const inputs = Array.from($("group-local-names").querySelectorAll("input"));
           const playerNames = inputs.map((el, idx) => el.value.trim() || `Player ${idx + 1}`);
@@ -2007,10 +2420,15 @@ function setupEventListeners() {
     });
   });
 
-  $("btn-share-modal").addEventListener("click", () => {
+  $("btn-share-modal").addEventListener("click", openInvite);
+  document.querySelectorAll("[data-invite]").forEach((btn) => btn.addEventListener("click", () => sendInvite(btn.dataset.invite)));
+  function openInvite() {
     if (!state.room) return;
-    $("modal-room-code").textContent = state.room.code;
+    $("modal-room-code").innerHTML = [...state.room.code]
+      .map((ch, i) => `<i class="${["c", "p", "a"][i % 3]}" style="animation-delay:${i * 70}ms">${escapeHtml(ch)}</i>`)
+      .join("");
     $("modal-share-url").value = getShareUrl();
+    $("invite-message-text").textContent = inviteMessage(state.room);
 
     const isLocalhost = ["localhost", "127.0.0.1"].includes(window.location.hostname);
     const lanIp = state.serverInfo.lanIps?.[0];
@@ -2023,7 +2441,8 @@ function setupEventListeners() {
       $("lan-share-note").classList.add("hidden");
     }
     openModal("modal-share");
-  });
+  }
+  window.__openInvite = openInvite;
 
   $("btn-copy-link-bar").addEventListener("click", () =>
     copyText(getShareUrl(), "Invite link copied"),
@@ -2032,7 +2451,7 @@ function setupEventListeners() {
     copyText(state.room?.code || "", "Room code copied"),
   );
   $("btn-copy-modal-url").addEventListener("click", () =>
-    copyText($("modal-share-url").value, "Invite link copied"),
+    copyText(state.room ? inviteMessage(state.room) : getShareUrl(), "Invite copied"),
   );
   $("btn-copy-lan-url").addEventListener("click", () =>
     copyText($("modal-lan-url").value, "Wi-Fi link copied"),
@@ -2190,6 +2609,7 @@ function setupEventListeners() {
 
   $("thread-strip").addEventListener("click", (e) => {
     if (e.target.closest("[data-open-theme]") && state.room) showRoundEndModal(state.room);
+    else if (e.target.closest("#thread-strip.reopens") && state.room && state.room.status !== "playing") showRoundEndModal(state.room);
   });
 
   $("thread-panel").addEventListener("click", async (e) => {
@@ -2233,6 +2653,15 @@ function setupEventListeners() {
   });
   syncThreadOption();
 
+  // Twist: one row for Classic, The Thread and The Insider (only one at a
+  // time), backed by the same two switches.
+  document.querySelectorAll("[data-twist]").forEach((btn) => btn.addEventListener("click", () => {
+    const twist = btn.dataset.twist;
+    $("opt-thread").checked = twist === "thread";
+    $("opt-insider").checked = twist === "insider";
+    syncThreadOption();
+  }));
+
   $("btn-next-round").addEventListener("click", async () => {
     if (!state.room) return;
     try {
@@ -2250,9 +2679,36 @@ function setupEventListeners() {
     }
   });
 
-  $("btn-copy-summary").addEventListener("click", () => {
+  $("btn-round-continue").addEventListener("click", () => { if (state.room) showRoundEndModal(state.room); });
+  document.querySelectorAll(".share-format [data-format]").forEach((btn) => btn.addEventListener("click", () => {
+    share.format = btn.dataset.format;
+    document.querySelectorAll(".share-format [data-format]").forEach((b) => b.classList.toggle("active", b === btn));
+    updateGlider(btn.closest(".segmented"));
+    renderShareImage();
+  }));
+  document.querySelectorAll(".share-target").forEach((btn) => btn.addEventListener("click", () => shareTo(btn.dataset.target)));
+  $("btn-match-cancel").addEventListener("click", cancelRandomMatch);
+  $("btn-match-invite").addEventListener("click", () => {
+    cancelRandomMatch();
+    document.querySelector('[data-conn="online"]')?.click();
+    $("online-p1-name")?.focus();
+  });
+  $("btn-match-solo").addEventListener("click", () => {
+    cancelRandomMatch();
+    document.querySelector('[data-tab="solo"]')?.click();
+  });
+  window.addEventListener("pagehide", () => { if (match.active) cancelRandomMatch(); });
+
+  // Share: the round as coloured squares (no letters, so no spoilers).
+  $("btn-copy-summary").addEventListener("click", async () => {
     if (!state.room) return;
-    copyText(buildEmojiSummary(state.room), "Grid copied");
+    const daily = state.room.daily && state.room.thread?.phase === "done" ? dailyResult(state.room.daily.date) : null;
+    if (daily) { shareDaily(daily); return; }
+    const text = `${buildEmojiSummary(state.room)}\n${location.origin}`;
+    if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+      try { await navigator.share({ text }); return; } catch { /* cancelled: fall through to copy */ }
+    }
+    copyText(text, "Result copied, without spoilers");
   });
 
   // Settings Toggles
@@ -2411,6 +2867,131 @@ function setupEventListeners() {
 }
 
 // Init
+
+// ---------- Cover ----------
+// Visitors who came from the portfolio get a way back to it on the cover;
+// anyone who opened the game directly (or installed it) doesn't.
+const cameFromPortfolio = (() => {
+  try {
+    const ref = document.referrer ? new URL(document.referrer) : null;
+    const fromSite = ref && (/(^|\.)designedbyalok\.com$/.test(ref.hostname) || (ref.hostname === "localhost" && ref.port === "4321"));
+    if (fromSite) sessionStorage.setItem("gw_from_portfolio", "1");
+    return sessionStorage.getItem("gw_from_portfolio") === "1";
+  } catch {
+    return false;
+  }
+})();
+
+let coverDemoTimer = null;
+
+function showCover() {
+  document.body.classList.add("on-cover");
+  $("cover-view").classList.remove("hidden");
+  lobbyView.classList.add("hidden");
+  gameView.classList.add("hidden");
+  $("btn-cover").classList.add("hidden");
+  $("btn-home").classList.add("hidden");
+  $("btn-portfolio").classList.toggle("hidden", !cameFromPortfolio);
+  const number = dailyNumberFor(localDate());
+  $("btn-cover-daily").classList.toggle("hidden", number < 1);
+  const done = dailyResult(localDate());
+  const inProgress = !done && localStorage.getItem(`gw_daily_room_${localDate()}`);
+  $("cover-daily-label").textContent = done
+    ? `Daily Thread #${number} done · share it`
+    : `${inProgress ? "Continue" : "Play"} today's Daily Thread #${number}`;
+  runCoverDemo();
+}
+
+function leaveCover(then) {
+  sessionStorage.setItem("gw_entered", "1");
+  stopCoverDemo();
+  const toLobby = () => {
+    document.body.classList.remove("on-cover");
+    $("cover-view").classList.add("hidden");
+    lobbyView.classList.remove("hidden");
+    $("btn-portfolio").classList.add("hidden");
+    $("btn-cover").classList.remove("hidden");
+    renderDailyCard();
+    updateGlider(document.querySelector(".mode-tabs"), true);
+  };
+  // Going straight into a game (the Daily shortcut): swap screens now, so
+  // the game's own transition isn't undone by a late cover-to-lobby swap.
+  if (then) {
+    toLobby();
+    then();
+  } else {
+    withTransition(toLobby);
+  }
+}
+
+// The demo: Alok plays CRANE, then Maya solves BRAVE. Then it starts over.
+const COVER_DEMO = [
+  { word: "CRANE", marks: "accac".split("") },
+  { word: "BRAVE", marks: "ccccc".split("") },
+];
+
+function stopCoverDemo() {
+  clearTimeout(coverDemoTimer);
+  coverDemoTimer = null;
+}
+
+function runCoverDemo() {
+  stopCoverDemo();
+  const demo = document.querySelector(".cover-demo");
+  if (!demo || getComputedStyle(demo).display === "none") return;
+  const rows = demo.querySelectorAll(".cd-row");
+  const reset = () => {
+    demo.classList.remove("won");
+    rows.forEach((row) => {
+      row.classList.remove("active");
+      row.querySelectorAll("i").forEach((t) => { t.textContent = ""; t.className = ""; });
+    });
+  };
+  const settle = () => {
+    rows.forEach((row, r) => {
+      row.querySelectorAll("i").forEach((t, i) => {
+        t.textContent = COVER_DEMO[r].word[i];
+        t.className = COVER_DEMO[r].marks[i];
+      });
+    });
+    rows[1].classList.add("active");
+    demo.classList.add("won");
+  };
+  if (reduceMotion.matches) { reset(); settle(); return; }
+
+  const steps = [];
+  const at = (ms, fn) => steps.push([ms, fn]);
+  let t = 300;
+  at(t, reset);
+  COVER_DEMO.forEach(({ word, marks }, r) => {
+    t += 300;
+    at(t, () => { rows.forEach((row, i) => row.classList.toggle("active", i === r)); });
+    [...word].forEach((ch, i) => {
+      t += 170;
+      at(t, () => { const tile = rows[r].querySelectorAll("i")[i]; tile.textContent = ch; tile.className = "filled"; });
+    });
+    t += 380;
+    [...word].forEach((_, i) => {
+      const flipAt = t + i * 140;
+      at(flipAt, () => { rows[r].querySelectorAll("i")[i].className = "flip"; });
+      at(flipAt + 210, () => { rows[r].querySelectorAll("i")[i].className = `flip ${marks[i]}`; });
+    });
+    t += word.length * 140 + 500;
+  });
+  at(t, () => demo.classList.add("won"));
+  t += 2600;
+
+  const start = performance.now();
+  let next = 0;
+  const tick = () => {
+    const elapsed = performance.now() - start;
+    while (next < steps.length && steps[next][0] <= elapsed) { steps[next][1](); next += 1; }
+    if (next < steps.length) coverDemoTimer = setTimeout(tick, 40);
+    else coverDemoTimer = setTimeout(runCoverDemo, 200);
+  };
+  coverDemoTimer = setTimeout(tick, 0);
+}
+
 async function init() {
   applyThemePrefs();
   const savedName = localStorage.getItem("wd_player_name");
@@ -2430,6 +3011,43 @@ async function init() {
   document.fonts?.ready.then(() => updateGlider(document.querySelector(".mode-tabs"), true));
   window.addEventListener("resize", () => document.querySelectorAll(".segmented").forEach((seg) => updateGlider(seg, true)));
   darkQuery.addEventListener("change", () => { if (state.prefs.theme === "system") applyThemePrefs(); });
+  $("btn-enter").addEventListener("click", () => leaveCover());
+  $("btn-cover-daily").addEventListener("click", () => leaveCover(() => {
+    const done = dailyResult(localDate());
+    if (done) shareDaily(done); else startDaily();
+  }));
+  $("btn-cover").addEventListener("click", () => withTransition(showCover));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && document.body.classList.contains("on-cover") && !isAnyModalOpen()) {
+      e.preventDefault();
+      leaveCover();
+    }
+  });
+  window.addEventListener("resize", () => { if (document.body.classList.contains("on-cover") && !coverDemoTimer) runCoverDemo(); });
+  // Watch the setup's height: switching modes or toggles can make it overflow.
+  new ResizeObserver(syncLobbyOverflow).observe(lobbyView);
+  window.addEventListener("resize", syncLobbyOverflow);
+
+  // An invite (?play=daily) goes straight into today's thread.
+  const params = new URLSearchParams(location.search);
+  if (params.get("play") === "daily" && !params.has("room")) {
+    sessionStorage.setItem("gw_entered", "1");
+    const clean = new URL(location.href);
+    clean.searchParams.delete("play");
+    history.replaceState({}, "", clean.toString());
+    $("btn-portfolio").classList.add("hidden");
+    $("btn-cover").classList.remove("hidden");
+    startPresence();
+    await loadServerInfo();
+    startDaily();
+    return;
+  }
+  // A room link goes straight in; otherwise a fresh visit starts on the cover.
+  const hasRoom = new URLSearchParams(location.search).has("room");
+  if (!hasRoom && sessionStorage.getItem("gw_entered") !== "1") showCover();
+  else if (!hasRoom) { $("btn-portfolio").classList.add("hidden"); $("btn-cover").classList.remove("hidden"); }
+
+  startPresence();
   await loadServerInfo();
   await checkInitialRoomQuery();
 }

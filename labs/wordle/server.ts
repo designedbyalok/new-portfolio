@@ -3,6 +3,43 @@ import path from "node:path";
 import type { ServerWebSocket } from "bun";
 import { GameError, GameManager, loadWordBank, type WordBank } from "./src/engine";
 
+const presence = new Map<string, number>();
+const PRESENCE_TTL_MS = 70_000;
+const PRESENCE_MAX = 50_000;
+
+// Random matches: a first-come queue of people waiting for an opponent.
+// A waiting ticket polls every ~1.5s; one that stops polling is dropped.
+type MatchResult = { code: string; playerToken: string; playerId: string; opponent: string };
+type MatchTicket = { id: string; name: string; seen: number; result?: MatchResult };
+const matchQueue = new Map<string, MatchTicket>();
+const MATCH_STALE_MS = 8_000;
+const MATCH_RESULT_TTL_MS = 60_000;
+const MATCH_MAX = 1_000;
+
+// Abuse limits. Generous for real play (a whole Thread is about 40 requests),
+// tight enough that one script can't fill the server's memory.
+const MAX_ROOMS = 3_000;
+const LIMITS: Record<string, { max: number; windowMs: number }> = {
+  create: { max: 30, windowMs: 10 * 60_000 }, // new rooms
+  api: { max: 600, windowMs: 60_000 }, // everything else under /api
+};
+const hits = new Map<string, { count: number; reset: number }>();
+
+/** True if this client is over its limit for the bucket. */
+function overLimit(ip: string, bucket: keyof typeof LIMITS): boolean {
+  const { max, windowMs } = LIMITS[bucket];
+  const key = `${bucket}:${ip}`;
+  const now = Date.now();
+  const entry = hits.get(key);
+  if (!entry || now > entry.reset) {
+    if (hits.size > 50_000) for (const [k, v] of hits) if (now > v.reset) hits.delete(k);
+    hits.set(key, { count: 1, reset: now + windowMs });
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > max;
+}
+
 interface WsData {
   roomCode: string;
   playerToken: string;
@@ -144,6 +181,15 @@ export function createServer(opts?: { port?: number; bank?: WordBank; publicDir?
 
       // API Routes
       if (pathname.startsWith("/api/")) {
+        // Fly puts the visitor's address in Fly-Client-IP.
+        const ip = req.headers.get("fly-client-ip") || srv.requestIP(req)?.address || "local";
+        const creating = req.method === "POST" && pathname === "/api/rooms";
+        if (overLimit(ip, "api") || (creating && overLimit(ip, "create"))) {
+          return jsonResponse({ error: "Too many requests. Give it a minute and try again.", code: "RATE_LIMITED" }, 429);
+        }
+        if (creating && manager.roomCount >= MAX_ROOMS) {
+          return jsonResponse({ error: "Guesswork is very busy right now. Try again in a few minutes.", code: "BUSY" }, 503);
+        }
         try {
           if (req.method === "GET" && pathname === "/api/health") {
             return jsonResponse({ ok: true, runtime: "bun", version: Bun.version });
@@ -159,6 +205,71 @@ export function createServer(opts?: { port?: number; bank?: WordBank; publicDir?
               lanIps: IS_PROD ? [] : getLanIps(),
               puzzleCounts,
             });
+          }
+
+          // Live presence: each open tab checks in every 30s with a random id.
+          // Only the id and a timestamp are kept, and only for 70 seconds.
+          if (req.method === "POST" && pathname === "/api/presence") {
+            const body = await readJsonBody<{ id?: string }>(req);
+            const id = typeof body?.id === "string" && /^[a-z0-9-]{8,64}$/i.test(body.id) ? body.id : null;
+            const now = Date.now();
+            for (const [key, seen] of presence) if (now - seen > PRESENCE_TTL_MS) presence.delete(key);
+            if (id && (presence.has(id) || presence.size < PRESENCE_MAX)) presence.set(id, now);
+            return jsonResponse({ online: Math.max(1, presence.size) });
+          }
+
+          if (req.method === "POST" && (pathname === "/api/match" || pathname === "/api/match/cancel")) {
+            const body = await readJsonBody<{ name?: string; ticket?: string }>(req);
+            const now = Date.now();
+            for (const [key, t] of matchQueue) {
+              const ttl = t.result ? MATCH_RESULT_TTL_MS : MATCH_STALE_MS;
+              if (now - t.seen > ttl) matchQueue.delete(key);
+            }
+            for (const [key, seen] of presence) if (now - seen > PRESENCE_TTL_MS) presence.delete(key);
+            const online = Math.max(1, presence.size);
+            const ticketId = typeof body?.ticket === "string" ? body.ticket : null;
+
+            if (pathname === "/api/match/cancel") {
+              if (ticketId) matchQueue.delete(ticketId);
+              return jsonResponse({ status: "cancelled" });
+            }
+
+            // A waiting player checking back in.
+            const mine = ticketId ? matchQueue.get(ticketId) : undefined;
+            if (mine) {
+              mine.seen = now;
+              if (mine.result) {
+                matchQueue.delete(mine.id);
+                return jsonResponse({ status: "matched", ...mine.result });
+              }
+              return jsonResponse({ status: "waiting", ticket: mine.id, online });
+            }
+
+            const name = typeof body?.name === "string" && body.name.trim() ? body.name.trim().slice(0, 20) : "Player";
+            const opponent = [...matchQueue.values()].find((t) => !t.result);
+            if (opponent) {
+              // Pair them: the one who waited hosts, the newcomer joins.
+              const created = manager.createRoom({
+                mode: "online", maxPlayers: 2, player1Name: opponent.name, wordLength: 4, progressiveMode: true,
+              });
+              const joined = manager.joinRoom(created.room.code, { playerName: name });
+              opponent.result = {
+                code: created.room.code, playerToken: created.playerToken, playerId: created.playerId, opponent: name,
+              };
+              opponent.seen = now;
+              broadcastRoom(created.room.code);
+              return jsonResponse({
+                status: "matched",
+                code: created.room.code,
+                playerToken: joined.playerToken,
+                playerId: joined.playerId,
+                opponent: opponent.name,
+              });
+            }
+            if (matchQueue.size >= MATCH_MAX) throw new GameError("Matchmaking is busy, try again shortly", 503, "MATCH_BUSY");
+            const id = crypto.randomUUID();
+            matchQueue.set(id, { id, name, seen: now });
+            return jsonResponse({ status: "waiting", ticket: id, online });
           }
 
           if (req.method === "POST" && pathname === "/api/rooms") {
@@ -303,7 +414,7 @@ export function createServer(opts?: { port?: number; bank?: WordBank; publicDir?
         }
       }
 
-      // glimm (WebGL sweep transitions) — the framework-agnostic core is a single
+      // glimm (WebGL sweep transitions): the framework-agnostic core is a single
       // self-contained ES module, served straight from the installed package.
       if (pathname === "/vendor/glimm.js") {
         const file = Bun.file(path.join(APP_DIR, "node_modules", "glimm", "dist", "index.js"));
@@ -319,7 +430,7 @@ export function createServer(opts?: { port?: number; bank?: WordBank; publicDir?
         return new Response("Not Found", { status: 404 });
       }
 
-      // DialKit tuning panel — development only.
+      // DialKit tuning panel, development only.
       if (pathname.startsWith("/__dialkit/")) {
         if (IS_PROD) return new Response("Not Found", { status: 404 });
         const name = pathname === "/__dialkit/styles.css" ? "styles.css" : pathname === "/__dialkit/browser.global.js" ? "browser.global.js" : "";
