@@ -3,10 +3,13 @@
 /* Prevent horizontal scroll on all pages */
 html, body { overflow-x: clip !important; }
 
-/* Always reserve the scrollbar gutter so short pages (lists) and long pages
-   (detail/preview) keep the exact same content width and fixed-chrome position
-   — no shift when navigating between them. */
-html { scrollbar-gutter: stable; }
+/* No visible page scrollbar (and so no reserved gutter): the page still
+   scrolls with wheel, trackpad, touch and keyboard. With nothing taking up
+   width, short and long pages keep the same content width and fixed-chrome
+   position, which is what the old stable gutter was for. */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar,
+body::-webkit-scrollbar { display: none; width: 0; height: 0; }
 
 /* Override Tailwind v4's purple ::selection with site colours */
 ::selection { background: var(--fg) !important; color: var(--bg) !important; }
@@ -1037,3 +1040,27 @@ html { scrollbar-gutter: stable; }
   .work-icon, .nav-icon { font-size: var(--text-sm); color: var(--fg-secondary); flex-shrink: 0; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 8px; transition: all 0.15s ease; }
   .work-item:hover .work-icon, .nav-item:hover .nav-icon { color: var(--fg); }
 }
+
+/* ---------- Theme sweep (glimm) — see sweepTheme in TopBar.astro ---------- */
+.glimm-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 10000;
+  pointer-events: none;
+  view-transition-name: glimm-band;
+}
+html.theme-glimm::view-transition-old(root),
+html.theme-glimm::view-transition-new(root),
+html.theme-ripple::view-transition-old(root),
+html.theme-ripple::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.theme-glimm::view-transition-new(root),
+html.theme-ripple::view-transition-new(root) { z-index: 2; }
+html.theme-glimm::view-transition-old(root),
+html.theme-ripple::view-transition-old(root) { z-index: 1; }
+html.theme-glimm::view-transition-group(glimm-band) { animation: none; z-index: 10; }
+html.theme-glimm::view-transition-old(glimm-band) { display: none; }
+html.theme-glimm::view-transition-new(glimm-band) { animation: none; }
+html.theme-glimm body,
+html.theme-ripple body { transition: none !important; }

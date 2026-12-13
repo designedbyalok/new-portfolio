@@ -1,0 +1,20 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "guesswork",
+      "dependencies": {
+        "glimm": "0.5.0",
+      },
+      "devDependencies": {
+        "dialkit": "^2.3.0",
+      },
+    },
+  },
+  "packages": {
+    "dialkit": ["dialkit@2.3.0", "", { "peerDependencies": { "lit": ">=3.0.0", "motion": ">=11.0.0", "motion-v": ">=2.0.0", "react": ">=18.0.0", "react-dom": ">=18.0.0", "solid-js": ">=1.6.0", "svelte": ">=5.8.0", "vite": "^5.4.12 || >=6.0.9", "vue": ">=3.3.0" }, "optionalPeers": ["lit", "motion", "motion-v", "react", "react-dom", "solid-js", "svelte", "vite", "vue"], "bin": { "dialkit": "dist/writer/cli.js" } }, "sha512-Df+Lxgk/AB6whfwyaHjynBPBfYx/s+JaxDD6g0oQuwl9gPLyVjWcb/T6tMzFFEvuopOAMmnv20DtjDD491LubA=="],
+
+    "glimm": ["glimm@0.5.0", "", { "peerDependencies": { "next": ">=14", "react": ">=18", "react-dom": ">=18" }, "optionalPeers": ["next", "react", "react-dom"] }, "sha512-TtTR8VpanBiLCk3wN7iaEMhyAQgbp2qupe/p7eQlKCZX6ZcZF5YbAj1z7varXIIgSVTk3m3CX5nRlqNjF1B6aA=="],
+  }
+}

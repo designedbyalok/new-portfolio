@@ -1,0 +1,19 @@
+{
+  "name": "guesswork",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Guesswork — a turn-based word game for one to eight players: shareable rooms, pass-and-play, unlimited attempts, a 4→8 letter ladder and tiered hints.",
+  "scripts": {
+    "start": "NODE_ENV=production bun run server.ts",
+    "dev": "bun --hot server.ts",
+    "test": "bun test",
+    "build:words": "python3 scripts/build_wordbank.py"
+  },
+  "devDependencies": {
+    "dialkit": "^2.3.0"
+  },
+  "type": "module",
+  "dependencies": {
+    "glimm": "0.5.0"
+  }
+}
