@@ -1758,3 +1758,34 @@ body { background: transparent; }
   body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   input, textarea { -webkit-user-select: text; user-select: text; }
 }
+
+/* ==========================================================================
+   iOS Safari bar tinting
+   Safari (iOS 26+) ignores theme-color and tints the status bar and the
+   bottom toolbar from the page's solid background colour; a background
+   image on the root leaves it nothing to sample, so the bars went black.
+   So: the root and body are a plain colour, and the ambient glow lives on
+   its own fixed layer behind the content, fading out at the top and bottom
+   edges so the page meets the tinted bars without a seam.
+   ========================================================================== */
+html {
+  background: var(--bg);
+  background-attachment: scroll;
+}
+body { background: transparent; }
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100lvh;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(70% 45% at 0% 8%, color-mix(in oklab, var(--grad-a) var(--glow-a), transparent), transparent 70%),
+    radial-gradient(70% 45% at 100% 92%, color-mix(in oklab, var(--grad-c) var(--glow-b), transparent), transparent 70%),
+    radial-gradient(50% 30% at 85% 18%, color-mix(in oklab, var(--grad-b) var(--glow-c), transparent), transparent 70%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
+}
