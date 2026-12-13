@@ -84,12 +84,19 @@ export function createServer(opts?: { port?: number; bank?: WordBank; publicDir?
 
   function broadcastRoom(code: string, extraEvent?: Record<string, unknown>) {
     const room = manager.getRoom(code);
-    const payload = JSON.stringify({
-      type: "room_state",
-      room: manager.toPublicState(room),
-      ...(extraEvent ?? {}),
-    });
-    server.publish(`room:${room.code}`, payload);
+    if (!room.insiderMode) {
+      const payload = JSON.stringify({ type: "room_state", room: manager.toPublicState(room), ...(extraEvent ?? {}) });
+      server.publish(`room:${room.code}`, payload);
+      return;
+    }
+    // The Insider: each socket gets its own view, so only the Insider's
+    // device ever receives the word.
+    for (const [key, sockets] of tokenSockets) {
+      if (!key.startsWith(`${room.code}:`)) continue;
+      const token = key.slice(room.code.length + 1);
+      const payload = JSON.stringify({ type: "room_state", room: manager.toPublicState(room, token), ...(extraEvent ?? {}) });
+      for (const ws of sockets) ws.send(payload);
+    }
   }
 
   async function readJsonBody<T = Record<string, unknown>>(req: Request): Promise<T> {
@@ -165,11 +172,12 @@ export function createServer(opts?: { port?: number; bank?: WordBank; publicDir?
               progressiveMode?: boolean;
               hardMode?: boolean;
               threadMode?: boolean;
+              insiderMode?: boolean;
             }>(req);
             const created = manager.createRoom(body);
             return jsonResponse(
               {
-                room: manager.toPublicState(created.room),
+                room: manager.toPublicState(created.room, created.playerToken),
                 playerToken: created.playerToken,
                 playerId: created.playerId,
               },
@@ -184,7 +192,7 @@ export function createServer(opts?: { port?: number; bank?: WordBank; publicDir?
 
             if (req.method === "GET" && action === "") {
               const room = manager.getRoom(code);
-              return jsonResponse({ room: manager.toPublicState(room) });
+              return jsonResponse({ room: manager.toPublicState(room, extractToken(req)) });
             }
 
             if (req.method === "POST" && action === "join") {
@@ -193,9 +201,10 @@ export function createServer(opts?: { port?: number; bank?: WordBank; publicDir?
                 playerName: body.playerName,
                 playerToken: extractToken(req, body),
               });
+              manager.maybeStartInsider(code);
               broadcastRoom(code);
               return jsonResponse({
-                room: manager.toPublicState(joined.room),
+                room: manager.toPublicState(joined.room, joined.playerToken),
                 playerToken: joined.playerToken,
                 playerId: joined.playerId,
               });
@@ -206,7 +215,7 @@ export function createServer(opts?: { port?: number; bank?: WordBank; publicDir?
               const token = extractToken(req, body) ?? "";
               const room = manager.renamePlayer(code, token, body.name ?? "", body.playerId);
               broadcastRoom(code);
-              return jsonResponse({ room: manager.toPublicState(room) });
+              return jsonResponse({ room: manager.toPublicState(room, extractToken(req)) });
             }
 
             if (req.method === "POST" && action === "guess") {
@@ -217,7 +226,7 @@ export function createServer(opts?: { port?: number; bank?: WordBank; publicDir?
               });
               broadcastRoom(code, { lastGuessId: result.guess.id });
               return jsonResponse({
-                room: manager.toPublicState(result.room),
+                room: manager.toPublicState(result.room, extractToken(req)),
                 guess: result.guess,
               });
             }
@@ -226,7 +235,17 @@ export function createServer(opts?: { port?: number; bank?: WordBank; publicDir?
               const body = await readJsonBody<{ playerToken?: string }>(req).catch(() => ({}));
               const room = manager.revealHint(code, extractToken(req, body));
               broadcastRoom(code);
-              return jsonResponse({ room: manager.toPublicState(room) });
+              return jsonResponse({ room: manager.toPublicState(room, extractToken(req)) });
+            }
+
+            if (req.method === "POST" && action === "vote") {
+              const body = await readJsonBody<{ suspectId?: string; playerToken?: string }>(req);
+              const room = manager.submitInsiderVote(code, {
+                suspectId: body.suspectId ?? "",
+                playerToken: extractToken(req, body),
+              });
+              broadcastRoom(code);
+              return jsonResponse({ room: manager.toPublicState(room, extractToken(req, body)) });
             }
 
             if (req.method === "POST" && action === "theme") {
@@ -237,14 +256,14 @@ export function createServer(opts?: { port?: number; bank?: WordBank; publicDir?
                 playerToken: extractToken(req, body),
               });
               broadcastRoom(code);
-              return jsonResponse({ room: manager.toPublicState(room) });
+              return jsonResponse({ room: manager.toPublicState(room, extractToken(req)) });
             }
 
             if (req.method === "POST" && action === "giveup") {
               const body = await readJsonBody<{ playerToken?: string }>(req).catch(() => ({}));
               const room = manager.giveUpRound(code, extractToken(req, body));
               broadcastRoom(code);
-              return jsonResponse({ room: manager.toPublicState(room) });
+              return jsonResponse({ room: manager.toPublicState(room, extractToken(req)) });
             }
 
             if (req.method === "POST" && action === "settings") {
@@ -261,7 +280,7 @@ export function createServer(opts?: { port?: number; bank?: WordBank; publicDir?
                 hardMode: body.hardMode,
               });
               broadcastRoom(code);
-              return jsonResponse({ room: manager.toPublicState(room) });
+              return jsonResponse({ room: manager.toPublicState(room, extractToken(req)) });
             }
 
             if (req.method === "POST" && action === "next") {
@@ -273,7 +292,7 @@ export function createServer(opts?: { port?: number; bank?: WordBank; publicDir?
                 wordLength: (body as { wordLength?: number }).wordLength,
               });
               broadcastRoom(code);
-              return jsonResponse({ room: manager.toPublicState(room) });
+              return jsonResponse({ room: manager.toPublicState(room, extractToken(req)) });
             }
           }
 
@@ -365,7 +384,7 @@ export function createServer(opts?: { port?: number; bank?: WordBank; publicDir?
           ws.send(
             JSON.stringify({
               type: "room_state",
-              room: manager.toPublicState(room),
+              room: manager.toPublicState(room, playerToken),
             }),
           );
           broadcastRoom(roomCode);

@@ -78,6 +78,7 @@
       <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.89"/></symbol>
       <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
       <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
       <symbol id="i-edit" viewBox="0 0 24 24"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></symbol>
     </defs>
   </svg>
@@ -246,6 +247,18 @@
               </span>
             </label>
 
+            <label id="insider-option" class="thread-option insider-option hidden" for="opt-insider">
+              <span class="insider-glyph" aria-hidden="true"><svg class="i"><use href="#i-eye"/></svg></span>
+              <span class="thread-copy">
+                <strong>The Insider</strong>
+                <span>One player secretly knows the word. Spot them for points.</span>
+              </span>
+              <span class="switch">
+                <input id="opt-insider" type="checkbox" />
+                <span class="switch-track"></span>
+              </span>
+            </label>
+
             <div class="config-header length-config">
               <span class="eyebrow">Word length</span>
               <span id="complexity-desc" class="config-sub">4 letters · Warm-up</span>
@@ -352,6 +365,9 @@
         <!-- The Thread: five slots that fill in as each word is solved -->
         <div id="thread-strip" class="thread-strip hidden" aria-label="The Thread"></div>
 
+        <!-- The Insider: your role this round -->
+        <div id="insider-strip" class="insider-strip hidden" aria-live="polite"></div>
+
         <div class="action-strip">
           <span id="game-status" class="game-status hidden"></span>
           <div id="turn-banner" class="turn-banner turn-p1">
@@ -424,6 +440,7 @@
       <div id="multi-round-board" class="multi-round-board hidden"></div>
 
       <div id="thread-panel" class="thread-panel hidden" aria-live="polite"></div>
+      <div id="insider-panel" class="thread-panel insider-panel hidden" aria-live="polite"></div>
 
       <div class="next-complexity-box">
         <span class="eyebrow">Next word</span>

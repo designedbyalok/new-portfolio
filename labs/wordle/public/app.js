@@ -660,6 +660,7 @@ function renderGame(opts = {}) {
   renderComplexityLadder();
   renderHintsTray();
   renderThreadStrip();
+  renderInsiderStrip();
   renderBoard(opts);
   if (!opts.skipKeyboardColors) {
     renderKeyboard();
@@ -669,6 +670,112 @@ function renderGame(opts = {}) {
   if (room.thread && $("modal-round-end").dataset.state === "open") {
     renderThreadPanel(room);
   }
+  if (room.insiderMode && $("modal-round-end").dataset.state === "open") {
+    renderInsiderPanel(room);
+  }
+}
+
+// ---------- The Insider ----------
+
+function renderInsiderStrip() {
+  const room = state.room;
+  const strip = $("insider-strip");
+  const on = Boolean(room?.insiderMode);
+  strip.classList.toggle("hidden", !on);
+  if (!on) return;
+  const ins = room.insider;
+  if (!ins) {
+    strip.className = "insider-strip waiting";
+    strip.innerHTML = `<svg class="i i-sm"><use href="#i-eye"/></svg><span>The Insider is picked once all ${room.maxPlayers} players join.</span>`;
+    return;
+  }
+  const used = room.guesses.length;
+  const counter = `<span class="is-count">${Math.min(used + (room.status === "playing" ? 1 : 0), ins.limit)}/${ins.limit}</span>`;
+  if (ins.phase !== "words") {
+    strip.className = "insider-strip";
+    strip.innerHTML = `<svg class="i i-sm"><use href="#i-eye"/></svg><span>Who was the Insider? Vote in the round summary.</span>`;
+    return;
+  }
+  if (ins.youAreInsider) {
+    strip.className = "insider-strip secret";
+    strip.innerHTML = `
+      <svg class="i i-sm"><use href="#i-eye"/></svg>
+      <span class="is-role">You're the Insider</span>
+      <button type="button" class="is-word" data-hold-reveal aria-label="Press and hold to see the word">
+        <span class="is-word-text">${escapeHtml(ins.word || "")}</span><span class="is-word-hint">hold to see</span>
+      </button>
+      ${counter}`;
+  } else {
+    strip.className = "insider-strip";
+    strip.innerHTML = `<svg class="i i-sm"><use href="#i-eye"/></svg><span>Someone here knows the word.</span>${counter}`;
+  }
+}
+
+function renderInsiderPanel(room) {
+  const panel = $("insider-panel");
+  const ins = room.insider;
+  const on = Boolean(room.insiderMode && ins && ins.phase !== "words");
+  panel.classList.toggle("hidden", !on);
+  panel.closest(".modal-card").classList.toggle("thread-final", on || Boolean(room.thread && room.thread.phase !== "words"));
+  if (!on) return;
+  const nextBtn = $("btn-next-round");
+  const name = (id) => room.players.find((p) => p.id === id)?.name || "?";
+  const color = (id) => PLAYER_COLORS[(room.players.find((p) => p.id === id)?.index ?? 0) % PLAYER_COLORS.length];
+  const me = state.playerId;
+  const chip = (id) => `<span class="roster-dot" style="background:${color(id)}">${escapeHtml(name(id).slice(0, 1).toUpperCase())}</span>`;
+
+  let body;
+  document.querySelector("#modal-round-end .next-complexity-box").classList.toggle("hidden", ins.phase === "vote");
+  if (ins.phase === "vote") {
+    nextBtn.classList.add("hidden");
+    const voted = ins.votedBy.includes(me);
+    const waiting = room.players.filter((p) => !ins.votedBy.includes(p.id) && p.connected).map((p) => p.name);
+    const lede = ins.youAreInsider
+      ? "Blend in: vote for someone else."
+      : voted ? `Waiting for ${escapeHtml(waiting.join(", "))}…` : "Who was steering you wrong?";
+    body = `
+      <p class="tp-lede">${lede}</p>
+      <div class="ip-options">
+        ${room.players.filter((p) => p.id !== me).map((p) => `
+          <button type="button" class="ip-option" data-suspect="${escapeHtml(p.id)}" ${voted ? "disabled" : ""}>
+            ${chip(p.id)}<span>${escapeHtml(p.name)}</span>
+          </button>`).join("")}
+      </div>`;
+  } else {
+    nextBtn.classList.remove("hidden");
+    nextBtn.querySelector("span").textContent = "Next round";
+    const o = ins.outcome || { caught: false, solved: false, tally: {} };
+    const insiderIsMe = ins.insiderId === me;
+    const headline = o.caught
+      ? (insiderIsMe ? "You were caught" : "Caught!")
+      : (insiderIsMe ? "You got away with it" : "The Insider escaped");
+    const tally = room.players
+      .slice()
+      .sort((a, b) => (o.tally[b.id] || 0) - (o.tally[a.id] || 0))
+      .map((p) => `<li class="${p.id === ins.insiderId ? "is-insider" : ""}">${chip(p.id)}<span>${escapeHtml(p.name)}${p.id === ins.insiderId ? ' <em>Insider</em>' : ""}</span><strong>${o.tally[p.id] || 0} ${(o.tally[p.id] || 0) === 1 ? "vote" : "votes"}</strong></li>`)
+      .join("");
+    const pts = ins.points;
+    const lines = [];
+    if (o.caught) lines.push(`+${pts.catch} to everyone who named ${escapeHtml(name(ins.insiderId))}`);
+    else lines.push(`+${pts.escape} to ${escapeHtml(name(ins.insiderId))} for slipping through`);
+    if (!o.solved) lines.push(`+${pts.unsolved} to ${escapeHtml(name(ins.insiderId))}: the word went unsolved`);
+    // Celebrate once per round, on every screen that earned it.
+    if (state.insiderCelebrated !== room.roundNumber) {
+      state.insiderCelebrated = room.roundNumber;
+      const iWin = insiderIsMe ? !o.caught : o.caught && ins.votes?.[me] === ins.insiderId;
+      if (iWin) {
+        playWinChord();
+        spawnConfetti();
+      }
+    }
+    body = `
+      <div class="tp-theme">${headline}</div>
+      <p class="tp-lede">The Insider was <strong>${escapeHtml(name(ins.insiderId))}</strong>.</p>
+      <ul class="ip-tally">${tally}</ul>
+      <p class="ip-points">${lines.join("<br>")}</p>`;
+  }
+  panel.innerHTML = `<span class="eyebrow">The Insider</span>${body}`;
+  renderRoundScores(room);
 }
 
 // ---------- The Thread ----------
@@ -1079,7 +1186,8 @@ function renderBoard(opts = {}) {
 
   const activeRowIndex = room.guesses.length;
   // Classic 6 rows upfront, seamlessly expanding forever for unlimited attempts
-  const totalRows = Math.max(6, room.guesses.length + (room.status === "playing" ? 1 : 0));
+  let totalRows = Math.max(6, room.guesses.length + (room.status === "playing" ? 1 : 0));
+  if (room.insider) totalRows = Math.min(room.insider.limit, totalRows);
 
   // Hint Tier 3 ghost letter if unlocked
   const letterHint = room.hints?.find((h) => h.tier === 3);
@@ -1314,6 +1422,7 @@ function showRoundEndModal(room) {
 
   renderNextLengthPills();
   renderThreadPanel(room);
+  renderInsiderPanel(room);
   openModal("modal-round-end");
 }
 
@@ -1553,8 +1662,15 @@ function updateLobbyUIState() {
 
   $("shared-create-options").classList.toggle("hidden", tab === "join");
 
+  // The Insider is for online groups only (each player needs their own screen).
+  const insiderAvailable = tab === "multi" && !isLocal;
+  $("insider-option").classList.toggle("hidden", !insiderAvailable);
+  if (!insiderAvailable) $("opt-insider").checked = false;
+
   const label = $("btn-start-label");
-  if (tab !== "join" && $("opt-thread").checked) {
+  if (insiderAvailable && $("opt-insider").checked) {
+    label.textContent = `Create a ${state.multiCount}-player Insider room`;
+  } else if (tab !== "join" && $("opt-thread").checked) {
     label.textContent = tab !== "solo" && !isLocal ? "Create a thread room" : "Start a thread";
   } else if (tab === "solo") {
     label.textContent = "Start playing";
@@ -1667,6 +1783,7 @@ function setupEventListeners() {
             method: "POST",
             body: JSON.stringify({
               mode: "online",
+              insiderMode: state.activeTab === "multi" && $("opt-insider").checked,
               maxPlayers,
               player1Name: p1Name,
               wordLength: state.selectedLength,
@@ -1899,6 +2016,29 @@ function setupEventListeners() {
     });
   });
 
+  $("insider-panel").addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-suspect]");
+    if (!btn || !state.room) return;
+    btn.closest(".ip-options")?.querySelectorAll("button").forEach((b) => (b.disabled = true));
+    btn.classList.add("chosen");
+    try {
+      const res = await apiFetch(`/api/rooms/${state.room.code}/vote`, {
+        method: "POST",
+        body: JSON.stringify({ suspectId: btn.dataset.suspect, playerToken: state.playerToken }),
+      });
+      handleIncomingRoomState(res.room);
+    } catch (err) {
+      showToast(err.message);
+      renderInsiderPanel(state.room);
+    }
+  });
+
+  // Press and hold to peek at the secret word (released = hidden again).
+  const strip = $("insider-strip");
+  const peek = (on) => strip.querySelector("[data-hold-reveal]")?.classList.toggle("peek", on);
+  strip.addEventListener("pointerdown", (e) => { if (e.target.closest("[data-hold-reveal]")) peek(true); });
+  ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => strip.addEventListener(ev, () => peek(false)));
+
   $("hints-tray").addEventListener("click", () => {
     $("hints-tray").classList.toggle("expanded");
   });
@@ -1946,7 +2086,18 @@ function setupEventListeners() {
     $("shared-create-options").classList.toggle("thread-on", on);
     updateLobbyUIState();
   };
-  $("opt-thread").addEventListener("change", syncThreadOption);
+  $("opt-thread").addEventListener("change", () => {
+    if ($("opt-thread").checked) $("opt-insider").checked = false;
+    syncThreadOption();
+  });
+  $("opt-insider").addEventListener("change", () => {
+    // One special mode at a time.
+    if ($("opt-insider").checked && $("opt-thread").checked) {
+      $("opt-thread").checked = false;
+      $("shared-create-options").classList.remove("thread-on");
+    }
+    updateLobbyUIState();
+  });
   syncThreadOption();
 
   $("btn-next-round").addEventListener("click", async () => {

@@ -397,7 +397,9 @@ describe("The Thread", () => {
     gm.revealHint(room.code, playerToken);
     const hint = gm.toPublicState(room).hints[0];
     expect(hint.label).toBe("Word type");
-    expect(hint.text.toLowerCase()).not.toContain(room.thread!.theme.toLowerCase());
+    // Exactly the word type and first letter: no category anywhere.
+    expect(hint.text).toBe(`${room.targetPuzzle.pos} · starts with "${room.targetPuzzle.word[0]}"`);
+    expect(new RegExp(`\\b${room.thread!.theme}\\b`, "i").test(hint.text)).toBe(false);
   });
 
   test("plays five words, then a theme round that scores +2 for the right pick", () => {
@@ -450,5 +452,127 @@ describe("The Thread", () => {
       if (step < 4) gm.startNextRound(room.code, { playerToken });
     }
     expect(() => gm.submitThemePick(room.code, { theme: "Not a theme", playerToken })).toThrow();
+  });
+});
+
+describe("The Insider", () => {
+  let bank: WordBank;
+  beforeAll(() => {
+    bank = loadWordBank();
+  });
+
+  const setup = (players = 3) => {
+    const gm = new GameManager(bank);
+    const host = gm.createRoom({ mode: "online", maxPlayers: players, insiderMode: true, player1Name: "Host" });
+    const code = host.room.code;
+    const tokens = [host.playerToken];
+    for (let i = 1; i < players; i++) {
+      tokens.push(gm.joinRoom(code, { playerName: `P${i + 1}` }).playerToken);
+      gm.maybeStartInsider(code);
+    }
+    const room = gm.getRoom(code);
+    const tokenOf = (id: string) => tokens[room.players.findIndex((p) => p.id === id)];
+    return { gm, code, room, tokens, tokenOf };
+  };
+
+  // A valid word of the right length that isn't the answer.
+  const wrongWord = (room: ReturnType<typeof setup>["room"], used: Set<string>) => {
+    for (const w of bank.dictionary[String(room.wordLength)]) {
+      if (w !== room.targetPuzzle.word && !used.has(w)) {
+        used.add(w);
+        return w;
+      }
+    }
+    throw new Error("no word");
+  };
+
+  test("only runs for online groups of three or more", () => {
+    const gm = new GameManager(bank);
+    expect(gm.createRoom({ mode: "local", maxPlayers: 4, insiderMode: true }).room.insiderMode).toBe(false);
+    expect(gm.createRoom({ mode: "solo", insiderMode: true }).room.insiderMode).toBe(false);
+    expect(gm.createRoom({ mode: "online", maxPlayers: 2, insiderMode: true }).room.insiderMode).toBe(false);
+    const both = gm.createRoom({ mode: "online", maxPlayers: 3, insiderMode: true, threadMode: true }).room;
+    expect(both.insiderMode).toBe(true);
+    expect(both.thread).toBeNull();
+  });
+
+  test("waits for a full room, then only the Insider sees the word", () => {
+    const gm = new GameManager(bank);
+    const host = gm.createRoom({ mode: "online", maxPlayers: 3, insiderMode: true });
+    const code = host.room.code;
+    gm.joinRoom(code, { playerName: "B" });
+    gm.maybeStartInsider(code);
+    expect(gm.getRoom(code).insider).toBeNull();
+    expect(() => gm.submitGuess(code, { word: "CAKE", playerToken: host.playerToken })).toThrow();
+
+    const four = setup(4);
+    const { room, tokens, tokenOf } = four;
+    const ins = room.insider!;
+    expect(ins.phase).toBe("words");
+    const gm_view = (r: typeof room, t: string) => four.gm.toPublicState(r, t);
+    const views = tokens.map((t) => gm_view(room, t));
+    for (const [i, v] of views.entries()) {
+      const isInsider = room.players[i].id === ins.insiderId;
+      expect(v.insider!.youAreInsider).toBe(isInsider);
+      expect(v.insider!.word).toBe(isInsider ? room.targetPuzzle.word : null);
+      expect(v.insider!.insiderId).toBeNull();
+      expect(v.targetWord).toBeNull();
+    }
+    // No token, no secret.
+    expect(gm_view(room, "").insider!.word).toBeNull();
+    expect(tokenOf(ins.insiderId)).toBeTruthy();
+  });
+
+  test("the Insider can't play the answer; 8 guesses end the round", () => {
+    const { gm, code, room, tokenOf } = setup(3);
+    const insiderId = room.insider!.insiderId;
+    // Advance turns until it's the Insider's go, using wrong words.
+    const used = new Set<string>();
+    while (room.players[room.currentTurnIndex].id !== insiderId) {
+      gm.submitGuess(code, { word: wrongWord(room, used), playerToken: tokenOf(room.players[room.currentTurnIndex].id) });
+    }
+    expect(() => gm.submitGuess(code, { word: room.targetPuzzle.word, playerToken: tokenOf(insiderId) })).toThrow();
+    while (room.status === "playing") {
+      gm.submitGuess(code, { word: wrongWord(room, used), playerToken: tokenOf(room.players[room.currentTurnIndex].id) });
+    }
+    expect(room.guesses).toHaveLength(8);
+    expect(room.status).toBe("revealed");
+    expect(room.insider!.phase).toBe("vote");
+  });
+
+  test("catching the Insider pays the right voters; an unsolved word still pays the Insider", () => {
+    const { gm, code, room, tokenOf } = setup(3);
+    const insiderId = room.insider!.insiderId;
+    gm.giveUpRound(code, tokenOf(room.players[0].id));
+    expect(() => gm.startNextRound(code, { playerToken: tokenOf(room.players[0].id) })).toThrow();
+    const others = room.players.filter((p) => p.id !== insiderId);
+    expect(() => gm.submitInsiderVote(code, { suspectId: others[0].id, playerToken: tokenOf(others[0].id) })).toThrow();
+    for (const p of others) gm.submitInsiderVote(code, { suspectId: insiderId, playerToken: tokenOf(p.id) });
+    expect(room.insider!.phase).toBe("vote");
+    gm.submitInsiderVote(code, { suspectId: others[0].id, playerToken: tokenOf(insiderId) });
+    expect(room.insider!.phase).toBe("done");
+    expect(room.insider!.outcome!.caught).toBe(true);
+    for (const p of others) expect(p.score).toBe(1);
+    expect(room.players.find((p) => p.id === insiderId)!.score).toBe(2); // unsolved bonus only
+    expect(gm.toPublicState(room).insider!.insiderId).toBe(insiderId);
+
+    // Next round: a different Insider.
+    gm.startNextRound(code, { playerToken: tokenOf(room.players[0].id) });
+    expect(room.insider!.phase).toBe("words");
+    expect(room.insider!.insiderId).not.toBe(insiderId);
+  });
+
+  test("a split vote lets the Insider escape", () => {
+    const { gm, code, room, tokenOf } = setup(4);
+    const insiderId = room.insider!.insiderId;
+    const others = room.players.filter((p) => p.id !== insiderId);
+    gm.giveUpRound(code, tokenOf(others[0].id));
+    // Each non-Insider accuses a different innocent player, the Insider accuses someone too.
+    gm.submitInsiderVote(code, { suspectId: others[1].id, playerToken: tokenOf(others[0].id) });
+    gm.submitInsiderVote(code, { suspectId: others[2].id, playerToken: tokenOf(others[1].id) });
+    gm.submitInsiderVote(code, { suspectId: others[0].id, playerToken: tokenOf(others[2].id) });
+    gm.submitInsiderVote(code, { suspectId: others[1].id, playerToken: tokenOf(insiderId) });
+    expect(room.insider!.outcome!.caught).toBe(false);
+    expect(room.players.find((p) => p.id === insiderId)!.score).toBe(3 + 2);
   });
 });

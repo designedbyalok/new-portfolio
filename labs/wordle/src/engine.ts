@@ -95,6 +95,39 @@ export interface PublicThreadState {
   bonus: number;
 }
 
+// The Insider: in online groups one player secretly knows the word and tries
+// to steer the others wrong. After the round everyone votes on who it was.
+export const INSIDER_GUESS_LIMIT = 8;
+export const INSIDER_MIN_PLAYERS = 3;
+export const INSIDER_POINTS = { catch: 1, escape: 3, unsolved: 2 } as const;
+export type InsiderPhase = "words" | "vote" | "done";
+
+export interface InsiderState {
+  insiderId: string;
+  phase: InsiderPhase;
+  /** voterId → accused playerId */
+  votes: Record<string, string>;
+  limit: number;
+  outcome: { caught: boolean; solved: boolean; tally: Record<string, number> } | null;
+  /** Previous Insider, so the role moves round to round. */
+  lastInsiderId: string | null;
+}
+
+export interface PublicInsiderState {
+  phase: InsiderPhase;
+  limit: number;
+  /** True only on the Insider's own screen. */
+  youAreInsider: boolean;
+  /** The secret word: sent only to the Insider, only while words are in play. */
+  word: string | null;
+  votedBy: string[];
+  /** Revealed once everyone has voted. */
+  insiderId: string | null;
+  votes: Record<string, string> | null;
+  outcome: InsiderState["outcome"];
+  points: typeof INSIDER_POINTS;
+}
+
 export interface Room {
   code: string;
   mode: GameMode;
@@ -116,6 +149,9 @@ export interface Room {
   createdAt: number;
   updatedAt: number;
   thread: ThreadState | null;
+  insider: InsiderState | null;
+  /** Set when the room asked for The Insider; it starts once enough players join. */
+  insiderMode: boolean;
 }
 
 export interface PublicPlayer {
@@ -150,6 +186,8 @@ export interface PublicRoomState {
   availableLengths: WordLength[];
   puzzleCounts: Record<string, number>;
   thread: PublicThreadState | null;
+  insider: PublicInsiderState | null;
+  insiderMode: boolean;
 }
 
 export interface WordBank {
@@ -395,6 +433,7 @@ export class GameManager {
     progressiveMode?: boolean;
     hardMode?: boolean;
     threadMode?: boolean;
+    insiderMode?: boolean;
   }): { room: Room; playerToken: string; playerId: string } {
     const mode: GameMode =
       opts.mode === "local" ? "local" : opts.mode === "solo" ? "solo" : "online";
@@ -402,7 +441,12 @@ export class GameManager {
       mode === "solo"
         ? 1
         : Math.max(2, Math.min(8, Math.floor(Number(opts.maxPlayers) || 2)));
-    const threadMode = opts.threadMode === true;
+    // The Insider needs a secret per player, so it's online-only, for groups.
+    const insiderMode =
+      opts.insiderMode === true && opts.mode !== "local" && opts.mode !== "solo" &&
+      Math.floor(Number(opts.maxPlayers) || 2) >= INSIDER_MIN_PLAYERS;
+    // One special mode at a time.
+    const threadMode = opts.threadMode === true && !insiderMode;
     const usedWords = new Set<string>();
     const thread = threadMode ? this.buildThread(usedWords) : null;
     // A thread always climbs 4 → 8, so length and ladder are fixed.
@@ -468,6 +512,8 @@ export class GameManager {
       createdAt: now,
       updatedAt: now,
       thread,
+      insider: null,
+      insiderMode,
     };
 
     this.rooms.set(code, room);
@@ -481,6 +527,17 @@ export class GameManager {
       throw new GameError(`Room "${normalized}" not found`, 404, "ROOM_NOT_FOUND");
     }
     return room;
+  }
+
+  /** Start The Insider for a room that was waiting on players (called after a join). */
+  maybeStartInsider(code: string) {
+    const room = this.getRoom(code);
+    if (
+      room.insiderMode && !room.insider && room.status === "playing" &&
+      room.guesses.length === 0 && room.players.length >= room.maxPlayers
+    ) {
+      this.assignInsider(room);
+    }
   }
 
   joinRoom(
@@ -589,6 +646,10 @@ export class GameManager {
       );
     }
 
+    if (room.insiderMode && !room.insider) {
+      throw new GameError("Waiting for everyone to join before the Insider is chosen", 409, "INSIDER_WAITING");
+    }
+
     const actor = this.resolveActor(room, opts.playerToken, activePlayer.id);
     if (room.mode === "online" && actor.index !== room.currentTurnIndex) {
       throw new GameError(
@@ -619,6 +680,10 @@ export class GameManager {
       }
     }
 
+    if (room.insider && room.insider.phase === "words" && actor.id === room.insider.insiderId && guessWord === room.targetPuzzle.word) {
+      throw new GameError("You're the Insider: you can't play the word itself", 400, "INSIDER_CANT_SOLVE");
+    }
+
     const evaluation = evaluateGuess(guessWord, room.targetPuzzle.word);
     const guess: GuessEntry = {
       id: crypto.randomUUID(),
@@ -641,6 +706,11 @@ export class GameManager {
       activePlayer.score += 1;
       activePlayer.roundsWon += 1;
       this.recordRoundHistory(room, "won", activePlayer);
+    } else if (room.insider && room.insider.phase === "words" && room.guesses.length >= room.insider.limit) {
+      // Out of guesses: the round ends unsolved, and it's time to vote.
+      room.status = "revealed";
+      room.winnerId = null;
+      this.recordRoundHistory(room, "revealed", null);
     } else {
       room.currentTurnIndex = (room.currentTurnIndex + 1) % room.players.length;
     }
@@ -754,6 +824,10 @@ export class GameManager {
       throw new GameError("Finish or reveal the current word first", 400, "ROUND_IN_PROGRESS");
     }
 
+    if (room.insider && room.insider.phase === "vote") {
+      throw new GameError("Vote for the Insider first", 400, "INSIDER_VOTE_PENDING");
+    }
+
     if (room.thread) {
       const t = room.thread;
       if (t.phase === "theme") {
@@ -797,6 +871,10 @@ export class GameManager {
     room.revealedLetterPos = null;
     room.winnerId = null;
     room.targetPuzzle = this.pickPuzzle(nextLength, room.usedWords);
+    if (room.insiderMode) {
+      if (room.insider) room.insider.lastInsiderId = room.insider.insiderId;
+      this.assignInsider(room);
+    }
 
     // Rotate starting player fairly across rounds
     room.currentTurnIndex = (room.roundNumber - 1) % room.players.length;
@@ -842,6 +920,67 @@ export class GameManager {
     }
   }
 
+  /** Pick an Insider for this round once enough players are in the room. */
+  private assignInsider(room: Room) {
+    if (!room.insiderMode || room.players.length < INSIDER_MIN_PLAYERS) return;
+    const last = room.insider?.lastInsiderId ?? room.insider?.insiderId ?? null;
+    const pool = room.players.filter((p) => p.id !== last);
+    const chosen = (pool.length ? pool : room.players)[crypto.randomInt(0, (pool.length ? pool : room.players).length)];
+    room.insider = { insiderId: chosen.id, phase: "words", votes: {}, limit: INSIDER_GUESS_LIMIT, outcome: null, lastInsiderId: last };
+  }
+
+  private startInsiderVote(room: Room) {
+    if (room.insider && room.insider.phase === "words") {
+      room.insider.phase = "vote";
+      room.insider.votes = {};
+    }
+  }
+
+  /** A player accuses someone of being the Insider. When everyone has, it's scored. */
+  submitInsiderVote(code: string, opts: { suspectId: string; playerToken?: string }): Room {
+    const room = this.getRoom(code);
+    const ins = room.insider;
+    if (!ins || ins.phase !== "vote") {
+      throw new GameError("There's no vote right now", 400, "NO_VOTE");
+    }
+    const voter = this.resolveActor(room, opts.playerToken);
+    if (ins.votes[voter.id]) throw new GameError("You've already voted", 400, "ALREADY_VOTED");
+    const suspect = room.players.find((p) => p.id === opts.suspectId);
+    if (!suspect) throw new GameError("Pick one of the players", 400, "INVALID_SUSPECT");
+    if (suspect.id === voter.id) throw new GameError("You can't vote for yourself", 400, "SELF_VOTE");
+    ins.votes[voter.id] = suspect.id;
+
+    const voters = room.players.filter((p) => p.connected || ins.votes[p.id]);
+    if (voters.every((p) => ins.votes[p.id])) this.scoreInsider(room);
+    room.updatedAt = Date.now();
+    return room;
+  }
+
+  private scoreInsider(room: Room) {
+    const ins = room.insider!;
+    const tally: Record<string, number> = {};
+    for (const accused of Object.values(ins.votes)) tally[accused] = (tally[accused] ?? 0) + 1;
+    const top = Math.max(0, ...Object.values(tally));
+    const leaders = Object.keys(tally).filter((id) => tally[id] === top);
+    // Caught only if the Insider alone has the most votes.
+    const caught = top > 0 && leaders.length === 1 && leaders[0] === ins.insiderId;
+    const solved = room.status === "won" && room.winnerId !== ins.insiderId;
+    const insider = room.players.find((p) => p.id === ins.insiderId);
+    if (caught) {
+      for (const [voterId, accused] of Object.entries(ins.votes)) {
+        if (accused === ins.insiderId && voterId !== ins.insiderId) {
+          const p = room.players.find((x) => x.id === voterId);
+          if (p) p.score += INSIDER_POINTS.catch;
+        }
+      }
+    } else if (insider) {
+      insider.score += INSIDER_POINTS.escape;
+    }
+    if (!solved && insider) insider.score += INSIDER_POINTS.unsolved;
+    ins.outcome = { caught, solved, tally };
+    ins.phase = "done";
+  }
+
   /** A player names the thread's theme. When everyone has, the bonus is scored. */
   submitThemePick(code: string, opts: { theme: string; playerToken?: string; playerId?: string }): Room {
     const room = this.getRoom(code);
@@ -880,6 +1019,7 @@ export class GameManager {
 
   private recordRoundHistory(room: Room, status: "won" | "revealed", winner: Player | null) {
     this.advanceThread(room, status, winner);
+    this.startInsiderVote(room);
     room.history.push({
       roundNumber: room.roundNumber,
       wordLength: room.wordLength,
@@ -931,7 +1071,7 @@ export class GameManager {
     return hints;
   }
 
-  toPublicState(room: Room): PublicRoomState {
+  toPublicState(room: Room, viewerToken?: string): PublicRoomState {
     const roundFinished = room.status !== "playing";
     const puzzleCounts: Record<string, number> = {};
     for (const len of VALID_LENGTHS) {
@@ -983,6 +1123,27 @@ export class GameManager {
       availableLengths: VALID_LENGTHS,
       puzzleCounts,
       thread: this.publicThread(room),
+      insider: this.publicInsider(room, viewerToken),
+      insiderMode: room.insiderMode,
+    };
+  }
+
+  private publicInsider(room: Room, viewerToken?: string): PublicInsiderState | null {
+    const ins = room.insider;
+    if (!ins) return null;
+    const viewer = viewerToken ? room.players.find((p) => p.token === viewerToken) : undefined;
+    const youAreInsider = Boolean(viewer && viewer.id === ins.insiderId);
+    const done = ins.phase === "done";
+    return {
+      phase: ins.phase,
+      limit: ins.limit,
+      youAreInsider,
+      word: youAreInsider && ins.phase === "words" ? room.targetPuzzle.word : null,
+      votedBy: Object.keys(ins.votes),
+      insiderId: done ? ins.insiderId : null,
+      votes: done ? ins.votes : null,
+      outcome: ins.outcome,
+      points: INSIDER_POINTS,
     };
   }
 
