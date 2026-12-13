@@ -41,6 +41,9 @@ export async function renderOgImage(
       type: "div",
       props: {
         style: {
+          // satori >= 0.6x follows Chrome's default content-box model, so the
+          // padding would add to 100% and push the footer off the canvas.
+          boxSizing: "border-box",
           width: "100%",
           height: "100%",
           display: "flex",
