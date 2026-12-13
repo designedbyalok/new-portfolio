@@ -54,7 +54,10 @@ const MIME_TYPES: Record<string, string> = {
 };
 
 const IS_PROD = process.env.NODE_ENV === "production";
-const DIALKIT_DIR = path.join(process.cwd(), "node_modules", "dialkit", "dist", "vanilla");
+// Paths are resolved from this file, not the working directory, so the server
+// and its tests work whether they are started here or from the repo root.
+const APP_DIR = import.meta.dir;
+const DIALKIT_DIR = path.join(APP_DIR, "node_modules", "dialkit", "dist", "vanilla");
 const ROOM_IDLE_MS = 6 * 60 * 60 * 1000;
 
 const SECURITY_HEADERS: Record<string, string> = {
@@ -68,7 +71,7 @@ const ALLOWED_REACTIONS = new Set(["👏", "🔥", "🤔", "💡", "🎉", "😅
 export function createServer(opts?: { port?: number; bank?: WordBank; publicDir?: string }) {
   const bank = opts?.bank ?? loadWordBank();
   const manager = new GameManager(bank);
-  const publicDir = opts?.publicDir ?? path.join(process.cwd(), "public");
+  const publicDir = opts?.publicDir ?? path.join(APP_DIR, "public");
 
   // Track active WebSocket connections per room & token so refreshes don't flicker offline
   const tokenSockets = new Map<string, Set<ServerWebSocket<WsData>>>();
@@ -271,7 +274,7 @@ export function createServer(opts?: { port?: number; bank?: WordBank; publicDir?
       // glimm (WebGL sweep transitions) — the framework-agnostic core is a single
       // self-contained ES module, served straight from the installed package.
       if (pathname === "/vendor/glimm.js") {
-        const file = Bun.file(path.join(process.cwd(), "node_modules", "glimm", "dist", "index.js"));
+        const file = Bun.file(path.join(APP_DIR, "node_modules", "glimm", "dist", "index.js"));
         if (await file.exists()) {
           return new Response(file, {
             headers: {

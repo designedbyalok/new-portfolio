@@ -128,7 +128,7 @@ export function isValidWordLength(n: unknown): n is WordLength {
 /**
  * Loads curated puzzles and valid guess dictionary from data/*.json.
  */
-export function loadWordBank(dataDir = path.join(process.cwd(), "data")): WordBank {
+export function loadWordBank(dataDir = path.join(import.meta.dir, "..", "data")): WordBank {
   const puzzlesRaw = JSON.parse(
     fs.readFileSync(path.join(dataDir, "puzzles.json"), "utf8"),
   ) as Record<string, PuzzleEntry[]>;
