@@ -512,7 +512,7 @@ export class GameManager {
     // A thread always climbs 4 → 8, so length and ladder are fixed.
     const wordLength: WordLength = thread
       ? THREAD_LENGTHS[0]
-      : isValidWordLength(opts.wordLength) ? opts.wordLength : 4;
+      : isValidWordLength(opts.wordLength) ? opts.wordLength : 5;
     const progressiveMode = thread ? true : opts.progressiveMode !== false;
     const hardMode = Boolean(opts.hardMode);
     const code = this.generateRoomCode();

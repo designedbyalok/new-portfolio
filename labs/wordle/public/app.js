@@ -41,7 +41,7 @@ const state = {
   activeTab: "duo",
   connStyle: "online",
   multiCount: 3,
-  selectedLength: 4,
+  selectedLength: 5,
   nextRoundLength: 5,
   room: null,
   playerToken: null,
@@ -1049,7 +1049,50 @@ async function shareTo(target) {
   }
 }
 
+/**
+ * Solo: the streak card. Your week is a row of tiles, like a guess: green
+ * when you named the theme, yellow when you played, grey when you skipped,
+ * and today waits with a cursor. Milestones are tiles you unlock.
+ */
+const STREAK_MILESTONES = [3, 7, 14, 30];
+let streakRevealed = false;
+
+function renderSoloWeek() {
+  const row = $("st-row");
+  if (!row) return;
+  const stats = dailyStats();
+  const playedToday = Boolean(dailyResult(localDate()));
+  const n = stats.streak;
+  const best = Math.max(stats.best, n);
+
+  const reveal = !streakRevealed && !reduceMotion.matches;
+  streakRevealed = true;
+  row.innerHTML = stats.week.map((d, i) => {
+    const cls = d.state === "named" ? "c" : d.state === "played" ? "p" : d.today ? "today" : d.state === "missed" ? "a" : "blank";
+    const delay = reveal ? ` style="animation-delay:${i * 70}ms"` : "";
+    return `<span class="st-tile ${cls}${reveal && (cls === "c" || cls === "p" || cls === "a") ? " flip" : ""}"${delay}>${d.label}</span>`;
+  }).join("");
+
+  $("st-num").textContent = String(n);
+  $("st-num").classList.toggle("lit", n > 0);
+  $("st-label").textContent = n === 1 ? "day streak" : "day streak";
+  const todayLetter = stats.week[stats.week.length - 1].label;
+  $("st-nudge").textContent = playedToday
+    ? (n >= 2 ? "Today's done. See you tomorrow" : "Nice start. Come back tomorrow")
+    : n > 0 ? `Play today to light up ${todayLetter}` : best > 0 ? `Your best was ${best}. Start again today` : "Play today's thread to start one";
+
+  // Milestones: unlocked ones are green; the next shows how many days to go.
+  const next = STREAK_MILESTONES.find((m) => m > best);
+  $("st-badges").innerHTML = STREAK_MILESTONES.map((m) => {
+    const state = best >= m ? "won" : m === next ? "next" : "locked";
+    const left = m - n;
+    const title = state === "won" ? `${m}-day streak reached` : `${left} day${left === 1 ? "" : "s"} to go`;
+    return `<span class="st-badge ${state}" title="${title}">${m}</span>`;
+  }).join("");
+}
+
 function renderDailyCard() {
+  renderSoloWeek();
   const card = $("daily-card");
   if (!card) return;
   const date = localDate();
@@ -1121,6 +1164,7 @@ function saveDailyResult(room) {
       theme: t.theme,
     }),
   );
+  scheduleKeep();
 }
 
 // ---------- The Thread ----------
@@ -1938,6 +1982,45 @@ function showOnline(online) {
   document.querySelectorAll(".live-count > span").forEach((el) => { el.textContent = onlineText(online); });
 }
 
+// ---------- Add to Home Screen ----------
+// Chrome and Edge on Android offer an install prompt we can trigger; iOS has
+// none, so it gets a short sheet with the steps. Hidden once installed.
+let installPrompt = null;
+const isInstalled = () => navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+function syncInstallRow() {
+  const show = !isInstalled() && (Boolean(installPrompt) || isIOS());
+  $("btn-install-row")?.classList.toggle("hidden", !show);
+}
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  installPrompt = e;
+  syncInstallRow();
+});
+window.addEventListener("appinstalled", () => {
+  installPrompt = null;
+  syncInstallRow();
+  showToast("Added. Open Guesswork from your home screen", 2400);
+});
+
+async function startInstall() {
+  closeModal("modal-settings");
+  if (installPrompt) {
+    installPrompt.prompt();
+    try { await installPrompt.userChoice; } catch {}
+    installPrompt = null;
+    syncInstallRow();
+    return;
+  }
+  // Chrome on iOS keeps Share in its address bar rather than a menu.
+  if (/CriOS/.test(navigator.userAgent)) {
+    $("install-step-1").innerHTML = 'Tap the <b>Share</b> button <svg class="i i-sm"><use href="#i-share"/></svg> in the address bar.';
+  }
+  setTimeout(() => openModal("modal-install"), 200);
+}
+
 // ---------- Random match ----------
 const match = { ticket: null, timer: null, started: 0, active: false };
 
@@ -2143,6 +2226,7 @@ function renderLocalNamesInputs() {
     `;
     const input = wrap.querySelector("input");
     if (existing[i]) input.value = existing[i];
+    else if (i === 0) input.value = localStorage.getItem("wd_player_name") || "";
     container.appendChild(wrap);
   }
 }
@@ -2680,6 +2764,12 @@ function setupEventListeners() {
   });
 
   $("btn-round-continue").addEventListener("click", () => { if (state.room) showRoundEndModal(state.room); });
+  $("btn-install-row").addEventListener("click", startInstall);
+  $("btn-join-random").addEventListener("click", () => {
+    document.querySelector('[data-tab="duo"]')?.click();
+    document.querySelector('[data-conn="random"]')?.click();
+  });
+  syncInstallRow();
   document.querySelectorAll(".share-format [data-format]").forEach((btn) => btn.addEventListener("click", () => {
     share.format = btn.dataset.format;
     document.querySelectorAll(".share-format [data-format]").forEach((b) => b.classList.toggle("active", b === btn));
@@ -2992,14 +3082,99 @@ function runCoverDemo() {
   coverDemoTimer = setTimeout(tick, 0);
 }
 
+const PLAYER_NAME_FIELDS = "#solo-p1-name, #online-p1-name, #join-p2-name, #invite-player-name, #local-p1-name";
+
+function fillPlayerName(name, except = null) {
+  document.querySelectorAll(PLAYER_NAME_FIELDS).forEach((el) => {
+    if (el !== except) el.value = name;
+  });
+}
+
+// ---------- Remembering progress without an account ----------
+// Streaks and results live in localStorage. Browsers can clear that (Safari
+// does after a week without a visit), so a compact copy is also kept in a
+// long-lived cookie that only the server sets and reads back. No account,
+// no database: the copy lives in your own browser.
+const KEEP_DAYS = 120;
+let keepTimer = null;
+
+function packKeep() {
+  const days = {};
+  const cutoff = dayKey(-KEEP_DAYS);
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (!key?.startsWith("gw_daily_result_")) continue;
+    const date = key.slice("gw_daily_result_".length);
+    if (date < cutoff) continue;
+    const r = dailyResult(date);
+    if (!r) continue;
+    days[date] = [
+      r.number,
+      r.slots.map((st) => (st === "won" ? "w" : "l")).join(""),
+      (r.guesses || []).join("."),
+      r.themeCorrect ? 1 : 0,
+      r.theme || "",
+    ].join("|");
+  }
+  return JSON.stringify({ v: 1, n: localStorage.getItem("wd_player_name") || "", d: days });
+}
+
+function scheduleKeep() {
+  clearTimeout(keepTimer);
+  keepTimer = setTimeout(() => {
+    fetch("/api/keep", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ data: packKeep() }),
+      keepalive: true,
+    }).catch(() => {});
+  }, 600);
+}
+
+async function restoreKeep() {
+  try {
+    const res = await fetch("/api/keep");
+    const { data } = await res.json();
+    if (!data) return false;
+    const kept = JSON.parse(data);
+    let changed = false;
+    if (kept.n && !localStorage.getItem("wd_player_name")) {
+      localStorage.setItem("wd_player_name", kept.n);
+      fillPlayerName(kept.n);
+      changed = true;
+    }
+    for (const [date, packed] of Object.entries(kept.d || {})) {
+      if (localStorage.getItem(`gw_daily_result_${date}`)) continue;
+      const [number, slots, guesses, theme, themeName] = String(packed).split("|");
+      localStorage.setItem(`gw_daily_result_${date}`, JSON.stringify({
+        number: Number(number),
+        slots: [...slots].map((c) => (c === "w" ? "won" : "revealed")),
+        guesses: guesses ? guesses.split(".").map(Number) : [],
+        themeCorrect: theme === "1",
+        theme: themeName,
+      }));
+      changed = true;
+    }
+    return changed;
+  } catch {
+    return false;
+  }
+}
+
 async function init() {
   applyThemePrefs();
-  const savedName = localStorage.getItem("wd_player_name");
-  if (savedName) {
-    $("online-p1-name").value = savedName;
-    $("join-p2-name").value = savedName;
-    $("solo-p1-name").value = savedName;
-  }
+  // One player name across every section: typed anywhere, it fills the
+  // others and is remembered on this device.
+  fillPlayerName(localStorage.getItem("wd_player_name") || "");
+  document.addEventListener("input", (e) => {
+    const el = e.target;
+    if (!(el instanceof HTMLInputElement) || !el.matches(PLAYER_NAME_FIELDS)) return;
+    const name = el.value.trim();
+    if (name) localStorage.setItem("wd_player_name", name);
+    else localStorage.removeItem("wd_player_name");
+    fillPlayerName(el.value, el);
+    scheduleKeep();
+  });
   // About lives on the portfolio; point at the local dev server when developing.
   if (["localhost", "127.0.0.1"].includes(location.hostname)) {
     $("about-link").href = "http://localhost:4321/ideas/guesswork";
@@ -3048,6 +3223,11 @@ async function init() {
   else if (!hasRoom) { $("btn-portfolio").classList.add("hidden"); $("btn-cover").classList.remove("hidden"); }
 
   startPresence();
+  navigator.storage?.persist?.().catch(() => {});
+  restoreKeep().then((changed) => {
+    if (changed) { renderDailyCard(); if (document.body.classList.contains("on-cover")) showCover(); }
+    scheduleKeep();
+  });
   await loadServerInfo();
   await checkInitialRoomQuery();
 }

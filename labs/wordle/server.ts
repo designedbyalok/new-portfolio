@@ -218,6 +218,29 @@ export function createServer(opts?: { port?: number; bank?: WordBank; publicDir?
             return jsonResponse({ online: Math.max(1, presence.size) });
           }
 
+          // Progress backup without accounts: the client's own streak data is
+          // echoed back as a long-lived, server-set cookie. Browsers keep these
+          // far longer than script storage, and the server stores nothing.
+          if (pathname === "/api/keep") {
+            if (req.method === "GET") {
+              const raw = (req.headers.get("cookie") || "").split(/;\s*/).find((c) => c.startsWith("gw_keep="));
+              let data: string | null = null;
+              try { data = raw ? decodeURIComponent(raw.slice("gw_keep=".length)) : null; } catch { data = null; }
+              return jsonResponse({ data });
+            }
+            if (req.method === "POST") {
+              const body = await readJsonBody<{ data?: string }>(req);
+              const data = typeof body?.data === "string" ? body.data : "";
+              if (data.length > 3600) throw new GameError("Too much to keep", 413, "KEEP_TOO_LARGE");
+              try { JSON.parse(data); } catch { throw new GameError("Invalid data", 400, "KEEP_INVALID"); }
+              const secure = url.protocol === "https:" || req.headers.get("x-forwarded-proto") === "https";
+              const cookie = `gw_keep=${encodeURIComponent(data)}; Path=/; Max-Age=34560000; SameSite=Lax; HttpOnly${secure ? "; Secure" : ""}`;
+              const res = jsonResponse({ ok: true });
+              res.headers.append("Set-Cookie", cookie);
+              return res;
+            }
+          }
+
           if (req.method === "POST" && (pathname === "/api/match" || pathname === "/api/match/cancel")) {
             const body = await readJsonBody<{ name?: string; ticket?: string }>(req);
             const now = Date.now();
@@ -250,7 +273,7 @@ export function createServer(opts?: { port?: number; bank?: WordBank; publicDir?
             if (opponent) {
               // Pair them: the one who waited hosts, the newcomer joins.
               const created = manager.createRoom({
-                mode: "online", maxPlayers: 2, player1Name: opponent.name, wordLength: 4, progressiveMode: true,
+                mode: "online", maxPlayers: 2, player1Name: opponent.name, wordLength: 5, progressiveMode: true,
               });
               const joined = manager.joinRoom(created.room.code, { playerName: name });
               opponent.result = {
