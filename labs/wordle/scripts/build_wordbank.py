@@ -1422,13 +1422,18 @@ def clean_and_filter(raw_list, target_len):
 
 
 def main():
+    # More curated puzzles live in wordbank_extra.py so this list stays as it was.
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from wordbank_extra import EXTRA_4, EXTRA_5, EXTRA_6, EXTRA_7, EXTRA_8
+
     puzzles = {}
     raw_by_len = {
-        4: CURATED_4,
-        5: CURATED_5,
-        6: CURATED_6,
-        7: CURATED_7,
-        8: CURATED_8,
+        4: CURATED_4 + EXTRA_4,
+        5: CURATED_5 + EXTRA_5,
+        6: CURATED_6 + EXTRA_6,
+        7: CURATED_7 + EXTRA_7,
+        8: CURATED_8 + EXTRA_8,
     }
     for length, raw in raw_by_len.items():
         puzzles[str(length)] = clean_and_filter(raw, length)
