@@ -2295,3 +2295,48 @@ body::before {
 .ip-tally li.is-insider strong { color: var(--fg); }
 .ip-points { margin: 0; font-size: 13px; line-height: 1.5; color: var(--fg-secondary); }
 #modal-round-end .modal-card.thread-final .next-complexity-box { order: 2; }
+
+/* ==========================================================================
+   Daily Thread
+   ========================================================================== */
+.daily-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--grad-brand) border-box;
+  box-shadow: var(--shadow-soft);
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-out);
+}
+.daily-card:active { transform: scale(0.985); }
+.daily-card > .i { width: 20px; height: 20px; flex-shrink: 0; color: var(--grad-a); }
+.dc-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.dc-copy strong { font-size: 14px; font-weight: 600; }
+.dc-copy > span { font-size: 12px; color: var(--fg-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dc-result { display: flex; align-items: center; gap: 3px; }
+.dc-result i { width: 12px; height: 12px; border-radius: 3px; background: var(--t-absent); }
+.dc-result i.won { background: var(--t-correct); }
+.dc-result em { font-style: normal; margin-left: 6px; font-size: 12px; color: var(--fg-secondary); }
+.dc-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bg);
+  background: var(--fg);
+}
+.daily-card.done .dc-action { color: var(--fg); background: var(--tag-bg); }
+.tp-share { align-self: flex-start; height: 38px; }

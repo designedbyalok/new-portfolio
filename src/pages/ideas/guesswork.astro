@@ -24,6 +24,7 @@ const features = [
   { title: "Live presence", text: "In online rooms you see when the other player is typing, and players reconnect after a refresh." },
   { title: "Round recap", text: "Each round ends with the word, its meaning, the score, and a copyable emoji grid. Match history keeps every round." },
   { title: "Made for phones", text: "The board sizes itself to the screen, the keyboard runs edge to edge, and menus are bottom sheets you can swipe away. Haptic taps, a key preview bubble and sounds made in the browser." },
+  { title: "Daily Thread", text: "One shared thread a day: the same five words for everyone, played solo. Finish it and share a spoiler-free grid of squares and your theme pick." },
   { title: "Light, dark and system", text: "Switching themes plays a WebGL sweep in the brand gradient (built with glimm) that reveals the new theme behind it. There's also a colour-blind friendly high-contrast mode." },
 ];
 ---
@@ -64,11 +65,11 @@ const features = [
 
     <figure class="gw-shots animate a5">
       <div class="gw-shots-track">
-        <img src="/ideas/guesswork/lobby.jpg" alt="Guesswork lobby: choose Solo, Duo, Group or Join, pick how you are playing and start" loading="lazy" decoding="async" width="508" height="1100" />
+        <img src="/ideas/guesswork/lobby.jpg" alt="Guesswork lobby: today's Daily Thread card above Solo, Duo, Group and Join, then how you're playing, The Thread and the word length" loading="lazy" decoding="async" width="508" height="1100" />
         <img src="/ideas/guesswork/duo.jpg" alt="A duo game mid-round: Maya's turn is highlighted opposite Alok, with the 0 vs 0 score, a revealed hint and rows tagged by player" loading="lazy" decoding="async" width="508" height="1100" />
         <img src="/ideas/guesswork/duo-dark.jpg" alt="The same game in dark mode" loading="lazy" decoding="async" width="508" height="1100" />
       </div>
-      <figcaption>The lobby, a duo face-off mid-round, and the same game in dark mode. All on a phone.</figcaption>
+      <figcaption>The lobby with today's Daily Thread, a duo face-off mid-round, and the same game in dark mode. All on a phone.</figcaption>
     </figure>
 
     <div class="prose animate a6">
@@ -120,6 +121,62 @@ const features = [
         <li><strong>Hard mode.</strong> Optional. Any green or yellow letter you've found has to appear in your later guesses.</li>
       </ul>
 
+      <h2>Two modes you won't find elsewhere</h2>
+      <p>
+        Once the shared board worked, I wanted modes that only make sense because several people
+        play the same board. Each takes one rule of the original and bends it.
+      </p>
+    </div>
+
+    <section class="gw-mode animate a6">
+      <div class="gw-mode-copy prose">
+        <h3>The Thread</h3>
+        <p>
+          Five words in a row, from 4 letters up to 8, that all share one hidden theme. Each
+          word you solve fills a slot at the top of the screen. After the fifth, everyone picks
+          the theme from four choices, and a correct pick is worth +2.
+        </p>
+        <p>
+          The theme is the real puzzle. DRAW and DRAMA could be anything; by CANVAS and ORIGAMI
+          you start to suspect. To keep that guessing honest, a hint shows the word type
+          instead of the category, and the server holds the theme back until the reveal.
+        </p>
+        <p>
+          <strong>Daily Thread</strong> puts this on a calendar: one thread a day, the same for
+          everyone, with a grid of squares you can share without spoiling the words.
+        </p>
+      </div>
+      <div class="gw-mode-shots">
+        <img src="/ideas/guesswork/thread-play.jpg" alt="Daily Thread #1 in progress: DRAW, DRAMA and CANVAS solved in green slots, the seven-letter word being guessed with a word-type hint" loading="lazy" decoding="async" width="508" height="1100" />
+        <img src="/ideas/guesswork/thread-theme.jpg" alt="The theme round: all five words solved and four theme choices, Tech, Arts, Science and Music, worth +2" loading="lazy" decoding="async" width="508" height="1100" />
+      </div>
+    </section>
+
+    <section class="gw-mode animate a6">
+      <div class="gw-mode-copy prose">
+        <h3>The Insider</h3>
+        <p>
+          For online groups of three or more. One player is secretly shown the word, and their
+          job is to steer the group wrong while looking helpful. Everyone else just plays.
+        </p>
+        <p>
+          The colours can't lie, so the Insider's only tool is a guess that looks smart but
+          reveals little. Every row is tagged with who played it, which makes the board the
+          evidence. When the round ends, everyone votes. Catch the Insider and each correct
+          voter scores; if they escape, the Insider takes three.
+        </p>
+        <p>
+          The word only ever reaches the Insider's device, and it stays hidden until they
+          press and hold, so nobody can glance at their screen.
+        </p>
+      </div>
+      <div class="gw-mode-shots">
+        <img src="/ideas/guesswork/insider-play.jpg" alt="Maya's screen as the Insider: she holds to see the word WELL while the group guesses BELL, TOLL, SELL, CELL and FELL" loading="lazy" decoding="async" width="508" height="1100" />
+        <img src="/ideas/guesswork/insider-vote.jpg" alt="The vote result: Caught! Maya was the Insider with two votes" loading="lazy" decoding="async" width="508" height="1100" />
+      </div>
+    </section>
+
+    <div class="prose animate a7">
       <h2>What's built in</h2>
     </div>
 
@@ -308,5 +365,45 @@ const features = [
       scroll-snap-align: center;
       border-radius: 16px;
     }
+  }
+
+  .gw-mode {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+    margin: 8px 0 36px;
+  }
+  .gw-mode-copy h3 {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.5rem;
+    margin: 0 0 8px;
+  }
+  .gw-mode-shots {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .gw-mode-shots img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  @media (max-width: 720px) {
+    .gw-mode { grid-template-columns: 1fr; gap: 16px; }
+    .gw-mode-shots {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 12px;
+      margin: 0 -20px;
+      padding: 0 20px 4px;
+      scrollbar-width: none;
+    }
+    .gw-mode-shots::-webkit-scrollbar { display: none; }
+    .gw-mode-shots img { flex: 0 0 66%; scroll-snap-align: center; }
   }
 </style>

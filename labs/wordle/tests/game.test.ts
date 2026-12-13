@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { createServer } from "../server";
 import {
+  dailyNumber,
   evaluateGuess,
   GameManager,
   loadWordBank,
@@ -574,5 +575,58 @@ describe("The Insider", () => {
     gm.submitInsiderVote(code, { suspectId: others[1].id, playerToken: tokenOf(insiderId) });
     expect(room.insider!.outcome!.caught).toBe(false);
     expect(room.players.find((p) => p.id === insiderId)!.score).toBe(3 + 2);
+  });
+});
+
+describe("Daily Thread", () => {
+  let bank: WordBank;
+  beforeAll(() => {
+    bank = loadWordBank();
+  });
+  const today = new Date().toISOString().slice(0, 10);
+
+  test("is the same thread for everyone on a given date", () => {
+    const a = new GameManager(bank).createRoom({ mode: "solo", dailyDate: today }).room;
+    const b = new GameManager(bank).createRoom({ mode: "solo", dailyDate: today }).room;
+    expect(a.thread!.words.map((w) => w.word)).toEqual(b.thread!.words.map((w) => w.word));
+    expect(a.thread!.theme).toBe(b.thread!.theme);
+    expect(a.thread!.options).toEqual(b.thread!.options);
+    expect(a.thread!.words.map((w) => w.word.length)).toEqual([4, 5, 6, 7, 8]);
+    expect(a.daily!.date).toBe(today);
+    expect(a.daily!.number).toBeGreaterThanOrEqual(1);
+  });
+
+  test("changes from day to day", () => {
+    const gm = new GameManager(bank);
+    const days = ["2027-01-01", "2027-01-02", "2027-01-03", "2027-01-04", "2027-01-05"];
+    const sets = new Set(days.map((d) => gm.buildDailyThread(d).words.map((w) => w.word).join(",")));
+    expect(sets.size).toBe(days.length);
+  });
+
+  test("numbers days from launch and rejects bad or far-off dates", () => {
+    const launch = Date.parse("2026-12-13T12:00:00Z");
+    expect(dailyNumber("2026-12-13", launch)).toBe(1);
+    expect(dailyNumber("2026-12-14", launch)).toBe(2); // a day ahead: another time zone
+    expect(dailyNumber("2026-12-15", launch)).toBeNull(); // the future
+    expect(dailyNumber("2026-12-12", launch)).toBeNull(); // before launch
+    expect(dailyNumber("not-a-date", launch)).toBeNull();
+    const gm = new GameManager(bank);
+    expect(() => gm.createRoom({ mode: "solo", dailyDate: "2030-01-01" })).toThrow();
+    expect(() => gm.createRoom({ mode: "online", dailyDate: today })).toThrow();
+  });
+
+  test("after the daily, play carries on with ordinary threads", () => {
+    const gm = new GameManager(bank);
+    const { room, playerToken } = gm.createRoom({ mode: "solo", dailyDate: today });
+    const dailyWords = room.thread!.words.map((w) => w.word);
+    for (let step = 0; step < 5; step++) {
+      gm.submitGuess(room.code, { word: room.targetPuzzle.word, playerToken });
+      if (step < 4) gm.startNextRound(room.code, { playerToken });
+    }
+    gm.submitThemePick(room.code, { theme: room.thread!.theme, playerToken });
+    expect(room.players[0].score).toBe(5 + 2);
+    gm.startNextRound(room.code, { playerToken });
+    expect(room.daily).toBeNull();
+    expect(room.thread!.words.some((w) => dailyWords.includes(w.word))).toBe(false);
   });
 });

@@ -68,6 +68,39 @@ export const THREAD_LENGTHS: WordLength[] = [4, 5, 6, 7, 8];
 export const THREAD_BONUS = 2;
 export type ThreadPhase = "words" | "theme" | "done";
 
+// Daily Thread: one thread per calendar day, identical for everyone, built
+// from a seed made of the date. Numbered from launch day.
+export const DAILY_EPOCH = "2026-12-13";
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Deterministic integer picker from a string seed (FNV-1a → mulberry32). */
+export function seededPicker(seed: string): (n: number) => number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < seed.length; i++) {
+    h ^= seed.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  let a = h >>> 0;
+  return (n: number) => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    const r = ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    return Math.floor(r * n);
+  };
+}
+
+/** Valid daily date: YYYY-MM-DD, from launch day, and no more than a day from today (time zones). */
+export function dailyNumber(date: string, now = Date.now()): number | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+  const t = Date.parse(`${date}T00:00:00Z`);
+  if (Number.isNaN(t)) return null;
+  const today = Date.parse(new Date(now).toISOString().slice(0, 10) + "T00:00:00Z");
+  if (Math.abs(t - today) > DAY_MS) return null;
+  const n = Math.round((t - Date.parse(`${DAILY_EPOCH}T00:00:00Z`)) / DAY_MS) + 1;
+  return n >= 1 ? n : null;
+}
+
 export interface ThreadState {
   theme: string;
   options: string[];
@@ -149,6 +182,8 @@ export interface Room {
   createdAt: number;
   updatedAt: number;
   thread: ThreadState | null;
+  /** Set while the room is playing that day's Daily Thread. */
+  daily: { date: string; number: number } | null;
   insider: InsiderState | null;
   /** Set when the room asked for The Insider; it starts once enough players join. */
   insiderMode: boolean;
@@ -186,6 +221,7 @@ export interface PublicRoomState {
   availableLengths: WordLength[];
   puzzleCounts: Record<string, number>;
   thread: PublicThreadState | null;
+  daily: { date: string; number: number } | null;
   insider: PublicInsiderState | null;
   insiderMode: boolean;
 }
@@ -384,6 +420,11 @@ export class GameManager {
   }
 
   /** Themes that have an unused word at every thread length. */
+  /** Today's shared thread: same words, theme and choices for everyone on this date. */
+  buildDailyThread(date: string): ThreadState {
+    return this.buildThread(new Set<string>(), seededPicker(`guesswork-daily-${date}`));
+  }
+
   private threadThemes(usedWords: Set<string>): string[] {
     return THREAD_THEMES.filter((theme) =>
       THREAD_LENGTHS.every((L) =>
@@ -392,7 +433,10 @@ export class GameManager {
     );
   }
 
-  private buildThread(usedWords: Set<string>): ThreadState {
+  private buildThread(
+    usedWords: Set<string>,
+    pick: (n: number) => number = (n) => crypto.randomInt(0, n),
+  ): ThreadState {
     let themes = this.threadThemes(usedWords);
     if (themes.length === 0) {
       // Every theme exhausted in this room: let words come round again.
@@ -402,22 +446,22 @@ export class GameManager {
     if (themes.length === 0) {
       throw new GameError("No themes available for The Thread", 500, "NO_THREADS");
     }
-    const theme = themes[crypto.randomInt(0, themes.length)];
+    const theme = themes[pick(themes.length)];
     const words = THREAD_LENGTHS.map((L) => {
       const pool = (this.bank.puzzles[String(L)] ?? []).filter((p) => p.category === theme && !usedWords.has(p.word));
-      const chosen = pool[crypto.randomInt(0, pool.length)];
+      const chosen = pool[pick(pool.length)];
       usedWords.add(chosen.word);
       return chosen;
     });
     // Four choices: the real theme plus three others, shuffled.
     const decoys = THREAD_THEMES.filter((t) => t !== theme).slice();
     for (let i = decoys.length - 1; i > 0; i--) {
-      const j = crypto.randomInt(0, i + 1);
+      const j = pick(i + 1);
       [decoys[i], decoys[j]] = [decoys[j], decoys[i]];
     }
     const options = [theme, ...decoys.slice(0, 3)];
     for (let i = options.length - 1; i > 0; i--) {
-      const j = crypto.randomInt(0, i + 1);
+      const j = pick(i + 1);
       [options[i], options[j]] = [options[j], options[i]];
     }
     return { theme, options, words, step: 0, phase: "words", picks: {}, results: [] };
@@ -434,6 +478,8 @@ export class GameManager {
     hardMode?: boolean;
     threadMode?: boolean;
     insiderMode?: boolean;
+    /** The player's local date (YYYY-MM-DD) to play that day's Daily Thread, solo only. */
+    dailyDate?: string;
   }): { room: Room; playerToken: string; playerId: string } {
     const mode: GameMode =
       opts.mode === "local" ? "local" : opts.mode === "solo" ? "solo" : "online";
@@ -446,9 +492,23 @@ export class GameManager {
       opts.insiderMode === true && opts.mode !== "local" && opts.mode !== "solo" &&
       Math.floor(Number(opts.maxPlayers) || 2) >= INSIDER_MIN_PLAYERS;
     // One special mode at a time.
-    const threadMode = opts.threadMode === true && !insiderMode;
+    let daily: Room["daily"] = null;
+    if (opts.dailyDate !== undefined) {
+      const number = opts.mode === "solo" ? dailyNumber(String(opts.dailyDate)) : null;
+      if (number === null) {
+        throw new GameError("That Daily Thread isn't available", 400, "DAILY_UNAVAILABLE");
+      }
+      daily = { date: String(opts.dailyDate), number };
+    }
+    const threadMode = (opts.threadMode === true || daily !== null) && !insiderMode;
     const usedWords = new Set<string>();
-    const thread = threadMode ? this.buildThread(usedWords) : null;
+    let thread: ThreadState | null = null;
+    if (daily) {
+      thread = this.buildDailyThread(daily.date);
+      for (const w of thread.words) usedWords.add(w.word);
+    } else if (threadMode) {
+      thread = this.buildThread(usedWords);
+    }
     // A thread always climbs 4 → 8, so length and ladder are fixed.
     const wordLength: WordLength = thread
       ? THREAD_LENGTHS[0]
@@ -512,6 +572,7 @@ export class GameManager {
       createdAt: now,
       updatedAt: now,
       thread,
+      daily,
       insider: null,
       insiderMode,
     };
@@ -834,7 +895,8 @@ export class GameManager {
         throw new GameError("Name the thread's theme first", 400, "THREAD_THEME_PENDING");
       }
       if (t.phase === "done") {
-        // Start a fresh thread back at four letters.
+        // Start a fresh thread back at four letters (the daily is one per day).
+        room.daily = null;
         room.thread = this.buildThread(room.usedWords);
       } else {
         t.step += 1;
@@ -1123,6 +1185,7 @@ export class GameManager {
       availableLengths: VALID_LENGTHS,
       puzzleCounts,
       thread: this.publicThread(room),
+      daily: room.daily,
       insider: this.publicInsider(room, viewerToken),
       insiderMode: room.insiderMode,
     };

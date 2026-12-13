@@ -173,6 +173,7 @@ export function createServer(opts?: { port?: number; bank?: WordBank; publicDir?
               hardMode?: boolean;
               threadMode?: boolean;
               insiderMode?: boolean;
+              dailyDate?: string;
             }>(req);
             const created = manager.createRoom(body);
             return jsonResponse(

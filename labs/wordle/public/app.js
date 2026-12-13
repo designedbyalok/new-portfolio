@@ -629,6 +629,7 @@ function showLobbyView() {
     $("btn-history").classList.add("hidden");
     $("btn-share-modal").classList.add("hidden");
     $("header-subtitle").textContent = "";
+    renderDailyCard();
     requestAnimationFrame(() => updateGlider(document.querySelector(".mode-tabs"), true));
   });
 }
@@ -778,6 +779,124 @@ function renderInsiderPanel(room) {
   renderRoundScores(room);
 }
 
+// ---------- Daily Thread ----------
+// One shared thread a day. The puzzle is the player's local date; the server
+// builds the same thread for everyone. Results stay on this device.
+
+const DAILY_EPOCH = "2026-12-13";
+
+function localDate() {
+  return new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD in local time
+}
+
+function dailyNumberFor(date) {
+  const t = Date.parse(`${date}T00:00:00Z`);
+  return Math.round((t - Date.parse(`${DAILY_EPOCH}T00:00:00Z`)) / 86400000) + 1;
+}
+
+function dailyResult(date) {
+  try {
+    return JSON.parse(localStorage.getItem(`gw_daily_result_${date}`) || "null");
+  } catch {
+    return null;
+  }
+}
+
+function dailyShareText(r) {
+  const squares = r.slots.map((st) => (st === "won" ? "🟩" : "⬛")).join("");
+  const guesses = r.guesses.map((g, i) => (r.slots[i] === "won" ? g : "–")).join("·");
+  return [
+    `Guesswork · Daily Thread #${r.number}`,
+    `${squares}  Theme ${r.themeCorrect ? "✓" : "✗"}`,
+    `4·5·6·7·8 letters in ${guesses} guesses`,
+    "guesswork.designedbyalok.com",
+  ].join("\n");
+}
+
+async function shareDaily(r) {
+  const text = dailyShareText(r);
+  if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
+    try {
+      await navigator.share({ text });
+      return;
+    } catch {
+      // Cancelled or unavailable: fall back to copying.
+    }
+  }
+  copyText(text, "Result copied");
+}
+
+function renderDailyCard() {
+  const card = $("daily-card");
+  if (!card) return;
+  const date = localDate();
+  const number = dailyNumberFor(date);
+  const done = dailyResult(date);
+  const inProgress = !done && localStorage.getItem(`gw_daily_room_${date}`);
+  card.classList.toggle("done", Boolean(done));
+  if (done) {
+    const squares = done.slots.map((st) => `<i class="${st === "won" ? "won" : "lost"}"></i>`).join("");
+    card.innerHTML = `
+      <svg class="i"><use href="#i-calendar"/></svg>
+      <span class="dc-copy"><strong>Daily Thread #${number}</strong><span class="dc-result">${squares}<em>Theme ${done.themeCorrect ? "✓" : "✗"}</em></span></span>
+      <span class="dc-action"><svg class="i i-sm"><use href="#i-share"/></svg>Share</span>`;
+  } else {
+    card.innerHTML = `
+      <svg class="i"><use href="#i-calendar"/></svg>
+      <span class="dc-copy"><strong>Daily Thread #${number}</strong><span>Today's five words, one hidden theme</span></span>
+      <span class="dc-action">${inProgress ? "Continue" : "Play"}<svg class="i i-sm"><use href="#i-arrow-right"/></svg></span>`;
+  }
+}
+
+async function startDaily() {
+  const date = localDate();
+  const done = dailyResult(date);
+  if (done) return shareDaily(done);
+  // Resume today's game if it's still around, rather than starting over.
+  const savedCode = localStorage.getItem(`gw_daily_room_${date}`);
+  const saved = savedCode && getRoomSession(savedCode);
+  if (saved?.token) {
+    try {
+      const joined = await apiFetch(`/api/rooms/${savedCode}/join`, {
+        method: "POST",
+        body: JSON.stringify({ playerToken: saved.token }),
+      });
+      await enterRoom(joined.room, joined.playerToken, joined.playerId);
+      return;
+    } catch {
+      // The room has expired: start today's thread again.
+    }
+  }
+  try {
+    const name = $("solo-p1-name").value.trim() || localStorage.getItem("wd_player_name") || "You";
+    const res = await apiFetch("/api/rooms", {
+      method: "POST",
+      body: JSON.stringify({ mode: "solo", dailyDate: date, player1Name: name }),
+    });
+    localStorage.setItem(`gw_daily_room_${date}`, res.room.code);
+    await enterRoom(res.room, res.playerToken, res.playerId);
+  } catch (err) {
+    showToast(err.message, 2500);
+  }
+}
+
+function saveDailyResult(room) {
+  const d = room.daily;
+  const t = room.thread;
+  if (!d || !t || t.phase !== "done" || dailyResult(d.date)) return;
+  const threadRounds = room.history.slice(-t.total);
+  localStorage.setItem(
+    `gw_daily_result_${d.date}`,
+    JSON.stringify({
+      number: d.number,
+      slots: t.slots.map((sl) => sl?.status || "revealed"),
+      guesses: threadRounds.map((h) => h.attempts),
+      themeCorrect: t.picks?.[state.playerId] === t.theme,
+      theme: t.theme,
+    }),
+  );
+}
+
 // ---------- The Thread ----------
 
 const THREAD_WORDS = ["first", "second", "third", "fourth", "fifth"];
@@ -804,7 +923,7 @@ function renderThreadStrip() {
   // During the theme round the strip always offers a way back to the picker
   // (after a refresh, a rejoin, or closing the sheet).
   const label = t.phase === "words"
-    ? `<span class="ts-label">Word ${t.step + 1} of ${t.total} · all share a theme</span>`
+    ? `<span class="ts-label">${room.daily ? `Daily #${room.daily.number} · ` : ""}Word ${t.step + 1} of ${t.total} · all share a theme</span>`
     : t.phase === "theme"
       ? (sheetOpen ? `<span class="ts-label">Name the theme</span>` : `<button type="button" class="ts-action" data-open-theme>Name the theme →</button>`)
       : `<span class="ts-label">Theme: ${escapeHtml(t.theme || "")}</span>`;
@@ -860,19 +979,33 @@ function renderThreadPanel(room) {
         ${t.options.map((o) => `<button type="button" class="tp-option" data-theme-option="${escapeHtml(o)}" ${mine ? "" : "disabled"}>${escapeHtml(o)}</button>`).join("")}
       </div>`;
   } else {
+    // Celebrate once per thread on every screen that earned it: yours online,
+    // anyone's on a shared screen. Runs however the result arrives.
+    if (state.threadCelebrated !== room.roundNumber) {
+      state.threadCelebrated = room.roundNumber;
+      const picks = t.picks || {};
+      const earned = room.mode === "local" ? Object.values(picks).includes(t.theme) : picks[state.playerId] === t.theme;
+      if (earned) {
+        playWinChord();
+        spawnConfetti();
+      }
+    }
     nextBtn.classList.remove("hidden");
-    nextBtn.querySelector("span").textContent = "Start a new thread";
+    nextBtn.querySelector("span").textContent = room.daily ? "Keep playing: a random thread" : "Start a new thread";
+    if (room.daily) saveDailyResult(room);
     const results = room.players.map((p) => {
       const pick = t.picks?.[p.id];
       const right = pick === t.theme;
       return `<li class="${right ? "right" : "wrong"}"><span>${escapeHtml(room.mode === "solo" ? "You" : p.name)}</span><span>${pick ? escapeHtml(pick) : "—"}</span><strong>${right ? `+${t.bonus}` : "0"}</strong></li>`;
     }).join("");
+    const dailyRes = room.daily ? dailyResult(room.daily.date) : null;
     body = `
       <p class="tp-lede">The thread was</p>
       <div class="tp-theme">${escapeHtml(t.theme)}</div>
-      <ul class="tp-results">${results}</ul>`;
+      <ul class="tp-results">${results}</ul>
+      ${dailyRes ? `<button type="button" class="btn btn-outline tp-share" data-share-daily><svg class="i"><use href="#i-share"/></svg>Share Daily #${dailyRes.number}</button>` : ""}`;
   }
-  panel.innerHTML = `<span class="eyebrow">The Thread</span><div class="tp-chips">${chips}</div>${body}`;
+  panel.innerHTML = `<span class="eyebrow">${room.daily ? `Daily Thread #${room.daily.number}` : "The Thread"}</span><div class="tp-chips">${chips}</div>${body}`;
   renderRoundScores(room);
 }
 
@@ -1075,7 +1208,9 @@ function renderTurnBanner() {
     const attemptNo = room.status === "playing" ? room.guesses.length + 1 : room.guesses.length;
     banner.classList.add("turn-p1");
     textEl.textContent = room.thread && room.thread.phase === "words"
-      ? `Word ${room.thread.step + 1}/${room.thread.total} · Guess ${attemptNo} · ${solved} pts`
+      ? (room.daily
+        ? `Daily #${room.daily.number} · Guess ${attemptNo}`
+        : `Word ${room.thread.step + 1}/${room.thread.total} · Guess ${attemptNo}`)
       : `Round ${room.roundNumber} · Guess ${attemptNo} · ${solved} solved`;
     animateBannerText(textEl, prevText);
     return;
@@ -1553,6 +1688,9 @@ async function enterRoom(room, token, playerId) {
   saveRoomSession(room.code, token, playerId);
   connectWebSocket(room.code);
   renderGame();
+  // Results decided before this visit don't celebrate again.
+  if (room.thread?.phase === "done") state.threadCelebrated = room.roundNumber;
+  if (room.insider?.phase === "done") state.insiderCelebrated = room.roundNumber;
   // Rejoining a finished round (or a thread's theme round) brings back the
   // sheet, which is where the next round is started from.
   if (room.status !== "playing") {
@@ -2039,6 +2177,13 @@ function setupEventListeners() {
   strip.addEventListener("pointerdown", (e) => { if (e.target.closest("[data-hold-reveal]")) peek(true); });
   ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => strip.addEventListener(ev, () => peek(false)));
 
+  $("daily-card").addEventListener("click", startDaily);
+  $("thread-panel").addEventListener("click", (e) => {
+    if (!e.target.closest("[data-share-daily]") || !state.room?.daily) return;
+    const r = dailyResult(state.room.daily.date);
+    if (r) shareDaily(r);
+  });
+
   $("hints-tray").addEventListener("click", () => {
     $("hints-tray").classList.toggle("expanded");
   });
@@ -2063,18 +2208,6 @@ function setupEventListeners() {
         }),
       });
       handleIncomingRoomState(res.room);
-      const t = res.room.thread;
-      if (t?.phase === "done") {
-        // Celebrate a correct call: yours, or anyone's on a shared screen.
-        const picks = t.picks || {};
-        const celebrate = res.room.mode === "local"
-          ? Object.values(picks).includes(t.theme)
-          : picks[state.playerId] === t.theme;
-        if (celebrate) {
-          playWinChord();
-          spawnConfetti();
-        }
-      }
     } catch (err) {
       showToast(err.message);
       renderThreadPanel(state.room);
@@ -2292,6 +2425,7 @@ async function init() {
   }
   setupEventListeners();
   updateLobbyUIState();
+  renderDailyCard();
   updateGlider(document.querySelector(".mode-tabs"), true);
   document.fonts?.ready.then(() => updateGlider(document.querySelector(".mode-tabs"), true));
   window.addEventListener("resize", () => document.querySelectorAll(".segmented").forEach((seg) => updateGlider(seg, true)));
