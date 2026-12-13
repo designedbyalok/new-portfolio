@@ -6,6 +6,8 @@ import Layout from "../../layouts/Layout.astro";
 import TopBar from "../../components/TopBar.astro";
 import GazePortrait from "../../components/GazePortrait.astro";
 import EyeContactModal from "../../components/EyeContactModal.astro";
+import GuessworkPreview from "../../components/GuessworkPreview.astro";
+
 ---
 
 <Layout
@@ -45,6 +47,25 @@ import EyeContactModal from "../../components/EyeContactModal.astro";
           <p class="idea-credit">
             Inspired by <a href="https://x.com/dahbiahmed" target="_blank" rel="noopener noreferrer">@dahbiahmed</a> on X.
           </p>
+        </div>
+      </li>
+
+      <li class="idea animate a5">
+        <GuessworkPreview href="/ideas/guesswork" label="Open" />
+        <div class="idea-meta">
+          <h2 class="idea-name"><a href="/ideas/guesswork">Guesswork</a></h2>
+          <p class="idea-desc">
+            A word game you play in turns, built on the Wordle formula and pulled
+            apart to make it social. Go solo, or share a link and trade guesses on
+            one board with up to eight friends.
+          </p>
+          <p class="idea-credit">
+            Inspired by <a href="https://www.nytimes.com/games/wordle/index.html" target="_blank" rel="noopener noreferrer">Wordle</a> from The New York Times.
+          </p>
+          <a class="idea-link" href="/ideas/guesswork">
+            Read the story
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+          </a>
         </div>
       </li>
     </ul>
@@ -155,6 +176,31 @@ import EyeContactModal from "../../components/EyeContactModal.astro";
     font-size: var(--text-base);
     color: var(--fg-secondary);
     line-height: 1.6;
+  }
+  .idea-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    font-size: var(--text-sm);
+    color: var(--fg);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+  .idea-link:hover {
+    background: var(--hover-bg);
+  }
+  .idea-link svg {
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .idea-link:hover svg {
+    transform: translateX(3px);
+  }
+  .idea-name a {
+    color: inherit;
+    text-decoration: none;
   }
   .idea-credit {
     margin: 4px 0 0;

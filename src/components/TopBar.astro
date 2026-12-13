@@ -99,6 +99,125 @@ const navItems = [
 </div>
 
 <script>
+  // Theme change with glimm (https://glimm.dev): a WebGL band in the brand
+  // gradient sweeps away from the toggle and the new theme is revealed behind
+  // it. The band canvas has its own view-transition layer so it stays above
+  // both snapshots. No WebGL → circular ripple; no View Transitions or reduced
+  // motion → instant switch. glimm is loaded on first use, not with the page.
+  const BRAND_SWEEP = ["#8c5ae2", "#ff1597", "#ff892a"];
+
+  // Reveal keyframes that track glimm's band: the band sits at
+  // axisMin + (start + (end - start) * eased) * L along its travel axis
+  // (glimm's travelRange for a full-viewport canvas), so the circle's radius is
+  // that distance measured from the tap point. Sampled into WAAPI keyframes.
+  function bandRevealKeyframes(
+      glimm: typeof import("glimm"),
+      { x, y, W, H, bandTight, curve, easing, steps = 48 }: { x: number; y: number; W: number; H: number; bandTight: number; curve: number; easing: (p: number) => number; steps?: number },
+    ): Keyframe[] {
+    const dir = glimm.travelVector("origin", [x / W, y / H], W, H);
+    const frame = glimm.travelFrame(dir, W, H);
+    const overscan = Math.max(0.2, Math.sqrt(4.6 / Math.max(0.1, bandTight)));
+    const start = -0.2;
+    const end = 1 + overscan + Math.max(0, curve);
+    // The revealed side is everything behind the band's front: a half-plane
+    // drawn as a 4-point polygon (same point count every frame, so it tweens).
+    const K = 4 * Math.hypot(W, H);
+    const perp: [number, number] = [-dir[1], dir[0]];
+    const frames: Keyframe[] = [];
+    for (let i = 0; i <= steps; i++) {
+      const e = easing(i / steps);
+      const along = frame.axisMin + (start + (end - start) * e) * frame.L;
+      const qx = dir[0] * along, qy = dir[1] * along;
+      const pts = [
+        [qx + perp[0] * K, qy + perp[1] * K],
+        [qx - perp[0] * K, qy - perp[1] * K],
+        [qx - perp[0] * K - dir[0] * K, qy - perp[1] * K - dir[1] * K],
+        [qx + perp[0] * K - dir[0] * K, qy + perp[1] * K - dir[1] * K],
+      ];
+      frames.push({ clipPath: `polygon(${pts.map(([px, py]) => `${px.toFixed(1)}px ${py.toFixed(1)}px`).join(", ")})` });
+    }
+    return frames;
+  }
+
+  // One sweep at a time: a second tap mid-sweep just switches instantly, so two
+  // canvases never share the view-transition name (the browser would abort).
+  let sweeping = false;
+
+  async function sweepTheme(apply: () => void, origin: { x: number; y: number }, toDark: boolean) {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduce || sweeping) {
+      apply();
+      return;
+    }
+    sweeping = true;
+    document.querySelectorAll(".glimm-canvas").forEach((c) => c.remove());
+    const root = document.documentElement;
+    const glimm = await import("glimm").catch(() => null);
+    const canvas = document.createElement("canvas");
+    canvas.className = "glimm-canvas";
+    document.body.appendChild(canvas);
+    const ctrl = glimm?.createShader({ canvas, curve: 0, waveAmount: 0.8, rippleAmount: 1.6, swellAmount: 0.8 }) ?? null;
+
+    if (!glimm || !ctrl) {
+      canvas.remove();
+      sweeping = false;
+      const { x, y } = origin;
+      const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.classList.add("theme-ripple");
+      const vt = document.startViewTransition(apply);
+      vt.ready
+        .then(() => {
+          root.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+            { duration: 650, easing: "cubic-bezier(0.32, 0.72, 0, 1)", pseudoElement: "::view-transition-new(root)" },
+          );
+        })
+        .catch(() => {});
+      vt.finished.finally(() => root.classList.remove("theme-ripple"));
+      return;
+    }
+
+    // glimm 0.5's `origin` direction: the band starts at the toggle and spreads
+    // outward with a rippling edge (`waveAmount`, `rippleAmount`). The new theme
+    // is revealed right behind the band's front, so it reads as one motion.
+    const { x, y } = origin;
+    const sweepMs = 1250;
+    const bandTight = 18;
+    const curve = 0;
+    const easing = glimm.cubicBezier(0.33, 0.1, 0.25, 1);
+    const reveal = bandRevealKeyframes(glimm, { x, y, W: innerWidth, H: innerHeight, bandTight, curve, easing });
+    root.classList.add("theme-glimm");
+    const vt = document.startViewTransition(apply);
+    vt.ready
+      .then(() => {
+        root.animate(reveal, { duration: sweepMs, easing: "linear", pseudoElement: "::view-transition-new(root)" });
+      })
+      .catch(() => {});
+    vt.finished.finally(() => root.classList.remove("theme-glimm"));
+    // Safety net if the sweep never reports completion.
+    setTimeout(() => {
+      sweeping = false;
+      canvas.remove();
+    }, 4000);
+
+    glimm.playSweep(ctrl, {
+      palette: glimm.accentChain(BRAND_SWEEP),
+      direction: "origin",
+      origin: [x / innerWidth, y / innerHeight],
+      sweepMs,
+      easing,
+      waveAmount: 0.8,
+      rippleAmount: 1.6,
+      bandTight,
+      brightness: toDark ? 0.85 : 1,
+      onComplete: () => {
+        ctrl.destroy();
+        canvas.remove();
+        sweeping = false;
+      },
+    });
+  }
+
   function setupTheme() {
     const toggle = document.getElementById("themeToggle");
     const html = document.documentElement;
@@ -108,13 +227,20 @@ const navItems = [
     const newToggle = toggle.cloneNode(true) as HTMLButtonElement;
     toggle.parentNode?.replaceChild(newToggle, toggle);
 
-    newToggle.addEventListener("click", () => {
+    newToggle.addEventListener("click", (event: MouseEvent) => {
       const current = html.getAttribute("data-theme");
       const next = current === "dark" ? "light" : "dark";
-      html.setAttribute("data-theme", next);
-      try {
-        localStorage.setItem("theme", next);
-      } catch (e) {}
+      const apply = () => {
+        html.setAttribute("data-theme", next);
+        try {
+          localStorage.setItem("theme", next);
+        } catch (e) {}
+      };
+      const r = newToggle.getBoundingClientRect();
+      const origin = event.clientX || event.clientY
+        ? { x: event.clientX, y: event.clientY }
+        : { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+      sweepTheme(apply, origin, next === "dark");
     });
     newToggle.addEventListener("keydown", (e: KeyboardEvent) => {
       if (e.key === "Enter" || e.key === " ") {

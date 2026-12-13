@@ -1,0 +1,240 @@
+---
+// Guesswork — the ideas-page preview. A looping, CSS-only mini board: two
+// players take turns (purple, then orange), tiles flip in, and the solving row
+// catches the brand-gradient glimmer. Links out to the standalone game, which
+// lives on its own subdomain (see labs/wordle) so it never weighs on this site.
+interface Props {
+  href: string;
+  /** Hover pill text. */
+  label?: string;
+  /** Open in a new tab (the game itself) vs. same tab (the detail page). */
+  newTab?: boolean;
+  /** Full-width hero variant for the detail page. */
+  wide?: boolean;
+}
+const { href, label = "Open", newTab = false, wide = false } = Astro.props;
+
+type S = "c" | "p" | "a";
+const rows: { who: "A" | "M"; word: string; marks: S[] }[] = [
+  { who: "A", word: "STORE", marks: ["p", "a", "a", "a", "p"] },
+  { who: "M", word: "GEESE", marks: ["c", "p", "c", "c", "a"] },
+  { who: "A", word: "GUESS", marks: ["c", "c", "c", "c", "c"] },
+];
+---
+
+<a
+  class:list={["gw-trigger", { "gw-wide": wide }]}
+  href={href}
+  target={newTab ? "_blank" : undefined}
+  rel={newTab ? "noopener" : undefined}
+  aria-label={newTab ? "Play Guesswork (opens in a new tab)" : "Read about Guesswork"}
+>
+  <div class="gw-stage" aria-hidden="true">
+    <div class="gw-board">
+      {
+        rows.map((row, r) => (
+          <div class="gw-row" style={`--r:${r}`}>
+            <span class={`gw-who gw-who-${row.who}`}>{row.who}</span>
+            {row.word.split("").map((ch, c) => (
+              <span class="gw-slot">
+                <span class={`gw-tile gw-${row.marks[c]}${r === 2 ? " gw-win" : ""}`} style={`--c:${c}`}>
+                  {ch}
+                </span>
+              </span>
+            ))}
+          </div>
+        ))
+      }
+      <div class="gw-row gw-row-empty">
+        <span class="gw-who gw-who-ghost"></span>
+        {Array.from({ length: 5 }).map(() => <span class="gw-slot" />)}
+      </div>
+    </div>
+  </div>
+  <span class="gw-play">
+    {label}
+    {newTab ? (
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" /></svg>
+    ) : (
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+    )}
+  </span>
+</a>
+
+<style>
+  .gw-trigger {
+    --gw-correct: #6aaa64;
+    --gw-present: #c9b458;
+    --gw-absent: #787c7e;
+    --gw-period: 9s;
+    display: block;
+    position: relative;
+    width: min(420px, 100%);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--fg);
+  }
+  :global([data-theme="dark"]) .gw-trigger {
+    --gw-correct: #538d4e;
+    --gw-present: #b59f3b;
+    --gw-absent: #3a3a3c;
+  }
+  .gw-wide {
+    width: 100%;
+  }
+  .gw-wide .gw-stage {
+    aspect-ratio: 16 / 10;
+  }
+  @media (max-width: 640px) {
+    .gw-wide .gw-stage { aspect-ratio: 1 / 1; }
+  }
+  .gw-trigger:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 4px;
+  }
+
+  .gw-stage {
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background:
+      radial-gradient(120% 80% at 0% 0%, color-mix(in oklab, #8c5ae2 12%, transparent), transparent 60%),
+      radial-gradient(120% 80% at 100% 100%, color-mix(in oklab, #ff892a 12%, transparent), transparent 60%),
+      var(--tag-bg);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .gw-trigger:hover .gw-stage {
+    transform: scale(1.01);
+  }
+
+  .gw-board {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    /* the tag column on the left is balanced by the same space on the right */
+    padding-right: 30px;
+  }
+  .gw-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .gw-who {
+    width: 22px;
+    height: 22px;
+    margin-right: 1px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+    font-weight: 600;
+    color: #fff;
+    opacity: 0;
+    transform: scale(0.4);
+    animation: gwTag var(--gw-period) cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+    animation-delay: calc(var(--r) * 2.2s);
+  }
+  .gw-who-A { background: #8c5ae2; }
+  .gw-who-M { background: #f97a1f; }
+  .gw-who-ghost { animation: none; }
+
+  .gw-slot {
+    width: clamp(38px, 11vw, 54px);
+    aspect-ratio: 1;
+    border-radius: 3px;
+    border: 2px solid var(--border);
+    perspective: 400px;
+  }
+  .gw-tile {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    margin: -2px;
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+    border-radius: 3px;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: clamp(16px, 4.6vw, 22px);
+    color: #fff;
+    overflow: hidden;
+    opacity: 0;
+    animation: gwFlip var(--gw-period) ease-in-out infinite;
+    animation-delay: calc(var(--r) * 2.2s + var(--c) * 0.13s);
+  }
+  .gw-c { background: var(--gw-correct); }
+  .gw-p { background: var(--gw-present); }
+  .gw-a { background: var(--gw-absent); }
+
+  /* The solving row picks up the portfolio gradient as a light sweep. */
+  .gw-win::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.6) 46%, rgba(255, 21, 151, 0.35) 52%, transparent 66%);
+    background-size: 260% 100%;
+    background-position: 130% 0;
+    mix-blend-mode: soft-light;
+    animation: gwGlimmer var(--gw-period) ease-in-out infinite;
+    animation-delay: calc(var(--c) * 0.08s);
+  }
+
+  @keyframes gwFlip {
+    0% { opacity: 0; transform: rotateX(90deg); }
+    3% { opacity: 1; transform: rotateX(-14deg); }
+    5% { transform: rotateX(0); }
+    80% { opacity: 1; transform: rotateX(0); }
+    86%, 100% { opacity: 0; transform: rotateX(0) translateY(4px); }
+  }
+  @keyframes gwTag {
+    0% { opacity: 0; transform: scale(0.4); }
+    3%, 80% { opacity: 1; transform: scale(1); }
+    86%, 100% { opacity: 0; transform: scale(0.6); }
+  }
+  @keyframes gwGlimmer {
+    0%, 62% { background-position: 130% 0; }
+    76%, 100% { background-position: -130% 0; }
+  }
+
+  .gw-play {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--chrome-btn-bg);
+    backdrop-filter: blur(2.5px);
+    -webkit-backdrop-filter: blur(2.5px);
+    color: var(--fg);
+    font-size: 12px;
+    line-height: 1;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .gw-trigger:hover .gw-play,
+  .gw-trigger:focus-visible .gw-play {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  /* Touch screens have no hover: keep the affordance visible. */
+  @media (hover: none) {
+    .gw-play { opacity: 1; transform: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gw-tile, .gw-who { animation: none; opacity: 1; transform: none; }
+    .gw-win::after { animation: none; }
+    .gw-play { transition: none; }
+  }
+</style>

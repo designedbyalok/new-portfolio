@@ -1,0 +1,290 @@
+---
+// Guesswork — the idea's own page: preview, the thinking behind it, the rules,
+// what's built in, and a way out to the game itself (which runs on its own
+// subdomain from labs/wordle, so it never weighs on this site).
+import Layout from "../../layouts/Layout.astro";
+import TopBar from "../../components/TopBar.astro";
+import TableOfContents from "../../components/TableOfContents.astro";
+import GuessworkPreview from "../../components/GuessworkPreview.astro";
+
+const playUrl =
+  import.meta.env.PUBLIC_GUESSWORK_URL ??
+  (import.meta.env.DEV ? "http://localhost:3210" : "https://guesswork.designedbyalok.com");
+
+const summary =
+  "A word game you play in turns. It keeps the daily-word-puzzle feel everyone knows, but plays one shared board with friends, over a link or on one phone.";
+
+const features = [
+  { title: "Solo, Duo or Group", text: "Play alone, head-to-head, or with up to eight players in one room." },
+  { title: "Share a link", text: "Every room gets a six-character code and an invite link. Friends join with their own name and turns sync live over WebSockets." },
+  { title: "Pass and play", text: "No second device? Everyone plays on one screen and the turn passes around the table." },
+  { title: "Unlimited attempts", text: "The board starts at six rows and keeps growing until someone gets it. Nobody gets locked out." },
+  { title: "4 → 8 letter ladder", text: "Pick a length from Warm-up (4) to Master (8), or let the ladder add a letter every round." },
+  { title: "Three tiers of hints", text: "A category, then a clue, then one letter placed on the board. Every word in the bank (around 1,200) was picked with its own hint." },
+  { title: "Live presence", text: "In online rooms you see when the other player is typing, and players reconnect after a refresh." },
+  { title: "Round recap", text: "Each round ends with the word, its meaning, the score, and a copyable emoji grid. Match history keeps every round." },
+  { title: "Made for phones", text: "The board sizes itself to the screen, the keyboard runs edge to edge, and menus are bottom sheets you can swipe away. Haptic taps, a key preview bubble and sounds made in the browser." },
+  { title: "Light, dark and system", text: "Switching themes plays a WebGL sweep in the brand gradient (built with glimm) that reveals the new theme behind it. There's also a colour-blind friendly high-contrast mode." },
+];
+---
+
+<Layout
+  title="Guesswork — Alok Kumar"
+  description={summary}
+  article={true}
+>
+  <div class="container container-content page detail-page gw-page" style="align-items: flex-start; justify-content: flex-start;">
+    <TopBar />
+    <TableOfContents />
+    <div class="back-wrapper animate a1">
+      <a class="back-link-circle" href="/ideas" aria-label="Back to Ideas">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </a>
+    </div>
+
+    <div class="pill-wrapper animate a4">
+      <a class="link-pill" href={playUrl} target="_blank" rel="noopener" aria-label="Play Guesswork (opens in a new tab)">
+        <span class="pill-label">Play the game</span> <span class="pill-icon">↗</span>
+      </a>
+    </div>
+
+    <header class="post-header">
+      <h1 class="post-title animate a1">Guesswork</h1>
+      <p class="post-date animate a2">Idea · Game design &amp; engineering · 2026</p>
+      <p class="post-summary animate a3">{summary}</p>
+      <a class="link-pill animate a4" href={playUrl} target="_blank" rel="noopener" aria-label="Play Guesswork (opens in a new tab)">
+        <span class="pill-label">Play the game</span> <span class="pill-icon">↗</span>
+      </a>
+    </header>
+
+    <div class="gw-hero animate a4">
+      <GuessworkPreview href={playUrl} label="Play" newTab wide />
+    </div>
+
+    <figure class="gw-shots animate a5">
+      <img src="/ideas/guesswork/lobby.jpg" alt="Guesswork lobby: choose Solo, Duo, Group or Join, pick how you are playing and start" loading="lazy" decoding="async" width="508" height="1100" />
+      <img src="/ideas/guesswork/duo.jpg" alt="A pass-and-play duo game in progress, each row tagged with the player who guessed it" loading="lazy" decoding="async" width="508" height="1100" />
+      <img src="/ideas/guesswork/duo-dark.jpg" alt="The same game in dark mode" loading="lazy" decoding="async" width="508" height="1100" />
+      <figcaption>The lobby, a pass-and-play duo mid-round, and dark mode.</figcaption>
+    </figure>
+
+    <div class="prose animate a6">
+      <h2>Why I built it</h2>
+      <p>
+        Word puzzles became a daily habit for a lot of us, but they're played alone. The fun
+        part came afterwards, when we compared grids in the group chat. I wanted that
+        conversation to happen <em>during</em> the game, so the question became: what if we all
+        played the same board?
+      </p>
+      <p>
+        That one change raised a set of design problems. With six tries, a shared board ends
+        after three turns each, so attempts had to be unlimited. A turn-based game is no fun if
+        one player is stuck, so I added hints in tiers: a little help at a time, instead of the
+        answer. And a mixed group needs a range of difficulty, so words climb from four
+        letters to eight.
+      </p>
+      <p>
+        I kept the parts everyone already knows: the green, yellow and grey tiles, the flip, the
+        full-width keyboard with its ENTER key. Nobody should need a tutorial. Everything new sits
+        around the board, in a quieter layer: who's playing, whose turn it is, how close each
+        player got.
+      </p>
+
+      <h2>How to play</h2>
+      <p>Guess the hidden word. After each guess the tiles change colour to show how close you were.</p>
+
+      <div class="gw-rules not-prose">
+        <div class="gw-rule">
+          <div class="gw-tiles"><span class="gw-t gw-tc">W</span><span class="gw-t">E</span><span class="gw-t">A</span><span class="gw-t">R</span><span class="gw-t">Y</span></div>
+          <p><strong>Green</strong> means the letter is in the word, in the right spot.</p>
+        </div>
+        <div class="gw-rule">
+          <div class="gw-tiles"><span class="gw-t">P</span><span class="gw-t gw-tp">I</span><span class="gw-t">L</span><span class="gw-t">L</span><span class="gw-t">S</span></div>
+          <p><strong>Yellow</strong> means it's in the word, in a different spot.</p>
+        </div>
+        <div class="gw-rule">
+          <div class="gw-tiles"><span class="gw-t">V</span><span class="gw-t">A</span><span class="gw-t">G</span><span class="gw-t gw-ta">U</span><span class="gw-t">E</span></div>
+          <p><strong>Grey</strong> means it isn't in the word at all.</p>
+        </div>
+      </div>
+
+      <ul>
+        <li><strong>Take turns.</strong> Players take one guess each, in order. Every row is tagged with the player who guessed it, so everyone builds on everyone else's clues.</li>
+        <li><strong>Solve it to score.</strong> Whoever guesses the word wins the round and a point. During the round, a meter tracks who has found more letters (a green is worth 2, a yellow 1).</li>
+        <li><strong>No limit on guesses.</strong> The board keeps adding rows until someone solves it, or the group gives up and reveals the word.</li>
+        <li><strong>Hints.</strong> Up to three per word, shared by the room: the category, then a clue, then one letter on the board.</li>
+        <li><strong>Word length.</strong> Choose 4 to 8 letters before the first guess. With the ladder on, each new round adds a letter.</li>
+        <li><strong>Hard mode.</strong> Optional. Any green or yellow letter you've found has to appear in your later guesses.</li>
+      </ul>
+
+      <h2>What's built in</h2>
+    </div>
+
+    <ul class="gw-features animate a7">
+      {features.map((f) => (
+        <li>
+          <h3>{f.title}</h3>
+          <p>{f.text}</p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="prose animate a7" style="margin-top: 8px;">
+      <h2>Under the hood</h2>
+      <p>
+        It's one small Bun server with no framework. It serves the page, a short REST API and a
+        WebSocket channel for each room, and the game rules live in a single engine file with
+        tests. The front end is plain HTML, CSS and JavaScript, and the sounds are generated
+        in the browser, so the game loads instantly on a phone. It runs separately from this
+        site on its own subdomain.
+      </p>
+    </div>
+
+    <div class="gw-cta animate a8">
+      <p>The best way to understand it is to play a round with someone.</p>
+      <a class="link-pill" href={playUrl} target="_blank" rel="noopener" aria-label="Play Guesswork (opens in a new tab)">
+        <span class="pill-label">Play Guesswork</span> <span class="pill-icon">↗</span>
+      </a>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .post-header { margin-bottom: 32px; }
+  .post-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    font-style: italic;
+    font-weight: 500;
+    color: var(--fg);
+    margin-bottom: 0.5rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .post-date {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--fg-secondary);
+    margin-bottom: 0;
+  }
+  .post-summary {
+    margin-top: 16px;
+    font-size: var(--text-base);
+    color: var(--fg-secondary);
+    line-height: 1.6;
+    max-width: 60ch;
+  }
+
+  .gw-hero { width: 100%; }
+
+  .gw-shots {
+    width: 100%;
+    margin: 24px 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .gw-shots img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .gw-shots figcaption {
+    grid-column: 1 / -1;
+    font-size: var(--text-sm);
+    color: var(--fg-secondary);
+    margin-top: 2px;
+  }
+
+  .prose {
+    max-width: 100% !important;
+    width: 100%;
+    margin-top: 40px;
+  }
+  .prose :global(h2) {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .gw-rules {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 1.5em 0;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--tag-bg);
+  }
+  .gw-rule { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .gw-rule p { margin: 0 !important; font-size: var(--text-sm); color: var(--fg-secondary) !important; }
+  .gw-tiles { display: flex; gap: 4px; }
+  .gw-t {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 3px;
+    border: 2px solid var(--border);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--fg);
+  }
+  .gw-tc, .gw-tp, .gw-ta { color: #fff; border-color: transparent; }
+  .gw-tc { background: #6aaa64; }
+  .gw-tp { background: #c9b458; }
+  .gw-ta { background: #787c7e; }
+
+  .gw-features {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .gw-features li {
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: background-color 0.2s ease;
+  }
+  .gw-features li:hover { background: var(--hover-bg); }
+  .gw-features h3 {
+    margin: 0 0 4px;
+    font-size: var(--text-base);
+    font-weight: 500;
+    color: var(--fg);
+  }
+  .gw-features p {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.55;
+    color: var(--fg-secondary);
+  }
+
+  .gw-cta {
+    width: 100%;
+    margin-top: 48px;
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--tag-bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .gw-cta p { margin: 0; color: var(--fg-secondary); }
+
+  @media (max-width: 640px) {
+    .gw-features { grid-template-columns: 1fr; }
+    .gw-shots { gap: 8px; }
+  }
+</style>
