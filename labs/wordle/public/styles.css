@@ -3460,3 +3460,105 @@ html.is-app .toast-stack { top: calc(var(--app-top) + 60px); }
 
 /* Never scroll sideways on a phone. "clip" keeps sticky and fixed parts working. */
 html, body { overflow-x: clip; }
+
+/* =========================================================
+   Hints and giving up
+   ========================================================= */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Tool pills: say what they do */
+.action-pill.hint-pill, .action-pill.giveup-pill { gap: 6px; padding: 0 11px; font-size: 13px; }
+.hint-dots { display: inline-flex; gap: 3px; margin-left: 1px; }
+.hint-dots i {
+  width: 6px; height: 6px; border-radius: 2px;
+  background: var(--t-present);
+  transition: background 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+}
+.hint-dots i.used { background: var(--tag-bg); transform: scale(0.8); }
+.hint-pill.pop { animation: hintPop 0.45s var(--ease-out); }
+@keyframes hintPop { 30% { transform: scale(1.1); } 60% { transform: scale(0.97); } }
+.giveup-pill { color: var(--fg-secondary); }
+@media (max-width: 360px) {
+  .giveup-pill span { display: none; }
+  .action-pill.giveup-pill { width: 32px; padding: 0; justify-content: center; }
+}
+
+/* Hint tray: each hint opens with a small numbered tile, like a letter */
+.hints-tray { background: var(--surface); }
+.hint-item { display: flex; align-items: center; gap: 9px; }
+.hint-num {
+  flex: none;
+  width: 22px; height: 22px; border-radius: 6px;
+  display: grid; place-items: center;
+  font-size: 12px; font-weight: 700; color: #fff;
+  background: var(--t-present);
+}
+.hint-item.tier-3 .hint-num { background: var(--t-correct); }
+.hint-body { display: flex; align-items: baseline; gap: 7px; min-width: 0; flex: 1; }
+.hint-tag {
+  flex: none;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  background: none; color: var(--fg-tertiary);
+}
+.hint-text { min-width: 0; color: var(--fg); }
+.hints-tray:not(.expanded) .hint-item:last-child .hint-text {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.hint-item.new { animation: none; }
+.hint-item.new .hint-num { animation: hintFlip 0.55s var(--ease-out) both; }
+.hint-item.new .hint-body { animation: hintText 0.5s var(--ease-out) 0.25s both; }
+@keyframes hintFlip {
+  0% { transform: rotateX(90deg) scale(0.8); background: var(--tag-bg); }
+  50% { transform: rotateX(0) scale(1.12); }
+  100% { transform: none; }
+}
+@keyframes hintText { from { opacity: 0; transform: translateX(-6px); filter: blur(3px); } }
+.hint-meter { display: none; }
+
+/* The letter hint lands on the board with a glow */
+.tile.hint-ghost.ghost-in { animation: ghostIn 0.7s var(--ease-out); }
+@keyframes ghostIn {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.08); box-shadow: 0 0 0 4px color-mix(in oklab, var(--t-correct) 35%, transparent); }
+}
+
+/* Give-up sheet */
+.giveup-card { text-align: center; align-items: center; }
+.giveup-tiles { display: flex; justify-content: center; gap: 5px; margin: 6px 0 2px; }
+.giveup-tiles i {
+  width: 30px; height: 30px; border-radius: 6px;
+  border: 2px solid var(--tile-empty-border, var(--border));
+  display: grid; place-items: center;
+  animation: giveupTile 0.5s var(--ease-out) var(--d) both;
+}
+.giveup-tiles i::after { content: "?"; font-style: normal; font-weight: 700; font-size: 14px; color: var(--fg-tertiary); }
+@keyframes giveupTile { from { transform: translateY(8px) rotateX(70deg); opacity: 0; } }
+.giveup-next {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; text-align: left;
+  padding: 12px 14px; border-radius: 14px;
+  border: 1.5px dashed color-mix(in oklab, var(--t-present) 60%, var(--border));
+  background: color-mix(in oklab, var(--t-present) 8%, transparent);
+}
+.gn-num {
+  flex: none; width: 30px; height: 30px; border-radius: 7px;
+  display: grid; place-items: center;
+  font-weight: 700; color: #fff; background: var(--t-present);
+  animation: gnWiggle 2.4s var(--ease-out) 0.6s infinite;
+}
+@keyframes gnWiggle { 0%, 80%, 100% { transform: none; } 85% { transform: rotate(-8deg); } 90% { transform: rotate(6deg); } 95% { transform: rotate(-3deg); } }
+.gn-text { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+.gn-text b { font-size: 14px; font-weight: 600; }
+.gn-text span { font-size: 13px; color: var(--fg-secondary); }
+.gn-lock { color: var(--fg-tertiary); flex: none; }
+.giveup-actions { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 4px; }
+.giveup-actions .btn { width: 100%; }
+.giveup-keep { height: 40px; }
+@media (prefers-reduced-motion: reduce) {
+  .gn-num, .giveup-tiles i, .hint-item.new .hint-num, .hint-item.new .hint-body, .tile.hint-ghost { animation: none; }
+}
+@media (max-width: 440px) {
+  .hint-word { display: none; }
+  .action-pill.hint-pill { padding: 0 9px; gap: 5px; }
+  .action-pill.giveup-pill { padding: 0 10px; gap: 5px; }
+}

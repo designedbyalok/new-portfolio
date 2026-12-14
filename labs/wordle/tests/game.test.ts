@@ -5,11 +5,11 @@ import {
   dailyNumber,
   evaluateGuess,
   GameManager,
-  loadWordBank,
   validateHardMode,
   type GuessEntry,
   type WordBank,
 } from "../src/engine";
+import { loadWordBank } from "../src/bank-node";
 
 describe("Wordbank & Evaluation", () => {
   let bank: WordBank;

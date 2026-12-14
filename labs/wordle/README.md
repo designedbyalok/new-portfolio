@@ -20,16 +20,20 @@ and the brand gradient live via CSS variables. Add `?tune` to force it on.
 
 ## Deploy to guesswork.designedbyalok.com
 
-The server keeps rooms in memory and holds WebSockets, so it needs a
-long-running host (not Vercel functions). Fly.io config is included:
+Production runs on Cloudflare's free Workers plan (`worker.ts`, `wrangler.toml`).
+Static files are served as Workers assets; `/api/*` and `/ws` go to one Durable
+Object that runs the same `GameApi` (`src/api.ts`) as the local Bun server and
+saves every changed room to its SQLite storage, so restarts never lose a game.
 
 ```bash
-fly launch --no-deploy --copy-config
-fly deploy
-fly certs add guesswork.designedbyalok.com
+npx wrangler login   # once
+npm run cf:dev       # local, on Cloudflare's runtime (port 8787)
+npm run cf:deploy    # copies glimm into public/vendor, then deploys
 ```
 
-Then add the CNAME that `fly certs show guesswork.designedbyalok.com` prints at
-your DNS provider. Any Docker host works too (Railway, Render): build the
-`Dockerfile` and expose port 8080 with WebSockets enabled. Run a single
-instance; rooms are not shared across machines.
+Free plan limits to keep in mind: 100,000 requests a day (resets at 00:00 UTC;
+over the limit, requests fail rather than bill) and 5 GB of Durable Object
+storage. Idle rooms are cleared after six hours by an alarm.
+
+`server.ts` (Bun) is for local development; the old Fly.io and Docker files are
+kept in case the game ever needs a regular server again.

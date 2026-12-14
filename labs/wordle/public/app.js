@@ -765,6 +765,7 @@ function showGameView() {
 
 function showLobbyView() {
   document.body.classList.remove("in-game");
+  pingPresence();
   if (state.ws) {
     state.ws.onclose = null;
     state.ws.close();
@@ -1504,9 +1505,10 @@ function renderPlayersStrip() {
   const isDuo = !isSolo && !isMulti;
   status.classList.toggle("hidden", !isDuo);
   if (isDuo) {
+    const narrow = matchMedia("(max-width: 440px)").matches;
     status.textContent = room.thread && room.thread.phase === "words"
-      ? `Word ${room.thread.step + 1}/${room.thread.total} · Guess ${attemptNo}`
-      : `Round ${room.roundNumber} · Guess ${attemptNo}`;
+      ? `${narrow ? "" : "Word "}${room.thread.step + 1}/${room.thread.total} · Guess ${attemptNo}`
+      : `${narrow ? "R" : "Round "}${room.roundNumber} · Guess ${attemptNo}`;
   }
   $("complexity-pill-label").textContent = `${room.wordLength}L`;
 }
@@ -1569,11 +1571,15 @@ function renderTurnBanner() {
     const solved = room.players[0]?.score ?? 0;
     const attemptNo = room.status === "playing" ? room.guesses.length + 1 : room.guesses.length;
     banner.classList.add("turn-p1");
+    // Phones get a shorter line so the hint and give-up pills fit beside it.
+    const narrow = matchMedia("(max-width: 440px)").matches;
     textEl.textContent = room.thread && room.thread.phase === "words"
       ? (room.daily
-        ? `Daily #${room.daily.number} · Guess ${attemptNo}`
-        : `Word ${room.thread.step + 1}/${room.thread.total} · Guess ${attemptNo}`)
-      : `Round ${room.roundNumber} · Guess ${attemptNo} · ${solved} solved`;
+        ? `${narrow ? "#" : "Daily #"}${room.daily.number} · Guess ${attemptNo}`
+        : `${narrow ? "" : "Word "}${room.thread.step + 1}/${room.thread.total} · Guess ${attemptNo}`)
+      : narrow
+        ? `R${room.roundNumber} · Guess ${attemptNo}`
+        : `Round ${room.roundNumber} · Guess ${attemptNo} · ${solved} solved`;
     animateBannerText(textEl, prevText);
     return;
   }
@@ -1637,7 +1643,10 @@ function renderComplexityLadder() {
 function renderHintsTray() {
   const room = state.room;
   if (!room) return;
-  $("hint-count").textContent = `${room.hintsRevealed}/3`;
+  const left = 3 - room.hintsRevealed;
+  $("hint-count").textContent = `${left} ${left === 1 ? "hint" : "hints"} left`;
+  $("btn-hint").title = left > 0 ? `Use a hint (${left} left)` : "No hints left for this word";
+  $("hint-dots").querySelectorAll("i").forEach((dot, i) => dot.classList.toggle("used", i < room.hintsRevealed));
   $("btn-hint").disabled = room.status !== "playing" || room.hintsRevealed >= 3;
   $("btn-giveup").disabled = room.status !== "playing";
 
@@ -1650,25 +1659,94 @@ function renderHintsTray() {
   }
   tray.classList.remove("hidden");
   tray.innerHTML = "";
-  const meter = document.createElement("div");
-  meter.className = "hint-meter";
-  meter.setAttribute("aria-hidden", "true");
-  meter.innerHTML = [1, 2, 3].map((n) => `<i class="${n <= room.hints.length ? "on" : ""}"></i>`).join("");
-  tray.appendChild(meter);
   const prevHints = state.lastHintCount;
   state.lastHintCount = room.hints.length;
   room.hints.forEach((h, idx) => {
+    const isNew = idx >= prevHints;
     const row = document.createElement("div");
-    row.className = `hint-item${idx >= prevHints ? " new" : ""}`;
+    row.className = `hint-item tier-${h.tier}${isNew ? " new" : ""}`;
+    const num = document.createElement("span");
+    num.className = "hint-num";
+    num.setAttribute("aria-hidden", "true");
+    num.textContent = String(h.tier);
+    const body = document.createElement("span");
+    body.className = "hint-body";
     const tag = document.createElement("span");
     tag.className = "hint-tag";
-    tag.textContent = h.label;
+    tag.textContent = HINT_TIERS[h.tier - 1]?.label ?? h.label;
     const text = document.createElement("span");
+    text.className = "hint-text";
     text.textContent = h.text;
-    row.appendChild(tag);
-    row.appendChild(text);
+    body.append(tag, text);
+    row.append(num, body);
     tray.appendChild(row);
   });
+  // A new hint: open the tray for a moment so it's read, then settle back.
+  if (room.hints.length > prevHints && prevHints > 0) {
+    tray.classList.add("expanded");
+    clearTimeout(state.hintCollapseTimer);
+    state.hintCollapseTimer = setTimeout(() => tray.classList.remove("expanded"), 4200);
+  }
+  if (room.hints.length > prevHints) {
+    const pill = $("btn-hint");
+    pill.classList.remove("pop");
+    void pill.offsetWidth;
+    pill.classList.add("pop");
+  }
+}
+
+// What each hint gives, in order. Used by the tray and the give-up sheet.
+const HINT_TIERS = [
+  { label: "Category", sub: "The kind of thing it is", threadLabel: "Word type", threadSub: "What sort of word, and its first letter" },
+  { label: "Clue", sub: "A short definition of the word" },
+  { label: "A letter", sub: "One letter placed on the board for you" },
+];
+
+async function useHint() {
+  if (!state.room) return false;
+  try {
+    const res = await apiFetch(`/api/rooms/${state.room.code}/hint`, {
+      method: "POST",
+      body: JSON.stringify({ playerToken: state.playerToken }),
+    });
+    handleIncomingRoomState(res.room);
+    playTone(620, 0.08, "triangle", 0.04);
+    setTimeout(() => playTone(880, 0.1, "triangle", 0.035), 90);
+    if (navigator.vibrate) navigator.vibrate(12);
+    return true;
+  } catch (err) {
+    showToast(err.message);
+    return false;
+  }
+}
+
+function openGiveUpSheet() {
+  const room = state.room;
+  if (!room || room.status !== "playing") return;
+  const used = room.hintsRevealed;
+  const left = 3 - used;
+  const shared = room.mode === "online" && room.players.length > 1;
+  const nextTier = HINT_TIERS[used];
+  // The tiles spell "?" across the word's length: what you'd be giving up.
+  $("giveup-tiles").innerHTML = Array.from({ length: room.wordLength }, (_, i) => `<i style="--d:${i * 50}ms"></i>`).join("");
+  $("giveup-next").classList.toggle("hidden", left <= 0);
+  $("btn-giveup-hint").classList.toggle("hidden", left <= 0);
+  const confirmBtn = $("btn-giveup-confirm");
+  confirmBtn.classList.toggle("btn-primary", left <= 0);
+  confirmBtn.classList.toggle("btn-outline", left > 0);
+  confirmBtn.querySelector("span").textContent = left > 0 ? "Give up and reveal" : "Reveal the word";
+  const after = shared ? " This ends the round for everyone in the room." : "";
+  if (left > 0) {
+    $("giveup-desc").textContent = `You still have ${left} ${left === 1 ? "hint" : "hints"}. One might be all it takes.${after}`;
+    const thread = !!room.thread && used === 0;
+    $("giveup-next-num").textContent = String(used + 1);
+    $("giveup-next-label").textContent = `Next: ${thread ? nextTier.threadLabel : nextTier.label}`;
+    $("giveup-next-sub").textContent = thread ? nextTier.threadSub : nextTier.sub;
+    $("btn-giveup-hint").querySelector("span").textContent = left === 1 ? "Use my last hint" : "Use a hint instead";
+  } else {
+    $("giveup-desc").textContent = `You've used all three hints. Revealing the word ends this round.${after}`;
+  }
+  openModal("modal-giveup");
 }
 
 function renderBoard(opts = {}) {
@@ -1741,6 +1819,8 @@ function renderBoard(opts = {}) {
         } else if (letterHint && letterHint.letterIndex === c) {
           tile.textContent = letterHint.letter;
           tile.classList.add("hint-ghost");
+          const key = `${room.code}:${room.roundNumber}`;
+          if (state.ghostShown !== key) { state.ghostShown = key; tile.classList.add("ghost-in"); }
         }
       }
       rowEl.appendChild(tile);
@@ -2048,8 +2128,10 @@ const presenceId = (() => {
 })();
 let presenceTimer = null;
 
+// The live count only shows outside a game, so tabs mid-game don't check in.
+// A minute between check-ins keeps the free request quota for actual play.
 async function pingPresence() {
-  if (document.visibilityState === "hidden") return;
+  if (document.visibilityState === "hidden" || document.body.classList.contains("in-game")) return;
   try {
     const res = await fetch("/api/presence", {
       method: "POST",
@@ -2159,7 +2241,7 @@ async function pollMatch() {
     cancelRandomMatch();
     return;
   }
-  match.timer = setTimeout(pollMatch, 1500);
+  match.timer = setTimeout(pollMatch, 2000);
 }
 
 async function finishMatch(res) {
@@ -2208,7 +2290,7 @@ function syncLobbyOverflow() {
 function startPresence() {
   pingPresence();
   clearInterval(presenceTimer);
-  presenceTimer = setInterval(pingPresence, 30_000);
+  presenceTimer = setInterval(pingPresence, 60_000);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pingPresence(); });
 }
 
@@ -2678,25 +2760,26 @@ function setupEventListeners() {
   });
 
   // Hints & Give Up
-  $("btn-hint").addEventListener("click", async (e) => {
+  $("btn-hint").addEventListener("click", (e) => {
     e.currentTarget.blur();
-    if (!state.room) return;
-    try {
-      const res = await apiFetch(`/api/rooms/${state.room.code}/hint`, {
-        method: "POST",
-        body: JSON.stringify({ playerToken: state.playerToken }),
-      });
-      handleIncomingRoomState(res.room);
-      playTone(620, 0.08, "triangle", 0.04);
-    } catch (err) {
-      showToast(err.message);
-    }
+    useHint();
   });
 
-  $("btn-giveup").addEventListener("click", async (e) => {
+  $("btn-giveup").addEventListener("click", (e) => {
     e.currentTarget.blur();
-    if (!state.room || state.room.status !== "playing") return;
-    if (!window.confirm("Reveal the word and end this round?")) return;
+    openGiveUpSheet();
+  });
+
+  $("btn-giveup-hint").addEventListener("click", async () => {
+    closeModal("modal-giveup");
+    await useHint();
+    // Show the new hint in full straight away.
+    $("hints-tray").classList.add("expanded");
+  });
+
+  $("btn-giveup-confirm").addEventListener("click", async () => {
+    if (!state.room || state.room.status !== "playing") return closeModal("modal-giveup");
+    closeModal("modal-giveup");
     try {
       const res = await apiFetch(`/api/rooms/${state.room.code}/giveup`, {
         method: "POST",

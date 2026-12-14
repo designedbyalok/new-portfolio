@@ -312,8 +312,8 @@ const svg = (name: string, size = 18) =>
           </div>
           <div class="gw-arch-box">
             <span class="gw-step-icon" set:html={svg("server")} />
-            <b>A small server</b>
-            <span>Bun, with a short API and a live connection for each room. It sleeps when nobody's playing.</span>
+            <b>One tiny server</b>
+            <span>A Cloudflare Worker and a single Durable Object that holds every room and saves each move.</span>
           </div>
           <div class="gw-arch-box">
             <span class="gw-step-icon" set:html={svg("book")} />
@@ -323,10 +323,17 @@ const svg = (name: string, size = 18) =>
         </div>
       </figure>
       <p>
-        There's no framework and no database. The rules are in one file with tests around them, the
-        sounds are generated in the browser, and the page is light enough to load quickly on a phone
-        signal. It runs on its own subdomain, separate from this site, with limits on how much any one
-        visitor can do so a busy day can't take it down.
+        There's no framework. The rules are in one file with tests around them, the sounds are generated
+        in the browser, and the page is light enough to load quickly on a phone signal. It runs on its own
+        subdomain, separate from this site, with limits on how much any one visitor can do.
+      </p>
+      <p>
+        It didn't start there. The first version ran on a regular server that kept rooms in memory, and
+        on a free trial that restarted it every few minutes. Halfway through a game you'd get "Room not
+        found". Moving to Cloudflare fixed it properly: every guess is saved before the reply goes out,
+        live connections sleep for free when nobody's typing, and the whole thing fits in the free plan.
+        If a room is ever lost anyway, the game quietly rebuilds it, and the daily puzzle keeps the words
+        you'd already solved.
       </p>
 
       <h2>What I'd do next</h2>

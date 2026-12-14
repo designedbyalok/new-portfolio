@@ -1,6 +1,25 @@
-import crypto from "node:crypto";
-import fs from "node:fs";
-import path from "node:path";
+// Runs on Bun and on Cloudflare Workers: only web-standard APIs here (no
+// node:fs or node:crypto). The word bank is loaded by the host and passed in.
+
+/** Unbiased random integer in [min, max), from the Web Crypto API. */
+function randomInt(min: number, max: number): number {
+  const range = max - min;
+  if (range <= 0) return min;
+  const buf = new Uint32Array(1);
+  const limit = Math.floor(0x100000000 / range) * range;
+  let x: number;
+  do {
+    crypto.getRandomValues(buf);
+    x = buf[0];
+  } while (x >= limit);
+  return min + (x % range);
+}
+
+function randomHex(bytes: number): string {
+  const buf = new Uint8Array(bytes);
+  crypto.getRandomValues(buf);
+  return [...buf].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
 
 export type WordLength = 4 | 5 | 6 | 7 | 8;
 export type TileStatus = "correct" | "present" | "absent";
@@ -239,17 +258,13 @@ export function isValidWordLength(n: unknown): n is WordLength {
 }
 
 /**
- * Loads curated puzzles and valid guess dictionary from data/*.json.
+ * Builds the word bank from the contents of data/puzzles.json and
+ * data/dictionary.json (read from disk on Bun, bundled on Cloudflare).
  */
-export function loadWordBank(dataDir = path.join(import.meta.dir, "..", "data")): WordBank {
-  const puzzlesRaw = JSON.parse(
-    fs.readFileSync(path.join(dataDir, "puzzles.json"), "utf8"),
-  ) as Record<string, PuzzleEntry[]>;
-
-  const dictRaw = JSON.parse(
-    fs.readFileSync(path.join(dataDir, "dictionary.json"), "utf8"),
-  ) as Record<string, string[]>;
-
+export function buildWordBank(
+  puzzlesRaw: Record<string, PuzzleEntry[]>,
+  dictRaw: Record<string, string[]>,
+): WordBank {
   const dictionary: Record<string, Set<string>> = {};
   for (const len of VALID_LENGTHS) {
     const key = String(len);
@@ -391,11 +406,11 @@ export class GameManager {
     for (let attempt = 0; attempt < 20; attempt++) {
       let code = "";
       for (let i = 0; i < 6; i++) {
-        code += ROOM_CHARS[crypto.randomInt(0, ROOM_CHARS.length)];
+        code += ROOM_CHARS[randomInt(0, ROOM_CHARS.length)];
       }
       if (!this.rooms.has(code)) return code;
     }
-    return crypto.randomBytes(3).toString("hex").toUpperCase();
+    return randomHex(3).toUpperCase();
   }
 
   private sanitizeName(raw: string | undefined, fallback: string): string {
@@ -414,7 +429,7 @@ export class GameManager {
       for (const p of pool) usedWords.delete(p.word);
       candidates = pool;
     }
-    const chosen = candidates[crypto.randomInt(0, candidates.length)];
+    const chosen = candidates[randomInt(0, candidates.length)];
     usedWords.add(chosen.word);
     return chosen;
   }
@@ -435,7 +450,7 @@ export class GameManager {
 
   private buildThread(
     usedWords: Set<string>,
-    pick: (n: number) => number = (n) => crypto.randomInt(0, n),
+    pick: (n: number) => number = (n) => randomInt(0, n),
   ): ThreadState {
     let themes = this.threadThemes(usedWords);
     if (themes.length === 0) {
@@ -811,7 +826,7 @@ export class GameManager {
       if (!solvedIndices.has(i)) candidates.push(i);
     }
     const pool = candidates.length > 0 ? candidates : Array.from({ length: target.length }, (_, i) => i);
-    const chosenIndex = pool[crypto.randomInt(0, pool.length)];
+    const chosenIndex = pool[randomInt(0, pool.length)];
     return { index: chosenIndex, letter: target[chosenIndex] };
   }
 
@@ -958,6 +973,17 @@ export class GameManager {
     return removed;
   }
 
+  /** One room as plain data (for saving), or null if it no longer exists. */
+  exportRoom(code: string): unknown | null {
+    const room = this.rooms.get(code);
+    return room ? { ...room, usedWords: [...room.usedWords] } : null;
+  }
+
+  /** Codes of every room in memory. */
+  roomCodes(): string[] {
+    return [...this.rooms.keys()];
+  }
+
   /** Every room as plain data, for saving to disk across restarts. */
   exportRooms(): unknown[] {
     return [...this.rooms.values()].map((room) => ({ ...room, usedWords: [...room.usedWords] }));
@@ -1007,7 +1033,7 @@ export class GameManager {
     if (!room.insiderMode || room.players.length < INSIDER_MIN_PLAYERS) return;
     const last = room.insider?.lastInsiderId ?? room.insider?.insiderId ?? null;
     const pool = room.players.filter((p) => p.id !== last);
-    const chosen = (pool.length ? pool : room.players)[crypto.randomInt(0, (pool.length ? pool : room.players).length)];
+    const chosen = (pool.length ? pool : room.players)[randomInt(0, (pool.length ? pool : room.players).length)];
     room.insider = { insiderId: chosen.id, phase: "words", votes: {}, limit: INSIDER_GUESS_LIMIT, outcome: null, lastInsiderId: last };
   }
 
