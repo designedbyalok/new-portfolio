@@ -3,7 +3,7 @@ company: JobStax
 kind: project
 role: Creator & Solo Builder
 period: "May 2026"
-summary: "Designed and shipped Stax: a single-canvas tracker that turns a chaotic multi-tab process into one quiet board. Built end-to-end in eight days."
+summary: "A single-board job tracker that turns a pasted listing into an application card with its context and next action."
 website: https://jobstax.vercel.app
 order: 4
 hero: /images/work/jobstax-hero.webp
@@ -28,20 +28,14 @@ projects:
 
 ## I. The Problem
 
-**A familiar mess**
+A job search spreads across listings, résumé versions, follow-up notes, and inboxes. I designed and built JobStax to make the next action clear without opening a second workspace to manage the first one.
 
-Job searching is a logistics problem disguised as an emotional one. You’re applying to ten roles a day across LinkedIn, Greenhouse, Lever, Workday, and Indeed. Each one demands a slightly different resume, a mental model of where you are in the process, and a memory of when you last heard back.
+<figure>
+  <img src="/images/work/jobstax-board.webp" alt="The JobStax application board, with cards arranged by stage" width="1400" height="900" />
+  <figcaption>Save a listing, track the application, and keep its notes and résumé version on the same card.</figcaption>
+</figure>
 
-The tools that exist fall into two camps: spreadsheets that become unreadable after thirty rows, or heavyweight CRMs that treat a personal job search like an enterprise sales pipeline. Neither respects the actual rhythm of looking for work, which is messy, anxious, and happens in short bursts between real life.
-
-- No single place to see all applications at a glance
-- Manual data entry for every role: copy-pasting titles, companies, links
-- No way to know which applications have gone quiet without scrolling through everything
-- Existing trackers optimize for power users, not for people who are already overwhelmed
-
-**The insight**
-
-The job tracker shouldn’t add cognitive load; it should absorb it. I wanted something I could open once a day, understand instantly, and close without guilt. Not a system to maintain. A surface that maintains itself.
+The main decision was to begin with a pasted link, not a form. The board accepts incomplete information; the card gives it a place while the weekly digest surfaces what has gone quiet. The web app shipped to closed beta. [Visit JobStax](https://jobstax.vercel.app) · [Read the build notes](/blog/jobstax-the-calm-job-tracker)
 
 ## II. Four Design Decisions
 
@@ -124,7 +118,7 @@ Third, React Query refetch storms. The initial implementation fired redundant qu
 
 **The product**
 
-A production web app at [jobstax.vercel.app](https://jobstax.vercel.app), currently in closed beta.
+A web app that shipped to closed beta at [jobstax.vercel.app](https://jobstax.vercel.app).
 
 - Kanban board with five columns: Saved, Applied, Phone Screen, Interview, Offer
 - URL-based job capture with parsers for five major platforms

@@ -1,15 +1,15 @@
 ---
 title: Email Builder
-tagline: "A visual email editor that gives care teams design-tool power (layers, inline editing, drag-and-drop) inside the most hostile rendering environment in software: the inbox."
+tagline: "An email template editor for care teams, with editable imports and a way to check the result before sending."
 period: "2026"
 role: "Product design end to end: IA, interaction design, visual design, editor ergonomics, design-system integration"
 tags: ["Product design", "Visual editor", "Healthcare", "Email"]
 external: https://fold.health
 order: 4
-idea: "A full-screen, three-pane visual editor (palette and layer tree on the left, a live WYSIWYG canvas in the middle, contextual properties on the right) where the canvas is the email and every edit happens in place."
-problem: "Email was the campaign bottleneck: audiences and scheduling were self-serve, but the email itself meant reusing a tired template, hand-editing HTML, or waiting on a designer. Generic editors live outside the product, and email HTML fails silently: a layout that looks perfect in the editor collapses in Outlook, fonts fall back unnoticed, dark mode inverts colors into unreadability. Non-technical users have no way to anticipate any of it."
-solution: "A design-tool grammar users already know: select on the canvas, edit inline, format from a floating selection toolbar, navigate deep nesting through a layers tree. Blocks and column scaffolds keep structure correct by construction; every style option is bounded to what email clients can honor. Existing HTML imports as editable blocks with computed styles preserved, device preview renders the real output HTML with a light/dark toggle, and a test mail is one click away."
-whyUnique: "The medium's constraints were encoded rather than fought. When the tool can't express a mistake, users can't make it, and \"it looked different in the inbox\" disappears as a category. A layers panel in an email tool is unusual and earned: real emails nest, and the tree plus Enter/Shift-Enter traversal makes deep structure navigable. Of all the silent conversions in import, exactly one (font substitution) asks the user, at the one point fidelity genuinely breaks."
+idea: "Let campaign owners edit the email directly rather than fill a form beside a preview."
+problem: "Creating a new email often meant waiting for someone who knew HTML, and browser previews did not surface every inbox rendering risk."
+solution: "Import an existing template as editable blocks, edit in place, and inspect the generated HTML before sending a test email."
+whyUnique: "The importer surfaces a decision when typography would change, instead of silently substituting fonts."
 ---
 
 | | |
@@ -23,11 +23,11 @@ whyUnique: "The medium's constraints were encoded rather than fought. When the t
 
 ## Overview
 
-Fold's outreach campaigns don't just place calls; they send email: appointment reminders, program enrollment invitations, wellness-visit nudges, newsletters. Every one of those emails needs to look credible and on-brand, because for a patient, a shabby email from their care team reads as a phishing attempt.
+Care operations could set up a campaign, but the email itself often needed a designer or someone who knew HTML. I designed the template editor, including its editing model, layer navigation, and verification steps. In testing, editing from a side form made users switch between what they were changing and what they could see. We moved the edit onto the canvas and left the side panel for contextual properties.
 
-The Email Builder is where those templates get made: a full-screen, three-pane visual editor: component palette and layer tree on the left, a live WYSIWYG canvas in the middle, and a design/code/template properties panel on the right. Users compose emails from typed blocks (heading, text, image, button, columns, header/footer presets…), edit copy directly on the canvas, restyle through a floating selection toolbar, preview across devices and themes, send themselves a test, and hand the finished template to a campaign.
+**A walkthrough:** Import a template → choose a substitution if a font is unavailable → edit directly on the canvas → preview the generated HTML at narrow and wide widths → send a test email.
 
-Two constraints shaped everything. First, the audience: outreach staff, not designers; they need Figma-like directness with none of Figma's learning curve. Second, the medium: email HTML is rendered by clients that are 20 years behind the web. The builder's job is to feel like a modern design tool while guaranteeing that everything a user can create will actually survive the inbox.
+[See the editor layout](#the-workspace) · [Read the import decision](#3-import-must-produce-editable-results) · [What the design delivered](#impact)
 
 ---
 
@@ -35,29 +35,25 @@ Two constraints shaped everything. First, the audience: outreach staff, not desi
 
 ### Email creation was the campaign bottleneck
 
-Campaign audiences, scheduling, and send logic were all self-serve, but the email itself wasn't. Teams either reused one tired template, hand-edited HTML they didn't understand, or waited on someone with design skills. The most visible artifact of a campaign was the hardest part to produce.
+Campaign owners often had to reuse a template or wait for someone who could edit HTML.
 
 ### Generic email editors don't fit the workflow
 
-Off-the-shelf editors (Mailchimp-style) solve template *editing*, but they live outside the product: separate logins, separate asset libraries, no connection to campaign audiences, and no path for the HTML templates organizations already own. The switching cost meant users defaulted back to "just reuse last month's email."
+Another editor would split the template from its campaign and make existing assets harder to reuse.
 
 ### The medium punishes ignorance silently
 
-The cruelest property of email HTML is that mistakes don't fail loudly; they fail *in someone else's inbox*. A layout that looks perfect in the editor can collapse in Outlook, a custom font silently falls back to Times New Roman, dark-mode clients invert colors into unreadability. Non-technical users have no way to anticipate any of this. The tool has to absorb that expertise so the user never needs it.
+Fonts and layout can render differently in the inbox. This makes a verification step necessary.
 
 ### The design problem, stated plainly
 
-> How might we let a non-designer produce a polished, on-brand, inbox-safe email in minutes, while letting them start from anything: a blank page, a preset, or an existing HTML template pasted in from anywhere?
+Let a campaign owner edit the email they see, then check the result before it reaches an inbox.
 
 ---
 
 ## Goal
 
-- **Directness.** Edit the email by touching the email: click text to type into it, drag blocks to move them, see exactly what recipients will see.
-- **Structure without a syntax.** The block model (and a layers tree for when nesting gets deep) gives users the power of structured markup with none of its language.
-- **Meet users where their content lives.** Existing HTML templates must import as *editable blocks*, not as a frozen blob, with visual fidelity preserved.
-- **No inbox surprises.** Everything composable in the editor renders safely in real clients; previews cover device sizes *and* light/dark themes; a real test email is one click away.
-- **Editor-grade forgiveness.** Deep undo, visible save state, autosave, and guarded exits: the trust features a tool needs before anyone will experiment in it.
+Make writing and editing direct. Preserve existing templates when possible, make lossy changes explicit, and let campaign owners check generated output before sending.
 
 ---
 
@@ -81,7 +77,7 @@ Ready-made column layouts (2-equal, 1/2, 2/1, 3-equal…) ship as droppable scaf
 
 ### 3. Respect the ceiling of the medium
 
-Every block, style option, and preset was designed against email-client reality. That discipline ran through the whole feature: fonts come from a curated catalog (with only the weights each family actually ships), colors are always shown as hex, gradients and background images are supported only where clients support them, and the preview renders the *actual output HTML* (not an approximation) inside an isolated frame. The properties panel offers exactly what the medium can honor; nothing in the UI can produce an email that lies.
+Every block, style option, and preset was designed against email-client reality. That discipline ran through the whole feature: fonts come from a curated catalog (with only the weights each family actually ships), colors are always shown as hex, gradients and background images are supported only where clients support them, and the preview renders the *actual output HTML* (not an approximation) inside an isolated frame. The properties panel limits choices according to the medium. The preview and test mail are ways to check the result, not guarantees across clients.
 
 ### 4. Iterate on the ergonomics
 
@@ -95,14 +91,14 @@ The editor's feel went through repeated tightening passes with real users: drag 
 
 A full-screen editor with a top bar (editable template name on the left; a **Builder / Desktop / Mobile** mode toggle in the center; undo/redo, shortcuts help, **Test Mail**, live save status, and **Save** on the right) above three panes:
 
-- **Left (palette & layers.** Two tabs: *Components* (the block tiles and layout scaffolds, drag-to-canvas) and *Layers* (the document tree) select, rename, and reorder blocks by dragging, exactly like a design tool's layer list). The tree is the answer to deep nesting: when a button lives inside a column inside a wrapper, the layers panel makes it selectable in one click.
-- **Center (the canvas.** A live rendering of the email that is also the editing surface. Text and headings edit inline where they sit. Selecting text summons a **floating toolbar**) bold, italic, underline, strikethrough, code, link, and a style-preset dropdown: right at the selection, so formatting never requires a trip to a panel.
-- **Right (properties.** Three tabs: **Design** (contextual controls for the selected block, a selected column, or a bulk selection), **Code** (the underlying HTML/JSON for those who want it), and **Template** (email-wide settings). The panel is resizable from compact to wide) typography work wants room; canvas work wants none.
+- **Left: palette and layers.** Drag components and column layouts from the palette. The layer tree lets users select, rename, or reorder nested blocks.
+- **Center: canvas.** Edit text in place. A floating toolbar keeps formatting controls close to the selection.
+- **Right: properties.** Design controls reflect the selection, Code shows HTML or JSON, and Template holds shared settings. The panel can resize so it does not always claim the same screen space.
 
 ### Starting points, not blank pages
 
 - **Header/Footer preset libraries** render each design *live* in the picker (real gradients, real type) so choosing a starting point is a visual decision, not a gamble on a thumbnail.
-- **HTML import** is the power feature: paste an existing email template and it becomes *editable blocks*. The importer renders the HTML off-screen and reads the *computed* styles (so stylesheet classes, inherited colors, and font chains all survive the trip, not just inline styles. Where the pasted template uses fonts the builder can't load, a **font-substitution dialog** lists each unknown font and asks the user to map it to an available one (with a safe default pre-selected)) a silent fallback would have quietly broken brand typography; the dialog makes the trade-off visible and one click to resolve.
+- **HTML import** converts pasted email HTML into editable blocks and reads resolved styles. If a font is unavailable, the editor offers a replacement explicitly rather than silently changing the typography.
 
 ### Verification before send
 
@@ -186,20 +182,16 @@ For the non-technical user: presets, scaffolds, and inline editing mean never to
 
 ## Impact
 
-> Quantitative results pending production rollout; placeholders marked.
+Template creation lives inside the campaign workflow. The editor can carry existing HTML forward as editable blocks, surface missing fonts before a silent substitute changes the design, and let the owner check generated output and test it in an inbox.
 
-- **The campaign bottleneck moved.** Email creation went from "wait for someone who knows HTML" to a self-serve step inside the campaign flow: template production now happens at the speed of the person who owns the campaign.
-- **Existing assets became starting points.** HTML import with editable conversion means organizations' template libraries carried over instead of being rebuilt: the single biggest adoption unlock for teams with established brands.
-- **Inbox failures moved pre-send.** Real-output previews, dark-mode checking, and one-click test mail catch the medium's betrayals while they're still free to fix.
-- **One grammar with the rest of Fold.** The builder shares the app's interaction language (drag-drop, undo, save-state, skeletons, shortcut popovers) with the agent builder and worklists: a user who knows one Fold editor is already oriented in this one.
-- *[Placeholders: time-to-first-template for a new user; % of campaigns using self-built vs. reused templates; test-mail usage rate; import success rate on customer template libraries.]*
+These are capabilities and observed design decisions. They are not measured changes in adoption or time-to-build, or a guarantee of identical output in every email client.
 
 ---
 
 ## Learnings
 
 1. **Borrow the grammar of the tools your users already respect.** The design-tool pattern (canvas, layers, inline editing, floating toolbars) transferred to non-designers faster than any simplified form-based editor tested. People don't need simpler tools so much as *familiar* ones.
-2. **In a constrained medium, the constraint is the design system.** Email HTML's limitations weren't fought; they were encoded: into the palette, the font catalog, the style options. When the tool can't express a mistake, users can't make it, and "it looked different in the inbox" disappears as a category.
+2. **In a constrained medium, the constraint is the design system.** Email HTML's limitations weren't fought; they were encoded: into the palette, the font catalog, the style options. Reducing the available styling choices can prevent known errors. Preview and test sends still matter because clients differ.
 3. **Import quality decides adoption.** Features that meet users' existing content where it lives outperform features that ask users to start over. The computed-style import was disproportionately expensive and disproportionately worth it.
 4. **Ask at the moment of loss, silently handle everything else.** Of all the automatic conversions in import, exactly one (font substitution) surfaces a dialog, because it's the one place fidelity genuinely breaks. Everything else resolves silently. That ratio (one question, dozens of silent saves) is what "it just worked" feels like from the inside.
 5. **Preview must be adversarial to be useful.** A preview that flatters the design is decoration. Rendering the true output, sandboxed, at hostile widths and in dark mode, made the preview the place where problems die, which is the only justification a preview has.
