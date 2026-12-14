@@ -111,6 +111,7 @@ function playWinChord() {
 }
 
 function showToast(msg, duration = 2200, isReaction = false) {
+  if (!msg) return;
   const el = document.createElement("div");
   el.className = `toast${isReaction ? " reaction-toast" : ""}`;
   el.textContent = msg;
@@ -133,12 +134,86 @@ async function apiFetch(url, options = {}) {
   const res = await fetch(url, { ...options, headers });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
+    // The server forgot the room we're in (it restarted): rebuild the game
+    // quietly instead of surfacing an error.
+    if (data.code === "ROOM_NOT_FOUND" && state.room && url.includes(`/api/rooms/${state.room.code}`)) {
+      recoverLostRoom();
+      const err = new Error("");
+      err.code = "ROOM_RECOVERING";
+      err.handled = true;
+      throw err;
+    }
     const err = new Error(data.error || "Request failed");
     err.code = data.code;
     err.status = res.status;
     throw err;
   }
   return data;
+}
+
+// ---------- Recovering a lost room ----------
+// Rooms live in the server's memory, so a restart forgets them. One-device
+// games are rebuilt with the same settings; the Daily Thread is rebuilt
+// with the same words and the ones already solved are replayed.
+let recovering = false;
+
+async function recoverLostRoom(snapshot = null) {
+  const room = snapshot || state.room;
+  if (!room || recovering) return;
+  recovering = true;
+  try {
+    if (room.mode === "online") {
+      showToast("This room closed when the server restarted. Start a new one", 3000);
+      showLobbyView();
+      return;
+    }
+    const players = room.players.map((p) => p.name);
+    const body = {
+      mode: room.mode,
+      maxPlayers: room.mode === "solo" ? 1 : players.length,
+      player1Name: players[0],
+      playerNames: players,
+      wordLength: room.wordLength,
+      progressiveMode: room.progressiveMode,
+      hardMode: room.hardMode,
+      threadMode: Boolean(room.thread) && !room.daily,
+    };
+    if (room.daily) body.dailyDate = room.daily.date;
+    const solved = room.daily && room.thread
+      ? room.thread.slots.filter(Boolean).map((sl) => sl.word)
+      : [];
+    const res = await apiFetch("/api/rooms", { method: "POST", body: JSON.stringify(body) });
+    let fresh = res.room;
+    const token = res.playerToken;
+    // Daily: replay the words already found, so progress carries over.
+    for (let i = 0; i < solved.length; i++) {
+      const g = await fetch(`/api/rooms/${fresh.code}/guess`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-player-token": token },
+        body: JSON.stringify({ word: solved[i] }),
+      }).then((r) => r.json());
+      fresh = g.room || fresh;
+      if (i < solved.length - 1 || (fresh.thread && fresh.thread.phase === "words" && fresh.status !== "playing")) {
+        const n = await fetch(`/api/rooms/${fresh.code}/next`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-player-token": token },
+          body: JSON.stringify({}),
+        }).then((r) => r.json());
+        fresh = n.room || fresh;
+      }
+    }
+    if (room.daily) localStorage.setItem(`gw_daily_room_${room.daily.date}`, fresh.code);
+    closeAllModals();
+    await enterRoom(fresh, token, res.playerId);
+    showToast(room.daily
+      ? "Reconnected. Your solved words are kept"
+      : "Reconnected with a fresh word. Your settings are kept", 2800);
+  } catch {
+    showToast("Lost the connection to the game. Starting over", 2600);
+    showLobbyView();
+  } finally {
+    recovering = false;
+  }
 }
 
 const THEME_COLORS = { light: "#F5F5F0", dark: "#1B1917" };
@@ -718,9 +793,25 @@ function showLobbyView() {
   });
 }
 
+function saveRoomSnapshot(room) {
+  try {
+    localStorage.setItem("gw_room_snap", JSON.stringify({
+      code: room.code,
+      mode: room.mode,
+      players: room.players.map((p) => ({ name: p.name })),
+      wordLength: room.wordLength,
+      progressiveMode: room.progressiveMode,
+      hardMode: room.hardMode,
+      daily: room.daily || null,
+      thread: room.thread ? { slots: room.thread.slots.map((sl) => (sl ? { word: sl.word } : null)) } : null,
+    }));
+  } catch { /* storage full: not critical */ }
+}
+
 function renderGame(opts = {}) {
   const room = state.room;
   if (!room) return;
+  saveRoomSnapshot(room);
   showGameView();
 
   $("header-subtitle").textContent =
@@ -2202,7 +2293,16 @@ async function checkInitialRoomQuery() {
     $("invite-player-name").value = savedName;
     $("invite-player-name").focus();
   } catch (err) {
-    showToast(err.message || "Invite room not found", 3000);
+    let snap = null;
+    try { snap = JSON.parse(localStorage.getItem("gw_room_snap") || "null"); } catch {}
+    if (err.code === "ROOM_NOT_FOUND" && snap && snap.code === code && snap.mode !== "online") {
+      recoverLostRoom(snap);
+      return;
+    }
+    const clean = new URL(location.href);
+    clean.searchParams.delete("room");
+    history.replaceState({}, "", clean.toString());
+    showToast(err.code === "ROOM_NOT_FOUND" ? "That room has closed. Start a new game" : (err.message || "Couldn't open that room"), 3000);
   }
 }
 

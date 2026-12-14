@@ -9,6 +9,9 @@ primary_region = "sin"
 [env]
   NODE_ENV = "production"
   PORT = "8080"
+  # To keep rooms across restarts, mount a volume and set DATA_DIR, e.g.
+  #   fly volumes create guesswork_data --size 1 --region sin
+  #   DATA_DIR = "/data"  with  [mounts] source = "guesswork_data", destination = "/data"
 
 [http_service]
   internal_port = 8080

@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import type { ServerWebSocket } from "bun";
@@ -115,6 +116,37 @@ export function createServer(opts?: { port?: number; bank?: WordBank; publicDir?
 
   // Rooms live in memory; sweep idle ones so a long-running deploy doesn't grow forever.
   const sweeper = setInterval(() => manager.sweepStaleRooms(ROOM_IDLE_MS), 15 * 60 * 1000);
+
+  // Rooms live in memory. With DATA_DIR set (a Fly volume in production),
+  // they're saved to disk every few seconds and on shutdown, and loaded back
+  // on start, so a restart or a deploy doesn't end games in progress.
+  const dataDir = process.env.DATA_DIR;
+  let saveRooms = () => {};
+  if (dataDir && !opts?.bank) {
+    const file = path.join(dataDir, "rooms.json");
+    try {
+      const restored = manager.importRooms(JSON.parse(fs.readFileSync(file, "utf8")));
+      manager.sweepStaleRooms(ROOM_IDLE_MS);
+      console.log(`Restored ${restored} room(s) from ${file}`);
+    } catch { /* first start, or nothing saved yet */ }
+    let last = "";
+    saveRooms = () => {
+      try {
+        const json = JSON.stringify(manager.exportRooms());
+        if (json === last) return;
+        fs.mkdirSync(dataDir, { recursive: true });
+        fs.writeFileSync(`${file}.tmp`, json);
+        fs.renameSync(`${file}.tmp`, file);
+        last = json;
+      } catch (err) {
+        console.error("Couldn't save rooms:", err);
+      }
+    };
+    setInterval(saveRooms, 5_000);
+    for (const sig of ["SIGTERM", "SIGINT"] as const) {
+      process.on(sig, () => { saveRooms(); process.exit(0); });
+    }
+  }
   sweeper.unref?.();
 
   let server: ReturnType<typeof Bun.serve<WsData>>;

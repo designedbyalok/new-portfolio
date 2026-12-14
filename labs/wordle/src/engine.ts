@@ -958,6 +958,26 @@ export class GameManager {
     return removed;
   }
 
+  /** Every room as plain data, for saving to disk across restarts. */
+  exportRooms(): unknown[] {
+    return [...this.rooms.values()].map((room) => ({ ...room, usedWords: [...room.usedWords] }));
+  }
+
+  /** Restore rooms saved by exportRooms. Players reconnect as they return. */
+  importRooms(list: unknown): number {
+    if (!Array.isArray(list)) return 0;
+    let n = 0;
+    for (const raw of list) {
+      const room = raw as Room & { usedWords: string[] };
+      if (!room || typeof room.code !== "string" || this.rooms.has(room.code)) continue;
+      room.usedWords = new Set(Array.isArray(room.usedWords) ? room.usedWords : []);
+      for (const p of room.players ?? []) p.connected = false;
+      this.rooms.set(room.code, room as Room);
+      n += 1;
+    }
+    return n;
+  }
+
   get roomCount(): number {
     return this.rooms.size;
   }

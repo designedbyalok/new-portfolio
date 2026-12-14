@@ -634,3 +634,23 @@ describe("Daily Thread", () => {
     expect(room.thread!.words.some((w) => dailyWords.includes(w.word))).toBe(false);
   });
 });
+
+
+describe("Saving rooms across restarts", () => {
+  const bank = loadWordBank();
+  test("a game exported and imported carries on where it left off", () => {
+    const a = new GameManager(bank);
+    const { room, playerToken } = a.createRoom({ mode: "solo", player1Name: "Alok", wordLength: 5 });
+    a.submitGuess(room.code, { word: "CRANE", playerToken });
+    const saved = JSON.parse(JSON.stringify(a.exportRooms()));
+
+    const b = new GameManager(bank);
+    expect(b.importRooms(saved)).toBe(1);
+    const restored = b.getRoom(room.code);
+    expect(restored.guesses.length).toBe(1);
+    expect(restored.targetPuzzle.word).toBe(room.targetPuzzle.word);
+    expect(restored.usedWords instanceof Set).toBe(true);
+    b.submitGuess(room.code, { word: "SLATE", playerToken });
+    expect(b.getRoom(room.code).guesses.length).toBe(2);
+  });
+});
