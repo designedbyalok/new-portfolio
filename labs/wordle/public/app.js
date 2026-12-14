@@ -479,6 +479,161 @@ function closeModal(id) {
  * keyboard (no use until the next word) gives way to a Continue bar, and the
  * Thread strip reopens the sheet when tapped.
  */
+// ---------- Turn clock ----------
+// The server keeps the clock; this only draws it. serverNow lets each phone
+// correct for its own clock being a little off.
+const CLOCK_WARN_MS = 15_000;
+const CLOCK_DANGER_MS = 5_000;
+
+function clockNow() {
+  return Date.now() + (state.clockOffset || 0);
+}
+
+function fmtClock(ms) {
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+function syncTurnClock() {
+  const room = state.room;
+  const c = room?.clock;
+  if (c?.serverNow) state.clockOffset = c.serverNow - Date.now();
+  const running = Boolean(c && room.status === "playing");
+  $("turn-clock").classList.toggle("hidden", !running);
+  document.body.classList.toggle("timed", running);
+  $("turn-clock").disabled = !running || Boolean(c?.paused);
+
+  // Someone ran out of time: say so once.
+  if (c?.lastTimeout && c.lastTimeout.at !== state.lastTimeoutAt) {
+    const fresh = state.lastTimeoutAt !== undefined && clockNow() - c.lastTimeout.at < 10_000;
+    state.lastTimeoutAt = c.lastTimeout.at;
+    if (fresh) {
+      const me = c.lastTimeout.playerId === state.playerId;
+      const next = room.players[room.currentTurnIndex];
+      const yourTurn = next?.id === state.playerId;
+      showToast(me
+        ? "You ran out of time. The turn moved on"
+        : `${c.lastTimeout.name} ran out of time.${yourTurn ? " Your turn" : ""}`, 2600);
+      if (yourTurn) triggerHaptic([10, 40, 10]);
+    }
+  } else if (c?.lastTimeout === null && state.lastTimeoutAt === undefined) {
+    state.lastTimeoutAt = null;
+  }
+
+  // Paused: cover the board for everyone.
+  const paused = running ? c.paused : null;
+  const cover = $("pause-cover");
+  if (paused) {
+    const mine = paused.playerId === state.playerId;
+    const stalled = paused.reason === "stalled";
+    const nobody = room.players.length > 2 ? "None of you" : "Neither of you";
+    $("pause-title").textContent = stalled ? "Out of time" : "Paused";
+    $("pause-desc").textContent = stalled
+      ? `${nobody} entered a word in time. Want a little longer, or shall we reveal it?`
+      : paused.reason === "offline"
+        ? `${paused.name} lost connection. The clock stopped for everyone.`
+        : `${mine ? "You" : paused.name} paused the game. The clock stopped for everyone.`;
+    $("btn-resume").querySelector("span").textContent = stalled ? `Give us ${fmtClock(c.left ?? 0)}` : "Resume";
+    $("btn-stall-reveal").classList.toggle("hidden", !stalled);
+    const current = room.players[room.currentTurnIndex];
+    const whose = current?.id === state.playerId ? "your turn" : `${current?.name ?? "this"}'s turn`;
+    $("pause-left").textContent = paused.reason === "stalled" ? "" : c.left != null ? `${fmtClock(c.left)} left on ${whose}` : "";
+    const canSkip = paused.reason === "offline" && current?.id !== state.playerId;
+    $("btn-skip-turn").classList.toggle("hidden", !canSkip);
+    $("btn-resume").classList.toggle("hidden", paused.reason === "offline" && current?.id !== state.playerId);
+    // When skipping is the only way on, it's the main button.
+    $("btn-skip-turn").classList.toggle("btn-primary", canSkip);
+    $("btn-skip-turn").classList.toggle("btn-outline", !canSkip);
+    if (cover.classList.contains("hidden")) {
+      cover.classList.remove("hidden");
+      requestAnimationFrame(() => cover.classList.add("open"));
+    }
+  } else if (!cover.classList.contains("hidden")) {
+    cover.classList.remove("open");
+    setTimeout(() => cover.classList.add("hidden"), 220);
+    if (running) startResumeCount();
+  }
+  state.wasPaused = Boolean(paused);
+
+  // Away: you were skipped; one tap brings you back.
+  const away = Boolean(running && c.away?.includes(state.playerId));
+  $("away-bar").classList.toggle("hidden", !away);
+
+  clearInterval(state.clockTimer);
+  if (running && !paused) {
+    drawTurnClock();
+    state.clockTimer = setInterval(drawTurnClock, 200);
+  } else if (paused && c.left != null) {
+    drawTurnClock(c.left);
+  }
+}
+
+function drawTurnClock(frozenLeft) {
+  const room = state.room;
+  const c = room?.clock;
+  if (!c) return;
+  const left = frozenLeft ?? Math.max(0, (c.deadline ?? clockNow()) - clockNow());
+  const total = c.turnMs;
+  const frac = Math.max(0, Math.min(1, left / total));
+  const el = $("turn-clock");
+  const current = room.players[room.currentTurnIndex];
+  el.style.setProperty("--tc", frac.toFixed(4));
+  el.style.setProperty("--tc-color", PLAYER_COLORS[room.currentTurnIndex % PLAYER_COLORS.length]);
+  el.dataset.level = left <= CLOCK_DANGER_MS ? "danger" : left <= CLOCK_WARN_MS ? "warn" : "";
+  $("tc-time").textContent = fmtClock(Math.min(left, total));
+  $("tc-arc").style.strokeDashoffset = String((1 - frac) * 100);
+  el.setAttribute("aria-label", `Pause the game. ${current?.name ?? "Current player"} has ${fmtClock(left)} left`);
+  // The face-off avatars and group chips drain too.
+  document.querySelectorAll(".player-card.active-turn, .roster-chip.active-turn").forEach((n) => n.style.setProperty("--tc", frac.toFixed(4)));
+  // Last five seconds of your own turn: a soft tick each second.
+  const mine = current?.id === state.playerId && frozenLeft === undefined;
+  const sec = Math.ceil(left / 1000);
+  if (mine && left > 0 && left <= CLOCK_DANGER_MS && sec !== state.lastTickSec) {
+    state.lastTickSec = sec;
+    playTone(880, 0.04, "square", 0.018);
+    if (navigator.vibrate) navigator.vibrate(6);
+  }
+}
+
+function startResumeCount() {
+  const box = $("resume-count");
+  const num = $("resume-num");
+  state.resumeCounting = true;
+  let n = 3;
+  box.classList.remove("hidden");
+  const show = () => {
+    num.textContent = String(n);
+    num.classList.remove("go");
+    void num.offsetWidth;
+    num.classList.add("go");
+    playTone(n === 0 ? 660 : 440, 0.06, "triangle", 0.03);
+  };
+  show();
+  const timer = setInterval(() => {
+    n -= 1;
+    if (n <= 0) {
+      clearInterval(timer);
+      box.classList.add("hidden");
+      state.resumeCounting = false;
+      return;
+    }
+    show();
+  }, 1000);
+}
+
+async function clockAction(action) {
+  if (!state.room) return;
+  try {
+    const res = await apiFetch(`/api/rooms/${state.room.code}/${action}`, {
+      method: "POST",
+      body: JSON.stringify({ playerToken: state.playerToken }),
+    });
+    handleIncomingRoomState(res.room);
+  } catch (err) {
+    if (err.message) showToast(err.message);
+  }
+}
+
 function syncRoundOverBar() {
   const room = state.room;
   const bar = $("round-over-bar");
@@ -765,6 +920,10 @@ function showGameView() {
 
 function showLobbyView() {
   document.body.classList.remove("in-game");
+  clearInterval(state.clockTimer);
+  $("pause-cover").classList.add("hidden");
+  $("pause-cover").classList.remove("open");
+  $("away-bar").classList.add("hidden");
   pingPresence();
   if (state.ws) {
     state.ws.onclose = null;
@@ -844,6 +1003,7 @@ function renderGame(opts = {}) {
   }
   syncRoomSettingsToggles();
   syncRoundOverBar();
+  syncTurnClock();
   // Keep the theme round in step as players pick (online and pass-and-play).
   if (room.thread && $("modal-round-end").dataset.state === "open") {
     renderThreadPanel(room);
@@ -1621,6 +1781,7 @@ function renderPlayersStrip() {
 // The duo face-off shows whose move it is under each name.
 function turnLabel(room, index, player, isMe) {
   if (room.mode === "online" && !player.connected) return "Offline";
+  if (room.clock?.away?.includes(player.id)) return "Away";
   if (room.status !== "playing") return room.winnerId === player.id ? "Solved it" : "";
   if (room.currentTurnIndex !== index) return "Waiting";
   if (room.mode === "online" && !isMe) return "Their turn";
@@ -2007,6 +2168,8 @@ function syncRoomSettingsToggles() {
   }
   progRow.classList.remove("hidden");
   hardRow.classList.remove("hidden");
+  $("set-room-timer-row").classList.toggle("hidden", room.mode !== "online");
+  $("set-timer").checked = Boolean(room.turnTimer);
   $("set-progressive").checked = room.progressiveMode;
   $("set-hardmode").checked = room.hardMode;
 }
@@ -2060,15 +2223,16 @@ function showRoundEndModal(room) {
 
   const badge = $("round-end-badge");
   const roundLabel = room.thread ? `Word ${room.thread.step + 1} of ${room.thread.total}` : `Round ${room.roundNumber}`;
+  const timedOut = room.roundEndReason === "timeout";
   badge.textContent = isWon
     ? `${roundLabel} · Solved in ${room.guesses.length}`
-    : `${roundLabel} · Revealed`;
+    : `${roundLabel} · ${timedOut ? "Out of time" : "Revealed"}`;
   badge.classList.toggle("won", isWon);
 
   const isMe = winner && (room.mode === "solo" || (room.mode === "online" && winner.id === state.playerId));
   $("round-end-title").textContent = isWon
     ? (isMe ? "You cracked it" : `${winner ? winner.name : "Team"} cracked it`)
-    : "This one got away";
+    : timedOut ? "Out of time" : "This one got away";
 
   const wordEl = $("round-end-word");
   wordEl.classList.toggle("lost", !isWon);
@@ -2110,6 +2274,11 @@ function showRoundEndModal(room) {
   renderThreadPanel(room);
   renderInsiderPanel(room);
   syncRoundEndLayout(room);
+  // Everyone ran out of turns: the word is shown, and the room is still
+  // open, so the main button asks whether to go again.
+  if (timedOut && !room.thread && !room.insider) {
+    $("btn-next-round").querySelector("span").textContent = "Play again";
+  }
   openModal("modal-round-end");
 }
 
@@ -2146,6 +2315,7 @@ function buildEmojiSummary(room) {
 
 // Input & Submission
 function handleKeyInput(key) {
+  if (state.room?.clock?.paused || state.resumeCounting) return;
   const room = state.room;
   if (!room || room.status !== "playing") return;
   if (state.isSubmitting) return;
@@ -2197,6 +2367,7 @@ function triggerRowShake(msg) {
 async function submitCurrentGuess() {
   const room = state.room;
   if (!room) return;
+  if (room.clock?.paused || state.resumeCounting) return;
   if (state.currentInput.length < room.wordLength) {
     triggerRowShake(`Need ${room.wordLength} letters`);
     return;
@@ -2260,6 +2431,10 @@ function onlineText(online) {
 
 function showOnline(online) {
   document.querySelectorAll(".live-count > span").forEach((el) => { el.textContent = onlineText(online); });
+  // The cover only mentions it when someone besides you is here.
+  const n = Number(online) || 0;
+  $("cover-live").classList.toggle("hidden", n < 2);
+  if (n >= 2) $("cover-live-text").textContent = `${n.toLocaleString()} playing now`;
 }
 
 // ---------- Add to Home Screen ----------
@@ -2871,6 +3046,25 @@ function setupEventListeners() {
   $("btn-hint").addEventListener("click", (e) => {
     e.currentTarget.blur();
     useHint();
+  });
+
+  $("turn-clock").addEventListener("click", (e) => { e.currentTarget.blur(); clockAction("pause"); });
+  $("btn-resume").addEventListener("click", () => clockAction("resume"));
+  $("btn-skip-turn").addEventListener("click", () => clockAction("skip"));
+  $("btn-stall-reveal").addEventListener("click", () => clockAction("giveup"));
+  $("btn-im-back").addEventListener("click", () => clockAction("back"));
+  $("set-timer").addEventListener("change", async (e) => {
+    if (!state.room) return;
+    try {
+      const res = await apiFetch(`/api/rooms/${state.room.code}/settings`, {
+        method: "POST",
+        body: JSON.stringify({ turnTimer: e.target.checked, playerToken: state.playerToken }),
+      });
+      handleIncomingRoomState(res.room);
+    } catch (err) {
+      showToast(err.message);
+      e.target.checked = !e.target.checked;
+    }
   });
 
   $("btn-giveup").addEventListener("click", (e) => {

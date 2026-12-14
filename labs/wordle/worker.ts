@@ -68,12 +68,28 @@ export class GameServer extends DurableObject<Env> {
         if (!info?.token) continue;
         try { this.api.manager.setPlayerConnection(info.code, info.token, true); } catch { /* room gone */ }
       }
-      if ((await ctx.storage.getAlarm()) === null) await ctx.storage.setAlarm(Date.now() + SWEEP_EVERY_MS);
+      this.nextSweep = ((await ctx.storage.get<number>("nextSweep")) ?? 0) || Date.now() + SWEEP_EVERY_MS;
+      await this.scheduleAlarm();
     });
   }
 
-  /** Saves every room changed by the last request. */
+  private nextSweep = 0;
+
+  /**
+   * One alarm covers both jobs: the soonest turn that runs out (or offline
+   * pause) and the half-hourly sweep. An alarm only fires when it's needed,
+   * so idle rooms cost nothing.
+   */
+  private async scheduleAlarm() {
+    const clock = this.api.manager.nextClockEvent();
+    const at = Math.min(this.nextSweep, clock ?? Infinity);
+    const current = await this.ctx.storage.getAlarm();
+    if (current === null || Math.abs(current - at) > 250) await this.ctx.storage.setAlarm(at);
+  }
+
+  /** Saves every room changed by the last request, and re-arms the alarm. */
   private async flush() {
+    await this.scheduleAlarm();
     if (this.api.dirty.size === 0) return;
     const codes = [...this.api.dirty];
     this.api.dirty.clear();
@@ -142,14 +158,19 @@ export class GameServer extends DurableObject<Env> {
     await this.flush();
   }
 
-  /** Every 30 minutes: clear rooms idle for six hours, in memory and storage. */
+  /** Turn clocks, and every 30 minutes a sweep of rooms idle for six hours. */
   async alarm() {
-    this.api.manager.sweepStaleRooms(ROOM_IDLE_MS);
-    const live = new Set(this.api.manager.roomCodes());
-    const stored = await this.ctx.storage.list({ prefix: "room:" });
-    for (const key of stored.keys()) {
-      if (!live.has(key.slice("room:".length))) await this.ctx.storage.delete(key);
+    this.api.tickClocks();
+    if (Date.now() >= this.nextSweep) {
+      this.api.manager.sweepStaleRooms(ROOM_IDLE_MS);
+      const live = new Set(this.api.manager.roomCodes());
+      const stored = await this.ctx.storage.list({ prefix: "room:" });
+      for (const key of stored.keys()) {
+        if (!live.has(key.slice("room:".length))) await this.ctx.storage.delete(key);
+      }
+      this.nextSweep = Date.now() + SWEEP_EVERY_MS;
+      await this.ctx.storage.put("nextSweep", this.nextSweep);
     }
-    await this.ctx.storage.setAlarm(Date.now() + SWEEP_EVERY_MS);
+    await this.flush();
   }
 }

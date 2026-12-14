@@ -6,6 +6,10 @@ import {
   evaluateGuess,
   GameManager,
   validateHardMode,
+  OFFLINE_PAUSE_MS,
+  RESUME_GRACE_MS,
+  STALL_EXTRA_FACTOR,
+  TURN_MS,
   type GuessEntry,
   type WordBank,
 } from "../src/engine";
@@ -652,5 +656,132 @@ describe("Saving rooms across restarts", () => {
     expect(restored.usedWords instanceof Set).toBe(true);
     b.submitGuess(room.code, { word: "SLATE", playerToken });
     expect(b.getRoom(room.code).guesses.length).toBe(2);
+  });
+});
+
+describe("Turn clock and pausing", () => {
+  const bank = loadWordBank();
+  const duo = (opts: Record<string, unknown> = {}) => {
+    const m = new GameManager(bank);
+    const a = m.createRoom({ mode: "online", maxPlayers: 2, player1Name: "Alok", wordLength: 4, progressiveMode: false, ...opts });
+    const b = m.joinRoom(a.room.code, { playerName: "Maya" });
+    return { m, code: a.room.code, a: a.playerToken, b: b.playerToken };
+  };
+  const firstWord = (len: number) => [...bank.dictionary[String(len)]].find((w) => w !== "") as string;
+
+  test("online rooms get a clock that scales with word length; solo and local don't", () => {
+    const { m, code } = duo();
+    const room = m.getRoom(code);
+    const pub = m.toPublicState(room);
+    expect(pub.turnTimer).toBe(true);
+    expect(pub.clock?.turnMs).toBe(TURN_MS[4]);
+    expect(pub.clock?.deadline).toBeGreaterThan(Date.now());
+    expect(TURN_MS[8]).toBe(120_000);
+    const solo = m.createRoom({ mode: "solo" });
+    expect(m.toPublicState(solo.room).clock).toBeNull();
+    const off = new GameManager(bank).createRoom({ mode: "online", turnTimer: false });
+    expect(off.room.clock).toBeNull();
+  });
+
+  test("a turn that runs out passes on; two misses in a row marks a player away", () => {
+    const { m, code } = duo();
+    const room = m.getRoom(code);
+    expect(room.currentTurnIndex).toBe(0);
+    m.tickClocks(room.clock!.deadline! + 1);
+    expect(room.currentTurnIndex).toBe(1);
+    expect(room.clock!.lastTimeout?.name).toBe("Alok");
+    m.tickClocks(room.clock!.deadline! + 1); // Maya misses
+    m.tickClocks(room.clock!.deadline! + 1); // Alok misses again: away
+    expect(m.toPublicState(room).clock?.away).toContain("p1");
+    // Alok is skipped: it stays Maya's turn after her guess.
+    expect(room.currentTurnIndex).toBe(1);
+  });
+
+  test("a guess resets the clock and clears misses", () => {
+    const { m, code, a } = duo();
+    const room = m.getRoom(code);
+    room.clock!.misses.p1 = 1;
+    const before = room.clock!.deadline!;
+    m.submitGuess(code, { word: firstWord(4), playerToken: a });
+    expect(room.clock!.misses.p1).toBe(0);
+    expect(room.currentTurnIndex).toBe(1);
+    expect(room.clock!.deadline!).toBeGreaterThanOrEqual(before);
+  });
+
+  test("pause freezes the clock for everyone and blocks guesses; resume gives the time back", () => {
+    const { m, code, a, b } = duo();
+    const room = m.getRoom(code);
+    m.pauseGame(code, b);
+    expect(room.clock!.paused?.name).toBe("Maya");
+    const left = room.clock!.left!;
+    expect(left).toBeGreaterThan(TURN_MS[4] - 2_000);
+    // Time passing while paused changes nothing.
+    m.tickClocks(Date.now() + 10 * 60_000);
+    expect(room.currentTurnIndex).toBe(0);
+    expect(() => m.submitGuess(code, { word: firstWord(4), playerToken: a })).toThrow("paused");
+    m.resumeGame(code, a);
+    expect(room.clock!.paused).toBeNull();
+    expect(room.clock!.deadline! - Date.now()).toBeGreaterThan(left + RESUME_GRACE_MS - 1_000);
+  });
+
+  test("the current player dropping off pauses the game, and coming back resumes it", () => {
+    const { m, code, a, b } = duo();
+    const room = m.getRoom(code);
+    m.setPlayerConnection(code, a, false);
+    m.tickClocks(Date.now() + OFFLINE_PAUSE_MS + 100);
+    expect(room.clock!.paused?.reason).toBe("offline");
+    // Maya can skip Alok's turn instead of waiting.
+    expect(() => m.skipTurn(code, a)).toThrow();
+    m.skipTurn(code, b);
+    expect(room.currentTurnIndex).toBe(1);
+    expect(room.clock!.paused).toBeNull();
+    // Or, had he come back, the pause lifts by itself.
+    const second = duo();
+    second.m.setPlayerConnection(second.code, second.a, false);
+    second.m.tickClocks(Date.now() + OFFLINE_PAUSE_MS + 100);
+    expect(second.m.getRoom(second.code).clock!.paused?.reason).toBe("offline");
+    second.m.setPlayerConnection(second.code, second.a, true);
+    expect(second.m.getRoom(second.code).clock!.paused).toBeNull();
+  });
+
+  test("when nobody plays for two rounds of turns, the room is asked: more time or reveal", () => {
+    const stall = () => {
+      const d = duo();
+      const room = d.m.getRoom(d.code);
+      for (let i = 0; i < 4 && !room.clock!.paused; i += 1) d.m.tickClocks(room.clock!.deadline! + 1);
+      return { ...d, room };
+    };
+    // The clock stops and nothing is scheduled while the room decides.
+    const one = stall();
+    expect(one.room.clock!.paused?.reason).toBe("stalled");
+    expect(one.room.status).toBe("playing");
+    expect(one.m.nextClockEvent()).toBeNull();
+    // More time: a double-length turn, nobody marked away.
+    one.m.resumeGame(one.code, one.b);
+    expect(one.room.clock!.paused).toBeNull();
+    expect(one.room.clock!.deadline! - Date.now()).toBeGreaterThan(TURN_MS[4] * STALL_EXTRA_FACTOR);
+    expect(one.m.toPublicState(one.room).clock?.away).toEqual([]);
+    // Reveal: the word shows, the room stays open, and Play again starts fresh.
+    const two = stall();
+    two.m.giveUpRound(two.code, two.a);
+    expect(two.room.status).toBe("revealed");
+    expect(two.m.toPublicState(two.room).roundEndReason).toBe("timeout");
+    expect(two.m.toPublicState(two.room).targetWord).toBe(two.room.targetPuzzle.word);
+    two.m.startNextRound(two.code, { playerToken: two.a });
+    expect(two.room.status).toBe("playing");
+    expect(two.m.toPublicState(two.room).roundEndReason).toBeNull();
+    expect(two.room.players.length).toBe(2);
+  });
+
+  test("no clock runs while waiting for the second player or after the round ends", () => {
+    const m = new GameManager(bank);
+    const a = m.createRoom({ mode: "online", maxPlayers: 2, player1Name: "Alok" });
+    expect(m.toPublicState(a.room).clock).toBeNull();
+    expect(m.nextClockEvent()).toBeNull();
+    const b = m.joinRoom(a.room.code, { playerName: "Maya" });
+    expect(m.nextClockEvent()).not.toBeNull();
+    m.giveUpRound(a.room.code, b.playerToken);
+    expect(m.toPublicState(a.room).clock).toBeNull();
+    expect(m.nextClockEvent()).toBeNull();
   });
 });

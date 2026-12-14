@@ -69,6 +69,9 @@ export function createServer(opts?: { port?: number; bank?: WordBank; publicDir?
   );
   const manager = api.manager;
 
+  // Turn clocks: pass turns that ran out, once a second.
+  setInterval(() => api.tickClocks(), 1_000).unref?.();
+
   // Rooms live in memory; sweep idle ones so a long-running server doesn't grow forever.
   const sweeper = setInterval(() => manager.sweepStaleRooms(ROOM_IDLE_MS), 15 * 60 * 1000);
   sweeper.unref?.();

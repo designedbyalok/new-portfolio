@@ -103,6 +103,15 @@ export class GameApi {
     );
   }
 
+  /** Runs every room's turn clock forward and tells the players. */
+  tickClocks(now = Date.now()): number {
+    const changed = this.manager.tickClocks(now);
+    for (const code of changed) {
+      try { this.broadcastRoom(code); } catch { /* room gone */ }
+    }
+    return changed.length;
+  }
+
   private overLimit(ip: string, bucket: keyof typeof LIMITS): boolean {
     const { max, windowMs } = LIMITS[bucket];
     const key = `${bucket}:${ip}`;
@@ -134,6 +143,8 @@ export class GameApi {
       return jsonResponse({ error: "Guesswork is very busy right now. Try again in a few minutes.", code: "BUSY" }, 503);
     }
     const manager = this.manager;
+    // Clocks move on every request too, so nothing waits on a timer firing.
+    this.tickClocks();
     try {
       if (req.method === "GET" && pathname === "/api/health") {
         return jsonResponse({ ok: true, runtime: this.opts.runtime });
@@ -287,15 +298,26 @@ export class GameApi {
           return jsonResponse({ room: manager.toPublicState(room, extractToken(req)) });
         }
         if (req.method === "POST" && action === "settings") {
-          const body = await readJsonBody<{ wordLength?: number; progressiveMode?: boolean; hardMode?: boolean; playerToken?: string }>(req);
+          const body = await readJsonBody<{ wordLength?: number; progressiveMode?: boolean; hardMode?: boolean; turnTimer?: boolean; playerToken?: string }>(req);
           const room = manager.updateSettings(code, {
             playerToken: extractToken(req, body),
             wordLength: body.wordLength,
             progressiveMode: body.progressiveMode,
             hardMode: body.hardMode,
+            turnTimer: body.turnTimer,
           });
           this.broadcastRoom(code);
           return jsonResponse({ room: manager.toPublicState(room, extractToken(req)) });
+        }
+        if (req.method === "POST" && (action === "pause" || action === "resume" || action === "skip" || action === "back")) {
+          const body = await readJsonBody<{ playerToken?: string }>(req).catch(() => ({}));
+          const token = extractToken(req, body as Record<string, unknown>);
+          const room = action === "pause" ? manager.pauseGame(code, token)
+            : action === "resume" ? manager.resumeGame(code, token)
+            : action === "skip" ? manager.skipTurn(code, token)
+            : manager.markBack(code, token);
+          this.broadcastRoom(code);
+          return jsonResponse({ room: manager.toPublicState(room, token) });
         }
         if (req.method === "POST" && action === "next") {
           const body = await readJsonBody<{ wordLength?: number; playerToken?: string }>(req).catch(() => ({}));

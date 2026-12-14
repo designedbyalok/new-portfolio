@@ -3609,3 +3609,152 @@ html, body { overflow-x: clip; }
 }
 @media (hover: hover) { .round-stats-link:hover { background: var(--hover-bg); color: var(--fg); } }
 #streak-card { cursor: pointer; }
+
+/* =========================================================
+   Turn clock, pause and away
+   ========================================================= */
+/* The active player's avatar ring drains with their time. */
+body.timed .duel-hud:not(.multi-mode) .player-card.active-turn .player-avatar {
+  position: relative;
+  box-shadow: 0 6px 18px -6px var(--pc);
+}
+body.timed .duel-hud:not(.multi-mode) .player-card.active-turn .player-avatar::after {
+  content: ""; position: absolute; inset: -4px; border-radius: 50%;
+  background: conic-gradient(var(--pc) calc(var(--tc, 1) * 360deg), color-mix(in oklab, var(--pc) 18%, transparent) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  pointer-events: none;
+}
+
+/* Paused */
+.pause-cover {
+  position: fixed; inset: 0; z-index: 60;
+  display: grid; place-items: center; padding: 24px;
+  background: color-mix(in oklab, var(--bg) 70%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  backdrop-filter: blur(14px) saturate(1.1);
+  opacity: 0; transition: opacity 0.22s var(--ease-out);
+}
+.pause-cover.open { opacity: 1; }
+.pause-card {
+  width: min(360px, 100%);
+  display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center;
+  transform: translateY(10px) scale(0.98); transition: transform 0.3s var(--ease-out);
+}
+.pause-cover.open .pause-card { transform: none; }
+.pause-tiles { display: flex; gap: 8px; margin-bottom: 4px; }
+.pause-tiles i {
+  width: 18px; height: 52px; border-radius: 6px;
+  background: var(--t-present);
+  animation: pauseBreath 2.4s ease-in-out infinite;
+}
+.pause-tiles i:nth-child(2) { animation-delay: 0.3s; }
+@keyframes pauseBreath { 50% { transform: scaleY(0.86); opacity: 0.75; } }
+.pause-left {
+  margin: 0; padding: 6px 12px; border-radius: 999px;
+  background: var(--tag-bg); color: var(--fg-secondary);
+  font-size: 13px; font-variant-numeric: tabular-nums;
+}
+.pause-left:empty { display: none; }
+.pause-actions { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 6px; }
+.pause-actions .btn { width: 100%; }
+
+.resume-count {
+  position: fixed; inset: 0; z-index: 61;
+  display: grid; place-items: center; pointer-events: none;
+}
+#resume-num {
+  font-family: var(--font-serif, inherit); font-style: italic;
+  font-size: 120px; line-height: 1; color: var(--fg);
+  text-shadow: 0 10px 40px color-mix(in oklab, var(--bg) 60%, transparent);
+}
+#resume-num.go { animation: countIn 0.9s var(--ease-out) both; }
+@keyframes countIn {
+  0% { transform: scale(1.6); opacity: 0; }
+  25% { transform: scale(1); opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: scale(0.85); opacity: 0; }
+}
+
+.away-bar { margin-bottom: 8px; }
+@media (prefers-reduced-motion: reduce) {
+  .pause-tiles i, #resume-num.go, .turn-clock[data-level="danger"] .tc-time { animation: none; }
+}
+
+/* Turn clock: one pill in the tools row. A ring drains around a pause
+   glyph, the time counts down beside it, and a tap pauses the game. */
+.turn-clock {
+  flex: none;
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 34px; padding: 0 11px 0 6px;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--surface); color: var(--fg);
+  font: inherit; cursor: pointer;
+  transition: border-color 0.3s, background 0.2s, transform 0.15s var(--ease-out);
+}
+.turn-clock:active { transform: scale(0.95); }
+.turn-clock:disabled { cursor: default; }
+@media (hover: hover) { .turn-clock:not(:disabled):hover { background: var(--hover-bg); } }
+.tc-ring { position: relative; width: 24px; height: 24px; flex: none; display: grid; place-items: center; }
+.tc-svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.tc-svg circle { fill: none; stroke-width: 2.4; }
+.tc-track { stroke: var(--tag-bg); }
+.tc-arc {
+  stroke: var(--tc-color, var(--t-correct));
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  transition: stroke-dashoffset 0.2s linear, stroke 0.3s;
+}
+.tc-glyph { width: 10px; height: 10px; color: var(--fg-secondary); fill: currentColor; stroke: none; }
+.tc-time {
+  min-width: 31px;
+  font: 600 13px/1 var(--font-mono);
+  font-variant-numeric: tabular-nums; letter-spacing: 0;
+  transition: color 0.3s;
+}
+.turn-clock[data-level="warn"] { border-color: color-mix(in oklab, var(--t-present) 55%, var(--border)); }
+.turn-clock[data-level="warn"] .tc-arc { stroke: var(--t-present); }
+.turn-clock[data-level="warn"] .tc-time { color: var(--t-present); }
+.turn-clock[data-level="danger"] { border-color: color-mix(in oklab, #e5484d 60%, var(--border)); animation: tcPulse 1s ease-in-out infinite; }
+.turn-clock[data-level="danger"] .tc-arc { stroke: #e5484d; }
+.turn-clock[data-level="danger"] .tc-time { color: #e5484d; }
+@keyframes tcPulse { 50% { transform: scale(1.05); } }
+/* With a clock running, it takes the round/guess label's place. */
+body.timed .game-status { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .turn-clock[data-level="danger"] { animation: none; } }
+/* Row markers: centred in their own gutter, with even space either side.
+   The active one pulses inside its own circle instead of glowing outward,
+   so it never touches the tiles or gets clipped by the board's edge. */
+.board-grid { --tag-w: 30px; }
+.board-grid.solo-board { --tag-w: 0px; }
+.row-player-tag { left: calc((var(--tag-w) - 20px) / 2); }
+.row-player-tag.active-row {
+  box-shadow: inset 0 0 0 2px color-mix(in oklab, #fff 40%, transparent);
+  animation: tagIn 0.4s var(--ease-spring) both, tagPulse 2.2s ease-in-out 0.4s infinite;
+}
+@keyframes tagPulse {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(0.86); filter: brightness(1.25); }
+}
+@media (prefers-reduced-motion: reduce) { .row-player-tag.active-row { animation: none; } }
+
+/* Cover: a quiet live count where the credit used to be */
+.cover-live {
+  display: inline-flex; align-items: center; gap: 7px;
+  margin: 0; align-self: center;
+  font-size: 12px; color: var(--fg-tertiary);
+  font-variant-numeric: tabular-nums;
+  animation: panelIn 0.5s var(--ease-out);
+}
+.cover-live.hidden { display: none; }
+.live-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--t-correct);
+  box-shadow: 0 0 0 0 color-mix(in oklab, var(--t-correct) 60%, transparent);
+  animation: liveDot 2.4s ease-out infinite;
+}
+@keyframes liveDot { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--t-correct) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 6px transparent; } }
+@media (prefers-reduced-motion: reduce) { .live-dot, .cover-live { animation: none; } }
+
+/* Settings ends with the designer credit */
+.settings-credit { margin-top: 6px; }

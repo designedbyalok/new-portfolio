@@ -42,6 +42,41 @@ export interface Player {
   roundsWon: number;
   guessesCount: number;
   connected: boolean;
+  /** When this player's last connection dropped (for the offline pause). */
+  offlineAt?: number;
+}
+
+// ---------- Turn clock (online games) ----------
+/** Time per turn by word length: longer words get longer to think. */
+export const TURN_MS: Record<number, number> = { 4: 60_000, 5: 75_000, 6: 90_000, 7: 105_000, 8: 120_000 };
+/** Missed turns in a row before a player is marked away and skipped. */
+export const AWAY_AFTER_MISSES = 2;
+/** How long the current player can be disconnected before the game pauses itself. */
+export const OFFLINE_PAUSE_MS = 8_000;
+/** The 3-2-1 after a resume, added back to the turn. */
+export const RESUME_GRACE_MS = 3_000;
+/** "More time" after everyone ran out: the next turn is this many times longer. */
+export const STALL_EXTRA_FACTOR = 2;
+
+export interface ClockState {
+  /** When the current turn runs out; null while paused or not running. */
+  deadline: number | null;
+  /** Time left on the turn while paused. */
+  left: number | null;
+  paused: { reason: "pause" | "offline" | "stalled"; playerId: string; name: string; at: number } | null;
+  /** Missed turns in a row, per player id. */
+  misses: Record<string, number>;
+  lastTimeout: { playerId: string; name: string; at: number } | null;
+}
+
+export interface PublicClockState {
+  turnMs: number;
+  deadline: number | null;
+  left: number | null;
+  paused: { reason: "pause" | "offline" | "stalled"; playerId: string; name: string } | null;
+  away: string[];
+  lastTimeout: { playerId: string; name: string; at: number } | null;
+  serverNow: number;
 }
 
 export interface GuessEntry {
@@ -206,6 +241,10 @@ export interface Room {
   insider: InsiderState | null;
   /** Set when the room asked for The Insider; it starts once enough players join. */
   insiderMode: boolean;
+  /** The turn clock; null when the room plays without one. */
+  clock?: ClockState | null;
+  /** Why the last round ended, when it wasn't a solve or a give-up. */
+  roundEndReason?: "timeout" | null;
 }
 
 export interface PublicPlayer {
@@ -241,6 +280,11 @@ export interface PublicRoomState {
   puzzleCounts: Record<string, number>;
   thread: PublicThreadState | null;
   daily: { date: string; number: number } | null;
+  clock: PublicClockState | null;
+  /** Whether the room plays with a turn clock (it only runs once two have joined). */
+  turnTimer: boolean;
+  /** "timeout" when everyone ran out of turns and the word was revealed. */
+  roundEndReason: "timeout" | null;
   insider: PublicInsiderState | null;
   insiderMode: boolean;
 }
@@ -252,6 +296,10 @@ export interface WordBank {
 
 const VALID_LENGTHS: WordLength[] = [4, 5, 6, 7, 8];
 const ROOM_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+function emptyClock(): ClockState {
+  return { deadline: null, left: null, paused: null, misses: {}, lastTimeout: null };
+}
 
 export function isValidWordLength(n: unknown): n is WordLength {
   return typeof n === "number" && (VALID_LENGTHS as number[]).includes(n);
@@ -495,6 +543,8 @@ export class GameManager {
     insiderMode?: boolean;
     /** The player's local date (YYYY-MM-DD) to play that day's Daily Thread, solo only. */
     dailyDate?: string;
+    /** Online rooms only: a clock on each turn (on unless turned off). */
+    turnTimer?: boolean;
   }): { room: Room; playerToken: string; playerId: string } {
     const mode: GameMode =
       opts.mode === "local" ? "local" : opts.mode === "solo" ? "solo" : "online";
@@ -590,6 +640,7 @@ export class GameManager {
       daily,
       insider: null,
       insiderMode,
+      clock: mode === "online" && opts.turnTimer !== false ? emptyClock() : null,
     };
 
     this.rooms.set(code, room);
@@ -613,6 +664,7 @@ export class GameManager {
       room.guesses.length === 0 && room.players.length >= room.maxPlayers
     ) {
       this.assignInsider(room);
+      this.syncClock(room, true);
     }
   }
 
@@ -627,9 +679,11 @@ export class GameManager {
       const existing = room.players.find((p) => p.token === opts.playerToken);
       if (existing) {
         existing.connected = true;
+        existing.offlineAt = undefined;
         if (opts.playerName && opts.playerName.trim()) {
           existing.name = this.sanitizeName(opts.playerName, existing.name);
         }
+        this.welcomeBack(room, existing);
         room.updatedAt = Date.now();
         return { room, playerToken: existing.token, playerId: existing.id };
       }
@@ -673,6 +727,7 @@ export class GameManager {
     ) {
       room.currentTurnIndex = 1;
     }
+    this.syncClock(room, true);
     room.updatedAt = Date.now();
     return { room, playerToken: newToken, playerId: newPlayer.id };
   }
@@ -726,6 +781,10 @@ export class GameManager {
       throw new GameError("Waiting for everyone to join before the Insider is chosen", 409, "INSIDER_WAITING");
     }
 
+    if (room.clock?.paused) {
+      throw new GameError(`The game is paused. Resume to keep playing`, 409, "PAUSED");
+    }
+
     const actor = this.resolveActor(room, opts.playerToken, activePlayer.id);
     if (room.mode === "online" && actor.index !== room.currentTurnIndex) {
       throw new GameError(
@@ -774,6 +833,7 @@ export class GameManager {
 
     room.guesses.push(guess);
     activePlayer.guessesCount += 1;
+    if (room.clock) room.clock.misses[activePlayer.id] = 0;
 
     const isWin = evaluation.every((s) => s === "correct");
     if (isWin) {
@@ -788,8 +848,9 @@ export class GameManager {
       room.winnerId = null;
       this.recordRoundHistory(room, "revealed", null);
     } else {
-      room.currentTurnIndex = (room.currentTurnIndex + 1) % room.players.length;
+      room.currentTurnIndex = this.nextTurnIndex(room);
     }
+    this.syncClock(room, true);
 
     room.updatedAt = Date.now();
     return { room, guess };
@@ -836,9 +897,14 @@ export class GameManager {
     if (room.status !== "playing") {
       throw new GameError("Round already finished", 400, "ROUND_OVER");
     }
+    if (room.clock?.paused?.reason === "stalled") {
+      room.roundEndReason = "timeout";
+      room.clock.misses = {};
+    }
     room.status = "revealed";
     room.winnerId = null;
     this.recordRoundHistory(room, "revealed", null);
+    this.syncClock(room);
     room.updatedAt = Date.now();
     return room;
   }
@@ -850,11 +916,16 @@ export class GameManager {
       wordLength?: number;
       progressiveMode?: boolean;
       hardMode?: boolean;
+      turnTimer?: boolean;
     },
   ): Room {
     const room = this.getRoom(code);
     this.resolveActor(room, opts.playerToken);
 
+    if (typeof opts.turnTimer === "boolean" && room.mode === "online") {
+      room.clock = opts.turnTimer ? (room.clock ?? emptyClock()) : null;
+      this.syncClock(room, true);
+    }
     if (typeof opts.progressiveMode === "boolean") {
       room.progressiveMode = opts.progressiveMode;
     }
@@ -904,6 +975,7 @@ export class GameManager {
       throw new GameError("Vote for the Insider first", 400, "INSIDER_VOTE_PENDING");
     }
 
+    room.roundEndReason = null;
     if (room.thread) {
       const t = room.thread;
       if (t.phase === "theme") {
@@ -926,6 +998,7 @@ export class GameManager {
       room.winnerId = null;
       room.targetPuzzle = room.thread.words[step];
       room.currentTurnIndex = (room.roundNumber - 1) % room.players.length;
+      this.syncClock(room, true);
       room.updatedAt = Date.now();
       return room;
     }
@@ -955,6 +1028,7 @@ export class GameManager {
 
     // Rotate starting player fairly across rounds
     room.currentTurnIndex = (room.roundNumber - 1) % room.players.length;
+    this.syncClock(room, true);
 
     room.updatedAt = Date.now();
     return room;
@@ -1014,8 +1088,187 @@ export class GameManager {
     const player = room.players.find((p) => p.token === playerToken);
     if (!player) return null;
     player.connected = connected;
+    if (connected) {
+      player.offlineAt = undefined;
+      this.welcomeBack(room, player);
+    } else {
+      player.offlineAt = Date.now();
+    }
     room.updatedAt = Date.now();
     return room;
+  }
+
+  // ---------- Turn clock ----------
+
+  /** Is the clock counting for this room right now (ignoring pauses)? */
+  private clockApplies(room: Room): boolean {
+    return Boolean(
+      room.clock && room.mode === "online" && room.status === "playing" &&
+      room.players.length >= 2 && !(room.insiderMode && !room.insider),
+    );
+  }
+
+  /**
+   * Keeps the clock in step with the room. `restart` gives the current
+   * player a fresh turn (after a guess, a new round, or a skip).
+   */
+  private syncClock(room: Room, restart = false, now = Date.now()) {
+    const c = room.clock;
+    if (!c) return;
+    if (!this.clockApplies(room)) {
+      c.deadline = null;
+      c.left = null;
+      c.paused = null;
+      return;
+    }
+    const turnMs = TURN_MS[room.wordLength] ?? 90_000;
+    if (c.paused) {
+      if (restart) c.left = turnMs;
+      return;
+    }
+    if (restart || c.deadline === null) c.deadline = now + turnMs;
+  }
+
+  /** The next player in turn order, passing over anyone marked away. */
+  private nextTurnIndex(room: Room, from = room.currentTurnIndex): number {
+    const n = room.players.length;
+    for (let step = 1; step <= n; step += 1) {
+      const idx = (from + step) % n;
+      const p = room.players[idx];
+      if (!room.clock || (room.clock.misses[p.id] ?? 0) < AWAY_AFTER_MISSES) return idx;
+    }
+    return (from + 1) % n;
+  }
+
+  /** A player is back (reconnected or said so): clear away, lift their offline pause. */
+  private welcomeBack(room: Room, player: Player) {
+    const c = room.clock;
+    if (!c) return;
+    c.misses[player.id] = 0;
+    if (c.paused?.reason === "offline" && c.paused.playerId === player.id) {
+      c.deadline = Date.now() + (c.left ?? TURN_MS[room.wordLength]) + RESUME_GRACE_MS;
+      c.left = null;
+      c.paused = null;
+    }
+  }
+
+  pauseGame(code: string, playerToken?: string): Room {
+    const room = this.getRoom(code);
+    const actor = this.resolveActor(room, playerToken);
+    const c = room.clock;
+    if (!c || !this.clockApplies(room)) throw new GameError("There's no clock running to pause", 400, "NO_CLOCK");
+    if (c.paused) return room;
+    const now = Date.now();
+    c.left = Math.max(0, (c.deadline ?? now) - now);
+    c.deadline = null;
+    c.paused = { reason: "pause", playerId: actor.id, name: actor.name, at: now };
+    room.updatedAt = now;
+    return room;
+  }
+
+  resumeGame(code: string, playerToken?: string): Room {
+    const room = this.getRoom(code);
+    const actor = this.resolveActor(room, playerToken);
+    const c = room.clock;
+    if (!c?.paused) return room;
+    const now = Date.now();
+    if (c.paused.reason === "stalled") c.misses = {};
+    c.deadline = now + (c.left ?? TURN_MS[room.wordLength]) + RESUME_GRACE_MS;
+    c.left = null;
+    c.paused = null;
+    c.misses[actor.id] = 0;
+    room.updatedAt = now;
+    return room;
+  }
+
+  /** Pass the current turn on (used when the player whose turn it is has gone). */
+  skipTurn(code: string, playerToken?: string): Room {
+    const room = this.getRoom(code);
+    const actor = this.resolveActor(room, playerToken);
+    const c = room.clock;
+    if (!c || !this.clockApplies(room)) throw new GameError("There's no turn to skip", 400, "NO_CLOCK");
+    const current = room.players[room.currentTurnIndex];
+    if (current.id === actor.id) throw new GameError("It's your turn: play or pause instead", 400, "OWN_TURN");
+    if (!(c.paused?.reason === "offline" || !current.connected)) {
+      throw new GameError(`${current.name} is still here`, 400, "PLAYER_PRESENT");
+    }
+    c.misses[current.id] = (c.misses[current.id] ?? 0) + 1;
+    c.paused = null;
+    room.currentTurnIndex = this.nextTurnIndex(room);
+    this.syncClock(room, true);
+    room.updatedAt = Date.now();
+    return room;
+  }
+
+  /** "I'm back": clears away for a player who was being skipped. */
+  markBack(code: string, playerToken?: string): Room {
+    const room = this.getRoom(code);
+    const actor = this.resolveActor(room, playerToken);
+    this.welcomeBack(room, actor);
+    room.updatedAt = Date.now();
+    return room;
+  }
+
+  /**
+   * Moves every clock forward: passes turns that ran out and pauses games
+   * whose current player has been offline too long. Returns changed rooms.
+   */
+  tickClocks(now = Date.now()): string[] {
+    const changed: string[] = [];
+    for (const room of this.rooms.values()) {
+      const c = room.clock;
+      if (!c) continue;
+      if (!this.clockApplies(room)) {
+        if (c.deadline !== null || c.paused) { this.syncClock(room, false, now); changed.push(room.code); }
+        continue;
+      }
+      if (c.paused) continue;
+      if (c.deadline === null) { this.syncClock(room, false, now); changed.push(room.code); continue; }
+      const current = room.players[room.currentTurnIndex];
+      if (current && !current.connected && current.offlineAt && now - current.offlineAt >= OFFLINE_PAUSE_MS) {
+        c.left = Math.max(0, c.deadline - now);
+        c.deadline = null;
+        c.paused = { reason: "offline", playerId: current.id, name: current.name, at: now };
+        changed.push(room.code);
+        continue;
+      }
+      if (now >= c.deadline) {
+        if (current) {
+          c.misses[current.id] = (c.misses[current.id] ?? 0) + 1;
+          c.lastTimeout = { playerId: current.id, name: current.name, at: now };
+        }
+        room.currentTurnIndex = this.nextTurnIndex(room);
+        // Everyone has missed their turns: rather than pass turns round an
+        // empty table, stop the clock and ask the room. Anyone can take more
+        // time (resume) or reveal the word (give up); both keep the room open.
+        if (room.players.every((p) => (c.misses[p.id] ?? 0) >= AWAY_AFTER_MISSES)) {
+          c.deadline = null;
+          c.left = (TURN_MS[room.wordLength] ?? 90_000) * STALL_EXTRA_FACTOR;
+          c.paused = { reason: "stalled", playerId: "", name: "", at: now };
+          room.updatedAt = now;
+          changed.push(room.code);
+          continue;
+        }
+        this.syncClock(room, true, now);
+        room.updatedAt = now;
+        changed.push(room.code);
+      }
+    }
+    return changed;
+  }
+
+  /** The soonest moment a clock needs attention, for a timer or alarm. */
+  nextClockEvent(): number | null {
+    let soonest: number | null = null;
+    const consider = (t: number) => { if (soonest === null || t < soonest) soonest = t; };
+    for (const room of this.rooms.values()) {
+      const c = room.clock;
+      if (!c || c.paused || c.deadline === null || !this.clockApplies(room)) continue;
+      consider(c.deadline);
+      const current = room.players[room.currentTurnIndex];
+      if (current && !current.connected && current.offlineAt) consider(current.offlineAt + OFFLINE_PAUSE_MS);
+    }
+    return soonest;
   }
 
   private advanceThread(room: Room, status: "won" | "revealed", winner: Player | null) {
@@ -1214,6 +1467,21 @@ export class GameManager {
         connected: p.connected,
       })),
       currentTurnIndex: room.currentTurnIndex,
+      turnTimer: Boolean(room.clock),
+      roundEndReason: room.roundEndReason ?? null,
+      clock: room.clock && this.clockApplies(room)
+        ? {
+            turnMs: TURN_MS[room.wordLength] ?? 90_000,
+            deadline: room.clock.deadline,
+            left: room.clock.left,
+            paused: room.clock.paused
+              ? { reason: room.clock.paused.reason, playerId: room.clock.paused.playerId, name: room.clock.paused.name }
+              : null,
+            away: room.players.filter((p) => (room.clock!.misses[p.id] ?? 0) >= AWAY_AFTER_MISSES).map((p) => p.id),
+            lastTimeout: room.clock.lastTimeout,
+            serverNow: Date.now(),
+          }
+        : null,
       guesses: room.guesses,
       hintsRevealed: room.hintsRevealed,
       hints: this.buildRevealedHints(room),
