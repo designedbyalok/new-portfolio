@@ -1049,6 +1049,111 @@ function inviteUrl() {
   return `${location.origin}/?play=daily`;
 }
 
+// ---------- How to play ----------
+// Opens by itself the first time someone starts a game, like Wordle's.
+// The example tiles flip to their colours each time it opens.
+function openHelp() {
+  localStorage.setItem("gw_seen_help", "1");
+  const tiles = [...document.querySelectorAll("#modal-help .help-tile[data-flip]")];
+  tiles.forEach((t) => t.classList.remove("flip", t.dataset.flip));
+  openModal("modal-help");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  tiles.forEach((t, i) => {
+    setTimeout(() => {
+      if (!reduce) t.classList.add("flip");
+      setTimeout(() => t.classList.add(t.dataset.flip), reduce ? 0 : 230);
+    }, reduce ? 0 : 350 + i * 260);
+  });
+}
+
+function maybeShowFirstHelp() {
+  if (localStorage.getItem("gw_seen_help")) return;
+  setTimeout(() => { if (document.body.classList.contains("in-game")) openHelp(); }, 450);
+}
+
+// ---------- Stats (Wordle-style) ----------
+// Solo rounds only: online and pass-and-play rounds aren't one person's
+// result. Stored on this device and in the backup cookie.
+const STATS_KEY = "gw_stats";
+const DIST_BUCKETS = 7; // 1 to 6 guesses, then 7+ (there's no guess limit)
+
+function loadStats() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STATS_KEY) || "null");
+    if (s && Array.isArray(s.dist)) return s;
+  } catch {}
+  return { played: 0, won: 0, cur: 0, best: 0, dist: Array(DIST_BUCKETS).fill(0), last: -1, seen: [] };
+}
+
+function recordSoloRound(room) {
+  if (room.mode !== "solo" || room.status === "playing") return;
+  const key = `${room.code}:${room.roundNumber}`;
+  const s = loadStats();
+  if (s.seen.includes(key)) return;
+  s.seen = [...s.seen.slice(-40), key];
+  s.played += 1;
+  if (room.status === "won") {
+    s.won += 1;
+    s.cur += 1;
+    s.best = Math.max(s.best, s.cur);
+    const bucket = Math.min(room.guesses.length, DIST_BUCKETS) - 1;
+    s.dist[bucket] += 1;
+    s.last = bucket;
+  } else {
+    s.cur = 0;
+    s.last = -1;
+  }
+  localStorage.setItem(STATS_KEY, JSON.stringify(s));
+  scheduleKeep();
+}
+
+function countUp(el, to, suffix = "") {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || to === 0) { el.textContent = `${to}${suffix}`; return; }
+  const start = performance.now();
+  const dur = 600;
+  const step = (now) => {
+    const t = Math.min(1, (now - start) / dur);
+    el.textContent = `${Math.round(to * (1 - Math.pow(1 - t, 3)))}${suffix}`;
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+function openStats() {
+  const s = loadStats();
+  const winPct = s.played ? Math.round((s.won / s.played) * 100) : 0;
+  const nums = [
+    [s.played, "", "Played"],
+    [winPct, "%", "Win rate"],
+    [s.cur, "", "Current streak"],
+    [s.best, "", "Best streak"],
+  ];
+  $("stats-nums").innerHTML = nums
+    .map(([, , label], i) => `<div class="sn"><b data-i="${i}">0</b><span>${label}</span></div>`)
+    .join("");
+  $("stats-nums").querySelectorAll("b").forEach((el, i) => countUp(el, nums[i][0], nums[i][1]));
+
+  const max = Math.max(1, ...s.dist);
+  $("stats-dist").innerHTML = s.won
+    ? s.dist.map((n, i) => {
+        const label = i === DIST_BUCKETS - 1 ? "7+" : String(i + 1);
+        const w = n ? Math.max(8, Math.round((n / max) * 100)) : 0;
+        return `<div class="sd-row${i === s.last ? " last" : ""}"><span class="sd-n">${label}</span>` +
+          `<span class="sd-track"><span class="sd-bar" style="--w:${w}%;--d:${i * 60}ms"><b>${n}</b></span></span></div>`;
+      }).join("")
+    : `<p class="stats-empty">Solve a word and your guesses show up here.</p>`;
+
+  const d = dailyStats();
+  $("stats-daily").innerHTML = d.played
+    ? `<h3 class="stats-sub">Daily Thread</h3><div class="stats-nums small">` +
+      `<div class="sn"><b>${d.streak}</b><span>Day streak</span></div>` +
+      `<div class="sn"><b>${d.best}</b><span>Best</span></div>` +
+      `<div class="sn"><b>${d.themes}/${d.played}</b><span>Themes named</span></div></div>`
+    : "";
+  openModal("modal-stats");
+}
+
 function inviteText(stats, r) {
   const squares = r ? r.slots.map((st) => (st === "won" ? "🟩" : "⬛")).join("") : "";
   const lead = stats.streak > 1
@@ -1948,6 +2053,8 @@ function renderRoundScores(room) {
 }
 
 function showRoundEndModal(room) {
+  recordSoloRound(room);
+  $("btn-round-stats").classList.toggle("hidden", room.mode !== "solo");
   const isWon = room.status === "won";
   const winner = room.players.find((p) => p.id === room.winnerId);
 
@@ -2314,6 +2421,7 @@ async function enterRoom(room, token, playerId) {
   saveRoomSession(room.code, token, playerId);
   connectWebSocket(room.code);
   renderGame();
+  if (room.status === "playing") maybeShowFirstHelp();
   // Results decided before this visit don't celebrate again.
   if (room.thread?.phase === "done") state.threadCelebrated = room.roundNumber;
   if (room.insider?.phase === "done") state.insiderCelebrated = room.roundNumber;
@@ -2661,7 +2769,7 @@ function setupEventListeners() {
 
   // Header & Toolbar Actions
   $("btn-home").addEventListener("click", showLobbyView);
-  $("btn-help").addEventListener("click", () => openModal("modal-help"));
+  $("btn-help").addEventListener("click", () => openHelp());
   $("btn-settings").addEventListener("click", () => {
     $("btn-history-row").classList.toggle("hidden", !state.room);
     $("btn-invite-row").classList.toggle("hidden", state.room?.mode !== "online");
@@ -2948,6 +3056,10 @@ function setupEventListeners() {
 
   $("btn-round-continue").addEventListener("click", () => { if (state.room) showRoundEndModal(state.room); });
   $("btn-install-row").addEventListener("click", startInstall);
+  $("btn-round-stats").addEventListener("click", () => openStats());
+  $("streak-card").addEventListener("click", () => openStats());
+  $("streak-card").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openStats(); } });
+  $("btn-stats-row").addEventListener("click", () => { closeModal("modal-settings"); setTimeout(openStats, 180); });
   $("btn-join-random").addEventListener("click", () => {
     document.querySelector('[data-tab="duo"]')?.click();
     document.querySelector('[data-conn="random"]')?.click();
@@ -3299,7 +3411,9 @@ function packKeep() {
       r.theme || "",
     ].join("|");
   }
-  return JSON.stringify({ v: 1, n: localStorage.getItem("wd_player_name") || "", d: days });
+  const st = loadStats();
+  const packedStats = st.played ? [st.played, st.won, st.cur, st.best, st.dist.join("."), st.last].join("|") : "";
+  return JSON.stringify({ v: 1, n: localStorage.getItem("wd_player_name") || "", d: days, s: packedStats });
 }
 
 function scheduleKeep() {
@@ -3325,6 +3439,16 @@ async function restoreKeep() {
       localStorage.setItem("wd_player_name", kept.n);
       fillPlayerName(kept.n);
       changed = true;
+    }
+    if (kept.s && !localStorage.getItem(STATS_KEY)) {
+      const [played, won, cur, best, dist, last] = String(kept.s).split("|");
+      const d = (dist || "").split(".").map(Number);
+      if (d.length === DIST_BUCKETS) {
+        localStorage.setItem(STATS_KEY, JSON.stringify({
+          played: +played, won: +won, cur: +cur, best: +best, dist: d, last: +last, seen: [],
+        }));
+        changed = true;
+      }
     }
     for (const [date, packed] of Object.entries(kept.d || {})) {
       if (localStorage.getItem(`gw_daily_result_${date}`)) continue;
