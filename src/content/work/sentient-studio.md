@@ -1,8 +1,8 @@
 ---
 company: Sentient Studio
 role: UI/UX Designer
-period: Oct 2020 — Jul 2021
-summary: My first role out of engineering school. Designed digital presences — apps and websites — for a portfolio of early-stage startups.
+period: Oct 2020 – Jul 2021
+summary: My first role out of engineering school. Designed digital presences (apps and websites) for a portfolio of early-stage startups.
 website: https://www.designsentient.com
 order: 3
 hero: /images/work/sentient-hero.webp
@@ -12,7 +12,7 @@ photos:
     caption: A client engagement that taught me how short the design-to-deadline window really is.
     aspect: 3 / 2
   - src: /images/work/sentient-work-2.webp
-    caption: One of the early prototypes that survived to ship — almost.
+    caption: "One of the early prototypes that survived to ship: almost."
     aspect: 4 / 5
 projects:
   - title: Startup websites & apps
@@ -23,7 +23,7 @@ projects:
 
 ## What I worked on
 
-Studio life — short cycles, varied clients, lots of practice across product categories. I picked up the rhythm of designing under constraint: a fixed scope, a real deadline, and a client who needed to be persuaded.
+Studio life: short cycles, varied clients, lots of practice across product categories. I picked up the rhythm of designing under constraint: a fixed scope, a real deadline, and a client who needed to be persuaded.
 
 ## What I am proud of
 
@@ -31,4 +31,4 @@ Cut turnaround time on early-stage projects by tightening the research-to-protot
 
 Pushed for prototypes as the deliverable, not static screens. Clients stopped arguing about details once they could click through the thing.
 
-Earned my fundamentals here — type, hierarchy, motion. The stuff a CS degree didn't give me but that this studio did.
+Earned my fundamentals here: type, hierarchy, motion. The stuff a CS degree didn't give me but that this studio did.

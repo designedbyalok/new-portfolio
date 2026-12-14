@@ -8,9 +8,9 @@ export async function GET(context: APIContext) {
   const posts = await getAllPosts();
 
   return rss({
-    title: "Alok Kumar — Blog",
+    title: "Alok Kumar | Blog",
     description:
-      "Notes from the desk — design, healthcare, and building things.",
+      "Notes from the desk on design, healthcare, and building things.",
     site: context.site ?? "https://designedbyalok.com",
     items: posts.map((post) => ({
       title: post.title,

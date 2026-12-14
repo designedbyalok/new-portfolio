@@ -2,7 +2,7 @@
 company: Mantel
 kind: project
 role: Creator & Solo Builder
-period: "Oct 2026 — Present"
+period: "Oct 2026 – Present"
 summary: A calm content studio for the portfolio site you already have. Write, add work, books, films and photos from your desk or your phone, publish to your own GitHub, Vercel or Cloudflare site, and see what people read, without rebuilding your website around a CMS.
 website: https://mantelcms.com
 order: 7

@@ -23,7 +23,7 @@ const htmlBody = idea.markdownContent ? renderMarkdown(idea.markdownContent) : "
 ---
 
 <Layout
-  title={`${idea.title} — Alok Kumar`}
+  title={`${idea.title} | Alok Kumar`}
   description={m.tagline}
   image={`/og/case-studies/${idea.slug}.png`}
 >
@@ -59,7 +59,7 @@ const htmlBody = idea.markdownContent ? renderMarkdown(idea.markdownContent) : "
       <div class="post-hero-image animate a4" style="margin-top: 32px; width: 100%;">
         <img
           src={heroSrc}
-          alt={`${idea.title} — hero image`}
+          alt={`${idea.title} hero image`}
           loading="eager"
           decoding="async"
           style="width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border);"
