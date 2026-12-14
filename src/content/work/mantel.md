@@ -3,7 +3,7 @@ company: Mantel
 kind: project
 role: Creator & Solo Builder
 period: "Oct 2026 – Present"
-summary: "A content studio that lets you edit a portfolio you already own, then track whether its latest content release reached the live site."
+summary: "A content studio for a site you already own, designed to make a failed deployment as clear as a successful publish."
 website: https://mantelcms.com
 order: 7
 hero: /projects/mantel/home.jpg
@@ -28,16 +28,26 @@ projects:
 
 ## I. What Mantel is
 
-I built Mantel after adding a book to my portfolio started to feel like maintaining a developer tool. It leaves your site's code, visual design, and host in place and gives you one place to manage its content.
+I wanted to add a book to my portfolio. I ended up thinking about content schemas, a separate studio, and where the cover image should live. That was the wrong amount of effort for a small edit.
+
+The harder problem appeared at the other end of the journey: when I click Publish, how do I know a reader can see the change? For a site that has to build, saving content and serving the new page are different events.
 
 <figure>
   <img src="/projects/mantel/editor.jpg" alt="The Mantel editor with a draft, an outline, and Preview and Publish controls" width="1280" height="900" />
-  <figcaption>Draft autosave is private. Publishing creates a content release; the host's build status tells you whether it reached the site.</figcaption>
+  <figcaption>The editor handles the draft. The release and hosting status answer a different question: what can the reader see?</figcaption>
 </figure>
 
-**The decision:** Treat draft, released content, and confirmed live deployment as distinct states. You should never see a successful publish indicator if the host rejected the build.
+**My role:** I designed and built the studio, publishing model, and the portfolio’s Astro reader. **Status:** End-to-end pilot; this case does not claim that the portfolio migration is complete.
 
-**Project status:** Mantel is documented here as an end-to-end pilot. This case does not claim the portfolio migration is complete. [Visit Mantel](https://mantelcms.com)
+### One edit, three states
+
+| What happened | What I need to know |
+| --- | --- |
+| I updated the description and closed my laptop. | The draft is saved. Visitors still see the last live version. |
+| I published the draft. | There is a specific release for the host to build. I can identify the content it is meant to serve. |
+| The host reported a failure. | The new release is not confirmed live. I can retry or investigate without treating the content as lost. |
+
+I did not want one green checkmark to stand for all three. The build can fail after the content is saved; if the interface hides that boundary, the writer can’t tell whether to rewrite, retry, or do nothing.
 
 ## II. Why I started it
 
@@ -76,7 +86,7 @@ Onboarding connects GitHub, then Vercel or Cloudflare Pages, and lets you pick a
 
 ### 2. Publishing is a snapshot, not a sync
 
-Each publish creates an immutable release. The website build reads one pinned release, so a publish during a build can't mix old and new content, and the build stops if the release it asked for is missing or doesn't match. Renamed pieces get redirects automatically. Hosts report back whether a build is building, live, failed or unknown, and failures can be retried.
+Each publish creates an immutable release. The website build reads one pinned release, so a publish during a build can't mix old and new content, and the site integration needs to make fallback behavior visible to avoid mistaking older content for that release. Renamed pieces get redirects automatically. Hosts report back whether a build is building, live, failed or unknown, and failures can be retried.
 
 ### 3. Analytics that respect the reader
 
@@ -110,3 +120,5 @@ Mantel reached an end-to-end pilot. Its public landing page is [mantelcms.com](h
 It isn't production-ready yet, and I'm treating it that way. Before this portfolio switches over, its content and images need to be imported and reconciled against Sanity, and a build needs to pass against a pinned staging release. I also need to verify a real host publish and keep a rollback path ready. The importer is being extended for the edge cases this site has, such as matching work by company name, mirroring inline Sanity images and moving the site's redirects into releases. Responsive image sizes, production monitoring and final brand art are still to do.
 
 The migration plan preserves Sanity and local Markdown as fallback sources until the content is reconciled and a staged release, host publish, and rollback are verified. The current live source is not asserted here.
+
+**What I’d test next:** Give someone an existing personal site, ask them to publish one small change, and simulate a failed host build. Without a walkthrough, can they tell what is saved, what readers can see, and what to do next? I’d track whether they diagnose the right state before retrying, not just how fast they reach a green checkmark.
