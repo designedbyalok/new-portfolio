@@ -19,6 +19,8 @@ const work = import.meta.env.DEV
 const m = work.metadata;
 const photos = m.photos ?? [];
 const projects = m.projects ?? [];
+const websiteLabel = work.slug === "midi-mapper" ? "View source" : work.slug === "guesswork" ? "Play Guesswork" : "View project";
+const websiteAccessibleLabel = work.slug === "midi-mapper" ? "View MIDI Mapper source on GitHub" : work.slug === "guesswork" ? websiteLabel : `View ${m.company}`;
 const htmlBody = work.markdownContent ? renderMarkdown(work.markdownContent) : "";
 ---
 
@@ -39,8 +41,8 @@ const htmlBody = work.markdownContent ? renderMarkdown(work.markdownContent) : "
 
     {m.website && (
       <div class="pill-wrapper animate a4">
-        <a class="link-pill" href={m.website} target="_blank" rel="noopener noreferrer" aria-label="View project">
-          <span class="pill-label">View project</span> <span class="pill-icon">↗</span>
+        <a class="link-pill" href={m.website} target="_blank" rel="noopener noreferrer" aria-label={websiteAccessibleLabel}>
+          <span class="pill-label">{websiteLabel}</span> <span class="pill-icon">↗</span>
         </a>
       </div>
     )}
@@ -51,8 +53,8 @@ const htmlBody = work.markdownContent ? renderMarkdown(work.markdownContent) : "
       <p class="post-summary animate a3">{m.summary}</p>
 
       {m.website && (
-        <a class="link-pill animate a4" href={m.website} target="_blank" rel="noopener noreferrer" aria-label="View project">
-          <span class="pill-label">View project</span> <span class="pill-icon">↗</span>
+        <a class="link-pill animate a4" href={m.website} target="_blank" rel="noopener noreferrer" aria-label={websiteAccessibleLabel}>
+          <span class="pill-label">{websiteLabel}</span> <span class="pill-icon">↗</span>
         </a>
       )}
     </header>
@@ -101,7 +103,7 @@ const htmlBody = work.markdownContent ? renderMarkdown(work.markdownContent) : "
 
     {projects.length > 0 && (
       <section class="animate a7" style="margin-top: 60px; width: 100%;">
-        <p class="eyebrow" style="margin-bottom: 16px;">Key metrics</p>
+        <p class="eyebrow" style="margin-bottom: 16px;">At a glance</p>
         <div class="work-list">
           {projects.map((project) => (
             <div class="work-item" style="flex-direction: column; align-items: flex-start; padding: 16px 0; margin: 0; gap: 8px;">
