@@ -16,8 +16,8 @@ photos:
     caption: Browse on iPhone. Images, links, highlights, canvases and tags, each a tap away.
     aspect: 736 / 1600
 projects:
-  - title: Commits since June
-    description: "1,100+ in six months"
+  - title: Browser capture
+    description: "Save an editable article, link, post, image, or quick note"
   - title: Surfaces
     description: "Web, Mac and Windows, iPhone and Android, and a browser extension"
   - title: Desktop app
@@ -38,6 +38,19 @@ WritrPro began as a private Markdown editor with a publish button. I built it in
 **One workflow:** Save an idea to the library, turn it into a Markdown draft, then publish only the piece you select. Synced note titles and content are encrypted at rest. See the [privacy policy](https://www.writrpro.com/privacy#security) for the distinction between private sync and public publishing.
 
 **December 2026 snapshot:** Web, macOS, Windows, and the browser extension shipped. The iPhone and Android apps were in testing. [Product and download options](https://www.writrpro.com/download)
+
+## One decision worth inspecting: capture is not the same as publish
+
+The site started around the editor, but the first minute of a writing session often happens somewhere else. I gave capture its own small interaction: use the browser context menu to save a page or open the side panel for a quick note, without leaving the source page to navigate the full app.
+
+| Moment | Design choice |
+| --- | --- |
+| I notice something worth keeping. | Capture a link, article, image, or post from the browser. Use a quick note when the thought is yours. |
+| I need to know whether it arrived. | Confirm a successful save. If authentication or connectivity interrupts a capture, retry it rather than pretending it already reached the library. |
+| I pick up the idea later. | Keep captured content editable and find it alongside the draft it might become. The library is a working surface, not a pile of links. |
+| I want other people to read a piece. | Publish the selected piece explicitly. Capturing something does not publish it. |
+
+The [Chrome Web Store listing](https://chromewebstore.google.com/detail/writrpro/ndngjjcooilkbhkclogpigigmiibpobf) documents editable imports, saved-state confirmation, and retry behavior. A simple walkthrough is to save a sample article, find it in the library, and use it in a draft without publishing it. This illustrates the product choices; it does not measure retention or capture success rates.
 
 ## How it has evolved
 
@@ -97,6 +110,8 @@ The phone app is built with React Native and Expo and treats the phone as a phon
 WritrPro runs at [writrpro.com](https://writrpro.com) on the web, as a desktop app for macOS and Windows (0.1.40 on the Mac, signed and notarized), and as a Chrome extension. In December 2026, iPhone and Android version 0.2.0 was documented in TestFlight and Play closed testing. The stack is React 19 and TipTap on Vite, Better Auth, Neon Postgres with Drizzle, Vercel functions, and Cloudflare for media, agents and AI routing. A move of the API to Cloudflare is being planned.
 
 It has grown from an editor that could publish into the place where my own writing starts. Its editor also became the foundation for the one in [Mantel](/projects/mantel).
+
+[Public desktop release history](https://github.com/designedbyalok/writerpro-releases/releases)
 
 ## Download
 

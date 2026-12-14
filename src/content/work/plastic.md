@@ -21,10 +21,8 @@ photos:
 projects:
   - title: Plastic for Mac
     description: "0.1.20, signed and notarized for Apple silicon"
-  - title: Commits since the first one
-    description: "275 in ten weeks (2 Oct – 10 Dec 2026)"
-  - title: Boolean operations
-    description: "Exclude on 200 shapes: from over 30 s to 0.1 s"
+  - title: Direct manipulation
+    description: "Canvas and guides respond during a drag; secondary panels catch up on release"
   - title: Agents that can work on a file
     description: "Claude, Codex, Cursor, ChatGPT, Grok and more, over MCP"
 ---
@@ -41,6 +39,20 @@ The interface I draw and the interface I ship used to be two different files. I 
 **See it working:** [Product site](https://useplastic.app) · [Release demos and changelog](https://useplastic.app/changelog)
 
 **December 2026 snapshot:** A signed, notarized Mac build shipped for Apple silicon. The web editor was an invite-only preview. Rendering arbitrary React code components was an exploration, not a shipped feature.
+
+## One decision worth inspecting: dragging while the editor stays live
+
+Moving a selected artboard changes more than its position. The canvas must draw the new position, the guides must respond, coordinates must stay useful, and the inspector and source panel need to show what changed. Updating every view at the same rate made input feel sluggish on larger documents.
+
+I separated feedback into two moments. **While the pointer moves**, the canvas, guides and position readout follow it immediately. The inspector and code panel update more selectively. **When the pointer is released**, the secondary views catch up with the document. The editor also stopped repeating whole-document style lookups during the drag. The tradeoff is deliberate: a panel may lag briefly, but the object under the pointer should not.
+
+| What to inspect | Why it matters |
+| --- | --- |
+| Drag a layer across another artboard and watch the guides and coordinates. | The feedback needed for the next movement stays with the gesture. |
+| Keep the inspector and code panel visible, then release the layer. | The less urgent views catch up instead of slowing the drag. |
+| Open a file with no useful saved view, then follow a deep link into another file. | A cold open should show work, while an intentional link should keep its target. |
+
+The [public changelog](https://useplastic.app/changelog) describes these changes on the web preview and in Mac 0.1.20. These are interaction and rendering improvements, not a claim about adoption or a frame-rate guarantee across devices.
 
 ## The design decisions
 
@@ -84,7 +96,7 @@ Cloud files sync with version history, and share links show a preview when poste
 
 ### Faster in big files
 
-Boolean operations run five to seven times faster on Paper.js 0.16; excluding 200 shapes went from over 30 seconds to a tenth of one. Dragging holds 60 frames per second in large files, value and colour drags are smooth, and files open with their content already in view.
+The [public changelog](https://useplastic.app/changelog) documents smoother dragging and value editing, plus opening files with an artboard in view when no useful position has been saved. Links to particular pages, frames, and comments retain their targets.
 
 ### Craft in the details
 
