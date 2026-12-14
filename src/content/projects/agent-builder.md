@@ -169,6 +169,16 @@ The end-to-end user journey the builder supports:
 
 ---
 
+## After the workflow runs
+
+The canvas answers what the agent is allowed to do. The next question is what a coordinator needs when the agent hands the work back. A useful handoff says what already happened, who owns the next step, and what remains unresolved.
+
+![Three illustrative stages: define the agent’s boundary, identify the next owner, and pass the call context to staff.](/images/case-studies/agent-handoff-annotated.svg)
+
+*Illustrative scenario, not a production screenshot.* In this example, an agent offers a follow-up visit. The person asks for staff, so the coordinator gets the context that the visit was offered but not booked. [Fold Health describes staff handoff and clinical review in its public AI agents overview](https://fold.health/platform/ai-agents/).
+
+---
+
 ## Screens
 
 | Screen | What it does |
