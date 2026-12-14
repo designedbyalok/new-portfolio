@@ -1,15 +1,14 @@
 ---
-// Case studies — same row-list layout as the blog and work-experience pages.
 import Layout from "../../layouts/Layout.astro";
 import TopBar from "../../components/TopBar.astro";
 import { getIdeas } from "../../lib/ideas";
+import { selectWork, additionalWork } from "../../lib/selected-work";
+import SelectedWorkList from "../../components/SelectedWorkList.astro";
 
 const entries = await getIdeas();
 
-const yearOf = (period: string) => {
-  const m = period.match(/(\d{4})(?!.*\d{4})/);
-  return m ? m[1] : "";
-};
+const featured = selectWork(entries);
+const more = additionalWork(entries);
 ---
 
 <Layout
@@ -25,47 +24,27 @@ const yearOf = (period: string) => {
       </a>
     </div>
 
-    <div style="width: 100%; margin-bottom: 3rem;">
-      <h1 class="page-heading animate a2">case studies</h1>
-    </div>
+    <header class="index-intro animate a2">
+      <h1 class="page-heading">Case studies</h1>
+      <p>How I designed AI workflows, clinical operations, and a design system built for both Figma and code.</p>
+    </header>
 
-    <div class="blur-list animate a3">
-      {
-        entries.map((e) => (
-          <a class="blur-item" href={`/case-studies/${e.slug}`} data-astro-prefetch="hover">
-            <div class="blur-item-left">
-              {e.metadata.hero ? (
-                <img class="thumb-frame" src={e.metadata.hero} alt="" width="64" height="40" loading="lazy" decoding="async" />
-              ) : (
-                <div class="thumb-frame" aria-hidden="true"></div>
-              )}
-              <span class="blur-item-text">
-                <span class="blur-item-title">{e.title}</span>
-                <span class="blur-item-sub">{e.metadata.tagline}</span>
-              </span>
-            </div>
-            <span class="blur-item-meta">{yearOf(e.metadata.period)}</span>
-          </a>
-        ))
-      }
-    </div>
+    {featured.length > 0 && <section class="index-section animate a3" aria-labelledby="featured">
+      <h2 id="featured">Start here</h2>
+      <SelectedWorkList entries={featured} />
+    </section>}
+
+    {more.length > 0 && <section class="index-section animate a4" aria-labelledby="more">
+      <h2 id="more">More case studies</h2>
+      <SelectedWorkList entries={more} />
+    </section>}
   </div>
 </Layout>
 
 <style>
-  /* Title + one-line tagline stacked inside the shared row layout. */
-  .blur-item-text {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-  }
-  .blur-item-sub {
-    font-size: var(--text-sm);
-    color: var(--fg-secondary);
-    display: -webkit-box;
-    -webkit-line-clamp: 1;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
+  .index-intro, .index-section { width: 100%; }
+  .index-intro { margin-bottom: 26px; }
+  .index-intro p { margin: 8px 0 0; color: var(--fg-secondary); font-size: var(--text-base); max-width: 52ch; line-height: 1.55; }
+  .index-section { margin-bottom: 25px; }
+  .index-section h2 { margin: 0 0 11px; font-size: var(--text-base); font-weight: 650; }
 </style>
