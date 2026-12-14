@@ -18,6 +18,8 @@ export interface CMSPost<M = Record<string, unknown>> {
   date?: string;
   /** ISO date string of last edit */
   updated?: string;
+  /** Source edit timestamp when publication and editing have separate timestamps. */
+  sourceUpdatedAt?: string;
 }
 
 /** Local MDX posts double as the blog fallback so builds never depend on the CMS being up. */

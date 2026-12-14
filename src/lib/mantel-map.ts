@@ -136,6 +136,7 @@ function base(piece: MantelPiece, collection: SiteCollection) {
     markdownContent: piece.body ?? "",
     collection,
     updated: piece.publishedAt ?? piece.updatedAt,
+    ...(piece.updatedAt ? { sourceUpdatedAt: piece.updatedAt } : {}),
   };
 }
 
