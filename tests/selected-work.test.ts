@@ -3,7 +3,7 @@ import type { Idea } from "../src/lib/ideas";
 import { additionalWork, selectWork } from "../src/lib/selected-work";
 
 const entry = (slug: string, title = slug, tagline = "") => ({
-  slug, title, collection: "ideas", markdownContent: "",
+  slug, title, collection: "ideas", markdownContent: "", description: tagline,
   metadata: { tagline, period: "", idea: "", problem: "", solution: "", whyUnique: "" },
 }) satisfies Idea;
 
