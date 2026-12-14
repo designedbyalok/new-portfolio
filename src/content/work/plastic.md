@@ -2,7 +2,7 @@
 company: Plastic
 kind: project
 role: Creator & Solo Builder
-period: "2026 — Present"
+period: "2026 – Present"
 summary: A visual design tool where HTML and CSS are the design. Draw, lay out and animate real interfaces on a canvas, edit the same files in code, and let coding agents read and change the work, with a signed Mac app and Plastic Cloud alongside the web preview.
 website: https://useplastic.app
 order: 6

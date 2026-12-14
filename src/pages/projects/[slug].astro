@@ -23,7 +23,7 @@ const htmlBody = work.markdownContent ? renderMarkdown(work.markdownContent) : "
 ---
 
 <Layout
-  title={`${m.company} — Alok Kumar`}
+  title={`${m.company} | Alok Kumar`}
   description={m.summary}
   article={true}
   image={`/og/projects/${work.slug}.png`}
@@ -61,7 +61,7 @@ const htmlBody = work.markdownContent ? renderMarkdown(work.markdownContent) : "
       <div class="post-hero-image animate a4" style="margin-top: 32px; width: 100%;">
         <img
           src={m.hero}
-          alt={`${m.company} — hero image`}
+          alt={`${m.company} hero image`}
           loading="eager"
           decoding="async"
           style="width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border);"
@@ -124,7 +124,7 @@ const htmlBody = work.markdownContent ? renderMarkdown(work.markdownContent) : "
           "{m.testimonial.quote}"
         </blockquote>
         <p style="margin-top: 16px; font-size: 14px; color: var(--fg-secondary); margin-bottom: 0;">
-          — {m.testimonial.author}
+          {m.testimonial.author}
           {m.testimonial.role && `, ${m.testimonial.role}`}
         </p>
       </section>

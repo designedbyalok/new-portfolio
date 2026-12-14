@@ -2,7 +2,7 @@
 company: WritrPro
 kind: project
 role: Creator & Solo Builder
-period: "Jun 2026 — Present"
+period: "Jun 2026 – Present"
 summary: A quiet home for your words. It started as a private markdown editor that could publish to a blog, and grew into a writing app and personal library for the web, Mac, Windows and phones, with a reader, canvases, a teleprompter, on-device AI and a headless CMS.
 website: https://writrpro.com
 order: 5

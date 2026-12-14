@@ -41,7 +41,7 @@ export async function GET(context: APIContext) {
   const projects = await getIdeas();
   const posts = await getAllPosts();
 
-  const text = `ALOK KUMAR — PRODUCT DESIGNER
+  const text = `ALOK KUMAR | PRODUCT DESIGNER
 ${abs("/")}
 
 ${underline("Biography")}
@@ -49,7 +49,7 @@ Alok Kumar is a product designer simplifying digital healthcare, based in
 Pune, India. A 0-to-1 product designer with a background in Computer Science
 (B.E., Anna University, Chennai, 2016-2020), he integrates design and
 development to create delightful experiences, and is competent across the
-entire design process — delivering holistic, impactful solutions. He has been
+entire design process, delivering holistic, impactful solutions. He has been
 designing websites and apps for years, working with startups and small teams,
 and has been a Product Designer at Fold Health since June 2023, designing for
 Primary & Chronic Care. He is driven by a broad interest in creative fields
@@ -59,7 +59,7 @@ ${underline("Experience")}
 ${work
   .map(
     (w) =>
-      `${w.metadata.company} — ${w.metadata.role} (${w.metadata.period})\n  ${w.metadata.summary}`,
+      `${w.metadata.company}: ${w.metadata.role} (${w.metadata.period})\n  ${w.metadata.summary}`,
   )
   .join("\n\n")}
 
