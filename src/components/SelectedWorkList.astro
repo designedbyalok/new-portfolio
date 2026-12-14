@@ -6,12 +6,22 @@ interface Props {
 }
 
 const { entries } = Astro.props;
+
+const diagrams: Record<string, string> = {
+  "agent-builder": "/images/case-studies/agent-builder-annotated.svg",
+  worklists: "/images/case-studies/worklists-annotated.svg",
+  "roots-design-system": "/images/case-studies/roots-annotated.svg",
+  "fold-rule-builder": "/images/case-studies/fold-rule-builder-annotated.svg",
+};
 ---
 
 <ul class="work-cards">
   {entries.map((entry) => (
     <li>
-      <a class="work-card" href={`/case-studies/${entry.slug}`} data-astro-prefetch="hover">
+      <a class:list={["work-card", { "has-diagram": diagrams[entry.slug] }]} href={`/case-studies/${entry.slug}`} data-astro-prefetch="hover">
+        {diagrams[entry.slug] && (
+          <img class="work-diagram" src={diagrams[entry.slug]} alt="" width="1200" height="680" loading="lazy" decoding="async" />
+        )}
         <span class="work-copy">
           {entry.domain && <span class="work-domain">{entry.domain}</span>}
           <span class="work-title">{entry.title}</span>
@@ -38,6 +48,16 @@ const { entries } = Astro.props;
     padding: 13px 16px;
     min-height: 64px;
   }
+  .has-diagram { grid-template-columns: 116px minmax(0, 1fr) auto; }
+  .work-diagram {
+    width: 100%;
+    aspect-ratio: 30 / 17;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
   .work-card:hover { background: var(--hover-bg); }
   .work-card:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
   .work-copy { display: grid; gap: 3px; }
@@ -46,6 +66,7 @@ const { entries } = Astro.props;
   .work-description { font-size: var(--text-sm); line-height: 1.55; color: var(--fg-secondary); }
   .work-arrow { color: var(--fg-secondary); }
   @media (max-width: 480px) {
-    .work-card { padding: 12px; }
+    .work-card { padding: 12px; gap: 10px; }
+    .has-diagram { grid-template-columns: 72px minmax(0, 1fr) auto; }
   }
 </style>
