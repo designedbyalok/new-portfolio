@@ -1,33 +1,38 @@
 ---
 title: Fold Rule Builder
-tagline: A visual automation canvas that lets care teams turn repeat tasks into rules, without writing code.
+tagline: "A no-code workflow canvas for care teams, with a preview before a rule is enabled."
 period: Apr 2024 – Present
 role: Lead product designer, with two engineers
 tags: ["Product design", "No-code", "Healthcare", "Visual editor"]
-hero: /images/work/fold-hero.webp
+hero: /images/case-studies/fold-rule-builder-annotated.svg
 photos:
   - src: /images/projects/rule-builder-canvas.webp
     caption: "The canvas: branchable, undoable, keyboard-navigable."
     aspect: 14 / 9
   - src: /images/projects/rule-builder-trigger.webp
-    caption: Trigger configuration. Care-ops teams now build this themselves, in minutes.
+    caption: Trigger configuration. A view of the trigger setup.
     aspect: 14 / 9
 order: 6
-idea: Build a no-code rule engine that feels like a familiar diagram tool, not a developer's IDE, so a nurse manager can automate the work they used to delegate to Slack.
-problem: "Care-ops teams at our customer clinics were drowning in repetitive coordination: chart prep, follow-up calls, lab review nudges. They knew exactly what they wanted automated, but every existing \"rule engine\" we evaluated assumed the user was a developer."
-solution: Designed a visual canvas around two primitives (triggers and actions) connected by simple branches. Every node has a one-line summary, so a rule reads like a sentence even when collapsed. Built it with a heavy lean on keyboard shortcuts (clinicians live on the keyboard), an undo history that survives accidental deletes, and a "preview the next 24 hours" simulator so users can see what the rule would actually do before they enable it.
-whyUnique: >-
-  Most no-code builders are abstractions of a developer's mental model. The
-  Rule Builder starts from the clinician's mental model: events, decisions,
-  follow-ups, and lets us translate that into the engine. The simulator was
-  the unlock; nobody is brave enough to enable automation in a clinical
-  context without seeing what happens first.
+idea: "Build rules around familiar events, decisions, and follow-up steps instead of asking care teams to configure an engineering tool."
+problem: "Care teams repeated coordination tasks, but the available automation tools assumed the person building a rule was a developer."
+solution: "Readable triggers and actions, visible branches, undo, and a simulator to preview expected behavior before enabling a rule."
+whyUnique: "Pilots made branching a default, while the simulator gave teams a way to inspect what a rule would do before turning it on."
 ---
+
+## Overview
+
+I led product design with two engineers for a no-code builder that care teams could use to automate repeat work. A rule reads from trigger to action, with branches for cases that need a different response. Each node summarizes its purpose so a reviewer does not have to open it to follow the rule.
+
+*Conceptual reconstruction with fictional data, not a production screenshot. The preview illustrates the decision to show expected behavior before a rule is enabled.*
+
+## Design decisions
+
+1. **Start with the event the caregiver recognizes.** Use triggers, decisions, and actions rather than exposing the engine's configuration model.
+2. **Make branching a normal step.** In pilots, care teams regularly needed different next steps depending on a note or flag. Branching moved from a power feature into the basic flow.
+3. **Preview before enabling.** The simulator shows what the rule is expected to do over the next 24 hours. Undo supports correction during authoring; the preview helps users review expected behavior before enabling it.
 
 ## How it shipped
 
-We launched the Rule Builder in stages, starting with a small group of pilot clinics that helped us catch the half-dozen ways our mental model didn't match theirs. The biggest pivot: we'd designed for "if X then Y" and discovered that clinical work is mostly "if X then either Y or Z, depending on what the doctor flagged in the chart." Branching went from a power-user feature to the default.
+The Rule Builder rolled out from pilot clinics to general availability. Shadowing and pilot feedback informed changes to branching and control labels. This case describes the rollout and design changes; it does not report adoption or time savings.
 
-By the time it was generally available, the surface had been redesigned three times: twice from observations during shadowing sessions, once from a single comment a nurse made about the verb on a button.
-
-It's now the most-used surface in the product after the patient chart. Hundreds of rules in production. Ops teams cite it as the reason they choose Fold.
+[See how Agent Builder made conversational branching reviewable](/case-studies/agent-builder)
