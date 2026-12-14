@@ -1,15 +1,15 @@
 ---
 title: HCC Coding
-tagline: "A review workflow that turns risk-adjustment coding into a fast, auditable, keyboard-driven flow."
+tagline: "An evidence-first workspace for reviewing risk-adjustment diagnoses, one visit at a time."
 period: "2026"
 role: "Product design end to end: domain research, workflow mapping, IA, interaction design, iteration with real coding teams"
 tags: ["Product design", "Healthcare", "Expert tools", "Workflow"]
 external: https://fold.health
 order: 2
-idea: "Model the interface around the coder's actual decision unit (the diagnosis x visit pair) and put the evidence, the judgment, and the audit trail on one screen, driven from the keyboard."
-problem: "A single patient can carry a dozen diagnoses across several visits, and the coder asks the same question hundreds of times a day: for this diagnosis, on this date of service, does the chart support it? Legacy tools organised by visit, patient, or claim (never by that pair) so context was constantly re-derived, evidence lived in another window, the multi-stage pipeline was invisible, and QA rework destroyed prior work."
-solution: "One card per diagnosis with one action row per visit, so a condition's whole year reads at a glance. A second pane brings documents, comments, history and claims beside the decision, scoped to whatever summoned them. A persistent shortcut bar (A accept, X reject, M missed, D defer) makes the loop read-key-next. The four-stage pipeline (support, coder, QA, compliance) is a first-class object on every surface, with a hard visible gate before charts are ready."
-whyUnique: "Vocabulary was treated as a design deliverable: different judgments got different verbs, because confirming an AI suspect asserts something different from accepting documented evidence, and flattening both into Accept/Reject corrupts the data downstream. Renaming Returned to Rebuttal turned QA from an adversarial gate into a feedback channel. Speed and auditability came from the same move: making every decision small, explicit and atomic."
+idea: "Put the diagnosis, evidence, decision, and audit trail together, with keyboard actions for repeated review."
+problem: "Coders had to reconstruct which visit supported a diagnosis while moving between charts, queues, and review stages."
+solution: "One card per diagnosis, one decision row per visit, and a side pane for evidence that stays scoped to the decision."
+whyUnique: "The interface distinguishes confirming evidence from reviewing a suggested condition, so those judgments do not become the same action."
 ---
 
 | | |
@@ -23,13 +23,13 @@ whyUnique: "Vocabulary was treated as a design deliverable: different judgments 
 
 ## Overview
 
-Medicare Advantage plans are paid based on how sick their patients *provably* are. That proof is HCC coding: every chronic condition must be re-documented by a provider every single year, supported by evidence in the chart, and submitted on a claim. Miss the documentation, and the condition (and the revenue attached to it) disappears from the patient's risk score.
+Risk-adjustment coders repeatedly ask whether a particular visit contains evidence for a particular diagnosis. The tools we studied grouped records by the order in which the data arrived. That made reviewers reconstruct the diagnosis and visit before they could make a decision.
 
-The work of not-missing falls on medical coders. For each patient, a coder walks through every diagnosis across every visit of the year and makes a judgment call: is this condition supported by the note? Their decisions then pass through QA and compliance review before anything is submitted.
+I led product design across the queue, review panel, evidence intake, and handoff. Walkthroughs with coding operations and external reviewers helped us settle on the diagnosis and visit as the unit the interface should support.
 
-This case study covers the design of that entire workflow inside Fold: the **worklist** where coding work queues up, the **Diagnosis Gaps panel** where individual decisions are made, the **document intake** that feeds it, and the **staged review pipeline** that carries a record from chart collection to final submission.
+**Follow one decision:** A coder opens a diagnosis card, moves to the relevant visit, opens supporting evidence alongside it, then accepts, rejects, or defers with the keyboard. An AI-suggested condition is reviewed separately, using a different set of verbs. If a QA reviewer sends the record back, the reason and prior work remain visible.
 
-The design brief, distilled: coders are paid for accurate throughput. Every unnecessary click, every ambiguous status, every "wait, which visit is this?" moment is money and accuracy lost. Design for speed *and* defensibility, because every decision made here may later be audited by CMS.
+[Walk through a record](#the-workflow) · [See the design decisions](#key-design-decisions) · [What the design delivered](#impact)
 
 ---
 
@@ -37,33 +37,17 @@ The design brief, distilled: coders are paid for accurate throughput. Every unne
 
 ### The work itself is a grind
 
-A single patient can have a dozen diagnoses spread across several visits. The coder's real question is always the same (*"for this diagnosis, on this date of service, does the chart support it?"*) repeated hundreds of times a day. Existing tools (spreadsheets, EHR side panels, legacy coding software) made each repetition expensive:
-
-- **The unit of work was blurry.** Tools organized by visit, or by patient, or by claim, but the coder's actual decision unit is a *(diagnosis × visit)* pair. Users constantly re-derived context: "I've seen this code before… was that on the March visit or the June one?"
-- **Judgment and evidence lived in different places.** Confirming a diagnosis needs the chart; the chart lived in another window. Alt-tabbing between the decision and its evidence was the single largest time sink.
-- **The pipeline was invisible.** A record passed through support staff, a coder, QA, and compliance, but nobody could see where a record was, who was blocking it, or why it came back.
-- **Rework was destructive.** When QA found an issue, records got "returned" in ways that lost the coder's prior work, and the word *returned* itself read as a rejection of the coder rather than a request for another look.
-- **AI suggestions were graded wrong.** Analytics-suggested conditions ("suspects") were presented as accept/reject decisions, but a suggested condition that was never coded isn't accepted or rejected; it's *confirmed as a missed opportunity* or *dismissed as noise*. Forcing the wrong verbs onto that judgment corrupted both the data and provider-education downstream.
+Judging a diagnosis depends on which visit supports it. Context switches interrupt that repeated decision.
 
 ### And the stakes are asymmetric
 
-An over-coded condition is a compliance risk (audits, clawbacks). An under-coded one is silent lost revenue. The interface has to make careful judgment *faster*, not just make clicking faster.
+The review trail needs to explain not only what a coder decided, but why and on what evidence.
 
 ---
 
 ## Goal
 
-**For coders**: make the atomic decision loop (read evidence → decide → next) as close to zero-friction as possible; keep evidence, context, and history one glance away, never one window away.
-
-**For the team**: make the multi-stage pipeline legible: every record shows where it is, who owns it, what's blocking it, and what happens next.
-
-**For the organization**: every decision auditable (who, what, when, why), every intake failure visible immediately, nothing silently dropped.
-
-**Design principles**
-1. **Model the work, not the data.** The interface's unit must be the coder's decision unit (the diagnosis × visit pair) even though no upstream system stores it that way.
-2. **Hands on keys.** Review work is rhythm work. The keyboard is the primary instrument; the mouse is the fallback.
-3. **Status is a narrative.** "Where is this record and why?" should never require asking a manager.
-4. **Words carry judgment.** Action verbs and status labels were designed as carefully as layouts: the wrong word teaches the wrong process.
+Keep evidence and judgment on the same screen, use keyboard actions for repetitive review, and show every stage and handoff without requiring another tool.
 
 ---
 
@@ -174,14 +158,9 @@ A batch document that fails extraction on a competitor's tooling can sit unnotic
 
 ## Impact
 
-> Quantitative results pending production rollout; placeholders marked.
+The delivered workflow keeps each visit decision next to its supporting evidence and exposes record readiness, stage, and owner on the worklist. Separate actions for suspected conditions and chart-supported diagnoses preserve the difference in the review record. Rebuttal keeps prior work and records why the chart is being returned.
 
-- **The decision loop got shorter in kind, not just degree.** Evidence, history, and the decision now share one screen; the keyboard carries the rhythm. The alt-tab (previously the largest single time cost per decision) is gone from the core loop.
-- **The pipeline became self-describing.** Stage, owner, and blockers are readable off the worklist and the panel; "where is this record?" stopped being a management question.
-- **Judgments got cleaner data.** Separating Missed/Dismiss from Accept/Reject means provider-education pipelines and submission files are fed by decisions that actually mean what they say.
-- **Rework became non-destructive.** Rebuttals carry reasons and preserve work, converting QA from a feared gate into a feedback channel.
-- **Nothing disappears silently.** Every action is logged with actor and reason; every intake failure surfaces same-day: a direct differentiator against incumbent tools in customer evaluations.
-- *[Placeholders: decisions per coder-hour before/after, QA rebuttal rate trend, recapture rate, intake-failure time-to-surface, documented RAF uplift.]*
+The case documents design and walkthrough findings. It does not claim a measured change in throughput, recapture, or reimbursement.
 
 ---
 

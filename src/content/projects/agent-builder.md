@@ -1,15 +1,15 @@
 ---
 title: Agent Builder
-tagline: "A visual canvas that lets non-technical care teams build, tune, and ship AI voice agents for patient outreach."
+tagline: "A visual editor that lets care teams build, review, and revise the logic behind AI patient outreach."
 period: "2026"
 role: "Product design end to end: research, IA, interaction design, visual design, design system, front-end prototyping"
 tags: ["Product design", "AI agents", "Healthcare", "Visual editor"]
 external: https://fold.health
 order: 1
-idea: "A node-based canvas where nurses and care coordinators assemble an AI voice agent out of typed building blocks (Conversation, Logic Split, Escalation, Guardrails) instead of writing a prompt or filing an engineering ticket."
-problem: "Defining agent behaviour meant either one giant free-text system prompt (unreviewable, untestable, prone to regressions) or an engineering hand-off measured in days. In healthcare that fails twice over: safety rules like \"if the patient mentions chest pain, escalate\" cannot be a hopeful sentence buried in prose, and clinical leadership must be able to read what an agent will say before it dials a patient."
-solution: "A three-mode workspace (Workflow, Configure, Analytics) built on an infinite canvas. 16 node types grouped by how care teams actually talk about calls (talk / act / decide / protect), each colour-coded so you can see where the safety net is from zoom-out. Branching lives on the node card as transition rows with their own handles, authored either in natural language or through a structured rule builder. Auto-save, versioning on every explicit save, and 50-step undo make experimenting safe."
-whyUnique: "The taxonomy is the interface: most of the usability was decided before a screen was drawn, in choosing node types that map to the user's own vocabulary. Logic reads on the card rather than hiding in a settings panel, two authoring levels let each user work at their own precision, and the AI assistant emits ordinary canvas edits (visible, undoable, camera-followed) so it accelerates without ever bypassing the canvas."
+idea: "Care coordinators assemble an outreach flow from branching nodes instead of describing the entire call in one prompt."
+problem: "Clinical teams could explain the next step in a call, but a long prompt or an engineering ticket made that logic hard to review and change."
+solution: "A visual workflow with inspectable branches, separate agent settings, and an assistant whose edits remain visible and undoable."
+whyUnique: "Branching lives on the node card, where reviewers can see it. The assistant uses the same editing model as the person at the canvas."
 ---
 
 | | |
@@ -24,11 +24,19 @@ whyUnique: "The taxonomy is the interface: most of the usability was decided bef
 
 ## Overview
 
-Fold Health helps care teams run proactive outreach programs, including post-discharge follow-ups, chronic-care check-ins, medication adherence calls, appointment scheduling. Increasingly, that outreach is executed by AI voice agents that call patients on the care team's behalf.
+Care coordinators know how an outreach call should go, but a long prompt made the call difficult to inspect and an engineering handoff made small changes harder to try. I designed the workflow workspace and built a React interaction prototype. Shadowing care coordinators and testing branching with care-operations users changed where the most important logic lived: on the node card, not behind a settings interaction.
 
-The Agent Builder is the environment where those agents get made. It is a node-based canvas (in the family of Figma, Miro, and n8n) where a user assembles a conversation flow out of typed building blocks (Conversation, Logic Split, Call Transfer, Escalation, Guardrails, End…), wires them together with conditional transitions, configures the agent's global behavior (voice, language, safety fallbacks, call handling), and monitors its performance after deployment; all of this happens in one full-screen workspace with three modes: **Workflow**, **Configure**, and **Analytics**.
+![A synthetic outreach workflow shows a branching node on the canvas and an assistant change beside it.](/images/case-studies/agent-builder-annotated.svg)
 
-The hard part was the audience. The people who know what a good patient conversation looks like are nurses, care coordinators, and operations leads, not engineers. The builder had to expose real conditional-logic power (branching, variable extraction, equation rules, human-escalation paths) without ever looking like a programming tool.
+*Conceptual reconstruction with fictional data, not a production screenshot. The focus is the review loop: see the branch, inspect the edit, then keep or undo it.*
+
+**The design in three decisions**
+
+1. **Put branching on the canvas.** A reviewer can read the decision and trace where the call goes without opening every node.
+2. **Match the expression to the job.** Natural language works for conversational branches; a structured rule gives threshold or variable checks a more explicit form.
+3. **Keep the assistant inside the editor.** Assistant changes appear as ordinary canvas edits, with the same undo behavior as manual work.
+
+[See the workflow](#workflow) · [Read the testing notes](#5-iterate-on-evidence) · [What the design delivered](#impact)
 
 ---
 
@@ -36,41 +44,21 @@ The hard part was the audience. The people who know what a good patient conversa
 
 ### The status quo
 
-Before the builder, defining an agent's behavior meant one of two things:
-
-1. **A prompt wall.** One giant free-text system prompt that tried to describe an entire multi-turn phone call. It was unreviewable, untestable, and small edits caused unpredictable regressions in unrelated parts of the conversation.
-2. **An engineering ticket.** Clinical teams described the flow in a doc; engineers translated it into configuration. Every iteration (even changing one sentence of the greeting) took a hand-off cycle measured in days.
+Long prompts concealed dependencies. Written handoffs also meant care operations needed engineering to make changes to the flow.
 
 ### Why it mattered in healthcare specifically
 
-- **Safety is structural, not stylistic.** "If the patient mentions chest pain, escalate to a human immediately" cannot be a hopeful sentence buried in a prompt. It has to be a visible, auditable branch in the flow.
-- **Compliance needs legibility.** Clinical leadership must be able to *read* what an agent will say and do before it dials a patient. A prompt wall fails that review; a diagram passes it.
-- **Iteration is the product.** Outreach scripts get tuned weekly based on call outcomes. If every tune-up requires engineering, the program stalls.
+Clinical reviewers needed to see escalation branches and fallback behavior before enabling an agent.
 
 ### The design problem, stated plainly
 
-> How might we let a care-operations user express a branching, conditional, safety-constrained phone conversation and trust what they built, all without writing code?
+Make the flow readable enough to review and structured enough to test.
 
 ---
 
 ## Goal
 
-**For users**
-- Build and modify a conversation flow with direct manipulation: drag, drop, and connect without syntax.
-- Always understand "what happens next" from any point in the conversation.
-- Make safety behavior (guardrails, escalation, fallbacks) explicit and visible on the canvas.
-- Never lose work; never fear experimenting.
-
-**For the business**
-- Collapse the iteration loop from days (design → ticket → deploy) to minutes (edit → save → version).
-- Make agent behavior reviewable by clinical/compliance stakeholders before deployment.
-- One workspace for the full lifecycle: build → configure → analyze.
-
-**Design principles I committed to early**
-1. **The canvas is the truth.** Anything that changes behavior must be visible on the canvas, not hidden in a settings drawer.
-2. **Borrow known grammars.** Users already know Figma/Miro (select vs. pan, lasso, ⌘Z, zoom pills) and messaging apps (the assistant chat). Don't invent new physics.
-3. **Progressive disclosure.** A node shows its essence on the canvas; depth lives one click away in a side panel.
-4. **Forgiveness over confirmation.** Undo/redo, auto-save, versioning, and unsaved-changes guards instead of "Are you sure?" walls.
+Make what the agent will do legible on the canvas. Keep precise configuration available one click away, and make changes easy to test, version, and undo.
 
 ---
 
@@ -95,7 +83,7 @@ I landed on 16 node types across four mental groups:
 | **Decide** | Logic Split, Extract Variable, Agent Transfer |
 | **Protect & annotate** | Guardrails, Escalations, Note, End |
 
-Each type got a distinct accent color and icon so a flow is scannable from zoomed out. You can see *where the safety net is* (red escalation, amber guardrails) without reading a single label. The taxonomy lives as a single source of truth in the codebase (`nodeConfig.js`), so the palette, the canvas cards, and the settings panel can never drift apart.
+Each type got a distinct accent color and icon so a flow is scannable from zoomed out. You can see *where the safety net is* (red escalation, amber guardrails) without reading a single label. The taxonomy lives as a single source of truth in the codebase (`nodeConfig.js`), so the palette, canvas cards, and settings panel draw from the same definitions.
 
 We also added a second palette tab called **Components** for pre-assembled healthcare blocks (Greeting, Verification, Med Check, Scheduling), so common patterns start at 80% instead of from zero.
 
@@ -207,21 +195,16 @@ The details that make the canvas feel like a tool rather than a form:
 - **Multi-select and bulk delete.** Lasso or ⌘/Shift-click extends selection; Delete/Backspace removes all selected nodes and their edges (Start node is protected), with a toast confirming "3 nodes deleted."
 - **Transition micro-interactions.** Rows drag-reorder with live drop-target highlighting; clicking an already-active row plays a short *shake*, a wordless "you're already here" that killed repeated dead clicks in testing.
 - **Hover-to-learn palette.** Node types reveal a tooltip card (icon, colored title, one-line behavior description) after a 250ms intent delay, so new users learn the vocabulary in place without a docs detour.
-- **Keyboard everywhere, safely.** ⌘Z/⌘⇧Z/Y, V, H, Enter-to-commit and Esc-to-cancel on rename (all suppressed while typing in any input so shortcuts never eat text).
+- **Keyboard everywhere, safely.** ⌘Z/⌘⇧Z/Y, V, H, Enter-to-commit and Esc-to-cancel on rename (all suppressed while typing in inputs to avoid intercepting text edits).
 - **Quiet status language.** Auto-save whispers; explicit saves toast with the new version number; destructive actions confirm through undo-ability rather than interrogation.
 
 ---
 
 ## Impact
 
-> Business metrics below are placeholders to be filled with production data.
+The builder includes visible transitions and escalation paths, configurable agent behavior, version history and undo, and an analytics view in the same workspace. These are delivered capabilities, not evidence that clinical or business outcomes improved.
 
-- **Iteration collapsed from a hand-off to a session.** Flow changes that previously required an engineering ticket (multi-day cycle) are now made, versioned, and reviewable by the care-ops user in a single sitting.
-- **Safety became visible.** Escalation paths, guardrails, and fallback behavior are explicit objects on the canvas and in settings, reviewable by clinical leadership before an agent ever dials a patient, rather than implied by prose in a prompt.
-- **One workspace, whole lifecycle.** Build, configure, and analyze live under one roof, eliminating the context-switching between a flow tool, a config file, and a separate dashboard.
-- **The taxonomy scaled.** Because the node vocabulary is a single config-driven source of truth, new node types (e.g., MCP, Code, Appointment) shipped as data additions: the palette, canvas, and settings picked them up automatically with zero layout rework.
-- **Zero-loss editing.** Auto-save + versions + 50-step undo effectively eliminated the "I lost my flow" failure mode and, just as importantly, the *fear* of experimenting.
-- *[Placeholder: time-to-first-deployed-agent, weekly flow-edit volume by non-engineering users, reduction in agent-config engineering tickets, call containment/escalation accuracy.]*
+The React prototype and care-operations walkthroughs did provide design evidence. They informed visible transition rows, separate Select and Pan modes, and placing required-field feedback at save time. I do not report deployment counts, engineering hours saved, or clinical performance here.
 
 ---
 

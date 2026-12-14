@@ -1,15 +1,15 @@
 ---
 title: Worklists
-tagline: "A family of care-management queues (one system, six workflows) so every care program feels purpose-built without fragmenting the product."
+tagline: "One shared interaction model for six care workflows, with room for each queue to do its own job."
 period: "2026"
 role: "Product design: systems design, IA, interaction design, design-system stewardship"
 tags: ["Product design", "Systems design", "Healthcare", "Enterprise"]
 external: https://fold.health
 order: 3
-idea: "One shared shell and interaction grammar, one patient identity, one deduplicated roster, and a dedicated, purpose-built table for every care program."
-problem: "Six care programs need genuinely different work surfaces: TOC runs on countdown timers and acuity, HCC on a review pipeline, CCM on billable minutes, HEDIS on quality-gap statuses. A single configurable mega-table serves each program its own work wrapped in five programs' clutter, and shipping slows as every new program negotiates against every existing layout. Six unrelated tables are worse: users who work across programs pay a re-learning tax at every switch. Meanwhile the All Patients count was computed by adding list lengths, so patients in multiple programs were counted twice and newer programs not at all."
-solution: "A layered system with the boundary written down: navigation, shell, interaction grammar and primitives are singular; tables, columns, statuses and row actions are sovereign per program. Two anchors never move (patient identity pinned left, actions pinned right) so spatial habits survive every switch. Filters converged on one chip component app-wide. Fold ID became the single patient identifier, All Patients a true deduplicated union, and patient URLs carry their source list so back-navigation returns you to the queue you were working."
-whyUnique: "It inverts the usual DRY instinct on purpose: duplication at the table layer is accepted so each program fits its workflow exactly while the shared shell stays small enough to be genuinely universal. Consistency was treated as a direction of travel rather than a launch gate: lists shipped fast, then converged through deliberate consolidation passes working with settled requirements instead of guesses. The bet was validated four times, as CCM, AWV, HEDIS and SNP each composed from the shell in days."
+idea: "Share navigation, filters, row behavior, and patient identity. Give every program the table its work actually requires."
+problem: "A universal table hid urgent program-specific work. Separate tables made people relearn basic actions and made a patient in several programs easy to double-count."
+solution: "A shared workspace with pinned patient and action columns, specialized middle columns, and a deduplicated roster."
+whyUnique: "The boundary is intentional: the product shares its interaction model without forcing all six workflows into one table."
 ---
 
 | | |
@@ -23,15 +23,19 @@ whyUnique: "It inverts the usual DRY instinct on purpose: duplication at the tab
 
 ## Overview
 
-Almost everything a care team does at Fold starts from a **worklist**: a queue of patients who need something: a post-discharge call within 48 hours, a chronic-care check-in, an annual wellness visit, a quality-measure gap closed, a diagnosis reviewed for risk adjustment. The Population workspace is where all of those queues live, side by side, under one navigation.
+The Population workspace is where care teams start their next task: call a recent discharge, review coding evidence, or check chronic-care billing time. I designed the common workspace and the boundaries around what each program could change. The question was not how to make six tables look alike. It was which parts had to stay familiar when a coordinator switched queues.
 
-The design challenge wasn't any single list. It was the *family*. Each care program has genuinely different work: Transitions of Care (TOC) runs on countdown timers and acuity scores; HCC coding runs on a multi-stage review pipeline; Chronic Care Management (CCM) runs on billable minutes and CPT thresholds; HEDIS runs on quality-measure gap statuses. A patient can appear in several of these at once.
+![Two synthetic worklists show the same patient and actions columns, with outreach and billing columns in between.](/images/case-studies/worklists-annotated.svg)
 
-So the real brief was a systems question:
+*Conceptual reconstruction with fictional rows. The outer columns stay put; the middle changes with the program.*
 
-> How do you give six different workflows the specialized tables they each deserve, while keeping them recognizably one product (same navigation, same interactions, same patient identity) and while showing the team one truthful view of their whole population?
+| Stay consistent | Change by program |
+| --- | --- |
+| Find the patient on the left and row actions on the right. | Outreach shows time remaining and attempt history; billing shows minutes and review state. |
+| Search, filter, select, and return from a profile in the same way. | Statuses and primary actions reflect the team's actual next decision. |
+| Count a person once in All Patients. | Keep them in every program queue where they have work. |
 
-The answer became a layered system: **one shared shell and interaction grammar, one patient identity, one deduplicated roster, and a dedicated, purpose-built table for every program.**
+[Compare the worklists](#the-worklists-themselves) · [See how identity works](#4-count-people-not-rows) · [What shipped](#impact)
 
 ---
 
@@ -39,29 +43,21 @@ The answer became a layered system: **one shared shell and interaction grammar, 
 
 ### One table can't serve six masters
 
-The tempting architecture (and the first instinct) is a single configurable patient table with per-program columns. It fails in practice, and it fails slowly:
-
-- **The columns don't overlap where it matters.** TOC's core columns (LACE acuity, outreach window countdown, call-attempt history) are meaningless to a coder; HCC's pipeline-stage columns are noise to an outreach nurse; CCM's billable-minutes tracker belongs nowhere else. A generic table serves each program its own work wrapped in five programs' clutter.
-- **Row actions diverge even faster than columns.** Opening a diagnosis review panel, logging a call attempt, reviewing billing time, closing a care gap; each program's primary row action is different, and each deserves the prime position.
-- **The mega-table becomes nobody's product.** Every new program's needs get negotiated against every existing program's layout. Shipping slows, and the shared thing drifts toward the lowest common denominator.
+The fields that drive outreach urgency do not answer a coding or billing question.
 
 ### But six unrelated tables are worse
 
-The opposite failure was already visible in early builds: each list growing its own header, its own filter row, its own badge styles, its own selection model. Users who worked across programs (most of them) paid a re-learning tax at every switch, and every visual inconsistency read as a bug.
+A cross-program user should not have to relearn selection, filters, or how to open a patient.
 
 ### And the population math was quietly wrong
 
-The "All Patients" count (the number leadership actually quotes) was computed by adding list lengths. Patients enrolled in multiple programs were counted multiple times; newer programs weren't counted at all. Alongside that, patients had different identifiers in different lists, so the same human being couldn't be reliably followed from a TOC row to an HCC record to their profile.
+Adding list sizes counts some patients more than once, so the roster needs to deduplicate by patient identity.
 
 ---
 
 ## Goal
 
-- **Per-program fit.** Each worklist shows exactly the columns, statuses, filters, and actions its workflow needs: nothing borrowed, nothing negotiated away.
-- **One grammar.** Search, filter, sort, select, bulk-act, paginate, and open-a-patient behave identically everywhere. Learn one list, know them all.
-- **One patient.** A single identity (the Fold ID) and a single profile destination, no matter which list you arrived from, with navigation that remembers your path.
-- **One honest number.** All Patients is a real deduplicated union of every program's population, not an arithmetic accident.
-- **Cheap growth.** A new care program's worklist should be days of composition, not weeks of negotiation.
+Keep repeated interactions familiar while letting each list surface the columns, statuses, and actions that matter. Use one patient identity, one profile, and a roster that counts the person once.
 
 ---
 
@@ -87,7 +83,7 @@ The rule that made it stick: **share the chrome and the grammar, never the table
 
 ### 3. Converge iteratively, in production
 
-The family wasn't born consistent; it was *made* consistent through deliberate consolidation passes once the per-program shapes settled: every list migrated onto the shared shell, then onto one shared filter bar and chip component, then onto one shared section header, then onto shared badge sizing and iconography, then through an accessibility pass (WCAG AA). Each pass removed a hand-rolled variant somewhere. Consistency was treated as a direction of travel, not a launch gate, which let individual programs ship fast early without permanently forking the experience.
+The family wasn't born consistent; it was *made* consistent through deliberate consolidation passes once the per-program shapes settled: every list migrated onto the shared shell, then onto one shared filter bar and chip component, then onto one shared section header, then onto shared badge sizing and iconography, then through an accessibility pass targeting WCAG AA. Each pass removed a hand-rolled variant somewhere. Consistency was treated as a direction of travel, not a launch gate, which let individual programs ship fast early without permanently forking the experience.
 
 ---
 
@@ -187,13 +183,9 @@ Small decisions, repeatedly requested by users, applied family-wide rather than 
 
 ## Impact
 
-> Quantitative results pending production rollout; placeholders marked.
+CCM, AWV, HEDIS, and SNP shipped by composing the common workspace around purpose-built tables. That is evidence that the shared design could support additional programs without making them use the same table.
 
-- **New programs became composition, not construction.** After the shell and grammar stabilized, each subsequent worklist (CCM, AWV, HEDIS, SNP) shipped by composing shared pieces around a purpose-built table: the system's core bet, validated four times.
-- **Cross-program fluency.** One interaction grammar means a care manager who learned TOC already knows how to search, filter, select, and bulk-act in HEDIS. The re-learning tax between programs is gone.
-- **A population number the team can quote.** Deduplicated All Patients and the unified Fold ID turned "how many patients do we manage?" from an estimate into a fact.
-- **Consistency as an ongoing practice.** The consolidation passes (shared filter bar, shared header, badge/icon normalization, AA accessibility) each removed a class of drift permanently: enforced by convention and review, so the family converges instead of fraying.
-- *[Placeholders: time-to-ship for a new worklist before/after the system; daily active filter-set usage; cross-program task-switch time; population-count accuracy audit.]*
+The All Patients roster counts a person once using the unified patient identity, even when they appear in several program queues. Shared filters, selection, and navigation give those queues consistent behavior. This case does not report a measured change in task-switch time or filter adoption.
 
 ---
 
