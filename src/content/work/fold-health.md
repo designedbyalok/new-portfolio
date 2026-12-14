@@ -6,7 +6,7 @@ caseStudies:
   - worklists
   - email-builder
 role: Product Designer
-period: Jun 2023 — Present
+period: Jun 2023 – Present
 summary: Redesigning Primary & Chronic Care for clinicians and patients. Building the design system and rule-builder that lets care teams automate repetitive work.
 website: https://fold.health
 order: 1
@@ -17,19 +17,19 @@ photos:
     caption: A walkthrough with the care-ops team after a workflow review, late 2024.
     aspect: 3 / 2
   - src: /images/work/fold-room.webp
-    caption: The clinical workspace we redesigned around — keyboard-first, no celebratory micro-animations.
+    caption: "The clinical workspace we redesigned around: keyboard-first, no celebratory micro-animations."
     aspect: 5 / 6
   - src: /images/work/fold-system.webp
     caption: A slice of the design-system tokens, side-by-side with the React build.
     aspect: 14 / 9
   - src: /images/work/fold-rule.webp
-    caption: The rule-builder canvas — one of the most-used surfaces by ops teams.
+    caption: "The rule-builder canvas: one of the most-used surfaces by ops teams."
     aspect: 3 / 2
 projects:
   - title: Primary & Chronic Care platform redesign
     description: Simplified clinical workflows to reduce task completion time for providers and patients. Built the surfaces clinicians live in every day.
   - title: Automation & Rule Builder
-    description: Designed a visual rule-builder that lets care teams automate redundant tasks — chart prep, follow-ups, lab review.
+    description: "Designed a visual rule-builder that lets care teams automate redundant tasks: chart prep, follow-ups, lab review."
   - title: Design System
     description: Built a new internal design system that lifted velocity and consistency across product surfaces.
 testimonial:
@@ -40,13 +40,13 @@ testimonial:
 
 ## What I work on
 
-Fold builds a care-delivery platform for Primary and Chronic Care. The product sits in front of clinicians dozens of times a day, so every interaction needs to disappear into the work — fast, calm, predictable.
+Fold builds a care-delivery platform for Primary and Chronic Care. The product sits in front of clinicians dozens of times a day, so every interaction needs to disappear into the work: fast, calm, predictable.
 
 I lead design across the platform: the workflows clinicians use to triage and document, the automation that turns repeat tasks into rules, and the design system that lets a small product team ship at the pace of a much bigger one.
 
 ## What I am proud of
 
-The compressed intake flow. Nurses can now finish a multi-step capture between patient rooms — without losing the structured data the downstream systems need. We measured the change at roughly thirty percent fewer keystrokes on the most-used path.
+The compressed intake flow. Nurses can now finish a multi-step capture between patient rooms, without losing the structured data the downstream systems need. We measured the change at roughly thirty percent fewer keystrokes on the most-used path.
 
 The rule-builder, designed alongside clinicians who had never touched a no-code tool. It runs hundreds of rules in production now, and ops teams cite it as the single reason they choose Fold over the EHRs they used to live in.
 
@@ -54,4 +54,4 @@ The design system itself, treated as a living thing rather than a Figma library 
 
 ## Working at Fold
 
-A small, intense, design-led team. Engineers ship the Figma faithfully and push back when the prototype lies about reality — exactly what you want. Care for the user is non-negotiable; we will stop and rework rather than ship something that confuses a nurse at 11 pm.
+A small, intense, design-led team. Engineers ship the Figma faithfully and push back when the prototype lies about reality: exactly what you want. Care for the user is non-negotiable; we will stop and rework rather than ship something that confuses a nurse at 11 pm.

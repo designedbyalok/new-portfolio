@@ -2,6 +2,7 @@
 import "@fontsource/jetbrains-mono/400.css";
 import Layout from "../../layouts/Layout.astro";
 import TopBar from "../../components/TopBar.astro";
+import CaseVisualLinks from "../../components/CaseVisualLinks.astro";
 import TableOfContents from "../../components/TableOfContents.astro";
 import { getSideProjects, type Work } from "../../lib/works";
 import { renderMarkdown } from "../../lib/markdown";
@@ -19,11 +20,13 @@ const work = import.meta.env.DEV
 const m = work.metadata;
 const photos = m.photos ?? [];
 const projects = m.projects ?? [];
+const websiteLabel = work.slug === "midi-mapper" ? "View source" : work.slug === "guesswork" ? "Play Guesswork" : "View project";
+const websiteAccessibleLabel = work.slug === "midi-mapper" ? "View MIDI Mapper source on GitHub" : work.slug === "guesswork" ? websiteLabel : `View ${m.company}`;
 const htmlBody = work.markdownContent ? renderMarkdown(work.markdownContent) : "";
 ---
 
 <Layout
-  title={`${m.company} — Alok Kumar`}
+  title={`${m.company} | Alok Kumar`}
   description={m.summary}
   article={true}
   image={`/og/projects/${work.slug}.png`}
@@ -39,8 +42,8 @@ const htmlBody = work.markdownContent ? renderMarkdown(work.markdownContent) : "
 
     {m.website && (
       <div class="pill-wrapper animate a4">
-        <a class="link-pill" href={m.website} target="_blank" rel="noopener noreferrer" aria-label="View project">
-          <span class="pill-label">View project</span> <span class="pill-icon">↗</span>
+        <a class="link-pill" href={m.website} target="_blank" rel="noopener noreferrer" aria-label={websiteAccessibleLabel}>
+          <span class="pill-label">{websiteLabel}</span> <span class="pill-icon">↗</span>
         </a>
       </div>
     )}
@@ -51,8 +54,8 @@ const htmlBody = work.markdownContent ? renderMarkdown(work.markdownContent) : "
       <p class="post-summary animate a3">{m.summary}</p>
 
       {m.website && (
-        <a class="link-pill animate a4" href={m.website} target="_blank" rel="noopener noreferrer" aria-label="View project">
-          <span class="pill-label">View project</span> <span class="pill-icon">↗</span>
+        <a class="link-pill animate a4" href={m.website} target="_blank" rel="noopener noreferrer" aria-label={websiteAccessibleLabel}>
+          <span class="pill-label">{websiteLabel}</span> <span class="pill-icon">↗</span>
         </a>
       )}
     </header>
@@ -61,13 +64,15 @@ const htmlBody = work.markdownContent ? renderMarkdown(work.markdownContent) : "
       <div class="post-hero-image animate a4" style="margin-top: 32px; width: 100%;">
         <img
           src={m.hero}
-          alt={`${m.company} — hero image`}
+          alt={`${m.company} hero image`}
           loading="eager"
           decoding="async"
           style="width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border);"
         />
       </div>
     )}
+
+    <CaseVisualLinks slug={work.slug} name={m.company} kind="project" />
 
     {htmlBody && (
       <div class="prose animate a5" style="margin-top: 40px; width: 100%;" set:html={htmlBody}></div>
@@ -101,7 +106,7 @@ const htmlBody = work.markdownContent ? renderMarkdown(work.markdownContent) : "
 
     {projects.length > 0 && (
       <section class="animate a7" style="margin-top: 60px; width: 100%;">
-        <p class="eyebrow" style="margin-bottom: 16px;">Key metrics</p>
+        <p class="eyebrow" style="margin-bottom: 16px;">At a glance</p>
         <div class="work-list">
           {projects.map((project) => (
             <div class="work-item" style="flex-direction: column; align-items: flex-start; padding: 16px 0; margin: 0; gap: 8px;">
@@ -124,7 +129,7 @@ const htmlBody = work.markdownContent ? renderMarkdown(work.markdownContent) : "
           "{m.testimonial.quote}"
         </blockquote>
         <p style="margin-top: 16px; font-size: 14px; color: var(--fg-secondary); margin-bottom: 0;">
-          — {m.testimonial.author}
+          {m.testimonial.author}
           {m.testimonial.role && `, ${m.testimonial.role}`}
         </p>
       </section>

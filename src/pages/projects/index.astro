@@ -4,6 +4,12 @@ import TopBar from "../../components/TopBar.astro";
 import { getSideProjects, type Work } from "../../lib/works";
 
 const entries = await getSideProjects();
+const summaries: Record<string, string> = {
+  mantel: "A content management system built for publishing this portfolio.",
+  plastic: "A design tool for real interfaces, with native HTML elements and an MCP connection.",
+  writrpro: "A Markdown editor and personal library for writing, collecting, and publishing.",
+  jobstax: "A job application tracker built around one board and one weekly digest.",
+};
 
 const getImages = (work: Work) => {
   const images: string[] = [];
@@ -25,8 +31,8 @@ const getImages = (work: Work) => {
 
 <Layout
   image="/og/pages/projects.png"
-  title="Projects — Alok Kumar"
-  description="Personal products I design and build — Mantel, Plastic, WritrPro, JobStax."
+  title="Projects | Alok Kumar"
+  description="Personal products I design and build: Mantel, Plastic, WritrPro, JobStax."
 >
   <div class="container container-content page" style="align-items: flex-start; justify-content: flex-start;">
     <TopBar />
@@ -37,7 +43,8 @@ const getImages = (work: Work) => {
     </div>
 
     <div style="width: 100%; margin-bottom: 3rem;">
-      <h1 class="page-heading animate a2">projects</h1>
+      <h1 class="page-heading animate a2">Independent projects</h1>
+      <p class="project-lede">Products I designed and built outside my day job.</p>
     </div>
 
     <div class="blur-list animate a3">
@@ -60,9 +67,12 @@ const getImages = (work: Work) => {
                     <div class="card card-top" style="background: var(--border);"></div>
                   )}
                 </div>
-                <span class="blur-item-title">{work.metadata.company}</span>
+                <span class="project-copy">
+                  <span class="blur-item-title">{work.metadata.company}</span>
+                  <span class="project-summary">{summaries[work.slug] ?? work.metadata.summary?.replace(/\s+\u2014\s+/g, ": ")}</span>
+                </span>
               </div>
-              <span class="blur-item-meta">{work.metadata.period}</span>
+              <span class="blur-item-meta">{work.metadata.period?.replace(/\u2014/g, "–")}</span>
             </a>
           );
         })
@@ -71,6 +81,11 @@ const getImages = (work: Work) => {
   </div>
 </Layout>
 <style>
+  .project-copy { display: grid; gap: 3px; min-width: 0; }
+  .project-summary, .project-lede { color: var(--fg-secondary); line-height: 1.45; }
+  .project-summary { font-size: var(--text-sm); }
+  .project-lede { margin: 7px 0 0; }
+  @media (max-width: 480px) { .blur-item { flex-wrap: wrap; gap: 8px; } }
   .card-stack {
     position: relative;
     width: 72px;

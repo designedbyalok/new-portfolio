@@ -14,4 +14,4 @@ whyItMatters: "Changed how I think about what actually deserves a slot in the we
 
 <!-- SAMPLE — replace with your own words -->
 
-The chapter on settling — choosing one thing and letting the others go — stayed with me longer than any time-management trick I have tried.
+The chapter on settling (choosing one thing and letting the others go) stayed with me longer than any time-management trick I have tried.

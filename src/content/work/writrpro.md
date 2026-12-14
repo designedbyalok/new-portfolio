@@ -2,8 +2,8 @@
 company: WritrPro
 kind: project
 role: Creator & Solo Builder
-period: "Jun 2026 — Present"
-summary: A quiet home for your words. It started as a private markdown editor that could publish to a blog, and grew into a writing app and personal library for the web, Mac, Windows and phones, with a reader, canvases, a teleprompter, on-device AI and a headless CMS.
+period: "Jun 2026 – Present"
+summary: "A writing app and personal library for collecting ideas, drafting in Markdown, and choosing what to publish."
 website: https://writrpro.com
 order: 5
 hero: /projects/writrpro/library.jpg
@@ -16,8 +16,8 @@ photos:
     caption: Browse on iPhone. Images, links, highlights, canvases and tags, each a tap away.
     aspect: 736 / 1600
 projects:
-  - title: Commits since June
-    description: "1,100+ in six months"
+  - title: Browser capture
+    description: "Save an editable article, link, post, image, or quick note"
   - title: Surfaces
     description: "Web, Mac and Windows, iPhone and Android, and a browser extension"
   - title: Desktop app
@@ -28,16 +28,29 @@ projects:
 
 ## The problem
 
-Most writing tools force a tradeoff. Some give you a distraction-free editor that is beautiful but lives in its own walled garden. Others give you a CMS that publishes everywhere but feels like a database admin panel. Neither respects the rhythm of actual writing: the long focused stretches, the half-finished drafts you might never publish, the privacy of thinking on the page.
-
-WritrPro started in June 2026 as a way to draft without performing. Notes were encrypted before they were stored, and when one was ready, a single click published it and told your blog to rebuild.
-
-Six months later the problem looks wider than the editor. Writing starts long before the first sentence: in an article you saved, a post you want to answer, a photo, a half-formed list. WritrPro now holds those things too, so the writing and what feeds it live in one place.
+WritrPro began as a private Markdown editor with a publish button. I built it into a writing app and personal library because a draft often starts with something saved earlier: an article, a photo, a link, or a rough note.
 
 <figure>
-  <img src="/projects/writrpro/editor.jpg" alt="The WritrPro editor showing a note titled The migration plan with headings and a TypeScript code block" width="1600" height="1000" />
-  <figcaption>The editor stays out of the way: no toolbar, a slash menu for blocks, and an index that tracks where you are in a long note.</figcaption>
+  <a href="/projects/writrpro/editor.jpg" aria-label="Open this screenshot at full size"><img src="/projects/writrpro/editor.jpg" alt="The WritrPro editor with a note outline, Markdown headings, and a code block" width="1600" height="1000" /></a>
+  <figcaption>The editor keeps the manuscript in focus. A slash menu opens blocks on demand, and the outline follows the note.</figcaption>
 </figure>
+
+**One workflow:** Save an idea to the library, turn it into a Markdown draft, then publish only the piece you select. Synced note titles and content are encrypted at rest. See the [privacy policy](https://www.writrpro.com/privacy#security) for the distinction between private sync and public publishing.
+
+**December 2026 snapshot:** Web, macOS, Windows, and the browser extension shipped. The iPhone and Android apps were in testing. [Product and download options](https://www.writrpro.com/download)
+
+## One decision worth inspecting: capture is not the same as publish
+
+The site started around the editor, but the first minute of a writing session often happens somewhere else. I gave capture its own small interaction: use the browser context menu to save a page or open the side panel for a quick note, without leaving the source page to navigate the full app.
+
+| Moment | Design choice |
+| --- | --- |
+| I notice something worth keeping. | Capture a link, article, image, or post from the browser. Use a quick note when the thought is yours. |
+| I need to know whether it arrived. | Confirm a successful save. If authentication or connectivity interrupts a capture, retry it rather than pretending it already reached the library. |
+| I pick up the idea later. | Keep captured content editable and find it alongside the draft it might become. The library is a working surface, not a pile of links. |
+| I want other people to read a piece. | Publish the selected piece explicitly. Capturing something does not publish it. |
+
+The [Chrome Web Store listing](https://chromewebstore.google.com/detail/writrpro/ndngjjcooilkbhkclogpigigmiibpobf) documents editable imports, saved-state confirmation, and retry behavior. A simple walkthrough is to save a sample article, find it in the library, and use it in a draft without publishing it. This illustrates the product choices; it does not measure retention or capture success rates.
 
 ## How it has evolved
 
@@ -70,7 +83,7 @@ AI became Claude-first, routed through Cloudflare's AI Gateway with fallbacks. E
 The teleprompter gained cue points, a timed pace, recording and a remote you can run from another device. Saved pictures and articles now name, describe and summarise themselves.
 
 <figure>
-  <img src="/projects/writrpro/library.jpg" alt="The WritrPro library in a masonry grid of notes, saved X posts, articles, a recipe, a book and illustrations" width="1600" height="1000" />
+  <a href="/projects/writrpro/library.jpg" aria-label="Open this screenshot at full size"><img src="/projects/writrpro/library.jpg" alt="The WritrPro library in a masonry grid of notes, saved X posts, articles, a recipe, a book and illustrations" width="1600" height="1000" /></a>
   <figcaption>The library. Notes sit beside the posts, articles, books and pictures that prompted them.</figcaption>
 </figure>
 
@@ -94,9 +107,11 @@ The phone app is built with React Native and Expo and treats the phone as a phon
 
 ## What I've shipped
 
-WritrPro runs at [writrpro.com](https://writrpro.com) on the web, as a desktop app for macOS and Windows (0.1.40 on the Mac, signed and notarized), and as a Chrome extension. The iPhone and Android app, version 0.2.0, is in TestFlight and Play closed testing. The stack is React 19 and TipTap on Vite, Better Auth, Neon Postgres with Drizzle, Vercel functions, and Cloudflare for media, agents and AI routing. A move of the API to Cloudflare is being planned.
+WritrPro runs at [writrpro.com](https://writrpro.com) on the web, as a desktop app for macOS and Windows (0.1.40 on the Mac, signed and notarized), and as a Chrome extension. In December 2026, iPhone and Android version 0.2.0 was documented in TestFlight and Play closed testing. The stack is React 19 and TipTap on Vite, Better Auth, Neon Postgres with Drizzle, Vercel functions, and Cloudflare for media, agents and AI routing. A move of the API to Cloudflare is being planned.
 
 It has grown from an editor that could publish into the place where my own writing starts. Its editor also became the foundation for the one in [Mantel](/projects/mantel).
+
+[Public desktop release history](https://github.com/designedbyalok/writerpro-releases/releases)
 
 ## Download
 
