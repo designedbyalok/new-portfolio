@@ -3,7 +3,7 @@ company: Plastic
 kind: project
 role: Creator & Solo Builder
 period: "2026 – Present"
-summary: A visual design tool where HTML and CSS are the design. Draw, lay out and animate real interfaces on a canvas, edit the same files in code, and let coding agents read and change the work, with a signed Mac app and Plastic Cloud alongside the web preview.
+summary: "A visual design tool that renders real HTML and CSS, so a canvas edit, a code edit, and a coding-agent edit all work on the same source."
 website: https://useplastic.app
 order: 6
 hero: /projects/plastic/hero.webp
@@ -31,16 +31,16 @@ projects:
 
 ## Why I am building Plastic
 
-I spend my time on both sides of the design process: deciding how an interface should feel and writing the code that makes it work. Moving between those two worlds still means translating the same decisions. A layout becomes a specification, then an implementation, then another round of adjustments to get the browser to match the design.
-
-Plastic starts with a different question: what if the design file was already the interface?
-
-It is a visual editor where the canvas renders real HTML and CSS. Frames, layers, text, layout and styling are ways to work with that source visually. The code panel shows the same files, so I can move between drawing and writing code without keeping two versions of the work.
+The interface I draw and the interface I ship used to be two different files. I built Plastic around one source: the editor's canvas renders the same HTML and CSS that its code panel exposes.
 
 <figure>
-  <img src="/projects/plastic/editor-code.jpg" alt="The Plastic editor with a phone sheet design on the canvas and its index.html open in the code panel below" width="1600" height="1000" />
-  <figcaption>The canvas and the code panel show one source. The frame on the canvas is the markup in index.html, styled by styles.css and tokens.css.</figcaption>
+  <img src="/projects/plastic/editor-code.jpg" alt="A phone sheet on the Plastic canvas beside the HTML that renders it" width="1600" height="1000" />
+  <figcaption>One document, two ways to edit it. The frame is rendered from index.html, styles.css and tokens.css, not exported from a separate design representation.</figcaption>
 </figure>
+
+**See it working:** [Product site](https://useplastic.app) · [Release demos and changelog](https://useplastic.app/changelog)
+
+**December 2026 snapshot:** A signed, notarized Mac build shipped for Apple silicon. The web editor was an invite-only preview. Rendering arbitrary React code components was an exploration, not a shipped feature.
 
 ## The design decisions
 
@@ -102,7 +102,7 @@ The application is built with React and TypeScript. A document model connects th
 
 ## Current state
 
-The web app is an invite-only preview at [useplastic.app](https://useplastic.app). It asks for no payment details and sends invites in waves. Plastic for Mac 0.1.20 is out for Apple silicon, signed and notarized. A public [changelog](https://useplastic.app/changelog) tracks what goes live.
+In the December 2026 snapshot, the web app was an invite-only preview at [useplastic.app](https://useplastic.app), and Plastic for Mac 0.1.20 had shipped for Apple silicon with signing and notarization. A public [changelog](https://useplastic.app/changelog) tracks what goes live.
 
 For me, Plastic is a way to bring design and engineering into the same working surface: make the interface, inspect its source, and keep improving the same thing.
 
