@@ -5,13 +5,6 @@ period: Jan 2022 – Sep 2022
 role: Lead designer, in close collaboration with the runtime-protection engineering team at Banyan Cloud
 tags: ["Product design", "Data visualization", "Enterprise security"]
 hero: /images/projects/posture-hero.webp
-photos:
-  - src: /images/projects/posture-map.webp
-    caption: "The posture canvas: every node a resource, every edge a relationship."
-    aspect: 14 / 9
-  - src: /images/projects/posture-detail.webp
-    caption: A drill-down on a single resource, with the remediation path highlighted.
-    aspect: 14 / 9
 order: 7
 idea: "Use a topology map to orient people before asking them to read a long list of findings."
 problem: "A findings table carried the details but made it hard to know where to start or which findings were connected."
@@ -22,6 +15,8 @@ whyUnique: "The map and the list solve separate tasks: orientation first, then p
 ## Overview
 
 I led design with Banyan Cloud's runtime-protection engineers. The brief was to help a security leader spot where to look first, without taking away the detail an engineer needed to act.
+
+*The topology artwork is conceptual, not an image of the production interface.*
 
 ## Design decisions
 

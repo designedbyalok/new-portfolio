@@ -32,7 +32,7 @@ projects:
 The interface I draw and the interface I ship used to be two different files. I built Plastic around one source: the editor's canvas renders the same HTML and CSS that its code panel exposes.
 
 <figure>
-  <img src="/projects/plastic/editor-code.jpg" alt="A phone sheet on the Plastic canvas beside the HTML that renders it" width="1600" height="1000" />
+  <a href="/projects/plastic/editor-code.jpg" aria-label="Open this screenshot at full size"><img src="/projects/plastic/editor-code.jpg" alt="A phone sheet on the Plastic canvas beside the HTML that renders it" width="1600" height="1000" /></a>
   <figcaption>One document, two ways to edit it. The frame is rendered from index.html, styles.css and tokens.css, not exported from a separate design representation.</figcaption>
 </figure>
 

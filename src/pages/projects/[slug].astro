@@ -2,6 +2,7 @@
 import "@fontsource/jetbrains-mono/400.css";
 import Layout from "../../layouts/Layout.astro";
 import TopBar from "../../components/TopBar.astro";
+import CaseVisualLinks from "../../components/CaseVisualLinks.astro";
 import TableOfContents from "../../components/TableOfContents.astro";
 import { getSideProjects, type Work } from "../../lib/works";
 import { renderMarkdown } from "../../lib/markdown";
@@ -70,6 +71,8 @@ const htmlBody = work.markdownContent ? renderMarkdown(work.markdownContent) : "
         />
       </div>
     )}
+
+    <CaseVisualLinks slug={work.slug} name={m.company} kind="project" />
 
     {htmlBody && (
       <div class="prose animate a5" style="margin-top: 40px; width: 100%;" set:html={htmlBody}></div>

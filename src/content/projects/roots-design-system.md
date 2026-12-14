@@ -5,13 +5,6 @@ period: Oct 2021 – Jun 2023
 role: Lead designer, in collaboration with the Banyan Cloud engineering team
 tags: ["Design system", "Open source", "Figma + Code", "Enterprise"]
 hero: /images/case-studies/roots-annotated.svg
-photos:
-  - src: /images/projects/roots-tokens.webp
-    caption: The token system, generated from a single config, consumed by Figma and the React build.
-    aspect: 14 / 9
-  - src: /images/projects/roots-components.webp
-    caption: A slice of the component library, paired with usage guidance.
-    aspect: 14 / 9
 external: https://zeroheight.com/390a61fea/p/195fc2-roots-design-system
 order: 5
 idea: "Give design and engineering the same token and component language, plus guidance on when to use it."

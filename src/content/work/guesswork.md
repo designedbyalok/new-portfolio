@@ -21,7 +21,7 @@ projects:
 My friends posted their morning word-puzzle grids in a group chat. The conversation around the results was the best part, but it happened after everyone had already played. I wanted to see what would change if people took turns on one board and had to respond to one another’s guesses.
 
 <figure>
-  <img src="/ideas/guesswork/duo.jpg" alt="Two players on one Guesswork board, with the active turn, an open hint, and each guess labeled with a player name" width="508" height="1100" />
+  <a href="/ideas/guesswork/duo.jpg" aria-label="Open this screenshot at full size"><img src="/ideas/guesswork/duo.jpg" alt="Two players on one Guesswork board, with the active turn, an open hint, and each guess labeled with a player name" width="508" height="1100" /></a>
   <figcaption>The shared board keeps the active turn visible and shows who made each guess.</figcaption>
 </figure>
 

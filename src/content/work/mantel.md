@@ -33,7 +33,7 @@ I wanted to add a book to my portfolio. I ended up thinking about content schema
 The harder problem appeared at the other end of the journey: when I click Publish, how do I know a reader can see the change? For a site that has to build, saving content and serving the new page are different events.
 
 <figure>
-  <img src="/projects/mantel/editor.jpg" alt="The Mantel editor with a draft, an outline, and Preview and Publish controls" width="1280" height="900" />
+  <a href="/projects/mantel/editor.jpg" aria-label="Open this screenshot at full size"><img src="/projects/mantel/editor.jpg" alt="The Mantel editor with a draft, an outline, and Preview and Publish controls" width="1280" height="900" /></a>
   <figcaption>The editor handles the draft. The release and hosting status answer a different question: what can the reader see?</figcaption>
 </figure>
 
@@ -74,7 +74,7 @@ Beyond that loop, Mantel is aiming for four things.
 **No lock-in.** Your content, its history and your original images can be exported at any time, without any of your provider credentials.
 
 <figure>
-  <img src="/projects/mantel/books.jpg" alt="The Books collection in Mantel with a book open in a side panel showing title, reading status, rating and dates" width="1280" height="900" />
+  <a href="/projects/mantel/books.jpg" aria-label="Open this screenshot at full size"><img src="/projects/mantel/books.jpg" alt="The Books collection in Mantel with a book open in a side panel showing title, reading status, rating and dates" width="1280" height="900" /></a>
   <figcaption>Collections have fields that fit them. A book keeps its reading journey: status, rating, and when you started and finished.</figcaption>
 </figure>
 
@@ -93,7 +93,7 @@ Each publish creates an immutable release. The website build reads one pinned re
 Mantel's analytics are its own: a small, cookie-free script that stores daily counts and no IP addresses or user agents, and drops bots. Installing it is one click. Mantel detects the site's framework, commits the tag to the repository, or opens a pull request when the branch is protected. The dashboard says when a number isn't collected rather than showing a misleading zero.
 
 <figure>
-  <img src="/projects/mantel/analytics.jpg" alt="Mantel's analytics view in dark mode, showing visits and views over 30 days as a bar chart" width="1280" height="900" />
+  <a href="/projects/mantel/analytics.jpg" aria-label="Open this screenshot at full size"><img src="/projects/mantel/analytics.jpg" alt="Mantel's analytics view in dark mode, showing visits and views over 30 days as a bar chart" width="1280" height="900" /></a>
   <figcaption>Analytics in dark mode. Visits and views over time, with metrics that aren't collected marked as such.</figcaption>
 </figure>
 

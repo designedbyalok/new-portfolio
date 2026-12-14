@@ -31,7 +31,7 @@ projects:
 WritrPro began as a private Markdown editor with a publish button. I built it into a writing app and personal library because a draft often starts with something saved earlier: an article, a photo, a link, or a rough note.
 
 <figure>
-  <img src="/projects/writrpro/editor.jpg" alt="The WritrPro editor with a note outline, Markdown headings, and a code block" width="1600" height="1000" />
+  <a href="/projects/writrpro/editor.jpg" aria-label="Open this screenshot at full size"><img src="/projects/writrpro/editor.jpg" alt="The WritrPro editor with a note outline, Markdown headings, and a code block" width="1600" height="1000" /></a>
   <figcaption>The editor keeps the manuscript in focus. A slash menu opens blocks on demand, and the outline follows the note.</figcaption>
 </figure>
 
@@ -83,7 +83,7 @@ AI became Claude-first, routed through Cloudflare's AI Gateway with fallbacks. E
 The teleprompter gained cue points, a timed pace, recording and a remote you can run from another device. Saved pictures and articles now name, describe and summarise themselves.
 
 <figure>
-  <img src="/projects/writrpro/library.jpg" alt="The WritrPro library in a masonry grid of notes, saved X posts, articles, a recipe, a book and illustrations" width="1600" height="1000" />
+  <a href="/projects/writrpro/library.jpg" aria-label="Open this screenshot at full size"><img src="/projects/writrpro/library.jpg" alt="The WritrPro library in a masonry grid of notes, saved X posts, articles, a recipe, a book and illustrations" width="1600" height="1000" /></a>
   <figcaption>The library. Notes sit beside the posts, articles, books and pictures that prompted them.</figcaption>
 </figure>
 

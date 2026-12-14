@@ -1,0 +1,53 @@
+---
+import { productScreenshots, publicVisualReferences } from "../lib/case-visuals";
+interface Props { slug: string; name: string; kind: "project" | "case"; }
+const { slug, name, kind } = Astro.props;
+const screenshots = kind === "project" ? productScreenshots[slug] ?? [] : [];
+const references = kind === "case" ? publicVisualReferences[slug] ?? [] : [];
+---
+
+{screenshots.length > 0 && (
+  <section class="visual-evidence" aria-labelledby="product-screenshots">
+    <h2 id="product-screenshots">Product screenshots</h2>
+    <p class="intro">Select an image to open it at full size.</p>
+    <ul class="screens">
+      {screenshots.map((shot) => (
+        <li>
+          <a href={shot.src} aria-label={`Open full-size screenshot: ${name}, ${shot.title}`}>
+            <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" />
+            <span>{shot.title} <span aria-hidden="true">↗</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+{references.length > 0 && (
+  <section class="visual-evidence" aria-labelledby="public-product-references">
+    <h2 id="public-product-references">Public product references</h2>
+    <ul class="references">
+      {references.map((ref) => (
+        <li><a href={ref.href}>{ref.label} <span aria-hidden="true">↗</span></a><p>{ref.context}</p></li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  .visual-evidence { width: 100%; margin-top: 32px; padding: 16px 0 0; border-top: 1px solid var(--border); }
+  .visual-evidence h2 { margin: 0; font-size: var(--text-base); font-weight: 650; color: var(--fg); }
+  .intro, .references p { margin: 6px 0 0; color: var(--fg-secondary); line-height: 1.5; font-size: var(--text-sm); }
+  .screens, .references { list-style: none; padding: 0; margin: 12px 0 0; }
+  .screens { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 156px), 1fr)); gap: 10px; }
+  .screens a {
+    display: flex; flex-direction: column; height: 100%; padding: 8px;
+    border: 1px solid var(--border); border-radius: 10px; color: var(--fg);
+    background: var(--tag-bg); text-decoration: none;
+  }
+  .screens a:hover { background: var(--hover-bg); }
+  .screens img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; border-radius: 5px; }
+  .screens a > span { display: flex; justify-content: space-between; gap: 4px; padding-top: 8px; font-size: var(--text-sm); font-weight: 600; }
+  a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+  .references { display: grid; gap: 12px; }
+  .references a { color: var(--fg); text-underline-offset: 3px; font-weight: 600; font-size: var(--text-sm); }
+</style>

@@ -5,13 +5,6 @@ period: Apr 2024 – Present
 role: Lead product designer, with two engineers
 tags: ["Product design", "No-code", "Healthcare", "Visual editor"]
 hero: /images/case-studies/fold-rule-builder-annotated.svg
-photos:
-  - src: /images/projects/rule-builder-canvas.webp
-    caption: "The canvas: branchable, undoable, keyboard-navigable."
-    aspect: 14 / 9
-  - src: /images/projects/rule-builder-trigger.webp
-    caption: Trigger configuration. A view of the trigger setup.
-    aspect: 14 / 9
 order: 6
 idea: "Build rules around familiar events, decisions, and follow-up steps instead of asking care teams to configure an engineering tool."
 problem: "Care teams repeated coordination tasks, but the available automation tools assumed the person building a rule was a developer."
