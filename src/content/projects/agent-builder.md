@@ -26,10 +26,6 @@ whyUnique: "Branching lives on the node card, where reviewers can see it. The as
 
 Care coordinators know how an outreach call should go, but a long prompt made the call difficult to inspect and an engineering handoff made small changes harder to try. I designed the workflow workspace and built a React interaction prototype. Shadowing care coordinators and testing branching with care-operations users changed where the most important logic lived: on the node card, not behind a settings interaction.
 
-![A synthetic outreach workflow shows a branching node on the canvas and an assistant change beside it.](/images/case-studies/agent-builder-annotated.svg)
-
-*Conceptual reconstruction with fictional data, not a production screenshot. The focus is the review loop: see the branch, inspect the edit, then keep or undo it.*
-
 **The design in three decisions**
 
 1. **Put branching on the canvas.** A reviewer can read the decision and trace where the call goes without opening every node.
@@ -173,9 +169,7 @@ The end-to-end user journey the builder supports:
 
 The canvas answers what the agent is allowed to do. The next question is what a coordinator needs when the agent hands the work back. A useful handoff says what already happened, who owns the next step, and what remains unresolved.
 
-![Three illustrative stages: define the agent’s boundary, identify the next owner, and pass the call context to staff.](/images/case-studies/agent-handoff-annotated.svg)
-
-*Illustrative scenario, not a production screenshot.* In this example, an agent offers a follow-up visit. The person asks for staff, so the coordinator gets the context that the visit was offered but not booked. [Fold Health describes staff handoff and clinical review in its public AI agents overview](https://fold.health/platform/ai-agents/).
+For example, an agent offers a follow-up visit. The person asks for staff, so the coordinator gets the context that the visit was offered but not booked. [Fold Health describes staff handoff and clinical review in its public AI agents overview](https://fold.health/platform/ai-agents/).
 
 ---
 

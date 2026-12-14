@@ -4,7 +4,6 @@ tagline: "One set of design tokens for Figma and React, with guidance for the te
 period: Oct 2021 – Jun 2023
 role: Lead designer, in collaboration with the Banyan Cloud engineering team
 tags: ["Design system", "Open source", "Figma + Code", "Enterprise"]
-hero: /images/case-studies/roots-annotated.svg
 external: https://zeroheight.com/390a61fea/p/195fc2-roots-design-system
 order: 5
 idea: "Give design and engineering the same token and component language, plus guidance on when to use it."
@@ -16,8 +15,6 @@ whyUnique: "Treat the system as a contribution workflow across design and engine
 ## Overview
 
 I led design for Roots with the Banyan Cloud engineering team while several security products were taking shape. The aim was practical: a designer and an engineer should be able to name the same token, use the same component defaults, and understand when to make an exception.
-
-*Conceptual diagram, not a production screenshot. Figma and React share names and defaults; written guidance records the intent.*
 
 ## Design decisions
 

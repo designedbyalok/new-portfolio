@@ -4,7 +4,6 @@ tagline: "A no-code workflow canvas for care teams, with a preview before a rule
 period: Apr 2024 – Present
 role: Lead product designer, with two engineers
 tags: ["Product design", "No-code", "Healthcare", "Visual editor"]
-hero: /images/case-studies/fold-rule-builder-annotated.svg
 order: 6
 idea: "Build rules around familiar events, decisions, and follow-up steps instead of asking care teams to configure an engineering tool."
 problem: "Care teams repeated coordination tasks, but the available automation tools assumed the person building a rule was a developer."
@@ -15,8 +14,6 @@ whyUnique: "Pilots made branching a default, while the simulator gave teams a wa
 ## Overview
 
 I led product design with two engineers for a no-code builder that care teams could use to automate repeat work. A rule reads from trigger to action, with branches for cases that need a different response. Each node summarizes its purpose so a reviewer does not have to open it to follow the rule.
-
-*Conceptual reconstruction with fictional data, not a production screenshot. The preview illustrates the decision to show expected behavior before a rule is enabled.*
 
 ## Design decisions
 

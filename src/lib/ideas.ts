@@ -2,7 +2,7 @@ import { getCollection } from "astro:content";
 import { type CMSPost } from "./cms";
 import { fetchMantel } from "./mantel";
 import { fetchSanity } from "./sanity";
-import { reconcilePortfolioRelease } from "./portfolio-release";
+import { keepPublishedCaseVisuals, reconcilePortfolioRelease } from "./portfolio-release";
 
 export interface IdeaPhoto {
   src: string;
@@ -43,11 +43,11 @@ export async function getIdeas(): Promise<Idea[]> {
   const mantel = await fetchMantel<IdeaMetadata>("ideas", { compare: byOrder });
   if (mantel && ["1", "true"].includes(String(import.meta.env.MANTEL_PREVIEW ?? ""))) return mantel;
   const local = await readLocalIdeas();
-  if (mantel) return reconcilePortfolioRelease(mantel, local, "cases");
+  if (mantel) return reconcilePortfolioRelease(mantel, local, "cases", keepPublishedCaseVisuals);
   const sanity = await fetchSanity<IdeaMetadata>("idea");
   const merged = sanity.length > 0 ? mergeBySlug(local, sanity) : local;
   if (import.meta.env.SANITY_PERSPECTIVE === "drafts") return merged.sort(byOrder);
-  return reconcilePortfolioRelease(merged, local, "cases").sort(byOrder);
+  return reconcilePortfolioRelease(merged, local, "cases", keepPublishedCaseVisuals).sort(byOrder);
 }
 
 function byOrder(a: Idea, b: Idea): number {

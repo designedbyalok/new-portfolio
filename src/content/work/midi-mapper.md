@@ -6,7 +6,6 @@ period: "Sep 2026"
 summary: "A native Mac prototype that turns a MIDI keyboard into a control surface for everyday workflows."
 website: https://github.com/designedbyalok/midi-mapper
 order: 8
-hero: /images/case-studies/midi-mapper-annotated.svg
 ---
 
 ## Turn a knob, then see what it controls

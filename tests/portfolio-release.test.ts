@@ -23,3 +23,25 @@ describe("published portfolio release", () => {
     expect(reconcilePortfolioRelease([], local, "cases")).toEqual([]);
   });
 });
+
+test("keeps the Agent Builder’s previously published visuals without reinstating stale copy", async () => {
+  const { keepPublishedCaseVisuals } = await import("../src/lib/portfolio-release");
+  const base = {
+    slug: "agent-builder", title: "Agent Builder", description: "", collection: "ideas",
+    metadata: { tagline: "", period: "", idea: "", problem: "", solution: "", whyUnique: "" },
+    markdownContent: "New copy.\n\n## Screens\n\nDetails.",
+  };
+  const cms = {
+    ...base,
+    metadata: { ...base.metadata, hero: "/canvas.webp", photos: [{ src: "/config.webp", caption: "Configuration" }] },
+    markdownContent: "Stale copy.\n\n![Analytics](/analytics.webp)\n\n![](/canvas.webp)\n\n![](/images/case-studies/agent-builder-annotated.svg)\n\n<img onerror='x' src='/detail.webp'>",
+  };
+  const [page] = reconcilePortfolioRelease([cms], [base], "cases", keepPublishedCaseVisuals);
+  expect(page.thumbnail).toBe("/canvas.webp");
+  expect(page.metadata.photos).toEqual(cms.metadata.photos);
+  expect(page.markdownContent).toContain('src="/analytics.webp"');
+  expect(page.markdownContent).toContain('src="/detail.webp"');
+  for (const removed of ["Stale copy", "/canvas.webp", "-annotated.svg", "onerror"]) {
+    expect(page.markdownContent).not.toContain(removed);
+  }
+});

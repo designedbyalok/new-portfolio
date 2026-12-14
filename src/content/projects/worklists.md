@@ -25,10 +25,6 @@ whyUnique: "The boundary is intentional: the product shares its interaction mode
 
 The Population workspace is where care teams start their next task: call a recent discharge, review coding evidence, or check chronic-care billing time. I designed the common workspace and the boundaries around what each program could change. The question was not how to make six tables look alike. It was which parts had to stay familiar when a coordinator switched queues.
 
-![Two synthetic worklists show the same patient and actions columns, with outreach and billing columns in between.](/images/case-studies/worklists-annotated.svg)
-
-*Conceptual reconstruction with fictional rows. The outer columns stay put; the middle changes with the program.*
-
 | Stay consistent | Change by program |
 | --- | --- |
 | Find the patient on the left and row actions on the right. | Outreach shows time remaining and attempt history; billing shows minutes and review state. |
