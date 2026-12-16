@@ -44,6 +44,24 @@ export interface Player {
   connected: boolean;
   /** When this player's last connection dropped (for the offline pause). */
   offlineAt?: number;
+  /** Since when this player's game has been off screen (another tab or app). */
+  hiddenAt?: number;
+  /** Set while they're away on their own turn. */
+  awayTurnAt?: number;
+  /** Times they stepped away on their own turn this round. */
+  stepAways?: number;
+}
+
+/** Being off screen for less than this isn't worth mentioning. */
+export const AWAY_NOTICE_MS = 3_000;
+
+/** Where to start: shown for free at the top of each round. */
+export interface StartClue {
+  /** What the word is about. Null in The Thread, where that's the secret. */
+  category: string | null;
+  pos: string;
+  /** The first letter, given in The Thread in place of the category. */
+  letter: string | null;
 }
 
 // ---------- Turn clock (online games) ----------
@@ -245,6 +263,10 @@ export interface Room {
   clock?: ClockState | null;
   /** Why the last round ended, when it wasn't a solve or a give-up. */
   roundEndReason?: "timeout" | null;
+  /** Rounds start with a free clue (never in the Daily Thread). */
+  startClue?: boolean;
+  /** Whether this round has one, which also decides what the first hint gives. */
+  clueShown?: boolean;
 }
 
 export interface PublicPlayer {
@@ -255,6 +277,9 @@ export interface PublicPlayer {
   roundsWon: number;
   guessesCount: number;
   connected: boolean;
+  /** How long their game has been off screen, or null while they're here. */
+  awayMs: number | null;
+  stepAways: number;
 }
 
 export interface PublicRoomState {
@@ -287,6 +312,8 @@ export interface PublicRoomState {
   roundEndReason: "timeout" | null;
   insider: PublicInsiderState | null;
   insiderMode: boolean;
+  startClue: boolean;
+  clue: StartClue | null;
 }
 
 export interface WordBank {
@@ -545,6 +572,8 @@ export class GameManager {
     dailyDate?: string;
     /** Online rooms only: a clock on each turn (on unless turned off). */
     turnTimer?: boolean;
+    /** Start each round with a free clue (on unless turned off). */
+    startClue?: boolean;
   }): { room: Room; playerToken: string; playerId: string } {
     const mode: GameMode =
       opts.mode === "local" ? "local" : opts.mode === "solo" ? "solo" : "online";
@@ -641,6 +670,8 @@ export class GameManager {
       insider: null,
       insiderMode,
       clock: mode === "online" && opts.turnTimer !== false ? emptyClock() : null,
+      startClue: opts.startClue !== false,
+      clueShown: opts.startClue !== false && !daily,
     };
 
     this.rooms.set(code, room);
@@ -834,6 +865,8 @@ export class GameManager {
     room.guesses.push(guess);
     activePlayer.guessesCount += 1;
     if (room.clock) room.clock.misses[activePlayer.id] = 0;
+    // Playing a word is proof they're here, whatever their browser last said.
+    this.setHidden(room, activePlayer, false);
 
     const isWin = evaluation.every((s) => s === "correct");
     if (isWin) {
@@ -882,6 +915,12 @@ export class GameManager {
         if (st === "correct") solvedIndices.add(idx);
       });
     }
+    // Letters already given away by the starting clue and first hint don't
+    // count as a new one.
+    if (room.clueShown) {
+      solvedIndices.add(0);
+      if (room.thread) solvedIndices.add(target.length - 1);
+    }
     const candidates: number[] = [];
     for (let i = 0; i < target.length; i++) {
       if (!solvedIndices.has(i)) candidates.push(i);
@@ -917,6 +956,7 @@ export class GameManager {
       progressiveMode?: boolean;
       hardMode?: boolean;
       turnTimer?: boolean;
+      startClue?: boolean;
     },
   ): Room {
     const room = this.getRoom(code);
@@ -954,6 +994,13 @@ export class GameManager {
         room.targetPuzzle = this.pickPuzzle(opts.wordLength, room.usedWords);
         room.hintsRevealed = 0;
         room.revealedLetterPos = null;
+      }
+    }
+    if (typeof opts.startClue === "boolean") {
+      room.startClue = opts.startClue;
+      // Once a guess or hint is in, the change waits for the next round.
+      if (room.status === "playing" && room.guesses.length === 0 && room.hintsRevealed === 0) {
+        room.clueShown = opts.startClue && !room.daily;
       }
     }
 
@@ -998,6 +1045,7 @@ export class GameManager {
       room.winnerId = null;
       room.targetPuzzle = room.thread.words[step];
       room.currentTurnIndex = (room.roundNumber - 1) % room.players.length;
+      this.beginRound(room);
       this.syncClock(room, true);
       room.updatedAt = Date.now();
       return room;
@@ -1028,10 +1076,19 @@ export class GameManager {
 
     // Rotate starting player fairly across rounds
     room.currentTurnIndex = (room.roundNumber - 1) % room.players.length;
+    this.beginRound(room);
     this.syncClock(room, true);
 
     room.updatedAt = Date.now();
     return room;
+  }
+
+  private beginRound(room: Room) {
+    room.clueShown = room.startClue !== false && !room.daily;
+    for (const p of room.players) {
+      p.stepAways = 0;
+      p.awayTurnAt = undefined;
+    }
   }
 
   /** Drop rooms nobody has touched for `maxIdleMs` and that have no live players. */
@@ -1098,6 +1155,41 @@ export class GameManager {
     return room;
   }
 
+  // ---------- Stepping away ----------
+
+  /** A player's game went off screen, or came back. Returns whether that's news. */
+  setPlayerAway(code: string, playerToken: string, away: boolean): boolean {
+    const room = this.rooms.get(code.toUpperCase());
+    const player = room?.players.find((p) => p.token === playerToken);
+    if (!room || !player || room.mode !== "online") return false;
+    return this.setHidden(room, player, away);
+  }
+
+  private setHidden(room: Room, player: Player, away: boolean, now = Date.now()): boolean {
+    if (Boolean(player.hiddenAt) === away) return false;
+    player.hiddenAt = away ? now : undefined;
+    this.trackAway(room, now);
+    return true;
+  }
+
+  /**
+   * Notes time spent off screen during a player's own turn. A pause, someone
+   * else's turn, or a quick glance at a notification doesn't count.
+   */
+  private trackAway(room: Room, now = Date.now()) {
+    const counting = room.mode === "online" && room.status === "playing" &&
+      room.players.length >= room.maxPlayers && !room.clock?.paused;
+    room.players.forEach((p, i) => {
+      const onTurn = Boolean(counting && p.hiddenAt && i === room.currentTurnIndex);
+      if (onTurn && !p.awayTurnAt) {
+        p.awayTurnAt = now;
+      } else if (!onTurn && p.awayTurnAt) {
+        if (now - p.awayTurnAt >= AWAY_NOTICE_MS) p.stepAways = (p.stepAways ?? 0) + 1;
+        p.awayTurnAt = undefined;
+      }
+    });
+  }
+
   // ---------- Turn clock ----------
 
   /** Is the clock counting for this room right now (ignoring pauses)? */
@@ -1113,6 +1205,7 @@ export class GameManager {
    * player a fresh turn (after a guess, a new round, or a skip).
    */
   private syncClock(room: Room, restart = false, now = Date.now()) {
+    this.trackAway(room, now);
     const c = room.clock;
     if (!c) return;
     if (!this.clockApplies(room)) {
@@ -1162,6 +1255,7 @@ export class GameManager {
     c.left = Math.max(0, (c.deadline ?? now) - now);
     c.deadline = null;
     c.paused = { reason: "pause", playerId: actor.id, name: actor.name, at: now };
+    this.trackAway(room, now);
     room.updatedAt = now;
     return room;
   }
@@ -1177,6 +1271,7 @@ export class GameManager {
     c.left = null;
     c.paused = null;
     c.misses[actor.id] = 0;
+    this.trackAway(room, now);
     room.updatedAt = now;
     return room;
   }
@@ -1225,7 +1320,9 @@ export class GameManager {
       if (c.paused) continue;
       if (c.deadline === null) { this.syncClock(room, false, now); changed.push(room.code); continue; }
       const current = room.players[room.currentTurnIndex];
-      if (current && !current.connected && current.offlineAt && now - current.offlineAt >= OFFLINE_PAUSE_MS) {
+      // Phones drop the connection when you switch apps. Someone who left the
+      // game first doesn't stop the clock; only a lost connection does.
+      if (current && !current.connected && !current.hiddenAt && current.offlineAt && now - current.offlineAt >= OFFLINE_PAUSE_MS) {
         c.left = Math.max(0, c.deadline - now);
         c.deadline = null;
         c.paused = { reason: "offline", playerId: current.id, name: current.name, at: now };
@@ -1245,6 +1342,7 @@ export class GameManager {
           c.deadline = null;
           c.left = (TURN_MS[room.wordLength] ?? 90_000) * STALL_EXTRA_FACTOR;
           c.paused = { reason: "stalled", playerId: "", name: "", at: now };
+          this.trackAway(room, now);
           room.updatedAt = now;
           changed.push(room.code);
           continue;
@@ -1266,7 +1364,7 @@ export class GameManager {
       if (!c || c.paused || c.deadline === null || !this.clockApplies(room)) continue;
       consider(c.deadline);
       const current = room.players[room.currentTurnIndex];
-      if (current && !current.connected && current.offlineAt) consider(current.offlineAt + OFFLINE_PAUSE_MS);
+      if (current && !current.connected && !current.hiddenAt && current.offlineAt) consider(current.offlineAt + OFFLINE_PAUSE_MS);
     }
     return soonest;
   }
@@ -1398,13 +1496,24 @@ export class GameManager {
 
   private buildRevealedHints(room: Room): RevealedHint[] {
     const hints: RevealedHint[] = [];
-    if (room.hintsRevealed >= 1) {
+    const word = room.targetPuzzle.word;
+    if (room.hintsRevealed >= 1 && room.clueShown) {
+      // The starting clue already gave the category (or, in a thread, the
+      // first letter), so the first hint gives the next letter in.
+      hints.push(
+        room.thread
+          ? { tier: 1, label: "Last letter", text: `It ends with "${word[word.length - 1]}"`, letterIndex: word.length - 1, letter: word[word.length - 1] }
+          : { tier: 1, label: "First letter", text: `It starts with "${word[0]}"`, letterIndex: 0, letter: word[0] },
+      );
+    } else if (room.hintsRevealed >= 1) {
       hints.push(
         room.thread
           ? {
               tier: 1,
               label: "Word type",
               text: `${room.targetPuzzle.pos} · starts with "${room.targetPuzzle.word[0]}"`,
+              letterIndex: 0,
+              letter: room.targetPuzzle.word[0],
             }
           : {
               tier: 1,
@@ -1430,6 +1539,12 @@ export class GameManager {
       });
     }
     return hints;
+  }
+
+  private publicClue(room: Room): StartClue | null {
+    if (!room.clueShown) return null;
+    const { category, pos, word } = room.targetPuzzle;
+    return room.thread ? { category: null, pos, letter: word[0] } : { category, pos, letter: null };
   }
 
   toPublicState(room: Room, viewerToken?: string): PublicRoomState {
@@ -1465,6 +1580,8 @@ export class GameManager {
         roundsWon: p.roundsWon,
         guessesCount: p.guessesCount,
         connected: p.connected,
+        awayMs: p.hiddenAt ? Math.max(0, Date.now() - p.hiddenAt) : null,
+        stepAways: p.stepAways ?? 0,
       })),
       currentTurnIndex: room.currentTurnIndex,
       turnTimer: Boolean(room.clock),
@@ -1502,6 +1619,8 @@ export class GameManager {
       daily: room.daily,
       insider: this.publicInsider(room, viewerToken),
       insiderMode: room.insiderMode,
+      startClue: room.startClue !== false,
+      clue: this.publicClue(room),
     };
   }
 

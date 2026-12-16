@@ -2,25 +2,68 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="viewport" id="meta-viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
   <meta name="theme-color" id="meta-theme-color" content="#F5F5F0" />
-  <meta name="description" content="Guess the word, one turn at a time. Play solo, as a duo, or with up to eight friends over a link or on one phone. Unlimited guesses, 4 to 8 letters, and hints." />
+  <meta name="description" content="A free word guessing game. Take turns on one shared board with a friend, in a group of up to eight, or solo. Nothing to install, no sign-up." />
 
   <!-- Share previews (Open Graph / X) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Guesswork" />
-  <meta property="og:title" content="Guesswork: a word game, turn by turn" />
-  <meta property="og:description" content="Guess the word, one turn at a time. Solo, duo, or up to eight friends over a link or on one phone." />
+  <meta property="og:title" content="Guesswork: a word guessing game to play with friends" />
+  <meta property="og:description" content="Take turns on one shared board. Play live with a friend, in a group or solo. Free, with no sign-up." />
   <meta property="og:url" content="https://guesswork.designedbyalok.com/" />
   <meta property="og:image" content="https://guesswork.designedbyalok.com/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="GUESSWORK spelled in green, yellow and grey board tiles: a word game you play in turns" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Guesswork: a word game, turn by turn" />
-  <meta name="twitter:description" content="Guess the word, one turn at a time. Solo, duo, or up to eight friends." />
+  <meta name="twitter:title" content="Guesswork: a word guessing game to play with friends" />
+  <meta name="twitter:description" content="Take turns on one shared board. Play live with a friend, in a group or solo. Free, with no sign-up." />
   <meta name="twitter:image" content="https://guesswork.designedbyalok.com/og.png" />
   <link rel="canonical" href="https://guesswork.designedbyalok.com/" />
+
+  <!-- Facts for search engines -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "VideoGame",
+    "WebApplication"
+  ],
+  "name": "Guesswork",
+  "url": "https://guesswork.designedbyalok.com/",
+  "description": "A free word guessing game. Take turns on one shared board with a friend, in a group of up to eight, or solo. Nothing to install, no sign-up.",
+  "image": "https://guesswork.designedbyalok.com/og.png",
+  "genre": [
+    "Word game",
+    "Puzzle game"
+  ],
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "gamePlatform": "Web browser",
+  "playMode": [
+    "SinglePlayer",
+    "MultiPlayer"
+  ],
+  "numberOfPlayers": {
+    "@type": "QuantitativeValue",
+    "minValue": 1,
+    "maxValue": 8
+  },
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Alok Kumar",
+    "url": "https://designedbyalok.com"
+  }
+}
+  </script>
 
   <!-- Installable web app -->
   <link rel="manifest" href="/manifest.webmanifest" />
@@ -35,7 +78,7 @@
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180" />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/averia-serif-libre-latin-700-italic.woff2" crossorigin />
-  <title>Guesswork: a word game, turn by turn</title>
+  <title>Guesswork: a word guessing game to play with friends</title>
   <!-- Resolve the theme before first paint (same keys/values as the portfolio). -->
   <script>
     (function () {
@@ -45,6 +88,25 @@
         document.documentElement.setAttribute("data-theme", theme);
         // Browser bars (status bar, Safari toolbar) take the page colour from the first paint.
         document.getElementById("meta-theme-color").setAttribute("content", theme === "dark" ? "#1B1917" : "#F5F5F0");
+      } catch (e) {}
+      // Start, and come back, at full width. On iPhone and iPad a maximum scale
+      // only stops Safari zooming by itself (pinching still works); Android
+      // would lose pinch zoom, so there it is set for a moment and removed.
+      try {
+        var vp = document.getElementById("meta-viewport");
+        var base = vp.getAttribute("content");
+        var locked = base + ", maximum-scale=1";
+        var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        if (ios) vp.setAttribute("content", locked);
+        var unzoom = function () {
+          if (!window.visualViewport || visualViewport.scale <= 1.01) return;
+          vp.setAttribute("content", base + ", minimum-scale=1, maximum-scale=1");
+          setTimeout(function () { vp.setAttribute("content", ios ? locked : base); }, 300);
+        };
+        addEventListener("pageshow", function () { setTimeout(unzoom, 50); });
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "visible") setTimeout(unzoom, 50);
+        });
       } catch (e) {}
       // Installed on an iPhone home screen, iOS can report a viewport that is
       // shorter than the screen by the status bar's height, while the page
@@ -87,6 +149,7 @@
       <symbol id="i-life-buoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/><line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/></symbol>
       <!-- Lucide "lightbulb" (ISC), same stroke style as the Feather set -->
       <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
       <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
       <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
       <symbol id="i-skip" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></symbol>
@@ -508,19 +571,18 @@
             <button id="btn-complexity" class="action-pill" type="button" title="Word length">
               <span id="complexity-pill-label">4L</span><svg class="i i-sm"><use href="#i-chevron-down"/></svg>
             </button>
-            <button id="btn-hint" class="action-pill hint-pill" type="button" title="Use a hint">
-              <svg class="i i-sm"><use href="#i-bulb"/></svg><span class="hint-word">Hint</span>
-              <span class="hint-dots" id="hint-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span id="hint-count" class="sr-only">3 hints left</span>
-            </button>
             <button id="btn-giveup" class="action-pill giveup-pill" type="button" title="Give up and see the word">
               <svg class="i i-sm"><use href="#i-flag"/></svg><span>Give up</span>
             </button>
           </div>
         </div>
 
-        <div id="hints-tray" class="hints-tray hidden" aria-live="polite"></div>
-
+        <!-- Clue cards: the starting clue, then three hints to turn over. -->
+        <div class="clues">
+          <div id="clue-deck" class="clue-deck" role="group" aria-label="Clues"></div>
+          <p id="clue-line" class="clue-line hidden"></p>
+          <span id="clue-live" class="sr-only" aria-live="polite"></span>
+        </div>
 
         <div class="board-viewport" id="board-viewport">
           <div id="board-grid" class="board-grid" style="--cols: 5;"></div>
@@ -755,7 +817,8 @@
         </div>
       </div>
       <ul class="help-bullets">
-        <li><svg class="i i-sm"><use href="#i-bulb"/></svg><span><strong>Stuck?</strong> Take up to three hints: a category, a clue, then a letter. Or give up to see the word.</span></li>
+        <li><svg class="i i-sm"><use href="#i-compass"/></svg><span><strong>Where to start?</strong> Every round opens with a free clue, like Nature or Food.</span></li>
+        <li><svg class="i i-sm"><use href="#i-bulb"/></svg><span><strong>Stuck?</strong> Turn over the hint cards above the board: the first letter, a description, then one more letter. Or give up to see the word.</span></li>
         <li><svg class="i i-sm"><use href="#i-users"/></svg><span><strong>Playing together?</strong> Everyone shares one board and takes a turn each. Each row shows who played it.</span></li>
         <li><svg class="i i-sm"><use href="#i-calendar"/></svg><span><strong>Every day</strong> there's a new Daily Thread: five words that share a hidden theme. It changes at midnight.</span></li>
       </ul>
@@ -823,6 +886,10 @@
         <label id="set-room-progressive-row" class="toggle-row hidden">
           <div><strong>Ladder up</strong><span>Add a letter every round, 4 → 8</span></div>
           <span class="switch"><input id="set-progressive" type="checkbox" /><span class="switch-track"></span></span>
+        </label>
+        <label id="set-clue-row" class="toggle-row">
+          <div><strong>Starting clue</strong><span>Each round opens with a free clue</span></div>
+          <span class="switch"><input id="set-clue" type="checkbox" checked /><span class="switch-track"></span></span>
         </label>
         <label id="set-room-timer-row" class="toggle-row hidden">
           <div><strong>Turn timer</strong><span>60s a turn at 4 letters, up to 2 min at 8</span></div>

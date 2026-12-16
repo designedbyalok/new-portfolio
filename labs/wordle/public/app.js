@@ -59,10 +59,12 @@ const state = {
   partnerTyping: null,
   typingClearTimer: null,
   serverInfo: { port: 3000, lanIps: [], puzzleCounts: {} },
+  ghostsShown: new Set(),
   prefs: {
     theme: localStorage.getItem("theme") || "system",
     highContrast: localStorage.getItem("wd_hc") === "1",
     sound: localStorage.getItem("wd_sound") !== "0",
+    startClue: localStorage.getItem("gw_start_clue") !== "0",
   },
 };
 
@@ -177,6 +179,7 @@ async function recoverLostRoom(snapshot = null) {
       progressiveMode: room.progressiveMode,
       hardMode: room.hardMode,
       threadMode: Boolean(room.thread) && !room.daily,
+      startClue: room.startClue !== false,
     };
     if (room.daily) body.dailyDate = room.daily.date;
     const solved = room.daily && room.thread
@@ -769,6 +772,9 @@ function connectWebSocket(code) {
   const ws = new WebSocket(wsUrl);
   state.ws = ws;
 
+  // Say whether the game is on screen, in case that changed while offline.
+  ws.onopen = () => sendPresence();
+
   ws.onmessage = (event) => {
     try {
       const msg = JSON.parse(event.data);
@@ -790,6 +796,31 @@ function connectWebSocket(code) {
       state.reconnectTimer = setTimeout(() => connectWebSocket(code), 1500);
     }
   };
+}
+
+/** Tells the room when this player's game goes off screen, or comes back. */
+function sendPresence() {
+  if (state.room?.mode !== "online" || state.ws?.readyState !== WebSocket.OPEN) return;
+  state.ws.send(JSON.stringify({ type: "presence", away: document.visibilityState === "hidden" }));
+}
+
+// A glance at a notification isn't worth telling anyone about.
+const AWAY_NOTICE_MS = 3000;
+
+/** Has this player's game been off screen long enough to mention? */
+function isSteppedAway(player) {
+  if (!player || player.awayMs == null || player.id === state.playerId) return false;
+  return player.awayMs + (Date.now() - state.roomAt) >= AWAY_NOTICE_MS;
+}
+
+/** Redraws the players once someone crosses the "away" mark. */
+function scheduleAwayCheck(room) {
+  clearTimeout(state.awayTimer);
+  const waits = room.players
+    .filter((p) => p.awayMs != null && p.id !== state.playerId)
+    .map((p) => AWAY_NOTICE_MS - p.awayMs)
+    .filter((ms) => ms > 0);
+  if (waits.length) state.awayTimer = setTimeout(renderPlayersStrip, Math.min(...waits) + 30);
 }
 
 function sendTypingUpdate() {
@@ -819,6 +850,8 @@ function handleIncomingRoomState(newRoom, lastGuessId) {
   const isNewRound = prevRoom && prevRoom.roundNumber !== newRoom.roundNumber;
 
   state.room = newRoom;
+  state.roomAt = Date.now();
+  scheduleAwayCheck(newRoom);
   if (isNewRound) {
     state.currentInput = "";
     state.partnerTyping = null;
@@ -962,6 +995,7 @@ function saveRoomSnapshot(room) {
       wordLength: room.wordLength,
       progressiveMode: room.progressiveMode,
       hardMode: room.hardMode,
+      startClue: room.startClue,
       daily: room.daily || null,
       thread: room.thread ? { slots: room.thread.slots.map((sl) => (sl ? { word: sl.word } : null)) } : null,
     }));
@@ -994,7 +1028,7 @@ function renderGame(opts = {}) {
   renderPlayersStrip();
   renderTurnBanner();
   renderComplexityLadder();
-  renderHintsTray();
+  renderClues();
   renderThreadStrip();
   renderInsiderStrip();
   renderBoard(opts);
@@ -1691,7 +1725,7 @@ function renderPlayersStrip() {
       const color = PLAYER_COLORS[i % PLAYER_COLORS.length];
       const chip = document.createElement("div");
       const isActive = p && room.status === "playing" && room.currentTurnIndex === i;
-      chip.className = `roster-chip${isActive ? " active-turn" : ""}${!p ? " waiting" : ""}`;
+      chip.className = `roster-chip${isActive ? " active-turn" : ""}${!p ? " waiting" : ""}${isSteppedAway(p) ? " is-away" : ""}`;
       chip.style.setProperty("--chip-color", color);
       if (p) {
         const isMe = room.mode === "online" && state.playerId === p.id;
@@ -1700,6 +1734,7 @@ function renderPlayersStrip() {
             <span class="roster-dot">${escapeHtml(p.name.slice(0, 1).toUpperCase())}</span>
             <span class="roster-name">${escapeHtml(isMe ? `${p.name} (you)` : p.name)}</span>
           </span>
+          ${isSteppedAway(p) ? `<span class="roster-away">Away</span>` : ""}
           <span class="roster-score">${p.score}</span>
         `;
         if (room.mode === "local" || isMe) {
@@ -1762,6 +1797,8 @@ function renderPlayersStrip() {
 
   card1.classList.toggle("active-turn", !isSolo && room.status === "playing" && room.currentTurnIndex === 0);
   card2.classList.toggle("active-turn", !isSolo && room.status === "playing" && room.currentTurnIndex === 1);
+  card1.classList.toggle("is-away", isSteppedAway(p1));
+  card2.classList.toggle("is-away", isSteppedAway(p2));
 
   $("badge-round").textContent = `R${room.roundNumber}`;
   const attemptNo = room.status === "playing" ? room.guesses.length + 1 : room.guesses.length;
@@ -1780,6 +1817,7 @@ function renderPlayersStrip() {
 
 // The duo face-off shows whose move it is under each name.
 function turnLabel(room, index, player, isMe) {
+  if (isSteppedAway(player)) return "Away";
   if (room.mode === "online" && !player.connected) return "Offline";
   if (room.clock?.away?.includes(player.id)) return "Away";
   if (room.status !== "playing") return room.winnerId === player.id ? "Solved it" : "";
@@ -1906,67 +1944,164 @@ function renderComplexityLadder() {
   });
 }
 
-function renderHintsTray() {
-  const room = state.room;
-  if (!room) return;
-  const left = 3 - room.hintsRevealed;
-  $("hint-count").textContent = `${left} ${left === 1 ? "hint" : "hints"} left`;
-  $("btn-hint").title = left > 0 ? `Use a hint (${left} left)` : "No hints left for this word";
-  $("hint-dots").querySelectorAll("i").forEach((dot, i) => dot.classList.toggle("used", i < room.hintsRevealed));
-  $("btn-hint").disabled = room.status !== "playing" || room.hintsRevealed >= 3;
-  $("btn-giveup").disabled = room.status !== "playing";
+// ---------- Clue cards ----------
 
-  const tray = $("hints-tray");
-  if (!room.hints || room.hints.length === 0) {
-    state.lastHintCount = 0;
-    tray.classList.add("hidden");
-    tray.innerHTML = "";
-    return;
-  }
-  tray.classList.remove("hidden");
-  tray.innerHTML = "";
-  const prevHints = state.lastHintCount;
-  state.lastHintCount = room.hints.length;
-  room.hints.forEach((h, idx) => {
-    const isNew = idx >= prevHints;
-    const row = document.createElement("div");
-    row.className = `hint-item tier-${h.tier}${isNew ? " new" : ""}`;
-    const num = document.createElement("span");
-    num.className = "hint-num";
-    num.setAttribute("aria-hidden", "true");
-    num.textContent = String(h.tier);
-    const body = document.createElement("span");
-    body.className = "hint-body";
-    const tag = document.createElement("span");
-    tag.className = "hint-tag";
-    tag.textContent = HINT_TIERS[h.tier - 1]?.label ?? h.label;
-    const text = document.createElement("span");
-    text.className = "hint-text";
-    text.textContent = h.text;
-    body.append(tag, text);
-    row.append(num, body);
-    tray.appendChild(row);
-  });
-  // A new hint: open the tray for a moment so it's read, then settle back.
-  if (room.hints.length > prevHints && prevHints > 0) {
-    tray.classList.add("expanded");
-    clearTimeout(state.hintCollapseTimer);
-    state.hintCollapseTimer = setTimeout(() => tray.classList.remove("expanded"), 4200);
-  }
-  if (room.hints.length > prevHints) {
-    const pill = $("btn-hint");
-    pill.classList.remove("pop");
-    void pill.offsetWidth;
-    pill.classList.add("pop");
-  }
+// Line icons for the categories, drawn like the rest of the set (24px, 2px stroke).
+const CLUE_ICONS = {
+  food: '<path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zm0 0v7"/>',
+  paw: '<circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.05Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10z"/>',
+  leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10zM2 21c0-3 1.9-5.4 5.1-6 2.4-.5 4.9-2 5.9-3"/>',
+  zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+  home: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+  type: '<polyline points="4 7 4 4 20 4 20 7"/><path d="M9 20h6M12 4v16"/>',
+  pin: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+  compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+  cup: '<path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8zM6 1v3M10 1v3M14 1v3"/>',
+  sun: '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/>',
+  chip: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>',
+  flask: '<path d="M10 2v7.5L4.7 20.6A1 1 0 0 0 5.6 22h12.8a1 1 0 0 0 .9-1.4L14 9.5V2M8.5 2h7M7 16h10"/>',
+  music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+  dice: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"/>',
+  people: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+  shirt: '<path d="M20.4 3.5 16 2a4 4 0 0 1-8 0L3.6 3.5a2 2 0 0 0-1.3 2.2l.6 3.5a1 1 0 0 0 1 .8H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.1a1 1 0 0 0 1-.8l.6-3.5a2 2 0 0 0-1.3-2.2z"/>',
+  medal: '<circle cx="12" cy="8" r="7"/><polyline points="8.2 13.9 7 23 12 20 17 23 15.8 13.9"/>',
+  book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  quill: '<path d="M20.2 12.2a6 6 0 0 0-8.5-8.5L5 10.5V19h8.5zM16 8 2 22M17.5 15H9"/>',
+  cloud: '<path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>',
+  box: '<path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7zM3.3 7 12 12l8.7-5M12 22V12"/>',
+  heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.7 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.7 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/>',
+  star: '<polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/>',
+  waves: '<path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  quote: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM8 8h8M8 12h5"/>',
+};
+const CATEGORY_ICON = {
+  Food: "food", Kitchen: "cup", Drink: "cup", Animals: "paw", Nature: "leaf", Action: "zap", Adventure: "compass",
+  Home: "home", Safety: "home", Adjective: "type", Adverb: "type", Words: "type", Places: "pin", Travel: "compass",
+  Everyday: "sun", Light: "sun", Tech: "chip", Science: "flask", Numbers: "flask", Music: "music", Sound: "music",
+  Audio: "music", Games: "dice", People: "people", Character: "people", Social: "people", Clothing: "shirt",
+  Sports: "medal", Sport: "medal", Culture: "book", Books: "book", History: "book", School: "book", Film: "book",
+  Arts: "quill", Art: "quill", Design: "quill", Writing: "quill", Colors: "quill", Color: "quill",
+  Weather: "cloud", Winter: "cloud", Material: "box", Geology: "box", Shapes: "box", Tools: "box",
+  Emotion: "heart", Mind: "heart", Body: "heart", Health: "heart", Space: "star", Fantasy: "star",
+  Abstract: "star", Ocean: "waves", Time: "clock",
+};
+const clueIcon = (name) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${CLUE_ICONS[name] ?? CLUE_ICONS.compass}</svg>`;
+
+function ordinal(index, length) {
+  if (index === length - 1) return "last";
+  return ["1st", "2nd", "3rd"][index] ?? `${index + 1}th`;
 }
 
-// What each hint gives, in order. Used by the tray and the give-up sheet.
+/** The face of a category card: what the word is about. */
+function categoryFace(category, pos) {
+  // A few words are filed under "Adjective", which would say it twice.
+  const plain = category === "Adjective" || category === "Adverb";
+  const title = plain ? "Describing" : category;
+  return {
+    wide: true,
+    say: plain ? "It's a describing word" : `It's to do with ${category}. ${pos}`,
+    html: `<span class="cc-icon">${clueIcon(CATEGORY_ICON[category])}</span>
+      <span class="cc-text"><strong>${escapeHtml(title)}</strong><em>${plain ? "word" : escapeHtml(pos.toLowerCase())}</em></span>`,
+  };
+}
+
+/** Every clue for this round: the free one (if any), then the three hints. */
+function clueCards(room) {
+  const cards = [];
+  const letterFace = (letter, note, say) => ({
+    letter: true, say,
+    html: `<strong class="cc-letter">${escapeHtml(letter)}</strong><em>${escapeHtml(note)}</em>`,
+  });
+  if (room.clue) {
+    const { category, pos, letter } = room.clue;
+    cards.push({
+      free: true, up: true,
+      ...(letter
+        ? {
+          wide: true, say: `It starts with ${letter}. ${pos}`,
+          html: `<span class="cc-icon is-letter">${escapeHtml(letter)}</span>
+            <span class="cc-text"><strong>Starts with ${escapeHtml(letter)}</strong><em>${escapeHtml(pos.toLowerCase())}</em></span>`,
+        }
+        : categoryFace(category, pos)),
+    });
+  }
+  for (let i = 0; i < 3; i += 1) {
+    const h = room.hints?.[i];
+    if (!h) { cards.push({ up: false, next: i === (room.hints?.length ?? 0), tier: i }); continue; }
+    if (h.letter) {
+      // In a blank-start thread the first hint also carries the word type.
+      const note = i === 0 && !room.clue ? h.text.split(" · ")[0].toLowerCase() : ordinal(h.letterIndex, room.wordLength);
+      cards.push({ up: true, ...letterFace(h.letter, note, h.text) });
+    } else if (i === 0) {
+      const [category, pos = ""] = h.text.split(" · ");
+      cards.push({ up: true, ...categoryFace(category, pos) });
+    } else {
+      cards.push({ up: true, say: h.text, html: `<span class="cc-glyph">${clueIcon("quote")}</span>` });
+    }
+  }
+  return cards;
+}
+
+function renderClues() {
+  const room = state.room;
+  if (!room) return;
+  $("btn-giveup").disabled = room.status !== "playing";
+  const deck = $("clue-deck");
+  const round = `${room.code}:${room.roundNumber}:${room.wordLength}:${Boolean(room.clue)}`;
+  const shown = room.hints?.length ?? 0;
+  const sig = `${round}:${shown}:${room.status}:${room.clue?.category ?? room.clue?.letter ?? ""}`;
+  if (state.clueSig === sig) return; // Unchanged: let any flip play out.
+  const dealing = state.clueRound !== round;
+  const prevShown = dealing ? shown : state.clueShown;
+  state.clueSig = sig;
+  state.clueRound = round;
+  state.clueShown = shown;
+
+  const cards = clueCards(room);
+  const playing = room.status === "playing";
+  const lead = room.clue ? 1 : 0;
+  deck.innerHTML = cards.map((card, i) => {
+    const turned = card.up && (card.free ? dealing : i - lead >= prevShown);
+    const cls = ["cc", card.up ? "up" : "down", card.wide && "wide", card.letter && "letter", card.next && playing && "next",
+      dealing && "deal", turned && "turn"].filter(Boolean).join(" ");
+    const faces = `<span class="cc-in"><span class="cc-back">${
+      card.next ? `<svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg><em>Hint</em>` : `<svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg>`
+    }</span><span class="cc-front">${card.html ?? ""}</span></span>`;
+    if (card.up) return `<span class="${cls}" style="--i:${i}" role="img" aria-label="${escapeHtml(card.say)}">${faces}</span>`;
+    const label = card.next ? `Turn over a hint: ${hintTier(room, card.tier).label}` : `Hint ${card.tier + 1}, not ready yet`;
+    return `<button type="button" class="${cls}" style="--i:${i}" ${card.next && playing ? "data-next" : "disabled"} title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}">${faces}</button>`;
+  }).join("");
+
+  // The description needs room to be read, so it runs under the cards.
+  const line = $("clue-line");
+  const text = room.hints?.[1]?.text ?? "";
+  line.textContent = text;
+  line.classList.toggle("hidden", !text);
+  line.classList.toggle("in", shown >= 2 && prevShown < 2);
+
+  // Say what was just turned over.
+  const news = dealing ? (lead ? cards[0].say : "") : shown > prevShown ? cards[lead + shown - 1].say : "";
+  if (news) $("clue-live").textContent = news;
+}
+
+// What each hint gives, in order. Used by the cards and the give-up sheet.
 const HINT_TIERS = [
-  { label: "Category", sub: "The kind of thing it is", threadLabel: "Word type", threadSub: "What sort of word, and its first letter" },
+  { label: "Category", sub: "The kind of thing it is" },
   { label: "Clue", sub: "A short definition of the word" },
   { label: "A letter", sub: "One letter placed on the board for you" },
 ];
+
+/** The first hint builds on whatever the round started with. */
+function hintTier(room, i) {
+  if (i !== 0) return HINT_TIERS[i];
+  if (room.clue) {
+    return room.thread
+      ? { label: "Last letter", sub: "The letter it ends with" }
+      : { label: "First letter", sub: "The letter it starts with" };
+  }
+  return room.thread ? { label: "Word type", sub: "What sort of word, and its first letter" } : HINT_TIERS[0];
+}
 
 async function useHint() {
   if (!state.room) return false;
@@ -1992,7 +2127,7 @@ function openGiveUpSheet() {
   const used = room.hintsRevealed;
   const left = 3 - used;
   const shared = room.mode === "online" && room.players.length > 1;
-  const nextTier = HINT_TIERS[used];
+  const nextTier = left > 0 ? hintTier(room, used) : null;
   // The tiles spell "?" across the word's length: what you'd be giving up.
   $("giveup-tiles").innerHTML = Array.from({ length: room.wordLength }, (_, i) => `<i style="--d:${i * 50}ms"></i>`).join("");
   $("giveup-next").classList.toggle("hidden", left <= 0);
@@ -2004,15 +2139,21 @@ function openGiveUpSheet() {
   const after = shared ? " This ends the round for everyone in the room." : "";
   if (left > 0) {
     $("giveup-desc").textContent = `You still have ${left} ${left === 1 ? "hint" : "hints"}. One might be all it takes.${after}`;
-    const thread = !!room.thread && used === 0;
     $("giveup-next-num").textContent = String(used + 1);
-    $("giveup-next-label").textContent = `Next: ${thread ? nextTier.threadLabel : nextTier.label}`;
-    $("giveup-next-sub").textContent = thread ? nextTier.threadSub : nextTier.sub;
+    $("giveup-next-label").textContent = `Next: ${nextTier.label}`;
+    $("giveup-next-sub").textContent = nextTier.sub;
     $("btn-giveup-hint").querySelector("span").textContent = left === 1 ? "Use my last hint" : "Use a hint instead";
   } else {
     $("giveup-desc").textContent = `You've used all three hints. Revealing the word ends this round.${after}`;
   }
   openModal("modal-giveup");
+}
+
+/** Letters the hints have placed, by position: shown faintly on the active row. */
+function ghostLetters(room) {
+  const out = {};
+  for (const h of room.hints ?? []) if (h.letter && h.letterIndex != null) out[h.letterIndex] = h.letter;
+  return out;
 }
 
 function renderBoard(opts = {}) {
@@ -2030,8 +2171,7 @@ function renderBoard(opts = {}) {
   let totalRows = Math.max(6, room.guesses.length + (room.status === "playing" ? 1 : 0));
   if (room.insider) totalRows = Math.min(room.insider.limit, totalRows);
 
-  // Hint Tier 3 ghost letter if unlocked
-  const letterHint = room.hints?.find((h) => h.tier === 3);
+  const ghosts = ghostLetters(room);
 
   const prevRows = state.lastRowCount;
   state.lastRowCount = totalRows;
@@ -2082,11 +2222,11 @@ function renderBoard(opts = {}) {
         if (ch) {
           tile.textContent = ch;
           tile.classList.add("filled");
-        } else if (letterHint && letterHint.letterIndex === c) {
-          tile.textContent = letterHint.letter;
+        } else if (ghosts[c]) {
+          tile.textContent = ghosts[c];
           tile.classList.add("hint-ghost");
-          const key = `${room.code}:${room.roundNumber}`;
-          if (state.ghostShown !== key) { state.ghostShown = key; tile.classList.add("ghost-in"); }
+          const key = `${room.code}:${room.roundNumber}:${c}`;
+          if (!state.ghostsShown.has(key)) { state.ghostsShown.add(key); tile.classList.add("ghost-in"); }
         }
       }
       rowEl.appendChild(tile);
@@ -2110,7 +2250,7 @@ function updateActiveRowUI(popIndex = -1) {
     renderBoard();
     return;
   }
-  const letterHint = room.hints?.find((h) => h.tier === 3);
+  const ghosts = ghostLetters(room);
   const tiles = activeRow.children;
   for (let c = 0; c < room.wordLength; c++) {
     const tile = tiles[c];
@@ -2124,8 +2264,8 @@ function updateActiveRowUI(popIndex = -1) {
         void tile.offsetWidth;
         tile.classList.add("pop");
       }
-    } else if (letterHint && letterHint.letterIndex === c) {
-      tile.textContent = letterHint.letter;
+    } else if (ghosts[c]) {
+      tile.textContent = ghosts[c];
       tile.classList.add("hint-ghost");
     } else {
       tile.textContent = "";
@@ -2161,6 +2301,9 @@ function syncRoomSettingsToggles() {
   const room = state.room;
   const progRow = $("set-room-progressive-row");
   const hardRow = $("set-room-hardmode-row");
+  // Your own preference outside a game; the room's setting inside one.
+  $("set-clue").checked = room ? room.startClue !== false : state.prefs.startClue;
+  $("set-clue-row").classList.toggle("hidden", Boolean(room?.daily));
   if (!room) {
     progRow.classList.add("hidden");
     hardRow.classList.add("hidden");
@@ -2255,6 +2398,7 @@ function showRoundEndModal(room) {
   ];
   if (room.mode === "solo" && !room.thread) facts.push(`${room.players[0]?.score ?? 0} solved so far`);
   stats.innerHTML = facts.map((f) => `<span class="round-stat">${escapeHtml(f)}</span>`).join("");
+  renderStepAways(room);
   if (room.puzzleMeta) {
     // In a thread the category is withheld until the theme round is over.
     $("round-end-meta").textContent = room.puzzleMeta.category
@@ -2280,6 +2424,26 @@ function showRoundEndModal(room) {
     $("btn-next-round").querySelector("span").textContent = "Play again";
   }
   openModal("modal-round-end");
+}
+
+/** One neutral line about who stepped away on their own turn, if anyone did. */
+function renderStepAways(room) {
+  let el = $("round-away");
+  if (!el) {
+    el = document.createElement("p");
+    el.id = "round-away";
+    el.className = "round-away";
+    $("round-stats").after(el);
+  }
+  const times = (n) => (n === 1 ? "once" : n === 2 ? "twice" : `${n} times`);
+  const lines = room.mode === "online"
+    ? room.players.filter((p) => p.stepAways > 0).map((p) =>
+      p.id === state.playerId
+        ? `You stepped away ${times(p.stepAways)} on your turn`
+        : `${p.name} stepped away ${times(p.stepAways)} on their turn`)
+    : [];
+  el.textContent = lines.join(" · ");
+  el.classList.toggle("hidden", lines.length === 0);
 }
 
 /** Classes that let the sheet drop what a given moment doesn't need. */
@@ -2573,7 +2737,10 @@ function startPresence() {
   pingPresence();
   clearInterval(presenceTimer);
   presenceTimer = setInterval(pingPresence, 60_000);
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pingPresence(); });
+  document.addEventListener("visibilitychange", () => {
+    sendPresence();
+    if (document.visibilityState === "visible") pingPresence();
+  });
 }
 
 async function loadServerInfo() {
@@ -2869,6 +3036,7 @@ function setupEventListeners() {
             progressiveMode: $("opt-progressive").checked,
             hardMode: $("opt-hardmode").checked,
             threadMode: $("opt-thread").checked,
+            startClue: state.prefs.startClue,
           }),
         });
         await enterRoom(res.room, res.playerToken, res.playerId);
@@ -2888,6 +3056,7 @@ function setupEventListeners() {
               progressiveMode: $("opt-progressive").checked,
               hardMode: $("opt-hardmode").checked,
               threadMode: $("opt-thread").checked,
+            startClue: state.prefs.startClue,
             }),
           });
           await enterRoom(res.room, res.playerToken, res.playerId);
@@ -2906,6 +3075,7 @@ function setupEventListeners() {
               progressiveMode: $("opt-progressive").checked,
               hardMode: $("opt-hardmode").checked,
               threadMode: $("opt-thread").checked,
+            startClue: state.prefs.startClue,
             }),
           });
           await enterRoom(res.room, res.playerToken, res.playerId);
@@ -3043,9 +3213,11 @@ function setupEventListeners() {
   });
 
   // Hints & Give Up
-  $("btn-hint").addEventListener("click", (e) => {
-    e.currentTarget.blur();
-    useHint();
+  $("clue-deck").addEventListener("click", async (e) => {
+    const card = e.target.closest("[data-next]");
+    if (!card || card.disabled) return;
+    card.disabled = true; // One tap, one hint.
+    if (!(await useHint())) card.disabled = false;
   });
 
   $("turn-clock").addEventListener("click", (e) => { e.currentTarget.blur(); clockAction("pause"); });
@@ -3053,6 +3225,26 @@ function setupEventListeners() {
   $("btn-skip-turn").addEventListener("click", () => clockAction("skip"));
   $("btn-stall-reveal").addEventListener("click", () => clockAction("giveup"));
   $("btn-im-back").addEventListener("click", () => clockAction("back"));
+  $("set-clue").addEventListener("change", async (e) => {
+    const on = e.target.checked;
+    if (state.room) {
+      try {
+        const res = await apiFetch(`/api/rooms/${state.room.code}/settings`, {
+          method: "POST",
+          body: JSON.stringify({ startClue: on, playerToken: state.playerToken }),
+        });
+        const waits = res.room.status === "playing" && Boolean(res.room.clue) !== on;
+        handleIncomingRoomState(res.room);
+        if (waits) showToast("This starts from the next round");
+      } catch (err) {
+        showToast(err.message);
+        e.target.checked = !on;
+        return;
+      }
+    }
+    state.prefs.startClue = on;
+    localStorage.setItem("gw_start_clue", on ? "1" : "0");
+  });
   $("set-timer").addEventListener("change", async (e) => {
     if (!state.room) return;
     try {
@@ -3075,8 +3267,6 @@ function setupEventListeners() {
   $("btn-giveup-hint").addEventListener("click", async () => {
     closeModal("modal-giveup");
     await useHint();
-    // Show the new hint in full straight away.
-    $("hints-tray").classList.add("expanded");
   });
 
   $("btn-giveup-confirm").addEventListener("click", async () => {
@@ -3172,9 +3362,6 @@ function setupEventListeners() {
     if (r) shareDaily(r);
   });
 
-  $("hints-tray").addEventListener("click", () => {
-    $("hints-tray").classList.toggle("expanded");
-  });
 
   $("thread-strip").addEventListener("click", (e) => {
     if (e.target.closest("[data-open-theme]") && state.room) showRoundEndModal(state.room);

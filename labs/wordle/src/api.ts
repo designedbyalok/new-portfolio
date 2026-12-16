@@ -298,13 +298,14 @@ export class GameApi {
           return jsonResponse({ room: manager.toPublicState(room, extractToken(req)) });
         }
         if (req.method === "POST" && action === "settings") {
-          const body = await readJsonBody<{ wordLength?: number; progressiveMode?: boolean; hardMode?: boolean; turnTimer?: boolean; playerToken?: string }>(req);
+          const body = await readJsonBody<{ wordLength?: number; progressiveMode?: boolean; hardMode?: boolean; turnTimer?: boolean; startClue?: boolean; playerToken?: string }>(req);
           const room = manager.updateSettings(code, {
             playerToken: extractToken(req, body),
             wordLength: body.wordLength,
             progressiveMode: body.progressiveMode,
             hardMode: body.hardMode,
             turnTimer: body.turnTimer,
+            startClue: body.startClue,
           });
           this.broadcastRoom(code);
           return jsonResponse({ room: manager.toPublicState(room, extractToken(req)) });
@@ -368,10 +369,15 @@ export class GameApi {
    */
   socketMessage(code: string, token: string, playerId: string, raw: string): { payload: string; skipSender: boolean } | null {
     try {
-      const msg = JSON.parse(raw) as { type?: string; count?: number; emoji?: string };
+      const msg = JSON.parse(raw) as { type?: string; count?: number; emoji?: string; away?: boolean };
       const room = this.manager.getRoom(code);
       const player = room.players.find((p) => p.token === token);
       if (!player) return null;
+      if (msg.type === "presence" && typeof msg.away === "boolean") {
+        // Everyone gets the new state, and only when something changed.
+        if (this.manager.setPlayerAway(code, token, msg.away)) this.broadcastRoom(code);
+        return null;
+      }
       if (msg.type === "typing" && typeof msg.count === "number") {
         const count = Math.max(0, Math.min(room.wordLength, Math.floor(msg.count)));
         return { payload: JSON.stringify({ type: "typing", playerId, playerName: player.name, count }), skipSender: true };

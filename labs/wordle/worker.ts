@@ -131,7 +131,11 @@ export class GameServer extends DurableObject<Env> {
     if (!info) return;
     const raw = typeof message === "string" ? message : new TextDecoder().decode(message);
     const out = this.api.socketMessage(info.code, info.token, info.playerId, raw);
-    if (!out) return;
+    if (!out) {
+      // Presence changes are saved, and can move the next clock event.
+      if (this.api.dirty.size > 0) await this.flush();
+      return;
+    }
     for (const other of this.ctx.getWebSockets(info.code)) {
       if (out.skipSender && other === ws) continue;
       try { other.send(out.payload); } catch { /* closing */ }

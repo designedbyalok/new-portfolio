@@ -398,7 +398,7 @@ describe("The Thread", () => {
 
   test("locks word length and keeps the category out of hints", () => {
     const gm = new GameManager(bank);
-    const { room, playerToken } = gm.createRoom({ mode: "solo", threadMode: true });
+    const { room, playerToken } = gm.createRoom({ mode: "solo", threadMode: true, startClue: false });
     expect(() => gm.updateSettings(room.code, { playerToken, wordLength: 6 })).toThrow();
     gm.revealHint(room.code, playerToken);
     const hint = gm.toPublicState(room).hints[0];
@@ -783,5 +783,109 @@ describe("Turn clock and pausing", () => {
     m.giveUpRound(a.room.code, b.playerToken);
     expect(m.toPublicState(a.room).clock).toBeNull();
     expect(m.nextClockEvent()).toBeNull();
+  });
+});
+
+describe("Starting clue", () => {
+  const bank = loadWordBank();
+  const make = (opts: Record<string, unknown> = {}) => {
+    const m = new GameManager(bank);
+    const a = m.createRoom({ mode: "solo", wordLength: 5, progressiveMode: false, ...opts });
+    return { m, room: a.room, token: a.playerToken, pub: () => m.toPublicState(a.room) };
+  };
+
+  test("gives the category on an empty board, and the hints carry on from it", () => {
+    const { m, room, token, pub } = make();
+    const { category, pos, word } = room.targetPuzzle;
+    expect(pub().clue).toEqual({ category, pos, letter: null });
+    expect(pub().guesses).toEqual([]);
+    expect(pub().keyboardState).toEqual({});
+    expect(pub().hintsRevealed).toBe(0);
+    for (let i = 0; i < 3; i += 1) m.revealHint(room.code, token);
+    const [first, clue, letter] = pub().hints;
+    expect(first.text).toBe(`It starts with "${word[0]}"`);
+    expect(clue.text).toBe(room.targetPuzzle.hint);
+    // The last hint never repeats the first letter.
+    expect(letter.letterIndex).toBeGreaterThan(0);
+  });
+
+  test("The Thread never gives its theme away", () => {
+    const { m, room, token, pub } = make({ threadMode: true });
+    const word = room.targetPuzzle.word;
+    expect(pub().clue).toEqual({ category: null, pos: room.targetPuzzle.pos, letter: word[0] });
+    for (let i = 0; i < 3; i += 1) m.revealHint(room.code, token);
+    expect(pub().hints[0].text).toBe(`It ends with "${word[word.length - 1]}"`);
+    expect([0, word.length - 1]).not.toContain(pub().hints[2].letterIndex);
+  });
+
+  test("the Daily Thread has none, and turning it off brings the category hint back", () => {
+    const today = new Date().toISOString().slice(0, 10);
+    expect(make({ dailyDate: today }).pub().clue).toBeNull();
+    const { m, room, token, pub } = make();
+    m.updateSettings(room.code, { playerToken: token, startClue: false });
+    expect(pub().clue).toBeNull();
+    m.revealHint(room.code, token);
+    expect(pub().hints[0].label).toBe("Category");
+    // Mid-round, switching it on waits for the next round.
+    m.updateSettings(room.code, { playerToken: token, startClue: true });
+    expect(pub().clue).toBeNull();
+    m.giveUpRound(room.code, token);
+    m.startNextRound(room.code, { playerToken: token });
+    expect(pub().clue).not.toBeNull();
+  });
+});
+
+describe("Stepping away", () => {
+  const bank = loadWordBank();
+  const duo = () => {
+    const m = new GameManager(bank);
+    const a = m.createRoom({ mode: "online", maxPlayers: 2, player1Name: "Alok", wordLength: 4, progressiveMode: false });
+    const b = m.joinRoom(a.room.code, { playerName: "Maya" });
+    return { m, room: a.room, code: a.room.code, a: a.playerToken, b: b.playerToken };
+  };
+  /** Pretend the player left this long ago. */
+  const backdate = (room: { players: { awayTurnAt?: number }[] }, i: number, ms: number) => {
+    room.players[i].awayTurnAt = Date.now() - ms;
+  };
+
+  test("counts leaving on your own turn, but not a glance or the other player's turn", () => {
+    const { m, room, code, a, b } = duo();
+    expect(m.setPlayerAway(code, a, true)).toBe(true);
+    expect(m.setPlayerAway(code, a, true)).toBe(false);
+    expect(m.toPublicState(room).players[0].awayMs).not.toBeNull();
+    m.setPlayerAway(code, a, false);
+    expect(m.toPublicState(room).players[0].stepAways).toBe(0);
+    m.setPlayerAway(code, a, true);
+    backdate(room, 0, 5_000);
+    m.setPlayerAway(code, a, false);
+    expect(m.toPublicState(room).players[0].stepAways).toBe(1);
+    expect(m.toPublicState(room).players[0].awayMs).toBeNull();
+    m.setPlayerAway(code, b, true);
+    expect(room.players[1].awayTurnAt).toBeUndefined();
+    m.giveUpRound(code, a);
+    m.startNextRound(code, { playerToken: a });
+    expect(m.toPublicState(room).players[0].stepAways).toBe(0);
+  });
+
+  test("leaving the app doesn't stop the clock, even when the connection drops", () => {
+    const { m, room, code, a } = duo();
+    m.setPlayerAway(code, a, true);
+    m.setPlayerConnection(code, a, false);
+    m.tickClocks(Date.now() + OFFLINE_PAUSE_MS + 100);
+    expect(room.clock!.paused).toBeNull();
+    expect(m.nextClockEvent()).toBe(room.clock!.deadline);
+    m.tickClocks(room.clock!.deadline! + 1);
+    expect(room.currentTurnIndex).toBe(1);
+    expect(room.players[0].stepAways).toBe(1);
+  });
+
+  test("pausing first means stepping away isn't counted", () => {
+    const { m, room, code, a } = duo();
+    m.pauseGame(code, a);
+    m.setPlayerAway(code, a, true);
+    expect(room.players[0].awayTurnAt).toBeUndefined();
+    m.setPlayerAway(code, a, false);
+    m.resumeGame(code, a);
+    expect(m.toPublicState(room).players[0].stepAways).toBe(0);
   });
 });

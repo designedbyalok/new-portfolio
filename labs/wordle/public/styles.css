@@ -747,26 +747,14 @@ body.in-game .main-shell { min-height: 0; }
 @media (hover: hover) { .action-pill:not(:disabled):hover { background: var(--hover-bg); } }
 
 /* Hint tray: a clue pill with a 3-step meter (Opal / Apple News pattern) */
-.hints-tray {
-  display: flex; flex-direction: column; gap: 6px;
-  padding: 10px 12px;
-  border-radius: 14px;
-  background: var(--grad-soft), var(--surface);
-  border: 1px solid var(--border);
-  animation: panelIn 0.45s var(--ease-out);
-}
-.hint-meter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
-.hint-meter i { height: 3px; border-radius: 999px; background: var(--tag-bg); overflow: hidden; position: relative; }
-.hint-meter i.on::after { content: ""; position: absolute; inset: 0; background: var(--grad-brand); animation: meterFill 0.6s var(--ease-out); transform-origin: left; }
+
+
+
+
 @keyframes meterFill { from { transform: scaleX(0); } }
-.hint-item { display: flex; align-items: baseline; gap: 8px; font-size: 13px; line-height: 1.45; }
-.hint-item.new { animation: panelIn 0.5s var(--ease-out); }
-.hint-tag {
-  flex-shrink: 0;
-  font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-  background: var(--grad-brand);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
+
+
+
 
 /* Board */
 .board-viewport {
@@ -1217,8 +1205,8 @@ body.in-game .chrome-group:first-child::after { content: none; }
 .mini-tile { width: 38px; height: 38px; font-size: 18px; }
 
 /* Simpler hint card: plain surface, the gradient only lives in the meter */
-.hints-tray { background: var(--surface); }
-.hint-tag { background: none; -webkit-background-clip: initial; background-clip: initial; color: var(--fg-tertiary); }
+
+
 
 /* ---------- Keyboard, roomier ----------
    Full bleed on phones (4px gutters), taller keys, larger letters, and a soft
@@ -2108,21 +2096,11 @@ body::before {
   .ts-word { font-size: 11px; }
 }
 
-/* Hint: newest one on a single line; tap to see them all */
-.hints-tray {
-  padding: 7px 10px;
-  gap: 4px;
-  cursor: pointer;
-}
-.hints-tray .hint-meter i { height: 2px; }
-.hints-tray:not(.expanded) .hint-item:not(:last-child) { display: none; }
-.hints-tray:not(.expanded) .hint-item:last-child span:last-child {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  min-width: 0;
-}
-.hint-item { font-size: 13px; min-width: 0; }
+/* Hint: newest one on a single line;
+
+
+
+
 
 /* Phone keyboard: a little shorter so the board can grow */
 @media (max-width: 640px) {
@@ -3467,15 +3445,11 @@ html, body { overflow-x: clip; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Tool pills: say what they do */
-.action-pill.hint-pill, .action-pill.giveup-pill { gap: 6px; padding: 0 11px; font-size: 13px; }
-.hint-dots { display: inline-flex; gap: 3px; margin-left: 1px; }
-.hint-dots i {
-  width: 6px; height: 6px; border-radius: 2px;
-  background: var(--t-present);
-  transition: background 0.3s var(--ease-out), transform 0.3s var(--ease-out);
-}
-.hint-dots i.used { background: var(--tag-bg); transform: scale(0.8); }
-.hint-pill.pop { animation: hintPop 0.45s var(--ease-out); }
+.action-pill.giveup-pill { gap: 6px; padding: 0 11px; font-size: 13px; }
+
+
+
+
 @keyframes hintPop { 30% { transform: scale(1.1); } 60% { transform: scale(0.97); } }
 .giveup-pill { color: var(--fg-secondary); }
 @media (max-width: 360px) {
@@ -3484,36 +3458,24 @@ html, body { overflow-x: clip; }
 }
 
 /* Hint tray: each hint opens with a small numbered tile, like a letter */
-.hints-tray { background: var(--surface); }
-.hint-item { display: flex; align-items: center; gap: 9px; }
-.hint-num {
-  flex: none;
-  width: 22px; height: 22px; border-radius: 6px;
-  display: grid; place-items: center;
-  font-size: 12px; font-weight: 700; color: #fff;
-  background: var(--t-present);
-}
-.hint-item.tier-3 .hint-num { background: var(--t-correct); }
-.hint-body { display: flex; align-items: baseline; gap: 7px; min-width: 0; flex: 1; }
-.hint-tag {
-  flex: none;
-  font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-  background: none; color: var(--fg-tertiary);
-}
-.hint-text { min-width: 0; color: var(--fg); }
-.hints-tray:not(.expanded) .hint-item:last-child .hint-text {
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.hint-item.new { animation: none; }
-.hint-item.new .hint-num { animation: hintFlip 0.55s var(--ease-out) both; }
-.hint-item.new .hint-body { animation: hintText 0.5s var(--ease-out) 0.25s both; }
+
+
+
+
+
+
+
+
+
+
+
 @keyframes hintFlip {
   0% { transform: rotateX(90deg) scale(0.8); background: var(--tag-bg); }
   50% { transform: rotateX(0) scale(1.12); }
   100% { transform: none; }
 }
 @keyframes hintText { from { opacity: 0; transform: translateX(-6px); filter: blur(3px); } }
-.hint-meter { display: none; }
+
 
 /* The letter hint lands on the board with a glow */
 .tile.hint-ghost.ghost-in { animation: ghostIn 0.7s var(--ease-out); }
@@ -3555,11 +3517,11 @@ html, body { overflow-x: clip; }
 .giveup-actions .btn { width: 100%; }
 .giveup-keep { height: 40px; }
 @media (prefers-reduced-motion: reduce) {
-  .gn-num, .giveup-tiles i, .hint-item.new .hint-num, .hint-item.new .hint-body, .tile.hint-ghost { animation: none; }
+  .gn-num, .giveup-tiles i, .tile.hint-ghost { animation: none; }
 }
 @media (max-width: 440px) {
-  .hint-word { display: none; }
-  .action-pill.hint-pill { padding: 0 9px; gap: 5px; }
+
+
   .action-pill.giveup-pill { padding: 0 10px; gap: 5px; }
 }
 
@@ -3758,3 +3720,160 @@ body.timed .game-status { display: none !important; }
 
 /* Settings ends with the designer credit */
 .settings-credit { margin-top: 6px; }
+
+/* =========================================================
+   Never zoomed in by accident
+   iPhone Safari zooms into any field with text under 16px and stays there,
+   and a quick double tap on the board zooms too. Pinching still works.
+   ========================================================= */
+html { touch-action: manipulation; }
+@media (pointer: coarse) {
+  .field-group input,
+  .local-names-grid .field-group input,
+  .share-link-box input,
+  #modal-share .share-link-box input { font-size: 16px; }
+}
+
+/* The Solo tab's stats card used to push the setup past narrow phones. */
+.setup, .setup > *, .tab-panel, .tab-panel > * { min-width: 0; max-width: 100%; }
+.st-row { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+@media (max-width: 374px) { .st-badge { width: 22px; height: 22px; } .st-count strong { font-size: 34px; } }
+
+/* =========================================================
+   Starting clue, and players who stepped away
+   ========================================================= */
+
+
+
+
+
+
+
+@media (prefers-reduced-motion: reduce) { }
+
+.player-card .player-avatar { transition: opacity 0.3s ease, filter 0.3s ease; }
+.player-card.is-away .player-avatar { opacity: 0.45; filter: saturate(0.4); }
+.duel-hud .player-card.is-away .player-sub,
+.duel-hud:not(.multi-mode) .player-card.active-turn.is-away .player-sub { color: var(--fg-secondary); }
+.duel-hud .player-card.is-away .player-sub::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--t-present);
+}
+.roster-chip.is-away .roster-dot { opacity: 0.45; }
+.roster-away { font-size: 11px; color: var(--fg-secondary); }
+.round-away { margin: 0; text-align: center; font-size: 12px; color: var(--fg-secondary); }
+.round-away.hidden { display: none; }
+
+/* Settings switches: two equal columns that never push past the sheet. */
+#modal-settings .toggle-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#modal-settings .toggle-row > div { min-width: 0; }
+
+/* Groups on a phone: the clock takes the turn line's place, and the lit chip
+   shows whose turn it is. Screen readers still hear the line. */
+@media (max-width: 640px) {
+  body.timed .duel-hud.multi-mode ~ .action-strip .turn-banner,
+  body.timed .action-strip:has(.turn-clock:not(.hidden)) .turn-banner {
+    position: absolute; width: 1px; height: 1px; min-width: 0; padding: 0; margin: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  body.timed .action-strip .turn-clock { margin-right: auto; }
+}
+
+/* =========================================================
+   Clue cards
+   The starting clue is dealt face up; the three hints wait face down.
+   Purple to orange means "a clue"; green keeps its meaning from the board:
+   this letter, in this spot.
+   ========================================================= */
+.clues { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 6px 0 2px; }
+.clue-deck {
+  --cc-h: 56px;
+  display: flex; justify-content: center; gap: 8px;
+  max-width: 100%;
+  perspective: 700px;
+}
+.cc {
+  position: relative; flex: none;
+  width: 44px; height: var(--cc-h);
+  padding: 0; border: 0; background: none; color: inherit; font: inherit;
+}
+.cc.wide { flex: 0 1 auto; width: auto; min-width: 0; }
+.cc-in {
+  display: grid; width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateY(0);
+}
+.cc.down .cc-in { transform: rotateY(180deg); }
+.cc-front, .cc-back {
+  grid-area: 1 / 1; min-width: 0;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 12px;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.cc em { font-style: normal; font-size: 11px; line-height: 1.2; }
+.cc .i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Face down */
+.cc-back {
+  flex-direction: column; gap: 3px;
+  transform: rotateY(180deg);
+  color: var(--fg-tertiary);
+  border: 1.5px dashed var(--tile-empty-border);
+  background: var(--surface);
+}
+.cc.down { transform: rotate(calc((var(--i) - 2) * 2deg)); transition: transform 0.35s var(--ease-spring); }
+.cc.down:not(.next) .cc-back .i { width: 15px; height: 15px; opacity: 0.55; }
+.cc.next { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cc.next .cc-back {
+  color: var(--fg);
+  border: 1.5px solid transparent;
+  background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--grad-brand) border-box;
+}
+@media (hover: hover) { .cc.next:hover { transform: translateY(-4px) rotate(0); } }
+.cc.next:active { transform: scale(0.94); }
+.cc:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 12px; }
+
+/* Face up */
+.cc-front { background: var(--surface); border: 1px solid var(--border); }
+.cc.wide .cc-front { gap: 10px; padding: 0 16px 0 9px; justify-content: flex-start; }
+.cc-icon {
+  flex: none; width: 38px; height: 38px;
+  display: grid; place-items: center;
+  border-radius: 9px; color: #fff; background: var(--grad-brand);
+  transform: rotate(-5deg);
+}
+.cc-icon.is-letter { background: var(--t-correct); font-size: 20px; font-weight: 700; }
+.cc-text { display: flex; flex-direction: column; min-width: 0; text-align: left; }
+.cc-text strong { font-size: 16px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cc-text em { font-size: 12px; color: var(--fg-secondary); }
+.cc.letter .cc-front { flex-direction: column; gap: 1px; color: #fff; background: var(--t-correct); border-color: transparent; }
+.cc-letter { font-size: 21px; font-weight: 700; line-height: 1.05; }
+.cc-glyph { display: grid; color: #fff; }
+.cc.up:not(.wide):not(.letter) .cc-front { background: var(--grad-brand); border-color: transparent; }
+
+.clue-line {
+  margin: 0; max-width: 44ch; padding: 0 12px;
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 15px; line-height: 1.35; text-align: center; text-wrap: balance;
+}
+.clue-line.hidden { display: none; }
+.clue-line.in { animation: panelIn 0.5s var(--ease-out) 0.3s both; }
+
+/* Motion: dealt in one by one, then turned over */
+.cc.deal { animation: ccDeal 0.5s var(--ease-out) calc(var(--i) * 70ms) backwards; }
+@keyframes ccDeal { from { opacity: 0; translate: 60px -14px; rotate: 12deg; } }
+.cc.turn .cc-in { animation: ccTurn 0.65s var(--ease-out) backwards; }
+.cc.deal.turn .cc-in { animation-delay: 0.45s; }
+@keyframes ccTurn {
+  from { transform: rotateY(180deg); }
+  45% { transform: rotateY(80deg) scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc.deal, .cc.turn .cc-in, .clue-line.in { animation: none; }
+  .cc.down { transition: none; }
+}
+@media (max-height: 700px) {
+  .clue-deck { --cc-h: 48px; }
+  .cc { width: 40px; }
+  .cc-icon { width: 32px; height: 32px; }
+  .clue-line { font-size: 14px; }
+}
