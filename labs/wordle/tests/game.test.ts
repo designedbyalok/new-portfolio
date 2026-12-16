@@ -889,3 +889,22 @@ describe("Stepping away", () => {
     expect(m.toPublicState(room).players[0].stepAways).toBe(0);
   });
 });
+
+describe("Guess dictionary", () => {
+  const bank = loadWordBank();
+  const accepts = (w: string) => bank.dictionary[String(w.length)].has(w.toUpperCase());
+  test("takes the everyday forms of common words", () => {
+    const words = `played playing walked talked jumping loved liked cities stories babies parties boxes tomatoes smallest fastest nicer hottest
+      hiking jogging surfing better stopped stopping running carried studies wolves knives children colour centre realise organise favorite flavour
+      spices spicy cafe fiance soiree`.split(/\s+/);
+    expect(words.filter((w) => !accepts(w))).toEqual([]);
+  });
+  test("takes modern words, food and places", () => {
+    const words = `email emails online offline website internet selfie emoji podcast hashtag wifi blog okay burger hummus samosa biryani paneer
+      rupees paris india mumbai london french italian monday friday january april diwali`.split(/\s+/);
+    expect(words.filter((w) => !accepts(w))).toEqual([]);
+  });
+  test("still refuses nonsense", () => {
+    expect(["zzzz", "qwert", "asdfg", "playeds", "xkcdfg"].filter(accepts)).toEqual([]);
+  });
+});

@@ -1,234 +1,55 @@
-// Guesswork streak card: drawn on a canvas so it can be shared as an image.
-// Two formats: "story" (1080×1920, Instagram/WhatsApp status) and "post"
-// (1080×1350, feeds and chats). Spoiler-free: it shows how the day went,
-// never the words.
+// The share card: a postcard of your climb. The world takes the picture (your
+// tower in colours, never letters, with Hunch on top) and this adds the words.
+// Two sizes: "story" (1080×1920) and "post" (1080×1350).
 (function () {
   const W = 1080;
-  const C = {
-    bg: "#1B1917",
-    cream: "#FCF2E1",
-    dim: "rgba(252, 242, 225, 0.62)",
-    faint: "rgba(252, 242, 225, 0.38)",
-    line: "rgba(252, 242, 225, 0.12)",
-    panel: "rgba(252, 242, 225, 0.05)",
-    correct: "#5f9e5a",
-    present: "#c9a23c",
-    absent: "#4a4540",
-    a: "#8c5ae2",
-    b: "#ff1597",
-    c: "#ff892a",
-  };
-  const SANS = '"IBM Plex Sans", -apple-system, "Segoe UI", sans-serif';
-  const SERIF = '"Averia Serif Libre", Georgia, serif';
+  const SIZES = { story: 1920, post: 1350 };
+  const FONT = 'Fredoka, "Arial Rounded MT Bold", system-ui, sans-serif';
+  const TILE = { correct: ["#2fb86e", "#1f8d51"], present: ["#ffb71f", "#d08c00"], absent: ["#9d92b8", "#7a6f95"], purple: ["#8b5cff", "#6a3fd9"] };
 
-  // Positions for each format (y in px). The story has room for everything;
-  // the post drops the eyebrow spacing and tightens the gaps.
-  const LAYOUT = {
-    story: {
-      H: 1920, mark: 150, tile: 74, eyebrow: 330, line: 410,
-      number: 800, numberSize: 420, label: 900, week: 1010, weekTile: 104,
-      today: 1250, todayH: 250, stats: 1600, cta: 1790, url: 1848,
-    },
-    post: {
-      H: 1350, mark: 96, tile: 62, eyebrow: 222, line: 286,
-      number: 600, numberSize: 330, label: 680, week: 760, weekTile: 92,
-      today: 0, todayH: 0, stats: 1060, cta: 1220, url: 1272,
-    },
-  };
-
-  function roundRect(ctx, x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
+  function box(g, x, y, w, h, r, fill) { g.fillStyle = fill; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); }
+  function tile(g, x, y, s, kind) { const [face, edge] = TILE[kind]; box(g, x, y + s * 0.1, s, s, s * 0.24, edge); box(g, x, y, s, s, s * 0.24, face); }
+  function words(g, str, x, y, size, { color = "#fff", weight = 700, align = "center", shadow = true, max = W - 120 } = {}) {
+    g.textAlign = align; g.textBaseline = "alphabetic";
+    do { g.font = `${weight} ${size}px ${FONT}`; size -= 2; } while (g.measureText(str).width > max && size > 20);
+    if (shadow) { g.fillStyle = "rgba(25, 20, 90, 0.34)"; g.fillText(str, x, y + Math.max(4, size * 0.07)); }
+    g.fillStyle = color; g.fillText(str, x, y);
+  }
+  function logo(g, y, s) {
+    const kinds = ["correct", "purple", "present", "correct", "purple", "purple", "correct", "present", "correct"];
+    const gap = s * 0.1; let x = (W - (9 * s + 8 * gap)) / 2;
+    [..."GUESSWORK"].forEach((ch, i) => { tile(g, x, y, s, kinds[i]); words(g, ch, x + s / 2, y + s * 0.71, s * 0.62, { color: kinds[i] === "present" ? "#4a2c00" : "#fff", shadow: false }); x += s + gap; });
+  }
+  function pill(g, str, y, size, fill, color) {
+    g.font = `600 ${size}px ${FONT}`; const w = g.measureText(str).width + size * 1.8; const h = size * 2;
+    box(g, (W - w) / 2, y + 8, w, h, h / 2, "rgba(25, 20, 90, 0.22)"); box(g, (W - w) / 2, y, w, h, h / 2, fill);
+    words(g, str, W / 2, y + h * 0.67, size, { color, weight: 600, shadow: false });
+  }
+  /** Without 3D: the same tower, drawn flat. */
+  function flat(g, H, rows) {
+    const sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, "#4db5ff"); sky.addColorStop(1, "#d4f3ff"); g.fillStyle = sky; g.fillRect(0, 0, W, H);
+    g.fillStyle = "#7ed957"; g.beginPath(); g.ellipse(W / 2, H + 120, W, 480, 0, 0, Math.PI * 2); g.fill();
+    const cols = Math.max(...rows.map((r) => r.length)); const s = Math.min(130, (W - 160) / cols, (H - 900) / rows.length);
+    rows.forEach((r, i) => r.forEach((k, c) => tile(g, (W - r.length * s) / 2 + c * s + s * 0.04, H - 400 - (i + 1) * s, s * 0.92, k)));
   }
 
-  function glow(ctx, x, y, r, color, alpha) {
-    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, hexA(color, alpha));
-    g.addColorStop(1, hexA(color, 0));
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W, 4000);
-  }
-
-  function hexA(hex, a) {
-    const n = parseInt(hex.slice(1), 16);
-    return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
-  }
-
-  function brandGradient(ctx, x0, x1) {
-    const g = ctx.createLinearGradient(x0, 0, x1, 0);
-    g.addColorStop(0, C.a);
-    g.addColorStop(0.55, C.b);
-    g.addColorStop(1, C.c);
-    return g;
-  }
-
-  function text(ctx, str, x, y, { font, color = C.cream, align = "center", spacing = 0 } = {}) {
-    ctx.font = font;
-    ctx.fillStyle = color;
-    ctx.textAlign = align;
-    ctx.textBaseline = "alphabetic";
-    if ("letterSpacing" in ctx) ctx.letterSpacing = `${spacing}px`;
-    ctx.fillText(str, x, y);
-    if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
-  }
-
-  function wordmark(ctx, y, size) {
-    const letters = "GUESSWORK".split("");
-    const kinds = ["c", "a", "p", "c", "c", "a", "c", "p", "c"];
-    const gap = Math.round(size * 0.13);
-    const total = letters.length * size + (letters.length - 1) * gap;
-    let x = (W - total) / 2;
-    letters.forEach((ch, i) => {
-      ctx.fillStyle = kinds[i] === "c" ? C.correct : kinds[i] === "p" ? C.present : C.absent;
-      roundRect(ctx, x, y, size, size, size * 0.16);
-      ctx.fill();
-      text(ctx, ch, x + size / 2, y + size * 0.69, { font: `600 ${Math.round(size * 0.52)}px ${SANS}`, color: "#fff" });
-      x += size + gap;
-    });
-  }
-
-  function check(ctx, cx, cy, s, color) {
-    ctx.strokeStyle = color;
-    ctx.lineWidth = s * 0.14;
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    ctx.beginPath();
-    ctx.moveTo(cx - s * 0.28, cy + s * 0.02);
-    ctx.lineTo(cx - s * 0.06, cy + s * 0.24);
-    ctx.lineTo(cx + s * 0.3, cy - s * 0.22);
-    ctx.stroke();
-  }
-
-  function weekRow(ctx, y, size, week) {
-    const gap = Math.round(size * 0.18);
-    const total = week.length * size + (week.length - 1) * gap;
-    let x = (W - total) / 2;
-    week.forEach((d) => {
-      text(ctx, d.label, x + size / 2, y, { font: `500 ${Math.round(size * 0.27)}px ${SANS}`, color: d.today ? C.cream : C.faint });
-      const ty = y + size * 0.28;
-      if (d.state === "named" || d.state === "played") {
-        ctx.fillStyle = d.state === "named" ? C.correct : C.present;
-        roundRect(ctx, x, ty, size, size, size * 0.18);
-        ctx.fill();
-        check(ctx, x + size / 2, ty + size / 2, size * 0.5, "#fff");
-      } else {
-        ctx.strokeStyle = d.today ? C.cream : d.state === "missed" ? "rgba(252,242,225,0.22)" : "rgba(252,242,225,0.1)";
-        ctx.lineWidth = d.today ? 4 : 3;
-        roundRect(ctx, x + 1.5, ty + 1.5, size - 3, size - 3, size * 0.18);
-        ctx.stroke();
-      }
-      x += size + gap;
-    });
-  }
-
-  function todayPanel(ctx, y, h, r) {
-    const pw = 860;
-    const px = (W - pw) / 2;
-    ctx.fillStyle = C.panel;
-    roundRect(ctx, px, y, pw, h, 36);
-    ctx.fill();
-    ctx.strokeStyle = C.line;
-    ctx.lineWidth = 2;
-    roundRect(ctx, px + 1, y + 1, pw - 2, h - 2, 36);
-    ctx.stroke();
-
-    text(ctx, `TODAY · #${r.number}`, px + 56, y + 74, { font: `600 26px ${SANS}`, color: C.dim, align: "left", spacing: 5 });
-    // Five rising bars: 4 to 8 letters, green when solved.
-    const barW = 46;
-    const gap = 16;
-    const base = y + h - 56;
-    r.slots.forEach((st, i) => {
-      const bh = 52 + i * 22;
-      const bx = px + 56 + i * (barW + gap);
-      ctx.fillStyle = st === "won" ? C.correct : C.absent;
-      roundRect(ctx, bx, base - bh, barW, bh, 10);
-      ctx.fill();
-    });
-    const solved = r.slots.filter((s) => s === "won").length;
-    const rx = px + pw - 56;
-    text(ctx, `${solved}/5 words`, rx, y + 120, { font: `italic 700 64px ${SERIF}`, align: "right" });
-    text(ctx, r.themeCorrect ? "Theme named ✓" : "Theme missed", rx, y + 182, {
-      font: `500 34px ${SANS}`, color: r.themeCorrect ? "#8fd18a" : C.dim, align: "right",
-    });
-  }
-
-  function stats(ctx, y, s) {
-    const cols = [
-      [String(s.best), "best streak"],
-      [String(s.played), s.played === 1 ? "day played" : "days played"],
-      [String(s.themes), s.themes === 1 ? "theme named" : "themes named"],
-    ];
-    const colW = 300;
-    const x0 = (W - colW * 3) / 2;
-    cols.forEach(([v, l], i) => {
-      const cx = x0 + colW * i + colW / 2;
-      text(ctx, v, cx, y, { font: `italic 700 78px ${SERIF}` });
-      text(ctx, l, cx, y + 50, { font: `500 28px ${SANS}`, color: C.dim });
-      if (i > 0) {
-        ctx.fillStyle = C.line;
-        ctx.fillRect(x0 + colW * i, y - 70, 2, 120);
-      }
-    });
-  }
-
-  /**
-   * data: { number, streak, best, played, themes, week: [{label, state, today}], result }
-   */
+  /** data: { rows, title, line, badge, dare, url, picture(w, h, rows) } */
   async function draw(data, format = "story") {
-    const L = LAYOUT[format] || LAYOUT.story;
-    try {
-      await Promise.all([
-        document.fonts.load(`italic 700 100px ${SERIF}`),
-        document.fonts.load(`600 40px ${SANS}`),
-        document.fonts.load(`500 40px ${SANS}`),
-      ]);
-    } catch { /* fall back to system fonts */ }
-
-    const canvas = document.createElement("canvas");
-    canvas.width = W;
-    canvas.height = L.H;
-    const ctx = canvas.getContext("2d");
-
-    // Warm dark ground with the brand glow.
-    ctx.fillStyle = C.bg;
-    ctx.fillRect(0, 0, W, L.H);
-    glow(ctx, 0, 0, L.H * 0.62, C.a, 0.55);
-    glow(ctx, W, L.H, L.H * 0.6, C.c, 0.42);
-    glow(ctx, W * 0.85, L.H * 0.28, L.H * 0.32, C.b, 0.22);
-
-    wordmark(ctx, L.mark, L.tile);
-
-    text(ctx, `DAILY THREAD #${data.number}`, W / 2, L.eyebrow, { font: `600 30px ${SANS}`, color: C.dim, spacing: 8 });
-    const line = data.streak > 1 ? "I've cracked the daily thread" : "I cracked today's thread";
-    text(ctx, line, W / 2, L.line, { font: `500 40px ${SANS}`, color: C.cream });
-
-    // The streak, big, in the brand gradient.
-    const num = String(data.streak);
-    ctx.font = `italic 700 ${L.numberSize}px ${SERIF}`;
-    const nw = ctx.measureText(num).width;
-    ctx.save();
-    ctx.shadowColor = hexA(C.b, 0.35);
-    ctx.shadowBlur = 80;
-    text(ctx, num, W / 2, L.number, { font: `italic 700 ${L.numberSize}px ${SERIF}`, color: brandGradient(ctx, W / 2 - nw / 2, W / 2 + nw / 2) });
-    ctx.restore();
-    text(ctx, data.streak === 1 ? "day streak, day one" : "day streak", W / 2, L.label, { font: `italic 700 64px ${SERIF}` });
-
-    weekRow(ctx, L.week, L.weekTile, data.week);
-
-    if (L.todayH && data.result) todayPanel(ctx, L.today, L.todayH, data.result);
-
-    stats(ctx, L.stats, data);
-
-    text(ctx, "Five words. One hidden theme. Your turn.", W / 2, L.cta, { font: `500 36px ${SANS}` });
-    text(ctx, "guesswork.designedbyalok.com", W / 2, L.url, { font: `600 32px ${SANS}`, color: brandGradient(ctx, W / 2 - 260, W / 2 + 260) });
-
-    return canvas;
+    const H = SIZES[format] ?? SIZES.story; const tall = format !== "post";
+    await Promise.all([document.fonts?.load?.(`700 60px Fredoka`), document.fonts?.load?.(`600 40px Fredoka`)]).catch(() => {});
+    const c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
+    const photo = data.picture?.(W, H, data.rows);
+    if (photo) g.drawImage(photo, 0, 0, W, H); else flat(g, H, data.rows);
+    // Calm the sky behind the words, so a passing cloud can't hide them.
+    const veil = g.createLinearGradient(0, 0, 0, H * 0.34); veil.addColorStop(0, "rgba(52, 60, 190, 0.62)"); veil.addColorStop(0.7, "rgba(52, 60, 190, 0.4)"); veil.addColorStop(1, "rgba(52, 60, 190, 0)"); g.fillStyle = veil; g.fillRect(0, 0, W, H * 0.34);
+    const y = tall ? 150 : 70; const s = tall ? 78 : 64;
+    logo(g, y, s);
+    words(g, data.title, W / 2, y + s + (tall ? 190 : 136), tall ? 128 : 100);
+    words(g, data.line, W / 2, y + s + (tall ? 262 : 194), tall ? 46 : 40, { weight: 500 });
+    if (data.badge) pill(g, data.badge, y + s + (tall ? 300 : 222), tall ? 38 : 32, "#ffc933", "#40260a");
+    words(g, data.dare, W / 2, H - (tall ? 236 : 138), tall ? 62 : 48);
+    pill(g, data.url, H - (tall ? 200 : 112), tall ? 38 : 32, "#ffffff", "#2b1a4d");
+    return c;
   }
-
   window.GuessworkShareCard = { draw };
 })();

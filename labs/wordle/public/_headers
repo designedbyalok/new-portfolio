@@ -8,3 +8,10 @@
 
 /icons/*
   Cache-Control: public, max-age=604800
+
+/sounds/*
+  Cache-Control: public, max-age=604800
+
+# The test copy stays out of search results.
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex

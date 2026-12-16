@@ -36,6 +36,7 @@ const MIME_TYPES: Record<string, string> = {
   ".ico": "image/x-icon",
   ".woff2": "font/woff2",
   ".webmanifest": "application/manifest+json",
+  ".wav": "audio/wav",
   ".txt": "text/plain; charset=utf-8",
   ".xml": "application/xml; charset=utf-8",
 };
@@ -159,7 +160,7 @@ export function createServer(opts?: { port?: number; bank?: WordBank; publicDir?
       }
 
       // Static files.
-      const relPath = pathname === "/" ? "index.html" : pathname.replace(/^\/+/, "");
+      const relPath = pathname === "/" ? "index.html" : pathname === "/paper" || pathname === "/paper/" ? "paper/index.html" : pathname.replace(/^\/+/, "");
       const safePath = path.normalize(relPath).replace(/^(\.\.(\/|\\|$))+/, "");
       const file = Bun.file(path.join(publicDir, safePath));
       if (await file.exists()) {

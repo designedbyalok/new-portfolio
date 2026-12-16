@@ -1,3 +1,9 @@
+import * as buddy from "./buddy.js";
+import * as keys from "./keys.js";
+import * as fanfare from "./fanfare.js";
+import * as nature from "./nature.js";
+import * as ambience from "./ambience.js";
+
 const COMPLEXITY_LABELS = {
   4: "4 letters · Warm-up",
   5: "5 letters · Classic",
@@ -64,6 +70,9 @@ const state = {
     theme: localStorage.getItem("theme") || "system",
     highContrast: localStorage.getItem("wd_hc") === "1",
     sound: localStorage.getItem("wd_sound") !== "0",
+    // The background sound. Anyone who had already turned sound off starts with it off.
+    ambience: (localStorage.getItem("gw_ambience") ?? localStorage.getItem("wd_sound")) !== "0",
+    volume: Math.max(0, Math.min(100, Number(localStorage.getItem("gw_ambience_vol") ?? 50) || 0)),
     startClue: localStorage.getItem("gw_start_clue") !== "0",
   },
 };
@@ -106,10 +115,10 @@ function playTone(freq, duration = 0.06, type = "sine", gainVal = 0.04) {
   }
 }
 
-function playWinChord() {
-  [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
-    setTimeout(() => playTone(freq, 0.22, "triangle", 0.05), idx * 95);
-  });
+/** You won: brass, bells, applause. "other" is gentler, for a friend's win. */
+function playWin(kind = "win") {
+  fanfare.play(keys.stage(), kind);
+  ambience.duck(kind === "other" ? 1.8 : 3.8);
 }
 
 function showToast(msg, duration = 2200, isReaction = false) {
@@ -219,7 +228,7 @@ async function recoverLostRoom(snapshot = null) {
   }
 }
 
-const THEME_COLORS = { light: "#F5F5F0", dark: "#1B1917" };
+const THEME_COLORS = { light: "#4db5ff", dark: "#1a1152" }; // the sky; buddy.js keeps it exact
 const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
 function triggerHaptic(pattern = 8) {
@@ -249,8 +258,20 @@ function applyThemePrefs() {
     el.classList.toggle("active", el.dataset.themePick === state.prefs.theme);
   });
   updateGlider(document.querySelector(".appearance-seg"));
+  buddy.repaint();
+  $("btn-sky").setAttribute("aria-label", theme === "dark" ? "Switch to day" : "Switch to night");
   $("set-highcontrast").checked = state.prefs.highContrast;
   $("set-sound").checked = state.prefs.sound;
+  syncAmbience();
+}
+
+/** Tapping the sun or the moon: the sky turns, and the interface follows it. */
+function flipSky() {
+  const dark = resolvedTheme() !== "dark"; const root = document.documentElement;
+  if (!buddy.turnSky(dark, nature.TURN_MS)) { setTheme(dark ? "dark" : "light"); return; }
+  state.prefs.theme = dark ? "dark" : "light"; localStorage.setItem("theme", state.prefs.theme);
+  triggerHaptic([10, 60, 14]); nature.play(keys.stage(), dark); ambience.duck(nature.TURN_MS / 1000 - 0.9);
+  setTimeout(() => { root.classList.add("sky-turn"); applyThemePrefs(); setTimeout(() => root.classList.remove("sky-turn"), 1100); }, nature.TURN_MS * (dark ? 0.4 : 0.34));
 }
 
 // Theme change with glimm (https://glimm.dev): a WebGL band in the brand
@@ -268,6 +289,20 @@ async function loadGlimm() {
   return glimmModule;
 }
 
+/** The background sound's switch and volume, in the header and in the menu. */
+function syncAmbience() {
+  const { ambience: on, volume } = state.prefs;
+  document.querySelectorAll("[data-amb-toggle]").forEach((b) => { b.setAttribute("aria-pressed", String(on)); if (b.classList.contains("chrome-btn")) b.title = on ? "Turn off background sound" : "Turn on background sound"; });
+  document.querySelectorAll("[data-amb-state]").forEach((el) => { el.textContent = on ? `${volume}%` : "Off"; });
+  document.querySelectorAll(".amb-range").forEach((r) => { r.value = on ? volume : 0; r.style.setProperty("--v", `${on ? volume : 0}%`); });
+  ambience.refresh();
+}
+function setAmbience(on, volume = state.prefs.volume) {
+  state.prefs.ambience = on; state.prefs.volume = volume;
+  localStorage.setItem("gw_ambience", on ? "1" : "0"); localStorage.setItem("gw_ambience_vol", String(volume));
+  syncAmbience();
+}
+
 async function setTheme(theme, origin) {
   if (!THEME_PREFS.includes(theme)) return;
   const before = resolvedTheme();
@@ -277,6 +312,12 @@ async function setTheme(theme, origin) {
   else localStorage.setItem("theme", theme);
   const apply = () => applyThemePrefs();
   const after = theme === "system" ? (darkQuery.matches ? "dark" : "light") : theme;
+  // On an iPhone the sweep can't reach behind Safari's bars, so the colours ease across everywhere.
+  const root0 = document.documentElement;
+  if (root0.classList.contains("under") && after !== before && !reduceMotion.matches) {
+    root0.classList.add("theme-ease"); apply(); setTimeout(() => root0.classList.remove("theme-ease"), 600);
+    return;
+  }
   // One sweep at a time: a second tap mid-sweep just switches instantly, so two
   // canvases never share the view-transition name (the browser would abort).
   if (after === before || !document.startViewTransition || reduceMotion.matches || themeSweeping) {
@@ -413,7 +454,7 @@ function spawnConfetti() {
   const layer = $("confetti-layer");
   if (!layer) return;
   if (reduceMotion.matches) return;
-  const colors = ["#8c5ae2", "#ff1597", "#ff892a", "#5a9655", "#d3a43a"];
+  const colors = ["#8b5cff", "#ff5c8a", "#ff7a3d", "#2fb86e", "#ffc933", "#3b8bff"];
   layer.innerHTML = "";
   for (let i = 0; i < 56; i++) {
     const piece = document.createElement("span");
@@ -460,12 +501,14 @@ function openModal(id) {
   requestAnimationFrame(() => el.querySelectorAll(".segmented").forEach((seg) => updateGlider(seg, true)));
   if (id === "modal-round-end" && state.room?.thread) renderThreadStrip();
   if (id === "modal-round-end") syncRoundOverBar();
+  buddy.place();
 }
 
 function closeModal(id) {
   const el = $(id);
   if (!el || el.classList.contains("hidden")) return;
   el.dataset.state = "closing";
+  setTimeout(() => { buddy.place(); if (id === "modal-round-end") buddy.rest(); }, 60);
   if (id === "modal-round-end" && state.room?.thread) renderThreadStrip();
   const ms = reduceMotion.matches ? 0 : cssNumber("--sheet-ms", 420);
   clearTimeout(modalTimers.get(id));
@@ -549,10 +592,11 @@ function syncTurnClock() {
     $("btn-skip-turn").classList.toggle("btn-outline", !canSkip);
     if (cover.classList.contains("hidden")) {
       cover.classList.remove("hidden");
-      requestAnimationFrame(() => cover.classList.add("open"));
+      requestAnimationFrame(() => { cover.classList.add("open"); buddy.place(); });
     }
   } else if (!cover.classList.contains("hidden")) {
     cover.classList.remove("open");
+    buddy.place();
     setTimeout(() => cover.classList.add("hidden"), 220);
     if (running) startResumeCount();
   }
@@ -593,6 +637,7 @@ function drawTurnClock(frozenLeft) {
   const sec = Math.ceil(left / 1000);
   if (mine && left > 0 && left <= CLOCK_DANGER_MS && sec !== state.lastTickSec) {
     state.lastTickSec = sec;
+    if (sec === 5) buddy.onHurry();
     playTone(880, 0.04, "square", 0.018);
     if (navigator.vibrate) navigator.vibrate(6);
   }
@@ -644,7 +689,7 @@ function syncRoundOverBar() {
   const sheet = $("modal-round-end");
   const sheetOpen = !sheet.classList.contains("hidden") && sheet.dataset.state !== "closing";
   const over = Boolean(room && room.status !== "playing");
-  const show = over && !sheetOpen;
+  const show = over && !sheetOpen && !state.celebrating;
   bar.classList.toggle("hidden", !show);
   document.body.classList.toggle("round-over-closed", show);
   $("thread-strip").classList.toggle("reopens", show && Boolean(room?.thread));
@@ -680,7 +725,7 @@ function isAnyModalOpen() {
 }
 
 function withTransition(update) {
-  if (document.startViewTransition && !reduceMotion.matches) document.startViewTransition(update);
+  if (document.startViewTransition && !reduceMotion.matches && !/folding|under/.test(document.documentElement.className)) document.startViewTransition(update);
   else update();
 }
 
@@ -783,8 +828,8 @@ function connectWebSocket(code) {
       } else if (msg.type === "typing" && msg.playerId !== state.playerId) {
         showPartnerTyping(msg.playerName, msg.count);
       } else if (msg.type === "reaction") {
-        const who = msg.playerId === state.playerId ? "You" : msg.playerName;
-        showToast(`${msg.emoji} ${who}`, 1900, true);
+        flyReaction(msg.emoji, state.room?.players.findIndex((p) => p.id === msg.playerId) ?? 0);
+        buddy.onReaction(msg.emoji);
       }
     } catch {
       // Ignore malformed message
@@ -823,6 +868,32 @@ function scheduleAwayCheck(room) {
   if (waits.length) state.awayTimer = setTimeout(renderPlayersStrip, Math.min(...waits) + 30);
 }
 
+/** A reaction bursts out of the sender's face and floats up the board. */
+function flyReaction(emoji, index) {
+  const from = ($(`avatar-p${index + 1}`)?.offsetParent ? $(`avatar-p${index + 1}`) : document.querySelectorAll(".roster-dot")[index])?.getBoundingClientRect();
+  const x = from ? from.left + from.width / 2 : innerWidth / 2;
+  const y = from ? from.bottom : 80;
+  playTone(700, 0.09, "triangle", 0.03);
+  for (let i = 0; i < 7; i += 1) {
+    const el = document.createElement("span");
+    el.className = "fly-emoji"; el.textContent = emoji;
+    el.style.cssText = `left:${x}px;top:${y}px;font-size:${i ? 22 + Math.random() * 14 : 52}px`;
+    $("hand-layer").append(el);
+    const dx = (innerWidth / 2 - x) * (0.4 + Math.random() * 0.6) + (Math.random() - 0.5) * 150;
+    el.animate([
+      { transform: "translate(-50%,-50%) scale(0)", opacity: 1 },
+      { transform: `translate(calc(-50% + ${dx * 0.5}px), 60px) scale(1.15) rotate(${(Math.random() - 0.5) * 40}deg)`, opacity: 1, offset: 0.35 },
+      { transform: `translate(calc(-50% + ${dx}px), ${180 + Math.random() * 160}px) scale(.8) rotate(${(Math.random() - 0.5) * 80}deg)`, opacity: 0 },
+    ], { duration: 1300 + Math.random() * 500, delay: i * 45, easing: "cubic-bezier(.2,.8,.4,1)", fill: "both" }).finished.then(() => el.remove());
+  }
+}
+
+/** Shows how many letters the other player has typed, right in the row. */
+function renderPeek() {
+  const n = state.partnerTyping?.count ?? 0;
+  [...($("active-board-row")?.children ?? [])].forEach((t, i) => t.classList.toggle("peek", i < n && !t.textContent));
+}
+
 function sendTypingUpdate() {
   if (!state.ws || state.ws.readyState !== WebSocket.OPEN) return;
   if (!state.room || state.room.mode !== "online") return;
@@ -836,11 +907,13 @@ function showPartnerTyping(name, count) {
     state.typingClearTimer = setTimeout(() => {
       state.partnerTyping = null;
       renderTurnBanner();
+      renderPeek();
     }, 3500);
   } else {
     state.partnerTyping = null;
   }
   renderTurnBanner();
+  renderPeek();
 }
 
 function handleIncomingRoomState(newRoom, lastGuessId) {
@@ -887,18 +960,22 @@ function handleIncomingRoomState(newRoom, lastGuessId) {
 
 function animateNewGuessAndRender(room, newestGuess) {
   state.isFlipping = true;
+  state.celebrating = room.status === "won";
   renderGame({ skipKeyboardColors: true, hideEvalForGuessId: newestGuess.id });
 
   const rowEl = boardGrid.querySelector(`[data-guess-id="${newestGuess.id}"]`);
   const tiles = rowEl ? Array.from(rowEl.querySelectorAll(".tile")) : [];
-  const stepMs = cssNumber("--flip-step", 230);
-  const halfFlip = cssNumber("--flip-ms", 520) * 0.45;
+  // In the world Hunch does the revealing, at his own pace: a run-up, then a
+  // hop per letter. The flat board keeps its flips.
+  const world = buddy.live();
+  const stepMs = world ? 215 : cssNumber("--flip-step", 230);
+  const halfFlip = world ? 280 : cssNumber("--flip-ms", 520) * 0.45;
 
   tiles.forEach((tile, idx) => {
     const status = newestGuess.evaluation[idx];
     setTimeout(() => {
       tile.classList.add("flip");
-      playTone(300 + idx * 45, 0.05, "sine", 0.025);
+      if (!world) playTone({ correct: 660, present: 520, absent: 300 }[status] + idx * 22, 0.09, "triangle", status === "absent" ? 0.02 : 0.035);
       setTimeout(() => {
         tile.classList.add(`t-${status}`);
       }, halfFlip);
@@ -908,19 +985,26 @@ function animateNewGuessAndRender(room, newestGuess) {
     const totalFlipMs = Math.max(1, tiles.length) * stepMs + halfFlip + 120;
   setTimeout(() => {
     state.isFlipping = false;
+    buddy.onGuess(room, newestGuess);
     renderKeyboard();
     renderTurnBanner();
     renderPlayersStrip();
 
     if (room.status === "won" && state.lastCelebratedRound !== room.roundNumber) {
       state.lastCelebratedRound = room.roundNumber;
-      playWinChord();
+      const winner = room.players.find((p) => p.id === room.winnerId);
+      state.celebrating = true; // Let the party play before offering a way on.
+      syncRoundOverBar();
+      buddy.onWin(room.mode !== "online" || winner?.id === state.playerId, winner?.name ?? "They");
+      const mine = room.mode !== "online" || winner?.id === state.playerId;
+      playWin(!mine ? "other" : room.guesses.length <= 4 && !room.hintsRevealed ? "grand" : "win");
       spawnConfetti();
-      triggerHaptic([12, 40, 18]);
+      // The phone drums along: ta-ta, ta, ta, daaa.
+      triggerHaptic([0, 280, 14, 146, 14, 166, 22, 238, 24, 246, 90]);
       tiles.forEach((tile, idx) => {
         setTimeout(() => tile.classList.add("bounce", "glimmer"), idx * 75);
       });
-      setTimeout(() => showRoundEndModal(room), tiles.length * 75 + 480);
+      setTimeout(() => showRoundEndModal(room), tiles.length * 75 + 2100);
     } else if (room.status === "revealed" && state.lastCelebratedRound !== room.roundNumber) {
       state.lastCelebratedRound = room.roundNumber;
       showRoundEndModal(room);
@@ -944,6 +1028,7 @@ function showGameView() {
   $("btn-cover").classList.add("hidden");
   $("btn-home").classList.remove("hidden");
   $("btn-history").classList.remove("hidden");
+  requestAnimationFrame(() => { buddy.place(); buddy.wakeIdle(); });
   if (state.room?.mode === "online") {
     $("btn-share-modal").classList.remove("hidden");
   } else {
@@ -982,7 +1067,7 @@ function showLobbyView() {
     $("btn-share-modal").classList.add("hidden");
     $("header-subtitle").textContent = "";
     renderDailyCard();
-    requestAnimationFrame(() => updateGlider(document.querySelector(".mode-tabs"), true));
+    requestAnimationFrame(() => { updateGlider(document.querySelector(".mode-tabs"), true); buddy.place(); buddy.lobbyLine(state.activeTab); });
   });
 }
 
@@ -1029,6 +1114,7 @@ function renderGame(opts = {}) {
   renderTurnBanner();
   renderComplexityLadder();
   renderClues();
+  buddy.setBase(...stageLine(room));
   renderThreadStrip();
   renderInsiderStrip();
   renderBoard(opts);
@@ -1038,6 +1124,7 @@ function renderGame(opts = {}) {
   syncRoomSettingsToggles();
   syncRoundOverBar();
   syncTurnClock();
+  if (!document.querySelector('.modal-backdrop[data-state="open"]')) requestAnimationFrame(() => { if (state.room) buddy.place(); });
   // Keep the theme round in step as players pick (online and pass-and-play).
   if (room.thread && $("modal-round-end").dataset.state === "open") {
     renderThreadPanel(room);
@@ -1094,7 +1181,7 @@ function renderInsiderPanel(room) {
   const name = (id) => room.players.find((p) => p.id === id)?.name || "?";
   const color = (id) => PLAYER_COLORS[(room.players.find((p) => p.id === id)?.index ?? 0) % PLAYER_COLORS.length];
   const me = state.playerId;
-  const chip = (id) => `<span class="roster-dot" style="background:${color(id)}">${escapeHtml(name(id).slice(0, 1).toUpperCase())}</span>`;
+  const chip = (id) => playerFace(room.players.find((p) => p.id === id)?.index ?? 0, name(id), color(id));
 
   let body;
   document.querySelector("#modal-round-end .next-complexity-box").classList.toggle("hidden", ins.phase === "vote");
@@ -1136,7 +1223,7 @@ function renderInsiderPanel(room) {
       state.insiderCelebrated = room.roundNumber;
       const iWin = insiderIsMe ? !o.caught : o.caught && ins.votes?.[me] === ins.insiderId;
       if (iWin) {
-        playWinChord();
+        playWin("win");
         spawnConfetti();
       }
     }
@@ -1319,9 +1406,9 @@ function openStats() {
   const winPct = s.played ? Math.round((s.won / s.played) * 100) : 0;
   const nums = [
     [s.played, "", "Played"],
-    [winPct, "%", "Win rate"],
-    [s.cur, "", "Current streak"],
-    [s.best, "", "Best streak"],
+    [winPct, "%", "Solved"],
+    [s.cur, "", "In a row"],
+    [buddy.loadProgress().high, "", "Highest climb"],
   ];
   $("stats-nums").innerHTML = nums
     .map(([, , label], i) => `<div class="sn"><b data-i="${i}">0</b><span>${label}</span></div>`)
@@ -1330,12 +1417,11 @@ function openStats() {
 
   const max = Math.max(1, ...s.dist);
   $("stats-dist").innerHTML = s.won
-    ? s.dist.map((n, i) => {
-        const label = i === DIST_BUCKETS - 1 ? "7+" : String(i + 1);
-        const w = n ? Math.max(8, Math.round((n / max) * 100)) : 0;
-        return `<div class="sd-row${i === s.last ? " last" : ""}"><span class="sd-n">${label}</span>` +
-          `<span class="sd-track"><span class="sd-bar" style="--w:${w}%;--d:${i * 60}ms"><b>${n}</b></span></span></div>`;
-      }).join("")
+    ? `<div class="towers">${s.dist.map((n, i) => {
+        // Each column is a little tower of the words you solved in that many guesses.
+        const floors = n ? Math.max(1, Math.round((n / max) * 6)) : 0;
+        return `<div class="tw${i === s.last ? " last" : ""}"><b>${n || ""}</b>${Array.from({ length: floors }, (_, f) => `<i style="--d:${i * 45 + f * 70}ms"></i>`).join("")}<span>${i === DIST_BUCKETS - 1 ? "7+" : i + 1}</span></div>`;
+      }).join("")}</div>`
     : `<p class="stats-empty">Solve a word and your guesses show up here.</p>`;
 
   const d = dailyStats();
@@ -1363,11 +1449,8 @@ async function renderShareImage() {
   const fmt = share.format;
   $("modal-streak").querySelector(".share-preview").dataset.format = fmt;
   if (!share.blobs[fmt]) {
-    const canvas = await window.GuessworkShareCard.draw(
-      { number: share.result?.number ?? dailyNumberFor(localDate()), ...share.stats, result: share.result },
-      fmt,
-    );
-    share.blobs[fmt] = await new Promise((res) => canvas.toBlob(res, "image/png"));
+    const canvas = await window.GuessworkShareCard.draw({ ...share.card, picture: buddy.postcard, url: "guesswork.designedbyalok.com" }, fmt);
+    share.blobs[fmt] = await new Promise((res) => canvas.toBlob(res, "image/jpeg", 0.92));
   }
   const img = $("share-image");
   if (img.dataset.url) URL.revokeObjectURL(img.dataset.url);
@@ -1375,18 +1458,50 @@ async function renderShareImage() {
   img.src = img.dataset.url;
 }
 
-/** Opens the share sheet for today's Daily Thread result. */
+/** A postcard of any round: your tower, without the letters. */
+async function shareRound(room) {
+  const n = room.guesses.length; const won = room.status === "won";
+  const hints = room.hintsRevealed; const who = room.players.find((p) => p.id === room.winnerId);
+  const mine = room.mode === "solo" || room.winnerId === state.playerId;
+  share.kind = "round";
+  share.blobs = {};
+  share.text = buildEmojiSummary(room);
+  share.url = location.origin;
+  share.card = {
+    rows: n ? room.guesses.map((g) => g.evaluation) : [Array(room.wordLength).fill("purple")],
+    title: won ? (n === 1 ? "First try!" : n >= 12 ? "I reached space!" : `Solved in ${n}!`) : "It beat us!",
+    line: won && !mine && who ? `${who.name} cracked it · ${room.wordLength} letters` : `${room.wordLength} letters · ${hints ? `${hints} ${hints === 1 ? "hint" : "hints"}` : "no hints"}`,
+    badge: "", dare: won ? "Can you beat that?" : "Think you can?",
+  };
+  $("share-title").textContent = "Share your climb";
+  document.querySelector("#modal-streak .share-note").textContent = "Just the colours, so it won't spoil the word.";
+  openModal("modal-streak");
+  await renderShareImage();
+}
+
 async function shareDaily(r) {
   share.result = r;
   share.stats = dailyStats();
   share.blobs = {};
+  share.kind = "daily";
+  share.text = inviteText(share.stats, share.result);
+  share.url = inviteUrl();
+  const got = (r?.slots ?? []).filter((x) => x === "won").length;
+  share.card = {
+    // Four letters on top of five, on top of six: the daily tower is a pyramid.
+    rows: [8, 7, 6, 5, 4].map((len, i) => Array(len).fill(r?.slots?.[4 - i] === "won" ? "correct" : "absent")),
+    title: got === 5 ? "All five!" : got ? `${got} of 5 words` : "Tough one!",
+    line: `Daily Thread #${r?.number ?? dailyNumberFor(localDate())}${r?.themeCorrect ? " · theme named" : ""}`,
+    badge: share.stats.streak > 1 ? `${share.stats.streak} days in a row` : "", dare: "Can you name today's theme?",
+  };
+  document.querySelector("#modal-streak .share-note").textContent = "Anyone who taps your link lands on today's thread.";
   $("share-title").textContent = share.stats.streak > 1 ? `${share.stats.streak}-day streak` : "Share your thread";
   openModal("modal-streak");
   await renderShareImage();
 }
 
 function shareFile() {
-  return new File([share.blobs[share.format]], `guesswork-streak-${share.format}.png`, { type: "image/png" });
+  return new File([share.blobs[share.format]], `guesswork-${share.kind}-${share.format}.jpg`, { type: "image/jpeg" });
 }
 
 function canShareFiles() {
@@ -1400,7 +1515,7 @@ function canShareFiles() {
 function saveShareImage() {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(share.blobs[share.format]);
-  a.download = `guesswork-streak-${share.format}.png`;
+  a.download = `guesswork-${share.kind}-${share.format}.jpg`;
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -1409,8 +1524,7 @@ function saveShareImage() {
 
 async function shareTo(target) {
   if (!share.blobs[share.format]) await renderShareImage();
-  const text = inviteText(share.stats, share.result);
-  const url = inviteUrl();
+  const { text, url } = share;
   const touch = matchMedia("(pointer: coarse)").matches;
   try {
     if (target === "instagram") {
@@ -1497,12 +1611,12 @@ function renderDailyCard() {
   if (done) {
     const squares = done.slots.map((st) => `<i class="${st === "won" ? "won" : "lost"}"></i>`).join("");
     card.innerHTML = `
-      <svg class="i"><use href="#i-calendar"/></svg>
+      <img class="i3" src="/icons/3d/calendar.webp" alt="" width="60" height="60" />
       <span class="dc-copy"><strong>Daily Thread #${number}</strong><span class="dc-result">${squares}<em>Theme ${done.themeCorrect ? "✓" : "✗"}</em></span></span>
       <span class="dc-action"><svg class="i i-sm"><use href="#i-share"/></svg>Share</span>`;
   } else {
     card.innerHTML = `
-      <svg class="i"><use href="#i-calendar"/></svg>
+      <img class="i3" src="/icons/3d/calendar.webp" alt="" width="60" height="60" />
       <span class="dc-copy"><strong>Daily Thread #${number}</strong><span>Today's five words, one hidden theme</span></span>
       <span class="dc-action">${inProgress ? "Continue" : "Play"}<svg class="i i-sm"><use href="#i-arrow-right"/></svg></span>`;
   }
@@ -1648,10 +1762,14 @@ function renderThreadPanel(room) {
       const picks = t.picks || {};
       const earned = room.mode === "local" ? Object.values(picks).includes(t.theme) : picks[state.playerId] === t.theme;
       if (earned) {
-        playWinChord();
+        playWin("win");
         spawnConfetti();
       }
+      setTimeout(() => buddy.onTheme(earned, t.theme), 80);
     }
+    const named = room.players.some((p) => t.picks?.[p.id] === t.theme);
+    $("round-end-title").textContent = named ? "You named it!" : "So that was it!";
+    $("round-end-badge").textContent = room.daily ? `Daily Thread #${room.daily.number}` : "The Thread";
     nextBtn.classList.remove("hidden");
     nextBtn.querySelector("span").textContent = "New thread";
     if (room.daily) saveDailyResult(room);
@@ -1706,7 +1824,7 @@ function renderPlayersStrip() {
     duelHud.classList.toggle("multi-mode", isMulti);
   }
   if (isSolo) {
-    $("complexity-pill-label").textContent = `${room.wordLength}L`;
+    $("complexity-pill-label").textContent = `${room.wordLength} letters`;
     return;
   }
 
@@ -1731,7 +1849,7 @@ function renderPlayersStrip() {
         const isMe = room.mode === "online" && state.playerId === p.id;
         chip.innerHTML = `
           <span class="roster-chip-left">
-            <span class="roster-dot">${escapeHtml(p.name.slice(0, 1).toUpperCase())}</span>
+            <span class="roster-dot">${buddy.faceFor(i) ? `<img src="${buddy.faceFor(i)}" alt="" />` : escapeHtml(p.name.slice(0, 1).toUpperCase())}</span>
             <span class="roster-name">${escapeHtml(isMe ? `${p.name} (you)` : p.name)}</span>
           </span>
           ${isSteppedAway(p) ? `<span class="roster-away">Away</span>` : ""}
@@ -1765,7 +1883,7 @@ function renderPlayersStrip() {
   if (p1) {
     const isMe1 = room.mode === "online" && state.playerId === p1.id;
     $("name-p1").textContent = isMe1 ? `${p1.name} (you)` : p1.name;
-    $("avatar-p1").textContent = p1.name.slice(0, 1).toUpperCase();
+    paintFace($("avatar-p1"), 0, p1.name.slice(0, 1).toUpperCase());
     setScore("score-p1", p1);
     const s1 = duelStats[0];
     $("status-p1").textContent = turnLabel(room, 0, p1, isMe1);
@@ -1776,13 +1894,14 @@ function renderPlayersStrip() {
     if (p2) {
       const isMe2 = room.mode === "online" && state.playerId === p2.id;
       $("name-p2").textContent = isMe2 ? `${p2.name} (you)` : p2.name;
-      $("avatar-p2").textContent = p2.name.slice(0, 1).toUpperCase();
+      paintFace($("avatar-p2"), 1, p2.name.slice(0, 1).toUpperCase());
       setScore("score-p2", p2);
       const s2 = duelStats[1];
       $("status-p2").textContent = turnLabel(room, 1, p2, isMe2);
       $("edit-name-p2").disabled = room.mode === "online" && !isMe2;
     } else {
       $("name-p2").textContent = "Partner";
+      delete $("avatar-p2").dataset.face;
       $("avatar-p2").textContent = "?";
       $("score-p2").textContent = "0";
       $("status-p2").textContent = "Invite pending";
@@ -1812,10 +1931,22 @@ function renderPlayersStrip() {
       ? `${narrow ? "" : "Word "}${room.thread.step + 1}/${room.thread.total} · Guess ${attemptNo}`
       : `${narrow ? "R" : "Round "}${room.roundNumber} · Guess ${attemptNo}`;
   }
-  $("complexity-pill-label").textContent = `${room.wordLength}L`;
+  $("complexity-pill-label").textContent = `${room.wordLength} letters`;
 }
 
 // The duo face-off shows whose move it is under each name.
+/** A player's little Hunch face, or their initial until 3D is ready. */
+function playerFace(index, name, color) {
+  const pic = buddy.faceFor(index);
+  return pic ? `<span class="roster-dot face"><img src="${pic}" alt="" /></span>` : `<span class="roster-dot" style="background:${color}">${escapeHtml(name.slice(0, 1).toUpperCase())}</span>`;
+}
+
+function paintFace(el, index, letter) {
+  const pic = buddy.faceFor(index);
+  if (pic) { if (el.dataset.face !== String(index)) { el.dataset.face = String(index); el.innerHTML = `<img src="${pic}" alt="" />`; } }
+  else { delete el.dataset.face; el.textContent = letter; }
+}
+
 function turnLabel(room, index, player, isMe) {
   if (isSteppedAway(player)) return "Away";
   if (room.mode === "online" && !player.connected) return "Offline";
@@ -1917,7 +2048,7 @@ function renderTurnBanner() {
     typingEl.classList.remove("hidden");
   }
   animateBannerText(textEl, prevText);
-  $("complexity-pill-label").textContent = `${room.wordLength}L`;
+  $("complexity-pill-label").textContent = `${room.wordLength} letters`;
 }
 
 function animateBannerText(el, prevText) {
@@ -1946,34 +2077,34 @@ function renderComplexityLadder() {
 
 // ---------- Clue cards ----------
 
-// Line icons for the categories, drawn like the rest of the set (24px, 2px stroke).
+// Icons for the categories: Phosphor (MIT), placed by scripts/make-icons.mjs.
 const CLUE_ICONS = {
-  food: '<path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zm0 0v7"/>',
-  paw: '<circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.05Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10z"/>',
-  leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10zM2 21c0-3 1.9-5.4 5.1-6 2.4-.5 4.9-2 5.9-3"/>',
-  zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
-  home: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
-  type: '<polyline points="4 7 4 4 20 4 20 7"/><path d="M9 20h6M12 4v16"/>',
-  pin: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
-  compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
-  cup: '<path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8zM6 1v3M10 1v3M14 1v3"/>',
-  sun: '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/>',
-  chip: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>',
-  flask: '<path d="M10 2v7.5L4.7 20.6A1 1 0 0 0 5.6 22h12.8a1 1 0 0 0 .9-1.4L14 9.5V2M8.5 2h7M7 16h10"/>',
-  music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
-  dice: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"/>',
-  people: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
-  shirt: '<path d="M20.4 3.5 16 2a4 4 0 0 1-8 0L3.6 3.5a2 2 0 0 0-1.3 2.2l.6 3.5a1 1 0 0 0 1 .8H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.1a1 1 0 0 0 1-.8l.6-3.5a2 2 0 0 0-1.3-2.2z"/>',
-  medal: '<circle cx="12" cy="8" r="7"/><polyline points="8.2 13.9 7 23 12 20 17 23 15.8 13.9"/>',
-  book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
-  quill: '<path d="M20.2 12.2a6 6 0 0 0-8.5-8.5L5 10.5V19h8.5zM16 8 2 22M17.5 15H9"/>',
-  cloud: '<path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>',
-  box: '<path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7zM3.3 7 12 12l8.7-5M12 22V12"/>',
-  heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.7 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.7 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/>',
-  star: '<polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/>',
-  waves: '<path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>',
-  clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
-  quote: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2zM8 8h8M8 12h5"/>',
+  food: '<path fill="currentColor" stroke="none" d="M216,40V224a8,8,0,0,1-16,0V176H152a8,8,0,0,1-8-8,268.75,268.75,0,0,1,7.22-56.88c9.78-40.49,28.32-67.63,53.63-78.47A8,8,0,0,1,216,40Zm-96.11-1.31a8,8,0,1,0-15.78,2.63L111.89,88H88V40a8,8,0,0,0-16,0V88H48.11l7.78-46.68a8,8,0,1,0-15.78-2.63l-8,48A8.17,8.17,0,0,0,32,88a48.07,48.07,0,0,0,40,47.32V224a8,8,0,0,0,16,0V135.32A48.07,48.07,0,0,0,128,88a8.17,8.17,0,0,0-.11-1.31Z"/>',
+  paw: '<path fill="currentColor" stroke="none" d="M240,108a28,28,0,1,1-28-28A28,28,0,0,1,240,108ZM72,108a28,28,0,1,0-28,28A28,28,0,0,0,72,108ZM92,88A28,28,0,1,0,64,60,28,28,0,0,0,92,88Zm72,0a28,28,0,1,0-28-28A28,28,0,0,0,164,88Zm23.12,60.86a35.3,35.3,0,0,1-16.87-21.14,44,44,0,0,0-84.5,0A35.25,35.25,0,0,1,69,148.82,40,40,0,0,0,88,224a39.48,39.48,0,0,0,15.52-3.13,64.09,64.09,0,0,1,48.87,0,40,40,0,0,0,34.73-72Z"/>',
+  leaf: '<path fill="currentColor" stroke="none" d="M223.45,40.07a8,8,0,0,0-7.52-7.52C139.8,28.08,78.82,51,52.82,94a87.09,87.09,0,0,0-12.76,49A101.72,101.72,0,0,0,46.7,175.2a4,4,0,0,0,6.61,1.43l85-86.3a8,8,0,0,1,11.32,11.32L56.74,195.94,42.55,210.13a8.2,8.2,0,0,0-.6,11.1,8,8,0,0,0,11.71.43l16.79-16.79c14.14,6.84,28.41,10.57,42.56,11.07q1.67.06,3.33.06A86.93,86.93,0,0,0,162,203.18C205,177.18,227.93,116.21,223.45,40.07Z"/>',
+  zap: '<path fill="currentColor" stroke="none" d="M213.85,125.46l-112,120a8,8,0,0,1-13.69-7l14.66-73.33L45.19,143.49a8,8,0,0,1-3-13l112-120a8,8,0,0,1,13.69,7L153.18,90.9l57.63,21.61a8,8,0,0,1,3,12.95Z"/>',
+  home: '<path fill="currentColor" stroke="none" d="M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z"/>',
+  type: '<path fill="currentColor" stroke="none" d="M200,156c0,6.5-7.33,12-16,12s-16-5.5-16-12,7.33-12,16-12S200,149.5,200,156ZM232,56V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56ZM143.37,172.88l-44-104a8,8,0,0,0-14.74,0l-44,104a8,8,0,0,0,14.74,6.24L66.84,152h50.32l11.47,27.12a8,8,0,0,0,14.74-6.24ZM216,124c0-15.44-14.36-28-32-28a34.86,34.86,0,0,0-20.78,6.68,8,8,0,0,0,9.56,12.83A18.84,18.84,0,0,1,184,112c8.56,0,15.8,5.36,16,11.76v8A35.24,35.24,0,0,0,184,128c-17.64,0-32,12.56-32,28s14.36,28,32,28a35.13,35.13,0,0,0,16.93-4.26A8,8,0,0,0,216,176ZM73.61,136h36.78L92,92.53Z"/>',
+  pin: '<path fill="currentColor" stroke="none" d="M128,16a88.1,88.1,0,0,0-88,88c0,75.3,80,132.17,83.41,134.55a8,8,0,0,0,9.18,0C136,236.17,216,179.3,216,104A88.1,88.1,0,0,0,128,16Zm0,56a32,32,0,1,1-32,32A32,32,0,0,1,128,72Z"/>',
+  compass: '<path fill="currentColor" stroke="none" d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm51.58,57.79-32,64a4.08,4.08,0,0,1-1.79,1.79l-64,32a4,4,0,0,1-5.37-5.37l32-64a4.08,4.08,0,0,1,1.79-1.79l64-32A4,4,0,0,1,179.58,81.79Z"/>',
+  cup: '<path fill="currentColor" stroke="none" d="M208,80H32a8,8,0,0,0-8,8v48a96.3,96.3,0,0,0,32.54,72H32a8,8,0,0,0,0,16H208a8,8,0,0,0,0-16H183.46a96.59,96.59,0,0,0,27-40.09A40,40,0,0,0,248,128v-8A40,40,0,0,0,208,80Zm24,48a24,24,0,0,1-17.2,23,95.78,95.78,0,0,0,1.2-15V97.38A24,24,0,0,1,232,120ZM112,56V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0Zm32,0V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0ZM80,56V24a8,8,0,0,1,16,0V56a8,8,0,0,1-16,0Z"/>',
+  sun: '<path fill="currentColor" stroke="none" d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm8,24a64,64,0,1,0,64,64A64.07,64.07,0,0,0,128,64ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/>',
+  chip: '<path fill="currentColor" stroke="none" d="M104,104h48v48H104Zm136,48a8,8,0,0,1-8,8H216v40a16,16,0,0,1-16,16H160v16a8,8,0,0,1-16,0V216H112v16a8,8,0,0,1-16,0V216H56a16,16,0,0,1-16-16V160H24a8,8,0,0,1,0-16H40V112H24a8,8,0,0,1,0-16H40V56A16,16,0,0,1,56,40H96V24a8,8,0,0,1,16,0V40h32V24a8,8,0,0,1,16,0V40h40a16,16,0,0,1,16,16V96h16a8,8,0,0,1,0,16H216v32h16A8,8,0,0,1,240,152ZM168,96a8,8,0,0,0-8-8H96a8,8,0,0,0-8,8v64a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8Z"/>',
+  flask: '<path fill="currentColor" stroke="none" d="M221.69,199.77,160,96.92V40h8a8,8,0,0,0,0-16H88a8,8,0,0,0,0,16h8V96.92L34.31,199.77A16,16,0,0,0,48,224H208a16,16,0,0,0,13.72-24.23Zm-90.08-42.91c-15.91-8.05-31.05-12.32-45.22-12.81l24.47-40.8A7.93,7.93,0,0,0,112,99.14V40h32V99.14a7.93,7.93,0,0,0,1.14,4.11L183.36,167C171.4,169.34,154.29,168.34,131.61,156.86Z"/>',
+  music: '<path fill="currentColor" stroke="none" d="M212.92,17.71a7.89,7.89,0,0,0-6.86-1.46l-128,32A8,8,0,0,0,72,56V166.1A36,36,0,1,0,88,196V102.25l112-28V134.1A36,36,0,1,0,216,164V24A8,8,0,0,0,212.92,17.71Z"/>',
+  dice: '<path fill="currentColor" stroke="none" d="M247.44,173.75a.68.68,0,0,0,0-.14L231.05,89.44c0-.06,0-.12,0-.18A60.08,60.08,0,0,0,172,40H83.89a59.88,59.88,0,0,0-59,49.52L8.58,173.61a.68.68,0,0,0,0,.14,36,36,0,0,0,60.9,31.71l.35-.37L109.52,160h37l39.71,45.09c.11.13.23.25.35.37A36.08,36.08,0,0,0,212,216a36,36,0,0,0,35.43-42.25ZM104,112H96v8a8,8,0,0,1-16,0v-8H72a8,8,0,0,1,0-16h8V88a8,8,0,0,1,16,0v8h8a8,8,0,0,1,0,16Zm40-8a8,8,0,0,1,8-8h24a8,8,0,0,1,0,16H152A8,8,0,0,1,144,104Zm84.37,87.47a19.84,19.84,0,0,1-12.9,8.23A20.09,20.09,0,0,1,198,194.31L167.8,160H172a60,60,0,0,0,51-28.38l8.74,45A19.82,19.82,0,0,1,228.37,191.47Z"/>',
+  people: '<path fill="currentColor" stroke="none" d="M64.12,147.8a4,4,0,0,1-4,4.2H16a8,8,0,0,1-7.8-6.17,8.35,8.35,0,0,1,1.62-6.93A67.79,67.79,0,0,1,37,117.51a40,40,0,1,1,66.46-35.8,3.94,3.94,0,0,1-2.27,4.18A64.08,64.08,0,0,0,64,144C64,145.28,64,146.54,64.12,147.8Zm182-8.91A67.76,67.76,0,0,0,219,117.51a40,40,0,1,0-66.46-35.8,3.94,3.94,0,0,0,2.27,4.18A64.08,64.08,0,0,1,192,144c0,1.28,0,2.54-.12,3.8a4,4,0,0,0,4,4.2H240a8,8,0,0,0,7.8-6.17A8.33,8.33,0,0,0,246.17,138.89Zm-89,43.18a48,48,0,1,0-58.37,0A72.13,72.13,0,0,0,65.07,212,8,8,0,0,0,72,224H184a8,8,0,0,0,6.93-12A72.15,72.15,0,0,0,157.19,182.07Z"/>',
+  shirt: '<path fill="currentColor" stroke="none" d="M247.59,61.22,195.83,33A8,8,0,0,0,192,32H160a8,8,0,0,0-8,8,24,24,0,0,1-48,0,8,8,0,0,0-8-8H64a8,8,0,0,0-3.84,1L8.41,61.22A15.76,15.76,0,0,0,1.82,82.48l19.27,36.81A16.37,16.37,0,0,0,35.67,128H56v80a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V128h20.34a16.37,16.37,0,0,0,14.58-8.71l19.27-36.81A15.76,15.76,0,0,0,247.59,61.22ZM35.67,112a.62.62,0,0,1-.41-.13L16.09,75.26,56,53.48V112Zm185.07-.14a.55.55,0,0,1-.41.14H200V53.48l39.92,21.78Z"/>',
+  medal: '<path fill="currentColor" stroke="none" d="M232,64H208V48a8,8,0,0,0-8-8H56a8,8,0,0,0-8,8V64H24A16,16,0,0,0,8,80V96a40,40,0,0,0,40,40h3.65A80.13,80.13,0,0,0,120,191.61V216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V191.58c31.94-3.23,58.44-25.64,68.08-55.58H208a40,40,0,0,0,40-40V80A16,16,0,0,0,232,64ZM48,120A24,24,0,0,1,24,96V80H48v32q0,4,.39,8ZM232,96a24,24,0,0,1-24,24h-.5a81.81,81.81,0,0,0,.5-8.9V80h24Z"/>',
+  book: '<path fill="currentColor" stroke="none" d="M240,56V200a8,8,0,0,1-8,8H160a24,24,0,0,0-24,23.94,7.9,7.9,0,0,1-5.12,7.55A8,8,0,0,1,120,232a24,24,0,0,0-24-24H24a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8H88a32,32,0,0,1,32,32v87.73a8.17,8.17,0,0,0,7.47,8.25,8,8,0,0,0,8.53-8V80a32,32,0,0,1,32-32h64A8,8,0,0,1,240,56Z"/>',
+  quill: '<path fill="currentColor" stroke="none" d="M232,32a8,8,0,0,0-8-8c-44.08,0-89.31,49.71-114.43,82.63A60,60,0,0,0,32,164c0,30.88-19.54,44.73-20.47,45.37A8,8,0,0,0,16,224H92a60,60,0,0,0,57.37-77.57C182.3,121.31,232,76.08,232,32ZM124.42,113.55q5.14-6.66,10.09-12.55A76.23,76.23,0,0,1,155,121.49q-5.9,4.94-12.55,10.09A60.54,60.54,0,0,0,124.42,113.55Zm42.7-2.68a92.57,92.57,0,0,0-22-22c31.78-34.53,55.75-45,69.9-47.91C212.17,55.12,201.65,79.09,167.12,110.87Z"/>',
+  cloud: '<path fill="currentColor" stroke="none" d="M160.06,40A88.1,88.1,0,0,0,81.29,88.67h0A87.48,87.48,0,0,0,72,127.73,8.18,8.18,0,0,1,64.57,136,8,8,0,0,1,56,128a103.66,103.66,0,0,1,5.34-32.92,4,4,0,0,0-4.75-5.18A64.09,64.09,0,0,0,8,152c0,35.19,29.75,64,65,64H160a88.09,88.09,0,0,0,87.93-91.48C246.11,77.54,207.07,40,160.06,40Z"/>',
+  box: '<path fill="currentColor" stroke="none" d="M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,120,47.65,76,128,32l80.35,44Zm8,99.64V133.83l80-43.78v85.76Z"/>',
+  heart: '<path fill="currentColor" stroke="none" d="M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.07,62.07,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z"/>',
+  star: '<path fill="currentColor" stroke="none" d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/>',
+  waves: '<path fill="currentColor" stroke="none" d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM197.2,176.87c-13.07,11.18-24.9,15.1-35.64,15.1-14.26,0-26.62-6.92-37.47-13-18.41-10.31-32.95-18.45-54.89.31a8,8,0,1,1-10.4-12.16c30.42-26,54.09-12.76,73.11-2.11,18.41,10.31,33,18.45,54.89-.31a8,8,0,0,1,10.4,12.16Zm0-44c-13.07,11.18-24.9,15.1-35.64,15.1-14.26,0-26.62-6.92-37.47-13-18.41-10.31-32.95-18.45-54.89.31a8,8,0,0,1-10.4-12.16c30.42-26,54.09-12.76,73.11-2.11,18.41,10.31,33,18.45,54.89-.31a8,8,0,1,1,10.4,12.16Zm0-44c-13.07,11.18-24.9,15.1-35.64,15.1-14.26,0-26.62-6.92-37.47-13-18.41-10.31-32.95-18.45-54.89.31A8,8,0,0,1,58.8,79.13c30.42-26,54.09-12.76,73.11-2.11,18.41,10.31,33,18.45,54.89-.31a8,8,0,1,1,10.4,12.16Z"/>',
+  clock: '<path fill="currentColor" stroke="none" d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm56,112H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48a8,8,0,0,1,0,16Z"/>',
+  quote: '<path fill="currentColor" stroke="none" d="M132,24A100.11,100.11,0,0,0,32,124v84a16,16,0,0,0,16,16h84a100,100,0,0,0,0-200Zm32,128H96a8,8,0,0,1,0-16h68a8,8,0,0,1,0,16Zm0-32H96a8,8,0,0,1,0-16h68a8,8,0,0,1,0,16Z"/>',
 };
 const CATEGORY_ICON = {
   Food: "food", Kitchen: "cup", Drink: "cup", Animals: "paw", Nature: "leaf", Action: "zap", Adventure: "compass",
@@ -1986,103 +2117,55 @@ const CATEGORY_ICON = {
   Emotion: "heart", Mind: "heart", Body: "heart", Health: "heart", Space: "star", Fantasy: "star",
   Abstract: "star", Ocean: "waves", Time: "clock",
 };
-const clueIcon = (name) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${CLUE_ICONS[name] ?? CLUE_ICONS.compass}</svg>`;
+const clueIcon = (name) => `<svg class="i" viewBox="0 0 256 256" aria-hidden="true">${CLUE_ICONS[name] ?? CLUE_ICONS.compass}</svg>`;
 
-function ordinal(index, length) {
-  if (index === length - 1) return "last";
-  return ["1st", "2nd", "3rd"][index] ?? `${index + 1}th`;
+/** What Hunch says when nothing else is happening. Often, nothing. */
+function stageLine(room) {
+  if (room.status !== "playing") return ["", "idle"];
+  if (room.insiderMode && !room.insider) return ["Waiting for everyone…", "think"];
+  const active = room.players[room.currentTurnIndex];
+  if (room.mode === "solo" || !active) return [room.guesses.length ? "" : "I'm thinking of a word…", "idle"];
+  if (room.mode === "online" && room.players.length < 2) return ["Nobody here yet. <b>Send the link!</b>", "think"];
+  if (room.mode === "online") return active.id === state.playerId ? ["<b>Your turn!</b>", "happy"] : ["Hmm…", "think"];
+  return [`<b>${escapeHtml(active.name)},</b> you're up!`, "happy"];
 }
 
-/** The face of a category card: what the word is about. */
-function categoryFace(category, pos) {
-  // A few words are filed under "Adjective", which would say it twice.
-  const plain = category === "Adjective" || category === "Adverb";
-  const title = plain ? "Describing" : category;
-  return {
-    wide: true,
-    say: plain ? "It's a describing word" : `It's to do with ${category}. ${pos}`,
-    html: `<span class="cc-icon">${clueIcon(CATEGORY_ICON[category])}</span>
-      <span class="cc-text"><strong>${escapeHtml(title)}</strong><em>${plain ? "word" : escapeHtml(pos.toLowerCase())}</em></span>`,
-  };
-}
-
-/** Every clue for this round: the free one (if any), then the three hints. */
-function clueCards(room) {
-  const cards = [];
-  const letterFace = (letter, note, say) => ({
-    letter: true, say,
-    html: `<strong class="cc-letter">${escapeHtml(letter)}</strong><em>${escapeHtml(note)}</em>`,
-  });
-  if (room.clue) {
-    const { category, pos, letter } = room.clue;
-    cards.push({
-      free: true, up: true,
-      ...(letter
-        ? {
-          wide: true, say: `It starts with ${letter}. ${pos}`,
-          html: `<span class="cc-icon is-letter">${escapeHtml(letter)}</span>
-            <span class="cc-text"><strong>Starts with ${escapeHtml(letter)}</strong><em>${escapeHtml(pos.toLowerCase())}</em></span>`,
-        }
-        : categoryFace(category, pos)),
-    });
-  }
-  for (let i = 0; i < 3; i += 1) {
-    const h = room.hints?.[i];
-    if (!h) { cards.push({ up: false, next: i === (room.hints?.length ?? 0), tier: i }); continue; }
-    if (h.letter) {
-      // In a blank-start thread the first hint also carries the word type.
-      const note = i === 0 && !room.clue ? h.text.split(" · ")[0].toLowerCase() : ordinal(h.letterIndex, room.wordLength);
-      cards.push({ up: true, ...letterFace(h.letter, note, h.text) });
-    } else if (i === 0) {
-      const [category, pos = ""] = h.text.split(" · ");
-      cards.push({ up: true, ...categoryFace(category, pos) });
-    } else {
-      cards.push({ up: true, say: h.text, html: `<span class="cc-glyph">${clueIcon("quote")}</span>` });
-    }
-  }
-  return cards;
-}
-
+/** The clue tag over the world, and how many hints are left. */
 function renderClues() {
   const room = state.room;
   if (!room) return;
-  $("btn-giveup").disabled = room.status !== "playing";
-  const deck = $("clue-deck");
-  const round = `${room.code}:${room.roundNumber}:${room.wordLength}:${Boolean(room.clue)}`;
-  const shown = room.hints?.length ?? 0;
-  const sig = `${round}:${shown}:${room.status}:${room.clue?.category ?? room.clue?.letter ?? ""}`;
-  if (state.clueSig === sig) return; // Unchanged: let any flip play out.
-  const dealing = state.clueRound !== round;
-  const prevShown = dealing ? shown : state.clueShown;
-  state.clueSig = sig;
-  state.clueRound = round;
-  state.clueShown = shown;
-
-  const cards = clueCards(room);
   const playing = room.status === "playing";
-  const lead = room.clue ? 1 : 0;
-  deck.innerHTML = cards.map((card, i) => {
-    const turned = card.up && (card.free ? dealing : i - lead >= prevShown);
-    const cls = ["cc", card.up ? "up" : "down", card.wide && "wide", card.letter && "letter", card.next && playing && "next",
-      dealing && "deal", turned && "turn"].filter(Boolean).join(" ");
-    const faces = `<span class="cc-in"><span class="cc-back">${
-      card.next ? `<svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg><em>Hint</em>` : `<svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg>`
-    }</span><span class="cc-front">${card.html ?? ""}</span></span>`;
-    if (card.up) return `<span class="${cls}" style="--i:${i}" role="img" aria-label="${escapeHtml(card.say)}">${faces}</span>`;
-    const label = card.next ? `Turn over a hint: ${hintTier(room, card.tier).label}` : `Hint ${card.tier + 1}, not ready yet`;
-    return `<button type="button" class="${cls}" style="--i:${i}" ${card.next && playing ? "data-next" : "disabled"} title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}">${faces}</button>`;
-  }).join("");
+  const shown = room.hints?.length ?? 0;
+  const round = `${room.code}:${room.roundNumber}:${room.wordLength}`;
+  const isNew = state.clueRound === round && shown > state.clueShown;
+  state.clueRound = round; state.clueShown = shown;
 
-  // The description needs room to be read, so it runs under the cards.
-  const line = $("clue-line");
-  const text = room.hints?.[1]?.text ?? "";
-  line.textContent = text;
-  line.classList.toggle("hidden", !text);
-  line.classList.toggle("in", shown >= 2 && prevShown < 2);
+  // Category (or, in a thread, the first letter), then the description.
+  const c = room.clue; const tier1 = room.hints?.[0];
+  const blankCategory = !c && tier1 && !tier1.letter ? tier1.text.split(" · ")[0] : null;
+  const category = c?.category ?? blankCategory;
+  const plain = category === "Adjective" || category === "Adverb";
+  const main = category ? (plain ? "A describing word" : category) : c?.letter ? `Starts with ${c.letter}` : tier1?.letter ? `Starts with ${tier1.letter}` : "";
+  const more = room.hints?.[1]?.text ?? "";
+  $("clue-tag").classList.toggle("hidden", !main && !more);
+  $("clue-icon").innerHTML = category ? clueIcon(CATEGORY_ICON[category]) : more && !main ? clueIcon("quote") : escapeHtml(c?.letter ?? tier1?.letter ?? "");
+  $("clue-main").textContent = main;
+  $("clue-more").textContent = more;
 
-  // Say what was just turned over.
-  const news = dealing ? (lead ? cards[0].say : "") : shown > prevShown ? cards[lead + shown - 1].say : "";
-  if (news) $("clue-live").textContent = news;
+  const left = 3 - room.hintsRevealed;
+  const btn = $("btn-hint");
+  btn.classList.toggle("hidden", !playing);
+  btn.classList.toggle("spent", left <= 0);
+  $("hint-icon").src = `/icons/3d/${left > 0 ? "hint" : "giveup"}.webp`;
+  $("hint-left").textContent = left > 0 ? String(left) : "";
+  btn.setAttribute("aria-label", left > 0 ? `Get a hint: ${hintTier(room, room.hintsRevealed).label}. ${left} left` : "Give up and see the word");
+  btn.title = btn.getAttribute("aria-label");
+  if (isNew) {
+    const h = room.hints[shown - 1];
+    $("clue-live").textContent = h.text;
+    buddy.onHint(h.text.replace(/"/g, ""), Boolean(h.letter));
+    $("clue-tag").classList.remove("pop"); void $("clue-tag").offsetWidth; $("clue-tag").classList.add("pop");
+  }
 }
 
 // What each hint gives, in order. Used by the cards and the give-up sheet.
@@ -2111,7 +2194,7 @@ async function useHint() {
       body: JSON.stringify({ playerToken: state.playerToken }),
     });
     handleIncomingRoomState(res.room);
-    playTone(620, 0.08, "triangle", 0.04);
+    keys.keySound("pull");
     setTimeout(() => playTone(880, 0.1, "triangle", 0.035), 90);
     if (navigator.vibrate) navigator.vibrate(12);
     return true;
@@ -2156,9 +2239,22 @@ function ghostLetters(room) {
   return out;
 }
 
+/** Tells the 3D world what's on the board. The flat one stays for fallback. */
+function syncWorld(revealing = false) {
+  const room = state.room; const world = buddy.live();
+  if (!room || !world) return;
+  if (!revealing && buddy.sheetOpen()) return; // A sheet has the stage; we'll catch up when it closes.
+  world.board({
+    key: `${room.code}:${room.roundNumber}:${room.wordLength}`, cols: room.wordLength, rows: room.guesses,
+    live: room.status === "playing", revealing, input: state.currentInput, ghosts: ghostLetters(room),
+    players: room.mode === "solo" ? 1 : room.players.length, turn: room.currentTurnIndex,
+  });
+}
+
 function renderBoard(opts = {}) {
   const room = state.room;
   if (!room) return;
+  syncWorld(Boolean(opts.hideEvalForGuessId));
 
   const cols = room.wordLength;
   const showRowTags = room.mode !== "solo" && (room.maxPlayers || room.players.length) > 1;
@@ -2251,6 +2347,7 @@ function updateActiveRowUI(popIndex = -1) {
     return;
   }
   const ghosts = ghostLetters(room);
+  buddy.live()?.letters(state.currentInput, ghosts);
   const tiles = activeRow.children;
   for (let c = 0; c < room.wordLength; c++) {
     const tile = tiles[c];
@@ -2284,13 +2381,11 @@ function renderKeyboard() {
   const canType = canCurrentUserAct();
   keyboardEl.classList.toggle("disabled", !canType);
 
-  keyboardEl.querySelectorAll(".kb-key").forEach((keyEl) => {
-    const key = keyEl.dataset.key;
-    keyEl.classList.remove("t-correct", "t-present", "t-absent");
-    if (key && key.length === 1 && kbMap[key]) {
-      keyEl.classList.add(`t-${kbMap[key]}`);
-    }
-  });
+  // A letter found this round gets a new keycap, fitted by hand. A fresh
+  // round or a page load just shows the keys as they are.
+  const round = `${room.code}:${room.roundNumber}`;
+  keys.colourKeys(keyboardEl, kbMap, { swap: state.kbRound === round && room.status === "playing" && !document.documentElement.classList.contains("folding") });
+  state.kbRound = round;
   const enterBtn = $("kb-enter");
   if (enterBtn) {
     enterBtn.classList.toggle("ready", canType && state.currentInput.length === room.wordLength);
@@ -2304,6 +2399,9 @@ function syncRoomSettingsToggles() {
   // Your own preference outside a game; the room's setting inside one.
   $("set-clue").checked = room ? room.startClue !== false : state.prefs.startClue;
   $("set-clue-row").classList.toggle("hidden", Boolean(room?.daily));
+  $("btn-complexity").classList.toggle("hidden", !room || Boolean(room.thread));
+  $("btn-giveup").classList.toggle("hidden", room?.status !== "playing");
+  $("btn-emote").classList.toggle("hidden", room?.mode !== "online" || room.players.length < 2);
   if (!room) {
     progRow.classList.add("hidden");
     hardRow.classList.add("hidden");
@@ -2333,7 +2431,7 @@ function renderRoundScores(room) {
           <div class="mrb-row${rank === 0 && p.score > 0 ? " first" : ""}" style="animation-delay:${0.1 + rank * 0.05}s">
             <span class="mrb-left">
               <span class="mrb-rank">${rank + 1}</span>
-              <span class="roster-dot" style="background:${color}">${escapeHtml(p.name.slice(0, 1).toUpperCase())}</span>
+              ${playerFace(p.index, p.name, color)}
               <span>${escapeHtml(p.name)}</span>
             </span>
             <strong>${p.score}</strong>
@@ -2359,6 +2457,7 @@ function renderRoundScores(room) {
 }
 
 function showRoundEndModal(room) {
+  state.celebrating = false;
   recordSoloRound(room);
   $("btn-round-stats").classList.toggle("hidden", room.mode !== "solo");
   const isWon = room.status === "won";
@@ -2424,6 +2523,8 @@ function showRoundEndModal(room) {
     $("btn-next-round").querySelector("span").textContent = "Play again";
   }
   openModal("modal-round-end");
+  buddy.celebrate(room);
+  scheduleKeep();
 }
 
 /** One neutral line about who stepped away on their own turn, if anyone did. */
@@ -2452,6 +2553,7 @@ function syncRoundEndLayout(room) {
   if (!card || !room) return;
   card.classList.toggle("solo-round", room.mode === "solo");
   card.classList.toggle("theme-pending", Boolean(room.thread && room.thread.phase === "theme"));
+  card.classList.toggle("voting", Boolean(room.insider?.phase === "vote" || room.thread?.phase === "theme"));
 }
 
 function renderNextLengthPills() {
@@ -2486,18 +2588,15 @@ function handleKeyInput(key) {
 
   if (!canCurrentUserAct()) {
     const active = room.players[room.currentTurnIndex];
-    showToast(
-      active ? `Hang on, it's ${active.name}'s turn` : "Waiting for players to join",
-      1600,
-    );
+    buddy.say(active ? `Hang on, it's <b>${escapeHtml(active.name)}</b>'s turn.` : "Waiting for someone to join…", { mood: "smug", ms: 1800 });
     return;
   }
 
   if (key === "BACKSPACE") {
     if (state.currentInput.length > 0) {
       state.currentInput = state.currentInput.slice(0, -1);
-      playTone(220, 0.03, "sine", 0.02);
       updateActiveRowUI();
+      buddy.onType($("active-board-row")?.children[Math.max(0, state.currentInput.length - 1)], state.currentInput.length, 99);
       sendTypingUpdate();
     }
     return;
@@ -2511,8 +2610,8 @@ function handleKeyInput(key) {
   if (/^[A-Z]$/.test(key) && state.currentInput.length < room.wordLength) {
     const idx = state.currentInput.length;
     state.currentInput += key;
-    playTone(340, 0.03, "sine", 0.02);
     updateActiveRowUI(idx);
+    buddy.onType($("active-board-row")?.children[idx], state.currentInput.length, room.wordLength);
     sendTypingUpdate();
   }
 }
@@ -2525,7 +2624,7 @@ function triggerRowShake(msg) {
     activeRow.classList.add("shake");
   }
   playTone(150, 0.11, "sawtooth", 0.03);
-  showToast(msg, 1800);
+  buddy.onInvalid(msg);
 }
 
 async function submitCurrentGuess() {
@@ -2729,7 +2828,7 @@ function cancelRandomMatch() {
 /** Marks when the setup is taller than the screen (its start button pinned). */
 function syncLobbyOverflow() {
   const lobbyOn = !lobbyView.classList.contains("hidden") && !document.body.classList.contains("on-cover");
-  const over = lobbyOn && document.documentElement.scrollHeight > window.innerHeight + 2;
+  const over = lobbyOn && !document.documentElement.classList.contains("under") && document.documentElement.scrollHeight > window.innerHeight + 2;
   document.body.classList.toggle("lobby-overflow", over);
 }
 
@@ -2851,8 +2950,7 @@ function renderLocalNamesInputs() {
     wrap.style.animationDelay = `${i * 0.04}s`;
     wrap.innerHTML = `
       <label for="local-p${i + 1}-name">
-        <span class="dot" style="--c:${color}"></span>
-        Player ${i + 1}
+        ${playerFace(i, `P${i + 1}`, color)}<span class="sr-only">Player ${i + 1}</span>
       </label>
       <input id="local-p${i + 1}-name" type="text" maxlength="20" placeholder="Player ${i + 1}" />
     `;
@@ -2877,7 +2975,8 @@ function syncTwist(insiderAvailable) {
     b.setAttribute("aria-checked", String(b.dataset.twist === twist));
   });
   $("twist-note").textContent = TWIST_NOTES[twist];
-  updateGlider(document.querySelector(".twist-seg"));
+  $("rules-icon").src = `/icons/3d/${twist}.webp`;
+  $("rules-name").textContent = { classic: "Classic", thread: "Thread", insider: "Insider" }[twist];
 }
 
 function updateLobbyUIState() {
@@ -2925,6 +3024,11 @@ function updateLobbyUIState() {
   if (!insiderAvailable) $("opt-insider").checked = false;
 
   syncTwist(insiderAvailable);
+  $("more-options").classList.toggle("hidden", $("opt-thread").checked);
+  $("more-summary").textContent = $("opt-thread").checked ? "5 words" : `${state.selectedLength} letters${$("opt-hardmode").checked ? ", hard" : ""}`;
+  // Your name matters once someone else is playing.
+  document.querySelector(".name-tag").classList.toggle("hidden", tab === "solo" || (isLocal && tab !== "join"));
+  $("btn-fewer").disabled = state.multiCount <= 3; $("btn-more").disabled = state.multiCount >= 8;
 
   const label = $("btn-start-label");
   if (isRandom) {
@@ -2972,18 +3076,17 @@ function setupEventListeners() {
     tab.addEventListener("click", () => {
       if (state.activeTab === tab.dataset.tab) return;
       state.activeTab = tab.dataset.tab;
+      if (!document.body.classList.contains("on-cover") && !state.room) buddy.lobbyLine(state.activeTab);
       updateLobbyUIState();
     });
   });
 
   // Multi Player Count Pills (3..8)
-  document.querySelectorAll(".count-pill").forEach((pill) => {
-    pill.addEventListener("click", () => {
-      state.multiCount = Number(pill.dataset.count);
-      document.querySelectorAll(".count-pill").forEach((p) => p.classList.toggle("active", p === pill));
-      updateLobbyUIState();
-    });
-  });
+  const people = (by) => { state.multiCount = Math.max(3, Math.min(8, state.multiCount + by)); updateLobbyUIState(); buddy.place(); buddy.say(by > 0 ? "Room for one more!" : "Cosy!", { mood: "happy", ms: 1400 }); };
+  $("btn-fewer").addEventListener("click", () => people(-1));
+  $("btn-more").addEventListener("click", () => people(1));
+  $("shared-create-options").addEventListener("click", () => openModal("modal-rules"));
+  for (const id of ["opt-progressive", "opt-hardmode"]) $(id).addEventListener("change", updateLobbyUIState);
 
   // Connection Style Pills (Share Link vs Same Device)
   document.querySelectorAll(".conn-pill").forEach((pill) => {
@@ -3213,11 +3316,10 @@ function setupEventListeners() {
   });
 
   // Hints & Give Up
-  $("clue-deck").addEventListener("click", async (e) => {
-    const card = e.target.closest("[data-next]");
-    if (!card || card.disabled) return;
-    card.disabled = true; // One tap, one hint.
-    if (!(await useHint())) card.disabled = false;
+  $("btn-hint").addEventListener("click", async (e) => {
+    const b = e.currentTarget; b.blur();
+    if (state.room?.hintsRevealed >= 3) { openGiveUpSheet(); return; }
+    b.disabled = true; await useHint(); b.disabled = false; // One tap, one hint.
   });
 
   $("turn-clock").addEventListener("click", (e) => { e.currentTarget.blur(); clockAction("pause"); });
@@ -3261,6 +3363,7 @@ function setupEventListeners() {
 
   $("btn-giveup").addEventListener("click", (e) => {
     e.currentTarget.blur();
+    closeModal("modal-settings");
     openGiveUpSheet();
   });
 
@@ -3470,11 +3573,7 @@ function setupEventListeners() {
     if (!state.room) return;
     const daily = state.room.daily && state.room.thread?.phase === "done" ? dailyResult(state.room.daily.date) : null;
     if (daily) { shareDaily(daily); return; }
-    const text = `${buildEmojiSummary(state.room)}\n${location.origin}`;
-    if (navigator.share && matchMedia("(pointer: coarse)").matches) {
-      try { await navigator.share({ text }); return; } catch { /* cancelled: fall through to copy */ }
-    }
-    copyText(text, "Result copied, without spoilers");
+    shareRound(state.room);
   });
 
   // Settings Toggles
@@ -3486,6 +3585,15 @@ function setupEventListeners() {
   $("set-sound").addEventListener("change", (e) => {
     state.prefs.sound = e.target.checked;
     localStorage.setItem("wd_sound", state.prefs.sound ? "1" : "0");
+  });
+  document.querySelectorAll("[data-amb-toggle]").forEach((b) => b.addEventListener("click", (e) => {
+    setAmbience(!state.prefs.ambience); triggerHaptic(8);
+    if (e.detail) b.blur(); // so Enter still sends your guess
+  }));
+  document.querySelectorAll(".amb-range").forEach((r) => {
+    // All the way down is off, and remembers where you were.
+    r.addEventListener("input", () => { const v = Number(r.value); setAmbience(v > 0, v || state.prefs.volume); });
+    r.addEventListener("pointerup", () => r.blur());
   });
 
   $("set-progressive").addEventListener("change", async (e) => {
@@ -3588,8 +3696,7 @@ function setupEventListeners() {
     if (!keyBtn) return;
     e.preventDefault();
     lastTouchKeyAt = Date.now();
-    keyBtn.classList.add("pressing");
-    setTimeout(() => keyBtn.classList.remove("pressing"), 110);
+    keys.pressKey(keyBtn);
     showKeyBubble(keyBtn);
     triggerHaptic(8);
     handleKeyInput(keyBtn.dataset.key);
@@ -3600,6 +3707,7 @@ function setupEventListeners() {
     const keyBtn = e.target.closest(".kb-key");
     if (!keyBtn) return;
     keyBtn.blur();
+    keys.pressKey(keyBtn);
     triggerHaptic(6);
     handleKeyInput(keyBtn.dataset.key);
   });
@@ -3616,6 +3724,9 @@ function setupEventListeners() {
     const tag = document.activeElement?.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA") return;
 
+    // Typing on a real keyboard presses the one on screen too.
+    const name = e.key === "Backspace" ? "BACKSPACE" : e.key === "Enter" ? "ENTER" : e.key.toUpperCase();
+    if (!e.repeat) { const el = keyboardEl.querySelector(`[data-key="${CSS.escape(name)}"]`); if (el) keys.pressKey(el); }
     if (e.key === "Backspace") {
       e.preventDefault();
       handleKeyInput("BACKSPACE");
@@ -3648,7 +3759,6 @@ const cameFromPortfolio = (() => {
   }
 })();
 
-let coverDemoTimer = null;
 
 function showCover() {
   document.body.classList.add("on-cover");
@@ -3663,14 +3773,14 @@ function showCover() {
   const done = dailyResult(localDate());
   const inProgress = !done && localStorage.getItem(`gw_daily_room_${localDate()}`);
   $("cover-daily-label").textContent = done
-    ? `Daily Thread #${number} done · share it`
-    : `${inProgress ? "Continue" : "Play"} today's Daily Thread #${number}`;
-  runCoverDemo();
+    ? "Share daily"
+    : inProgress ? "Continue" : "Daily";
+  $("btn-cover-daily").setAttribute("aria-label", `Daily Thread #${number}`);
+  requestAnimationFrame(() => { buddy.place(); buddy.coverLine(); });
 }
 
 function leaveCover(then) {
   sessionStorage.setItem("gw_entered", "1");
-  stopCoverDemo();
   const toLobby = () => {
     document.body.classList.remove("on-cover");
     $("cover-view").classList.add("hidden");
@@ -3679,6 +3789,7 @@ function leaveCover(then) {
     $("btn-cover").classList.remove("hidden");
     renderDailyCard();
     updateGlider(document.querySelector(".mode-tabs"), true);
+    requestAnimationFrame(() => { buddy.place(); if (!state.room) buddy.lobbyLine(state.activeTab); });
   };
   // Going straight into a game (the Daily shortcut): swap screens now, so
   // the game's own transition isn't undone by a late cover-to-lobby swap.
@@ -3688,74 +3799,6 @@ function leaveCover(then) {
   } else {
     withTransition(toLobby);
   }
-}
-
-// The demo: Alok plays CRANE, then Maya solves BRAVE. Then it starts over.
-const COVER_DEMO = [
-  { word: "CRANE", marks: "accac".split("") },
-  { word: "BRAVE", marks: "ccccc".split("") },
-];
-
-function stopCoverDemo() {
-  clearTimeout(coverDemoTimer);
-  coverDemoTimer = null;
-}
-
-function runCoverDemo() {
-  stopCoverDemo();
-  const demo = document.querySelector(".cover-demo");
-  if (!demo || getComputedStyle(demo).display === "none") return;
-  const rows = demo.querySelectorAll(".cd-row");
-  const reset = () => {
-    demo.classList.remove("won");
-    rows.forEach((row) => {
-      row.classList.remove("active");
-      row.querySelectorAll("i").forEach((t) => { t.textContent = ""; t.className = ""; });
-    });
-  };
-  const settle = () => {
-    rows.forEach((row, r) => {
-      row.querySelectorAll("i").forEach((t, i) => {
-        t.textContent = COVER_DEMO[r].word[i];
-        t.className = COVER_DEMO[r].marks[i];
-      });
-    });
-    rows[1].classList.add("active");
-    demo.classList.add("won");
-  };
-  if (reduceMotion.matches) { reset(); settle(); return; }
-
-  const steps = [];
-  const at = (ms, fn) => steps.push([ms, fn]);
-  let t = 300;
-  at(t, reset);
-  COVER_DEMO.forEach(({ word, marks }, r) => {
-    t += 300;
-    at(t, () => { rows.forEach((row, i) => row.classList.toggle("active", i === r)); });
-    [...word].forEach((ch, i) => {
-      t += 170;
-      at(t, () => { const tile = rows[r].querySelectorAll("i")[i]; tile.textContent = ch; tile.className = "filled"; });
-    });
-    t += 380;
-    [...word].forEach((_, i) => {
-      const flipAt = t + i * 140;
-      at(flipAt, () => { rows[r].querySelectorAll("i")[i].className = "flip"; });
-      at(flipAt + 210, () => { rows[r].querySelectorAll("i")[i].className = `flip ${marks[i]}`; });
-    });
-    t += word.length * 140 + 500;
-  });
-  at(t, () => demo.classList.add("won"));
-  t += 2600;
-
-  const start = performance.now();
-  let next = 0;
-  const tick = () => {
-    const elapsed = performance.now() - start;
-    while (next < steps.length && steps[next][0] <= elapsed) { steps[next][1](); next += 1; }
-    if (next < steps.length) coverDemoTimer = setTimeout(tick, 40);
-    else coverDemoTimer = setTimeout(runCoverDemo, 200);
-  };
-  coverDemoTimer = setTimeout(tick, 0);
 }
 
 const PLAYER_NAME_FIELDS = "#solo-p1-name, #online-p1-name, #join-p2-name, #invite-player-name, #local-p1-name";
@@ -3794,19 +3837,21 @@ function packKeep() {
   }
   const st = loadStats();
   const packedStats = st.played ? [st.played, st.won, st.cur, st.best, st.dist.join("."), st.last].join("|") : "";
-  return JSON.stringify({ v: 1, n: localStorage.getItem("wd_player_name") || "", d: days, s: packedStats });
+  return JSON.stringify({ v: 1, n: localStorage.getItem("wd_player_name") || "", d: days, s: packedStats, l: "playground", h: [buddy.loadProgress().xp, buddy.loadProgress().hat] });
 }
 
 function scheduleKeep() {
   clearTimeout(keepTimer);
-  keepTimer = setTimeout(() => {
-    fetch("/api/keep", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ data: packKeep() }),
-      keepalive: true,
-    }).catch(() => {});
-  }, 600);
+  keepTimer = setTimeout(sendKeep, 600);
+}
+function sendKeep() {
+  clearTimeout(keepTimer);
+  fetch("/api/keep", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ data: packKeep() }),
+    keepalive: true,
+  }).catch(() => {});
 }
 
 async function restoreKeep() {
@@ -3816,6 +3861,8 @@ async function restoreKeep() {
     if (!data) return false;
     const kept = JSON.parse(data);
     let changed = false;
+    // A cleared browser forgets which look you chose; the cookie remembers.
+    if (window.gwFirstLook && (kept.l === "paper" || kept.l === "playground")) localStorage.setItem("gw_look", kept.l);
     if (kept.n && !localStorage.getItem("wd_player_name")) {
       localStorage.setItem("wd_player_name", kept.n);
       fillPlayerName(kept.n);
@@ -3830,6 +3877,11 @@ async function restoreKeep() {
         }));
         changed = true;
       }
+    }
+    if (Array.isArray(kept.h) && kept.h[0] > buddy.loadProgress().xp) {
+      buddy.saveProgress({ ...buddy.loadProgress(), xp: Number(kept.h[0]) || 0, hat: kept.h[1] || "none" });
+      buddy.renderLevel();
+      changed = true;
     }
     for (const [date, packed] of Object.entries(kept.d || {})) {
       if (localStorage.getItem(`gw_daily_result_${date}`)) continue;
@@ -3867,14 +3919,57 @@ async function init() {
   if (["localhost", "127.0.0.1"].includes(location.hostname)) {
     $("about-link").href = "http://localhost:4321/ideas/guesswork";
   }
+  keys.initKeys(keyboardEl, { soundOn: () => state.prefs.sound });
+  ambience.init(() => ({
+    on: state.prefs.ambience,
+    volume: state.prefs.volume,
+    dark: document.documentElement.dataset.theme === "dark",
+    // Fewer notes and half as loud while there's a word to think about.
+    hush: state.room?.status === "playing" && document.body.classList.contains("in-game"),
+    low: $("pause-cover").classList.contains("open"),
+  }), keys.context);
+  keys.onHaptic(triggerHaptic);
+  keys.makeTactile();
+  // Rendered while the page is quiet, so the first win is instant.
+  addEventListener("pointerdown", () => setTimeout(() => { fanfare.prepare("win"); fanfare.prepare("grand"); fanfare.prepare("other"); nature.prepare(true); nature.prepare(false); }, 2500), { once: true, passive: true });
   setupEventListeners();
+  buddy.init({
+    state, flipSky, tone: playTone, haptic: triggerHaptic, sync: () => syncWorld(), snap: () => keys.keySound("snap"),
+    keyPoint(ch) { const r = keyboardEl.querySelector(`[data-key="${ch}"]`)?.getBoundingClientRect(); return r?.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; },
+    onLand(i, status) {
+      playTone(status === "correct" ? fanfare.CLIMB[i] : status === "present" ? fanfare.CLIMB[i] / 2 : 196, status === "absent" ? 0.07 : 0.2, "triangle", status === "absent" ? 0.03 : 0.05);
+      keys.keySound("down", null, 0.5);
+      triggerHaptic(status === "correct" ? 16 : 7);
+    },
+    onReady() {
+      keys.setHandPictures(buddy.handPictures());
+      if (state.room) renderPlayersStrip();
+    },
+  });
   updateLobbyUIState();
   renderDailyCard();
   updateGlider(document.querySelector(".mode-tabs"), true);
   document.fonts?.ready.then(() => updateGlider(document.querySelector(".mode-tabs"), true));
   window.addEventListener("resize", () => document.querySelectorAll(".segmented").forEach((seg) => updateGlider(seg, true)));
   darkQuery.addEventListener("change", () => { if (state.prefs.theme === "system") applyThemePrefs(); });
-  $("btn-enter").addEventListener("click", () => leaveCover());
+  const openTab = (name) => document.querySelector(`.mode-tab[data-tab="${name}"]`)?.click();
+  $("btn-enter").addEventListener("click", () => { openTab("duo"); leaveCover(); });
+  // Solo is one tap: straight into a word.
+  $("btn-cover-solo").addEventListener("click", () => leaveCover(() => { openTab("solo"); $("btn-start-game").click(); }));
+  for (const id of ["btn-level", "btn-cover-level", "btn-den-row"]) {
+    $(id).addEventListener("click", () => {
+      buddy.renderDen(); closeModal("modal-settings"); openModal("modal-den");
+    });
+  }
+  $("btn-emote").addEventListener("click", () => {
+    const open = $("emote-tray").classList.toggle("hidden");
+    $("btn-emote").setAttribute("aria-expanded", String(!open));
+  });
+  $("emote-tray").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (state.ws?.readyState === WebSocket.OPEN) state.ws.send(JSON.stringify({ type: "reaction", emoji: b.textContent }));
+    $("emote-tray").classList.add("hidden"); $("btn-emote").setAttribute("aria-expanded", "false");
+  });
   $("btn-cover-daily").addEventListener("click", () => leaveCover(() => {
     const done = dailyResult(localDate());
     if (done) shareDaily(done); else startDaily();
@@ -3886,7 +3981,7 @@ async function init() {
       leaveCover();
     }
   });
-  window.addEventListener("resize", () => { if (document.body.classList.contains("on-cover") && !coverDemoTimer) runCoverDemo(); });
+  window.addEventListener("resize", () => {  });
   // Watch the setup's height: switching modes or toggles can make it overflow.
   new ResizeObserver(syncLobbyOverflow).observe(lobbyView);
   window.addEventListener("resize", syncLobbyOverflow);
@@ -3918,6 +4013,31 @@ async function init() {
   });
   await loadServerInfo();
   await checkInitialRoomQuery();
+  await landLook();
+}
+
+// ---------- Paper and Playground ----------
+// One game with two looks, and a fold between them: see /look.js.
+Object.assign(window.Look.page, {
+  async settle() { if (!$("modal-settings").classList.contains("hidden")) { closeModal("modal-settings"); await new Promise((r) => setTimeout(r, 420)); } },
+  tiles: () => buddy.live()?.tiles() ?? [],
+  fold: () => buddy.live()?.fold(),
+  unfold: () => buddy.live()?.unfold(),
+  audio: () => keys.stage(),
+  carry: () => ({ input: state.currentInput, tab: state.activeTab, cover: document.body.classList.contains("on-cover") }),
+  keep: () => sendKeep(),
+});
+/** Coming from the other look: pick up where you were, then uncover the page. */
+async function landLook() {
+  const { arriving, carried } = window.Look;
+  if (!arriving) {  return; }
+  if (carried?.cover && !state.room) showCover();
+  else if (!state.room && carried?.tab) document.querySelector(`.mode-tab[data-tab="${carried.tab}"]`)?.click();
+  if (state.room?.status === "playing" && carried?.input && canCurrentUserAct()) { state.currentInput = carried.input.slice(0, state.room.wordLength); renderBoard(); updateActiveRowUI(); }
+  const world = await buddy.ready; buddy.place();
+  if (!world) { window.Look.land([]); return; }
+  world.flat(); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  window.Look.land(world.tiles(), () => world.unfold());
 }
 
 init();

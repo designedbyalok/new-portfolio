@@ -37,3 +37,84 @@ storage. Idle rooms are cleared after six hours by an alarm.
 
 `server.ts` (Bun) is for local development; the old Fly.io and Docker files are
 kept in case the game ever needs a regular server again.
+
+## The world, the keyboard and the glove
+
+Every guess is a floor of a tower, and the whole interface sits over one 3D scene.
+
+- `client/` is the 3D part (Three.js): `world.js` (sky, scenery, blocks, camera, the hopping reveal),
+  `hunch.js` (the character and hats) and `hand.js` (the glove). `bun run build:play` bundles it to
+  `public/vendor/play.js`, which loads after the first screen. Without WebGL the flat board is used.
+  The scenery is lively on menus and wins, and quiet during a round.
+- `public/buddy.js` is Hunch's behaviour: what he says, the scene above each sheet, levels and hats.
+- `public/keys.js` is the mechanical keyboard. Key presses in `public/sounds/keys.wav` are keyboard
+  sounds from [Mechvibes](https://mechvibes.com) by Hai Nguyen,
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), cut by `scripts/make-key-sounds.py`. The
+  cap-pull and cap-snap are synthesised.
+- `public/play.css` (colours, type, keyboard) and `public/world.css` (layout over the scene) load after
+  `styles.css`.
+
+### Paper and Playground
+
+One game, two looks. Playground (`public/`) is the 3D world at `/`; Paper
+(`public/paper/`) is the flat version at `/paper/`. They use the same server, rooms,
+words and saved progress, so a player can change mid-round, and friends in one room can
+each use their own. `public/look.js` is loaded by both: it holds the folding
+transition, the cards in the menu and Hunch's one-time peek. A short script at the top
+of `public/index.html` picks the look: your last choice, Paper for anyone who played
+before Playground existed, and Playground for everyone else if the device has WebGL.
+Always share `/` links, never `/paper/`. Rule changes belong in `src/`; a fix to
+`app.js` may be needed in both folders.
+
+### iPhone: behind Safari's bars
+
+From iOS 26, Safari draws its status bar and toolbar over the page, but covers
+`position: fixed` content there with a flat colour. So on iPhones nothing that
+touches an edge is fixed: `Look.park()` adds `<html class="under">`, makes the page
+slightly taller than the screen, parks it at 100px and locks it, and the world
+(`gwBleed`), panels, sheets and keyboard run past both ends. The styles are at the end of
+`world.css` and `paper/styles.css`; a new `position: fixed` element that touches an edge
+must be added to the list in each. View transitions can't reach behind the bars, so
+they're skipped there. Test in the iOS Simulator; browser emulators don't show any of it.
+
+### Words
+
+`npm run build:words` writes `data/puzzles.json` (the answers) and
+`data/dictionary.json` (what counts as a guess). Guesses come from the system word
+list, [SCOWL](http://wordlist.aspell.net/) through `wordlist-english`, and
+`word-list`; the last two are dev dependencies and don't ship. Modern words, food and
+places that those lists lack go in `scripts/wordbank_guesses.py`. They're never answers.
+
+### Background sound
+
+`public/ambience.js` plays a breeze, birds and soft keys by day, and crickets and
+slower keys at night. It's written live from simple tones, so it never loops and
+downloads nothing. It starts after the first tap (browsers require one), halves
+during a round, stops when the tab is hidden, and has its own
+switch and volume (in the menu, and beside Settings on wide screens), apart from the
+game's effects.
+
+### Icons and link preview
+
+Big icons are 3D toys in `public/icons/3d`, modelled in `client/icons3d.js` (the turning toys on the cards use the same models; to photograph them, bundle it, open
+it in a browser and save what `shoot(name)` returns). Small ones are
+[Phosphor](https://phosphoricons.com) (MIT), placed into the page by `scripts/make-icons.mjs`.
+
+`scripts/make-brand-assets.mjs` draws the app icons (Hunch's face). The link preview, `public/og.png`, is a
+photo taken inside the world. To retake it, open the game locally in light mode and run this in the
+console, then save the picture that opens:
+
+```js
+const { live } = await import("/buddy.js");
+const row = (word, kinds) => [...word].map((ch, i) => [kinds[i], ch]);
+const shot = live().postcard(1200, 630, [
+  row("WORK", ["purple", "correct", "present", "correct"]),
+  row("GUESS", ["correct", "purple", "present", "correct", "purple"]),
+], { fill: 0.94, top: 0.05, floor: 0.93, friends: [
+  { color: 1, x: -3.95, y: 1.75, balloon: "#3b8bff", s: 0.54 },
+  { color: 2, x: 3.95, y: 2.1, balloon: "#ff5c8a", s: 0.54 },
+] });
+shot.toBlob((b) => open(URL.createObjectURL(b)));
+```
+
+Raise the `?v=` on the image address in `index.html` when it changes, so chat apps fetch the new one.
