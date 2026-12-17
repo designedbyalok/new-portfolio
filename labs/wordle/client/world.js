@@ -351,15 +351,17 @@ export function createWorld({ onLand } = {}) {
     renderer.setPixelRatio(1); renderer.setSize(size, size, false); renderer.setClearColor(0, 0); draw();
     const url = canvas.toDataURL("image/webp", 0.9); resize(); return url;
   }
+  // Between the browser's bars, which isn't always innerHeight: see park() in /look.js.
+  function tall() { return globalThis.gwHeight || innerHeight; }
   const v3 = new Vector3(); let bleed = { top: 0, bottom: 0 };
-  function project(x, y, z) { v3.set(x, y, z).project(camera); return { x: (v3.x * 0.5 + 0.5) * innerWidth, y: (-v3.y * 0.5 + 0.5) * (innerHeight + bleed.top + bleed.bottom) - bleed.top }; }
-  function unproject(px, py, z) { v3.set((px / innerWidth) * 2 - 1, -((py + bleed.top) / (innerHeight + bleed.top + bleed.bottom)) * 2 + 1, 0.5).unproject(camera).sub(camera.position).normalize(); const t = (z - camera.position.z) / v3.z; return camera.position.clone().addScaledVector(v3, t); }
+  function project(x, y, z) { v3.set(x, y, z).project(camera); return { x: (v3.x * 0.5 + 0.5) * innerWidth, y: (-v3.y * 0.5 + 0.5) * (tall() + bleed.top + bleed.bottom) - bleed.top }; }
+  function unproject(px, py, z) { v3.set((px / innerWidth) * 2 - 1, -((py + bleed.top) / (tall() + bleed.top + bleed.bottom)) * 2 + 1, 0.5).unproject(camera).sub(camera.position).normalize(); const t = (z - camera.position.z) / v3.z; return camera.position.clone().addScaledVector(v3, t); }
 
   function resize() {
-    renderer.setPixelRatio(Math.min(quality, devicePixelRatio || 1)); bleed = globalThis.gwBleed ?? { top: 0, bottom: 0 }; const full = innerHeight + bleed.top + bleed.bottom; renderer.setSize(innerWidth, full, false);
+    renderer.setPixelRatio(Math.min(quality, devicePixelRatio || 1)); bleed = globalThis.gwBleed ?? { top: 0, bottom: 0 }; const full = tall() + bleed.top + bleed.bottom; renderer.setSize(innerWidth, full, false);
     // On an iPhone the picture carries on behind Safari's bars; everything else still measures the part between them.
-    camera.aspect = innerWidth / innerHeight; if (bleed.top) camera.setViewOffset(innerWidth, innerHeight, 0, -bleed.top, innerWidth, full); else camera.clearViewOffset(); camera.updateProjectionMatrix();
-    const h = 2 * Math.tan((camera.fov / 2) * Math.PI / 180) * 120; sky.scale.set(h * camera.aspect * 1.05, h * (1.05 + (2 * Math.max(bleed.top, bleed.bottom)) / innerHeight), 1);
+    camera.aspect = innerWidth / tall(); if (bleed.top) camera.setViewOffset(innerWidth, tall(), 0, -bleed.top, innerWidth, full); else camera.clearViewOffset(); camera.updateProjectionMatrix();
+    const h = 2 * Math.tan((camera.fov / 2) * Math.PI / 180) * 120; sky.scale.set(h * camera.aspect * 1.05, h * (1.05 + (2 * Math.max(bleed.top, bleed.bottom)) / tall()), 1);
     draw(0);
   }
 
@@ -373,21 +375,21 @@ export function createWorld({ onLand } = {}) {
     // Zooming in never crops the word: the width always fits.
     const u = Math.max((want / H) * zoom, wide / Math.min(innerWidth, 620), zoom / (mode === "cover" ? 84 : 78));
     const roof = topY() + above * (zoom < 1 ? 0.94 : 1);
-    const fromTop = roof - (innerHeight / 2 - focus.top) * u;
-    const fromGround = (focus.bottom - (mode === "game" ? 34 : 26) - innerHeight / 2) * u;
+    const fromTop = roof - (tall() / 2 - focus.top) * u;
+    const fromGround = (focus.bottom - (mode === "game" ? 34 : 26) - tall() / 2) * u;
     const y = Math.max(fromTop, fromGround) - peek;
     const k = first || calm ? 1 : 1 - Math.exp(-dt * 4.2);
     cam.y = lerp(cam.y, y, k); cam.u = lerp(cam.u, u, k); zoom = lerp(zoom, zoomTo, calm ? 1 : 1 - Math.exp(-dt * 3));
     first = false; if (!held) cam.sx *= Math.exp(-dt * 4);
     tilt = lerp(tilt, tiltTo, 1 - Math.exp(-dt * 4));
-    const dist = (innerHeight * cam.u) / (2 * Math.tan((camera.fov / 2) * Math.PI / 180));
+    const dist = (tall() * cam.u) / (2 * Math.tan((camera.fov / 2) * Math.PI / 180));
     const ax = cam.sx + tilt * 0.07;
     camera.position.set(Math.sin(ax) * dist, cam.y + dist * 0.045, 0.43 + Math.cos(ax) * dist); camera.lookAt(0, cam.y, 0.43);
   }
 
   function draw(dt) {
     frameCamera(dt); 
-    const w = innerWidth; const h = innerHeight; const wide = w > 760; const short = !wide && focus.bottom < 250; const r = wide ? 40 : short ? 23 : 31;
+    const w = innerWidth; const h = tall(); const wide = w > 760; const short = !wide && focus.bottom < 250; const r = wide ? 40 : short ? 23 : 31;
     land.frame(dt, { time, quiet, night, camY: cam.y, calm, w, h, wide, open, hover, sun: { r, x: wide ? w / 2 - Math.min(w * 0.32, 430) : w * (short ? 0.885 : 0.81), y: wide ? Math.max(96, focus.top + (focus.bottom - focus.top) * 0.2) : short ? 88 : Math.max(118, focus.top + Math.min(96, (focus.bottom - focus.top) * 0.3)) } });
     renderer.setClearColor(0, 1); renderer.render(scene, camera);
   }
@@ -444,7 +446,7 @@ export function createWorld({ onLand } = {}) {
   }
   function wake() { if (!running && !document.hidden) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
   document.addEventListener("visibilitychange", () => { if (document.hidden) running = false; else wake(); });
-  addEventListener("resize", resize);
+  addEventListener("resize", resize); addEventListener("gwfit", resize);
   canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); running = false; document.body.classList.remove("has-world"); });
   canvas.addEventListener("webglcontextrestored", () => { document.body.classList.add("has-world"); wake(); });
   api.start = () => { resize(); wake(); };

@@ -401,8 +401,28 @@ html.under :is(.lobby, .cover, .game, .app-shell, .main-shell) { overflow: visib
 html.under :is(.setup, .invite-join-panel) { box-shadow: 0 -6px 0 rgba(25, 20, 90, 0.12), 0 130px 0 var(--bg) !important; }
 html.under :is(.modal-card, .pause-card) { box-shadow: 0 -6px 0 rgba(25, 20, 90, 0.12), 0 130px 0 var(--bg) !important; }
 /* Long sheets scroll on underneath the toolbar instead of stopping above it. */
-html.under .modal-backdrop:not(#modal-round-end) .modal-card { margin-bottom: -130px !important; padding-bottom: 154px !important; max-height: calc(68dvh + 130px) !important; }
+html.under .modal-backdrop:not(#modal-round-end) .modal-card { margin-bottom: -130px !important; padding-bottom: 154px !important; max-height: calc(var(--uh) * 0.68 + 130px) !important; }
+html.under :is(#modal-round-end, #modal-den) .modal-card { max-height: calc(var(--uh) * 0.8) !important; }
+html.under :is(.lobby, .cover, body.in-game .app-shell) { height: var(--uh); } html.under body.in-game { height: var(--uh) !important; }
+html.under :is(.setup, .invite-join-panel) { max-height: calc(var(--uh) - 190px); }
 html.under .keyboard { box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.35), 0 -7px 0 rgba(25, 20, 90, 0.14), 0 130px 0 color-mix(in oklab, var(--case) 80%, var(--case-d)); }
 html.under body.sheet-open .keyboard-dock { transform: translateY(calc(100% + 150px)); }
 /* Light to dark on an iPhone: everything eases at once (see setTheme). */
 .theme-ease, .theme-ease *, .theme-ease *::before, .theme-ease *::after { transition: background-color 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease, color 0.3s ease !important; }
+
+/* ---------- Typing on a phone ----------
+   The panel shrinks to the field and its button, right above the keyboard, and
+   Hunch keeps what's left. Marked up by park() in look.js. */
+.typing .typing-trim > :not(.typing-keep, .typing-trim, .invite-actions, .glider) { display: none !important; }
+.typing .name-tag.typing-keep { height: 66px; } .typing .name-tag.typing-keep input { font-size: 20px; }
+.typing :is(.setup, .invite-join-panel) { animation: typingUp 0.3s cubic-bezier(.3, 1.3, .5, 1); max-height: none !important; opacity: 1 !important; }
+.typing .setup { padding-bottom: 96px !important; gap: 0 !important; } .typing .setup .panels:not(.typing-trim) { display: none; }
+.typing #lobby-stage { min-height: 0; flex-basis: 0; } .typing #btn-cancel-invite { display: none; } .typing .join-code-group > .i3 { display: none; }
+@keyframes typingUp { from { transform: translateY(46px); } }
+@media (prefers-reduced-motion: reduce) { .typing :is(.setup, .invite-join-panel) { animation: none; } }
+/* A long list of players scrolls inside the panel, above the pinned button. */
+@media (max-width: 640px) {
+  .setup { overflow: hidden auto !important; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .typing .setup { max-height: calc(var(--uh, 100dvh) - 64px) !important; }
+}
+.typing:has(.local-names-grid.typing-keep) .say { visibility: hidden; }

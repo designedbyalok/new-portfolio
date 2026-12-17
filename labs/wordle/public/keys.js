@@ -198,7 +198,7 @@ async function swapOne(el, status, layer) {
   const x = r.left + r.width / 2; const y = r.top + r.height / 2;
   // The hand reaches up from below, a little to the side it's nearest.
   const side = x < innerWidth / 2 ? -1 : 1;
-  const away = `translate(${side * 46}px, ${innerHeight - y + 40}px) rotate(${side * 16}deg)`;
+  const away = `translate(${side * 46}px, ${(window.gwHeight || innerHeight) - y + 40}px) rotate(${side * 16}deg)`;
   const grip = `translate(0px, 0px) rotate(${side * 4}deg)`;
   const lifted = `translate(${side * 4}px, -26px) rotate(${side * 9}deg)`;
   const rig = document.createElement("div");

@@ -3911,3 +3911,5 @@ html.under .pause-cover { padding-bottom: 130px; padding-top: 72px; }
 /* The setup fades out beneath the header once it has scrolled. */
 .chrome::before { content: ""; position: absolute; inset: -72px 0 -16px; z-index: -1; pointer-events: none; background: linear-gradient(var(--bg) 76%, color-mix(in oklab, var(--bg) 0%, transparent)); opacity: 0; transition: opacity 0.2s ease; }
 body.scrolled:not(.in-game) .chrome::before { opacity: 1; }
+/* Heights follow the part of the screen that's really free: see park() in look.js. */
+html.under .modal-card { max-height: calc(var(--uh) * 0.9 + 130px); } html.under .cover { height: var(--uh); }

@@ -60,7 +60,7 @@
     (document.body || root).appendChild(box); return { box: box, back: back, list: list };
   }
   var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
-  var onScreen = function (t) { return t.y > -t.s && t.y < innerHeight && t.x > -t.s && t.x < innerWidth; };
+  var onScreen = function (t) { return t.y > -t.s && t.y < (window.gwHeight || innerHeight) && t.x > -t.s && t.x < innerWidth; };
 
   /** Paper settling: a soft rustle that falls when folding, and rises when popping up. */
   function rustle(ctx, up) {
@@ -158,16 +158,52 @@
   // and nothing that touches an edge is fixed: see html.under in the styles.
   function park() {
     var v = /iPhone/.test(navigator.userAgent) && /Version\/(\d+)/.exec(navigator.userAgent);
-    if (!v || +v[1] < 26 || navigator.standalone) return;
-    var typing = function () { return /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName); };
-    var hold = function () { if (root.classList.contains("under") && !typing() && Math.abs(scrollY - 100) > 1) scrollTo(0, 100); };
+    var able = v && +v[1] >= 26 && !navigator.standalone;
+    var field = null; var last = ""; var full = 0; var typing = false;
+    // What's really between the bars. Browsers disagree about innerHeight, and
+    // some change their bars, or shrink the page for the keyboard, without
+    // saying so. A pinned box always knows; it's checked again all the time.
+    var gauge = document.createElement("div"); gauge.setAttribute("aria-hidden", "true"); gauge.style.cssText = "position:fixed;inset:0;visibility:hidden;pointer-events:none;z-index:-9"; document.body.appendChild(gauge);
+    var hold = function () { if (root.classList.contains("under") && Math.abs(scrollY - 100) > 1) scrollTo(0, 100); };
     var fit = function () {
-      var on = innerHeight > innerWidth; root.classList.toggle("under", on); window.gwBleed = on ? { top: 72, bottom: 130 } : null;
-      if (on) { root.style.setProperty("--uh", innerHeight + "px"); void root.offsetHeight; hold(); }
+      var box = gauge.getBoundingClientRect(); var vv = window.visualViewport; var free = Math.min(box.height, vv && vv.scale < 1.02 ? vv.height : box.height);
+      // A focused field isn't enough: wait for the keyboard to take its share.
+      if (!field) full = free;
+      var keys = Boolean(field) && full - free > 120; if (keys !== typing) { typing = keys; root.classList.toggle("typing", keys); mark(keys); if (keys) window.dispatchEvent(new Event("gwtyping")); }
+      if (!able) return;
+      var on = field ? root.classList.contains("under") : box.height > box.width;
+      // While typing, the page is only as tall as the part the keyboard leaves.
+      var h = Math.round(field && vv && vv.scale < 1.02 ? Math.min(box.height, vv.height) : box.height); var top = field && on && vv && vv.scale < 1.02 && Math.abs(scrollY - 100) < 2 ? Math.max(0, Math.round(vv.pageTop) - 100) : 0; // if Safari has slid the view on its own
+      var now = [on, h, top, box.width].join(); if (now === last) { hold(); return; } last = now;
+      root.classList.toggle("under", on); window.gwBleed = on ? { top: 72, bottom: 130 } : null; window.gwHeight = on ? h : 0;
+      root.style.setProperty("--uh", h + "px"); document.body.style.top = on && top ? top + "px" : ""; void root.offsetHeight; hold();
+      window.dispatchEvent(new Event("gwfit")); if (typing && (PAPER || field.closest(".local-names-grid"))) show();
     };
-    try { history.scrollRestoration = "manual"; } catch (e) { /* old */ }
-    fit(); addEventListener("resize", fit); addEventListener("scroll", hold, { passive: true }); addEventListener("pageshow", hold); addEventListener("load", hold);
-    document.addEventListener("focusout", function () { setTimeout(hold, 60); });
+    // Scrolls the form only. scrollIntoView would move the page as well, and Safari keeps that.
+    var show = function () { var f = field; setTimeout(function () {
+      var box = f && f === field && f.closest(PAPER ? ".main-shell" : ".setup"); if (!box) return; var a = f.getBoundingClientRect(); var b = document.body.getBoundingClientRect();
+      box.scrollBy({ top: a.top + a.height / 2 - (b.top + b.height * 0.5), behavior: "smooth" });
+    }, 60); };
+
+    // ---------- Typing on a phone ----------
+    // Only the field and its button stay, right above the keyboard.
+    var phone = function () { return matchMedia("(pointer: coarse) and (max-width: 640px)").matches; };
+    var mark = function (on) { document.querySelectorAll(".typing-keep, .typing-trim").forEach(function (e) { e.classList.remove("typing-keep", "typing-trim"); }); if (!on) return;
+      var top = field.closest(".setup, .invite-join-panel"); if (!top) return; var e = field.closest(".local-names-grid") || field.closest(".name-tag, .field-group") || field;
+      while (e && e !== top) { e.classList.add("typing-keep"); e.parentElement.classList.add("typing-trim"); e = e.parentElement; } };
+    document.addEventListener("focusin", function (e) {
+      var t = e.target; if (!/^(INPUT|TEXTAREA)$/.test(t.tagName) || /^(checkbox|range|radio|button)$/.test(t.type) || t.readOnly || !phone()) return;
+      field = t; if (typing) mark(true); fit();
+    });
+    document.addEventListener("focusout", function () { setTimeout(function () { var a = document.activeElement; if (a && a !== field && /^(INPUT|TEXTAREA)$/.test(a.tagName)) return; if (a === field) return; field = null; fit(); }, 80); });
+    document.addEventListener("keydown", function (e) { if (field && e.key === "Enter" && e.target === field) setTimeout(function () { if (field) field.blur(); }, 0); });
+
+    try { if (able) history.scrollRestoration = "manual"; } catch (e) { /* old */ }
+    fit(); addEventListener("resize", fit); if (window.visualViewport) visualViewport.addEventListener("resize", fit); if (!able) return;
+    addEventListener("scroll", hold, { passive: true }); addEventListener("pageshow", fit); addEventListener("load", fit);
+    if (window.visualViewport) { visualViewport.addEventListener("scroll", fit); }
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(gauge);
+    setInterval(function () { if (!document.hidden) fit(); }, 400);
     document.querySelectorAll("html > .fold").forEach(function (f) { document.body.appendChild(f); });
   }
 

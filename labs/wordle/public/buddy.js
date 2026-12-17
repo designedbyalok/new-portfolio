@@ -78,7 +78,7 @@ const SETUP = { solo: ["SOLO", 1], duo: ["DUO", 2], multi: ["PARTY", 3], join: [
 
 /** The world's window on this screen: the part the interface leaves open. */
 function frameTo(el) { const r = el?.getBoundingClientRect(); if (r?.height) world.focus(r.top, r.bottom); }
-function aboveSheet(card) { world.focus(isOpen("modal-round-end") ? 84 : 40, innerHeight - (card ? card.offsetHeight + Math.min(0, parseFloat(getComputedStyle(card).marginBottom) || 0) : 300)); }
+function aboveSheet(card) { world.focus(isOpen("modal-round-end") ? 84 : 40, (window.gwHeight || innerHeight) - (card ? card.offsetHeight + Math.min(0, parseFloat(getComputedStyle(card).marginBottom) || 0) : 300)); }
 
 // What Hunch acts out above each sheet: [blocks, mood, line].
 const SCENES = {
@@ -174,8 +174,9 @@ function follow() {
   const el = $("say"); if (el.classList.contains("empty")) return;
   const h = world.head(); if (!h) { el.style.opacity = "0"; return; }
   const w = el.offsetWidth; const tall = el.offsetHeight;
-  const x = Math.max(10, Math.min(innerWidth - w - 10, h.x - w / 2));
   const y = Math.max(8, h.y - tall - 14);
+  const edge = y < 62 && innerWidth < 760 && !openSheet() ? Math.max(10, Math.min(60, (innerWidth - w) / 2)) : 10; // clear of the corner buttons
+  const x = Math.max(edge, Math.min(innerWidth - w - edge, h.x - w / 2));
   el.style.opacity = "1"; el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
   el.style.setProperty("--tail", `${Math.max(18, Math.min(w - 18, h.x - x)).toFixed(0)}px`);
 }
@@ -404,6 +405,12 @@ export function init(ctx) {
   sky.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") world?.hover(true); }); sky.addEventListener("pointerleave", () => world?.hover(false));
   sky.addEventListener("focus", () => world?.hover(sky.matches(":focus-visible"))); sky.addEventListener("blur", () => world?.hover(false));
   addEventListener("resize", () => requestAnimationFrame(place));
+  addEventListener("gwfit", () => requestAnimationFrame(place));
+  // He takes an interest while you type your name.
+  const named = (e) => e.target.matches?.("#online-p1-name, #invite-player-name");
+  addEventListener("gwtyping", () => { const f = document.activeElement; if (named({ target: f })) say(f.value ? `Still <b>${esc(f.value)}</b>?` : "What do I <b>call you?</b>", { mood: "happy", ms: 0 }); });
+  document.addEventListener("input", (e) => { if (named(e)) { hero()?.tick(); hero()?.look(0, -0.9); } });
+  document.addEventListener("focusout", (e) => { if (named(e)) { const n = e.target.value.trim(); if (n) { say(`Hi, <b>${esc(n)}!</b>`, { mood: "joy", ms: 2600 }); hero()?.wave(1); } else rest(); } });
   // Opening options or a longer clue changes how much of the world shows.
   const watcher = new ResizeObserver(() => requestAnimationFrame(() => { if (world && !openSheet() && !isOpen("modal-round-end")) frameTo(document.body.classList.contains("on-cover") ? $("cover-stage") : document.body.classList.contains("in-game") ? $("board-viewport") : $("lobby-stage")); }));
   ["cover-stage", "lobby-stage", "board-viewport"].forEach((id) => watcher.observe($(id)));

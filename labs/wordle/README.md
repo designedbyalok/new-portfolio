@@ -77,6 +77,12 @@ slightly taller than the screen, parks it at 100px and locks it, and the world
 must be added to the list in each. View transitions can't reach behind the bars, so
 they're skipped there. Test in the iOS Simulator; browser emulators don't show any of it.
 
+Other iPhone browsers (Dia, Arc and so on) share Safari's engine but change the size of
+their bars, or shrink the page for the keyboard, sometimes without a `resize` event. So
+`park()` measures a pinned box and checks it again all the time; use `--uh` (or
+`window.gwHeight`) for heights there, never `innerHeight` or `dvh`. While the on-screen
+keyboard is open, `<html class="typing">` trims the setup to the field and its button.
+
 ### Words
 
 `npm run build:words` writes `data/puzzles.json` (the answers) and
