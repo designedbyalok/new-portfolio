@@ -47,6 +47,7 @@ export async function getStaticPaths() {
   add("pages/films", "Films I love: curated lists, ratings, and notes", "Cinema", firstThumbs(films), "portrait");
   add("pages/projects", "Personal products I design and build", "Projects", firstThumbs(sideProjects, 2), "landscape");
   add("pages/case-studies", "In-depth product design case studies", "Case studies", firstThumbs(ideas, 2), "landscape");
+  add("pages/edge-to-edge", "A Claude skill that fills the whole phone screen", "Edge to edge", ["/ideas/edge-to-edge/card.png"], "landscape");
   add("pages/work", "Where I've worked", "Work experience", firstThumbs(works, 2), "landscape");
   add("pages/archive", "Notes, quotes, mental models, and observations", "Archive");
   add(
