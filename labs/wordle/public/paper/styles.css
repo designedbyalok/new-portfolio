@@ -3913,3 +3913,34 @@ html.under .pause-cover { padding-bottom: 130px; padding-top: 72px; }
 body.scrolled:not(.in-game) .chrome::before { opacity: 1; }
 /* Heights follow the part of the screen that's really free: see park() in look.js. */
 html.under .modal-card { max-height: calc(var(--uh) * 0.9 + 130px); } html.under .cover { height: var(--uh); }
+
+/* ==========================================================================
+   iPad and other tablets (html.tablet, from look.js)
+   The form and its button are one block in the middle of the screen. Held
+   sideways, who's playing and the word's rules stand side by side, so all of
+   it shows at once. The board and keyboard grow to the screen.
+   ========================================================================== */
+html.tablet .setup .cta-dock { position: static; padding: 4px 0 0; margin: 0; background: none; z-index: auto; }
+html.tablet .setup .cta-dock::before { display: none; }
+html.tablet .setup .cta-dock .btn-lg { height: 56px; }
+html.tablet .lobby { min-height: 100dvh; justify-content: center; padding-bottom: calc(32px + env(safe-area-inset-bottom)); box-sizing: border-box; }
+@media (min-width: 700px) {
+  html.tablet .lobby .setup { width: 100%; max-width: 600px; margin-inline: auto; }
+  html.tablet { --tile-max: 74px; --tile-gap: 7px; }
+  html.tablet .keyboard { max-width: 680px; gap: 9px; } html.tablet .kb-row { gap: 7px; }
+  html.tablet .kb-key { height: clamp(54px, 5.6dvh, 62px); font-size: 17px; border-radius: 9px; }
+}
+@media (min-width: 960px) and (min-aspect-ratio: 5/4) {
+  html.tablet .lobby { padding-top: 76px; max-width: 1040px; }
+  html.tablet .lobby .setup { max-width: 980px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 36px; row-gap: 20px; align-items: start; }
+  html.tablet .setup > .mode-tabs { grid-column: 1 / -1; justify-self: center; width: min(100%, 560px); }
+  html.tablet .setup > .panels { grid-column: 1; }
+  html.tablet .setup > #shared-create-options { grid-column: 2; }
+  html.tablet .setup > .cta-dock { grid-column: 1 / -1; justify-self: center; width: min(100%, 560px); padding-top: 8px; }
+  /* Joining has no rules to set: one column, in the middle. */
+  html.tablet .setup:has(> #shared-create-options.hidden) { grid-template-columns: minmax(0, 560px); justify-content: center; }
+  html.tablet .setup:has(> #shared-create-options.hidden) > .panels { grid-column: 1 / -1; }
+  /* Sideways the height is short: the keyboard is lower, so the board keeps its size. */
+  html.tablet { --tile-max: 64px; }
+  html.tablet .keyboard { max-width: 700px; } html.tablet .kb-key { height: clamp(46px, 7dvh, 54px); }
+}

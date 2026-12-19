@@ -13,6 +13,17 @@
   var HERE = PAPER ? "paper" : "playground";
   var root = document.documentElement;
   var still = matchMedia("(prefers-reduced-motion: reduce)");
+  // ---------- iPad and other tablets ----------
+  // A big touch screen gets a layout of its own (see "iPad" in the styles):
+  // in landscape the scene takes the left and panels stand on the right; in
+  // portrait panels float above the bottom edge. iPadOS Safari says it's a Mac,
+  // so it's told apart by its touch screen. ?tablet tries the layout anywhere.
+  var ua = navigator.userAgent;
+  var TABLET = /[?&]tablet\b/.test(location.search) || (navigator.maxTouchPoints > 1 && (/iPad|Macintosh/.test(ua) || (/Android/.test(ua) && !/Mobile/.test(ua))));
+  root.classList.toggle("tablet", TABLET);
+  var SIDE = matchMedia("(min-width: 760px) and (min-aspect-ratio: 11/10)"); // keep in step with world.css
+  /** Panels on the right, scene on the left: a tablet held sideways. */
+  var side = function () { return TABLET && SIDE.matches; };
   var dark = function () { return root.getAttribute("data-theme") === "dark"; };
   var bold = function () { try { return localStorage.getItem("wd_hc") === "1"; } catch (e) { return false; } };
 
@@ -159,7 +170,7 @@
   function park() {
     var v = /iPhone/.test(navigator.userAgent) && /Version\/(\d+)/.exec(navigator.userAgent);
     var able = v && +v[1] >= 26 && !navigator.standalone;
-    var field = null; var last = ""; var full = 0; var typing = false;
+    var field = null; var last = ""; var full = 0; var typing = false; var kbd = 0; var fullW = 0;
     // What's really between the bars. Browsers disagree about innerHeight, and
     // some change their bars, or shrink the page for the keyboard, without
     // saying so. A pinned box always knows; it's checked again all the time.
@@ -168,8 +179,16 @@
     var fit = function () {
       var box = gauge.getBoundingClientRect(); var vv = window.visualViewport; var free = Math.min(box.height, vv && vv.scale < 1.02 ? vv.height : box.height);
       // A focused field isn't enough: wait for the keyboard to take its share.
-      if (!field) full = free;
+      // Turning the screen with a field still focused: the old full height no longer counts.
+      if (!field || Math.round(box.width) !== fullW) { full = field ? Math.max(box.height, free) : free; fullW = Math.round(box.width); }
       var keys = Boolean(field) && full - free > 120; if (keys !== typing) { typing = keys; root.classList.toggle("typing", keys); mark(keys); if (keys) window.dispatchEvent(new Event("gwtyping")); }
+      // Not parked (an iPad): how much of the bottom of the screen the keyboard covers, so panels can stand on it.
+      // Safari scrolls the Playground's unscrollable page up to show the field; on a tablet it's put back, as the
+      // panel itself moves up instead, and the scene stays where it was. Paper is an ordinary page: Safari's scroll stands.
+      var flat = typing && vv && !root.classList.contains("under");
+      var covered = flat ? Math.max(0, Math.round(box.height - vv.height - (TABLET ? 0 : vv.offsetTop))) : 0;
+      if (covered !== kbd) { kbd = covered; root.style.setProperty("--kbd", covered + "px"); window.dispatchEvent(new Event("gwfit")); }
+      if (TABLET && !PAPER && !root.classList.contains("under") && (window.scrollY || (vv && vv.offsetTop > 1))) window.scrollTo(0, 0);
       if (!able) return;
       var on = field ? root.classList.contains("under") : box.height > box.width;
       // While typing, the page is only as tall as the part the keyboard leaves.
@@ -187,7 +206,7 @@
 
     // ---------- Typing on a phone ----------
     // Only the field and its button stay, right above the keyboard.
-    var phone = function () { return matchMedia("(pointer: coarse) and (max-width: 640px)").matches; };
+    var phone = function () { return TABLET || matchMedia("(pointer: coarse) and (max-width: 640px)").matches; };
     var mark = function (on) { document.querySelectorAll(".typing-keep, .typing-trim").forEach(function (e) { e.classList.remove("typing-keep", "typing-trim"); }); if (!on) return;
       var top = field.closest(".setup, .invite-join-panel"); if (!top) return; var e = field.closest(".local-names-grid") || field.closest(".name-tag, .field-group") || field;
       while (e && e !== top) { e.classList.add("typing-keep"); e.parentElement.classList.add("typing-trim"); e = e.parentElement; } };
@@ -199,7 +218,7 @@
     document.addEventListener("keydown", function (e) { if (field && e.key === "Enter" && e.target === field) setTimeout(function () { if (field) field.blur(); }, 0); });
 
     try { if (able) history.scrollRestoration = "manual"; } catch (e) { /* old */ }
-    fit(); addEventListener("resize", fit); if (window.visualViewport) visualViewport.addEventListener("resize", fit); if (!able) return;
+    fit(); addEventListener("resize", fit); if (window.visualViewport) { visualViewport.addEventListener("resize", fit); if (!able) visualViewport.addEventListener("scroll", fit); } if (!able) return;
     addEventListener("scroll", hold, { passive: true }); addEventListener("pageshow", fit); addEventListener("load", fit);
     if (window.visualViewport) { visualViewport.addEventListener("scroll", fit); }
     if (window.ResizeObserver) new ResizeObserver(fit).observe(gauge);
@@ -207,5 +226,5 @@
     document.querySelectorAll("html > .fold").forEach(function (f) { document.body.appendChild(f); });
   }
 
-  window.Look = { park: park, here: HERE, page: page, go: go, land: land, peek: peek, arriving: Boolean(flight), carried: flight ? flight.carry : null };
+  window.Look = { side: side, tablet: TABLET, park: park, here: HERE, page: page, go: go, land: land, peek: peek, arriving: Boolean(flight), carried: flight ? flight.carry : null };
 })();

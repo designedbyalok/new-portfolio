@@ -426,3 +426,86 @@ html.under body.sheet-open .keyboard-dock { transform: translateY(calc(100% + 15
   .typing .setup { max-height: calc(var(--uh, 100dvh) - 64px) !important; }
 }
 .typing:has(.local-names-grid.typing-keep) .say { visibility: hidden; }
+
+/* ==========================================================================
+   iPad and other tablets (html.tablet, from look.js)
+   Upright, every panel is a card floating a little above the bottom edge,
+   rounded all round, with the scene above it. Sideways, the scene keeps the
+   left of the screen and the panels stand on the right, like the side panel
+   in an iPad's own apps; the scene centres itself in what's left (see
+   aboveSheet in buddy.js and focus in world.js). While the iPad's keyboard is
+   up, the panel stands on it (--kbd, from park() in look.js).
+   ========================================================================== */
+:root { --pad-gap: 20px; --pad-card: 0 6px 0 rgba(25, 20, 90, 0.12), 0 22px 50px rgba(20, 10, 60, 0.22); --kbd: 0px; }
+:root[data-theme="dark"] { --pad-card: 0 6px 0 rgba(8, 3, 25, 0.45), 0 22px 50px rgba(0, 0, 0, 0.4); }
+
+@media (min-width: 700px) {
+  /* The setup, with its button on it */
+  html.tablet :is(.setup, .invite-join-panel) {
+    max-width: 580px; margin: 0 auto calc(var(--pad-gap) + env(safe-area-inset-bottom) + var(--kbd)) !important;
+    border-radius: 32px !important; box-shadow: var(--pad-card) !important; max-height: calc(100dvh - 170px - var(--pad-gap) - var(--kbd));
+  }
+  html.tablet .cta-dock { max-width: 580px; bottom: calc(var(--pad-gap) + env(safe-area-inset-bottom) + var(--kbd)) !important; border-radius: 0 0 32px 32px; }
+  html.tablet .setup { padding-bottom: 100px !important; }
+  html.tablet #lobby-stage { margin-top: 70px; }
+  /* Every other panel: the same card */
+  html.tablet .has-world .modal-backdrop, html.tablet :is(#modal-round-end, #modal-den), html.tablet .has-world .pause-cover { padding: 0 var(--pad-gap) calc(var(--pad-gap) + env(safe-area-inset-bottom)) !important; }
+  html.tablet .has-world :is(.modal-card, .pause-card), html.tablet :is(#modal-round-end, #modal-den) .modal-card {
+    max-width: 580px !important; border-radius: 32px !important; box-shadow: var(--pad-card) !important;
+    padding-bottom: 22px !important; transform: translateY(calc(100% + 60px));
+  }
+  html.tablet .has-world .modal-card { max-height: min(72dvh, calc(100dvh - 130px)) !important; }
+  html.tablet .has-world .modal-backdrop[data-state="open"] .modal-card, html.tablet :is(#modal-round-end, #modal-den)[data-state="open"] .modal-card { transform: none; }
+  html.tablet .has-world .pause-card { width: 100%; }
+}
+
+/* Sideways: the scene on the left, the panel on the right */
+@media (min-width: 760px) and (min-aspect-ratio: 11/10) {
+  html.tablet { --pad-side: clamp(360px, 36vw, 460px); }
+  html.tablet .lobby { flex-direction: row !important; align-items: flex-end; }
+  /* The scene stands on ground level with the middle of the card, not on the bottom edge. */
+  html.tablet #lobby-stage { flex: 1 1 auto; align-self: stretch; min-height: 0; margin: 84px 0 max(120px, 22dvh); }
+  html.tablet :is(.setup, .invite-join-panel) {
+    flex: 0 0 var(--pad-side); width: var(--pad-side); max-width: none;
+    margin: 0 calc(var(--pad-gap) + env(safe-area-inset-right)) calc(var(--pad-gap) + env(safe-area-inset-bottom) + var(--kbd)) 0 !important;
+    max-height: calc(100dvh - 96px - var(--pad-gap) - var(--kbd));
+  }
+  html.tablet .cta-dock { width: var(--pad-side); max-width: none; left: auto !important; right: calc(var(--pad-gap) + env(safe-area-inset-right)) !important; transform: none; }
+  html.tablet .has-world .modal-backdrop, html.tablet :is(#modal-round-end, #modal-den), html.tablet .has-world .pause-cover {
+    justify-content: flex-end !important; align-items: flex-end !important; place-items: end end !important;
+    padding: 0 calc(var(--pad-gap) + env(safe-area-inset-right)) calc(var(--pad-gap) + env(safe-area-inset-bottom)) 0 !important;
+  }
+  html.tablet .has-world :is(.modal-card, .pause-card), html.tablet :is(#modal-round-end, #modal-den) .modal-card {
+    width: var(--pad-side) !important; max-width: var(--pad-side) !important; max-height: calc(100dvh - 96px - var(--pad-gap)) !important;
+    transform: translateX(calc(100% + 60px));
+  }
+  html.tablet .has-world .modal-backdrop[data-state="open"] .modal-card, html.tablet :is(#modal-round-end, #modal-den)[data-state="open"] .modal-card { transform: none; }
+  /* The card's own margin is what the scene steps away from. */
+  html.tablet .has-world .modal-backdrop .modal-card { margin-right: 0; }
+  /* The result: the tower stays in view beside it */
+  html.tablet #modal-round-end .modal-card { max-height: calc(100dvh - 40px) !important; }
+}
+
+/* The menu's buttons in one row each: the card shows it all without scrolling. */
+@media (min-width: 700px) {
+  html.tablet .menu-list.pad, html.tablet .pad.latches { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+  html.tablet .pad > * { height: 96px; }
+}
+/* What's behind a panel steps aside, as on a phone. */
+html.tablet body.sheet-open .round-over-bar { opacity: 0; pointer-events: none; }
+
+/* The keyboard: as wide as a real one, with room for fingers */
+@media (min-width: 700px) {
+  html.tablet .keyboard { max-width: 760px; } html.tablet .kb-key { height: clamp(58px, 5.4vh, 66px) !important; }
+  html.tablet .keyboard .kb-row { gap: 9px !important; } html.tablet .keyboard { gap: 10px !important; }
+  html.tablet .cap-top { font-size: 21px; } html.tablet .kb-wide .cap-top { font-size: 15px; }
+}
+@media (min-width: 760px) and (min-aspect-ratio: 11/10) {
+  /* Sideways the height is short: a lower keyboard leaves the tower its room. */
+  html.tablet .keyboard { max-width: 800px; gap: 8px !important; padding: 12px 14px 16px; } html.tablet .kb-key { height: clamp(46px, 6.4vh, 56px) !important; } html.tablet .keyboard .kb-row { gap: 8px !important; }
+  html.tablet body.in-game .keyboard-dock { padding-bottom: calc(clamp(18px, 3vh, 30px) + env(safe-area-inset-bottom)) !important; }
+}
+/* Typing on a tablet: the card rises to just under the top, so the corner buttons step aside for it. */
+html.tablet.typing .chrome { opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+/* Hunch's bubble waits until it knows where his head is. */
+.say:not([style*="translate"]) { opacity: 0; }

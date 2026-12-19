@@ -77,8 +77,21 @@ const INVITED = "Your friend's <b>waiting!</b>";
 const SETUP = { solo: ["SOLO", 1], duo: ["DUO", 2], multi: ["PARTY", 3], join: ["JOIN", 2] };
 
 /** The world's window on this screen: the part the interface leaves open. */
-function frameTo(el) { const r = el?.getBoundingClientRect(); if (r?.height) world.focus(r.top, r.bottom); }
-function aboveSheet(card) { world.focus(isOpen("modal-round-end") ? 84 : 40, (window.gwHeight || innerHeight) - (card ? card.offsetHeight + Math.min(0, parseFloat(getComputedStyle(card).marginBottom) || 0) : 300)); }
+function frameTo(el) {
+  const r = el?.getBoundingClientRect(); if (!r?.height) return; let { top, bottom } = r;
+  // Typing on an iPad, Safari slides the page up to make room for the keyboard: the scene keeps to the part still in view.
+  const vv = window.visualViewport;
+  if (window.Look?.tablet && vv && document.documentElement.classList.contains("typing")) { top = Math.max(top, vv.offsetTop + 24); bottom = Math.min(bottom, vv.offsetTop + vv.height - 24); if (bottom - top < 140) top = bottom - 140; }
+  world.focus(top, bottom, r.left, r.right);
+}
+/** The scene keeps what an open card leaves: above it, or, on a tablet held sideways, beside it. */
+function aboveSheet(card) {
+  const H = window.gwHeight || innerHeight; const top = isOpen("modal-round-end") ? 84 : 40;
+  // Room around the card (its margin, and the padding of what holds it) is room it doesn't leave; a negative margin (an iPhone, behind the toolbar) is room it does.
+  const around = (side) => card ? (parseFloat(getComputedStyle(card)[`margin${side}`]) || 0) + (parseFloat(getComputedStyle(card.parentElement)[`padding${side}`]) || 0) : 0;
+  if (card && window.Look?.side()) { world.focus(top, H - Math.max(120, H * 0.22), 0, innerWidth - card.offsetWidth - around("Right") - 24); return; }
+  world.focus(top, H - (card ? card.offsetHeight + around("Bottom") + (window.Look?.tablet ? 16 : 0) : 300));
+}
 
 // What Hunch acts out above each sheet: [blocks, mood, line].
 const SCENES = {
@@ -175,7 +188,7 @@ function follow() {
   const h = world.head(); if (!h) { el.style.opacity = "0"; return; }
   const w = el.offsetWidth; const tall = el.offsetHeight;
   const y = Math.max(8, h.y - tall - 14);
-  const edge = y < 62 && innerWidth < 760 && !openSheet() ? Math.max(10, Math.min(60, (innerWidth - w) / 2)) : 10; // clear of the corner buttons
+  const edge = y < 62 && !openSheet() ? Math.max(10, Math.min(60, (innerWidth - w) / 2)) : 10; // clear of the corner buttons
   const x = Math.max(edge, Math.min(innerWidth - w - edge, h.x - w / 2));
   el.style.opacity = "1"; el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
   el.style.setProperty("--tail", `${Math.max(18, Math.min(w - 18, h.x - x)).toFixed(0)}px`);
@@ -412,8 +425,11 @@ export function init(ctx) {
   document.addEventListener("input", (e) => { if (named(e)) { hero()?.tick(); hero()?.look(0, -0.9); } });
   document.addEventListener("focusout", (e) => { if (named(e)) { const n = e.target.value.trim(); if (n) { say(`Hi, <b>${esc(n)}!</b>`, { mood: "joy", ms: 2600 }); hero()?.wave(1); } else rest(); } });
   // Opening options or a longer clue changes how much of the world shows.
-  const watcher = new ResizeObserver(() => requestAnimationFrame(() => { if (world && !openSheet() && !isOpen("modal-round-end")) frameTo(document.body.classList.contains("on-cover") ? $("cover-stage") : document.body.classList.contains("in-game") ? $("board-viewport") : $("lobby-stage")); }));
+  const reframe = () => requestAnimationFrame(() => { if (world && !openSheet() && !isOpen("modal-round-end")) frameTo(document.body.classList.contains("on-cover") ? $("cover-stage") : document.body.classList.contains("in-game") ? $("board-viewport") : $("lobby-stage")); });
+  const watcher = new ResizeObserver(reframe);
   ["cover-stage", "lobby-stage", "board-viewport"].forEach((id) => watcher.observe($(id)));
+  // The iPad keyboard coming and going, and Safari sliding the page for it.
+  addEventListener("gwfit", reframe); window.visualViewport?.addEventListener("scroll", reframe);
   const cards = new ResizeObserver((list) => requestAnimationFrame(() => {
     if (!world) return;
     const card = list.map((x) => x.target).find((c) => c.offsetHeight && c.closest('[data-state="open"], .pause-cover.open')); if (card) aboveSheet(card);

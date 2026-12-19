@@ -3973,4 +3973,7 @@ async function landLook() {
   window.Look.land(paperTiles());
 }
 
+// On an iPad the start button sits on the form it starts, not on the bottom edge of a big screen (see "iPad" in styles.css).
+if (window.Look?.tablet) $("lobby-setup-panel")?.append(document.querySelector(".cta-dock"));
+
 init();

@@ -125,7 +125,7 @@ export function createWorld({ onLand } = {}) {
   function leap(a, to, ms, height, done) { a.jump = { from: a.pos.clone(), to: to.clone(), t: 0, ms, height, done }; a.to.copy(to); a.h.fly(true); a.h.squash(2.2); }
 
   // ---------- What's on ----------
-  let party = false; let mode = "cover"; let key = ""; let cols = 5; let focus = { top: 80, bottom: 500 }; let lead = 0; let peek = 0; let peekV = 0; let held = false;
+  let party = false; let mode = "cover"; let key = ""; let cols = 5; let focus = { top: 80, bottom: 500, left: 0, right: 0 }; let lead = 0; let peek = 0; let peekV = 0; let held = false;
   let busy = false; let zoom = 1; let zoomTo = 1; let queue = Promise.resolve();
   const cam = { x: 0, y: 4, u: 0.02, sx: 0 }; let first = true; let tilt = 0; let tiltTo = 0;
   const topY = () => (live ? floorY(floors.length) : floorY(floors.length - 1)) + 0.5;
@@ -281,7 +281,8 @@ export function createWorld({ onLand } = {}) {
       for (const b of [...floors.flat(), ...(live ?? [])]) { b.fall = null; b.throw = null; b.grow = null; b.g.scale.setScalar(1); b.g.position.copy(b.home); } draw(0);
     },
     unfold() { openTo = 1; stir(2600); [...floors.flat(), ...(live ?? [])].forEach((b, i) => setTimeout(() => b.knock(4 + (i % 3)), 260 + i * 16)); setTimeout(() => { away = false; arrange(); }, 420); },
-    focus(top, bottom) { focus = { top, bottom }; },
+    /** The part of the screen the scene has: rows top to bottom, and columns left to right (all of it if left out). */
+    focus(top, bottom, left = 0, right = 0) { focus = { top, bottom, left, right }; },
     theme(name, m) {
       if (m) marks = m; mats.correct.color.set(marks.correct); mats.present.color.set(marks.present);
       const want = name === "dark" ? 1 : 0; theme = name;
@@ -373,7 +374,12 @@ export function createWorld({ onLand } = {}) {
     const people = cast.filter((c) => c?.on).length;
     const wide = mode === "game" ? cols * P + 0.7 : Math.max(cols * P + (mode === "cover" ? 1.1 : 2), (people > 4 ? Math.ceil(people / 2) * 1.4 : people * 1.5) + 1.6);
     // Zooming in never crops the word: the width always fits.
-    const u = Math.max((want / H) * zoom, wide / Math.min(innerWidth, 620), zoom / (mode === "cover" ? 84 : 78));
+    // On a tablet the scene may have only one side of the screen: it centres there.
+    const L = focus.left || 0; const R = focus.right > L ? focus.right : innerWidth;
+    // Tablets get bigger blocks, up to 40% more than on a phone.
+    const big = document.documentElement.classList.contains("tablet") ? Math.min(1.4, Math.max(1, Math.min(innerWidth, tall()) / 640)) : 1;
+    // (Not while zoomed in on the answer: that close-up is sized for a phone.)
+    const u = Math.max((want / H) * zoom, wide / Math.min(R - L, 620 * big), zoom / ((mode === "cover" ? 84 : 78) * (zoom < 0.999 ? 1 : big)));
     const roof = topY() + above * (zoom < 1 ? 0.94 : 1);
     const fromTop = roof - (tall() / 2 - focus.top) * u;
     const fromGround = (focus.bottom - (mode === "game" ? 34 : 26) - tall() / 2) * u;
@@ -385,6 +391,14 @@ export function createWorld({ onLand } = {}) {
     const dist = (tall() * cam.u) / (2 * Math.tan((camera.fov / 2) * Math.PI / 180));
     const ax = cam.sx + tilt * 0.07;
     camera.position.set(Math.sin(ax) * dist, cam.y + dist * 0.045, 0.43 + Math.cos(ax) * dist); camera.lookAt(0, cam.y, 0.43);
+    // Slide the picture so its middle is the middle of the scene's part (not on an iPhone, where the bars use the offset).
+    if (!bleed.top) {
+      cam.cx = lerp(cam.cx ?? innerWidth / 2, (L + R) / 2, k); const off = Math.round(innerWidth / 2 - cam.cx);
+      if (Math.abs(off) > 0) camera.setViewOffset(innerWidth, tall(), off, 0, innerWidth, tall()); else camera.clearViewOffset();
+      camera.updateProjectionMatrix();
+      // The sky is as wide as the picture plus the slide, so no edge of it shows.
+      sky.scale.x = 2 * Math.tan((camera.fov / 2) * Math.PI / 180) * 120 * camera.aspect * (1.05 + (2 * Math.abs(off)) / innerWidth);
+    }
   }
 
   function draw(dt) {
