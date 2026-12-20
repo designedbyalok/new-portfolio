@@ -1,0 +1,219 @@
+import { deck, topics, questionId, type Topic } from './questions'
+
+type Send = (msg: unknown) => void
+export interface Client {
+  send: Send
+  player?: Player
+}
+type Player = {
+  name: string, avatar: number, token: string, client?: Client, room: Room,
+  away?: number, bot?: boolean, again?: boolean, score: number
+}
+type Pick = { choice: number, time: number }
+type Round = ReturnType<typeof deck>[number] & { picks: (Pick | null)[], winner: number }
+interface Room {
+  id: string
+  code: string
+  topic: Topic | 'mixed'
+  size: number
+  mode: 'random' | 'private' | 'bot'
+  phase: 'waiting' | 'ready' | 'play' | 'reveal' | 'end'
+  players: Player[]
+  until: number
+  botAt: number
+  turn: number
+  rounds: Round[]
+  closed?: boolean
+}
+const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+const code = () => Array.from(crypto.getRandomValues(new Uint8Array(5)), v => alphabet[v % 32]).join('')
+const duration = 10000
+
+export class Arena {
+  rooms = new Map<string, Room>()
+  constructor(private now = Date.now) {}
+
+  private add(room: Room, client: Client | undefined, name: string, avatar: number) {
+    const player: Player = { name, avatar, token: crypto.randomUUID(), client, room, score: 0, bot: !client }
+    room.players.push(player)
+    if (client) client.player = player
+  }
+
+  private start(room: Room) {
+    room.id = crypto.randomUUID()
+    room.rounds = deck(room.topic, room.size, room.rounds.map(questionId))
+      .map(q => ({ ...q, picks: [null,null], winner: -1 }))
+    room.turn = 0
+    room.phase = 'ready'
+    room.until = this.now() + 3200
+    for (const p of room.players) { p.again = false; p.score = 0 }
+    this.update(room)
+  }
+
+  private update(room: Room) {
+    const { phase, size, topic, turn, players, id, mode, until } = room
+    const q = room.rounds[turn]
+    const visible = phase === 'play' || phase === 'reveal'
+    const summary = players.map(({name, avatar, score, bot, again, away}) =>
+      ({ name, avatar, score, bot, again, away: away != null }))
+    players.forEach((p, me) => p.client?.send({
+      type: 'state', id, phase, mode, size, topic, turn, players: summary, me,
+      code: room.code, token: p.token, left: until - this.now(),
+      locked: visible ? q.picks.map(Boolean) : [],
+      preload: phase==='ready' ? room.rounds.flatMap(q=>q.image ? [q.image] : []).sort() : undefined,
+      choice: visible ? q.picks[me]?.choice : undefined,
+      question: visible ? { topic: q.topic, prompt: q.prompt, options: q.options, image:q.image, alt:q.alt } : undefined,
+      results: room.rounds.slice(0, turn + Number(phase === 'reveal' || phase === 'end')),
+      closed: room.closed
+    }))
+  }
+
+  private drop(room: Room, reason: string) {
+    this.rooms.delete(room.code)
+    for (const p of room.players) {
+      if (p.client) {
+        p.client.player = undefined
+        p.client.send({type:'exit', reason})
+      }
+    }
+  }
+
+  disconnect(client: Client, quit = false) {
+    const p = client.player
+    if (!p || p.client !== client) return
+    client.player = undefined
+    p.client = undefined
+    const room = p.room
+    if (room.phase === 'end') {
+      room.closed = true
+      if (room.players.every(other => !other.client)) this.rooms.delete(room.code)
+      else this.update(room)
+    } else if (quit || room.phase === 'waiting' && room.mode === 'random') {
+      this.drop(room, 'Your opponent left the match.')
+    } else {
+      p.away = this.now()
+      this.update(room)
+    }
+  }
+
+  receive(client: Client, raw: string) {
+    if (raw.length > 1024) return
+    let msg
+    try { msg = JSON.parse(raw) } catch { return }
+    if (!msg || typeof msg !== 'object') return
+    const fail = (reason: string) => client.send({type:'exit', reason})
+    const player = client.player
+    if (!player) {
+      const name = String(msg.name || '').trim().slice(0,18) || 'Player'
+      const avatar = Number.isInteger(msg.avatar) && msg.avatar >= 0 && msg.avatar < 6 ? msg.avatar : 0
+      if (msg.action === 'resume') {
+        const room = this.rooms.get(msg.code)
+        const p = room?.players.find(p => !p.bot && p.token === msg.token)
+        if (!p || !room) return fail('This match is no longer available.')
+        if (p.client) p.client.player = undefined
+        client.player = p
+        p.client = client
+        p.away = undefined
+        return this.update(room)
+      }
+      if (msg.action === 'join') {
+        const room = this.rooms.get(msg.code)
+        if (!room || room.mode !== 'private' || room.phase !== 'waiting' || !room.players[0].client)
+          return fail('Room unavailable. Check the code or ask for a new link.')
+        if (msg.topic && msg.topic!==room.topic) return fail('This link no longer matches the room.')
+        this.add(room,client,name,avatar)
+        return this.start(room)
+      }
+      if (msg.action !== 'create') return
+      const {mode,topic,size} = msg
+      if (!['random','private','bot'].includes(mode) || ![5,7,10].includes(size) ||
+        !(topic === 'mixed' || topics.includes(topic))) return fail('Choose a topic and match length.')
+      if (mode === 'random') {
+        const matches = [...this.rooms.values()].filter(r => r.phase === 'waiting' &&
+          r.mode === mode && r.topic === topic && r.size === size && r.players[0].client)
+        if (matches.length) {
+          const room = matches[Math.floor(Math.random() * matches.length)]
+          this.add(room,client,name,avatar)
+          return this.start(room)
+        }
+      }
+      if (this.rooms.size >= 500) return fail('All rooms are busy. Try again shortly.')
+      let key = code()
+      while (this.rooms.has(key)) key = code()
+      const room: Room = { id: crypto.randomUUID(), code:key, phase:'waiting', mode, topic, size,
+        turn:0, players:[], rounds:[], until:this.now()+600000, botAt:Infinity }
+      this.rooms.set(key,room)
+      this.add(room,client,name,avatar)
+      if (mode === 'bot') return this.practice(room)
+      return this.update(room)
+    }
+
+    const {room} = player
+    if (msg.action === 'leave') return this.disconnect(client,true)
+    if (msg.id !== room.id) return
+    if (msg.action === 'practice' && room.phase === 'waiting' && room.mode === 'random')
+      return this.practice(room)
+    if (msg.action === 'again' && room.phase === 'end' && !room.closed) {
+      player.again = true
+      if (room.players.every(p => p.again || p.bot)) return this.start(room)
+      return this.update(room)
+    }
+    if (msg.action === 'pick' && room.phase === 'play' && msg.turn === room.turn &&
+        Number.isInteger(msg.choice) && msg.choice >= 0 && msg.choice <= 3 && this.now() < room.until)
+      this.pick(room,room.players.indexOf(player),msg.choice)
+  }
+
+  private practice(room: Room) {
+    room.mode = 'bot'
+    this.add(room,undefined,'Dash',room.players[0].avatar === 1 ? 0 : 1)
+    this.start(room)
+  }
+
+  private pick(room: Room, index: number, choice: number) {
+    const q = room.rounds[room.turn]
+    if (q.picks[index]) return
+    q.picks[index] = { choice, time: duration - (room.until - this.now()) }
+    if (choice === q.key && q.winner === -1) q.winner = index
+    if (q.picks.every(Boolean)) this.reveal(room)
+    else this.update(room)
+  }
+
+  private reveal(room: Room) {
+    const q = room.rounds[room.turn]
+    if (q.winner >= 0) room.players[q.winner].score++
+    room.phase = 'reveal'
+    room.until = this.now() + 2200
+    this.update(room)
+  }
+
+  tick() {
+    const now = this.now()
+    for (const room of this.rooms.values()) {
+      if (room.phase !== 'end' && room.players.some(p => p.away != null && now - p.away > 15000)) {
+        this.drop(room,'A player disconnected. Match cancelled.')
+        continue
+      }
+      if (room.phase === 'play' && now >= room.botAt && now < room.until) {
+        room.botAt = Infinity
+        const {key} = room.rounds[room.turn]
+        this.pick(room,1,Math.random() < 0.65 ? key : (key + 1 + Math.floor(Math.random()*3)) % 4)
+      }
+      if (now < room.until) continue
+      if (room.phase === 'waiting' || room.phase === 'end') {
+        this.drop(room,'Room expired.')
+      } else if (room.phase === 'play') {
+        this.reveal(room)
+      } else if (room.phase === 'reveal' && room.turn === room.size - 1) {
+        room.phase = 'end'
+        room.until = now + 300000
+        this.update(room)
+      } else {
+        if (room.phase === 'reveal') room.turn++
+        room.phase = 'play'
+        room.until = now + duration
+        room.botAt = room.mode === 'bot' ? now + 1900 + Math.random()*3700 : Infinity
+        this.update(room)
+      }
+    }
+  }
+}
