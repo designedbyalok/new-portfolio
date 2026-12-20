@@ -1,0 +1,109 @@
+import {header,lobby,footer} from '../public/lobby.js'
+const profile = {sound:true,avatar:0,stats:{}}
+import {mkdir,writeFile} from 'node:fs/promises'
+import {packs} from '../src/packs'
+import {esc} from '../public/lobby.js'
+import type {Pack} from './library'
+const topics=packs.map(p=>p.id)
+
+const origin='https://quizdash.designedbyalok.com'
+const dir=import.meta.dir+'/../public'
+const name = (k:string)=>packs.find(p=>p.id===k)!.title
+const path = (k:string)=>'/quiz/'+k+'/'
+const links = topics.map(k=>`<a href="${path(k)}">${name(k)} quiz</a>`).join('\n')
+const gameTitle='Quizdash | Free online trivia with friends'
+const description='Play fast, free 1v1 trivia online. Invite a friend, find a live opponent or practice with a bot. Play TV, movies, sports, music and picture quizzes. No sign-up required.'
+function documentHead(title:string,desc:string,url:string) {
+  const image=url===origin+'/' ? origin+'/share.jpg' : url+'share.jpg'
+  const data = url===origin+'/' ? {
+    '@context':'https://schema.org','@type':'VideoGame',name:'Quizdash',url,description:desc,
+    inLanguage:'en',genre:'Trivia',applicationCategory:'GameApplication',gamePlatform:'Web browser',
+    operatingSystem:'Any',image,isAccessibleForFree:true,playMode:'MultiPlayer',
+    author:{'@type':'Person',name:'Alok Kumar',url:'https://designedbyalok.com/'}
+  } : {'@context':'https://schema.org','@type':'WebPage',name:title,url,description:desc,image,inLanguage:'en',isPartOf:{'@type':'WebSite',name:'Quizdash',url:origin+'/'}}
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0c0c10">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>${title}</title>
+  <meta name="description" content="${esc(desc)}">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="canonical" href="${url}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Quizdash">
+  <meta property="og:title" content="${title}">
+  <meta property="og:description" content="${esc(desc)}">
+  <meta property="og:url" content="${url}">
+  <meta property="og:image" content="${image}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${title}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${title}">
+  <meta name="twitter:description" content="${esc(desc)}">
+  <meta name="twitter:image" content="${image}">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" as="font" href="/geist.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">${JSON.stringify(data)}</script>`
+}
+const brand=`<a class="brand" href="/"><img src="/favicon.svg" width="28" height="28" alt="">Quizdash</a>`
+for (const pack of packs as Pack[]) {
+  const {id:k,intro,examples,cover}=pack
+  const title=pack.title+' trivia quiz'
+  const html=`${documentHead(title+' | Quizdash',intro,origin+path(k))}
+</head>
+<body class="guide" data-topic="${k}">
+  <script src="/guide.js"></script>
+  <main>
+    ${brand}
+    <img class="${pack.landscape?'wide-shot':'art'}" alt="" src="/${cover}">
+    <h1>${title}</h1>
+    <p>${esc(intro)}${pack.spoilers?' Includes spoilers.':''}</p>
+    <a class="pill light" href="/?topic=${k}">Play ${pack.title} trivia</a>
+    <h2>Two warm-up questions</h2>
+    ${examples.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
+    <h2>How to play</h2>
+    <p>Choose 5, 7 or 10 questions. Find a live opponent, share a private room or practice with a bot. Both players have ten seconds per question. The first correct answer wins the point.</p>
+    <p>Each correct answer earns 10 ${pack.title} XP, plus 5 if you win the point. Finish the game to save your progress in this browser.</p>
+    ${pack.sources?.length?`<details><summary>Sources and artwork</summary><div class="guides">${pack.sources.map(s=>`<a href="${esc(s)}" rel="noreferrer">${new URL(s).hostname}</a>`).join('')}</div><small>${esc(pack.credit)}${k==='flags'?' · <a href="/flag-icons-license.txt">Flag artwork by flag-icons</a>':''}</small></details>`:''}
+    <h2>Explore more quizzes</h2><div class="guides">${links.replace(`<a href="${path(k)}">${name(k)} quiz</a>`,'')}</div>
+  </main>
+</body>
+</html>`
+  await mkdir(dir+path(k),{recursive:true})
+  await writeFile(dir+path(k)+'index.html',html)
+}
+
+await writeFile(dir+'/index.html',`${documentHead(gameTitle,description,origin+'/')}
+  <link rel="preload" as="image" href="/art/duel.webp">
+  <link rel="stylesheet" href="/edge-to-edge.css">
+  <script src="/edge-to-edge.js"></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="sky e2e-bleed" aria-hidden="true"></div>
+  <div id="root">
+    <div class="wrap">${header(profile)}<main class="page">${lobby(profile)}</main>${footer()}</div>
+    <noscript>Enable JavaScript to start a live game. You can still read the topic guides and try their warm-up questions.</noscript>
+  </div>
+  <dialog id="sheet" aria-labelledby="heading"></dialog>
+  <div id="toast" class="e2e-fixed" role="status"></div>
+</body>
+</html>`)
+await writeFile(dir+'/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${['/',...topics.map(path)].map(route=>`  <url><loc>${origin}${route}</loc></url>`).join('\n')}
+</urlset>`)
+await writeFile(dir+'/robots.txt',`User-agent: *
+Allow: /
+Disallow: /ws
+Sitemap: ${origin}/sitemap.xml
+`)
+
