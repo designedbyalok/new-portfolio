@@ -2,9 +2,14 @@
 # this repo (designedbyalok.netlify.app) that was serving an old copy of the
 # portfolio, a duplicate Google could index instead of designedbyalok.com.
 # Netlify now publishes only a permanent redirect to the real domain.
+#
+# Base is the redirect folder itself, which has no package.json, so Netlify
+# doesn't try to install the site's dependencies (that step was failing every
+# deploy). Publish is relative to base.
 [build]
+  base = "netlify-redirect"
   command = "echo 'Netlify only redirects to designedbyalok.com'"
-  publish = "netlify-redirect"
+  publish = "."
 
 [[headers]]
   for = "/*"
