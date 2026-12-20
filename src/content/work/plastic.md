@@ -38,7 +38,7 @@ The interface I draw and the interface I ship used to be two different files. I 
 
 **See it working:** [Product site](https://useplastic.app) · [Release demos and changelog](https://useplastic.app/changelog)
 
-**December 2026 snapshot:** A signed, notarized Mac build shipped for Apple silicon. The web editor was an invite-only preview. Rendering arbitrary React code components was an exploration, not a shipped feature.
+**As of December 2026:** A signed, notarized Mac build has shipped for Apple silicon. The web editor is an invite-only preview. Rendering arbitrary React code components is an exploration, not a shipped feature.
 
 ## One decision worth inspecting: dragging while the editor stays live
 
@@ -114,7 +114,7 @@ The application is built with React and TypeScript. A document model connects th
 
 ## Current state
 
-In the December 2026 snapshot, the web app was an invite-only preview at [useplastic.app](https://useplastic.app), and Plastic for Mac 0.1.20 had shipped for Apple silicon with signing and notarization. A public [changelog](https://useplastic.app/changelog) tracks what goes live.
+As of December 2026, the web app is an invite-only preview at [useplastic.app](https://useplastic.app), and Plastic for Mac 0.1.20 has shipped for Apple silicon with signing and notarization. A public [changelog](https://useplastic.app/changelog) tracks what goes live.
 
 For me, Plastic is a way to bring design and engineering into the same working surface: make the interface, inspect its source, and keep improving the same thing.
 

@@ -68,7 +68,7 @@ Support Team ──▶ Coder ──▶ QA Review ──▶ Compliance ──▶ 
         └────── Rebuttal ◀───────┘  (returned with reason, work preserved)
 ```
 
-- **Support** collects and quality-checks documents. A key finding: coders were starting records whose charts weren't ready, then abandoning them. That became a design mandate: a **hard, visible gate**: a coder cannot begin a record until support has cleared its document, and the record says so, rather than merely discouraging it.
+- **Support** collects and quality-checks documents. A key finding: coders were starting records whose charts weren't ready, then abandoning them. That became a design mandate, a **hard, visible gate**: a coder cannot begin a record until support has cleared its document, and the record says so, rather than merely discouraging it.
 - **QA** reviews a sampled percentage, not everything. **Compliance** pulls randomly (deliberately including records QA's sampling skipped) and is view-only while work is still moving.
 - **Managers** assign and re-assign people per stage, including skip-ahead overrides.
 
@@ -139,7 +139,7 @@ Reviews kept surfacing the same confusion: the worklist's "Due Date" chip looked
 
 ### 9. Fail loudly at intake
 
-A batch document that fails extraction on a competitor's tooling can sit unnoticed for a day. Here, intake failures surface the moment they happen, in the review queue, with the reason. Automation was designed with an explicit contract: the system auto-handles only what it can fully validate; everything else is escalated to a human *immediately and visibly*. In compliance-bound work, a silent failure is worse than a slow process.
+In a batch pipeline, a document that fails extraction can sit unnoticed for a day. Here, intake failures surface the moment they happen, in the review queue, with the reason. Automation was designed with an explicit contract: the system auto-handles only what it can fully validate; everything else is escalated to a human *immediately and visibly*. In compliance-bound work, a silent failure is worse than a slow process.
 
 ---
 
@@ -149,7 +149,7 @@ A batch document that fails extraction on a competitor's tooling can sit unnotic
 |---|---|
 | **HCC Worklist** | The team's queue: patient rows with due dates, open-diagnosis counts, a per-stage pipeline strip, saved/shareable filters, bulk re-assignment. |
 | **Diagnosis Gaps panel** | The decision workspace: patient banner with risk score and uplift, stage & assignee context, diagnosis cards with per-visit action rows, suspect/recapture groups, keyboard shortcut bar. |
-| **Second-pane workspace** | Slide-out companion for evidence and context: activity, notes, comments, documents, claims: always scoped to the diagnosis or visit that opened it. |
+| **Second-pane workspace** | Slide-out companion for evidence and context (activity, notes, comments, documents, claims), always scoped to the diagnosis or visit that opened it. |
 | **Document intake drawers** | Upload → automatic extraction → confidence review → ready; batch (SFTP) intake review; add-a-visit flow tied to source documents. |
 | **Review progress popover** | The four-stage pipeline for one record (who's done, who's next, what's blocked) ending in explicit submission-file readiness. |
 | **Claim preview** | What will actually be submitted for a visit, reviewable before it leaves. |
@@ -166,7 +166,7 @@ The case documents design and walkthrough findings. It does not claim a measured
 
 ## Learnings
 
-1. **Find the atomic unit, then build everything around it.** The diagnosis × visit pair was the invisible center of this entire domain. Once the interface committed to it (one card per diagnosis, one row per visit) layout, shortcuts, scoping, and logging all fell into place. Most of the legacy tools' pain came from organizing around what the *data* looked like instead of what the *decision* looked like.
+1. **Find the atomic unit, then build everything around it.** The diagnosis × visit pair was the invisible center of this entire domain. Once the interface committed to it (one card per diagnosis, one row per visit), layout, shortcuts, scoping, and logging all fell into place. Most of the legacy tools' pain came from organizing around what the *data* looked like instead of what the *decision* looked like.
 2. **Vocabulary is a design deliverable.** "Rebuttal" vs. "Returned," "Missed" vs. "Accepted," "sweep," "recapture": in expert workflows, labels teach the process and misteach it just as easily. Writing the domain glossary *before* the screens was the highest-leverage week of the project.
 3. **Speed and auditability aren't in tension if you design them together.** Keyboard-first review and per-action logging came from the same design move: making each decision small, explicit, and atomic. The thing that makes the coder fast is the same thing that makes the auditor confident.
 4. **Design the handoffs, not just the screens.** The gates between personas (support-to-coder blocking, QA sampling, compliance's random pull, rebuttal loops) shaped more of the user experience than any individual layout. Workflow tools live or die at the seams.

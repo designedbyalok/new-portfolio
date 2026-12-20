@@ -12,7 +12,7 @@ photos:
     caption: A client engagement that taught me how short the design-to-deadline window really is.
     aspect: 3 / 2
   - src: /images/work/sentient-work-2.webp
-    caption: "One of the early prototypes that survived to ship: almost."
+    caption: "One of the early prototypes that survived to ship, almost."
     aspect: 4 / 5
 projects:
   - title: Startup websites & apps

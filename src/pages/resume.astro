@@ -387,9 +387,11 @@ import TopBar from "../components/TopBar.astro";
     text-transform: uppercase;
     letter-spacing: 0.05em;
   }
-  .download-btn:hover {
-    transform: translateY(-1px);
-    opacity: 0.9;
+  @media (hover: hover) {
+    .download-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.9;
+    }
   }
   .download-btn svg {
     width: 14px;

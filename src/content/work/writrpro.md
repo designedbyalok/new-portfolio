@@ -37,7 +37,7 @@ WritrPro began as a private Markdown editor with a publish button. I built it in
 
 **One workflow:** Save an idea to the library, turn it into a Markdown draft, then publish only the piece you select. Synced note titles and content are encrypted at rest. See the [privacy policy](https://www.writrpro.com/privacy#security) for the distinction between private sync and public publishing.
 
-**December 2026 snapshot:** Web, macOS, Windows, and the browser extension shipped. The iPhone and Android apps were in testing. [Product and download options](https://www.writrpro.com/download)
+**As of December 2026:** Web, macOS, Windows, and the browser extension have shipped. The iPhone and Android apps are in testing. [Product and download options](https://www.writrpro.com/download)
 
 ## One decision worth inspecting: capture is not the same as publish
 
