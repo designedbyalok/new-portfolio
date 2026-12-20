@@ -49,7 +49,7 @@ struct LobbyView: View {
                 .padding(.horizontal, Theme.m + 4)
                 .padding(.bottom, Theme.xl)
             }
-            .background(Theme.background)
+            .background { MeshBackground() }
             .softTopEdge()
             .scrollDismissesKeyboard(.immediately)
             // A compact bar instead of a large title: no empty band at the top.
@@ -207,7 +207,7 @@ private struct JoinRow: View {
                 Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).foregroundStyle(Color(uiColor: .tertiaryLabel))
             }
             .padding(12)
-            .background(Theme.panel, in: .card(18))
+            .glassCard(radius: 20)
         }
         .buttonStyle(PressScale())
     }
@@ -222,14 +222,14 @@ private struct CategoryChips: View {
             HStack(spacing: Theme.s) {
                 ForEach(filters, id: \.self) { name in
                     let selected = selection == name
-                    Button(name) {
+                    Button {
                         withAnimation(.snappy) { selection = name }
+                    } label: {
+                        GlowPill(color: chipColor(name), selected: selected) {
+                            Label(name, systemImage: chipIcon(name)).foregroundStyle(.primary)
+                        }
                     }
-                    .font(.subheadline.weight(.semibold))
-                    .padding(.horizontal, 14)
-                    .frame(minHeight: 36)
-                    .foregroundStyle(selected ? Theme.onAccent : .primary)
-                    .background(selected ? AnyShapeStyle(Theme.accent) : AnyShapeStyle(Theme.panel), in: .capsule)
+                    .buttonStyle(PressScale())
                     .accessibilityAddTraits(selected ? .isSelected : [])
                 }
             }
@@ -238,6 +238,29 @@ private struct CategoryChips: View {
         .padding(.horizontal, -(Theme.m + 4))
         .scrollIndicators(.hidden)
         .sensoryFeedback(.selection, trigger: selection)
+    }
+
+    /// Each category gets its own glow, from the theme's palette.
+    private func chipColor(_ name: String) -> Color {
+        let palette = AccentTheme.current.palette
+        guard let i = filters.firstIndex(of: name) else { return Theme.accent }
+        return i == 0 ? Theme.accent : palette[i % palette.count]
+    }
+
+    private func chipIcon(_ name: String) -> String {
+        switch name {
+        case "All": "square.grid.2x2.fill"
+        case "Saved": "bookmark.fill"
+        case "TV shows": "tv.fill"
+        case "World": "globe.europe.africa.fill"
+        case "Politics": "building.columns.fill"
+        case "Music": "music.note"
+        case "Movies": "film.fill"
+        case "Sports": "figure.soccer"
+        case "Science": "atom"
+        case "Gaming": "gamecontroller.fill"
+        default: "sparkles"
+        }
     }
 }
 
@@ -394,13 +417,9 @@ struct TopicDetailView: View {
         .listSectionSpacing(Theme.l)
         .scrollContentBackground(.hidden)
         .background {
-            // A wash of the topic's color behind the artwork, fading into the system background.
-            ZStack {
-                Theme.background
-                LinearGradient(colors: [Color(hex: quiz.color).opacity(0.55), Color(hex: quiz.color).opacity(0.12), .clear],
-                               startPoint: .top, endPoint: UnitPoint(x: 0.5, y: 0.55))
-            }
-            .ignoresSafeArea()
+            // The topic's color leads the moving gradient behind its page.
+            let palette = AccentTheme.current.palette
+            MeshBackground(colors: [Color(hex: quiz.color), palette[0], Color(hex: quiz.color), palette[2], palette[1]], strength: 1.2)
         }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

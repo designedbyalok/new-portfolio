@@ -6,6 +6,7 @@ import { Challenges, route } from './src/challenges'
 import { Accounts, routeAccounts } from './src/accounts'
 import { verify } from './src/session'
 import { sqlite } from './src/sqlite'
+import { setSpecialsForTesting } from './src/questions'
 import { networkInterfaces } from 'node:os'
 
 type Socket = Client & { device?: string }
@@ -15,6 +16,8 @@ export function serve(port = Number(process.env.PORT || 3220), secret = process.
   const arena = new Arena()
   const devices = deviceSockets(DEVICE_SOCKETS)
   // In memory unless CHALLENGES_DB names a file, so local challenges reset on restart.
+  // Local testing: QD_SPECIALS=10 makes every question a slider, order or true/false one.
+  if (process.env.QD_SPECIALS) setSpecialsForTesting(Number(process.env.QD_SPECIALS))
   const db = sqlite(process.env.CHALLENGES_DB || ':memory:')
   const challenges = new Challenges(db)
   const accounts = new Accounts(db, secret)

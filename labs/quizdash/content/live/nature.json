@@ -157,6 +157,40 @@
       "Tundra",
       "Savanna",
       "Alpine forest"
-    ]
+    ],
+    {
+      "kind": "estimate",
+      "prompt": "About how fast can a cheetah run, in km/h?",
+      "answer": 110,
+      "min": 40,
+      "max": 300,
+      "step": 1,
+      "unit": "km/h",
+      "tolerance": 12
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these animals from heaviest to lightest",
+      "items": [
+        "Blue whale",
+        "African elephant",
+        "Giraffe",
+        "Lion"
+      ],
+      "labels": [
+        "Heaviest",
+        "Lightest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "An octopus has three hearts.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Bats are blind.",
+      "answer": false
+    }
   ]
 }

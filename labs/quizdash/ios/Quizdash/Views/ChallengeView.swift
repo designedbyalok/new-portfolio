@@ -150,22 +150,11 @@ private struct Play: View {
                 }
                 return i == turn.turn ? Theme.accent : Color.secondary.opacity(0.2)
             }
-            VStack(alignment: .leading, spacing: Theme.m) {
-                Text("\(catalog.title(question.topic)) · Question \(turn.turn + 1) of \(turn.size)")
-                    .font(.footnote.weight(.medium)).foregroundStyle(.secondary)
-                Text(question.prompt)
-                    .font((question.image == nil ? Font.title : .title2).weight(.bold))
-                    .fixedSize(horizontal: false, vertical: true)
-                if let image = question.image {
-                    QuestionImage(path: image, alt: question.alt).frame(maxWidth: .infinity)
-                } else {
-                    TopicBadge(quiz: catalog.quiz(question.topic)).padding(.top, Theme.m)
-                }
-            }
-            .padding(.top, Theme.s)
+            QuestionHeader(question: question, caption: "\(catalog.title(question.topic)) · Question \(turn.turn + 1) of \(turn.size)",
+                           quiz: catalog.quiz(question.topic))
             Spacer(minLength: Theme.m)
-            AnswerList(options: question.options, state: answerState,
-                       enabled: model.stage == .question && model.picked == nil) { model.pick($0) }
+            QuestionInput(question: question, enabled: model.stage == .question, chosen: model.picked,
+                          reveal: model.stage == .reveal ? model.answer?.key : nil) { model.submit($0) }
             Text(feedback.text)
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(feedback.color)
@@ -173,16 +162,6 @@ private struct Play: View {
                 .frame(height: 24)
                 .padding(.bottom, Theme.s)
         }
-    }
-
-    private func answerState(_ i: Int) -> AnswerState {
-        if model.stage == .reveal, let key = model.answer?.key {
-            if i == key { return .correct }
-            if i == model.picked { return .wrong }
-            return .dimmed
-        }
-        if model.picked == i { return .chosen }
-        return model.picked == nil ? .idle : .dimmed
     }
 
     private var feedback: (text: String, color: Color) {
@@ -271,15 +250,15 @@ private struct RoundRow: View {
                 QuestionImage(path: image, alt: round.alt, maxWidth: 44, maxHeight: 32)
             }
             VStack(alignment: .leading, spacing: 2) {
-                Text(round.image == nil ? round.prompt : round.options[round.key])
+                Text(round.image == nil ? round.prompt : round.answerText)
                     .font(.subheadline.weight(.semibold)).lineLimit(2)
                 if round.image == nil {
-                    Text(round.options[round.key]).font(.caption).foregroundStyle(.secondary)
+                    Text(round.answerText).font(.caption).foregroundStyle(.secondary).lineLimit(2)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            PickMark(pick: mine, key: round.key, won: round.winner == you).frame(width: 52)
-            PickMark(pick: theirs, key: round.key, won: round.winner == 1 - you).frame(width: 60)
+            PickMark(pick: mine, correct: round.isCorrect(mine), won: round.winner == you).frame(width: 52)
+            PickMark(pick: theirs, correct: round.isCorrect(theirs), won: round.winner == 1 - you).frame(width: 60)
         }
         .padding(.horizontal, Theme.m)
         .padding(.vertical, 12)
@@ -288,14 +267,14 @@ private struct RoundRow: View {
 
 private struct PickMark: View {
     let pick: Pick?
-    let key: Int
+    let correct: Bool
     let won: Bool
 
     var body: some View {
         VStack(spacing: 2) {
-            Image(systemName: pick == nil ? "minus" : pick?.choice == key ? "checkmark" : "xmark")
+            Image(systemName: pick == nil ? "minus" : correct ? "checkmark" : "xmark")
                 .font(.subheadline.weight(.bold))
-                .foregroundStyle(pick == nil ? Color.secondary : pick?.choice == key ? Theme.win : Theme.loss)
+                .foregroundStyle(pick == nil ? Color.secondary : correct ? Theme.win : Theme.loss)
             Text(pick.map { ($0.time / 1000).formatted(.number.precision(.fractionLength(1))) + " s" } ?? "–")
                 .font(.caption2.monospacedDigit()).foregroundStyle(.secondary)
         }

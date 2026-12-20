@@ -26,7 +26,7 @@ final class ChallengeModel {
     private(set) var summary: ChallengeSummary?
     private(set) var turn: ChallengeTurn?
     private(set) var answer: ChallengeAnswer?
-    private(set) var picked: Int?
+    private(set) var picked: Answer?
     private(set) var deadline = Date()
     /// This player's result per question so far: true, false, or nil for a timeout.
     private(set) var marks: [Bool?] = []
@@ -82,14 +82,14 @@ final class ChallengeModel {
         }
     }
 
-    func pick(_ choice: Int) {
+    func submit(_ answer: Answer) {
         guard stage == .question, picked == nil, let id, let turn else { return }
-        picked = choice
+        picked = answer
         FX.play(.lock)
         Task {
             do {
-                let result = try await ChallengeAPI.answer(id, turn: turn.turn, choice: choice)
-                answer = result
+                let result = try await ChallengeAPI.answer(id, turn: turn.turn, answer: answer)
+                self.answer = result
                 marks.append(result.time == nil ? nil : result.correct)
                 FX.play(result.time == nil ? .timeout : result.correct ? .right : .wrong)
                 let streak = marks.reversed().prefix { $0 == true }.count
@@ -168,7 +168,7 @@ final class ChallengeModel {
             let summary = try await ChallengeAPI.summary(id)
             self.summary = summary
             if let rounds = summary.rounds, let you = summary.you {
-                profile.award(challenge: id, results: rounds.map { ($0.topic, $0.picks.indices.contains(you) && $0.picks[you]?.choice == $0.key) })
+                profile.award(challenge: id, results: rounds.map { ($0.topic, $0.isCorrect($0.pick(you))) })
             }
             stage = .finished
             if summary.state == .done, let me = summary.me?.score, let them = summary.rival?.score {

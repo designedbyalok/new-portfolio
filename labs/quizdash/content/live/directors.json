@@ -232,6 +232,34 @@
       "Bong Joon Ho",
       "Akira Kurosawa",
       "Jordan Peele"
-    ]
+    ],
+    {
+      "kind": "estimate",
+      "prompt": "In what year was Steven Spielberg's Jaws released?",
+      "answer": 1975,
+      "min": 1950,
+      "max": 2020,
+      "step": 1,
+      "tolerance": 1
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these Christopher Nolan films by release year, earliest first",
+      "items": [
+        "Memento",
+        "The Dark Knight",
+        "Inception",
+        "Oppenheimer"
+      ],
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Christopher Nolan directed Inception.",
+      "answer": true
+    }
   ]
 }

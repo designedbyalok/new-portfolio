@@ -161,6 +161,29 @@
       "Official Day Innings",
       "One Delivery Interval",
       "Open Day International"
-    ]
+    ],
+    {
+      "kind": "estimate",
+      "prompt": "How many balls are in a standard over?",
+      "answer": 6,
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "tolerance": 0
+    },
+    {
+      "kind": "estimate",
+      "prompt": "How many players does a cricket team have on the field?",
+      "answer": 11,
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "tolerance": 0
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A Test match can last up to five days.",
+      "answer": true
+    }
   ]
 }

@@ -55,6 +55,7 @@ struct QuizdashApp: App {
 
 private struct RootView: View {
     @Environment(GameModel.self) private var game
+    @AppStorage(OnboardingView.key) private var onboarded = false
     @Environment(Router.self) private var router
     @Environment(ChallengeList.self) private var challenges
 
@@ -78,6 +79,7 @@ private struct RootView: View {
                 Text(game.notice ?? "")
             }
             .task { await challenges.refresh() }
+            .fullScreenCover(isPresented: Binding(get: { !onboarded }, set: { _ in })) { OnboardingView() }
             #endif
         }
         .fullScreenCover(isPresented: $game.isPresented) { MatchView() }

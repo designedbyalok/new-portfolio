@@ -51,7 +51,7 @@ struct ChallengeTurn: Codable {
 
 struct ChallengeAnswer: Codable {
     let turn: Int
-    let key: Int
+    let key: AnswerKey
     let correct: Bool
     let time: Double?
     let done: Bool
@@ -72,14 +72,20 @@ struct ChallengeError: Error, Codable, LocalizedError {
 
 enum ChallengeAPI {
     static func create(mode: String, topic: String, size: Int, name: String, avatar: Int) async throws -> ChallengeSeat {
-        try await call("POST", "", ["mode": mode, "topic": topic, "size": size, "name": name, "avatar": avatar])
+        try await call("POST", "", ["mode": mode, "topic": topic, "size": size, "name": name, "avatar": avatar, "v": Wire.version])
     }
     static func join(_ id: String, name: String, avatar: Int) async throws -> ChallengeSeat {
         try await call("POST", "/\(id)/join", ["name": name, "avatar": avatar])
     }
     static func next(_ id: String) async throws -> ChallengeTurn { try await call("POST", "/\(id)/next") }
-    static func answer(_ id: String, turn: Int, choice: Int) async throws -> ChallengeAnswer {
-        try await call("POST", "/\(id)/answer", ["turn": turn, "choice": choice])
+    static func answer(_ id: String, turn: Int, answer: Answer) async throws -> ChallengeAnswer {
+        var body: [String: Any] = ["turn": turn]
+        switch answer {
+        case .choice(let i): body["choice"] = i
+        case .value(let v): body["value"] = v
+        case .order(let o): body["order"] = o
+        }
+        return try await call("POST", "/\(id)/answer", body)
     }
     static func summary(_ id: String) async throws -> ChallengeSummary { try await call("GET", "/\(id)") }
     static func list() async throws -> [ChallengeSummary] { try await call("GET", "") }

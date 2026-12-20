@@ -163,6 +163,29 @@
       "3",
       "5",
       "6"
-    ]
+    ],
+    {
+      "kind": "estimate",
+      "prompt": "How many member states does the United Nations have?",
+      "answer": 193,
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "tolerance": 2
+    },
+    {
+      "kind": "estimate",
+      "prompt": "How many permanent members sit on the UN Security Council?",
+      "answer": 5,
+      "min": 1,
+      "max": 15,
+      "step": 1,
+      "tolerance": 0
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Most of the European Union's main institutions are based in Brussels.",
+      "answer": true
+    }
   ]
 }

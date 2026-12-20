@@ -157,6 +157,34 @@
       "Han",
       "Tang",
       "Song"
-    ]
+    ],
+    {
+      "kind": "estimate",
+      "prompt": "In what year did humans first land on the Moon?",
+      "answer": 1969,
+      "min": 1900,
+      "max": 2020,
+      "step": 1,
+      "tolerance": 1
+    },
+    {
+      "kind": "order",
+      "prompt": "Put these in order, earliest first",
+      "items": [
+        "Great Pyramid of Giza built",
+        "Colosseum opens in Rome",
+        "Gutenberg's printing press",
+        "French Revolution begins"
+      ],
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Great Wall of China is visible from the Moon with the naked eye.",
+      "answer": false
+    }
   ]
 }

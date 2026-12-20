@@ -78,7 +78,7 @@ final class ProfileStore {
         for q in game.results {
             var s = stats[q.topic] ?? TopicStats()
             let mine = q.picks.indices.contains(game.me) ? q.picks[game.me] : nil
-            let correct = mine?.choice == q.key
+            let correct = q.isCorrect(mine)
             run = correct ? run + 1 : 0
             match.streak = max(match.streak, run)
             let points = correct ? (q.winner == game.me ? 15 : 10) : 0

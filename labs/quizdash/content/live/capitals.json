@@ -300,6 +300,30 @@
       "India",
       "Italy",
       "Finland"
-    ]
+    ],
+    {
+      "kind": "order",
+      "prompt": "Order these capitals from north to south",
+      "items": [
+        "Oslo",
+        "Berlin",
+        "Rome",
+        "Cairo"
+      ],
+      "labels": [
+        "Northmost",
+        "Southmost"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Sydney is the capital of Australia.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Ottawa is the capital of Canada.",
+      "answer": true
+    }
   ]
 }

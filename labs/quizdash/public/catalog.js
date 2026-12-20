@@ -8,7 +8,7 @@ export const catalog = [
     "cover": "art/breaking-bad.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 20,
+    "count": 22,
     "visual": false
   },
   {
@@ -19,7 +19,7 @@ export const catalog = [
     "cover": "art/game-of-thrones.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 20,
+    "count": 22,
     "visual": false
   },
   {
@@ -30,7 +30,7 @@ export const catalog = [
     "cover": "art/ted-lasso.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 20,
+    "count": 22,
     "visual": false
   },
   {
@@ -39,7 +39,7 @@ export const catalog = [
     "category": "World",
     "color": "#ff737e",
     "cover": "art/flags.webp",
-    "count": 40,
+    "count": 42,
     "visual": true
   },
   {
@@ -48,7 +48,7 @@ export const catalog = [
     "category": "World",
     "color": "#ffae79",
     "cover": "art/capitals.webp",
-    "count": 40,
+    "count": 43,
     "visual": false
   },
   {
@@ -57,7 +57,7 @@ export const catalog = [
     "category": "Politics",
     "color": "#6bc5ee",
     "cover": "art/world-politics.webp",
-    "count": 20,
+    "count": 23,
     "visual": false
   },
   {
@@ -66,7 +66,7 @@ export const catalog = [
     "category": "Politics",
     "color": "#ffb470",
     "cover": "art/indian-politics.webp",
-    "count": 20,
+    "count": 23,
     "visual": false
   },
   {
@@ -75,7 +75,7 @@ export const catalog = [
     "category": "Music",
     "color": "#f296d4",
     "cover": "art/albums.webp",
-    "count": 30,
+    "count": 33,
     "visual": false
   },
   {
@@ -84,7 +84,7 @@ export const catalog = [
     "category": "Movies",
     "color": "#b0b6ee",
     "cover": "art/directors.webp",
-    "count": 30,
+    "count": 33,
     "visual": false
   },
   {
@@ -93,7 +93,7 @@ export const catalog = [
     "category": "Sports",
     "color": "#8acfa2",
     "cover": "art/football.webp",
-    "count": 20,
+    "count": 23,
     "visual": false
   },
   {
@@ -102,7 +102,7 @@ export const catalog = [
     "category": "Science",
     "color": "#71ddee",
     "cover": "art/elements.webp",
-    "count": 40,
+    "count": 44,
     "visual": false
   },
   {
@@ -111,7 +111,7 @@ export const catalog = [
     "category": "Sports",
     "color": "#ef926f",
     "cover": "art/cricket.webp",
-    "count": 20,
+    "count": 23,
     "visual": false
   },
   {
@@ -120,7 +120,7 @@ export const catalog = [
     "category": "World",
     "color": "#61adff",
     "cover": "art/geography.webp",
-    "count": 20,
+    "count": 24,
     "visual": false
   },
   {
@@ -129,7 +129,7 @@ export const catalog = [
     "category": "Movies",
     "color": "#ff686f",
     "cover": "art/movies.webp",
-    "count": 20,
+    "count": 23,
     "visual": false
   },
   {
@@ -138,7 +138,7 @@ export const catalog = [
     "category": "Sports",
     "color": "#ff994b",
     "cover": "art/sports.webp",
-    "count": 20,
+    "count": 24,
     "visual": false
   },
   {
@@ -147,7 +147,7 @@ export const catalog = [
     "category": "Science",
     "color": "#55dfbd",
     "cover": "art/science.webp",
-    "count": 20,
+    "count": 24,
     "visual": false
   },
   {
@@ -156,7 +156,7 @@ export const catalog = [
     "category": "Music",
     "color": "#bb8aff",
     "cover": "art/music.webp",
-    "count": 20,
+    "count": 23,
     "visual": false
   },
   {
@@ -165,7 +165,7 @@ export const catalog = [
     "category": "World",
     "color": "#e7bb79",
     "cover": "art/history.webp",
-    "count": 20,
+    "count": 23,
     "visual": false
   },
   {
@@ -174,7 +174,7 @@ export const catalog = [
     "category": "Gaming",
     "color": "#f379b4",
     "cover": "art/gaming.webp",
-    "count": 20,
+    "count": 23,
     "visual": false
   },
   {
@@ -183,7 +183,7 @@ export const catalog = [
     "category": "Science",
     "color": "#91ce6f",
     "cover": "art/nature.webp",
-    "count": 20,
+    "count": 24,
     "visual": false
   },
   {
@@ -192,7 +192,7 @@ export const catalog = [
     "category": "Science",
     "color": "#f2a24f",
     "cover": "art/space.webp",
-    "count": 20,
+    "count": 24,
     "visual": false
   }
 ]

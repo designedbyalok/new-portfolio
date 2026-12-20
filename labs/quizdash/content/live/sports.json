@@ -157,6 +157,44 @@
       "Solid yellow",
       "Solid green",
       "Red and yellow stripes"
-    ]
+    ],
+    {
+      "kind": "estimate",
+      "prompt": "How many players does each rugby union team have on the field?",
+      "answer": 15,
+      "min": 5,
+      "max": 40,
+      "step": 1,
+      "tolerance": 0
+    },
+    {
+      "kind": "estimate",
+      "prompt": "How many minutes of regulation time are in an NBA game?",
+      "answer": 48,
+      "min": 20,
+      "max": 120,
+      "step": 1,
+      "unit": "min",
+      "tolerance": 2
+    },
+    {
+      "kind": "order",
+      "prompt": "Order by players per team on the field, fewest first",
+      "items": [
+        "Basketball",
+        "Volleyball",
+        "Baseball",
+        "Soccer"
+      ],
+      "labels": [
+        "Fewest",
+        "Most"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A marathon is 42.195 kilometres long.",
+      "answer": true
+    }
   ]
 }

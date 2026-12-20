@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Make Quizdash yours: the mascot on a big stage (BitePal-style), then a drawer with
 /// the look, the app's accent color and the sound pack. Changes apply immediately.
@@ -7,14 +8,14 @@ struct CustomizeView: View {
     @Environment(Router.self) private var router
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var startAccent = AccentTheme.current.rawValue
-    @AppStorage(AccentTheme.key) private var accent = AccentTheme.violet.rawValue
+    @AppStorage(AccentTheme.key) private var accent = AccentTheme.sunshine.rawValue
     @AppStorage(SoundBoard.packKey) private var pack = SoundBoard.Pack.classic.rawValue
     @AppStorage(SoundBoard.settingKey) private var sound = true
     @AppStorage(Haptics.settingKey) private var haptics = true
     @State private var section = Section.look
     @State private var hop = 0
 
-    enum Section: String, CaseIterable { case look = "Look", color = "Color", sound = "Sound" }
+    enum Section: String, CaseIterable { case look = "Look", color = "Color", icon = "Icon", sound = "Sound" }
 
     var body: some View {
         @Bindable var profile = profile
@@ -31,6 +32,7 @@ struct CustomizeView: View {
                     switch section {
                     case .look: looks
                     case .color: colors
+                    case .icon: AppIconPicker()
                     case .sound: sounds
                     }
                 }
@@ -126,7 +128,10 @@ struct CustomizeView: View {
                         bump()
                     } label: {
                         VStack(spacing: Theme.s) {
-                            Circle().fill(theme.color.gradient).frame(width: 52, height: 52)
+                            Circle()
+                                .fill(AngularGradient(colors: theme.palette + [theme.palette[0]], center: .center))
+                                .frame(width: 52, height: 52)
+                                .shadow(color: theme.palette[0].opacity(0.5), radius: selected ? 10 : 0)
                                 .overlay { if selected { Image(systemName: "checkmark").font(.headline.weight(.bold)).foregroundStyle(.white) } }
                             Text(theme.title).font(.subheadline.weight(.semibold)).foregroundStyle(Color(uiColor: .label))
                         }
@@ -200,5 +205,59 @@ struct CustomizeView: View {
     private func bump() {
         hop += 1
         FX.play(.tap)
+    }
+}
+
+/// Alternate home screen icons, after Luma's picker. Sunshine is the default.
+private struct AppIconPicker: View {
+    private static let icons: [(name: String, file: String, alternate: String?)] = [
+        ("Sunshine", "icon-sunshine.png", nil), ("Violet", "icon-violet.png", "AppIcon-Violet"),
+        ("Midnight", "icon-midnight.png", "AppIcon-Midnight"), ("Candy", "icon-candy.png", "AppIcon-Candy"),
+        ("Mint", "icon-mint.png", "AppIcon-Mint"), ("Mono", "icon-mono.png", "AppIcon-Mono")
+    ]
+    @State private var current = UIApplication.shared.alternateIconName
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Theme.m) {
+            Text("App icon").font(.headline)
+            Text("Pick how Quizdash looks on your Home Screen.").font(.footnote).foregroundStyle(.secondary)
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Theme.m), count: 3), spacing: Theme.l) {
+                ForEach(Self.icons, id: \.name) { icon in
+                    let selected = current == icon.alternate
+                    Button {
+                        guard !selected, UIApplication.shared.supportsAlternateIcons else { return }
+                        Task {
+                            // Async form keeps the update on the main actor.
+                            if (try? await UIApplication.shared.setAlternateIconName(icon.alternate)) != nil {
+                                current = icon.alternate
+                            }
+                        }
+                        FX.play(.tap)
+                    } label: {
+                        VStack(spacing: Theme.s) {
+                            Group {
+                                if let image = Bundled.image(named: icon.file) {
+                                    Image(uiImage: image).resizable()
+                                } else {
+                                    Theme.raised
+                                }
+                            }
+                            .frame(width: 84, height: 84)
+                            .clipShape(.card(19))
+                            .shadow(color: .black.opacity(0.18), radius: 8, y: 4)
+                            .scaleEffect(selected ? 1.05 : 1)
+                            Text(icon.name).font(.subheadline.weight(.semibold)).foregroundStyle(Color(uiColor: .label))
+                            Image(systemName: selected ? "checkmark.circle.fill" : "circle")
+                                .foregroundStyle(selected ? Theme.accent : Color(uiColor: .tertiaryLabel))
+                                .font(.title3)
+                        }
+                    }
+                    .buttonStyle(PressScale())
+                    .accessibilityLabel("\(icon.name) icon")
+                    .accessibilityAddTraits(selected ? .isSelected : [])
+                }
+            }
+            .animation(.spring(duration: 0.35, bounce: 0.4), value: current)
+        }
     }
 }

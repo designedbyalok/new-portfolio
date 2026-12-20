@@ -161,7 +161,21 @@
       "Bolton",
       "Mormont",
       "Frey"
-    ]
+    ],
+    {
+      "kind": "estimate",
+      "prompt": "How many seasons does Game of Thrones have?",
+      "answer": 8,
+      "min": 1,
+      "max": 25,
+      "step": 1,
+      "tolerance": 0
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Game of Thrones is based on books by George R. R. Martin.",
+      "answer": true
+    }
   ],
   "landscape": true,
   "spoilers": true

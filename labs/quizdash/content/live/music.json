@@ -157,6 +157,34 @@
       "Schubert",
       "Handel",
       "Debussy"
-    ]
+    ],
+    {
+      "kind": "estimate",
+      "prompt": "How many keys does a standard piano have?",
+      "answer": 88,
+      "min": 40,
+      "max": 120,
+      "step": 1,
+      "tolerance": 0
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these instruments from lowest to highest pitch",
+      "items": [
+        "Tuba",
+        "Trombone",
+        "Trumpet",
+        "Piccolo"
+      ],
+      "labels": [
+        "Lowest",
+        "Highest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A violin has four strings.",
+      "answer": true
+    }
   ]
 }
