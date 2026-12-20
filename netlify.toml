@@ -11,6 +11,12 @@
   command = "echo 'Netlify only redirects to designedbyalok.com'"
   publish = "."
 
+# The site has Netlify's Prerender extension installed, which refuses to run on
+# Node 18 (the NODE_VERSION set in Netlify's dashboard) and failed every deploy
+# before the build started. Settings here take precedence over the dashboard.
+[build.environment]
+  NODE_VERSION = "22"
+
 [[headers]]
   for = "/*"
   [headers.values]
