@@ -1,4 +1,8 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/Alok_Kumar-Resume.pdf", "destination": "/Alok_Kumar_Resume.pdf", "permanent": true },
+    { "source": "/resume.pdf", "destination": "/Alok_Kumar_Resume.pdf", "permanent": true }
+  ]
 }
