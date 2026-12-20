@@ -39,7 +39,11 @@ export default defineConfig({
     sitemap({
       // /search is noindex — advertising it in the sitemap sends Google
       // contradictory signals and it shows up in Search Console as unindexed.
-      filter: (page) => !page.startsWith('https://designedbyalok.com/search'),
+      // Book, film and archive notes are short personal pages, set to noindex
+      // for the same reason, so they stay out of the sitemap too.
+      filter: (page) =>
+        !page.startsWith('https://designedbyalok.com/search') &&
+        !/^https:\/\/designedbyalok\.com\/(books|films|about\/archive)\/[^/]+\/?$/.test(page),
     }),
   ],
   markdown: {

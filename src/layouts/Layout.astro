@@ -28,7 +28,7 @@ interface Props {
 const {
   title = "Alok Kumar | Product Designer",
   headline,
-  description = "Product Designer. Simplifying digital healthcare for all end-users.",
+  description: rawDescription = "Product designer at Fold Health, designing AI workflows, clinical care tools and design systems.",
   bodyClass = "",
   image = "/og.png",
   article = false,
@@ -37,6 +37,12 @@ const {
   noindex = false,
   schemas = [],
 } = Astro.props;
+
+// Search results cut descriptions off around 160 characters, so end on a whole word.
+const description =
+  rawDescription.length <= 160
+    ? rawDescription
+    : rawDescription.slice(0, 157).replace(/[\s,;:.]+\S*$/, "") + "…";
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const socialImageURL = new URL(image, Astro.site);

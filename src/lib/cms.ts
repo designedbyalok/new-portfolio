@@ -42,6 +42,10 @@ async function getLocalPosts(): Promise<CMSPost[]> {
  * never break the build.
  */
 export async function getAllPosts(): Promise<CMSPost[]> {
+  return withCovers(await getPostsFromSource());
+}
+
+async function getPostsFromSource(): Promise<CMSPost[]> {
   const { fetchMantel } = await import("./mantel");
   const mantel = await fetchMantel("blog");
   if (mantel) return mantel;
@@ -49,6 +53,53 @@ export async function getAllPosts(): Promise<CMSPost[]> {
   const sanity = await fetchSanity("post");
   if (sanity.length > 0) return sanity;
   return (await getLocalPosts()).sort(byDateDesc);
+}
+
+/** First image in a Markdown/MDX body: ![alt](src) or <img src="…">. */
+export function firstImage(markdown: string): string | undefined {
+  const md = markdown.match(/!\[[^\]]*\]\(\s*<?([^)\s>]+)>?[^)]*\)/);
+  const html = markdown.match(/<img\b[^>]*\bsrc=["']([^"']+)["']/i);
+  if (md && html) return (md.index ?? 0) < (html.index ?? 0) ? md[1] : html[1];
+  return md?.[1] ?? html?.[1];
+}
+
+const isLogo = (src?: string) => !!src && /\.svg(\?|$)/i.test(src);
+
+/**
+ * Every post gets a cover, whichever CMS it came from, so the homepage and blog
+ * list never show an empty frame: its own thumbnail, else the first picture in
+ * the post, else the repo copy's cover, else a picture from the project it's about (a post whose slug starts
+ * with a project's slug, e.g. "jobstax-the-calm-job-tracker" and "jobstax").
+ * Pages can still fall back to the generated share card after this.
+ */
+async function withCovers(posts: CMSPost[]): Promise<CMSPost[]> {
+  if (posts.every((p) => p.thumbnail)) return posts;
+  let projects: CMSPost[] = [];
+  let localCovers = new Map<string, string>();
+  try {
+    const { getWorks, getSideProjects } = await import("./works");
+    projects = [...(await getSideProjects()), ...(await getWorks())];
+    localCovers = new Map(
+      (await getLocalPosts()).filter((p) => p.thumbnail).map((p) => [p.slug, p.thumbnail!]),
+    );
+  } catch {
+    /* covers are a nicety; never fail the build over them */
+  }
+  return posts.map((post) => {
+    if (post.thumbnail) return post;
+    const own = firstImage(post.markdownContent);
+    if (own) return { ...post, thumbnail: own };
+    // The same post in the repo may carry a cover the CMS copy lacks.
+    const local = localCovers.get(post.slug);
+    if (local) return { ...post, thumbnail: local };
+    const project = projects.find((p) => post.slug === p.slug || post.slug.startsWith(`${p.slug}-`));
+    if (!project) return post;
+    const cover =
+      (!isLogo(project.thumbnail) && project.thumbnail) ||
+      firstImage(project.markdownContent) ||
+      project.thumbnail;
+    return cover ? { ...post, thumbnail: cover } : post;
+  });
 }
 
 function byDateDesc(a: CMSPost, b: CMSPost): number {

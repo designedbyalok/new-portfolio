@@ -33,7 +33,7 @@ projects:
   - title: Design System
     description: Built a new internal design system that lifted velocity and consistency across product surfaces.
 testimonial:
-  quote: Alok ships design that reads like he's been a clinician himself. He listens for the thing under the request — the part nobody else heard — and the team learned a different bar for craft from watching him work.
+  quote: Alok ships design that reads like he's been a clinician himself. He listens for the thing under the request, the part nobody else heard, and the team learned a different bar for craft from watching him work.
   author: A. Mehta
   role: Director of Product, Fold Health
 ---

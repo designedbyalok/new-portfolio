@@ -1,5 +1,6 @@
 import type { CMSPost } from "./cms";
 import { piecesFor, type MantelContent, type SiteCollection } from "./mantel-map";
+import { undashDeep } from "./typography";
 
 // Mantel is the content source when MANTEL_CONTENT_URL is set. Mantel writes these
 // variables onto the hosting project when the site is connected.
@@ -50,5 +51,5 @@ export async function fetchMantel<M = Record<string, unknown>>(
 ): Promise<CMSPost<M>[] | null> {
   const content = await load();
   const compare = options.compare as ((a: CMSPost, b: CMSPost) => number) | undefined;
-  return content ? (piecesFor(content, collection, compare) as CMSPost<M>[]) : null;
+  return content ? undashDeep(piecesFor(content, collection, compare) as CMSPost<M>[]) : null;
 }

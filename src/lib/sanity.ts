@@ -1,4 +1,5 @@
 import { createClient } from "@sanity/client";
+import { undashDeep } from "./typography";
 import type { CMSPost } from "./cms";
 
 // Sanity is the primary content source. Every query below projects documents
@@ -89,7 +90,7 @@ export function fetchSanity<M = Record<string, unknown>>(
   if (!cache.has(type)) {
     cache.set(
       type,
-      client.fetch<CMSPost[]>(QUERIES[type]).catch((err) => {
+      client.fetch<CMSPost[]>(QUERIES[type]).then(undashDeep).catch((err) => {
         console.warn(`[sanity] "${type}" unavailable: ${err?.message ?? err}`);
         return [];
       }),
