@@ -320,9 +320,9 @@ const navItems: { label: string; href: string; mobile?: boolean }[] = [
      Inset is controlled per-page via --chrome-top / --chrome-side. */
   .top-bar {
     position: fixed;
-    top: var(--chrome-top, 32px);
-    left: var(--chrome-side, 24px);
-    right: var(--chrome-side, 24px);
+    top: calc(var(--chrome-top, 32px) + var(--safe-top, 0px));
+    left: calc(var(--chrome-side, 24px) + var(--safe-left, 0px));
+    right: calc(var(--chrome-side, 24px) + var(--safe-right, 0px));
     width: auto;
     margin: 0;
     display: flex;
@@ -501,8 +501,8 @@ const navItems: { label: string; href: string; mobile?: boolean }[] = [
      into an X once .is-open lands (one frame after unhide, so it animates). */
   .nav-close {
     position: fixed;
-    top: var(--chrome-top, 32px);
-    left: var(--chrome-side, 24px);
+    top: calc(var(--chrome-top, 32px) + var(--safe-top, 0px));
+    left: calc(var(--chrome-side, 24px) + var(--safe-left, 0px));
     width: 48px;
     height: 48px;
     border-radius: 12px;
@@ -615,8 +615,8 @@ const navItems: { label: string; href: string; mobile?: boolean }[] = [
   @media (min-width: 1024px) {
     .nav-menu {
       inset: auto;
-      top: calc(var(--chrome-top, 32px) - 24px);
-      left: calc(var(--chrome-side, 24px) - 24px);
+      top: calc(var(--chrome-top, 32px) + var(--safe-top, 0px) - 24px);
+      left: calc(var(--chrome-side, 24px) + var(--safe-left, 0px) - 24px);
       width: 480px;
       max-width: calc(100vw - 2 * var(--chrome-side, 24px));
       padding: 24px;
@@ -645,7 +645,7 @@ const navItems: { label: string; href: string; mobile?: boolean }[] = [
   .nav-foot-logo {
     display: none;
     position: fixed;
-    bottom: clamp(40px, 8vh, 64px);
+    bottom: calc(clamp(40px, 8svh, 64px) + var(--safe-bottom, 0px));
     left: 50%;
     transform: translateX(-50%);
     width: 48px;

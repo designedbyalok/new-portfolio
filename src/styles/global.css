@@ -55,6 +55,27 @@ body::-webkit-scrollbar { display: none; width: 0; height: 0; }
   }
 }
 
+/* Tablet (iPad portrait, small landscape): the 48px gutters are too narrow to
+   hold the fixed logo beside the 640px column, so the chrome tucks in a little
+   and content starts below it (see --page-top). */
+@media (min-width: 641px) and (max-width: 1023px) {
+  :root {
+    --chrome-top: 40px;
+    --chrome-side: 40px;
+    --container-pad-x: 40px;
+  }
+}
+
+/* Safe areas: 0 in a normal portrait browser tab, but non-zero in landscape on
+   notched phones and when the site is added to the home screen. The fixed
+   chrome and page gutters add these so nothing sits under the notch. */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
 /* Single source of truth for the "viewing area" — the content column width and
    the responsive top padding. EVERY page (listing or detail) reads these, so a
    listing and its detail page can never drift apart. */
@@ -62,9 +83,10 @@ body::-webkit-scrollbar { display: none; width: 0; height: 0; }
   --content-width: 640px;
   --page-top: var(--page-pad-top);
 }
-@media (max-width: 768px) {
+@media (max-width: 1023px) {
   :root {
-    /* Push content below the fixed chrome where the gutters collapse. */
+    /* Push content below the fixed chrome where the gutters are too narrow to
+       hold it (phones and tablets). */
     --page-top: calc(var(--chrome-top) + 64px);
   }
 }
@@ -129,7 +151,14 @@ body::-webkit-scrollbar { display: none; width: 0; height: 0; }
   html, body {
     margin: 0;
     padding: 0;
-    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  /* Solid page colour on <html> too, per theme: iOS Safari samples it to tint
+     the area behind its status bar and toolbar (and resamples when it changes,
+     so the bars follow the theme toggle). A gradient alone would leave them black. */
+  html {
+    background-color: var(--bg);
   }
   
   main {
@@ -760,12 +789,13 @@ body::-webkit-scrollbar { display: none; width: 0; height: 0; }
   }
 
   .page {
-    min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     flex-direction: column;
-    padding-top: var(--page-top);
-    padding-bottom: var(--page-pad-bottom);
-    padding-inline: var(--container-pad-x);
+    padding-top: calc(var(--page-top) + var(--safe-top));
+    padding-bottom: calc(var(--page-pad-bottom) + var(--safe-bottom));
+    padding-left: calc(var(--container-pad-x) + var(--safe-left));
+    padding-right: calc(var(--container-pad-x) + var(--safe-right));
   }
 
   /* Shared list pattern: rows that blur siblings on hover (blog, work, books, films) */
@@ -778,16 +808,20 @@ body::-webkit-scrollbar { display: none; width: 0; height: 0; }
   /* Hovering any row dims every OTHER row on the page — including rows in other
      categories/sections (e.g. "Finished 2026", "Finished 2025") — while the
      hovered row stays sharp. The :not(:hover) keeps the hovered row out of the
-     blur entirely (avoids a specificity fight). Scoped to .page per page. */
-  .page:has(.blur-item:hover) .blur-item:not(:hover) {
-    filter: blur(3px);
-    opacity: 0.4;
-  }
-  .blur-item:hover {
-    background-color: var(--hover-bg);
-    /* Rounded highlight on hover; at rest the row's border-bottom stays a
-       straight, full-width divider (border-radius: 0 below). */
-    border-radius: 8px;
+     blur entirely (avoids a specificity fight). Scoped to .page per page.
+     Mouse/trackpad only: on touch (iPad, phones) a tap leaves :hover stuck,
+     which would leave every other row blurred after going back. */
+  @media (hover: hover) {
+    .page:has(.blur-item:hover) .blur-item:not(:hover) {
+      filter: blur(3px);
+      opacity: 0.4;
+    }
+    .blur-item:hover {
+      background-color: var(--hover-bg);
+      /* Rounded highlight on hover; at rest the row's border-bottom stays a
+         straight, full-width divider (border-radius: 0 below). */
+      border-radius: 8px;
+    }
   }
   .blur-item {
     display: flex;
@@ -886,11 +920,12 @@ body::-webkit-scrollbar { display: none; width: 0; height: 0; }
       left: -29px;
     }
   }
-  /* On phones the content is pushed below the fixed chrome, so the back button's
-     resting position is chrome-top + 64px. Match it so it stays glued there. */
-  @media (max-width: 768px) {
+  /* On phones and tablets the content is pushed below the fixed chrome, so the
+     back button's resting position is chrome-top + 64px. Match it so it stays
+     glued there. */
+  @media (max-width: 1023px) {
     .back-wrapper {
-      top: calc(var(--chrome-top) + 64px);
+      top: calc(var(--chrome-top) + 64px + var(--safe-top));
     }
   }
 
@@ -964,7 +999,8 @@ body::-webkit-scrollbar { display: none; width: 0; height: 0; }
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 24px;
+    padding: max(24px, var(--safe-top)) max(24px, var(--safe-right))
+      max(24px, var(--safe-bottom)) max(24px, var(--safe-left));
     background: color-mix(in oklab, var(--bg) 72%, transparent);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
