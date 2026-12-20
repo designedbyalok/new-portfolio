@@ -1,0 +1,47 @@
+/* edge-to-edge: load after your own styles. Works with edge-to-edge.js.
+   MIT, Alok Kumar, https://designedbyalok.com/ideas/edge-to-edge */
+
+:root { --e2e-height: 100dvh; --e2e-top: 0px; --e2e-bottom: 0px; --e2e-keyboard: 0px; }
+
+/* The screen itself: the part nothing covers. */
+.e2e-screen { position: relative; height: var(--e2e-height); overflow: hidden; }
+
+/* Anything fixed that touches the top or bottom edge. */
+.e2e-fixed { position: fixed; }
+
+/* Backgrounds: photo, canvas, map, gradient. Runs on behind both bars. */
+.e2e-bleed { position: fixed; inset: calc(-1 * var(--e2e-top)) 0 calc(-1 * var(--e2e-bottom)); z-index: -1; }
+/* These keep their own size unless told otherwise. */
+:is(canvas, img, video, iframe, svg).e2e-bleed { width: 100%; height: calc(100% + var(--e2e-top) + var(--e2e-bottom)); object-fit: cover; }
+
+/* It sits behind everything, so the body mustn't paint over it. Keep a solid
+   background-color on html: browsers fall back to it. */
+body:has(.e2e-bleed) { background: transparent; }
+
+/* A sheet, keyboard or tab bar that stands on the bottom edge: its colour
+   carries on underneath the toolbar. Needs 45px of height or more. */
+.e2e-foot { --e2e-foot: Canvas; } /* set this to the element's own colour */
+
+/* The dimmed layer behind a modal. Put an .e2e-foot.e2e-scroll sheet inside. */
+.e2e-backdrop { position: fixed; inset: 0; }
+
+/* A box that scrolls. Its content passes under the toolbar, and its last item
+   can still be scrolled clear of it. */
+.e2e-scroll { overflow: hidden auto; overscroll-behavior: contain; }
+
+/* ---------- Parked: iPhone, iOS 26 on ----------
+   Safari hides fixed content behind its bars but shows ordinary content. So
+   nothing is fixed: the page is taller than the screen, parked 100px down
+   (PARK in the script) and locked. */
+html.e2e { overflow: hidden; }
+html.e2e body { position: relative; margin: 100px 0 160px; height: var(--e2e-height); min-height: 0; overflow: visible; }
+html.e2e .e2e-screen { overflow: visible; }
+html.e2e :is(.e2e-fixed, .e2e-bleed) { position: absolute; }
+html.e2e .e2e-backdrop { position: absolute; inset: calc(-1 * var(--e2e-top)) 0 calc(-1 * var(--e2e-bottom)); padding-bottom: var(--e2e-bottom); }
+html.e2e .e2e-foot { box-shadow: 0 44px 0 var(--e2e-foot), 0 88px 0 var(--e2e-foot), 0 var(--e2e-bottom) 0 var(--e2e-foot); }
+/* A scrolling box that stands on the bottom edge reaches the real edge. */
+html.e2e .e2e-foot.e2e-scroll { margin-bottom: calc(-1 * var(--e2e-bottom)); padding-bottom: calc(var(--e2e-bottom) + 24px); box-shadow: none; }
+
+/* ---------- Not parked ----------
+   Where the keyboard covers fixed content instead of shrinking the page, lift it. */
+html:not(.e2e).e2e-typing .e2e-fixed.e2e-foot { bottom: var(--e2e-keyboard); }

@@ -1,0 +1,439 @@
+import SwiftUI
+
+/// Play tab: the mascot duel hero, then every topic as a colorful card.
+struct LobbyView: View {
+    @Environment(CatalogStore.self) private var catalog
+    @Environment(ProfileStore.self) private var profile
+    @Environment(Router.self) private var router
+
+    @State private var category = "All"
+    @State private var search = ""
+    @State private var showJoin = false
+
+    private var filters: [String] { ["All", "Saved"] + catalog.categories }
+
+    private var visible: [Quiz] {
+        let query = search.trimmingCharacters(in: .whitespaces)
+        return catalog.quizzes.filter { quiz in
+            guard query.isEmpty else {
+                return quiz.title.localizedStandardContains(query) || quiz.category.localizedStandardContains(query)
+            }
+            switch category {
+            case "All": return true
+            case "Saved": return profile.saved.contains(quiz.id)
+            default: return quiz.category == category
+            }
+        }
+    }
+
+    var body: some View {
+        @Bindable var router = router
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: Theme.l) {
+                    if catalog.needsUpdate { UpdateBanner() }
+                    if search.isEmpty {
+                        VStack(spacing: 10) {
+                            DuelHero()
+                            JoinRow { showJoin = true }
+                        }
+                    }
+                    VStack(alignment: .leading, spacing: Theme.m) {
+                        if search.isEmpty {
+                            Text("Pick a topic").font(.title2.weight(.bold)).fontDesign(.rounded)
+                            CategoryChips(filters: filters, selection: $category)
+                        }
+                        TopicGrid(quizzes: visible)
+                    }
+                }
+                .padding(.horizontal, Theme.m + 4)
+                .padding(.bottom, Theme.xl)
+            }
+            .background(Theme.background)
+            .softTopEdge()
+            .scrollDismissesKeyboard(.immediately)
+            // A compact bar instead of a large title: no empty band at the top.
+            .navigationTitle("Quizdash")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) { PlayerButton() }
+                ToolbarItem(placement: .principal) { Color.clear.frame(width: 1, height: 1) }
+                ToolbarItem(placement: .topBarTrailing) { XPPill() }
+            }
+            .searchable(text: $search, prompt: "Topics and categories")
+            .navigationDestination(for: Quiz.self) { TopicDetailView(quiz: $0) }
+            .navigationDestination(item: $router.topicSheet) { quiz in
+                TopicDetailView(quiz: quiz, initialSize: router.topicSize)
+            }
+            .sheet(isPresented: $showJoin) { JoinSheet() }
+        }
+    }
+}
+
+/// Your avatar and a greeting; opens Profile.
+private struct PlayerButton: View {
+    @Environment(ProfileStore.self) private var profile
+    @Environment(Router.self) private var router
+
+    var body: some View {
+        Button { router.tab = .profile } label: {
+            HStack(spacing: 8) {
+                AvatarView(index: profile.avatar, size: 30)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("Hi, \(profile.displayName)").font(.subheadline.weight(.bold)).fontDesign(.rounded).lineLimit(1)
+                    Text("Ready to play?").font(.caption2).foregroundStyle(.secondary)
+                }
+            }
+            .padding(.trailing, 8)
+            .fixedSize()
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Profile, \(profile.displayName)")
+    }
+}
+
+/// Total XP across topics, as a small trophy pill.
+private struct XPPill: View {
+    @Environment(ProfileStore.self) private var profile
+
+    var body: some View {
+        let xp = profile.stats.values.reduce(0) { $0 + $1.xp }
+        HStack(spacing: 4) {
+            Image(systemName: "star.fill").foregroundStyle(.orange)
+            Text("\(xp) XP")
+        }
+            .font(.subheadline.weight(.bold).monospacedDigit())
+            .fontDesign(.rounded)
+            .padding(.horizontal, 6)
+            .fixedSize()
+            .contentTransition(.numericText(value: Double(xp)))
+            .accessibilityLabel("\(xp) XP")
+    }
+}
+
+private struct UpdateBanner: View {
+    var body: some View {
+        Label("A new version is available. Update to keep playing live matches.", systemImage: "arrow.down.circle.fill")
+            .font(.subheadline)
+            .padding(Theme.m)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Theme.accent.opacity(0.12), in: .card(16))
+    }
+}
+
+/// The two mascots squaring off, with the main way to play. Always on a dark purple
+/// stage in both appearances, so the artwork and white text keep their contrast.
+private struct DuelHero: View {
+    @Environment(GameModel.self) private var game
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        // Fixed-size stage first; the wide artwork sits in an overlay so it can never widen the page.
+        LinearGradient(colors: [Color(hex: "#1d0b4a"), Color(hex: "#3a1690")], startPoint: .topLeading, endPoint: .bottomTrailing)
+            .frame(height: 250)
+            .overlay {
+                // The artwork is 3:1. Fit its height and shift it so the point where the two
+                // mascots meet (72% across) sits two thirds of the way across the card.
+                GeometryReader { g in
+                    let height = g.size.height, width = height * 3
+                    ArtImage(path: "art/duel.webp")
+                        .frame(width: width, height: height)
+                        .offset(x: g.size.width * 0.68 - width * 0.72)
+                        .phaseAnimator(reduceMotion ? [0.0] : [0.0, 1.0]) { art, phase in
+                            art.scaleEffect(1 + phase * 0.04)
+                        } animation: { _ in .easeInOut(duration: 3.2) }
+                }
+                .accessibilityHidden(true)
+            }
+            .overlay {
+                LinearGradient(colors: [Color(hex: "#1d0b4a").opacity(0.95), Color(hex: "#1d0b4a").opacity(0.5), .clear],
+                               startPoint: .leading, endPoint: .trailing)
+            }
+            .overlay(alignment: .topLeading) {
+                VStack(alignment: .leading, spacing: Theme.xs) {
+                    Label("1v1 trivia", systemImage: "bolt.fill")
+                        .font(.caption.weight(.heavy))
+                        .textCase(.uppercase)
+                        .foregroundStyle(.yellow)
+                    Text("Quick match")
+                        .font(.largeTitle.weight(.heavy))
+                        .fontDesign(.rounded)
+                        .foregroundStyle(.white)
+                    Text("7 mixed questions\n10 seconds each")
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.white.opacity(0.75))
+                    Spacer(minLength: Theme.m)
+                    HStack(spacing: 10) {
+                        Button { game.start(.random, topic: "mixed", size: 7) } label: {
+                            Label("Play", systemImage: "play.fill").font(.headline).padding(.horizontal, Theme.s)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(.white)
+                        .foregroundStyle(Color(hex: "#2a1070"))
+                        Button { game.start(.private, topic: "mixed", size: 7) } label: {
+                            Label("Invite", systemImage: "person.badge.plus").font(.headline)
+                        }
+                        .buttonStyle(.bordered)
+                        .tint(.white)
+                    }
+                    .buttonBorderShape(.capsule)
+                    .controlSize(.large)
+                }
+                .padding(Theme.m + 4)
+            }
+            .clipShape(.card(28))
+            .environment(\.colorScheme, .dark)
+            .padding(.top, Theme.s)
+    }
+}
+
+/// Joining with a code, next to the hero it belongs with.
+private struct JoinRow: View {
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 12) {
+                Image(systemName: "ticket.fill")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 36, height: 36)
+                    .background(Color.orange.gradient, in: .card(10))
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("Got a room code?").font(.subheadline.weight(.semibold)).foregroundStyle(Color(uiColor: .label))
+                    Text("Join a friend's match").font(.caption).foregroundStyle(Color(uiColor: .secondaryLabel))
+                }
+                Spacer()
+                Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).foregroundStyle(Color(uiColor: .tertiaryLabel))
+            }
+            .padding(12)
+            .background(Theme.panel, in: .card(18))
+        }
+        .buttonStyle(PressScale())
+    }
+}
+
+private struct CategoryChips: View {
+    let filters: [String]
+    @Binding var selection: String
+
+    var body: some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: Theme.s) {
+                ForEach(filters, id: \.self) { name in
+                    let selected = selection == name
+                    Button(name) {
+                        withAnimation(.snappy) { selection = name }
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .padding(.horizontal, 14)
+                    .frame(minHeight: 36)
+                    .foregroundStyle(selected ? Theme.onAccent : .primary)
+                    .background(selected ? AnyShapeStyle(Theme.accent) : AnyShapeStyle(Theme.panel), in: .capsule)
+                    .accessibilityAddTraits(selected ? .isSelected : [])
+                }
+            }
+            .padding(.horizontal, Theme.m + 4)
+        }
+        .padding(.horizontal, -(Theme.m + 4))
+        .scrollIndicators(.hidden)
+        .sensoryFeedback(.selection, trigger: selection)
+    }
+}
+
+private struct TopicGrid: View {
+    @Environment(ProfileStore.self) private var profile
+    let quizzes: [Quiz]
+
+    var body: some View {
+        if quizzes.isEmpty {
+            ContentUnavailableView("No topics found", systemImage: "magnifyingglass",
+                                   description: Text("Try another name or category."))
+                .padding(.top, Theme.xl)
+        } else {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], alignment: .leading, spacing: 12) {
+                ForEach(quizzes) { quiz in
+                    NavigationLink(value: quiz) {
+                        TopicCard(quiz: quiz, level: profile.level(quiz.id).number)
+                    }
+                    .buttonStyle(PressScale())
+                }
+            }
+            .animation(.smooth, value: quizzes.map(\.id))
+        }
+    }
+}
+
+/// A topic as a colorful card: the cover art with its title on a wash of the topic color,
+/// like the category cards in Apple Games.
+private struct TopicCard: View {
+    let quiz: Quiz
+    let level: Int
+
+    var body: some View {
+        let tone = Color(hex: quiz.color)
+        tone.opacity(0.35)
+            .aspectRatio(0.82, contentMode: .fit)
+            .overlay { ArtImage(path: quiz.cover) }
+            .overlay {
+                LinearGradient(stops: [.init(color: .clear, location: 0.35), .init(color: .black.opacity(0.78), location: 1)],
+                               startPoint: .top, endPoint: .bottom)
+            }
+            .overlay(alignment: .bottomLeading) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(quiz.title)
+                        .font(.headline)
+                        .fontDesign(.rounded)
+                        .foregroundStyle(.white)
+                        .lineLimit(2)
+                        .multilineTextAlignment(.leading)
+                    Text("\(quiz.count) questions\(quiz.visual ? " · Pictures" : "")")
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(.white.opacity(0.8))
+                }
+                .padding(12)
+            }
+        .overlay(alignment: .topTrailing) {
+            if level > 1 {
+                Label("Lv \(level)", systemImage: "star.fill")
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 8).padding(.vertical, 4)
+                    .background(.black.opacity(0.35), in: .capsule)
+                    .padding(10)
+            }
+        }
+        .clipShape(.card(22))
+        .shadow(color: tone.opacity(0.25), radius: 10, y: 6)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(quiz.title), \(quiz.count) questions, level \(level)")
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+// MARK: Topic page
+
+/// One topic, laid out like an Apple Games game page: artwork, title, one main action,
+/// then the other ways to play in an inset list.
+struct TopicDetailView: View {
+    @Environment(GameModel.self) private var game
+    @Environment(ProfileStore.self) private var profile
+    @Environment(Router.self) private var router
+    let quiz: Quiz
+    @State private var size: Int
+    @State private var appeared = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    init(quiz: Quiz, initialSize: Int = 7) {
+        self.quiz = quiz
+        _size = State(initialValue: initialSize)
+    }
+
+    var body: some View {
+        let saved = profile.saved.contains(quiz.id)
+        List {
+            Section {
+                VStack(spacing: Theme.m) {
+                    CoverImage(path: quiz.cover, color: quiz.color, ratio: 1, radius: 36)
+                        .frame(width: 184)
+                        .shadow(color: Color(hex: quiz.color).opacity(0.5), radius: 28, y: 14)
+                        .rotationEffect(.degrees(appeared || reduceMotion ? 0 : -6))
+                        .scaleEffect(appeared || reduceMotion ? 1 : 0.85)
+                        .onAppear { withAnimation(.spring(duration: 0.6, bounce: 0.45)) { appeared = true } }
+                    VStack(spacing: Theme.xs) {
+                        Text(quiz.title).font(.largeTitle.weight(.heavy)).fontDesign(.rounded).multilineTextAlignment(.center)
+                        Text("\(quiz.category) · \(quiz.count) questions · Level \(profile.level(quiz.id).number)")
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(Theme.accent)
+                            .multilineTextAlignment(.center)
+                    }
+                    Picker("Questions", selection: $size) {
+                        ForEach([5, 7, 10], id: \.self) { Text("\($0) questions").tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+                    .padding(.top, Theme.s)
+                    PrimaryButton(title: "Play", systemImage: "play.fill") { game.start(.random, topic: quiz.id, size: size) }
+                    Text("Ten seconds a question. First correct answer scores.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
+                .frame(maxWidth: .infinity)
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets(top: Theme.s, leading: 0, bottom: Theme.s, trailing: 0))
+            }
+
+            Section {
+                Button { game.start(.private, topic: quiz.id, size: size) } label: {
+                    Row(title: "Invite a friend", detail: "Play live with a room code", symbol: "person.badge.plus")
+                }
+                Button { router.show(.create(mode: "friend", topic: quiz.id, size: size)) } label: {
+                    Row(title: "Send a challenge", detail: "They play the same questions later", symbol: "paperplane")
+                }
+                Button { game.start(.bot, topic: quiz.id, size: size) } label: {
+                    Row(title: "Practice with Dash", detail: "Play a bot", symbol: "sparkles")
+                }
+            } header: {
+                Text("More ways to play")
+            }
+
+            Section {
+                Text(quiz.intro).font(.body)
+                ForEach(Array(quiz.examples.enumerated()), id: \.offset) { _, pair in
+                    VStack(alignment: .leading, spacing: Theme.xs) {
+                        Text(pair.first ?? "").font(.subheadline.weight(.semibold))
+                        Text(pair.last ?? "").font(.subheadline).foregroundStyle(.secondary)
+                    }
+                    .padding(.vertical, 2)
+                }
+            } header: {
+                Text("About")
+            } footer: {
+                if quiz.spoilers { Text("Contains spoilers. Never included in mixed matches.") }
+            }
+        }
+        .listStyle(.insetGrouped)
+        .listSectionSpacing(Theme.l)
+        .scrollContentBackground(.hidden)
+        .background {
+            // A wash of the topic's color behind the artwork, fading into the system background.
+            ZStack {
+                Theme.background
+                LinearGradient(colors: [Color(hex: quiz.color).opacity(0.55), Color(hex: quiz.color).opacity(0.12), .clear],
+                               startPoint: .top, endPoint: UnitPoint(x: 0.5, y: 0.55))
+            }
+            .ignoresSafeArea()
+        }
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button(saved ? "Remove from Saved" : "Save", systemImage: saved ? "bookmark.fill" : "bookmark") {
+                    if saved { profile.saved.remove(quiz.id) } else { profile.saved.insert(quiz.id) }
+                }
+                .sensoryFeedback(.impact(weight: .light), trigger: saved)
+            }
+        }
+    }
+}
+
+private struct Row: View {
+    let title: String
+    let detail: String
+    let symbol: String
+
+    var body: some View {
+        HStack(spacing: Theme.m) {
+            Image(systemName: symbol)
+                .font(.body.weight(.medium))
+                .foregroundStyle(Theme.accent)
+                .frame(width: 28)
+            VStack(alignment: .leading, spacing: 2) {
+                // Explicit label colors: buttons in a list would otherwise tint the text.
+                Text(title).foregroundStyle(Color(uiColor: .label))
+                Text(detail).font(.caption).foregroundStyle(Color(uiColor: .secondaryLabel))
+            }
+            Spacer()
+            Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).foregroundStyle(Color(uiColor: .tertiaryLabel))
+        }
+        .padding(.vertical, 2)
+        .contentShape(.rect)
+    }
+}
