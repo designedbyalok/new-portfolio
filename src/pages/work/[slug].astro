@@ -35,7 +35,7 @@ const yearOf = (period: string) => {
 ---
 
 <Layout
-  title={`${m.company} | Alok Kumar`}
+  title={m.role ? `${m.role.replace(/\s*\(.*\)$/, "")} at ${m.company} | Alok Kumar` : `${m.company} | Alok Kumar`}
   description={m.summary}
   article={true}
   image={`/og/work/${work.slug}.png`}

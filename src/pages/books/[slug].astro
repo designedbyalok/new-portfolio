@@ -76,6 +76,7 @@ const bookSchema =
 
 <Layout
   title={`${book.title} | Reading | Alok Kumar`}
+  noindex={true}
   headline={book.title}
   description={b.review ?? `${book.title} by ${b.author} (${statusLabel[b.status]}).`}
   article={true}

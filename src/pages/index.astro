@@ -55,9 +55,10 @@ const projects = [
   },
 ];
 
-const resources = [
-  { title: "Orbit Icons", sub: "Icon Library", href: "https://orbit-icons.vercel.app/" },
-  { title: "Cloud Icons", sub: "Figma Community File", href: "https://www.figma.com/community/file/1114134532402635910/cloud-icons?q_id=74f63dba-8855-48ea-86a9-9b023df520de" },
+const resources: { title: string; sub: string; href: string; icon: "skill" | "orbit" | "cloud"; external?: boolean }[] = [
+  { title: "Edge to edge", sub: "Claude skill · Full-screen mobile web", href: "/ideas/edge-to-edge", icon: "skill" },
+  { title: "Orbit Icons", sub: "Icon library", href: "https://orbit-icons.vercel.app/", icon: "orbit", external: true },
+  { title: "Cloud Icons", sub: "Figma Community file", href: "https://www.figma.com/community/file/1114134532402635910/cloud-icons", icon: "cloud", external: true },
 ];
 ---
 
@@ -148,11 +149,7 @@ const resources = [
               posts.map((post) => (
                 <a class="blur-item" href={`/blog/${post.slug}`} data-astro-prefetch="hover">
                   <div class="blur-item-left">
-                    {post.thumbnail ? (
-                      <img class="thumb-frame" src={post.thumbnail} alt="" width="64" height="40" loading="lazy" decoding="async" />
-                    ) : (
-                      <div class="thumb-frame" aria-hidden="true"></div>
-                    )}
+                    <img class="thumb-frame" src={post.thumbnail || `/og/blog/${post.slug}.png`} alt="" width="64" height="40" loading="lazy" decoding="async" />
                     <span class="blur-item-title">{post.title}</span>
                   </div>
                   <span class="blur-item-meta">{fmtDate(post.date)}</span>
@@ -168,22 +165,34 @@ const resources = [
           <div class="row-list">
             {
               resources.map((r) => (
-                <a class="row" href={r.href} target="_blank" rel="noopener noreferrer">
-                  <span class="res-thumb" aria-hidden="true">
-                    <span class="res-line"></span>
-                    <span class="res-line"></span>
-                    <span class="res-line"></span>
-                    <span class="res-bar"></span>
+                <a class="row" href={r.href} {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : { "data-astro-prefetch": "hover" })}>
+                  <span class={`res-thumb res-${r.icon}`} aria-hidden="true">
+                    {r.icon === "skill" && <img src="/ideas/edge-to-edge/card.png" alt="" width="64" height="40" loading="lazy" decoding="async" />}
+                    {r.icon === "orbit" && (
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="3" /><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-25 12 12)" /><circle cx="20.4" cy="8.2" r="1.3" fill="currentColor" stroke="none" /></svg>
+                    )}
+                    {r.icon === "cloud" && (
+                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.5 4.5 0 0 0 7 18z" /></svg>
+                    )}
                   </span>
                   <span class="row-text">
                     <span class="row-title">{r.title}</span>
                     <span class="row-meta">{r.sub}</span>
                   </span>
-                  <svg class="row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
-                  <span class="sr-only">(opens in a new tab)</span>
+                  {r.external ? (
+                    <>
+                      <svg class="row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="7 7 17 7 17 17"></polyline>
+                      </svg>
+                      <span class="sr-only">(opens in a new tab)</span>
+                    </>
+                  ) : (
+                    <svg class="row-arrow row-arrow-in" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  )}
                 </a>
               ))
             }
@@ -520,8 +529,8 @@ const resources = [
     font-size: var(--text-sm);
     color: var(--fg-tertiary);
   }
-  /* Resource rows link off-site and open in a new tab — the trailing arrow
-     signals that. Sits at the right edge, where Writing rows show their date. */
+  /* Off-site resource rows open in a new tab and show an up-right arrow; the
+     skill is on this site and shows a right arrow. Sits where Writing rows show their date. */
   .row-arrow {
     margin-left: auto;
     flex-shrink: 0;
@@ -533,33 +542,32 @@ const resources = [
     transform: translate(2px, -2px);
   }
 
-  /* Resource CSS thumbnail (notebook card) — same footprint as the Writing
-     rows' .thumb-frame (64x40) so titles in both sections start at the same x. */
+  /* Resource thumbnail: same footprint as the Writing rows' .thumb-frame
+     (64x40) so titles in both sections start at the same x. */
   .res-thumb {
     width: 64px;
     height: 40px;
     flex-shrink: 0;
     border-radius: 6px;
     border: 1px solid var(--border);
-    background: var(--bg);
+    background: var(--tag-bg);
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
     display: flex;
-    flex-direction: column;
+    align-items: center;
     justify-content: center;
-    gap: 3px;
-    padding: 7px;
+    overflow: hidden;
+    color: var(--fg-secondary);
   }
-  .res-line,
-  .res-bar {
-    height: 3px;
-    border-radius: 999px;
-    background: var(--fg-tertiary);
-    opacity: 0.5;
+  .res-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+    display: block;
   }
-  .res-bar {
-    height: 6px;
-    margin-top: 4px;
-    opacity: 0.7;
+  /* Internal link: arrow points right and nudges right instead of up-right. */
+  .row:hover .row-arrow-in {
+    transform: translateX(2px);
   }
 
   /* Follow me */

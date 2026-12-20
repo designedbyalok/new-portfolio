@@ -11,8 +11,8 @@ const fmtDate = (d: Date) =>
 
 <Layout
   image="/og/pages/blog.png"
-  title="Blog | Alok Kumar"
-  description="Notes from the desk on design, healthcare, and building things."
+  title="Blog: Design, Healthcare and Building Things | Alok Kumar"
+  description="Writing by Alok Kumar, product designer: designing for clinicians, design systems, prototyping in code and building products end to end."
 >
   <div class="container container-content page" style="align-items: flex-start; justify-content: flex-start;">
     <TopBar />
@@ -31,11 +31,7 @@ const fmtDate = (d: Date) =>
         posts.map((post) => (
           <a class="blur-item" href={`/blog/${post.slug}`} data-astro-prefetch="hover">
             <div class="blur-item-left">
-              {post.thumbnail ? (
-                <img class="thumb-frame" src={post.thumbnail} alt="" width="64" height="40" loading="lazy" decoding="async" />
-              ) : (
-                <div class="thumb-frame" aria-hidden="true"></div>
-              )}
+              <img class="thumb-frame" src={post.thumbnail || `/og/blog/${post.slug}.png`} alt="" width="64" height="40" loading="lazy" decoding="async" />
               <span class="blur-item-title">{post.title}</span>
             </div>
             <span class="blur-item-meta">{post.date ? fmtDate(new Date(post.date)) : ""}</span>

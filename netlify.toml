@@ -1,0 +1,12 @@
+# The site is built and hosted on Vercel. Netlify still has a site connected to
+# this repo (designedbyalok.netlify.app) that was serving an old copy of the
+# portfolio, a duplicate Google could index instead of designedbyalok.com.
+# Netlify now publishes only a permanent redirect to the real domain.
+[build]
+  command = "echo 'Netlify only redirects to designedbyalok.com'"
+  publish = "netlify-redirect"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
