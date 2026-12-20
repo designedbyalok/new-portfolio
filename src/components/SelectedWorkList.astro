@@ -39,7 +39,9 @@ const { entries } = Astro.props;
     padding: 13px 16px;
     min-height: 64px;
   }
-  .work-card:hover { background: var(--hover-bg); }
+  @media (hover: hover) {
+    .work-card:hover { background: var(--hover-bg); }
+  }
   .work-card:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
   .work-copy { display: grid; gap: 3px; }
   .work-domain { font-size: var(--text-xs); font-weight: 600; color: var(--fg-secondary); }

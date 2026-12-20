@@ -116,7 +116,7 @@ Each has its own table, its own row, its own store slice and persistence, and ev
 
 A care manager's day through the system:
 
-1. **Scan the sub-nav counts**, which queues grew overnight?
+1. **Scan the sub-nav counts**: which queues grew overnight?
 2. **Enter a worklist**; rows are already ordered by what that program means by "urgent" (countdown, due date, threshold).
 3. **Narrow**: filter chips (gender, language, acuity, status, assignee, outreach window…) with the app-standard chip behavior; save a filter set you use daily and it's there tomorrow, shareable with the team.
 4. **Triage a row**: hover for instant context (the age shows its full DOB in a tooltip; statuses explain themselves); open a **quick view** for a glance, or continue into the **full profile** when the patient becomes the task.
@@ -187,7 +187,7 @@ The All Patients roster counts a person once using the unified patient identity,
 
 ## Learnings
 
-1. **Decide what must be identical and what must be free: explicitly.** The worklist family works because the boundary is written down: chrome, grammar, primitives, and identity are singular; tables, columns, statuses, and actions are sovereign. Most multi-workflow products suffer not from choosing the wrong side, but from never choosing.
+1. **Decide what must be identical and what must be free, explicitly.** The worklist family works because the boundary is written down: chrome, grammar, primitives, and identity are singular; tables, columns, statuses, and actions are sovereign. Most multi-workflow products suffer not from choosing the wrong side, but from never choosing.
 2. **DRY is a tool, not a value.** Abstracting the tables would have produced less code and a worse product. The duplication at the table layer is the price of six workflows that each fit like they were built alone, and it's cheap, because everything around the tables is shared.
 3. **Consistency is a process, not a state.** Letting lists diverge early and converging them in deliberate passes shipped faster *and* ended more consistent than a big-design-up-front system would have, because the consolidation passes worked with real, settled requirements instead of guesses.
 4. **Identity is infrastructure.** The unglamorous work (one patient ID, deduplicated counts, source-aware URLs) did more for the workspace's perceived coherence than any visual refresh. Users experience "one product" through *the same patient being the same person everywhere*.

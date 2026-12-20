@@ -79,7 +79,7 @@ I landed on 16 node types across four mental groups:
 | **Decide** | Logic Split, Extract Variable, Agent Transfer |
 | **Protect & annotate** | Guardrails, Escalations, Note, End |
 
-Each type got a distinct accent color and icon so a flow is scannable from zoomed out. You can see *where the safety net is* (red escalation, amber guardrails) without reading a single label. The taxonomy lives as a single source of truth in the codebase (`nodeConfig.js`), so the palette, canvas cards, and settings panel draw from the same definitions.
+Each type got a distinct accent color and icon so a flow is scannable from zoomed out. You can see *where the safety net is* (red escalation, amber guardrails) without reading a single label. The taxonomy lives as a single source of truth in the codebase, so the palette, canvas cards, and settings panel draw from the same definitions.
 
 We also added a second palette tab called **Components** for pre-assembled healthcare blocks (Greeting, Verification, Med Check, Scheduling), so common patterns start at 80% instead of from zero.
 

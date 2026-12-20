@@ -76,14 +76,14 @@ const resources = [
           <p class="home-role">I design tools for complex work.</p>
           <p class="bio">I’ve designed AI workflows and care tools at Fold Health, and built the design system at Banyan Cloud. I use code to prototype the details that static screens can’t show.</p>
         </div>
-        <img class="intro-portrait" src="/portrait-sketch.png" alt="Hand-drawn portrait of Alok Kumar" width="396" height="464" loading="eager" decoding="async" />
+        <img class="intro-portrait" src="/portrait-sketch.png" alt="Hand-drawn portrait of Alok Kumar" width="396" height="464" loading="eager" fetchpriority="high" decoding="async" />
       </div>
 
-      <div class="intro-links animate a3" aria-label="Quick links">
+      <nav class="intro-links animate a3" aria-label="Quick links">
         <a class="intro-primary" href="#selected-work">Selected work <span aria-hidden="true">↓</span></a>
         <a href="/resume">Résumé</a>
         <a href="mailto:designedbyalok@gmail.com">Email me</a>
-      </div>
+      </nav>
 
       {caseStudies.length > 0 && (
         <section class="block animate a4" id="selected-work" aria-labelledby="work-title">
@@ -309,9 +309,14 @@ const resources = [
     font-weight: 600;
     text-decoration: none;
   }
-  .intro-links a:hover { background: var(--hover-bg); }
   .intro-links .intro-primary { color: var(--bg); background: var(--fg); border-color: var(--fg); }
-  .intro-links .intro-primary:hover { opacity: .87; }
+  /* Mouse/trackpad only, so a tap on touch screens doesn't leave it stuck.
+     :not(.intro-primary) keeps the dark pill from taking the pale hover tint
+     (which would hide its light text). */
+  @media (hover: hover) {
+    .intro-links a:not(.intro-primary):hover { background: var(--hover-bg); }
+    .intro-links .intro-primary:hover { opacity: .87; }
+  }
   .intro-links a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
   #selected-work { scroll-margin-top: 28px; }
   @media (max-width: 520px) {
