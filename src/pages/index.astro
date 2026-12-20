@@ -277,7 +277,8 @@ const resources = [
     --chrome-top: 80px;
     --chrome-side: 48px;
     width: 100%;
-    padding: 80px 48px;
+    padding: calc(80px + var(--safe-top)) calc(48px + var(--safe-right))
+      calc(80px + var(--safe-bottom)) calc(48px + var(--safe-left));
     align-items: center;
   }
   .home-col {
@@ -736,12 +737,14 @@ const resources = [
      OTHER item across BOTH sections, not just within one list. Keyed off
      :has(…:hover) rather than .blur-scope:hover so hovering a heading or the
      "View all" link — inside this scope but not rows — leaves the list sharp. */
-  .blur-scope:has(:is(.blur-item, .row):hover) :is(.blur-item, .row):not(:hover) {
-    filter: blur(3px);
-    opacity: 0.4;
-  }
-  .blur-scope :is(.blur-item, .row):hover {
-    background-color: var(--hover-bg);
+  @media (hover: hover) {
+    .blur-scope:has(:is(.blur-item, .row):hover) :is(.blur-item, .row):not(:hover) {
+      filter: blur(3px);
+      opacity: 0.4;
+    }
+    .blur-scope :is(.blur-item, .row):hover {
+      background-color: var(--hover-bg);
+    }
   }
 
   /* Row lists (Writing, Resources) */
@@ -879,6 +882,18 @@ const resources = [
     filter: invert(1);
   }
 
+  /* Tablet: the gutter beside the 632px column is too narrow for the fixed
+     logo, so the chrome tucks in and the content starts below it.
+     40 (chrome top) + 48 (logo) + 40 (breathing room) = 128 */
+  @media (min-width: 601px) and (max-width: 1023px) {
+    .home {
+      --chrome-top: 40px;
+      --chrome-side: 40px;
+      padding: calc(128px + var(--safe-top)) calc(40px + var(--safe-right))
+        calc(64px + var(--safe-bottom)) calc(40px + var(--safe-left));
+    }
+  }
+
   /* Mobile */
   @media (max-width: 600px) {
     .home {
@@ -886,7 +901,8 @@ const resources = [
       --chrome-side: 24px;
       /* clear the fixed logo (32 + 48) so content starts below it */
       /* 32 (chrome top) + 48 (chrome height) + 40 (breathing room) = 120 */
-      padding: 120px 24px 40px;
+      padding: calc(120px + var(--safe-top)) calc(24px + var(--safe-right))
+        calc(40px + var(--safe-bottom)) calc(24px + var(--safe-left));
     }
     .portrait-frame {
       width: 140px;

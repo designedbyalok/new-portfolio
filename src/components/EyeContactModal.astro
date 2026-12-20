@@ -206,8 +206,8 @@ import GazePortrait from "./GazePortrait.astro";
 
   .ec-close {
     position: fixed;
-    top: var(--chrome-top, 32px);
-    right: var(--chrome-side, 24px);
+    top: calc(var(--chrome-top, 32px) + var(--safe-top, 0px));
+    right: calc(var(--chrome-side, 24px) + var(--safe-right, 0px));
     z-index: 2;
     width: 48px;
     height: 48px;
