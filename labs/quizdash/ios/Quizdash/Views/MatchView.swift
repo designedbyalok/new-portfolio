@@ -68,13 +68,6 @@ struct MatchView: View {
         }
         .animation(.app(reduceMotion), value: game.state?.phase)
         .animation(.app(reduceMotion), value: game.reconnecting)
-        .sensoryFeedback(trigger: game.state?.phase) { _, phase in
-            switch phase {
-            case .ready: .impact(weight: .medium)
-            case .play: .impact(weight: .light)
-            default: nil
-            }
-        }
     }
 
     private var inQuestion: Bool { game.state.map { [.play, .reveal].contains($0.phase) } ?? false }
@@ -300,7 +293,6 @@ private struct QuestionView: View {
                 .padding(.top, Theme.s)
                 Spacer(minLength: Theme.m)
                 AnswerList(options: q.options, state: { answerState($0) }, enabled: state.phase == .play && chosen == nil) { game.pick($0) }
-                    .sensoryFeedback(.impact(weight: .light), trigger: game.pending)
                 Feedback(state: state).frame(maxWidth: .infinity).frame(height: 24).padding(.bottom, Theme.s)
             }
             .id(state.turn)
@@ -378,7 +370,6 @@ private struct Feedback: View {
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(o.color)
             .contentTransition(.opacity)
-            .sensoryFeedback(trigger: o.success) { _, new in new.map { $0 ? .success : .error } }
     }
 }
 
@@ -438,7 +429,6 @@ private struct ResultView: View {
             .padding(.bottom, Theme.m)
         }
         .overlay { if outcome == "You win" { Confetti().ignoresSafeArea() } }
-        .sensoryFeedback(.success, trigger: outcome == "You win")
         #if APPCLIP
         .appStoreOverlay(isPresented: $showStore) { SKOverlay.AppClipConfiguration(position: .bottom) }
         #endif

@@ -75,7 +75,10 @@ References from Mobbin: Apple Games (browse, category cards, game pages), Liven 
   - Six app colors.
   - Three sound packs (Classic, Arcade, Soft) with previews.
   - A Randomize button.
-- **Sound design:** warm synthesized cues with a short echo, and countdown ticks with light haptics for the last three seconds of every question. Sounds follow the Ring/Silent switch.
+- **App icon:** a bold "Q" whose tail is the duel's lightning bolt, in Light, Dark and Tinted versions. It's drawn as vector art in `../brand/icon.mjs`, which also writes the web icons. Run it with `node labs/quizdash/brand/icon.mjs` from the portfolio checkout.
+- **Sound and haptics:** `FX.play(cue)` plays a synthesized stereo sound (`Game/SoundBoard.swift`) and a matching Core Haptics pattern (`Game/Haptics.swift`) together, with the same rhythm.
+  - Cues: opponent found, the versus bolt, a whoosh between questions, go, lock-in, opponent locked in, ticks that get stronger at 3-2-1, right, a score point, close, wrong, timeout, streaks, win, lose, draw and level up.
+  - Sounds and haptics each have a switch in Customize. Sounds follow the Ring/Silent switch.
 
 ## How it is put together
 
@@ -91,4 +94,4 @@ Topic covers and the two mascot portraits are bundled in `Resources/Art`. `bun r
 
 ## Not built yet
 
-App icon, push notifications, Live Activities, accounts and sync, push notifications when a friend finishes a challenge, sounds, match history and progress screens, and offline practice.
+Push notifications (a friend finished your challenge, your turn), Live Activities for matches in the background, a full match history screen, and offline practice.

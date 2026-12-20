@@ -85,13 +85,20 @@ final class ChallengeModel {
     func pick(_ choice: Int) {
         guard stage == .question, picked == nil, let id, let turn else { return }
         picked = choice
-        SoundBoard.shared.play(.lock)
+        FX.play(.lock)
         Task {
             do {
                 let result = try await ChallengeAPI.answer(id, turn: turn.turn, choice: choice)
                 answer = result
                 marks.append(result.time == nil ? nil : result.correct)
-                SoundBoard.shared.play(result.correct ? .right : .wrong)
+                FX.play(result.time == nil ? .timeout : result.correct ? .right : .wrong)
+                let streak = marks.reversed().prefix { $0 == true }.count
+                if streak >= 2 {
+                    Task {
+                        try? await Task.sleep(for: .seconds(0.55))
+                        FX.play(.streak(streak))
+                    }
+                }
                 stage = .reveal
                 try? await Task.sleep(for: .seconds(1.6))
                 if result.done { await finish() } else { await advance() }
@@ -107,7 +114,7 @@ final class ChallengeModel {
 
     private func countdown() async {
         stage = .countdown
-        SoundBoard.shared.play(.ready)
+        FX.play(.ready)
         deadline = .now.addingTimeInterval(3)
         try? await Task.sleep(for: .seconds(3))
         await advance()
@@ -124,8 +131,9 @@ final class ChallengeModel {
             picked = nil
             answer = nil
             deadline = .now.addingTimeInterval((next.left ?? 10000) / 1000)
+            if next.turn > 0 { FX.play(.whoosh) }
             stage = .question
-            SoundBoard.shared.play(.go)
+            FX.play(.go)
             watchClock(for: next.turn)
         } catch {
             stage = .failed(error.localizedDescription)
@@ -139,7 +147,7 @@ final class ChallengeModel {
             for second in [3.0, 2.0, 1.0] {
                 try? await Task.sleep(for: .seconds(max(0, deadline.timeIntervalSinceNow - second)))
                 guard stage == .question, turn?.turn == turnNumber, picked == nil else { return }
-                SoundBoard.shared.countdownTick()
+                FX.play(.tick(Int(second)))
             }
         }
         let wait = max(0, deadline.timeIntervalSinceNow) + 0.25
@@ -148,7 +156,7 @@ final class ChallengeModel {
             guard stage == .question, turn?.turn == turnNumber, picked == nil else { return }
             marks.append(nil)
             stage = .reveal
-            SoundBoard.shared.play(.wrong)
+            FX.play(.timeout)
             try? await Task.sleep(for: .seconds(1.2))
             await advance()
         }
@@ -163,8 +171,11 @@ final class ChallengeModel {
                 profile.award(challenge: id, results: rounds.map { ($0.topic, $0.picks.indices.contains(you) && $0.picks[you]?.choice == $0.key) })
             }
             stage = .finished
-            let won = summary.state == .done && (summary.me?.score ?? 0) > (summary.rival?.score ?? 0)
-            SoundBoard.shared.play(won ? .win : .end)
+            if summary.state == .done, let me = summary.me?.score, let them = summary.rival?.score {
+                FX.play(me > them ? .win : me < them ? .lose : .draw)
+            } else {
+                FX.play(.draw)
+            }
         } catch {
             stage = .failed(error.localizedDescription)
         }

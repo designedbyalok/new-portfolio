@@ -94,7 +94,6 @@ private struct Stage: View {
         }
         .animation(.app(reduceMotion), value: model.stage)
         .animation(.app(reduceMotion), value: model.turn?.turn)
-        .sensoryFeedback(trigger: model.answer?.turn) { _, _ in model.answer.map { $0.correct ? .success : .error } }
     }
 }
 
@@ -167,7 +166,6 @@ private struct Play: View {
             Spacer(minLength: Theme.m)
             AnswerList(options: question.options, state: answerState,
                        enabled: model.stage == .question && model.picked == nil) { model.pick($0) }
-                .sensoryFeedback(.impact(weight: .light), trigger: model.picked)
             Text(feedback.text)
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(feedback.color)

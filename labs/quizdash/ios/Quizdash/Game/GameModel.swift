@@ -48,7 +48,7 @@ final class GameModel {
     func pick(_ choice: Int) {
         guard let state, state.phase == .play, state.choice == nil, pending == nil else { return }
         pending = choice
-        SoundBoard.shared.play(.lock)
+        FX.play(.lock)
         send(ClientMessage(action: "pick", turn: state.turn, choice: choice))
     }
 
@@ -159,6 +159,12 @@ final class GameModel {
             droppedAt = nil
             let changed = state == nil || state?.id != next.id || state?.phase != next.phase || state?.turn != next.turn
             if changed { pending = nil }
+            // A soft tap when the opponent locks in, so you feel the pressure.
+            if !changed, next.phase == .play, let before = state,
+               next.locked.indices.contains(next.opponent), next.locked[next.opponent],
+               !(before.locked.indices.contains(next.opponent) && before.locked[next.opponent]) {
+                FX.play(.opponentLocked)
+            }
             state = next
             deadline = Date.now.addingTimeInterval(max(0, next.left) / 1000)
             if changed && next.phase == .ready { warm(next.preload ?? []) }
@@ -175,26 +181,56 @@ final class GameModel {
             for second in [3.0, 2.0, 1.0] {
                 try? await Task.sleep(for: .seconds(max(0, deadline.timeIntervalSinceNow - second)))
                 guard !Task.isCancelled, state?.phase == .play, state?.turn == turn, pending == nil, state?.choice == nil else { return }
-                SoundBoard.shared.countdownTick()
+                FX.play(.tick(Int(second)))
             }
         }
     }
 
+    /// Sound and haptics for each moment of the match.
     private func cue(_ state: MatchState) {
-        let sound = SoundBoard.shared
         switch state.phase {
-        case .waiting: sound.play(.queue)
-        case .ready: sound.play(.ready)
+        case .waiting:
+            FX.play(.queue)
+        case .ready:
+            // Opponent found, then the bolt lands between the two players as they slide in.
+            FX.play(.found)
+            after(0.3) { FX.play(.bolt) }
         case .play:
-            sound.play(.go)
+            if state.turn > 0 { FX.play(.whoosh) }
+            after(state.turn > 0 ? 0.12 : 0) { FX.play(.go) }
             countdown(turn: state.turn)
         case .reveal:
             guard let q = state.results.last else { return }
             let mine = q.picks.indices.contains(state.me) ? q.picks[state.me] : nil
-            sound.play(q.winner == state.me ? .right : mine?.choice == q.key ? .close : .wrong)
+            if q.winner == state.me {
+                FX.play(.right)
+                after(0.35) { FX.play(.point) }
+            } else {
+                FX.play(mine == nil ? .timeout : mine?.choice == q.key ? .close : .wrong)
+            }
+            let streak = Self.streak(state)
+            if streak >= 2 { after(0.6) { FX.play(.streak(streak)) } }
         case .end:
-            let won = state.players[state.me].score > state.players[state.opponent].score
-            sound.play(lastRecord?.upgrades.isEmpty == false ? .level : won ? .win : .end)
+            let mine = state.players[state.me].score, theirs = state.players[state.opponent].score
+            FX.play(mine > theirs ? .win : mine < theirs ? .lose : .draw)
+            if lastRecord?.upgrades.isEmpty == false { after(1.1) { FX.play(.level) } }
+        }
+    }
+
+    private static func streak(_ state: MatchState) -> Int {
+        var n = 0
+        for q in state.results.reversed() {
+            guard q.picks.indices.contains(state.me), q.picks[state.me]?.choice == q.key else { break }
+            n += 1
+        }
+        return n
+    }
+
+    private func after(_ seconds: Double, _ action: @escaping () -> Void) {
+        guard seconds > 0 else { return action() }
+        Task {
+            try? await Task.sleep(for: .seconds(seconds))
+            action()
         }
     }
 
