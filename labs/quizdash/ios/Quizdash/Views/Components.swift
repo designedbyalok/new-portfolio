@@ -64,8 +64,9 @@ private struct AnswerRow: View {
             .padding(.horizontal, Theme.m)
             .padding(.vertical, 14)
             .frame(minHeight: 56)
-            .background(fill, in: .card(16))
-            .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(stroke, lineWidth: state == .idle || state == .dimmed ? 0 : 2))
+            .glassCard(radius: 18, tint: state == .idle || state == .dimmed ? nil : tint)
+            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(stroke, lineWidth: state == .idle || state == .dimmed ? 0 : 2))
+            .shadow(color: state == .idle || state == .dimmed ? .clear : tint.opacity(0.45), radius: 12)
             .contentShape(.card(16))
         }
         .buttonStyle(PressScale())
@@ -304,23 +305,19 @@ struct StatTile: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 14)
-        .background(Theme.fill, in: .card(16))
+        .glassCard(radius: 18)
         .accessibilityElement(children: .combine)
     }
 }
 
-/// Background for full-screen game views: the system background with a glow of the topic color at the top.
+/// Background for full-screen game views: the moving gradient, led by the topic's color.
 struct GameBackground: View {
-    /// The topic's color, so every match takes on the feel of its topic.
     var tint: Color = Theme.accent
 
     var body: some View {
-        ZStack {
-            Color(uiColor: .systemBackground)
-            LinearGradient(colors: [tint.opacity(0.32), tint.opacity(0.08), .clear], startPoint: .top, endPoint: .center)
-        }
-        .ignoresSafeArea()
-        .animation(.smooth(duration: 0.6), value: tint)
+        let palette = AccentTheme.current.palette
+        MeshBackground(colors: [tint, palette[0], palette[2], tint, palette[1]], strength: 1.1)
+            .animation(.smooth(duration: 0.8), value: tint)
     }
 }
 

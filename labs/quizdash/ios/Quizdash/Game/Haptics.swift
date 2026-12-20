@@ -4,7 +4,8 @@ import Foundation
 /// Core Haptics patterns designed with the sounds: the same rhythm and the same rise or
 /// fall, so a correct answer feels like a bright double tap and a wrong one like a thud.
 /// Respects the Haptics setting and the phone's own System Haptics switch.
-final class Haptics {
+/// Nonisolated: Core Haptics calls the reset and stopped handlers on its own queue.
+nonisolated final class Haptics: @unchecked Sendable {
     static let shared = Haptics()
     static let settingKey = "haptics"
 
@@ -19,6 +20,7 @@ final class Haptics {
         engine?.playsHapticsOnly = true
         engine?.isAutoShutdownEnabled = true
         engine?.resetHandler = { [weak self] in try? self?.engine?.start() }
+        engine?.stoppedHandler = { _ in }
         try? engine?.start()
     }
 

@@ -131,3 +131,28 @@ test('HTTP routes return JSON errors with stable kinds', async () => {
   expect([missing.status, (await missing.json()).error]).toEqual([404, 'missing'])
   expect((await call('GET', '/api/challenges')).status).toBe(200)
 })
+
+test('protocol 2 challenges include new formats and score each one', async () => {
+  const { ch, step } = setup()
+  const { id } = await ch.create('ada', { mode: 'friend', topic: 'mixed', size: 7, v: 2 })
+  let specials = 0
+  for (;;) {
+    const q = await ch.next('ada', id)
+    if (q.done) break
+    expect(JSON.stringify(q.question)).not.toMatch(/"(key|answer|tolerance)"/)
+    const body: any = { turn: q.turn }
+    if (q.question.kind === 'estimate') { body.value = q.question.min; specials++ }
+    else if (q.question.kind === 'order') { body.order = q.question.options.map((_: string, i: number) => i); specials++ }
+    else body.choice = 0
+    if (q.question.kind === 'truefalse') specials++
+    step(1000)
+    const r = await ch.answer('ada', id, body)
+    expect(typeof r.correct).toBe('boolean')
+    if (r.done) break
+  }
+  expect(specials).toBeGreaterThanOrEqual(2)
+  await expect(ch.create('ada', { mode: 'friend', topic: 'mixed', size: 7 }).then(async c => {
+    const q = await ch.next('ada', c.id)
+    return ch.answer('ada', c.id, { turn: q.turn, value: 5 })
+  })).rejects.toThrow('does not fit')
+})

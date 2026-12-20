@@ -2,7 +2,8 @@
 
 // Bump PROTOCOL for any change to messages. Raise MIN_PROTOCOL only when
 // older apps can no longer play, so the server can ask them to update.
-export const PROTOCOL = 1
+// 2: slider, order and true/false questions (kind), pick.value and pick.order.
+export const PROTOCOL = 2
 export const MIN_PROTOCOL = 1
 
 // Stable reasons for an exit message. Clients branch on these, not on the text.

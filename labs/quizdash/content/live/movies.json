@@ -157,6 +157,34 @@
       "The Bodyguard",
       "Pretty Woman",
       "Ghost"
-    ]
+    ],
+    {
+      "kind": "estimate",
+      "prompt": "In what year was the first Star Wars film released?",
+      "answer": 1977,
+      "min": 1950,
+      "max": 2020,
+      "step": 1,
+      "tolerance": 1
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these films by release year, earliest first",
+      "items": [
+        "The Godfather",
+        "Jurassic Park",
+        "Titanic",
+        "Avatar"
+      ],
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Titanic won the Academy Award for Best Picture.",
+      "answer": true
+    }
   ]
 }

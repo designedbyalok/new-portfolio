@@ -1,7 +1,7 @@
 // Async challenges on the Worker and D1, with no Durable Object involved.
 // Each question costs two Worker requests (next, answer) and two row writes, so the free
 // plan's 100,000 daily writes cover several thousand challenge plays a day.
-import { deck, topics } from './questions'
+import { deck, topics, visible, readPick, isCorrect, roundWinner, CLASSIC, ALL_KINDS, type Dealt, type Pick } from './questions'
 import { AVATARS } from './protocol'
 
 export interface Db {
@@ -17,8 +17,7 @@ export const TTL_MS = 7 * 86400000
 export const DAILY_CREATES = 50
 const SIZES = [5, 7, 10]
 
-type Entry = { topic: string, prompt: string, options: string[], image?: string, alt?: string, key: number }
-type Pick = { choice: number, time: number } | null
+type Entry = Dealt
 type ChallengeRow = { id: string, topic: string, size: number, mode: 'friend' | 'open', deck: string, created_at: number, expires_at: number }
 type AttemptRow = { challenge_id: string, seat: number, device: string, name: string, avatar: number,
   turn: number, sent_at: number | null, picks: string, started_at: number, finished_at: number | null }
@@ -33,13 +32,10 @@ const clean = (p: any) => ({
   name: String(p?.name ?? '').trim().slice(0, 18) || 'Player',
   avatar: Number.isInteger(p?.avatar) && p.avatar >= 0 && p.avatar < AVATARS ? p.avatar : 0
 })
-const visible = ({ key, ...q }: Entry) => q
 
-/** Round winner: correct beats wrong, and between two correct answers the faster one wins. */
+/** Round winner, kept for older callers: plain choice questions. */
 export function winner(key: number, a: Pick, b: Pick) {
-  const ca = a?.choice === key, cb = b?.choice === key
-  if (ca && cb) return a!.time < b!.time ? 0 : b!.time < a!.time ? 1 : -1
-  return ca ? 0 : cb ? 1 : -1
+  return roundWinner({ kind: 'choice', key } as Dealt, a, b)
 }
 
 export class Challenges {
@@ -70,8 +66,9 @@ export class Challenges {
       }
     }
     const id = newId()
-    const questions: Entry[] = deck(topic, size).map(({ topic, prompt, options, image, alt, key }) =>
-      ({ topic, prompt, options, ...(image ? { image, alt } : {}), key }))
+    // Apps on protocol 2 and later get the new formats too.
+    const kinds = Number.isInteger(body?.v) && body.v >= 2 ? ALL_KINDS : CLASSIC
+    const questions: Entry[] = deck(topic, size, [], kinds)
     await this.db.run('INSERT INTO challenges (id, topic, size, mode, deck, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
       id, topic, size, mode, JSON.stringify(questions), now, now + TTL_MS)
     await this.db.run('INSERT INTO attempts (challenge_id, seat, device, name, avatar, started_at) VALUES (?, 0, ?, ?, ?, ?)',
@@ -119,21 +116,22 @@ export class Challenges {
 
   async answer(device: string, id: string, body: any) {
     const { challenge, attempt } = await this.mine(device, id)
-    const { turn, choice } = body ?? {}
+    const { turn } = body ?? {}
     if (attempt.sent_at == null || turn !== attempt.turn)
       throw new ChallengeError(409, 'out-of-turn', 'That question is no longer open.')
-    if (!Number.isInteger(choice) || choice < 0 || choice > 3) throw new ChallengeError(400, 'invalid', 'Pick one of the four answers.')
     const questions: Entry[] = JSON.parse(challenge.deck)
+    const q = questions[turn]
     const picks: Pick[] = JSON.parse(attempt.picks)
     const now = this.now()
     const elapsed = now - attempt.sent_at
-    const pick: Pick = elapsed <= QUESTION_MS + GRACE_MS ? { choice, time: Math.min(elapsed, QUESTION_MS) } : null
+    const read = readPick(q, body, Math.min(elapsed, QUESTION_MS))
+    if (!read) throw new ChallengeError(400, 'invalid', 'That answer does not fit the question.')
+    const pick: Pick = elapsed <= QUESTION_MS + GRACE_MS ? read : null
     picks[turn] = pick
     const done = turn + 1 >= challenge.size
     await this.db.run('UPDATE attempts SET turn = ?, picks = ?, sent_at = NULL, finished_at = ? WHERE challenge_id = ? AND seat = ?',
       turn + 1, JSON.stringify(picks), done ? now : null, id, attempt.seat)
-    const key = questions[turn].key
-    return { turn, key, correct: pick?.choice === key, time: pick?.time ?? null, done }
+    return { turn, key: q.key, correct: isCorrect(q, pick), time: pick?.time ?? null, done }
   }
 
   async summary(device: string, id: string) {
@@ -187,7 +185,7 @@ export class Challenges {
     const questions: Entry[] = JSON.parse(c.deck)
     // Indexed by seat, whatever order the rows arrived in.
     const picks: Pick[][] = [0, 1].map(seat => JSON.parse(attempts.find(a => a.seat === seat)?.picks ?? '[]'))
-    const winners = both ? questions.map((q, i) => winner(q.key, picks[0][i] ?? null, picks[1][i] ?? null)) : []
+    const winners = both ? questions.map((q, i) => roundWinner(q, picks[0][i] ?? null, picks[1][i] ?? null)) : []
     const status = c.expires_at <= now ? 'expired'
       : !me ? (attempts.some(a => a.seat === 1) ? 'closed' : 'join')
       : !finished(me) ? 'play'
@@ -198,7 +196,7 @@ export class Challenges {
       players: [...attempts].sort((a, b) => a.seat - b.seat).map(a => ({
         seat: a.seat, name: a.name, avatar: a.avatar, finished: finished(a), progress: a.turn,
         score: both ? winners.filter(w => w === a.seat).length : null,
-        correct: finished(me) && finished(a) ? questions.filter((q, i) => picks[a.seat]?.[i]?.choice === q.key).length : null
+        correct: finished(me) && finished(a) ? questions.filter((q, i) => isCorrect(q, picks[a.seat]?.[i] ?? null)).length : null
       }))
     }
     // Questions and answers only after the caller has played, so links can't leak them.

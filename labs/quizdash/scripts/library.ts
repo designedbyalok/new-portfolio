@@ -5,7 +5,11 @@ import {join, resolve} from 'node:path'
 import {strict as assert} from 'node:assert'
 
 const root = resolve(import.meta.dir,'..')
-export type Entry = string[] | {prompt:string, options:string[], image:string, alt:string}
+export type Entry = string[]
+  | {kind?: undefined, prompt:string, options:string[], image:string, alt:string}
+  | {kind:'truefalse', prompt:string, answer:boolean}
+  | {kind:'estimate', prompt:string, answer:number, min:number, max:number, step?:number, unit?:string, tolerance?:number}
+  | {kind:'order', prompt:string, items:string[], labels?:[string,string]}
 export interface Pack {
   id:string, title:string, category:string, order?:number, color:string, cover:string, credit:string,
   intro:string, examples:[string,string][], sources?:string[], questions:Entry[],
@@ -19,13 +23,36 @@ async function art(file:string) {
   assert((await stat(join(root,'public',file))).size>0,'Empty art file')
 }
 export function validateEntry(entry:Entry, seen:Set<string>) {
-  const [prompt,...options]=Array.isArray(entry)?entry:[entry.prompt,...entry.options]
+  const prompt = Array.isArray(entry) ? entry[0] : entry.prompt
   assert(text(prompt) && prompt.length<=140,'Invalid or long prompt')
-  assert(options.length===4 && options.every(s=>text(s) && s.length<=55),'Need four short answers: '+prompt)
-  assert(new Set(options.map(s=>s.trim().toLowerCase())).size===4,'Repeated option: '+prompt)
-  const key=Array.isArray(entry)?prompt.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,''):entry.image
+  const key = Array.isArray(entry) || entry.kind ? prompt.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'') : (entry as any).image
   assert(!seen.has(key),'Duplicate question: '+key)
   seen.add(key)
+  if (!Array.isArray(entry) && entry.kind === 'truefalse') {
+    assert(typeof entry.answer === 'boolean','True or false needs a boolean answer: '+prompt)
+    return
+  }
+  if (!Array.isArray(entry) && entry.kind === 'estimate') {
+    const {answer, min, max, step = 1, tolerance = 0} = entry
+    assert([answer, min, max, step, tolerance].every(n => typeof n === 'number' && Number.isFinite(n)),'Estimate needs numbers: '+prompt)
+    assert(min < max && answer >= min && answer <= max && step > 0 && tolerance >= 0,'Estimate range must contain the answer: '+prompt)
+    assert(Number.isInteger(Math.round((answer - min) / step * 1e6) / 1e6),'Answer must land on a slider step: '+prompt)
+    assert((max - min) / step <= 2000,'Slider has too many steps: '+prompt)
+    if (entry.unit !== undefined) assert(entry.unit.length <= 8,'Short unit only: '+prompt)
+    // The slider starts in the middle; the answer must not sit there.
+    const start = min + Math.round((max - min) / 2 / step) * step
+    assert(Math.abs(answer - start) > Math.max(tolerance, step) * 2,'Answer is too close to where the slider starts: '+prompt)
+    return
+  }
+  if (!Array.isArray(entry) && entry.kind === 'order') {
+    assert(entry.items.length >= 3 && entry.items.length <= 5 && entry.items.every(s => text(s) && s.length <= 40),'Order needs 3 to 5 short items: '+prompt)
+    assert(new Set(entry.items.map(s => s.toLowerCase())).size === entry.items.length,'Repeated item: '+prompt)
+    if (entry.labels) assert(entry.labels.length === 2 && entry.labels.every(text),'Two labels: '+prompt)
+    return
+  }
+  const options = Array.isArray(entry) ? entry.slice(1) : entry.options
+  assert(options.length===4 && options.every(s=>text(s) && s.length<=55),'Need four short answers: '+prompt)
+  assert(new Set(options.map(s=>s.trim().toLowerCase())).size===4,'Repeated option: '+prompt)
   if(!Array.isArray(entry)) assert(text(entry.alt) && text(entry.image),'Missing picture or description')
 }
 const previous = new Set(['geography','movies','sports','science','music','history','gaming','nature','space'])
@@ -74,7 +101,7 @@ export async function library(draft?:string) {
     assert(p.questions.length>=20,'Need at least 20 questions in '+p.id)
     for (const entry of p.questions) {
       validateEntry(entry,seen)
-      if(!Array.isArray(entry)) await art(entry.image)
+      if(!Array.isArray(entry) && !entry.kind) await art(entry.image)
     }
   }
   return packs.sort((a,b)=>(a.order??500)-(b.order??500)||a.title.localeCompare(b.title))
@@ -85,7 +112,7 @@ export async function library(draft?:string) {
 export function appCatalog(packs:Pack[]) {
   const quizzes=packs.map(({id,title,category,color,cover,landscape,spoilers,intro,examples,questions})=>
     ({id,title,category,color,cover,landscape:!!landscape,spoilers:!!spoilers,intro,examples,
-      count:questions.length,visual:questions.some(q=>!Array.isArray(q))}))
+      count:questions.length,visual:questions.some(q=>!Array.isArray(q) && !q.kind)}))
   const categories=[...new Set(quizzes.map(q=>q.category))]
   const version=new Bun.CryptoHasher('sha256').update(JSON.stringify(quizzes)).digest('hex').slice(0,16)
   return {schema:1,version,protocol:PROTOCOL,minProtocol:MIN_PROTOCOL,categories,quizzes}
@@ -111,7 +138,7 @@ ${index}
 export const packs = [${items.join(', ')}]
 `)
     const publicData=packs.map(({id,title,category,color,cover,landscape,spoilers,questions})=>
-      ({id,title,category,color,cover,landscape,spoilers,count:questions.length,visual:questions.some(q=>!Array.isArray(q))}))
+      ({id,title,category,color,cover,landscape,spoilers,count:questions.length,visual:questions.some(q=>!Array.isArray(q) && !q.kind)}))
     await writeFile(join(root,'public/catalog.js'),'// Generated from the approved library.\nexport const catalog = '+JSON.stringify(publicData,null,2)+'\n')
     await writeCatalog(packs)
   }

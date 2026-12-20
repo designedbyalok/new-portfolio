@@ -157,6 +157,34 @@
       "Play via proxy",
       "Points via practice",
       "Pause versus play"
-    ]
+    ],
+    {
+      "kind": "estimate",
+      "prompt": "In what year was the original Super Mario Bros. released?",
+      "answer": 1985,
+      "min": 1970,
+      "max": 2010,
+      "step": 1,
+      "tolerance": 1
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these consoles by release, earliest first",
+      "items": [
+        "NES",
+        "PlayStation",
+        "Xbox 360",
+        "Nintendo Switch"
+      ],
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Minecraft is the best-selling video game of all time.",
+      "answer": true
+    }
   ]
 }

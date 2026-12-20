@@ -1,50 +1,88 @@
 import SwiftUI
 import UIKit
 
-/// Design tokens. System colors and text styles everywhere, so the app follows Light and
-/// Dark Mode, Dynamic Type and Increase Contrast like a built-in app. One accent color.
+/// Design tokens. Text styles and semantic labels come from the system (Dynamic Type,
+/// Light and Dark Mode, Increase Contrast); color comes from the chosen theme.
 enum Theme {
-    /// The accent chosen in Customize. Each has a lighter Dark Mode tone and a deeper
-    /// Light Mode tone so text on it keeps contrast.
+    /// The accent chosen in Customize.
     static var accent: Color { AccentTheme.current.color }
-    static let background = Color(uiColor: .systemGroupedBackground)
-    static let panel = Color(uiColor: .secondarySystemGroupedBackground)
-    static let raised = Color(uiColor: .tertiarySystemGroupedBackground)
-    /// Text on the accent: white on violet in Light Mode, near-black on lavender in Dark Mode (both above 4.5:1).
-    static let onAccent = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(white: 0.08, alpha: 1) : .white })
-    /// Fill for controls on the plain game background (light gray in Light Mode, dark gray in Dark Mode).
-    static let fill = Color(uiColor: .secondarySystemBackground)
-    static let border = Color(uiColor: .separator).opacity(0.6)
-    static let win = Color.green
-    static let loss = Color.red
+    /// Text on the accent, above 4.5:1 for every theme in both appearances.
+    static var onAccent: Color { AccentTheme.current.onAccent }
+    /// The page tone behind everything: warm cream or deep warm black for Sunshine.
+    static var background: Color { AccentTheme.current.canvas }
+    /// Translucent surfaces so the moving gradient shows through.
+    static let panel = adaptiveColor(light: UIColor(white: 1, alpha: 0.72), dark: UIColor(white: 1, alpha: 0.07))
+    static let raised = adaptiveColor(light: UIColor(white: 1, alpha: 0.9), dark: UIColor(white: 1, alpha: 0.12))
+    /// Fill for controls on game screens.
+    static let fill = adaptiveColor(light: UIColor(white: 1, alpha: 0.7), dark: UIColor(white: 1, alpha: 0.08))
+    static let border = adaptiveColor(light: UIColor(white: 0, alpha: 0.08), dark: UIColor(white: 1, alpha: 0.12))
+    static let win = Color(red: 0.2, green: 0.78, blue: 0.42)
+    static let loss = Color(red: 1.0, green: 0.33, blue: 0.36)
 
     // 8-point spacing scale.
     static let xs: CGFloat = 4, s: CGFloat = 8, m: CGFloat = 16, l: CGFloat = 24, xl: CGFloat = 32
     /// Card corner radius, continuous like system cards.
-    static let radius: CGFloat = 20
+    static let radius: CGFloat = 22
 }
 
-/// Accent color themes for Customize.
+/// Color themes for Customize. Sunshine, warm and playful like Headspace, is the default.
 enum AccentTheme: String, CaseIterable, Identifiable {
-    case violet, ocean, mint, sunset, berry, graphite
+    case sunshine, violet, ocean, mint, berry, midnight
     static let key = "accentTheme"
-    static var current: AccentTheme { AccentTheme(rawValue: UserDefaults.standard.string(forKey: key) ?? "") ?? .violet }
+    static var current: AccentTheme { AccentTheme(rawValue: UserDefaults.standard.string(forKey: key) ?? "") ?? .sunshine }
     var id: String { rawValue }
     var title: String { rawValue.capitalized }
 
-    var color: Color {
-        let (dark, light): ((Double, Double, Double), (Double, Double, Double)) = switch self {
+    private func rgb(_ c: (Double, Double, Double)) -> UIColor { UIColor(red: c.0, green: c.1, blue: c.2, alpha: 1) }
+
+    /// (Dark Mode, Light Mode) accent.
+    private var tones: ((Double, Double, Double), (Double, Double, Double)) {
+        switch self {
+        case .sunshine: ((1.00, 0.72, 0.16), (1.00, 0.62, 0.05))
         case .violet: ((0.70, 0.60, 1.00), (0.42, 0.30, 0.86))
-        case .ocean: ((0.45, 0.72, 1.00), (0.10, 0.42, 0.85))
-        case .mint: ((0.40, 0.88, 0.70), (0.05, 0.52, 0.38))
-        case .sunset: ((1.00, 0.66, 0.38), (0.80, 0.33, 0.05))
-        case .berry: ((1.00, 0.55, 0.75), (0.78, 0.15, 0.45))
-        case .graphite: ((0.80, 0.80, 0.84), (0.25, 0.25, 0.28))
+        case .ocean: ((0.45, 0.76, 1.00), (0.10, 0.42, 0.85))
+        case .mint: ((0.40, 0.90, 0.70), (0.05, 0.52, 0.38))
+        case .berry: ((1.00, 0.55, 0.75), (0.80, 0.15, 0.45))
+        case .midnight: ((0.82, 0.84, 0.92), (0.16, 0.17, 0.24))
         }
-        return Color(uiColor: UIColor { $0.userInterfaceStyle == .dark
-            ? UIColor(red: dark.0, green: dark.1, blue: dark.2, alpha: 1)
-            : UIColor(red: light.0, green: light.1, blue: light.2, alpha: 1) })
     }
+
+    var color: Color { adaptiveColor(light: rgb(tones.1), dark: rgb(tones.0)) }
+
+    /// Dark text on bright accents (Sunshine, Mint), light text on deep ones.
+    var onAccent: Color {
+        switch self {
+        case .sunshine, .mint: adaptiveColor(light: UIColor(red: 0.17, green: 0.09, blue: 0.0, alpha: 1), dark: UIColor(red: 0.17, green: 0.09, blue: 0.0, alpha: 1))
+        default: adaptiveColor(light: .white, dark: UIColor(white: 0.08, alpha: 1))
+        }
+    }
+
+    var canvas: Color {
+        switch self {
+        case .sunshine: adaptiveColor(light: UIColor(red: 1.0, green: 0.965, blue: 0.9, alpha: 1), dark: UIColor(red: 0.07, green: 0.045, blue: 0.03, alpha: 1))
+        case .midnight: adaptiveColor(light: UIColor(red: 0.95, green: 0.95, blue: 0.97, alpha: 1), dark: UIColor(red: 0.03, green: 0.03, blue: 0.05, alpha: 1))
+        default: Color(uiColor: .systemGroupedBackground)
+        }
+    }
+
+    /// Colors for the moving gradient backgrounds.
+    var palette: [Color] {
+        switch self {
+        case .sunshine: [Color(hex: "#FFC93C"), Color(hex: "#FF8A1F"), Color(hex: "#FF5E7E"), Color(hex: "#FFB347"), Color(hex: "#7ED0FF")]
+        case .violet: [Color(hex: "#8A5CFF"), Color(hex: "#3B1FA8"), Color(hex: "#FF6FD8"), Color(hex: "#5AC8FA"), Color(hex: "#B39AFF")]
+        case .ocean: [Color(hex: "#2E8BFF"), Color(hex: "#00C2C7"), Color(hex: "#6E5BFF"), Color(hex: "#7FE3FF"), Color(hex: "#1B3C8C")]
+        case .mint: [Color(hex: "#3DDC97"), Color(hex: "#00B4A6"), Color(hex: "#B7F36B"), Color(hex: "#5AC8FA"), Color(hex: "#0C6B58")]
+        case .berry: [Color(hex: "#FF5E99"), Color(hex: "#B620E0"), Color(hex: "#FF9A62"), Color(hex: "#FFD1E8"), Color(hex: "#6A11CB")]
+        case .midnight: [Color(hex: "#4B5BFF"), Color(hex: "#151A33"), Color(hex: "#9B5CFF"), Color(hex: "#2BD2FF"), Color(hex: "#0A0C14")]
+        }
+    }
+}
+
+/// A color with Light and Dark Mode values. Must be nonisolated: SwiftUI resolves dynamic
+/// colors on its background render thread during animations (on ProMotion iPhones), and a
+/// main-actor closure there stops the app with an isolation check.
+nonisolated func adaptiveColor(light: UIColor, dark: UIColor) -> Color {
+    Color(uiColor: UIColor { traits in traits.userInterfaceStyle == .dark ? dark : light })
 }
 
 extension Shape where Self == RoundedRectangle {
@@ -204,15 +242,15 @@ enum Bundled {
 
 // MARK: Buttons
 
-/// Full-width primary action: the system prominent capsule at large size.
+/// Full-width primary action: a glowing gradient capsule in the theme's colors.
 struct PrimaryButton: View {
     let title: LocalizedStringKey
     var systemImage: String?
     let action: () -> Void
 
     var body: some View {
-        Button(action: action) { label.font(.headline).frame(maxWidth: .infinity, minHeight: 34) }
-            .prominentCapsule()
+        Button(action: action) { label }
+            .buttonStyle(GlowButtonStyle())
     }
 
     @ViewBuilder private var label: some View {
@@ -221,26 +259,29 @@ struct PrimaryButton: View {
 }
 
 extension View {
-    /// The app's primary button look, also used for share buttons.
+    /// The app's primary button look, also used for share links.
     func prominentCapsule() -> some View {
-        buttonStyle(.borderedProminent)
-            .buttonBorderShape(.capsule)
-            .controlSize(.large)
-            .foregroundStyle(Theme.onAccent)
+        buttonStyle(GlowButtonStyle())
     }
 }
 
-/// Full-width secondary action: the system tinted capsule.
+/// Full-width secondary action: a glass capsule.
 struct SecondaryButton: View {
     let title: LocalizedStringKey
     var systemImage: String?
     let action: () -> Void
 
     var body: some View {
-        Button(action: action) { label.font(.headline).frame(maxWidth: .infinity, minHeight: 34) }
-            .buttonStyle(.bordered)
-            .buttonBorderShape(.capsule)
-            .controlSize(.large)
+        Button(action: action) {
+            label
+                .font(.headline)
+                .fontDesign(.rounded)
+                .foregroundStyle(.primary)
+                .frame(maxWidth: .infinity, minHeight: 52)
+                .contentShape(.capsule)
+        }
+        .buttonStyle(PressScale())
+        .glassCapsule(interactive: true)
     }
 
     @ViewBuilder private var label: some View {

@@ -278,21 +278,12 @@ private struct QuestionView: View {
                     }
                     return i == state.turn ? Theme.accent : Color.secondary.opacity(0.2)
                 }
-                VStack(alignment: .leading, spacing: Theme.m) {
-                    Text("\(catalog.title(q.topic)) · Question \(state.turn + 1) of \(state.size)")
-                        .font(.footnote.weight(.medium)).foregroundStyle(.secondary)
-                    Text(q.prompt)
-                        .font((q.image == nil ? Font.title : .title2).weight(.bold))
-                        .fixedSize(horizontal: false, vertical: true)
-                    if let image = q.image {
-                        QuestionImage(path: image, alt: q.alt).frame(maxWidth: .infinity)
-                    } else {
-                        TopicBadge(quiz: catalog.quiz(q.topic)).padding(.top, Theme.m)
-                    }
-                }
-                .padding(.top, Theme.s)
+                QuestionHeader(question: q, caption: "\(catalog.title(q.topic)) · Question \(state.turn + 1) of \(state.size)",
+                               quiz: catalog.quiz(q.topic))
                 Spacer(minLength: Theme.m)
-                AnswerList(options: q.options, state: { answerState($0) }, enabled: state.phase == .play && chosen == nil) { game.pick($0) }
+                QuestionInput(question: q, enabled: state.phase == .play, chosen: chosen,
+                              reveal: state.phase == .reveal ? state.results.last?.key : nil,
+                              theirs: state.phase == .reveal ? state.results.last?.pick(state.opponent) : nil) { game.submit($0) }
                 Feedback(state: state).frame(maxWidth: .infinity).frame(height: 24).padding(.bottom, Theme.s)
             }
             .id(state.turn)
@@ -300,16 +291,66 @@ private struct QuestionView: View {
         }
     }
 
-    private var chosen: Int? { state.choice ?? game.pending }
+    /// The pick confirmed by the server, the one just tapped, or (after reveal) the recorded one.
+    private var chosen: Answer? {
+        if let c = state.choice { return .choice(c) }
+        if let p = game.pending { return p }
+        if state.phase == .reveal, let pick = state.results.last?.pick(state.me) { return Answer(pick) }
+        return nil
+    }
+}
 
-    private func answerState(_ i: Int) -> AnswerState {
-        if state.phase == .reveal, let key = state.results.last?.key {
-            if i == key { return .correct }
-            if i == chosen { return .wrong }
-            return .dimmed
+extension Answer {
+    init?(_ pick: Pick) {
+        if let c = pick.choice { self = .choice(c) }
+        else if let v = pick.value { self = .value(v) }
+        else if let o = pick.order { self = .order(o) }
+        else { return nil }
+    }
+}
+
+/// Caption, a playful hint for new formats, the prompt and its picture or topic art.
+/// True or false questions put the statement on the swipe card instead.
+struct QuestionHeader: View {
+    let question: Question
+    let caption: String
+    let quiz: Quiz?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Theme.m) {
+            HStack(spacing: Theme.s) {
+                Text(caption).font(.footnote.weight(.medium)).foregroundStyle(.secondary)
+                Spacer(minLength: 0)
+                if let hint {
+                    GlowPill(color: hint.color) {
+                        Label(hint.text, systemImage: hint.icon).font(.caption.weight(.bold)).foregroundStyle(.primary)
+                    }
+                    .fixedSize()
+                    .transition(.scale.combined(with: .opacity))
+                }
+            }
+            if question.kind != .truefalse {
+                Text(question.prompt)
+                    .font((question.image == nil && question.kind == .choice ? Font.title : .title2).weight(.bold))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if let image = question.image {
+                QuestionImage(path: image, alt: question.alt).frame(maxWidth: .infinity)
+            } else if question.kind == .choice || question.kind == .estimate {
+                TopicBadge(quiz: quiz).padding(.top, Theme.m)
+            }
         }
-        if chosen == i { return .chosen }
-        return chosen == nil ? .idle : .dimmed
+        .padding(.top, Theme.s)
+    }
+
+    private var hint: (text: String, icon: String, color: Color)? {
+        let palette = AccentTheme.current.palette
+        switch question.kind {
+        case .choice: return nil
+        case .truefalse: return ("Swipe it", "hand.draw.fill", palette[2])
+        case .estimate: return ("Closest wins", "slider.horizontal.3", palette[4])
+        case .order: return ("Tap in order", "list.number", palette[1])
+        }
     }
 }
 
@@ -341,7 +382,7 @@ private struct Feedback: View {
         }
         let mine = q.picks.indices.contains(state.me) ? q.picks[state.me] : nil
         if q.winner == state.me { return ("You won the point", Theme.win, true) }
-        if mine?.choice == q.key { return ("Correct, but they were faster", Theme.accent, true) }
+        if q.isCorrect(mine) { return (q.kind == .estimate ? "Close, but they were closer" : "Correct, but they were faster", Theme.accent, true) }
         if mine == nil { return ("Out of time", Theme.loss, false) }
         return ("Not quite", Theme.loss, false)
     }
@@ -351,7 +392,7 @@ private struct Feedback: View {
         guard state.phase == .reveal else { return 0 }
         var n = 0
         for q in state.results.reversed() {
-            guard q.picks.indices.contains(state.me), q.picks[state.me]?.choice == q.key else { break }
+            guard q.isCorrect(q.pick(state.me)) else { break }
             n += 1
         }
         return n

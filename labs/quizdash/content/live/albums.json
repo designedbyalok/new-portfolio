@@ -231,6 +231,34 @@
       "Fleetwood Mac",
       "Adele",
       "U2"
-    ]
+    ],
+    {
+      "kind": "estimate",
+      "prompt": "In what year was Michael Jackson's Thriller released?",
+      "answer": 1982,
+      "min": 1960,
+      "max": 2010,
+      "step": 1,
+      "tolerance": 1
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these albums by release year, earliest first",
+      "items": [
+        "Abbey Road",
+        "Thriller",
+        "Nevermind",
+        "21"
+      ],
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Pink Floyd released The Dark Side of the Moon.",
+      "answer": true
+    }
   ]
 }

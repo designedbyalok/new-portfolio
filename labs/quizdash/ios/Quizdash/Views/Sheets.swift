@@ -26,7 +26,7 @@ struct JoinSheet: View {
                     .focused($focused)
                     .onChange(of: code) { _, new in code = String(new.uppercased().filter { $0.isLetter || $0.isNumber }.prefix(5)) }
                     .padding(.vertical, Theme.m)
-                    .background(Theme.panel, in: .card(16))
+                    .glassCard(radius: 18)
                     .submitLabel(.join)
                     .onSubmit(join)
                 PrimaryButton(title: "Join match", action: join)
@@ -77,6 +77,8 @@ struct ChallengesView: View {
                 section("Finished", finished)
             }
             .listStyle(.insetGrouped)
+            .scrollContentBackground(.hidden)
+            .background { MeshBackground(strength: 0.8) }
             .navigationTitle("Challenges")
             .refreshable { await challenges.refresh() }
             .task { await challenges.refresh() }
@@ -110,9 +112,10 @@ private struct ChallengeRow: View {
                     .font(.subheadline).foregroundStyle(Color(uiColor: .secondaryLabel))
             }
             Spacer()
-            Text(status.text)
-                .font(.subheadline.weight(.semibold).monospacedDigit())
-                .foregroundStyle(status.color)
+            GlowPill(color: status.color) {
+                Text(status.text).font(.caption.weight(.bold).monospacedDigit()).foregroundStyle(.primary)
+            }
+            .fixedSize()
         }
         .padding(.vertical, 2)
     }
@@ -164,25 +167,28 @@ struct ProfileView: View {
 
                 AccountSection()
 
-                Section("Topic levels") {
+                Section {
                     if played.isEmpty {
-                        Text("Play a match to start levelling up.").foregroundStyle(.secondary)
-                    }
-                    ForEach(played, id: \.quiz.id) { entry in
-                        let level = Level(xp: entry.stats.xp)
-                        HStack(spacing: Theme.m) {
-                            CoverImage(path: entry.quiz.cover, color: entry.quiz.color, ratio: 1, radius: 8).frame(width: 36)
-                            VStack(alignment: .leading, spacing: Theme.xs) {
-                                HStack {
-                                    Text(entry.quiz.title).font(.subheadline.weight(.semibold))
-                                    Spacer()
-                                    Text("Level \(level.number)").font(.subheadline.monospacedDigit()).foregroundStyle(.secondary)
+                        Text("Play a match to earn your first medal.").foregroundStyle(.secondary)
+                    } else {
+                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Theme.m), count: 3), spacing: Theme.l) {
+                            ForEach(played, id: \.quiz.id) { entry in
+                                let level = Level(xp: entry.stats.xp)
+                                let tone = Color(hex: entry.quiz.color)
+                                VStack(spacing: 6) {
+                                    Medal(level: level.number,
+                                          colors: [tone, AccentTheme.current.palette[0], AccentTheme.current.palette[2], tone.opacity(0.7)],
+                                          progress: Double(level.progress) / 100, size: 92)
+                                    Text("\(entry.stats.xp) XP").font(.caption2.weight(.semibold).monospacedDigit()).textCase(.uppercase).foregroundStyle(.secondary)
+                                    Text(entry.quiz.title).font(.footnote.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.8)
                                 }
-                                ProgressView(value: Double(level.progress), total: 100).tint(Theme.accent)
+                                .accessibilityElement(children: .combine)
                             }
                         }
-                        .accessibilityElement(children: .combine)
+                        .padding(.vertical, Theme.s)
                     }
+                } header: {
+                    Text("Milestones")
                 }
 
                 if !profile.history.isEmpty {
@@ -204,6 +210,8 @@ struct ProfileView: View {
                     }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background { MeshBackground(strength: 0.8) }
             .navigationTitle("Profile")
         }
     }

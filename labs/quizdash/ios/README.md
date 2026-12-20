@@ -51,7 +51,15 @@ Playful on top, native underneath.
   - Text-only questions show the topic's art.
   - The right answer pops and a wrong one shakes. Scores bump when they change, and streaks show a flame.
   - Winners get a crown and confetti.
-  - The web game's sound cues are synthesized in `Game/SoundBoard.swift`. They follow the Ring/Silent switch and can be turned off in Profile.
+- **Look:** Sunshine (yellow and orange) is the default theme, with Violet, Ocean, Mint, Berry and Midnight in Customize, plus a matching app icon for each. Backgrounds are slowly moving mesh gradients (`Views/Style.swift`), and cards, pills and secondary buttons are Liquid Glass on iOS 26, with a material fallback on iOS 18.
+- **Question formats** (`Views/Inputs.swift`, protocol 2):
+  - Multiple choice, four glass rows.
+  - True or false: swipe the statement card right or left, or tap the buttons. It tilts and gets a TRUE or FALSE stamp.
+  - Slider: drag to guess a number, with − and + for fine tuning. The reveal puts your guess, theirs and the answer on one scale. Closest wins.
+  - Tap in order: tap 3 to 5 items in order, tap again to take one back. The reveal shows the right order and where you placed each.
+  - Each new question gets a fresh input, so nothing carries over between questions.
+  - To try them locally, start the `quizdash-specials` preview (`QD_SPECIALS=10`), which makes every question a new format.
+  - The web game's sound cues are synthesized in `Game/SoundBoard.swift`. They follow the Ring/Silent switch and can be turned off in Customize.
 - **Native foundations:**
   - System text styles, with rounded SF for display type, so Dynamic Type works.
   - System colors for Light Mode, Dark Mode and Increase Contrast. Text on the accent stays above 4.5:1.

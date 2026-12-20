@@ -157,6 +157,44 @@
       "Isaac Newton",
       "Marie Curie",
       "Niels Bohr"
-    ]
+    ],
+    {
+      "kind": "estimate",
+      "prompt": "At what temperature does water boil at sea level, in degrees Fahrenheit?",
+      "answer": 212,
+      "min": 100,
+      "max": 300,
+      "step": 1,
+      "unit": "°F",
+      "tolerance": 3
+    },
+    {
+      "kind": "estimate",
+      "prompt": "How many bones are in the adult human body?",
+      "answer": 206,
+      "min": 100,
+      "max": 400,
+      "step": 1,
+      "tolerance": 4
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these from smallest to largest",
+      "items": [
+        "Atom",
+        "Virus",
+        "Bacterium",
+        "Grain of sand"
+      ],
+      "labels": [
+        "Smallest",
+        "Largest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Sound travels faster in water than in air.",
+      "answer": true
+    }
   ]
 }

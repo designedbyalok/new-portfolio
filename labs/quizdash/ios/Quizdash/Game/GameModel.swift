@@ -11,7 +11,7 @@ final class GameModel {
     /// Local end of the current phase, from the server's `left`.
     private(set) var deadline = Date()
     /// Choice tapped but not yet confirmed by the server, so the button reacts instantly.
-    private(set) var pending: Int?
+    private(set) var pending: Answer?
     private(set) var lastRecord: MatchRecord?
     /// Shown on the lobby after a match ends unexpectedly.
     var notice: String?
@@ -45,11 +45,17 @@ final class GameModel {
 
     func again() { send(ClientMessage(action: "again")) }
 
-    func pick(_ choice: Int) {
-        guard let state, state.phase == .play, state.choice == nil, pending == nil else { return }
-        pending = choice
+    func submit(_ answer: Answer) {
+        guard let state, state.phase == .play, state.answered != true, state.choice == nil, pending == nil else { return }
+        pending = answer
         FX.play(.lock)
-        send(ClientMessage(action: "pick", turn: state.turn, choice: choice))
+        var message = ClientMessage(action: "pick", turn: state.turn)
+        switch answer {
+        case .choice(let i): message.choice = i
+        case .value(let v): message.value = v
+        case .order(let o): message.order = o
+        }
+        send(message)
     }
 
     func leave(notice: String? = nil) {
@@ -180,7 +186,7 @@ final class GameModel {
         ticks = Task {
             for second in [3.0, 2.0, 1.0] {
                 try? await Task.sleep(for: .seconds(max(0, deadline.timeIntervalSinceNow - second)))
-                guard !Task.isCancelled, state?.phase == .play, state?.turn == turn, pending == nil, state?.choice == nil else { return }
+                guard !Task.isCancelled, state?.phase == .play, state?.turn == turn, pending == nil, state?.answered != true, state?.choice == nil else { return }
                 FX.play(.tick(Int(second)))
             }
         }
@@ -206,7 +212,7 @@ final class GameModel {
                 FX.play(.right)
                 after(0.35) { FX.play(.point) }
             } else {
-                FX.play(mine == nil ? .timeout : mine?.choice == q.key ? .close : .wrong)
+                FX.play(mine == nil ? .timeout : q.isCorrect(mine) ? .close : .wrong)
             }
             let streak = Self.streak(state)
             if streak >= 2 { after(0.6) { FX.play(.streak(streak)) } }
@@ -220,7 +226,7 @@ final class GameModel {
     private static func streak(_ state: MatchState) -> Int {
         var n = 0
         for q in state.results.reversed() {
-            guard q.picks.indices.contains(state.me), q.picks[state.me]?.choice == q.key else { break }
+            guard q.isCorrect(q.pick(state.me)) else { break }
             n += 1
         }
         return n

@@ -157,6 +157,40 @@
       "Gobi",
       "Kalahari",
       "Thar"
-    ]
+    ],
+    {
+      "kind": "estimate",
+      "prompt": "How tall is Mount Everest, in metres?",
+      "answer": 8849,
+      "min": 7500,
+      "max": 9500,
+      "step": 1,
+      "unit": "m",
+      "tolerance": 150
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these oceans from largest to smallest",
+      "items": [
+        "Pacific",
+        "Atlantic",
+        "Indian",
+        "Arctic"
+      ],
+      "labels": [
+        "Largest",
+        "Smallest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Nile flows north into the Mediterranean Sea.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Australia is wider from east to west than the Moon's diameter.",
+      "answer": true
+    }
   ]
 }

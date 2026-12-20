@@ -157,6 +157,44 @@
       "Uranus",
       "Saturn",
       "Jupiter"
-    ]
+    ],
+    {
+      "kind": "estimate",
+      "prompt": "About how many minutes does sunlight take to reach Earth?",
+      "answer": 8,
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "min",
+      "tolerance": 1
+    },
+    {
+      "kind": "estimate",
+      "prompt": "How many moons does Mars have?",
+      "answer": 2,
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "tolerance": 0
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these planets from closest to the Sun",
+      "items": [
+        "Mars",
+        "Jupiter",
+        "Saturn",
+        "Uranus"
+      ],
+      "labels": [
+        "Closest",
+        "Farthest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A day on Venus is longer than its year.",
+      "answer": true
+    }
   ]
 }

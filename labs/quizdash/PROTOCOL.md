@@ -1,4 +1,4 @@
-# Quizdash protocol, version 1
+# Quizdash protocol, version 2
 
 This is the contract between the Quizdash server and its clients: the web page in `public/`, and the iOS and Android apps. The constants live in `src/protocol.ts`. The server is the only judge of time, answers and scores. A client renders the latest state it receives.
 
@@ -19,7 +19,7 @@ The backend must fit Cloudflare's Workers Free plan. Keep these properties when 
 {
   "schema": 1,
   "version": "b883112e149871fd",
-  "protocol": 1,
+  "protocol": 2,
   "minProtocol": 1,
   "categories": ["TV shows", "World"],
   "quizzes": [{
@@ -51,7 +51,7 @@ Browsers connect from the same origin. Apps use a device session instead.
 
 ## 3. Match socket
 
-Open `wss://quizdash.designedbyalok.com/ws` with the header `Authorization: Bearer <token>`. Every message is one JSON object, at most 1024 bytes. Apps must include `"v": 1` in every message they send.
+Open `wss://quizdash.designedbyalok.com/ws` with the header `Authorization: Bearer <token>`. Every message is one JSON object, at most 1024 bytes. Apps must include `"v": 2` in every message they send. A client that sends `"v": 1`, or no `v`, is a version 1 client: rooms with one only deal multiple-choice questions.
 
 ### Client messages
 
@@ -63,7 +63,7 @@ The first message on a socket must be `create`, `join` or `resume`.
 | `join` | `code`, optional `topic`, `name`, `avatar` | Join a private room. The match starts immediately |
 | `resume` | `code`, `token` (the room token from the last state, not the session token) | Reclaim a seat within 15 seconds of a dropped socket |
 | `practice` | `id` | While waiting in the random queue, play Dash instead |
-| `pick` | `id`, `turn`, `choice` (0 to 3) | Answer the current question. Only the first pick counts |
+| `pick` | `id`, `turn`, and the field for the question's `kind` (see [Question kinds](#question-kinds)) | Answer the current question. Only the first pick counts |
 | `again` | `id` | Ask for a rematch on the results screen |
 | `leave` | | Leave the room. A live match ends for the opponent |
 | `ping` | | Keep the socket open. At most every 25 seconds |
@@ -87,10 +87,11 @@ The first message on a socket must be `create`, `join` or `resume`.
 | `turn` | Current question, from 0 |
 | `left` | Milliseconds until the phase ends. Count down locally from the time the message arrives |
 | `preload` | In `ready` only: image paths used in this match. Download them during the countdown |
-| `question` | In `play` and `reveal`: `topic`, `prompt`, `options`, and `image` and `alt` for picture questions. The answer is not included |
+| `question` | In `play` and `reveal`: `topic`, `kind`, `prompt`, `options`, `image` and `alt` for picture questions, and `min`, `max`, `step`, `unit` and `labels` where the kind uses them. The answer is not included |
 | `locked` | In `play` and `reveal`: which players have answered |
-| `choice` | This client's pick for the current question |
-| `results` | Finished questions: the question fields plus `key` (the correct option), `picks` (`choice` and `time` in ms for each player, or null) and `winner` (player index, or -1) |
+| `choice` | This client's pick for the current question, if it was a multiple-choice or true/false one |
+| `answered` | Whether this client has answered the current question, of any kind. Sliders and order questions have no `choice`, so use this to show the locked-in state |
+| `results` | Finished questions: the question fields plus `key`, `tolerance` for sliders, `picks` (`choice`, `value` or `order`, and `time` in ms, for each player, or null) and `winner` (player index, or -1) |
 | `closed` | On `end`: the opponent left, so no rematch is possible |
 
 `exit` ends the session's part in a room:
@@ -113,9 +114,20 @@ Branch on `kind`. `reason` is English text for the web page.
 | `update` | The app's protocol is too old |
 | `rate` | Too many messages. The socket is closed |
 
+### Question kinds
+
+Version 2 clients get a few questions in each match that are not multiple choice: at least two when the match has 7 or more questions, otherwise one. Unknown kinds should be treated as `choice`.
+
+| kind | shown with | pick field | `key` in results | correct when |
+|---|---|---|---|---|
+| `choice` | `options` (4) | `choice` (0 to 3) | index of the right option | the pick matches |
+| `truefalse` | `options` = `["True", "False"]`. The statement is the `prompt` | `choice` (0 or 1) | 0 or 1 | the pick matches |
+| `estimate` | a slider from `min` to `max` in `step`s, with an optional `unit` | `value` (a number in range, on a step) | the number | within `tolerance` of it |
+| `order` | `options` (3 to 5) to put in order. `labels` is `[first, last]`, for example `["Earliest", "Latest"]` | `order`: every option index once, first to last | the right order of option indices | the whole order matches |
+
 ### Scoring
 
-The first correct pick to reach the server wins the point. A correct pick that is not first still earns XP. Each correct answer is worth 10 XP for its topic, plus 5 for winning the point. Every 100 XP is a level. Progress is stored on the device until accounts exist.
+For `estimate` questions the closer guess wins the point, if it is within 25% of the slider's range. Equal guesses go to the faster one. For every other kind the first correct pick to reach the server wins the point. A correct pick that is not first still earns XP. Each correct answer is worth 10 XP for its topic, plus 5 for winning the point. Every 100 XP is a level. Progress is stored on the device until accounts exist.
 
 ## 4. Challenges
 
@@ -123,12 +135,12 @@ Async matches. Both players answer the same questions, at different times, withi
 
 | request | body | returns |
 |---|---|---|
-| `POST /api/challenges` | `mode` (`friend` or `open`), `topic`, `size`, `name`, `avatar` | `{id, seat}`. An `open` challenge first takes over one that another player has finished on the same topic and length (`seat` 1). Otherwise it creates a new one (`seat` 0) |
+| `POST /api/challenges` | `mode` (`friend` or `open`), `topic`, `size`, `name`, `avatar`, `v` (2 to include the new question kinds) | `{id, seat}`. An `open` challenge first takes over one that another player has finished on the same topic and length (`seat` 1). Otherwise it creates a new one (`seat` 0) |
 | `GET /api/challenges` | | Your challenges from the last week, newest first, without questions |
 | `GET /api/challenges/:id` | | Summary. `rounds` is included only after you have played |
 | `POST /api/challenges/:id/join` | `name`, `avatar` | `{id, seat}`. Takes the free seat |
 | `POST /api/challenges/:id/next` | | `{done, turn, size, left, question}`. Asking again for an open question resends it with the time left. After 10 seconds it is recorded as unanswered |
-| `POST /api/challenges/:id/answer` | `turn`, `choice` | `{turn, key, correct, time, done}`. The server measures `time` from when it sent the question. Picks up to 1.5 seconds late still count |
+| `POST /api/challenges/:id/answer` | `turn`, and `choice`, `value` or `order` for the question's kind | `{turn, key, correct, time, done}`. The server measures `time` from when it sent the question. Picks up to 1.5 seconds late still count |
 
 A summary has `id`, `topic`, `size`, `mode`, `createdAt`, `expiresAt`, `you` (your seat or null), `status` and `players` (`seat`, `name`, `avatar`, `finished`, `progress`, `score`, `correct`). `status` is one of:
 
@@ -142,7 +154,7 @@ A summary has `id`, `topic`, `size`, `mode`, `createdAt`, `expiresAt`, `you` (yo
 | `done` | Both played. `score` is the questions each won |
 | `expired` | Older than a week |
 
-A question goes to the player who is correct. If both are correct, the faster one wins it. `rounds` carry the question, `key`, both `picks` (`choice` and `time`, or null) and `winner`. The opponent's pick appears only after they finish.
+Rounds are won as in a live match: the correct player, the faster one if both are, and the closer guess for sliders. `rounds` carry the question, `key`, `tolerance` for sliders, both `picks` (`choice`, `value` or `order`, and `time`, or null) and `winner`. A challenge keeps the kinds it was created with, so a version 1 app can still answer one made by a version 2 app only if it has no new kinds; the server answers `400 invalid` otherwise. The opponent's pick appears only after they finish.
 
 Errors are JSON `{error, message}`. The `error` kinds are `invalid`, `missing`, `not-joined`, `finished`, `out-of-turn`, `taken`, `expired` and `limit` (50 new challenges a device a day).
 

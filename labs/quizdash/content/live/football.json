@@ -161,6 +161,30 @@
       "Goal kick",
       "Corner kick",
       "Penalty kick"
-    ]
+    ],
+    {
+      "kind": "estimate",
+      "prompt": "How many minutes is a regular football match, without stoppage time?",
+      "answer": 90,
+      "min": 30,
+      "max": 200,
+      "step": 1,
+      "unit": "min",
+      "tolerance": 0
+    },
+    {
+      "kind": "estimate",
+      "prompt": "In what year did Uruguay host the first FIFA World Cup?",
+      "answer": 1930,
+      "min": 1900,
+      "max": 2000,
+      "step": 1,
+      "tolerance": 1
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The FIFA World Cup is held every four years.",
+      "answer": true
+    }
   ]
 }

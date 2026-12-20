@@ -162,7 +162,21 @@
       "Silver watch",
       "Yellow umbrella",
       "Red bicycle"
-    ]
+    ],
+    {
+      "kind": "estimate",
+      "prompt": "How many seasons does Breaking Bad have?",
+      "answer": 5,
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "tolerance": 0
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Breaking Bad is set in Albuquerque, New Mexico.",
+      "answer": true
+    }
   ],
   "landscape": true,
   "spoilers": true

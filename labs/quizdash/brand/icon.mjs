@@ -43,14 +43,27 @@ function svg({bg, glow, ring, ringShade, boltTop, boltBottom, cut, shadow}) {
 </svg>`
 }
 
+// The default icon matches the default Sunshine theme; alternates match the other themes.
 const variants = {
-  light: { bg: ['#8a5cff', '#3611a3'], glow: '#ffffff', ring: '#ffffff', ringShade: '#e6dcff',
-           boltTop: '#ffe45c', boltBottom: '#ff8a1f', cut: '#5a2fd6', shadow: '#1a0750' },
-  dark: { bg: ['#2a1563', '#0c0620'], glow: '#9d7bff', ring: '#d9ccff', ringShade: '#a993ff',
-          boltTop: '#ffe45c', boltBottom: '#ff8a1f', cut: '#1d0e48', shadow: '#000000' },
+  light: { bg: ['#ffc93c', '#ff7a1a'], glow: '#fff6d8', ring: '#ffffff', ringShade: '#fff0d6',
+           boltTop: '#ff6fae', boltBottom: '#c21e8c', cut: '#ff9a2a', shadow: '#7a2e00' },
+  dark: { bg: ['#4a2300', '#140800'], glow: '#ff9a2a', ring: '#ffd66b', ringShade: '#ffb13d',
+          boltTop: '#ff6fae', boltBottom: '#c21e8c', cut: '#2a1200', shadow: '#000000' },
   // Tinted: grayscale on black; iOS applies the person's tint color.
   tinted: { bg: ['#000000', '#000000'], glow: '#000000', ring: '#ffffff', ringShade: '#d0d0d0',
             boltTop: '#bdbdbd', boltBottom: '#8a8a8a', cut: '#000000', shadow: '#000000' }
+}
+const alternates = {
+  Violet: { bg: ['#8a5cff', '#3611a3'], glow: '#ffffff', ring: '#ffffff', ringShade: '#e6dcff',
+            boltTop: '#ffe45c', boltBottom: '#ff8a1f', cut: '#5a2fd6', shadow: '#1a0750' },
+  Midnight: { bg: ['#262a52', '#05060c'], glow: '#6e7bff', ring: '#e8eaff', ringShade: '#a9b0ff',
+              boltTop: '#ffe45c', boltBottom: '#ff8a1f', cut: '#10132a', shadow: '#000000' },
+  Candy: { bg: ['#ff7eb3', '#7b2ff7'], glow: '#ffffff', ring: '#ffffff', ringShade: '#ffe0f0',
+           boltTop: '#fff27a', boltBottom: '#ffb21f', cut: '#b94fd8', shadow: '#3b0a6b' },
+  Mint: { bg: ['#4be3a4', '#007f6e'], glow: '#ffffff', ring: '#ffffff', ringShade: '#dcfff1',
+          boltTop: '#ffe45c', boltBottom: '#ff8a1f', cut: '#13a98a', shadow: '#003b33' },
+  Mono: { bg: ['#ffffff', '#d9d9e0'], glow: '#ffffff', ring: '#16161a', ringShade: '#3a3a44',
+          boltTop: '#16161a', boltBottom: '#3a3a44', cut: '#ebebf0', shadow: '#000000' }
 }
 
 await mkdir(out, {recursive: true})
@@ -60,6 +73,23 @@ for (const [name, v] of Object.entries(variants)) {
   await sharp(png(svg(v))).flatten({background: v.bg[1]}).png().toFile(out + `icon-${name}.png`)
 }
 await writeFile(here + 'icon.svg', svg(variants.light))
+
+// Alternate icons (Customize > App Icon), plus small previews the picker can show.
+const assets = out + '../'
+const previews = here + '../ios/Quizdash/Resources/IconPreviews/'
+await mkdir(previews, {recursive: true})
+for (const [name, v] of Object.entries({Sunshine: variants.light, ...alternates})) {
+  const image = await sharp(png(svg(v))).flatten({background: v.bg[1]}).png().toBuffer()
+  await sharp(image).resize(180).png().toFile(previews + `icon-${name.toLowerCase()}.png`)
+  if (name === 'Sunshine') continue
+  const dir = assets + `AppIcon-${name}.appiconset/`
+  await mkdir(dir, {recursive: true})
+  await writeFile(dir + 'icon.png', image)
+  await writeFile(dir + 'Contents.json', JSON.stringify({
+    images: [{ filename: 'icon.png', idiom: 'universal', platform: 'ios', size: '1024x1024' }],
+    info: { author: 'xcode', version: 1 }
+  }, null, 2) + '\n')
+}
 
 // Web: home screen and tab icons from the same artwork.
 const light = png(svg(variants.light))

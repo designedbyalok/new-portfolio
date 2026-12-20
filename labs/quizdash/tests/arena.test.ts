@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { Arena, type Client } from '../src/arena'
-import { bank, topics, deck, questionId } from '../src/questions'
+import { bank, topics, deck, questionId, readPick, isCorrect, roundWinner, visible, ALL_KINDS } from '../src/questions'
 import { record, level } from '../public/progress.js'
 
 function setup() {
@@ -33,15 +33,17 @@ function setup() {
 test('bank has complete topics and fresh, valid decks',()=>{
   expect(topics.length).toBeGreaterThanOrEqual(21)
   expect(new Set(bank.map(questionId)).size).toBe(bank.length)
-  for(const q of bank) {
+  for(const q of bank.filter(q => q.kind === 'choice')) {
     expect(q.options).toHaveLength(4)
     expect(new Set(q.options.filter(Boolean)).size).toBe(4)
   }
   for(const topic of topics) {
+    // Classic decks (web and older apps) only ever contain four-option questions.
     const first = deck(topic,10)
     const next = deck(topic,10,first.map(questionId))
     expect(new Set([...first,...next].map(questionId)).size).toBe(20)
-    for (const q of first) expect(q.options[q.key]).toBe(bank.find(row=>questionId(row)===questionId(q))!.options[0])
+    expect(first.every(q => q.kind === 'choice')).toBe(true)
+    for (const q of first) expect(q.options[q.key as number]).toBe(bank.find(row=>questionId(row)===questionId(q))!.options[0])
   }
   expect(new Set(deck('mixed',7).map(q=>q.topic)).size).toBe(7)
 })
@@ -173,4 +175,69 @@ test('an invitation to another topic cannot consume a room, images reveal no ans
   const room=a.client.player!.room
   for(const q of room.rounds) { a.pick(q.key); b.pick(q.key); step(2200) }
   expect(record({stats:{},history:[]},a.state).streak).toBe(5)
+})
+
+/** Draws decks until one contains the requested format. */
+function dealt(kind: string, topic: string) {
+  for (let i = 0; i < 200; i++) {
+    const q = deck(topic, 10, [], ALL_KINDS).find(q => q.kind === kind)
+    if (q) return q
+  }
+  throw new Error('no ' + kind + ' in ' + topic)
+}
+
+describe('new question formats', () => {
+  test('every pack has at least one, and full decks mix one or two in', () => {
+    for (const topic of topics) expect(bank.some(q => q.topic === topic && q.kind !== 'choice')).toBe(true)
+    for (let i = 0; i < 20; i++) {
+      const specials = deck('mixed', 7, [], ALL_KINDS).filter(q => q.kind !== 'choice').length
+      expect(specials).toBeGreaterThanOrEqual(2)
+    }
+  })
+
+  test('what players see never contains the answer', () => {
+    for (const q of deck('science', 10, [], ALL_KINDS)) {
+      const seen = JSON.stringify(visible(q))
+      expect(seen).not.toContain('"key"')
+      expect(seen).not.toContain('"answer"')
+      expect(seen).not.toContain('"tolerance"')
+    }
+  })
+
+  test('estimates: within tolerance is correct, and the closer guess wins', () => {
+    const q = dealt('estimate', 'history')
+    const key = q.key as number
+    expect(readPick(q, { value: q.max! + 1 }, 100)).toBeNull()
+    expect(isCorrect(q, { value: key, time: 1 })).toBe(true)
+    expect(isCorrect(q, { value: key + q.tolerance! + 1, time: 1 })).toBe(false)
+    expect(roundWinner(q, { value: key + 3, time: 500 }, { value: key - 1, time: 9000 })).toBe(1)
+    expect(roundWinner(q, { value: key + 2, time: 500 }, { value: key - 2, time: 900 })).toBe(0)
+    expect(roundWinner(q, { value: q.min!, time: 1 }, null)).toBe(key - q.min! > (q.max! - q.min!) * 0.25 ? -1 : 0)
+  })
+
+  test('order: only the exact sequence counts; true or false takes two choices', () => {
+    const q = dealt('order', 'space')
+    const key = q.key as number[]
+    expect(q.options.length).toBe(key.length)
+    expect(readPick(q, { order: [0, 0, 1, 2] }, 1)).toBeNull()
+    expect(isCorrect(q, { order: key, time: 1 })).toBe(true)
+    expect(isCorrect(q, { order: [...key].reverse(), time: 1 })).toBe(false)
+    const tf = dealt('truefalse', 'nature')
+    expect(tf.options).toEqual(['True', 'False'])
+    expect(readPick(tf, { choice: 2 }, 1)).toBeNull()
+  })
+
+  test('live rooms use new formats only when every player supports them', () => {
+    const { arena, step } = setup()
+    const client = () => { let last: any; return { c: { send: (m: unknown) => { last = m } }, get last() { return last } } }
+    const app = client(), web = client()
+    arena.receive(app.c, JSON.stringify({ v: 2, action: 'create', mode: 'private', topic: 'mixed', size: 7, name: 'App' }))
+    arena.receive(web.c, JSON.stringify({ action: 'join', code: app.last.code, name: 'Web' }))
+    const room = (app.c as any).player.room
+    expect(room.rounds.every((q: any) => q.kind === 'choice')).toBe(true)
+    const solo = client()
+    arena.receive(solo.c, JSON.stringify({ v: 2, action: 'create', mode: 'bot', topic: 'mixed', size: 7, name: 'Solo' }))
+    expect((solo.c as any).player.room.rounds.some((q: any) => q.kind !== 'choice')).toBe(true)
+    step(1)
+  })
 })
