@@ -1,23 +1,76 @@
 import { DurableObject } from 'cloudflare:workers'
 import { Arena, type Client } from './src/arena'
+import { authorize, issue, limiter, deviceSockets } from './src/session'
+import { DEVICE_SOCKETS } from './src/protocol'
+import { AASA_PATH, aasaResponse } from './src/applinks'
+import { Challenges, d1, route } from './src/challenges'
+import { Accounts, routeAccounts } from './src/accounts'
+import { verify } from './src/session'
+
 interface Env {
   ARENA: DurableObjectNamespace<QuizArena>
   ASSETS: Fetcher
+  SESSION_SECRET?: string
+  DB?: unknown
 }
+
+// Free plan: one arena object for every match. A single object can be awake at most
+// 24 hours a day, about 10,800 GB-s, so it stays under the 13,000 GB-s daily limit
+// however many matches run. Do not split it into one object per match.
+const DEVICE_HEADER = 'X-Quizdash-Device'
+
 export default {
-  fetch(req: Request, env: Env) {
-    if (new URL(req.url).pathname !== '/ws') return env.ASSETS.fetch(req)
-    return env.ARENA.get(env.ARENA.idFromName('quizdash')).fetch(req)
+  async fetch(req: Request, env: Env) {
+    const url = new URL(req.url)
+    if (url.pathname === AASA_PATH) return aasaResponse()
+    if (url.pathname === '/api/session') {
+      if (req.method !== 'POST') return new Response(null, {status:405, headers:{Allow:'POST'}})
+      if (!env.SESSION_SECRET) return Response.json({error:'Sessions are not configured.'}, {status:503})
+      return Response.json(await issue(env.SESSION_SECRET), {headers:{'Cache-Control':'no-store'}})
+    }
+    if (url.pathname === '/api/auth/apple' || url.pathname === '/api/auth/refresh' || url.pathname === '/api/me') {
+      if (!env.SESSION_SECRET || !env.DB) return Response.json({error:'unavailable', message:'Accounts are not configured.'}, {status:503})
+      const token = req.headers.get('Authorization')?.match(/^Bearer (\S+)$/)?.[1]
+      const session = token ? await verify(env.SESSION_SECRET, token) : null
+      return routeAccounts(req, url.pathname, session, new Accounts(d1(env.DB), env.SESSION_SECRET))
+    }
+    if (url.pathname === '/api/challenges' || url.pathname.startsWith('/api/challenges/')) {
+      // Challenges need a device, so only app sessions can use them (web support comes later).
+      const access = await authorize(req, env.SESSION_SECRET)
+      if (!access.ok || !access.device) return new Response(null, {status: access.ok ? 401 : access.status})
+      if (!env.DB) return Response.json({error:'unavailable', message:'Challenges are not configured.'}, {status:503})
+      return route(req, url.pathname, access.device, new Challenges(d1(env.DB)))
+    }
+    if (url.pathname !== '/ws') return env.ASSETS.fetch(req)
+    if (req.headers.get('Upgrade') !== 'websocket') return new Response(null, {status:426})
+    // Checked here, before the arena, so rejected sockets cost no Durable Object request.
+    const access = await authorize(req, env.SESSION_SECRET)
+    if (!access.ok) return new Response(null, {status:access.status})
+    const forward = new Request(req)
+    forward.headers.delete(DEVICE_HEADER)
+    if (access.device) forward.headers.set(DEVICE_HEADER, access.device)
+    return env.ARENA.get(env.ARENA.idFromName('quizdash')).fetch(forward)
+  },
+  // Daily cron: delete challenges older than a week so D1 stays small.
+  async scheduled(_event: unknown, env: Env) {
+    if (env.DB) await new Challenges(d1(env.DB)).cleanup()
   }
 }
+
 export class QuizArena extends DurableObject<Env> {
   arena = new Arena()
+  devices = deviceSockets(DEVICE_SOCKETS)
   clock?: ReturnType<typeof setInterval>
   fetch(req: Request) {
     if (req.headers.get('Upgrade') !== 'websocket') return new Response(null,{status:426})
-    if (req.headers.get('Origin') !== new URL(req.url).origin) return new Response(null,{status:403})
+    const device = req.headers.get(DEVICE_HEADER) ?? undefined
+    if (!this.devices.open(device)) return new Response(null,{status:429})
     const [browser, socket] = Object.values(new WebSocketPair())
-    const client: Client = { send: msg => { if (socket.readyState === 1) socket.send(JSON.stringify(msg)) } }
+    const client: Client = {
+      send: msg => { if (socket.readyState === 1) socket.send(JSON.stringify(msg)) },
+      close: () => socket.close(1008, 'rate'),
+      limit: limiter()
+    }
     socket.accept()
     socket.addEventListener('message', e => {
       if (typeof e.data === 'string') this.arena.receive(client,e.data)
@@ -31,7 +84,13 @@ export class QuizArena extends DurableObject<Env> {
         }, 50)
       }
     })
-    const close = () => this.arena.disconnect(client)
+    let closed = false
+    const close = () => {
+      if (closed) return
+      closed = true
+      this.devices.close(device)
+      this.arena.disconnect(client)
+    }
     socket.addEventListener('close', close)
     socket.addEventListener('error', close)
     return new Response(null, {status:101,webSocket:browser})

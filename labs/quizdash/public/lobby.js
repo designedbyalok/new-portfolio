@@ -9,7 +9,7 @@ const categories = ['All','Saved',...new Set(catalog.map(p=>p.category))]
 const title = k => k==='mixed' ? 'Mixed topics' : (info[k]?.title ?? 'Past quiz')
 const icon = (name,size=19) => `<svg width="${size}" height="${size}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`
 const esc = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const avatar = n => `<img class="avatar" alt="" src="/art/player${n%2}.webp" style="filter:hue-rotate(${Math.floor(n/2)*115}deg)">`
+const avatar = n => `<img class="avatar" alt="" src="/art/player${n%2}.webp" style="filter:hue-rotate(${[0,115,230,55,170,290][Math.floor(n/2)%6]}deg)">`
 const art = k => k === 'mixed' ? `<span class="mixed">${icon('Shuffle',30)}</span>` : `<img class="art${info[k]?.landscape?' landscape':''}" alt="" src="/${info[k]?.cover ?? "art/geography.webp"}">`
 const btn = (action,label,cls='pill',extra='') => `<button type="button" data-do="${action}" class="${cls}" ${extra}>${label}</button>`
 const control = (action,glyph,label) => btn(action,icon(glyph,20),'round',`aria-label="${label}" title="${label}"`)

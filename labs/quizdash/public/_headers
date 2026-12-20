@@ -3,6 +3,8 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' wss://quizdash.designedbyalok.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'
+/content/*
+  Cache-Control: public, max-age=300
 /art/*
   Cache-Control: public, max-age=604800
 /geist.woff2

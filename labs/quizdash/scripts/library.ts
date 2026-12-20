@@ -1,5 +1,6 @@
 // Validate before writing either side. Draft checks never change the playable catalog.
-import {readdir, writeFile, readFile, stat} from 'node:fs/promises'
+import {readdir, writeFile, readFile, stat, mkdir} from 'node:fs/promises'
+import {PROTOCOL, MIN_PROTOCOL} from '../src/protocol'
 import {join, resolve} from 'node:path'
 import {strict as assert} from 'node:assert'
 
@@ -79,6 +80,24 @@ export async function library(draft?:string) {
   return packs.sort((a,b)=>(a.order??500)-(b.order??500)||a.title.localeCompare(b.title))
 }
 
+// The native apps read this file and cache it. It never contains answers.
+// version changes only when the published library changes, so apps can skip downloads.
+export function appCatalog(packs:Pack[]) {
+  const quizzes=packs.map(({id,title,category,color,cover,landscape,spoilers,intro,examples,questions})=>
+    ({id,title,category,color,cover,landscape:!!landscape,spoilers:!!spoilers,intro,examples,
+      count:questions.length,visual:questions.some(q=>!Array.isArray(q))}))
+  const categories=[...new Set(quizzes.map(q=>q.category))]
+  const version=new Bun.CryptoHasher('sha256').update(JSON.stringify(quizzes)).digest('hex').slice(0,16)
+  return {schema:1,version,protocol:PROTOCOL,minProtocol:MIN_PROTOCOL,categories,quizzes}
+}
+async function writeCatalog(packs:Pack[]) {
+  await mkdir(join(root,'public/content/v1'),{recursive:true})
+  const json=JSON.stringify(appCatalog(packs))+'\n'
+  await writeFile(join(root,'public/content/v1/catalog.json'),json)
+  // The iOS app ships this snapshot so the first launch needs no network.
+  await writeFile(join(root,'ios/Quizdash/Resources/catalog.json'),json)
+}
+
 if (import.meta.main) {
   const check=process.argv[2]==='--draft'
   const draft=process.argv[check?3:2]
@@ -94,6 +113,7 @@ export const packs = [${items.join(', ')}]
     const publicData=packs.map(({id,title,category,color,cover,landscape,spoilers,questions})=>
       ({id,title,category,color,cover,landscape,spoilers,count:questions.length,visual:questions.some(q=>!Array.isArray(q))}))
     await writeFile(join(root,'public/catalog.js'),'// Generated from the approved library.\nexport const catalog = '+JSON.stringify(publicData,null,2)+'\n')
+    await writeCatalog(packs)
   }
   console.log(draft?'Draft checked without publishing.':'Catalog built.',packs.length,'quizzes,',packs.reduce((n,p)=>n+p.questions.length,0),'questions')
 }

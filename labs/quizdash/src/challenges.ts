@@ -1,0 +1,259 @@
+// Async challenges on the Worker and D1, with no Durable Object involved.
+// Each question costs two Worker requests (next, answer) and two row writes, so the free
+// plan's 100,000 daily writes cover several thousand challenge plays a day.
+import { deck, topics } from './questions'
+import { AVATARS } from './protocol'
+
+export interface Db {
+  first<T = any>(sql: string, ...args: unknown[]): Promise<T | null>
+  all<T = any>(sql: string, ...args: unknown[]): Promise<T[]>
+  run(sql: string, ...args: unknown[]): Promise<{ changes: number }>
+}
+
+export const QUESTION_MS = 10000
+// A pick that arrives a little after the clock ran out still counts, to absorb network delay.
+export const GRACE_MS = 1500
+export const TTL_MS = 7 * 86400000
+export const DAILY_CREATES = 50
+const SIZES = [5, 7, 10]
+
+type Entry = { topic: string, prompt: string, options: string[], image?: string, alt?: string, key: number }
+type Pick = { choice: number, time: number } | null
+type ChallengeRow = { id: string, topic: string, size: number, mode: 'friend' | 'open', deck: string, created_at: number, expires_at: number }
+type AttemptRow = { challenge_id: string, seat: number, device: string, name: string, avatar: number,
+  turn: number, sent_at: number | null, picks: string, started_at: number, finished_at: number | null }
+
+export class ChallengeError extends Error {
+  constructor(public status: number, public kind: string, message: string) { super(message) }
+}
+
+const alphabet = 'abcdefghjkmnpqrstuvwxyz23456789'
+const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(10)), v => alphabet[v % alphabet.length]).join('')
+const clean = (p: any) => ({
+  name: String(p?.name ?? '').trim().slice(0, 18) || 'Player',
+  avatar: Number.isInteger(p?.avatar) && p.avatar >= 0 && p.avatar < AVATARS ? p.avatar : 0
+})
+const visible = ({ key, ...q }: Entry) => q
+
+/** Round winner: correct beats wrong, and between two correct answers the faster one wins. */
+export function winner(key: number, a: Pick, b: Pick) {
+  const ca = a?.choice === key, cb = b?.choice === key
+  if (ca && cb) return a!.time < b!.time ? 0 : b!.time < a!.time ? 1 : -1
+  return ca ? 0 : cb ? 1 : -1
+}
+
+export class Challenges {
+  constructor(private db: Db, private now = Date.now) {}
+
+  async create(device: string, body: any) {
+    const { mode, topic, size } = body ?? {}
+    if (!['friend', 'open'].includes(mode) || !SIZES.includes(size) || !(topic === 'mixed' || topics.includes(topic)))
+      throw new ChallengeError(400, 'invalid', 'Choose a topic and match length.')
+    const now = this.now()
+    const made = await this.db.first<{ n: number }>(
+      'SELECT COUNT(*) AS n FROM attempts WHERE device = ? AND seat = 0 AND started_at > ?', device, now - 86400000)
+    if ((made?.n ?? 0) >= DAILY_CREATES) throw new ChallengeError(429, 'limit', 'You have started a lot of challenges today. Try again tomorrow.')
+    const player = clean(body)
+    // An open challenge first looks for someone who already played this topic and length.
+    if (mode === 'open') {
+      const candidates = await this.db.all<{ id: string }>(
+        `SELECT c.id FROM challenges c JOIN attempts a ON a.challenge_id = c.id AND a.seat = 0
+         WHERE c.mode = 'open' AND c.topic = ? AND c.size = ? AND c.expires_at > ?
+           AND a.device != ? AND a.finished_at IS NOT NULL
+           AND NOT EXISTS (SELECT 1 FROM attempts b WHERE b.challenge_id = c.id AND b.seat = 1)
+         ORDER BY c.created_at LIMIT 3`, topic, size, now, device)
+      for (const { id } of candidates) {
+        const { changes } = await this.db.run(
+          'INSERT OR IGNORE INTO attempts (challenge_id, seat, device, name, avatar, started_at) VALUES (?, 1, ?, ?, ?, ?)',
+          id, device, player.name, player.avatar, now)
+        if (changes) return { id, seat: 1 }
+      }
+    }
+    const id = newId()
+    const questions: Entry[] = deck(topic, size).map(({ topic, prompt, options, image, alt, key }) =>
+      ({ topic, prompt, options, ...(image ? { image, alt } : {}), key }))
+    await this.db.run('INSERT INTO challenges (id, topic, size, mode, deck, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      id, topic, size, mode, JSON.stringify(questions), now, now + TTL_MS)
+    await this.db.run('INSERT INTO attempts (challenge_id, seat, device, name, avatar, started_at) VALUES (?, 0, ?, ?, ?, ?)',
+      id, device, player.name, player.avatar, now)
+    return { id, seat: 0 }
+  }
+
+  async join(device: string, id: string, body: any) {
+    const { challenge, attempts } = await this.load(id)
+    const mine = attempts.find(a => a.device === device)
+    if (mine) return { id, seat: mine.seat }
+    if (challenge.expires_at <= this.now()) throw new ChallengeError(410, 'expired', 'This challenge has expired.')
+    const player = clean(body)
+    const { changes } = await this.db.run(
+      'INSERT OR IGNORE INTO attempts (challenge_id, seat, device, name, avatar, started_at) VALUES (?, 1, ?, ?, ?, ?)',
+      id, device, player.name, player.avatar, this.now())
+    if (!changes) throw new ChallengeError(409, 'taken', 'Someone else already accepted this challenge.')
+    return { id, seat: 1 }
+  }
+
+  /** The current question, or the next one. A question whose time ran out is recorded as unanswered. */
+  async next(device: string, id: string) {
+    const { challenge, attempt } = await this.mine(device, id)
+    const questions: Entry[] = JSON.parse(challenge.deck)
+    const picks: Pick[] = JSON.parse(attempt.picks)
+    let turn = attempt.turn
+    const now = this.now()
+    if (attempt.sent_at != null) {
+      const elapsed = now - attempt.sent_at
+      // Asking again for an open question resends it with the time left, never a fresh clock.
+      if (elapsed < QUESTION_MS)
+        return { done: false, turn, size: challenge.size, left: QUESTION_MS - elapsed, question: visible(questions[turn]) }
+      picks[turn] = null
+      turn++
+    }
+    if (turn >= challenge.size) {
+      await this.db.run('UPDATE attempts SET turn = ?, picks = ?, sent_at = NULL, finished_at = ? WHERE challenge_id = ? AND seat = ?',
+        turn, JSON.stringify(picks), now, id, attempt.seat)
+      return { done: true, turn, size: challenge.size }
+    }
+    await this.db.run('UPDATE attempts SET turn = ?, picks = ?, sent_at = ? WHERE challenge_id = ? AND seat = ?',
+      turn, JSON.stringify(picks), now, id, attempt.seat)
+    return { done: false, turn, size: challenge.size, left: QUESTION_MS, question: visible(questions[turn]) }
+  }
+
+  async answer(device: string, id: string, body: any) {
+    const { challenge, attempt } = await this.mine(device, id)
+    const { turn, choice } = body ?? {}
+    if (attempt.sent_at == null || turn !== attempt.turn)
+      throw new ChallengeError(409, 'out-of-turn', 'That question is no longer open.')
+    if (!Number.isInteger(choice) || choice < 0 || choice > 3) throw new ChallengeError(400, 'invalid', 'Pick one of the four answers.')
+    const questions: Entry[] = JSON.parse(challenge.deck)
+    const picks: Pick[] = JSON.parse(attempt.picks)
+    const now = this.now()
+    const elapsed = now - attempt.sent_at
+    const pick: Pick = elapsed <= QUESTION_MS + GRACE_MS ? { choice, time: Math.min(elapsed, QUESTION_MS) } : null
+    picks[turn] = pick
+    const done = turn + 1 >= challenge.size
+    await this.db.run('UPDATE attempts SET turn = ?, picks = ?, sent_at = NULL, finished_at = ? WHERE challenge_id = ? AND seat = ?',
+      turn + 1, JSON.stringify(picks), done ? now : null, id, attempt.seat)
+    const key = questions[turn].key
+    return { turn, key, correct: pick?.choice === key, time: pick?.time ?? null, done }
+  }
+
+  async summary(device: string, id: string) {
+    const { challenge, attempts } = await this.load(id)
+    return this.describe(device, challenge, attempts, true)
+  }
+
+  /** The caller's challenges from the last week, newest first, without question details. */
+  async list(device: string) {
+    const rows = await this.db.all<ChallengeRow & { seat: number }>(
+      `SELECT c.* FROM attempts a JOIN challenges c ON c.id = a.challenge_id
+       WHERE a.device = ? AND c.expires_at > ? ORDER BY c.created_at DESC LIMIT 30`, device, this.now())
+    if (!rows.length) return []
+    const all = await this.db.all<AttemptRow>(
+      `SELECT * FROM attempts WHERE challenge_id IN (${rows.map(() => '?').join(',')})`, ...rows.map(r => r.id))
+    return rows.map(c => this.describe(device, c, all.filter(a => a.challenge_id === c.id), false))
+  }
+
+  /** Deletes expired challenges. Runs from the Worker's daily cron trigger. */
+  async cleanup() {
+    const now = this.now()
+    await this.db.run('DELETE FROM attempts WHERE challenge_id IN (SELECT id FROM challenges WHERE expires_at <= ?)', now)
+    const { changes } = await this.db.run('DELETE FROM challenges WHERE expires_at <= ?', now)
+    return changes
+  }
+
+  private async load(id: string) {
+    if (!/^[a-z0-9]{10}$/.test(id)) throw new ChallengeError(404, 'missing', 'Challenge not found.')
+    const challenge = await this.db.first<ChallengeRow>('SELECT * FROM challenges WHERE id = ?', id)
+    if (!challenge) throw new ChallengeError(404, 'missing', 'Challenge not found.')
+    const attempts = await this.db.all<AttemptRow>('SELECT * FROM attempts WHERE challenge_id = ? ORDER BY seat', id)
+    return { challenge, attempts }
+  }
+
+  private async mine(device: string, id: string) {
+    const { challenge, attempts } = await this.load(id)
+    const attempt = attempts.find(a => a.device === device)
+    if (!attempt) throw new ChallengeError(403, 'not-joined', 'Accept the challenge first.')
+    if (attempt.finished_at != null) throw new ChallengeError(409, 'finished', 'You have already played this challenge.')
+    if (challenge.expires_at <= this.now()) throw new ChallengeError(410, 'expired', 'This challenge has expired.')
+    return { challenge, attempt }
+  }
+
+  private describe(device: string, c: ChallengeRow, attempts: AttemptRow[], details: boolean) {
+    const now = this.now()
+    const me = attempts.find(a => a.device === device)
+    const you = me?.seat ?? null
+    const finished = (a?: AttemptRow) => a?.finished_at != null
+    const other = attempts.find(a => a !== me)
+    const both = attempts.length === 2 && attempts.every(finished)
+    const questions: Entry[] = JSON.parse(c.deck)
+    // Indexed by seat, whatever order the rows arrived in.
+    const picks: Pick[][] = [0, 1].map(seat => JSON.parse(attempts.find(a => a.seat === seat)?.picks ?? '[]'))
+    const winners = both ? questions.map((q, i) => winner(q.key, picks[0][i] ?? null, picks[1][i] ?? null)) : []
+    const status = c.expires_at <= now ? 'expired'
+      : !me ? (attempts.some(a => a.seat === 1) ? 'closed' : 'join')
+      : !finished(me) ? 'play'
+      : !other ? 'open'
+      : !finished(other) ? 'waiting' : 'done'
+    const summary: any = {
+      id: c.id, topic: c.topic, size: c.size, mode: c.mode, createdAt: c.created_at, expiresAt: c.expires_at, you, status,
+      players: [...attempts].sort((a, b) => a.seat - b.seat).map(a => ({
+        seat: a.seat, name: a.name, avatar: a.avatar, finished: finished(a), progress: a.turn,
+        score: both ? winners.filter(w => w === a.seat).length : null,
+        correct: finished(me) && finished(a) ? questions.filter((q, i) => picks[a.seat]?.[i]?.choice === q.key).length : null
+      }))
+    }
+    // Questions and answers only after the caller has played, so links can't leak them.
+    if (details && finished(me)) {
+      summary.rounds = questions.map((q, i) => ({
+        ...q,
+        picks: [0, 1].map(seat => {
+          const a = attempts.find(x => x.seat === seat)
+          return a && (a === me || finished(a)) ? picks[seat]?.[i] ?? null : null
+        }),
+        winner: both ? winners[i] : -1
+      }))
+    }
+    return summary
+  }
+}
+
+/** Routes /api/challenges requests for an authenticated device. */
+export async function route(req: Request, path: string, device: string, challenges: Challenges): Promise<Response> {
+  const json = (data: unknown, status = 200) =>
+    Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } })
+  try {
+    const body = req.method === 'POST' ? await readBody(req) : undefined
+    const [, , , id, action] = path.split('/')
+    if (!id) {
+      if (req.method === 'GET') return json(await challenges.list(device))
+      if (req.method === 'POST') return json(await challenges.create(device, body))
+    } else if (!action && req.method === 'GET') {
+      return json(await challenges.summary(device, id))
+    } else if (req.method === 'POST' && action === 'join') {
+      return json(await challenges.join(device, id, body))
+    } else if (req.method === 'POST' && action === 'next') {
+      return json(await challenges.next(device, id))
+    } else if (req.method === 'POST' && action === 'answer') {
+      return json(await challenges.answer(device, id, body))
+    }
+    return json({ error: 'missing', message: 'Not found.' }, 404)
+  } catch (e) {
+    if (e instanceof ChallengeError) return json({ error: e.kind, message: e.message }, e.status)
+    throw e
+  }
+}
+
+async function readBody(req: Request) {
+  const text = await req.text()
+  if (text.length > 1024) throw new ChallengeError(413, 'invalid', 'Request too large.')
+  if (!text) return {}
+  try { return JSON.parse(text) } catch { throw new ChallengeError(400, 'invalid', 'Invalid JSON.') }
+}
+
+/** Adapter for Cloudflare D1. */
+export function d1(db: any): Db {
+  return {
+    first: (sql, ...args) => db.prepare(sql).bind(...args).first(),
+    all: async (sql, ...args) => (await db.prepare(sql).bind(...args).all()).results,
+    run: async (sql, ...args) => ({ changes: (await db.prepare(sql).bind(...args).run()).meta.changes })
+  }
+}

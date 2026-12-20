@@ -1,9 +1,13 @@
 import { deck, topics, questionId, type Topic } from './questions'
+import { PROTOCOL, MIN_PROTOCOL, AVATARS, type ExitKind } from './protocol'
+import { limiter } from './session'
 
 type Send = (msg: unknown) => void
 export interface Client {
   send: Send
   player?: Player
+  close?: () => void
+  limit?: ReturnType<typeof limiter>
 }
 type Player = {
   name: string, avatar: number, token: string, client?: Client, room: Room,
@@ -57,7 +61,7 @@ export class Arena {
     const summary = players.map(({name, avatar, score, bot, again, away}) =>
       ({ name, avatar, score, bot, again, away: away != null }))
     players.forEach((p, me) => p.client?.send({
-      type: 'state', id, phase, mode, size, topic, turn, players: summary, me,
+      type: 'state', v: PROTOCOL, id, phase, mode, size, topic, turn, players: summary, me,
       code: room.code, token: p.token, left: until - this.now(),
       locked: visible ? q.picks.map(Boolean) : [],
       preload: phase==='ready' ? room.rounds.flatMap(q=>q.image ? [q.image] : []).sort() : undefined,
@@ -68,12 +72,12 @@ export class Arena {
     }))
   }
 
-  private drop(room: Room, reason: string) {
+  private drop(room: Room, kind: ExitKind, reason: string) {
     this.rooms.delete(room.code)
     for (const p of room.players) {
       if (p.client) {
         p.client.player = undefined
-        p.client.send({type:'exit', reason})
+        p.client.send({type:'exit', kind, reason, v:PROTOCOL})
       }
     }
   }
@@ -89,7 +93,7 @@ export class Arena {
       if (room.players.every(other => !other.client)) this.rooms.delete(room.code)
       else this.update(room)
     } else if (quit || room.phase === 'waiting' && room.mode === 'random') {
-      this.drop(room, 'Your opponent left the match.')
+      this.drop(room, 'opponent-left', 'Your opponent left the match.')
     } else {
       p.away = this.now()
       this.update(room)
@@ -97,19 +101,30 @@ export class Arena {
   }
 
   receive(client: Client, raw: string) {
+    const fail = (kind: ExitKind, reason: string) => client.send({type:'exit', kind, reason, v:PROTOCOL})
+    if (client.limit && !client.limit.take()) {
+      if (client.limit.abusive) {
+        this.disconnect(client, true)
+        fail('rate', 'Too many messages. Please reconnect.')
+        client.close?.()
+      }
+      return
+    }
     if (raw.length > 1024) return
     let msg
     try { msg = JSON.parse(raw) } catch { return }
     if (!msg || typeof msg !== 'object') return
-    const fail = (reason: string) => client.send({type:'exit', reason})
+    // The web client ships with the server and sends no version. Apps must send v.
+    if (msg.v !== undefined && !(Number.isInteger(msg.v) && msg.v >= MIN_PROTOCOL))
+      return fail('update', 'Please update Quizdash to keep playing.')
     const player = client.player
     if (!player) {
       const name = String(msg.name || '').trim().slice(0,18) || 'Player'
-      const avatar = Number.isInteger(msg.avatar) && msg.avatar >= 0 && msg.avatar < 6 ? msg.avatar : 0
+      const avatar = Number.isInteger(msg.avatar) && msg.avatar >= 0 && msg.avatar < AVATARS ? msg.avatar : 0
       if (msg.action === 'resume') {
         const room = this.rooms.get(msg.code)
         const p = room?.players.find(p => !p.bot && p.token === msg.token)
-        if (!p || !room) return fail('This match is no longer available.')
+        if (!p || !room) return fail('unavailable', 'This match is no longer available.')
         if (p.client) p.client.player = undefined
         client.player = p
         p.client = client
@@ -119,15 +134,15 @@ export class Arena {
       if (msg.action === 'join') {
         const room = this.rooms.get(msg.code)
         if (!room || room.mode !== 'private' || room.phase !== 'waiting' || !room.players[0].client)
-          return fail('Room unavailable. Check the code or ask for a new link.')
-        if (msg.topic && msg.topic!==room.topic) return fail('This link no longer matches the room.')
+          return fail('unavailable', 'Room unavailable. Check the code or ask for a new link.')
+        if (msg.topic && msg.topic!==room.topic) return fail('mismatch', 'This link no longer matches the room.')
         this.add(room,client,name,avatar)
         return this.start(room)
       }
       if (msg.action !== 'create') return
       const {mode,topic,size} = msg
       if (!['random','private','bot'].includes(mode) || ![5,7,10].includes(size) ||
-        !(topic === 'mixed' || topics.includes(topic))) return fail('Choose a topic and match length.')
+        !(topic === 'mixed' || topics.includes(topic))) return fail('invalid', 'Choose a topic and match length.')
       if (mode === 'random') {
         const matches = [...this.rooms.values()].filter(r => r.phase === 'waiting' &&
           r.mode === mode && r.topic === topic && r.size === size && r.players[0].client)
@@ -137,7 +152,7 @@ export class Arena {
           return this.start(room)
         }
       }
-      if (this.rooms.size >= 500) return fail('All rooms are busy. Try again shortly.')
+      if (this.rooms.size >= 500) return fail('busy', 'All rooms are busy. Try again shortly.')
       let key = code()
       while (this.rooms.has(key)) key = code()
       const room: Room = { id: crypto.randomUUID(), code:key, phase:'waiting', mode, topic, size,
@@ -190,7 +205,7 @@ export class Arena {
     const now = this.now()
     for (const room of this.rooms.values()) {
       if (room.phase !== 'end' && room.players.some(p => p.away != null && now - p.away > 15000)) {
-        this.drop(room,'A player disconnected. Match cancelled.')
+        this.drop(room,'disconnected','A player disconnected. Match cancelled.')
         continue
       }
       if (room.phase === 'play' && now >= room.botAt && now < room.until) {
@@ -200,7 +215,7 @@ export class Arena {
       }
       if (now < room.until) continue
       if (room.phase === 'waiting' || room.phase === 'end') {
-        this.drop(room,'Room expired.')
+        this.drop(room,'expired','Room expired.')
       } else if (room.phase === 'play') {
         this.reveal(room)
       } else if (room.phase === 'reveal' && room.turn === room.size - 1) {
