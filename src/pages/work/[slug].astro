@@ -5,7 +5,7 @@ import TopBar from "../../components/TopBar.astro";
 import TableOfContents from "../../components/TableOfContents.astro";
 import { getWorks, type Work } from "../../lib/works";
 import { getIdeas } from "../../lib/ideas";
-import { marked } from "marked";
+import { renderMarkdown } from "../../lib/markdown";
 
 export async function getStaticPaths() {
   const works = await getWorks();
@@ -13,11 +13,14 @@ export async function getStaticPaths() {
 }
 
 type Props = { work: Work };
-const { work } = Astro.props;
+// The dev server caches getStaticPaths, so look the piece up again there: a CMS edit shows on refresh.
+const work = import.meta.env.DEV
+  ? ((await getWorks()).find((candidate) => candidate.slug === Astro.params.slug) ?? Astro.props.work)
+  : Astro.props.work;
 const m = work.metadata;
 const photos = m.photos ?? [];
 const projects = m.projects ?? [];
-const htmlBody = work.markdownContent ? marked.parse(work.markdownContent) : "";
+const htmlBody = work.markdownContent ? renderMarkdown(work.markdownContent) : "";
 
 // Related case studies — resolved from slugs, keeping the frontmatter order.
 const allCaseStudies = await getIdeas();
@@ -32,7 +35,7 @@ const yearOf = (period: string) => {
 ---
 
 <Layout
-  title={`${m.company} — Alok Kumar`}
+  title={`${m.company} | Alok Kumar`}
   description={m.summary}
   article={true}
   image={`/og/work/${work.slug}.png`}
@@ -70,7 +73,7 @@ const yearOf = (period: string) => {
       <div class="post-hero-image animate a4" style="margin-top: 32px; width: 100%;">
         <img
           src={m.hero}
-          alt={`${m.company} — hero image`}
+          alt={`${m.company} hero image`}
           loading="eager"
           decoding="async"
           style="width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border);"
@@ -157,7 +160,7 @@ const yearOf = (period: string) => {
           "{m.testimonial.quote}"
         </blockquote>
         <p style="margin-top: 16px; font-size: 14px; color: var(--fg-secondary); margin-bottom: 0;">
-          — {m.testimonial.author}
+          {m.testimonial.author}
           {m.testimonial.role && `, ${m.testimonial.role}`}
         </p>
       </section>

@@ -1,4 +1,7 @@
 import { getCollection } from "astro:content";
+import { excerpt } from "./text";
+
+export { excerpt };
 
 /** Normalized post shape used by all pages, whatever the source. */
 export interface CMSPost<M = Record<string, unknown>> {
@@ -15,23 +18,8 @@ export interface CMSPost<M = Record<string, unknown>> {
   date?: string;
   /** ISO date string of last edit */
   updated?: string;
-}
-
-/** First ~160 chars of plain text, for meta descriptions when the CMS has none. */
-export function excerpt(markdown: string, max = 160): string {
-  const text = markdown
-    .replace(/<[^>]+>/g, " ") // strip inline HTML (some sources emit tables etc.)
-    .replace(/```[\s\S]*?```/g, " ")
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
-    .replace(/^[\s>#*_~|]*[-*+]\s+/gm, "") // leading list markers / blockquote
-    .replace(/^-{3,}\s*$/gm, " ") // horizontal rules
-    .replace(/[#>*_`~|]/g, " ") // remaining inline markdown (keep in-word hyphens)
-    .replace(/\s+/g, " ")
-    .trim();
-  if (text.length <= max) return text;
-  const cut = text.slice(0, max);
-  return cut.slice(0, cut.lastIndexOf(" ")) + "…";
+  /** Source edit timestamp when publication and editing have separate timestamps. */
+  sourceUpdatedAt?: string;
 }
 
 /** Local MDX posts double as the blog fallback so builds never depend on the CMS being up. */
@@ -50,10 +38,13 @@ async function getLocalPosts(): Promise<CMSPost[]> {
 }
 
 /**
- * Blog posts: Sanity first, then local MDX — so a Sanity outage can never
- * break the build.
+ * Blog posts: Mantel first, then Sanity, then local MDX — so an outage can
+ * never break the build.
  */
 export async function getAllPosts(): Promise<CMSPost[]> {
+  const { fetchMantel } = await import("./mantel");
+  const mantel = await fetchMantel("blog");
+  if (mantel) return mantel;
   const { fetchSanity } = await import("./sanity");
   const sanity = await fetchSanity("post");
   if (sanity.length > 0) return sanity;

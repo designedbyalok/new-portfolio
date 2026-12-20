@@ -26,7 +26,7 @@ interface Props {
 }
 
 const {
-  title = "Alok Kumar — Product Designer",
+  title = "Alok Kumar | Product Designer",
   headline,
   description = "Product Designer. Simplifying digital healthcare for all end-users.",
   bodyClass = "",
@@ -115,7 +115,7 @@ const websiteSchema = {
   "@id": "https://designedbyalok.com/#website",
   url: "https://designedbyalok.com",
   name: "Alok Kumar",
-  alternateName: ["designedbyalok", "Alok Kumar — Product Designer"],
+  alternateName: ["designedbyalok", "Alok Kumar | Product Designer"],
   description:
     "Portfolio of Alok Kumar, a product designer based in Pune, India.",
   author: { "@id": "https://designedbyalok.com/#alok" },
@@ -132,8 +132,9 @@ const websiteSchema = {
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {!noindex && <link rel="canonical" href={canonicalURL} />}
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F5F5F0" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121212" />
+    {/* One theme-color, kept in step with the active theme (set below before
+        first paint, and by the theme toggle) so mobile browser bars match --bg. */}
+    <meta name="theme-color" id="meta-theme-color" content="#F5F5F0" />
 
     <link rel="preload" as="font" type="font/woff2" href={ibmPlexSansWoff2} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={averiaItalicWoff2} crossorigin />
@@ -163,7 +164,7 @@ const websiteSchema = {
     <link
       rel="alternate"
       type="application/rss+xml"
-      title="Alok Kumar — Blog"
+      title="Alok Kumar | Blog"
       href={new URL("rss.xml", Astro.site)}
     />
 
@@ -200,8 +201,24 @@ const websiteSchema = {
             /* ignore */
           }
         }
+        // Keep the browser bar colour (theme-color) equal to the page background
+        // for whichever theme is active, including after the toggle flips it.
+        function syncThemeColor() {
+          var meta = document.getElementById("meta-theme-color");
+          if (!meta) return;
+          var dark = document.documentElement.getAttribute("data-theme") === "dark";
+          meta.setAttribute("content", dark ? "#1B1917" : "#F5F5F0");
+        }
         applyTheme();
-        document.addEventListener("astro:after-swap", applyTheme);
+        syncThemeColor();
+        document.addEventListener("astro:after-swap", function () {
+          applyTheme();
+          syncThemeColor();
+        });
+        new MutationObserver(syncThemeColor).observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ["data-theme"],
+        });
       })();
     </script>
   </head>

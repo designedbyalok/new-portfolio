@@ -1,4 +1,4 @@
-# Guesswork — single Bun process serving the static client, REST API and WebSockets.
+# Guesswork: single Bun process serving the static client, REST API and WebSockets.
 FROM oven/bun:1.3-slim
 WORKDIR /app
 ENV NODE_ENV=production PORT=8080

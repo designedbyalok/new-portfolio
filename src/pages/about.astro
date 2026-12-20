@@ -5,12 +5,11 @@ import ListeningTo from "../components/ListeningTo.astro";
 import GithubHeatmap from "../components/GithubHeatmap.astro";
 import BentoGallery from "../components/BentoGallery.astro";
 import { getPhotos } from "../lib/photos";
-import { Image } from "astro:assets";
 
 type Photo = { src: string; aspect: string; caption: string; alt?: string };
 
 const portrait: Photo = {
-  src: "https://picsum.photos/seed/alok-portrait/900/1100",
+  src: "/portrait-sketch.png",
   aspect: "4 / 5",
   caption: "Pune, 2024.",
 };
@@ -22,23 +21,25 @@ const movies = [
 ];
 
 const books = [
-  { label: "Reading now", value: "The Design of Everyday Things — Don Norman" },
-  { label: "Recently", value: "Four Thousand Weeks — Oliver Burkeman" },
-  { label: "Reread", value: "Steal Like an Artist — Austin Kleon" },
+  { label: "Reading now", value: "The Design of Everyday Things by Don Norman" },
+  { label: "Recently", value: "Four Thousand Weeks by Oliver Burkeman" },
+  { label: "Reread", value: "Steal Like an Artist by Austin Kleon" },
 ];
 
 const legos: Photo = {
-  src: "https://picsum.photos/seed/about-legos/900/1100",
+  src: "/images/about/legos.webp",
   aspect: "4 / 5",
   caption: "Eiffel Tower, in pieces on the dining table.",
+  alt: "Abstract geometric placeholder suggesting stacked Lego bricks",
 };
 
 const photography = await getPhotos();
 ---
 
 <Layout
-  title="About — Alok Kumar"
-  description="The things I think about when I'm not designing."
+  image="/og/pages/about.png"
+  title="About | Alok Kumar"
+  description="Alok Kumar is a product designer in Pune. Work in AI workflows, clinical tools, and design systems, plus the things he does off-screen."
 >
   <div class="container container-content page about" style="gap: 12px 0px;">
     <!-- Logo -->
@@ -50,17 +51,16 @@ const photography = await getPhotos();
     </div>
 
     <header class="about-header" style="margin-top: 0; margin-bottom: 0;">
-      <h1 class="display display-lg text-balance" style="line-height: 48px;">Off-screen.</h1>
+      <h1 class="display display-lg text-balance" style="line-height: 48px;">About me</h1>
       <p class="lede text-pretty">
-        The things I think about when I'm not designing. The photos, the music,
-        the books, the small obsessions.
+        I’m a product designer based in Pune. I work on tools for people making complex decisions.
       </p>
     </header>
 
     <section class="section section-hero animate a2">
       <div class="hero-card">
         <div class="hero-head">
-          <Image
+          <img
             src={portrait.src}
             alt="Portrait of Alok Kumar"
             width={176} height={176}
@@ -77,10 +77,10 @@ const photography = await getPhotos();
         <div class="hero-about">
           <p class="eyebrow">About</p>
           <p class="bio-text">
-            I've been designing websites and apps for years, working with startups and small teams to deliver holistic, impactful solutions. With a background in Computer Science, product design has become a fast and flexible part of my work — allowing for efficient projects that contribute to increased visibility and better user experiences. Further I'm driven by a broad interest in creative fields like architecture, photography, branding, and digital products.
+            At Fold Health, I’ve designed clinical workflows and a visual builder for AI voice agents. As the founding designer at Banyan Cloud, I built Roots, a design system shared by Figma and React. I also build independent products, including Plastic and WritrPro.
           </p>
           <p class="bio-text bio-cta">
-            So if you're looking for a product designer <span class="highlight">for fast, high-quality, and distinctive experiences,</span> drop me a mail or reach out via my socials.
+            See my <a href="/case-studies">case studies</a> or <a href="/resume">résumé</a>. If you’re hiring for product design, <a href="mailto:designedbyalok@gmail.com">email me</a>.
           </p>
         </div>
 
@@ -102,6 +102,11 @@ const photography = await getPhotos();
       </div>
     </section>
 
+    <div class="section">
+      <h2 class="display">Off-screen</h2>
+      <p class="section-lede">Music, photos, books, and small obsessions.</p>
+    </div>
+
     <!-- GitHub activity -->
     <section class="section animate a3">
       <GithubHeatmap />
@@ -111,7 +116,7 @@ const photography = await getPhotos();
     <section class="section animate a4">
       <p class="eyebrow">Spotify</p>
       <p class="section-lede">
-        Mostly post-rock and instrumental at the desk — Tycho, Mogwai, Nils Frahm.
+        Mostly post-rock and instrumental at the desk: Tycho, Mogwai, Nils Frahm.
         Anything with mood and few words.
       </p>
       <ListeningTo />
@@ -140,7 +145,7 @@ const photography = await getPhotos();
     <section class="section section-prose animate a6">
       <p class="eyebrow">Movies</p>
       <p class="section-lede">
-        I prefer the long, slow ones — directors who trust the audience to sit
+        I prefer long, slow films by directors who trust the audience to sit
         with a frame.
       </p>
       <dl class="dlist">
@@ -160,7 +165,7 @@ const photography = await getPhotos();
     <section class="section section-prose animate a7">
       <p class="eyebrow">Archive</p>
       <p class="section-lede">
-        Notes, quotes, mental models — the raw material I keep reaching for.
+        Notes, quotes, and mental models: the raw material I keep reaching for.
       </p>
       <a class="more-link" href="/about/archive">Browse the archive →</a>
     </section>
@@ -170,17 +175,17 @@ const photography = await getPhotos();
       <p class="eyebrow">Lego</p>
       <div class="me-grid">
         <figure class="photo-frame" style={`aspect-ratio: ${legos.aspect};`}>
-          <Image
+          <img
             src={legos.src}
-            alt={legos.caption}
-            width={1200} height={1200}
+            alt={legos.alt ?? legos.caption}
+            width={900} height={1100}
             loading="lazy"
             decoding="async"
           />
         </figure>
         <div class="me-text">
           <p>
-            I collect a few sets a year — usually architecture or technic. The
+            I collect a few sets a year, usually architecture or technic. The
             Eiffel Tower is currently in pieces on the dining table.
           </p>
         </div>
@@ -197,7 +202,7 @@ const photography = await getPhotos();
       <hr />
       <p class="eyebrow">Reach me</p>
       <p class="footer-lede">
-        Always up to talk — design, music, books, or whatever else.
+        Always up to talk about design, music, books, or whatever else.
       </p>
       <p class="footer-links">
         <a href="mailto:designedbyalok@gmail.com" class="link link-accent"

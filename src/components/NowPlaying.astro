@@ -74,7 +74,7 @@
 
     if (cover) {
       cover.src = track.coverImage || "";
-      cover.alt = track.album ? `${track.title} — ${track.album}` : track.title;
+      cover.alt = track.album ? `${track.title} (${track.album})` : track.title;
     }
     if (label) label.textContent = playing ? "Listening Now" : "Last played";
     if (title) title.textContent = track.title;

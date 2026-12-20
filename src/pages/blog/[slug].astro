@@ -6,7 +6,7 @@ import TableOfContents from "../../components/TableOfContents.astro";
 import LikeButton from "../../components/LikeButton.astro";
 import { getAllPosts } from "../../lib/cms";
 import type { CMSPost } from "../../lib/cms";
-import { marked } from "marked";
+import { markdown as renderer } from "../../lib/markdown";
 
 export async function getStaticPaths() {
   const posts = await getAllPosts();
@@ -17,29 +17,32 @@ export async function getStaticPaths() {
 }
 
 type Props = { post: CMSPost };
-const { post } = Astro.props;
+// The dev server caches getStaticPaths, so look the piece up again there: a CMS edit shows on refresh.
+const post = import.meta.env.DEV
+  ? ((await getAllPosts()).find((candidate) => candidate.slug === Astro.params.slug) ?? Astro.props.post)
+  : Astro.props.post;
 
 // The layout already renders the post title as the page <h1>. Post bodies are
 // authored inconsistently (some start at #, some at ###), so normalize every
 // body so its shallowest heading becomes <h2> — keeps one h1 per page and a
 // clean heading outline regardless of how the author wrote it.
 function renderPostBody(markdown: string): string {
-  const tokens = marked.lexer(markdown);
+  const tokens = renderer.lexer(markdown);
   let min = 6;
-  marked.walkTokens(tokens, (t) => {
+  renderer.walkTokens(tokens, (t) => {
     if (t.type === "heading") min = Math.min(min, t.depth);
   });
   if (min < 6) {
     const offset = 2 - min;
     if (offset !== 0) {
-      marked.walkTokens(tokens, (t) => {
+      renderer.walkTokens(tokens, (t) => {
         if (t.type === "heading") {
           t.depth = Math.max(2, Math.min(6, t.depth + offset));
         }
       });
     }
   }
-  return marked.parser(tokens);
+  return renderer.parser(tokens);
 }
 
 const htmlContent = renderPostBody(post.markdownContent);
@@ -50,7 +53,7 @@ const formattedDate = post.date
 ---
 
 <Layout
-  title={`${post.title} — Alok Kumar`}
+  title={`${post.title} | Alok Kumar`}
   headline={post.title}
   description={post.description}
   article={true}

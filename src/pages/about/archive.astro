@@ -2,13 +2,13 @@
 import Layout from "../../layouts/Layout.astro";
 import TopBar from "../../components/TopBar.astro";
 import { getArchive, type ArchiveEntry } from "../../lib/archive";
-import { marked } from "marked";
+import { renderMarkdown } from "../../lib/markdown";
 
 const entries = await getArchive();
 
 const rendered = entries.map((entry) => ({
   entry,
-  html: entry.markdownContent ? marked.parse(entry.markdownContent) : "",
+  html: entry.markdownContent ? renderMarkdown(entry.markdownContent) : "",
 }));
 
 const toDate = (iso?: string) => (iso ? new Date(iso) : undefined);
@@ -44,8 +44,9 @@ const fmtDate = (d: Date) =>
 ---
 
 <Layout
-  title="Archive — Alok Kumar"
-  description="Notes, quotes, mental models, frameworks, and observations — a working archive."
+  image="/og/pages/archive.png"
+  title="Archive | Alok Kumar"
+  description="A working archive of notes, quotes, mental models, frameworks, and observations."
 >
   <div class="container container-content page" style="align-items: flex-start; justify-content: flex-start;">
     <TopBar />
@@ -71,7 +72,7 @@ const fmtDate = (d: Date) =>
                 <figure class="quote">
                   <blockquote class="quote-body" set:html={html}></blockquote>
                   <figcaption class="quote-source">
-                    {entry.metadata.source && <span>— {entry.metadata.source}</span>}
+                    {entry.metadata.source && <span>{entry.metadata.source}</span>}
                     <a class="quote-permalink" href={`/about/archive/${entry.slug}`} aria-label={`Open ${entry.title}`}>↗</a>
                   </figcaption>
                 </figure>

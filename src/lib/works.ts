@@ -1,6 +1,8 @@
 import { getCollection } from "astro:content";
 import { type CMSPost } from "./cms";
+import { fetchMantel } from "./mantel";
 import { fetchSanity } from "./sanity";
+import { reconcilePortfolioRelease } from "./portfolio-release";
 
 export interface WorkPhoto {
   src: string;
@@ -64,13 +66,15 @@ function periodEnd(period?: string): number | undefined {
 }
 
 /** Newest first by period; `order` (higher first) breaks ties or fills gaps. */
+function compareWorks(a: Work, b: Work): number {
+  const ta = periodEnd(a.metadata.period);
+  const tb = periodEnd(b.metadata.period);
+  if (ta !== undefined && tb !== undefined && ta !== tb) return tb - ta;
+  return (b.metadata.order ?? 0) - (a.metadata.order ?? 0);
+}
+
 function sortWorks(list: Work[]): Work[] {
-  return [...list].sort((a, b) => {
-    const ta = periodEnd(a.metadata.period);
-    const tb = periodEnd(b.metadata.period);
-    if (ta !== undefined && tb !== undefined && ta !== tb) return tb - ta;
-    return (b.metadata.order ?? 0) - (a.metadata.order ?? 0);
-  });
+  return [...list].sort(compareWorks);
 }
 
 /**
@@ -95,6 +99,10 @@ function preferLocal(local: Work[], remote: Work[]): Work[] {
 }
 
 async function getAllWorks(): Promise<Work[]> {
+  // Mantel owns the published list, apart from the explicitly approved release bridge.
+  const mantel = await fetchMantel<WorkMetadata>("work", { compare: compareWorks });
+  if (mantel && ["1", "true"].includes(String(import.meta.env.MANTEL_PREVIEW ?? ""))) return mantel;
+  if (mantel) return reconcilePortfolioRelease(mantel, await readLocalWorks(), "projects");
   // Repo markdown is the source of truth for work + side projects. Sanity may
   // still hold pre-restructure docs (no `kind`, old slugs) that used to hide
   // /projects and duplicate Fold Health on /work — so it only contributes

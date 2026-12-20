@@ -7,6 +7,7 @@ valid-guess dictionary (dictionary.json) for word lengths 4 through 8.
 import json
 import os
 import re
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -1421,14 +1422,34 @@ def clean_and_filter(raw_list, target_len):
     return cleaned
 
 
+def modern_words():
+    """Both npm lists (run `bun install` first). They're only needed to build."""
+    found = set()
+    modules = ROOT / "node_modules"
+    for path in (modules / "wordlist-english").glob("*-words-*.json"):
+        found.update(json.loads(path.read_text(encoding="utf-8")))
+    found.update((modules / "word-list" / "words.txt").read_text(encoding="utf-8").split())
+    if len(found) < 200_000:
+        raise SystemExit("Word lists missing. Run `bun install` in labs/wordle first.")
+    # Keys have no accents, so CAFÉ is typed CAFE.
+    found = {"".join(c for c in unicodedata.normalize("NFKD", w) if not unicodedata.combining(c)) for w in found}
+    return {w.upper() for w in found if w.isalpha() and w.isascii() and w.islower()}
+
+
 def main():
+    # More curated puzzles live in wordbank_extra.py so this list stays as it was.
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from wordbank_extra import EXTRA_4, EXTRA_5, EXTRA_6, EXTRA_7, EXTRA_8
+    from wordbank_guesses import blocked, guesses
+
     puzzles = {}
     raw_by_len = {
-        4: CURATED_4,
-        5: CURATED_5,
-        6: CURATED_6,
-        7: CURATED_7,
-        8: CURATED_8,
+        4: CURATED_4 + EXTRA_4,
+        5: CURATED_5 + EXTRA_5,
+        6: CURATED_6 + EXTRA_6,
+        7: CURATED_7 + EXTRA_7,
+        8: CURATED_8 + EXTRA_8,
     }
     for length, raw in raw_by_len.items():
         puzzles[str(length)] = clean_and_filter(raw, length)
@@ -1436,7 +1457,6 @@ def main():
 
     # Load system dictionary words for valid guesses
     sys_words_by_len = {4: set(), 5: set(), 6: set(), 7: set(), 8: set()}
-    base_words = {3: set(), 4: set(), 5: set(), 6: set(), 7: set()}
 
     with SYSTEM_DICT.open("r", encoding="utf-8") as f:
         for line in f:
@@ -1446,19 +1466,13 @@ def main():
             L = len(w)
             if L in sys_words_by_len:
                 sys_words_by_len[L].add(w.upper())
-            if L in base_words:
-                base_words[L].add(w.upper())
 
-    # Add common regular inflections (+S, +ES, +ED, +ER) from curated + base words
-    # Note: adding +S/+ES from standard nouns/verbs ensures everyday plurals like BOOKS, GAMES, TREES work cleanly.
-    for L_base, words in base_words.items():
-        for w in words:
-            # Plural/3rd-person -S
-            if L_base + 1 in sys_words_by_len and not w.endswith(("S", "X", "Z")):
-                sys_words_by_len[L_base + 1].add(w + "S")
-            # -ES for sibilants
-            if L_base + 2 in sys_words_by_len and w.endswith(("S", "X", "Z", "CH", "SH")):
-                sys_words_by_len[L_base + 2].add(w + "ES")
+    # The system list is from 1934: no PLAYED, no CITIES, no EMAIL. Two modern
+    # lists supply every ordinary form of a word, in US and UK spelling, and
+    # wordbank_guesses.py adds slang, food and places.
+    for w in modern_words() | guesses():
+        if len(w) in sys_words_by_len:
+            sys_words_by_len[len(w)].add(w)
 
     # Ensure every curated puzzle word (and its plural if within 4..8) is in valid dictionary
     for length_str, items in puzzles.items():
@@ -1468,6 +1482,11 @@ def main():
             sys_words_by_len[L].add(w)
             if L + 1 in sys_words_by_len and not w.endswith(("S", "X", "Z")):
                 sys_words_by_len[L + 1].add(w + "S")
+
+    # Nothing hateful, even if a dictionary has it: other players see guesses.
+    answers = {item["word"] for items in puzzles.values() for item in items}
+    for words in sys_words_by_len.values():
+        words -= blocked() - answers
 
     dictionary = {}
     for L in [4, 5, 6, 7, 8]:

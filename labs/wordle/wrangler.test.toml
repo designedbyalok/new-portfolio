@@ -1,0 +1,25 @@
+# The test copy of Guesswork: its own address and its own rooms. The live game
+# (wrangler.toml) is a separate project and is never touched by this one.
+#   npm run cf:test
+name = "guesswork-test"
+main = "worker.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+# The page and its files, served free by Workers static assets. Only game
+# traffic runs code; unknown paths fall back to index.html (e.g. /?room=ABC).
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*", "/ws"]
+
+# One Durable Object holds every room, saved to its SQLite storage.
+[[durable_objects.bindings]]
+name = "GAME"
+class_name = "GameServer"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["GameServer"]

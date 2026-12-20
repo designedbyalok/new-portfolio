@@ -2,20 +2,26 @@
 # Subdomain: fly certs add guesswork.designedbyalok.com
 #            then add the DNS records `fly certs show` prints (a CNAME to <app>.fly.dev).
 app = "guesswork"
-primary_region = "bom"
+primary_region = "sin"
 
 [build]
 
 [env]
   NODE_ENV = "production"
   PORT = "8080"
+  # To keep rooms across restarts, mount a volume and set DATA_DIR, e.g.
+  #   fly volumes create guesswork_data --size 1 --region sin
+  #   DATA_DIR = "/data"  with  [mounts] source = "guesswork_data", destination = "/data"
 
 [http_service]
   internal_port = 8080
   force_https = true
   # Rooms live in memory, so keep exactly one machine. Open WebSockets keep it
-  # awake; it sleeps when nobody is playing (rooms are lost on sleep).
-  auto_stop_machines = "stop"
+  # awake; when nobody is playing it suspends: memory (and so every room and
+  # half-played Daily) is snapshotted, and the next visit resumes it in well
+  # under a second. Fly never starts machines that don't exist, so cost is
+  # capped at this one small machine.
+  auto_stop_machines = "suspend"
   auto_start_machines = true
   min_machines_running = 0
   [http_service.concurrency]

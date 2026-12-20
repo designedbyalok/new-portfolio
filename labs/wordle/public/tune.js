@@ -1,4 +1,4 @@
-// DialKit tuning panel — dev only, same idea as the portfolio's DialKitRoot.
+// DialKit tuning panel, dev only, same idea as the portfolio's DialKitRoot.
 // Loads on localhost (or with ?tune) and drives the motion / tile / gradient
 // CSS variables in styles.css live. In production the server never serves
 // /__dialkit, and this file exits before requesting it.

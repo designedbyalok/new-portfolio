@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a683ff"/><stop offset=".45" stop-color="#8b5cff"/><stop offset="1" stop-color="#6a3ce0"/></linearGradient>
+    <radialGradient id="shine" cx=".3" cy=".06" r=".62"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="rim" cx="1.02" cy=".1" r=".42"><stop offset="0" stop-color="#ff9ad0" stop-opacity=".75"/><stop offset="1" stop-color="#ff9ad0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#e3d8fb"/></linearGradient>
+    <clipPath id="mouth"><path d="M176 330Q256 350 336 330C336 438 176 438 176 330Z"/></clipPath>
+  </defs>
+  <g><rect width="512" height="512" rx="138" fill="url(#skin)"/><rect width="512" height="512" rx="138" fill="url(#shine)"/><rect width="512" height="512" rx="138" fill="url(#rim)"/></g>
+  <g transform="translate(256 262) scale(1) translate(-256 -262)">
+    
+    
+    <ellipse cx="168" cy="220" rx="72" ry="88" fill="url(#white)"/>
+    <circle cx="177" cy="226" r="43" fill="#1d1233"/>
+    <circle cx="191" cy="210" r="15" fill="#fff"/>
+    <ellipse cx="344" cy="220" rx="72" ry="88" fill="url(#white)"/>
+    <circle cx="335" cy="226" r="43" fill="#1d1233"/>
+    <circle cx="349" cy="210" r="15" fill="#fff"/>
+    <path d="M170 352Q256 446 342 352" fill="none" stroke="#1d1233" stroke-width="44" stroke-linecap="round"/>
+  </g>
+</svg>

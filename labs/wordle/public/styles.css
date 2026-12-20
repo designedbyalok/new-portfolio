@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Guesswork — styled in the designedbyalok.com language.
+   Guesswork, styled in the designedbyalok.com language.
    Tokens mirror src/styles/global.css of the portfolio (warm paper / warm dark,
    IBM Plex Sans + Averia Serif Libre italic, Feather icons at 1.5 stroke).
    Motion tokens are exposed as CSS variables so DialKit (dev only, tune.js)
@@ -18,7 +18,7 @@
   --font-serif: "Averia Serif Libre", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Portfolio palette — light */
+  /* Portfolio palette: light */
   --bg: #F5F5F0;
   --fg: #181818;
   --fg-secondary: #6A6A6A;
@@ -233,7 +233,7 @@ body.in-game .brand-wrap { opacity: 1; }
   60% { transform: rotateX(-12deg); opacity: 1; }
   100% { transform: none; opacity: 1; }
 }
-/* The glimmer — a slow brand-tinted light sweep across solved tiles. */
+/* The glimmer: a slow brand-tinted light sweep across solved tiles. */
 .mini-tile.t-correct::after,
 .tile.glimmer::after {
   content: "";
@@ -746,27 +746,15 @@ body.in-game .main-shell { min-height: 0; }
 .action-pill:disabled { opacity: 0.4; cursor: default; }
 @media (hover: hover) { .action-pill:not(:disabled):hover { background: var(--hover-bg); } }
 
-/* Hint tray — a clue pill with a 3-step meter (Opal / Apple News pattern) */
-.hints-tray {
-  display: flex; flex-direction: column; gap: 6px;
-  padding: 10px 12px;
-  border-radius: 14px;
-  background: var(--grad-soft), var(--surface);
-  border: 1px solid var(--border);
-  animation: panelIn 0.45s var(--ease-out);
-}
-.hint-meter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
-.hint-meter i { height: 3px; border-radius: 999px; background: var(--tag-bg); overflow: hidden; position: relative; }
-.hint-meter i.on::after { content: ""; position: absolute; inset: 0; background: var(--grad-brand); animation: meterFill 0.6s var(--ease-out); transform-origin: left; }
+/* Hint tray: a clue pill with a 3-step meter (Opal / Apple News pattern) */
+
+
+
+
 @keyframes meterFill { from { transform: scaleX(0); } }
-.hint-item { display: flex; align-items: baseline; gap: 8px; font-size: 13px; line-height: 1.45; }
-.hint-item.new { animation: panelIn 0.5s var(--ease-out); }
-.hint-tag {
-  flex-shrink: 0;
-  font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-  background: var(--grad-brand);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
+
+
+
 
 /* Board */
 .board-viewport {
@@ -849,7 +837,7 @@ body.in-game .main-shell { min-height: 0; }
 .board-row-wrap.enter { animation: rowIn 0.4s var(--ease-out) both; }
 @keyframes rowIn { from { opacity: 0; transform: translateY(8px); } }
 
-/* Keyboard — sits on a soft tray */
+/* Keyboard: sits on a soft tray */
 .keyboard-dock {
   position: relative;
   margin: 0 -12px;
@@ -1113,7 +1101,7 @@ body.in-game .main-shell { min-height: 0; }
 body.in-game .toast-stack { top: 38%; }
 
 /* ==========================================================================
-   Classic board layer — the cues that make it read as Wordle at a glance:
+   Classic board layer: the cues that make it read as Wordle at a glance:
    the familiar green / yellow / grey, square bold tiles, a centred title over
    a hairline, and a flat full-width keyboard with ENTER spelled out.
    Everything around the board stays in the portfolio language.
@@ -1217,8 +1205,8 @@ body.in-game .chrome-group:first-child::after { content: none; }
 .mini-tile { width: 38px; height: 38px; font-size: 18px; }
 
 /* Simpler hint card: plain surface, the gradient only lives in the meter */
-.hints-tray { background: var(--surface); }
-.hint-tag { background: none; -webkit-background-clip: initial; background-clip: initial; color: var(--fg-tertiary); }
+
+
 
 /* ---------- Keyboard, roomier ----------
    Full bleed on phones (4px gutters), taller keys, larger letters, and a soft
@@ -1521,7 +1509,7 @@ html.theme-ripple body { transition: none; }
 
 /* ---------- Brand gradients, ambient ----------
    Foldhealth purple from the top-left, Banyan orange from the bottom-right,
-   with a pink thread between — soft in light, a little deeper in dark. */
+   with a pink thread between, soft in light, a little deeper in dark. */
 :root { --glow-a: 9%; --glow-b: 8%; --glow-c: 4%; }
 :root[data-theme="dark"] { --glow-a: 16%; --glow-b: 12%; --glow-c: 6%; }
 body {
@@ -1706,3 +1694,2186 @@ html.theme-glimm body { transition: none; }
 html { scrollbar-width: none; scrollbar-gutter: auto; }
 html::-webkit-scrollbar,
 body::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* ==========================================================================
+   Mobile browser fit
+   - The root carries the theme colour, so Safari/Chrome tint their top and
+     bottom bars to match and overscroll never shows a different colour.
+   - Phones centre the lobby vertically when there's spare height.
+   ========================================================================== */
+html { background-color: var(--bg); transition: background-color 0.3s ease; }
+html.theme-glimm, html.theme-ripple { transition: none; }
+
+@media (max-width: 640px) and (min-height: 640px) {
+  .lobby {
+    min-height: 100dvh;
+    justify-content: center;
+    padding-top: calc(env(safe-area-inset-top) + 64px);
+    padding-bottom: 0;
+  }
+}
+/* Side safe areas (landscape phones) */
+.lobby, .game {
+  padding-left: max(var(--side-pad, 16px), env(safe-area-inset-left));
+  padding-right: max(var(--side-pad, 16px), env(safe-area-inset-right));
+}
+.game { --side-pad: 12px; }
+@media (min-width: 641px) { .lobby { --side-pad: 24px; } }
+/* The ambient glow lives on the root (not body) so it fills the whole canvas,
+   including overscroll and the area under translucent browser bars. */
+html {
+  background:
+    radial-gradient(70% 45% at 0% 0%, color-mix(in oklab, var(--grad-a) var(--glow-a), transparent), transparent 70%),
+    radial-gradient(70% 45% at 100% 100%, color-mix(in oklab, var(--grad-c) var(--glow-b), transparent), transparent 70%),
+    radial-gradient(50% 30% at 85% 15%, color-mix(in oklab, var(--grad-b) var(--glow-c), transparent), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+  min-height: 100%;
+}
+body { background: transparent; }
+/* The pinned start button sits on a strip of the page colour. Safari
+   (iOS 26+) tints its bottom toolbar from a fixed or sticky element at the
+   bottom edge; with a transparent strip it picked up the button's cream
+   fill instead. The ambient glow is already faded out at the bottom edge,
+   so a solid strip there matches it, and a short fade above hides the join. */
+@media (max-width: 640px) {
+  .cta-dock { background: none; }
+  /* Only when the setup is taller than the screen is the button pinned to
+     the bottom edge. Then (and only then) it sits on the page colour, which
+     Safari uses for its toolbar; the glow has faded out down there, and a
+     soft fade above hides the join. When everything fits, the strip stays
+     see-through so it never cuts across the glow. */
+  body.lobby-overflow .cta-dock { background-color: var(--bg); }
+  body.lobby-overflow .cta-dock::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 100%;
+    height: 32px;
+    pointer-events: none;
+    background: linear-gradient(to bottom, color-mix(in oklab, var(--bg) 0%, transparent), var(--bg));
+  }
+}
+
+/* ==========================================================================
+   Installed (home-screen) app
+   - No "back to portfolio" button: it would leave the app.
+   - No rubber-band overscroll or accidental text selection; inputs still select.
+   ========================================================================== */
+@media (display-mode: standalone), (display-mode: minimal-ui) {
+  #btn-portfolio { visibility: hidden; pointer-events: none; }
+  html, body { overscroll-behavior: none; }
+  body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  input, textarea { -webkit-user-select: text; user-select: text; }
+}
+
+/* ==========================================================================
+   iOS Safari bar tinting
+   Safari (iOS 26+) ignores theme-color and tints the status bar and the
+   bottom toolbar from the page's solid background colour; a background
+   image on the root leaves it nothing to sample, so the bars went black.
+   So: the root and body are a plain colour, and the ambient glow lives on
+   its own fixed layer behind the content, fading out at the top and bottom
+   edges so the page meets the tinted bars without a seam.
+   ========================================================================== */
+html {
+  background: var(--bg);
+  background-attachment: scroll;
+}
+body { background: transparent; }
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100lvh;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(70% 45% at 0% 8%, color-mix(in oklab, var(--grad-a) var(--glow-a), transparent), transparent 70%),
+    radial-gradient(70% 45% at 100% 92%, color-mix(in oklab, var(--grad-c) var(--glow-b), transparent), transparent 70%),
+    radial-gradient(50% 30% at 85% 18%, color-mix(in oklab, var(--grad-b) var(--glow-c), transparent), transparent 70%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
+}
+
+/* ==========================================================================
+   The Thread
+   ========================================================================== */
+
+/* Lobby option card */
+.thread-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 14px 14px 12px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.thread-option:has(input:checked) {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--grad-brand) border-box;
+  box-shadow: var(--shadow-soft);
+}
+.thread-glyph { display: flex; align-items: flex-end; gap: 2px; flex-shrink: 0; }
+.thread-glyph i {
+  display: block;
+  width: 7px;
+  border-radius: 2px;
+  background: var(--t-correct);
+}
+.thread-glyph i:nth-child(1) { height: 12px; }
+.thread-glyph i:nth-child(2) { height: 16px; background: var(--t-present); }
+.thread-glyph i:nth-child(3) { height: 20px; }
+.thread-glyph i:nth-child(4) { height: 24px; background: var(--t-absent); }
+.thread-glyph i:nth-child(5) { height: 28px; }
+.thread-copy { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.thread-copy strong { font-size: 15px; font-weight: 600; }
+.thread-copy span { font-size: 13px; line-height: 1.4; color: var(--fg-secondary); }
+
+/* A thread fixes length and ladder: hide those settings while it's on. */
+.thread-on .length-config,
+.thread-on #lobby-length-pills,
+.thread-on #row-ladder { display: none; }
+
+/* In-game strip: five slots that fill as words are solved */
+.thread-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  animation: panelIn 0.45s var(--ease-out);
+}
+.ts-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.ts-title {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ts-label { font-size: 12px; color: var(--fg-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ts-slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+.ts-slot {
+  position: relative;
+  height: 34px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--tile-empty-border);
+  overflow: hidden;
+  transition: background-color 0.4s ease, border-color 0.4s ease, transform 0.4s var(--ease-spring);
+}
+.ts-slot.solved { background: var(--t-correct); border-color: transparent; color: #fff; }
+.ts-slot.revealed { background: var(--t-absent); border-color: transparent; color: #fff; }
+.ts-slot.current {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--grad-brand) border-box;
+}
+.ts-word { font-size: 10px; font-weight: 700; letter-spacing: 0.04em; animation: tagIn 0.5s var(--ease-spring) both; }
+.ts-dots { display: flex; gap: 2px; }
+.ts-dots i { width: 3px; height: 3px; border-radius: 50%; background: var(--fg-tertiary); }
+.ts-slot.current .ts-dots i { background: var(--fg); }
+.ts-len {
+  position: absolute;
+  right: 3px;
+  top: 1px;
+  font-size: 8px;
+  font-weight: 600;
+  opacity: 0.55;
+}
+@media (min-width: 641px) {
+  .ts-slot { height: 38px; }
+  .ts-word { font-size: 11px; }
+}
+
+/* Round-end sheet: theme panel */
+.thread-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: var(--grad-soft), var(--bg);
+}
+.thread-panel .eyebrow { margin-bottom: -4px; }
+.tp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tp-chip {
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #fff;
+  background: var(--t-correct);
+}
+.tp-chip.revealed { background: var(--t-absent); }
+.tp-chip.empty {
+  background: none;
+  color: var(--fg-tertiary);
+  border: 1.5px dashed var(--tile-empty-border);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.tp-lede { margin: 0; font-size: 15px; line-height: 1.45; color: var(--fg); }
+.tp-bonus {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--grad-brand);
+}
+.tp-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tp-option {
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-out), border-color 0.2s ease, background 0.2s ease;
+}
+.tp-option:not(:disabled):hover { border-color: var(--fg-tertiary); }
+.tp-option:not(:disabled):active { transform: scale(0.97); }
+.tp-option:disabled { cursor: default; opacity: 0.55; }
+.tp-option.chosen {
+  opacity: 1;
+  border-color: transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--grad-brand) border-box;
+}
+.tp-theme {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1.1;
+  margin-top: -6px;
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: textSwap 0.6s var(--ease-out);
+}
+.tp-results { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.tp-results li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 14px;
+}
+.tp-results li span:nth-child(2) { color: var(--fg-secondary); }
+.tp-results li.right strong { color: var(--t-correct); }
+.tp-results li.wrong strong { color: var(--fg-tertiary); }
+/* Theme round and results lead the sheet: the panel moves up under the title. */
+#modal-round-end .modal-card.thread-final .thread-panel { order: 1; }
+#modal-round-end .modal-card.thread-final .word-reveal-box,
+#modal-round-end .modal-card.thread-final .round-stats,
+#modal-round-end .modal-card.thread-final .round-scoreboard,
+#modal-round-end .modal-card.thread-final .multi-round-board { order: 2; }
+#modal-round-end .modal-card.thread-final .modal-actions { order: 3; }
+.ts-action {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--grad-b) 60%, transparent);
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   Compact game layout: the board gets the room.
+   Face-off is one slim row, the thread is a strip of five slots, the hint is
+   one line (tap to expand), and round/guess info rides in the tools row.
+   ========================================================================== */
+.game { gap: 6px; }
+
+/* Duo face-off: one row */
+.duel-hud:not(.multi-mode):not(.solo-mode) .players-strip {
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+}
+.duel-hud:not(.multi-mode) .player-card,
+.duel-hud:not(.multi-mode) .player-card.active-turn {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.duel-hud:not(.multi-mode) .player-card.player-1 { justify-content: flex-start; }
+.duel-hud:not(.multi-mode) .player-card.player-2 { justify-content: flex-end; }
+.duel-hud:not(.multi-mode) .player-card.player-2 .player-avatar { order: 2; }
+.duel-hud:not(.multi-mode) .player-card.player-2 .player-name-wrap { order: 1; align-items: flex-end; }
+.duel-hud:not(.multi-mode) .player-avatar,
+.duel-hud:not(.multi-mode) .player-card.active-turn .player-avatar {
+  width: 34px;
+  height: 34px;
+  font-size: 14px;
+  transform: none;
+}
+.duel-hud:not(.multi-mode) .player-card.active-turn .player-avatar {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--pc), 0 6px 18px -6px var(--pc);
+}
+.duel-hud:not(.multi-mode) .player-name-wrap { align-items: flex-start; gap: 0; min-width: 0; }
+.duel-hud:not(.multi-mode) .player-name { font-size: 14px; font-weight: 600; }
+.duel-hud:not(.multi-mode) .player-card.active-turn .player-name { color: var(--pc); }
+.duel-hud:not(.multi-mode) .player-sub {
+  padding: 0;
+  background: none !important;
+  font-size: 11px;
+  line-height: 1.2;
+}
+.duel-hud:not(.multi-mode) .player-card.active-turn .player-sub { color: var(--pc); }
+.duel-hud:not(.multi-mode) .round-tag,
+.duel-hud:not(.multi-mode) .attempts-tag { display: none; }
+.duel-hud .vs-score { gap: 8px; }
+.duel-hud .vs-score .player-score { font-size: 24px; line-height: 1; }
+.vs-score .vs { font-size: 13px; }
+
+/* Tools row carries the round/guess status for duos */
+.action-strip { min-height: 32px; gap: 8px; }
+.game-status {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.game:has(.duel-hud:not(.multi-mode):not(.solo-mode):not(.hidden)) .action-strip { justify-content: space-between; }
+.action-pill { height: 32px; padding: 0 11px; }
+.action-pill.action-icon { width: 32px; }
+
+/* Thread: just the five slots while words are in play */
+.thread-strip {
+  padding: 0;
+  border: 0;
+  background: none;
+  gap: 4px;
+}
+.thread-strip[data-phase="words"] .ts-head { display: none; }
+.ts-slots { gap: 4px; }
+.ts-slot { height: 26px; border-radius: 5px; }
+.ts-word { font-size: 9.5px; }
+.ts-len { font-size: 7px; top: 0; right: 2px; }
+@media (min-width: 641px) {
+  .ts-slot { height: 30px; }
+  .ts-word { font-size: 11px; }
+}
+
+/* Hint: newest one on a single line;
+
+
+
+
+
+/* Phone keyboard: a little shorter so the board can grow */
+@media (max-width: 640px) {
+  .kb-key { height: clamp(44px, 6.4dvh, 54px); }
+  .keyboard { gap: 7px; }
+  .keyboard-dock { padding-top: 4px; }
+}
+.duel-hud:not(.multi-mode) .player-card.player-2,
+.duel-hud:not(.multi-mode) .player-card.player-2.active-turn {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: right;
+}
+
+/* ==========================================================================
+   Compact lobby (phones): the whole setup fits without scrolling.
+   ========================================================================== */
+@media (max-width: 640px) {
+  .lobby { gap: 14px; }
+  .setup { gap: 14px; }
+  .section { gap: 7px; }
+  .tab-panel { gap: 12px; }
+  .segmented > button { min-height: 34px; }
+
+  .conn-pill { padding: 9px 12px; }
+
+  .field-group { gap: 5px; }
+  .field-group label { font-size: 12px; }
+  .field-group input { height: 42px; font-size: 16px; }
+
+  .thread-option { padding: 10px 12px; gap: 12px; border-radius: 14px; }
+  .thread-glyph i { width: 5px; }
+  .thread-glyph i:nth-child(1) { height: 9px; }
+  .thread-glyph i:nth-child(2) { height: 12px; }
+  .thread-glyph i:nth-child(3) { height: 15px; }
+  .thread-glyph i:nth-child(4) { height: 18px; }
+  .thread-glyph i:nth-child(5) { height: 21px; }
+  .thread-copy strong { font-size: 14px; }
+  .thread-copy span { font-size: 12px; line-height: 1.35; }
+
+  .length-pill { padding: 0; height: 40px; }
+  .length-pill strong { font-size: 17px; }
+  .length-pill span { display: none; }
+
+  .toggle-list { margin-top: 0; }
+  .toggle-row { padding: 8px 0; }
+  .toggle-row strong { font-size: 14px; }
+  .toggle-row span { font-size: 12px; }
+
+  .count-pill { height: 36px; }
+  .cta-dock { padding-top: 8px; }
+  .cta-dock .btn-lg { height: 50px; }
+}
+
+/* ==========================================================================
+   The Insider
+   ========================================================================== */
+.insider-glyph {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: #fff;
+  background: var(--grad-brand);
+}
+.insider-glyph .i { width: 17px; height: 17px; }
+
+.insider-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 13px;
+  color: var(--fg-secondary);
+  animation: panelIn 0.4s var(--ease-out);
+}
+.insider-strip > span:first-of-type { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.insider-strip.waiting { border-style: dashed; }
+.insider-strip.secret {
+  color: var(--fg);
+  border-color: transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--grad-brand) border-box;
+}
+.is-role { font-weight: 600; white-space: nowrap; }
+.is-count {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-secondary);
+}
+.is-word {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px dashed var(--border);
+  background: var(--tag-bg);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  font: inherit;
+  color: var(--fg);
+  overflow: hidden;
+}
+.is-word-text {
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  filter: blur(7px);
+  opacity: 0.5;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+.is-word-hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  transition: opacity 0.2s ease;
+}
+.is-word.peek .is-word-text { filter: none; opacity: 1; }
+.is-word.peek .is-word-hint { opacity: 0; }
+
+/* Vote */
+.ip-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ip-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.2s var(--ease-out), border-color 0.2s ease;
+}
+.ip-option span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ip-option:not(:disabled):active { transform: scale(0.97); }
+.ip-option:disabled { cursor: default; opacity: 0.55; }
+.ip-option.chosen {
+  opacity: 1;
+  border-color: transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--grad-brand) border-box;
+}
+.ip-tally { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ip-tally li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px 7px 8px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 14px;
+}
+.ip-tally li span:nth-child(2) { flex: 1; }
+.ip-tally li em {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 600;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--grad-brand);
+}
+.ip-tally li strong { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--fg-secondary); }
+.ip-tally li.is-insider strong { color: var(--fg); }
+.ip-points { margin: 0; font-size: 13px; line-height: 1.5; color: var(--fg-secondary); }
+#modal-round-end .modal-card.thread-final .next-complexity-box { order: 2; }
+
+/* ==========================================================================
+   Daily Thread
+   ========================================================================== */
+.daily-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--grad-brand) border-box;
+  box-shadow: var(--shadow-soft);
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-out);
+}
+.daily-card:active { transform: scale(0.985); }
+.daily-card > .i { width: 20px; height: 20px; flex-shrink: 0; color: var(--grad-a); }
+.dc-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.dc-copy strong { font-size: 14px; font-weight: 600; }
+.dc-copy > span { font-size: 12px; color: var(--fg-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dc-result { display: flex; align-items: center; gap: 3px; }
+.dc-result i { width: 12px; height: 12px; border-radius: 3px; background: var(--t-absent); }
+.dc-result i.won { background: var(--t-correct); }
+.dc-result em { font-style: normal; margin-left: 6px; font-size: 12px; color: var(--fg-secondary); }
+.dc-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bg);
+  background: var(--fg);
+}
+.daily-card.done .dc-action { color: var(--fg); background: var(--tag-bg); }
+.tp-share { align-self: flex-start; height: 38px; }
+
+/* ==========================================================================
+   Cover
+   The first screen: what the game is and the ways to play, then a way in.
+   It never scrolls: it is exactly one screen tall, and on shorter screens
+   the demo, then the mode descriptions, drop out.
+   ========================================================================== */
+body.on-cover .chrome .brand-wrap,
+body.on-cover #btn-help,
+body.on-cover #btn-theme { visibility: hidden; }
+body.on-cover .chrome { background: none; border-bottom-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+.cover {
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  padding:
+    max(64px, calc(env(safe-area-inset-top) + 56px))
+    20px
+    max(16px, env(safe-area-inset-bottom));
+}
+.cover-inner {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(12px, 2.4dvh, 26px);
+  min-height: 0;
+}
+
+/* Hero */
+.cover-hero { text-align: center; }
+.cover-eyebrow {
+  margin: 0 0 clamp(10px, 1.8dvh, 18px);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-secondary);
+}
+.cover-mark {
+  --cm: clamp(36px, min(13vw, 7.2dvh), 64px);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--cm) * 0.1);
+}
+.cm-row { display: flex; gap: calc(var(--cm) * 0.1); }
+.cm-row i {
+  width: var(--cm);
+  height: var(--cm);
+  display: grid;
+  place-items: center;
+  border-radius: calc(var(--cm) * 0.14);
+  font-style: normal;
+  font-weight: 700;
+  font-size: calc(var(--cm) * 0.5);
+  color: var(--t-ink);
+  animation: cmFlip 700ms var(--ease-out) both;
+}
+.cm-c { background: var(--t-correct); }
+.cm-p { background: var(--t-present); }
+.cm-a { background: var(--t-absent); }
+.cm-row:nth-child(1) i:nth-child(1) { animation-delay: 60ms; }
+.cm-row:nth-child(1) i:nth-child(2) { animation-delay: 130ms; }
+.cm-row:nth-child(1) i:nth-child(3) { animation-delay: 200ms; }
+.cm-row:nth-child(1) i:nth-child(4) { animation-delay: 270ms; }
+.cm-row:nth-child(1) i:nth-child(5) { animation-delay: 340ms; }
+.cm-row:nth-child(2) i:nth-child(1) { animation-delay: 430ms; }
+.cm-row:nth-child(2) i:nth-child(2) { animation-delay: 500ms; }
+.cm-row:nth-child(2) i:nth-child(3) { animation-delay: 570ms; }
+.cm-row:nth-child(2) i:nth-child(4) { animation-delay: 640ms; }
+@keyframes cmFlip {
+  0% { transform: perspective(400px) rotateX(-90deg); opacity: 0; }
+  60% { opacity: 1; }
+  100% { transform: perspective(400px) rotateX(0); opacity: 1; }
+}
+.cover-pitch {
+  margin: clamp(12px, 2.2dvh, 22px) 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(18px, 2.6dvh, 22px);
+  line-height: 1.35;
+  color: var(--fg);
+}
+
+/* The demo: two players take turns on one row each */
+.cover-demo {
+  position: relative;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cd-row { display: flex; align-items: center; gap: 8px; }
+.cd-who {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 11px; font-weight: 700;
+  color: #fff;
+  background: var(--who);
+  opacity: 0.35;
+  transition: opacity 240ms, box-shadow 240ms;
+}
+.cd-row.active .cd-who { opacity: 1; box-shadow: 0 0 0 3px color-mix(in oklab, var(--who) 28%, transparent); }
+.cd-tiles { display: flex; gap: 4px; }
+.cd-tiles i {
+  width: 30px; height: 30px;
+  display: grid; place-items: center;
+  border: 2px solid var(--tile-empty-border);
+  border-radius: 6px;
+  font-style: normal; font-weight: 700; font-size: 15px;
+  color: var(--fg);
+  transition: border-color 120ms;
+}
+.cd-tiles i.filled { border-color: var(--tile-filled-border); }
+.cd-tiles i.c, .cd-tiles i.p, .cd-tiles i.a { border-color: transparent; color: var(--t-ink); }
+.cd-tiles i.c { background: var(--t-correct); }
+.cd-tiles i.p { background: var(--t-present); }
+.cd-tiles i.a { background: var(--t-absent); }
+.cd-tiles i.flip { animation: cdFlip 420ms var(--ease-out); }
+@keyframes cdFlip { 0% { transform: rotateX(0); } 50% { transform: rotateX(90deg); } 100% { transform: rotateX(0); } }
+.cd-score {
+  position: absolute;
+  left: calc(100% + 10px);
+  bottom: 4px;
+  white-space: nowrap;
+  font-size: 12px; font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--p2);
+  opacity: 0;
+  transform: translateY(6px) scale(0.9);
+  transition: opacity 260ms, transform 360ms var(--ease-spring);
+}
+.cover-demo.won .cd-score { opacity: 1; transform: none; }
+
+/* Ways to play */
+.cover-modes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.cover-modes li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: clamp(8px, 1.3dvh, 12px) 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--surface) 70%, transparent);
+  animation: coverRise 600ms var(--ease-out) both;
+}
+.cover-modes li:nth-child(1) { animation-delay: 520ms; }
+.cover-modes li:nth-child(2) { animation-delay: 570ms; }
+.cover-modes li:nth-child(3) { animation-delay: 620ms; }
+.cover-modes li:nth-child(4) { animation-delay: 670ms; }
+.cover-modes li:nth-child(5) { animation-delay: 720ms; }
+.cover-modes li:nth-child(6) { animation-delay: 770ms; }
+.cover-modes li > .i { width: 18px; height: 18px; flex: none; color: var(--fg-secondary); }
+.cover-modes li > span:last-child { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.cover-modes strong { font-size: 14px; font-weight: 600; }
+.cover-modes strong, .cover-modes em { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cover-modes em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--fg-secondary);
+}
+.cm-thread { display: flex; align-items: flex-end; gap: 2px; width: 18px; height: 18px; flex: none; }
+.cm-thread i { flex: 1; border-radius: 1px; background: var(--t-correct); }
+.cm-thread i:nth-child(1) { height: 40%; }
+.cm-thread i:nth-child(2) { height: 55%; background: var(--t-present); }
+.cm-thread i:nth-child(3) { height: 70%; }
+.cm-thread i:nth-child(4) { height: 85%; background: var(--t-absent); }
+.cm-thread i:nth-child(5) { height: 100%; }
+@keyframes coverRise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* Way in */
+.cover-actions { display: flex; flex-direction: column; align-items: stretch; gap: 6px; animation: coverRise 600ms 820ms var(--ease-out) both; }
+.cover-enter { width: 100%; }
+.cover-daily {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.cover-daily .i { width: 16px; height: 16px; color: var(--grad-a); }
+.cover-daily:hover { background: var(--hover-bg); }
+.cover-credit {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--fg-secondary);
+  text-decoration: none;
+  animation: coverRise 600ms 900ms var(--ease-out) both;
+}
+.cover-credit strong { color: var(--fg); font-weight: 600; }
+.cover-credit .i { width: 12px; height: 12px; }
+.cover-credit:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Desktop: wider, three ways to play per row */
+@media (min-width: 720px) {
+  .cover-inner { max-width: 640px; justify-content: center; gap: clamp(18px, 3.4dvh, 34px); }
+  .cover-modes { grid-template-columns: repeat(3, 1fr); }
+  .cover-enter { max-width: 360px; align-self: center; }
+}
+
+/* Shorter screens: the demo goes first, then the mode descriptions. */
+@media (max-height: 780px) { .cover-demo { display: none; } }
+@media (max-height: 640px) {
+  .cover-modes em { display: none; }
+  .cover-pitch br { display: none; }
+}
+@media (max-height: 560px) {
+  .cover-eyebrow { display: none; }
+  .cover-modes li { padding: 7px 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-row i, .cover-modes li, .cover-actions, .cover-credit { animation: none; }
+}
+
+/* Designer credit: a quiet footer at the end of How to play */
+.credit-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--fg);
+  text-decoration: none;
+}
+.credit-logo { width: 32px; height: 32px; flex: none; border-radius: 8px; }
+.credit-text { display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.3; }
+.credit-text span { font-size: 12px; color: var(--fg-secondary); }
+.credit-text strong { font-size: 15px; font-weight: 600; }
+.credit-site {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--fg-secondary);
+  transition: color 0.2s ease;
+}
+.credit-site .i { width: 13px; height: 13px; transition: transform 0.3s var(--ease-spring); }
+.credit-footer:hover .credit-site { color: var(--fg); }
+.credit-footer:hover .credit-site .i { transform: translate(2px, -2px); }
+.cover-credit { gap: 8px; }
+.cover-credit .credit-logo { width: 22px; height: 22px; border-radius: 6px; }
+
+/* ==========================================================================
+   Round-end sheet: the way forward is always on screen
+   When the sheet is taller than the screen (the Thread's theme round on a
+   phone), its buttons stay pinned to the bottom edge of the sheet, with a
+   short fade above them so it's clear there's more to scroll.
+   ========================================================================== */
+#modal-round-end .modal-card { --sheet-pad-x: 24px; --sheet-pad-b: 24px; }
+#modal-round-end .modal-actions {
+  position: sticky;
+  bottom: calc(-1 * var(--sheet-pad-b));
+  z-index: 3;
+  margin: 0 calc(-1 * var(--sheet-pad-x)) calc(-1 * var(--sheet-pad-b));
+  padding: 12px var(--sheet-pad-x) var(--sheet-pad-b);
+  background: var(--surface);
+}
+#modal-round-end .modal-actions::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 100%;
+  height: 24px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--surface) 0%, transparent), var(--surface));
+}
+@media (max-width: 599px) {
+  #modal-round-end .modal-card { --sheet-pad-x: 20px; --sheet-pad-b: max(24px, env(safe-area-inset-bottom)); }
+}
+/* The theme round is about the five words, not the last one's stats. */
+#modal-round-end .modal-card.thread-final .round-stats { display: none; }
+
+/* ==========================================================================
+   Lobby heading and live player count
+   ========================================================================== */
+.lobby-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 2px;
+}
+.lobby-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(24px, 3.4dvh, 30px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.live-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+  white-space: nowrap;
+}
+.live-count i {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--t-correct);
+  box-shadow: 0 0 0 0 color-mix(in oklab, var(--t-correct) 60%, transparent);
+  animation: livePulse 2.4s ease-out infinite;
+}
+@keyframes livePulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--t-correct) 55%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 7px color-mix(in oklab, var(--t-correct) 0%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) { .live-count i { animation: none; } }
+
+/* ==========================================================================
+   Round-end sheet, compact
+   One flat column: the word as tiles with its hint, one line of facts, a
+   slim score row, an inline length picker, then Share + Next word.
+   ========================================================================== */
+#modal-round-end .modal-card { gap: 14px; }
+#modal-round-end .modal-title { font-size: 26px; }
+
+/* The word: tiles and hint, no card around them */
+#modal-round-end .word-reveal-box {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  gap: 8px;
+}
+#modal-round-end .revealed-word .rw-tile {
+  width: clamp(28px, 9vw, 36px);
+  height: clamp(28px, 9vw, 36px);
+  font-size: clamp(14px, 4.4vw, 17px);
+  border-radius: 7px;
+}
+#modal-round-end .revealed-meta { margin-top: 2px; }
+#modal-round-end .revealed-hint { font-size: 14px; line-height: 1.4; }
+
+/* Facts: one quiet line */
+#modal-round-end .round-stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0;
+  margin-top: -4px;
+}
+#modal-round-end .round-stat {
+  display: inline;
+  flex: none;
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  animation: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-secondary);
+}
+#modal-round-end .round-stat + .round-stat::before {
+  content: "·";
+  margin: 0 8px;
+  color: var(--fg-tertiary);
+}
+
+/* Score: one slim row (head to head only) */
+#modal-round-end .round-scoreboard { gap: 8px; }
+#modal-round-end .rs-player {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 12px;
+}
+#modal-round-end .rs-player strong { font-size: 20px; }
+#modal-round-end .rs-divider { font-size: 12px; }
+#modal-round-end .solo-round .round-scoreboard { display: none; }
+
+/* Next word length: label and pills on one row */
+#modal-round-end .next-complexity-box {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+#modal-round-end .next-complexity-box .eyebrow { white-space: nowrap; }
+#modal-round-end .next-length-pills { display: flex; gap: 4px; }
+#modal-round-end .next-len-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+/* Actions: Share, then the way forward */
+#modal-round-end .modal-actions { grid-template-columns: auto 1fr; }
+#modal-round-end #btn-copy-summary { padding-inline: 16px; }
+
+/* Thread: the theme round is only the five words and the choice */
+#modal-round-end .thread-final .word-reveal-box,
+#modal-round-end .thread-final .round-stats,
+#modal-round-end .thread-final.solo-round .round-scoreboard { display: none; }
+#modal-round-end .theme-pending .modal-actions { display: none; }
+
+/* ==========================================================================
+   Continue bar: a round is over and its sheet was closed
+   It takes the keyboard's place, which has nothing to do until the next word.
+   ========================================================================== */
+body.round-over-closed .keyboard-dock { display: none; }
+.round-over-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 8px 12px max(14px, env(safe-area-inset-bottom));
+  padding: 12px 12px 12px 16px;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--grad-brand) border-box;
+  box-shadow: var(--shadow-soft);
+  animation: coverRise 420ms var(--ease-out) both;
+}
+.round-over-bar.hidden { display: none; }
+.rob-copy { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.rob-copy strong { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rob-copy span { font-size: 13px; color: var(--fg-secondary); }
+.round-over-bar .btn { flex: none; height: 44px; padding: 0 18px; gap: 6px; }
+@media (min-width: 600px) { .round-over-bar { width: min(560px, calc(100% - 24px)); margin-inline: auto; } }
+
+/* The Thread strip reopens the sheet too */
+#thread-strip.reopens { cursor: pointer; }
+#thread-strip.reopens .ts-slot.upcoming:first-of-type,
+#thread-strip.reopens .ts-slot.upcoming { outline: 1px dashed color-mix(in oklab, var(--grad-a) 45%, transparent); outline-offset: -1px; }
+
+/* Buttons never wrap their labels */
+.btn { white-space: nowrap; }
+#modal-round-end .modal-actions .btn { min-width: 0; }
+#modal-round-end #btn-next-round span { overflow: hidden; text-overflow: ellipsis; }
+
+/* ==========================================================================
+   Random match
+   ========================================================================== */
+.random-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+  padding: 12px 12px 12px 14px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--grad-brand) border-box;
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-out);
+}
+.random-card:active { transform: scale(0.985); }
+.random-card.hidden { display: none; }
+.rc-icon {
+  width: 36px; height: 36px; flex: none;
+  border-radius: 10px;
+  display: grid; place-items: center;
+  color: #fff;
+  background: var(--grad-brand);
+}
+.rc-icon .i { width: 18px; height: 18px; }
+.rc-copy { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
+.rc-copy strong { font-size: 15px; font-weight: 600; white-space: nowrap; }
+.rc-copy .live-count { padding: 0; border: 0; font-size: 12px; }
+.rc-action {
+  display: inline-flex; align-items: center; gap: 4px; flex: none;
+  height: 34px; padding: 0 14px;
+  border-radius: 999px;
+  background: var(--fg); color: var(--bg);
+  font-size: 14px; font-weight: 600;
+}
+.rc-action .i { width: 14px; height: 14px; }
+
+/* The wait sheet */
+.match-card { align-items: center; text-align: center; }
+.match-card .modal-title { padding-right: 0; }
+.match-card .modal-desc { max-width: 320px; margin-top: -6px; }
+.match-tiles { display: flex; gap: 6px; margin: 8px 0 4px; }
+.match-tiles i {
+  width: 34px; height: 34px;
+  border-radius: 7px;
+  border: 2px solid var(--tile-empty-border);
+  animation: matchPulse 1.6s var(--ease-out) infinite;
+}
+.match-tiles i:nth-child(2) { animation-delay: 0.12s; }
+.match-tiles i:nth-child(3) { animation-delay: 0.24s; }
+.match-tiles i:nth-child(4) { animation-delay: 0.36s; }
+.match-tiles i:nth-child(5) { animation-delay: 0.48s; }
+@keyframes matchPulse {
+  0%, 100% { background: transparent; border-color: var(--tile-empty-border); transform: none; }
+  30% { background: var(--t-correct); border-color: transparent; transform: translateY(-4px); }
+  55% { background: var(--t-present); border-color: transparent; transform: none; }
+}
+.match-card.idle .match-tiles i { animation-play-state: paused; }
+.match-card .live-count { margin: 0; }
+.match-idle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+.match-idle.hidden { display: none; }
+.match-cancel { align-self: center; min-width: 140px; }
+@media (prefers-reduced-motion: reduce) { .match-tiles i { animation: none; } }
+
+/* The lobby is anchored to the top under its heading, so switching between
+   Solo, Duo, Group and Join never moves the tabs. Tall screens get more
+   room above the heading instead of centring. */
+@media (max-width: 640px) and (min-height: 640px) {
+  .lobby { justify-content: flex-start; padding-top: calc(env(safe-area-inset-top) + clamp(68px, 9dvh, 92px)); }
+}
+@media (min-width: 641px) and (min-height: 720px) {
+  .lobby { justify-content: flex-start; padding-top: clamp(96px, 14dvh, 160px); }
+}
+
+/* ==========================================================================
+   Share your streak
+   ========================================================================== */
+.share-card-sheet { align-items: stretch; gap: 14px; }
+.share-preview {
+  display: grid;
+  place-items: center;
+  margin: 0 auto;
+  height: min(46dvh, 440px);
+  aspect-ratio: 9 / 16;
+  transition: aspect-ratio 0.35s var(--ease-out);
+}
+.share-preview[data-format="post"] { aspect-ratio: 4 / 5; height: min(40dvh, 380px); }
+.share-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 18px;
+  background: #1B1917;
+  box-shadow: 0 18px 50px -20px rgba(24, 16, 30, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  animation: coverRise 420ms var(--ease-out) both;
+}
+.share-format { width: 200px; align-self: center; }
+.share-format > button { min-height: 34px; font-size: 13px; }
+.share-targets { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.share-target {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.st-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  color: var(--fg);
+  transition: transform 0.2s var(--ease-spring);
+}
+.share-target:active .st-icon { transform: scale(0.92); }
+.share-target:hover .st-icon { transform: translateY(-2px); }
+.st-icon .i { width: 22px; height: 22px; }
+.st-instagram { color: #fff; background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+.st-whatsapp { color: #fff; background: #25D366; }
+.st-x { color: #fff; background: #000; }
+:root[data-theme="dark"] .st-x { background: #fff; color: #000; }
+.share-note { margin: 0; text-align: center; font-size: 12px; color: var(--fg-secondary); }
+
+/* ==========================================================================
+   Play style: game tiles
+   Each way to play is a small tilted tile. Unchosen tiles sit blank, like an
+   empty board square; choosing one flips it to its colour, like a reveal.
+   ========================================================================== */
+.conn-cards,
+.conn-cards:is(*) {
+  display: grid;
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.conn-pill.hidden { display: none; }
+.conn-cards .conn-pill {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 6px 12px;
+  text-align: center;
+  min-width: 0;
+}
+.conn-cards .conn-text { align-items: center; gap: 1px; min-width: 0; max-width: 100%; }
+.conn-cards .conn-text strong { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.conn-cards .conn-text span {
+  display: block;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--fg-secondary);
+  white-space: nowrap;
+}
+
+.play-tile {
+  --tilt: -6deg;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  border: 2px solid var(--tile-empty-border);
+  color: var(--fg-tertiary);
+  background: transparent;
+  transform: rotate(var(--tilt));
+  transition: transform 0.3s var(--ease-spring);
+}
+.conn-pill:nth-child(2) .play-tile { --tilt: 5deg; }
+.conn-pill:nth-child(3) .play-tile { --tilt: -4deg; }
+.play-tile .i { width: 20px; height: 20px; stroke-width: 2.2; }
+.conn-pill:hover .play-tile { transform: rotate(0deg) scale(1.05); }
+
+/* Chosen (and always-on tiles, like the cover's): filled with its colour */
+.conn-pill.active .play-tile,
+.play-tile.on {
+  border-color: transparent;
+  color: #fff;
+}
+.conn-pill.active .play-tile { animation: tileFlip 520ms var(--ease-out); }
+.conn-pill.active .pt-c, .play-tile.on.pt-c { background: var(--t-correct); }
+.conn-pill.active .pt-p, .play-tile.on.pt-p { background: var(--t-present); }
+.conn-pill.active .pt-a, .play-tile.on.pt-a { background: var(--t-absent); }
+.conn-pill.active .pt-r, .play-tile.on.pt-r { background: var(--grad-brand); }
+@keyframes tileFlip {
+  0% { transform: rotate(var(--tilt)) rotateX(0); }
+  45% { transform: rotate(var(--tilt)) rotateX(90deg); }
+  100% { transform: rotate(var(--tilt)) rotateX(0); }
+}
+@media (prefers-reduced-motion: reduce) { .conn-pill.active .play-tile { animation: none; } }
+
+/* Random: who's around, under the cards */
+.random-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 2px 2px 0;
+  font-size: 12px;
+  color: var(--fg-secondary);
+}
+.random-note.hidden { display: none; }
+.random-note .live-count { padding: 0; border: 0; }
+.random-note > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Cover: mode icons on small tiles */
+.cover-modes .play-tile { width: 30px; height: 30px; border-radius: 8px; --tilt: 0deg; }
+.cover-modes .play-tile .i { width: 16px; height: 16px; color: #fff; opacity: 1; }
+.cover-modes li:nth-child(odd) .play-tile { --tilt: -5deg; }
+.cover-modes li:nth-child(even) .play-tile { --tilt: 4deg; }
+
+.daily-card.pre-launch, .cover-daily.hidden { display: none; }
+
+/* ==========================================================================
+   Lobby: compact and steady
+   - The start button lives in one fixed place at the bottom of the screen in
+     every mode; only the middle changes.
+   - The Thread and The Insider are one slim "Twist" row, not two cards.
+   - Ladder up and Hard mode are two small switches side by side.
+   ========================================================================== */
+
+/* The start button: fixed to the bottom, on the page colour. The ambient
+   glow fades out just above it, so there's no edge between them. */
+.cta-dock,
+body.lobby-overflow .cta-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  margin: 0;
+  padding: 10px max(16px, calc((100vw - 528px) / 2)) max(14px, env(safe-area-inset-bottom));
+  background-color: var(--bg);
+}
+.cta-dock::before,
+body.lobby-overflow .cta-dock::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 100%;
+  height: 28px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--bg) 0%, transparent), var(--bg));
+}
+body.on-cover .cta-dock,
+body.in-game .cta-dock { display: none; }
+.lobby { padding-bottom: calc(94px + env(safe-area-inset-bottom)); }
+body:not(.in-game):not(.on-cover) {
+  --glow-fade: linear-gradient(to bottom, transparent 0, #000 12%, #000 calc(100% - 210px), transparent calc(100% - 96px));
+}
+body:not(.in-game):not(.on-cover)::before {
+  -webkit-mask-image: var(--glow-fade);
+  mask-image: var(--glow-fade);
+}
+
+/* Twist: one slim row */
+.thread-option, .insider-option { display: none !important; }
+.twist { display: flex; flex-direction: column; gap: 6px; }
+.twist-seg > button { gap: 7px; white-space: nowrap; }
+.twist-seg > button.hidden { display: none; }
+.twist-note { margin: 0 4px; font-size: 12px; color: var(--fg-secondary); }
+.twist-glyph { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+.twist-glyph i { width: 3px; border-radius: 1px; background: currentColor; opacity: 0.85; }
+.tg-classic i { height: 9px; width: 9px; border-radius: 2px; background: var(--t-correct); opacity: 1; }
+.tg-classic i:nth-child(2) { background: var(--t-present); }
+.tg-classic i:nth-child(3) { background: var(--t-absent); }
+.tg-thread i:nth-child(1) { height: 40%; }
+.tg-thread i:nth-child(2) { height: 60%; }
+.tg-thread i:nth-child(3) { height: 80%; }
+.tg-thread i:nth-child(4) { height: 100%; }
+.twist-seg > button.active .tg-thread i { background: var(--t-correct); opacity: 1; }
+
+/* Ladder up + Hard mode: two small switches, side by side */
+.toggle-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  border-top: 0;
+  margin-top: 0;
+}
+.toggle-row {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  gap: 8px;
+}
+.toggle-row strong { font-size: 14px; white-space: nowrap; }
+.toggle-row div > span { display: none; }
+.thread-on .toggle-list { grid-template-columns: 1fr; }
+
+/* Players: label and count on one line */
+.multi-count-wrap {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.multi-count-wrap .config-header { flex-direction: column; align-items: flex-start; gap: 0; }
+.multi-count-wrap .count-pills { display: flex; gap: 4px; }
+.multi-count-wrap .count-pill { width: 34px; height: 34px; padding: 0; }
+
+/* Pass and play names: the player's colour dot sits inside the field, and
+   the "Player N" label is for screen readers only, so each row is half as tall. */
+.local-names-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.local-names-grid .field-group { position: relative; gap: 0; }
+.local-names-grid .field-group label {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  overflow: hidden;
+  font-size: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.local-names-grid .field-group label .dot { position: absolute; inset: 0; margin: 0; width: 10px; height: 10px; }
+.local-names-grid .field-group input { height: 42px; padding-left: 30px; font-size: 15px; }
+
+/* Shorter phones (Safari with its bars): slimmer play-style cards. */
+@media (max-width: 640px) and (max-height: 740px) {
+  .conn-cards .conn-pill { padding: 9px 6px 8px; gap: 5px; }
+  .conn-cards .conn-text span { display: none; }
+  .conn-cards .conn-text strong { font-size: 13px; }
+  .play-tile { width: 30px; height: 30px; border-radius: 8px; }
+  .play-tile .i { width: 16px; height: 16px; }
+}
+
+/* ==========================================================================
+   Invite sheet
+   ========================================================================== */
+#modal-share .modal-card { gap: 14px; }
+.invite-code-tiles { display: flex; justify-content: center; gap: 6px; }
+.invite-code-tiles i {
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  border-radius: 9px;
+  font-style: normal; font-weight: 700; font-size: 20px;
+  color: #fff;
+  background: var(--t-correct);
+  animation: cmFlip 600ms var(--ease-out) both;
+}
+.invite-code-tiles i.p { background: var(--t-present); }
+.invite-code-tiles i.a { background: var(--t-absent); }
+.st-messages { color: #fff; background: #0A84FF; }
+.st-telegram { color: #fff; background: #229ED9; }
+.st-telegram .i { transform: translateX(-1px); }
+.invite-message { display: flex; flex-direction: column; gap: 6px; }
+.invite-bubble {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 18px 18px 18px 6px;
+  background: var(--surface-2);
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  color: var(--fg);
+}
+#modal-share .share-link-box input { font-size: 13px; }
+
+/* An invitation has its own Join button: hide the setup's start button. */
+body:has(#invite-join-panel:not(.hidden)) .cta-dock { display: none; }
+
+/* Brand marks are filled glyphs, not outline icons. */
+.i-brand { fill: currentColor; stroke: none; }
+.st-icon .i-brand { width: 24px; height: 24px; }
+/* Messages and Telegram marks include their own shape: show them full size
+   in their brand colour, like the apps' icons. */
+.st-icon.st-full { background: none; }
+.st-icon.st-full .i-brand { width: 52px; height: 52px; }
+.st-messages.st-full { color: #34C759; }
+.st-telegram.st-full { color: #26A5E4; }
+.st-telegram .i { transform: none; }
+
+/* ==========================================================================
+   Edges of the screen
+   The ambient glow reaches past the top and bottom of the screen in every
+   mode. Installed on the home screen, iOS can report a height that leaves
+   out the strip behind the home indicator, which left a band of plain
+   colour at the bottom.
+   ========================================================================== */
+body::before {
+  top: calc(-1 * env(safe-area-inset-top));
+  height: calc(100lvh + env(safe-area-inset-top) + env(safe-area-inset-bottom) + 40px);
+}
+
+/* ==========================================================================
+   Installed app (home screen)
+   --vgap is the strip iOS leaves out of the viewport (measured in the head
+   script). Full-height screens grow by it, and anything pinned to the
+   bottom moves down by it, so controls sit on the real bottom edge.
+   The header sits clear of the soft blur iOS adds under the status bar.
+   ========================================================================== */
+html.is-app {
+  --app-top: calc(env(safe-area-inset-top) + 22px);
+  --app-bottom: max(10px, calc(env(safe-area-inset-bottom) - 6px));
+}
+html.is-app body::before { height: calc(100lvh + var(--vgap, 0px) + env(safe-area-inset-top) + 40px); }
+html.is-app .app-shell { min-height: calc(100dvh + var(--vgap, 0px)); }
+html.is-app .cover { height: calc(100dvh + var(--vgap, 0px)); padding-top: calc(var(--app-top) + 46px); padding-bottom: var(--app-bottom); }
+html.is-app body.in-game { height: calc(100dvh + var(--vgap, 0px)); }
+html.is-app .chrome,
+html.is-app body.in-game .chrome { padding-top: var(--app-top); }
+html.is-app .lobby { min-height: calc(100dvh + var(--vgap, 0px)); }
+html.is-app .cta-dock,
+html.is-app body.lobby-overflow .cta-dock { bottom: calc(-1 * var(--vgap, 0px)); padding-bottom: var(--app-bottom); }
+html.is-app .keyboard-dock { padding-bottom: var(--app-bottom); }
+html.is-app .round-over-bar { margin-bottom: var(--app-bottom); }
+html.is-app .modal-backdrop { bottom: calc(-1 * var(--vgap, 0px)); }
+html.is-app .modal-card { padding-bottom: var(--app-bottom); }
+html.is-app #modal-round-end .modal-card { --sheet-pad-b: var(--app-bottom); }
+html.is-app .toast-stack { top: calc(var(--app-top) + 60px); }
+
+/* ==========================================================================
+   Phones: setup sits low, near the start button and your thumb
+   ========================================================================== */
+@media (max-width: 640px) {
+  .lobby { justify-content: flex-end; min-height: 100dvh; }
+  html.is-app .lobby { padding-bottom: calc(94px + var(--app-bottom)); }
+}
+
+/* ==========================================================================
+   Entering and leaving a game: a calm crossfade. The scale and blur made
+   the fixed header and the background glow shift for a moment.
+   ========================================================================== */
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.28s; animation-timing-function: ease; }
+@keyframes vtOut { to { opacity: 0; } }
+@keyframes vtIn { from { opacity: 0; } }
+
+/* ==========================================================================
+   Add to Home Screen sheet
+   ========================================================================== */
+.install-card { align-items: flex-start; }
+.install-icon { width: 64px; height: 64px; border-radius: 15px; box-shadow: var(--shadow-soft); }
+.install-steps { list-style: none; margin: 4px 0 8px; padding: 0; display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.install-steps li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.45; color: var(--fg-secondary); }
+.install-steps b { color: var(--fg); font-weight: 600; }
+.install-steps .i { width: 15px; height: 15px; vertical-align: -2px; color: var(--fg); }
+.install-n {
+  width: 26px; height: 26px; flex: none;
+  display: grid; place-items: center;
+  border-radius: 7px;
+  font-size: 13px; font-weight: 700;
+  color: #fff;
+  background: var(--t-correct);
+}
+.install-steps li:nth-child(2) .install-n { background: var(--t-present); }
+.install-steps li:nth-child(3) .install-n { background: var(--t-absent); }
+.install-card .btn-lg { width: 100%; }
+
+/* ==========================================================================
+   Setup on phones: centred between the header and the start button, so
+   spare space is shared above and below instead of piling up on one side.
+   ========================================================================== */
+@media (max-width: 640px) {
+  /* Tabs at the top, the start button fixed at the bottom, and whatever
+     the chosen mode needs centred in the space between them. */
+  .lobby { justify-content: flex-start; }
+  #lobby-setup-panel { flex: 1; display: flex; flex-direction: column; }
+  #lobby-setup-panel > .mode-tabs { flex: none; }
+  #lobby-setup-panel > .panels { margin-top: auto; }
+  /* An empty spacer after the content takes the other half of the space. */
+  #lobby-setup-panel::after { content: ""; flex: none; height: 0; margin-top: auto; }
+}
+
+/* Solo: your week of Daily Threads */
+.solo-week { display: flex; flex-direction: column; gap: 10px; }
+.sw-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.sw-streak { font-size: 13px; font-weight: 500; color: var(--fg-secondary); }
+.sw-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.sw-day { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.sw-day em { font-style: normal; font-size: 11px; font-weight: 600; color: var(--fg-tertiary); }
+.sw-day.today em { color: var(--fg); }
+.sw-day i {
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  border: 2px solid var(--tile-empty-border);
+}
+.sw-day.today i { border-color: var(--tile-filled-border); }
+.sw-day i.named, .sw-day i.played { border-color: transparent; color: #fff; }
+.sw-day i.named { background: var(--t-correct); }
+.sw-day i.played { background: var(--t-present); }
+.sw-day i .i { width: 16px; height: 16px; stroke-width: 2.6; }
+
+/* Join: a big, easy code field, and a way on without a code */
+.join-code-big {
+  height: 60px !important;
+  font-family: var(--font-mono);
+  font-size: 24px !important;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.join-code-big::placeholder { color: var(--fg-tertiary); opacity: 0.5; }
+.join-random {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.join-random:hover { background: var(--hover-bg); }
+.join-random .play-tile { width: 32px; height: 32px; border-radius: 8px; --tilt: -5deg; }
+.join-random .play-tile .i { width: 16px; height: 16px; }
+.jr-copy { display: flex; flex-direction: column; flex: 1; line-height: 1.3; }
+.jr-copy strong { font-size: 14px; font-weight: 600; }
+.jr-copy span { font-size: 12px; color: var(--fg-secondary); }
+.join-random > .i { color: var(--fg-secondary); }
+
+/* ==========================================================================
+   Solo streak card
+   The week is a row of game tiles, like a guess, and milestones are small
+   tiles you unlock. The streak number sits on its own, big and calm.
+   ========================================================================== */
+.solo-week { display: none; }
+.streak-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: color-mix(in oklab, var(--surface) 70%, transparent);
+}
+.st-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.st-count { display: flex; align-items: center; gap: 10px; flex: 1 1 0; min-width: 0; }
+.st-count strong {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--fg-tertiary);
+  transition: color 0.3s ease;
+}
+.st-count strong.lit { color: var(--t-correct); }
+.st-count > span { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
+.st-count b { font-size: 14px; font-weight: 600; color: var(--fg); }
+.st-count em { font-style: normal; font-size: 12px; line-height: 1.3; color: var(--fg-secondary); }
+
+/* Milestones you unlock */
+.st-badges { display: flex; gap: 4px; flex: none; align-self: flex-start; }
+.st-badge {
+  width: 26px; height: 26px;
+  display: grid; place-items: center;
+  border-radius: 6px;
+  font-size: 11px; font-weight: 700;
+  color: var(--fg-tertiary);
+  border: 1.5px dashed var(--tile-empty-border);
+}
+.st-badge.won { border: 0; color: #fff; background: var(--t-correct); }
+.st-badge.next { border: 1.5px solid var(--t-present); color: var(--fg); }
+
+/* The week, as a guess */
+.st-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.st-tile {
+  aspect-ratio: 1;
+  display: grid; place-items: center;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--fg-tertiary);
+  border: 2px solid var(--tile-empty-border);
+  position: relative;
+}
+.st-tile.c, .st-tile.p, .st-tile.a { border-color: transparent; color: #fff; }
+.st-tile.c { background: var(--t-correct); }
+.st-tile.p { background: var(--t-present); }
+.st-tile.a { background: var(--t-absent); opacity: 0.55; }
+.st-tile.blank { opacity: 0.5; }
+.st-tile.today { border-color: var(--tile-filled-border); color: var(--fg); }
+.st-tile.today::after {
+  content: "";
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  width: 12px; height: 2px;
+  margin-left: -6px;
+  border-radius: 1px;
+  background: var(--fg);
+  animation: stCaret 1.1s steps(1) infinite;
+}
+@keyframes stCaret { 50% { opacity: 0; } }
+.st-tile.flip { animation: stFlip 560ms var(--ease-out) both; }
+@keyframes stFlip {
+  0% { transform: rotateX(0); filter: saturate(0); }
+  45% { transform: rotateX(90deg); }
+  100% { transform: rotateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-tile.today::after, .st-tile.flip { animation: none; }
+}
+
+/* Never scroll sideways on a phone. "clip" keeps sticky and fixed parts working. */
+html, body { overflow-x: clip; }
+
+/* =========================================================
+   Hints and giving up
+   ========================================================= */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Tool pills: say what they do */
+.action-pill.giveup-pill { gap: 6px; padding: 0 11px; font-size: 13px; }
+
+
+
+
+@keyframes hintPop { 30% { transform: scale(1.1); } 60% { transform: scale(0.97); } }
+.giveup-pill { color: var(--fg-secondary); }
+@media (max-width: 360px) {
+  .giveup-pill span { display: none; }
+  .action-pill.giveup-pill { width: 32px; padding: 0; justify-content: center; }
+}
+
+/* Hint tray: each hint opens with a small numbered tile, like a letter */
+
+
+
+
+
+
+
+
+
+
+
+@keyframes hintFlip {
+  0% { transform: rotateX(90deg) scale(0.8); background: var(--tag-bg); }
+  50% { transform: rotateX(0) scale(1.12); }
+  100% { transform: none; }
+}
+@keyframes hintText { from { opacity: 0; transform: translateX(-6px); filter: blur(3px); } }
+
+
+/* The letter hint lands on the board with a glow */
+.tile.hint-ghost.ghost-in { animation: ghostIn 0.7s var(--ease-out); }
+@keyframes ghostIn {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.08); box-shadow: 0 0 0 4px color-mix(in oklab, var(--t-correct) 35%, transparent); }
+}
+
+/* Give-up sheet */
+.giveup-card { text-align: center; align-items: center; }
+.giveup-tiles { display: flex; justify-content: center; gap: 5px; margin: 6px 0 2px; }
+.giveup-tiles i {
+  width: 30px; height: 30px; border-radius: 6px;
+  border: 2px solid var(--tile-empty-border, var(--border));
+  display: grid; place-items: center;
+  animation: giveupTile 0.5s var(--ease-out) var(--d) both;
+}
+.giveup-tiles i::after { content: "?"; font-style: normal; font-weight: 700; font-size: 14px; color: var(--fg-tertiary); }
+@keyframes giveupTile { from { transform: translateY(8px) rotateX(70deg); opacity: 0; } }
+.giveup-next {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; text-align: left;
+  padding: 12px 14px; border-radius: 14px;
+  border: 1.5px dashed color-mix(in oklab, var(--t-present) 60%, var(--border));
+  background: color-mix(in oklab, var(--t-present) 8%, transparent);
+}
+.gn-num {
+  flex: none; width: 30px; height: 30px; border-radius: 7px;
+  display: grid; place-items: center;
+  font-weight: 700; color: #fff; background: var(--t-present);
+  animation: gnWiggle 2.4s var(--ease-out) 0.6s infinite;
+}
+@keyframes gnWiggle { 0%, 80%, 100% { transform: none; } 85% { transform: rotate(-8deg); } 90% { transform: rotate(6deg); } 95% { transform: rotate(-3deg); } }
+.gn-text { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+.gn-text b { font-size: 14px; font-weight: 600; }
+.gn-text span { font-size: 13px; color: var(--fg-secondary); }
+.gn-lock { color: var(--fg-tertiary); flex: none; }
+.giveup-actions { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 4px; }
+.giveup-actions .btn { width: 100%; }
+.giveup-keep { height: 40px; }
+@media (prefers-reduced-motion: reduce) {
+  .gn-num, .giveup-tiles i, .tile.hint-ghost { animation: none; }
+}
+@media (max-width: 440px) {
+
+
+  .action-pill.giveup-pill { padding: 0 10px; gap: 5px; }
+}
+
+/* How to play, NYT-style */
+.help-lede { margin: -4px 0 0; font-size: 17px; color: var(--fg); }
+.help-rules { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--fg-secondary); }
+.help-sub { margin: 4px 0 -4px; font-size: 13px; font-weight: 600; color: var(--fg); }
+.help-tile.flip { animation: helpFlip 0.46s var(--ease-out); }
+@keyframes helpFlip { 0% { transform: rotateX(0); } 50% { transform: rotateX(90deg); } 100% { transform: rotateX(0); } }
+.help-bullets li { display: flex; gap: 10px; align-items: flex-start; }
+.help-bullets li .i { flex: none; margin-top: 2px; color: var(--fg-tertiary); }
+
+/* Stats */
+.stats-nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; width: 100%; }
+.stats-nums.small { grid-template-columns: repeat(3, 1fr); }
+.sn { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.sn b { font-family: var(--font-serif, inherit); font-size: 30px; font-weight: 500; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stats-nums.small .sn b { font-size: 22px; }
+.sn span { font-size: 11px; line-height: 1.25; color: var(--fg-secondary); }
+.stats-sub { margin: 10px 0 2px; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; }
+.stats-dist { display: flex; flex-direction: column; gap: 5px; width: 100%; }
+.sd-row { display: flex; align-items: center; gap: 8px; }
+.sd-n { width: 18px; text-align: right; font-size: 13px; font-weight: 600; color: var(--fg-secondary); font-variant-numeric: tabular-nums; }
+.sd-track { flex: 1; min-width: 0; }
+.sd-bar {
+  display: flex; justify-content: flex-end; align-items: center;
+  width: var(--w); min-width: 22px; height: 22px; padding: 0 7px;
+  border-radius: 4px;
+  background: var(--t-absent, #787c7e);
+  color: #fff; font-size: 12px;
+  transform-origin: left;
+  animation: sdGrow 0.6s var(--ease-out) var(--d) both;
+}
+.sd-bar b { font-weight: 600; }
+.sd-row.last .sd-bar { background: var(--t-correct); }
+@keyframes sdGrow { from { transform: scaleX(0.05); } }
+.stats-empty { margin: 4px 0; font-size: 14px; color: var(--fg-secondary); }
+.stats-daily { width: 100%; }
+.stats-note { margin: 6px 0 0; font-size: 12px; color: var(--fg-tertiary); }
+@media (prefers-reduced-motion: reduce) { .sd-bar, .help-tile.flip { animation: none; } }
+.round-stats-link {
+  align-self: center;
+  display: inline-flex; align-items: center; gap: 6px;
+  margin: -4px auto 0; padding: 6px 12px;
+  border: 0; border-radius: 999px; background: none;
+  font: inherit; font-size: 13px; color: var(--fg-secondary); cursor: pointer;
+}
+@media (hover: hover) { .round-stats-link:hover { background: var(--hover-bg); color: var(--fg); } }
+#streak-card { cursor: pointer; }
+
+/* =========================================================
+   Turn clock, pause and away
+   ========================================================= */
+/* The active player's avatar ring drains with their time. */
+body.timed .duel-hud:not(.multi-mode) .player-card.active-turn .player-avatar {
+  position: relative;
+  box-shadow: 0 6px 18px -6px var(--pc);
+}
+body.timed .duel-hud:not(.multi-mode) .player-card.active-turn .player-avatar::after {
+  content: ""; position: absolute; inset: -4px; border-radius: 50%;
+  background: conic-gradient(var(--pc) calc(var(--tc, 1) * 360deg), color-mix(in oklab, var(--pc) 18%, transparent) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  pointer-events: none;
+}
+
+/* Paused */
+.pause-cover {
+  position: fixed; inset: 0; z-index: 60;
+  display: grid; place-items: center; padding: 24px;
+  background: color-mix(in oklab, var(--bg) 70%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+  backdrop-filter: blur(14px) saturate(1.1);
+  opacity: 0; transition: opacity 0.22s var(--ease-out);
+}
+.pause-cover.open { opacity: 1; }
+.pause-card {
+  width: min(360px, 100%);
+  display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center;
+  transform: translateY(10px) scale(0.98); transition: transform 0.3s var(--ease-out);
+}
+.pause-cover.open .pause-card { transform: none; }
+.pause-tiles { display: flex; gap: 8px; margin-bottom: 4px; }
+.pause-tiles i {
+  width: 18px; height: 52px; border-radius: 6px;
+  background: var(--t-present);
+  animation: pauseBreath 2.4s ease-in-out infinite;
+}
+.pause-tiles i:nth-child(2) { animation-delay: 0.3s; }
+@keyframes pauseBreath { 50% { transform: scaleY(0.86); opacity: 0.75; } }
+.pause-left {
+  margin: 0; padding: 6px 12px; border-radius: 999px;
+  background: var(--tag-bg); color: var(--fg-secondary);
+  font-size: 13px; font-variant-numeric: tabular-nums;
+}
+.pause-left:empty { display: none; }
+.pause-actions { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 6px; }
+.pause-actions .btn { width: 100%; }
+
+.resume-count {
+  position: fixed; inset: 0; z-index: 61;
+  display: grid; place-items: center; pointer-events: none;
+}
+#resume-num {
+  font-family: var(--font-serif, inherit); font-style: italic;
+  font-size: 120px; line-height: 1; color: var(--fg);
+  text-shadow: 0 10px 40px color-mix(in oklab, var(--bg) 60%, transparent);
+}
+#resume-num.go { animation: countIn 0.9s var(--ease-out) both; }
+@keyframes countIn {
+  0% { transform: scale(1.6); opacity: 0; }
+  25% { transform: scale(1); opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: scale(0.85); opacity: 0; }
+}
+
+.away-bar { margin-bottom: 8px; }
+@media (prefers-reduced-motion: reduce) {
+  .pause-tiles i, #resume-num.go, .turn-clock[data-level="danger"] .tc-time { animation: none; }
+}
+
+/* Turn clock: one pill in the tools row. A ring drains around a pause
+   glyph, the time counts down beside it, and a tap pauses the game. */
+.turn-clock {
+  flex: none;
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 34px; padding: 0 11px 0 6px;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--surface); color: var(--fg);
+  font: inherit; cursor: pointer;
+  transition: border-color 0.3s, background 0.2s, transform 0.15s var(--ease-out);
+}
+.turn-clock:active { transform: scale(0.95); }
+.turn-clock:disabled { cursor: default; }
+@media (hover: hover) { .turn-clock:not(:disabled):hover { background: var(--hover-bg); } }
+.tc-ring { position: relative; width: 24px; height: 24px; flex: none; display: grid; place-items: center; }
+.tc-svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.tc-svg circle { fill: none; stroke-width: 2.4; }
+.tc-track { stroke: var(--tag-bg); }
+.tc-arc {
+  stroke: var(--tc-color, var(--t-correct));
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  transition: stroke-dashoffset 0.2s linear, stroke 0.3s;
+}
+.tc-glyph { width: 10px; height: 10px; color: var(--fg-secondary); fill: currentColor; stroke: none; }
+.tc-time {
+  min-width: 31px;
+  font: 600 13px/1 var(--font-mono);
+  font-variant-numeric: tabular-nums; letter-spacing: 0;
+  transition: color 0.3s;
+}
+.turn-clock[data-level="warn"] { border-color: color-mix(in oklab, var(--t-present) 55%, var(--border)); }
+.turn-clock[data-level="warn"] .tc-arc { stroke: var(--t-present); }
+.turn-clock[data-level="warn"] .tc-time { color: var(--t-present); }
+.turn-clock[data-level="danger"] { border-color: color-mix(in oklab, #e5484d 60%, var(--border)); animation: tcPulse 1s ease-in-out infinite; }
+.turn-clock[data-level="danger"] .tc-arc { stroke: #e5484d; }
+.turn-clock[data-level="danger"] .tc-time { color: #e5484d; }
+@keyframes tcPulse { 50% { transform: scale(1.05); } }
+/* With a clock running, it takes the round/guess label's place. */
+body.timed .game-status { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .turn-clock[data-level="danger"] { animation: none; } }
+/* Row markers: centred in their own gutter, with even space either side.
+   The active one pulses inside its own circle instead of glowing outward,
+   so it never touches the tiles or gets clipped by the board's edge. */
+.board-grid { --tag-w: 30px; }
+.board-grid.solo-board { --tag-w: 0px; }
+.row-player-tag { left: calc((var(--tag-w) - 20px) / 2); }
+.row-player-tag.active-row {
+  box-shadow: inset 0 0 0 2px color-mix(in oklab, #fff 40%, transparent);
+  animation: tagIn 0.4s var(--ease-spring) both, tagPulse 2.2s ease-in-out 0.4s infinite;
+}
+@keyframes tagPulse {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(0.86); filter: brightness(1.25); }
+}
+@media (prefers-reduced-motion: reduce) { .row-player-tag.active-row { animation: none; } }
+
+/* Cover: a quiet live count where the credit used to be */
+.cover-live {
+  display: inline-flex; align-items: center; gap: 7px;
+  margin: 0; align-self: center;
+  font-size: 12px; color: var(--fg-tertiary);
+  font-variant-numeric: tabular-nums;
+  animation: panelIn 0.5s var(--ease-out);
+}
+.cover-live.hidden { display: none; }
+.live-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--t-correct);
+  box-shadow: 0 0 0 0 color-mix(in oklab, var(--t-correct) 60%, transparent);
+  animation: liveDot 2.4s ease-out infinite;
+}
+@keyframes liveDot { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--t-correct) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 6px transparent; } }
+@media (prefers-reduced-motion: reduce) { .live-dot, .cover-live { animation: none; } }
+
+/* Settings ends with the designer credit */
+.settings-credit { margin-top: 6px; }
+
+/* =========================================================
+   Never zoomed in by accident
+   iPhone Safari zooms into any field with text under 16px and stays there,
+   and a quick double tap on the board zooms too. Pinching still works.
+   ========================================================= */
+html { touch-action: manipulation; }
+@media (pointer: coarse) {
+  .field-group input,
+  .local-names-grid .field-group input,
+  .share-link-box input,
+  #modal-share .share-link-box input { font-size: 16px; }
+}
+
+/* The Solo tab's stats card used to push the setup past narrow phones. */
+.setup, .setup > *, .tab-panel, .tab-panel > * { min-width: 0; max-width: 100%; }
+.st-row { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+@media (max-width: 374px) { .st-badge { width: 22px; height: 22px; } .st-count strong { font-size: 34px; } }
+
+/* =========================================================
+   Starting clue, and players who stepped away
+   ========================================================= */
+
+
+
+
+
+
+
+@media (prefers-reduced-motion: reduce) { }
+
+.player-card .player-avatar { transition: opacity 0.3s ease, filter 0.3s ease; }
+.player-card.is-away .player-avatar { opacity: 0.45; filter: saturate(0.4); }
+.duel-hud .player-card.is-away .player-sub,
+.duel-hud:not(.multi-mode) .player-card.active-turn.is-away .player-sub { color: var(--fg-secondary); }
+.duel-hud .player-card.is-away .player-sub::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--t-present);
+}
+.roster-chip.is-away .roster-dot { opacity: 0.45; }
+.roster-away { font-size: 11px; color: var(--fg-secondary); }
+.round-away { margin: 0; text-align: center; font-size: 12px; color: var(--fg-secondary); }
+.round-away.hidden { display: none; }
+
+/* Settings switches: two equal columns that never push past the sheet. */
+#modal-settings .toggle-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#modal-settings .toggle-row > div { min-width: 0; }
+
+/* Groups on a phone: the clock takes the turn line's place, and the lit chip
+   shows whose turn it is. Screen readers still hear the line. */
+@media (max-width: 640px) {
+  body.timed .duel-hud.multi-mode ~ .action-strip .turn-banner,
+  body.timed .action-strip:has(.turn-clock:not(.hidden)) .turn-banner {
+    position: absolute; width: 1px; height: 1px; min-width: 0; padding: 0; margin: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  body.timed .action-strip .turn-clock { margin-right: auto; }
+}
+
+/* =========================================================
+   Clue cards
+   The starting clue is dealt face up; the three hints wait face down.
+   Purple to orange means "a clue"; green keeps its meaning from the board:
+   this letter, in this spot.
+   ========================================================= */
+.clues { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 6px 0 2px; }
+.clue-deck {
+  --cc-h: 56px;
+  display: flex; justify-content: center; gap: 8px;
+  max-width: 100%;
+  perspective: 700px;
+}
+.cc {
+  position: relative; flex: none;
+  width: 44px; height: var(--cc-h);
+  padding: 0; border: 0; background: none; color: inherit; font: inherit;
+}
+.cc.wide { flex: 0 1 auto; width: auto; min-width: 0; }
+.cc-in {
+  display: grid; width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateY(0);
+}
+.cc.down .cc-in { transform: rotateY(180deg); }
+.cc-front, .cc-back {
+  grid-area: 1 / 1; min-width: 0;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 12px;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.cc em { font-style: normal; font-size: 11px; line-height: 1.2; }
+.cc .i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Face down */
+.cc-back {
+  flex-direction: column; gap: 3px;
+  transform: rotateY(180deg);
+  color: var(--fg-tertiary);
+  border: 1.5px dashed var(--tile-empty-border);
+  background: var(--surface);
+}
+.cc.down { transform: rotate(calc((var(--i) - 2) * 2deg)); transition: transform 0.35s var(--ease-spring); }
+.cc.down:not(.next) .cc-back .i { width: 15px; height: 15px; opacity: 0.55; }
+.cc.next { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cc.next .cc-back {
+  color: var(--fg);
+  border: 1.5px solid transparent;
+  background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--grad-brand) border-box;
+}
+@media (hover: hover) { .cc.next:hover { transform: translateY(-4px) rotate(0); } }
+.cc.next:active { transform: scale(0.94); }
+.cc:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 12px; }
+
+/* Face up */
+.cc-front { background: var(--surface); border: 1px solid var(--border); }
+.cc.wide .cc-front { gap: 10px; padding: 0 16px 0 9px; justify-content: flex-start; }
+.cc-icon {
+  flex: none; width: 38px; height: 38px;
+  display: grid; place-items: center;
+  border-radius: 9px; color: #fff; background: var(--grad-brand);
+  transform: rotate(-5deg);
+}
+.cc-icon.is-letter { background: var(--t-correct); font-size: 20px; font-weight: 700; }
+.cc-text { display: flex; flex-direction: column; min-width: 0; text-align: left; }
+.cc-text strong { font-size: 16px; font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cc-text em { font-size: 12px; color: var(--fg-secondary); }
+.cc.letter .cc-front { flex-direction: column; gap: 1px; color: #fff; background: var(--t-correct); border-color: transparent; }
+.cc-letter { font-size: 21px; font-weight: 700; line-height: 1.05; }
+.cc-glyph { display: grid; color: #fff; }
+.cc.up:not(.wide):not(.letter) .cc-front { background: var(--grad-brand); border-color: transparent; }
+
+.clue-line {
+  margin: 0; max-width: 44ch; padding: 0 12px;
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 15px; line-height: 1.35; text-align: center; text-wrap: balance;
+}
+.clue-line.hidden { display: none; }
+.clue-line.in { animation: panelIn 0.5s var(--ease-out) 0.3s both; }
+
+/* Motion: dealt in one by one, then turned over */
+.cc.deal { animation: ccDeal 0.5s var(--ease-out) calc(var(--i) * 70ms) backwards; }
+@keyframes ccDeal { from { opacity: 0; translate: 60px -14px; rotate: 12deg; } }
+.cc.turn .cc-in { animation: ccTurn 0.65s var(--ease-out) backwards; }
+.cc.deal.turn .cc-in { animation-delay: 0.45s; }
+@keyframes ccTurn {
+  from { transform: rotateY(180deg); }
+  45% { transform: rotateY(80deg) scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc.deal, .cc.turn .cc-in, .clue-line.in { animation: none; }
+  .cc.down { transition: none; }
+}
+@media (max-height: 700px) {
+  .clue-deck { --cc-h: 48px; }
+  .cc { width: 40px; }
+  .cc-icon { width: 32px; height: 32px; }
+  .clue-line { font-size: 14px; }
+}

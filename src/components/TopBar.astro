@@ -5,14 +5,15 @@ interface Props {
 }
 const { showSearch = true } = Astro.props;
 
-const navItems = [
+const navItems: { label: string; href: string; mobile?: boolean }[] = [
   { label: "home", href: "/" },
   { label: "case studies", href: "/case-studies" },
-  { label: "projects", href: "/projects" },
   { label: "work experience", href: "/work" },
+  { label: "résumé", href: "/resume" },
+  { label: "projects", href: "/projects" },
+  { label: "about", href: "/about" },
   { label: "blog", href: "/blog" },
   { label: "ideas", href: "/ideas" },
-  { label: "about", href: "/about" },
 ];
 ---
 
@@ -79,6 +80,7 @@ const navItems = [
         <a
           class:list={["nav-link", item.mobile === false && "nav-link-desktop-only"]}
           href={item.href}
+          aria-current={Astro.url.pathname.replace(/\/$/, "") === item.href.replace(/\/$/, "") ? "page" : undefined}
           style={`--i: ${i}`}
         >
           {item.label}
@@ -539,14 +541,14 @@ const navItems = [
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: clamp(20px, 3vw, 32px);
+    gap: clamp(13px, 2.5dvh, 25px);
   }
   .nav-link {
     position: relative;
     font-family: var(--font-serif);
     font-style: italic;
     font-weight: 500;
-    font-size: clamp(2rem, 4vw, 2.5rem);
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
     line-height: 1;
     color: var(--fg);
     text-decoration: none;

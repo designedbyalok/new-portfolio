@@ -27,9 +27,9 @@ export async function GET(context: APIContext) {
   const posts = await getAllPosts();
 
   const lines: string[] = [
-    "# Alok Kumar — Product Designer",
+    "# Alok Kumar | Product Designer",
     "",
-    "> Alok Kumar is a product designer simplifying digital healthcare, based in Pune, India. He has been a Product Designer at Fold Health since June 2023, designing for Primary & Chronic Care — clinical workflows, an automation rule-builder, and the design system behind them. Before that he was the founding designer at Banyan Cloud (enterprise cloud security), where he built and open-sourced the Roots Design System. He has a background in Computer Science (B.E., Anna University), and integrates design and development to deliver holistic, impactful solutions.",
+    "> Alok Kumar is a product designer simplifying digital healthcare, based in Pune, India. He has been a Product Designer at Fold Health since June 2023, designing for Primary & Chronic Care, including clinical workflows, an automation rule-builder, and the design system behind them. Before that he was the founding designer at Banyan Cloud (enterprise cloud security), where he built and open-sourced the Roots Design System. He has a background in Computer Science (B.E., Anna University), and integrates design and development to deliver holistic, impactful solutions.",
     "",
     "## Work Experience",
     "",
@@ -59,15 +59,15 @@ export async function GET(context: APIContext) {
     "",
     "## Reading",
     "",
-    `- [Books](${abs("/books")}): The bookshelf — what Alok is reading, has finished, and recommends.`,
+    `- [Books](${abs("/books")}): The bookshelf: what Alok is reading, has finished, and recommends.`,
     ...books.map(
       (b) =>
-        `- [${b.title}](${abs(`/books/${b.slug}`)}): ${b.metadata.author} — ${b.metadata.status}.`,
+        `- [${b.title}](${abs(`/books/${b.slug}`)}): ${b.metadata.author} (${b.metadata.status}).`,
     ),
     "",
     "## Cinema",
     "",
-    `- [Films](${abs("/films")}): The film log — what Alok has watched and rated.`,
+    `- [Films](${abs("/films")}): The film log: what Alok has watched and rated.`,
     ...films.map(
       (f) =>
         `- [${f.title} (${f.metadata.year})](${abs(`/films/${f.slug}`)})${f.metadata.director ? `: dir. ${f.metadata.director}` : ""}.`,
@@ -82,7 +82,7 @@ export async function GET(context: APIContext) {
     "",
     "## Meta",
     "",
-    `- [About](${abs("/about")}): Off-screen — photos, music, books, and small obsessions.`,
+    `- [About](${abs("/about")}): Off-screen: photos, music, books, and small obsessions.`,
     `- [Resume](${abs("/resume")}): Full resume with experience, skills, and education.`,
     `- [Resume PDF](${abs("/Alok_Kumar_Resume.pdf")}): Downloadable PDF resume.`,
     `- [Search](${abs("/search")}): Search everything on the site.`,

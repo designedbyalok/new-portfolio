@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" id="meta-viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" id="meta-theme-color" content="#F5F5F0" />
+  <meta name="description" content="A free word guessing game. Take turns on one shared board with a friend, in a group of up to eight, or solo. Nothing to install, no sign-up." />
+
+  <!-- Share previews (Open Graph / X) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Guesswork" />
+  <meta property="og:title" content="Guesswork: a word guessing game to play with friends" />
+  <meta property="og:description" content="Take turns on one shared board. Play live with a friend, in a group or solo. Free, with no sign-up." />
+  <meta property="og:url" content="https://guesswork.designedbyalok.com/" />
+  <meta property="og:image" content="https://guesswork.designedbyalok.com/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="GUESSWORK spelled in green, yellow and grey board tiles: a word game you play in turns" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Guesswork: a word guessing game to play with friends" />
+  <meta name="twitter:description" content="Take turns on one shared board. Play live with a friend, in a group or solo. Free, with no sign-up." />
+  <meta name="twitter:image" content="https://guesswork.designedbyalok.com/og.png" />
+  <link rel="canonical" href="https://guesswork.designedbyalok.com/" />
+
+  <!-- Facts for search engines -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "VideoGame",
+    "WebApplication"
+  ],
+  "name": "Guesswork",
+  "url": "https://guesswork.designedbyalok.com/",
+  "description": "A free word guessing game. Take turns on one shared board with a friend, in a group of up to eight, or solo. Nothing to install, no sign-up.",
+  "image": "https://guesswork.designedbyalok.com/og.png",
+  "genre": [
+    "Word game",
+    "Puzzle game"
+  ],
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "gamePlatform": "Web browser",
+  "playMode": [
+    "SinglePlayer",
+    "MultiPlayer"
+  ],
+  "numberOfPlayers": {
+    "@type": "QuantitativeValue",
+    "minValue": 1,
+    "maxValue": 8
+  },
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Alok Kumar",
+    "url": "https://designedbyalok.com"
+  }
+}
+  </script>
+
+  <!-- Installable web app -->
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="application-name" content="Guesswork" />
+  <meta name="apple-mobile-web-app-title" content="Guesswork" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180" />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/averia-serif-libre-latin-700-italic.woff2" crossorigin />
+  <title>Guesswork: a word guessing game to play with friends</title>
+  <!-- Resolve the theme before first paint (same keys/values as the portfolio). -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var theme = saved === "light" || saved === "dark" ? saved : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        // Browser bars (status bar, Safari toolbar) take the page colour from the first paint.
+        document.getElementById("meta-theme-color").setAttribute("content", theme === "dark" ? "#1B1917" : "#F5F5F0");
+      } catch (e) {}
+      // Start, and come back, at full width. On iPhone and iPad a maximum scale
+      // only stops Safari zooming by itself (pinching still works); Android
+      // would lose pinch zoom, so there it is set for a moment and removed.
+      try {
+        var vp = document.getElementById("meta-viewport");
+        var base = vp.getAttribute("content");
+        var locked = base + ", maximum-scale=1";
+        var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        if (ios) vp.setAttribute("content", locked);
+        var unzoom = function () {
+          if (!window.visualViewport || visualViewport.scale <= 1.01) return;
+          vp.setAttribute("content", base + ", minimum-scale=1, maximum-scale=1");
+          setTimeout(function () { vp.setAttribute("content", ios ? locked : base); }, 300);
+        };
+        addEventListener("pageshow", function () { setTimeout(unzoom, 50); });
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "visible") setTimeout(unzoom, 50);
+        });
+      } catch (e) {}
+      // Installed on an iPhone home screen, iOS can report a viewport that is
+      // shorter than the screen by the status bar's height, while the page
+      // still starts under the status bar. Measure the missing strip so the
+      // layout (and anything pinned to the bottom) can reach the real edge.
+      try {
+        var standalone = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+        if (standalone) {
+          document.documentElement.classList.add("is-app");
+          var measure = function () {
+            var portrait = window.innerHeight > window.innerWidth;
+            var screenH = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+            var gap = Math.max(0, Math.min(90, screenH - window.innerHeight));
+            document.documentElement.style.setProperty("--vgap", gap + "px");
+          };
+          measure();
+          // Only on rotation: typing opens the keyboard, which also shrinks the viewport.
+          addEventListener("orientationchange", function () { setTimeout(measure, 300); });
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="/look.js"></script>
+  <link rel="stylesheet" href="/paper/styles.css" />
+</head>
+<body>
+  <!-- On an iPhone, fill the screen behind Safari's bars too: see park() in look.js. -->
+  <script>Look.park();</script>
+  <!-- Feather icons (same set + 1.5 stroke as designedbyalok.com) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-chevron-left" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
+      <symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></symbol>
+      <symbol id="i-bar-chart" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+      <symbol id="i-life-buoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/><line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/></symbol>
+      <!-- Lucide "lightbulb" (ISC), same stroke style as the Feather set -->
+      <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+      <symbol id="i-skip" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></symbol>
+      <symbol id="i-delete" viewBox="0 0 24 24"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></symbol>
+      <symbol id="i-enter" viewBox="0 0 24 24"><polyline points="9 10 4 15 9 20"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+      <symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></symbol>
+      <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></symbol>
+      <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.89"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></symbol>
+      <symbol id="i-logo" viewBox="0 0 800 800"><rect width="800" height="800" rx="176" fill="#060807"/><g fill="#fff" stroke="none"><path d="M459.3 193.8H487.3V345.8H563.7V372.6H459.3V193.8Z"/><path d="M280.6 590.5C266.7 582.5 256 571.3 248 557.4C240 543.5 236.2 528 236.2 511.5C236.2 495 239.9 479.5 248 465.6C255.9 452 267.1 440.6 280.6 432.5C309 416.1 344 416.1 372.5 432.5C386.4 440.5 397.1 451.7 405.1 465.6C413.1 479.5 416.9 494.4 416.9 511.5C416.9 528.1 413.2 543.5 405.1 557.4C397 571.3 386.4 582.5 372.5 590.5C358.6 598.5 343.7 602.3 326.6 602.3C309.5 602.3 294 598.5 280.6 590.5ZM358.1 568.1C367.6 562.7 375.4 554.7 380.5 545.1C385.8 535.5 388.5 524.3 388.5 511.5C388.5 498.7 385.8 487.5 380.5 477.9C375.3 468.3 367.6 460.3 358.1 454.9C348.5 449.6 337.6 446.8 326.6 446.9C315.6 446.8 304.7 449.5 295.1 454.9C285.6 460.3 277.8 468.3 272.7 477.9C267 488.2 264.1 499.8 264.2 511.5C264.2 524.3 266.9 535.5 272.7 545.2C278 554.7 285.8 562.6 295.1 568.2C304.7 573.5 315.6 576.3 326.6 576.2C337.6 576.7 348.6 573.9 358.1 568.1Z"/><path d="M458.5 497.8V538.2L472.9 521.3L528.5 601.8H562.9V600.2L491.7 499.8L557.3 424.5V423H522.5"/><path d="M311.7 229.8L317.7 247.8L336.5 301H283.3L274.1 327H346.1L362.1 372.5H392.9L325.7 193.8"/><path d="M458.5 497.8V538.2L472.9 521.3L528.5 601.8H562.9V600.2L491.7 499.8L557.3 424.5V423H522.5L458.5 497.8Z"/></g></symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></symbol>
+      <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+      <symbol id="i-x-logo" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+      <!-- Brand marks from Simple Icons (CC0). -->
+      <symbol id="i-brand-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+      <symbol id="i-brand-imessage" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.285 0A5.273 5.273 0 0 0 0 5.285v13.43A5.273 5.273 0 0 0 5.285 24h13.43A5.273 5.273 0 0 0 24 18.715V5.285A5.273 5.273 0 0 0 18.715 0ZM12 4.154a8.809 7.337 0 0 1 8.809 7.338A8.809 7.337 0 0 1 12 18.828a8.809 7.337 0 0 1-2.492-.303A8.656 7.337 0 0 1 5.93 19.93a9.929 7.337 0 0 0 1.54-2.155 8.809 7.337 0 0 1-4.279-6.283A8.809 7.337 0 0 1 12 4.154"/></symbol>
+      <symbol id="i-brand-telegram" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol>
+      <symbol id="i-brand-instagram" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+      <symbol id="i-brand-x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- The lobby's start button: one fixed place at the bottom in every mode.
+       It sits outside the animated setup panel so "fixed" means the screen. -->
+  <div class="cta-dock">
+    <button id="btn-start-game" class="btn btn-primary btn-lg btn-cta" type="button">
+      <span id="btn-start-label">Create a room</span>
+      <svg class="i"><use href="#i-arrow-right"/></svg>
+    </button>
+  </div>
+
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <div id="app" class="app-shell">
+    <!-- Fixed chrome, mirroring the portfolio: circular frosted buttons in the corners -->
+    <header class="chrome">
+      <div class="chrome-group">
+        <a id="btn-portfolio" class="chrome-btn" href="https://designedbyalok.com/ideas" aria-label="Back to designedbyalok.com" title="Back to ideas">
+          <svg class="i"><use href="#i-chevron-left"/></svg>
+        </a>
+        <button id="btn-cover" class="chrome-btn hidden" type="button" aria-label="Back to the start" title="Back to the start">
+          <svg class="i"><use href="#i-chevron-left"/></svg>
+        </button>
+        <button id="btn-home" class="chrome-btn hidden" type="button" aria-label="Back to lobby" title="Back to lobby">
+          <svg class="i"><use href="#i-chevron-left"/></svg>
+        </button>
+        <button id="btn-help" class="chrome-btn" type="button" aria-label="How to play" title="How to play">
+          <svg class="i"><use href="#i-help"/></svg>
+        </button>
+      </div>
+
+      <div class="brand-wrap" role="img" aria-label="Guesswork">
+        <span class="brand-title brand-mark">
+          <span class="bm-tiles"><i class="bm-c">G</i><i class="bm-a">U</i><i class="bm-p">E</i><i class="bm-c">S</i><i class="bm-c">S</i><i class="bm-a">W</i><i class="bm-c">O</i><i class="bm-p">R</i><i class="bm-c">K</i></span>
+        </span>
+        <span id="header-subtitle" class="brand-subtitle"></span>
+      </div>
+
+      <div class="chrome-group">
+        <button id="btn-share-modal" class="chrome-btn hidden" type="button" aria-label="Invite players" title="Invite players">
+          <svg class="i"><use href="#i-user-plus"/></svg>
+        </button>
+        <button id="btn-history" class="chrome-btn hidden" type="button" aria-label="Match history" title="Match history">
+          <svg class="i"><use href="#i-bar-chart"/></svg>
+        </button>
+        <button id="btn-theme" class="chrome-btn theme-btn" type="button" aria-label="Toggle theme" title="Toggle theme">
+          <svg class="i sun-icon"><use href="#i-sun"/></svg>
+          <svg class="i moon-icon"><use href="#i-moon"/></svg>
+        </button>
+        <button id="btn-settings" class="chrome-btn" type="button" aria-label="Settings" title="Settings">
+          <svg class="i"><use href="#i-sliders"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-shell">
+      <!-- COVER: the first thing a visitor sees. No scroll, ever. -->
+      <section id="cover-view" class="cover hidden" aria-labelledby="cover-title">
+        <div class="cover-inner">
+          <div class="cover-hero">
+            <p class="cover-eyebrow">A word game, turn by turn</p>
+            <h1 id="cover-title" class="cover-mark" aria-label="Guesswork">
+              <span class="cm-row" aria-hidden="true"><i class="cm-c">G</i><i class="cm-a">U</i><i class="cm-p">E</i><i class="cm-c">S</i><i class="cm-c">S</i></span>
+              <span class="cm-row" aria-hidden="true"><i class="cm-a">W</i><i class="cm-c">O</i><i class="cm-p">R</i><i class="cm-c">K</i></span>
+            </h1>
+            <p class="cover-pitch">One shared board, one turn each. <br />No guess limit.</p>
+          </div>
+
+          <div class="cover-demo" aria-hidden="true">
+            <div class="cd-row" data-demo-row="0">
+              <span class="cd-who" style="--who: var(--p1)">A</span>
+              <span class="cd-tiles"><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="cd-row" data-demo-row="1">
+              <span class="cd-who" style="--who: var(--p2)">M</span>
+              <span class="cd-tiles"><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <span class="cd-score">+1 Maya</span>
+          </div>
+
+          <ul class="cover-modes" aria-label="Ways to play">
+            <li><span class="play-tile on pt-c"><svg class="i"><use href="#i-user"/></svg></span><span><strong>Solo</strong><em>Just you</em></span></li>
+            <li><span class="play-tile on pt-p"><svg class="i"><use href="#i-users"/></svg></span><span><strong>Duo</strong><em>Head to head</em></span></li>
+            <li><span class="play-tile on pt-a"><svg class="i"><use href="#i-link"/></svg></span><span><strong>Group</strong><em>Up to 8 players</em></span></li>
+            <li><span class="cm-thread" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span><strong>The Thread</strong><em>5 words, 1 theme</em></span></li>
+            <li><span class="play-tile on pt-r"><svg class="i"><use href="#i-eye"/></svg></span><span><strong>The Insider</strong><em>A secret saboteur</em></span></li>
+            <li><span class="play-tile on pt-c"><svg class="i"><use href="#i-calendar"/></svg></span><span><strong>Daily Thread</strong><em>Same for all</em></span></li>
+          </ul>
+
+          <div class="cover-actions">
+            <button id="btn-enter" class="btn btn-primary btn-lg cover-enter" type="button">
+              <span>Enter the game</span><svg class="i"><use href="#i-arrow-right"/></svg>
+            </button>
+            <button id="btn-cover-daily" class="cover-daily" type="button">
+              <svg class="i"><use href="#i-calendar"/></svg><span id="cover-daily-label">Play today's Daily Thread</span>
+            </button>
+          </div>
+
+          <!-- Live count: only shown when someone else is playing. -->
+          <p id="cover-live" class="cover-live hidden" aria-live="polite"><i class="live-dot" aria-hidden="true"></i><span id="cover-live-text"></span></p>
+        </div>
+      </section>
+      <!-- LOBBY -->
+      <section id="lobby-view" class="lobby">
+        <h1 class="visually-hidden">Guesswork</h1>
+
+        <!-- Invite banner (shown when ?room=CODE is in the URL) -->
+        <div id="invite-join-panel" class="invite-join-panel hidden">
+          <span id="invite-eyebrow" class="eyebrow">You're invited</span>
+          <div class="invite-code-row">
+            <span class="invite-label">Room</span>
+            <strong id="invite-room-code" class="mono">------</strong>
+          </div>
+          <p id="invite-room-meta" class="invite-meta">Loading room details…</p>
+          <div class="field-group">
+            <label for="invite-player-name">Your name</label>
+            <input id="invite-player-name" enterkeyhint="done" type="text" maxlength="20" placeholder="Enter your name" autocomplete="nickname" />
+          </div>
+          <div class="invite-actions">
+            <button id="btn-join-invited" class="btn btn-primary btn-lg" type="button">
+              <span>Join and play</span><svg class="i"><use href="#i-arrow-right"/></svg>
+            </button>
+            <button id="btn-cancel-invite" class="btn btn-ghost" type="button">Start a new game instead</button>
+          </div>
+        </div>
+
+        <!-- Setup -->
+        <div id="lobby-setup-panel" class="setup animate a4">
+          <!-- Daily Thread: one shared thread a day -->
+
+          <div class="segmented mode-tabs" role="tablist" aria-label="Game mode">
+            <span class="glider" aria-hidden="true"></span>
+            <button class="mode-tab" data-tab="solo" role="tab" aria-selected="false" type="button">
+              <svg class="i"><use href="#i-user"/></svg><span>Solo</span>
+            </button>
+            <button class="mode-tab active" data-tab="duo" role="tab" aria-selected="true" type="button">
+              <svg class="i"><use href="#i-users"/></svg><span>Duo</span>
+            </button>
+            <button class="mode-tab" data-tab="multi" role="tab" aria-selected="false" type="button">
+              <svg class="i"><use href="#i-users"/></svg><span>Group</span>
+            </button>
+            <button class="mode-tab" data-tab="join" role="tab" aria-selected="false" type="button">
+              <svg class="i"><use href="#i-link"/></svg><span>Join</span>
+            </button>
+          </div>
+
+          <div class="panels">
+            <!-- Solo -->
+            <div id="tab-solo" class="tab-panel">
+              <button id="daily-card" class="daily-card" type="button"></button>
+              <div class="streak-card" aria-label="Your Daily Thread streak. Tap for your stats" role="button" tabindex="0" id="streak-card">
+                <div class="st-head">
+                  <div class="st-count">
+                    <strong id="st-num">0</strong>
+                    <span><b id="st-label">day streak</b><em id="st-nudge">Play today to start one</em></span>
+                  </div>
+                  <div id="st-badges" class="st-badges" aria-label="Streak milestones"></div>
+                </div>
+                <div id="st-row" class="st-row" aria-label="This week"></div>
+              </div>
+              <div class="field-group">
+                <label for="solo-p1-name">Your name</label>
+                <input id="solo-p1-name" type="text" maxlength="20" placeholder="You" autocomplete="nickname" />
+              </div>
+            </div>
+
+            <!-- Duo & Group -->
+            <div id="tab-group" class="tab-panel active">
+              <div id="multi-count-wrap" class="section multi-count-wrap hidden">
+                <div class="config-header">
+                  <span class="eyebrow">Players</span>
+                  <span id="multi-count-badge" class="config-sub">3 players</span>
+                </div>
+                <div class="count-pills" role="radiogroup" aria-label="Number of players">
+                  <button type="button" class="count-pill active" data-count="3">3</button>
+                  <button type="button" class="count-pill" data-count="4">4</button>
+                  <button type="button" class="count-pill" data-count="5">5</button>
+                  <button type="button" class="count-pill" data-count="6">6</button>
+                  <button type="button" class="count-pill" data-count="7">7</button>
+                  <button type="button" class="count-pill" data-count="8">8</button>
+                </div>
+              </div>
+
+              <div class="section">
+                <span class="eyebrow">How you're playing</span>
+                <div class="conn-cards" role="radiogroup" aria-label="Play style">
+                  <button type="button" class="conn-pill active" data-conn="online">
+                    <span class="play-tile pt-c"><svg class="i"><use href="#i-link"/></svg></span>
+                    <span class="conn-text"><strong>Share a link</strong><span>Own devices</span></span>
+                  </button>
+                  <button type="button" class="conn-pill" data-conn="local">
+                    <span class="play-tile pt-p"><svg class="i"><use href="#i-smartphone"/></svg></span>
+                    <span class="conn-text"><strong>Pass and play</strong><span>One screen</span></span>
+                  </button>
+                  <button type="button" class="conn-pill" data-conn="random">
+                    <span class="play-tile pt-r"><svg class="i"><use href="#i-shuffle"/></svg></span>
+                    <span class="conn-text"><strong>Random</strong><span>Someone new</span></span>
+                  </button>
+                </div>
+                <p id="random-note" class="random-note hidden"><span id="live-count" class="live-count"><i aria-hidden="true"></i><span>Checking who's online</span></span><span>We'll pair you with the next player</span></p>
+              </div>
+
+              <div id="group-online-names" class="field-group">
+                <label for="online-p1-name"><span class="dot" style="--c: var(--p1)"></span>Your name</label>
+                <input id="online-p1-name" enterkeyhint="done" type="text" maxlength="20" placeholder="e.g. Alex" autocomplete="nickname" />
+              </div>
+
+              <div id="group-local-names" class="local-names-grid hidden"></div>
+            </div>
+
+            <!-- Join -->
+            <div id="tab-join" class="tab-panel">
+              <div class="field-group join-code-group">
+                <label for="join-code-input">Room code from your friend</label>
+                <input id="join-code-input" type="text" maxlength="6" placeholder="K7M9P2" class="code-input join-code-big" autocapitalize="characters" autocomplete="off" spellcheck="false" />
+              </div>
+              <div class="field-group">
+                <label for="join-p2-name">Your name</label>
+                <input id="join-p2-name" type="text" maxlength="20" placeholder="e.g. Maya" autocomplete="nickname" />
+              </div>
+              <button id="btn-join-random" class="join-random" type="button">
+                <span class="play-tile on pt-r"><svg class="i"><use href="#i-shuffle"/></svg></span>
+                <span class="jr-copy"><strong>No code?</strong><span>Play someone random instead</span></span>
+                <svg class="i i-sm"><use href="#i-arrow-right"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Word length & rules -->
+          <div id="shared-create-options" class="section complexity-config">
+            <div class="twist">
+              <div class="segmented twist-seg" role="radiogroup" aria-label="Twist">
+                <span class="glider" aria-hidden="true"></span>
+                <button type="button" class="active" data-twist="classic"><span class="twist-glyph tg-classic" aria-hidden="true"><i></i><i></i><i></i></span>Classic</button>
+                <button type="button" data-twist="thread"><span class="twist-glyph tg-thread" aria-hidden="true"><i></i><i></i><i></i><i></i></span>The Thread</button>
+                <button type="button" data-twist="insider"><svg class="i i-sm"><use href="#i-eye"/></svg>Insider</button>
+              </div>
+              <p id="twist-note" class="twist-note">One word a round, with no guess limit.</p>
+            </div>
+            <label class="thread-option" for="opt-thread">
+              <span class="thread-glyph" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="thread-copy">
+                <strong>The Thread</strong>
+                <span>5 words, 4 → 8 letters, one hidden theme. Name it for +2.</span>
+              </span>
+              <span class="switch">
+                <input id="opt-thread" type="checkbox" />
+                <span class="switch-track"></span>
+              </span>
+            </label>
+
+            <label id="insider-option" class="thread-option insider-option hidden" for="opt-insider">
+              <span class="insider-glyph" aria-hidden="true"><svg class="i"><use href="#i-eye"/></svg></span>
+              <span class="thread-copy">
+                <strong>The Insider</strong>
+                <span>One player secretly knows the word. Spot them for points.</span>
+              </span>
+              <span class="switch">
+                <input id="opt-insider" type="checkbox" />
+                <span class="switch-track"></span>
+              </span>
+            </label>
+
+            <div class="config-header length-config">
+              <span class="eyebrow">Word length</span>
+              <span id="complexity-desc" class="config-sub">5 letters · Classic</span>
+            </div>
+            <div id="lobby-length-pills" class="length-pills" role="radiogroup" aria-label="Word length">
+              <button type="button" class="length-pill" data-len="4"><strong>4</strong><span>Warm-up</span></button>
+              <button type="button" class="length-pill active" data-len="5"><strong>5</strong><span>Classic</span></button>
+              <button type="button" class="length-pill" data-len="6"><strong>6</strong><span>Tricky</span></button>
+              <button type="button" class="length-pill" data-len="7"><strong>7</strong><span>Expert</span></button>
+              <button type="button" class="length-pill" data-len="8"><strong>8</strong><span>Master</span></button>
+            </div>
+
+            <div class="toggle-list">
+              <label id="row-ladder" class="toggle-row">
+                <div>
+                  <strong>Ladder up</strong>
+                  <span>Add a letter every round, 4 → 8</span>
+                </div>
+                <span class="switch">
+                  <input id="opt-progressive" type="checkbox" checked />
+                  <span class="switch-track"></span>
+                </span>
+              </label>
+              <label class="toggle-row">
+                <div>
+                  <strong>Hard mode</strong>
+                  <span>Revealed letters must be reused</span>
+                </div>
+                <span class="switch">
+                  <input id="opt-hardmode" type="checkbox" />
+                  <span class="switch-track"></span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- GAME -->
+      <section id="game-view" class="game hidden">
+        <div id="waiting-invite-bar" class="waiting-invite-bar hidden">
+          <div class="waiting-invite-info">
+            <span class="pulse-dot"></span>
+            <span>Waiting for players · Code <strong id="bar-room-code" class="mono">------</strong></span>
+          </div>
+          <div class="waiting-invite-actions">
+            <button id="btn-copy-link-bar" class="btn btn-sm btn-primary" type="button"><svg class="i"><use href="#i-link"/></svg>Copy link</button>
+            <button id="btn-copy-code-bar" class="btn btn-sm btn-outline" type="button">Code</button>
+          </div>
+        </div>
+
+        <!-- Two-player scoreboard -->
+        <div class="duel-hud" aria-label="Scoreboard">
+          <div class="players-strip">
+            <div id="card-p1" class="player-card player-1">
+              <span id="avatar-p1" class="player-avatar">1</span>
+              <div class="player-name-wrap">
+                <button id="edit-name-p1" type="button" class="player-name-btn" title="Rename">
+                  <span id="name-p1" class="player-name">Player 1</span>
+                </button>
+                <span id="status-p1" class="player-sub">Waiting</span>
+              </div>
+            </div>
+
+            <div class="round-center-badge">
+              <span id="badge-round" class="round-tag">R1</span>
+              <div class="vs-score" aria-label="Score">
+                <span id="score-p1" class="player-score p1">0</span>
+                <span class="vs" aria-hidden="true">vs</span>
+                <span id="score-p2" class="player-score p2">0</span>
+              </div>
+              <span id="badge-attempts" class="attempts-tag">Guess 1</span>
+            </div>
+
+            <div id="card-p2" class="player-card player-2">
+              <span id="avatar-p2" class="player-avatar">2</span>
+              <div class="player-name-wrap">
+                <button id="edit-name-p2" type="button" class="player-name-btn" title="Rename">
+                  <span id="name-p2" class="player-name">Waiting…</span>
+                </button>
+                <span id="status-p2" class="player-sub">Invite pending</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="duel-meter" aria-hidden="true">
+            <div id="duel-meter-p1" class="duel-meter-fill p1" style="width: 50%"></div>
+            <div id="duel-meter-p2" class="duel-meter-fill p2" style="width: 50%"></div>
+          </div>
+
+          <div id="multi-roster" class="multi-roster hidden"></div>
+        </div>
+
+        <!-- The Thread: five slots that fill in as each word is solved -->
+        <div id="thread-strip" class="thread-strip hidden" aria-label="The Thread"></div>
+
+        <!-- The Insider: your role this round -->
+        <div id="insider-strip" class="insider-strip hidden" aria-live="polite"></div>
+
+        <div class="action-strip">
+          <!-- Turn clock: the ring drains, the time counts down, and a tap pauses. -->
+          <button id="turn-clock" class="turn-clock hidden" type="button" title="Pause the game" aria-label="Pause the game">
+            <span class="tc-ring" aria-hidden="true">
+              <svg class="tc-svg" viewBox="0 0 24 24"><circle class="tc-track" cx="12" cy="12" r="10" pathLength="100"/><circle id="tc-arc" class="tc-arc" cx="12" cy="12" r="10" pathLength="100"/></svg>
+              <svg class="i tc-glyph"><use href="#i-pause"/></svg>
+            </span>
+            <span class="tc-time" id="tc-time">1:15</span>
+          </button>
+          <span id="game-status" class="game-status hidden"></span>
+          <div id="turn-banner" class="turn-banner turn-p1">
+            <span id="turn-banner-dot" class="turn-dot"></span>
+            <span id="turn-banner-text">Your turn</span>
+            <span id="typing-indicator" class="typing-indicator hidden"></span>
+          </div>
+
+          <div class="game-actions">
+            <button id="btn-complexity" class="action-pill" type="button" title="Word length">
+              <span id="complexity-pill-label">4L</span><svg class="i i-sm"><use href="#i-chevron-down"/></svg>
+            </button>
+            <button id="btn-giveup" class="action-pill giveup-pill" type="button" title="Give up and see the word">
+              <svg class="i i-sm"><use href="#i-flag"/></svg><span>Give up</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Clue cards: the starting clue, then three hints to turn over. -->
+        <div class="clues">
+          <div id="clue-deck" class="clue-deck" role="group" aria-label="Clues"></div>
+          <p id="clue-line" class="clue-line hidden"></p>
+          <span id="clue-live" class="sr-only" aria-live="polite"></span>
+        </div>
+
+        <div class="board-viewport" id="board-viewport">
+          <div id="board-grid" class="board-grid" style="--cols: 5;"></div>
+        </div>
+
+        <!-- Shown when a round is over and its sheet was closed: always a way on. -->
+        <div id="away-bar" class="round-over-bar away-bar hidden">
+          <span class="rob-copy"><strong>You're being skipped</strong><span>You missed two turns in a row</span></span>
+          <button id="btn-im-back" class="btn btn-primary" type="button"><span>I'm back</span></button>
+        </div>
+        <div id="round-over-bar" class="round-over-bar hidden">
+          <span class="rob-copy"><strong id="rob-title">Round over</strong><span id="rob-sub">See the result and keep going</span></span>
+          <button id="btn-round-continue" class="btn btn-primary" type="button"><span>Continue</span><svg class="i"><use href="#i-arrow-right"/></svg></button>
+        </div>
+        <div class="keyboard-dock">
+          <div id="key-preview-bubble" class="key-preview-bubble hidden" aria-hidden="true">A</div>
+          <section id="keyboard" class="keyboard" aria-label="On-screen keyboard">
+            <div class="kb-row">
+              <button class="kb-key" data-key="Q">Q</button><button class="kb-key" data-key="W">W</button><button class="kb-key" data-key="E">E</button><button class="kb-key" data-key="R">R</button><button class="kb-key" data-key="T">T</button><button class="kb-key" data-key="Y">Y</button><button class="kb-key" data-key="U">U</button><button class="kb-key" data-key="I">I</button><button class="kb-key" data-key="O">O</button><button class="kb-key" data-key="P">P</button>
+            </div>
+            <div class="kb-row">
+              <div class="kb-spacer"></div>
+              <button class="kb-key" data-key="A">A</button><button class="kb-key" data-key="S">S</button><button class="kb-key" data-key="D">D</button><button class="kb-key" data-key="F">F</button><button class="kb-key" data-key="G">G</button><button class="kb-key" data-key="H">H</button><button class="kb-key" data-key="J">J</button><button class="kb-key" data-key="K">K</button><button class="kb-key" data-key="L">L</button>
+              <div class="kb-spacer"></div>
+            </div>
+            <div class="kb-row">
+              <button id="kb-enter" class="kb-key kb-wide kb-enter" data-key="ENTER">Enter</button>
+              <button class="kb-key" data-key="Z">Z</button><button class="kb-key" data-key="X">X</button><button class="kb-key" data-key="C">C</button><button class="kb-key" data-key="V">V</button><button class="kb-key" data-key="B">B</button><button class="kb-key" data-key="N">N</button><button class="kb-key" data-key="M">M</button>
+              <button class="kb-key kb-wide kb-back" data-key="BACKSPACE" aria-label="Backspace">
+                <svg class="i"><use href="#i-delete"/></svg>
+              </button>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ROUND END -->
+  <div id="modal-round-end" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="round-end-title">
+    <div class="modal-card">
+      <span class="sheet-handle" aria-hidden="true"></span>
+      <button class="modal-close" data-close-modal="modal-round-end" aria-label="Close" type="button"><svg class="i"><use href="#i-x"/></svg></button>
+      <span id="round-end-badge" class="eyebrow round-end-badge">Round complete</span>
+      <h2 id="round-end-title" class="modal-title">Alex cracked it</h2>
+      <div class="word-reveal-box">
+        <div id="round-end-word" class="revealed-word">PLANET</div>
+        <div id="round-end-meta" class="revealed-meta">Space · Noun</div>
+        <p id="round-end-hint" class="revealed-hint">Large spherical world orbiting a star</p>
+      </div>
+
+      <button id="btn-round-stats" class="round-stats-link hidden" type="button"><svg class="i i-sm"><use href="#i-bar-chart"/></svg><span>Your stats</span></button>
+
+      <div id="round-scoreboard" class="round-scoreboard">
+        <div class="rs-player p1"><span id="rs-p1-name">Player 1</span><strong id="rs-p1-score">1</strong></div>
+        <div id="rs-divider" class="rs-divider">vs</div>
+        <div id="rs-p2-box" class="rs-player p2"><span id="rs-p2-name">Player 2</span><strong id="rs-p2-score">0</strong></div>
+      </div>
+      <div id="multi-round-board" class="multi-round-board hidden"></div>
+
+      <div id="thread-panel" class="thread-panel hidden" aria-live="polite"></div>
+      <div id="insider-panel" class="thread-panel insider-panel hidden" aria-live="polite"></div>
+
+      <div class="next-complexity-box">
+        <span class="eyebrow">Next word length</span>
+        <div id="next-length-pills" class="next-length-pills">
+          <button type="button" class="next-len-btn" data-len="4">4</button>
+          <button type="button" class="next-len-btn" data-len="5">5</button>
+          <button type="button" class="next-len-btn" data-len="6">6</button>
+          <button type="button" class="next-len-btn" data-len="7">7</button>
+          <button type="button" class="next-len-btn" data-len="8">8</button>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btn-copy-summary" class="btn btn-outline" type="button" title="Share the result as coloured squares, without the word"><svg class="i"><use href="#i-share"/></svg>Share</button>
+        <button id="btn-next-round" class="btn btn-primary btn-cta" type="button"><span>Next round</span><svg class="i"><use href="#i-arrow-right"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHARE -->
+  <div id="modal-share" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+    <div class="modal-card">
+      <span class="sheet-handle" aria-hidden="true"></span>
+      <button class="modal-close" data-close-modal="modal-share" aria-label="Close" type="button"><svg class="i"><use href="#i-x"/></svg></button>
+      <h2 id="share-modal-title" class="modal-title">Invite your players</h2>
+      <p id="invite-desc" class="modal-desc">Send it anywhere. They join with their own name, and turns go round live.</p>
+      <div id="modal-room-code" class="invite-code-tiles" role="img" aria-label="Room code"></div>
+      <div class="share-targets invite-targets">
+        <button type="button" class="share-target" data-invite="whatsapp"><span class="st-icon st-whatsapp"><svg class="i i-brand"><use href="#i-brand-whatsapp"/></svg></span>WhatsApp</button>
+        <button type="button" class="share-target" data-invite="messages"><span class="st-icon st-messages st-full"><svg class="i i-brand"><use href="#i-brand-imessage"/></svg></span>Messages</button>
+        <button type="button" class="share-target" data-invite="telegram"><span class="st-icon st-telegram st-full"><svg class="i i-brand"><use href="#i-brand-telegram"/></svg></span>Telegram</button>
+        <button type="button" class="share-target" data-invite="instagram"><span class="st-icon st-instagram"><svg class="i i-brand"><use href="#i-brand-instagram"/></svg></span>Instagram</button>
+        <button type="button" class="share-target" data-invite="more"><span class="st-icon"><svg class="i"><use href="#i-more"/></svg></span>More</button>
+      </div>
+      <div class="invite-message">
+        <span class="eyebrow">Your message</span>
+        <p id="invite-message-text" class="invite-bubble"></p>
+      </div>
+      <div class="share-link-box">
+        <input id="modal-share-url" type="text" readonly inputmode="none" aria-label="Invite link" />
+        <button id="btn-copy-modal-url" class="btn btn-primary" type="button"><svg class="i"><use href="#i-copy"/></svg>Copy</button>
+      </div>
+      <div id="lan-share-wrap" class="share-link-box hidden">
+        <input id="modal-lan-url" type="text" readonly inputmode="none" aria-label="Wi-Fi link" />
+        <button id="btn-copy-lan-url" class="btn btn-outline" type="button"><svg class="i"><use href="#i-wifi"/></svg>Wi-Fi</button>
+      </div>
+      <p id="lan-share-note" class="modal-note hidden">Use the Wi-Fi link for a phone on the same network.</p>
+    </div>
+  </div>
+
+  <!-- SHARE YOUR STREAK -->
+  <div id="modal-streak" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="share-title">
+    <div class="modal-card share-card-sheet">
+      <span class="sheet-handle" aria-hidden="true"></span>
+      <button class="modal-close" data-close-modal="modal-streak" aria-label="Close" type="button"><svg class="i"><use href="#i-x"/></svg></button>
+      <h2 id="share-title" class="modal-title">Share your streak</h2>
+      <div class="share-preview" data-format="story">
+        <img id="share-image" alt="Your Guesswork streak card" />
+      </div>
+      <div class="segmented share-format" role="radiogroup" aria-label="Card format">
+        <span class="glider" aria-hidden="true"></span>
+        <button type="button" class="seg-btn active" data-format="story">Story</button>
+        <button type="button" class="seg-btn" data-format="post">Post</button>
+      </div>
+      <div class="share-targets">
+        <button type="button" class="share-target" data-target="instagram"><span class="st-icon st-instagram"><svg class="i i-brand"><use href="#i-brand-instagram"/></svg></span>Instagram</button>
+        <button type="button" class="share-target" data-target="whatsapp"><span class="st-icon st-whatsapp"><svg class="i i-brand"><use href="#i-brand-whatsapp"/></svg></span>WhatsApp</button>
+        <button type="button" class="share-target" data-target="x"><span class="st-icon st-x"><svg class="i i-brand"><use href="#i-brand-x"/></svg></span>X</button>
+        <button type="button" class="share-target" data-target="save"><span class="st-icon"><svg class="i"><use href="#i-download"/></svg></span>Save</button>
+        <button type="button" class="share-target" data-target="more"><span class="st-icon"><svg class="i"><use href="#i-more"/></svg></span>More</button>
+      </div>
+      <p class="share-note">Anyone who taps your link lands on today's thread.</p>
+    </div>
+  </div>
+
+  <!-- ADD TO HOME SCREEN (iOS and browsers without an install prompt) -->
+  <div id="modal-install" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="install-title">
+    <div class="modal-card install-card">
+      <span class="sheet-handle" aria-hidden="true"></span>
+      <button class="modal-close" data-close-modal="modal-install" aria-label="Close" type="button"><svg class="i"><use href="#i-x"/></svg></button>
+      <img class="install-icon" src="/icons/apple-touch-icon.png" alt="" width="64" height="64" />
+      <h2 id="install-title" class="modal-title">Add Guesswork to your Home Screen</h2>
+      <p class="modal-desc">It opens full screen, like an app, and your streak is one tap away.</p>
+      <ol class="install-steps">
+        <li><span class="install-n">1</span><span id="install-step-1">Tap the <b>Share</b> button <svg class="i i-sm"><use href="#i-share"/></svg> in Safari. On iOS 26 it's inside the <b>•••</b> menu.</span></li>
+        <li><span class="install-n">2</span><span>Scroll down and choose <b>Add to Home Screen</b>.</span></li>
+        <li><span class="install-n">3</span><span>Tap <b>Add</b>, then open Guesswork from your home screen.</span></li>
+      </ol>
+      <button class="btn btn-primary btn-lg" data-close-modal="modal-install" type="button"><span>Got it</span></button>
+    </div>
+  </div>
+
+  <!-- PAUSED: covers the board for everyone until someone resumes -->
+  <div id="pause-cover" class="pause-cover hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+    <div class="pause-card">
+      <div class="pause-tiles" aria-hidden="true"><i></i><i></i></div>
+      <h2 id="pause-title" class="modal-title">Paused</h2>
+      <p id="pause-desc" class="modal-desc">Alok paused the game.</p>
+      <p id="pause-left" class="pause-left"></p>
+      <div class="pause-actions">
+        <button id="btn-resume" class="btn btn-primary btn-lg" type="button"><svg class="i"><use href="#i-play"/></svg><span>Resume</span></button>
+        <button id="btn-skip-turn" class="btn btn-outline btn-lg hidden" type="button"><svg class="i"><use href="#i-skip"/></svg><span>Skip their turn</span></button>
+        <button id="btn-stall-reveal" class="btn btn-outline btn-lg hidden" type="button"><svg class="i"><use href="#i-flag"/></svg><span>Reveal the word</span></button>
+      </div>
+    </div>
+  </div>
+  <div id="resume-count" class="resume-count hidden" aria-live="assertive"><span id="resume-num">3</span></div>
+
+  <!-- GIVE UP: a nudge toward a hint first -->
+  <div id="modal-giveup" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="giveup-title">
+    <div class="modal-card giveup-card">
+      <span class="sheet-handle" aria-hidden="true"></span>
+      <button class="modal-close" data-close-modal="modal-giveup" aria-label="Close" type="button"><svg class="i"><use href="#i-x"/></svg></button>
+      <div class="giveup-tiles" id="giveup-tiles" aria-hidden="true"></div>
+      <h2 id="giveup-title" class="modal-title">Give up on this word?</h2>
+      <p id="giveup-desc" class="modal-desc"></p>
+      <div id="giveup-next" class="giveup-next hidden">
+        <span class="gn-num" id="giveup-next-num">2</span>
+        <span class="gn-text"><b id="giveup-next-label">Word clue</b><span id="giveup-next-sub">A short definition of the word</span></span>
+        <svg class="i i-sm gn-lock"><use href="#i-lock"/></svg>
+      </div>
+      <div class="giveup-actions">
+        <button id="btn-giveup-hint" class="btn btn-primary btn-lg" type="button"><svg class="i"><use href="#i-bulb"/></svg><span>Use a hint instead</span></button>
+        <button id="btn-giveup-confirm" class="btn btn-outline btn-lg giveup-confirm" type="button"><svg class="i"><use href="#i-flag"/></svg><span>Give up and reveal</span></button>
+        <button class="btn btn-ghost giveup-keep" data-close-modal="modal-giveup" type="button"><span>Keep guessing</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RANDOM MATCH -->
+  <div id="modal-match" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="match-title">
+    <div class="modal-card match-card">
+      <span class="sheet-handle" aria-hidden="true"></span>
+      <div class="match-tiles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <h2 id="match-title" class="modal-title">Finding a player</h2>
+      <p id="match-desc" class="modal-desc">You'll be paired with the next person who's looking. A duo, turn by turn.</p>
+      <p id="match-live" class="live-count"><i aria-hidden="true"></i><span>Checking who's online</span></p>
+      <div id="match-idle" class="match-idle hidden">
+        <button id="btn-match-invite" class="btn btn-outline" type="button"><svg class="i"><use href="#i-link"/></svg>Invite a friend</button>
+        <button id="btn-match-solo" class="btn btn-outline" type="button"><svg class="i"><use href="#i-user"/></svg>Play solo</button>
+      </div>
+      <button id="btn-match-cancel" class="btn btn-ghost match-cancel" type="button">Cancel</button>
+    </div>
+  </div>
+
+  <!-- HOW TO PLAY -->
+  <div id="modal-help" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+    <div class="modal-card">
+      <span class="sheet-handle" aria-hidden="true"></span>
+      <button class="modal-close" data-close-modal="modal-help" aria-label="Close" type="button"><svg class="i"><use href="#i-x"/></svg></button>
+      <h2 id="help-modal-title" class="modal-title">How to play</h2>
+      <p class="help-lede">Guess the word. There's no limit on tries.</p>
+      <ul class="help-rules">
+        <li>Each guess must be a real word of the right length. Five letters to start; you can pick four to eight.</li>
+        <li>The colour of the tiles changes to show how close your guess was.</li>
+      </ul>
+      <h3 class="help-sub">Examples</h3>
+      <div class="help-examples">
+        <div class="help-row">
+          <div class="help-tiles"><span class="help-tile" data-flip="t-correct">W</span><span class="help-tile">E</span><span class="help-tile">A</span><span class="help-tile">R</span><span class="help-tile">Y</span></div>
+          <p><strong>W</strong> is in the word and in the right spot.</p>
+        </div>
+        <div class="help-row">
+          <div class="help-tiles"><span class="help-tile">P</span><span class="help-tile" data-flip="t-present">I</span><span class="help-tile">L</span><span class="help-tile">L</span><span class="help-tile">S</span></div>
+          <p><strong>I</strong> is in the word but in the wrong spot.</p>
+        </div>
+        <div class="help-row">
+          <div class="help-tiles"><span class="help-tile">V</span><span class="help-tile">A</span><span class="help-tile">G</span><span class="help-tile" data-flip="t-absent">U</span><span class="help-tile">E</span></div>
+          <p><strong>U</strong> is not in the word in any spot.</p>
+        </div>
+      </div>
+      <ul class="help-bullets">
+        <li><svg class="i i-sm"><use href="#i-compass"/></svg><span><strong>Where to start?</strong> Every round opens with a free clue, like Nature or Food.</span></li>
+        <li><svg class="i i-sm"><use href="#i-bulb"/></svg><span><strong>Stuck?</strong> Turn over the hint cards above the board: the first letter, a description, then one more letter. Or give up to see the word.</span></li>
+        <li><svg class="i i-sm"><use href="#i-users"/></svg><span><strong>Playing together?</strong> Everyone shares one board and takes a turn each. Each row shows who played it.</span></li>
+        <li><svg class="i i-sm"><use href="#i-calendar"/></svg><span><strong>Every day</strong> there's a new Daily Thread: five words that share a hidden theme. It changes at midnight.</span></li>
+      </ul>
+      <a id="about-link" class="about-row" href="https://designedbyalok.com/ideas/guesswork" target="_blank" rel="noopener">
+        <span><strong>About Guesswork</strong><span>Why it exists and what's built in</span></span>
+        <svg class="i"><use href="#i-arrow-up-right"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-card">
+      <span class="sheet-handle" aria-hidden="true"></span>
+      <button class="modal-close" data-close-modal="modal-settings" aria-label="Close" type="button"><svg class="i"><use href="#i-x"/></svg></button>
+      <h2 id="settings-modal-title" class="modal-title">Settings</h2>
+
+      <!-- Paper or Playground, filled in by /look.js -->
+      <div data-looks></div>
+
+      <div class="menu-list">
+        <button id="btn-invite-row" class="menu-row hidden" type="button">
+          <svg class="i"><use href="#i-user-plus"/></svg>
+          <span><strong>Invite players</strong><span>Share the room link or code</span></span>
+          <svg class="i chev"><use href="#i-chevron-right"/></svg>
+        </button>
+        <button id="btn-stats-row" class="menu-row" type="button">
+          <svg class="i"><use href="#i-bar-chart"/></svg>
+          <span><strong>Your stats</strong><span>Wins, streaks and how many guesses it takes</span></span>
+          <svg class="i chev"><use href="#i-chevron-right"/></svg>
+        </button>
+        <button id="btn-history-row" class="menu-row hidden" type="button">
+          <svg class="i"><use href="#i-bar-chart"/></svg>
+          <span><strong>Match history</strong><span>Every round played in this room</span></span>
+          <svg class="i chev"><use href="#i-chevron-right"/></svg>
+        </button>
+        <button id="btn-install-row" class="menu-row hidden" type="button">
+          <svg class="i"><use href="#i-download"/></svg>
+          <span><strong>Add to Home Screen</strong><span>Open it like an app, full screen</span></span>
+          <svg class="i chev"><use href="#i-chevron-right"/></svg>
+        </button>
+        <button id="btn-help-row" class="menu-row" type="button">
+          <svg class="i"><use href="#i-help"/></svg>
+          <span><strong>How to play</strong><span>Rules, hints and the ladder</span></span>
+          <svg class="i chev"><use href="#i-chevron-right"/></svg>
+        </button>
+      </div>
+
+      <div class="section">
+        <span class="eyebrow">Appearance</span>
+        <div class="segmented appearance-seg" role="radiogroup" aria-label="Appearance">
+          <span class="glider" aria-hidden="true"></span>
+          <button type="button" data-theme-pick="system"><svg class="i i-sm"><use href="#i-monitor"/></svg><span>System</span></button>
+          <button type="button" data-theme-pick="light"><svg class="i i-sm"><use href="#i-sun"/></svg><span>Light</span></button>
+          <button type="button" data-theme-pick="dark"><svg class="i i-sm"><use href="#i-moon"/></svg><span>Dark</span></button>
+        </div>
+      </div>
+
+      <div class="toggle-list">
+        <label class="toggle-row">
+          <div><strong>High contrast</strong><span>Colour-blind friendly orange and blue tiles</span></div>
+          <span class="switch"><input id="set-highcontrast" type="checkbox" /><span class="switch-track"></span></span>
+        </label>
+        <label class="toggle-row">
+          <div><strong>Sound</strong><span>Soft clicks on flips and a chord on wins</span></div>
+          <span class="switch"><input id="set-sound" type="checkbox" checked /><span class="switch-track"></span></span>
+        </label>
+        <label id="set-room-progressive-row" class="toggle-row hidden">
+          <div><strong>Ladder up</strong><span>Add a letter every round, 4 → 8</span></div>
+          <span class="switch"><input id="set-progressive" type="checkbox" /><span class="switch-track"></span></span>
+        </label>
+        <label id="set-clue-row" class="toggle-row">
+          <div><strong>Starting clue</strong><span>Each round opens with a free clue</span></div>
+          <span class="switch"><input id="set-clue" type="checkbox" checked /><span class="switch-track"></span></span>
+        </label>
+        <label id="set-room-timer-row" class="toggle-row hidden">
+          <div><strong>Turn timer</strong><span>60s a turn at 4 letters, up to 2 min at 8</span></div>
+          <span class="switch"><input id="set-timer" type="checkbox" /><span class="switch-track"></span></span>
+        </label>
+        <label id="set-room-hardmode-row" class="toggle-row hidden">
+          <div><strong>Hard mode</strong><span>Revealed letters must be reused</span></div>
+          <span class="switch"><input id="set-hardmode" type="checkbox" /><span class="switch-track"></span></span>
+        </label>
+      </div>
+      <a class="credit-footer settings-credit" href="https://designedbyalok.com" target="_blank" rel="noopener">
+        <svg class="credit-logo" aria-hidden="true"><use href="#i-logo"/></svg>
+        <span class="credit-text"><span>Designed &amp; built by</span><strong>Alok Kumar</strong></span>
+        <span class="credit-site">designedbyalok.com<svg class="i"><use href="#i-arrow-up-right"/></svg></span>
+      </a>
+    </div>
+  </div>
+
+  <!-- WORD LENGTH -->
+  <div id="modal-complexity" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="complexity-modal-title">
+    <div class="modal-card">
+      <span class="sheet-handle" aria-hidden="true"></span>
+      <button class="modal-close" data-close-modal="modal-complexity" aria-label="Close" type="button"><svg class="i"><use href="#i-x"/></svg></button>
+      <h2 id="complexity-modal-title" class="modal-title">Word length</h2>
+      <p id="complexity-modal-desc" class="modal-desc">Switchable before the first guess of a round.</p>
+      <div class="length-pills">
+        <button type="button" class="ladder-step length-pill" data-len="4"><strong>4</strong><span>Warm-up</span></button>
+        <button type="button" class="ladder-step length-pill" data-len="5"><strong>5</strong><span>Classic</span></button>
+        <button type="button" class="ladder-step length-pill" data-len="6"><strong>6</strong><span>Tricky</span></button>
+        <button type="button" class="ladder-step length-pill" data-len="7"><strong>7</strong><span>Expert</span></button>
+        <button type="button" class="ladder-step length-pill" data-len="8"><strong>8</strong><span>Master</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <!-- STATS: Wordle-style, from games on this device -->
+  <div id="modal-stats" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="stats-title">
+    <div class="modal-card stats-card">
+      <span class="sheet-handle" aria-hidden="true"></span>
+      <button class="modal-close" data-close-modal="modal-stats" aria-label="Close" type="button"><svg class="i"><use href="#i-x"/></svg></button>
+      <h2 id="stats-title" class="modal-title">Your stats</h2>
+      <div class="stats-nums" id="stats-nums"></div>
+      <h3 class="stats-sub">Guess distribution</h3>
+      <div class="stats-dist" id="stats-dist"></div>
+      <div id="stats-daily" class="stats-daily"></div>
+      <p class="stats-note">Solo games on this device. Online and pass-and-play rounds aren't counted.</p>
+    </div>
+  </div>
+
+  <div id="modal-history" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+    <div class="modal-card">
+      <span class="sheet-handle" aria-hidden="true"></span>
+      <button class="modal-close" data-close-modal="modal-history" aria-label="Close" type="button"><svg class="i"><use href="#i-x"/></svg></button>
+      <h2 id="history-modal-title" class="modal-title">Match history</h2>
+      <div id="history-list" class="history-list"></div>
+    </div>
+  </div>
+
+  <script src="/paper/share-card.js"></script>
+  <script src="/paper/app.js" type="module"></script>
+</body>
+</html>

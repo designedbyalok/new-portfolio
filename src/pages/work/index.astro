@@ -1,31 +1,32 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import TopBar from "../../components/TopBar.astro";
-import { getWorks, type Work } from "../../lib/works";
+import { getWorks } from "../../lib/works";
+import { getIdeas } from "../../lib/ideas";
+import { selectWork } from "../../lib/selected-work";
 
-const entries = await getWorks();
-
-const getImages = (work: Work) => {
-  const images: string[] = [];
-  if (work.metadata.hero) images.push(work.metadata.hero);
-  const photos = work.metadata.photos ?? [];
-  if (photos.length > 0) {
-    images.push(photos[0].src);
-    if (photos.length > 1) images.push(photos[1].src);
-  }
-  if (work.metadata.logo) images.push(work.metadata.logo);
-
-  // Ensure we have exactly 3 images by repeating if necessary
-  while (images.length > 0 && images.length < 3) {
-    images.push(images[images.length - 1]);
-  }
-  return images;
-};
+const [entries, ideas] = await Promise.all([getWorks(), getIdeas()]);
+const featured = selectWork(ideas);
+const highlights = {
+  "fold-health": {
+    description: "Designing care workflows, clinical tools, and AI voice automation.",
+    studies: ["agent-builder", "worklists"],
+  },
+  "banyan-cloud": {
+    description: "Founding design for cloud-security products and an open-source design system.",
+    studies: ["roots-design-system"],
+  },
+  "sentient-studio": {
+    description: "Early product design work with startups.",
+    studies: [],
+  },
+} as const;
 ---
 
 <Layout
-  title="Work Experience — Alok Kumar"
-  description="Where I've worked — Fold Health, Banyan Cloud, Sentient Studio."
+  image="/og/pages/work.png"
+  title="Work Experience | Alok Kumar"
+  description="Where I've worked: Fold Health, Banyan Cloud, Sentient Studio."
 >
   <div class="container container-content page" style="align-items: flex-start; justify-content: flex-start;">
     <TopBar />
@@ -35,75 +36,46 @@ const getImages = (work: Work) => {
       </a>
     </div>
 
-    <div style="width: 100%; margin-bottom: 3rem;">
-      <h1 class="page-heading animate a2">work experience</h1>
-    </div>
+    <header class="index-intro animate a2">
+      <h1 class="page-heading">Work experience</h1>
+      <p>Roles, responsibilities, and the work that came out of them. <a href="/resume">View résumé</a>.</p>
+    </header>
 
-    <div class="blur-list animate a3">
-      {
-        entries.map((work) => {
-          const imgs = getImages(work);
-          return (
-            <a class="blur-item" href={`/work/${work.slug}`}>
-              <div class="blur-item-left">
-                <div class="card-stack">
-                  {imgs.length >= 3 ? (
-                    <>
-                      <img src={imgs[2]} alt="" class="card card-bottom" loading="lazy" decoding="async" />
-                      <img src={imgs[1]} alt="" class="card card-middle" loading="lazy" decoding="async" />
-                      <img src={imgs[0]} alt="" class="card card-top" loading="lazy" decoding="async" />
-                    </>
-                  ) : work.metadata.logo ? (
-                    <img src={work.metadata.logo} alt="" class="card card-top" loading="lazy" decoding="async" />
-                  ) : (
-                    <div class="card card-top" style="background: var(--border);"></div>
-                  )}
-                </div>
-                <span class="blur-item-title">{work.metadata.company}</span>
+    <ul class="role-list animate a3">
+      {entries.map((work) => {
+        const info = highlights[work.slug as keyof typeof highlights];
+        const related = featured.filter((study) => info?.studies.some((slug) => slug === study.slug));
+        return (
+          <li class="role-card">
+            <div class="role-heading">
+              <div>
+                <h2><a href={`/work/${work.slug}`}>{work.metadata.company}</a></h2>
+                <p class="role-title">{work.metadata.role?.replace(/\s+\u2014\s+/g, ": ")}</p>
               </div>
-              <span class="blur-item-meta">{work.metadata.period}</span>
-            </a>
-          );
-        })
-      }
-    </div>
+              <span class="role-period">{work.metadata.period?.replace(/\u2014/g, "–")}</span>
+            </div>
+            <p class="role-description">{info?.description ?? work.metadata.summary?.replace(/\s+\u2014\s+/g, ": ")}</p>
+            {related.length > 0 && <ul class="related-studies" aria-label="Related case studies">
+              {related.map((study) => <li><a href={`/case-studies/${study.slug}`}>{study.title} <span aria-hidden="true">→</span></a></li>)}
+            </ul>}
+          </li>
+        );
+      })}
+    </ul>
   </div>
 </Layout>
+
 <style>
-  .card-stack {
-    position: relative;
-    width: 72px;
-    height: 44px;
-    flex-shrink: 0;
-  }
-
-  .card {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border: 3px solid var(--thumb-border);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    border-radius: 2px;
-    display: block;
-    background: var(--tag-bg);
-    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    transform-origin: center center;
-  }
-
-  .card-bottom { z-index: 1; }
-  .card-middle { z-index: 2; }
-  .card-top { z-index: 3; }
-
-  .blur-item:hover .card-bottom {
-    transform: rotate(-12deg) translateX(-12px) translateY(2px);
-  }
-  .blur-item:hover .card-middle {
-    transform: rotate(12deg) translateX(12px) translateY(2px);
-  }
-  .blur-item:hover .card-top {
-    transform: scale(1.05);
-  }
+  .index-intro, .role-list { width: 100%; }
+  .index-intro { margin-bottom: 24px; }
+  .index-intro p, .role-description { color: var(--fg-secondary); margin: 8px 0 0; line-height: 1.55; }
+  .index-intro a, .role-card a { color: var(--fg); text-underline-offset: 3px; }
+  .role-list { display: grid; gap: 10px; padding: 0; margin: 0; list-style: none; }
+  .role-card { padding: 15px; background: var(--tag-bg); border: 1px solid var(--border); border-radius: 11px; }
+  .role-heading { display: flex; gap: 8px 16px; flex-wrap: wrap; justify-content: space-between; align-items: baseline; }
+  .role-heading h2 { margin: 0; font-size: var(--text-base); font-weight: 650; }
+  .role-title, .role-period { margin: 4px 0 0; color: var(--fg-secondary); font-size: var(--text-sm); }
+  .related-studies { display: flex; flex-wrap: wrap; gap: 8px 14px; list-style: none; padding: 0; margin: 10px 0 0; }
+  .related-studies a { display: inline-flex; align-items: center; min-height: 36px; gap: 5px; font-size: var(--text-sm); font-weight: 600; }
+  .role-card a:focus-visible, .index-intro a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
 </style>

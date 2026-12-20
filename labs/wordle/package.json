@@ -2,18 +2,29 @@
   "name": "guesswork",
   "version": "1.1.0",
   "private": true,
-  "description": "Guesswork — a turn-based word game for one to eight players: shareable rooms, pass-and-play, unlimited attempts, a 4→8 letter ladder and tiered hints.",
+  "description": "Guesswork: a turn-based word game for one to eight players: shareable rooms, pass-and-play, unlimited attempts, a 4→8 letter ladder and tiered hints.",
   "scripts": {
     "start": "NODE_ENV=production bun run server.ts",
-    "dev": "bun --hot server.ts",
+    "dev": "bun run build:play && bun --hot server.ts",
     "test": "bun test",
-    "build:words": "python3 scripts/build_wordbank.py"
+    "build:words": "python3 scripts/build_wordbank.py",
+    "cf:assets": "mkdir -p public/vendor && cp node_modules/glimm/dist/index.js public/vendor/glimm.js && bun run build:play",
+    "cf:dev": "npm run cf:assets && wrangler dev",
+    "cf:deploy": "npm run cf:assets && wrangler deploy",
+    "build:play": "bun build client/play.js --minify --target browser --outfile public/vendor/play.js",
+    "cf:test": "npm run cf:assets && wrangler deploy --config wrangler.test.toml"
   },
   "devDependencies": {
-    "dialkit": "^2.3.0"
+    "@phosphor-icons/core": "^2.1.1",
+    "dialkit": "^2.3.0",
+    "word-list": "4.1.0",
+    "wordlist-english": "1.2.1",
+    "wrangler": "^4.173.1"
   },
   "type": "module",
   "dependencies": {
-    "glimm": "0.5.0"
+    "@fontsource-variable/fredoka": "^5.3.1",
+    "glimm": "0.5.0",
+    "three": "^0.187.0"
   }
 }

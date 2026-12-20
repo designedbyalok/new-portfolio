@@ -7,11 +7,13 @@ import TopBar from "../../components/TopBar.astro";
 import GazePortrait from "../../components/GazePortrait.astro";
 import EyeContactModal from "../../components/EyeContactModal.astro";
 import GuessworkPreview from "../../components/GuessworkPreview.astro";
+import EdgeCompare from "../../components/EdgeCompare.astro";
 
 ---
 
 <Layout
-  title="Ideas — Alok Kumar"
+  image="/og/pages/ideas.png"
+  title="Ideas | Alok Kumar"
   description="Explorations, experiments, and interactive toys in progress."
 >
   <div class="container container-content page" style="align-items: flex-start; justify-content: flex-start;">
@@ -42,7 +44,7 @@ import GuessworkPreview from "../../components/GuessworkPreview.astro";
           <h2 class="idea-name">Eye Contact</h2>
           <p class="idea-desc">
             A self-portrait that turns to keep looking at you. Move your cursor
-            around — the head follows. Click to open it fullscreen.
+            around and the head follows. Click to open it fullscreen.
           </p>
           <p class="idea-credit">
             Inspired by <a href="https://x.com/dahbiahmed" target="_blank" rel="noopener noreferrer">@dahbiahmed</a> on X.
@@ -64,6 +66,30 @@ import GuessworkPreview from "../../components/GuessworkPreview.astro";
           </p>
           <a class="idea-link" href="/ideas/guesswork">
             Read the story
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+          </a>
+        </div>
+      </li>
+
+      <li class="idea animate a6">
+        <div class="idea-phone">
+          <EdgeCompare
+            before="/ideas/edge-to-edge/before.jpg"
+            after="/ideas/edge-to-edge/after.jpg"
+            beforeAlt="Before: a web app in Safari with solid strips at the top and bottom"
+            afterAlt="After: the same app filling the whole iPhone screen"
+            label="Compare the app before and after"
+          />
+        </div>
+        <div class="idea-meta">
+          <h2 class="idea-name"><a href="/ideas/edge-to-edge">Edge to edge</a></h2>
+          <p class="idea-desc">
+            A free skill for Claude that makes a website fill the whole phone screen,
+            behind the clock and the browser's toolbar, without clipping anything.
+            Drag the line to see what it does.
+          </p>
+          <a class="idea-link" href="/ideas/edge-to-edge">
+            Get the skill
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
           </a>
         </div>
@@ -122,6 +148,7 @@ import GuessworkPreview from "../../components/GuessworkPreview.astro";
     cursor: zoom-in;
     border-radius: 12px;
   }
+  .idea-phone { width: min(250px, 72%); }
   .idea-trigger:focus-visible {
     outline: 2px solid var(--fg);
     outline-offset: 4px;

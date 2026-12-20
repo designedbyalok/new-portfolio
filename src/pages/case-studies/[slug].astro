@@ -2,9 +2,10 @@
 import "@fontsource/jetbrains-mono/400.css";
 import Layout from "../../layouts/Layout.astro";
 import TopBar from "../../components/TopBar.astro";
+import CaseVisualLinks from "../../components/CaseVisualLinks.astro";
 import TableOfContents from "../../components/TableOfContents.astro";
 import { getIdeas, type Idea } from "../../lib/ideas";
-import { marked } from "marked";
+import { renderMarkdown } from "../../lib/markdown";
 
 export async function getStaticPaths() {
   const ideas = await getIdeas();
@@ -12,15 +13,21 @@ export async function getStaticPaths() {
 }
 
 type Props = { idea: Idea };
-const { idea } = Astro.props;
+// The dev server caches getStaticPaths, so look the piece up again there: a CMS edit shows on refresh.
+const idea = import.meta.env.DEV
+  ? ((await getIdeas()).find((candidate) => candidate.slug === Astro.params.slug) ?? Astro.props.idea)
+  : Astro.props.idea;
 const m = idea.metadata;
-const photos = m.photos ?? [];
-const heroSrc = m.hero ?? idea.thumbnail;
-const htmlBody = idea.markdownContent ? marked.parse(idea.markdownContent) : "";
+// Archived concept placeholders should not reappear as screens from CMS metadata.
+const placeholderPhotos = new Set(["/images/projects/rule-builder-canvas.webp","/images/projects/rule-builder-trigger.webp","/images/projects/roots-tokens.webp","/images/projects/roots-components.webp","/images/projects/posture-map.webp","/images/projects/posture-detail.webp"]);
+const photos = (m.photos ?? []).filter((photo) => !placeholderPhotos.has(photo.src) && !/^https?:\/\/picsum\.photos(?:\/|$)/i.test(photo.src));
+const inheritedHero = m.hero ?? idea.thumbnail;
+const heroSrc = inheritedHero && !/^https?:\/\/picsum\.photos(?:\/|$)/i.test(inheritedHero) && !placeholderPhotos.has(inheritedHero) ? inheritedHero : undefined;
+const htmlBody = idea.markdownContent ? renderMarkdown(idea.markdownContent) : "";
 ---
 
 <Layout
-  title={`${idea.title} — Alok Kumar`}
+  title={`${idea.title} | Alok Kumar`}
   description={m.tagline}
   image={`/og/case-studies/${idea.slug}.png`}
 >
@@ -56,7 +63,7 @@ const htmlBody = idea.markdownContent ? marked.parse(idea.markdownContent) : "";
       <div class="post-hero-image animate a4" style="margin-top: 32px; width: 100%;">
         <img
           src={heroSrc}
-          alt={`${idea.title} — hero image`}
+          alt={`${idea.title} hero image`}
           loading="eager"
           decoding="async"
           style="width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border);"
@@ -82,6 +89,8 @@ const htmlBody = idea.markdownContent ? marked.parse(idea.markdownContent) : "";
         <p style="font-size: 16px; margin: 0;">{m.whyUnique}</p>
       </div>
     </section>
+
+    <CaseVisualLinks slug={idea.slug} name={idea.title} kind="case" />
 
     {htmlBody && (
       <div class="prose animate a6" style="margin-top: 40px; width: 100%;" set:html={htmlBody}></div>
@@ -113,5 +122,3 @@ const htmlBody = idea.markdownContent ? marked.parse(idea.markdownContent) : "";
     )}
   </div>
 </Layout>
-
-

@@ -62,7 +62,7 @@ const QUERIES: Record<string, string> = {
   }`,
   idea: `*[_type == "idea"] | order(order asc) {
     title, "slug": slug.current, "markdownContent": coalesce(body, ""),
-    "description": tagline, "thumbnail": hero.asset->url, "collection": "ideas",
+    "description": tagline, "thumbnail": hero.asset->url, "collection": "ideas", "updated": _updatedAt,
     "metadata": { tagline, period, role, tags, "hero": hero.asset->url,
       external, "order": order, idea, problem, solution, whyUnique,
       "photos": photos[]{ "src": image.asset->url, caption, aspect } }
