@@ -20,8 +20,8 @@ const work = import.meta.env.DEV
 const m = work.metadata;
 const photos = m.photos ?? [];
 const projects = m.projects ?? [];
-const websiteLabel = work.slug === "midi-mapper" ? "View source" : work.slug === "guesswork" ? "Play Guesswork" : "View project";
-const websiteAccessibleLabel = work.slug === "midi-mapper" ? "View MIDI Mapper source on GitHub" : work.slug === "guesswork" ? websiteLabel : `View ${m.company}`;
+const websiteLabel = work.slug === "midi-mapper" ? "View source" : work.slug === "guesswork" ? "Play Guesswork" : work.slug === "quizdash" ? "Play Quizdash" : "View project";
+const websiteAccessibleLabel = work.slug === "midi-mapper" ? "View MIDI Mapper source on GitHub" : work.slug === "guesswork" || work.slug === "quizdash" ? websiteLabel : `View ${m.company}`;
 const htmlBody = work.markdownContent ? renderMarkdown(work.markdownContent) : "";
 ---
 

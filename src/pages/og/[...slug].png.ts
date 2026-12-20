@@ -54,7 +54,7 @@ export async function getStaticPaths() {
     "pages/ideas",
     "Explorations, experiments, and interactive toys",
     "Ideas",
-    ["/ideas/eye-contact/frame-29.webp", "/ideas/guesswork/duo.jpg"],
+    ["/ideas/eye-contact/frame-29.webp", "/ideas/guesswork/duo.jpg", "/ideas/quizdash/lobby.jpg"],
     "portrait",
   );
 

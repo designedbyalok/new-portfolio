@@ -10,8 +10,8 @@ const refreshedCases = [
   "agent-builder", "worklists", "hcc-coding", "email-builder",
   "roots-design-system", "fold-rule-builder", "posture-canvas",
 ];
-const refreshedProjects = ["plastic", "writrpro", "jobstax", "mantel", "guesswork", "midi-mapper"];
-const newProjects = ["mantel", "guesswork", "midi-mapper"];
+const refreshedProjects = ["plastic", "writrpro", "jobstax", "mantel", "guesswork", "midi-mapper", "quizdash"];
+const newProjects = ["mantel", "guesswork", "midi-mapper", "quizdash"];
 
 type VersionedPage = { slug: string; updated?: string; sourceUpdatedAt?: string };
 
