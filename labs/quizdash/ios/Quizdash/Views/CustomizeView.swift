@@ -10,6 +10,7 @@ struct CustomizeView: View {
     @AppStorage(AccentTheme.key) private var accent = AccentTheme.violet.rawValue
     @AppStorage(SoundBoard.packKey) private var pack = SoundBoard.Pack.classic.rawValue
     @AppStorage(SoundBoard.settingKey) private var sound = true
+    @AppStorage(Haptics.settingKey) private var haptics = true
     @State private var section = Section.look
     @State private var hop = 0
 
@@ -143,15 +144,21 @@ struct CustomizeView: View {
 
     private var sounds: some View {
         VStack(alignment: .leading, spacing: Theme.m) {
-            Toggle(isOn: $sound) { Label("Sounds", systemImage: "speaker.wave.2.fill").font(.headline) }
-                .padding(Theme.m)
-                .background(Theme.panel, in: .card(18))
+            VStack(spacing: 0) {
+                Toggle(isOn: $sound) { Label("Sounds", systemImage: "speaker.wave.2.fill").font(.headline) }
+                    .padding(Theme.m)
+                Divider().padding(.leading, Theme.m)
+                Toggle(isOn: $haptics) { Label("Haptics", systemImage: "iphone.radiowaves.left.and.right").font(.headline) }
+                    .padding(Theme.m)
+                    .onChange(of: haptics) { _, on in if on { Haptics.shared.play(.right) } }
+            }
+            .background(Theme.panel, in: .card(18))
             Text("Sound pack").font(.headline).padding(.top, Theme.s)
             ForEach(SoundBoard.Pack.allCases) { option in
                 let selected = pack == option.rawValue
                 Button {
                     pack = option.rawValue
-                    SoundBoard.shared.play(.win)
+                    FX.play(.win)
                     bump()
                 } label: {
                     HStack(spacing: Theme.m) {
@@ -177,7 +184,8 @@ struct CustomizeView: View {
                 .opacity(sound ? 1 : 0.5)
                 .accessibilityHint("Plays a preview")
             }
-            Text("Sounds stay quiet when your iPhone is set to silent.").font(.footnote).foregroundStyle(.secondary)
+            Text("Sounds stay quiet when your iPhone is set to silent. Haptics follow your iPhone's System Haptics setting.")
+                .font(.footnote).foregroundStyle(.secondary)
         }
     }
 
@@ -191,6 +199,6 @@ struct CustomizeView: View {
 
     private func bump() {
         hop += 1
-        SoundBoard.shared.play(.tap)
+        FX.play(.tap)
     }
 }
