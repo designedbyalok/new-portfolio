@@ -23,6 +23,10 @@ export const productScreenshots: Record<string, readonly Screenshot[]> = {
     { src: "/ideas/guesswork/duo.jpg", title: "Shared board", alt: "A Guesswork board showing two players' guesses and the active turn", width: 508, height: 1100 },
     { src: "/ideas/guesswork/thread-play.jpg", title: "Daily Thread", alt: "Guesswork's Daily Thread with themed rounds and an on-screen keyboard", width: 508, height: 1100 },
   ],
+  quizdash: [
+    { src: "/ideas/quizdash/question.jpg", title: "A question in play", alt: "A Quizdash Movies question with four answers and a ten-second timer between two players", width: 508, height: 1100 },
+    { src: "/ideas/quizdash/result.jpg", title: "Match result", alt: "A Quizdash result screen showing a 5 to 0 win and the XP earned", width: 508, height: 1100 },
+  ],
 };
 
 export const publicVisualReferences: Record<string, readonly Reference[]> = {
