@@ -6,6 +6,8 @@ struct OnboardingView: View {
     @AppStorage(OnboardingView.key) private var entered = false
     @Environment(GameModel.self) private var game
     @State private var join = false
+    @State private var signIn = false
+    @Environment(AccountStore.self) private var account
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -42,6 +44,10 @@ struct OnboardingView: View {
                         Button("Join with a code") { join = true }
                             .font(.headline).frame(maxWidth: .infinity).frame(height: 50)
                             .background(.ultraThinMaterial, in: Capsule())
+                        Button { signIn = true } label: {
+                            Text("Have an account? \(Text("Sign in").bold().foregroundStyle(.white))").foregroundStyle(.white.opacity(0.7))
+                        }
+                        .font(.subheadline).frame(minHeight: 44)
                     }.buttonStyle(.plain).padding(.horizontal, 26).frame(maxWidth: 410)
                 }
                 .foregroundStyle(.white).padding(.vertical, 22)
@@ -51,6 +57,8 @@ struct OnboardingView: View {
         .background(LinearGradient(colors: [Color(hex: "#201049"),Color(hex: "#120e20"),Color(hex: "#0c0c10")],startPoint: .top,endPoint: .bottom).ignoresSafeArea())
         .environment(\.colorScheme, .dark)
         .sheet(isPresented: $join) { JoinSheet() }
+        .sheet(isPresented: $signIn) { SignInSheet() }
+        .onChange(of: account.signedIn) { _, signedIn in if signedIn { entered = true } }
         .onChange(of: game.isPresented) { _, active in if active { entered = true } }
     }
 }
