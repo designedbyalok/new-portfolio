@@ -1,5 +1,7 @@
-import {header,lobby,footer} from '../public/lobby.js'
-const profile = {sound:true,avatar:0,stats:{}}
+import {footer} from '../public/lobby.js'
+import {Welcome} from '../web/views'
+import {createElement} from 'react'
+import {renderToStaticMarkup} from 'react-dom/server'
 import {mkdir,writeFile} from 'node:fs/promises'
 import {packs} from '../src/packs'
 import {esc} from '../public/lobby.js'
@@ -46,14 +48,14 @@ function documentHead(title:string,desc:string,url:string) {
   <meta name="twitter:title" content="${title}">
   <meta name="twitter:description" content="${esc(desc)}">
   <meta name="twitter:image" content="${image}">
-  <link rel="icon" href="/favicon.svg">
+  <link rel="icon" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="preload" as="font" href="/geist.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
   <script type="application/ld+json">${JSON.stringify(data)}</script>`
 }
-const brand=`<a class="brand" href="/"><img src="/favicon.svg" width="28" height="28" alt="">Quizdash</a>`
+const brand=`<a class="brand" href="/"><img src="/favicon.png" width="28" height="28" alt="">Quizdash</a>`
 for (const pack of packs as Pack[]) {
   const {id:k,intro,examples,cover}=pack
   const title=pack.title+' trivia quiz'
@@ -81,16 +83,20 @@ for (const pack of packs as Pack[]) {
   await writeFile(dir+path(k)+'index.html',html)
 }
 
+const result=await Bun.build({entrypoints:[dir+'/app.js'],target:'browser',minify:true,define:{'process.env.NODE_ENV':'"production"'}})
+if(!result.success)throw new AggregateError(result.logs)
+const bundle=result.outputs[0]
+await Bun.write(dir+'/client.js',bundle)
 await writeFile(dir+'/index.html',`${documentHead(gameTitle,description,origin+'/')}
   <link rel="preload" as="image" href="/art/duel.webp">
   <link rel="stylesheet" href="/edge-to-edge.css">
   <script src="/edge-to-edge.js"></script>
-  <script type="module" src="/app.js"></script>
+  <script type="module" src="/client.js?v=${bundle.hash}"></script>
 </head>
 <body>
   <div class="sky e2e-bleed" aria-hidden="true"></div>
   <div id="root">
-    <div class="wrap">${header(profile)}<main class="page">${lobby(profile)}</main>${footer()}</div>
+    ${renderToStaticMarkup(createElement(Welcome))}<div class="wrap">${footer()}</div>
     <noscript>Enable JavaScript to start a live game. You can still read the topic guides and try their warm-up questions.</noscript>
   </div>
   <dialog id="sheet" aria-labelledby="heading"></dialog>

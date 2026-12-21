@@ -14,11 +14,11 @@ struct MeshBackground: View {
     var body: some View {
         ZStack {
             Theme.background
-            TimelineView(.animation(minimumInterval: 1 / 30, paused: reduceMotion)) { context in
+            TimelineView(.animation(minimumInterval: 1 / 15, paused: reduceMotion)) { context in
                 let t = reduceMotion ? 0 : context.date.timeIntervalSinceReferenceDate
                 MeshGradient(width: 3, height: 3, points: points(t), colors: meshColors, smoothsColors: true)
             }
-            .opacity((scheme == .dark ? 0.62 : 0.42) * strength)
+            .opacity((scheme == .dark ? 0.26 : 0.18) * strength)
             .blur(radius: 30)
         }
         .ignoresSafeArea()

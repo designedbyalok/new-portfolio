@@ -532,3 +532,65 @@ summary{cursor:pointer;padding:8px}
   .visual .clue{grid-area:1/2/3/3}
 }
 
+
+.brandIcon{height:1.12em;width:1.12em;border-radius:28%;margin-right:.16em;transform:skew(8deg)}
+.welcome{min-height:var(--usable,100svh);max-width:1140px;display:grid;grid-template-columns:46% 54%;align-content:center;margin:auto;padding:40px 5%;position:relative;isolation:isolate}
+.welcome .word{visibility:visible;align-self:end;font-size:28px;margin-bottom:38px}
+.welcomeArt{position:absolute;inset:0 0 0 33%;background:url(/art/duel.webp) 92% center / auto clamp(350px,40vw,540px) no-repeat;mask-image:radial-gradient(ellipse 52% min(21vw,285px),#000 44%,transparent 95%);z-index:-1}
+.welcomeCopy{grid-column:1}
+.welcome h1{font-size:clamp(42px,5.3vw,68px);font-weight:770;line-height:1.02;letter-spacing:-.059em}
+.welcome p{font-size:clamp(16px,1.55vw,20px);line-height:1.45;color:#c2bed0;margin:22px 0 35px}
+.welcome .stack{width:min(100%,335px)}
+.welcome .pill{font-size:17px;min-height:56px}
+.welcome .light{flex-direction:row-reverse}
+.welcome+.wrap footer{padding-top:18px}
+.accountAction{margin-top:12px}
+.awards{margin-bottom:32px}
+.awards h2{margin-bottom:14px}
+.samples,.medals{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.samples img{width:min(18vw,86px)}
+.medal{display:flex;text-align:left;justify-content:start;min-height:82px;flex:1 1 245px;max-width:350px;background:linear-gradient(115deg,#ffffff0e,#ffffff05);border-radius:21px;border:1px solid var(--border);padding:10px 16px 10px 9px}
+.medal img{width:66px}
+.future img{filter:grayscale(1);opacity:.45}
+.awardDetail{text-align:center;isolation:isolate;position:relative;padding:16px 0}
+.awardDetail:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--tone) 30%,transparent),transparent 65%)}
+.awardDetail img{width:min(76%,30svh);margin:0 auto 24px}
+.awardDetail .pill{margin-top:18px}
+.awardDetail p{margin:9px 0}
+.awardDetail h2{font-size:30px}
+#wonAwards:empty{display:none}
+#wonAwards .awards{margin:0}
+#wonAwards h2{font-size:14px;color:var(--lav);margin-bottom:6px}
+#wonAwards .medal{min-height:0;padding:6px 16px;font-size:15px}
+#wonAwards .medal img{width:52px}
+@media(prefers-reduced-motion:no-preference){
+  .awardDetail img,#wonAwards img{animation:welcomeAward .58s var(--spring) both}
+  @keyframes welcomeAward{from{opacity:0;transform:scale(.68) rotateY(-45deg)}to{opacity:1;transform:none}}
+}
+@media(max-width:800px){
+  .welcome{display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;text-align:center;padding:26px 0;gap:12px;background:linear-gradient(#211047,transparent 72%)}
+  .welcome .word{align-self:center;margin:0}
+  .welcomeArt{position:static;width:100%;height:clamp(160px,36svh,365px);background-size:auto 100%;background-position:87% center;mask-image:linear-gradient(transparent,#000 18%,#000 75%,transparent)}
+  .welcomeCopy{width:100%;padding:0 6%}
+  .welcome h1{font-size:clamp(34px,9vw,49px)}
+  .welcome p{margin:14px 0 clamp(20px,6svh,54px)}
+  .welcome .stack{margin:auto;width:min(100%,410px)}
+  .welcome .pill{min-height:52px}
+  .medal{max-width:none}
+}
+@media(max-width:800px) and (max-height:600px){
+  .welcomeArt{height:145px;background-size:cover;background-position:78% 40%}
+  .welcome p{margin:8px 0 14px}
+}
+
+
+.estimate,.ordering,.specialAnswer{text-align:center}
+.estimate{max-width:420px;margin:auto}
+.estimate input{accent-color:var(--lav);padding:0;margin:18px 0 0}
+.estimate output{font-size:30px;font-weight:650}
+.estimate .line,.ordering p,.specialAnswer p{color:var(--muted);font-size:14px;margin-block:6px 12px}
+.ordering .pill,.estimate .pill{margin-top:8px}
+.ordering .pill:disabled{opacity:.42}
+.specialAnswer h3{color:#8fe9c1;margin:6px}
+@media(max-height:760px){.ordering .answers{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.ordering .answer{padding:8px;gap:6px;font-size:14px;min-height:62px}.ordering .answer strong{overflow-wrap:anywhere}}
+

@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS rateLimit (
+  id TEXT PRIMARY KEY NOT NULL, key TEXT NOT NULL UNIQUE,
+  count INTEGER NOT NULL, lastRequest INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS auth_resets (
+  player TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, reset_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS auth_handoffs (
+  code TEXT PRIMARY KEY, challenge TEXT NOT NULL, identity_id TEXT NOT NULL REFERENCES "user"(id) ON DELETE CASCADE,
+  expires_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS handoff_expiry ON auth_handoffs(expires_at);

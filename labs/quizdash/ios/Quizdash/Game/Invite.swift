@@ -26,7 +26,8 @@ enum Invite: Equatable {
             self = .challenge(id)
         } else if let room = query["room"]?.uppercased(), room.range(of: "^[A-HJ-NP-Z2-9]{5}$", options: .regularExpression) != nil {
             self = .join(code: room, topic: topic, size: size)
-        } else if let topic, query["play"] != nil {
+        } else if query["play"] != nil {
+            let topic = topic ?? "mixed"
             self = .play(topic: topic, size: size ?? 7)
         } else if let topic {
             self = .topic(topic)
@@ -66,12 +67,14 @@ final class Router {
         self.invite = invite
         if case .challenge(let id) = invite { challenge = .open(id) }
         #else
+        UserDefaults.standard.set(true, forKey: OnboardingView.key)
         // Never pull someone out of a live match because a link arrived.
         if let phase = game.state?.phase, phase != .end {
             game.notice = "Finish this match, then open the link again."
             return
         }
         if game.isPresented { game.leave() }
+        tab = .play
         switch invite {
         case .join(let code, let topic, _):
             game.join(code: code, topic: topic)

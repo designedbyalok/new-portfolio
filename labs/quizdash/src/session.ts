@@ -53,12 +53,13 @@ export async function verify(secret: string, token: string, now = Date.now()): P
 // Decide whether a WebSocket upgrade may reach the arena.
 // Browsers: same origin only. Apps: a valid Bearer token. Local tools with neither
 // header are allowed only when allowAnonymous is set (the local Bun server).
-export async function authorize(req: Request, secret: string | undefined, allowAnonymous = false):
+export async function authorize(req: Request, secret: string | undefined, allowAnonymous = false, accounts?: {active(s:Session|null):Promise<Session|null>}):
   Promise<{ ok: true, device?: string } | { ok: false, status: number }> {
   const auth = req.headers.get('Authorization')
   if (auth) {
     const token = auth.match(/^Bearer (\S+)$/)?.[1]
-    const session = token && secret ? await verify(secret, token) : null
+    const raw = token && secret ? await verify(secret, token) : null
+    const session = accounts ? await accounts.active(raw) : raw
     return session ? { ok: true, device: session.device } : { ok: false, status: 401 }
   }
   const origin = req.headers.get('Origin')

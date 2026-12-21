@@ -64,7 +64,8 @@ The first message on a socket must be `create`, `join` or `resume`.
 | `resume` | `code`, `token` (the room token from the last state, not the session token) | Reclaim a seat within 15 seconds of a dropped socket |
 | `practice` | `id` | While waiting in the random queue, play Dash instead |
 | `pick` | `id`, `turn`, and the field for the question's `kind` (see [Question kinds](#question-kinds)) | Answer the current question. Only the first pick counts |
-| `again` | `id` | Ask for a rematch on the results screen |
+| `again` | `id` | Request or accept a rematch. Both human players must agree. |
+| `cancelAgain` | `id` | Withdraw your pending request while viewing the result. |
 | `leave` | | Leave the room. A live match ends for the opponent |
 | `ping` | | Keep the socket open. At most every 25 seconds |
 

@@ -43,6 +43,7 @@ final class GameModel {
 
     func practice() { send(ClientMessage(action: "practice")) }
 
+    func cancelRematch() { send(ClientMessage(action: "cancelAgain")) }
     func again() { send(ClientMessage(action: "again")) }
 
     func submit(_ answer: Answer) {
@@ -75,6 +76,7 @@ final class GameModel {
     // MARK: Connection
 
     private func open(_ message: ClientMessage) {
+        if state?.phase == .end { send(ClientMessage(action:"leave")); socket.close(); heartbeat?.cancel() }
         var message = message
         message.name = profile.displayName
         message.avatar = profile.avatar
@@ -171,6 +173,7 @@ final class GameModel {
                !(before.locked.indices.contains(next.opponent) && before.locked[next.opponent]) {
                 FX.play(.opponentLocked)
             }
+            if next.phase == .end, next.players[next.opponent].again == true, state?.players[next.opponent].again != true { FX.play(.found) }
             state = next
             deadline = Date.now.addingTimeInterval(max(0, next.left) / 1000)
             if changed && next.phase == .ready { warm(next.preload ?? []) }
@@ -219,7 +222,7 @@ final class GameModel {
         case .end:
             let mine = state.players[state.me].score, theirs = state.players[state.opponent].score
             FX.play(mine > theirs ? .win : mine < theirs ? .lose : .draw)
-            if lastRecord?.upgrades.isEmpty == false { after(1.1) { FX.play(.level) } }
+            if lastRecord?.awards?.isEmpty == false || lastRecord?.upgrades.isEmpty == false { after(1.1) { FX.play(.level) } }
         }
     }
 

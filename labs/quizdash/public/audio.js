@@ -1,5 +1,13 @@
 // Short synthesised cues. Exponential envelopes keep fast sequences click-free.
 let ctx
+const sounds=new Map()
+function prepare(){
+  for(const id of ['level','ready','win'])if(!sounds.has(id)){
+    sounds.set(id,null)
+    fetch('/sounds/'+id+'.mp3').then(r=>r.arrayBuffer()).then(b=>ctx.decodeAudioData(b))
+      .then(buffer=>sounds.set(id,buffer)).catch(()=>sounds.delete(id))
+  }
+}
 const notes = {
   tap: [[430,.045,0,.04],[680,.04,.022,.022]],
   queue: [[392,.2],[587,.3,.09]],
@@ -17,10 +25,19 @@ const notes = {
 export function unlock() {
   if (!window.AudioContext) return
   ctx ??= new AudioContext()
+  prepare()
   if (ctx.state === 'suspended') ctx.resume().catch(()=>{})
 }
 export function chime(id) {
   if (!ctx || document.hidden) return
+  if(sounds.get(id)){
+    const src=ctx.createBufferSource(), gain=ctx.createGain()
+    src.buffer=sounds.get(id)
+    gain.gain.value=id==='ready'?.24:.44
+    src.connect(gain).connect(ctx.destination)
+    src.start()
+    return
+  }
   for (const [hz,length,delay=0,volume=.075] of notes[id]) {
     const t = ctx.currentTime + delay
     const tone = ctx.createOscillator(), gain = ctx.createGain()

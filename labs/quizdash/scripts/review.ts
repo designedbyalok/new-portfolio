@@ -19,7 +19,7 @@ const items=batch.map(data=>{
     ${(data.sources??[]).map((s:string)=>`<a href="${esc(s)}" rel="noreferrer">${esc(s)}</a>`).join('')||'<small>Original collection. Source links pending.</small>'}
     ${data.extends?'':pack.examples.map(([q,a])=>`<p>Warm-up · ${esc(q)} <b>${esc(a)}</b></p>`).join('')}
     <ol>${data.questions.map((q:any)=>{
-      const [prompt,right,...others]=Array.isArray(q)?q:[q.prompt,...q.options]
+      const [prompt,right,...others]=Array.isArray(q)?q:q.kind==='order'?[q.prompt,q.items.join(' → ')]:q.kind==='truefalse'?[q.prompt,String(q.answer)]:q.kind==='estimate'?[q.prompt,q.answer+' '+(q.unit??''),'Tolerance '+(q.tolerance??0)]:[q.prompt,...q.options]
       return `<li>${esc(prompt)}${q.image?image(q.image,q.alt)+'<small>'+esc(q.alt)+'</small>':''}
         <b>${esc(right)}</b><small>${others.map(esc).join(' · ')}</small></li>`
     }).join('')}</ol></section></details>`

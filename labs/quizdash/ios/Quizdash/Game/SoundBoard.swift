@@ -200,6 +200,27 @@ nonisolated final class SoundBoard: @unchecked Sendable {
         engine.mainMixerNode.outputVolume = 0.9
     }
 
+    private let samples = OSAllocatedUnfairLock(uncheckedState: [String: AVAudioPlayer]())
+
+    private func sample(_ cue: Cue) -> Bool {
+        let name: String
+        switch cue {
+        case .win: name = "win"
+        case .level: name = "level"
+        case .ready: name = "ready"
+        default: return false
+        }
+        return samples.withLockUnchecked { clips in
+            if clips[name] == nil, let url = Bundle.main.url(forResource: name, withExtension: "mp3") {
+                clips[name] = try? AVAudioPlayer(contentsOf: url)
+            }
+            guard let player = clips[name] else { return false }
+            player.currentTime = 0
+            player.volume = name == "ready" ? 0.24 : 0.44
+            return player.play()
+        }
+    }
+
     private var pack: Pack { Pack(rawValue: UserDefaults.standard.string(forKey: Self.packKey) ?? "") ?? .classic }
 
     func play(_ cue: Cue) {
@@ -210,6 +231,7 @@ nonisolated final class SoundBoard: @unchecked Sendable {
             try? engine.start()
         }
         let pack = pack
+        if pack == .classic && sample(cue) { return }
         let notes = Self.notes(cue)
         mix.withLock { m in
             for n in notes {

@@ -33,23 +33,36 @@ struct LobbyView: View {
                 VStack(alignment: .leading, spacing: Theme.l) {
                     if catalog.needsUpdate { UpdateBanner() }
                     if search.isEmpty {
-                        VStack(spacing: 10) {
-                            DuelHero()
-                            JoinRow { showJoin = true }
-                        }
+                        DuelHero()
                     }
                     VStack(alignment: .leading, spacing: Theme.m) {
                         if search.isEmpty {
-                            Text("Pick a topic").font(.title2.weight(.bold)).fontDesign(.rounded)
+                            Text("Explore quizzes").font(.title2.weight(.bold)).fontDesign(.rounded)
                             CategoryChips(filters: filters, selection: $category)
                         }
-                        TopicGrid(quizzes: visible)
+                        let covers = visible.filter(\.landscape)
+                        if !covers.isEmpty {
+                            if category == "All" && search.isEmpty { Text(Set(covers.map(\.category)).count == 1 ? covers[0].category : "Featured").font(.headline) }
+                            ScrollView(.horizontal) {
+                                LazyHStack(spacing: 12) {
+                                    ForEach(covers) { quiz in
+                                        NavigationLink(value: quiz) {
+                                            TopicCard(quiz: quiz, level: profile.level(quiz.id).number)
+                                                .frame(width: 278, height: 178)
+                                        }.buttonStyle(PressScale())
+                                    }
+                                }.scrollTargetLayout()
+                            }.scrollTargetBehavior(.viewAligned).scrollIndicators(.hidden)
+                        }
+                        let other = visible.filter { !$0.landscape }
+                        if !covers.isEmpty && !other.isEmpty { Text("More quizzes").font(.headline).padding(.top, 6) }
+                        if !other.isEmpty || visible.isEmpty { TopicGrid(quizzes: other) }
                     }
                 }
                 .padding(.horizontal, Theme.m + 4)
                 .padding(.bottom, Theme.xl)
             }
-            .background { MeshBackground() }
+            .background { MeshBackground(strength: 0.65) }
             .softTopEdge()
             .scrollDismissesKeyboard(.immediately)
             // A compact bar instead of a large title: no empty band at the top.
@@ -58,7 +71,7 @@ struct LobbyView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) { PlayerButton() }
                 ToolbarItem(placement: .principal) { Color.clear.frame(width: 1, height: 1) }
-                ToolbarItem(placement: .topBarTrailing) { XPPill() }
+                ToolbarItem(placement: .topBarTrailing) { Button("Join", systemImage: "ticket") { showJoin = true }.labelStyle(.titleAndIcon) }
             }
             .searchable(text: $search, prompt: "Topics and categories")
             .navigationDestination(for: Quiz.self) { TopicDetailView(quiz: $0) }
@@ -81,7 +94,7 @@ private struct PlayerButton: View {
                 AvatarView(index: profile.avatar, size: 30)
                 VStack(alignment: .leading, spacing: 0) {
                     Text("Hi, \(profile.displayName)").font(.subheadline.weight(.bold)).fontDesign(.rounded).lineLimit(1)
-                    Text("Ready to play?").font(.caption2).foregroundStyle(.secondary)
+                    Text("\(profile.stats.values.reduce(0) { $0 + $1.xp }) XP").font(.caption2).foregroundStyle(.secondary)
                 }
             }
             .padding(.trailing, 8)
@@ -89,25 +102,6 @@ private struct PlayerButton: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Profile, \(profile.displayName)")
-    }
-}
-
-/// Total XP across topics, as a small trophy pill.
-private struct XPPill: View {
-    @Environment(ProfileStore.self) private var profile
-
-    var body: some View {
-        let xp = profile.stats.values.reduce(0) { $0 + $1.xp }
-        HStack(spacing: 4) {
-            Image(systemName: "star.fill").foregroundStyle(.orange)
-            Text("\(xp) XP")
-        }
-            .font(.subheadline.weight(.bold).monospacedDigit())
-            .fontDesign(.rounded)
-            .padding(.horizontal, 6)
-            .fixedSize()
-            .contentTransition(.numericText(value: Double(xp)))
-            .accessibilityLabel("\(xp) XP")
     }
 }
 
@@ -130,15 +124,17 @@ private struct DuelHero: View {
     var body: some View {
         // Fixed-size stage first; the wide artwork sits in an overlay so it can never widen the page.
         LinearGradient(colors: [Color(hex: "#1d0b4a"), Color(hex: "#3a1690")], startPoint: .topLeading, endPoint: .bottomTrailing)
-            .frame(height: 250)
+            .frame(height: 218)
             .overlay {
                 // The artwork is 3:1. Fit its height and shift it so the point where the two
                 // mascots meet (72% across) sits two thirds of the way across the card.
                 GeometryReader { g in
-                    let height = g.size.height, width = height * 3
+                    let height = max(g.size.height, g.size.width / 2.55)
+                    let width = height * 3
                     ArtImage(path: "art/duel.webp")
                         .frame(width: width, height: height)
-                        .offset(x: g.size.width * 0.68 - width * 0.72)
+                        .offset(x: g.size.width * 0.68 - width * 0.72,
+                                y: (g.size.height - height) / 2)
                         .phaseAnimator(reduceMotion ? [0.0] : [0.0, 1.0]) { art, phase in
                             art.scaleEffect(1 + phase * 0.04)
                         } animation: { _ in .easeInOut(duration: 3.2) }
@@ -156,7 +152,7 @@ private struct DuelHero: View {
                         .textCase(.uppercase)
                         .foregroundStyle(.yellow)
                     Text("Quick match")
-                        .font(.largeTitle.weight(.heavy))
+                        .font(.title.weight(.heavy))
                         .fontDesign(.rounded)
                         .foregroundStyle(.white)
                     Text("7 mixed questions\n10 seconds each")
@@ -184,32 +180,6 @@ private struct DuelHero: View {
             .clipShape(.card(28))
             .environment(\.colorScheme, .dark)
             .padding(.top, Theme.s)
-    }
-}
-
-/// Joining with a code, next to the hero it belongs with.
-private struct JoinRow: View {
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            HStack(spacing: 12) {
-                Image(systemName: "ticket.fill")
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(.white)
-                    .frame(width: 36, height: 36)
-                    .background(Color.orange.gradient, in: .card(10))
-                VStack(alignment: .leading, spacing: 1) {
-                    Text("Got a room code?").font(.subheadline.weight(.semibold)).foregroundStyle(Color(uiColor: .label))
-                    Text("Join a friend's match").font(.caption).foregroundStyle(Color(uiColor: .secondaryLabel))
-                }
-                Spacer()
-                Image(systemName: "chevron.forward").font(.footnote.weight(.semibold)).foregroundStyle(Color(uiColor: .tertiaryLabel))
-            }
-            .padding(12)
-            .glassCard(radius: 20)
-        }
-        .buttonStyle(PressScale())
     }
 }
 
@@ -295,24 +265,29 @@ private struct TopicCard: View {
 
     var body: some View {
         let tone = Color(hex: quiz.color)
-        tone.opacity(0.35)
-            .aspectRatio(0.82, contentMode: .fit)
-            .overlay { ArtImage(path: quiz.cover) }
+        tone.opacity(0.18)
+            .aspectRatio(quiz.landscape ? 278.0/178 : 1.06, contentMode: .fit)
             .overlay {
-                LinearGradient(stops: [.init(color: .clear, location: 0.35), .init(color: .black.opacity(0.78), location: 1)],
-                               startPoint: .top, endPoint: .bottom)
+                if quiz.landscape { ArtImage(path: quiz.cover) }
+                else { ArtImage(path: quiz.cover).frame(width: 72,height: 72).offset(y: -21) }
+            }
+            .overlay {
+                if quiz.landscape {
+                    LinearGradient(stops: [.init(color: .clear, location: 0.35), .init(color: .black.opacity(0.86), location: 1)],
+                                   startPoint: .top, endPoint: .bottom)
+                }
             }
             .overlay(alignment: .bottomLeading) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(quiz.title)
                         .font(.headline)
                         .fontDesign(.rounded)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(quiz.landscape ? Color.white : Color.primary)
                         .lineLimit(2)
                         .multilineTextAlignment(.leading)
                     Text("\(quiz.count) questions\(quiz.visual ? " · Pictures" : "")")
                         .font(.caption.weight(.medium))
-                        .foregroundStyle(.white.opacity(0.8))
+                        .foregroundStyle(quiz.landscape ? Color.white.opacity(0.88) : Color.primary.opacity(0.72))
                 }
                 .padding(12)
             }
@@ -327,7 +302,7 @@ private struct TopicCard: View {
             }
         }
         .clipShape(.card(22))
-        .shadow(color: tone.opacity(0.25), radius: 10, y: 6)
+        .overlay { RoundedRectangle(cornerRadius: 22).stroke(.white.opacity(0.12)) }
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(quiz.title), \(quiz.count) questions, level \(level)")
         .accessibilityAddTraits(.isButton)
@@ -357,25 +332,30 @@ struct TopicDetailView: View {
         List {
             Section {
                 VStack(spacing: Theme.m) {
-                    CoverImage(path: quiz.cover, color: quiz.color, ratio: 1, radius: 36)
-                        .frame(width: 184)
-                        .shadow(color: Color(hex: quiz.color).opacity(0.5), radius: 28, y: 14)
+                    CoverImage(path: quiz.cover, color: quiz.color, ratio: quiz.landscape ? 2 : 1, radius: 26)
+                        .frame(maxWidth: quiz.landscape ? 490 : 152)
+                        .shadow(color: Color(hex: quiz.color).opacity(0.22), radius: 18, y: 8)
                         .rotationEffect(.degrees(appeared || reduceMotion ? 0 : -6))
                         .scaleEffect(appeared || reduceMotion ? 1 : 0.85)
                         .onAppear { withAnimation(.spring(duration: 0.6, bounce: 0.45)) { appeared = true } }
                     VStack(spacing: Theme.xs) {
-                        Text(quiz.title).font(.largeTitle.weight(.heavy)).fontDesign(.rounded).multilineTextAlignment(.center)
+                        Text(quiz.title).font(.title.weight(.heavy)).fontDesign(.rounded).multilineTextAlignment(.center)
                         Text("\(quiz.category) · \(quiz.count) questions · Level \(profile.level(quiz.id).number)")
                             .font(.subheadline.weight(.medium))
                             .foregroundStyle(Theme.accent)
                             .multilineTextAlignment(.center)
                     }
+                    if quiz.spoilers { Label("Contains spoilers", systemImage: "eye.slash").font(.caption).foregroundStyle(.secondary) }
+                    let progress = profile.level(quiz.id).progress
+                    ProgressView(value: Double(progress), total: 100) {
+                        Text("\(progress) / 100 XP").font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                    }.frame(maxWidth: 265)
                     Picker("Questions", selection: $size) {
                         ForEach([5, 7, 10], id: \.self) { Text("\($0) questions").tag($0) }
                     }
                     .pickerStyle(.segmented)
                     .padding(.top, Theme.s)
-                    PrimaryButton(title: "Play", systemImage: "play.fill") { game.start(.random, topic: quiz.id, size: size) }
+                    PrimaryButton(title: "Find opponent", systemImage: "person.2.fill") { game.start(.random, topic: quiz.id, size: size) }
                     Text("Ten seconds a question. First correct answer scores.")
                         .font(.footnote).foregroundStyle(.secondary)
                 }
