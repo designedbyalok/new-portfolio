@@ -3,6 +3,7 @@ import { authorize, issue, limiter, deviceSockets } from './src/session'
 import { DEVICE_SOCKETS } from './src/protocol'
 import { AASA_PATH, aasaResponse } from './src/applinks'
 import { Challenges, route } from './src/challenges'
+import {identity,identityRoute} from './src/identity'
 import { Accounts, routeAccounts } from './src/accounts'
 import { verify } from './src/session'
 import { sqlite } from './src/sqlite'
@@ -27,7 +28,8 @@ export function serve(port = Number(process.env.PORT || 3220), secret = process.
     port,
     async fetch(req, srv) {
       const url = new URL(req.url)
-      if (url.pathname === AASA_PATH) return aasaResponse()
+      if (identityRoute(url.pathname)) return identity(req,db.raw,secret,accounts,process.env) 
+    if (url.pathname === AASA_PATH) return aasaResponse()
       if (url.pathname === '/lan' && ['localhost','127.0.0.1','[::1]'].includes(url.hostname)) {
         const local = Object.values(networkInterfaces()).flat().find(ip =>
           ip?.family === 'IPv4' && !ip.internal && /^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(ip.address))
@@ -39,15 +41,15 @@ export function serve(port = Number(process.env.PORT || 3220), secret = process.
       }
       if (url.pathname === '/api/auth/apple' || url.pathname === '/api/auth/refresh' || url.pathname === '/api/me') {
         const token = req.headers.get('Authorization')?.match(/^Bearer (\S+)$/)?.[1]
-        return routeAccounts(req, url.pathname, token ? await verify(secret, token) : null, accounts)
+        return routeAccounts(req, url.pathname, token ? await accounts.active(await verify(secret, token)) : null, accounts)
       }
       if (url.pathname === '/api/challenges' || url.pathname.startsWith('/api/challenges/')) {
-        const access = await authorize(req, secret)
+        const access = await authorize(req, secret,false,accounts)
         if (!access.ok || !access.device) return new Response(null, {status: access.ok ? 401 : access.status})
         return route(req, url.pathname, access.device, challenges)
       }
       if (url.pathname === '/ws') {
-        const access = await authorize(req, secret, true)
+        const access = await authorize(req, secret,true,accounts)
         if (!access.ok) return new Response(null, {status:access.status})
         if (!devices.open(access.device)) return new Response(null, {status:429})
         if (srv.upgrade(req, {data:{send: () => {}, device:access.device, limit:limiter()}})) return
@@ -58,7 +60,7 @@ export function serve(port = Number(process.env.PORT || 3220), secret = process.
       if (!/^\/[\w.\/-]+$/.test(path) || path.includes('..')) return new Response(null,{status:404})
       const file = Bun.file(import.meta.dir + '/public' + path)
       if (!await file.exists()) return new Response(null,{status:404})
-      return new Response(file,{headers:{'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'}})
+      return new Response(file,{headers:{'Cache-Control':path.startsWith('/art/') || path.startsWith('/sounds/')?'public, max-age=604800':path==='/client.js'&&url.searchParams.has('v')?'public, max-age=31536000, immutable':'no-cache','X-Content-Type-Options':'nosniff'}})
     },
     websocket: {
       idleTimeout: 120, maxPayloadLength: 1024,

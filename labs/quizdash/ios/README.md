@@ -7,10 +7,10 @@ A native SwiftUI client for the Quizdash server in the folder above. It speaks t
 1. Start the local server from `labs/quizdash` on the port the debug build expects:
 
    ```bash
-   PORT=3230 bun start
+   PORT=3220 bun start
    ```
 
-2. Open `Quizdash.xcodeproj` in Xcode, pick an iPhone simulator and run the `Quizdash` scheme. Debug builds connect to `http://localhost:3230`. Release builds connect to `https://quizdash.designedbyalok.com`, which needs the session endpoint deployed and `SESSION_SECRET` set first.
+2. Open `Quizdash.xcodeproj` in Xcode, pick an iPhone simulator and run the `Quizdash` scheme. Debug builds connect to `http://localhost:3220`. Release builds connect to `https://quizdash.designedbyalok.com`, which needs the session endpoint deployed and `SESSION_SECRET` set first.
 
 To run on a physical device, set your team under Signing & Capabilities and point `QD_SERVER_URL` (Debug) at your Mac's LAN address.
 
@@ -83,7 +83,9 @@ References from Mobbin: Apple Games (browse, category cards, game pages), Liven 
   - Six app colors.
   - Three sound packs (Classic, Arcade, Soft) with previews.
   - A Randomize button.
-- **App icon:** a bold "Q" whose tail is the duel's lightning bolt, in Light, Dark and Tinted versions. It's drawn as vector art in `../brand/icon.mjs`, which also writes the web icons. Run it with `node labs/quizdash/brand/icon.mjs` from the portfolio checkout.
+- The default Dash icon comes from `../brand/dash.png`. Run `node brand/icon.mjs` from the game root to export light, dark, tinted and alternate versions.
+- Use Profile to sign in with email on both clients. Sign in with Apple remains a separate identity on iOS. The shared awards come from `brand/awards.json`. Classic audio includes three locally bundled ElevenLabs clips.
+
 - **Sound and haptics:** `FX.play(cue)` plays a synthesized stereo sound (`Game/SoundBoard.swift`) and a matching Core Haptics pattern (`Game/Haptics.swift`) together, with the same rhythm.
   - Cues: opponent found, the versus bolt, a whoosh between questions, go, lock-in, opponent locked in, ticks that get stronger at 3-2-1, right, a score point, close, wrong, timeout, streaks, win, lose, draw and level up.
   - Sounds and haptics each have a switch in Customize. Sounds follow the Ring/Silent switch.
@@ -95,10 +97,10 @@ References from Mobbin: Apple Games (browse, category cards, game pages), Liven 
 - `Net/CatalogStore.swift`: the topic library. It shows the cached copy, or the snapshot in `Resources/catalog.json`, immediately, then downloads `/content/v1/catalog.json` only when the server's `version` differs.
 - `Net/ImagePipeline.swift`: decoded pictures in memory, deduplicated. The match countdown prefetches every picture in the match, so questions appear instantly. `URLCache` keeps them on disk.
 - `Net/MatchSocket.swift` and `Game/GameModel.swift`: one WebSocket per match. The model renders server state, shows a tapped answer at once, sends a heartbeat every 25 seconds, and reclaims a dropped seat for up to 12 seconds.
-- `Game/ProfileStore.swift`: name, avatar, saved topics, topic XP and the last 50 matches, with the same XP rules as the web game. Local until accounts exist.
+- `Game/ProfileStore.swift`: name, avatar, saved topics, topic XP and the last 50 matches, with the same XP rules as the web game. Synced topic progress is separate from the local match history.
 - `Views/`: lobby, topic sheet, join and settings sheets, and the match flow, with haptics on every phase change and answer.
 
-Topic covers and the two mascot portraits are bundled in `Resources/Art`. `bun run build:site` refreshes `Resources/catalog.json`. Copy new covers in by hand when you add a quiz.
+Topic covers and the two mascot portraits are bundled in `Resources/Art`. `bun run build:site` refreshes `Resources/catalog.json`. The build also copies new covers into Resources/Art.
 
 ## Not built yet
 

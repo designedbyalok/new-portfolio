@@ -4,10 +4,12 @@ import { authorize, issue, limiter, deviceSockets } from './src/session'
 import { DEVICE_SOCKETS } from './src/protocol'
 import { AASA_PATH, aasaResponse } from './src/applinks'
 import { Challenges, d1, route } from './src/challenges'
+import {identity,identityRoute} from './src/identity'
 import { Accounts, routeAccounts } from './src/accounts'
 import { verify } from './src/session'
 
-interface Env {
+import type {AuthConfig} from './src/auth-email'
+interface Env extends AuthConfig {
   ARENA: DurableObjectNamespace<QuizArena>
   ASSETS: Fetcher
   SESSION_SECRET?: string
@@ -22,6 +24,11 @@ const DEVICE_HEADER = 'X-Quizdash-Device'
 export default {
   async fetch(req: Request, env: Env) {
     const url = new URL(req.url)
+    const accounts=env.DB && env.SESSION_SECRET ? new Accounts(d1(env.DB),env.SESSION_SECRET) : undefined
+    if (identityRoute(url.pathname)) {
+      if (!env.DB || !env.SESSION_SECRET) return Response.json({message:'Accounts unavailable.'},{status:503})
+      return identity(req,env.DB,env.SESSION_SECRET,accounts!,env)
+    } 
     if (url.pathname === AASA_PATH) return aasaResponse()
     if (url.pathname === '/api/session') {
       if (req.method !== 'POST') return new Response(null, {status:405, headers:{Allow:'POST'}})
@@ -31,12 +38,12 @@ export default {
     if (url.pathname === '/api/auth/apple' || url.pathname === '/api/auth/refresh' || url.pathname === '/api/me') {
       if (!env.SESSION_SECRET || !env.DB) return Response.json({error:'unavailable', message:'Accounts are not configured.'}, {status:503})
       const token = req.headers.get('Authorization')?.match(/^Bearer (\S+)$/)?.[1]
-      const session = token ? await verify(env.SESSION_SECRET, token) : null
+      const session = token ? await accounts!.active(await verify(env.SESSION_SECRET, token)) : null
       return routeAccounts(req, url.pathname, session, new Accounts(d1(env.DB), env.SESSION_SECRET))
     }
     if (url.pathname === '/api/challenges' || url.pathname.startsWith('/api/challenges/')) {
       // Challenges need a device, so only app sessions can use them (web support comes later).
-      const access = await authorize(req, env.SESSION_SECRET)
+      const access = await authorize(req, env.SESSION_SECRET,false,accounts)
       if (!access.ok || !access.device) return new Response(null, {status: access.ok ? 401 : access.status})
       if (!env.DB) return Response.json({error:'unavailable', message:'Challenges are not configured.'}, {status:503})
       return route(req, url.pathname, access.device, new Challenges(d1(env.DB)))
@@ -44,7 +51,7 @@ export default {
     if (url.pathname !== '/ws') return env.ASSETS.fetch(req)
     if (req.headers.get('Upgrade') !== 'websocket') return new Response(null, {status:426})
     // Checked here, before the arena, so rejected sockets cost no Durable Object request.
-    const access = await authorize(req, env.SESSION_SECRET)
+    const access = await authorize(req, env.SESSION_SECRET,false,accounts)
     if (!access.ok) return new Response(null, {status:access.status})
     const forward = new Request(req)
     forward.headers.delete(DEVICE_HEADER)
@@ -53,7 +60,12 @@ export default {
   },
   // Daily cron: delete challenges older than a week so D1 stays small.
   async scheduled(_event: unknown, env: Env) {
-    if (env.DB) await new Challenges(d1(env.DB)).cleanup()
+    if(env.DB) {
+      const db=d1(env.DB)
+      await new Challenges(db).cleanup()
+      await db.run('DELETE FROM auth_handoffs WHERE expires_at<?',Date.now())
+      await db.run('DELETE FROM rateLimit WHERE lastRequest<?',Date.now()-86400000)
+    }
   }
 }
 

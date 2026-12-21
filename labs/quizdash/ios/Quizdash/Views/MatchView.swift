@@ -39,7 +39,7 @@ struct MatchView: View {
                         case .waiting: WaitingView(state: state)
                         case .ready: ReadyView(state: state)
                         case .play, .reveal: QuestionView(state: state, scoresInIsland: island != nil)
-                        case .end: ResultView(state: state)
+                        case .end: ScrollView { ResultView(state: state).frame(minHeight: max(0,proxy.size.height - 92)) }.scrollBounceBehavior(.basedOnSize)
                         }
                     } else {
                         VStack(spacing: Theme.m) {
@@ -143,7 +143,7 @@ private struct WaitingView: View {
     let state: MatchState
 
     private var inviteURL: URL {
-        var parts = URLComponents(url: Config.publicSite.appending(path: state.topic == "mixed" ? "/" : "quiz/\(state.topic)/"),
+        var parts = URLComponents(url: Config.server.appending(path: state.topic == "mixed" ? "/" : "quiz/\(state.topic)/"),
                                   resolvingAgainstBaseURL: false)!
         parts.queryItems = [URLQueryItem(name: "room", value: state.code), URLQueryItem(name: "n", value: String(state.size))]
         return parts.url!
@@ -447,6 +447,12 @@ private struct ResultView: View {
                     StatTile(value: "\(record.correct)/\(state.size)", label: "Correct")
                     StatTile(value: "\(record.streak)", label: "Best run")
                 }
+                ForEach(record.awards ?? [], id: \.self) { key in
+                    let parts = key.components(separatedBy: ".")
+                    if let tier = AwardTier.all.first(where: { String($0.xp) == parts.last }) {
+                        AwardButton(topic: parts[0], tier: tier, compact: true).padding(10).glassCard(radius: 20)
+                    }
+                }
                 ForEach(record.upgrades, id: \.self) { topic in
                     Label("\(catalog.title(topic)) reached a new level", systemImage: "arrow.up.circle.fill")
                         .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.win)
@@ -457,15 +463,23 @@ private struct ResultView: View {
                 if state.closed == true {
                     Text("Your opponent left").font(.footnote).foregroundStyle(.secondary)
                 } else if state.players[state.me].again == true {
-                    Label("Waiting for a rematch", systemImage: "hourglass").font(.subheadline).foregroundStyle(.secondary)
+                    Label("Rematch requested", systemImage: "hourglass").font(.subheadline).foregroundStyle(.secondary)
+                    Button("Cancel request") { game.cancelRematch() }
                 } else {
-                    PrimaryButton(title: state.players[state.opponent].again == true ? "Accept rematch" : "Rematch",
+                    if state.players[state.opponent].again == true {
+                        Text("\(state.players[state.opponent].name) wants a rematch").font(.subheadline)
+                    }
+                    PrimaryButton(title: state.players[state.opponent].again == true ? "Accept rematch" : (state.players[state.opponent].bot == true ? "Play again" : "Request rematch"),
                                   systemImage: "arrow.clockwise") { game.again() }
                 }
                 #if APPCLIP
                 SecondaryButton(title: "Get Quizdash for more topics", systemImage: "arrow.down.app") { showStore = true }
                 #endif
-                SecondaryButton(title: "Done") { game.leave() }
+                ShareLink(item: Config.server.appending(path: state.topic == "mixed" ? "" : "quiz/\(state.topic)/").appending(queryItems: [URLQueryItem(name:"play", value:"1"), URLQueryItem(name:"n",value:String(state.size))]), message: Text("I got \(game.lastRecord?.correct ?? 0)/\(state.size) right in \(catalog.title(state.topic)). Can you beat that?")) { Label("Share score",systemImage:"square.and.arrow.up") }
+                #if !APPCLIP
+                Button("Invite another friend") { game.start(.private, topic: state.topic, size: state.size) }
+                #endif
+                SecondaryButton(title: state.players[state.opponent].again == true ? "Decline and leave" : "Done") { game.leave() }
             }
             .padding(.bottom, Theme.m)
         }

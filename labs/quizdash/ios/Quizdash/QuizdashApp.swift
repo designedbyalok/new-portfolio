@@ -33,6 +33,7 @@ struct QuizdashApp: App {
                 // Rebuild with a new accent only after leaving Customize, so you stay where you are.
                 .id(router.themeVersion)
                 .task { await catalog.refresh() }
+                .task { await account.refresh() }
                 // Custom scheme links, and Universal Links delivered as URLs.
                 .onOpenURL { router.open($0, catalog: catalog, game: game) }
                 // Universal Links and App Clip invocations from Safari, Messages and QR codes.
@@ -79,7 +80,7 @@ private struct RootView: View {
                 Text(game.notice ?? "")
             }
             .task { await challenges.refresh() }
-            .fullScreenCover(isPresented: Binding(get: { !onboarded }, set: { _ in })) { OnboardingView() }
+            .fullScreenCover(isPresented: Binding(get: { !onboarded && !game.isPresented && router.topicSheet == nil && router.challenge == nil }, set: { _ in })) { OnboardingView() }
             #endif
         }
         .fullScreenCover(isPresented: $game.isPresented) { MatchView() }

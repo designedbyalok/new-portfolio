@@ -19,6 +19,7 @@ struct MatchRecord: Codable, Identifiable, Hashable {
     var correct = 0
     var streak = 0
     var upgrades: [String] = []
+    var awards: [String]? = []
 }
 
 struct Level: Hashable {
@@ -35,6 +36,7 @@ final class ProfileStore {
     var name: String { didSet { save() } }
     var avatar: Int { didSet { save() } }
     var saved: Set<String> { didSet { save() } }
+    private(set) var earned: [String:Double]
     private(set) var stats: [String: TopicStats]
     private(set) var history: [MatchRecord]
     @ObservationIgnored private var awarded: Set<String>
@@ -48,11 +50,32 @@ final class ProfileStore {
         var stats: [String: TopicStats] = [:]
         var history: [MatchRecord] = []
         var awarded: Set<String>? = []
+        var earned: [String:Double]?
     }
-    @ObservationIgnored private let file = URL.applicationSupportDirectory.appending(path: "profile.json")
+    @ObservationIgnored private var file = URL.applicationSupportDirectory.appending(path: "profile.json")
+    @ObservationIgnored private var switching = false
+
+    func select(_ id: String?) {
+        let target = URL.applicationSupportDirectory.appending(path: id.map { "profile-\($0).json" } ?? "profile.json")
+        guard target != file else { return }
+        switching = true
+        defer { switching = false }
+        file = target
+        let stored = (try? Data(contentsOf: target)).flatMap { try? JSONDecoder().decode(Stored.self,from:$0) }
+        if id != nil && stored == nil { return }
+        let record = stored ?? Stored()
+        name = record.name
+        avatar = record.avatar
+        stats = record.stats
+        saved = record.saved
+        history = record.history
+        earned = record.earned ?? [:]
+        awarded = record.awarded ?? []
+    }
 
     init() {
         let stored = (try? Data(contentsOf: file)).flatMap { try? JSONDecoder().decode(Stored.self, from: $0) } ?? Stored()
+        earned = stored.earned ?? [:]
         name = stored.name
         avatar = stored.avatar
         saved = stored.saved
@@ -85,6 +108,10 @@ final class ProfileStore {
             let before = Level(xp: s.xp).number
             s.total += 1
             s.correct += correct ? 1 : 0
+            for tier in AwardTier.all where s.xp < tier.xp && s.xp + points >= tier.xp {
+                earned[tier.key(q.topic)] = match.date.timeIntervalSince1970 * 1000
+                match.awards?.append(tier.key(q.topic))
+            }
             s.xp += points
             match.xp += points
             match.correct += correct ? 1 : 0
@@ -104,6 +131,9 @@ final class ProfileStore {
             var s = stats[topic] ?? TopicStats()
             s.total += 1
             s.correct += correct ? 1 : 0
+            for tier in AwardTier.all where correct && s.xp < tier.xp && s.xp + 10 >= tier.xp {
+                earned[tier.key(topic)] = Date.now.timeIntervalSince1970 * 1000
+            }
             s.xp += correct ? 10 : 0
             stats[topic] = s
         }
@@ -111,7 +141,8 @@ final class ProfileStore {
     }
 
     /// Combines progress from an account: the higher XP per topic, and all saved topics.
-    func merge(stats remote: [String: TopicStats], saved remoteSaved: Set<String>) {
+    func merge(stats remote: [String: TopicStats], saved remoteSaved: Set<String>, earned dates: [String:Double] = [:]) {
+        earned.merge(dates, uniquingKeysWith: min)
         for (topic, theirs) in remote {
             let mine = stats[topic] ?? TopicStats()
             if theirs.xp > mine.xp { stats[topic] = theirs }
@@ -121,7 +152,8 @@ final class ProfileStore {
     }
 
     private func save() {
-        let stored = Stored(name: name, avatar: avatar, saved: saved, stats: stats, history: history, awarded: awarded)
+        guard !switching else { return }
+        let stored = Stored(name: name, avatar: avatar, saved: saved, stats: stats, history: history, awarded: awarded, earned: earned)
         guard let data = try? JSONEncoder().encode(stored) else { return }
         try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
         try? data.write(to: file, options: .atomic)

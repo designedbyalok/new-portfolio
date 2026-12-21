@@ -1,4 +1,8 @@
-import {info,library,colors,topics,title,icon,esc,avatar,art,btn,control,soundBtn,header,grid,lobby,footer} from './lobby.js'
+import {correct,solution,responseText} from './answers.js'
+import {mount,clear} from '../web/mount.jsx'
+import {tiers} from './awards.js'
+import {user,restore,login,logout,push} from '../web/sync.js'
+import {info,colors,topics,title,icon,esc,avatar,art,btn,control,soundBtn,header,footer} from './lobby.js'
 import {unlock, chime} from './audio.js'
 import {read, save, level, record} from './progress.js'
 
@@ -24,7 +28,8 @@ const toast = message => {
   clearTimeout(toastTimer)
   toastTimer = setTimeout(()=>$('#toast').classList.remove('on'),3200)
 }
-const persist = () => { if (!save(profile)) toast('Browser storage is unavailable. Progress is temporary.') }
+let entered=false
+const persist = () => { push(profile,toast); if (!save(profile)) toast('Browser storage is unavailable. Progress is temporary.') }
 
 function progress() {
   const stats = Object.values(profile.stats)
@@ -32,8 +37,8 @@ function progress() {
   return `<h1>Your progress</h1>
     <div class="metrics">
     ${[['Total XP',sum('xp')],['Correct',sum('correct')],['Accuracy',sum('total')?Math.round(100*sum('correct')/sum('total'))+'%':'–']].map(([label,value])=>`<div><strong>${value}</strong>${label}</div>`).join('')}
-    </div><h2>Topic levels</h2><p class="muted">Each correct answer earns 10 XP. Answer first for 5 more. Level up every 100 XP.</p>
-    <div class="grid full">${grid(profile,sort,'',true)}</div>`
+    </div><div id="collection"></div><h2>Topic levels</h2><p class="muted">Each correct answer earns 10 XP. Answer first for 5 more. Level up every 100 XP.</p>
+    <div id="library"></div>`
 }
 function outcome(players,me) {
   const diff = players[me].score-players[1-me].score
@@ -48,11 +53,17 @@ function historyPage() {
       `<div class="empty">${icon('History',40)}<h2>No matches yet</h2><p>Your scores and answers will appear here.</p>${btn('tab:Play','Pick a topic','pill light')}</div>`}`
 }
 function home() {
+  entered=true
+  clear(root)
   filter = ''
-  root.innerHTML = `<div class="wrap">${header(profile,tab)}<main class="page">${tab==='Play'?lobby(profile,sort,category):tab==='Progress'?progress():historyPage()}</main>
+  root.innerHTML = `<div class="wrap">${header(profile,tab)}<main class="page">${tab==='Play'?'<div id="browse"></div>':tab==='Progress'?progress():historyPage()}</main>
   ${footer()}</div>`
+  if(tab==='Play')mount('#browse','Lobby',{sort,category})
+  if(tab==='Progress')mount('#collection','Awards',{profile})
+  refreshLibrary()
 }
 function modal(label,body,cls='') {
+  clear(sheet)
   sheet.className = cls+" e2e-scroll"
   sheet.innerHTML = `<div class="line"><h2 id="heading">${label}</h2>${control('close','X','Close')}</div>${body}`
   if (!sheet.open) sheet.showModal()
@@ -62,12 +73,12 @@ function settings() {
   modal('Player settings',`<form id="settings">
     <div class="faces">${Array.from({length:6},(_,i)=>`<label><input type="radio" name="avatar" value="${i}" ${profile.avatar===i?'checked':''} aria-label="Avatar ${i+1}">${avatar(i)}</label>`).join('')}</div>
     <label>Display name<input name="name" maxlength="18" value="${esc(profile.name)}" placeholder="Player" autocomplete="nickname"></label>
-    <p class="muted">Your name and avatar are visible to opponents. Progress is saved in this browser.</p>
-    <button class="pill light">Save changes</button></form>`)
+    <p class="muted">Your name and avatar are visible to opponents. ${user?'Progress syncs with your account.':'Play as a guest or sign in to sync progress.'}</p>
+    <button class="pill light">Save changes</button></form><button data-do="account" class="pill accountAction">${user?'Manage account':'Sign in or create account'}</button>`)
 }
 function refreshLibrary() {
   if (!$('#library')) return
-  $('#library').innerHTML=library(profile,sort,category,filter)
+  mount('#library','Library',{profile,sort,category:tab==='Progress'?'All':category,filter,full:tab==='Progress'})
   for (const b of document.querySelectorAll('.chip'))
     b.setAttribute('aria-pressed',String(!filter.trim() && b.dataset.do==='category:'+category))
 }
@@ -99,21 +110,21 @@ function review(index) {
   if (!match) return
   const {results,me} = match
   modal('Answer review',results.map((q,i)=>{
-    const choice = q.picks[me]?.choice, right = choice === q.key
+    const right = correct(q,me)
     return `<article><small>${i+1} · ${title(q.topic)} · ${q.winner===me?'Point won':q.winner===-1?'No point':'Opponent’s point'}</small>
-    <h3>${esc(q.prompt)}</h3>${clue(q)}<div class="Win">${icon('Check',17)} ${esc(q.options[q.key])}</div>
-    ${right?'':`<div class="Loss">${icon('X',17)} ${esc(q.options[choice]??'Timed out')}</div>`}</article>`
+    <h3>${esc(q.prompt)}</h3>${clue(q)}<div class="Win">${icon('Check',17)} ${esc(solution(q))}</div>
+    ${right?'':`<div class="Loss">${icon('X',17)} ${esc(responseText(q,q.picks[me]))}</div>`}</article>`
   }).join(''),'review')
 }
 function rules() {
   modal('How to play',`<article><h3>Choose a duel</h3>Quick match covers seven topics. Pick a topic for a focused match of 5, 7 or 10 questions. Find a live player, send a room link or practice with Dash.</article>
-  <article><h3>Be first and be right</h3>You get ten seconds and one try per question. The first correct answer to reach the server wins one point. Tap a choice or use keys 1–4. Equal scores end in a draw.</article>
+  <article><h3>Be first and be right</h3>You get ten seconds and one try per question. The first correct answer to reach the server wins one point. Tap a choice or use keys 1–4. For estimates, the closest guess within a quarter of the range wins. Tap items in sequence for ordering rounds. Equal scores end in a draw.</article>
   <article><h3>Level up</h3>Every correct answer earns 10 XP for its topic, plus 5 if you win the point. Finish the match to save XP on this device. Each 100 XP unlocks a level.</article>${btn('close','Got it','pill light') }`)
 }
 
 const send = data => {
   if (socket?.readyState !== WebSocket.OPEN) return false
-  socket.send(JSON.stringify({id:game?.id,...data}))
+  socket.send(JSON.stringify({v:2,id:game?.id,...data}))
   return true
 }
 function leave(reason='') {
@@ -131,6 +142,7 @@ function leave(reason='') {
 function connect(request) {
   sheet.close()
   if (!game) {
+    clear(root)
     scene(true)
     root.innerHTML = `<div class="center"><h2>Connecting…</h2>${btn('leave','Cancel','link')}</div>`
   }
@@ -165,6 +177,7 @@ function connect(request) {
     if (next.players.length===2 && next.players[0].avatar===next.players[1].avatar)
       next.players[1-next.me].avatar ^= 1
     const change = !game || game.id!==next.id || next.phase!==game.phase || next.turn!==game.turn
+    if(next.phase==='end' && next.players[1-next.me]?.again && !game?.players[1-next.me]?.again) sound('ready')
     game = next
     deadline = performance.now() + Math.max(0,next.left)
     if (change) {
@@ -179,18 +192,18 @@ function connect(request) {
       if (game.phase === 'play') sound('go')
       if (game.phase === 'reveal') {
         const q = game.results.at(-1)
-        sound(q.winner===game.me?'right':q.picks[game.me]?.choice===q.key?'close':'wrong')
+        sound(q.winner===game.me?'right':correct(q,game.me)?'close':'wrong')
       }
       if (game.phase === 'end') {
         sheet.close()
         profile = read()
         const result = record(profile,game)
         persist()
-        sound(result?.upgrades.length?'level':outcome(game.players,game.me)==='Win'?'win':'end')
+        sound(result?.awards?.length||result?.upgrades.length?'level':outcome(game.players,game.me)==='Win'?'win':'end')
       }
     }
     // An opponent locking in must never replace a button under a finger.
-    if (!change && game.phase==='play' && (game.choice ?? null)===pending) {
+    if (!change && game.phase==='play' && (game.answered || (game.choice ?? null)===pending)) {
       const scores = document.querySelectorAll('.score')
       scores[0].outerHTML=score(game.me)
       scores[1].outerHTML=score(1-game.me)
@@ -252,7 +265,7 @@ async function copy(text) {
     toast('Copied to clipboard')
     sound('close')
   } catch {
-    const field = $('#invite')
+    const field = $('#awardCopy')??$('#invite')
     if (!field) return
     field.value=text
     field.hidden = false
@@ -304,11 +317,13 @@ function question() {
   const point = result?.winner===me
   let streak=0
   for(const round of results.slice().reverse()){
-    if(round.picks[me]?.choice!==round.key) break
+    if(!correct(round,me)) break
     streak++
   }
-  const status = !reveal ? (chosen!=null?'Answer locked in':'') :
-    point?'First correct!  +15 XP':chosen===key?'Correct!  +10 XP':result.winner===-1?'No point this time':'Opponent wins the point'
+  const right=reveal&&correct(result,me)
+  const special=['estimate','order'].includes(q.kind)
+  const status = !reveal ? (game.answered||chosen!=null?'Answer locked in':'') :
+    point?(right?'Point won!  +15 XP':'Closest estimate!  +1 point'):right?'Correct!  +10 XP':result.winner===-1?'No point this time':'Opponent wins the point'
   return `<div class="battle">
     <div class="scores">${score(me)}<div id="clock"></div>${score(1-me)}</div>
     <div class="segmentsLine">${Array.from({length:size},(_,i)=>`<i class="${results[i]?(results[i].winner===me?'won':results[i].winner===-1?'tied':'lost'):i===turn?'playing':''}"></i>`).join('')}</div>
@@ -316,13 +331,13 @@ function question() {
       <div class="caption">${art(q.topic)} ${title(q.topic)} <b>·</b> ${turn+1} / ${size}</div>
       <h1>${esc(q.prompt)}</h1>${clue(q)}
     </div>
-    <div class="answers">${q.options.map((opt,i)=>{
+    ${special?'<div id="special"></div>':`<div class="answers">${q.options.map((opt,i)=>{
       const state = reveal ? (i===key?'right':chosen===i?'wrong':'dim') : chosen===i?'locked':''
       const mark = state==='right'?'Check':state==='wrong'?'X':state==='locked'?'Lock':null
       const other = reveal && result.picks[1-me]?.choice===i
       return btn('pick:'+i,`<span>${mark?icon(mark,17):i+1}</span><strong>${esc(opt)}</strong>${other?avatar(game.players[1-me].avatar):''}`,'answer '+state,(reveal||chosen!=null)?'disabled':'')
-    }).join('')}</div>
-    <div role="status" class="feedback ${point||chosen===key&&reveal?'Win':''}">${status}${reveal&&streak>=3?`<span class="streak">${icon('Flame',15)} ${streak} in a row</span>`:''}</div>
+    }).join('')}</div>`}
+    <div role="status" class="feedback ${point||right?'Win':''}">${status}${reveal&&streak>=3?`<span class="streak">${icon('Flame',15)} ${streak} in a row</span>`:''}</div>
   </div>`
 }
 function finish() {
@@ -335,18 +350,22 @@ function finish() {
     <h1>${won==='Win'?'You won!':won==='Draw'?'It’s a draw':'So close!'}</h1>
     <div class="versus">${fighter(me)}<b>${players[me].score} – ${players[1-me].score}</b>${fighter(1-me)}</div>
     ${match?`<h3>${match.correct} / ${game.size} correct <b>·</b> <span>+${match.xp} XP</span></h3>
+    <div id="wonAwards"></div>
     ${match.upgrades.map(k=>`<div class="Win">${title(k)} reached level ${level(profile.stats[k].xp).number}!</div>`).join('')}
     ${match.streak>=3?`<span class="streak">${icon('Flame',16)} Best run · ${match.streak} correct</span>`:''}
     <div class="actions">${btn('review:'+index,icon('ListChecks')+'Review','link')}${btn('resultShare',icon('Share2')+'Share score','link')}</div>
     <input id="invite" readonly hidden aria-label="Share your score">`:''}
-    <div class="stack">${closed?'<small>Opponent left the room</small>':players[me].again?'<p>Waiting for a rematch…</p>':
-    btn('again',icon('RotateCcw')+(players[1-me].again?'Accept rematch':'Rematch'),'pill light')}
-    ${btn('newInvite',icon('UserRoundPlus')+'Invite a friend')}${btn('leave','Back to quizzes','link')}</div></div>`
+    <div class="stack">${closed?'<small>Opponent left the room</small>':players[me].again?'<p>Rematch requested</p>'+btn('cancelAgain','Cancel request'):
+    btn('again',icon('RotateCcw')+(players[1-me].again?'Accept rematch':players[1-me].bot?'Play again':'Request rematch'),'pill light')}
+    ${btn('newInvite',icon('UserRoundPlus')+'Invite a friend')}${btn('leave',players[1-me].again?'Decline and leave':'Back to quizzes','link')}</div></div>`
 }
 function renderMatch() {
   const phase = game.phase
+  clear(root)
   const body = phase==='waiting'?waitRoom():phase==='ready'?ready():phase==='end'?finish():question()
   root.innerHTML = `<main class="arena"><div class="line">${control('exit','X','Leave match')}<span class="word">${icon('Zap')}Quizdash</span>${soundBtn(profile)}</div>${body}</main>`
+  if($('#special'))mount('#special','AnswerControl',{q:game.question,me:game.me,pending,locked:game.answered||pending!=null,result:phase==='reveal'?game.results.at(-1):null,submit:pick})
+  if(phase==='end')mount('#wonAwards','Awards',{profile,only:profile.history.find(m=>m.id===game.id)?.awards??[]})
   cancelAnimationFrame(frame)
   if (phase==='play' || phase==='ready') runClock()
   else clock()
@@ -371,7 +390,7 @@ function clock() {
     dial.classList.toggle('short',active && seconds<=3)
     const label = active?String(seconds):'VS'
     if (dial.textContent!==label) dial.textContent = label
-    if (active && seconds<=3 && seconds>0 && tickCount!==seconds && game.choice==null) {
+    if (active && seconds<=3 && seconds>0 && tickCount!==seconds && !game.answered && pending==null) {
       tickCount = seconds
       sound('tick')
     }
@@ -386,7 +405,9 @@ function runClock() {
 }
 function pick(n) {
   if (game?.phase!=='play'||pending!=null||game.choice!=null||performance.now()>=deadline) return
-  if (!send({action:'pick',choice:n,turn:game.turn})) return
+  if(game.answered)return
+  if(typeof n==='number'&&(!['choice','truefalse'].includes(game.question.kind??'choice')||n>=game.question.options.length))return
+  if (!send({action:'pick',...(typeof n==='number'?{choice:n}:n),turn:game.turn})) return
   pending=n
   sound('lock')
   navigator.vibrate?.(15)
@@ -420,6 +441,34 @@ document.addEventListener('click',e=>{
   unlock()
   if (!['pick','sound'].includes(action)) sound('tap')
   switch(action) {
+    case 'enter': home();window.scrollTo(0,0);sound('ready');break
+    case 'cancelAgain': send({action:'cancelAgain'});break
+    case 'account':
+    case 'register':
+      modal(user?'Your account':'Sync progress','<div id="account"></div>')
+      mount('#account','AccountPanel',{user,signup:action==='register'})
+      break
+    case 'removeAccount':
+      modal('Delete account?',`<p>Your synced progress and challenges will be removed permanently.</p><div class="stack">${btn('close','Cancel')}${btn('deleteConfirmed','Delete account','pill Loss')}</div>`)
+      break
+    case 'deleteConfirmed':
+    case 'logout':
+      logout(action==='deleteConfirmed').then(guest=>{profile=guest;sheet.close();home();toast('Back to guest mode')}).catch(e=>toast(e.message))
+      break
+    case 'award': {
+      const [id,n]=param.split('.')
+      modal(profile.stats[id].xp>=+n?'Award earned':'Next award','<div id="award"></div>')
+      mount('#award','AwardDetail',{profile,id:param})
+      break
+    }
+    case 'shareAward': {
+      const [id,n]=param.split('.')
+      const text='I earned '+tiers.find(t=>t.xp===+n).name+' in '+title(id)+' on Quizdash. Can you match it?'
+      const url=new URL('/quiz/'+id+'/?play=1',inviteOrigin).href
+      if(navigator.share)navigator.share({text,url}).catch(e=>{if(e.name!=='AbortError')copy(text+' '+url)})
+      else copy(text+' '+url)
+      break
+    }
     case 'tab': tab=param; home(); window.scrollTo(0,0); break
     case 'close': sheet.close(); break
     case 'join': join(); break
@@ -441,7 +490,7 @@ document.addEventListener('click',e=>{
         button.outerHTML=saveButton(param)
         sheet.querySelector('.save').focus({preventScroll:true})
       } else toast(saved?'Removed from saved':'Saved to your quizzes')
-      if(tab==='Progress') $('.grid').innerHTML=grid(profile,sort,'',true)
+
       break
     }
     case 'category': {
@@ -513,6 +562,14 @@ document.addEventListener('keydown',e=>{
 sheet.addEventListener('submit',e=>{
   e.preventDefault()
   unlock()
+  if(e.target.id==='email'){
+    const form=e.target
+    const button=form.querySelector('button')
+    button.disabled=true
+    login(form,profile).then(p=>{profile=p;persist();sheet.close();home();toast('Progress synced')})
+      .catch(e=>{form.querySelector('[role=status]').textContent=e.message;button.disabled=false})
+    return
+  }
   const form = new FormData(e.target)
   profile.name = form.get('name').trim().slice(0,18)
   if (e.target.id==='settings') profile.avatar=Number(form.get('avatar'))
@@ -522,14 +579,15 @@ sheet.addEventListener('submit',e=>{
   else { home();sound('close') }
 })
 window.addEventListener('storage',event=>{
-  if (event.key==='quizdash.v1' && !socket && !game && !sheet.open) { profile=read();home() }
+  if (entered && event.key===(user?'quizdash.v1.'+user.id:'quizdash.v1') && !socket && !game && !sheet.open) { profile=read();home() }
 })
-home()
+restore().then(p=>{profile=p;if(entered&&!sheet.open&&!game&&!socket)home()}).catch(()=>{})
 const params = new URLSearchParams(location.search)
 const selected = params.get('topic')
 const number = Number(params.get('n'))
 if ([5,7,10].includes(number)) size=number
 if (joining || selected || params.has('play')) {
+  home()
   history.replaceState(null,'',location.pathname)
   if(joining) join(joining,topics.includes(selected)?selected:params.has('n')?'mixed':'',size)
   else if(topics.includes(selected)) choose(selected)

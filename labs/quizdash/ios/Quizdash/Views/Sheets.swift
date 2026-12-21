@@ -13,7 +13,7 @@ struct JoinSheet: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: Theme.l) {
+            ScrollView { VStack(spacing: Theme.l) {
                 Text("Enter the five-character code your friend shared. The match starts as soon as you join.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
@@ -33,14 +33,14 @@ struct JoinSheet: View {
                     .disabled(!valid)
                 Spacer()
             }
-            .padding(Theme.l)
+            .padding(Theme.l) }
             .background(Theme.background)
             .navigationTitle("Join with code")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
             .onAppear { focused = true }
         }
-        .presentationDetents([.medium])
+        .presentationDetents([.medium,.large])
     }
 
     private func join() {
@@ -165,31 +165,23 @@ struct ProfileView: View {
                     }
                 }
 
-                AccountSection()
-
-                Section {
+                Section("Awards") {
                     if played.isEmpty {
-                        Text("Play a match to earn your first medal.").foregroundStyle(.secondary)
+                        HStack {
+                            ForEach(AwardTier.all) { tier in
+                                AwardTier.art(tier.xp).resizable().scaledToFit().frame(maxWidth: 76)
+                            }
+                        }.frame(maxWidth: .infinity)
+                        Text("Earn 15 XP in any topic to collect your first award.").font(.subheadline).foregroundStyle(.secondary)
                     } else {
-                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Theme.m), count: 3), spacing: Theme.l) {
-                            ForEach(played, id: \.quiz.id) { entry in
-                                let level = Level(xp: entry.stats.xp)
-                                let tone = Color(hex: entry.quiz.color)
-                                VStack(spacing: 6) {
-                                    Medal(level: level.number,
-                                          colors: [tone, AccentTheme.current.palette[0], AccentTheme.current.palette[2], tone.opacity(0.7)],
-                                          progress: Double(level.progress) / 100, size: 92)
-                                    Text("\(entry.stats.xp) XP").font(.caption2.weight(.semibold).monospacedDigit()).textCase(.uppercase).foregroundStyle(.secondary)
-                                    Text(entry.quiz.title).font(.footnote.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.8)
-                                }
-                                .accessibilityElement(children: .combine)
+                        ForEach(played, id: \.quiz.id) { entry in
+                            DisclosureGroup(entry.quiz.title + " · " + String(entry.stats.xp) + " XP") {
+                                ForEach(AwardTier.all) { tier in AwardButton(topic: entry.quiz.id, tier: tier) }
                             }
                         }
-                        .padding(.vertical, Theme.s)
                     }
-                } header: {
-                    Text("Milestones")
                 }
+                AccountSection()
 
                 if !profile.history.isEmpty {
                     Section("Recent matches") {
@@ -224,17 +216,19 @@ struct AccountSection: View {
     @Environment(AccountStore.self) private var account
     @Environment(\.colorScheme) private var colorScheme
     @State private var confirmDelete = false
+    @State private var emailSheet = false
 
     var body: some View {
         @Bindable var account = account
         Section {
             if let user = account.account {
-                LabeledContent("Signed in with Apple") {
+                LabeledContent("Signed in") {
                     Text(user.name).foregroundStyle(.secondary)
                 }
                 Button("Sign Out") { account.signOut() }
                 Button("Delete Account", role: .destructive) { confirmDelete = true }
             } else {
+                Button("Continue with email") { account.error = nil; emailSheet = true }
                 SignInWithAppleButton(.signIn, onRequest: account.prepare, onCompletion: account.complete)
                     .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
                     .frame(height: 50)
@@ -247,12 +241,13 @@ struct AccountSection: View {
         } footer: {
             Text(account.signedIn
                  ? "Your XP, saved topics and challenges follow you to any device you sign in on."
-                 : "Sign in to keep your XP, saved topics and challenges on all your devices. Quizdash only asks for your name.")
+                 : "Use email to sync with the web game, or Apple to sync between Apple devices.")
         }
+        .sheet(isPresented: $emailSheet) { EmailSheet() }
         .confirmationDialog("Delete your account?", isPresented: $confirmDelete, titleVisibility: .visible) {
             Button("Delete Account", role: .destructive) { Task { await account.deleteAccount() } }
         } message: {
-            Text("This removes your account and its challenges from Quizdash. Progress on this device stays.")
+            Text("This removes your account and its challenges from Quizdash. Your guest profile stays on this device.")
         }
         .alert("Account", isPresented: Binding(get: { account.error != nil }, set: { if !$0 { account.error = nil } })) {
             Button("OK", role: .cancel) {}

@@ -1,106 +1,56 @@
-import AuthenticationServices
 import SwiftUI
 
-/// First launch: the mascots face off over a moving gradient, three quick slides, then
-/// Continue with Apple or play as a guest. Shown once.
+/// A single entry screen. Invites go directly to the requested game.
 struct OnboardingView: View {
-    static let key = "onboarded"
-    @Environment(AccountStore.self) private var account
-    @Environment(\.colorScheme) private var colorScheme
+    static let key = "openedQuizdash"
+    @AppStorage(OnboardingView.key) private var entered = false
+    @Environment(GameModel.self) private var game
+    @State private var join = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @AppStorage(OnboardingView.key) private var onboarded = false
-    @State private var page = 0
-
-    private let slides: [(title: String, detail: String, pills: [(String, String)])] = [
-        ("Ten seconds. One winner.", "Head-to-head trivia where the first right answer scores.",
-         [("bolt.fill", "Live duels"), ("timer", "10s rounds")]),
-        ("Challenge anyone", "Send a link. They play the same questions whenever they like.",
-         [("paperplane.fill", "Challenges"), ("link", "Invite links")]),
-        ("Collect your medals", "Level up every topic, from flags to Formula 1 trivia.",
-         [("medal.fill", "Milestones"), ("flame.fill", "Streaks")])
-    ]
 
     var body: some View {
-        VStack(spacing: 0) {
-            Spacer(minLength: Theme.l)
-            Mascots(reduceMotion: reduceMotion)
-                .frame(height: 220)
-            Spacer(minLength: Theme.l)
-            TabView(selection: $page) {
-                ForEach(slides.indices, id: \.self) { i in
-                    VStack(spacing: Theme.m) {
-                        Text(slides[i].title)
-                            .font(.largeTitle.weight(.heavy)).fontDesign(.rounded)
-                            .multilineTextAlignment(.center)
-                        Text(slides[i].detail)
-                            .font(.body).foregroundStyle(.secondary)
-                            .multilineTextAlignment(.center)
-                        HStack(spacing: Theme.s) {
-                            ForEach(Array(slides[i].pills.enumerated()), id: \.offset) { j, pill in
-                                GlowPill(color: AccentTheme.current.palette[(i + j) % 5]) {
-                                    Label(pill.1, systemImage: pill.0).foregroundStyle(.primary)
-                                }
+        GeometryReader { g in
+            ScrollView {
+                VStack(spacing: 18) {
+                    Text("Quizdash").font(.system(size: 31, weight: .black, design: .rounded)).italic()
+                    Spacer(minLength: 10)
+                    Color.clear.frame(height: min(340, max(158, g.size.height * 0.36)))
+                        .overlay {
+                            GeometryReader { box in
+                                let h = max(box.size.height, box.size.width / 1.65)
+                                ArtImage(path: "art/duel.webp")
+                                    .frame(width: 3 * h, height: h)
+                                    .position(x: box.size.width / 2 - h * 0.66, y: box.size.height / 2)
                             }
                         }
-                        .padding(.top, Theme.xs)
-                    }
-                    .padding(.horizontal, Theme.l)
-                    .padding(.bottom, 44)
-                    .tag(i)
+                        .clipped()
+                        .mask(LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.18), .init(color: .black, location: 0.72), .init(color: .clear, location: 1)], startPoint: .top, endPoint: .bottom))
+                        .accessibilityHidden(true)
+                    VStack(spacing: 12) {
+                        Text("Think fast.\nBeat your rival.").font(.system(.largeTitle, design: .rounded, weight: .black))
+                        Text("Pick a topic and challenge a friend.\nFirst correct answer wins the point.")
+                            .font(.body).foregroundStyle(.white.opacity(0.78))
+                    }.multilineTextAlignment(.center).padding(.horizontal)
+                    Spacer(minLength: 12)
+                    VStack(spacing: 12) {
+                        Button {
+                            FX.play(.found)
+                            withAnimation(reduceMotion ? nil : .smooth) { entered = true }
+                        } label: {
+                            Label("Play", systemImage: "play.fill").font(.headline).frame(maxWidth: .infinity).frame(height: 56)
+                        }.foregroundStyle(Color(hex: "#2a1560")).background(.white, in: Capsule())
+                        Button("Join with a code") { join = true }
+                            .font(.headline).frame(maxWidth: .infinity).frame(height: 50)
+                            .background(.ultraThinMaterial, in: Capsule())
+                    }.buttonStyle(.plain).padding(.horizontal, 26).frame(maxWidth: 410)
                 }
-            }
-            .tabViewStyle(.page(indexDisplayMode: .always))
-            .frame(height: 290)
-            .sensoryFeedback(.selection, trigger: page)
-            VStack(spacing: 12) {
-                SignInWithAppleButton(.continue, onRequest: account.prepare) { result in
-                    account.complete(result)
-                    if case .success = result { finish() }
-                }
-                .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
-                .frame(height: 54)
-                .clipShape(.capsule)
-                Button("Play as guest") { finish() }
-                    .font(.headline).fontDesign(.rounded)
-                    .foregroundStyle(.primary)
-                    .frame(maxWidth: .infinity, minHeight: 44)
-            }
-            .padding(.horizontal, Theme.l)
-            .padding(.bottom, Theme.m)
+                .foregroundStyle(.white).padding(.vertical, 22)
+                .frame(minHeight: g.size.height)
+            }.scrollBounceBehavior(.basedOnSize)
         }
-        .background { MeshBackground(strength: 1.4) }
-    }
-
-    private func finish() {
-        FX.play(.found)
-        withAnimation(.smooth) { onboarded = true }
-    }
-}
-
-/// The two mascots bobbing toward each other with the bolt crackling between them.
-private struct Mascots: View {
-    let reduceMotion: Bool
-
-    var body: some View {
-        TimelineView(.animation(minimumInterval: 1 / 30, paused: reduceMotion)) { context in
-            let t = reduceMotion ? 0 : context.date.timeIntervalSinceReferenceDate
-            HStack(spacing: -10) {
-                AvatarView(index: 0, size: 140)
-                    .rotationEffect(.degrees(-8 + 3 * sin(t * 1.6)))
-                    .offset(y: 8 * sin(t * 1.4))
-                    .shadow(color: .purple.opacity(0.4), radius: 20, y: 10)
-                Image(systemName: "bolt.fill")
-                    .font(.system(size: 54, weight: .black))
-                    .foregroundStyle(.yellow.gradient)
-                    .shadow(color: .orange.opacity(0.8), radius: 14)
-                    .scaleEffect(1 + 0.08 * sin(t * 5))
-                    .zIndex(1)
-                AvatarView(index: 1, size: 140)
-                    .rotationEffect(.degrees(8 - 3 * sin(t * 1.6 + 1)))
-                    .offset(y: 8 * sin(t * 1.4 + 1.5))
-                    .shadow(color: .orange.opacity(0.4), radius: 20, y: 10)
-            }
-        }
-        .accessibilityHidden(true)
+        .background(LinearGradient(colors: [Color(hex: "#201049"),Color(hex: "#120e20"),Color(hex: "#0c0c10")],startPoint: .top,endPoint: .bottom).ignoresSafeArea())
+        .environment(\.colorScheme, .dark)
+        .sheet(isPresented: $join) { JoinSheet() }
+        .onChange(of: game.isPresented) { _, active in if active { entered = true } }
     }
 }

@@ -173,6 +173,10 @@ export class Arena {
     if (msg.id !== room.id) return
     if (msg.action === 'practice' && room.phase === 'waiting' && room.mode === 'random')
       return this.practice(room)
+    if (msg.action === 'cancelAgain' && room.phase === 'end' && !room.closed) {
+      player.again = false
+      return this.update(room)
+    }
     if (msg.action === 'again' && room.phase === 'end' && !room.closed) {
       player.again = true
       if (room.players.every(p => p.again || p.bot)) return this.start(room)
