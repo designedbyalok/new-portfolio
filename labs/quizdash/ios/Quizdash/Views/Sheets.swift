@@ -137,6 +137,7 @@ private struct ChallengeRow: View {
 
 struct ProfileView: View {
     @Environment(ProfileStore.self) private var profile
+    @Environment(AccountStore.self) private var account
     @Environment(CatalogStore.self) private var catalog
     private var played: [(quiz: Quiz, stats: TopicStats)] {
         catalog.quizzes.compactMap { q in profile.stats[q.id].map { (q, $0) } }
@@ -147,6 +148,7 @@ struct ProfileView: View {
         @Bindable var profile = profile
         NavigationStack {
             Form {
+                if !account.signedIn { SignInPromptSection() }
                 Section {
                     NavigationLink { CustomizeView() } label: {
                         HStack(spacing: Theme.m) {
@@ -181,7 +183,7 @@ struct ProfileView: View {
                         }
                     }
                 }
-                AccountSection()
+                if account.signedIn { AccountSection() }
 
                 if !profile.history.isEmpty {
                     Section("Recent matches") {
@@ -211,12 +213,10 @@ struct ProfileView: View {
 
 // MARK: Account
 
-/// Sign in with Apple to keep progress and challenges across devices, or sign out and delete.
+/// The signed-in account: who you are, sign out and delete.
 struct AccountSection: View {
     @Environment(AccountStore.self) private var account
-    @Environment(\.colorScheme) private var colorScheme
     @State private var confirmDelete = false
-    @State private var emailSheet = false
 
     var body: some View {
         @Bindable var account = account
@@ -227,23 +227,12 @@ struct AccountSection: View {
                 }
                 Button("Sign Out") { account.signOut() }
                 Button("Delete Account", role: .destructive) { confirmDelete = true }
-            } else {
-                Button("Continue with email") { account.error = nil; emailSheet = true }
-                SignInWithAppleButton(.signIn, onRequest: account.prepare, onCompletion: account.complete)
-                    .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
-                    .frame(height: 50)
-                    .listRowInsets(EdgeInsets())
-                    .listRowBackground(Color.clear)
-                    .disabled(account.busy)
             }
         } header: {
             Text("Account")
         } footer: {
-            Text(account.signedIn
-                 ? "Your XP, saved topics and challenges follow you to any device you sign in on."
-                 : "Use email to sync with the web game, or Apple to sync between Apple devices.")
+            Text("Your XP, awards, saved topics and challenges follow you to any device you sign in on.")
         }
-        .sheet(isPresented: $emailSheet) { EmailSheet() }
         .confirmationDialog("Delete your account?", isPresented: $confirmDelete, titleVisibility: .visible) {
             Button("Delete Account", role: .destructive) { Task { await account.deleteAccount() } }
         } message: {

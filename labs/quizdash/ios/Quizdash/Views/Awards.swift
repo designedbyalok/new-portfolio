@@ -69,34 +69,3 @@ struct AwardButton: View {
         }
     }
 }
-
-struct EmailSheet: View {
-    @Environment(AccountStore.self) private var account
-    @Environment(\.dismiss) private var dismiss
-    @State private var signup = false
-    @State private var email = ""
-    @State private var password = ""
-    var body: some View {
-        NavigationStack {
-            Form {
-                Picker("Account", selection: $signup) {
-                    Text("Sign in").tag(false)
-                    Text("Create account").tag(true)
-                }.pickerStyle(.segmented)
-                Section {
-                    TextField("Email", text: $email).keyboardType(.emailAddress).textContentType(.username).textInputAutocapitalization(.never).autocorrectionDisabled()
-                    SecureField("Password", text: $password).textContentType(signup ? .newPassword : .password)
-                } footer: { Text("Use at least 10 characters. Sign in with the same email and password on the web to sync progress.") }
-                if let error = account.error { Text(error).foregroundStyle(.red) }
-                Button(signup ? "Create account" : "Sign in") {
-                    Task {
-                        await account.email(email.trimmingCharacters(in: .whitespacesAndNewlines), password: password, signup: signup)
-                        if account.signedIn { dismiss() }
-                    }
-                }.disabled(account.busy || !email.contains("@") || password.count < 10)
-            }
-            .navigationTitle("Sync progress").navigationBarTitleDisplayMode(.inline)
-            .toolbar { Button("Cancel") { dismiss() } }
-        }
-    }
-}

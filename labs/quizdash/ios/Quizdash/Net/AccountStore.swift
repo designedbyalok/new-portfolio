@@ -1,6 +1,8 @@
 import AuthenticationServices
+import CryptoKit
 import Foundation
 import Observation
+import SwiftUI
 
 struct Account: Codable, Equatable {
     struct Profile: Codable, Equatable {
@@ -60,19 +62,80 @@ final class AccountStore {
         }
     }
 
-    func email(_ email: String, password: String, signup: Bool) async {
+    /// Signs in or creates an email account. Returns true when the server emailed a
+    /// six-digit code that must be entered to confirm the address.
+    func email(_ email: String, password: String, signup: Bool) async -> Bool {
         busy = true
         error = nil
         defer { busy = false }
         do {
-            let body = ["email":email, "password":password, "name":profile.displayName]
-            let path = signup ? "api/auth/sign-up/email" : "api/auth/sign-in/email"
-            guard let result: SignInReply = try await call("POST",path,body) else { throw URLError(.badServerResponse) }
-            SessionStore.shared.adopt(token: result.token, exp: result.exp)
-            merge(result.user)
-            await push()
+            let body = ["email": email, "password": password, "name": profile.displayName]
+            let (status, data) = try await send("POST", signup ? "api/auth/sign-up/email" : "api/auth/sign-in/email", body)
+            if status == 200, let reply = try? JSONDecoder().decode(SignInReply.self, from: data) {
+                await adopt(reply)
+                return false
+            }
+            // Sign-up always needs a code; signing in to an unconfirmed address sends a fresh one.
+            if (signup && status == 200) || status == 403 { return true }
+            error = status == 429 ? "Too many tries. Wait a minute and try again."
+                : status == 503 ? "Email sign-in isn't available right now. Try Apple or Google."
+                : signup ? "Couldn't create this account. If you already have one, sign in instead."
+                : "That email and password don't match."
         } catch {
-            self.error = signup ? "Couldn’t create this account. Try signing in." : "Check your email, password and connection."
+            self.error = "Check your connection and try again."
+        }
+        return false
+    }
+
+    /// Confirms the address with the emailed code, then signs in.
+    func verify(email: String, code: String) async {
+        busy = true
+        error = nil
+        defer { busy = false }
+        do {
+            let (status, data) = try await send("POST", "api/auth/email-otp/verify-email", ["email": email, "otp": code])
+            guard status == 200, let reply = try? JSONDecoder().decode(SignInReply.self, from: data) else {
+                error = status == 429 ? "Too many tries. Wait a minute and try again." : "That code didn't work. Check it, or send a new one."
+                return
+            }
+            await adopt(reply)
+        } catch {
+            self.error = "Check your connection and try again."
+        }
+    }
+
+    func resendCode(email: String) async {
+        _ = try? await send("POST", "api/auth/email-otp/send-verification-otp", ["email": email, "type": "email-verification"])
+    }
+
+    /// Google runs in the system browser. The server hands back a one-time code that
+    /// only this app can redeem, because only it holds the matching verifier.
+    func google(using session: WebAuthenticationSession) async {
+        busy = true
+        error = nil
+        defer { busy = false }
+        var bytes = [UInt8](repeating: 0, count: 32)
+        guard SecRandomCopyBytes(kSecRandomDefault, bytes.count, &bytes) == errSecSuccess else { return }
+        let verifier = bytes.map { String(format: "%02x", $0) }.joined()
+        let challenge = SHA256.hash(data: Data(verifier.utf8)).map { String(format: "%02x", $0) }.joined()
+        let start = Config.server.appending(path: "api/auth/google").appending(queryItems: [URLQueryItem(name: "challenge", value: challenge)])
+        do {
+            let callback = try await session.authenticate(using: start, callbackURLScheme: "quizdash", preferredBrowserSession: .shared)
+            let items = URLComponents(url: callback, resolvingAgainstBaseURL: false)?.queryItems ?? []
+            guard let code = items.first(where: { $0.name == "code" })?.value else {
+                if items.first(where: { $0.name == "error" })?.value != "cancelled" { error = "Google sign-in didn't finish. Try again." }
+                return
+            }
+            let (status, data) = try await send("POST", "api/auth/exchange", ["code": code, "verifier": verifier])
+            guard status == 200, let reply = try? JSONDecoder().decode(SignInReply.self, from: data) else {
+                error = "Google sign-in didn't finish. Try again."
+                return
+            }
+            await adopt(reply)
+        } catch let failure as ASWebAuthenticationSessionError where failure.code == .canceledLogin {
+            return
+        } catch {
+            self.error = "Check your connection and try again."
         }
     }
 
@@ -113,12 +176,16 @@ final class AccountStore {
             body["name"] = name ?? profile.displayName
             // Sent with the guest session, so the guest's challenges move to the account.
             guard let reply: SignInReply = try await call("POST", "api/auth/apple", body) else { throw URLError(.badServerResponse) }
-            SessionStore.shared.adopt(token: reply.token, exp: reply.exp)
-            merge(reply.user)
-            await push()
+            await adopt(reply)
         } catch {
             self.error = "Couldn't sign in. Check your connection and try again."
         }
+    }
+
+    private func adopt(_ reply: SignInReply) async {
+        SessionStore.shared.adopt(token: reply.token, exp: reply.exp)
+        merge(reply.user)
+        await push()
     }
 
     /// Keeps the higher XP per topic and the union of saved topics, so nothing is lost
@@ -153,6 +220,14 @@ final class AccountStore {
     }
 
     private func call<T: Decodable>(_ method: String, _ path: String, _ body: [String: Any]? = nil) async throws -> T? {
+        let (status, data) = try await send(method, path, body)
+        if status == 204 { return nil }
+        if status == 401, path == "api/me" { signOut() }
+        guard status == 200 else { throw URLError(.badServerResponse) }
+        return try JSONDecoder().decode(T.self, from: data)
+    }
+
+    private func send(_ method: String, _ path: String, _ body: [String: Any]? = nil) async throws -> (Int, Data) {
         var request = URLRequest(url: Config.server.appending(path: path))
         request.httpMethod = method
         request.httpShouldHandleCookies = false
@@ -163,10 +238,6 @@ final class AccountStore {
             request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         }
         let (data, response) = try await URLSession.shared.data(for: request)
-        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
-        if status == 204 { return nil }
-        if status == 401, path == "api/me" { signOut() }
-        guard status == 200 else { throw URLError(.badServerResponse) }
-        return try JSONDecoder().decode(T.self, from: data)
+        return ((response as? HTTPURLResponse)?.statusCode ?? 0, data)
     }
 }
