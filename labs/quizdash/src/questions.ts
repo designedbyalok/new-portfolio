@@ -143,10 +143,17 @@ export function deck(topic: Topic, size:number, recent:string[] = [], kinds: Kin
     const list = rest.length ? rest : unused
     return list[Math.floor(Math.random() * list.length)]
   }
+  // Fill with four-option questions first, then swap in one or two other formats.
+  // Picking from every format up front can land three specials before that swap runs.
+  const base = (topicId: string) => {
+    const all = byTopic.get(topicId)!.filter(allowed)
+    if (kinds.length <= 1) return all
+    const classic = all.filter(q => q.kind === 'choice')
+    return classic.length ? classic : all
+  }
   const chosen = Array.from({length:size},(_,i)=>{
     const band = difficulty === 'climb' ? climbBand(i, size) : difficulty
-    const candidates = byTopic.get(order[i%order.length])!.filter(allowed)
-    const q = pickFrom(candidates, band)
+    const q = pickFrom(base(order[i%order.length]), band)
     used.add(questionId(q))
     return q
   })
