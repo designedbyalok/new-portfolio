@@ -1,0 +1,262 @@
+{
+  "id": "math",
+  "title": "Math puzzles",
+  "category": "Science",
+  "color": "#49dfc1",
+  "intro": "Think through shapes, patterns and quick calculations against the clock.",
+  "examples": [
+    [
+      "What is one eighth expressed as a decimal?",
+      "0.125"
+    ],
+    [
+      "Which formula gives the volume of a sphere of radius r?",
+      "(4/3)πr^3"
+    ]
+  ],
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    [
+      "What type of angle measures more than 90° and less than 180°?",
+      "Obtuse",
+      "Acute",
+      "Right",
+      "Straight"
+    ],
+    [
+      "Counting the top 1 as row one, what is row five of Pascal's triangle?",
+      "1 4 6 4 1",
+      "1 3 3 1",
+      "1 5 10 10 5 1",
+      "1 6 15 20 15 6 1"
+    ],
+    [
+      "Which symbol conventionally represents the imaginary unit in mathematics?",
+      "i",
+      "e",
+      "n",
+      "x"
+    ],
+    [
+      "What prime number comes next after 19?",
+      "23",
+      "25",
+      "21",
+      "27"
+    ],
+    [
+      "How many degrees make a full circle?",
+      "360",
+      "180",
+      "90",
+      "720"
+    ],
+    [
+      "In Roman Numerals, what does XL equate to?",
+      "40",
+      "60",
+      "15",
+      "90"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "A scalene triangle has two sides of equal length.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The sum of any two odd integers is odd.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In Euclidean geometry, each angle of an equilateral triangle measures 60°.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Every square is also a rectangle.",
+      "answer": true
+    },
+    [
+      "How many sides does a trapezium have?",
+      "4",
+      "3",
+      "5",
+      "6"
+    ],
+    [
+      "How many sides does a heptagon have?",
+      "7",
+      "8",
+      "6",
+      "5"
+    ],
+    [
+      "In hexadecimal counting, which digit follows 9?",
+      "A",
+      "10",
+      "B",
+      "X"
+    ],
+    [
+      "How many zeros are there in a googol?",
+      "100",
+      "10",
+      "1,000",
+      "1,000,000"
+    ],
+    [
+      "To the nearest whole number, how many radians are in a whole circle?",
+      "6",
+      "3",
+      "4",
+      "5"
+    ],
+    [
+      "What Greek letter is used to signify summation?",
+      "Sigma",
+      "Delta",
+      "Alpha",
+      "Omega"
+    ],
+    [
+      "Which mathematician refused the Fields Medal?",
+      "Grigori Perelman",
+      "Andrew Wiles",
+      "Terence Tao",
+      "Edward Witten"
+    ],
+    [
+      "Which shape describes the repeating graphs of sine and cosine?",
+      "Waves",
+      "A Parabola",
+      "A Straight Line",
+      "Zig-Zags"
+    ],
+    [
+      "What type of function is x²+2x+1?",
+      "Quadratic",
+      "Rational",
+      "Linear",
+      "Exponential"
+    ],
+    [
+      "How many books are in Euclid's Elements of Geometry?",
+      "13",
+      "8",
+      "10",
+      "17"
+    ],
+    [
+      "What is the Roman numeral for 500?",
+      "D",
+      "L",
+      "C",
+      "X"
+    ],
+    [
+      "What's the square root of 49?",
+      "7",
+      "4",
+      "12",
+      "9"
+    ],
+    [
+      "What is the approximate value of mathematical constant e?",
+      "2.72",
+      "3.14",
+      "1.62",
+      "1.41"
+    ],
+    [
+      "How many zeptometres are inside one femtometre?",
+      "1,000,000",
+      "10",
+      "1,000,000,000",
+      "1000"
+    ],
+    [
+      "The decimal number 31 in hexadecimal would be what?",
+      "1F",
+      "3D",
+      "2E",
+      "1B"
+    ],
+    [
+      "What are the first 6 digits of the number \"Pi\"?",
+      "3.14159",
+      "3.14169",
+      "3.12423",
+      "3.25812"
+    ],
+    [
+      "Which of the following mathematicians made major contributions to game theory?",
+      "John von Neumann",
+      "Carl Friedrich Gauss",
+      "Leonhard Euler",
+      "Stefan Banach"
+    ],
+    [
+      "What is the derivative of Acceleration with respect to time?",
+      "Jerk",
+      "Shift",
+      "Bump",
+      "Slide"
+    ],
+    [
+      "Which of the following famous mathematicians died in a duel at the age of 20?",
+      "Galois",
+      "Abel",
+      "Euler",
+      "Gauss"
+    ],
+    [
+      "What is the probability of rolling a multiple of three on a fair six-sided die?",
+      "1 in 3",
+      "1 in 2",
+      "1 in 4",
+      "1 in 6"
+    ],
+    [
+      "Which probability distribution is continuous?",
+      "Normal",
+      "Binomial",
+      "Poisson",
+      "Hypergeometric"
+    ],
+    [
+      "About 95% of a normal distribution falls within how many standard deviations of its mean?",
+      "2",
+      "1",
+      "3",
+      "4"
+    ],
+    [
+      "Which curve did Descartes use to challenge Fermat to find a tangent?",
+      "Folium of Descartes",
+      "Elliptic Paraboloid of Descartes",
+      "Cartesian Coordinates",
+      "Descarte's Helicoid"
+    ],
+    [
+      "A rectangle is 8 cm long and 3 cm wide. What is its perimeter?",
+      "22 cm",
+      "24 cm",
+      "11 cm",
+      "16 cm"
+    ],
+    [
+      "What is the smallest number that can be expressed as the sum of two positive cubes in two different ways?",
+      "1729",
+      "91",
+      "561",
+      "4104"
+    ]
+  ],
+  "cover": "art/math.webp",
+  "credit": "Abacus (Fluent Emoji 3D) by Microsoft Corporation (MIT)"
+}

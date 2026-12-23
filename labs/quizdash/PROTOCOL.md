@@ -1,0 +1,203 @@
+# Quizdash protocol, version 2
+
+This is the contract between the Quizdash server and its clients: the web page in `public/`, and the iOS and Android apps. The constants live in `src/protocol.ts`. The server is the only judge of time, answers and scores. A client renders the latest state it receives.
+
+## Free-plan budget
+
+The backend must fit Cloudflare's Workers Free plan. Keep these properties when changing the protocol:
+
+- All matches share one arena Durable Object. One object can be awake for at most 24 hours a day, which stays under the daily duration limit. Do not create an object per match.
+- Static files cost no Worker code. The catalog, art and pages are served as assets, and apps cache them.
+- Each incoming WebSocket message counts toward the daily Durable Object request limit. A match needs about 10 to 25 messages. Do not add client heartbeats more often than every 25 seconds.
+- Auth checks run in the Worker before the arena, so rejected sockets cost no Durable Object request.
+
+## 1. Content
+
+`GET /content/v1/catalog.json` returns the published library without answers. It is cached for five minutes.
+
+```json
+{
+  "schema": 1,
+  "version": "b883112e149871fd",
+  "protocol": 2,
+  "minProtocol": 1,
+  "categories": ["TV shows", "World"],
+  "quizzes": [{
+    "id": "flags", "title": "World flags", "category": "World", "color": "#ff737e",
+    "cover": "art/flags.webp", "landscape": false, "spoilers": false,
+    "intro": "…", "examples": [["Question", "Answer"]], "count": 40, "visual": true
+  }]
+}
+```
+
+- `version` is a hash of the library. When it matches the cached copy, keep the cache.
+- Image paths are relative to the site root, for example `https://quizdash.designedbyalok.com/art/flags.webp`. Art is cached for seven days.
+- If `minProtocol` is greater than the app's protocol, ask the player to update before they start a match.
+- Quizzes with `spoilers: true` never appear in mixed matches.
+
+## 2. Sessions
+
+Browsers connect from the same origin. Apps use a device session instead.
+
+`POST /api/session` returns:
+
+```json
+{ "token": "…", "device": "uuid", "exp": 1799999999999 }
+```
+
+- Store the token in the Keychain. Request a new one when it is within a few days of `exp`, or when a connection is refused with 401.
+- The token identifies an install, not a person. Accounts come later.
+- One device may hold up to three arena sockets at once. A fourth is refused with 429.
+
+## 3. Match socket
+
+Open `wss://quizdash.designedbyalok.com/ws` with the header `Authorization: Bearer <token>`. Every message is one JSON object, at most 1024 bytes. Apps must include `"v": 2` in every message they send. A client that sends `"v": 1`, or no `v`, is a version 1 client: rooms with one only deal multiple-choice questions.
+
+### Client messages
+
+The first message on a socket must be `create`, `join` or `resume`.
+
+| action | fields | meaning |
+|---|---|---|
+| `create` | `mode` (`random`, `private`, `bot`), `topic` (a quiz id or `mixed`), `size` (5, 7 or 10), `name` (18 characters), `avatar` (0 to 11: mascot `avatar % 2`, hue rotation `[0, 115, 230, 55, 170, 290][avatar / 2]` degrees) | Queue for a live player, open a private room or play Dash |
+| `join` | `code`, optional `topic`, `name`, `avatar` | Join a private room. The match starts immediately |
+| `resume` | `code`, `token` (the room token from the last state, not the session token) | Reclaim a seat within 15 seconds of a dropped socket |
+| `practice` | `id` | While waiting in the random queue, play Dash instead |
+| `pick` | `id`, `turn`, and the field for the question's `kind` (see [Question kinds](#question-kinds)) | Answer the current question. Only the first pick counts |
+| `again` | `id` | Request or accept a rematch. Both human players must agree. |
+| `cancelAgain` | `id` | Withdraw your pending request while viewing the result. |
+| `leave` | | Leave the room. A live match ends for the opponent |
+| `ping` | | Keep the socket open. At most every 25 seconds |
+
+`id` is the match id from the latest state. Messages with an old `id` are ignored.
+
+### Server messages
+
+`state` is sent whenever something visible changes. It always replaces the previous state.
+
+| field | meaning |
+|---|---|
+| `v` | Server protocol |
+| `id` | Match id. It changes on a rematch |
+| `phase` | `waiting`, `ready` (3.2 s countdown), `play` (10 s), `reveal` (2.2 s) or `end` |
+| `mode`, `topic`, `size` | As created |
+| `code` | Room code, for invites and `resume` |
+| `token` | Room token for `resume` |
+| `me` | This client's index in `players` |
+| `players` | `name`, `avatar`, `score`, `bot`, `again` (wants a rematch), `away` (disconnected) |
+| `turn` | Current question, from 0 |
+| `left` | Milliseconds until the phase ends. Count down locally from the time the message arrives |
+| `preload` | In `ready` only: image paths used in this match. Download them during the countdown |
+| `question` | In `play` and `reveal`: `topic`, `kind`, `prompt`, `options`, `image` and `alt` for picture questions, and `min`, `max`, `step`, `unit` and `labels` where the kind uses them. The answer is not included |
+| `locked` | In `play` and `reveal`: which players have answered |
+| `choice` | This client's pick for the current question, if it was a multiple-choice or true/false one |
+| `answered` | Whether this client has answered the current question, of any kind. Sliders and order questions have no `choice`, so use this to show the locked-in state |
+| `results` | Finished questions: the question fields plus `key`, `tolerance` for sliders, `picks` (`choice`, `value` or `order`, and `time` in ms, for each player, or null) and `winner` (player index, or -1) |
+| `closed` | On `end`: the opponent left, so no rematch is possible |
+
+`exit` ends the session's part in a room:
+
+```json
+{ "type": "exit", "kind": "unavailable", "reason": "Room unavailable. Check the code or ask for a new link.", "v": 1 }
+```
+
+Branch on `kind`. `reason` is English text for the web page.
+
+| kind | meaning |
+|---|---|
+| `unavailable` | Room code unknown, full, started or closed |
+| `mismatch` | Invite link topic no longer matches the room |
+| `invalid` | Bad topic or match length |
+| `busy` | The arena is full. Offer Dash or try again shortly |
+| `opponent-left` | The other player left |
+| `disconnected` | A player was away for more than 15 seconds |
+| `expired` | A waiting room (10 minutes) or results screen (5 minutes) timed out |
+| `update` | The app's protocol is too old |
+| `rate` | Too many messages. The socket is closed |
+
+### Question kinds
+
+Version 2 clients get a few questions in each match that are not multiple choice: at least two when the match has 7 or more questions, otherwise one. Unknown kinds should be treated as `choice`.
+
+| kind | shown with | pick field | `key` in results | correct when |
+|---|---|---|---|---|
+| `choice` | `options` (4) | `choice` (0 to 3) | index of the right option | the pick matches |
+| `truefalse` | `options` = `["True", "False"]`. The statement is the `prompt` | `choice` (0 or 1) | 0 or 1 | the pick matches |
+| `estimate` | a slider from `min` to `max` in `step`s, with an optional `unit` | `value` (a number in range, on a step) | the number | within `tolerance` of it |
+| `order` | `options` (3 to 5) to put in order. `labels` is `[first, last]`, for example `["Earliest", "Latest"]` | `order`: every option index once, first to last | the right order of option indices | the whole order matches |
+
+### Scoring
+
+For `estimate` questions the closer guess wins the point, if it is within 25% of the slider's range. Equal guesses go to the faster one. For every other kind the first correct pick to reach the server wins the point. A correct pick that is not first still earns XP. Each correct answer is worth 10 XP for its topic, plus 5 for winning the point. Every 100 XP is a level. Progress is stored on the device until accounts exist.
+
+## 4. Challenges
+
+Async matches. Both players answer the same questions, at different times, within a week. They use the Worker and D1 only, never the arena. Every request needs `Authorization: Bearer <session token>`, because a challenge belongs to a device.
+
+| request | body | returns |
+|---|---|---|
+| `POST /api/challenges` | `mode` (`friend` or `open`), `topic`, `size`, `name`, `avatar`, `v` (2 to include the new question kinds) | `{id, seat}`. An `open` challenge first takes over one that another player has finished on the same topic and length (`seat` 1). Otherwise it creates a new one (`seat` 0) |
+| `GET /api/challenges` | | Your challenges from the last week, newest first, without questions |
+| `GET /api/challenges/:id` | | Summary. `rounds` is included only after you have played |
+| `POST /api/challenges/:id/join` | `name`, `avatar` | `{id, seat}`. Takes the free seat |
+| `POST /api/challenges/:id/next` | | `{done, turn, size, left, question}`. Asking again for an open question resends it with the time left. After 10 seconds it is recorded as unanswered |
+| `POST /api/challenges/:id/answer` | `turn`, and `choice`, `value` or `order` for the question's kind | `{turn, key, correct, time, done}`. The server measures `time` from when it sent the question. Picks up to 1.5 seconds late still count |
+
+A summary has `id`, `topic`, `size`, `mode`, `createdAt`, `expiresAt`, `you` (your seat or null), `status` and `players` (`seat`, `name`, `avatar`, `finished`, `progress`, `score`, `correct`). `status` is one of:
+
+| status | meaning |
+|---|---|
+| `join` | You can accept it |
+| `closed` | Someone else accepted it |
+| `play` | Your turn. Continue with `next` |
+| `open` | You played and nobody has accepted yet |
+| `waiting` | Your opponent has accepted but not finished |
+| `done` | Both played. `score` is the questions each won |
+| `expired` | Older than a week |
+
+Rounds are won as in a live match: the correct player, the faster one if both are, and the closer guess for sliders. `rounds` carry the question, `key`, `tolerance` for sliders, both `picks` (`choice`, `value` or `order`, and `time`, or null) and `winner`. A challenge keeps the kinds it was created with, so a version 1 app can still answer one made by a version 2 app only if it has no new kinds; the server answers `400 invalid` otherwise. The opponent's pick appears only after they finish.
+
+Errors are JSON `{error, message}`. The `error` kinds are `invalid`, `missing`, `not-joined`, `finished`, `out-of-turn`, `taken`, `expired` and `limit` (50 new challenges a device a day).
+
+Links: `https://quizdash.designedbyalok.com/quiz/<topic>/?challenge=<id>`, or `/?challenge=<id>` for mixed topics.
+
+Free plan: each question is two Worker requests and two D1 row writes. A daily cron trigger deletes expired challenges.
+
+## 5. Accounts
+
+Sign in with Apple, optional. Guests keep using device sessions.
+
+| request | body | returns |
+|---|---|---|
+| `POST /api/auth/apple` | `identityToken` (from Apple), optional `name` and `avatar` for a new account | `{token, exp, user}`. Send the guest's session as `Authorization`, and that guest's challenges move to the account |
+| `POST /api/auth/refresh` | | A fresh account session, with the old one as `Authorization` |
+| `GET /api/me` | | `{id, name, avatar, profile}` |
+| `PUT /api/me` | any of `name`, `avatar`, `profile` (`{stats, saved}`, up to 32 KB) | The updated user |
+| `DELETE /api/me` | | 204. Deletes the account and its challenges |
+
+The Worker checks the identity token's RS256 signature against Apple's published keys, which it caches for an hour. It also checks that the issuer is `https://appleid.apple.com`, that the audience is the app's or the App Clip's bundle ID, and that the token hasn't expired. An account session's `device` is `u_<user id>`, so challenges and socket limits follow the account to every device. Apps keep the higher XP per topic when merging, and never upload match history.
+
+## Changing the protocol
+
+- Adding a field to a server message is compatible. Clients must ignore fields they do not know.
+- Removing or changing a field, or changing a client message, needs a new `PROTOCOL`. Keep the server accepting the old version until most installs have updated, then raise `MIN_PROTOCOL`.
+- Update this file, `src/protocol.ts` and the tests in the same change.
+
+## Google and email accounts
+
+All clients use the same Better Auth identity for Google and a matching verified email. Apple remains separate. The web uses a session cookie with `/api/sync`. The native app supplies its guest bearer token, adopts the resulting player token in Keychain and uses `/api/me`.
+
+| Route | Behavior |
+| --- | --- |
+| GET `/api/auth/google` | Starts Google authorization with profile, email and OpenID scopes. Native requests include a SHA-256 challenge in lowercase hexadecimal for the app's random 64-character hex verifier. |
+| GET `/api/auth/callback/google` | Better Auth validates the callback. Web players return to the lobby. For iOS, the server closes the transient browser session and redirects to `quizdash://signin` with a single-use code valid for 60 seconds. |
+| POST `/api/auth/exchange` | Redeem the native code and original verifier with the app bearer token. |
+| POST `/api/auth/sign-up/email` | Submit name, email and password. Registration requires an email code before the first session. |
+| POST `/api/auth/sign-in/email` | Unverified players receive a new code and `EMAIL_NOT_VERIFIED`. |
+| POST `/api/auth/email-otp/send-verification-otp` | Resend the code using email and type `email-verification`. |
+| POST `/api/auth/email-otp/verify-email` | Confirm email and otp, then receive a session. |
+| POST `/api/auth/email-otp/request-password-reset` | Submit email. The same success message covers unknown addresses. |
+| POST `/api/auth/email-otp/reset-password` | Submit email, otp and new password. Previous browser and native sessions are invalidated. Sign in again to resume syncing. |
+
+Passwords are 10 to 128 characters. Codes have six digits, a ten-minute lifetime and a five-attempt limit. The clients wait 45 seconds before enabling resend. The server also rate limits requests. Never log codes, passwords, session cookies or tokens.
+

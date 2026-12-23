@@ -1,0 +1,2619 @@
+{
+  "id": "usa",
+  "title": "US geography",
+  "category": "World",
+  "color": "#4bd7bf",
+  "intro": "Explore American landmarks, cities and state geography.",
+  "examples": [
+    [
+      "In which state is North America’s highest peak?",
+      "Alaska"
+    ],
+    [
+      "Which city is connected to Marin County by the Golden Gate Bridge?",
+      "San Francisco"
+    ]
+  ],
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/geography",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/world",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    {
+      "kind": "truefalse",
+      "prompt": "Washington, D.C. is a US state.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Juneau has no road connection to the rest of the North American highway system.",
+      "answer": true
+    },
+    [
+      "How tall is One World Trade Center, including its architectural spire?",
+      "1,776 ft",
+      "1,888 ft",
+      "1,225 ft",
+      "1,960 ft"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Alaska is the largest state in the United States.",
+      "answer": true
+    },
+    [
+      "Which year appears on Wisconsin’s state flag?",
+      "1848",
+      "1634",
+      "1783",
+      "1901"
+    ],
+    [
+      "Which park became the first US national park in 1872?",
+      "Yellowstone",
+      "Sequoia",
+      "Yosemite",
+      "Rocky Mountain"
+    ],
+    [
+      "Which river carved the Grand Canyon?",
+      "Colorado River",
+      "Missouri River",
+      "Rio Grande",
+      "Snake River"
+    ],
+    [
+      "Which US state has a swallowtail flag instead of a rectangular one?",
+      "Ohio",
+      "Florida",
+      "Idaho",
+      "New Mexico"
+    ],
+    [
+      "What US state is known as the Peach State?",
+      "Georgia",
+      "Louisiana",
+      "Montana",
+      "Connecticut"
+    ],
+    [
+      "In which state is Mount Rushmore?",
+      "South Dakota",
+      "North Dakota",
+      "Montana",
+      "Wyoming"
+    ],
+    [
+      "What was the 33rd US state admitted to the Union?",
+      "Oregon",
+      "Idaho",
+      "Washington",
+      "California"
+    ],
+    [
+      "Which US state contains the Everglades?",
+      "Florida",
+      "Georgia",
+      "Alabama",
+      "Louisiana"
+    ],
+    [
+      "What is the state animal of the U.S. state of Nevada?",
+      "Desert bighorn sheep",
+      "Bear",
+      "Wolf",
+      "Gopher"
+    ],
+    [
+      "Which state uses the postal abbreviation OK?",
+      "Oklahoma",
+      "Oregon",
+      "Ohio",
+      "Kansas"
+    ],
+    [
+      "What is the official state fruit of the U.S. state of Oregon?",
+      "Pear",
+      "Raspberry",
+      "Prune",
+      "Apple"
+    ],
+    [
+      "Which island is home to Honolulu?",
+      "Oahu",
+      "Maui",
+      "Kauai",
+      "Hawaii"
+    ],
+    [
+      "Which of these states is part of New England?",
+      "Vermont",
+      "New York",
+      "Pennsylvania",
+      "New Jersey"
+    ],
+    [
+      "Which national park contains El Capitan and Half Dome?",
+      "Yosemite",
+      "Zion",
+      "Yellowstone",
+      "Arches"
+    ],
+    [
+      "What is the capital of Tennessee?",
+      "Nashville",
+      "Memphis",
+      "Knoxville",
+      "Chattanooga"
+    ],
+    [
+      "Which U.S. state has adopted the Saguaro Cactus blossom for its official flower?",
+      "Arizona",
+      "Idaho",
+      "New Mexico",
+      "Wyoming"
+    ],
+    [
+      "Which US state is nicknamed The Pine Tree State?",
+      "Maine",
+      "New Hampshire",
+      "Missouri",
+      "Massachusetts"
+    ],
+    [
+      "On which island does the Statue of Liberty stand?",
+      "Liberty Island",
+      "Ellis Island",
+      "Staten Island",
+      "Governors Island"
+    ],
+    [
+      "What is the state flower of the U.S. state of Georgia?",
+      "Cherokee Rose",
+      "Sunflower",
+      "Rafflesia",
+      "Black Orchid"
+    ],
+    [
+      "Which state joined the Union in 1816?",
+      "Indiana",
+      "Illinois",
+      "Mississippi",
+      "Alabama"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Route 66 in the United States spans the entire mainland of America, from California to New York.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In 2005 Oklahoma ranked 2nd in natural gas production in the United States.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Pacific Grove, California has a strange law on the books about butterflies.",
+      "answer": true
+    },
+    [
+      "What is the official state beverage of the U.S. state of Oregon?",
+      "Milk",
+      "Coffee",
+      "Tomato juice",
+      "Water"
+    ],
+    [
+      "What nickname has been given to the U.S. state of Maine?",
+      "The Pine Tree State",
+      "The Green Mountain State",
+      "The Granite State",
+      "The Bay State"
+    ],
+    [
+      "What are the colors of the official state flag of the U.S. state of Missouri?",
+      "Red, white and blue",
+      "White and blue",
+      "Green and yellow",
+      "Red and white"
+    ],
+    [
+      "What does the name of the U.S. state of Utah mean in the Ute language?",
+      "People of the mountains",
+      "Spirits of the rivers",
+      "Children of the winds",
+      "Land around the great lake"
+    ],
+    [
+      "What is the name of the popular coffee that is cultivated on the island of Hawaii?",
+      "Kona coffee",
+      "Hijaua coffee",
+      "Hai coffee",
+      "Masau coffee"
+    ],
+    [
+      "In what Texas city did the large national disaster, The Great Storm of 1900, occur?",
+      "Galveston",
+      "Houston",
+      "Laredo",
+      "Corpus Christi"
+    ],
+    [
+      "What is the official state toy of the U.S. state of Mississippi?",
+      "Teddy bear",
+      "Mr. Radish Face",
+      "Barbie doll",
+      "Puzzle"
+    ],
+    [
+      "What is the state gemstone of the U.S. state of Arizona?",
+      "Turquoise",
+      "Sapphire",
+      "Amethyst",
+      "Pearl"
+    ],
+    [
+      "What does the name Texas mean?",
+      "Friend",
+      "Beautiful",
+      "Large",
+      "Hot"
+    ],
+    [
+      "Which U.S. state has been nicknamed The Peace Garden State?",
+      "North Dakota",
+      "Colorado",
+      "South Dakota",
+      "West Virginia"
+    ],
+    [
+      "What is the official state beverage of the U.S. state of Massachusetts?",
+      "Cranberry juice",
+      "Lemonade",
+      "Cappuccino",
+      "Mineral water"
+    ],
+    [
+      "Which of these is a nickname given to the U.S. state of Nebraska?",
+      "Beef State",
+      "Buffalo State",
+      "Treasure State",
+      "Garden State"
+    ],
+    [
+      "Which U.S. state has adopted the praying mantis for its state insect?",
+      "Connecticut",
+      "Kansas",
+      "New Hampshire",
+      "Kentucky"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Chicago is known as the Windy City.",
+      "answer": true
+    },
+    [
+      "Titanics voyage across the Atlantic bound for New York City began where?",
+      "Southampton, England",
+      "Cherbourg, France",
+      "Queenstown, Ireland",
+      "London, England"
+    ],
+    [
+      "What is the oldest port in the continental United States?",
+      "St. Augustine",
+      "Tallahassee",
+      "New Port",
+      "Pensacola"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "There are 52 stars on the United States flag.",
+      "answer": false
+    },
+    [
+      "What vegetable nickname has been given to the U.S. state of New Jersey?",
+      "The Tomato State",
+      "The Pepper State",
+      "The Cabbage State",
+      "The Carrot State"
+    ],
+    [
+      "Which of these US states is larger than California in terms of area?",
+      "Texas",
+      "New Mexico",
+      "Arizona",
+      "Montana"
+    ],
+    [
+      "Which of these is the name of a small California town?",
+      "Weed",
+      "Dandelion",
+      "Geranium",
+      "Hyacinth"
+    ],
+    [
+      "In what sport are the Arizona Diamondbacks team competing?",
+      "Baseball",
+      "Ice hockey",
+      "Basketball",
+      "Rugby"
+    ],
+    [
+      "Which of these United States citizens received the Nobel Prize for Peace in 2009?",
+      "Barack Obama",
+      "Whoopi Goldberg",
+      "Angelina Jolie",
+      "Michael Jackson"
+    ],
+    [
+      "The Latin state motto of the U.S. state of Maine is Dirigo. What does this mean?",
+      "I lead",
+      "I discover",
+      "I travel",
+      "I dream"
+    ],
+    [
+      "What are the colors of the official state flag of the U.S. state of Georgia?",
+      "Red, white, blue",
+      "Blue and yellow",
+      "White, green, red",
+      "Red and green"
+    ],
+    [
+      "Which of these nicknames has been given to the U.S. state of Nevada?",
+      "Silver State",
+      "Copper State",
+      "Iron State",
+      "Golden State"
+    ],
+    [
+      "When is the United States Flag flown at half-mast?",
+      "in mourning and holiday observation",
+      "when a sports game begins",
+      "when it is sunny",
+      "after the 15th of the month"
+    ],
+    [
+      "What U.S. state is nicknamed Land of Infinite Variety?",
+      "South Dakota",
+      "South Carolina",
+      "Florida",
+      "Delaware"
+    ],
+    [
+      "What is the state animal of the U.S. state of Missouri?",
+      "Mule",
+      "Goat",
+      "Goose",
+      "Sheep"
+    ],
+    [
+      "What US state is situated to the East of the Bering Strait?",
+      "Alaska",
+      "New Mexico",
+      "Florida",
+      "Hawaii"
+    ],
+    [
+      "What is the state flower of the U.S. state of New Jersey?",
+      "Violet",
+      "Daisy",
+      "Heather",
+      "Magnolia"
+    ],
+    [
+      "What was the US state of Alabama named after?",
+      "A tribe",
+      "A river",
+      "A herb",
+      "An explorer"
+    ],
+    [
+      "The name of which US state means large creek in the Seneca language?",
+      "Ohio",
+      "Idaho",
+      "Texas",
+      "Wisconsin"
+    ],
+    [
+      "In terms of area, which US state is about the size of Israel?",
+      "New Jersey",
+      "Iowa",
+      "New York",
+      "Montana"
+    ],
+    [
+      "What is the official state color of the U.S. state of South Carolina?",
+      "Indigo Blue",
+      "Deep Lavender",
+      "Golden Bronze",
+      "Fuchsia"
+    ],
+    [
+      "Which of these is a soccer team from the U.S. state of Virginia?",
+      "Hampton Roads Piranhas",
+      "Richmond Renegades",
+      "Lynchburg Hillcats",
+      "Pulaski Mariners"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Alaska used to be part of Russia.",
+      "answer": true
+    },
+    [
+      "What is the official state dance of the U.S. state of Pennsylvania?",
+      "Polka",
+      "Clogging",
+      "Charleston",
+      "Square Dance"
+    ],
+    [
+      "Who is the author of the United States Bill of Rights?",
+      "James Madison",
+      "George Washington",
+      "Thomas Jefferson",
+      "John Adams"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Wyoming was the 1st U.S. state to give women the right to vote.",
+      "answer": true
+    },
+    [
+      "What does the name of the US state of Mississippi mean?",
+      "Great River",
+      "Frothy River",
+      "Fast River",
+      "Black River"
+    ],
+    [
+      "Which of these nicknames has been given to the U.S. state of Illinois?",
+      "Corn State",
+      "Rubber State",
+      "Cotton State",
+      "Paper State"
+    ],
+    [
+      "What is the official state sport of the U.S. state of Alaska?",
+      "Mushing",
+      "Ice hockey",
+      "Skiing",
+      "Ice skating"
+    ],
+    [
+      "What was the US state of Kansas named after?",
+      "A river",
+      "A lake",
+      "A tree",
+      "A mountain"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Puerto Rico is a territory of the United States.",
+      "answer": true
+    },
+    [
+      "What U.S. state is nicknamed The Volunteer State?",
+      "Tennessee",
+      "Delaware",
+      "Arkansas",
+      "New Jersey"
+    ],
+    [
+      "Which was the tenth state to approve the United States Bill of Rights?",
+      "Virginia",
+      "New York",
+      "Georgia",
+      "New Jersey"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "There is a floating wedding chapel in St. Petersburg, Florida.",
+      "answer": true
+    },
+    [
+      "Which colossal statue was given to the United States by France in 1886?",
+      "The Statue of Liberty",
+      "Black Hawk Statue",
+      "Madonna of the Trail",
+      "The Vulcan Statue"
+    ],
+    [
+      "What is the state flower of the U.S. state of Indiana?",
+      "Peony",
+      "Rose",
+      "Passionflower",
+      "Hyacinth"
+    ],
+    [
+      "What United States Secretary of State received the Nobel Peace Prize in 1973?",
+      "Henry Kissinger",
+      "William P. Rogers",
+      "Cyrus Vance",
+      "Christian Herter"
+    ],
+    [
+      "What design is depicted on the official flag of the US state of Alabama?",
+      "Cross",
+      "Star",
+      "Bird",
+      "Flower"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Gatorade was named after the University of Florida Gators football team.",
+      "answer": true
+    },
+    [
+      "What interesting nickname was given to the U.S. state of Florida?",
+      "Gods Waiting Room",
+      "Gods Guest Room",
+      "Gods Other Room",
+      "Gods Sleeping Room"
+    ],
+    [
+      "Which 350-meter tower in Las Vegas, Nevada, is actually a famous hotel and casino?",
+      "Stratosphere Tower",
+      "West Pearl Tower",
+      "Alma-Ata Tower",
+      "Inco Superstack"
+    ],
+    [
+      "What is the state mammal of the U.S. state of Nebraska?",
+      "Deer",
+      "Beaver",
+      "Raccoon",
+      "Bear"
+    ],
+    [
+      "What is the official flower and one of the symbols of the US state of Mississippi?",
+      "Magnolia",
+      "Rose",
+      "Lily",
+      "Orange blossom"
+    ],
+    [
+      "What is the official musical instrument of the U.S. state of Louisiana?",
+      "Diatonic accordion",
+      "Trombone",
+      "Pipe organ",
+      "Fiddle"
+    ],
+    [
+      "What does the name of the U.S. state of Texas literally mean in Caddo?",
+      "Friends",
+      "Vast",
+      "Buffalo",
+      "Wilderness"
+    ],
+    [
+      "In what month is the famous Chicago International Film Festival held annually?",
+      "October",
+      "March",
+      "August",
+      "January"
+    ],
+    [
+      "What does the name Arizona mean according to some historians?",
+      "Small spring",
+      "Birds nest",
+      "Desert land",
+      "Oasis"
+    ],
+    [
+      "Which US state has an official piece of neckwear?",
+      "Arizona",
+      "Connecticut",
+      "Utah",
+      "Massachusetts"
+    ],
+    [
+      "Which of these famous TV hosts was born in the U.S. state of Indiana?",
+      "David Letterman",
+      "Jimmy Kimmel",
+      "Oprah Winfrey",
+      "Jay Leno"
+    ],
+    [
+      "Where did the Titanic depart from en route to New York City?",
+      "Southhampton, England",
+      "Rotterdam, Netherlands",
+      "Brighton, England",
+      "Dublin, Ireland"
+    ],
+    [
+      "What nickname has been given to the U.S. state of Ohio?",
+      "Birthplace of Aviation",
+      "Birthplace of Photography",
+      "Birthplace of Rock Music",
+      "Birthplace of Modern Medicine"
+    ],
+    [
+      "Which U.S. state is known by the nickname The Gem State?",
+      "Idaho",
+      "Texas",
+      "Rhode Island",
+      "Vermont"
+    ],
+    [
+      "What fruity nickname has been given to the U.S. state of Hawaii?",
+      "Pineapple State",
+      "Banana State",
+      "Papaya State",
+      "Avocado State"
+    ],
+    [
+      "What is the state flower and one of the symbols of the US state of Virginia?",
+      "Dogwood",
+      "Magnolia",
+      "Geranium",
+      "Orchid"
+    ],
+    [
+      "In what year did Alaska become a state?",
+      "1959",
+      "1949",
+      "1954",
+      "1957"
+    ],
+    [
+      "Which U.S. state is also known as The Beehive State?",
+      "Utah",
+      "Montana",
+      "Ohio",
+      "Wisconsin"
+    ],
+    [
+      "What U.S. state has been nicknamed The Baked Bean State?",
+      "Massachusetts",
+      "Michigan",
+      "Missouri",
+      "Minnesota"
+    ],
+    [
+      "Which one is the second-oldest institution of higher education in the United States?",
+      "William and Mary",
+      "Virginia",
+      "Yale",
+      "Trinity"
+    ],
+    [
+      "What is the official state beverage of the U.S. state of Ohio?",
+      "Tomato juice",
+      "Orange juice",
+      "Black coffee",
+      "Red wine"
+    ],
+    [
+      "What multinational corporation was founded on April 1, 1976 in Cupertino, California?",
+      "Apple Computer, Inc.",
+      "McDonalds Corporation",
+      "Google Inc.",
+      "Microsoft Corporation"
+    ],
+    [
+      "What is the state beverage of the U.S. state of Indiana?",
+      "Water",
+      "Milk",
+      "Cranberry juice",
+      "Mint tea"
+    ],
+    [
+      "What animal nickname was given to the U.S. state of Wisconsin?",
+      "Badger State",
+      "Beaver State",
+      "Skunk State",
+      "Marmot State"
+    ],
+    [
+      "Which of these sports teams is a baseball team from the U.S. state of Missouri?",
+      "St. Louis Cardinals",
+      "Kansas City Chiefs",
+      "St. Louis Blues",
+      "Springfield Lasers"
+    ],
+    [
+      "What is the state mammal of the US state of Kansas?",
+      "Bison",
+      "Mink",
+      "Cougar",
+      "Weasel"
+    ],
+    [
+      "Which of the following is the major interstate highway running through Las Vegas?",
+      "I-15",
+      "I-40",
+      "I-10",
+      "I-215"
+    ],
+    [
+      "The name of which American state means red people in the Choctaw language?",
+      "Oklahoma",
+      "Ohio",
+      "North Dakota",
+      "Oregon"
+    ],
+    [
+      "The southern region of what US state is known as Little Egypt?",
+      "Illinois",
+      "Virginia",
+      "Ohio",
+      "Maryland"
+    ],
+    [
+      "Which U.S. state was nicknamed Americas Dairyland?",
+      "Wisconsin",
+      "Vermont",
+      "Wyoming",
+      "Ohio"
+    ],
+    [
+      "Which of these nicknames refers to the U.S. state of Vermont?",
+      "Green Mountain State",
+      "Americas Dairyland",
+      "The Old Dominion",
+      "Equality State"
+    ],
+    [
+      "What is the state mammal of the U.S. state of Arizona?",
+      "Ring-tailed cat",
+      "American buffalo",
+      "Black bear",
+      "Raccoon"
+    ],
+    [
+      "What is the official motto of the U.S. state of Georgia?",
+      "Wisdom, Justice, Moderation",
+      "Out of Many, One",
+      "In God We Trust",
+      "Forward"
+    ],
+    [
+      "What is the meaning of the name of the U.S. state of Nevada in Spanish?",
+      "Snowfall",
+      "Valley",
+      "River mouth",
+      "Thick forest"
+    ],
+    [
+      "What is the state animal of the U.S. state of Montana?",
+      "Grizzly Bear",
+      "American Buffalo",
+      "Wild Horse",
+      "Cougar"
+    ],
+    [
+      "What common name is used to refer to the island of Hawaii?",
+      "The Big Island",
+      "The Green Island",
+      "The Divine Island",
+      "The Blessed Island"
+    ],
+    [
+      "What is the official mammal of the US state of Alabama?",
+      "Bear",
+      "Deer",
+      "Cougar",
+      "Wolf"
+    ],
+    [
+      "The 1st Sunday after Labor Day in the United States and Canada is what special day?",
+      "Grandparents Day",
+      "Secretaries Day",
+      "Mother-In-Law Day",
+      "Milkman Day"
+    ],
+    [
+      "Which U.S. state has been nicknamed The Friendship State?",
+      "Texas",
+      "Vermont",
+      "California",
+      "Ohio"
+    ],
+    [
+      "Which U.S. state is nicknamed The Natural State?",
+      "Arkansas",
+      "Alabama",
+      "Alaska",
+      "Arizona"
+    ],
+    [
+      "Labor Day in the United States falls on what Monday of the month?",
+      "First",
+      "Second",
+      "Fourth",
+      "Third"
+    ],
+    [
+      "Which of these nicknames was given to the city of Chicago, Illinois, USA?",
+      "Hog Butcher for the World",
+      "Buffalo Butcher for the World",
+      "Cow Butcher for the World",
+      "Chicken Butcher for the World"
+    ],
+    [
+      "What is the prevailing Christian denomination in the US state of Virginia?",
+      "Baptist",
+      "Roman Catholic",
+      "Lutheran",
+      "Methodist"
+    ],
+    [
+      "The flag of which US state features a white American Bison on a blue field?",
+      "Wyoming",
+      "Nevada",
+      "Texas",
+      "South Dakota"
+    ],
+    [
+      "What is the state flower of the U.S. state of Missouri?",
+      "Hawthorn blossom",
+      "Raspberry blossom",
+      "Peach blossom",
+      "Cherry blossom"
+    ],
+    [
+      "Which of these famous American actresses was born in the U.S. state of Virginia?",
+      "Sandra Bullock",
+      "Uma Thurman",
+      "Angelina Jolie",
+      "Christina Ricci"
+    ],
+    [
+      "Which U.S. state has been called The Land of the Midnight Sun?",
+      "Alaska",
+      "New Hampshire",
+      "Nevada",
+      "Maine"
+    ],
+    [
+      "In what US state was American actress Debbie Reynolds born on April 1, 1932?",
+      "Texas",
+      "Massachusetts",
+      "North Carolina",
+      "Ohio"
+    ],
+    [
+      "What design is depicted on the official state flag of the U.S. state of Arizona?",
+      "Star",
+      "Sun",
+      "Cross",
+      "Flower"
+    ],
+    [
+      "In what city in Florida is the University of Miami located?",
+      "Coral Gables",
+      "Lakeland",
+      "Tampa",
+      "Miami"
+    ],
+    [
+      "Which US state ranks number ten in terms of area?",
+      "Wyoming",
+      "Arkansas",
+      "Arizona",
+      "Utah"
+    ],
+    [
+      "What is the state bird of the U.S. state of Wisconsin?",
+      "Robin",
+      "Swallow",
+      "Sparrow",
+      "Blue jay"
+    ],
+    [
+      "What is the title of the state song of the U.S. state of Nevada?",
+      "Home Means Nevada",
+      "Sands of Nevada",
+      "Nevada",
+      "Battle Born"
+    ],
+    [
+      "Which song was selected in 1929 as the official state song of Texas?",
+      "Texas, Our Texas",
+      "The Yellow Rose of Texas",
+      "Dixie",
+      "The Eyes of Texas"
+    ],
+    [
+      "What design is depicted on the official state flag of the U.S. state of Indiana?",
+      "Torch",
+      "Flower",
+      "Animal",
+      "Sun"
+    ],
+    [
+      "Which festival is held annually on Columbus Day Weekend in the U.S. state of Vermont?",
+      "Apple Festival",
+      "Maple Festival",
+      "Peach Festival",
+      "Pumpkin Festival"
+    ],
+    [
+      "This mountain, located in Siskiyou County, is the fifth highest in California.",
+      "Mount Shasta",
+      "Yosimite",
+      "St. Helens",
+      "Rainier"
+    ],
+    [
+      "Name the English captain who claimed California for Queen Elizabeth I in 1579.",
+      "Sir Francis Drake",
+      "Arthur Phillip",
+      "James Cook",
+      "Horatio Nelson"
+    ],
+    [
+      "Which event happened for the first time on 3 April 1973 on Lexington Avenue in New York City?",
+      "The first cell phone call was made.",
+      "The first commercial sale of a microwave oven was done.",
+      "The first anabolic steroid was formed.",
+      "The first tablet computer was sold."
+    ],
+    [
+      "Purple Passionflower is the official state wildflower of this U.S. state.",
+      "Tennessee",
+      "Texas",
+      "Oregon",
+      "West Virginia"
+    ],
+    [
+      "It is the only US state that starts with two vowels. Dubuque is the states oldest city.",
+      "Iowa",
+      "Indiana",
+      "Illinois",
+      "Louisiana"
+    ],
+    [
+      "The first school in the United States, called King Williams, opened its doors in this state.",
+      "Maryland",
+      "California",
+      "Virginia",
+      "Texas"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "In the United States, elections are held on the Tuesday after the 1st Monday in November.",
+      "answer": true
+    },
+    [
+      "What is the highest mountain peak in the United States?",
+      "Mount McKinley",
+      "Mount Rushmore",
+      "Mount Hood",
+      "Mount St. Helens"
+    ],
+    [
+      "What is the name of the capital city of the U.S. state of Missouri?",
+      "Jefferson City",
+      "Lincoln",
+      "Kansas City",
+      "Omaha"
+    ],
+    [
+      "The largest city in what US state hosts Summerfest, or The Worlds Largest Music Festival?",
+      "Wisconsin",
+      "New Jersey",
+      "Kentucky",
+      "Maryland"
+    ],
+    [
+      "Wheeling was the capital of this state from 1863 to 1870 and again from 1875 to 1885.",
+      "West Virginia",
+      "Iowa",
+      "Rhode Island",
+      "South Carolina"
+    ],
+    [
+      "New Jersey remained the only U.S. state to lack which of the following?",
+      "State song",
+      "Ice hockey teams",
+      "Diners",
+      "State motto"
+    ],
+    [
+      "The Etch a Sketch is the official state game of this U.S. state.",
+      "Kansas",
+      "New York",
+      "Iowa",
+      "Georgia"
+    ],
+    [
+      "What is the name of the capital of the U.S. state of Kansas?",
+      "Topeka",
+      "Kansas City",
+      "Louisville",
+      "Wichita"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Central Park is the largest city park in the United States.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Utah was part of United States when the Mormons first settled there.",
+      "answer": false
+    },
+    [
+      "Which was the first US state to declare Christmas a legal holiday?",
+      "Alabama",
+      "Oklahoma",
+      "Mississippi",
+      "Arizona"
+    ],
+    [
+      "The name of Chicago comes from the Miami-Illinois expression shikaakwa. What does it mean?",
+      "Wild onion",
+      "Green apple",
+      "Sweet carrot",
+      "Lemon grass"
+    ],
+    [
+      "This Oscar-winning movie was set and filmed in the U.S. state of Oregon.",
+      "One Flew Over the Cuckoos Nest",
+      "Driving Miss Daisy",
+      "The Silence of the Lambs",
+      "Rain Man"
+    ],
+    [
+      "Brownsville, Texas is the twin city to this city.",
+      "Matamoros, Tamaulipas",
+      "Lake Louise, Louisiana",
+      "San Antonio, Texas",
+      "Fort Worth, Texas"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The first licensed commercial radio station in the United States was KDKA in Pittsburgh.",
+      "answer": true
+    },
+    [
+      "One of the nicknames of the U.S. state of Georgia is derived from the name of this fruit.",
+      "Peach",
+      "Apple",
+      "Strawberry",
+      "Blueberry"
+    ],
+    [
+      "What is the highest point in New York City?",
+      "Todt Hill - Staten island",
+      "Towers Hill - Queens",
+      "Fieldston Hill - Bronx",
+      "Long Hill; Bennett Park - Manhattan"
+    ],
+    [
+      "Three of these California cities have two popular nicknames each. Which city has just one?",
+      "Gilroy",
+      "Coachella",
+      "El Cajon",
+      "Fresno"
+    ],
+    [
+      "This city in Florida is considered to be the oldest European settlement in North America.",
+      "Saint Augustine",
+      "Saint Petersburg",
+      "Dade City",
+      "Saint Marks"
+    ],
+    [
+      "According to one theory, the name of this US state comes from the French word for hurricane.",
+      "Oregon",
+      "Arizona",
+      "Colorado",
+      "Vermont"
+    ],
+    [
+      "Nicknamed the Treasure State, this western US state is fourth largest in area.",
+      "Montana",
+      "Nevada",
+      "Oregon",
+      "California"
+    ],
+    [
+      "Which town saw the first privately owned Nuclear Power Plant in the United States?",
+      "Shippingport",
+      "Saxton",
+      "Wellsboro",
+      "Three Mile Island"
+    ],
+    [
+      "What is the largest US state in terms of area?",
+      "Alaska",
+      "Texas",
+      "California",
+      "Montana"
+    ],
+    [
+      "Who was the first person to sign the the United States Declaration of Independence?",
+      "John Hancock",
+      "John Adams",
+      "Benjamin Franklin",
+      "Thomas Jefferson"
+    ],
+    [
+      "The U.S. state of South Carolina used to be known by this nickname.",
+      "Iodine Products State",
+      "Chlorine Products State",
+      "Magnesium Products State",
+      "Calcium Products State"
+    ],
+    [
+      "On 11 October 1942, the United States defeated this country in the Battle of Esperance.",
+      "Japan",
+      "Germany",
+      "Italy",
+      "France"
+    ],
+    [
+      "The name of this volcano, located on the Alaska Peninsula, means new eruption.",
+      "Novarupta",
+      "Newatsa",
+      "Mount Rainier",
+      "Mount Hood"
+    ],
+    [
+      "What is the largest city in the U.S. state of Maine?",
+      "Portland",
+      "Lewiston",
+      "Augusta",
+      "Bangor"
+    ],
+    [
+      "The Independence State is one of the nicknames of this U.S. state.",
+      "Pennsylvania",
+      "Virginia",
+      "New Hampshire",
+      "West Virginia"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "California is the largest state in North America.",
+      "answer": false
+    },
+    [
+      "This U.S. state was nicknamed Vacationland, and the nickname is used on license plates.",
+      "Maine",
+      "Hawaii",
+      "Nevada",
+      "California"
+    ],
+    [
+      "Florida is a Spanish adjective which means this.",
+      "Flowery",
+      "Fragrant",
+      "Sunny",
+      "Sandy"
+    ],
+    [
+      "Many of the novels of this popular author are set in the U.S. state of Maine.",
+      "Stephen King",
+      "Mark Twain",
+      "Jack London",
+      "John Irving"
+    ],
+    [
+      "This city is located on the Baja California peninsula in Mexico.",
+      "Cabo San Lucas",
+      "Los Angeles",
+      "San Jose",
+      "San Diego"
+    ],
+    [
+      "What U.S. state capital has served as a state capital for the longest period, without a break?",
+      "Boston",
+      "Annapolis",
+      "Richmond",
+      "Santa Fe"
+    ],
+    [
+      "The U.S. state of California is known by this fruity nickname.",
+      "Grape State",
+      "Pineapple State",
+      "Peach State",
+      "Banana State"
+    ],
+    [
+      "What is the state capital of the U.S. state of Wyoming?",
+      "Cheyenne",
+      "Jefferson City",
+      "Columbus",
+      "Madison"
+    ],
+    [
+      "Which of these Scottish bands was named after a character from Wim Wenders movie Paris, Texas?",
+      "Travis",
+      "Franz Ferdinand",
+      "Fish",
+      "Belle Sebastian"
+    ],
+    [
+      "The worlds first rodeo was held in what Texas city on July 4, 1883?",
+      "Pecos",
+      "Webster",
+      "Houston",
+      "Arlington"
+    ],
+    [
+      "This state, that is home of Mount Whitney, is the third biggest state in the US.",
+      "California",
+      "Texas",
+      "Florida",
+      "Alaska"
+    ],
+    [
+      "The Appalachian Dulcimer is the official state musical instrument of this U.S. state.",
+      "Kentucky",
+      "Iowa",
+      "Wyoming",
+      "Ohio"
+    ],
+    [
+      "Where is the United States' official national Christmas tree located?",
+      "Kings Canyon National Park in California",
+      "Sequoia National Park in California",
+      "Big Bend National Park in Texas",
+      "Gettysburg National Park in Pennsylvania"
+    ],
+    [
+      "This sporty nickname is used to refer to the U.S. state of Minnesota.",
+      "State of Hockey",
+      "State of Baseball",
+      "State of Bowling",
+      "State of Rugby"
+    ],
+    [
+      "The 3rd Monday in April is Patriots Day - a legal holiday in this state.",
+      "Massachusetts",
+      "California",
+      "Washington",
+      "Oregon"
+    ],
+    [
+      "In what U.S. state is it illegal to dye baby chicks or ducklings blue and offer them for sale?",
+      "Kentucky",
+      "Tennessee",
+      "Arkansas",
+      "Mississippi"
+    ],
+    [
+      "Which of these movies was set in Chicago, Illinois, USA?",
+      "My Best Friends Wedding",
+      "Dead Man Walking",
+      "Speed",
+      "Diamonds Are Forever"
+    ],
+    [
+      "Birmingham is the most populous city of which country or US state?",
+      "Alabama",
+      "Austria",
+      "the UK",
+      "Utah"
+    ],
+    [
+      "In this state there are two towns, named Green Level.",
+      "North Carolina",
+      "Nebraska",
+      "Nevada",
+      "Kansas"
+    ],
+    [
+      "What US state borders the states of Virginia, Kentucky, Ohio, Pennsylvania and Maryland?",
+      "West Virginia",
+      "Tennessee",
+      "Virginia",
+      "North Carolina"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "South Beach is a neighborhood in the city of Miami Beach, Florida, United States.",
+      "answer": true
+    },
+    [
+      "This is the only US state to have two Ivy League colleges.",
+      "New York",
+      "New Jersey",
+      "Massachusetts",
+      "Rhode Island"
+    ],
+    [
+      "Which of these statements best describes the United States Navy Memorial?",
+      "a 100-foot diameter granite map of the world",
+      "a 100-foot long steel ship",
+      "a 100-foot diameter marble globe",
+      "a 100-foot diameter pentagon"
+    ],
+    [
+      "This US state, nicknamed The Sunshine State, is famous with its beaches and theme parks.",
+      "Florida",
+      "Texas",
+      "California",
+      "Georgia"
+    ],
+    [
+      "This state, with a capital of Jaipur, is the largest state in India.",
+      "Rajasthan",
+      "Madhya Pradesh",
+      "Andhra Pradesh",
+      "Karnataka"
+    ],
+    [
+      "What was the largest ancestry group in Hawaii according to 2000 estimates?",
+      "Asian",
+      "Irish",
+      "Hispanic",
+      "Polynesian"
+    ],
+    [
+      "Albuquerque is the largest city of which U.S. state?",
+      "New Mexico",
+      "Ohio",
+      "Kansas",
+      "Oklahoma"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Walter E. Disney was born in Florida.",
+      "answer": false
+    },
+    [
+      "In terms of yearly undrgraduate tuition the most expensive college in the USA is in this state.",
+      "Georgia",
+      "Massachusetts",
+      "New York",
+      "Connecticut"
+    ],
+    [
+      "This spicy nickname has been given to the U.S. state of Connecticut.",
+      "Nutmeg State",
+      "Oregano State",
+      "Cinnamon State",
+      "Saffron State"
+    ],
+    [
+      "Which of the following is quite easy to obtain in the U.S. state of Nevada by law?",
+      "Divorce",
+      "Adoption",
+      "Drugs",
+      "Exotic pets"
+    ],
+    [
+      "What type of food is the Filipino meal Halo-halo, also very popular on the island of Hawaii?",
+      "Dessert",
+      "Chicken with vegetables",
+      "Appetizer",
+      "Soup"
+    ],
+    [
+      "What 1994 Academy Award-winning movie was set in the U.S. state of Montana?",
+      "Legends of the Fall",
+      "Pulp Fiction",
+      "The Shawshank Redemption",
+      "Four Weddings and a Funeral"
+    ],
+    [
+      "How many U.S. state capitals share the same first letter with their state?",
+      "4",
+      "5",
+      "3",
+      "6"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "In the United States, Fathers Day is celebrated on the 2nd Sunday of June.",
+      "answer": false
+    },
+    [
+      "Dwight D. Eisenhowers family settled in this state in 1892. Its capital city is Topeka.",
+      "Kansas",
+      "Minnesota",
+      "Nebraska",
+      "Washington"
+    ],
+    [
+      "The juice of what fruit is used in the preparation of the very popular cocktail Blue Hawaii?",
+      "Pineapple",
+      "Watermelon",
+      "Coconut",
+      "Lychee"
+    ],
+    [
+      "The National Peanut Festival is held annually in Alabama, United States during which season?",
+      "Fall",
+      "Winter",
+      "Summer",
+      "Spring"
+    ],
+    [
+      "This city, located in Colorado, is the highest city in the United States.",
+      "Leadville",
+      "Vail",
+      "Colorado Springs",
+      "Denver"
+    ],
+    [
+      "The Montgomery Biscuits team from Alabama, United States, compete in this sport.",
+      "Baseball",
+      "Ice hockey",
+      "Soccer",
+      "Basketball"
+    ],
+    [
+      "Blue crabs are the official state food of this U.S. state.",
+      "Maryland",
+      "Massachusetts",
+      "Maine",
+      "Missouri"
+    ],
+    [
+      "What is the only U.S. state capital to border another country?",
+      "Juneau",
+      "Austin",
+      "Phoenix",
+      "Helena"
+    ],
+    [
+      "Name the official state flower of the U.S. state of Vermont.",
+      "Clover",
+      "Peony",
+      "Dandelion",
+      "Forget-me-not"
+    ],
+    [
+      "This state, which houses one of the largest cities in the world, has Albany as its capital.",
+      "New York",
+      "New Mexico",
+      "Georgia",
+      "Minnesota"
+    ],
+    [
+      "What interesting nickname was given to the U.S. state of Delaware?",
+      "Uncle Sams Pocket Handkerchief",
+      "Uncle Sams Pocket Watch",
+      "Uncle Sams Top Hat",
+      "Uncle Sams Tidy Whities"
+    ],
+    [
+      "Florida became this number state to enter the union on March 3, 1845.",
+      "27th",
+      "34th",
+      "24th",
+      "31th"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Czar Alexander II of Russia agreed to sell Alaska to the U.S. for two cents an acre.",
+      "answer": true
+    },
+    [
+      "This city is the oldest one in the US and is located in Florida.",
+      "St. Augustine",
+      "Lakeland",
+      "Immokalee",
+      "Poinciana"
+    ],
+    [
+      "What is the state motto of Arizona?",
+      "God Enriches",
+      "By Valor and Arms",
+      "The Welfare of the People Shall Be The Supreme Law",
+      "It Grows as it Goes"
+    ],
+    [
+      "What is the name of the capital and largest city in the U.S. state of Indiana?",
+      "Indianapolis",
+      "Columbus",
+      "Lansing",
+      "Des Moines"
+    ],
+    [
+      "What do the stars on the flag of the United States of America represent?",
+      "The number of states",
+      "The number of presidents",
+      "The number of years to achieve freedom",
+      "They dont represent anything"
+    ],
+    [
+      "What interesting nickname was coined for the U.S. state of Missouri?",
+      "Show-Me State",
+      "Smell-Me State",
+      "Spare-Me State",
+      "Teach-Me State"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The Canadian city Winnipeg is located 250 miles north of New York City.",
+      "answer": false
+    },
+    [
+      "The American Holly is the official state tree of this U.S. state.",
+      "Delaware",
+      "Illinois",
+      "Nevada",
+      "Georgia"
+    ],
+    [
+      "What is the state capital of the U.S. state of Iowa?",
+      "Des Moines",
+      "Helena",
+      "Providence",
+      "Baton Rouge"
+    ],
+    [
+      "Nicknamed the Ocean State, it is the smallest US state.",
+      "Rhode Island",
+      "Hawaii",
+      "Delaware",
+      "New Hampshire"
+    ],
+    [
+      "What is the official state flower and symbol of the US state of Kansas?",
+      "Sunflower",
+      "Forget-me-not",
+      "Daisy",
+      "Daffodil"
+    ],
+    [
+      "What U.S. state capital was founded in 1868 near the Salt River?",
+      "Phoenix",
+      "Sacramento",
+      "Boston",
+      "Atlanta"
+    ],
+    [
+      "Which port in Texas is the largest in the USA in terms of international commerce?",
+      "Port of Houston",
+      "Port Arthur",
+      "Port of Galveston",
+      "Port Aransas"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The Alaska state flag was designed by a 13-year-old.",
+      "answer": true
+    },
+    [
+      "Which of these describes best the spring season in the U.S. state of Vermont?",
+      "Mud season",
+      "Tornado season",
+      "Windy season",
+      "Drought season"
+    ],
+    [
+      "How many U.S. state capitals have the word city included in their name?",
+      "4",
+      "5",
+      "6",
+      "3"
+    ],
+    [
+      "Who wrote the The Star-Spangled Banner, the national anthem of the United States of America?",
+      "Francis Scott Key",
+      "Benjamin Frankllin",
+      "John Hancock",
+      "George Washington"
+    ],
+    [
+      "The Trans-Alaska pipeline provided what percent of domestic oil for the US when completed?",
+      "25%",
+      "33%",
+      "15%",
+      "50%"
+    ],
+    [
+      "In what US state is the Fourpeaked Volcano, also known as Fourpeaked Mountain, situated?",
+      "Alaska",
+      "Colorado",
+      "Oregon",
+      "Montana"
+    ],
+    [
+      "What tree fruit is chosen as one of the official symbols of the US state of Alabama?",
+      "Peach",
+      "Pomegranate",
+      "Apple",
+      "Cherry"
+    ],
+    [
+      "What rare findings have been made in the Hell Creek Formation in the U.S. state of Montana?",
+      "Dinosaur fossils",
+      "Mummies",
+      "Gold deposits",
+      "Diamonds"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Alaska is also called Golden West.",
+      "answer": false
+    },
+    [
+      "Which historical figure is referred to as the Father of Texas?",
+      "Stephen F. Austin",
+      "John Rip Ford",
+      "Sam Houston",
+      "George H.W. Bush"
+    ],
+    [
+      "The United States Marine Corps motto, Semper Fidelis means what in Latin?",
+      "Always Faithful",
+      "Always and Forever",
+      "Always Precise",
+      "Always Together"
+    ],
+    [
+      "In what U.S. state is the famous Bridalveil Fall located?",
+      "California",
+      "Florida",
+      "Colorado",
+      "Hawaii"
+    ],
+    [
+      "Which of these was the first oil well in Texas?",
+      "Spindletop",
+      "Midland",
+      "Texas City",
+      "Plano"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Arizona became the 48th state on February 14, 1912.",
+      "answer": true
+    },
+    [
+      "In which US state was Fathers Day first celebrated?",
+      "West Virginia",
+      "Utah",
+      "New York",
+      "Washington"
+    ],
+    [
+      "Francis Drake was 66 years old at his inauguration and the oldest governor of this state.",
+      "Iowa",
+      "Nevada",
+      "Ohio",
+      "Minnesota"
+    ],
+    [
+      "What day is Flag Day celebrated on in the United States?",
+      "14 June",
+      "20 June",
+      "26 June",
+      "6 June"
+    ],
+    [
+      "Dixie State College is located in this state.",
+      "Utah",
+      "Mississippi",
+      "Hawaii",
+      "Maine"
+    ],
+    [
+      "This sweet nickname has been given to the U.S. state of Louisiana.",
+      "Sugar State",
+      "Chocolate State",
+      "Cotton Candy State",
+      "Lollipop State"
+    ],
+    [
+      "Which amendment of the United States Bill of Rights prohibits cruel and unusual punishment?",
+      "Eight",
+      "Fourth",
+      "Ninth",
+      "Third"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "There are living creatures beneath and inside the ice of glaciers in Alaska.",
+      "answer": true
+    },
+    [
+      "Which of these nicknames refers to the U.S. state of Idaho?",
+      "Gem State",
+      "Emerald State",
+      "Pearl State",
+      "Golden State"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "More than 300,000 marchers participated in the 2006 St. Patricks Day Parade in New York City.",
+      "answer": false
+    },
+    [
+      "In what California city is Knotts Berry Farm located?",
+      "Buena Park",
+      "Anaheim",
+      "Long Beach",
+      "San Diego"
+    ],
+    [
+      "Which U.S. state is nicknamed The Cowboy State?",
+      "Wyoming",
+      "Texas",
+      "Iowa",
+      "Idaho"
+    ],
+    [
+      "What is the state animal of the U.S. state of Maine?",
+      "Moose",
+      "Grizzly bear",
+      "Red fox",
+      "Raccoon"
+    ],
+    [
+      "What is the name of the capital city of the U.S. state of Oregon?",
+      "Salem",
+      "Portland",
+      "Boise",
+      "Carson City"
+    ],
+    [
+      "In what decade were the first commercial Valentines cards produced in the United States?",
+      "1840s",
+      "1920s",
+      "1870s",
+      "1930s"
+    ],
+    [
+      "In 1915 the boll weevil devastated the cotton crop in this state.",
+      "Alabama",
+      "Arkansas",
+      "Texas",
+      "Mississippi"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The 2nd Friday of September is designated as POW/MIA Recognition Day in the United States.",
+      "answer": false
+    },
+    [
+      "Texas has more counties than any other US state. How many are there?",
+      "254",
+      "371",
+      "289",
+      "198"
+    ],
+    [
+      "How many U.S. state capitals have two words in their name?",
+      "8",
+      "7",
+      "6",
+      "9"
+    ],
+    [
+      "Richmond is the capital of this state where many US presidents were born.",
+      "Virginia",
+      "Maryland",
+      "West Virginia",
+      "Delaware"
+    ],
+    [
+      "What is the official state snack food of the U.S. state of Illinois?",
+      "Popcorn",
+      "Biscuits",
+      "Potato chips",
+      "Muffins"
+    ],
+    [
+      "Big Tex, the 16-meter tall icon of the State Fair of Texas, wears what brand of denim jeans?",
+      "Lee jeans",
+      "Calvin Klein jeans",
+      "Masons jeans",
+      "Wrangler jeans"
+    ],
+    [
+      "How many different flags have flown over Texas?",
+      "6",
+      "3",
+      "10",
+      "4"
+    ],
+    [
+      "What was the first U.S. state to recognize Christmas as an official holiday?",
+      "Alabama",
+      "California",
+      "North Carolina",
+      "Georgia"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The Dutch were those who brought the Christmas tree tradition to the United States.",
+      "answer": false
+    },
+    [
+      "What is the state animal of the U.S. state of New Jersey?",
+      "Horse",
+      "Squirrel",
+      "Otter",
+      "Bear"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Only part of The Las Vegas Strip is located within Las Vegas.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Construction of the Alaska Railroad began in 1914.",
+      "answer": false
+    },
+    [
+      "Which ocean does New York City border?",
+      "Atlantic",
+      "Indian",
+      "Baltic",
+      "Northern"
+    ],
+    [
+      "What is the capital and largest city of the U.S. state of Georgia?",
+      "Atlanta",
+      "Columbia",
+      "Charlotte",
+      "Raleigh"
+    ],
+    [
+      "What California city is subject to earthquakes due to its location in the Pacific Ring of Fire?",
+      "Los Angeles",
+      "Costa Mesa",
+      "Redding",
+      "Avalon"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "There is no U.S. state capital that starts with the letter F.",
+      "answer": false
+    },
+    [
+      "What is the official one-word state motto of the U.S. state of Wisconsin?",
+      "Forward",
+      "Progress",
+      "Prosperity",
+      "Ahead"
+    ],
+    [
+      "What is the official state gemstone of the U.S. state of Arkansas?",
+      "Diamond",
+      "Jade",
+      "Ruby",
+      "Turquoise"
+    ],
+    [
+      "This happened for the first time in 1913 in the United States and in 2001 in Argentina.",
+      "Direct election of senators",
+      "Professional baseball played",
+      "Income tax collected",
+      "Fluoride added to water supply"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Connecticut was the first U.S. state to recognize Christmas as an official holiday.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Miami University is in Florida.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "June is Lane Courtesy Month in the United States.",
+      "answer": true
+    },
+    [
+      "What is the state flower of Alaska?",
+      "Forget-me-not",
+      "Golden poppy",
+      "Aster",
+      "Lilac"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "In the United States, June is National Safety Month.",
+      "answer": true
+    },
+    [
+      "What is the state bird and symbol of the US state of Virginia?",
+      "Cardinal",
+      "Mockingbird",
+      "Blue Jay",
+      "Hummingbird"
+    ],
+    [
+      "What was he island of Hawaii named after?",
+      "Its discoverer",
+      "A herb",
+      "An animal",
+      "A ship"
+    ],
+    [
+      "What nickname has been given to the U.S. state of Arizona?",
+      "The Copper State",
+      "The Iron State",
+      "The Sunshine State",
+      "The Peach State"
+    ],
+    [
+      "Sears was founded in 1886 in Chicago, Illinois. Which of these Sears stores is the largest?",
+      "Toronto, Canada",
+      "Schaumburg, Illinois",
+      "Bloomington, Minnesota",
+      "Santa Clara, California"
+    ],
+    [
+      "Which of these celebrities was born in the US state of Mississippi?",
+      "Oprah Winfrey",
+      "Dustin Hoffman",
+      "Denzel Washington",
+      "Jane Fonda"
+    ],
+    [
+      "Which area code has been variously described as The Donut around Los Angeles?",
+      "323",
+      "909",
+      "431",
+      "408"
+    ],
+    [
+      "What are the sate colors of California?",
+      "blue and gold",
+      "green and white",
+      "red and gold",
+      "pink and grey"
+    ],
+    [
+      "Which US state is Washington University located in?",
+      "Missouri",
+      "Washington,D.C.",
+      "Virginia",
+      "Washington"
+    ],
+    [
+      "The flag of what US state features a gold torch and nineteen stars on a blue rectangular field?",
+      "Indiana",
+      "Illinois",
+      "Idaho",
+      "Iowa"
+    ],
+    [
+      "Which was the first US state to recognize Memorial Day as an official holiday?",
+      "New York",
+      "New Jersey",
+      "Massachusetts",
+      "Connecticut"
+    ],
+    [
+      "What is the state tree of California?",
+      "Redwood",
+      "Douglas fir",
+      "Spruce",
+      "Oak"
+    ],
+    [
+      "What kind of sand is common for the beaches of the Hawaii island?",
+      "Black sand",
+      "Quicksand",
+      "Glassy sand",
+      "Pink sand"
+    ],
+    [
+      "What is the nickname of the U.S. state of New Jersey?",
+      "Garden State",
+      "Valley State",
+      "Park State",
+      "Forrest State"
+    ],
+    [
+      "What interesting reptile nickname has been given to the U.S. state of Alabama?",
+      "Lizard State",
+      "Alligator State",
+      "Snake State",
+      "Tortoise State"
+    ],
+    [
+      "Which of these actresses was born in the US state of Alabama?",
+      "Courteney Cox",
+      "Reese Witherspoon",
+      "Lisa Kudrow",
+      "Jennifer Aniston"
+    ],
+    [
+      "What is the state motto of Texas, also called The Lone Star State?",
+      "Friendship",
+      "Wisdom, justice, and moderation",
+      "Liberty and prosperity",
+      "Eureka"
+    ],
+    [
+      "What is the state mammal of the U.S. state of Vermont?",
+      "Horse",
+      "Fox",
+      "Deer",
+      "Bear"
+    ],
+    [
+      "What Hollywood actor starred in the 1993 movie Arizona Dream, filmed in Douglas, Arizona?",
+      "Johnny Depp",
+      "Matt Damon",
+      "Leonardo DiCaprio",
+      "Ben Affleck"
+    ],
+    [
+      "Who discovered Florida?",
+      "Juan Ponce de León",
+      "Álvar Núñez Cabeza de Vaca",
+      "Diego Columbus",
+      "Christopher Columbus"
+    ],
+    [
+      "Which one of these American entertainers was not born in Texas?",
+      "Tommy Lee",
+      "Meat Loaf",
+      "Barry White",
+      "Hilary Duff"
+    ],
+    [
+      "Which of the following celebrities was not born in Hawaii?",
+      "Dwayne The Rock Johnson",
+      "Bette Midler",
+      "Nicole Kidman",
+      "Barack Obama"
+    ],
+    [
+      "Which of the following movies was not filmed in Hawaii?",
+      "Wedding Crashers",
+      "Raiders of the Lost Ark",
+      "Blue Crush",
+      "Jurassic Park"
+    ],
+    [
+      "Which of these volcanoes is not located on the island of Hawaii?",
+      "Menengai",
+      "Kilauea",
+      "Kohala",
+      "Hualalai"
+    ],
+    [
+      "What is the least populated U.S. state capital according to the 2000 census?",
+      "Montpelier",
+      "Honolulu",
+      "Juneau",
+      "Boise"
+    ],
+    [
+      "Which one of these volcanoes is not situated in the State of California?",
+      "La Palma",
+      "Mammoth Mountain",
+      "Mount Shasta",
+      "Lassen Peak"
+    ],
+    [
+      "Which of these states does not border California?",
+      "Idaho",
+      "Oregon",
+      "Arizona",
+      "Nevada"
+    ],
+    [
+      "Which EU country or US state is not entirely situated on (an) island(s)?",
+      "Rhode Island",
+      "UK",
+      "Hawaii",
+      "Cyprus"
+    ],
+    [
+      "Which of these authors was not born in California?",
+      "Mark Twain",
+      "Robert Frost",
+      "John Steinbeck",
+      "Jack London"
+    ],
+    [
+      "Which of these celebrities was not born in the U.S. state of Arizona?",
+      "Steven Spielberg",
+      "Jordin Sparks",
+      "Stevie Nicks",
+      "Michelle Branch"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Hawaii is not considered a part of North America.",
+      "answer": true
+    },
+    [
+      "TV shows like Dateline NBC, SNL, and the Today have been filmed in this famous New York City building.",
+      "NBC building",
+      "Grand Central station",
+      "ABC building",
+      "ESPN"
+    ],
+    [
+      "In Canada, Thanksgiving Day is celebrated on the second Monday in October. What holiday is celebrated on that same day in the United States?",
+      "Columbus Day",
+      "Boxing Day",
+      "Veterans Day",
+      "Memorial Day"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "McConnell Air Force Base is a United States Air Force base located in Sedgwick County, near Wichita, Kansas.",
+      "answer": true
+    },
+    [
+      "Each year the celebrations of Independence Day in Coney Island, Brooklyn, New York City include this unusual contest.",
+      "Hot Dog Eating Contest",
+      "Ice Cream Eating Contest",
+      "Hamburger Eating Contest",
+      "Pancake Eating Contest"
+    ],
+    [
+      "California joined the Union and became one of the United States on September 9, 1850. Which was the next state to join the Union?",
+      "Minnesota",
+      "Wisconsin",
+      "Delaware",
+      "Louisiana"
+    ],
+    [
+      "The city of Gainsville has a law requiring chicken to be eaten only with the hands. What U.S. state is Gainsville located in?",
+      "Georgia",
+      "Alabama",
+      "South Carolina",
+      "Florida"
+    ],
+    [
+      "This popular annual parade, which originated in 1890, takes place on New Year's Day in Pasadena, California.",
+      "Tournament of Roses",
+      "Pride Parade",
+      "Light Magic",
+      "Torchlight Parade"
+    ],
+    [
+      "In June 1776, this statesman from Virginia proposed a resolution of independence which led to the United States Declaration of Independence.",
+      "Richard Henry Lee",
+      "John Jay",
+      "John Witherspoon",
+      "Benjamin Franklin"
+    ],
+    [
+      "Тhe first Thanksgiving celebration is said to have taken place in the autumn of 1619 in this US state.",
+      "Virginia",
+      "Florida",
+      "Texas",
+      "Mississippi"
+    ],
+    [
+      "The official state motto of the U.S. state of Montana is Oro y Plata. What does this mean in Spanish?",
+      "Gold and silver",
+      "Yesterday and tomorrow",
+      "Day and night",
+      "Sun and moon"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The Baychimo, which turned into a notable ghost ship along the Alaska coast, was built in Sweden.",
+      "answer": true
+    },
+    [
+      "During the summer, what time is it in Los Angeles, CA, when it is 3 PM local time in Paris, France?",
+      "6 AM",
+      "5 PM",
+      "2 PM",
+      "9 AM"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Canada, the United States and China are three countries whose total area is approximately 12 million sq km.",
+      "answer": false
+    },
+    [
+      "If you drew a line directly east from Tokyo, across the Pacific and through the United States you would pass very near this US city.",
+      "Raleigh",
+      "Atlanta",
+      "Spokane",
+      "New York"
+    ],
+    [
+      "What is the only U.S. state capital that isnt the county seat of the county in which it is located?",
+      "Lansing",
+      "Saint Paul",
+      "Columbia",
+      "Santa Fe"
+    ],
+    [
+      "Stone Mountain, one of the largest single masses of exposed granite in the world, is located in this state.",
+      "Georgia",
+      "Kentucky",
+      "Tennessee",
+      "Alabama"
+    ],
+    [
+      "Which of the following states has an official motto In God we trust, which is also the official motto of the United States of America?",
+      "Florida",
+      "Georgia",
+      "Washington",
+      "South Dakota"
+    ],
+    [
+      "Roscoe, Bonesteel, Box Elder, Eaglebutte, Red Butte, Crooks are the names of cities in this state.",
+      "South Dakota",
+      "Pennsylvania",
+      "Vermont",
+      "Colorado"
+    ],
+    [
+      "The U.S. state of Oregon has been nicknamed after this animal, which is the official state animal.",
+      "Beaver",
+      "Raccoon",
+      "Marmot",
+      "Bear"
+    ],
+    [
+      "In what year was the position of Postmaster General removed from the cabinet and placed in the United States Postal Department itself?",
+      "1971",
+      "1956",
+      "1900",
+      "1960"
+    ],
+    [
+      "What type of house was built using raw logs, particularly in the early years of United States and Canada?",
+      "Log cabin",
+      "Mansion",
+      "Raw house",
+      "Detached house"
+    ],
+    [
+      "The mother of which popular American singer was killed in a plane crash in California on January 6, 1977?",
+      "Frank Sinatra",
+      "Elvis Presley",
+      "Tom Jones",
+      "Buddy Holly"
+    ],
+    [
+      "In 1953, television first came to Alaska. What were the call letters of the first broadcasting television station in Alaska?",
+      "KENI",
+      "KTVA",
+      "KYES",
+      "KTUU"
+    ],
+    [
+      "This active volcano, whose name means long mountain in Hawaiian, is one of the five peaks that form the Island of Hawaii.",
+      "Mauna Loa",
+      "Cotopaxi",
+      "Mount Kea",
+      "Hekla"
+    ],
+    [
+      "This famous exclamation, which has been attributed to ancient scientist Archimedes, is the official state motto of California.",
+      "Eureka",
+      "Excelsior!",
+      "Virtute et armis",
+      "Ad astra per aspera"
+    ],
+    [
+      "In 2008, Chile established a partnership on trade, environment and agriculture with what US state?",
+      "California",
+      "Ohio",
+      "Illinois",
+      "New York"
+    ],
+    [
+      "What company had the first service uniform registered with the United States Patent Trademark Office?",
+      "Playboy Enterprises",
+      "United States Postal Workers",
+      "Texico",
+      "United Postal Service"
+    ],
+    [
+      "The freedom of speech, religion, petition and assembly are outlined in this amendment of the United States Bill of Rights.",
+      "First",
+      "Second",
+      "Ninth",
+      "Fifth"
+    ],
+    [
+      "Out in the Mojave desert, Las Vegas is far from any other metropolitan areas. Which is the closest?",
+      "Los Angeles",
+      "Phoenix",
+      "Salt Lake City",
+      "San Diego"
+    ],
+    [
+      "This U.S. state capital is located on a land that was once a Native American village called Standing Peachtree.",
+      "Atlanta",
+      "Springfield",
+      "Olympia",
+      "Columbia"
+    ],
+    [
+      "How many were The Old Three Hundred, the families which settled in south Texas and formed the first Anglo-American colony there?",
+      "297",
+      "269",
+      "300",
+      "290"
+    ],
+    [
+      "The U.S. state of Vermont has been the leading producer in the country of which of the following?",
+      "Maple syrup",
+      "Toothpicks",
+      "Peanut butter",
+      "Cheese"
+    ],
+    [
+      "The Big Smoky Valley, that runs between the Toiyabe Range and the Toquima Range, is located in which US state?",
+      "Nevada",
+      "Minnesota",
+      "Indiana",
+      "Oregon"
+    ],
+    [
+      "Although it is the most populous of all American cities, where did New York City rank in 2005 compared to other big cities in the world?",
+      "Thirteenth",
+      "Ninth",
+      "Sixth",
+      "Second"
+    ],
+    [
+      "This US state, known as the Equality State, is home of Devils Tower, featured in the movie Close Encounters of the Third Kind.",
+      "Wyoming",
+      "North Dakota",
+      "Idaho",
+      "Washington"
+    ],
+    [
+      "The Latin motto of the US state of Kansas is Ad astra per aspera. What does this mean in English?",
+      "To the stars through difficulties",
+      "We reach for the stars.",
+      "To the stars as we dream",
+      "The stars await us."
+    ],
+    [
+      "It is the most massive living thing on Earth and grows in a grove in the Sierra Nevada mountains of California.",
+      "The General Sherman tree",
+      "General Grant",
+      "The Church Oak",
+      "Tree of Tenere"
+    ],
+    [
+      "The official motto of this state in the Pacific Northwest of the United States comes from Chinook Jargon.",
+      "Washington",
+      "Wisconsin",
+      "Pennsylvania",
+      "New York"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Vitus Bering and naturalist George Stellar were the first white people to set foot in Alaska in 1735.",
+      "answer": false
+    },
+    [
+      "The name of the U.S. state of Nebraska is believed to have originated from a phrase meaning which of the following?",
+      "Flat water",
+      "Green forest",
+      "Wind of fire",
+      "Sea of grasses"
+    ],
+    [
+      "This major street in New York City forms the main spine of Chinatown, and separates it from Little Italy.",
+      "Canal Street",
+      "82 Street",
+      "Mott Street",
+      "Mulberry Street"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Pittsburgh is widely believed to be right behind San Francisco as the steepest city in the United States.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Sonoma Valley in California is famous in the USA for its long-lived and high quality wine industry.",
+      "answer": true
+    },
+    [
+      "After gaining its independence from Mexico, the Republic of Texas existed for what period of time?",
+      "From 1836 to 1845",
+      "From 1760 to 1772",
+      "From 1813 to 1840",
+      "From 1814 to 1845"
+    ],
+    [
+      "The area code for Las Vegas is 702. This was the code for all of Nevada until 1996. What is now the area code for the rest of the state?",
+      "775",
+      "707",
+      "777",
+      "703"
+    ],
+    [
+      "Clara Shortidge Foltz was the first woman to be admitted to practice law in the State of California. This happened in what year?",
+      "1878",
+      "1872",
+      "1884",
+      "1886"
+    ],
+    [
+      "What was the Black Panthers response when California passed the Mulford Act, a bill designed to ban the display of loaded weapons in 1967.",
+      "They held an armed march in Sacramento",
+      "They changed their name and ceased to function",
+      "They held a sit-in at the Capital building",
+      "They shot six police officers"
+    ],
+    [
+      "Las Vegas is situated in a high desert valley roughly 2,500 feet above sea level. What provides its main source of water?",
+      "Colorado River",
+      "Lake Havasu",
+      "Lake Mojave",
+      "Wells"
+    ],
+    [
+      "On what day does the U.S. state of Indiana celebrate its admission to the Union, a holiday called Indiana Day?",
+      "December 11",
+      "February 25",
+      "July 13",
+      "September 19"
+    ],
+    [
+      "In which US state would you find these cities: Alexis, Alhambra, Amboy, Argenta, Ashley, Zeigler, Zion, Wauconda?",
+      "Illinois",
+      "New Jersey",
+      "Indiana",
+      "Iowa"
+    ],
+    [
+      "This state, officially nicknamed The Golden State, is situated in the southern half of the west coast of the USA.",
+      "California",
+      "Florida",
+      "Utah",
+      "Miami"
+    ],
+    [
+      "One of the remnants of this states former status as a possession of France is the fact that it was named after a French king.",
+      "Louisiana",
+      "Oklahoma",
+      "Florida",
+      "Georgia"
+    ],
+    [
+      "What town is the largest settlement on the island of Hawaii and the the second largest settlement in the state of Hawaii?",
+      "Hilo",
+      "Honolulu",
+      "Kahului",
+      "Lihue"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "In July 2005, Hersheys announced that they would acquire California-based boutique chocolate-maker Scharffen Berger.",
+      "answer": true
+    },
+    [
+      "This state, located in the mid-Atlantic region of the USA, has a capital called Trenton and is usually nicknamed The Garden State.",
+      "New Jersey",
+      "Wyoming",
+      "Rhode Island",
+      "Maine"
+    ],
+    [
+      "How large is the largest United States flag and largest flag in the world, as designated by the Guinness Book of Records in 1998?",
+      "505 feet by 255 feet",
+      "197 feet by 257 feet",
+      "100 feet by 400 feet",
+      "434 feet by 211 feet"
+    ],
+    [
+      "What US state hosts the Sundance Film Festival, which is a showcase for the work of American and international independent filmmakers?",
+      "Utah",
+      "Ohio",
+      "Oregon",
+      "California"
+    ],
+    [
+      "According to the most popular theory, the U.S. state of Maine was named after which of the following.",
+      "A French province",
+      "A small town",
+      "A river",
+      "An English explorer"
+    ],
+    [
+      "What is the meaning of the phrase Nani Mau, the name of the beautiful and enormous botanical gardens on the island of Hawaii?",
+      "Forever beautiful",
+      "Garden of the gods",
+      "Full of life",
+      "Heavenly water"
+    ],
+    [
+      "What Brazilian architect designed public buildings in the city of Brasilia as well as the the United Nations Headquarters in New York City?",
+      "Oscar Niemeyer",
+      "Aldo Rossi",
+      "Antonio Gaudi",
+      "Kevin Roshe"
+    ],
+    [
+      "The largest lake in this state is Lake Okeechobee. The state is also home to one of the two naturally round lakes in the world.",
+      "Florida",
+      "Hawaii",
+      "Tennessee",
+      "Alabama"
+    ],
+    [
+      "As the second largest automobile producer of 2006 for the United States, Toyota surpassed which company in the third place?",
+      "Ford Motor Corporation",
+      "Chrysler Motor Corporation",
+      "American Motor Company",
+      "Honda Motor Corporation"
+    ],
+    [
+      "Which amendment of the United States Bill of Rights protects the individual from unreasonable search and seizures?",
+      "Fourth",
+      "First",
+      "Second",
+      "Third"
+    ],
+    [
+      "What was the dominant type of Native American living structure in the Eastern United States and Canada?",
+      "The wigwam",
+      "The tipi",
+      "The mandan",
+      "The hogan"
+    ],
+    [
+      "What Las Vegas building, completed in 1996, offers two observation decks, a revolving restaurant, and thrill rides?",
+      "Stratosphere",
+      "MGM Grand",
+      "Bellagio",
+      "Vegas World"
+    ],
+    [
+      "The word rhode in the name of the U.S. state of Rhode Island has which of the following meanings?",
+      "Red",
+      "Rust",
+      "Right",
+      "River"
+    ],
+    [
+      "Which amendment of the United States Bill of Rights gives the defendant the right to be judged by jury?",
+      "Seventh",
+      "Fifth",
+      "Eighth",
+      "Second"
+    ],
+    [
+      "The phrase gimme some skin, a version of the gimme five salute, is thought to have originated in this New York City neighborhood.",
+      "Harlem",
+      "Jackson Heights",
+      "Bronx",
+      "Brooklyn"
+    ],
+    [
+      "Arrow down. Who according to Newsweeks CW 2008 is ill-informed, inarticulate shopaholic that has an ego bigger than Alaska?",
+      "Sarah Palin",
+      "Condi Rice",
+      "Nancy Pelosi",
+      "Tina Fey"
+    ],
+    [
+      "In what month are the Virginia State Fair and the Neptune Festival held annually in the U.S. state of Virginia?",
+      "September",
+      "March",
+      "August",
+      "July"
+    ],
+    [
+      "Among the not so glorious firsts from Connecticut was the first traitor of the United States. What was his name?",
+      "Benedict Arnold",
+      "Nathan Hale",
+      "Major Andre",
+      "Aaron Burr"
+    ],
+    [
+      "You get on your motorbike in Chicago and travel west down the famous Route 66. Which US state will you NOT visit?",
+      "Colorado",
+      "California",
+      "Kansas",
+      "Texas"
+    ]
+  ],
+  "cover": "art/usa.webp",
+  "credit": "Statue of liberty (Fluent Emoji 3D) by Microsoft Corporation (MIT)",
+  "community": true
+}

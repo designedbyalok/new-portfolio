@@ -1,0 +1,264 @@
+{
+  "id": "classic-rock",
+  "title": "Rock and the Beatles",
+  "category": "Music",
+  "color": "#ff729e",
+  "intro": "Name the bands, songs and albums behind rock history, from the Beatles to Foo Fighters.",
+  "examples": [
+    [
+      "How are the four original members of Kings of Leon related?",
+      "Three brothers and their cousin"
+    ],
+    [
+      "In which US city did Foo Fighters form in 1994?",
+      "Seattle"
+    ]
+  ],
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/music",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    {
+      "kind": "truefalse",
+      "prompt": "Weezer frontman Rivers Cuomo attended Harvard University.",
+      "answer": true
+    },
+    [
+      "Which song opens the fourth Led Zeppelin album?",
+      "Black Dog",
+      "Kashmir",
+      "Whole Lotta Love",
+      "Immigrant Song"
+    ],
+    [
+      "How many musicians formed the Japanese rock band Scandal in 2006?",
+      "4",
+      "5",
+      "2",
+      "18"
+    ],
+    [
+      "Which of these albums was recorded by the Canadian band Rush?",
+      "Moving Pictures",
+      "The Dark Side of the Moon",
+      "Wish You Were Here",
+      "Animals"
+    ],
+    [
+      "Who was the original lead singer of the Doors?",
+      "Jim Morrison",
+      "Ray Manzarek",
+      "Robert Plant",
+      "Roger Daltrey"
+    ],
+    [
+      "What was the name of Pink Floyd's first studio album?",
+      "The Piper at the Gates of Dawn",
+      "Ummagumma",
+      "More",
+      "Atom Heart Mother"
+    ],
+    [
+      "The heavy metal band Black Sabbath hail from which English city?",
+      "Birmingham",
+      "Manchester",
+      "London",
+      "Newcastle-Upon-Tyne"
+    ],
+    [
+      "What was Radiohead's first album?",
+      "Pablo Honey",
+      "The Bends",
+      "Kid A",
+      "A Moon Shaped Pool"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Nick Mason is the only member to appear on every Pink Floyd album.",
+      "answer": true
+    },
+    [
+      "Which band released the rock opera Tommy?",
+      "The Who",
+      "The Kinks",
+      "The Clash",
+      "The Doors"
+    ],
+    [
+      "Which band released Appetite for Destruction?",
+      "Guns N’ Roses",
+      "Poison",
+      "Skid Row",
+      "Mötley Crüe"
+    ],
+    [
+      "Which guitar model is most closely associated with Slash of Guns N’ Roses?",
+      "Les Paul Standard",
+      "Fender Stratocaster",
+      "Gretsch White Falcon",
+      "Fender Jaguar"
+    ],
+    [
+      "Which British punk band released London Calling?",
+      "The Clash",
+      "Sex Pistols",
+      "The Damned",
+      "Buzzcocks"
+    ],
+    [
+      "Which guitarist co-founded Black Sabbath alongside Ozzy Osbourne?",
+      "Tony Iommi",
+      "Jimmy Page",
+      "Ritchie Blackmore",
+      "Eric Clapton"
+    ],
+    [
+      "Which former Beatle recorded the 1971 album Imagine?",
+      "John Lennon",
+      "Elvis Costello",
+      "Elvis Presley",
+      "Chuck Berry"
+    ],
+    [
+      "Which bassist played on Metallica’s Master of Puppets?",
+      "Cliff Burton",
+      "Jason Newsted",
+      "Robert Trujillo",
+      "Dave Ellefson"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The hard rock band AC/DC brought us the song Whole Lotta Rosie.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The band Nirvana originated from Seattle, Washington.",
+      "answer": false
+    },
+    [
+      "On which street did the Beatles play their famous 1969 rooftop concert?",
+      "Savile Row",
+      "Abbey Road",
+      "Penny Lane",
+      "Carnaby Street"
+    ],
+    [
+      "What was the Beatles’ first UK studio album?",
+      "Please Please Me",
+      "With the Beatles",
+      "Help!",
+      "Rubber Soul"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The cover of The Beatles album \"Abbey Road\" featured a Volkswagen Beetle in the background.",
+      "answer": true
+    },
+    [
+      "Which Beatles song shared a double A-side single with Penny Lane in 1967?",
+      "Strawberry Fields Forever",
+      "Getting Better",
+      "Fixing a Hole",
+      "Lucy in the Sky with Diamonds"
+    ],
+    [
+      "Which single did the Beatles release in 1968?",
+      "Lady Madonna",
+      "Help!",
+      "Come Together",
+      "Love Me Do"
+    ],
+    [
+      "In what English city were The Beatles formed?",
+      "Liverpool",
+      "Cardiff",
+      "London",
+      "Manchester"
+    ],
+    [
+      "Which Beatles album includes Norwegian Wood?",
+      "Rubber Soul",
+      "Abbey Road",
+      "Revolver",
+      "Let It Be"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Scrambled Eggs was a working title for the Beatles song Yesterday.",
+      "answer": true
+    },
+    [
+      "On which Beatles album did Yesterday first appear in the UK?",
+      "Help!",
+      "Revolver",
+      "Beatles for Sale",
+      "Yellow Submarine"
+    ],
+    [
+      "Which Beatle sang lead vocals on the band’s 1965 cover of Act Naturally?",
+      "Ringo",
+      "John",
+      "Paul",
+      "George"
+    ],
+    [
+      "Which member of the Beatles wrote Here Comes the Sun?",
+      "George Harrison",
+      "John Lennon",
+      "Paul McCartney",
+      "Ringo Starr"
+    ],
+    [
+      "Which of these songs did the Beatles record for Magical Mystery Tour?",
+      "Your Mother Should Know",
+      "Mama Said Knock You Out",
+      "Mama Cant Buy You Love",
+      "Mother of the Bride"
+    ],
+    [
+      "What is the last track on the original UK release of Abbey Road?",
+      "Her Majesty",
+      "The End",
+      "Golden Slumbers",
+      "Carry That Weight"
+    ],
+    [
+      "Which Indian city did the Beatles visit for a meditation retreat in 1968?",
+      "Rishikesh",
+      "Jaipur",
+      "Kolkata",
+      "Chennai"
+    ],
+    [
+      "Which Beatles song appears on the 1968 White Album?",
+      "Cry Baby Cry",
+      "Eleanor Rigby",
+      "Nowhere Man",
+      "Love Me Do"
+    ],
+    [
+      "Which producer signed the Beatles to EMI’s Parlophone label?",
+      "George Martin",
+      "Brian Epstein",
+      "Phil Spector",
+      "Quincy Jones"
+    ],
+    [
+      "What name did Lennon, McCartney and Harrison use to audition for Carroll Levis?",
+      "Johnny and the Moondogs",
+      "The Green Wolves",
+      "Lennon and the Fleas",
+      "The Bumblebees"
+    ]
+  ],
+  "cover": "art/rock.webp",
+  "credit": "Guitar (Fluent Emoji 3D) by Microsoft Corporation (MIT)",
+  "community": true,
+  "keywords": [
+    "Rock bands",
+    "The Beatles"
+  ]
+}

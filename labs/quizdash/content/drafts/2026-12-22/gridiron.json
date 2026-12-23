@@ -1,0 +1,274 @@
+{
+  "id": "gridiron",
+  "title": "American football",
+  "category": "Sports",
+  "color": "#e69360",
+  "intro": "Take on NFL teams, famous quarterbacks and Super Bowl history.",
+  "examples": [
+    [
+      "In which calendar year did the New Orleans Saints win Super Bowl XLIV?",
+      "2010"
+    ],
+    [
+      "Which NFL team plays for New England?",
+      "Patriots"
+    ]
+  ],
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/sports",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    {
+      "kind": "truefalse",
+      "prompt": "Peyton Manning retired after winning Super Bowl XLIX.",
+      "answer": false
+    },
+    [
+      "Which NFL franchise began as the Morgan Athletic Club in Chicago?",
+      "Arizona Cardinals",
+      "Chicago Bears",
+      "Green Bay Packers",
+      "New York Giants"
+    ],
+    [
+      "Which year was the third Super Bowl held?",
+      "1969",
+      "1968",
+      "1971",
+      "1970"
+    ],
+    [
+      "How many points is a touchdown worth before the extra point try?",
+      "Six",
+      "Three",
+      "Five",
+      "Seven"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The football player known as Deacon Jones was named Deacon at birth.",
+      "answer": false
+    },
+    [
+      "In his rookie season Dan Marino was the starting quarterback for which team?",
+      "Dolphins",
+      "Cowboys",
+      "Chargers",
+      "Saints"
+    ],
+    [
+      "From 1983-1998 John Elway was the starting quarterback for which team?",
+      "Broncos",
+      "Jets",
+      "Packers",
+      "Rams"
+    ],
+    [
+      "Which team came back from a 28–3 deficit to win Super Bowl LI?",
+      "New England Patriots",
+      "Atlanta Falcons",
+      "Philadelphia Eagles",
+      "Denver Broncos"
+    ],
+    [
+      "Terry Bradshaw was a quarterback for which of the following teams?",
+      "Steelers",
+      "Falcons",
+      "Giants",
+      "Eagles"
+    ],
+    [
+      "Which San Diego NFL team used a lightning bolt on its helmets in 2015?",
+      "San Diego Chargers",
+      "Atlanta Falcons",
+      "New York Giants",
+      "St. Louis Rams"
+    ],
+    [
+      "In what city did the Rams play before moving to Los Angeles in 1946?",
+      "Cleveland",
+      "Chicago",
+      "Detroit",
+      "St. Louis"
+    ],
+    [
+      "Who was named MVP of Super Bowl LII after leading the Eagles to victory?",
+      "Nick Foles",
+      "Tom Brady",
+      "Carson Wentz",
+      "Drew Brees"
+    ],
+    [
+      "Who was appointed NFL Commissioner after the retirement of Paul Tagliabue?",
+      "Roger Goodell",
+      "Terrell Owens",
+      "Mark Cohon",
+      "Bert Bell"
+    ],
+    [
+      "Who won Super Bowl XLVIII by a score of 43–8?",
+      "Seattle Seahawks",
+      "Denver Broncos",
+      "Green Bay Packers",
+      "Dallas Cowboys"
+    ],
+    [
+      "What team did the Minnesota Vikings lose to in Super Bowl VIII?",
+      "Miami Dolphins",
+      "Dallas Cowboys",
+      "Pittsburgh Steelers",
+      "Green Bay Packers"
+    ],
+    [
+      "What NFL teams logo is a horseshoe?",
+      "Colts",
+      "Bears",
+      "Ravens",
+      "Falcons"
+    ],
+    [
+      "What NFL team went 1-15 during the 1989 season?",
+      "Dallas Cowboys",
+      "Houston Texans",
+      "Chicago Bears",
+      "The New York Jets"
+    ],
+    [
+      "Who was the Giants running back in Super Bowl XXI?",
+      "Joe Morris",
+      "Tiki Barber",
+      "Otis Anderson",
+      "Rodney Hampton"
+    ],
+    [
+      "What NFL team did O.J. Simpson play for at the end of his career?",
+      "San Francisco 49ers",
+      "Oakland Raiders",
+      "Philadelphia Eagles",
+      "Miami Dolphins"
+    ],
+    [
+      "Who did the Steelers face in the Super Bowl in the 2005-2006 season?",
+      "Seahawks",
+      "Colts",
+      "Browns",
+      "Eagles"
+    ],
+    [
+      "Sir Purr is the mascot of what NFL football team?",
+      "The Panthers",
+      "The Falcons",
+      "The saints",
+      "The Bucks"
+    ],
+    [
+      "What was the final score of Super Bowl XLII in February 2008, with the Giants listed first?",
+      "17-14",
+      "21-17",
+      "32-28",
+      "42-24"
+    ],
+    [
+      "Which team finished the 2007 NFL season with a 1–15 record?",
+      "Miami Dolphins",
+      "Atlanta Falcons",
+      "St. Louis Rams",
+      "Green Bay Packers"
+    ],
+    [
+      "What was the nickname of NFL Hall of Famer Reggie White?",
+      "The Minister of Defense",
+      "The Preacher of Pressure",
+      "The Reverend of Defense",
+      "The Pastor of Pressure"
+    ],
+    [
+      "Which Florida team beat Kansas City in Super Bowl LV?",
+      "Tampa Bay Buccaneers",
+      "Miami Dolphins",
+      "Jacksonville Jaguars",
+      "Orlando Guardians"
+    ],
+    [
+      "Who shared Super Bowl XII MVP honors with Randy White?",
+      "Harvey Martin",
+      "Tony Dorsett",
+      "Duane Thomas",
+      "Michael Irvin"
+    ],
+    [
+      "Which quarterback led the New York Jets to victory in Super Bowl III?",
+      "Joe Namath",
+      "Joe Montana",
+      "Terry Bradshaw",
+      "Steve Young"
+    ],
+    [
+      "Who was named MVP of Super Bowl VII in January 1973?",
+      "Jake Scott",
+      "RB Larry Csonka",
+      "WR Paul Warfield",
+      "RB Mercury Morris"
+    ],
+    [
+      "Who defeated New England in Super Bowl XXXI?",
+      "Green Bay Packers",
+      "Dallas Cowboys",
+      "Cleveland Browns",
+      "Denver Broncos"
+    ],
+    [
+      "Which of these players won the Super Bowl MVP despite his teams loss?",
+      "Chuck Howley",
+      "Roger Staubach",
+      "Harvey Martin",
+      "Randy White"
+    ],
+    [
+      "What NFL wide receiver was drafted by the Colts in 1996?",
+      "Marvin Harrison",
+      "Jerry Rice",
+      "Terrell Owens",
+      "Pearless Price"
+    ],
+    [
+      "Who was the MVP of Super Bowl XXI?",
+      "Phil Simms",
+      "Otis Anderson",
+      "Mark Bavaro",
+      "Joe Morris"
+    ],
+    [
+      "What year was the NFL Players Association formed?",
+      "1956",
+      "1945",
+      "1972",
+      "1964"
+    ],
+    [
+      "Which team did the Dallas Cowboys beat to win Super Bowl XXX?",
+      "Steelers",
+      "Bears",
+      "Packers",
+      "Jets"
+    ],
+    [
+      "Which LSU quarterback started the 2005 Peach Bowl against Miami?",
+      "Matt Flynn",
+      "Craig Davis",
+      "Jeremy Bunting",
+      "JaMarcus Russell"
+    ],
+    [
+      "Which team won Super Bowl XXXII?",
+      "Broncos",
+      "Steelers",
+      "Packers",
+      "Seahawks"
+    ]
+  ],
+  "cover": "art/gridiron.webp",
+  "credit": "American football (Fluent Emoji 3D) by Microsoft Corporation (MIT)"
+}

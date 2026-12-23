@@ -1,0 +1,266 @@
+{
+  "id": "world-leaders",
+  "title": "World leaders",
+  "category": "Politics",
+  "color": "#7edfa3",
+  "intro": "Match leaders to their countries and turning points in political history.",
+  "examples": [
+    [
+      "In which present-day country was Joseph Stalin born?",
+      "Georgia"
+    ],
+    [
+      "Which Philippine president was ousted by the 1986 People Power Revolution?",
+      "Ferdinand Marcos"
+    ]
+  ],
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/world",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/history",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    [
+      "Who became president of Mexico in December 2006?",
+      "Felipe Calderón",
+      "Andrés Manuel López Obrador",
+      "Vicente Fox",
+      "Ernesto Zedillo"
+    ],
+    [
+      "Who was the Prime Minister of Japan when Japan declared war on the US?",
+      "Hideki Tojo",
+      "Michinomiya Hirohito",
+      "Isoroku Yamamoto",
+      "Fumimaro Konoe"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The Cold War ended in 1953, the year Stalin died.",
+      "answer": false
+    },
+    [
+      "Which party nominated Abraham Lincoln for president in 1860?",
+      "Republican",
+      "Democrat",
+      "Independent",
+      "Whig"
+    ],
+    [
+      "Who became Prime Minister of the United Kingdom in July 2016?",
+      "Theresa May",
+      "Boris Johnson",
+      "David Cameron",
+      "Tony Blair"
+    ],
+    [
+      "Who ruled Sweden when the Great Northern War began in 1700?",
+      "Charles XII",
+      "Per Albin Hansson",
+      "Peter the Great",
+      "Gustavus Adolphus"
+    ],
+    [
+      "The Panama Canal was finished under the administration of which U.S. president?",
+      "Woodrow Wilson",
+      "Franklin Delano Roosevelt",
+      "Herbert Hoover",
+      "Theodore Roosevelt"
+    ],
+    [
+      "Who led the Yugoslav communists during World War II?",
+      "Josip Broz Tito",
+      "Karadjordje Petrovic",
+      "Milos Obilic",
+      "Aleskandar Petrovic"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Helen Clark was the 37th Prime Minister of Australia.",
+      "answer": false
+    },
+    [
+      "Who was the British Prime Minister at the outbreak of the Second World War?",
+      "Neville Chamberlain",
+      "Clement Attlee",
+      "Winston Churchill",
+      "Stanley Baldwin"
+    ],
+    [
+      "Who was elected leader of the UK Labour Party in September 2015?",
+      "Jeremy Corbyn",
+      "Ed Miliband",
+      "David Cameron",
+      "Theresa May"
+    ],
+    [
+      "Who became Canada’s first prime minister in 1867?",
+      "John A. Macdonald",
+      "John Abbott",
+      "Alexander Mackenzie",
+      "Robert Borden"
+    ],
+    [
+      "What was the real name of the Albanian national leader Skanderbeg?",
+      "Gjergj Kastrioti",
+      "Diturak Zhulati",
+      "Iskander Bejko",
+      "Mirash Krasniki"
+    ],
+    [
+      "Who served as chairman of the People’s Republic of China from 1954 to 1959?",
+      "Mao Zedong",
+      "Liu Shaoqi",
+      "Dong Biwu",
+      "Li Xiannian"
+    ],
+    [
+      "Who was the Prime Minister of the United Kingdom for most of World War II?",
+      "Winston Churchill",
+      "Neville Chamberlain",
+      "Harold Macmillan",
+      "Edward Heath"
+    ],
+    [
+      "Which US president signed the Indian Removal Act of 1830?",
+      "Andrew Jackson",
+      "Harry S. Truman",
+      "Martin Van Buren",
+      "John Quincy Adams"
+    ],
+    [
+      "Who succeeded Neville Chamberlain as British prime minister in 1940?",
+      "Winston Churchill",
+      "Clement Attlee",
+      "Anthony Eden",
+      "Harold Macmillan"
+    ],
+    [
+      "Which Czech playwright and dissident became president of Czechoslovakia in 1989?",
+      "Václav Havel",
+      "Mikhail Gorbatchev",
+      "Lech Wałęsa",
+      "Erich Honnecker"
+    ],
+    [
+      "Who became the 13th president of the Philippines in 1998?",
+      "Joseph Estrada",
+      "Gloria Macapagal Arroyo",
+      "Corazon Aquino",
+      "Fidel Ramos"
+    ],
+    [
+      "Who is widely recognized as the leader of the Warsaw Ghetto Uprising during WW II?",
+      "Mordechai Anielewicz",
+      "Chaim Rumkowski",
+      "Henry Morgentaler",
+      "Hilary Minc"
+    ],
+    [
+      "Who was the seventh president of the Philippines?",
+      "Ramon Magsaysay",
+      "Carlos Garcia",
+      "Diosdado Macapagal",
+      "Ferdinand Marcos"
+    ],
+    [
+      "In which year was François Mitterrand first elected president of France?",
+      "1981",
+      "1975",
+      "1987",
+      "1993"
+    ],
+    [
+      "Which office did Paul Martin assume in Canada in December 2003?",
+      "Prime minister",
+      "Governor general",
+      "Chief justice",
+      "President"
+    ],
+    [
+      "What palace is known as the official residence of the President of Brazil?",
+      "Palácio da Alvorada",
+      "The Winter Palace",
+      "Potala Palace",
+      "Palacio do Planalto"
+    ],
+    [
+      "Which Chancellor united Germany in 1990?",
+      "Helmut Kohl",
+      "Erich Honecker",
+      "Egon Krenz",
+      "Angela Merkel"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Raúl Castro, Fidel Castro’s successor as Cuban president, was his son.",
+      "answer": false
+    },
+    [
+      "Who is considered the first President of the Philippines?",
+      "Emilio Aguinaldo",
+      "Sergio Osmeña",
+      "Jose Laurel",
+      "Manuel Quezon"
+    ],
+    [
+      "Who is the first female President of the Philippines?",
+      "Corazon Aquino",
+      "Imelda Marcos",
+      "Luisa Pimentel",
+      "Gloria Macapagal Arroyo"
+    ],
+    [
+      "Who was the last leader of the Soviet Union?",
+      "Mikhail Gorbachev",
+      "Konstantin Chernenko",
+      "Nikita Khrushchev",
+      "Boris Yeltsin"
+    ],
+    [
+      "Which party formed in 1955 and governed Japan continuously until 1993?",
+      "Liberal Democratic Party",
+      "Komeito (Clean Government Party)",
+      "Democratic Socialist Party",
+      "Japanese Socialist Party"
+    ],
+    [
+      "Who succeeded Justin Trudeau as Canadian prime minister in 2025?",
+      "Mark Carney",
+      "Stephen Harper",
+      "Paul Martin",
+      "Jean Chrétien"
+    ],
+    [
+      "Who was the king of Sparta and leader of the 300 Spartans at the famous battle at Thermopylae?",
+      "Leonidas",
+      "Aristides",
+      "Pericles",
+      "Philip I"
+    ],
+    [
+      "Which party won control of both houses of the US Congress in the 1994 midterms?",
+      "Republican Party",
+      "Constitution Party",
+      "Democratic Party",
+      "Libertarian Party"
+    ],
+    [
+      "What statesman became the first President, under the Fifth Republic of France, in 1959?",
+      "Charles de Gaulle",
+      "Albert Lebrun",
+      "Vincent Auriol",
+      "Rene Coty"
+    ],
+    [
+      "Who commanded the Roman forces at the siege of Jerusalem in 70 CE?",
+      "Titus",
+      "Marcellus Aurelius",
+      "Vespasian",
+      "Valerian"
+    ]
+  ],
+  "cover": "art/world-leaders.webp",
+  "credit": "Globe showing europe-africa (Fluent Emoji 3D) by Microsoft Corporation (MIT)"
+}

@@ -1,0 +1,202 @@
+{
+  "extends": "football",
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/sports",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    [
+      "What is the name of Manchester United's home stadium?",
+      "Old Trafford",
+      "Anfield",
+      "City of Manchester Stadium",
+      "St James Park"
+    ],
+    [
+      "Which country beat Germany in the 2002 men’s World Cup final?",
+      "Brazil",
+      "Spain",
+      "Germany",
+      "England"
+    ],
+    [
+      "Which country hosted the 2022 FIFA World Cup?",
+      "Qatar",
+      "USA",
+      "Japan",
+      "Switzerland"
+    ],
+    [
+      "What was the score in Germany’s 2014 World Cup semifinal against Brazil, with Germany listed first?",
+      "7–1",
+      "1–0",
+      "3–4",
+      "6–2"
+    ],
+    [
+      "Which club won the 2015–16 Premier League title?",
+      "Leicester City",
+      "Tottenham Hotspur",
+      "Watford",
+      "Stoke City"
+    ],
+    [
+      "Which country hosted the 2018 FIFA World Cup?",
+      "Russia",
+      "Germany",
+      "United States",
+      "Saudi Arabia"
+    ],
+    [
+      "Who did Steven Gerrard win the Champions League with?",
+      "Liverpool",
+      "Real Madrid",
+      "Chelsea",
+      "Man City"
+    ],
+    [
+      "Which team lost the 2010 men’s World Cup final in extra time?",
+      "Netherlands",
+      "England",
+      "France",
+      "Spain"
+    ],
+    [
+      "Which team did Argentina beat in the 2022 men’s World Cup final?",
+      "France",
+      "Italy",
+      "Brazil",
+      "Croatia"
+    ],
+    [
+      "What team did England beat to win in the 1966 World Cup final?",
+      "West Germany",
+      "Soviet Union",
+      "Portugal",
+      "Brazil"
+    ],
+    [
+      "Which soccer team won the Copa América Centenario 2016?",
+      "Chile",
+      "Argentina",
+      "Brazil",
+      "Colombia"
+    ],
+    [
+      "Who scored 183 Premier League goals for Manchester United between 2004 and 2017?",
+      "Wayne Rooney",
+      "Sir Bobby Charlton",
+      "Ryan Giggs",
+      "David Beckham"
+    ],
+    [
+      "What national team won the 2016 edition of UEFA European Championship?",
+      "Portugal",
+      "France",
+      "Germany",
+      "England"
+    ],
+    [
+      "Which nation hosted the FIFA World Cup in 2006?",
+      "Germany",
+      "United Kingdom",
+      "Brazil",
+      "South Africa"
+    ],
+    [
+      "Which nation lost the 2018 men’s World Cup final to France?",
+      "Croatia",
+      "Brazil",
+      "Germany",
+      "England"
+    ],
+    [
+      "Which portuguese island is soccer player Cristiano Ronaldo from?",
+      "Madeira",
+      "Terceira",
+      "Santa Maria",
+      "Porto Santo"
+    ],
+    [
+      "Who won the \"Champions League\" in 1999?",
+      "Manchester United",
+      "Barcelona",
+      "Bayern Munich",
+      "Liverpool"
+    ],
+    [
+      "Who was the top scorer of the 2014 FIFA World Cup?",
+      "James Rodríguez",
+      "Thomas Müller",
+      "Lionel Messi",
+      "Neymar"
+    ],
+    [
+      "Which player made 963 competitive appearances for Manchester United?",
+      "Ryan Giggs",
+      "David Beckham",
+      "Wayne Rooney",
+      "Eric Cantona"
+    ],
+    [
+      "Who was the first footballer to score 200 goals in the English Premier League?",
+      "Alan Shearer",
+      "Wayne Rooney",
+      "Robbie Fowler",
+      "Thierry Henry"
+    ],
+    [
+      "The UEFA Champions League is an annual club football competition featuring clubs from which continent?",
+      "Europe",
+      "South America",
+      "Africa",
+      "Asia"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "In association football, or soccer, a corner kick is when the game restarts after someone scores a goal.",
+      "answer": false
+    },
+    [
+      "How many premier league trophies did Sir Alex Ferguson win during his time at Manchester United?",
+      "13",
+      "11",
+      "20",
+      "22"
+    ],
+    [
+      "Which of these countries' national teams qualified for the 2018 FIFA World Cup in Russia?",
+      "Tunisia",
+      "United States of America",
+      "Italy",
+      "Netherlands"
+    ],
+    [
+      "Which country beat France on penalties in the 2006 men’s World Cup final?",
+      "Italy",
+      "France",
+      "Portugal",
+      "Croatia"
+    ],
+    [
+      "The crest of which London soccer team features a crossed pair of hammers?",
+      "West Ham",
+      "Fulham FC",
+      "Chelsea FC",
+      "Arsenal"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The original FIFA World Cup trophy was renamed in honor of Jules Rimet.",
+      "answer": true
+    },
+    [
+      "Which team lost the first men’s World Cup final to Uruguay?",
+      "Argentina",
+      "England",
+      "Netherlands",
+      "Italy"
+    ]
+  ]
+}

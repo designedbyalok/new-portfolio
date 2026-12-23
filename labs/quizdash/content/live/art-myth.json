@@ -1,0 +1,235 @@
+{
+  "id": "art-myth",
+  "title": "Art and mythology",
+  "category": "World",
+  "color": "#ff956e",
+  "intro": "Identify famous paintings, ancient gods and legendary creatures from their stories and symbols.",
+  "examples": [
+    [
+      "Who painted the melting clocks in The Persistence of Memory?",
+      "Salvador Dalí"
+    ],
+    [
+      "The sportswear brand Nike is named for the Greek goddess of what?",
+      "Victory"
+    ],
+    [
+      "How many heads is Cerberus usually shown with?",
+      "Three"
+    ]
+  ],
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    [
+      "What nationality was the surrealist painter Salvador Dalí?",
+      "Spanish",
+      "Italian",
+      "French",
+      "Portuguese"
+    ],
+    [
+      "Which village did Van Gogh live near when he painted The Starry Night?",
+      "Saint-Rémy-de-Provence",
+      "Giverny",
+      "Auvers-sur-Oise",
+      "Barbizon"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The Statue of Liberty's official name is \"Liberty Enlightening the World\".",
+      "answer": true
+    },
+    [
+      "In what year did Michelangelo finish his marble David?",
+      "1504",
+      "1492",
+      "1519",
+      "1534"
+    ],
+    [
+      "Which mountain appears in the distance in Hokusai’s Great Wave?",
+      "Mount Fuji",
+      "Mount Aso",
+      "Mount Haku",
+      "Mount Tate"
+    ],
+    [
+      "Who painted the Water Lilies series inspired by his garden in Giverny?",
+      "Claude Monet",
+      "Édouard Manet",
+      "Paul Cézanne",
+      "Edgar Degas"
+    ],
+    [
+      "Which Norwegian artist created The Scream?",
+      "Edvard Munch",
+      "Gustav Klimt",
+      "Egon Schiele",
+      "Paul Klee"
+    ],
+    [
+      "What tool does the man in Grant Wood’s American Gothic hold?",
+      "Pitchfork",
+      "Spade",
+      "Scythe",
+      "Hammer"
+    ],
+    [
+      "How many paint and pastel versions of \"The Scream\" is Norwegian painter Edvard Munch believed to have produced?",
+      "4",
+      "1",
+      "3",
+      "2"
+    ],
+    [
+      "Which sculptor created The Thinker?",
+      "Auguste Rodin",
+      "Edgar Degas",
+      "Henry Moore",
+      "Gian Lorenzo Bernini"
+    ],
+    [
+      "What is the name of Thor’s hammer?",
+      "Mjölnir",
+      "Gungnir",
+      "Gjallarhorn",
+      "Gram"
+    ],
+    [
+      "Which Greek messenger god is often depicted with winged sandals?",
+      "Hermes",
+      "Ares",
+      "Hephaestus",
+      "Hades"
+    ],
+    [
+      "Which Greek goddess was Apollo’s twin sister?",
+      "Artemis",
+      "Athena",
+      "Hera",
+      "Demeter"
+    ],
+    [
+      "Which Egyptian god is depicted with a canine head and associated with embalming?",
+      "Anubis",
+      "Horus",
+      "Thoth",
+      "Ra"
+    ],
+    [
+      "Which realm did Poseidon rule in Greek mythology?",
+      "The Sea",
+      "War",
+      "Sun",
+      "Fire"
+    ],
+    [
+      "In Greek mythology, who is the god of wine?",
+      "Dionysus",
+      "Hephaestus",
+      "Demeter",
+      "Apollo"
+    ],
+    [
+      "Who was the King of Gods in Ancient Greek mythology?",
+      "Zeus",
+      "Apollo",
+      "Hermes",
+      "Poseidon"
+    ],
+    [
+      "The ancient Roman god of war was commonly known as which of the following?",
+      "Mars",
+      "Jupiter",
+      "Juno",
+      "Ares"
+    ],
+    [
+      "Who was the Roman god of fire?",
+      "Vulcan",
+      "Apollo",
+      "Jupiter",
+      "Mercury"
+    ],
+    [
+      "Which celestial body is associated with the Egyptian deity Ra?",
+      "The Sun",
+      "The Moon",
+      "Mars",
+      "Venus"
+    ],
+    [
+      "Who personifies death in Greek mythology?",
+      "Thanatos",
+      "Tartarus",
+      "Hades",
+      "Moros"
+    ],
+    [
+      "In most traditions, who was the wife of Zeus?",
+      "Hera",
+      "Aphrodite",
+      "Athena",
+      "Hestia"
+    ],
+    [
+      "Which Egyptian fertility god was associated with lettuce?",
+      "Min",
+      "Thoth",
+      "Horus",
+      "Anubis"
+    ],
+    [
+      "Who becomes Gilgamesh’s close companion in the Mesopotamian epic?",
+      "Enkidu",
+      "Enki",
+      "Enlil",
+      "Enkimdu"
+    ],
+    [
+      "Which mythological figure fell in love with his own reflection?",
+      "Narcissus",
+      "Orpheus",
+      "Perseus",
+      "Jason"
+    ],
+    [
+      "What is the world tree in Norse mythology called?",
+      "Yggdrasil",
+      "Mjölnir",
+      "Gungnir",
+      "Bifröst"
+    ],
+    [
+      "Which Greek god was associated with the oracle at Delphi?",
+      "Apollo",
+      "Ares",
+      "Pan",
+      "Hades"
+    ],
+    [
+      "What kind of birds are Odin’s companions Huginn and Muninn?",
+      "Ravens",
+      "Eagles",
+      "Owls",
+      "Falcons"
+    ],
+    [
+      "What happened to people who looked directly at Medusa in Greek myth?",
+      "They turned to stone",
+      "They fell asleep",
+      "They aged backwards",
+      "They became invisible"
+    ]
+  ],
+  "cover": "art/art-history.webp",
+  "credit": "Artist palette (Fluent Emoji 3D) by Microsoft Corporation (MIT)",
+  "community": true,
+  "keywords": [
+    "Art history",
+    "Mythology"
+  ]
+}

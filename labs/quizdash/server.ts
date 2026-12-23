@@ -1,35 +1,78 @@
 import { Arena, type Client } from './src/arena'
+import { authorize, issue, limiter, deviceSockets } from './src/session'
+import { DEVICE_SOCKETS } from './src/protocol'
+import { AASA_PATH, aasaResponse } from './src/applinks'
+import { Challenges, route } from './src/challenges'
+import {identity,identityRoute} from './src/identity'
+import { Accounts, routeAccounts } from './src/accounts'
+import { verify } from './src/session'
+import { sqlite } from './src/sqlite'
+import { setSpecialsForTesting } from './src/questions'
 import { networkInterfaces } from 'node:os'
 
-export function serve(port = Number(process.env.PORT || 3220)) {
+type Socket = Client & { device?: string }
+
+// Local only. Without SESSION_SECRET a random one is used, so app tokens last until restart.
+export function serve(port = Number(process.env.PORT || 3220), secret = process.env.SESSION_SECRET || crypto.randomUUID()) {
   const arena = new Arena()
+  const devices = deviceSockets(DEVICE_SOCKETS)
+  // In memory unless CHALLENGES_DB names a file, so local challenges reset on restart.
+  // Local testing: QD_SPECIALS=10 makes every question a slider, order or true/false one.
+  if (process.env.QD_SPECIALS) setSpecialsForTesting(Number(process.env.QD_SPECIALS))
+  const db = sqlite(process.env.CHALLENGES_DB || ':memory:')
+  const challenges = new Challenges(db)
+  const accounts = new Accounts(db, secret)
   const clock = setInterval(() => arena.tick(), 50)
   clock.unref()
-  const server = Bun.serve<Client>({
+  const server = Bun.serve<Socket>({
     port,
-    fetch(req, srv) {
+    async fetch(req, srv) {
       const url = new URL(req.url)
+      if (identityRoute(url.pathname)) return identity(req,db.raw,secret,accounts,process.env) 
+    if (url.pathname === AASA_PATH) return aasaResponse()
       if (url.pathname === '/lan' && ['localhost','127.0.0.1','[::1]'].includes(url.hostname)) {
         const local = Object.values(networkInterfaces()).flat().find(ip =>
           ip?.family === 'IPv4' && !ip.internal && /^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(ip.address))
         return Response.json({address:local?.address})
       }
+      if (url.pathname === '/api/session') {
+        if (req.method !== 'POST') return new Response(null, {status:405, headers:{Allow:'POST'}})
+        return Response.json(await issue(secret), {headers:{'Cache-Control':'no-store'}})
+      }
+      if (url.pathname === '/api/auth/apple' || url.pathname === '/api/auth/refresh' || url.pathname === '/api/me') {
+        const token = req.headers.get('Authorization')?.match(/^Bearer (\S+)$/)?.[1]
+        return routeAccounts(req, url.pathname, token ? await accounts.active(await verify(secret, token)) : null, accounts)
+      }
+      if (url.pathname === '/api/challenges' || url.pathname.startsWith('/api/challenges/')) {
+        const access = await authorize(req, secret,false,accounts)
+        if (!access.ok || !access.device) return new Response(null, {status: access.ok ? 401 : access.status})
+        return route(req, url.pathname, access.device, challenges)
+      }
       if (url.pathname === '/ws') {
-        if (req.headers.has('origin') && req.headers.get('origin') !== url.origin)
-          return new Response('Invalid origin', {status:403})
-        if (srv.upgrade(req, {data:{send: () => {}}})) return
+        const access = await authorize(req, secret,true,accounts)
+        if (!access.ok) return new Response(null, {status:access.status})
+        if (!devices.open(access.device)) return new Response(null, {status:429})
+        if (srv.upgrade(req, {data:{send: () => {}, device:access.device, limit:limiter()}})) return
+        devices.close(access.device)
         return new Response('WebSocket required',{status:426})
       }
       const path = url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname
       if (!/^\/[\w.\/-]+$/.test(path) || path.includes('..')) return new Response(null,{status:404})
       const file = Bun.file(import.meta.dir + '/public' + path)
-      return new Response(file,{headers:{'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'}})
+      if (!await file.exists()) return new Response(null,{status:404})
+      return new Response(file,{headers:{'Cache-Control':path.startsWith('/art/') || path.startsWith('/sounds/')?'public, max-age=604800':path==='/client.js'&&url.searchParams.has('v')?'public, max-age=31536000, immutable':'no-cache','X-Content-Type-Options':'nosniff'}})
     },
     websocket: {
       idleTimeout: 120, maxPayloadLength: 1024,
-      open(ws) { ws.data.send = msg => { ws.send(JSON.stringify(msg)) } },
+      open(ws) {
+        ws.data.send = msg => { ws.send(JSON.stringify(msg)) }
+        ws.data.close = () => ws.close(1008, 'rate')
+      },
       message(ws, msg) { arena.receive(ws.data,String(msg)) },
-      close(ws) { arena.disconnect(ws.data) }
+      close(ws) {
+        devices.close(ws.data.device)
+        arena.disconnect(ws.data)
+      }
     }
   })
   return { server, clock }

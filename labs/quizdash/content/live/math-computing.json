@@ -1,0 +1,349 @@
+{
+  "id": "math-computing",
+  "title": "Math and computing",
+  "category": "Science",
+  "color": "#49dfc1",
+  "intro": "Solve quick number puzzles and trace the origins of computers, programming languages and the web.",
+  "examples": [
+    [
+      "What is one eighth expressed as a decimal?",
+      "0.125"
+    ],
+    [
+      "What is the name of Layer 7 of the OSI model?",
+      "Application"
+    ],
+    [
+      "How many kilobytes are in one gigabyte using decimal units?",
+      "1,000,000"
+    ]
+  ],
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    [
+      "What type of angle measures more than 90° and less than 180°?",
+      "Obtuse",
+      "Acute",
+      "Right",
+      "Straight"
+    ],
+    [
+      "Counting the top 1 as row one, what is row five of Pascal's triangle?",
+      "1 4 6 4 1",
+      "1 3 3 1",
+      "1 5 10 10 5 1",
+      "1 6 15 20 15 6 1"
+    ],
+    [
+      "What prime number comes next after 19?",
+      "23",
+      "25",
+      "21",
+      "27"
+    ],
+    [
+      "How many degrees make a full circle?",
+      "360",
+      "180",
+      "90",
+      "720"
+    ],
+    [
+      "In Roman Numerals, what does XL equate to?",
+      "40",
+      "60",
+      "15",
+      "90"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "A scalene triangle has two sides of equal length.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The sum of any two odd integers is odd.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In Euclidean geometry, each angle of an equilateral triangle measures 60°.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Every square is also a rectangle.",
+      "answer": true
+    },
+    [
+      "How many sides does a trapezium have?",
+      "4",
+      "3",
+      "5",
+      "6"
+    ],
+    [
+      "How many sides does a heptagon have?",
+      "7",
+      "8",
+      "6",
+      "5"
+    ],
+    [
+      "In hexadecimal counting, which digit follows 9?",
+      "A",
+      "10",
+      "B",
+      "X"
+    ],
+    [
+      "How many zeros are there in a googol?",
+      "100",
+      "10",
+      "1,000",
+      "1,000,000"
+    ],
+    [
+      "To the nearest whole number, how many radians are in a whole circle?",
+      "6",
+      "3",
+      "4",
+      "5"
+    ],
+    [
+      "Which shape describes the repeating graphs of sine and cosine?",
+      "Waves",
+      "A Parabola",
+      "A Straight Line",
+      "Zig-Zags"
+    ],
+    [
+      "What type of function is x²+2x+1?",
+      "Quadratic",
+      "Rational",
+      "Linear",
+      "Exponential"
+    ],
+    [
+      "What's the square root of 49?",
+      "7",
+      "4",
+      "12",
+      "9"
+    ],
+    [
+      "What is the approximate value of mathematical constant e?",
+      "2.72",
+      "3.14",
+      "1.62",
+      "1.41"
+    ],
+    [
+      "How many zeptometres are inside one femtometre?",
+      "1,000,000",
+      "10",
+      "1,000,000,000",
+      "1000"
+    ],
+    [
+      "The decimal number 31 in hexadecimal would be what?",
+      "1F",
+      "3D",
+      "2E",
+      "1B"
+    ],
+    [
+      "What are the first 6 digits of the number \"Pi\"?",
+      "3.14159",
+      "3.14169",
+      "3.12423",
+      "3.25812"
+    ],
+    [
+      "What is the probability of rolling a multiple of three on a fair six-sided die?",
+      "1 in 3",
+      "1 in 2",
+      "1 in 4",
+      "1 in 6"
+    ],
+    [
+      "Which probability distribution is continuous?",
+      "Normal",
+      "Binomial",
+      "Poisson",
+      "Hypergeometric"
+    ],
+    [
+      "About 95% of a normal distribution falls within how many standard deviations of its mean?",
+      "2",
+      "1",
+      "3",
+      "4"
+    ],
+    [
+      "Which curve did Descartes use to challenge Fermat to find a tangent?",
+      "Folium of Descartes",
+      "Elliptic Paraboloid of Descartes",
+      "Cartesian Coordinates",
+      "Descarte's Helicoid"
+    ],
+    [
+      "A rectangle is 8 cm long and 3 cm wide. What is its perimeter?",
+      "22 cm",
+      "24 cm",
+      "11 cm",
+      "16 cm"
+    ],
+    [
+      "What is the smallest number that can be expressed as the sum of two positive cubes in two different ways?",
+      "1729",
+      "91",
+      "561",
+      "4104"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Linus Torvalds first released the Linux kernel in 1991.",
+      "answer": true
+    },
+    [
+      "In networking, what does OSPF stand for?",
+      "Open Shortest Path First",
+      "Order State Part First",
+      "Order Sense Ping Find",
+      "Open Signal Path Finder"
+    ],
+    [
+      "On Twitter, what was the original character limit for a Tweet?",
+      "140",
+      "120",
+      "160",
+      "100"
+    ],
+    [
+      "How many different bit patterns are possible in an eight-bit byte?",
+      "256",
+      "8",
+      "1",
+      "1024"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Python originated as a modified version of JavaScript.",
+      "answer": false
+    },
+    [
+      "HTML is what type of language?",
+      "Markup Language",
+      "Macro Language",
+      "Programming Language",
+      "Scripting Language"
+    ],
+    [
+      "In web design, what does CSS stand for?",
+      "Cascading Style Sheets",
+      "Counter Strike: Source",
+      "Corrective Style Sheet",
+      "Computer Style Sheet"
+    ],
+    [
+      "How many bits make up a modern byte?",
+      "8",
+      "1",
+      "2",
+      "64"
+    ],
+    [
+      "What does the computer software acronym JVM stand for?",
+      "Java Virtual Machine",
+      "Java Vendor Machine",
+      "Java Visual Machine",
+      "Just Virtual Machine"
+    ],
+    [
+      "Which version control system did Linus Torvalds create in 2005?",
+      "Git",
+      "Subversion",
+      "Mercurial",
+      "CVS"
+    ],
+    [
+      "What does LTS stand for in the software market?",
+      "Long Term Support",
+      "Long Taco Service",
+      "Ludicrous Transfer Speed",
+      "Ludicrous Turbo Speed"
+    ],
+    [
+      "In computing, what does LAN stand for?",
+      "Local Area Network",
+      "Long Antenna Node",
+      "Light Access Node",
+      "Land Address Navigation"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The first web browser was created at CERN.",
+      "answer": true
+    },
+    [
+      "Which comedy troupe inspired the name Python?",
+      "Monty Python",
+      "The Kids in the Hall",
+      "The Goodies",
+      "The Three Stooges"
+    ],
+    [
+      "Which company employed Brendan Eich when he created JavaScript?",
+      "Netscape",
+      "Microsoft",
+      "Sun Microsystems",
+      "IBM"
+    ],
+    [
+      "About how many Apple I computers were sold?",
+      "200",
+      "100",
+      "500",
+      "1000"
+    ],
+    [
+      "What does the acronym CDN stand for in terms of networking?",
+      "Content Delivery Network",
+      "Content Distribution Network",
+      "Computational Data Network",
+      "Compressed Data Network"
+    ],
+    [
+      "Which Charles Babbage machine did Ada Lovelace write notes about?",
+      "Analytical Engine",
+      "Colossus",
+      "ENIAC",
+      "Scheutz engine"
+    ],
+    [
+      "What does the U in USB stand for?",
+      "Universal",
+      "Unified",
+      "Uniform",
+      "Unidirectional"
+    ],
+    [
+      "How many bytes are in a single Kibibyte?",
+      "1024",
+      "2400",
+      "1000",
+      "1240"
+    ]
+  ],
+  "cover": "art/math.webp",
+  "credit": "Abacus (Fluent Emoji 3D) by Microsoft Corporation (MIT)",
+  "community": true,
+  "keywords": [
+    "Math puzzles",
+    "Computers"
+  ]
+}

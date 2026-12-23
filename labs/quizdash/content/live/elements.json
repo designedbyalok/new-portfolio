@@ -300,6 +300,39 @@
       "Lithium",
       "Nitrogen",
       "Silicon"
-    ]
+    ],
+    {
+      "kind": "estimate",
+      "prompt": "What is the atomic number of gold?",
+      "answer": 79,
+      "min": 1,
+      "max": 118,
+      "step": 1,
+      "tolerance": 1
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these elements by atomic number, lowest first",
+      "items": [
+        "Hydrogen",
+        "Carbon",
+        "Oxygen",
+        "Iron"
+      ],
+      "labels": [
+        "Lowest",
+        "Highest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Mercury is a liquid at room temperature.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Helium is the lightest element.",
+      "answer": false
+    }
   ]
 }

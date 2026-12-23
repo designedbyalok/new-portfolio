@@ -162,6 +162,29 @@
       "25",
       "30",
       "40"
-    ]
+    ],
+    {
+      "kind": "estimate",
+      "prompt": "How many elected seats does the Lok Sabha have?",
+      "answer": 543,
+      "min": 300,
+      "max": 1000,
+      "step": 1,
+      "tolerance": 5
+    },
+    {
+      "kind": "estimate",
+      "prompt": "In what year did India gain independence?",
+      "answer": 1947,
+      "min": 1900,
+      "max": 2020,
+      "step": 1,
+      "tolerance": 0
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "India's Constitution came into effect on 26 January 1950.",
+      "answer": true
+    }
   ]
 }

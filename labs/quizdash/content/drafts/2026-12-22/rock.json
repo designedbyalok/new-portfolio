@@ -1,0 +1,270 @@
+{
+  "id": "rock",
+  "title": "Rock bands",
+  "category": "Music",
+  "color": "#ff729e",
+  "intro": "Connect guitar riffs, lead singers and album titles with the bands behind them.",
+  "examples": [
+    [
+      "How are the four original members of Kings of Leon related?",
+      "Three brothers and their cousin"
+    ],
+    [
+      "Who is the lead singer of the British pop rock band Coldplay?",
+      "Chris Martin"
+    ]
+  ],
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/music",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    [
+      "Which musician played in Metallica before founding Megadeth?",
+      "Dave Mustaine",
+      "Kurt Cobain",
+      "Joey Belladonna",
+      "Dave Lombardo"
+    ],
+    [
+      "Which member of the Foo Fighters was previously the drummer for Nirvana?",
+      "Dave Grohl",
+      "Taylor Hawkins",
+      "Nate Mendel",
+      "Chris Shiflett"
+    ],
+    [
+      "What Led Zeppelin album contains \"Stairway to Heaven\"?",
+      "Led Zeppelin IV",
+      "Houses of the Holy",
+      "Physical Graffiti",
+      "Led Zeppelin III"
+    ],
+    [
+      "Who is the lead singer of Green Day?",
+      "Billie Joe Armstrong",
+      "Mike Dirnt",
+      "Sean Hughes",
+      "Tré Cool"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Weezer frontman Rivers Cuomo attended Harvard University.",
+      "answer": true
+    },
+    [
+      "In which US city did Foo Fighters form in 1994?",
+      "Seattle",
+      "Chicago",
+      "Austin",
+      "Denver"
+    ],
+    [
+      "Which song opens the fourth Led Zeppelin album?",
+      "Black Dog",
+      "Kashmir",
+      "Whole Lotta Love",
+      "Immigrant Song"
+    ],
+    [
+      "The 'In the Flesh' tour was used in support of what Pink Floyd album?",
+      "Animals",
+      "The Wall",
+      "Wish You Were Here",
+      "The Final Cut"
+    ],
+    [
+      "Who is the Pink Floyd song \"Shine On You Crazy Diamond\" written about?",
+      "Syd Barrett",
+      "John Lennon",
+      "David Gilmour",
+      "Floyd"
+    ],
+    [
+      "Who was the lead singer and frontman of rock band R.E.M?",
+      "Michael Stipe",
+      "Chris Martin",
+      "Thom Yorke",
+      "George Michael"
+    ],
+    [
+      "Which Pink Floyd album inspired a 1982 film starring Bob Geldof?",
+      "The Wall",
+      "The Dark Side of the Moon",
+      "Wish You Were Here",
+      "Animals"
+    ],
+    [
+      "Which band featured drummer Rick Allen?",
+      "Def Leppard",
+      "The Beatles",
+      "Lynyrd Skynyrd",
+      "Foreigner"
+    ],
+    [
+      "How many musicians formed the Japanese rock band Scandal in 2006?",
+      "4",
+      "5",
+      "2",
+      "18"
+    ],
+    [
+      "Who is the vocalist and frontman of rock band \"Guns N' Roses\"?",
+      "Axl Rose",
+      "Kurt Cobain",
+      "Slash",
+      "Bono"
+    ],
+    [
+      "Which country does the power metal band \"Sabaton\" originate from?",
+      "Sweden",
+      "Germany",
+      "United States",
+      "Finland"
+    ],
+    [
+      "Who is the founder and leader of industrial rock band, 'Nine Inch Nails'?",
+      "Trent Reznor",
+      "Marilyn Manson",
+      "Robin Finck",
+      "Josh Homme"
+    ],
+    [
+      "Which of these albums was recorded by the Canadian band Rush?",
+      "Moving Pictures",
+      "The Dark Side of the Moon",
+      "Wish You Were Here",
+      "Animals"
+    ],
+    [
+      "Who was the original lead singer of the Doors?",
+      "Jim Morrison",
+      "Ray Manzarek",
+      "Robert Plant",
+      "Roger Daltrey"
+    ],
+    [
+      "Chino Moreno is the lead singer of which alternative metal band?",
+      "Deftones",
+      "Tool",
+      "Korn",
+      "Type O Negative"
+    ],
+    [
+      "What was the name of Pink Floyd's first studio album?",
+      "The Piper at the Gates of Dawn",
+      "Ummagumma",
+      "More",
+      "Atom Heart Mother"
+    ],
+    [
+      "The heavy metal band Black Sabbath hail from which English city?",
+      "Birmingham",
+      "Manchester",
+      "London",
+      "Newcastle-Upon-Tyne"
+    ],
+    [
+      "What was Radiohead's first album?",
+      "Pablo Honey",
+      "The Bends",
+      "Kid A",
+      "A Moon Shaped Pool"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Nick Mason is the only member to appear on every Pink Floyd album.",
+      "answer": true
+    },
+    [
+      "Which band released the rock opera Tommy?",
+      "The Who",
+      "The Kinks",
+      "The Clash",
+      "The Doors"
+    ],
+    [
+      "Which band released Appetite for Destruction?",
+      "Guns N’ Roses",
+      "Poison",
+      "Skid Row",
+      "Mötley Crüe"
+    ],
+    [
+      "Which guitar model is most closely associated with Slash of Guns N’ Roses?",
+      "Les Paul Standard",
+      "Fender Stratocaster",
+      "Gretsch White Falcon",
+      "Fender Jaguar"
+    ],
+    [
+      "Which British punk band released London Calling?",
+      "The Clash",
+      "Sex Pistols",
+      "The Damned",
+      "Buzzcocks"
+    ],
+    [
+      "What was the name of the rock band that Nobuo Uematsu formed that played songs from various Final Fantasy games?",
+      "The Black Mages",
+      "The Final Fantasies",
+      "The Espers",
+      "The Rock Summoners"
+    ],
+    [
+      "Which guitarist co-founded Black Sabbath alongside Ozzy Osbourne?",
+      "Tony Iommi",
+      "Jimmy Page",
+      "Ritchie Blackmore",
+      "Eric Clapton"
+    ],
+    [
+      "Which former Beatle recorded the 1971 album Imagine?",
+      "John Lennon",
+      "Elvis Costello",
+      "Elvis Presley",
+      "Chuck Berry"
+    ],
+    [
+      "In 1970, British progressive rock keyboard player, Rick Wakeman, joined which group?",
+      "The Strawbs",
+      "Steely Dan",
+      "Mother Earth",
+      "Yes"
+    ],
+    [
+      "Which bassist played on Metallica’s Master of Puppets?",
+      "Cliff Burton",
+      "Jason Newsted",
+      "Robert Trujillo",
+      "Dave Ellefson"
+    ],
+    [
+      "The song Lady Jane was featured on what 1966 album by The Rolling Stones?",
+      "Aftermath",
+      "Goats Head Soup",
+      "Emotional Rescue",
+      "Flowers"
+    ],
+    [
+      "Who sang lead on the Blood, Sweat & Tears hit Spinning Wheel?",
+      "David Clayton-Thomas",
+      "Jerry Fisher",
+      "Peter Cetera",
+      "Larry Willis"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The hard rock band AC/DC brought us the song Whole Lotta Rosie.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The band Nirvana originated from Seattle, Washington.",
+      "answer": false
+    }
+  ],
+  "cover": "art/rock.webp",
+  "credit": "Guitar (Fluent Emoji 3D) by Microsoft Corporation (MIT)"
+}

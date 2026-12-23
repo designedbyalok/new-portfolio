@@ -8,7 +8,7 @@ export const catalog = [
     "cover": "art/breaking-bad.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 20,
+    "count": 22,
     "visual": false
   },
   {
@@ -19,7 +19,7 @@ export const catalog = [
     "cover": "art/game-of-thrones.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 20,
+    "count": 22,
     "visual": false
   },
   {
@@ -30,7 +30,7 @@ export const catalog = [
     "cover": "art/ted-lasso.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 20,
+    "count": 22,
     "visual": false
   },
   {
@@ -39,7 +39,7 @@ export const catalog = [
     "category": "World",
     "color": "#ff737e",
     "cover": "art/flags.webp",
-    "count": 40,
+    "count": 42,
     "visual": true
   },
   {
@@ -48,7 +48,7 @@ export const catalog = [
     "category": "World",
     "color": "#ffae79",
     "cover": "art/capitals.webp",
-    "count": 40,
+    "count": 85,
     "visual": false
   },
   {
@@ -57,7 +57,7 @@ export const catalog = [
     "category": "Politics",
     "color": "#6bc5ee",
     "cover": "art/world-politics.webp",
-    "count": 20,
+    "count": 35,
     "visual": false
   },
   {
@@ -66,7 +66,7 @@ export const catalog = [
     "category": "Politics",
     "color": "#ffb470",
     "cover": "art/indian-politics.webp",
-    "count": 20,
+    "count": 23,
     "visual": false
   },
   {
@@ -75,7 +75,7 @@ export const catalog = [
     "category": "Music",
     "color": "#f296d4",
     "cover": "art/albums.webp",
-    "count": 30,
+    "count": 107,
     "visual": false
   },
   {
@@ -84,7 +84,7 @@ export const catalog = [
     "category": "Movies",
     "color": "#b0b6ee",
     "cover": "art/directors.webp",
-    "count": 30,
+    "count": 81,
     "visual": false
   },
   {
@@ -93,7 +93,7 @@ export const catalog = [
     "category": "Sports",
     "color": "#8acfa2",
     "cover": "art/football.webp",
-    "count": 20,
+    "count": 122,
     "visual": false
   },
   {
@@ -102,7 +102,7 @@ export const catalog = [
     "category": "Science",
     "color": "#71ddee",
     "cover": "art/elements.webp",
-    "count": 40,
+    "count": 44,
     "visual": false
   },
   {
@@ -111,7 +111,7 @@ export const catalog = [
     "category": "Sports",
     "color": "#ef926f",
     "cover": "art/cricket.webp",
-    "count": 20,
+    "count": 23,
     "visual": false
   },
   {
@@ -120,7 +120,10 @@ export const catalog = [
     "category": "World",
     "color": "#61adff",
     "cover": "art/geography.webp",
-    "count": 20,
+    "keywords": [
+      "Rivers and lakes"
+    ],
+    "count": 3791,
     "visual": false
   },
   {
@@ -129,7 +132,7 @@ export const catalog = [
     "category": "Movies",
     "color": "#ff686f",
     "cover": "art/movies.webp",
-    "count": 20,
+    "count": 2255,
     "visual": false
   },
   {
@@ -138,7 +141,10 @@ export const catalog = [
     "category": "Sports",
     "color": "#ff994b",
     "cover": "art/sports.webp",
-    "count": 20,
+    "keywords": [
+      "Tennis"
+    ],
+    "count": 2021,
     "visual": false
   },
   {
@@ -147,7 +153,10 @@ export const catalog = [
     "category": "Science",
     "color": "#55dfbd",
     "cover": "art/science.webp",
-    "count": 20,
+    "keywords": [
+      "The human body"
+    ],
+    "count": 1714,
     "visual": false
   },
   {
@@ -156,7 +165,7 @@ export const catalog = [
     "category": "Music",
     "color": "#bb8aff",
     "cover": "art/music.webp",
-    "count": 20,
+    "count": 2788,
     "visual": false
   },
   {
@@ -165,7 +174,10 @@ export const catalog = [
     "category": "World",
     "color": "#e7bb79",
     "cover": "art/history.webp",
-    "count": 20,
+    "keywords": [
+      "The world wars"
+    ],
+    "count": 1241,
     "visual": false
   },
   {
@@ -174,7 +186,10 @@ export const catalog = [
     "category": "Gaming",
     "color": "#f379b4",
     "cover": "art/gaming.webp",
-    "count": 20,
+    "keywords": [
+      "Board games"
+    ],
+    "count": 1231,
     "visual": false
   },
   {
@@ -183,7 +198,10 @@ export const catalog = [
     "category": "Science",
     "color": "#91ce6f",
     "cover": "art/nature.webp",
-    "count": 20,
+    "keywords": [
+      "Ocean life"
+    ],
+    "count": 965,
     "visual": false
   },
   {
@@ -192,7 +210,218 @@ export const catalog = [
     "category": "Science",
     "color": "#f2a24f",
     "cover": "art/space.webp",
-    "count": 20,
+    "count": 234,
+    "visual": false
+  },
+  {
+    "id": "music-1980",
+    "title": "1980s music",
+    "category": "Music",
+    "color": "#ac95ff",
+    "cover": "art/music-1980.webp",
+    "count": 297,
+    "visual": false
+  },
+  {
+    "id": "music-1990",
+    "title": "1990s music",
+    "category": "Music",
+    "color": "#7bb8ff",
+    "cover": "art/music-1990.webp",
+    "count": 276,
+    "visual": false
+  },
+  {
+    "id": "music-2000",
+    "title": "2000s music",
+    "category": "Music",
+    "color": "#cc8afa",
+    "cover": "art/music-2000.webp",
+    "count": 172,
+    "visual": false
+  },
+  {
+    "id": "art-myth",
+    "title": "Art and mythology",
+    "category": "World",
+    "color": "#ff956e",
+    "cover": "art/art-history.webp",
+    "keywords": [
+      "Art history",
+      "Mythology"
+    ],
+    "count": 29,
+    "visual": false
+  },
+  {
+    "id": "blizzard-games",
+    "title": "Blizzard games",
+    "category": "Gaming",
+    "color": "#56caff",
+    "cover": "art/blizzard-games.webp",
+    "count": 52,
+    "visual": false
+  },
+  {
+    "id": "movie-sagas",
+    "title": "Bond and Star Wars",
+    "category": "Movies",
+    "color": "#fbaa56",
+    "cover": "art/star-wars.webp",
+    "landscape": true,
+    "spoilers": true,
+    "keywords": [
+      "Star Wars films",
+      "James Bond films"
+    ],
+    "count": 35,
+    "visual": false
+  },
+  {
+    "id": "big-cats",
+    "title": "Cats big and small",
+    "category": "Science",
+    "color": "#ffad48",
+    "cover": "art/big-cats.webp",
+    "count": 73,
+    "visual": false
+  },
+  {
+    "id": "math-computing",
+    "title": "Math and computing",
+    "category": "Science",
+    "color": "#49dfc1",
+    "cover": "art/math.webp",
+    "keywords": [
+      "Math puzzles",
+      "Computers"
+    ],
+    "count": 47,
+    "visual": false
+  },
+  {
+    "id": "film-cast",
+    "title": "Movie roles",
+    "category": "Movies",
+    "color": "#ff729e",
+    "cover": "art/film-cast.webp",
+    "count": 603,
+    "visual": false
+  },
+  {
+    "id": "nintendo",
+    "title": "Nintendo games",
+    "category": "Gaming",
+    "color": "#a486ff",
+    "cover": "art/nintendo.webp",
+    "count": 191,
+    "visual": false
+  },
+  {
+    "id": "pokemon",
+    "title": "Pokémon games",
+    "category": "Gaming",
+    "color": "#f881a6",
+    "cover": "art/pokemon.webp",
+    "count": 46,
+    "visual": false
+  },
+  {
+    "id": "political-leaders",
+    "title": "Presidents and leaders",
+    "category": "Politics",
+    "color": "#7edfa3",
+    "cover": "art/world-leaders.webp",
+    "keywords": [
+      "World leaders",
+      "US presidents"
+    ],
+    "count": 24,
+    "visual": false
+  },
+  {
+    "id": "classic-rock",
+    "title": "Rock and the Beatles",
+    "category": "Music",
+    "color": "#ff729e",
+    "cover": "art/rock.webp",
+    "keywords": [
+      "Rock bands",
+      "The Beatles"
+    ],
+    "count": 35,
+    "visual": false
+  },
+  {
+    "id": "sitcoms",
+    "title": "Sitcom classics",
+    "category": "TV shows",
+    "color": "#ffa34d",
+    "cover": "art/seinfeld.webp",
+    "landscape": true,
+    "spoilers": true,
+    "keywords": [
+      "Seinfeld",
+      "Friends",
+      "The Office US"
+    ],
+    "count": 35,
+    "visual": false
+  },
+  {
+    "id": "olympics",
+    "title": "The Olympics",
+    "category": "Sports",
+    "color": "#ffa24a",
+    "cover": "art/olympics.webp",
+    "count": 125,
+    "visual": false
+  },
+  {
+    "id": "oscars",
+    "title": "The Oscars",
+    "category": "Movies",
+    "color": "#ffbf54",
+    "cover": "art/oscars.webp",
+    "count": 121,
+    "visual": false
+  },
+  {
+    "id": "tv-rewind",
+    "title": "TV rewind",
+    "category": "TV shows",
+    "color": "#aa97ff",
+    "cover": "art/tv-mix.webp",
+    "landscape": true,
+    "spoilers": true,
+    "keywords": [
+      "TV rewind",
+      "The Simpsons"
+    ],
+    "count": 4116,
+    "visual": false
+  },
+  {
+    "id": "usa",
+    "title": "US geography",
+    "category": "World",
+    "color": "#4bd7bf",
+    "cover": "art/usa.webp",
+    "count": 383,
+    "visual": false
+  },
+  {
+    "id": "us-sports",
+    "title": "US sports",
+    "category": "Sports",
+    "color": "#f28496",
+    "cover": "art/baseball.webp",
+    "keywords": [
+      "Baseball",
+      "Basketball",
+      "American football"
+    ],
+    "count": 57,
     "visual": false
   }
 ]

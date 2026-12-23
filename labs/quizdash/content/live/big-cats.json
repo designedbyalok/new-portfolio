@@ -1,0 +1,490 @@
+{
+  "id": "big-cats",
+  "title": "Cats big and small",
+  "category": "Science",
+  "color": "#ffad48",
+  "intro": "Identify feline behavior and the wild relatives of domestic cats.",
+  "examples": [
+    [
+      "Which wild cat is known for the long black tufts on its pointed ears?",
+      "Caracal"
+    ],
+    [
+      "What is the scientific name of the domestic cat?",
+      "Felis catus"
+    ]
+  ],
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/animals",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    [
+      "Which spotted African cat has the longest legs relative to body size of any cat?",
+      "Serval",
+      "Cougar",
+      "Leopard",
+      "Jaguar"
+    ],
+    [
+      "Which mountain cat has the scientific name Panthera uncia?",
+      "Snow leopard",
+      "Tiger",
+      "Cougar",
+      "Jaguar"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The jaguar’s natural range extends as far south as Argentina.",
+      "answer": true
+    },
+    [
+      "Which animals typically live in groups known as prides?",
+      "Lions",
+      "Tigers",
+      "Jaguars",
+      "Leopards"
+    ],
+    [
+      "What kind of claws give cheetahs traction when sprinting?",
+      "Partially retractable",
+      "Fully retractable",
+      "Webbed",
+      "Hoof-like"
+    ],
+    [
+      "Which mint relative contains nepetalactone, a compound that attracts many cats?",
+      "Catnip",
+      "Basil",
+      "Peppermint",
+      "Sage"
+    ],
+    [
+      "What is the scientific name of the jaguar?",
+      "Panthera onca",
+      "Panthera pardus",
+      "Panthera uncia",
+      "Panthera leo"
+    ],
+    [
+      "What colour are the tear-like streaks on a cheetah’s face?",
+      "Black",
+      "White",
+      "Reddish brown",
+      "Pale yellow"
+    ],
+    [
+      "Which wetland cat has the scientific name Prionailurus viverrinus?",
+      "Fishing cat",
+      "Tiger",
+      "Lynx",
+      "Cougar"
+    ],
+    [
+      "What are groups formed by male cheetahs called?",
+      "Coalitions",
+      "Prides",
+      "Clans",
+      "Packs"
+    ],
+    [
+      "Which North American cat gets its name from its short, stubby tail?",
+      "Bobcat",
+      "Tiger",
+      "Snow leopard",
+      "Lion"
+    ],
+    [
+      "Which island is home to the Sumatran tiger?",
+      "Sumatra",
+      "Bali",
+      "Borneo",
+      "Java"
+    ],
+    [
+      "What is the anatomical name for a cat’s whiskers?",
+      "Vibrissae",
+      "Papillae",
+      "Scales",
+      "Incisors"
+    ],
+    [
+      "Which cat is also called a puma or mountain lion?",
+      "Cougar",
+      "Jaguar",
+      "Cheetah",
+      "Snow leopard"
+    ],
+    [
+      "Which breed is the official state cat of Maine?",
+      "Maine Coon",
+      "Siamese",
+      "Sphynx",
+      "Persian"
+    ],
+    [
+      "Which scientific name applies to tigers, including white tigers?",
+      "Panthera tigris",
+      "Pantha",
+      "Panthera tigis",
+      "Panthera tiger"
+    ],
+    [
+      "Which birdlike call is used by cheetahs?",
+      "Chirp",
+      "Quack",
+      "Hoot",
+      "Caw"
+    ],
+    [
+      "Which breed from the Isle of Man is famous for its tailless variety?",
+      "Manx",
+      "Persian",
+      "Bengal",
+      "Sphynx"
+    ],
+    [
+      "What distinctive feature frames the face of a typical adult male lion?",
+      "Mane",
+      "Crest",
+      "Antlers",
+      "Hump"
+    ],
+    [
+      "Which breed is known for its dense coat and a colour variety called British Blue?",
+      "British Shorthair",
+      "Colorpoint Shorthair",
+      "Selkirk Rex",
+      "European Shorthair"
+    ],
+    [
+      "Which of these breeds is known for its near absence of fur?",
+      "Sphynx",
+      "Persian",
+      "Maine Coon",
+      "Siamese"
+    ],
+    [
+      "What are cheetahs that have mutated patterning that creates blotches instead of spots called?",
+      "King Cheetahs",
+      "Smudge Cheetahs",
+      "Black Cheetahs",
+      "Striped Cheetahs"
+    ],
+    [
+      "Which cat breed takes its name from ears that bend forward?",
+      "Scottish Fold",
+      "Persian",
+      "Maine Coon",
+      "Sphynx"
+    ],
+    [
+      "What is the offspring of a male lion and a female tiger called?",
+      "Liger",
+      "Tigon",
+      "Tiges",
+      "Ligon"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "All cats are born with green eyes.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "All dogs, cats and birds are colorblind.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A cats front paws have 5 toes and their back paws have 4.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Cheetahs have been domesticated and tamed.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Lions are inactive about 20 hours per day.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The gestation period of a cheetah is about 90-95 days.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The nose pad of a cat is unique like the human fingerprint.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A cats memory is about half as retentive as a dogs.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Giraffes were once thought to be a cross between a camel and a leopard.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Cats are so curious because they are always looking for food.",
+      "answer": true
+    },
+    [
+      "What is the breed of animal created from the crossing of a female lion and a male tiger?",
+      "Tigon",
+      "Tigen",
+      "Liger",
+      "Liges"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "In jaguars society only male animals hunt while females look after the cubs.",
+      "answer": false
+    },
+    [
+      "Why does a cat rub against your leg?",
+      "To mark you by depositing his/ her scent",
+      "Because she/ he really likes you.",
+      "Because it feels good.",
+      "To show he/ she trusts you"
+    ],
+    [
+      "Cats have 517 of these in their entire body.",
+      "Muscles",
+      "Claws",
+      "Whiskers",
+      "Bones"
+    ],
+    [
+      "In nature adult jaguars are apex predators in the food chain. What does this mean?",
+      "They are not preyed on by other predators.",
+      "They feed only on other predators.",
+      "They do not hunt on other predators.",
+      "Besides hunting they also feed on plants."
+    ],
+    [
+      "This cat breed with curly hair appeared as a natural mutation in the United States.",
+      "LaPerm",
+      "Selkirk Rex",
+      "Kurilian Bobtail",
+      "American Curl"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The Sumatran tiger is the smallest of all tigers.",
+      "answer": true
+    },
+    [
+      "Why do cats seem to be attracted to the one person who doesnt like cats?",
+      "Kitty sees that person as unintimidating",
+      "Kitty wants to annoy them",
+      "Kitty thinks that person has food",
+      "Kitty wants to win them over"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Female lions hunt in a group.",
+      "answer": true
+    },
+    [
+      "Why do cats suddenly race through the house?",
+      "They have an overflow of pent-up energy.",
+      "They feel a change in the weather.",
+      "They want to get your attention.",
+      "They feel the presence of a ghost."
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Cats only purr when they are happy.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Cheetahs are only found in Africa.",
+      "answer": false
+    },
+    [
+      "Why does a cat bury his/ her waste?",
+      "To protect their trail from predators",
+      "To show their dominance",
+      "Because they are so territorial.",
+      "Because they are very clean animals."
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Unlike most cats, cheetahs prefer to hunt during the day.",
+      "answer": true
+    },
+    [
+      "This cat breed originated in Russia and has a short fluffy tail.",
+      "Kurilian Bobtail",
+      "Siberian",
+      "Russian Blue",
+      "Manx"
+    ],
+    [
+      "Why does your cat interrupt you and want petting when youre on the phone?",
+      "your cat thinks you are talking to him/ her",
+      "to annoy you",
+      "to be a part of your telephone call",
+      "your cats is jealous that youre talking to someone else"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The highest recorded speed a cheetah has obtained is 80 mph (130 km/h.)",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Indoor cats tend to live longer.",
+      "answer": true
+    },
+    [
+      "This hairless cat has a dog-like face and folded ears.",
+      "Ukrainian Levkoy",
+      "Sphynx",
+      "Donskoy",
+      "Peterbald"
+    ],
+    [
+      "Unfortunately this fictional dog is constantly bullied by his buddy cat.",
+      "Odie",
+      "Snoopy",
+      "Lucky",
+      "Goofy"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The lion is the largest member of the cat species.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Caspian tiger is believed to have become extinct.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "All tigers have stripes.",
+      "answer": false
+    },
+    [
+      "Which of these is not one of the most popular names for female cats in the USA?",
+      "Socks",
+      "Missy",
+      "Pumpkin",
+      "Tigger"
+    ],
+    [
+      "This very old cat breed, which occurred naturally in Turkey, has a slender body with medium length fur, usually white.",
+      "Turkish Angora",
+      "Ocicat",
+      "Cymric",
+      "Selkirk Rex"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The deaths caused by rhinos in India and Nepal exceed the total number of deaths caused by leopards and tigers.",
+      "answer": true
+    },
+    [
+      "According to a survey, what percentage of American cat owners admit to blow drying their feline after giving it a bath?",
+      "25%",
+      "15%",
+      "70%",
+      "5%"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Like most mammals lions can only breed with one male ensuring that the offspring belong to just one male.",
+      "answer": false
+    },
+    [
+      "This exotic cat breed was developed in Kenya by crossbreeding between a Serval and a domestic cat.",
+      "Savannah",
+      "Bengal",
+      "Maine Coon",
+      "Egyptian Mau"
+    ],
+    [
+      "The ruler of the Mughal Empire Akbar the Great was very enamored with cheetahs and it is said he kept a stable of how many of these cats?",
+      "1,000",
+      "5,000",
+      "750",
+      "500"
+    ],
+    [
+      "Cats generally purr when they are happy, but they can also be heard purring in what other situation?",
+      "When they are distressed or in pain",
+      "When they are hunting or playing",
+      "When they are hungry or thirsty",
+      "When they are lonely or angry"
+    ],
+    [
+      "This cat breed, which appeared naturally in Thailand, has a slim body and short fur with point coloration.",
+      "Siamese",
+      "Himalayan",
+      "Korat",
+      "Burmese"
+    ],
+    [
+      "This cat breed, developed by American breeder Ann Baker, is large and has blue eyes and soft fluffy coat with point coloration.",
+      "Ragdoll",
+      "LaPerm",
+      "Egyptian Mau",
+      "Savannah"
+    ],
+    [
+      "This cat breed occurred in Thailand, has very slim elongated body, short fur and very large ears.",
+      "Oriental Shorthair",
+      "Selkirk Rex",
+      "Singapura",
+      "Siamese"
+    ],
+    [
+      "This old large cat breed occurred naturally in Europe. It has waterproof thick fluffy fur and can survive very cold weather.",
+      "Norwegian Forest Cat",
+      "Persian",
+      "Squitten",
+      "Ragamuffin"
+    ],
+    [
+      "This cat breed occurred naturally, most probably in Egypt. It has silky short fur with special ticked coloration.",
+      "Abyssinian",
+      "Korat",
+      "Sphynx",
+      "Burmilla"
+    ],
+    [
+      "What cat breed, which originated in France, has thick waterproof grey fur, gold-colored eyes and large muscular body?",
+      "Chartreux",
+      "Chausie",
+      "Pixie-bob",
+      "LaPerm"
+    ],
+    [
+      "This old breed of cat has long fur. It originated in the Middle East, and some of its representatives have a flat face.",
+      "Persian",
+      "Siamese",
+      "Chinchilla",
+      "Himalayan"
+    ],
+    [
+      "This cat breed has a wild markings and is a crossbreed between an Asian Leopard Cat and a domestic cat.",
+      "Bengal",
+      "Ocicat",
+      "Savannah",
+      "California Spangled Cat"
+    ]
+  ],
+  "cover": "art/big-cats.webp",
+  "credit": "Tiger face (Fluent Emoji 3D) by Microsoft Corporation (MIT)",
+  "community": true
+}

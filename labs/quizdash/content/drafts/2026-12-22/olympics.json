@@ -1,0 +1,274 @@
+{
+  "id": "olympics",
+  "title": "The Olympics",
+  "category": "Sports",
+  "color": "#ffa24a",
+  "intro": "Visit Summer and Winter Games through host cities, medalists and memorable events.",
+  "examples": [
+    [
+      "Which city hosted the 2004 Summer Olympics?",
+      "Athens"
+    ],
+    [
+      "Which country hosted the 2020 Summer Olympics?",
+      "Japan"
+    ]
+  ],
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/sports",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    [
+      "Which country hosted the 2014 Winter Olympics in Sochi?",
+      "Russia",
+      "Canada",
+      "United States",
+      "Germany"
+    ],
+    [
+      "Where were the 1994 Winter Olympics held?",
+      "Lillehammer",
+      "Tokyo",
+      "Beijing",
+      "Barcelona"
+    ],
+    [
+      "Which Australian city staged the 2000 Summer Olympics?",
+      "Sydney",
+      "Melbourne",
+      "Perth",
+      "Brisbane"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Skateboarding was included in the 2020 Summer Olympics in Tokyo.",
+      "answer": true
+    },
+    [
+      "Which city hosted the 1980 Summer Olympics?",
+      "Moscow",
+      "Barcelona",
+      "Tokyo",
+      "Los Angeles"
+    ],
+    [
+      "Which male player won the gold medal of table tennis singles in 2016 Olympics Games?",
+      "Ma Long (China)",
+      "Zhang Jike (China)",
+      "Jun Mizutani (Japan)",
+      "Vladimir Samsonov (Belarus)"
+    ],
+    [
+      "Which female player won the gold medal of table tennis singles in 2016 Olympics Games?",
+      "Ding Ning (China)",
+      "LI Xiaoxia (China)",
+      "Ai FUKUHARA (Japan)",
+      "Song KIM (North Korea)"
+    ],
+    [
+      "Which of these European cities was the first to host the modern Summer Olympic Games three times?",
+      "London",
+      "Paris",
+      "Athens",
+      "Rome"
+    ],
+    [
+      "What city hosted the 1998 debut of snowboarding as an official Olympic sport?",
+      "Nagano",
+      "Albertville",
+      "Torino",
+      "Salt Lake City"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The Olympic Games are held every 5 years.",
+      "answer": false
+    },
+    [
+      "Where did the 1988 Summer Olympics take place?",
+      "Seoul",
+      "Beijing",
+      "Oslo",
+      "Athens"
+    ],
+    [
+      "How many laps of a 400 m track make up an Olympic 10,000 m race?",
+      "25",
+      "20",
+      "50",
+      "10"
+    ],
+    [
+      "Which country won the men’s team title in artistic gymnastics at the 2008 Olympics?",
+      "China",
+      "USA",
+      "Japan",
+      "Russia"
+    ],
+    [
+      "Which city hosted the 2010 Winter Olympics?",
+      "Vancouver",
+      "Los Angeles",
+      "Paris",
+      "Beijing"
+    ],
+    [
+      "In which city did the 2006 Winter Olympics open?",
+      "Turin",
+      "Athens",
+      "Stockholm",
+      "Barcelona"
+    ],
+    [
+      "Which city hosted the Winter Olympics in 1972?",
+      "Sapporo",
+      "London",
+      "Stockholm",
+      "Los Angeles"
+    ],
+    [
+      "How many quarters are in a regulation Olympic basketball game?",
+      "4",
+      "2",
+      "3",
+      "1"
+    ],
+    [
+      "When was the International Olympic Committee founded?",
+      "1894",
+      "1896",
+      "1898",
+      "1900"
+    ],
+    [
+      "Who won the mens tennis competition at the Olympic Games in 2008?",
+      "Rafael Nadal (Spain)",
+      "Novak Djokovic (Serbia)",
+      "Roger Federer (Switzerland)",
+      "James Blake (USA)"
+    ],
+    [
+      "How many games can a best-of-seven Olympic table tennis singles match last at most?",
+      "7",
+      "3",
+      "4",
+      "5"
+    ],
+    [
+      "Which 1996 Olympic host city was the site of the Centennial Olympic Park bombing?",
+      "Atlanta",
+      "Munich",
+      "Nagano",
+      "Moscow"
+    ],
+    [
+      "Which city hosted the Summer Olympics in both 1924 and 2024?",
+      "Paris",
+      "Munich",
+      "Vancouver",
+      "Stockholm"
+    ],
+    [
+      "Who won the men’s individual all-around gymnastics title at Athens 2004?",
+      "Paul Hamm",
+      "Koji Gushiken",
+      "Yang Wei",
+      "Li Xiaopeng"
+    ],
+    [
+      "Which city held the 1992 Summer Olympics?",
+      "Barcelona",
+      "Oslo",
+      "Munich",
+      "Beijing"
+    ],
+    [
+      "What country was the host of the 1968 Summer Olympics, or Games of the XIX Olympiad?",
+      "Mexico",
+      "Brazil",
+      "Norway",
+      "France"
+    ],
+    [
+      "Former NBA player Michael Jordan won his second Olympic gold medal in what year?",
+      "1992",
+      "1988",
+      "1996",
+      "1984"
+    ],
+    [
+      "What was the slogan of the 2012 Summer Olympics?",
+      "Inspire a Generation",
+      "One World, One Dream",
+      "Friends Forever",
+      "Share the Spirit"
+    ],
+    [
+      "Where did the 2002 Winter Olympics take place?",
+      "Salt Lake City",
+      "Lake Placid",
+      "Oslo",
+      "Vancouver"
+    ],
+    [
+      "In which year did Eric Lemming win the men’s javelin at the London Olympics?",
+      "1908",
+      "1896",
+      "1961",
+      "1940"
+    ],
+    [
+      "Who scored the first perfect 10 in Olympic gymnastics?",
+      "Nadia Comăneci",
+      "Olga Korbut",
+      "Svetlana Boginskaya",
+      "Mary Lou Retton"
+    ],
+    [
+      "Which Soviet freestyle wrestler won Olympic gold in 1964, 1968 and 1972?",
+      "Aleksandr Medved",
+      "Dan Gable",
+      "Bruce Baumgartner",
+      "Buvaisar Saitiev"
+    ],
+    [
+      "Which city hosted the first women’s Olympic marathon in 1984?",
+      "Los Angeles",
+      "Rome",
+      "Barcelona",
+      "Montreal"
+    ],
+    [
+      "What city hosted the first Olympics to include the U.S.S.R., in 1952?",
+      "Helsinki",
+      "Melbourne",
+      "Amsterdam",
+      "Rome"
+    ],
+    [
+      "Ice hockey was first played in the 1920 Olympics, which were held in what city?",
+      "Antwerp",
+      "Montreal",
+      "Chamonix",
+      "Lake Placid"
+    ],
+    [
+      "Which city hosted the Summer Games in 2008 and the Winter Games in 2022?",
+      "Beijing",
+      "Los Angeles",
+      "Barcelona",
+      "Athens"
+    ],
+    [
+      "What was the first Asian city to host the Olympics, in 1964?",
+      "Tokyo",
+      "Seoul",
+      "Nagano",
+      "Sapporo"
+    ]
+  ],
+  "cover": "art/olympics.webp",
+  "credit": "Sports medal (Fluent Emoji 3D) by Microsoft Corporation (MIT)"
+}

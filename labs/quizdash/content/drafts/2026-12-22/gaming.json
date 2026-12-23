@@ -1,0 +1,197 @@
+{
+  "extends": "gaming",
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    [
+      "In \"Phoenix Wright: Ace Attorney\" which character is the District Chief of Police?",
+      "Damon Gant",
+      "Miles Edgeworth",
+      "Lana Skye",
+      "Mike Meekins"
+    ],
+    [
+      "What company develops the Rock Band series of rhythm games?",
+      "Harmonix",
+      "Activision",
+      "Konami",
+      "Electronic Arts"
+    ],
+    [
+      "Which company is the one responsible for creating the strategy videogame Stellaris?",
+      "Paradox Development Studio",
+      "Overkill Software",
+      "Tripwire Interactive LLC",
+      "Ensemble Studios"
+    ],
+    [
+      "In what year was the game \"Fallout\" released?",
+      "1997",
+      "1998",
+      "1999",
+      "1996"
+    ],
+    [
+      "What is the name of the AI that guides Chell through Portal?",
+      "GLaDOS",
+      "Cortana",
+      "SHODAN",
+      "EDI"
+    ],
+    [
+      "Who developed Stardew Valley under the name ConcernedApe?",
+      "Eric Barone",
+      "Toby Fox",
+      "Markus Persson",
+      "Will Wright"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Toru Iwatani cited a pizza with a slice missing as inspiration for Pac-Man’s shape.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In Minecraft’s Creative mode, players can fly.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The main playable character of the 2015 RPG \"Undertale\" is a monster.",
+      "answer": false
+    },
+    [
+      "What is the protagonist's title given by the demons in DOOM (2016)?",
+      "Doom Slayer",
+      "Doom Guy",
+      "Doom Marine",
+      "Doom Reaper"
+    ],
+    [
+      "In the video game \"Postal 2\", what is the name of Postal Dude's dog?",
+      "Champ",
+      "Snoopy",
+      "Krotchy",
+      "Duke"
+    ],
+    [
+      "Which studio developed Call of Duty: World at War, which introduced Zombies mode?",
+      "Treyarch",
+      "Sledgehammer Games",
+      "Infinity Ward",
+      "Naughty Dog"
+    ],
+    [
+      "Who created the digital distribution platform Steam?",
+      "Valve",
+      "Pixeltail Games",
+      "Ubisoft",
+      "Electronic Arts"
+    ],
+    [
+      "What is Frank West’s profession in the original Dead Rising?",
+      "Photojournalist",
+      "Janitor",
+      "Chef",
+      "Taxi Driver"
+    ],
+    [
+      "What is the name of Team Fortress 2's Heavy Weapons Guy's minigun?",
+      "Sasha",
+      "Betty",
+      "Anna",
+      "Diana"
+    ],
+    [
+      "Where does Gordon Freeman work at the start of Half-Life?",
+      "Black Mesa",
+      "Aperture Science",
+      "Rapture",
+      "City 17"
+    ],
+    [
+      "How many squares make up each standard Tetris piece?",
+      "Four",
+      "Three",
+      "Five",
+      "Six"
+    ],
+    [
+      "What is the name of the City in Saints Row The Third?",
+      "Steelport",
+      "Stilwater",
+      "Carcer",
+      "Liberty"
+    ],
+    [
+      "In Animal Crossing, who is the manager of the town shop?",
+      "Tom Nook",
+      "Mr. Resetti",
+      "Gracie",
+      "K.K. Slider"
+    ],
+    [
+      "What year was the game Dishonored released?",
+      "2012",
+      "2011",
+      "2008",
+      "2013"
+    ],
+    [
+      "Who is able to grab the survivors with his tongue in Left 4 Dead?",
+      "Smoker",
+      "Jockey",
+      "Hunter",
+      "Boomer"
+    ],
+    [
+      "What year was the game Team Fortress 2 released?",
+      "2007",
+      "2009",
+      "2005",
+      "2010"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The game \"Jetpack Joyride\" was created by \"Redbrick Studios\".",
+      "answer": false
+    },
+    [
+      "In the game \"DELTARUNE\", what is Ralsei's special ability?",
+      "Pacify",
+      "Persuade",
+      "Eliminate",
+      "Hug"
+    ],
+    [
+      "What is the first zone in the original Sonic the Hedgehog?",
+      "Green Hill Zone",
+      "Marble Zone",
+      "Spring Yard Zone",
+      "Star Light Zone"
+    ],
+    [
+      "Which planet’s moons feature in the original Doom?",
+      "Mars",
+      "Jupiter",
+      "Neptune",
+      "Saturn"
+    ],
+    [
+      "In which year was the original PC version of The Sims released?",
+      "2000",
+      "2001",
+      "1999",
+      "1998"
+    ],
+    [
+      "What is the name of the red ghost in the original English version of Pac-Man?",
+      "Blinky",
+      "Pinky",
+      "Inky",
+      "Clyde"
+    ]
+  ]
+}

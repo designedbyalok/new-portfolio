@@ -18,7 +18,11 @@
     ]
   ],
   "sources": [
-    "https://learningclub.ie/geography/countries/capitals"
+    "https://learningclub.ie/geography/countries/capitals",
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/world",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/geography",
+    "https://opentdb.com/api_config.php"
   ],
   "questions": [
     [
@@ -300,6 +304,325 @@
       "India",
       "Italy",
       "Finland"
+    ],
+    {
+      "kind": "order",
+      "prompt": "Order these capitals from north to south",
+      "items": [
+        "Oslo",
+        "Berlin",
+        "Rome",
+        "Cairo"
+      ],
+      "labels": [
+        "Northmost",
+        "Southmost"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Sydney is the capital of Australia.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Ottawa is the capital of Canada.",
+      "answer": true
+    },
+    [
+      "What is the capital of Scotland?",
+      "Edinburgh",
+      "Glasgow",
+      "Dundee",
+      "London"
+    ],
+    [
+      "What is the capital of the American state of Arizona?",
+      "Phoenix",
+      "Montgomery",
+      "Tallahassee",
+      "Raleigh"
+    ],
+    [
+      "What is the capital of the US State of New York?",
+      "Albany",
+      "Buffalo",
+      "New York",
+      "Rochester"
+    ],
+    [
+      "What is the capital city of the U.S. state of Texas?",
+      "Austin",
+      "Dallas",
+      "Houston",
+      "San Antonio"
+    ],
+    [
+      "What is the capital of Senegal?",
+      "Dakar",
+      "Nouakchott",
+      "Conakry",
+      "Monrovia"
+    ],
+    [
+      "What is the capital of Nevada?",
+      "Carson City",
+      "Las Vegas",
+      "Henderson",
+      "Reno"
+    ],
+    [
+      "What is the capital of Lithuania?",
+      "Vilnius",
+      "Tallinn",
+      "Helsinki",
+      "Riga"
+    ],
+    [
+      "What is the capital of Seychelles?",
+      "Victoria",
+      "Luanda",
+      "N'Djamena",
+      "Tripoli"
+    ],
+    [
+      "What is the capital city of Slovenia?",
+      "Ljubljana",
+      "Maribor",
+      "Velenje",
+      "Trbovlje"
+    ],
+    [
+      "What is the capital of Slovakia?",
+      "Bratislava",
+      "Sofia",
+      "Ljubljana",
+      "Sarajevo"
+    ],
+    [
+      "What is the capital of Greenland?",
+      "Nuuk",
+      "Sisimiut",
+      "Narsaq",
+      "Maniitsoq"
+    ],
+    [
+      "What is the capital of Estonia?",
+      "Tallinn",
+      "Helsinki",
+      "Tartu",
+      "Riga"
+    ],
+    [
+      "What is the capital of Belarus?",
+      "Minsk",
+      "Warsaw",
+      "Kiev",
+      "Vilnius"
+    ],
+    [
+      "What is the capital city of Bermuda?",
+      "Hamilton",
+      "Santo Dominigo",
+      "San Juan",
+      "Havana"
+    ],
+    [
+      "What is the capital of Mauritius?",
+      "Port Louis",
+      "Port Moresby",
+      "Port Vila",
+      "Port-au-Prince"
+    ],
+    [
+      "What is the capital of the Canadian province of Alberta?",
+      "Edmonton",
+      "Banff",
+      "Calgary",
+      "Red Deer"
+    ],
+    [
+      "What is the capital city of the U.S. state of Montana?",
+      "Helena",
+      "Bismarck",
+      "Saint Paul",
+      "Billings"
+    ],
+    [
+      "What is the capital of New Jersey?",
+      "Trenton",
+      "Newark",
+      "Hoboken",
+      "Jersey City"
+    ],
+    [
+      "What is the capital of Vermont?",
+      "Montpelier",
+      "St. Albans",
+      "Bennington",
+      "Newport"
+    ],
+    [
+      "What is the capital of Michigan?",
+      "Lansing",
+      "Flint",
+      "Detroit",
+      "Grand Rapids"
+    ],
+    [
+      "What is the capital of the Dominican Republic?",
+      "Santo Domingo",
+      "San Juan",
+      "Santiago",
+      "Samana"
+    ],
+    [
+      "What is the capital of Belgium?",
+      "Brussels",
+      "Amsterdam",
+      "Luxemburg",
+      "Stockholm"
+    ],
+    [
+      "What is the capital of Uganda?",
+      "Kampala",
+      "Kinshasa",
+      "Kigali",
+      "Khartoum"
+    ],
+    [
+      "What is the capital city of Mozambique?",
+      "Maputo",
+      "Beira",
+      "Matola",
+      "Nampula"
+    ],
+    [
+      "What is the capital city of Switzerland?",
+      "Bern",
+      "Bonn",
+      "Berlin",
+      "Zurich"
+    ],
+    [
+      "What is the capital of Israel?",
+      "Jerusalem",
+      "Tel Aviv",
+      "Kabul",
+      "Islamabad"
+    ],
+    [
+      "What is the capital of Burkina Faso?",
+      "Ouagadougou",
+      "NDjamena",
+      "Moroni",
+      "Praia"
+    ],
+    [
+      "What is the capital city of the country of Papua New Guinea?",
+      "Port Moresby",
+      "Madang",
+      "Wau",
+      "Lae"
+    ],
+    [
+      "What is the capital of Mauritania?",
+      "Nouakchott",
+      "Nouakshit",
+      "Novashot",
+      "Neoshig"
+    ],
+    [
+      "What is the capital of the island African country Cape Verde?",
+      "Praia",
+      "Beira",
+      "Porto Nuovo",
+      "Oslo"
+    ],
+    [
+      "What is the capital of the state of California?",
+      "Sacramento",
+      "Benicia",
+      "San Francisco",
+      "Los Angeles"
+    ],
+    [
+      "What is the capital of Romania?",
+      "Bucuresti",
+      "Belgrade",
+      "Budapest",
+      "Bratislava"
+    ],
+    [
+      "What is the capital of South Dakota?",
+      "Pierre",
+      "linux",
+      "Alberquerque",
+      "Rushmore"
+    ],
+    [
+      "What is the capital of the Netherlands?",
+      "Amsterdam",
+      "Bucharest",
+      "Berlin",
+      "Hungary"
+    ],
+    [
+      "What is the capital city of Algeria?",
+      "Algiers",
+      "Tripoli",
+      "Bamako",
+      "Niamey"
+    ],
+    [
+      "What is the capital of Afghanistan?",
+      "Kabul",
+      "Tirana",
+      "Dushanbe",
+      "Tashkent"
+    ],
+    [
+      "What is the capital of Swaziland?",
+      "Mbabane",
+      "Juba",
+      "Banjul",
+      "Dodoma"
+    ],
+    [
+      "What is the capital of New Hampshire?",
+      "Concord",
+      "Exeter",
+      "Dover",
+      "Manchester"
+    ],
+    [
+      "What is the capital of Micronesia?",
+      "Palikir",
+      "Saipan",
+      "Tahiti",
+      "Delap-Uliga-Djarrit"
+    ],
+    [
+      "What is the capital of the Philippines?",
+      "Manila",
+      "Quezon City",
+      "Cebu City",
+      "Davao City"
+    ],
+    [
+      "What is the capital of the U.S. state in which the largest city is Omaha?",
+      "Lincoln",
+      "Jackson",
+      "Salem",
+      "Nashville"
+    ],
+    [
+      "What is the capital of Ohio?",
+      "Columbus",
+      "Cleveland",
+      "Chillicothe",
+      "Cincinnati"
     ]
-  ]
+  ],
+  "community": true
 }

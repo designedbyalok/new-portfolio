@@ -1,0 +1,199 @@
+{
+  "id": "friends",
+  "title": "Friends",
+  "category": "TV shows",
+  "color": "#ed9458",
+  "intro": "Revisit the six friends, their apartments and the stories behind their favorite hangouts.",
+  "spoilers": true,
+  "landscape": true,
+  "examples": [
+    [
+      "What is the first name of Phoebe’s scientist boyfriend in Friends?",
+      "David"
+    ],
+    [
+      "On Friends, what is the name of Ross and Rachel's baby?",
+      "Emma"
+    ]
+  ],
+  "sources": [
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/television",
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    [
+      "On Friends, which character discovers that Phoebe mugged him as a teenager?",
+      "Ross",
+      "Monica",
+      "Chandler",
+      "Rachel"
+    ],
+    [
+      "On Friends, who played Chandler's mother, Nora Bing?",
+      "Morgan Fairchild",
+      "Christina Pickles",
+      "Kathleen Turner",
+      "Deborah Jo Rupp"
+    ],
+    [
+      "On Friends, who played Chandler Bing's father?",
+      "Kathleen Turner",
+      "Elliot Gould",
+      "Bruce Willis",
+      "Tom Selleck"
+    ],
+    [
+      "On Friends, which playground equipment frightens Rachel Green?",
+      "Swings",
+      "Electric toothbrushes",
+      "Spiders",
+      "Tattoos"
+    ],
+    [
+      "On Friends, who does Phoebe marry in season ten?",
+      "Mike",
+      "Richard",
+      "Kevin",
+      "David"
+    ],
+    [
+      "What names do Monica and Chandler give their twins?",
+      "Jack and Erica",
+      "Ben and Emma",
+      "Jack and Rachel",
+      "Ben and Phoebe"
+    ],
+    [
+      "On Friends, who returns from China with Ross as his girlfriend?",
+      "Julie",
+      "Elizabeth",
+      "Emily",
+      "Sara"
+    ],
+    [
+      "What was the name of Ross' pet monkey on \"Friends\"?",
+      "Marcel",
+      "Jojo",
+      "George",
+      "Champ"
+    ],
+    [
+      "Who wears a turkey on their head to cheer Chandler up on Friends?",
+      "Monica",
+      "Joey",
+      "Ross",
+      "Rachel"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "On the TV show Friends, before marrying Mike, Phoebe was married to another man.",
+      "answer": true
+    },
+    [
+      "Which European city does Rachel plan to move to for a new job?",
+      "Paris",
+      "Rome",
+      "Berlin",
+      "Madrid"
+    ],
+    [
+      "What fashion label did Rachel work for on the TV show Friends?",
+      "Ralph Lauren",
+      "Calvin Cline",
+      "GAP",
+      "Prada"
+    ],
+    [
+      "What is the name of Chandler’s recurring girlfriend played by Maggie Wheeler?",
+      "Janice",
+      "Ginger",
+      "Monica",
+      "Kathy"
+    ],
+    [
+      "What do Monica and Rachel lose to Joey and Chandler in a trivia game?",
+      "Their apartment",
+      "Their car",
+      "Concert tickets",
+      "A foosball table"
+    ],
+    [
+      "Where do Ross and Rachel get married after a night of drinking?",
+      "Las Vegas",
+      "London",
+      "Atlantic City",
+      "Miami"
+    ],
+    [
+      "Where did Friends character Chandler go to get rid of Janice?",
+      "Yemen",
+      "L.A.",
+      "Minsk",
+      "Atlantic City"
+    ],
+    [
+      "Which sport do the friends play for the Geller Cup?",
+      "American football",
+      "Basketball",
+      "Baseball",
+      "Ice hockey"
+    ],
+    [
+      "What holiday does Chandler from Friends boycott?",
+      "Thanksgiving",
+      "Halloween",
+      "New Years",
+      "Fourth of July"
+    ],
+    [
+      "In Friends, who did Rachel date that was also her assistant at work?",
+      "Tag",
+      "Paolo",
+      "Joshua",
+      "Joey"
+    ],
+    [
+      "Where are the friends planning to go when Phoebe goes into labor?",
+      "Atlantic City",
+      "Central Park",
+      "Vermont",
+      "Central Perk"
+    ],
+    [
+      "Which pets do Chandler and Joey raise in their apartment?",
+      "A chick and a duck",
+      "a couple of goldfish",
+      "a dog and a cat",
+      "a hamster and a guinea pig"
+    ],
+    [
+      "In what European city did Friends characters Monica and Chandler begin a secret relationship?",
+      "London",
+      "Venice",
+      "Paris",
+      "Amsterdam"
+    ],
+    [
+      "Where does Rachel get a job as a waitress in the Friends pilot?",
+      "Central Perk",
+      "Café Nervosa",
+      "Luke’s Diner",
+      "Monk’s Café"
+    ],
+    [
+      "Who played Richard Burke, Monica’s boyfriend on Friends?",
+      "Tom Selleck",
+      "Bruce Willis",
+      "Brad Pitt",
+      "David Arquette"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "In the season seven Thanksgiving episode of Friends, Ross admits that he hates dogs.",
+      "answer": false
+    }
+  ],
+  "cover": "art/friends.webp",
+  "credit": "Friends illustration by Quizdash (Original project art)"
+}

@@ -1,0 +1,858 @@
+{
+  "id": "oscars",
+  "title": "The Oscars",
+  "category": "Movies",
+  "color": "#ffbf54",
+  "intro": "Match the films, performers and crafts that earned recognition at the Academy Awards.",
+  "examples": [
+    [
+      "For which film did Leonardo DiCaprio win his first Best Actor Oscar?",
+      "The Revenant"
+    ],
+    [
+      "Which Studio Ghibli film won Best Animated Feature at the 75th Academy Awards?",
+      "Spirited Away"
+    ]
+  ],
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/movies",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    {
+      "kind": "truefalse",
+      "prompt": "Leonardo DiCaprio won an Oscar for Best Actor in 2004's \"The Aviator\".",
+      "answer": false
+    },
+    [
+      "Which movie, released in 2000, won 5 Academy Awards?",
+      "Gladiator",
+      "Memento",
+      "Requiem for a Dream",
+      "Traffic"
+    ],
+    [
+      "Which Academy Award-winning actress voiced the dragon in the film Eragon?",
+      "Rachel Weisz",
+      "Gweneth Paltrow",
+      "Julia Roberts",
+      "Dame Judi Dench"
+    ],
+    [
+      "Which mostly silent black-and-white film won Best Picture at the 84th Academy Awards?",
+      "The Artist",
+      "Hugo",
+      "The Descendants",
+      "Moneyball"
+    ],
+    [
+      "Who won an Academy Award as the director of Forrest Gump?",
+      "Robert Zemeckis",
+      "Stephen Spielberg",
+      "Ron Howard",
+      "Rob Reiner"
+    ],
+    [
+      "The 1997 movie Titanic won how many Oscars?",
+      "11",
+      "14",
+      "13",
+      "12"
+    ],
+    [
+      "Which film was mistakenly announced as Best Picture before Moonlight was confirmed as the winner?",
+      "La La Land",
+      "Arrival",
+      "Fences",
+      "Lion"
+    ],
+    [
+      "What year was the 11 Oscar nominated movie The Color Purple released?",
+      "1985",
+      "1983",
+      "1984",
+      "1980"
+    ],
+    [
+      "Which Oscar-winning actor portrayed Michael Corleone in The Godfather trilogy?",
+      "Al Pacino",
+      "Joe Pesci",
+      "Ashton Cutcher",
+      "Russel Crowe"
+    ],
+    [
+      "Which actor won Best Actor for playing Vito Corleone in The Godfather?",
+      "Marlon Brando",
+      "Al Pacino",
+      "Robert Duvall",
+      "James Caan"
+    ],
+    [
+      "Who played Kelly Frears in Cast Away?",
+      "Helen Hunt",
+      "Meryl Streep",
+      "Susan Sarandon",
+      "Daryl Hannah"
+    ],
+    [
+      "Which actor won Best Actor for playing King George VI in The King’s Speech?",
+      "Colin Firth",
+      "Geoffrey Rush",
+      "Gary Oldman",
+      "Benedict Cumberbatch"
+    ],
+    [
+      "Which Lord of the Rings film won the Academy Award for Best Picture?",
+      "The Return of the King",
+      "The Fellowship of the Ring",
+      "The Two Towers",
+      "None of them"
+    ],
+    [
+      "Who portrayed Ted Kramer in the 1979 Oscar-winning drama movie Kramer vs. Kramer?",
+      "Dustin Hoffman",
+      "Sean Penn",
+      "Anthony Hopkins",
+      "Christopher Walken"
+    ],
+    [
+      "Which biographical film about an Indian independence leader won eight Oscars?",
+      "Gandhi",
+      "Mrs. Miniver",
+      "A Room With A View",
+      "Oliver!"
+    ],
+    [
+      "Who hosted the 79th Academy Awards?",
+      "Ellen DeGeneres",
+      "Whoopi Goldberg",
+      "Billy Crystal",
+      "David Letterman"
+    ],
+    [
+      "Who won Best Actress for Everything Everywhere All at Once?",
+      "Michelle Yeoh",
+      "Stephanie Hsu",
+      "Jamie Lee Curtis",
+      "Cate Blanchett"
+    ],
+    [
+      "Who won Best Supporting Actor for playing a music instructor in Whiplash?",
+      "J. K. Simmons",
+      "Miles Teller",
+      "Edward Norton",
+      "Mark Ruffalo"
+    ],
+    [
+      "Which of these Westerns won 7 Academy Awards?",
+      "Dances with Wolves",
+      "How the West Was Won",
+      "Fort Apache",
+      "The Good, The Bad, and the Ugly"
+    ],
+    [
+      "Who was the host of the 72nd Academy Awards ceremony held on March 26, 2000?",
+      "Billy Crystal",
+      "Ellen DeGeneres",
+      "Steve Martin",
+      "Robin Williams"
+    ],
+    [
+      "What 2008 movie received 13 nominations at the 81st Academy Awards 2009?",
+      "The Curious Case of Benjamin Button",
+      "Slumdog Millionaire",
+      "Milk",
+      "The Reader"
+    ],
+    [
+      "Which director won Best Director for The Shape of Water?",
+      "Guillermo del Toro",
+      "Alfonso Cuarón",
+      "Christopher Nolan",
+      "Jordan Peele"
+    ],
+    [
+      "For what movie did Whoopi Goldberg receive her first Academy Award?",
+      "Ghost",
+      "How Stella Got Her Groove Back",
+      "The Color Purple",
+      "Sister Act"
+    ],
+    [
+      "Which Australian actress won an Oscar for playing Virginia Woolf?",
+      "Nicole Kidman",
+      "Cate Blanchett",
+      "Naomi Watts",
+      "Judy Davis"
+    ],
+    [
+      "Which actor won Best Actor for Oppenheimer at the 96th Academy Awards?",
+      "Cillian Murphy",
+      "Robert Downey Jr.",
+      "Matt Damon",
+      "Emily Blunt"
+    ],
+    [
+      "How many Oscars did Alfred Hitchcock win for Best Director?",
+      "0",
+      "4",
+      "5",
+      "2"
+    ],
+    [
+      "Who won the Oscar for Best Actress in a Leading Role at the 72nd Academy Awards 2000?",
+      "Hilary Swank",
+      "Meryl Streep",
+      "Winona Ryder",
+      "Julianne Moore"
+    ],
+    [
+      "Who won the award for best actor in a leading role at the 78th Academy Awards?",
+      "Philip Seymour Hoffman",
+      "George Clooney",
+      "Joaquin Phoenix",
+      "Terrence Howard"
+    ],
+    [
+      "Who won the award for best actress in a leading role at the 75th Academy Awards?",
+      "Nicole Kidman",
+      "Julia Roberts",
+      "Halle Berry",
+      "Diane Lane"
+    ],
+    [
+      "Which song from Slumdog Millionaire won Best Original Song?",
+      "Jai Ho",
+      "O Saya",
+      "Dreams on Fire",
+      "Ringa Ringa"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Francis Ford Coppola won his only Academy Award for his work in the Godfather series.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Mike Nichols won an Academy Award for Best Director for the movie The Graduate.",
+      "answer": true
+    },
+    [
+      "Which of these movies directed by Martin Scorsese was nominated for eleven Academy Awards, winning five of them?",
+      "The Aviator",
+      "The Departed",
+      "Goodfellas",
+      "Raging Bull"
+    ],
+    [
+      "What does Sophie have tattooed on her arm in the 1983 Academy Award-winning movie Sophies Choice?",
+      "A number",
+      "A heart",
+      "A dog",
+      "A swastika"
+    ],
+    [
+      "How many Academy Awards did the 1997 blockbuster Titanic win out of fourteen nominations?",
+      "Eleven",
+      "Fourteen",
+      "Nine",
+      "Seven"
+    ],
+    [
+      "Robert Altmans film The Player was nominated for three Academy Awards. How many awards did it win?",
+      "0",
+      "2",
+      "1",
+      "3"
+    ],
+    [
+      "What kind of company did Lillian found after the death of her husband Oscar in the 1992 comedy movie Brain Donors?",
+      "Ballet company",
+      "Charitable foundation",
+      "Donor foundation",
+      "Law firm"
+    ],
+    [
+      "What Academy Award-winning actor voiced Sheriff Woody in the 1995 animated movie Toy Story?",
+      "Tom Hanks",
+      "Sean Penn",
+      "Robin Williams",
+      "Robert De Niro"
+    ],
+    [
+      "Brian Hegland won a 1997 Razzie and a 1997 Oscar for different movies. In which category did he win?",
+      "Best/Worst Screenplay",
+      "Best /Worst Actor",
+      "Best/ Worst Song",
+      "Best/Worst Director"
+    ],
+    [
+      "Who hosted the 81st Academy Awards ceremony on February 22, 2009, at the Kodak Theatre in Los Angeles, California?",
+      "Hugh Jackman",
+      "Jessica Biel",
+      "Rupert Everett",
+      "Ellen DeGeneres"
+    ],
+    [
+      "What Academy Award-winning actress voiced the Queen Ant in the 2006 animated movie The Ant Bully?",
+      "Meryl Streep",
+      "Jane Fonda",
+      "Susan Sarandon",
+      "Kate Winslet"
+    ],
+    [
+      "Who is the New Zealand-born director of the Academy Award-nominated movie North Country?",
+      "Nikki Caro",
+      "Marleen Gorris",
+      "Julie Dash",
+      "Josee Dayan"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Ray Milland was nominated for an Oscar for his role in the 1972 movie The Thing with Two Heads.",
+      "answer": false
+    },
+    [
+      "What movie won 8 Academy Awards out of 10 nominations at the 81st Academy Awards 2009?",
+      "Slumdog Millionaire",
+      "Milk",
+      "The Dark Knight",
+      "The Curious Case of Benjamin Button"
+    ],
+    [
+      "How many Academy Award nominations did the 2001 movie The Lord of the Rings: The Fellowship of the Ring receive?",
+      "Thirteen",
+      "Ten",
+      "Fifteen",
+      "Eight"
+    ],
+    [
+      "What Academy Award-winning actress voiced Grendels Mother in the 2007 performance capture movie Beowulf?",
+      "Angelina Jolie",
+      "Penelope Cruz",
+      "Julia Roberts",
+      "Halle Berry"
+    ],
+    [
+      "What Woody Allen romantic comedy film, starring Diane Keaton and Woody Allen himself, won four Academy Awards?",
+      "Annie Hall",
+      "Hannah and Her Sisters",
+      "Mighty Aphrodite",
+      "Manhattan"
+    ],
+    [
+      "What actor took the award for Best Actor in a Leading Role at the 72nd Academy Awards 2000?",
+      "Kevin Spacey",
+      "Denzel Washington",
+      "Russell Crowe",
+      "Sean Penn"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "In 1955, Ernest Borgnine starred in Marty, which earned him an Academy Award for Best Actor.",
+      "answer": true
+    },
+    [
+      "What actress won the Academy Awards for Best Actress for the 1960 movie BUtterfield 8?",
+      "Elizabeth Taylor",
+      "Bette Davis",
+      "Greta Garbo",
+      "Audrey Hepburn"
+    ],
+    [
+      "Who won the Academy Award for Best Actress in a Leading Role at the 81st Academy Awards 2009?",
+      "Kate Winslet",
+      "Anne Hathaway",
+      "Meryl Streep",
+      "Angelina Jolie"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The first African-American man to get an Academy Award was an actor in a Disney animated movie.",
+      "answer": true
+    },
+    [
+      "What was the first movie for which Dustin Hoffman received an Academy Award for Best Actor?",
+      "Kramer vs. Kramer",
+      "Tootsie",
+      "The Graduate",
+      "Rain Man"
+    ],
+    [
+      "What actor received the award for Best Actor in a Supporting Role at the 72nd Academy Awards 2000?",
+      "Michael Caine",
+      "Michael Clarke Duncan",
+      "Tom Cruise",
+      "Jude Law"
+    ],
+    [
+      "What was the last movie for which Katharine Hepburn won an Academy Award for Best Actress?",
+      "On Golden Pond",
+      "Guess Whos Coming to Dinner",
+      "The Lion in Winter",
+      "Morning Glory"
+    ],
+    [
+      "What is the first name of Jack-Jacks babysitter in the Academy Award-winning film The Incredibles?",
+      "Kari",
+      "Karla",
+      "Kathy",
+      "Karen"
+    ],
+    [
+      "Who won the Academy Award for Best Actor in a Leading Role at the 81st Academy Awards 2009?",
+      "Sean Penn",
+      "Mickey Rourke",
+      "Frank Langella",
+      "Brad Pitt"
+    ],
+    [
+      "What actress won the Academy Award for Best Actress for her performance in the 1978 drama movie Coming Home?",
+      "Jane Fonda",
+      "Maggie Smith",
+      "Barbra Streisand",
+      "Sophia Loren"
+    ],
+    [
+      "The portrayal of what Shakespearean character brought Laurence Olivier an Academy Award for Best Actor in 1948?",
+      "Hamlet",
+      "Othello",
+      "Henry V",
+      "Romeo"
+    ],
+    [
+      "For his performance in what action movie did Denzel Washington win his first Academy Award for Best Actor?",
+      "Training Day",
+      "Malcolm X",
+      "Man on Fire",
+      "Glory"
+    ],
+    [
+      "What actress won the Oscar for Best Actress in a Supporting Role at the 72nd Academy Awards 2000?",
+      "Angelina Jolie",
+      "Helen Hunt",
+      "Jennifer Garner",
+      "Anne Heche"
+    ],
+    [
+      "Which of these is the first family in movie history that includes three different Oscar winners?",
+      "Garland/Minnellis",
+      "Barrymores",
+      "Baldwins",
+      "Fondas"
+    ],
+    [
+      "What actor won the Academy Award for Best Actor in a Supporting Role at the 81st Academy Awards 2009?",
+      "Heath Ledger",
+      "Philip Seymour Hoffman",
+      "Robert Downey Jr.",
+      "Josh Brolin"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "At the 77th Academy Awards, The Incredibles lost the award for best animated feature to Shrek 2.",
+      "answer": false
+    },
+    [
+      "The portrayal of which of these characters brought Tom Hanks an Academy Award for Best Actor?",
+      "Andrew Beckett",
+      "James A. Lovell",
+      "Chuck Noland",
+      "Captain John H. Miller"
+    ],
+    [
+      "Which of the following is not among the actors who have won both an Oscar and a Razzie?",
+      "Gregory Peck",
+      "Charleston Heston",
+      "Roberto Benigni",
+      "Marlon Brando"
+    ],
+    [
+      "Which actor was not among the nominees for best actor in a supporting role at the 76th Academy Awards?",
+      "Sean Penn",
+      "Benicio Del Torro",
+      "Tim Robbins",
+      "Alec Baldwin"
+    ],
+    [
+      "For which of these movies has Jack Nicholson not won an Oscar either for Best Actor or for Best Supporting Actor?",
+      "Chinatown",
+      "One Flew Over the Cuckoos Nest",
+      "Terms of Endearment",
+      "As Good as It Gets"
+    ],
+    [
+      "This war film won several Academy Awards and was written and directed by Oliver Stone.",
+      "Platoon",
+      "Full Metal Jacket",
+      "Born on the Fourth of July",
+      "Good Morning, Vietnam"
+    ],
+    [
+      "Which movie adaptation of a Broadway musical won eleven Academy Awards?",
+      "West Side Story",
+      "My Fair Lady",
+      "Oliver",
+      "Gigi"
+    ],
+    [
+      "Susan Sarandon won her first Academy Award for Best Actress for this 1995 drama movie.",
+      "Dead Man Walking",
+      "Thelma Louise",
+      "The Client",
+      "Lorenzos Oil"
+    ],
+    [
+      "Name the first African American actress to win the Academy Award for Best Actress.",
+      "Halle Berry",
+      "Diana Ross",
+      "Angela Bassett",
+      "Whoopi Goldberg"
+    ],
+    [
+      "What actress received the Academy Award for Best Actress for 1989?",
+      "Jessica Tandy for Driving Miss Daisy",
+      "Michelle Pfeiffer for The Fabulous Baker Boys",
+      "Isabelle Adjani for Camille Claudel",
+      "Jessica Lange for Music Box"
+    ],
+    [
+      "Ethel and Norman Thayer were Oscar-winning roles in this 1981 drama.",
+      "On Golden Pond",
+      "The English Patient",
+      "Crash",
+      "Network"
+    ],
+    [
+      "For which of the movies listed below did Steven Spielberg win Oscars for Best Director?",
+      "Schindlers List and Saving Private Ryan",
+      "Schindlers List and The Color Purple",
+      "Amistad and The Color Purple",
+      "Empire of the Sun and Schindlers List"
+    ],
+    [
+      "For which of the following two movies did Denzel Washington win Oscars?",
+      "Glory and Training Day",
+      "Cry Freedom and The Hurricane",
+      "The Mighty Quinn and A Soldiers Story",
+      "Malcolm X and Philadelphia"
+    ],
+    [
+      "Aurora Greenway and Garrett Breedlove were Oscar-winning roles in this movie.",
+      "Terms of Endearment",
+      "A Beautiful Mind",
+      "Network",
+      "Shakespeare in Love"
+    ],
+    [
+      "What movie brought Kate Winslet her first Academy Award for Best Actress?",
+      "The Reader",
+      "Titanic",
+      "Eternal Sunshine of the Spotless Mind",
+      "Little Children"
+    ],
+    [
+      "This Academy Award-winning actress portrayed Norma Rae Webster in the 1979 movie Norma Rae.",
+      "Sally Field",
+      "Meryl Streep",
+      "Jane Fonda",
+      "Diane Keaton"
+    ],
+    [
+      "Robert De Niro won his first Academy Award for Best Actor for his performance in this movie.",
+      "Raging Bull",
+      "The Godfather, Part II",
+      "Taxi Driver",
+      "The Deer Hunter"
+    ],
+    [
+      "What movie earned Sean Penn his first Academy Award for Best Actor?",
+      "Mystic River",
+      "Dead Man Walking",
+      "Sweet and Lowdown",
+      "I Am Sam"
+    ],
+    [
+      "Carol Connelly and Melvin Udall were Oscar-winning roles in this 1997 film.",
+      "As Good as it Gets",
+      "Braveheart",
+      "Chicago",
+      "Th Last Emperor"
+    ],
+    [
+      "Which two movies have been nominated for 11 Academy Awards but won none?",
+      "The Color Purple and The Turning Point",
+      "Ragtime and The Elephant Man",
+      "Quo Vadis and The Nuns Story",
+      "Peyton Place and The Sand Pebbles"
+    ],
+    [
+      "What is the difference between Felix and Oscar from the 1968 movie The Odd Couple?",
+      "Felix is a neatfreak, and Oscar is a pig.",
+      "Oscar loves animals, and Felix loves hunting.",
+      "Felix is a playboy, and Oscar is very shy.",
+      "Oscar is wealthy, and Felix is dirt-poor."
+    ],
+    [
+      "Which of these actors set a record for most Best Actor Oscar nominations without winning?",
+      "Peter OToole",
+      "Paul Newman",
+      "Fredric March",
+      "Spencer Tracy"
+    ],
+    [
+      "Which one of these movies did not win 10 Academy Awards?",
+      "Amadeus",
+      "Titanic",
+      "Ben-Hur",
+      "The Lord of the Rings: The return of the King"
+    ],
+    [
+      "Prior to the awards in 2007, when was the last movie in which co-stars won the Oscars for Best Actor and Best Actress?",
+      "As Good As It Gets",
+      "Titanic",
+      "The Silence of the Lambs",
+      "PeeWee Hermans Great Adventure"
+    ],
+    [
+      "What Academy Award-winning movie directed by Oliver Stone featured Kevin Costner, Tommy Lee Jones, Gary Oldman and Joe Pesci?",
+      "JFK",
+      "Alexander",
+      "Heaven Earth",
+      "World Trade Center"
+    ],
+    [
+      "Who is the narrator of Ken Keseys novel One Flew Over the Cuckoos Nest, which was adapted into a multi-Oscar winning film?",
+      "Chief Bromden",
+      "Randle McMurphy",
+      "Nurse Ratched",
+      "Billy Bibbit"
+    ],
+    [
+      "Oliver Stone received his first Academy Award for Best Writing, Screenplay Based on Material from Another Medium for this 1978 movie.",
+      "Midnight Express",
+      "JFK",
+      "Platoon",
+      "Wall Street"
+    ],
+    [
+      "What actress said on the stage of the 81st Academy Awards ceremony in 2009, Has anybody ever fainted here? Because I might be the first one?",
+      "Penelope Cruz",
+      "Scarlett Johansson",
+      "Natalie Portman",
+      "Rebecca Hall"
+    ],
+    [
+      "These actors both portrayed Vito Corleone in The Godfather trilogy, and won Academy Awards for their performances.",
+      "Marlon Brando and Robert De Niro",
+      "Steve Buscemi and Harvey Keitel",
+      "Joe Pesci and Ray Liotta",
+      "John Belushi and Dan Aykroyd"
+    ],
+    [
+      "The actors playing the supporting roles of Angelo Maggio and Alma Burke in this movie received Academy Awards.",
+      "From Here to Eternity",
+      "The Bridge on the RIve Kwai",
+      "Around the world in 80 Days",
+      "An American in Paris"
+    ],
+    [
+      "What Academy Award-winning actress received the Golden Raspberry Award for Worst Actress for the 1981 movie Mommie Dearest?",
+      "Faye Dunaway",
+      "Meryl Streep",
+      "Whoopi Goldberg",
+      "Jane Fonda"
+    ],
+    [
+      "The actors playing Diana Christiansen and Howard Beale in this Sidney Lumet movie won Academy Awards.",
+      "Network",
+      "Ordinary People",
+      "American Beauty",
+      "Out of Africa"
+    ],
+    [
+      "What song, performed by Judy Garland in the 1939 movie The Wizard of Oz, won the Academy Award for Best Original Song?",
+      "Over the Rainbow",
+      "If I Only Had A Heart",
+      "It Really Was No Miracle",
+      "Love Is a Song"
+    ],
+    [
+      "Name the author of the novel The Silence of the Lambs which was adapted into a Big Five Academy Award-winning movie.",
+      "Thomas Harris",
+      "Robin Moore",
+      "Avery Corman",
+      "James Ellroy"
+    ],
+    [
+      "This movie was directed by Martin Scorsese. It was nominated for several Academy Awards but received two thumbs down from Siskel and Ebert.",
+      "The Color of Money",
+      "The Last Temptation of Christ",
+      "New York Stories",
+      "Wallstreet"
+    ],
+    [
+      "This actor won his first Academy Award for Best Actor for portraying painter and writer Christy Brown in the 1989 movie My Left Foot.",
+      "Daniel Day-Lewis",
+      "Jack Lemmon",
+      "Gene Hackman",
+      "Kevin Spacey"
+    ],
+    [
+      "The roles of Mildred Ratched and Randle P. McMurphy earned Oscars for the starring actors in this movie.",
+      "One Flew over the Cuckoos Nest",
+      "American Beauty",
+      "Amadeus",
+      "Driving Miss Daisy"
+    ],
+    [
+      "This Harvard graduate and Oscar winner for Mister Roberts played the piano, the harmonica and the bass fiddle.",
+      "Jack Lemmon",
+      "Henry Fonda",
+      "Oliver Stone",
+      "Billy Wilder"
+    ],
+    [
+      "The actors playing Clarice Starling and Hannibal Lecter won the Best Actor and Best Actress Academy Awards.",
+      "The Silence of the Lambs",
+      "Platoon",
+      "Gladiator",
+      "American Beauty"
+    ],
+    [
+      "From 1950-1953, Butterfly McQueen appeared in the TV sitcom Beulah. Which Academy Award winner played the title role?",
+      "Hattie McDaniels",
+      "Ethel Waters",
+      "Amanda Randolph",
+      "Louise Beavers"
+    ],
+    [
+      "Who was the only African-American awarded an Oscar for an acting performance in one of the 100 American films on AFIs list?",
+      "Hattie McDaniel",
+      "Sidney Poitier",
+      "Cedric the Entertainer",
+      "Morgan Freeman"
+    ],
+    [
+      "What is the name of the character voiced by Michelle Pfeiffer in the 1998 Academy Award-winning animated movie The Prince of Egypt?",
+      "Tzipporah",
+      "Miriam",
+      "Ruth",
+      "Queen Tuya"
+    ],
+    [
+      "What actor won the Academy Award for Best Supporting Actor for his performance in the 1997 movie Good Will Hunting?",
+      "Robin Williams",
+      "Casey Affleck",
+      "Ben Affleck",
+      "Matt Damon"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The Oscar-winning movie Dances With Wolves ran over budget and Kevin Costner was forced to make up the overages personally.",
+      "answer": true
+    },
+    [
+      "What is the end line of Margaret Mitchels only novel and of the self-titled Academy Award-winning movie adaptation?",
+      "After all, tomorrow is another day.",
+      "Frankly, my dear, I dont give a damn.",
+      "So, you see I shall have to marry you.",
+      "Ill go home. And Ill think of some way to get him back."
+    ],
+    [
+      "What movie won the awards for Best Sound, Best Editing, Best Sound Effects Editing and Best Visual Effects at the 72nd Academy Awards 2000?",
+      "The Matrix",
+      "Star Wars: Episode I The Phantom Menace",
+      "The Mummy",
+      "Stuart Little"
+    ],
+    [
+      "In 2002, this actor was nominated by The Academy for the 12th time, thus becoming the male actor with the most Oscar nominations.",
+      "Jack Nicholson",
+      "Tom Hanks",
+      "Sir Laurence Olivier",
+      "Matt Damon"
+    ],
+    [
+      "John Ford won the 1940 Academy Award for Best Director for the movie adaptation of what Pulitzer Prize-winning novel?",
+      "The Grapes of Wrath",
+      "East of Eden",
+      "To Kill a Mocking Bird",
+      "The Great Gatsby"
+    ],
+    [
+      "This comedy, based on the life experiences of Rodney Ansell, won an Academy Award and three Golden Globes and spawned two sequels.",
+      "Crocodile Dundee",
+      "The Secret of My Success",
+      "Beverly Hills Cop",
+      "48 Hours"
+    ],
+    [
+      "The actors playing Terry Malloy and Edie Doyle in this movie won Best Actor and Best Supporting actress Oscars.",
+      "On the Waterfront",
+      "My Fair Lady",
+      "A Man for All Seasons",
+      "The Greatest Show on Earth"
+    ],
+    [
+      "The actors playing Sally Hyde and Luke Martin in this drama film won the Best Actor and Best Actress Academy Awards.",
+      "Coming Home",
+      "The English Patient",
+      "Dances with Wolves",
+      "Unforgiven"
+    ],
+    [
+      "What popular character did Sally Field portray in the first movie that brought her an Academy Award for Best Actress?",
+      "Norma Rae",
+      "Jane Eyre",
+      "Erin Brockovich",
+      "Mary Jane Kelly"
+    ],
+    [
+      "What condition does the brother of Tom Cruises character suffer from in the 1988 Oscar-winning drama movie Rain Man?",
+      "Autism",
+      "Obsessive–compulsive disorder",
+      "Schizophrenia",
+      "Bipolar disorder"
+    ],
+    [
+      "What member of the cast of the 2008 movie Vicky Cristina Barcelona won their first Academy Award for their performance in the movie?",
+      "Penelope Cruz",
+      "Rebecca Hall",
+      "Javier Bardem",
+      "Scarlett Johansson"
+    ],
+    [
+      "In 1965 this American singer and actress won her first Tony for her work on Flora the Red Menace. Her Oscar came in 1972 for Cabaret.",
+      "Liza Minelli",
+      "Judy Garland",
+      "Rita Moreno",
+      "Madelyn Kahn"
+    ],
+    [
+      "Meryl Streeps performance in this 1982 movie brought her her first Academy Award for Best Actress.",
+      "Sophies Choice",
+      "Silkwood",
+      "Kramer vs. Kramer",
+      "Out of Africa"
+    ],
+    [
+      "What Academy Award-winning actress is not correctly matched with the Woody Allen movie in which she appeared?",
+      "Meryl Streep - Hannah and Her Sisters",
+      "Mira Sorvino - Mighty Aphrodite",
+      "Diane Keaton - Manhattan",
+      "Penélope Cruz - Vicky Cristina Barcelona"
+    ],
+    [
+      "What is one of the reasons for which the 2004 movie Crash did not receive the Oscar for the best movie of 2004?",
+      "It did not play for at least a week in Los Angeles.",
+      "It was beaten by Million Dollar Baby.",
+      "It was not nominated in that category at all.",
+      "It was beaten by the movie Ray."
+    ]
+  ],
+  "cover": "art/oscars.webp",
+  "credit": "Trophy (Fluent Emoji 3D) by Microsoft Corporation (MIT)",
+  "community": true
+}

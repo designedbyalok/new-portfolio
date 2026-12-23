@@ -1,0 +1,200 @@
+{
+  "extends": "space",
+  "sources": [
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/science-technology",
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    [
+      "What is Mercury's spin-orbit resonance?",
+      "3:2",
+      "1:1",
+      "8:5",
+      "3:4"
+    ],
+    [
+      "How many planets make up our Solar System?",
+      "8",
+      "7",
+      "9",
+      "6"
+    ],
+    [
+      "What lies at the center of our galaxy?",
+      "A black hole",
+      "A wormhole",
+      "A supernova",
+      "A quasar"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "One astronomical unit is the average distance between Earth and the Moon.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "All eight planets in our Solar System orbit the Sun.",
+      "answer": true
+    },
+    [
+      "Which gas is the second most abundant element in the Sun after hydrogen?",
+      "Helium",
+      "Oxygen",
+      "Argon",
+      "Nitrogen"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The Moon is roughly as massive as Earth.",
+      "answer": false
+    },
+    [
+      "On which mission did the Space Shuttle Columbia break up upon re-entry?",
+      "STS-107",
+      "STS-51-L",
+      "STS-61-C",
+      "STS-109"
+    ],
+    [
+      "Which planet did Viking 1 photograph from its surface in 1976?",
+      "Mars",
+      "Saturn",
+      "Jupiter",
+      "Venus"
+    ],
+    [
+      "Which planet in the Solar System is the closest to the Sun?",
+      "Mercury",
+      "Earth",
+      "Mars",
+      "Venus"
+    ],
+    [
+      "The moons, Miranda, Ariel, Umbriel, Titania and Oberon orbit which planet?",
+      "Uranus",
+      "Jupiter",
+      "Venus",
+      "Neptune"
+    ],
+    [
+      "Which Apollo 11 astronaut stayed in lunar orbit while the other two walked on the Moon?",
+      "Michael Collins",
+      "Neil Armstrong",
+      "Buzz Aldrin",
+      "Jim Lovell"
+    ],
+    [
+      "Which is the most abundant element in the universe?",
+      "Hydrogen",
+      "Helium",
+      "Lithium",
+      "Oxygen"
+    ],
+    [
+      "What is the largest planet in the Solar System?",
+      "Jupiter",
+      "Saturn",
+      "Earth",
+      "Mars"
+    ],
+    [
+      "Which animals flew on a US V-2 flight to space in February 1947?",
+      "Fruit Flies",
+      "Monkey",
+      "Dog",
+      "Mouse"
+    ],
+    [
+      "How old is the universe?",
+      "13.8 Billion Years",
+      "4.5 Billion Years",
+      "7.9 Billion Years",
+      "16.2 Billion Years"
+    ],
+    [
+      "Which spacecraft made the first successful flyby of Mars?",
+      "Mariner 4",
+      "Apollo 11",
+      "Luna 2",
+      "SMART-1"
+    ],
+    [
+      "Which moon is the only satellite in our solar system to possess a dense atmosphere?",
+      "Titan",
+      "Europa",
+      "Miranda",
+      "Callisto"
+    ],
+    [
+      "About how long ago did the Solar System form?",
+      "4.6 billion years",
+      "460 million years",
+      "46 billion years",
+      "4.6 million years"
+    ],
+    [
+      "Which planet of the Solar System is also known as The Evening Star?",
+      "Venus",
+      "Mars",
+      "Earth",
+      "Uranus"
+    ],
+    [
+      "The planet Venus is named for the Roman goddess of what?",
+      "Love",
+      "War",
+      "Wisdom",
+      "The hunt"
+    ],
+    [
+      "Which planet of the Solar System is nicknamed the Blue Planet?",
+      "Earth",
+      "Neptune",
+      "Venus",
+      "Saturn"
+    ],
+    [
+      "Which volcano on Mars is the tallest mountain on the planet?",
+      "Olympus Mons",
+      "Arsia Mons",
+      "Syrtis Major",
+      "Tharsis"
+    ],
+    [
+      "In which year was Neptune first identified as a planet?",
+      "1846",
+      "1781",
+      "1610",
+      "1930"
+    ],
+    [
+      "What is the name of the major gap in the ring system around Saturn?",
+      "Cassini Division",
+      "Herschel Gap",
+      "The Great Gap",
+      "Galileo Division"
+    ],
+    [
+      "What kind of Galaxy is the Milky Way?",
+      "Barred Spiral",
+      "Elliptical",
+      "Spiral",
+      "Irregular"
+    ],
+    [
+      "Roughly how many Earth days does Venus take to orbit the Sun?",
+      "225",
+      "88",
+      "365",
+      "687"
+    ],
+    [
+      "Which space shuttle carried Hubble into orbit in 1990?",
+      "Discovery",
+      "Endeavour",
+      "Columbia",
+      "Atlantis"
+    ]
+  ]
+}

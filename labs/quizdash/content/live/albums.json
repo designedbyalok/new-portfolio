@@ -19,7 +19,10 @@
   ],
   "sources": [
     "https://www.grammy.com/awards/categories/album-of-the-year/",
-    "https://music.apple.com/"
+    "https://music.apple.com/",
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/music",
+    "https://opentdb.com/api_config.php"
   ],
   "questions": [
     [
@@ -231,6 +234,545 @@
       "Fleetwood Mac",
       "Adele",
       "U2"
+    ],
+    {
+      "kind": "estimate",
+      "prompt": "In what year was Michael Jackson's Thriller released?",
+      "answer": 1982,
+      "min": 1960,
+      "max": 2010,
+      "step": 1,
+      "tolerance": 1
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these albums by release year, earliest first",
+      "items": [
+        "Abbey Road",
+        "Thriller",
+        "Nevermind",
+        "21"
+      ],
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Pink Floyd released The Dark Side of the Moon.",
+      "answer": true
+    },
+    [
+      "Which band recorded the album \"Parallel Lines\"?",
+      "Blondie",
+      "Paramore",
+      "Coldplay",
+      "The Police"
+    ],
+    [
+      "Which rap group released the album \"Straight Outta Compton\"?",
+      "N.W.A",
+      "Wu-Tang Clan",
+      "Run-D.M.C.",
+      "Beastie Boys"
+    ],
+    [
+      "Which band released the album \"Sonic Highways\" in 2014?",
+      "Foo Fighters",
+      "Coldplay",
+      "Nickelback",
+      "The Flaming Lips"
+    ],
+    [
+      "Who designed the album cover for True Romance, an album by Estelle?",
+      "Rebecca Sugar",
+      "Matt Burnett",
+      "Ian Jones Quartey",
+      "Ben Leven"
+    ],
+    [
+      "Who recorded the 1975 album 'Captain Fantastic and the Brown Dirt Cowboy'?",
+      "Elton John",
+      "John Denver",
+      "Billy Joel",
+      "Joe Cocker"
+    ],
+    [
+      "Which member of the English band \"The xx\" released their solo album \"In Colour\" in 2015?",
+      "Jamie xx",
+      "Romy Madley Croft",
+      "Oliver Sim",
+      "Baria Qureshi"
+    ],
+    [
+      "Which Pink Floyd album has a prism splitting light on its cover?",
+      "The Dark Side of the Moon",
+      "Animals",
+      "The Wall",
+      "Wish You Were Here"
+    ],
+    [
+      "Who performed Day after Day, a track from the 1971 album, Straight Up?",
+      "Badfinger",
+      "Dave Mason",
+      "Traffic",
+      "Dan Hill"
+    ],
+    [
+      "Schoolboys in Disgrace was an album released in 1975 by what band?",
+      "The Kinks",
+      "Manfred Man",
+      "Pink Floyd",
+      "Frigid Pink"
+    ],
+    [
+      "Who recorded the 1977 album The Stranger?",
+      "Billy Joel",
+      "Elton John",
+      "David Bowie",
+      "John Lennon"
+    ],
+    [
+      "Who recorded Billie Jean for the album Thriller?",
+      "Michael Jackson",
+      "Alan Jackson",
+      "Bobby Brown",
+      "Paul Overstreet"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Mardi Gras was the final studio album by Creedence Clearwater Revival.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The first album released by British group, King Crimson, was The Cheerful Insanity of Giles, Giles and Fripp.",
+      "answer": false
+    },
+    [
+      "Who performed the hit single Sundown, included in the self-titled 1974 album?",
+      "Gordon Lightfoot",
+      "Crosby Stills and Nash",
+      "America",
+      "Arlo Guthrie"
+    ],
+    [
+      "What band brought us Bungle in the Jungle from their 1974 album War Child?",
+      "Jethro Tull",
+      "Aerosmith",
+      "The Steve Miller Band",
+      "Molly Hatchet"
+    ],
+    [
+      "What group released Revolver, the album ranked #3 by Rolling Stone magazine?",
+      "The Beatles",
+      "Pink Floyd",
+      "The Doors",
+      "The Who"
+    ],
+    [
+      "What is the debut album of the English electronic band Massive Attack?",
+      "Blue Lines",
+      "Melody Nelson",
+      "100th Window",
+      "No Protection"
+    ],
+    [
+      "Paranoid is the title track of what bands album?",
+      "Black Sabbath",
+      "The Police",
+      "Crosby, Stills, Nash, and Young",
+      "The Kinks"
+    ],
+    [
+      "Which of these bands released the album Toulouse Street in 1972?",
+      "The Doobie Brothers",
+      "The Allman Brothers",
+      "Molly Hatchet",
+      "Lynyrd Skynyrd"
+    ],
+    [
+      "Who recorded the album Appetite for Destruction, which was ranked #61by Rolling Stone magazine?",
+      "Guns n Roses",
+      "Iron Maiden",
+      "Dokken",
+      "Bon Jovi"
+    ],
+    [
+      "David Bowie was on the front cover of the album Pinups with which English model, actress, and singer?",
+      "Twiggy",
+      "Marianne Faithfull",
+      "June Bolan",
+      "Angie Bowie"
+    ],
+    [
+      "What is the debut album of King Crimson, a group founded in 1969 by Robert Fripp and Michael Giles?",
+      "In the Court of the Crimson King",
+      "Earthbound",
+      "Larks Tongue in Aspic",
+      "Island"
+    ],
+    [
+      "Which dub artist made a remix album, based on Protection by the British band Massive Attack?",
+      "Mad Professor",
+      "Tosca",
+      "Dub Syndicate",
+      "Asian Dub Foundation"
+    ],
+    [
+      "What Bluegrass singer joined Ray Charles for Friendship, the title track of the self-titled album?",
+      "Rickie Skaggs",
+      "Bill Monroe",
+      "Flatt Scruggs",
+      "Osbourne Brothers"
+    ],
+    [
+      "What is the name of the fifth studio album by the British electronic band Massive Attack?",
+      "Weather Underground",
+      "Trouble The Water",
+      "Sound of the Underground",
+      "Underground"
+    ],
+    [
+      "What was the original name of the girl band Sugababes while they were recording their debut album?",
+      "The Sugababies",
+      "Candy",
+      "The Sweeties",
+      "Juicy"
+    ],
+    [
+      "Who recorded the album Rocket to Russia, which was ranked #106 by Rolling Stone magazine?",
+      "The Ramones",
+      "Van Halen",
+      "Sam Cooke",
+      "The Clash"
+    ],
+    [
+      "The song Faint from Linkin Parks album Meteora is which band members favorite song to play live?",
+      "Mike Shinoda",
+      "Rob Bourdon",
+      "Joe Hahn",
+      "Chester Bennington"
+    ],
+    [
+      "Which member of English boy band Take That titled his debut solo album Life thru a Lens?",
+      "Robbie Williams",
+      "Mark Owen",
+      "Gary Barlow",
+      "Howard Donald"
+    ],
+    [
+      "The song 1stp Klosr from Linkin Parks album Reanimation features the lead singer of which band?",
+      "KoЯn",
+      "Staind",
+      "Slipknot",
+      "Tool"
+    ],
+    [
+      "According to Rolling Stone Magazine which artist has the #80 greatest album entitled Odyssey And Oracle?",
+      "The Zombies",
+      "The Ramones",
+      "The Clash",
+      "The Smiths"
+    ],
+    [
+      "Who recorded Goodbye Yellow Brick Road, the #91 album on Rolling Stone magazines list of top albums?",
+      "Elton John",
+      "David Bowie",
+      "The Who",
+      "Prince"
+    ],
+    [
+      "What singer is featured on Seven Spanish Angels, one of the tracks on the Friendship album?",
+      "Willie Nelson",
+      "Johnny Cash",
+      "Hank William Jr.",
+      "George Jones"
+    ],
+    [
+      "Space Cowboy is a term used by The Steve Miller band. On what album did this term originally appear?",
+      "Brave New World",
+      "Sailor",
+      "Fly Like An Eagle",
+      "The Joker"
+    ],
+    [
+      "What female artist released Tapestry, Rolling Stone magazines #36 album on the top 500 list?",
+      "Carole KIng",
+      "Joni Mithchel",
+      "Patty Smith",
+      "Janis Joplin"
+    ],
+    [
+      "What artist recorded Physical Graffiti, the album ranked #70 by Rolling Stone magazine?",
+      "Led Zeppelin",
+      "The Who",
+      "The Beatles",
+      "The Rolling Stones"
+    ],
+    [
+      "What is the name of the first best of compilation album by the British band Massive Attack?",
+      "Collected",
+      "Reflected",
+      "Connected",
+      "Disconnected"
+    ],
+    [
+      "Which of these is not a song on horn bands Blood, Sweat Tears second, self-titled album?",
+      "Lucretia MacEvil",
+      "And When I Die",
+      "Smiling Phases",
+      "Spinning Wheel"
+    ],
+    [
+      "\"Drink the Sea\" is an album by which electronic music artist?",
+      "The Glitch Mob",
+      "Avicii",
+      "XXYYXX",
+      "Flux Pavilion"
+    ],
+    [
+      "Who is the artist of the recent new album the Uncanny Valley?",
+      "Perturbator",
+      "Carpenter Brut",
+      "GOST",
+      "Dan Terminus"
+    ],
+    [
+      "\"Lift Your Spirit\" is an album by which artist?",
+      "Aloe Blacc",
+      "Lena Meyer-Landrut",
+      "Stevie Wonder",
+      "Taylor Swift"
+    ],
+    [
+      "Who recorded Horses, the #44 greatest album of all time according to Rolling Stone Magazine.",
+      "Patti Smith",
+      "Carole King",
+      "Janis Joplin",
+      "Joni Mitchell"
+    ],
+    [
+      "Which one of these pairs artist- album is wrong?",
+      "Kate Bush- Los Angeles",
+      "Elvis Costello- Trust",
+      "David Bowie- Scary Monsters (And Super Creeps)",
+      "Prince- Dirty Mind"
+    ],
+    [
+      "Dont fear the Reaper is a song from the 1976 album Agents of Fortune, recorded by which group?",
+      "Blue Öyster Cult",
+      "Judas Priest",
+      "Jethro Tull",
+      "Vanilla Fudge"
+    ],
+    [
+      "Who recorded Pet Sounds, the #2 album of all time according to Rolling Stone magazine?",
+      "The Beach Boys",
+      "Rolling Stones",
+      "Pink Floyd",
+      "The Kinks"
+    ],
+    [
+      "This group released the song Amie from their 1972 album Bustin Out.",
+      "Pure Prairie League",
+      "The Eagles",
+      "America",
+      "Little River Band"
+    ],
+    [
+      "This group released the album Dreamboat Annie in 1976.",
+      "Heart",
+      "Fleetwood Mac",
+      "Blondie",
+      "Jefferson Airplane"
+    ],
+    [
+      "Which of these country artists recorded the song Shes So California on his album Living Hard?",
+      "Gary Allan",
+      "Keith Urban",
+      "Trace Adkins",
+      "Kenny Chesney"
+    ],
+    [
+      "Who recorded the album Please Please Me, ranked #39 by Rolling Stone magazine?",
+      "The Beatles",
+      "The Who",
+      "Elvis Presley",
+      "The Kinks"
+    ],
+    [
+      "Dream On was released on this bands debut album.",
+      "Aerosmith",
+      "The Rolling Stones",
+      "The Kinks",
+      "Blue Oyster Cult"
+    ],
+    [
+      "Which one of these is not an album released by the 1960s band, The Monkees?",
+      "Gonna Buy Me a Dog",
+      "Take a Giant Step",
+      "The Birds the Bees and the Monkees",
+      "Pleasant Valley Sunday"
+    ],
+    [
+      "Name the band that performs this power ballad, which helped them propel the only platinum album of their 15-year career.",
+      "Kix",
+      "Winger",
+      "Cinderella",
+      "Stryper"
+    ],
+    [
+      "Dolly Parton and Emmylou Harris cut the album Trio with this former lead singer of the Stone Poneys.",
+      "Linda Ronstadt",
+      "Bette Mildler",
+      "Grace Slick",
+      "Christine McVie"
+    ],
+    [
+      "Which artist recorded Innervisions, the #24 album on Rolling Stone magazines list of greatest albums of all time?",
+      "Stevie Wonder",
+      "Chuck Berry",
+      "Bob Dylan",
+      "Elvis Presley"
+    ],
+    [
+      "This band released Whatcha Gonna Do? in 1976, a single from their A Place in the Sun album which reached #6 on the Billboard charts.",
+      "Pablo Cruise",
+      "Ambrosia",
+      "Little River Band",
+      "Firefall"
+    ],
+    [
+      "Who released Live at Filmore East, the album ranked #49 on Rolling Stone magazines list of greatest albums of all time?",
+      "The Allman Brothers Band",
+      "The Grateful Dead",
+      "Phish",
+      "Little Richard"
+    ],
+    [
+      "Tommy is ranked #97 on Rolling Stone magazines list of the top 500 albums of all time. Who released this album?",
+      "The Who",
+      "The Eagles",
+      "The Doors",
+      "The Rolling Stones"
+    ],
+    [
+      "Which artist has Rolling Stone Magazines #40 greatest album of all time, entitled Forever Changes?",
+      "Love",
+      "Live",
+      "The Love",
+      "Loving"
+    ],
+    [
+      "Rolling Stone magazine ranked The Wall as the #87 album on the list of the greatest albums of all time. Who recorded the album?",
+      "Pink Floyd",
+      "The Who",
+      "The Eagles",
+      "The Rolling Stones"
+    ],
+    [
+      "Who recorded Imagine, the #77 album on Rolling Stone magazines list of the greatest albums of all time?",
+      "John Lennon",
+      "Robert Johnson",
+      "Elton John",
+      "David Bowie"
+    ],
+    [
+      "Which artist released Blonde on Blonde, the #9 album on Rolling Stone magazines list of 500 Greatest Albums of All Time?",
+      "Bob Dylan",
+      "Jimi Hendrix",
+      "Stevie Wonder",
+      "David Bowie"
+    ],
+    [
+      "The Velvet Underground, which was ranked as the #13 album of all time by Rolling Stone magazine, was recorded by this group.",
+      "The Velvet Underground and Nico",
+      "Pink Floyd",
+      "The Doors",
+      "The Rolling Stones"
+    ],
+    [
+      "On Korns song Earache My Eye from the album Follow the Leader, who else is singing besides Korns lead vocalist?",
+      "Cheech Marin",
+      "Robert Plant",
+      "Will Smith",
+      "Michael Jackson"
+    ],
+    [
+      "Music From Big Pink is Rolling Stone Magazines #34 greatest album of all time. Which group released this album?",
+      "The Band",
+      "The Kinks",
+      "David Bowie",
+      "America"
+    ],
+    [
+      "Which artist released This Years Model, the #99 greatest album of all time according to Rolling Stone Magazine?",
+      "Elvis Costello",
+      "Frank Sinatra",
+      "John Coltrane",
+      "Elvis Presley"
+    ],
+    [
+      "This band was sued because their first album used the name of a citys public transportation department.",
+      "Chicago",
+      "Boston",
+      "Orleans",
+      "Kansas"
+    ],
+    [
+      "Whats Going On is the #6 album on Rolling Stone magazines list of the 500 Greatest Albums of all Time. What artist recorded this album?",
+      "Marvin Gaye",
+      "Bob Dylan",
+      "Ottis Redding",
+      "Ray Charles"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The song P5hng Me A*wy from Linkin Parks album Reanimation is often played at the bands concerts.",
+      "answer": true
+    },
+    [
+      "What jazz singer better known as Mama Corleone from The Godfather first hit the big time with her 1964 album A Taste of Honey?\"",
+      "Morgana King",
+      "Helen Morgan",
+      "Diana King",
+      "J. P. Morgan"
+    ],
+    [
+      "Name British indie folk band whose second studio album, Babel, won the Grammy Award for Album of the Year in 2013.",
+      "Mumford Sons",
+      "LMFAO",
+      "Maroon 5",
+      "The Black Keys"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "During the recording of the album In Love and Death by The Used, Kate, ex-girlfriend of band member Bert, died of an overdose.",
+      "answer": true
+    },
+    [
+      "Who recorded Let It Bleed, the #32 album on Rolling Stone magazines list of greatest albums of all time?",
+      "The Rolling Stones",
+      "The Doors",
+      "Led Zeppelin",
+      "The Who"
+    ],
+    [
+      "Who recorded the album Legend, ranked #46 on Rolling Stone magazines list of greatest albums of all time?",
+      "Bob Marley and the Wailers",
+      "The Band",
+      "U2",
+      "America"
+    ],
+    [
+      "Who recorded Never Mind, the #17 album on Rolling Stone magazines list of the 500 Greatest Albums of All Time?",
+      "Nirvana",
+      "Pearl Jam",
+      "The Smyths",
+      "The Clash"
     ]
-  ]
+  ],
+  "community": true
 }

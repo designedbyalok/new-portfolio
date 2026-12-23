@@ -1,0 +1,197 @@
+{
+  "extends": "science",
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    [
+      "Which organ is primarily affected by Alzheimer’s disease?",
+      "Brain",
+      "Lungs",
+      "Skin",
+      "Heart"
+    ],
+    [
+      "Which organelles are often called the powerhouses of animal cells?",
+      "Mitochondria",
+      "Nucleus",
+      "Chloroplast",
+      "Endoplasmic Reticulum"
+    ],
+    [
+      "The medical term for the belly button is which of the following?",
+      "Umbilicus",
+      "Nevus",
+      "Nares",
+      "Paxillus"
+    ],
+    [
+      "How many permanent natural moons does Earth have?",
+      "1",
+      "0",
+      "2",
+      "3"
+    ],
+    [
+      "Including the zeroth law, how many laws of thermodynamics are conventionally named?",
+      "Four",
+      "Three",
+      "Two",
+      "Five"
+    ],
+    [
+      "What is the exact speed of light in a vacuum, in metres per second?",
+      "299,792,458 m/s",
+      "50,461 m/s",
+      "308,215,043 m/s",
+      "751,665,014,151 m/s"
+    ],
+    [
+      "Dry ice is the solid form of what substance?",
+      "Carbon dioxide",
+      "Nitrogen",
+      "Ammonia",
+      "Oxygen"
+    ],
+    [
+      "What is the SI base unit of mass?",
+      "Kilogram",
+      "Tonne",
+      "Pound",
+      "Gram"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Earth takes about 365 days to orbit the Sun.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "An annual plant requires more than one growing season to complete its life cycle.",
+      "answer": false
+    },
+    [
+      "What name is given to all baby marsupials?",
+      "Joey",
+      "Calf",
+      "Pup",
+      "Cub"
+    ],
+    [
+      "To the nearest percent, how much of Earth’s surface is covered by water?",
+      "71%",
+      "31%",
+      "51%",
+      "91%"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Psychology is the science of behavior and mind.",
+      "answer": true
+    },
+    [
+      "What is the mass number of the most abundant isotope of carbon?",
+      "12",
+      "14",
+      "16",
+      "10"
+    ],
+    [
+      "What does the letter 'S' stand for in 'NASA'?",
+      "Space",
+      "Science",
+      "Society",
+      "Star"
+    ],
+    [
+      "Which of these elements is a metalloid?",
+      "Antimony",
+      "Tin",
+      "Bromine",
+      "Rubidium"
+    ],
+    [
+      "What is the common name of the chemical compound \"dihydrogen monoxide\"?",
+      "Water",
+      "Methane",
+      "Ammonia",
+      "Laughing Gas"
+    ],
+    [
+      "What is the SI base unit of thermodynamic temperature?",
+      "Kelvin",
+      "Fahrenheit",
+      "Celsius",
+      "Rankine"
+    ],
+    [
+      "What is the outermost solid layer of Earth, immediately above the mantle?",
+      "Crust",
+      "Exosphere",
+      "Mantle",
+      "Outer Core"
+    ],
+    [
+      "Which scientists was the element curium named after?",
+      "Marie and Pierre Curie",
+      "The Curiosity Rover",
+      "Curious George",
+      "Stephen Curry"
+    ],
+    [
+      "Who formulated the law of universal gravitation in the Principia?",
+      "Sir Isaac Newton",
+      "Galileo Galilei",
+      "Charles Darwin",
+      "Albert Einstein"
+    ],
+    [
+      "Which type of rock is created by intense heat AND pressure?",
+      "Metamorphic",
+      "Sedimentary",
+      "Igneous",
+      "Diamond"
+    ],
+    [
+      "Which cellular structures translate messenger RNA into proteins?",
+      "Ribosomes",
+      "Nuclei",
+      "Lysosomes",
+      "Mitochondria"
+    ],
+    [
+      "Which noble gas has the lowest atomic number?",
+      "Helium",
+      "Neon",
+      "Argon",
+      "Krypton"
+    ],
+    [
+      "What is the atomic number of plutonium?",
+      "94",
+      "92",
+      "96",
+      "98"
+    ],
+    [
+      "In a healthy adult, which vessel carries oxygen-poor blood from the heart to the lungs?",
+      "Pulmonary Artery",
+      "Pulmonary Vein",
+      "Aorta",
+      "Coronary Artery"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Table salt consists entirely of sodium.",
+      "answer": false
+    },
+    [
+      "What is the unit of electrical resistance?",
+      "Ohm",
+      "Mho",
+      "Tesla",
+      "Joule"
+    ]
+  ]
+}

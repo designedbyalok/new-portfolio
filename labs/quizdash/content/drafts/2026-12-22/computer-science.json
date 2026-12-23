@@ -1,0 +1,271 @@
+{
+  "id": "computer-science",
+  "title": "Computers",
+  "category": "Science",
+  "color": "#70a4ff",
+  "intro": "Decode common computing terms, programming languages and hardware.",
+  "examples": [
+    [
+      "What is the name of Layer 7 of the OSI model?",
+      "Application"
+    ],
+    [
+      "How many kilobytes are in one gigabyte using decimal units?",
+      "1,000,000"
+    ]
+  ],
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    {
+      "kind": "truefalse",
+      "prompt": "Linus Torvalds first released the Linux kernel in 1991.",
+      "answer": true
+    },
+    [
+      "In networking, what does OSPF stand for?",
+      "Open Shortest Path First",
+      "Order State Part First",
+      "Order Sense Ping Find",
+      "Open Signal Path Finder"
+    ],
+    [
+      "Which programming language shares its name with an island in Indonesia?",
+      "Java",
+      "Python",
+      "C",
+      "Jakarta"
+    ],
+    [
+      "On Twitter, what was the original character limit for a Tweet?",
+      "140",
+      "120",
+      "160",
+      "100"
+    ],
+    [
+      "How many different bit patterns are possible in an eight-bit byte?",
+      "256",
+      "8",
+      "1",
+      "1024"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Python originated as a modified version of JavaScript.",
+      "answer": false
+    },
+    [
+      "HTML is what type of language?",
+      "Markup Language",
+      "Macro Language",
+      "Programming Language",
+      "Scripting Language"
+    ],
+    [
+      "In web design, what does CSS stand for?",
+      "Cascading Style Sheets",
+      "Counter Strike: Source",
+      "Corrective Style Sheet",
+      "Computer Style Sheet"
+    ],
+    [
+      "How many bits make up a modern byte?",
+      "8",
+      "1",
+      "2",
+      "64"
+    ],
+    [
+      "What does the computer software acronym JVM stand for?",
+      "Java Virtual Machine",
+      "Java Vendor Machine",
+      "Java Visual Machine",
+      "Just Virtual Machine"
+    ],
+    [
+      "What is the code name for the mobile operating system Android 7.0?",
+      "Nougat",
+      "Ice Cream Sandwich",
+      "Jelly Bean",
+      "Marshmallow"
+    ],
+    [
+      "What is the domain name for the country Tuvalu?",
+      ".tv",
+      ".tu",
+      ".tt",
+      ".tl"
+    ],
+    [
+      "Which language was Node.js originally designed to run outside the browser?",
+      "JavaScript",
+      "Java",
+      "Java Source",
+      "Joomla Source Code"
+    ],
+    [
+      "Which version control system did Linus Torvalds create in 2005?",
+      "Git",
+      "Subversion",
+      "Mercurial",
+      "CVS"
+    ],
+    [
+      "What does LTS stand for in the software market?",
+      "Long Term Support",
+      "Long Taco Service",
+      "Ludicrous Transfer Speed",
+      "Ludicrous Turbo Speed"
+    ],
+    [
+      "In computing, what does LAN stand for?",
+      "Local Area Network",
+      "Long Antenna Node",
+      "Light Access Node",
+      "Land Address Navigation"
+    ],
+    [
+      "Which SQL keyword is used to fetch data from a database?",
+      "SELECT",
+      "INDEX",
+      "VALUES",
+      "EXEC"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The first web browser was created at CERN.",
+      "answer": true
+    },
+    [
+      "Which language powers the Rails framework used to build the original GitHub website?",
+      "Ruby",
+      "JavaScript",
+      "Python",
+      "Lua"
+    ],
+    [
+      "Which comedy troupe inspired the name Python?",
+      "Monty Python",
+      "The Kids in the Hall",
+      "The Goodies",
+      "The Three Stooges"
+    ],
+    [
+      "Which company employed Brendan Eich when he created JavaScript?",
+      "Netscape",
+      "Microsoft",
+      "Sun Microsystems",
+      "IBM"
+    ],
+    [
+      ".rs is the top-level domain for what country?",
+      "Serbia",
+      "Romania",
+      "Russia",
+      "Rwanda"
+    ],
+    [
+      "About how many Apple I computers were sold?",
+      "200",
+      "100",
+      "500",
+      "1000"
+    ],
+    [
+      "What does the acronym CDN stand for in terms of networking?",
+      "Content Delivery Network",
+      "Content Distribution Network",
+      "Computational Data Network",
+      "Compressed Data Network"
+    ],
+    [
+      "Which of the following is a personal computer made by the Japanese company Fujitsu?",
+      "FM-7",
+      "PC-9801",
+      "Xmillennium",
+      "MSX"
+    ],
+    [
+      "The teapot often seen in many 3D modeling applications is called what?",
+      "Utah Teapot",
+      "Pixar Teapot",
+      "3D Teapot",
+      "Tennessee Teapot"
+    ],
+    [
+      "On which computer hardware device is the BIOS chip located?",
+      "Motherboard",
+      "Hard Disk Drive",
+      "Central Processing Unit",
+      "Graphics Processing Unit"
+    ],
+    [
+      "What is the name of the default theme that is installed with Windows XP?",
+      "Luna",
+      "Neptune",
+      "Whistler",
+      "Bliss"
+    ],
+    [
+      "Which internet company began life as an online bookstore called 'Cadabra'?",
+      "Amazon",
+      "eBay",
+      "Overstock",
+      "Shopify"
+    ],
+    [
+      "Which Charles Babbage machine did Ada Lovelace write notes about?",
+      "Analytical Engine",
+      "Colossus",
+      "ENIAC",
+      "Scheutz engine"
+    ],
+    [
+      "Which of these programming languages is a low-level language?",
+      "Assembly",
+      "Python",
+      "C#",
+      "Pascal"
+    ],
+    [
+      "What does the U in USB stand for?",
+      "Universal",
+      "Unified",
+      "Uniform",
+      "Unidirectional"
+    ],
+    [
+      "What does the 'S' in the RSA encryption algorithm stand for?",
+      "Shamir",
+      "Secure",
+      "Schottky",
+      "Stable"
+    ],
+    [
+      "What does AD stand for in relation to Windows Operating Systems?",
+      "Active Directory",
+      "Alternative Drive",
+      "Automated Database",
+      "Active Department"
+    ],
+    [
+      "Which programming language was developed by Sun Microsystems in 1995?",
+      "Java",
+      "Python",
+      "Solaris OS",
+      "C++"
+    ],
+    [
+      "How many bytes are in a single Kibibyte?",
+      "1024",
+      "2400",
+      "1000",
+      "1240"
+    ]
+  ],
+  "cover": "art/computer-science.webp",
+  "credit": "Laptop (Fluent Emoji 3D) by Microsoft Corporation (MIT)"
+}

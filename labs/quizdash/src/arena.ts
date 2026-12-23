@@ -1,15 +1,20 @@
-import { deck, topics, questionId, type Topic } from './questions'
+import { deck, topics, questionId, questionHash, visible as shown, readPick, isCorrect, roundWinner, CLASSIC, ALL_KINDS, type Topic, type Pick } from './questions'
+import { PROTOCOL, MIN_PROTOCOL, AVATARS, type ExitKind } from './protocol'
+import { limiter } from './session'
 
 type Send = (msg: unknown) => void
 export interface Client {
   send: Send
   player?: Player
+  close?: () => void
+  limit?: ReturnType<typeof limiter>
 }
 type Player = {
   name: string, avatar: number, token: string, client?: Client, room: Room,
-  away?: number, bot?: boolean, again?: boolean, score: number
+  away?: number, bot?: boolean, again?: boolean, score: number,
+  /** Protocol the player's client speaks; 2 and up can answer the new question formats. */
+  v: number
 }
-type Pick = { choice: number, time: number }
 type Round = ReturnType<typeof deck>[number] & { picks: (Pick | null)[], winner: number }
 interface Room {
   id: string
@@ -23,7 +28,17 @@ interface Room {
   botAt: number
   turn: number
   rounds: Round[]
+  /** Compact hashes and IDs seen by players in this room so repeats are avoided across matches and rematches. */
+  seen: Set<string>
   closed?: boolean
+}
+const MAX_SEEN = 120
+function addSeen(target: Set<string>, raw: unknown) {
+  if (!Array.isArray(raw)) return
+  for (const item of raw) {
+    if (target.size >= MAX_SEEN * 2) break
+    if (typeof item === 'string' && /^[0-9a-z]{1,8}$/.test(item)) target.add(item)
+  }
 }
 const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 const code = () => Array.from(crypto.getRandomValues(new Uint8Array(5)), v => alphabet[v % 32]).join('')
@@ -33,16 +48,20 @@ export class Arena {
   rooms = new Map<string, Room>()
   constructor(private now = Date.now) {}
 
-  private add(room: Room, client: Client | undefined, name: string, avatar: number) {
-    const player: Player = { name, avatar, token: crypto.randomUUID(), client, room, score: 0, bot: !client }
+  private add(room: Room, client: Client | undefined, name: string, avatar: number, v = PROTOCOL) {
+    const player: Player = { name, avatar, token: crypto.randomUUID(), client, room, score: 0, bot: !client, v }
     room.players.push(player)
     if (client) client.player = player
   }
 
   private start(room: Room) {
     room.id = crypto.randomUUID()
-    room.rounds = deck(room.topic, room.size, room.rounds.map(questionId))
+    for (const q of room.rounds) { room.seen.add(questionId(q)); room.seen.add(questionHash(q)) }
+    // New formats only when every person in the room has an app that can answer them.
+    const kinds = room.players.every(p => p.bot || p.v >= 2) ? ALL_KINDS : CLASSIC
+    room.rounds = deck(room.topic, room.size, [...room.seen], kinds)
       .map(q => ({ ...q, picks: [null,null], winner: -1 }))
+    for (const q of room.rounds) { room.seen.add(questionId(q)); room.seen.add(questionHash(q)) }
     room.turn = 0
     room.phase = 'ready'
     room.until = this.now() + 3200
@@ -57,23 +76,24 @@ export class Arena {
     const summary = players.map(({name, avatar, score, bot, again, away}) =>
       ({ name, avatar, score, bot, again, away: away != null }))
     players.forEach((p, me) => p.client?.send({
-      type: 'state', id, phase, mode, size, topic, turn, players: summary, me,
+      type: 'state', v: PROTOCOL, id, phase, mode, size, topic, turn, players: summary, me,
       code: room.code, token: p.token, left: until - this.now(),
       locked: visible ? q.picks.map(Boolean) : [],
       preload: phase==='ready' ? room.rounds.flatMap(q=>q.image ? [q.image] : []).sort() : undefined,
       choice: visible ? q.picks[me]?.choice : undefined,
-      question: visible ? { topic: q.topic, prompt: q.prompt, options: q.options, image:q.image, alt:q.alt } : undefined,
+      answered: visible ? Boolean(q.picks[me]) : undefined,
+      question: visible ? shown(q) : undefined,
       results: room.rounds.slice(0, turn + Number(phase === 'reveal' || phase === 'end')),
       closed: room.closed
     }))
   }
 
-  private drop(room: Room, reason: string) {
+  private drop(room: Room, kind: ExitKind, reason: string) {
     this.rooms.delete(room.code)
     for (const p of room.players) {
       if (p.client) {
         p.client.player = undefined
-        p.client.send({type:'exit', reason})
+        p.client.send({type:'exit', kind, reason, v:PROTOCOL})
       }
     }
   }
@@ -89,7 +109,7 @@ export class Arena {
       if (room.players.every(other => !other.client)) this.rooms.delete(room.code)
       else this.update(room)
     } else if (quit || room.phase === 'waiting' && room.mode === 'random') {
-      this.drop(room, 'Your opponent left the match.')
+      this.drop(room, 'opponent-left', 'Your opponent left the match.')
     } else {
       p.away = this.now()
       this.update(room)
@@ -97,19 +117,31 @@ export class Arena {
   }
 
   receive(client: Client, raw: string) {
-    if (raw.length > 1024) return
+    const fail = (kind: ExitKind, reason: string) => client.send({type:'exit', kind, reason, v:PROTOCOL})
+    if (client.limit && !client.limit.take()) {
+      if (client.limit.abusive) {
+        this.disconnect(client, true)
+        fail('rate', 'Too many messages. Please reconnect.')
+        client.close?.()
+      }
+      return
+    }
+    if (raw.length > 2048) return
     let msg
     try { msg = JSON.parse(raw) } catch { return }
     if (!msg || typeof msg !== 'object') return
-    const fail = (reason: string) => client.send({type:'exit', reason})
+    // The web client ships with the server and sends no version. Apps must send v.
+    if (msg.v !== undefined && !(Number.isInteger(msg.v) && msg.v >= MIN_PROTOCOL))
+      return fail('update', 'Please update Quizdash to keep playing.')
     const player = client.player
     if (!player) {
       const name = String(msg.name || '').trim().slice(0,18) || 'Player'
-      const avatar = Number.isInteger(msg.avatar) && msg.avatar >= 0 && msg.avatar < 6 ? msg.avatar : 0
+      const version = Number.isInteger(msg.v) ? msg.v : 1
+      const avatar = Number.isInteger(msg.avatar) && msg.avatar >= 0 && msg.avatar < AVATARS ? msg.avatar : 0
       if (msg.action === 'resume') {
         const room = this.rooms.get(msg.code)
         const p = room?.players.find(p => !p.bot && p.token === msg.token)
-        if (!p || !room) return fail('This match is no longer available.')
+        if (!p || !room) return fail('unavailable', 'This match is no longer available.')
         if (p.client) p.client.player = undefined
         client.player = p
         p.client = client
@@ -119,31 +151,33 @@ export class Arena {
       if (msg.action === 'join') {
         const room = this.rooms.get(msg.code)
         if (!room || room.mode !== 'private' || room.phase !== 'waiting' || !room.players[0].client)
-          return fail('Room unavailable. Check the code or ask for a new link.')
-        if (msg.topic && msg.topic!==room.topic) return fail('This link no longer matches the room.')
-        this.add(room,client,name,avatar)
+          return fail('unavailable', 'Room unavailable. Check the code or ask for a new link.')
+        if (msg.topic && msg.topic!==room.topic) return fail('mismatch', 'This link no longer matches the room.')
+        addSeen(room.seen, msg.seen)
+        this.add(room,client,name,avatar,version)
         return this.start(room)
       }
       if (msg.action !== 'create') return
       const {mode,topic,size} = msg
       if (!['random','private','bot'].includes(mode) || ![5,7,10].includes(size) ||
-        !(topic === 'mixed' || topics.includes(topic))) return fail('Choose a topic and match length.')
+        !(topic === 'mixed' || topics.includes(topic))) return fail('invalid', 'Choose a topic and match length.')
       if (mode === 'random') {
         const matches = [...this.rooms.values()].filter(r => r.phase === 'waiting' &&
           r.mode === mode && r.topic === topic && r.size === size && r.players[0].client)
         if (matches.length) {
           const room = matches[Math.floor(Math.random() * matches.length)]
-          this.add(room,client,name,avatar)
+          this.add(room,client,name,avatar,version)
           return this.start(room)
         }
       }
-      if (this.rooms.size >= 500) return fail('All rooms are busy. Try again shortly.')
+      if (this.rooms.size >= 500) return fail('busy', 'All rooms are busy. Try again shortly.')
       let key = code()
       while (this.rooms.has(key)) key = code()
       const room: Room = { id: crypto.randomUUID(), code:key, phase:'waiting', mode, topic, size,
-        turn:0, players:[], rounds:[], until:this.now()+600000, botAt:Infinity }
+        turn:0, players:[], rounds:[], seen: new Set(), until:this.now()+600000, botAt:Infinity }
+      addSeen(room.seen, msg.seen)
       this.rooms.set(key,room)
-      this.add(room,client,name,avatar)
+      this.add(room,client,name,avatar,version)
       if (mode === 'bot') return this.practice(room)
       return this.update(room)
     }
@@ -153,14 +187,20 @@ export class Arena {
     if (msg.id !== room.id) return
     if (msg.action === 'practice' && room.phase === 'waiting' && room.mode === 'random')
       return this.practice(room)
+    if (msg.action === 'cancelAgain' && room.phase === 'end' && !room.closed) {
+      player.again = false
+      return this.update(room)
+    }
     if (msg.action === 'again' && room.phase === 'end' && !room.closed) {
       player.again = true
       if (room.players.every(p => p.again || p.bot)) return this.start(room)
       return this.update(room)
     }
-    if (msg.action === 'pick' && room.phase === 'play' && msg.turn === room.turn &&
-        Number.isInteger(msg.choice) && msg.choice >= 0 && msg.choice <= 3 && this.now() < room.until)
-      this.pick(room,room.players.indexOf(player),msg.choice)
+    if (msg.action === 'pick' && room.phase === 'play' && msg.turn === room.turn && this.now() < room.until) {
+      const q = room.rounds[room.turn]
+      const pick = readPick(q, msg, duration - (room.until - this.now()))
+      if (pick) this.pick(room, room.players.indexOf(player), pick)
+    }
   }
 
   private practice(room: Room) {
@@ -169,17 +209,19 @@ export class Arena {
     this.start(room)
   }
 
-  private pick(room: Room, index: number, choice: number) {
+  private pick(room: Room, index: number, pick: Pick) {
     const q = room.rounds[room.turn]
-    if (q.picks[index]) return
-    q.picks[index] = { choice, time: duration - (room.until - this.now()) }
-    if (choice === q.key && q.winner === -1) q.winner = index
+    if (q.picks[index] || !pick) return
+    q.picks[index] = pick
+    // First correct arrival wins, except estimates, which go to the closest guess at reveal.
+    if (q.kind !== 'estimate' && q.winner === -1 && isCorrect(q, pick)) q.winner = index
     if (q.picks.every(Boolean)) this.reveal(room)
     else this.update(room)
   }
 
   private reveal(room: Room) {
     const q = room.rounds[room.turn]
+    if (q.kind === 'estimate') q.winner = roundWinner(q, q.picks[0], q.picks[1])
     if (q.winner >= 0) room.players[q.winner].score++
     room.phase = 'reveal'
     room.until = this.now() + 2200
@@ -190,17 +232,16 @@ export class Arena {
     const now = this.now()
     for (const room of this.rooms.values()) {
       if (room.phase !== 'end' && room.players.some(p => p.away != null && now - p.away > 15000)) {
-        this.drop(room,'A player disconnected. Match cancelled.')
+        this.drop(room,'disconnected','A player disconnected. Match cancelled.')
         continue
       }
       if (room.phase === 'play' && now >= room.botAt && now < room.until) {
         room.botAt = Infinity
-        const {key} = room.rounds[room.turn]
-        this.pick(room,1,Math.random() < 0.65 ? key : (key + 1 + Math.floor(Math.random()*3)) % 4)
+        this.pick(room, 1, botPick(room.rounds[room.turn], duration - (room.until - now)))
       }
       if (now < room.until) continue
       if (room.phase === 'waiting' || room.phase === 'end') {
-        this.drop(room,'Room expired.')
+        this.drop(room,'expired','Room expired.')
       } else if (room.phase === 'play') {
         this.reveal(room)
       } else if (room.phase === 'reveal' && room.turn === room.size - 1) {
@@ -214,6 +255,29 @@ export class Arena {
         room.botAt = room.mode === 'bot' ? now + 1900 + Math.random()*3700 : Infinity
         this.update(room)
       }
+    }
+  }
+}
+
+/** Dash's answer: right about two times in three, with plausible misses for each format. */
+function botPick(q: Round, time: number): Pick {
+  const right = Math.random() < 0.65
+  switch (q.kind) {
+    case 'choice':
+    case 'truefalse': {
+      const n = q.options.length, key = q.key as number
+      return { choice: right ? key : (key + 1 + Math.floor(Math.random() * (n - 1))) % n, time }
+    }
+    case 'estimate': {
+      const range = q.max! - q.min!, key = q.key as number
+      const miss = (Math.random() - 0.5) * range * (right ? 0.04 : 0.35)
+      const value = Math.min(q.max!, Math.max(q.min!, Math.round((key + miss) / q.step!) * q.step!))
+      return { value, time }
+    }
+    case 'order': {
+      const order = [...(q.key as number[])]
+      if (!right) { const i = Math.floor(Math.random() * (order.length - 1)); [order[i], order[i + 1]] = [order[i + 1], order[i]] }
+      return { order, time }
     }
   }
 }

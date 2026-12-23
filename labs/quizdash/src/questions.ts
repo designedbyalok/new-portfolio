@@ -2,12 +2,51 @@ import {packs} from './packs'
 import type {Pack} from '../scripts/library'
 
 export type Topic = string
+/** choice: pick one of four. truefalse: swipe true or false. estimate: slide to a number. order: tap items in order. */
+export type Kind = 'choice' | 'truefalse' | 'estimate' | 'order'
+export const CLASSIC: Kind[] = ['choice']
+export const ALL_KINDS: Kind[] = ['choice', 'truefalse', 'estimate', 'order']
+
 export interface Question {
-  topic:string
-  prompt:string
-  options:string[]
-  image?:string
-  alt?:string
+  topic: string
+  kind: Kind
+  prompt: string
+  /** choice: four answers, correct first. truefalse: True, False. order: items in the correct order. */
+  options: string[]
+  image?: string
+  alt?: string
+  /** truefalse: index of the right option. estimate: the number. */
+  answer?: number
+  min?: number
+  max?: number
+  step?: number
+  unit?: string
+  tolerance?: number
+  /** order: what the first and last positions mean, such as Closest and Farthest. */
+  labels?: [string, string]
+}
+
+/** A player's answer. Which field is set depends on the question kind. */
+export type Pick = { choice?: number, value?: number, order?: number[], time: number } | null
+
+function normalize(topic: string, row: any): Question {
+  if (Array.isArray(row)) {
+    const [prompt, ...options] = row
+    return { topic, kind: 'choice', prompt, options }
+  }
+  switch (row.kind) {
+    case 'truefalse':
+      return { topic, kind: 'truefalse', prompt: row.prompt, options: ['True', 'False'], answer: row.answer ? 0 : 1 }
+    case 'estimate': {
+      const step = row.step ?? 1
+      return { topic, kind: 'estimate', prompt: row.prompt, options: [], answer: row.answer, min: row.min, max: row.max,
+               step, unit: row.unit ?? '', tolerance: row.tolerance ?? Math.max(step, Math.round((row.max - row.min) * 0.02)) }
+    }
+    case 'order':
+      return { topic, kind: 'order', prompt: row.prompt, options: row.items, labels: row.labels ?? ['First', 'Last'] }
+    default:
+      return { topic, kind: 'choice', prompt: row.prompt, options: row.options, image: row.image, alt: row.alt }
+  }
 }
 
 export const topics = packs.map(p=>p.id)
@@ -15,11 +54,7 @@ const byTopic = new Map<string,Question[]>()
 const byCategory = new Map<string,string[]>()
 for(const pack of packs as Pack[]) {
   const {id,category,spoilers,questions} = pack
-  byTopic.set(id,questions.map(row=>{
-    if(!Array.isArray(row)) return {topic:id,...row}
-    const [prompt,...options] = row
-    return {topic:id,prompt,options}
-  }))
+  byTopic.set(id, questions.map(row => normalize(id, row)))
   // Keep spoiler-heavy quizzes opt-in and avoid weighting large categories more.
   if (!spoilers) {
     const group = byCategory.get(category) ?? []
@@ -36,7 +71,17 @@ export function shuffled<T>(input:T[]):T[] {
   }
   return out
 }
-export const questionId = (q:Question)=>q.image || q.prompt
+export const questionId = (q:{image?:string, prompt:string})=>q.image || q.prompt
+/** Compact deterministic hash (FNV-1a base36) shared with the browser for seen-question tracking. */
+export function questionHash(q:{image?:string, prompt:string}):string {
+  const s = questionId(q)
+  let h = 0x811c9dc5
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i)
+    h = Math.imul(h, 0x01000193)
+  }
+  return (h >>> 0).toString(36)
+}
 
 function mixedOrder() {
   const groups = shuffled([...byCategory.values()]).map(ids=>shuffled(ids))
@@ -48,16 +93,117 @@ function mixedOrder() {
   return order
 }
 
-export function deck(topic: Topic, size:number, recent:string[] = []) {
+/** A question as played: options shown in random order, with the key for scoring. */
+function deal(q: Question) {
+  switch (q.kind) {
+    case 'choice': {
+      const options = shuffled(q.options)
+      return { ...q, options, key: options.indexOf(q.options[0]) as number | number[] }
+    }
+    case 'order': {
+      const options = shuffled(q.options)
+      // The correct sequence, as indexes into the shuffled options.
+      return { ...q, options, key: q.options.map(item => options.indexOf(item)) as number | number[] }
+    }
+    default:
+      return { ...q, key: q.answer as number | number[] }
+  }
+}
+
+/**
+ * Questions for a match. `kinds` lists the formats every player can answer; when more than
+ * plain choice is allowed, one or two of the new formats are mixed in so each match has variety.
+ */
+export function deck(topic: Topic, size:number, recent:string[] = [], kinds: Kind[] = CLASSIC) {
   const order = topic==='mixed' ? mixedOrder() : [topic]
   const used = new Set<string>(), prior = new Set(recent)
-  return Array.from({length:size},(_,i)=>{
-    const candidates = byTopic.get(order[i%order.length])!.filter(q=>!used.has(questionId(q)))
-    const fresh = candidates.filter(q=>!prior.has(questionId(q)))
-    const pool = fresh.length ? fresh : candidates
-    const q = pool[Math.floor(Math.random()*pool.length)]
+  const allowed = (q: Question) => kinds.includes(q.kind)
+  const pickFrom = (pool: Question[]) => {
+    const fresh = pool.filter(q=>!prior.has(questionId(q)) && !prior.has(questionHash(q)))
+    const from = fresh.length ? fresh : pool
+    return from[Math.floor(Math.random()*from.length)]
+  }
+  const chosen = Array.from({length:size},(_,i)=>{
+    const candidates = byTopic.get(order[i%order.length])!.filter(q=>allowed(q) && !used.has(questionId(q)))
+    const q = pickFrom(candidates)
     used.add(questionId(q))
-    const options=shuffled(q.options)
-    return {...q,options,key:options.indexOf(q.options[0])}
+    return q
   })
+  if (kinds.length > 1) {
+    const want = specialsOverride ?? (size >= 7 ? 2 : 1)
+    let have = chosen.filter(q => q.kind !== 'choice').length
+    for (const i of shuffled([...chosen.keys()])) {
+      if (have >= want) break
+      if (chosen[i].kind !== 'choice') continue
+      const specials = byTopic.get(order[i % order.length])!.filter(q => q.kind !== 'choice' && allowed(q) && !used.has(questionId(q)))
+      if (!specials.length) continue
+      const q = pickFrom(specials)
+      used.delete(questionId(chosen[i]))
+      used.add(questionId(q))
+      chosen[i] = q
+      have++
+    }
+  }
+  return chosen.map(deal)
+}
+
+export type Dealt = ReturnType<typeof deal>
+
+/** Local testing only (the Bun server's QD_SPECIALS): how many new-format questions per match. */
+let specialsOverride: number | null = null
+export function setSpecialsForTesting(n: number | null) { specialsOverride = n }
+
+/** What a player sees: never the answer. */
+export function visible(q: Dealt) {
+  const {topic, kind, prompt, options, image, alt, min, max, step, unit, labels} = q
+  return {topic, kind, prompt, options, image, alt, min, max, step, unit, labels}
+}
+
+/** Checks a submitted answer has the right shape for its question, or returns null. */
+export function readPick(q: Dealt, msg: any, time: number): Pick {
+  switch (q.kind) {
+    case 'choice':
+    case 'truefalse': {
+      const n = q.kind === 'choice' ? 4 : 2
+      return Number.isInteger(msg.choice) && msg.choice >= 0 && msg.choice < n ? { choice: msg.choice, time } : null
+    }
+    case 'estimate':
+      return typeof msg.value === 'number' && Number.isFinite(msg.value) && msg.value >= q.min! && msg.value <= q.max!
+        ? { value: msg.value, time } : null
+    case 'order': {
+      const o = msg.order
+      const n = q.options.length
+      return Array.isArray(o) && o.length === n && new Set(o).size === n && o.every((i: unknown) => Number.isInteger(i) && (i as number) >= 0 && (i as number) < n)
+        ? { order: o, time } : null
+    }
+  }
+}
+
+export function isCorrect(q: Dealt, p: Pick): boolean {
+  if (!p) return false
+  switch (q.kind) {
+    case 'choice':
+    case 'truefalse': return p.choice === q.key
+    case 'estimate': return p.value != null && Math.abs(p.value - (q.key as number)) <= q.tolerance!
+    case 'order': return !!p.order && (q.key as number[]).every((v, i) => p.order![i] === v)
+  }
+}
+
+/**
+ * Who wins the point. Estimates go to the closer guess (if it's within a quarter of the range);
+ * everything else to the correct answer, the faster one if both are correct. -1 for nobody.
+ */
+export function roundWinner(q: Dealt, a: Pick, b: Pick): number {
+  if (q.kind === 'estimate') {
+    const reach = (q.max! - q.min!) * 0.25
+    const dist = (p: Pick) => p?.value == null ? Infinity : Math.abs(p.value - (q.key as number))
+    const da = dist(a), db = dist(b)
+    if (Math.min(da, db) > reach) return -1
+    if (da !== db) return da < db ? 0 : 1
+    if (!a || !b) return -1
+    return a.time < b.time ? 0 : b.time < a.time ? 1 : -1
+  }
+  const ca = isCorrect(q, a), cb = isCorrect(q, b)
+  if (ca && cb) return a!.time < b!.time ? 0 : b!.time < a!.time ? 1 : -1
+  return ca ? 0 : cb ? 1 : -1
 }

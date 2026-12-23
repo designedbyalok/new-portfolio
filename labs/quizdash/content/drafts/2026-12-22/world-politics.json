@@ -1,0 +1,108 @@
+{
+  "extends": "world-politics",
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    [
+      "How many voting seats are in the US House of Representatives?",
+      "435",
+      "260",
+      "415",
+      "50"
+    ],
+    [
+      "Which country did Augusto Pinochet rule from 1973 to 1990?",
+      "Chile",
+      "Ethiopia",
+      "Indonesia",
+      "Nicaragua"
+    ],
+    [
+      "Which US senator spoke for over 24 hours against the Civil Rights Act of 1957?",
+      "Strom Thurmond",
+      "Roy Blunt",
+      "John Barrasso",
+      "Chuck Schumer"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "A majority of voters chose to stay in the EU in the UK’s 2016 referendum.",
+      "answer": false
+    },
+    [
+      "Which document established the United Nations in 1945?",
+      "UN Charter",
+      "Universal Declaration of Human Rights",
+      "Treaty of Rome",
+      "Geneva Convention"
+    ],
+    [
+      "Which of the following Argentinian presidents was elected in 2015?",
+      "Mauricio Macri",
+      "Cristina Fernandez de Kirchner",
+      "Nestor Kirchner",
+      "Juan Domingo Peron"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Denmark has a monarch.",
+      "answer": true
+    },
+    [
+      "Which of these was an official candidate in the 2017 British General Election?",
+      "Lord Buckethead",
+      "James Francis",
+      "Robert Wimbledon",
+      "Sir Crumpetsby"
+    ],
+    [
+      "Which nation joined NATO as its 29th member in 2017?",
+      "Montenegro",
+      "Estonia",
+      "Andorra",
+      "Iceland"
+    ],
+    [
+      "Which Polynesian island kingdom is a constitutional monarchy?",
+      "Tonga",
+      "Palau",
+      "Fiji",
+      "Kiribati"
+    ],
+    [
+      "What was the nickname of Louisiana governor Huey Long?",
+      "The Kingfish",
+      "The Champ",
+      "The Hoot Owl",
+      "The Oracle"
+    ],
+    [
+      "Which West Virginia senator served in the US Senate from 1959 to 2010?",
+      "Robert Byrd",
+      "Daniel Inouye",
+      "Strom Thurmond",
+      "Joe Biden"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The State of Queensland, Australia voted NO to a referendum for daylight savings in 1992.",
+      "answer": true
+    },
+    [
+      "Which father and son both served as Canadian prime minister?",
+      "Pierre and Justin Trudeau",
+      "Brian and Ben Mulroney",
+      "Lester and Geoffrey Pearson",
+      "John and Ben Diefenbaker"
+    ],
+    [
+      "What year did the effort to deploy the Common Core State Standards (CCSS) in the US begin?",
+      "2009",
+      "2012",
+      "2006",
+      "1997"
+    ]
+  ]
+}

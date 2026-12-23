@@ -1,0 +1,4086 @@
+{
+  "id": "film-cast",
+  "title": "Movie roles",
+  "category": "Movies",
+  "color": "#ff729e",
+  "intro": "Recognize a film from a role, or name the performer who brought it to life.",
+  "examples": [
+    [
+      "In the Super Mario Bros. Movie (2023), who plays Toad?",
+      "Keegan-Michael Key"
+    ],
+    [
+      "Who plays protagonist Ethan Hunt in the \"Mission: Impossible\" film-series?",
+      "Tom Cruise"
+    ]
+  ],
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/movies",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    {
+      "kind": "truefalse",
+      "prompt": "Brandon Routh plays the titular character in the movie \"John Wick\".",
+      "answer": false
+    },
+    [
+      "Who plays the character of Po in the Kung Fu Panda movies?",
+      "Jack Black",
+      "Mirana Jonnes",
+      "McConahey Ramses",
+      "Jim Petersson"
+    ],
+    [
+      "Who played the lead role in Enter the Dragon (1973)?",
+      "Bruce Lee",
+      "Jackie Chan",
+      "Jet Li",
+      "Yun-Fat Chow"
+    ],
+    [
+      "Who starred as Bruce Wayne and Batman in Tim Burton's 1989 movie \"Batman\"?",
+      "Michael Keaton",
+      "George Clooney",
+      "Val Kilmer",
+      "Adam West"
+    ],
+    [
+      "Who played Deputy Marshal Samuel Gerard in the 1993 film \"The Fugitive\"?",
+      "Tommy Lee Jones",
+      "Harrison Ford",
+      "Harvey Keitel",
+      "Martin Landau"
+    ],
+    [
+      "Who played the female lead in the 1933 film \"King Kong\"?",
+      "Fay Wray",
+      "Jean Harlow",
+      "Vivien Leigh",
+      "Mae West"
+    ],
+    [
+      "Who played Morpheus in The Matrix?",
+      "Laurence Fishburne",
+      "Samuel L. Jackson",
+      "Keanu Reeves",
+      "Hugo Weaving"
+    ],
+    [
+      "Who played Thanos in Avengers: Infinity War and Avengers: Endgame?",
+      "Josh Brolin",
+      "Tom Hiddleston",
+      "Adam Sandler",
+      "Sean Gunn"
+    ],
+    [
+      "Which former Star Trek actor directed Three Men and a Baby (1987)?",
+      "Leonard Nimoy",
+      "William Shatner",
+      "George Takei",
+      "James Doohan"
+    ],
+    [
+      "Who played Bruce Wayne in The Dark Knight (2008)?",
+      "Christian Bale",
+      "Ben Affleck",
+      "Robert Pattinson",
+      "Val Kilmer"
+    ],
+    [
+      "Ed Koch, the Mayor of New York in 1984, played himself in which Muppets movie?",
+      "The Muppets Take Manhattan",
+      "The Great Muppet Caper",
+      "The Muppet Christmas Carol",
+      "The Muppet Movie"
+    ],
+    [
+      "Who voiced Metalbeard in \"The Lego Movie\"?",
+      "Nick Offerman",
+      "Liam Neeson",
+      "Morgan Freeman",
+      "Will Arnet"
+    ],
+    [
+      "Who played Nemesis in Resident Evil: Apocalypse?",
+      "Matthew G. Taylor",
+      "Jason Dip",
+      "Eric Mabius",
+      "Jimmy Matts"
+    ],
+    [
+      "Which actor played the main character in the 1990 film \"Edward Scissorhands\"?",
+      "Johnny Depp",
+      "Clint Eastwood",
+      "Leonardo DiCaprio",
+      "Ben Stiller"
+    ],
+    [
+      "What is the name of the dog that played Toto in the 1939 film \"The Wizard of Oz\"?",
+      "Terry",
+      "Tommy",
+      "Teddy",
+      "Toto"
+    ],
+    [
+      "Who played the Cenobite called \"Pinhead\" in the original Hellraiser films?",
+      "Doug Bradley",
+      "Doug Jones",
+      "Doug Savant",
+      "Doug Benson"
+    ],
+    [
+      "Mark Wahlberg played the titular character of which 2008 video-game adaptation?",
+      "Max Payne",
+      "Alan Wake",
+      "Hitman",
+      "God Of War"
+    ],
+    [
+      "Which actor played Lieutenant Dan in Forrest Gump?",
+      "Gary Sinise",
+      "Tom Hanks",
+      "Mykelti Williamson",
+      "John Travolta"
+    ],
+    [
+      "Who played Freddy Krueger in the 2010 remake of A Nightmare on Elm Street?",
+      "Jackie Earle Haley",
+      "Tyler Mane",
+      "Derek Mears",
+      "Gunnar Hansen"
+    ],
+    [
+      "Who played Batman in Batman & Robin (1997)?",
+      "George Clooney",
+      "Michael Keaton",
+      "Val Kilmer",
+      "Christian Bale"
+    ],
+    [
+      "Who played Dr. Ellie Sattler in Jurassic Park?",
+      "Laura Dern",
+      "Julianne Moore",
+      "Geena Davis",
+      "Jodie Foster"
+    ],
+    [
+      "Who played Sgt. Gordon Elias in 'Platoon' (1986)?",
+      "Willem Dafoe",
+      "Charlie Sheen",
+      "Matt Damon",
+      "Johnny Depp"
+    ],
+    [
+      "In the 1971 film \"Willy Wonka & the Chocolate Factory\", who played Willy Wonka?",
+      "Gene Wilder",
+      "Shia LeBouf",
+      "Peter Ostrum",
+      "Johnny Depp"
+    ],
+    [
+      "Who voiced the Genie in Disney’s 1992 Aladdin?",
+      "Robin Williams",
+      "Eddie Murphy",
+      "Billy Crystal",
+      "Steve Martin"
+    ],
+    [
+      "Who played T’Challa in Black Panther (2018)?",
+      "Chadwick Boseman",
+      "Michael B. Jordan",
+      "Daniel Kaluuya",
+      "Winston Duke"
+    ],
+    [
+      "Which actress portrayed Dr. Grace Augustine in the James Cameron movie \"Avatar\"?",
+      "Sigourney Weaver",
+      "Jessica Chastain",
+      "Melissa Beckett",
+      "Alyssa Monroe"
+    ],
+    [
+      "Who played the young Rose in Titanic (1997)?",
+      "Kate Winslet",
+      "Gloria Stuart",
+      "Kate Beckinsale",
+      "Gwyneth Paltrow"
+    ],
+    [
+      "Who played Baron Victor Frankenstein in The Curse of Frankenstein (1957)?",
+      "Peter Cushing",
+      "Boris Karloff",
+      "Vincent Price",
+      "Lon Chaney Jr."
+    ],
+    [
+      "Which actor plays the character \"Tommy Jarvis\" in \"Friday the 13th: The Final Chapter\" (1984)?",
+      "Corey Feldman",
+      "Macaulay Culkin",
+      "Mel Gibson",
+      "Mark Hamill"
+    ],
+    [
+      "Who played the main Ken opposite Margot Robbie in Barbie (2023)?",
+      "Ryan Gosling",
+      "Ryan Reynolds",
+      "Chris Pine",
+      "Will Ferrell"
+    ],
+    [
+      "Which stand-up comedian voiced the talking parrot \"Iago\" in Disney's 1992 adaptation of Aladdin?",
+      "Gilbert Gottfried",
+      "Robin Williams",
+      "Pauly Shore",
+      "Jonathan Freeman"
+    ],
+    [
+      "Which famous singer was portrayed by actor Kevin Spacey in the 2004 biographical film \"Beyond the Sea\"?",
+      "Bobby Darin",
+      "Louis Armstrong",
+      "Frank Sinatra",
+      "Dean Martin"
+    ],
+    [
+      "Which 1958 movie starred Kirk Douglas and Tony Curtis as half-brothers Einar and Eric?",
+      "The Vikings",
+      "The Long Ships",
+      "Prince Valiant",
+      "Spartacus"
+    ],
+    [
+      "Which actor and martial artist starred as Colonel Guile in the 1994 action film adaptation of Street Fighter?",
+      "Jean-Claude Van Damme",
+      "Chuck Norris",
+      "Steven Seagal",
+      "Scott Adkins"
+    ],
+    [
+      "In the 1984 movie \"The Terminator\", what model number is the Terminator portrayed by Arnold Schwarzenegger?",
+      "T-800",
+      "I-950",
+      "T-888",
+      "T-1000"
+    ],
+    [
+      "Which retired American football quarterback played himself in 'Ace Ventura: Pet Detective' and 'Little Nicky'?",
+      "Dan Marino",
+      "John Elway",
+      "Tom Brady",
+      "Joe Montana"
+    ],
+    [
+      "Which movie did NOT feature the late actor John Candy?",
+      "Ghostbusters",
+      "Little Shop Of Horrors",
+      "Home Alone",
+      "Planes Trains and Automobiles"
+    ],
+    [
+      "Bela Lugosi was a Hungarian-American actor best known for his starring role of what 1931 horror film?",
+      "Count Dracula",
+      "Dr Frankenstein",
+      "Werewolf",
+      "The Creature from the Black Lagoon"
+    ],
+    [
+      "Who played Billy Jack in the popular series of movies?",
+      "Tom Laughlin",
+      "Tom Jones",
+      "Tom Selleck",
+      "Tom Cruise"
+    ],
+    [
+      "What actor portrayed Thomas Edward Lawrence in the 1962 movie Lawrence of Arabia?",
+      "Peter OToole",
+      "Alec Guinness",
+      "Anthony Quinn",
+      "Omar Sharif"
+    ],
+    [
+      "Who starred as Marshall Will Kane in High Noon?",
+      "Gary Cooper",
+      "John Wayne",
+      "James Arness",
+      "Clark Gable"
+    ],
+    [
+      "Who plays Big Worm in the film Friday?",
+      "Faizon Love",
+      "J. Hart",
+      "Bizarre",
+      "Terrence Howard"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Lee Marvin played Major John Reisman in the war drama The Dirty Dozen.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Thomas Lennon met actress and singer Kerri Kenney at a theater camp.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Actor Johnny Crawford was born March 26, 1947.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Mel Gibson starred in the movie Mad Max released in 1981.",
+      "answer": false
+    },
+    [
+      "Who portrayed gang leader Frank Miller in High Noon?",
+      "Ian MacDonald",
+      "Ian MacAllister",
+      "Ian McDonald",
+      "Ian Holm"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "U.S. hockey star Buzz Schneider was played by his own son in the movie Miracle.",
+      "answer": true
+    },
+    [
+      "Which actress played Old Rose in the 1997 movie Titanic?",
+      "Gloria Stuart",
+      "Kate Winslet",
+      "Gloria Esteban",
+      "Lynn Hollowell"
+    ],
+    [
+      "Who played Cochise in Broken Arrow?",
+      "Jeff Chandler",
+      "Kirk Douglas",
+      "Lon Chaney, Jr.",
+      "Jimmy Stewart"
+    ],
+    [
+      "Who portrays Elaine Harper Brewster in the 1944 movie Arsenic and Old Lace?",
+      "Priscilla Lane",
+      "Claudette Colbert",
+      "Ingrid Bergman",
+      "Katharine Hepburn"
+    ],
+    [
+      "What degree did actor Dax Shepard receive from UCLA?",
+      "in anthropology",
+      "in philosophy",
+      "in history",
+      "in sociology"
+    ],
+    [
+      "What movie portrays Oskar, a businessman looking to hire Jews during World War II?",
+      "Schindlers List",
+      "Crimes and Misdemeanors",
+      "The Great Dictator",
+      "Driving Miss Daisy"
+    ],
+    [
+      "In Operation Petticoat who portrayed Lt. (j.g.) Nicholas Holden?",
+      "Tony Curtis",
+      "Cary Grant",
+      "Dick Sargent",
+      "Gavin MacLeod"
+    ],
+    [
+      "What actor portrayed Paris in the 2004 movie Troy, based on Homer's Iliad?",
+      "Orlando Bloom",
+      "Brad Pitt",
+      "Sean Bean",
+      "Peter OToole"
+    ],
+    [
+      "Who stars as NYPD police officer John McClane in the hit movie Die Hard?",
+      "Bruce Willis",
+      "Tom Cruise",
+      "Harrison Ford",
+      "James Earl Jones"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The 2004 movie Dawn of the Dead starred Gaylen Ross and Ving Rhames.",
+      "answer": false
+    },
+    [
+      "What was the full name of the character played by Al Pacino in the movie Scarface?",
+      "Antoino Tony Montana",
+      "Tony Montana",
+      "Anthony Tony Montana",
+      "Ant Tony Montana"
+    ],
+    [
+      "Who portrays Ernst Stavro Blofeld in the 1969 movie On Her Majestys Secret Service?",
+      "Telly Savalas",
+      "John Gielgud",
+      "Lorne Greene",
+      "Peter Graves"
+    ],
+    [
+      "What actress plays Claire Redfield in Resident Evil: Extinction?",
+      "Ali Larter",
+      "Ashanti",
+      "Spencer Locke",
+      "Milla Jovovich"
+    ],
+    [
+      "What type of character did Tom Cruise portray in the 1985 fantasy movie Legend?",
+      "Hermit",
+      "Goblin",
+      "The Lord of Darkness",
+      "Knight"
+    ],
+    [
+      "Who played Jor-El, the biological father of Superman in the 1978 Superman movie?",
+      "Marlon Brando",
+      "Glenn Ford",
+      "Ned Beatty",
+      "Nelson Leigh"
+    ],
+    [
+      "Who plays Rosie in the movie Princess Protection Program?",
+      "Demi Lovato",
+      "Vanessa Hudgens",
+      "Miley Cyrus",
+      "Selena Gomez"
+    ],
+    [
+      "Who plays Alfred in the record breaking 2008 movie, The Dark Knight?",
+      "Michael Caine",
+      "Aaron Eckhart",
+      "Morgan Freeman",
+      "Heath Ledger"
+    ],
+    [
+      "Which two actors have played the Batman villain, Two-Face?",
+      "Tommy Lee Jones, Aaron Eckhart",
+      "Jack Nicholson, Tommy Lee Jones",
+      "Danny DeVito, Jim Carrey",
+      "Aaron Eckhart, Jim Carrey"
+    ],
+    [
+      "What actor starred as the character Che in the the 1996 movie Evita?",
+      "Antonio Banderas",
+      "Benjamin Bratt",
+      "Marc Anthony",
+      "George Clooney"
+    ],
+    [
+      "What actress played the part of Carrie White in the movie \"Carrie\"?",
+      "Sissy Spacek",
+      "Betty Buckley",
+      "Amy Irving",
+      "Piper Laurie"
+    ],
+    [
+      "Which one of these movies starred George Clooney, Brad Pitt and Frances McDormand?",
+      "Burn After Reading",
+      "Oceans Eleven",
+      "Thelma and Louise",
+      "Oceans Twelve"
+    ],
+    [
+      "What beautiful actress voices Juarez in G-Force?",
+      "Penelope Cruz",
+      "Cameron Diaz",
+      "America Ferrera",
+      "Jennifer Lopez"
+    ],
+    [
+      "What American actress stars in the 2009 romantic comedy movie The Ugly Truth?",
+      "Katherine Heigl",
+      "Ellen Pompeo",
+      "Sandra Bullock",
+      "Alicia Silverstone"
+    ],
+    [
+      "What actress voiced Princess Fiona in the Shrek movies?",
+      "Cameron Diaz",
+      "Julia Roberts",
+      "Jennifer Lopez",
+      "Catherine Zeta-Jones"
+    ],
+    [
+      "In the science fiction Soylent Green, who starred as Detective Robert Thorn?",
+      "Charlton Heston",
+      "Michael Diuglas",
+      "Kirk Douglas",
+      "Burt Lancaster"
+    ],
+    [
+      "Which actor said the line That's ok, I don't shop here?",
+      "Sylvester Stallone in Cobra",
+      "Nicholas Cage in Raising Arizona",
+      "Bruce Willis in Hudson Hawk",
+      "Warren Beatty in Bonnie and Clyde"
+    ],
+    [
+      "What actor was offered a role in the 2001 animated movie Shrek but turned it down?",
+      "Robin Williams",
+      "Ben Stiller",
+      "Adam Sandler",
+      "Robert De Niro"
+    ],
+    [
+      "In which of these movies does Thomas Lennon portray a ping-pong player?",
+      "Balls of Fury",
+      "Good Luck Chuck",
+      "The Invisible",
+      "Eden Court"
+    ],
+    [
+      "In the movie Rat Race, who played the eccentric woman with the squirrels?",
+      "Kathy Bates",
+      "Gloria Allred",
+      "Kathleen Marshall",
+      "Jenica Bergere"
+    ],
+    [
+      "Who played the character of Joseph T. Wladislaw in The Dirty Dozen?",
+      "Charles Bronson",
+      "Jim Brown",
+      "George Kennedy",
+      "Lee Marvin"
+    ],
+    [
+      "In which sport did actor Richard Gere excel when he was in high school?",
+      "Gymnastics",
+      "Baseball",
+      "Boxing",
+      "Football"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The 1999 movie Cleopatra starred Timothy Dalton, Billy Zane and Elizabeth Taylor.",
+      "answer": false
+    },
+    [
+      "In what U.S. state was actor Richard Gere born?",
+      "Pennsylvania",
+      "Maryland",
+      "Delaware",
+      "West Virginia"
+    ],
+    [
+      "Which former ER star played Chris Gardners wife, Linda in The Pursuit of Happyness?",
+      "Thandie Newton",
+      "Thandie Moore",
+      "Julianne Marguiles",
+      "Thandie Marguiles"
+    ],
+    [
+      "Which actor from the TV series Lost had a role in the 2004 Crash?",
+      "Daniel Dae Kim",
+      "Matthew Fox",
+      "Jorge Garcia",
+      "Terry OQuinn"
+    ],
+    [
+      "What was the name of the character portrayed by Nick Nolte in the hit movie 48 Hrs.?",
+      "Jack Cates",
+      "Jack Bates",
+      "Jack Tors",
+      "Jack Lynsmith"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "In the movie The Breakfast Club, Claire Standish is played by Ally Sheedy.",
+      "answer": false
+    },
+    [
+      "What is the name of the Broadway actor in the movie Team America: World Police?",
+      "Gary",
+      "Larry",
+      "Steven",
+      "Danny"
+    ],
+    [
+      "Who played flight attendant Claire Miller in the movie Snakes on a plane?",
+      "Julianna Margulies",
+      "Sherry Stringfield",
+      "Kellie Martin",
+      "Jennifer Connelly"
+    ],
+    [
+      "Who stars as Danny Archer, the protagonist of the movie Blood Diamond?",
+      "Leonardo DiCaprio",
+      "Matt Damon",
+      "Brad Pitt",
+      "Richard Gere"
+    ],
+    [
+      "What actor plays the evil Mac in the 2000 movie Romeo Must Die?",
+      "Isaiah Washington",
+      "Edoardo Ballerini",
+      "Delroy Lindo",
+      "Anthony Anderson"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Dakota Fanning plays Richards daughter in the 2006 film Babel.",
+      "answer": false
+    },
+    [
+      "What character did Paul Newman portray in the 1961 movie The Hustler?",
+      "Pool player",
+      "Bowling player",
+      "Baseball player",
+      "Chess player"
+    ],
+    [
+      "What actor received the Razzie Award for Worst Actor for 1987?",
+      "Bill Cosby for Leonard Part 6",
+      "Sylvester Stallone for Over the Top",
+      "Ryan ONeal for Tough Guys Dont Dance",
+      "Judd Nelson for From the Hip"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Sanaa Lathan starred in all the three movies from the Blade trilogy.",
+      "answer": false
+    },
+    [
+      "Who portrays Larry, Fletchs research assistant at the newspaper in the movie Fletch?",
+      "Geena Davis",
+      "Julia Roberts",
+      "Brad Pitt",
+      "Kevin Bacon"
+    ],
+    [
+      "Who played the female lead in Sleepless in Seattle?",
+      "Meg Ryan",
+      "Parker Posey",
+      "Rita Wilson",
+      "Kim Basinger"
+    ],
+    [
+      "In Fast Times at Ridgemont High, Ridgemont played against which rival football team?",
+      "Lincoln High",
+      "Hamilton High",
+      "Clairemont High",
+      "San Fernando Valley High"
+    ],
+    [
+      "What comedian played Danny Vermin, a character form the comedy Johnny Dangerously?",
+      "Joe Piscopo",
+      "George Carlin",
+      "Eddie Murphy",
+      "Lenny Bruce"
+    ],
+    [
+      "In what year did Scarlett Johansson marry Canadian actor Ryan Reynolds?",
+      "in 2008",
+      "in 2005",
+      "in 2006",
+      "in 2004"
+    ],
+    [
+      "What actor played the part of Samanthas dad Jim Baker in Sixteen Candles?",
+      "Paul Dooley",
+      "Moses Gunn",
+      "Paul Schmooley",
+      "Ben Dover"
+    ],
+    [
+      "What actress plays the role of Jordan Mooney in the movie Cocktail?",
+      "Elisabeth Shue",
+      "Renee Zellweger",
+      "Gina Gershon",
+      "Rebecca DeMornay"
+    ],
+    [
+      "What actor plays the villain in the movie Dr. No?",
+      "Joseph Wiseman",
+      "Raymond Burr",
+      "Herbert Lom",
+      "Vincent Price"
+    ],
+    [
+      "What brilliant American actor starred in the 2000 drama movie Cast Away?",
+      "Tom Hanks",
+      "Leonardo DiCaprio",
+      "Robert De Niro",
+      "Tom Cruise"
+    ],
+    [
+      "Who portrays the villain, Alexander Conklin in the 2002 movie The Bourne Identity?",
+      "Chris Cooper",
+      "Brian Cox",
+      "Gabriel Mann",
+      "Clive Owen"
+    ],
+    [
+      "Which of these charming actors stars in the 2009 movie Public Enemies?",
+      "Johnny Depp",
+      "John Travolta",
+      "Brad Pitt",
+      "Tom Cruise"
+    ],
+    [
+      "Who played Captain Lansen in the 1968 movie The Lost Continent?",
+      "Eric Porter",
+      "Ben Carruthers",
+      "Norman Eshley",
+      "James Cossins"
+    ],
+    [
+      "What character does Tom Cruise portray in the 1993 thriller movie The Firm?",
+      "Attorney",
+      "Businessman",
+      "FBI agent",
+      "Assassin"
+    ],
+    [
+      "What is the birth name of the star actress in the movie Sweet Home Alabama?",
+      "Laura Jeanne Reese Witherspoon",
+      "Haley Reese Witherspoon",
+      "Mary Andrews",
+      "Emma Ann Witherspoon"
+    ],
+    [
+      "What actor starred as Jake in Roman Polanskis 1974 movie Chinatown?",
+      "Jack Nicholson",
+      "Marlon Brando",
+      "Dustin Hoffman",
+      "Robert De Niro"
+    ],
+    [
+      "Who played Beau as a 12 -year-old in Beau Geste?",
+      "Donald OConnor",
+      "Robert Mitchum",
+      "Humphrey Bogart",
+      "James Dean"
+    ],
+    [
+      "Who portrays Mr. Wong in the comedy film Norbit?",
+      "Eddie Murphy",
+      "Dave Chappelle",
+      "Cuba Gooding Jr.",
+      "Chris Tucker"
+    ],
+    [
+      "Which famous actor and director began his career on the western series Rawhide?",
+      "Clint Eastwood",
+      "Rory Calhoun",
+      "Earl Holliman",
+      "John Wayne"
+    ],
+    [
+      "Which famous actor said the line This is a weapon; this is for fun.?",
+      "Sean Penn in Casualties of War",
+      "Sting in Dune",
+      "Max Von Sydow in Flash Gordon",
+      "Tom Berenger in Platoon"
+    ],
+    [
+      "What artist plays a fortune teller in the movie Carmen: A Hip Hopera?",
+      "Wyclef Jean",
+      "Da Brat",
+      "Jermaine Dupri",
+      "Missy Elliott"
+    ],
+    [
+      "What character did Bruce Willis portray in the popular TV sitcom Friends?",
+      "The father of Ross girlfriend",
+      "Monicas first love",
+      "Chandlers old buddy",
+      "The flame of Rachels sister"
+    ],
+    [
+      "Who portrays Alan Stanwyk in the movie Fletch?",
+      "Tim Matheson",
+      "George Wendt",
+      "M. Emmet Walsh",
+      "Chevy Chase"
+    ],
+    [
+      "What actress portrayed Catwoman in the 1992 movie Batman Returns?",
+      "Michelle Pfeiffer",
+      "Meg Ryan",
+      "Nicole Kidman",
+      "Kim Basinger"
+    ],
+    [
+      "Who played the protagonist role of Jim Halsey in the 1986 thriller The Hitcher?",
+      "C. Thomas Howell",
+      "Charlie Sheen",
+      "Rob Lowe",
+      "Emilio Estevez"
+    ],
+    [
+      "What actor portrayed U.S. President George W. Bush in Oliver Stones 2008 movie W.?",
+      "Josh Brolin",
+      "Richard Dreyfuss",
+      "Bruce Willis",
+      "Christian Bale"
+    ],
+    [
+      "What actress appeared in the 1999 drama movie Magnolia, also starring Tom Cruise?",
+      "Julianne Moore",
+      "Reese Witherspoon",
+      "Julia Roberts",
+      "Minnie Driver"
+    ],
+    [
+      "What is the name of the character voiced by Tom Hanks in the Toy Story movies?",
+      "Woody",
+      "Slinky Dog",
+      "Buzz Lightyear",
+      "Rex"
+    ],
+    [
+      "What character did Humphrey Bogart portray in the 1951 movie, The African Queen?",
+      "Charlie Alnutt",
+      "Charlie Allsworth",
+      "Martin Worth",
+      "Charlie Anderson"
+    ],
+    [
+      "Who played the twin look-a-like of Queen Amidala in The Phantom Menace?",
+      "Keira Knightley",
+      "Kate Bosworth",
+      "Jennifer Garner",
+      "Christina Milian"
+    ],
+    [
+      "Who played Jules in the movie St. Elmos Fire?",
+      "Demi Moore",
+      "Mare Winningham",
+      "Ally Sheedy",
+      "Molly Ringwald"
+    ],
+    [
+      "What famous baseball pitcher played the role of Skidmark in the movie Kingpin?",
+      "Roger Clemens",
+      "Nolan Ryan",
+      "Curt Schilling",
+      "Greg Maddux"
+    ],
+    [
+      "Which actor plays Richard Hoover in the film Little Miss Sunshine?",
+      "Greg Kinnear",
+      "Alan Arkin",
+      "Steven Colbert",
+      "Paul Dano"
+    ],
+    [
+      "Who plays Mr. Freeze in the 1997 movie Batman and Robin?",
+      "Arnold Schwarzenegger",
+      "Pat Hingle",
+      "Victor Fries",
+      "Tommy Lee Jones"
+    ],
+    [
+      "What actor portrayed sports agent Jerry Maguire in the 1996 movie Jerry Maguire?",
+      "Tom Cruise",
+      "Ben Affleck",
+      "Matt Damon",
+      "Tobey Maguire"
+    ],
+    [
+      "Which former NFL running back played the sheriff in the Western classic 100 Rifles?",
+      "Jim Brown",
+      "Alan Ameche",
+      "Jim Taylor",
+      "OJ Simpson"
+    ],
+    [
+      "What is the name of the character played by Dax Shepard in the comedy film Idiocracy?",
+      "Frito",
+      "Doctor",
+      "Joe",
+      "Prosecutor"
+    ],
+    [
+      "Which of the Wayans brothers starred in the 1996 movie The Glimmer Man?",
+      "Keenen",
+      "Damon",
+      "Marlon",
+      "Dwayne"
+    ],
+    [
+      "Which of these characters in the 2007 film Shrek the Third was voiced by Larry King?",
+      "Doris the ex/evil stepsister",
+      "Cyclops",
+      "King Harold",
+      "The Ship Captain"
+    ],
+    [
+      "Who plays the main character Ben Campbell in the 2008 movie 21?",
+      "Jim Sturgess",
+      "Mike Osmosis",
+      "P.J. Lons",
+      "Walter Cooper"
+    ],
+    [
+      "What is the name of Judd Apatows wife, who also stars in many of his movies?",
+      "Leslie Mann",
+      "Katherine Heigl",
+      "Kate Bosworth",
+      "Kristen Wiig"
+    ],
+    [
+      "Who plays Indiana Jones friend, Markus Brody, who is a museum curator?",
+      "Denholm Elliot",
+      "Joseph Elbry",
+      "George Roudolph",
+      "Henry Jackson"
+    ],
+    [
+      "Who plays the role of Rainbow Randolph in the movie Death to Smoochy?",
+      "Robin Williams",
+      "Danny DeVito",
+      "Edward Norton",
+      "Jon Stewart"
+    ],
+    [
+      "Who played bank robber Smiler Grogan in Its a Mad, Mad, Mad, Mad World?",
+      "Jimmy Durante",
+      "Don Knotts",
+      "Buster Keaton",
+      "Jack Benny"
+    ],
+    [
+      "What popular musician voiced Arthur in the 2007 movie Shrek the Third?",
+      "Justin Timberlake",
+      "Bryan Adams",
+      "Robbie Williams",
+      "Jamie Foxx"
+    ],
+    [
+      "What Hollywood actor did Leonardo DiCaprio befriend in 1990?",
+      "Tobey Maguire",
+      "Matt Damon",
+      "Ben Afleck",
+      "Matt LeBlanc"
+    ],
+    [
+      "What actor portrayed Count Dracula in the 1992 horror movie Dracula?",
+      "Gary Oldman",
+      "Richard E. Grant",
+      "Keanu Reeves",
+      "Anthony Hopkins"
+    ],
+    [
+      "What actress portrayed Miss Celie in the movie The Color Purple?",
+      "Whoopi Goldberg",
+      "Halle Berry",
+      "Oprah Winfrey",
+      "Ester Rolle"
+    ],
+    [
+      "Who plays Lucy Dawson at the age of 3?",
+      "Elle Fanning",
+      "Trisha Fanning",
+      "Dawn Fanning",
+      "Dakota Fanning"
+    ],
+    [
+      "Who plays Jack Burton in the movie \"Big Trouble in Little China?\"",
+      "Kurt Russell",
+      "Patrick Swayze",
+      "John Cusack",
+      "Harrison Ford"
+    ],
+    [
+      "What Queen song plays during the final fight scene of the film \"Hardcore Henry\"?",
+      "Don't Stop Me Now",
+      "Brighton Rock",
+      "Another Bites the Dust",
+      "We Will Rock You"
+    ],
+    [
+      "Which actor plays the role of the main antagonist in the 2011 movie \"Tower Heist?\"",
+      "Alan Alda",
+      "Eddie Murphy",
+      "Alec Baldwin",
+      "Kevin Nealon"
+    ],
+    [
+      "What is the name of the character Nicolas Cage plays in the movie \"National Treasure?\"",
+      "Benjamin Franklin Gates",
+      "Thomas Jefferson Walker",
+      "George Washington Swanson",
+      "John Quincy Beckett"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Matt Damon played an astronaut stranded on an extraterrestrial planet in both of the movies Interstellar and The Martian.",
+      "answer": true
+    },
+    [
+      "Which documentary film maker wrote and starred in the film \"My Scientology Movie\" which first debuted in 2015?",
+      "Louis Theroux",
+      "Errol Morris",
+      "Joe Berlinger",
+      "Adam Curtis"
+    ],
+    [
+      "Which of the following characters from the movie Aladdin was voiced by Robin Williams?",
+      "Genie",
+      "Abu",
+      "Jafar",
+      "The sultan"
+    ],
+    [
+      "What 1982 courtroom drama movie stars Paul Newman as alcoholic lawyer Frank Galvin.",
+      "The Verdict",
+      "The Firm",
+      "The Case",
+      "The Juror"
+    ],
+    [
+      "What actor plays the character of Jeff Spicoli in the movie Fast Times at Ridgemont High?",
+      "Sean Penn",
+      "Judge Reinhold",
+      "Tom Cruise",
+      "Nicolas Cage"
+    ],
+    [
+      "The daughter of what famous Italian singer and actor plays Satan in The Passion of the Christ?",
+      "Adriano Celentano",
+      "Raffaele Riefoli",
+      "Franco Battiato",
+      "Albano Carrisi"
+    ],
+    [
+      "Which of these nominees won the 1980 Golden Raspberry Award for Worst Actor?",
+      "Neil Diamond for The Jazz Singer",
+      "Kirk Douglas for Saturn 3",
+      "Richard Dreyfuss for The Competition",
+      "Anthony Hopkins for A Change of Seasons"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Tatum, played by Rose McGowan in the movie Scream, died by being gutted and hung from a tree.",
+      "answer": false
+    },
+    [
+      "Tab Fielding is a corporate/government murderer in Soylent Green. Who plays this character?",
+      "Chuck Conners",
+      "Joseph Cotton",
+      "Charles Bronson",
+      "Brock Peters"
+    ],
+    [
+      "Who won the Razzie Award for Worst Actor for 1983?",
+      "Christopher Atkins for A Night in Heaven",
+      "Barbra Streisand in drag for Yentl",
+      "John Travolta for Two of a Kind",
+      "John Travolta for Staying Alive"
+    ],
+    [
+      "Thomas Lennon married this actress who is seven years his senior.",
+      "Jenny Robertson",
+      "Brittany Murphy",
+      "Kerri Kenny",
+      "Kate Winslet"
+    ],
+    [
+      "In The Perfect Storm, what is the name of Bobbys girlfriend played by actress Diane Lane?",
+      "Christina",
+      "Carol",
+      "Cara",
+      "Karen"
+    ],
+    [
+      "What actor starred as Captain Steven Hiller in the 1996 science fiction movie Independence Day?",
+      "Will Smith",
+      "Martin Lawrence",
+      "Chris Rock",
+      "Cuba Gooding, Jr."
+    ],
+    [
+      "In Theres Something About Mary what actor plays the character who turns out to be Woogie?",
+      "Chris Elliott",
+      "Matt Dillon",
+      "Keith David",
+      "Harland Williams"
+    ],
+    [
+      "Which actor made the following remark: Wheres my manners? Its 11 oclock; you must be parched.?",
+      "Tom Hanks in The Money Pit",
+      "Jean Smart in Protocol",
+      "Robin Williams in Good Morning, Vietnam",
+      "Bette Midler in Down and Out in Beverly Hills"
+    ],
+    [
+      "Which popular actor/singer performs the song Beauty School Dropout in the 1978 movie Grease?",
+      "Frankie Avalon",
+      "Tony Danza",
+      "Jerry Lee Lewis",
+      "Elvis Presely"
+    ],
+    [
+      "Who played the role of Zelma Bullock in Whats Love Got to Do With It?",
+      "Jennifer Lewis",
+      "Anna Maria Horsford",
+      "Loretta Divine",
+      "Sandra Reaves-Phillips"
+    ],
+    [
+      "Who won the Razzie Award for Worst Actor for 1981?",
+      "Klinton Spilsbury for The Legend of the Lone Ranger",
+      "Kris Kristofferson for Heavens Gate",
+      "Kris Kristofferson for Rollover",
+      "Richard Harris for Tarzan, the Ape Man"
+    ],
+    [
+      "Kevin Spacey plays the elusive kingpin Keyser Söze in this cult classic movie.",
+      "The Usual Suspects",
+      "Mafia Wars",
+      "Lions Den",
+      "Blood and Guts"
+    ],
+    [
+      "What is the name of the character played by Robert De Niro in the 1980 movie Raging Bull?",
+      "Jake LaMotta",
+      "Rocky Balboa",
+      "Joey LaMotta",
+      "Tommy Como"
+    ],
+    [
+      "William Katt starred in this 1980s movie with George Wendt of Cheers fame.",
+      "House",
+      "The Toxic Avenger",
+      "Evil Dead",
+      "Reanimator"
+    ],
+    [
+      "This trio of talented ladies starred in the 2000 movie Chocolat.",
+      "Juliette Binoche, Lena Olin, Judi Dench",
+      "Kathy Bates, Sharon Stone, Carrie-Anne Moss",
+      "Cher, Susan Sarandon, Julia Roberts",
+      "Kate Blanchet, Judi Dench, Juliette Binoche"
+    ],
+    [
+      "Thomas Lennon starred on the MTV comedy show The State. What year was that show first aired?",
+      "1993",
+      "1997",
+      "1994",
+      "2000"
+    ],
+    [
+      "What type of criminal does Tom Cruise portray in the 2004 crime thriller movie Collateral?",
+      "Assassin",
+      "Rapist",
+      "Burglar",
+      "Abductor"
+    ],
+    [
+      "Tony Manero, the main character in the movie Saturday Night Fever, had posters of which actor?",
+      "Al Pacino",
+      "Robert DeNiro",
+      "Dustin Hoffman",
+      "Harvey Keitel"
+    ],
+    [
+      "Who played the female protagonists best friend in Sleepless in Seattle?",
+      "Rosie ODonnell",
+      "Rita Wilson",
+      "Parker Posey",
+      "Penny Marshall"
+    ],
+    [
+      "In 1981 Jane starred in this movie with her father Henry Fonda.",
+      "On Golden Pond",
+      "The China Syndrome",
+      "Barbarella",
+      "Wall Street"
+    ],
+    [
+      "She won the Worst Actress Razzies in 1982 for Butterfly and in 1983 for The Lonely Lady.",
+      "Pia Zadora",
+      "Bo Derek",
+      "Faye Dunaway",
+      "Liza Minelli"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Sally Field, Shirley MacLaine and Julia Roberts starred in the 1989 movie Fried Green Tomatoes.",
+      "answer": false
+    },
+    [
+      "Which famous comedian played the role of Miracle Max in the movie The Princess Bride??",
+      "Billy Crystal",
+      "Danny DeVito",
+      "Rodney Dangerfield",
+      "Steve Martin"
+    ],
+    [
+      "What actor portrayed young Vito Corleone in the 1974 movie masterpiece The Godfather Part II?",
+      "Robert De Niro",
+      "Marlon Brando",
+      "Dustin Hoffman",
+      "Al Pacino"
+    ],
+    [
+      "What is the unusual name of the character played by actress Gina Gershon in the movie Cocktail?",
+      "Coral",
+      "Ruby",
+      "Opal",
+      "Jade"
+    ],
+    [
+      "This character in The Benchwarmers is the local billionaire, portrayed by Jon Lovitz.",
+      "Mel",
+      "Ryan",
+      "Gus",
+      "Tom"
+    ],
+    [
+      "What is the title of the first movie directed by actress Drew Barrymore in 2009?",
+      "Whip It",
+      "Twist It",
+      "Move It",
+      "Shake It"
+    ],
+    [
+      "What female rapper plays one of Carmens best friends in the movie Carmen: A Hip Hopera?",
+      "Rah Digga",
+      "Da Brat",
+      "Lil Kim",
+      "Trina"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "In the movie Cocktail, the main character played by Tom Cruise is Brian Hannigan.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Mel Gibson played Gabriel in the movie The Patriot.",
+      "answer": false
+    },
+    [
+      "What actor received the Razzie Award for Worst Actor for 1982?",
+      "Laurence Olivier for Inchon",
+      "Christopher Atkins The Pirate Movie",
+      "Arnold Schwarzenegger for Conan the Barbarian",
+      "Luciano Pavarotti Yes, Giorgio"
+    ],
+    [
+      "This actor is the first one to win 10 Razzies.",
+      "Sylvester Stallone",
+      "Kevin Costner",
+      "Andrew Dice Clay",
+      "Rob Lowe"
+    ],
+    [
+      "In this 1992 thriller, Bridget Fonda plays a woman who seeks a roommate through an ad.",
+      "Single White Female",
+      "Crazy Is Never Enough",
+      "Roomies",
+      "The Ad"
+    ],
+    [
+      "Because of his visual acting style, Rowan Atkinson is often compared to this legendary actor.",
+      "Charlie Chaplin",
+      "Robert De Niro",
+      "Benny Hill",
+      "Jim Carrey"
+    ],
+    [
+      "What character did actor and director Mel Gibson voice in the 1995 animated movie Pocahontas?",
+      "John Smith",
+      "Governor Ratcliffe",
+      "Chief Powhatan",
+      "Kocoum"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Actor Lorenzo Lamas appeared in the movie Grease, as the character who dated Sandy for a while.",
+      "answer": true
+    },
+    [
+      "Name the proud winner of the Razzie Award for Worst Actor for 1990.",
+      "Andrew Dice Clay for The Adventures of Ford Fairlane",
+      "Mickey Rourke for Wild Orchid",
+      "Sylvester Stallone for Rocky V",
+      "Prince for Graffiti Bridge"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Dax Shepard was a child actor.",
+      "answer": false
+    },
+    [
+      "What legendary Hollywood actress starred in Alfred Hitchcocks 1954 suspense movie Rear Window?",
+      "Grace Kelly",
+      "Ingrid Bergman",
+      "Ginger Rogers",
+      "Katharine Hepburn"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "In the movie The Great Escape, Charles Bronson played Lt. David Vilinski, known as the Mole.",
+      "answer": false
+    },
+    [
+      "Bruce Willis claimed this actor helped him get over his divorce with Demi Moore in 2000.",
+      "Will Smith",
+      "Ashton Kutcher",
+      "Mel Gibson",
+      "Denzel Washington"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "In the movie St. Elmos Fire, Martin Balsam played the father of the character Leslie Hunter.",
+      "answer": false
+    },
+    [
+      "This actress won The Worst Actress Razzie in 1986, 1987, 1993, 2000 and 2002.",
+      "Madonna",
+      "Jessica Alba",
+      "Amy Irving",
+      "Jennifer Lopez"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Actor Ernest Borgnine is a mason.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "William Conrad played Nero Wolfe and Frank Cannon - two detectives of unique proportions.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Jennifer Tilly starred in the 1982 horror movie One Dark Night with Adam West.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Robert De Nero starred as a priest in the movie Sleepers.",
+      "answer": true
+    },
+    [
+      "Name the 2006 movie that starred these actors voices: Paul Newman, Owen Wilson and Bonnie Hunt.",
+      "Cars",
+      "Lion King",
+      "Finding Nemo",
+      "The Incredibles"
+    ],
+    [
+      "He played Doc Gaylen Adam on the television program Gunsmoke.",
+      "Milburn Stone",
+      "Ken Curtis",
+      "Will Geer",
+      "Dennis Weaver"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "In The Dirty Dozen, Samson Posey was played by Clint Walker.",
+      "answer": true
+    },
+    [
+      "In 2000 Vin Diesel starred in this movie about marooned space travelers on a strange planet.",
+      "Pitch Black",
+      "Riddick",
+      "Doom",
+      "Saturn 3"
+    ],
+    [
+      "Who played the title role in Gunga Din, the 1939 movie based on the Rudyard Kipling poem?",
+      "Sam Jaffe",
+      "Eduardo Ciannelli",
+      "Cary Grant",
+      "Douglas Fairbanks"
+    ],
+    [
+      "What actor portrayed God in the 2007 movie Evan Almighty, one of the priciest movies ever made?",
+      "Morgan Freeman",
+      "Jim Carrey",
+      "Denzel Washington",
+      "Will Smith"
+    ],
+    [
+      "This actress stars as the young pregnant Juno MacGuff in the movie Juno.",
+      "Ellen Page",
+      "Allison Janney",
+      "Danielle Clarke",
+      "Olivia Thirlby"
+    ],
+    [
+      "Who plays Chris Adams in the third sequel to The Magnificent Seven, The Magnificent Seven Ride?",
+      "Lee Van Cleef",
+      "Burt Kennedy",
+      "George Kennedy",
+      "Yul Brynner"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The Rifleman was one of the TV westerns Johnny Crawford starred in.",
+      "answer": true
+    },
+    [
+      "He directed the movie Bubble which starred unprofessional actors.",
+      "Steven Soderbergh",
+      "Paul Greengrass",
+      "Lee Grant",
+      "Sike Jonze"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Hancock is the first movie in which Will Smith plays a superhero.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In the Blade trilogy, Jessica Alba stars as Abigail Whistler.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Actor Dax Shepard was born in 1977.",
+      "answer": false
+    },
+    [
+      "Who plays Nicky, the CIA technician in both The Bourne Identity and The Bourne Supremacy?",
+      "Julia Stiles",
+      "Helena Sturm",
+      "Joan Allen",
+      "Laura Dern"
+    ],
+    [
+      "Who is the actress who starred in Vanilla Sky, Dont Move, Volaverunt and All about my Mother?",
+      "Penelope Cruz",
+      "Yolanda Alvarez",
+      "Lucia Sanchez",
+      "Salma Hayek"
+    ],
+    [
+      "In 2000 this actor starred in the gruesome psychological thriller American Psycho.",
+      "Christian Bale",
+      "Brad Pitt",
+      "Tom Berringer",
+      "Tom Hanks"
+    ],
+    [
+      "This doctor who can communicate with animals is portrayed by Eddie Murphy.",
+      "Dr. Dolitte",
+      "Dr. Evil",
+      "Dr. Strangelove",
+      "Dr. Zhivago"
+    ],
+    [
+      "This actress, who plays Leah on Juno, is more famous for her roles in Kidnapped and United 93.",
+      "Olivia Thirlby",
+      "Dana Clarke",
+      "Dana Clark",
+      "Dina Twoomy"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "In the film Lucky Number Slevin Morgan Freeman plays the Rabbi.",
+      "answer": false
+    },
+    [
+      "Jennifer Lopez stars in this movie.",
+      "Shall We Dance",
+      "Talk to Her",
+      "Belle Epoque",
+      "El"
+    ],
+    [
+      "Who received the Golden Raspberry Award for Worst Actor for 1989?",
+      "William Shatner for Star Trek V: The Final Frontier",
+      "Sylvester Stallone for Tango Cash",
+      "Patrick Swayze for Next of Kin",
+      "Ralph Macchio for The Karate Kid, Part III"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Meryl Streep played the wife of Sam Bowden in Cape Fear.",
+      "answer": false
+    },
+    [
+      "What actress who was in Clueless was also in the movie Look Whos Talking?",
+      "Twink Caplan",
+      "Brittany Murphy",
+      "Stacy Dash",
+      "Elisa Donovan"
+    ],
+    [
+      "This movie starred Leonardo DiCaprio, Billy Zane and Kathy Bates.",
+      "Titanic",
+      "Whats Eating Gilbert Grape?",
+      "Misery",
+      "Pet Semetary"
+    ],
+    [
+      "Which member of the Wayans family starred in the 1996 movie Bulletproof with Adam Sandler?",
+      "Damon",
+      "Shawn",
+      "Kim",
+      "Nadia"
+    ],
+    [
+      "This 1973 Spanish horror film stars Christopher Lee, Peter Cushing and Telly Savalas.",
+      "Horror Express",
+      "City of the Dead",
+      "Hanging Woman",
+      "The Creeping Flesh"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Actor Joaquin Phoenix, who portrays singer Johnny Cash, does all his own singing in the film.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Actor Dax Shepard appeared in the TV series Robot Chicken.",
+      "answer": true
+    },
+    [
+      "Who played Mrs. Powers, the music teacher, in the movie Lean on Me?",
+      "Sandra Reaves-Phillips",
+      "Della Reese",
+      "Halle Berry",
+      "Loretta Divine"
+    ],
+    [
+      "How did actress Butterfly McQueen get the name Butterfly?",
+      "From a ballet dance she performed",
+      "From her role in Gone With the Wind",
+      "She wanted an unusual name for show business.",
+      "It was her grandmothers name."
+    ],
+    [
+      "Name the actor who was honored with the Golden Raspberry Award for Worst Actor for 1986.",
+      "Prince for Under the Cherry Moon",
+      "Emilio Estevez for Maximum Overdrive",
+      "Sylvester Stallone for Cobra",
+      "Sean Penn for Shanghai Surprise"
+    ],
+    [
+      "Who played Marine biologist Matt Hooper in the movie Jaws?",
+      "Richard Dreyfuss",
+      "Matt Houston",
+      "Lee Horsley",
+      "Robert Shaw"
+    ],
+    [
+      "In Little Miss Sunshine, who played the mom, Sheryl?",
+      "Toni Collette",
+      "Lauren Graham",
+      "Blythe Danner",
+      "Sheryl Fenn"
+    ],
+    [
+      "She played Bea Arthurs mother on Golden Girls.",
+      "Estelle Getty",
+      "Betty White",
+      "Ellen Corby",
+      "Dorothy Zbornak"
+    ],
+    [
+      "Who played the character of Jill Valentine in Resident Evil: Apocalypse?",
+      "Sienna Guillory",
+      "Terri Morales",
+      "Ashanti",
+      "Michelle Rodriguez"
+    ],
+    [
+      "In the 2003 movie Elf, Will Ferrell plays an oversized Elf whose name is what?",
+      "Buddy",
+      "Benny",
+      "Billy",
+      "Bobby"
+    ],
+    [
+      "Which one of these pairs actor - western movie he has played in is wrong?",
+      "Liam Dunn - The Mark of Zorro",
+      "Rock Hudson - Gun Fury",
+      "Eli Wallach - The Magnificent Seven",
+      "Lance Henriksen - Dead Man"
+    ],
+    [
+      "Who won the Golden Raspberry Award for Worst Actor for 1984?",
+      "Sylvester Stallone for Rhinestone",
+      "Jerry Lewis for Slapstick of Another Kind",
+      "Peter OToole for Supergirl",
+      "Burt Reynolds for Cannonball Run II"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Keanu Reeves starred in the 2005 movie Thumbsucker.",
+      "answer": true
+    },
+    [
+      "What character did Whoopi Goldberg portray in the 1999 TV movie Alice in Wonderland?",
+      "Cheshire Cat",
+      "The Duchess",
+      "The Queen of Hearts",
+      "The Mock Turtle"
+    ],
+    [
+      "Who does Craig say he plays for when asked if he plays sports by the mailman in Next Friday?",
+      "Cucamunga Cracker-Killers",
+      "Cracker Killers",
+      "Chimichanga Killers",
+      "Cockaroach Killers"
+    ],
+    [
+      "What legendary singer and actor starred in the 1962 Cold War movie The Manchurian Candidate?",
+      "Frank Sinatra",
+      "Gene Kelly",
+      "Elvis Presley",
+      "Fred Astaire"
+    ],
+    [
+      "In the movie Scarface, this actress played Tonys love interest who later becomes his wife.",
+      "Michelle Pfeiffer",
+      "Michelle Cruz",
+      "Madonna",
+      "Eva Longoria"
+    ],
+    [
+      "Who plays Hammer in the 1988 movie Im Gonna Get you Sucka?",
+      "Issac Hayes",
+      "Sam Jackson",
+      "David Sole",
+      "Eddie Murphy"
+    ],
+    [
+      "He plays Steve Randazzo in Juno and Sean in Degrassi: The Next Generation.",
+      "Daniel Clark",
+      "Jonathan Simmons",
+      "Francis Useless",
+      "Michael Cera"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The 1996 movie Independence Day starred Will Smith, Jeff Goldblum and Bill Paxton.",
+      "answer": false
+    },
+    [
+      "Who was the actress starring in And Your Mother Too (Y Tu Mama Tambien)?",
+      "Maribel Verdu",
+      "Lumi Cavazos",
+      "Catalina Sandino Moreno",
+      "Penelope Cruz"
+    ],
+    [
+      "This Mexican actress appeared in an uncredited role in a Friends episode in September 1994.",
+      "Lumi Cavazos",
+      "Mia Maestro",
+      "Carmen Maura",
+      "Maribel Verdu"
+    ],
+    [
+      "What actress played the role of Margaret White (Carrie's mother) in the horror film \"Carrie\"?",
+      "Piper Laurie",
+      "Agnes Moorehead",
+      "Millie Silverqueen",
+      "Betty Buckley"
+    ],
+    [
+      "Who plays Siddhartha in Bernardo Bertoluccis movie Little Buddha?",
+      "Keanu Reeves",
+      "Olivier Martinez",
+      "Joseph Fiennes",
+      "Ralph Fiennes"
+    ],
+    [
+      "Who did Alan Rickman portray in Robin Hood: Prince of Thieves?",
+      "the Sheriff of Nottingham",
+      "Friar Tuck",
+      "Big John",
+      "Robin Hood"
+    ],
+    [
+      "Who portrays plastic surgeon Dr. Einstein in Arsenic and Old Lace?",
+      "Peter Lorre",
+      "John Alexander",
+      "Raymond Massey",
+      "Cary Grant"
+    ],
+    [
+      "Who played the role of Thomas Sams in the movie Lean on Me?",
+      "Jermaine Hopkins",
+      "Cedric The Entertainer",
+      "Anthony Anderson",
+      "Wish of B.O.N.E Thugs n Harmony"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Lance Henriksen stars in all the Alien movies.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In the movie The Magnificent Seven Robert Vaughn played Harry Luck.",
+      "answer": false
+    },
+    [
+      "Who played the male lead in the movie Sleepless in Seattle?",
+      "Tom Hanks",
+      "Billy Crystal",
+      "Hank Azzaria",
+      "Jason Schwartzman"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Brooke Shields starred as Sue-Ellen in Dont Tell Mom the Babysitters Dead.",
+      "answer": false
+    },
+    [
+      "Which is the only actor from the original Star Trek show to be in Star Trek XI?",
+      "Leonard Nimoy",
+      "William Shatner",
+      "Walter Koenig",
+      "Nichelle Nichols"
+    ],
+    [
+      "In the movie Midnight Run, what actor portrayed Law Vegas gangster Jimmy Serrano?",
+      "Dennis Farina",
+      "Harvey Keitel",
+      "Kareem Ofwheat",
+      "Dennis Franz"
+    ],
+    [
+      "Who portrayed Brig. Gen. Theodore Roosevelt, Jr. in The Longest Day?",
+      "Henry Fonda",
+      "John Wayne",
+      "Mel Ferrer",
+      "Ray Danton"
+    ],
+    [
+      "What actor played young Johnny Blaze in the 2007 film Ghost Rider?",
+      "Matt Long",
+      "Laurence Bruels",
+      "Donal Logue",
+      "Wes Bently"
+    ],
+    [
+      "Who is the Drama Club teacher, portrayed by Alyson Reed in the movie High School Musical?",
+      "Ms. Darbus",
+      "Ms. Smith",
+      "Ms. Ryan",
+      "Ms. Danforth"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Alan Rickman plays Colonel Brandon in the 1995 movie Sense and Sensibility.",
+      "answer": true
+    },
+    [
+      "These words were said by which actor: I'm a zit, get it??",
+      "John Belushi in Animal House",
+      "Woody Allen in Bananas",
+      "Jerry Lewis in Hardly Working",
+      "Marty Feldman in Young Dr.Frankenstein"
+    ],
+    [
+      "What was the name of the song played at the beginning of Rocky IV?",
+      "Eye of the Tiger",
+      "Eye of the Lion",
+      "Eye of the Panther",
+      "Eye of the Lizard"
+    ],
+    [
+      "What actor starred in the 1982 science fiction movie Blade Runner as Rick Deckard?",
+      "Harrison Ford",
+      "Bruce Willis",
+      "John Travolta",
+      "Sean Connery"
+    ],
+    [
+      "Who directed and starred in the 1993 drama movie The Man Without a Face?",
+      "Mel Gibson",
+      "Tom Hanks",
+      "John Travolta",
+      "Nicolas Cage"
+    ],
+    [
+      "What actor portrayed Oskar Schindler in Steven Spielbergs 1993 drama movie Schindlers List?",
+      "Liam Neeson",
+      "Sean Penn",
+      "Mickey Rourke",
+      "Tom Cruise"
+    ],
+    [
+      "Which actor played the young man who was Juror #5 in the movie 12 Angry Men?",
+      "Jack Klugman",
+      "Martin Balsam",
+      "E.G. Marshall",
+      "Joseph Sweeney"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Haley Joel Osment played Forrest Gumps son in the popular movie.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "James Spader, Holy Hunter, and Rosanna Arquette starred in a 1996 movie called Crash.",
+      "answer": true
+    },
+    [
+      "Who played Deputy Marshall Harvey Pell in High Noon?",
+      "Lloyd Bridges",
+      "Lon Chaney, Jr.",
+      "Otto Kruger",
+      "Harry Morgan"
+    ],
+    [
+      "Who won the Razzie Award for Worst actor for 1991?",
+      "Kevin Costner for Robin Hood: Prince of Thieves",
+      "Vanilla Ice Cool as Ice",
+      "Sylvester Stallone for Oscar",
+      "Bruce Willis for Hudson Hawk"
+    ],
+    [
+      "This actor was voted Worst Actor for 1992 at the Golden Raspberry Awards.",
+      "Sylvester Stallone in Stop! Or My Mom Will Shoot!",
+      "Michael Douglas in Basic Instinct",
+      "Kevin Costner in The Bodyguard",
+      "Jack Nicholson in Hoffa"
+    ],
+    [
+      "Who plays the role of the narrator in the 2001 movie Carmen: A Hip Hopera?",
+      "Da Brat",
+      "Joy Bryant",
+      "Queen Latifah",
+      "Wyclef Jean"
+    ],
+    [
+      "Who directed and starred in the comedy movie The Ladies Man?",
+      "Jerry Lewis",
+      "Ben Stiller",
+      "John Witherspoon",
+      "Rob Schneider"
+    ],
+    [
+      "What actor voiced Moses and God in the 1998 animated blockbuster movie The Prince of Egypt?",
+      "Val Kilmer",
+      "Danny Glover",
+      "Steve Martin",
+      "Ralph Fiennes"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The 1990 movie Ghost starred Demi Moore as Oda Mae Brown.",
+      "answer": false
+    },
+    [
+      "What was the first movie in which Denzel Washington starred?",
+      "Carbon Copy",
+      "Cry Freedom",
+      "Glory",
+      "Malcolm X"
+    ],
+    [
+      "Actress Susan Buckner portrayed which character from the 1978 movie Grease?",
+      "Patty",
+      "Frenchie",
+      "Jan",
+      "Marty"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Ashanti plays Betty in Resident Evil: Extinction.",
+      "answer": true
+    },
+    [
+      "In the 2006 movie Babel, which actress plays Richard's wife Susan?",
+      "Cate Blanchett",
+      "Jennifer Lopez",
+      "Claire Danes",
+      "Gwyneth Paltrow"
+    ],
+    [
+      "Which Hollywood actress appeared in the 1961 movie Judgment at Nuremberg?",
+      "Marlene Dietrich",
+      "Grace Kelly",
+      "Greta Garbo",
+      "Audrey Hepburn"
+    ],
+    [
+      "What is the name of the Barenaked Ladies song that is played in the movie American Pie?",
+      "One Week",
+      "Brian Wilson",
+      "If I Had a Million Dollars",
+      "Pinch Me"
+    ],
+    [
+      "Ernest Borgnine played General Worden in this 1967 hit military movie.",
+      "The Dirty Dozen",
+      "The Wild Bunch",
+      "The Dirty Dozen II",
+      "Bad Day At Black Rock"
+    ],
+    [
+      "Which actress portrayed Jason Bournes girlfriend in The Bourne Identity?",
+      "Franke Potente",
+      "Joan Allen",
+      "Maria Helena Kreutz",
+      "Julia Stiles"
+    ],
+    [
+      "Who played Amy Fowler Kane, Kanes new wife in the film High Noon?",
+      "Grace Kelly",
+      "Virginia Mayo",
+      "Carole Lombard",
+      "Susan Hayward"
+    ],
+    [
+      "Who played Harry Caul, the protagonist of the film The Conversation?",
+      "Gene Hackman",
+      "Robert Duvall",
+      "John Garfield",
+      "Jon Voight"
+    ],
+    [
+      "Who plays Sam Dawson in the movie I Am Sam?",
+      "Sean Penn",
+      "Edward Norton",
+      "Kevin Spacey",
+      "Will Farrell"
+    ],
+    [
+      "Who played Alfred in the 2005 movie Batman Begins?",
+      "Michael Caine",
+      "Efrem Zimbalist Jr.",
+      "Ian McKellen",
+      "Bernard Hill"
+    ],
+    [
+      "Britney Spears won the 2003 Worst Actress Award for this movie.",
+      "Crossroads",
+      "Fahrenheit 9/11",
+      "Hooves of Fire",
+      "Legends of a Lost heart"
+    ],
+    [
+      "This actor, whose children are named Jane and Peter, was Juror # 8 in 12 Angry Men.",
+      "Henry Fonda",
+      "Lee J. Cobb",
+      "James Stewart",
+      "Ed Begley Sr."
+    ],
+    [
+      "Who played Clark Kent and Superman in the first Superman movie?",
+      "Christopher Reeve",
+      "Brandon Routh",
+      "George Reeves",
+      "Tom Welling"
+    ],
+    [
+      "What singer and actress portrayed Gregs mother in the 2004 comedy movie Meet the Fockers?",
+      "Barbra Streisand",
+      "Vanessa Williams",
+      "Cher",
+      "Tina Turner"
+    ],
+    [
+      "What actor co-wrote the 1985 movie Rambo: First Blood Part II together with James Cameron?",
+      "Sylvester Stallone",
+      "Arnold Schwarzenegger",
+      "Mel Gibson",
+      "Bruce Willis"
+    ],
+    [
+      "Who portrayed Thomas J., Vadas best friend in the movie My Girl?",
+      "Macaulay Culkin",
+      "Trey Hayden",
+      "Andrew Petton",
+      "Gavin Renolds"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Donald Sutherland played Joseph T. Wladislaw in The Dirty Dozen.",
+      "answer": false
+    },
+    [
+      "Who played Lex Luthor in Superman: The Movie?",
+      "Gene Hackman",
+      "Lyle Talbot",
+      "Kevin Spacey",
+      "Michael Rosenbaum"
+    ],
+    [
+      "Which of the characters in the 2006 film The Benchwarmers is portrayed by Rob Shneider?",
+      "Gus",
+      "Tony",
+      "Carl",
+      "Phil"
+    ],
+    [
+      "Who directed and starred in the 1941 drama film Citizen Kane?",
+      "Orson Welles",
+      "Herbert Wells",
+      "Omar Sharif",
+      "Anthony Quinn"
+    ],
+    [
+      "Who played the lawyer that De Niros character was stalking in the movie Cape Fear?",
+      "Nick Nolte",
+      "Donald Sutherland",
+      "Robert Mitchum",
+      "Jeff Bridges"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Johnny starred in the movie Indian Paint.",
+      "answer": true
+    },
+    [
+      "Which of these actors starred in Rob Reiners 1992 movie A Few Good Men?",
+      "Jack Nicholson",
+      "Robert De Niro",
+      "Bruce Willis",
+      "Denzel Washington"
+    ],
+    [
+      "What actor portrayed King Philip II in the 2004 movie Alexander?",
+      "Val Kilmer",
+      "Anthony Hopkins",
+      "Colin Farrell",
+      "Heath Ledger"
+    ],
+    [
+      "Which Grammy Award-nominated actor and rapper played Anthony in the 2004 movie Crash?",
+      "Ludacris",
+      "Will Smith",
+      "Jay-Z",
+      "LL Cool J"
+    ],
+    [
+      "Which three actors played the members of Fred Millers gang in the western movie High Noon?",
+      "Shep Wooley, Lee Van Cleef, Robert J. Wilke",
+      "Otto Kruger, Morgan Farley, Dale Robertson",
+      "Thomas Mitchell, Ian McHenry, Vincent Fleming",
+      "Harry Morgan, Lon Chaney, Jr., Lloyd Bridges"
+    ],
+    [
+      "Who plays Chief of Police Martin Brody in the classic movie Jaws?",
+      "Roy Scheider",
+      "Robert Shaw",
+      "Justin McAllister",
+      "Richard Dreyfuss"
+    ],
+    [
+      "Joe Pantoliano and Carrie-Anne Moss starred together in Memento and this sci-fi classic.",
+      "The Matrix",
+      "The Terminator",
+      "The Abyss",
+      "War of The Worlds"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Major Max Armbruster was played by George Kennedy in the The Dirty Dozen war drama.",
+      "answer": true
+    },
+    [
+      "What famous singer and actress starred in the 1972 comedy movie Whats Up, Doc??",
+      "Barbra Streisand",
+      "Cher",
+      "Gloria Estefan",
+      "Liza Minnelli"
+    ],
+    [
+      "Which of these Italian actors plays King Herod Antipas in The Passion of the Christ?",
+      "Luca De Dominicis",
+      "Toni Bertorelli",
+      "Emilio De Marchi",
+      "Sergio Rubini"
+    ],
+    [
+      "Who played the Mexican bandito, Calvera in the film The Magnificent Seven?",
+      "Eli Wallach",
+      "Ricardo Montalban",
+      "Antonio Banderas",
+      "Edward James Olmos"
+    ],
+    [
+      "Who played Jean Roberts in the Billy Jack movies?",
+      "Delores Taylor",
+      "Delores Del Rio",
+      "Barbara Eden",
+      "Elizabeth Montgomery"
+    ],
+    [
+      "This 2006 movie starred Jason Statham, Amy Smart and Efren Ramirez.",
+      "Crank",
+      "Napoleon Dynamite",
+      "Mirrors",
+      "The Transporter"
+    ],
+    [
+      "Marco Antonio Muniz is the real name of this actor.",
+      "Marc Antony",
+      "Miguel A. Nunez",
+      "Emelio Estevez",
+      "Antonio Banderas"
+    ],
+    [
+      "Who played Mrs. Robinson in The Graduate?",
+      "Anne Bancroft",
+      "Elizabeth Montgomery",
+      "Barbara Eden",
+      "Patty Duke"
+    ],
+    [
+      "Angelina Jolie co-stars with this actor in the 2001 movie Original Sin.",
+      "Antonio Banderas",
+      "Denzel Washington",
+      "George Clooney",
+      "Johnny Depp"
+    ],
+    [
+      "Who plays the character of V behind the mask in the movie V for Vendetta?",
+      "Hugo Weaving",
+      "Pierce Brosnan",
+      "Orlando Bloom",
+      "Christian Bale"
+    ],
+    [
+      "Who played the spoiled rock star Shane Gray in the Disney movie Camp Rock?",
+      "Joe Jonas",
+      "Jordan Francis",
+      "Daniel Fathers",
+      "Demi Lovato"
+    ],
+    [
+      "What is the name of the movie in which Alan Rickman portrays a perfumer?",
+      "Perfume: The Story of a Murderer",
+      "Perfume: The Scent of Deceit",
+      "Perfume: A Story",
+      "Perfume: A Scent of Passion"
+    ],
+    [
+      "Name the winner of the Golden Raspberry Award for Worst Actor for 1995.",
+      "Pauly Shore for Jury Duty",
+      "Kyle MacLachlan for Showgirls",
+      "Kevin Costner for Waterworld",
+      "Sylvester Stallone for Assassins"
+    ],
+    [
+      "What African American actor starred as Sidney Deane in the 1992 movie White Men Cant Jump?",
+      "Wesley Snipes",
+      "Eriq La Salle",
+      "Will Smith",
+      "Denzel Washington"
+    ],
+    [
+      "What actress voiced Judge Bumbleton in the 2007 animated movie Bee Movie?",
+      "Oprah Winfrey",
+      "Ellen DeGeneres",
+      "Renee Zellweger",
+      "Vanessa Williams"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The 2009 movie Drag Me to Hell stars Alison Lohman and Justin Long.",
+      "answer": true
+    },
+    [
+      "What actor plays Craigs dad in the 1995 movie Friday?",
+      "John Witherspoon",
+      "Jim Brown",
+      "Bernie Mac",
+      "Laurence Fishburne"
+    ],
+    [
+      "Jennifer Aniston starred alongside this actor in the 2006 romantic comedy drama The Break-Up.",
+      "Vince Vaughn",
+      "Paul Rudd",
+      "Ron Livingston",
+      "Gary Cole"
+    ],
+    [
+      "Tom Cruise starred opposite this Hollywood actress in the 1992 movie Far and Away.",
+      "Nicole Kidman",
+      "Daryl Hannah",
+      "Meg Ryan",
+      "Kim Basinger"
+    ],
+    [
+      "Which American Rock and Roller played a US Ranger in The Longest Day?",
+      "Fabian Forte",
+      "Bobby Rydell",
+      "Frankie Valli",
+      "James Darren"
+    ],
+    [
+      "Who won the Golden Raspberry Award for Worst Actor in 1994?",
+      "Burt Reynolds in Cop and a Half",
+      "Robert Redford in Indecent Proposal",
+      "Arnold Schwarzenegger in Last Action Hero",
+      "Willem Dafoe in Body of Evidence"
+    ],
+    [
+      "Who played the lead character of the movie Benny and Joon?",
+      "Johnny Depp",
+      "Judd Nelson",
+      "Emilio Estevez",
+      "Charlie Sheen"
+    ],
+    [
+      "Who did David McCallum portray in the film The Great Escape?",
+      "Lt. Cmdr. Eric Ashley-Pitt, Dispersal",
+      "Archibald Ives, the Mole",
+      "Lt. MacDonald, Intelligence",
+      "Lt. Cavendish, the Surveyor"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Frank Gorshin plays the Joker in the 1960s Batman TV series.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In Shrek the Third Queen Lillian was voiced by Dame Judy Dench.",
+      "answer": false
+    },
+    [
+      "Where did actor Dax Shepard grow up?",
+      "Michigan",
+      "California",
+      "New York",
+      "Missouri"
+    ],
+    [
+      "Who played the part of Vada, one of the main characters in the movie My Girl?",
+      "Anna Chlumsky",
+      "Jaime Lee Curtis",
+      "Terry Chiffer",
+      "Emma Galsten"
+    ],
+    [
+      "What actor played Treasury Secretary William Cleary in the great movie Wedding Crashers?",
+      "Christopher Walken",
+      "Kurt Valdheim, Jr.",
+      "Henry Gibson",
+      "Carson Elrod"
+    ],
+    [
+      "In this 1968 film Maurice Evans portrays Dr. Zaius who thinks all humans must be exterminated.",
+      "Planet of the Apes",
+      "Casino Royale",
+      "2001: A Space Odyssey",
+      "Goldfinger"
+    ],
+    [
+      "What actress portrayed Bonnie Parker in the 1967 crime movie Bonnie and Clyde?",
+      "Faye Dunaway",
+      "Diane Keaton",
+      "Jane Fonda",
+      "Meryl Streep"
+    ],
+    [
+      "Nigel Bruce portrayed Dr. Watson in what 1939 film?",
+      "The Adventures of Sherlock Holmes",
+      "The Adventures of Philip Marlowe",
+      "The Adventures of Dick Tracy",
+      "The Adventures of Sam Spade"
+    ],
+    [
+      "Which actress played young soprano Christine in the movie The Phantom of the Opera?",
+      "Emmy Rossum",
+      "Sarah Brightman",
+      "Judy Garland",
+      "Lindsay Lohan"
+    ],
+    [
+      "Who stars as Chris Gardner in the movie The Pursuit of Happyness?",
+      "Will Smith",
+      "Tim Robbins",
+      "Chris Gardner",
+      "Samuel L. Jackson"
+    ],
+    [
+      "Who played the role of Ernie McCracken, Roys nemesis, in the movie Kingpin?",
+      "Bill Murray",
+      "Jeff Daniels",
+      "Jack Black",
+      "Ben Stiller"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Teenage heartthrob John Travolta played Billy Nolan in the 70s horror movie Carrie.",
+      "answer": true
+    },
+    [
+      "This character, portrayed by Grant Mitchell, is Elaine's father in Arsenic and Old Lace.",
+      "Reverend Harper",
+      "Teddy Brewster",
+      "Dr. Einstein",
+      "Mr. Witherspoon"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Homeless people in the film The Pursuit of Happyness were played by actual homeless people.",
+      "answer": true
+    },
+    [
+      "Who plays Jonathan E in the 1975 science fiction film Rollerball?",
+      "James Caan",
+      "Paul Newman",
+      "Sylvester Stallone",
+      "Arnold Schwarzenegger"
+    ],
+    [
+      "What is the full name of Rocky, portrayed by Sylvester Stallone in the Rocky movies?",
+      "Robert Balboa, Sr.",
+      "Raul Balboa, Sr.",
+      "Riccardo Balboa, Sr.",
+      "Romano Balboa, Sr."
+    ],
+    [
+      "In the movie 8 Mile, Eminem plays a character nicknamed B-Rabbit. What is B-Rabbits real name?",
+      "Jimmy Smith",
+      "Jimmy Doring",
+      "Jimmy Jones",
+      "Jimmy Panella"
+    ],
+    [
+      "Which Arquette sibling starred in the 1985 movie Desperately Seeking Susan?",
+      "Rosanna",
+      "Patricia",
+      "David",
+      "Alexis"
+    ],
+    [
+      "Who portrays Carter in the Disney movie Princess Protection Program?",
+      "Selena Gomez",
+      "Jason Earles",
+      "Demi Lovato",
+      "Jason Dolly"
+    ],
+    [
+      "Who played Roses brother, the minister, in the movie, The African Queen?",
+      "Robert Morley",
+      "Richard Morley",
+      "Robert Guiness",
+      "Robert Taylor"
+    ],
+    [
+      "What singer and actress starred in the 1981 comedy movie Arthur?",
+      "Liza Minnelli",
+      "Madonna",
+      "Barbra Streisand",
+      "Cher"
+    ],
+    [
+      "What celebrated action movie made actor Bruce Willis world famous?",
+      "Die Hard",
+      "The Last Boy Scout",
+      "In Country",
+      "Pulp Fiction"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Ernest Borgnine portrayed Lt. Quinton McHale on The Phil Silvers Show from 1962-1966.",
+      "answer": false
+    },
+    [
+      "Where was actor Thomas Lennon born?",
+      "Chicago",
+      "Virgina",
+      "Florida",
+      "New York"
+    ],
+    [
+      "Who played trail boss Gil Favor in the long-running television western series Rawhide?",
+      "Eric Fleming",
+      "Adam West",
+      "Sheb Wooley",
+      "Jock Mahoney"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Kelita Smith plays Delilah in the movie Dead Presidents.",
+      "answer": false
+    },
+    [
+      "What actress portrayed Leeloo in the 1997 science fiction movie The Fifth Element?",
+      "Milla Jovovich",
+      "Angelina Jolie",
+      "Christina Ricci",
+      "Sigourney Weaver"
+    ],
+    [
+      "Which of these actresses co-stars with Alan Rickman in the movie Snow Cake?",
+      "Sigourney Weaver",
+      "Emma Watson",
+      "Emma Thompson",
+      "Maggie Smith"
+    ],
+    [
+      "Which popular film directed by Bernardo Bertolucci portrays the life of an American widower?",
+      "Last Tango in Paris",
+      "La Luna",
+      "Stealing Beauty",
+      "The Dreamers"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Kenny Rogers starred in a western series about a river boat gambler.",
+      "answer": false
+    },
+    [
+      "In this 1993 movie Angelina Jolie played her first ever leading role.",
+      "Cyborg 2",
+      "Without Evidence",
+      "Hackers",
+      "Lookin to Get Out"
+    ],
+    [
+      "Who plays the female lead in The Conversation?",
+      "Cindi Williams",
+      "Meryl Streep",
+      "Sally Fields",
+      "Goldie Hawn"
+    ],
+    [
+      "Who portrayed Elaine Robinson, the woman Benjamin truly loved in the movie The Graduate?",
+      "Katherine Ross",
+      "Tina Louise",
+      "Paula Prentiss",
+      "Nanette Newman"
+    ],
+    [
+      "This 2005 movie stars Johnny Knoxville, Jessica Simpson and a muscular Dodge Charger.",
+      "The Dukes of Hazzard",
+      "Desert Motel",
+      "Lord of War",
+      "Transporter 2"
+    ],
+    [
+      "Who plays the Comedian in the film adaption of Watchmen?",
+      "Jefferey Blake Morgan",
+      "Ralph Maggio",
+      "Robert Downey Junior",
+      "David Dean Walters"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Richard Chamberlain has portrayed Jason Bourne.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Patrick Dempsey plays the role of the Mayor of New York in the movie Sweet Home Alabama.",
+      "answer": false
+    },
+    [
+      "Which actor said the line Lets do it for Johnny!?",
+      "Matt Dillon in The Outsiders",
+      "Ed Harris in Radio",
+      "Uma Thurman in Johnny Be Good",
+      "Gene Hackman in Hoosiers"
+    ],
+    [
+      "Charles Bronson, Claudia Cardinale and Henry Fonda starred in this western movie from 1968.",
+      "Once Upon a Time in the West",
+      "Butch Cassidy and the Sundance Kid",
+      "The Man Who Shot Liberty Valance",
+      "The Treasure of the Sierra Madre"
+    ],
+    [
+      "Which actress was nominated for a SAG Award for her part in the 2006 drama Babel?",
+      "Adriana Barraza",
+      "Claire Danes",
+      "Dakota Fanning",
+      "Koji Yakamura"
+    ],
+    [
+      "Which actor played Richard, the rich American whose wife is shot in the 2006 movie Babel?",
+      "Brad Pitt",
+      "Ben Affleck",
+      "Jack Schaffer",
+      "Matt Damon"
+    ],
+    [
+      "What type of character does actor Nicolas Cage voice in the 2009s G-Force?",
+      "Mole",
+      "Hamster",
+      "Fly",
+      "Guinea Pig"
+    ],
+    [
+      "He played Dudley Frank in the 2007 movie, Wild Hogs and Tick Tock in the movie Seabiscuit.",
+      "William H. Macy",
+      "Strothers Martin",
+      "Tim Allen",
+      "Martin Lawrence"
+    ],
+    [
+      "Who played Chris Gardners son in the drama film The Pursuit of Happyness?",
+      "Jaden Christopher Syre Smith",
+      "Bobby Pinkett",
+      "Bobby Smith",
+      "Jared Pinkett"
+    ],
+    [
+      "This 1994 movie starred Tommy Lee Jones, Robert Downey Jr. and Juliette Lewis.",
+      "Natural Born Killers",
+      "Cape Fear",
+      "The Fugitive",
+      "Gun Crazy"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The actress, who plays Rudy on The Cosby Show, plays Leroys little sister in The Last Dragon.",
+      "answer": true
+    },
+    [
+      "Who played the unsinkable Molly Brown in the movie Titanic?",
+      "Kathy Bates",
+      "Gloria Stuart",
+      "Kate Winslet",
+      "Frances Fischer"
+    ],
+    [
+      "Which of these movie characters based on real people was not portrayed by Robert De Niro?",
+      "Don Michael Corleone",
+      "Vito Corleone",
+      "Jimmy Conway",
+      "Jake LaMotta"
+    ],
+    [
+      "Which of these stars does not have a cameo in Fear and Loathing in Las Vegas?",
+      "Jim Carrey",
+      "Tobey Maguire",
+      "Gary Busey",
+      "Cameron Diaz"
+    ],
+    [
+      "Which one of these movies did not star the actress who portrays Olive in Little Miss Sunshine?",
+      "The Sixth Sense",
+      "The Family Plan",
+      "Signs",
+      "Raising Helen"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Actress Butterfly McQueen never got her high school diploma.",
+      "answer": false
+    },
+    [
+      "This actor, who later went on to bigger and better roles, played DEA agent Deets in Point Break.",
+      "Tom Sizemore",
+      "John McGinley",
+      "Gary Busey",
+      "Daniel Baldwin"
+    ],
+    [
+      "Before playing Arthur Leigh Allen (Zodiac) in the film Zodiac, actor John Carroll Lynch starred in what TV show?",
+      "The Drew Carey Show",
+      "Frasier",
+      "Seinfeld",
+      "Mad About You"
+    ],
+    [
+      "From 1984-1992 John Larroquette portrayed the Assistant District Attorny on Night Court. What was the name of his character?",
+      "Dan Fielding",
+      "Mac Robinson",
+      "Harry Stone",
+      "Chris Sullivan"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Clancy Brown, who played Captain Byron Hadley in The Shawshank Redemption, appeared in a 1983 movie with actor Sean Penn.",
+      "answer": true
+    },
+    [
+      "In Casablanca, what is the last name of the character portrayed by actress Ingrid Bergman, Ilsa?",
+      "Lund",
+      "Lang",
+      "Liszt",
+      "Lindstrom"
+    ],
+    [
+      "Early in the movie The Pursuit of Happyness a woman steals something important from Chris. Who portrays this woman?",
+      "Joyful Raven",
+      "Gabriel Union",
+      "Florence Mitchell",
+      "Martina Grayhurst"
+    ],
+    [
+      "Actor Christian Bale stars in the 2009 crime movie Public Enemies. What type of character does he play?",
+      "FBI agent",
+      "Police officer",
+      "Wealthy businessman",
+      "Criminal"
+    ],
+    [
+      "Kelly Bishop, who plays Marjorie Houseman (Babys mom) in the movie Dirty Dancing, also played the mother on this TV show.",
+      "Gilmore Girls",
+      "The O.C.",
+      "One Tree Hill",
+      "Malcolm in the Middle"
+    ],
+    [
+      "This character, played by Swedish actress Britt Ekland in The Man with the Golden Gun, is James Bonds female ally.",
+      "Mary Goodnight",
+      "Cindy Shortskirt",
+      "Amy Hotbath",
+      "Jenny Trueheart"
+    ],
+    [
+      "This film stars Whoopi Goldberg as a singer posing as a nun in order to help out a small convents school choir.",
+      "Sister Act II: Back in the Habit",
+      "I Dont Want Nun",
+      "Sister Act",
+      "Divine Secrets of the Ya-Ya Sisterhood"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "In the movie Dirty Dancing, Lonny Price played the role of Robbie Gould, the waiter who gets Penny pregnant and dates Babys sister Lisa.",
+      "answer": false
+    },
+    [
+      "Who played the male leading role in Mosquito Coast, the last movie in which Butterfly McQueen starred?",
+      "Harrison Ford",
+      "Sean Connnery",
+      "Brad Affleck",
+      "Matt Damon"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The actor who played the street performing mime in the movie The Conversation had his own TV show in 1977.",
+      "answer": true
+    },
+    [
+      "Who is the director of the 2002 science fiction movie Minority Report that starred Tom Cruise and Colin Farrell?",
+      "Steven Spielberg",
+      "Martin Scorsese",
+      "Robert Zemeckis",
+      "Oliver Stone"
+    ],
+    [
+      "The thriller The Happening stars John Leguizamo, Zoey Dechanel and this former member of Marky Mark and the Funky Bunch.",
+      "Mark Wahlberg",
+      "Scott Tracy",
+      "Donnie Gee",
+      "Donnie Wahlberg"
+    ],
+    [
+      "What actor starred alongside Sandra Bullock as her partner and love interest in the 2000 comedy movie Miss Congeniality?",
+      "Benjamin Bratt",
+      "Keanu Reeves",
+      "Ben Afleck",
+      "Vince Vaughn"
+    ],
+    [
+      "1973 saw the release of this full length animated film which featured the great actress Agnes Moorehead.",
+      "Charlottes Web",
+      "The Voyage of Sinbad",
+      "Just the Mouse",
+      "The Jetsons on Vacation"
+    ],
+    [
+      "What character did actor and comedian Rowan Atkinson voice in the 1994 animated movie The Lion King?",
+      "Zazu",
+      "Pumbaa",
+      "Timon",
+      "Mufasa"
+    ],
+    [
+      "This Irish-born Grammy Award-winning actor played King Arthur in the1967 film Camelot, based on the 1960 Broadway musical.",
+      "Richard Harris",
+      "Robert Goulet",
+      "Laurence Olivier",
+      "Richard Burton"
+    ],
+    [
+      "What is the name of the zebra voiced by Chris Rock in the 2008 animated comedy movie Madagascar: Escape 2 Africa?",
+      "Marty",
+      "Alex",
+      "Melman",
+      "Maurice"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Actor Nicholas Cage, who plays the role of Ghost Rider in the 2007 movie of the same name, has a Ghost Rider tattoo in real life.",
+      "answer": true
+    },
+    [
+      "After appearing in movies like Arachnophobia and Speed actor Jeff Daniels starred in this 1994 Farrelly brothers film.",
+      "Dumb and Dumber",
+      "Something Wild",
+      "Kingpin",
+      "Fargo"
+    ],
+    [
+      "This short in stature actor played one of the Bollard brothers, who was killed by the protagonist, Richard Malone, in the barbershop.",
+      "Tracy Walter",
+      "Brookes Gardner",
+      "Dennis Burkley",
+      "Duncan Fraser"
+    ],
+    [
+      "What actor portrayed the T-1000 android in the 1991 movie Terminator 2: Judgment Day, directed by James Cameron?",
+      "Robert Patrick",
+      "Michael Biehn",
+      "Arnold Schwarzenegger",
+      "Edward Furlong"
+    ],
+    [
+      "Special Agent Johnny Utah, played by Keanu Reeves in Point Break, is a former quarterback for what university?",
+      "Ohio State",
+      "Michigan State",
+      "Notre Dame",
+      "Michigan"
+    ],
+    [
+      "What 1992 black-and-white movie, written and directed by Woody Allen, stars Madonna as a tightrope artist?",
+      "Shadows and Fog",
+      "Play It Again, Sam",
+      "Another Woman",
+      "Manhattan"
+    ],
+    [
+      "What is the CB radio handle of Cletus Snow, the character portrayed by Jerry Reid in the movie Smokey and the Bandit?",
+      "Snowman",
+      "Leadfoot",
+      "Cruisin Cletus",
+      "Big Daddy"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "In the 1960 movie Spartacus, the role of Roman general and politician Marcus Licinius Crassus was played by Peter Ustinov.",
+      "answer": false
+    },
+    [
+      "This actor, who played the brother, Dwayne, in Little Miss Sunshine, won rave reviews for his role in L.I.E.",
+      "Paul Dano",
+      "Bobby Danes",
+      "Don Newcombe",
+      "Robert Newsome"
+    ],
+    [
+      "Who played the Bouncer in the CATS club where Duckie was always getting kicked out in the movie Pretty in Pink?",
+      "Andrew Dice Clay",
+      "Jon Cryer",
+      "James Spader",
+      "Andrew McCarthy"
+    ],
+    [
+      "This Diner actor has turned down lead roles in Pulp Fiction, 48 Hrs, The Untouchables, Platoon, and Beverly Hills Cop.",
+      "Mickey Rourke",
+      "Bruce Willis",
+      "Micheal Biehn",
+      "Charlie Sheen"
+    ],
+    [
+      "This actor played Deke Thornton, the man trying to capture The Wild Bunch. He was also the pessimistic Colonel in The Dirty Dozen.",
+      "Robert Ryan",
+      "Ernest Borgnine",
+      "Lee Marvin",
+      "William Holt"
+    ],
+    [
+      "Which actor said Youre a very funny guy, Solly. I like you. Thats why I'm going to kill you last.?",
+      "Arnold Schwartzenagger in Commando",
+      "Carl Weathers in Predator",
+      "Tom Berenger in Sniper",
+      "Sean Connery in The Rock"
+    ],
+    [
+      "In the film Blood Diamond, this character, played by Djimon Hounsou, is the man who finds the enormous diamond.",
+      "Solomon Vandy",
+      "Solomon Dia",
+      "Nabil Cullins",
+      "Cordell NDail"
+    ],
+    [
+      "This 2005 hit comedy was written, directed and produced by Judd Apatow, and starred Steve Carell, Seth Rogen and Paul Rudd.",
+      "The 40-Year-Old Virgin",
+      "Kicking and Screaming",
+      "Bruce Almighty",
+      "Evan Almighty"
+    ],
+    [
+      "What actor portrayed Vietnam War veteran Ron Kovic in Oliver Stones 1989 movie Born on the Fourth of July?",
+      "Tom Cruise",
+      "Christopher Walken",
+      "Dustin Hoffman",
+      "Sean Penn"
+    ],
+    [
+      "In the movie Up In Smoke the characters, played by Cheech and Chong compete in The Rock Fight of the Century in which L. A. bar?",
+      "The Roxy",
+      "Fever",
+      "House of Punk",
+      "Smittys"
+    ],
+    [
+      "Who was the actor who knew, You should always serve white wine with fish and Chianti with census takers.?",
+      "Anthony Hopkins",
+      "Steve Buscemi",
+      "Tony Perkins",
+      "Will Patton"
+    ],
+    [
+      "Who plays the character of Sue Ellen Crandell on the comedy movie Dont Tell Mom the Babysitters Dead?",
+      "Christina Applegate",
+      "Tiffani Amber-Thiessen",
+      "Tori Spelling",
+      "Jessica Simpson"
+    ],
+    [
+      "Young Mr. Lincoln was a hit John Ford-directed movie about the fictional early life of Abraham Lincoln. Who starred as Lincoln?",
+      "Henry Fonda",
+      "James Stewart",
+      "Humphrey Bogart",
+      "Jame Cagney"
+    ],
+    [
+      "In the film Pretty Woman, Edward Lewis takes the character portrayed by Julia Roberts to see which opera?",
+      "La Traviata",
+      "MacBeth",
+      "Madame Butterfly",
+      "Rigoletto"
+    ],
+    [
+      "Im gonna make him an offer he cant refuse is a quote from the 1972 movie The Godfather. What actor delivered the line?",
+      "Marlon Brando",
+      "Robert De Niro",
+      "Robert Duvall",
+      "Al Pacino"
+    ],
+    [
+      "What actor portrayed the leading character Trooper William Billy Costigan, Jr. in Martin Scorseses 2006 crime movie The Departed?",
+      "Leonardo DiCaprio",
+      "Robert De Niro",
+      "Ben Affleck",
+      "Mel Gibson"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The actor who lent his voice to Darth Vader also lent his voice to a character in The Lion King!",
+      "answer": true
+    },
+    [
+      "This actor, famous for starring in the Matrix series, plays Tres father in the 1991 film Boyz N the Hood.",
+      "Laurence Fishburne",
+      "Yaphet Kotto",
+      "Denzel Washington",
+      "Danny Glover"
+    ],
+    [
+      "What actor played the role of Paul Rayburn, Johns old CIA sidekick, in the 2004 action movie Man on Fire?",
+      "Christopher Walken",
+      "Mickey Rourke",
+      "Giancarlo Giannini",
+      "Mario Zaragoza"
+    ],
+    [
+      "In the movie The Pursuit of Happyness, Alan Frakesh, the man who trained Chris, was played by what famous voice actor?",
+      "Dan Castellaneta",
+      "Yeardly Smith",
+      "Harry Shearer",
+      "Hank Azaria"
+    ],
+    [
+      "The movie Sleepless in Seattle runs 105 minutes. For how many minutes are the lead actor and lead actress in the same scene?",
+      "2",
+      "22",
+      "44",
+      "15"
+    ],
+    [
+      "Which actor plays the main character Tony Camonte in the original Scarface movie, directed by Howard Hawks in 1932.",
+      "Paul Muni",
+      "Purnell Pratt",
+      "Vince Barnett",
+      "Edwin Maxwell"
+    ],
+    [
+      "What is the name of the grandmother in the 1987 movie Flowers in the Attic, played by actress Louise Fletcher?",
+      "Olivia Foxworth",
+      "Corrine Dollanganger",
+      "Cathy Dollanganger",
+      "Carrie Foxworth"
+    ],
+    [
+      "In the movie Sixteen Candles, Molly Ringwald played the part of Samantha Baker. What actress was originally chosen to play that part?",
+      "Ally Sheedy",
+      "Lori Loughlin",
+      "Demi Moore",
+      "Emma Thompson"
+    ],
+    [
+      "What is the name of the vampire portrayed by Tom Cruise in the 1994 movie Interview with the Vampire: The Vampire Chronicles?",
+      "Lestat",
+      "Leviathan",
+      "Armand",
+      "Lucifer"
+    ],
+    [
+      "This actor, who played Juror #4 in the movie 12 Angry Men, also starred as Ev Hillman in the The Tommyknockers.",
+      "E. G. Marshall",
+      "Lee J. Cobb",
+      "Karl Malden",
+      "John Fiedler"
+    ],
+    [
+      "What star of The Pursuit of Happiness played Christine Thayer, the wife of Cameron Thayer in the 2004 movie Crash?",
+      "Thandie Newton",
+      "Angella Bassett",
+      "Christine Johnston",
+      "Christine Taylor"
+    ],
+    [
+      "What actress starred alongside Tobey Maguire as Mary Jane Watson in the 2007 movie Spider-Man 3?",
+      "Kirsten Dunst",
+      "Natalie Portman",
+      "Keira Knightley",
+      "Scarlett Johansson"
+    ],
+    [
+      "This actor played Jody, a kidnapped British soldier held by an IRA foot soldier with a transvestite lover in the 1992 film The Crying Game.",
+      "Forest Whitaker",
+      "Stephan Rea",
+      "Adrian Dunbar",
+      "Peter MacNicol"
+    ],
+    [
+      "This actor, who starred in the film Marty and on the sitcom McHales Navy, played Duke Engstrom in the movie The Wild Bunch.",
+      "Ernest Borgnine",
+      "William Holt",
+      "Ben Ryan",
+      "Kelsey Grammar"
+    ],
+    [
+      "Who directed the 1939 version of The Four Feathers which starred Ralph Richardson, C. Aubrey Smith, and John Clements?",
+      "Michael Korda",
+      "William Wellman",
+      "Billy Wilder",
+      "Henry Faversham"
+    ],
+    [
+      "What is the occupation of Mary, played by Cameron Diaz, in the 1998 comedy movie Theres Something About Mary?",
+      "Surgeon",
+      "Model",
+      "Kindergarten teacher",
+      "Architect"
+    ],
+    [
+      "Which of these beautiful African American singers plays a leading role in the 2003 movie The Fighting Temptations?",
+      "Beyonce Knowles",
+      "Toni Braxton",
+      "Brandy",
+      "Ashanti"
+    ],
+    [
+      "Alan Arkin, who portrays Grandpa in Little Miss Sunshine, was a founding member of this famous comedy group.",
+      "Second City",
+      "Alphabet City",
+      "The Improv Players",
+      "The Daisy Players"
+    ],
+    [
+      "What Grammy award-winning singer and songwriter played the role of Samuel Ramos in the 2004 action movie Man on Fire?",
+      "Marc Anthony",
+      "Enrique Iglesias",
+      "Chayanne",
+      "Ricky Martin"
+    ],
+    [
+      "Who plays American journalist Maddy Bowen, the main female character in the movie Blood Diamond?",
+      "Jennifer Connelly",
+      "Julia Stiles",
+      "Rose McEwen",
+      "Jennifer Aniston"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "All of the following actors starred in all the three Blade movies: Stephen Dorf, Traci Lords, Ron Perlman, Parker Posey, Kris Kristofferson.",
+      "answer": false
+    },
+    [
+      "Who played the three brothers as adults in the 1939 version of Beau Geste, directed by William Wellman?",
+      "Gary Cooper, Ray Milland, and Robert Preston",
+      "Gary Cooper, Ray Milland, and Brian Donleavy",
+      "Ray Milland, Brian Donleavy, and Albert Dekker",
+      "Gary Cooper, Brian Donleavy, and Albert Dekker"
+    ],
+    [
+      "In 1982 Julie Andrews, James Garner and Lesley Ann Warren starred in this musical about a female impersonator.",
+      "Victor Victoria",
+      "Bosum Buddies",
+      "Mrs. Doubtfire",
+      "Mr. Mom"
+    ],
+    [
+      "What was the last name of the characters played by Meryl Streep and Dustin Hoffman in a 1979 drama?",
+      "Kramer",
+      "Rowe",
+      "Wade",
+      "Brown"
+    ],
+    [
+      "This Camp Rock character, played by Jasmine Richards, sings on her own at Final Jam surprising everyone with her voice.",
+      "Margaret",
+      "Tess Tyler",
+      "Mitchie",
+      "Connie"
+    ],
+    [
+      "This actor plays Mac MacGuff in Juno. He is Spidermans boss in the Spiderman movies and a shrink on Law and Order.",
+      "J.K. Simmons",
+      "Rainn Wilson",
+      "Daniel Clark",
+      "Michael Cera"
+    ],
+    [
+      "This actress, better known as Chloe on the TV show 24, plays the helpful Pageant Assistant, Pam, in Little Miss Sunshine.",
+      "Mary Lynn Rajskub",
+      "Kirsten Dunst",
+      "Claire Danes",
+      "Amalia Geiheimer"
+    ],
+    [
+      "What actor portrayed the cannibalistic Dr. Hannibal Lecter in the 1991 horror movie The Silence of the Lambs?",
+      "Anthony Hopkins",
+      "Dustin Hoffman",
+      "Jack Nicholson",
+      "Gene Hackman"
+    ],
+    [
+      "What actor uttered the popular phrase Keep your friends close, but your enemies closer in the 1974 movie The Godfather Part II?",
+      "Al Pacino",
+      "Robert Duvall",
+      "Robert De Niro",
+      "Marlon Brando"
+    ],
+    [
+      "This movie released in 2004 has the following tag: Whats the worst thing you ever did? It stars Kevin Bacon and Kyra Sedgwick.",
+      "The Woodsman",
+      "Tremors",
+      "Where The Truth Lies",
+      "Footloose"
+    ],
+    [
+      "This actor, who starred in The Man Who Came Back (2007), also played Chris in Guns of the Magnificent Seven.",
+      "George Kennedy",
+      "Steve McQueen",
+      "Peter Graves",
+      "Jim Rockford"
+    ],
+    [
+      "In the movie Adventures in Babysitting what is the last name of Chris, the main character played by Elisabeth Shue?",
+      "Parker",
+      "Smith",
+      "Jones",
+      "Thompson"
+    ],
+    [
+      "What actor uttered the phrase Carpe diem. Seize the day, boys. Make your lives extraordinary in the 1989 movie Dead Poets Society?",
+      "Robin Williams",
+      "Tom Hanks",
+      "Tim Robbins",
+      "Ethan Hawke"
+    ],
+    [
+      "Catcher Jake Taylor, played by Tom Berenger in Major League, was a former All Star for what Major League team according to team management?",
+      "Boston Red Sox",
+      "Chicago White Sox",
+      "New York Yankees",
+      "Cleveland Indians"
+    ],
+    [
+      "In National Treasure, who plays Ian Howe, the treasure seeker who wants the treasure solely for the riches?",
+      "Sean Bean",
+      "Harvey Keitel",
+      "Justin Bartha",
+      "Christopher Plummer"
+    ],
+    [
+      "What popular American martial artist did Jean-Claude Van Damme portray in the 1988 movie Bloodsport?",
+      "Frank Dux",
+      "Stuart Wilson",
+      "Bob Anderson",
+      "Gordon Richiusa"
+    ],
+    [
+      "Richard Gere, Terrence Howard and James Brolin starred in this 2007 movie about war crimes in Bosnia.",
+      "The Hunting Party",
+      "The Brave One",
+      "Up Close and Personal",
+      "The Hoax"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "In the movie The Great Escape, the Manufacturer was the code name of Louis Sedgwick, played by James Coburn.",
+      "answer": true
+    },
+    [
+      "Which actress delivered this movie line: You break my heart. Then again you break everyones heart.?",
+      "Demi Moore to Rob Lowe",
+      "Jennifer Gray to Patrick Swayze",
+      "Ally Sheedy to Judd Nelson",
+      "Molly Ringwald to Judd Nelson"
+    ],
+    [
+      "Which actor delivered the line All right. I'll respect your traditions. Ill go to the headmaster and Ill lie!?",
+      "Brendon Frasier in School Ties",
+      "Matt Damon in School Ties",
+      "Andrew McCarthy in Class",
+      "Rob Lowe in Oxford Blues"
+    ],
+    [
+      "The actor who played Duckie in the 1986 film Pretty in Pink also starred in what popular CBS sitcom, which began airing in 2003?",
+      "Two and a Half Men",
+      "King of Queens",
+      "How I Met Your Mother",
+      "The Office"
+    ],
+    [
+      "In this 1995 comedy film Jim Carrey plays a crazy detective who is in hot pursuit of a rare white bat.",
+      "Ace Ventura: When Nature Calls",
+      "Liar, Liar",
+      "Dumb and Dumber",
+      "Ace Ventura: Pet Detective"
+    ],
+    [
+      "In the movie The Great Escape, James Garner played Lt. Hendley. What was the character referred to as?",
+      "The Scrounger",
+      "Big K",
+      "Intelligence",
+      "The Forger"
+    ],
+    [
+      "In the film The Gold Rush, Georgia Hale plays the role of the showgirl, a role originally written for this actress.",
+      "Lita Grey",
+      "Lolita Parker",
+      "Lillian McMurray",
+      "Edna Purviance"
+    ],
+    [
+      "Vigo Mortensen plays a former gangster, who wants to escape his past and his brother in this thriller by David Cronenberg.",
+      "A History of Violence",
+      "Dead Ringers",
+      "Crimes of the Future",
+      "Crash"
+    ],
+    [
+      "Which actor, featured in Its A Wonderful Life (1946) appeared in the most Top 100 American films?",
+      "Ward Bond",
+      "Agnes Moorehead",
+      "John Turturro",
+      "Walter Brennan"
+    ],
+    [
+      "Stephen Chow Sing-chi plays in these movies, and is also the director and writer of all of them, but one.",
+      "The Tricky Master",
+      "From Beijing with Love",
+      "King of Comedy",
+      "Shoaling Soccer"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Debra Winger starred in the 1993 Australian movie The Piano and played most of the piano sequences herself.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In the 1939 movie A Tale of Two Cities, Ronald Coleman played both Charles Darnay and Sydney Carlton.",
+      "answer": false
+    },
+    [
+      "From 1984-1986, Ernest Borgnine starred with Jan-Michael Vincent as an aging helicopter pilot in which program?",
+      "Airwolf",
+      "Boones Sky",
+      "Flight Zero",
+      "Johnny Guitar"
+    ],
+    [
+      "This actor received the Golden Raspberry Award for Worst Actor for his performance in a 1999 movie.",
+      "Adam Sandler for Big Daddy",
+      "Kevin Kline for Wild Wild West",
+      "Arnold Schwarzenegger for End of Days",
+      "Robin Williams for Bicentennial Man"
+    ],
+    [
+      "In Saturday Night Fever, this character, portrayed by Barry Miller, fell off the bridge and died.",
+      "Bobby",
+      "Frank",
+      "Enzo",
+      "Gino"
+    ],
+    [
+      "Christopher Walken plays a powerful drug lord alongside Laurence Fishburne in this 1990 feature film, directed by Abel Ferrara.",
+      "King of New York",
+      "Cat Chaser",
+      "Dangerous Game",
+      "Biloxi Blues"
+    ],
+    [
+      "Which of these ladies played the role of Shelby Eatenton-Latcherie in the movie Steel Magnolias?",
+      "Julia Roberts",
+      "Dolly Parton",
+      "Daryl Hannah",
+      "Sally Feild"
+    ],
+    [
+      "This actress, famous for playing in the series The Avengers, portrays Tracy Draco, in On Her Majestys Secret Service?",
+      "Diana Rigg",
+      "Claudia Cardinale",
+      "Vanessa Redgrave",
+      "Senta Berger"
+    ],
+    [
+      "What character did actor Liam Neeson voice in the 2008 movie The Chronicles of Narnia: Prince Caspian?",
+      "The lion Aslan",
+      "Trumpkin the dwarf",
+      "Asterius the Minotaur",
+      "Bulgy Bear"
+    ],
+    [
+      "This actress first crossed the screen in a remake of The Parent Trap. In Mean Girls, she played the new student, Cady Heron.",
+      "Lindsay Lohan",
+      "Mischa Barton",
+      "Hilary Duff",
+      "Miley Cyrus"
+    ],
+    [
+      "What is the name of the actor who plays Kirbys boss at St. Elmos bar in the movie St. Elmos Fire?",
+      "Blake Clark",
+      "Brian Doyle-Murray",
+      "Brian Dennehy",
+      "Charles Durning"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Lauren Hutton, who starred in the movie Malone, played Fiona McNeil in two episodes of Nip/Tuck.",
+      "answer": true
+    },
+    [
+      "What actor was originally offered the role of Forrest Gump in Robert Zemeckis 1994 movie Forrest Gump?",
+      "John Travolta",
+      "Robert De Niro",
+      "Dustin Hoffman",
+      "Sean Penn"
+    ],
+    [
+      "TV fans know her best as Mrs. Edna Garret from The Facts of Life but she also played Cousin Claire in Rabbit Test.",
+      "Charlote Rae",
+      "Valerie Curtin",
+      "Shelly Morrison",
+      "Imogene Coca"
+    ],
+    [
+      "What does the nerd, portrayed by David Spade, say to the waitress at Pizza Hut in movie The Benchwarmers?",
+      "I like salad",
+      "I am never coming here again",
+      "This food is good",
+      "Your hot"
+    ],
+    [
+      "Steve McQueen played a bounty hunter in which popular western series that ran from 1958 to 1961?",
+      "Wanted Dead or Alive",
+      "Sundance",
+      "Have Gun Will Travel",
+      "Rawhide"
+    ],
+    [
+      "What actor portrayed Batman in the 2008 movie The Dark Knight, one of the highest-grossing movies of all time?",
+      "Christian Bale",
+      "Heath Ledger",
+      "George Clooney",
+      "Val Kilmer"
+    ],
+    [
+      "Who directed, wrote and starred as the newly-elected President of the United States in the 2003 comedy movie Head of State?",
+      "Chris Rock",
+      "Martin Lawrence",
+      "Chris Tucker",
+      "Eddie Murphy"
+    ],
+    [
+      "This movie about an alien visiting our planet starred Jeff Bridges, Karen Allen and Robert Phalen.",
+      "Starman",
+      "K-Pax",
+      "Close Encounters of the 3rd Kind",
+      "E.T."
+    ],
+    [
+      "This actress played the daughter of a Vietnam War vet, who repairs Malones mustang in the 1987 film Malone.",
+      "Cynthia Gibb",
+      "Jill St. John",
+      "Sandra Locke",
+      "Susan St. James"
+    ],
+    [
+      "Which 2002 movie was based on the life of real life musician Wladyslaw Szpilman (played by Adrian Brody)?",
+      "The Pianist",
+      "The Italian Job",
+      "In America",
+      "Gosford Park"
+    ],
+    [
+      "What year did the version of King Kong that starred Fay Wray, Bruce Cabot and Steve Clemente come out?",
+      "1933",
+      "2005",
+      "1940",
+      "1976"
+    ],
+    [
+      "What Animal House actor went on to co-star in numerous movies, including \"Wildcats,\" The Insider,\" and My Cousin Vinny?",
+      "Bruce McGill",
+      "Donald Sutherland",
+      "John Belushi",
+      "Tim Matheson"
+    ],
+    [
+      "What actress portrayed Sams girlfriend, Mikaela Banes, in the 2009 science fiction movie Transformers: Revenge of the Fallen?",
+      "Megan Fox",
+      "Angelina Jolie",
+      "Jennifer Aniston",
+      "Lindsay Lohan"
+    ],
+    [
+      "What actor voiced Makunga the Lion in the 2008 animated comedy movie Madagascar: Escape 2 Africa?",
+      "Alec Baldwin",
+      "Bernie Mac",
+      "Andy Richter",
+      "David Schwimmer"
+    ],
+    [
+      "What legendary Hollywood actress portrayed Lady Marian in the 1976 movie Robin and Marian, starring Sean Connery as Robin Hood?",
+      "Audrey Hepburn",
+      "Katharine Hepburn",
+      "Greta Garbo",
+      "Grace Kelly"
+    ],
+    [
+      "What song is playing during the infamous pool scene with actress Phoebe Cates, in the movie Fast Times at Ridgemont High?",
+      "Moving In Stereo by The Cars",
+      "The Look in Your Eyes by Gerald McMahon Kid Lightning",
+      "Somebodys Baby by Jackson Browne",
+      "Fast Times by Billy Squier"
+    ],
+    [
+      "James Earl Jones, who voiced Darth Vader, also provided the voice of a character in which of the following Disney movies?",
+      "The Lion King",
+      "Aladdin",
+      "The Little Mermaid",
+      "Bambi"
+    ],
+    [
+      "In the 2003s movie Johnny English Rowan Atkinson starred alongside this beautiful Australian singer.",
+      "Natalie Imbruglia",
+      "Missy Higgins",
+      "Kylie Minogue",
+      "Dannii Minogue"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Jewish American actress Fran Drescher, famous for her nasal New York accent, played in the movie Saturday Night Fever.",
+      "answer": true
+    },
+    [
+      "In the movie Major League, Jakes girlfriend Lynn, played by Rene Russo, is a former Olympic swimmer. What Olympics did she qualify for?",
+      "1980 in Moscow",
+      "1984 in Los Angeles",
+      "1976 in Montreal",
+      "1988 in Seoul"
+    ],
+    [
+      "Which actor said the following words: One must go to a bowling alley to meet a woman of your stature.?",
+      "John Gielgud to Liza Minelli",
+      "Robin Williams to Sally Field",
+      "William Shatner to Candice Bergen",
+      "Burt Reynolds to Sally Field"
+    ],
+    [
+      "What was the code name of fictional character Roger Bartlett, portrayed by Richard Attenborough in the movie The Great Escape?",
+      "Big X",
+      "The SBO",
+      "The Surveyor",
+      "The Tunneler"
+    ],
+    [
+      "What actress received the Golden Raspberry Award for Worst Actress for her role in the 1989 movie The Return of Swamp Thing?",
+      "Heather Locklear",
+      "Brigitte Nielsen",
+      "Jane Fonda",
+      "Melanie Griffith"
+    ],
+    [
+      "What actress won the Razzie Award for Worst Actress for her performance in the 1980 movie The Blue Lagoon?",
+      "Brooke Shields",
+      "Farrah Fawcett",
+      "Olivia Newton-John",
+      "Faye Dunaway"
+    ],
+    [
+      "What Hollywood actress starred in Steven Spielbergs 1982 movie E.T. the Extra-Terrestrial as little Gertie?",
+      "Drew Barrymore",
+      "Julia Roberts",
+      "Cameron Diaz",
+      "Pamela Anderson"
+    ],
+    [
+      "What Hollywood actor and singer performed the song Singin in the Rain in the 1952 musical film Singin in the Rain?",
+      "Gene Kelly",
+      "Frank Sinatra",
+      "Fred Astaire",
+      "Dean Martin"
+    ],
+    [
+      "The 1980 movie Airplane had a star studded cast. Can you match the actor with the character he played?",
+      "Robert Stack - Rex Cramer",
+      "Lloyd Bridges - Ted Striker",
+      "Robert Hays - Dr. Rumack",
+      "Peter Graves - McCroskey"
+    ],
+    [
+      "The character, portrayed by Didi Conn in the movie Grease, was nicknamed Frenchie for what reason?",
+      "She can french-inhale",
+      "She has seen the Eiffel Tower",
+      "She was born in Paris",
+      "She studies French"
+    ],
+    [
+      "Which character, portrayed by Ilse Steppat, is Blofelds henchwoman in On Her Majestys Secret Service?",
+      "Irma Bunt",
+      "Heidi Werkmeister",
+      "Kirsten Klotz",
+      "Lorelei Oberst"
+    ],
+    [
+      "Eddie Murphy plays a street hustler in the movie Trading Places. What was his name in the movie?",
+      "Billy Ray Valentine",
+      "Moses Gunn",
+      "Malcolm Campbell",
+      "Herschel Walker"
+    ],
+    [
+      "What unforgettable character did actor Heath Ledger portray in the 2008 Batman movie The Dark Knight?",
+      "The Joker",
+      "Batman",
+      "Two-Face",
+      "Robin"
+    ],
+    [
+      "The voice of Piglet on many Winnie the Pooh programs, this actor played juror #2 in the movie 12 Angry Men.",
+      "John Fiedler",
+      "Lee J. Cobb",
+      "Joseph Sweeney",
+      "Martin Balsam"
+    ],
+    [
+      "This actor, screenwriter, professor and director of The Firemens Ball was born in Čáslav, Czechoslovakia.",
+      "Milos Forman",
+      "John Malkovich",
+      "Paul Verhoeven",
+      "Wolfgang Petersen"
+    ],
+    [
+      "Who plays Chris Adams in Guns of the Magnificent Seven, the second sequel to The Magnificent Seven?",
+      "George Kennedy",
+      "James Coburn",
+      "Yul Brynner",
+      "Steve McQueen"
+    ],
+    [
+      "Elizabeth Berkley starred in this movie with Campbell Scott, Jesse Eisenberg and Isabella Rosselini.",
+      "Roger Dodger",
+      "Mrs. Parker and the Vicious Circle",
+      "Death Becomes Her",
+      "Showgirls"
+    ],
+    [
+      "This fine character, who played Coffer in The Wild Bunch, is best known as the Warden in Cool Hand Luke.",
+      "Strother Martin",
+      "Michael Jeter",
+      "Steve Martin",
+      "Ernest Borgnine"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The actress who played Toula, Nia Vardalos, cast her husband in the movie My Big Fat Greek Wedding.",
+      "answer": true
+    },
+    [
+      "Brad, a character from Fast Times at Ridgemont High, portrayed by Judge Reinhold, was fired from All American Burger, and got a job where?",
+      "Captain Hooks",
+      "Long John Silvers",
+      "A Slice Of Heaven Pizza",
+      "Burgeritaville"
+    ],
+    [
+      "This actress was honored with a Razzie Award for Worst Actress for her role in the 1982 film Butterfly?",
+      "Pia Zadora",
+      "Olivia Newton-John",
+      "Shelley Duvall",
+      "Nancy Allen"
+    ],
+    [
+      "Which of these handsome African American actors stars in the 2003 The Fighting Temptations movie?",
+      "Cuba Gooding, Jr.",
+      "Jamie Foxx",
+      "Will Smith",
+      "Denzel Washington"
+    ],
+    [
+      "Ray Walston, who plays Mr. Hand in Fast Times at Ridgemont High, was a regular cast member on which TV show?",
+      "My Favorite Martian",
+      "My Three Sons",
+      "The Rockford Files",
+      "Lost In Space"
+    ],
+    [
+      "What is the name of the actress who provides the voice of Ellie from Ice Age: Dawn of the Dinosaurs?",
+      "Queen Latifah",
+      "Angelina Jolie",
+      "Cameron Diaz",
+      "Julia Roberts"
+    ],
+    [
+      "What 1995 movie do we find the character played by Nicholas Cage literaly drinking himself to death?",
+      "Leaving Las Vegas",
+      "Stepmom",
+      "National Security",
+      "City of Angels"
+    ],
+    [
+      "In the film 12 Angry men, this actor played Juror #3, an emotionally distraught father whose son hadnt spoken to him in two years.",
+      "Lee J. Cobb",
+      "Martin Balsam",
+      "E. G. Marshall",
+      "Jack Klugman"
+    ],
+    [
+      "This comedienne/actress/writer was an up and coming director until she made the great flop Ishtar.",
+      "Elaine May",
+      "Lee Grant",
+      "Nora Ephron",
+      "Sarah Jacobson"
+    ],
+    [
+      "What 1994 Woody Allen movie stars Dianne Wiest as an alcoholic actress and John Cusack as the neurotic persona?",
+      "Bullets Over Broadway",
+      "Everyone Says I Love You",
+      "Celebrity",
+      "Melinda and Melinda"
+    ],
+    [
+      "The performance of this actor in a 1988 movie brought him the Golden Raspberry Award for Worst Actor.",
+      "Sylvester Stallone in Rambo III",
+      "Burt Reynolds in Rent-A-Cop",
+      "Jackie Mason in Caddyshack II",
+      "Tom Cruise in Cocktail"
+    ],
+    [
+      "This 2008 comedy, produced by Judd Apatow, stars Owen Wilson as a bodyguard, hired by a couple of high-school boys.",
+      "Drillbit Taylor",
+      "Year One",
+      "Step Brothers",
+      "Pineapple Express"
+    ],
+    [
+      "What legendary Hollywood actress portrayed Queen Cleopatra in the 1963 movie Cleopatra, one of the most expensive movies in history?",
+      "Elizabeth Taylor",
+      "Ginger Rogers",
+      "Greta Garbo",
+      "Marilyn Monroe"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Actor Lee Marvin was originally offered the role of shark bounty hunter Quint in the movie Jaws.",
+      "answer": true
+    },
+    [
+      "What actor played the role of Mr. Rooney, the high school principal, in the 1986 comedy Ferris Buellers Day Off?",
+      "Jeffery Jones",
+      "Charlie Sheen",
+      "Matthew Broderick",
+      "Alan Ruck"
+    ],
+    [
+      "In the film Walk the Line, the part of Cashs long-time friend, Waylon Jennings was played by Jennings son in real life. What is his name?",
+      "Shooter Jennings",
+      "Harvey Jennings",
+      "Hank Jennings",
+      "Stormer Jennings"
+    ],
+    [
+      "What is the name of the character played by Stacy Keach in Cheech and Chongs movies Up In Smoke and Nice Dreams?",
+      "Sgt. Stedenko",
+      "Det. Stedenko",
+      "Sgt. Bilko",
+      "Capt. Tedesco"
+    ],
+    [
+      "Who won the Golden Raspberry Award for Worst Actor for his outstanding performance in a 1997 movie?",
+      "Kevin Costner in The Postman",
+      "Val Kilmer in The Saint",
+      "Jon Voight in Anaconda",
+      "Steven Seagal in Fire Down Below"
+    ],
+    [
+      "In the movie Bull Durham, Crash Davis (played by Kevin Costner) is added to the team to mentor Nuke. What jersey number is Crashs?",
+      "8",
+      "3",
+      "18",
+      "13"
+    ],
+    [
+      "What actress received the Golden Raspberry Award for Worst Actress for her performance in the 1984 movie Bolero?",
+      "Bo Derek",
+      "Brooke Shields",
+      "Sharon Stone",
+      "Kim Basinger"
+    ],
+    [
+      "This actor played partner/ sidekick and fellow escaped convict to John Goodmans character, in the 1987 Coen brothers movie Raising Arizona.",
+      "William Forsythe",
+      "William H. Macy",
+      "John Turturro",
+      "Nicholas Cage"
+    ],
+    [
+      "Sean Connery starred as William of Baskerville in this 1986 movie based on a famous novel by Umberto Eco.",
+      "The Name of the Rose",
+      "The Bomb and the General",
+      "Foucaults Pendulum",
+      "The Island of the Day Before"
+    ],
+    [
+      "Blazing Saddles was a comedy western about the first Black sheriff in the west. Do you know who played the role of Sheriff Bart?",
+      "Cleavon Little",
+      "Mel Brooks",
+      "Pat McCormick",
+      "Samuel Jackson"
+    ],
+    [
+      "Which of these lovely singers plays Darrens mother in the 2003 comedy movie The Fighting Temptations?",
+      "Faith Evans",
+      "Whitney Houston",
+      "Angie Stone",
+      "Lauryn Hill"
+    ],
+    [
+      "In The Bourne Ultimatum, the character played by David Straihtirn, is trying to start his own operation. What is ti called?",
+      "Blackbriar",
+      "Martyn III",
+      "Threadway II",
+      "Tritent II"
+    ],
+    [
+      "This comedy, written and directed by John Hughes, starred an actor who was nominated for a Golden Globe.",
+      "Ferris Buellers Day Off",
+      "Home Alone",
+      "3 Men and a Baby",
+      "National Lampoons Vacation"
+    ],
+    [
+      "Which of these movies is an all time favorite about a romance during World War II and stars film legends Humphrey Bogart and Ingrid Bergman?",
+      "Casablanca",
+      "Paths of Glory",
+      "Tokyo Story",
+      "From Here to Eternity"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The all-pro defensive tackle from the Detroit Lions, Alex Karras, played the role of Porky in the 1982 film Porkys.",
+      "answer": false
+    },
+    [
+      "What was the name of Tony Maneros brother, portrayed by actor Martin Shakar in the movie Saturday Night Fever?",
+      "Frank",
+      "Joey",
+      "Domenick",
+      "Johnny"
+    ],
+    [
+      "Shelley Duvall won the Best Actress Award at the Cannes Festival, for her performance in what film, written and directed by Robert Altman?",
+      "3 Women",
+      "Nashville",
+      "Thieves Like Us",
+      "McCabe Mrs. Miller"
+    ],
+    [
+      "In 1994 we broke out our tissue boxes as we watched Andy Garcia struggle with his wifes (played by Meg Ryan) alcoholism in what film?",
+      "When A Man Loves A Woman",
+      "Stand and Deliver",
+      "Jennifer 8",
+      "Desperate Measures"
+    ],
+    [
+      "In the movie High Noon, Amy Fowler Kane heard rumors about Wills possible dalliances with a local woman. Which actress played this woman?",
+      "Katy Jurado",
+      "Virginia Mayo",
+      "Eve Arden",
+      "Susan Hayward"
+    ],
+    [
+      "What actor sans intestines, bellows Freedomm in a movie listed under the category of Five Cool Deaths by Weekly Entertainment?",
+      "Mel Gibson",
+      "Matt Damon",
+      "Russell Crow",
+      "Samuel Jackson"
+    ],
+    [
+      "Steven Christopher Parker, who plays a student in Juno, is probably more famous to TV viewers as Harold Zelinsky in this show.",
+      "ER",
+      "The Guiding Light",
+      "Monk",
+      "Third Rock from the Sun"
+    ],
+    [
+      "What is the name of the 1998 animated movie in which Kevin Spacey voiced an evil grasshopper named Hopper?",
+      "A Bugs Life",
+      "The Ant Bully",
+      "The Ant and the Grasshopper",
+      "Antz"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Vanessa Hudgens, one of the stars in High School Musical, made her acting debut in the film Thirteen.",
+      "answer": true
+    },
+    [
+      "Of what nationality is the actor who plays Pontius Pilate in the 2004 movie The Passion of the Christ?",
+      "Bulgarian",
+      "Greek",
+      "Russian",
+      "Italian"
+    ],
+    [
+      "Which actor played Buford T. Justice, the sheriff who was in hot pursuit of the Bandit in the 1977 film Smokey and the Bandit?",
+      "Jackie Gleason",
+      "Paul Newman",
+      "Tom Skerritt",
+      "Dom DeLouise"
+    ],
+    [
+      "Plastics was the one word career advice given to a befuddled Benjamin Braddock played by Dustin Hoffman in this movie.",
+      "The Graduate",
+      "Midnight Cowboy",
+      "Rain Man",
+      "Tootsie"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The dog, that appeared as Toto in the movie The Wizard of Oz, belonged to actress Judy Garland in real life as well as in the film.",
+      "answer": false
+    },
+    [
+      "What popular comedian and actor voiced the characters Ramon and Lovelace in the 2006 animated movie Happy Feet?",
+      "Robin Williams",
+      "Martin Short",
+      "Will Smith",
+      "Steve Martin"
+    ],
+    [
+      "The following movie line was said by which actress: Why dont you just say This is the police! and it will open right up!?",
+      "Stella Stevens to Ernest Borgnine",
+      "Eddie Murphy to Nick Nolte",
+      "Charles Durning to Burt Reynolds",
+      "Eddie Murphy to Judge Reinhold"
+    ],
+    [
+      "Renee Soutendijk played Eve and her creator in the movie Eve of Destruction. In which country was Renee born?",
+      "The Netherlands",
+      "Canada",
+      "Turkey",
+      "France"
+    ],
+    [
+      "What was the code name of Captain Hilts, the fictional character portrayed by Steve McQueen in The Great Escape?",
+      "The Cooler King",
+      "The Forger",
+      "The Mole",
+      "The Scrounger"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The actor who played Jules neighbor Ron in St. Elmos Fire also played David Silvers dad on Beverly Hills 90210.",
+      "answer": true
+    },
+    [
+      "What star of Oceans Eleven, Oceans Twelve and Oceans Thirteen starred as detective Graham Waters in the 2004 movie Crash?",
+      "Don Cheadle",
+      "George Clooney",
+      "Brad Pitt",
+      "Matt Damon"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "In the movie Charlie and the Chocolate Factory, every Oompa-Loompa is played by the same person.",
+      "answer": true
+    },
+    [
+      "What Hollywood actress starred in the 1942 film Casablanca, ranked the second best movie of all time by the American Film Institute?",
+      "Ingrid Bergman",
+      "Greta Garbo",
+      "Katharine Hepburn",
+      "Audrey Hepburn"
+    ],
+    [
+      "What actor portrayed the popular superhero Superman in the superexpensive 2006 movie Superman Returns?",
+      "Brandon Routh",
+      "Tobey Maguire",
+      "Matt Damon",
+      "Christian Slater"
+    ],
+    [
+      "Rodrigo Santoro played King Xerxes in the 2007 film hit 300. What TV show did he appear in at the same time?",
+      "Lost",
+      "Heroes",
+      "Desperate housewives",
+      "ER"
+    ],
+    [
+      "What is the name of the character portrayed by actor John Cusack in the hilarious movie Sixteen Candles?",
+      "Bryce",
+      "Harvey",
+      "Rick",
+      "Cliff"
+    ],
+    [
+      "This English actor and portrayer of detective Hercule Poirot played Julia Roberts boss in the movie Erin Brockovich.",
+      "Albert Finney",
+      "Terence Stamp",
+      "Alan Bates",
+      "Aaron Eckhart"
+    ],
+    [
+      "Jeff Spicoli, a character from Fast Times at Ridgemont High, portrayed by Sean Penn, wears what brand of sneakers?",
+      "Vans",
+      "Adidas",
+      "P. F. Flyers",
+      "Converse"
+    ],
+    [
+      "Which actor delivered the following movie line: I reckon Im looking at a tin star with a drunk pinned on it!?",
+      "John Wayne to Robert Mitchum",
+      "Clint Eastwood to Eli Wallach",
+      "John Wayne to Eli Wallach",
+      "Will Geer to John Wayne"
+    ],
+    [
+      "What famous Hollywood actor portrayed drug lord Tony Montana in the 1983 crime drama movie Scarface?",
+      "Al Pacino",
+      "Alec Baldwin",
+      "Marlon Brando",
+      "Robert De Niro"
+    ],
+    [
+      "Which of these French actresses stars in the Public Enemies movie from 2009 as criminal John Dillingers love interest?",
+      "Marion Cotillard",
+      "Ludivine Sagnier",
+      "Hafsia Herzi",
+      "Emmanuelle Seigner"
+    ],
+    [
+      "This actor was the male lead in The Wild Bunch and also starred in The Bridge on the River Kwai.",
+      "William Holden",
+      "William Gargan",
+      "William Holt",
+      "William Berenger"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Actor Paul Reubens appears in the movies Up In Smoke, Cheech and Chongs Next Movie and Nice Dreams.",
+      "answer": false
+    },
+    [
+      "William Shatner starred in this 1977 movie about a vet investigating the mysterious deaths of some farm animals.",
+      "Kingdom of The Spiders",
+      "Ants",
+      "Aberration",
+      "Arachnophobia"
+    ],
+    [
+      "In the movie I Am Sam, this actress plays Rita Harrison, the pro bono attorney who decides to be Sams lawyer?",
+      "Michelle Pfeiffer",
+      "Ahsley Judd",
+      "Jodie Foster",
+      "Nicole Kidman"
+    ],
+    [
+      "Which female actress partners with Jet Li in the movie Kiss of the Dragon, directed by Chris Nahon?",
+      "Bridget Fonda",
+      "Julie Dreyfus",
+      "Uma Thurman",
+      "Winona Ryder"
+    ],
+    [
+      "The director and the lead actor of this 2nd top grossing movie of 1991 share the same first name, Kevin.",
+      "Robin Hood: Prince of Thieves",
+      "The Untouchables",
+      "The Bodyguard",
+      "For Love of the Game"
+    ],
+    [
+      "Stella Adler was the first and only American-born actor to be trained by this great acting teacher.",
+      "Konstantin Stanislavski",
+      "Fritz Lang",
+      "Sergei Eisenstein",
+      "Sir Robert Exeter"
+    ],
+    [
+      "In what 1993 sci-fi movie does Jeff Goldblum portray mathematician and chaos theorist, Dr. Ian Malcolm?",
+      "Jurassic Park",
+      "The Fly",
+      "Independence Day",
+      "Holy Man"
+    ],
+    [
+      "In the movie Pretty in Pink, Molly Ringwald played the leading lady. What was the name of her character?",
+      "Andie Walsh",
+      "Andie Dong",
+      "Andie Wash",
+      "Amy Wells"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "David Letterman screen tested for the role of Ted Striker in the movie Airplane!, ultimately played by Robert Hays.",
+      "answer": true
+    },
+    [
+      "This tall beauty plays Bren MacGuff in Juno but she may be more famous as C.J. Cregg on The West Wing.",
+      "Allison Janney",
+      "Olivia Thirlby",
+      "Ellen Page",
+      "Jennifer Garner"
+    ],
+    [
+      "Alongside what American actor did Leonardo DiCaprio star in the movie Whats Eating Gilbert Grape?",
+      "Johnny Depp",
+      "John Travolta",
+      "Tom Cruise",
+      "Keanu Reeves"
+    ],
+    [
+      "What 1980 comedy movie starred Chevy Chase and Bill Murray, and contained the funny line Hey, everybody! Were all gonna get laid!?",
+      "Caddyshack",
+      "Victor Victoria",
+      "The Jerk",
+      "Nine to Five"
+    ],
+    [
+      "This rapper turned actor starred in 2 films with his children, 2006s The Pursuit of Happyness and 2008s I Am Legend.",
+      "Will Smith",
+      "Ice Cube",
+      "LL Cool J",
+      "Ice T"
+    ],
+    [
+      "What famous actor and comedian voiced Mushu the Chinese dragon in the 1998 animated movie Mulan?",
+      "Eddie Murphy",
+      "Chris Rock",
+      "Chris Tucker",
+      "Will Smith"
+    ],
+    [
+      "What actress starred in the 1993 movie Flesh and Bone, also featuring Dennis Quaid, James Caan and Gwyneth Paltrow?",
+      "Meg Ryan",
+      "Melanie Griffith",
+      "Uma Thurman",
+      "Heather Graham"
+    ],
+    [
+      "In a 1993 comedy/drama, Johnny Depp starred as the son of a morbidly obese woman with this last name.",
+      "Grape",
+      "Appleby",
+      "Orange",
+      "Pearson"
+    ],
+    [
+      "This singer and actress won the Razzie Award for Worst Actress for the 1988 films Arthur 2: On the Rocks, and Rent-A-Cop.",
+      "Liza Minnelli",
+      "Whitney Houston",
+      "Janet Jackson",
+      "Vanessa Williams"
+    ],
+    [
+      "In the romantic comedy Sweet Home Alabama, who is the young talented actress that plays the small part of the young Melanie Smooter?",
+      "Dakota Fanning",
+      "Jamie Spears",
+      "Kristen Stewart",
+      "Sara Paxton"
+    ],
+    [
+      "Captain Tupolev, played by Stellan Skarsgard in the movie The Hunt for Red October, is commander of what Soviet submarine?",
+      "Kanavelov",
+      "Andropov",
+      "Gringov",
+      "Grishin"
+    ],
+    [
+      "Which actor plays officer Sadusky, the mason who happens to be serving as the chief police detective in the 2004 movie National Treasure?",
+      "Harvey Keitel",
+      "Harrison Woods",
+      "Christopher Plummer",
+      "Sean Bean"
+    ],
+    [
+      "In the movie Joe Dirt, who plays Robbie, the guy who always kicks up dirt in Joes face with his car?",
+      "Kid Rock",
+      "Peter DeLuise",
+      "Chris Farley",
+      "Eminem"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Actor Dan Aykroyd of Saturday Night Live fame has a cameo in the movie Indiana Jones and the Temple of Doom.",
+      "answer": true
+    },
+    [
+      "Who played the part of Julius Caesar in the 1963 movie Cleopatra, directed by Joseph L. Mankiewicz?",
+      "Rex Harrison",
+      "Richard Burton",
+      "Charlton Heston",
+      "Roddy McDowell"
+    ],
+    [
+      "This English actress, who has starred in television commercials for Weight Watchers, played the title character Georgy in 1967s Georgy Girl.",
+      "Lynn Redgrave",
+      "Elizabeth Taylor",
+      "Julie Andrews",
+      "Judith Dench"
+    ],
+    [
+      "What popular singer and actress received the Golden Raspberry Award for Worst Actress for her role in the 1986 film Shanghai Surprise?",
+      "Madonna",
+      "Barbra Streisand",
+      "Cher",
+      "Gloria Estefan"
+    ],
+    [
+      "This actor, who stars as the teenage father in Juno, was also in at least 53 episodes of Arrested Development as George-Michael Bluth.",
+      "Michael Cera",
+      "Daniel Clark",
+      "J.K. Simmons",
+      "Daniel Wilson"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "One of the people who voiced Bambi became a career Marine, served in two theaters of war, but never killed an animal.",
+      "answer": true
+    },
+    [
+      "What two original Back to the Future characters were not portrayed by their original actors in the sequels?",
+      "Jennifer and George",
+      "George and Lorraine",
+      "Marty and Doc",
+      "Jennifer and Lorraine"
+    ],
+    [
+      "The 2008s Get Smart movie stars Steve Carell, not Don Adams, it does reunite Carell with this co-star of Little Miss Sunshine.",
+      "Alan Arkin",
+      "Toni Collette",
+      "Amy Breslin",
+      "Robert Langdon"
+    ]
+  ],
+  "cover": "art/film-cast.webp",
+  "credit": "Admission tickets (Fluent Emoji 3D) by Microsoft Corporation (MIT)",
+  "community": true
+}

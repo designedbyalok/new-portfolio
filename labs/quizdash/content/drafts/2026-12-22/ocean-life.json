@@ -1,0 +1,206 @@
+{
+  "id": "ocean-life",
+  "title": "Ocean life",
+  "category": "Science",
+  "color": "#64cfff",
+  "intro": "Dive into the habitats and behavior of marine animals.",
+  "examples": [
+    [
+      "Which marine fish belongs to the genus Hippocampus?",
+      "Seahorse"
+    ],
+    [
+      "What is the name of the copper-rich protein that creates the blue blood in the Antarctic octopus?",
+      "Hemocyanin"
+    ]
+  ],
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/animals",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    [
+      "How many arms does a typical octopus have?",
+      "Eight",
+      "Six",
+      "Ten",
+      "Twelve"
+    ],
+    [
+      "Which of these marine organisms is a colony of specialised individuals?",
+      "Portuguese man o’ war",
+      "Moon jellyfish",
+      "Sea turtle",
+      "Manta ray"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Squid and octopuses belong to the same phylum.",
+      "answer": true
+    },
+    [
+      "Which shark is the largest living fish?",
+      "Whale shark",
+      "Great white shark",
+      "Tiger shark",
+      "Hammerhead shark"
+    ],
+    [
+      "What is a group of jellyfish called?",
+      "bloom",
+      "herd",
+      "school",
+      "pack"
+    ],
+    [
+      "What is a narwhal’s tusk actually made from?",
+      "A tooth",
+      "A modified rib",
+      "A fin ray",
+      "A horn of keratin"
+    ],
+    [
+      "Which shark is named for dark stripes that fade as it matures?",
+      "Tiger shark",
+      "Whale shark",
+      "Great white shark",
+      "Basking shark"
+    ],
+    [
+      "Which shark is widely regarded as the fastest swimmer?",
+      "Shortfin mako",
+      "goblin shark",
+      "nurse shark",
+      "sandtiger shark"
+    ],
+    [
+      "What is the common name for baby sharks?",
+      "pups",
+      "calves",
+      "pecks",
+      "cubs"
+    ],
+    [
+      "Which marine mammal uses rocks to open hard-shelled prey?",
+      "Sea otter",
+      "Manatee",
+      "Humpback whale",
+      "Dugong"
+    ],
+    [
+      "How does oxygen enter a jellyfish’s body without lungs or gills?",
+      "Diffusion",
+      "Active pumping",
+      "Photosynthesis",
+      "Filtration"
+    ],
+    [
+      "Which marine animal shelters clownfish among its tentacles?",
+      "Sea anemone",
+      "Sea cucumber",
+      "Sea urchin",
+      "Brittle star"
+    ],
+    [
+      "What phylum do jellyfish belong to?",
+      "Cnidaria",
+      "Arthropoda",
+      "Chordata",
+      "Mollusca"
+    ],
+    [
+      "What light-sensitive structure is found at the tip of a typical sea star’s arm?",
+      "Eyespot",
+      "Ear",
+      "Whisker",
+      "Mouth"
+    ],
+    [
+      "How many stomachs does a typical sea star have?",
+      "2",
+      "1",
+      "0",
+      "5"
+    ],
+    [
+      "Which of these sharks has a flat body like a stingray?",
+      "angel shark",
+      "basking shark",
+      "blue shark",
+      "blacktip reef shark"
+    ],
+    [
+      "What is the gestation period of a dolphin?",
+      "Varies by species",
+      "16 months",
+      "9 months",
+      "12 months"
+    ],
+    [
+      "What internal structure helps a cuttlefish control buoyancy?",
+      "Cuttlebone",
+      "Swim bladder",
+      "Spinal column",
+      "Blowhole"
+    ],
+    [
+      "What year was named by the United Nations as the Year of the Dolphin?",
+      "2007",
+      "1985",
+      "2000",
+      "1999"
+    ],
+    [
+      "Which living turtle species grows the largest?",
+      "Leatherback",
+      "Green turtle",
+      "Hawksbill",
+      "Loggerhead"
+    ],
+    [
+      "Where in the world can you find the dolphin known as the Boto?",
+      "South America",
+      "Asia",
+      "Australia",
+      "North America"
+    ],
+    [
+      "Which parent carries developing seahorses in a brood pouch?",
+      "The male",
+      "The female",
+      "Both parents",
+      "Neither parent"
+    ],
+    [
+      "Which tiny crustaceans make up most of a blue whale’s diet?",
+      "Krill",
+      "Lobsters",
+      "Barnacles",
+      "Crabs"
+    ],
+    [
+      "Which animal is also known as a killer whale?",
+      "Orca",
+      "Beluga",
+      "Narwhal",
+      "Sperm whale"
+    ],
+    [
+      "Which of these marine mammals matches the description: Very large body, has tusks and whiskers?",
+      "Walrus",
+      "Tusked seal",
+      "Elephant seal",
+      "Polar bear"
+    ],
+    [
+      "Pilot whales belong to which family of marine mammals?",
+      "Oceanic dolphins",
+      "Walrus",
+      "Seal",
+      "Otter"
+    ]
+  ],
+  "cover": "art/ocean-life.webp",
+  "credit": "Jellyfish (Fluent Emoji 3D) by Microsoft Corporation (MIT)"
+}

@@ -1,0 +1,199 @@
+{
+  "extends": "movies",
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    [
+      "Who is the main protagonist of the 1985 film Back to the Future?",
+      "Marty McFly",
+      "Emmett \"Doc\" Brown",
+      "Biff Tannen",
+      "George McFly"
+    ],
+    [
+      "What speed must the DeLorean reach to travel through time in Back to the Future?",
+      "88 mph",
+      "55 mph",
+      "75 mph",
+      "100 mph"
+    ],
+    [
+      "What colour are Dorothy’s slippers in the 1939 film The Wizard of Oz?",
+      "Ruby red",
+      "Silver",
+      "Emerald green",
+      "Gold"
+    ],
+    [
+      "What is the name of the fictional island in Jaws?",
+      "Amity Island",
+      "Skull Island",
+      "Shutter Island",
+      "Isla Sorna"
+    ],
+    [
+      "Which 1986 fantasy film features Queen’s A Kind of Magic?",
+      "Highlander",
+      "Flash Gordon",
+      "Labyrinth",
+      "Howard the Duck"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The film \"2001: A Space Odyssey\" was released on December 31st, 2000.",
+      "answer": false
+    },
+    [
+      "When was the movie 'Con Air' released?",
+      "1997",
+      "1985",
+      "1999",
+      "1990"
+    ],
+    [
+      "In which film does Humphrey Bogart say the famous line, \"Here's looking at you, kid\"?",
+      "Casablanca",
+      "The Maltese Falcon",
+      "The Treasure of the Sierra Madre",
+      "Citizen Kane"
+    ],
+    [
+      "In the movie \"Blade Runner\", what is the term used for human-like androids?",
+      "Replicants",
+      "Cylons",
+      "Synthetics",
+      "Skinjobs"
+    ],
+    [
+      "Who runs the company that sells bottled air in the 2012 film The Lorax?",
+      "Aloysius O'Hare",
+      "Ted Wiggins",
+      "The Once-Ler",
+      "Grammy Norma"
+    ],
+    [
+      "Which fictional city is the setting of Big Hero 6?",
+      "San Fransokyo",
+      "San Tokyo",
+      "Tokysisco",
+      "Sankyo"
+    ],
+    [
+      "In the 1986 film \"The Wraith\", what concept car is used for the Turbo Interceptor?",
+      "Dodge M4S",
+      "Pontiac Banshee",
+      "General Motors Firebird",
+      "Dodge Copperhead"
+    ],
+    [
+      "Who is frozen at the end of the movie \"Goldeneye\"?",
+      "Boris Grishenko",
+      "James Bond",
+      "Natalya Simonova",
+      "Alec Travelyan"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The Nightmare Before Christmas was made using stop-motion animation.",
+      "answer": true
+    },
+    [
+      "Where does the original Friday The 13th movie take place?",
+      "Camp Crystal Lake",
+      "Packanack",
+      "Higgins Haven",
+      "Camp Forest Green"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Shaquille O’Neal plays the lead basketball player in Space Jam (1996).",
+      "answer": false
+    },
+    [
+      "Whose concert do the contestants crash at the end of Rat Race (2001)?",
+      "Smash Mouth",
+      "Bowling for Soup",
+      "Sum 41",
+      "Linkin Park"
+    ],
+    [
+      "What does Chuck call his volleyball companion in Cast Away?",
+      "Wilson",
+      "Friday",
+      "Jones",
+      "Billy"
+    ],
+    [
+      "The 2002 film \"28 Days Later\" is mainly set in which European country?",
+      "United Kingdom",
+      "France",
+      "Italy",
+      "Germany"
+    ],
+    [
+      "Which hybrid dinosaur escapes its enclosure in Jurassic World (2015)?",
+      "Indominus Rex",
+      "Mosasaurus",
+      "Pteranodon",
+      "Tyrannosaurus Rex"
+    ],
+    [
+      "The 1996 film 'Fargo' is primarily set in which US state?",
+      "Minnesota",
+      "North Dakota",
+      "South Dakota",
+      "Wisconsin"
+    ],
+    [
+      "The 2016 Disney animated film 'Moana' is based on which culture?",
+      "Polynesian",
+      "Native American",
+      "Japanese",
+      "Nordic"
+    ],
+    [
+      "Which historical period features in the 2016 film Assassin’s Creed?",
+      "Spanish Inquisition",
+      "Victorian England",
+      "French Revolution",
+      "Colonial America"
+    ],
+    [
+      "What was Dorothy's surname in 'The Wizard Of Oz'?",
+      "Gale",
+      "Perkins",
+      "Day",
+      "Parker"
+    ],
+    [
+      "Which movie released in 2016 features Superman and Batman fighting?",
+      "Batman v Superman: Dawn of Justice",
+      "Batman v Superman: Superapocalypse",
+      "Batman v Superman: Black of Knight",
+      "Batman v Superman: Knightfall"
+    ],
+    [
+      "What is the name of the island that \"Jurassic Park\" is built on?",
+      "Isla Nublar",
+      "Isla Sorna",
+      "Isla Muerta",
+      "Isla Pena"
+    ],
+    [
+      "Which Australian city does Marlin travel to in search of Nemo?",
+      "Sydney",
+      "Melbourne",
+      "Brisbane",
+      "Perth"
+    ],
+    [
+      "What was the name of the protagonist in the movie Commando (1985)?",
+      "John Matrix",
+      "Ben Richards",
+      "Douglas Quaid",
+      "Harry Tasker"
+    ]
+  ]
+}

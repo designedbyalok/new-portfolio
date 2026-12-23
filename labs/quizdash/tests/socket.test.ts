@@ -8,8 +8,8 @@ test.skipIf(!process.env.TEST_SOCKETS && !process.env.TEST_LIVE)('two independen
   const origin = local ? 'http://localhost:'+local.server.port : 'https://quizdash.designedbyalok.com'
   const url = origin.replace(/^http/,'ws')+'/ws'
   const sockets: WebSocket[] = []
-  const connect = (payload: object) => {
-    const ws = new WebSocket(url,{headers:{Origin:origin}})
+  const connect = (payload: object, headers: Record<string,string> = {Origin:origin}) => {
+    const ws = new WebSocket(url,{headers})
     sockets.push(ws)
     const first = Promise.withResolvers<any>()
     const last = Promise.withResolvers<any>()
@@ -33,7 +33,9 @@ test.skipIf(!process.env.TEST_SOCKETS && !process.env.TEST_LIVE)('two independen
     const host = connect({action:'create',name:'First',topic:'flags',mode:'private',size:5})
     const {code} = await host.first
     expect(code).toHaveLength(5)
-    const guest = connect({action:'join',name:'Second',code,topic:'flags'})
+    // The guest connects like a native app: a session token and no Origin header.
+    const session = await (await fetch(origin+'/api/session',{method:'POST'})).json()
+    const guest = connect({v:1,action:'join',name:'Second',code,topic:'flags'},{Authorization:'Bearer '+session.token})
     expect((await guest.first).phase).toBe('ready')
     const [a,b] = await Promise.all([host.last,guest.last])
     expect(a.results).toEqual(b.results)

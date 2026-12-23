@@ -1,0 +1,272 @@
+{
+  "id": "world-wars",
+  "title": "The world wars",
+  "category": "World",
+  "color": "#a7ce8a",
+  "intro": "Place the campaigns, alliances and events of the two world wars in context.",
+  "examples": [
+    [
+      "What year did World War I begin?",
+      "1914"
+    ],
+    [
+      "What was the code name for the German invasion of the Soviet Union in WW2?",
+      "Operation Barbarossa"
+    ]
+  ],
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/history",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    [
+      "Which of these countries remained neutral during World War II?",
+      "Switzerland",
+      "United Kingdom",
+      "France",
+      "Italy"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The Battle of Britain was primarily an air campaign.",
+      "answer": true
+    },
+    [
+      "When did the United States formally declare war on Japan, entering World War II?",
+      "December 8, 1941",
+      "June 6, 1944",
+      "June 22, 1941",
+      "September 1, 1939"
+    ],
+    [
+      "Which of these countries fought on the Allied side in 1942?",
+      "Soviet Union",
+      "Italy",
+      "Germany",
+      "Japan"
+    ],
+    [
+      "The Battle of the Somme in World War I took place in which country?",
+      "France",
+      "Germany",
+      "Italy",
+      "Austria"
+    ],
+    [
+      "What was the name of the planned invasion of Japan towards the end of World War II?",
+      "Operation Downfall",
+      "Operation Boarding Party",
+      "Operation Ironclad",
+      "Operation Aflame"
+    ],
+    [
+      "Which country did Germany invade on 1 September 1939?",
+      "Poland",
+      "France",
+      "Belgium",
+      "Denmark"
+    ],
+    [
+      "About how many years passed from the invasion of Poland to Japan’s surrender in World War II?",
+      "6 years",
+      "4 years",
+      "5 years",
+      "7 years"
+    ],
+    [
+      "Which of these empires fought on the side of the Central Powers?",
+      "Ottoman Empire",
+      "British Empire",
+      "Russian Empire",
+      "Empire of Japan"
+    ],
+    [
+      "Which strait did the Allies seek to control in the Gallipoli campaign?",
+      "Dardanelles",
+      "Strait of Gibraltar",
+      "Strait of Messina",
+      "Strait of Dover"
+    ],
+    [
+      "On what date did Austria-Hungary declare war on Serbia in 1914?",
+      "28 July",
+      "28 June",
+      "1 August",
+      "11 November"
+    ],
+    [
+      "Which of these D-Day landing beaches was assigned to Canadian forces?",
+      "Juno",
+      "Gold",
+      "Sword",
+      "Utah"
+    ],
+    [
+      "What was the code name for the evacuation from Dunkirk in 1940?",
+      "Operation Dynamo",
+      "Operation Torch",
+      "Operation Market Garden",
+      "Operation Husky"
+    ],
+    [
+      "In which city was Archduke Franz Ferdinand assassinated in 1914?",
+      "Sarajevo",
+      "Vienna",
+      "Prague",
+      "Budapest"
+    ],
+    [
+      "Where was the 1919 peace treaty between Germany and the Allies signed?",
+      "Palace of Versailles",
+      "Palace of Westminster",
+      "Hofburg Palace",
+      "Palace of Fontainebleau"
+    ],
+    [
+      "When was the \"Siege of Leningrad\" lifted during World War II?",
+      "January 1944",
+      "September 1943",
+      "November 1943",
+      "March 1944"
+    ],
+    [
+      "In which year did the fighting on the Western Front end in World War I?",
+      "1918",
+      "1914",
+      "1916",
+      "1912"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Japan was part of the Allied Powers during World War I.",
+      "answer": true
+    },
+    [
+      "How long did the Warsaw Uprising during World War II last?",
+      "63 Days",
+      "20 Days",
+      "55 Days",
+      "224 Days"
+    ],
+    [
+      "Which aircraft carrier launched the Doolittle Raid in April 1942?",
+      "USS Hornet",
+      "USS Enterprise",
+      "USS Lexington",
+      "USS Saratoga"
+    ],
+    [
+      "The main objective of the German operation \"Case Blue\" during World War II was originally to capture what?",
+      "Caucasus",
+      "Stalingrad",
+      "Crimea",
+      "Voronezh"
+    ],
+    [
+      "Which naval battle was considered the turning point of the Pacific Ocean Theater during World War 2?",
+      "Battle of Midway",
+      "Attack on Truk Island",
+      "Attack on Pearl Harbor",
+      "Battle of the Coral Sea"
+    ],
+    [
+      "Where did the Allies launch Operation Iceberg in April 1945?",
+      "Okinawa",
+      "Italy",
+      "Normandy",
+      "Africa"
+    ],
+    [
+      "What nickname did Erwin Rommel get during World War II?",
+      "Desert Fox",
+      "Stealth",
+      "The Mole",
+      "The African Liberator"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The Battle of Stalingrad ended in February 1943.",
+      "answer": true
+    },
+    [
+      "Which battle, fought in Europe during WWII, started on December 16, 1944?",
+      "Battle of the Bulge",
+      "Battle of Normandy (D-Day)",
+      "Battle of Berlin",
+      "Battle of Stalingrad"
+    ],
+    [
+      "When did the Germans invade Yugoslavia and Greece during World War II?",
+      "1941",
+      "1939",
+      "1943",
+      "1999"
+    ],
+    [
+      "Where did the D-Day invasion occur?",
+      "Normandy",
+      "Cherbourg",
+      "Minsk",
+      "Warsaw"
+    ],
+    [
+      "Who led the Vichy regime in France during WWII?",
+      "Philippe Pétain",
+      "General Jean Martine Dubois",
+      "General Lemoines",
+      "Henri Desqueres"
+    ],
+    [
+      "Which French general co-chaired the French Committee of National Liberation with de Gaulle in 1943?",
+      "Henri Giraud",
+      "Arnaud Giraud",
+      "Jean Giraud",
+      "Oliver Giraud"
+    ],
+    [
+      "What was the codename for the amphibious assault on Normandy, France on 6 June 1944?",
+      "Neptune",
+      "Husky",
+      "Torch",
+      "Avalanche"
+    ],
+    [
+      "Who represented the United States at the Yalta Conference?",
+      "Franklin D. Roosevelt",
+      "Harry Truman",
+      "Dwight Eisenhower",
+      "Woodrow Wilson"
+    ],
+    [
+      "Which year saw the Battle of Midway?",
+      "1942",
+      "1941",
+      "1943",
+      "1944"
+    ],
+    [
+      "Which attack prompted the US declaration of war on Japan in 1941?",
+      "The Pearl Harbor attack",
+      "Operation Barbarossa",
+      "The Siege of Leningrad",
+      "The battle of Kursk"
+    ],
+    [
+      "On which date did the Normandy landings begin?",
+      "6 June 1944",
+      "8 May 1944",
+      "4 July 1944",
+      "11 November 1944"
+    ],
+    [
+      "Which of these countries was not neutral during WWII?",
+      "Greece",
+      "Portugal",
+      "Spain",
+      "Switzerland"
+    ]
+  ],
+  "cover": "art/world-wars.webp",
+  "credit": "Military helmet (Fluent Emoji 3D) by Microsoft Corporation (MIT)"
+}

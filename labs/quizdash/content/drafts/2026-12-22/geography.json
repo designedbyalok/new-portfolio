@@ -1,0 +1,199 @@
+{
+  "extends": "geography",
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    [
+      "Which of these African countries has Spanish as an official language?",
+      "Equatorial Guinea",
+      "Guinea",
+      "Cameroon",
+      "Angola"
+    ],
+    [
+      "What colour is the circle on the Japanese flag?",
+      "Red",
+      "White",
+      "Yellow",
+      "Black"
+    ],
+    [
+      "In which country is the city of Rio de Janeiro?",
+      "Brazil",
+      "Peru",
+      "Chile",
+      "Venezuela"
+    ],
+    [
+      "Who are the Indigenous Polynesian people of mainland New Zealand?",
+      "Māori",
+      "Vikings",
+      "Polynesians",
+      "Samoans"
+    ],
+    [
+      "Which of the following former Yugoslavian states is landlocked?",
+      "Serbia",
+      "Bosnia and Herzegovina",
+      "Montenegro",
+      "Croatia"
+    ],
+    [
+      "Which two seas are connected by the Suez Canal?",
+      "Mediterranean and Red",
+      "Black and Caspian",
+      "Baltic and North",
+      "Adriatic and Ionian"
+    ],
+    [
+      "Which UK country has a red dragon on its flag?",
+      "Wales",
+      "England",
+      "Northern Ireland",
+      "Scotland"
+    ],
+    [
+      "The Alps are a mountain range on which continent?",
+      "Europe",
+      "North America",
+      "Asia",
+      "Africa"
+    ],
+    [
+      "Greenland is a part of which kingdom?",
+      "Denmark",
+      "Sweden",
+      "Norway",
+      "United Kingdom"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The US state of Rhode Island includes territory on the mainland.",
+      "answer": true
+    },
+    [
+      "Where would you find the \"Spanish Steps\"?",
+      "Rome, Italy",
+      "Barcelona, Spain",
+      "Berlin, Germany",
+      "London, England"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Bosnia and Herzegovina is a country located in the Baltic region in Europe.",
+      "answer": false
+    },
+    [
+      "How many official time zones does mainland China use?",
+      "1",
+      "3",
+      "4",
+      "2"
+    ],
+    [
+      "What is the Polish city known to Germans as Danzig?",
+      "Gdańsk",
+      "Warsaw",
+      "Zakopane",
+      "Poznań"
+    ],
+    [
+      "Which small country is located between the borders of France and Spain?",
+      "Andorra",
+      "San Marino",
+      "Vatican City",
+      "Lichtenstein"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Nova Scotia is on the east coast of Canada.",
+      "answer": true
+    },
+    [
+      "Which Russian oblast forms a border with Poland?",
+      "Kaliningrad",
+      "Samara",
+      "Nizhny Novgorod",
+      "Omsk"
+    ],
+    [
+      "The Space Needle is located in which city?",
+      "Seattle",
+      "Los Angles",
+      "Toronto",
+      "Vancouver"
+    ],
+    [
+      "In which Massachusetts city is Harvard Yard?",
+      "Cambridge",
+      "Providence",
+      "New York",
+      "Washington D.C."
+    ],
+    [
+      "Which Romanian region is associated with Dracula?",
+      "Transylvania",
+      "Silesia",
+      "Macedonia",
+      "Slovakia"
+    ],
+    [
+      "Which strait separates Alaska from Russia?",
+      "Bering Strait",
+      "Torres Strait",
+      "Cook Strait",
+      "Drake Passage"
+    ],
+    [
+      "How many countries share a land border with Mexico?",
+      "3",
+      "2",
+      "4",
+      "1"
+    ],
+    [
+      "How many federal states does Germany have?",
+      "16",
+      "13",
+      "32",
+      "25"
+    ],
+    [
+      "What is the name of the peninsula containing Spain and Portugal?",
+      "Iberian Peninsula",
+      "European Peninsula",
+      "Peloponnesian Peninsula",
+      "Scandinavian Peninsula"
+    ],
+    [
+      "The body of the Egyptian Sphinx was based on which animal?",
+      "Lion",
+      "Bull",
+      "Horse",
+      "Dog"
+    ],
+    [
+      "What is the official language of Costa Rica?",
+      "Spanish",
+      "English",
+      "Portuguese",
+      "Creole"
+    ],
+    [
+      "Which of these countries has a flag with just two horizontal bands, red above white?",
+      "Monaco",
+      "Andorra",
+      "Liechtenstein",
+      "Luxembourg"
+    ],
+    [
+      "What is the nickname for the US state Delaware?",
+      "The First State",
+      "The Fiftieth State",
+      "The Second State",
+      "The Sixteenth State"
+    ]
+  ]
+}

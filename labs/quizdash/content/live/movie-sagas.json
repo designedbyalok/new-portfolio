@@ -1,0 +1,274 @@
+{
+  "id": "movie-sagas",
+  "title": "Bond and Star Wars",
+  "category": "Movies",
+  "color": "#fbaa56",
+  "intro": "Switch between spy missions and space battles with questions about James Bond and Star Wars.",
+  "spoilers": true,
+  "landscape": true,
+  "examples": [
+    [
+      "Which numbered Star Wars film follows immediately after Rogue One in the story?",
+      "Episode IV"
+    ],
+    [
+      "What was the first film in the Eon James Bond series, released in 1962?",
+      "Dr. No"
+    ],
+    [
+      "Which James Bond film features an Oscar-winning title song performed by Adele?",
+      "Skyfall"
+    ]
+  ],
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/movies",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    {
+      "kind": "truefalse",
+      "prompt": "George Lucas directed the entire original Star Wars trilogy.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In the original Star Wars trilogy, Alec Guinness provided the voice for Darth Vader.",
+      "answer": false
+    },
+    [
+      "In Star Wars, which icy planet houses the Rebel base at the start of The Empire Strikes Back?",
+      "Hoth",
+      "Endor",
+      "Tatooine",
+      "Dagobah"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "In the original Star Wars trilogy, David Prowse was the actor who physically portrayed Darth Vader.",
+      "answer": true
+    },
+    [
+      "In Star Wars, which small forest dwellers help the Rebels on Endor?",
+      "Ewoks",
+      "Jawas",
+      "Gungans",
+      "Tuskens"
+    ],
+    [
+      "In Star Wars, who goes with Luke to Mos Eisley and hires Han Solo for the trip to Alderaan?",
+      "Obi-Wan Kenobi",
+      "Bail Organa",
+      "Yoda",
+      "Leia Organa"
+    ],
+    [
+      "In Star Wars, who trains Luke on Dagobah?",
+      "Yoda",
+      "Mace Windu",
+      "Qui-Gon Jinn",
+      "Lando Calrissian"
+    ],
+    [
+      "In Star Wars, which character is frozen in carbonite in The Empire Strikes Back?",
+      "Han Solo",
+      "Luke Skywalker",
+      "Leia Organa",
+      "Chewbacca"
+    ],
+    [
+      "In Star Wars, which planet houses the Galactic Senate in The Phantom Menace?",
+      "Coruscant",
+      "Naboo",
+      "Alderaan",
+      "Kamino"
+    ],
+    [
+      "In Star Wars, who serves as the genetic template for the clone army?",
+      "Jango Fett",
+      "Boba Fett",
+      "Count Dooku",
+      "Qui-Gon Jinn"
+    ],
+    [
+      "In Star Wars, which senator adopts Leia at the end of Revenge of the Sith?",
+      "Bail Organa",
+      "Palpatine",
+      "Mon Mothma",
+      "Padmé Amidala"
+    ],
+    [
+      "In Star Wars, which cyborg general fights Obi-Wan with four lightsabers?",
+      "General Grievous",
+      "Emperor Palpatine",
+      "Darth Maul",
+      "Jango Fett"
+    ],
+    [
+      "In Star Wars, on which desert planet does Rey work as a scavenger?",
+      "Jakku",
+      "Tatooine",
+      "Hoth",
+      "Endor"
+    ],
+    [
+      "In Star Wars, what is the name of the child protected by Din Djarin?",
+      "Grogu",
+      "Ezra",
+      "Jabba",
+      "Wicket"
+    ],
+    [
+      "In Star Wars, which former Imperial security droid assists Cassian Andor?",
+      "K-2SO",
+      "R2-D2",
+      "C-3PO",
+      "BB-8"
+    ],
+    [
+      "In Star Wars, who directed The Last Jedi?",
+      "Rian Johnson",
+      "J. J. Abrams",
+      "George Lucas",
+      "Ron Howard"
+    ],
+    [
+      "Who plays the younger Han Solo in Solo: A Star Wars Story?",
+      "Alden Ehrenreich",
+      "Adam Driver",
+      "Donald Glover",
+      "Oscar Isaac"
+    ],
+    [
+      "In Star Wars, what are the white-armoured assault troops of the Galactic Empire called?",
+      "Stormtroopers",
+      "Battle Droids",
+      "Marines",
+      "Super Battle Droids"
+    ],
+    [
+      "In Star Wars, who is the viceroy of the Trade Federation in The Phantom Menace?",
+      "Nute Gunray",
+      "Rune Haako",
+      "passel Argente",
+      "Poggle the Lesser"
+    ],
+    [
+      "In Star Wars, which former Jedi is also known as Darth Tyranus?",
+      "Count Dooku",
+      "Anakin Skywalker",
+      "General Grievous",
+      "Shalamagalagatamaga"
+    ],
+    [
+      "Which film marked Pierce Brosnan’s first appearance as Bond?",
+      "GoldenEye",
+      "Die Another Day",
+      "The World Is Not Enough",
+      "Tomorrow Never Dies"
+    ],
+    [
+      "Who made his debut as James Bond in Casino Royale (2006)?",
+      "Daniel Craig",
+      "Viggo Mortensen",
+      "Roger Moore",
+      "Sean Connery"
+    ],
+    [
+      "Which of the James Bond movies starred Pierce Brosnan and was released in 1997?",
+      "Tomorrow Never Dies",
+      "GoldenEye",
+      "The World is Not Enough",
+      "Die Another Day"
+    ],
+    [
+      "What actor portrayed agent James Bond in the 1989 movie Licence to Kill?",
+      "Timothy Dalton",
+      "Roger Moore",
+      "Pierce Brosnan",
+      "Sean Connery"
+    ],
+    [
+      "Who directed both GoldenEye and Casino Royale (2006)?",
+      "Martin Campbell",
+      "Guy Hamilton",
+      "Sam Mendes",
+      "John Glen"
+    ],
+    [
+      "What actor portrayed agent 007 in the seventeenth James Bond movie GoldenEye in 1995?",
+      "Pierce Brosnan",
+      "Daniel Craig",
+      "Sean Bean",
+      "Timothy Dalton"
+    ],
+    [
+      "Who created the character of James Bond?",
+      "Ian Fleming",
+      "Alistair McLean",
+      "George Sand",
+      "Louis Bromfield"
+    ],
+    [
+      "Which actor played Bond in Thunderball?",
+      "Sean Connery",
+      "George Lazenby",
+      "Roger Moore",
+      "Pierce Brosnan"
+    ],
+    [
+      "Who directed the first Bond movie, Dr. No, in 1962?",
+      "Terence Young",
+      "Peter R. Hunt",
+      "Guy Hamilton",
+      "John Glen"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Sam Mendes directed both Skyfall and Spectre.",
+      "answer": true
+    },
+    [
+      "Who first played James Bond in the Eon film series?",
+      "Sean Connery",
+      "Roger Moore",
+      "George Lazenby",
+      "Timothy Dalton"
+    ],
+    [
+      "Who played James Bond in On Her Majesty's Secret Service (1969)?",
+      "George Lazenby",
+      "Michael York",
+      "Sean Connery",
+      "Roger Moore"
+    ],
+    [
+      "Which Bond film followed Casino Royale in 2008?",
+      "Quantum of Solace",
+      "Skyfall",
+      "Spectre",
+      "Die Another Day"
+    ],
+    [
+      "Which actor played Bond in Moonraker?",
+      "Roger Moore",
+      "Sean Connery",
+      "Timothy Dalton",
+      "Daniel Craig"
+    ],
+    [
+      "Which film was Timothy Dalton’s second outing as Bond?",
+      "Licence to Kill",
+      "Octopussy",
+      "The Living Daylights",
+      "GoldenEye"
+    ]
+  ],
+  "cover": "art/star-wars.webp",
+  "credit": "Chott el Djerid - Lars homestead.jpg by Stefan Krasowski (CC BY 2.0)",
+  "community": true,
+  "keywords": [
+    "Star Wars films",
+    "James Bond films"
+  ]
+}

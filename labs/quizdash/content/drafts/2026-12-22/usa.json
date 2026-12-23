@@ -1,0 +1,273 @@
+{
+  "id": "usa",
+  "title": "US geography",
+  "category": "World",
+  "color": "#4bd7bf",
+  "intro": "Explore American landmarks, cities and state geography.",
+  "examples": [
+    [
+      "How many countries share a land border with the contiguous United States?",
+      "2"
+    ],
+    [
+      "What is the name of the ocean that Hawaii is located in?",
+      "Pacific"
+    ]
+  ],
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/geography",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/world",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    {
+      "kind": "truefalse",
+      "prompt": "Washington, D.C. is a US state.",
+      "answer": false
+    },
+    [
+      "In which state is North America’s highest peak?",
+      "Alaska",
+      "Colorado",
+      "California",
+      "Washington"
+    ],
+    [
+      "Which US state is nicknamed \"The Golden State\"?",
+      "California",
+      "Florida",
+      "New Mexico",
+      "Alaska"
+    ],
+    [
+      "Which ocean borders the west coast of the United States?",
+      "Pacific",
+      "Atlantic",
+      "Indian",
+      "Arctic"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Juneau has no road connection to the rest of the North American highway system.",
+      "answer": true
+    },
+    [
+      "How tall is One World Trade Center, including its architectural spire?",
+      "1,776 ft",
+      "1,888 ft",
+      "1,225 ft",
+      "1,960 ft"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Alaska is the largest state in the United States.",
+      "answer": true
+    },
+    [
+      "Which Tennessee city is home to Graceland?",
+      "Memphis",
+      "Knoxville",
+      "Nashville",
+      "Chattanooga"
+    ],
+    [
+      "Which city is connected to Marin County by the Golden Gate Bridge?",
+      "San Francisco",
+      "Los Angeles",
+      "Seattle",
+      "San Diego"
+    ],
+    [
+      "Which year appears on Wisconsin’s state flag?",
+      "1848",
+      "1634",
+      "1783",
+      "1901"
+    ],
+    [
+      "Which US state has the smallest total area?",
+      "Rhode Island",
+      "Maine",
+      "Vermont",
+      "Massachusetts"
+    ],
+    [
+      "Which park became the first US national park in 1872?",
+      "Yellowstone",
+      "Sequoia",
+      "Yosemite",
+      "Rocky Mountain"
+    ],
+    [
+      "Which river carved the Grand Canyon?",
+      "Colorado River",
+      "Missouri River",
+      "Rio Grande",
+      "Snake River"
+    ],
+    [
+      "Which US state has a swallowtail flag instead of a rectangular one?",
+      "Ohio",
+      "Florida",
+      "Idaho",
+      "New Mexico"
+    ],
+    [
+      "What US state is known as the Peach State?",
+      "Georgia",
+      "Louisiana",
+      "Montana",
+      "Connecticut"
+    ],
+    [
+      "In which state is Mount Rushmore?",
+      "South Dakota",
+      "North Dakota",
+      "Montana",
+      "Wyoming"
+    ],
+    [
+      "What was the 33rd US state admitted to the Union?",
+      "Oregon",
+      "Idaho",
+      "Washington",
+      "California"
+    ],
+    [
+      "Which U.S. state has been nicknamed The Silver State?",
+      "Nevada",
+      "Nebraska",
+      "North Dakota",
+      "New Mexico"
+    ],
+    [
+      "In which state is the Hyde Park campus of the Culinary Institute of America?",
+      "New York",
+      "Maryland",
+      "Washington",
+      "Virginia"
+    ],
+    [
+      "Which US state contains the Everglades?",
+      "Florida",
+      "Georgia",
+      "Alabama",
+      "Louisiana"
+    ],
+    [
+      "What is the state animal of the U.S. state of Nevada?",
+      "Desert bighorn sheep",
+      "Bear",
+      "Wolf",
+      "Gopher"
+    ],
+    [
+      "Which state uses the postal abbreviation OK?",
+      "Oklahoma",
+      "Oregon",
+      "Ohio",
+      "Kansas"
+    ],
+    [
+      "Which U.S. state has been nicknamed The Tar Heel State?",
+      "North Carolina",
+      "North Dakota",
+      "New Jersey",
+      "Minnesota"
+    ],
+    [
+      "What US state is known as The Volunteer State?",
+      "Tennessee",
+      "Utah",
+      "Delaware",
+      "Colorado"
+    ],
+    [
+      "What is the official state fruit of the U.S. state of Oregon?",
+      "Pear",
+      "Raspberry",
+      "Prune",
+      "Apple"
+    ],
+    [
+      "Which island is home to Honolulu?",
+      "Oahu",
+      "Maui",
+      "Kauai",
+      "Hawaii"
+    ],
+    [
+      "Which U.S. state has been nicknamed The Cornhusker State?",
+      "Nebraska",
+      "Nevada",
+      "Ohio",
+      "Wyoming"
+    ],
+    [
+      "Which of these states is part of New England?",
+      "Vermont",
+      "New York",
+      "Pennsylvania",
+      "New Jersey"
+    ],
+    [
+      "Which national park contains El Capitan and Half Dome?",
+      "Yosemite",
+      "Zion",
+      "Yellowstone",
+      "Arches"
+    ],
+    [
+      "What is the capital of Tennessee?",
+      "Nashville",
+      "Memphis",
+      "Knoxville",
+      "Chattanooga"
+    ],
+    [
+      "Which U.S. state has adopted the Saguaro Cactus blossom for its official flower?",
+      "Arizona",
+      "Idaho",
+      "New Mexico",
+      "Wyoming"
+    ],
+    [
+      "Which US state is nicknamed The Pine Tree State?",
+      "Maine",
+      "New Hampshire",
+      "Missouri",
+      "Massachusetts"
+    ],
+    [
+      "On which island does the Statue of Liberty stand?",
+      "Liberty Island",
+      "Ellis Island",
+      "Staten Island",
+      "Governors Island"
+    ],
+    [
+      "What is the state flower of the U.S. state of Georgia?",
+      "Cherokee Rose",
+      "Sunflower",
+      "Rafflesia",
+      "Black Orchid"
+    ],
+    [
+      "Which state joined the Union in 1816?",
+      "Indiana",
+      "Illinois",
+      "Mississippi",
+      "Alabama"
+    ],
+    [
+      "Which breed of chicken is Rhode Island’s official state bird?",
+      "Rhode Island Red",
+      "Leghorn",
+      "Plymouth Rock",
+      "Orpington"
+    ]
+  ],
+  "cover": "art/usa.webp",
+  "credit": "Statue of liberty (Fluent Emoji 3D) by Microsoft Corporation (MIT)"
+}

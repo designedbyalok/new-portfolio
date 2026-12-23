@@ -1,0 +1,415 @@
+{
+  "id": "us-sports",
+  "title": "US sports",
+  "category": "Sports",
+  "color": "#f28496",
+  "intro": "Go from the World Series to the NBA Finals and the Super Bowl. Test your memory of American teams, players and big finishes.",
+  "examples": [
+    [
+      "Who broke the modern MLB color barrier with the Brooklyn Dodgers in 1947?",
+      "Jackie Robinson"
+    ],
+    [
+      "Which New York City borough did the Dodgers call home before Los Angeles?",
+      "Brooklyn"
+    ]
+  ],
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/sports",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    [
+      "Who won the 2016 World Series in seven games?",
+      "Chicago Cubs",
+      "Oakland Athletics",
+      "Atlanta Braves",
+      "Colorado Rockies"
+    ],
+    [
+      "When keeping a baseball boxscore, which number signifies the shortstop?",
+      "6",
+      "4",
+      "5",
+      "3"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Baseball player Reggie Jackson was nicknamed Mr. October.",
+      "answer": true
+    },
+    [
+      "Which team swept St. Louis to win the 2004 World Series?",
+      "Boston Red Sox",
+      "San Diego Padres",
+      "New York Mets",
+      "Colorado Rockies"
+    ],
+    [
+      "How many home runs did Hank Aaron hit in his career?",
+      "755",
+      "609",
+      "625",
+      "750"
+    ],
+    [
+      "Which pitcher recorded 511 wins while pitching in the big leagues?",
+      "Cy Young",
+      "Jack Chesbro",
+      "Walter Johnson",
+      "Sandy Koufax"
+    ],
+    [
+      "Who managed the 2002 World Series champion Angels?",
+      "Mike Scioscia",
+      "Joe Torre",
+      "Dusty Baker",
+      "Terry Francona"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The Dodgers won the 1955 World Series over the Yankees in seven games.",
+      "answer": true
+    },
+    [
+      "Who beat the Yankees in the 2003 World Series?",
+      "Florida Marlins",
+      "Oakland Athletics",
+      "Baltimore Orioles",
+      "Toronto Blue Jays"
+    ],
+    [
+      "Which switch-hitter hit his 500th MLB home run with the Baltimore Orioles?",
+      "Eddie Murray",
+      "Mickey Mantle",
+      "Chipper Jones",
+      "Pete Rose"
+    ],
+    [
+      "When keeping a box score of a baseball game, what is the number of the catcher?",
+      "2",
+      "1",
+      "4",
+      "3"
+    ],
+    [
+      "Who did the White Sox sweep in the 2005 World Series?",
+      "Houston Astros",
+      "Baltimore Orioles",
+      "Oakland Athletics",
+      "St. Louis Cardinals"
+    ],
+    [
+      "Which franchise won the World Series in 2010, 2012 and 2014?",
+      "San Francisco Giants",
+      "Colorado Rockies",
+      "Oakland Athletics",
+      "Seattle Mariners"
+    ],
+    [
+      "Which team beat the Giants in the 1989 World Series?",
+      "Oakland Athletics",
+      "Chicago White Sox",
+      "Colorado Rockies",
+      "Los Angeles Dodgers"
+    ],
+    [
+      "How many regular-season games is each MLB team normally scheduled to play?",
+      "162",
+      "155",
+      "160",
+      "170"
+    ],
+    [
+      "Who won the 2019 World Series against Houston?",
+      "Washington Nationals",
+      "Toronto Blue Jays",
+      "Chicago White Sox",
+      "Colorado Rockies"
+    ],
+    [
+      "Which team defeated the Mets in the 2015 World Series?",
+      "Kansas City Royals",
+      "Los Angeles Dodgers",
+      "Chicago White Sox",
+      "Toronto Blue Jays"
+    ],
+    [
+      "Which team beat Tampa Bay in the 2008 World Series?",
+      "Philadelphia Phillies",
+      "San Diego Padres",
+      "Seattle Mariners",
+      "Los Angeles Dodgers"
+    ],
+    [
+      "Which team won back-to-back World Series titles in 1992 and 1993?",
+      "Toronto Blue Jays",
+      "Oakland Athletics",
+      "Atlanta Braves",
+      "Los Angeles Dodgers"
+    ],
+    [
+      "What was the nickname of pitcher Mordecai Brown?",
+      "Three Finger",
+      "Two Finger",
+      "One Finger",
+      "Five Finger"
+    ],
+    [
+      "Which team beat the Yankees in the 2001 World Series?",
+      "Arizona Diamondbacks",
+      "Detroit Tigers",
+      "Atlanta Braves",
+      "Baltimore Orioles"
+    ],
+    [
+      "Which team was the 2014-2015 NBA Champions?",
+      "Golden State Warriors",
+      "Cleveland Cavaliers",
+      "Houston Rockets",
+      "Atlanta Hawks"
+    ],
+    [
+      "How many points did LeBron James score in his first NBA game?",
+      "25",
+      "19",
+      "69",
+      "41"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "James Naismith created basketball as an indoor activity for students in winter.",
+      "answer": true
+    },
+    [
+      "Which team beat Golden State in the 2019 NBA Finals?",
+      "Toronto Raptors",
+      "Dallas Mavericks",
+      "Boston Celtics",
+      "Denver Nuggets"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "John Havlicek was inducted into the Naismith Memorial Basketball Hall of Fame in 1984.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Naismith Memorial Basketball Hall of Fame was established in 1939.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "LeBron James led the Cleveland Cavaliers to the NBA Finals in 2007.",
+      "answer": true
+    },
+    [
+      "Who served as NBA commissioner from 1984 to 2014?",
+      "David Stern",
+      "Pete Rozelle",
+      "Marques Haynes",
+      "Rick Barry"
+    ],
+    [
+      "Who won the NBA Championship in 1995?",
+      "Houston Rockets",
+      "Utah Jazz",
+      "Orlando Magic",
+      "New York Knicks"
+    ],
+    [
+      "Which team selected Gilbert Arenas in the 2001 NBA draft?",
+      "Golden State Warriors",
+      "Orlando Magic",
+      "Washington Wizards",
+      "Indiana Pacers"
+    ],
+    [
+      "Which team won the 2011 NBA Finals against Miami?",
+      "Dallas Mavericks",
+      "Chicago Bulls",
+      "Boston Celtics",
+      "Denver Nuggets"
+    ],
+    [
+      "NBA player Eddie Jones played college basketball at what school?",
+      "Temple",
+      "Houston",
+      "Alabama",
+      "Villanova"
+    ],
+    [
+      "Which NBA team moved from Kansas City to Sacramento in 1985?",
+      "Sacramento Kings",
+      "Atlanta Hawks",
+      "Portland Trail Blazers",
+      "San Antonio Spurs"
+    ],
+    [
+      "Where did Ben Wallace, signed by the Chicago Bulls in 2006, play college basketball?",
+      "Virginia Union",
+      "Virginia Commonwealth",
+      "UNC-Wilmington",
+      "Iona"
+    ],
+    [
+      "What school did NBA player Tim Duncan attend?",
+      "Wake Forest",
+      "Virginia",
+      "Georgia Tech",
+      "UNC"
+    ],
+    [
+      "Which team defeated Miami in the 2023 NBA Finals?",
+      "Denver Nuggets",
+      "Chicago Bulls",
+      "Boston Celtics",
+      "Dallas Mavericks"
+    ],
+    [
+      "Who were the NBA Champions in 1990?",
+      "Detroit Pistons",
+      "Portland Trail Blazers",
+      "Los Angeles Lakers",
+      "Chicago Bulls"
+    ],
+    [
+      "Which team beat Phoenix in the 2021 NBA Finals?",
+      "Milwaukee Bucks",
+      "Chicago Bulls",
+      "Boston Celtics",
+      "Denver Nuggets"
+    ],
+    [
+      "Which NBA player stood just 5 feet 3 inches tall?",
+      "Muggsy Bogues",
+      "Spud Webb",
+      "Larry Bird",
+      "Eddie Griffin"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Peyton Manning retired after winning Super Bowl XLIX.",
+      "answer": false
+    },
+    [
+      "How many points is a touchdown worth before the extra point try?",
+      "Six",
+      "Three",
+      "Five",
+      "Seven"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The football player known as Deacon Jones was named Deacon at birth.",
+      "answer": false
+    },
+    [
+      "Which team came back from a 28–3 deficit to win Super Bowl LI?",
+      "New England Patriots",
+      "Atlanta Falcons",
+      "Philadelphia Eagles",
+      "Denver Broncos"
+    ],
+    [
+      "In what city did the Rams play before moving to Los Angeles in 1946?",
+      "Cleveland",
+      "Chicago",
+      "Detroit",
+      "St. Louis"
+    ],
+    [
+      "Who was named MVP of Super Bowl LII after leading the Eagles to victory?",
+      "Nick Foles",
+      "Tom Brady",
+      "Carson Wentz",
+      "Drew Brees"
+    ],
+    [
+      "Who won Super Bowl XLVIII by a score of 43–8?",
+      "Seattle Seahawks",
+      "Denver Broncos",
+      "Green Bay Packers",
+      "Dallas Cowboys"
+    ],
+    [
+      "What team did the Minnesota Vikings lose to in Super Bowl VIII?",
+      "Miami Dolphins",
+      "Dallas Cowboys",
+      "Pittsburgh Steelers",
+      "Green Bay Packers"
+    ],
+    [
+      "What was the final score of Super Bowl XLII in February 2008, with the Giants listed first?",
+      "17-14",
+      "21-17",
+      "32-28",
+      "42-24"
+    ],
+    [
+      "Which team finished the 2007 NFL season with a 1–15 record?",
+      "Miami Dolphins",
+      "Atlanta Falcons",
+      "St. Louis Rams",
+      "Green Bay Packers"
+    ],
+    [
+      "Which Florida team beat Kansas City in Super Bowl LV?",
+      "Tampa Bay Buccaneers",
+      "Miami Dolphins",
+      "Jacksonville Jaguars",
+      "Orlando Guardians"
+    ],
+    [
+      "Which quarterback led the New York Jets to victory in Super Bowl III?",
+      "Joe Namath",
+      "Joe Montana",
+      "Terry Bradshaw",
+      "Steve Young"
+    ],
+    [
+      "Who was named MVP of Super Bowl VII in January 1973?",
+      "Jake Scott",
+      "RB Larry Csonka",
+      "WR Paul Warfield",
+      "RB Mercury Morris"
+    ],
+    [
+      "Who defeated New England in Super Bowl XXXI?",
+      "Green Bay Packers",
+      "Dallas Cowboys",
+      "Cleveland Browns",
+      "Denver Broncos"
+    ],
+    [
+      "Who was the MVP of Super Bowl XXI?",
+      "Phil Simms",
+      "Otis Anderson",
+      "Mark Bavaro",
+      "Joe Morris"
+    ],
+    [
+      "Which team did the Dallas Cowboys beat to win Super Bowl XXX?",
+      "Steelers",
+      "Bears",
+      "Packers",
+      "Jets"
+    ],
+    [
+      "Which LSU quarterback started the 2005 Peach Bowl against Miami?",
+      "Matt Flynn",
+      "Craig Davis",
+      "Jeremy Bunting",
+      "JaMarcus Russell"
+    ]
+  ],
+  "cover": "art/baseball.webp",
+  "credit": "Baseball (Fluent Emoji 3D) by Microsoft Corporation (MIT)",
+  "community": true,
+  "keywords": [
+    "Baseball",
+    "Basketball",
+    "American football"
+  ]
+}

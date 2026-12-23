@@ -1,0 +1,199 @@
+{
+  "extends": "sports",
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    [
+      "Which wrestler won the 2019 Men's Royal Rumble?",
+      "Seth Rollins",
+      "Braun Strowman",
+      "AJ Styles",
+      "Andrade"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The 2016 Formula One season had exactly 20 races.",
+      "answer": false
+    },
+    [
+      "Which Canadian city was home to the NHL’s Nordiques?",
+      "Quebec City",
+      "Houston",
+      "Montreal",
+      "New York"
+    ],
+    [
+      "In golf, what name is given to a hole score of two under par?",
+      "Eagle",
+      "Birdie",
+      "Bogey",
+      "Albatross"
+    ],
+    [
+      "Who was the first driver to win seven Formula One world championships?",
+      "Michael Schumacher",
+      "Ayrton Senna",
+      "Fernando Alonso",
+      "Jim Clark"
+    ],
+    [
+      "Who won the 2017 Formula One World Drivers' Championship?",
+      "Lewis Hamilton",
+      "Sebastian Vettel",
+      "Nico Rosberg",
+      "Max Verstappen"
+    ],
+    [
+      "In bowling, what is the term used for getting three consecutive strikes?",
+      "Turkey",
+      "Flamingo",
+      "Birdie",
+      "Eagle"
+    ],
+    [
+      "When was the FC Schalke 04 founded?",
+      "1904",
+      "1909",
+      "2008",
+      "1999"
+    ],
+    [
+      "Which English football club has the nickname 'The Foxes'?",
+      "Leicester City",
+      "Northampton Town",
+      "Bradford City",
+      "West Bromwich Albion"
+    ],
+    [
+      "In which year was the original Bari football club founded?",
+      "1908",
+      "1945",
+      "2014",
+      "1895"
+    ],
+    [
+      "Which player scored 2,857 points in his NHL regular-season career?",
+      "Wayne Gretzky",
+      "Mario Lemieux",
+      "Sidney Crosby",
+      "Gordie Howe"
+    ],
+    [
+      "What do players use to strike the white ball in snooker?",
+      "Cue",
+      "Racquet",
+      "Bat",
+      "Mallet"
+    ],
+    [
+      "What team won the 2016 MLS Cup?",
+      "Seattle Sounders",
+      "Colorado Rapids",
+      "Toronto FC",
+      "Montreal Impact"
+    ],
+    [
+      "Which boxer was banned for taking a bite out of Evander Holyfield's ear in 1997?",
+      "Mike Tyson",
+      "Roy Jones Jr.",
+      "Evander Holyfield",
+      "Lennox Lewis"
+    ],
+    [
+      "What sport features the terms love, deuce, match and volley?",
+      "Tennis",
+      "Cricket",
+      "Basketball",
+      "Curling"
+    ],
+    [
+      "Who won the 2016 Formula 1 World Driver's Championship?",
+      "Nico Rosberg",
+      "Lewis Hamilton",
+      "Max Verstappen",
+      "Kimi Raikkonen"
+    ],
+    [
+      "Which sportswear brand introduced the Formstrip in 1958?",
+      "Puma",
+      "Nike",
+      "Adidas",
+      "Reebok"
+    ],
+    [
+      "Which winter sport did Fanny Chmelar compete in for Germany?",
+      "Skiing",
+      "Swimming",
+      "Showjumping",
+      "Gymnastics"
+    ],
+    [
+      "Hockey player Wayne Gretzky was born in what Canadian province?",
+      "Ontario",
+      "British Columbia",
+      "Quebec",
+      "Alberta"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Formula E uses hybrid electric race cars.",
+      "answer": false
+    },
+    [
+      "Which car manufacturer won the 2016 24 Hours of Le Mans?",
+      "Porsche",
+      "Toyota",
+      "Audi",
+      "Ferrari"
+    ],
+    [
+      "Which team was not part of the NHL’s Original Six?",
+      "Philadelphia Flyers",
+      "New York Rangers",
+      "Toronto Maple Leafs",
+      "Boston Bruins"
+    ],
+    [
+      "Which Formula One driver moved from Toro Rosso to Renault during the 2017 season?",
+      "Carlos Sainz Jr.",
+      "Daniil Kvyat",
+      "Jolyon Palmer",
+      "Rio Haryanto"
+    ],
+    [
+      "What year was hockey legend Wayne Gretzky born?",
+      "1961",
+      "1965",
+      "1959",
+      "1963"
+    ],
+    [
+      "Near which London bridge does the traditional Oxford and Cambridge Boat Race start?",
+      "Putney",
+      "Hammersmith",
+      "Vauxhall",
+      "Battersea"
+    ],
+    [
+      "What was Sir Donald Bradman's batting average in test matches?",
+      "99.94",
+      "100",
+      "69.51",
+      "44.78"
+    ],
+    [
+      "How many players per team are on court in standard full-court basketball?",
+      "Five",
+      "Six",
+      "Seven",
+      "Four"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The first episode of WWF Monday Night RAW aired on January 11, 1990.",
+      "answer": false
+    }
+  ]
+}

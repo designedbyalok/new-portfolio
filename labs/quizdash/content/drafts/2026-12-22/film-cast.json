@@ -1,0 +1,276 @@
+{
+  "id": "film-cast",
+  "title": "Movie roles",
+  "category": "Movies",
+  "color": "#ff729e",
+  "intro": "Recognize a film from a role, or name the performer who brought it to life.",
+  "examples": [
+    [
+      "In the Super Mario Bros. Movie (2023), who plays Toad?",
+      "Keegan-Michael Key"
+    ],
+    [
+      "Who plays protagonist Ethan Hunt in the \"Mission: Impossible\" film-series?",
+      "Tom Cruise"
+    ]
+  ],
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/movies",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    {
+      "kind": "truefalse",
+      "prompt": "Brandon Routh plays the titular character in the movie \"John Wick\".",
+      "answer": false
+    },
+    [
+      "Who plays the character of Po in the Kung Fu Panda movies?",
+      "Jack Black",
+      "Mirana Jonnes",
+      "McConahey Ramses",
+      "Jim Petersson"
+    ],
+    [
+      "Who played the lead role in Enter the Dragon (1973)?",
+      "Bruce Lee",
+      "Jackie Chan",
+      "Jet Li",
+      "Yun-Fat Chow"
+    ],
+    [
+      "Who starred as Bruce Wayne and Batman in Tim Burton's 1989 movie \"Batman\"?",
+      "Michael Keaton",
+      "George Clooney",
+      "Val Kilmer",
+      "Adam West"
+    ],
+    [
+      "Who plays Alice in the Resident Evil movies?",
+      "Milla Jovovich",
+      "Madison Derpe",
+      "Milla Johnson",
+      "Kim Demp"
+    ],
+    [
+      "Who played Deputy Marshal Samuel Gerard in the 1993 film \"The Fugitive\"?",
+      "Tommy Lee Jones",
+      "Harrison Ford",
+      "Harvey Keitel",
+      "Martin Landau"
+    ],
+    [
+      "Who played the female lead in the 1933 film \"King Kong\"?",
+      "Fay Wray",
+      "Jean Harlow",
+      "Vivien Leigh",
+      "Mae West"
+    ],
+    [
+      "Who played Morpheus in The Matrix?",
+      "Laurence Fishburne",
+      "Samuel L. Jackson",
+      "Keanu Reeves",
+      "Hugo Weaving"
+    ],
+    [
+      "Who played Thanos in Avengers: Infinity War and Avengers: Endgame?",
+      "Josh Brolin",
+      "Tom Hiddleston",
+      "Adam Sandler",
+      "Sean Gunn"
+    ],
+    [
+      "Which actress danced the twist with John Travolta in 'Pulp Fiction'?",
+      "Uma Thurman",
+      "Kathy Griffin",
+      "Pam Grier",
+      "Bridget Fonda"
+    ],
+    [
+      "Which former Star Trek actor directed Three Men and a Baby (1987)?",
+      "Leonard Nimoy",
+      "William Shatner",
+      "George Takei",
+      "James Doohan"
+    ],
+    [
+      "Who played Bruce Wayne in The Dark Knight (2008)?",
+      "Christian Bale",
+      "Ben Affleck",
+      "Robert Pattinson",
+      "Val Kilmer"
+    ],
+    [
+      "Which star actor was in \"Top Gun\", \"Jerry Maguire\" and \"Born on the Fourth of July\"?",
+      "Tom Cruise",
+      "Kelly McGillis",
+      "John Travolta",
+      "George Clooney"
+    ],
+    [
+      "Ed Koch, the Mayor of New York in 1984, played himself in which Muppets movie?",
+      "The Muppets Take Manhattan",
+      "The Great Muppet Caper",
+      "The Muppet Christmas Carol",
+      "The Muppet Movie"
+    ],
+    [
+      "Who voiced Metalbeard in \"The Lego Movie\"?",
+      "Nick Offerman",
+      "Liam Neeson",
+      "Morgan Freeman",
+      "Will Arnet"
+    ],
+    [
+      "Who played Nemesis in Resident Evil: Apocalypse?",
+      "Matthew G. Taylor",
+      "Jason Dip",
+      "Eric Mabius",
+      "Jimmy Matts"
+    ],
+    [
+      "Which actor played the main character in the 1990 film \"Edward Scissorhands\"?",
+      "Johnny Depp",
+      "Clint Eastwood",
+      "Leonardo DiCaprio",
+      "Ben Stiller"
+    ],
+    [
+      "What is the name of the dog that played Toto in the 1939 film \"The Wizard of Oz\"?",
+      "Terry",
+      "Tommy",
+      "Teddy",
+      "Toto"
+    ],
+    [
+      "Who played the Cenobite called \"Pinhead\" in the original Hellraiser films?",
+      "Doug Bradley",
+      "Doug Jones",
+      "Doug Savant",
+      "Doug Benson"
+    ],
+    [
+      "Mark Wahlberg played the titular character of which 2008 video-game adaptation?",
+      "Max Payne",
+      "Alan Wake",
+      "Hitman",
+      "God Of War"
+    ],
+    [
+      "Who voiced the character Draco in the 1996 movie 'DragonHeart'?",
+      "Sean Connery",
+      "Dennis Quaid",
+      "Pete Postlethwaite",
+      "Brian Thompson"
+    ],
+    [
+      "Which actor played Lieutenant Dan in Forrest Gump?",
+      "Gary Sinise",
+      "Tom Hanks",
+      "Mykelti Williamson",
+      "John Travolta"
+    ],
+    [
+      "Who played Freddy Krueger in the 2010 remake of A Nightmare on Elm Street?",
+      "Jackie Earle Haley",
+      "Tyler Mane",
+      "Derek Mears",
+      "Gunnar Hansen"
+    ],
+    [
+      "Who played Batman in Batman & Robin (1997)?",
+      "George Clooney",
+      "Michael Keaton",
+      "Val Kilmer",
+      "Christian Bale"
+    ],
+    [
+      "Who played Dr. Ellie Sattler in Jurassic Park?",
+      "Laura Dern",
+      "Julianne Moore",
+      "Geena Davis",
+      "Jodie Foster"
+    ],
+    [
+      "Who played Sgt. Gordon Elias in 'Platoon' (1986)?",
+      "Willem Dafoe",
+      "Charlie Sheen",
+      "Matt Damon",
+      "Johnny Depp"
+    ],
+    [
+      "In the 1971 film \"Willy Wonka & the Chocolate Factory\", who played Willy Wonka?",
+      "Gene Wilder",
+      "Shia LeBouf",
+      "Peter Ostrum",
+      "Johnny Depp"
+    ],
+    [
+      "Who voiced the Genie in Disney’s 1992 Aladdin?",
+      "Robin Williams",
+      "Eddie Murphy",
+      "Billy Crystal",
+      "Steve Martin"
+    ],
+    [
+      "Who played T’Challa in Black Panther (2018)?",
+      "Chadwick Boseman",
+      "Michael B. Jordan",
+      "Daniel Kaluuya",
+      "Winston Duke"
+    ],
+    [
+      "Which actress portrayed Dr. Grace Augustine in the James Cameron movie \"Avatar\"?",
+      "Sigourney Weaver",
+      "Jessica Chastain",
+      "Melissa Beckett",
+      "Alyssa Monroe"
+    ],
+    [
+      "Which singer is portrayed by Bruce Campbell in the 2002 film 'Bubba Ho-Tep'?",
+      "Elvis Presley",
+      "Johnny Cash",
+      "Hank Williams, Sr.",
+      "Buddy Holly"
+    ],
+    [
+      "What superhero has been played in film by actors Michael Keaton, Val Kilmer, George Clooney and Christian Bale?",
+      "Batman",
+      "Superman",
+      "Iron Man",
+      "Spiderman"
+    ],
+    [
+      "Who played the young Rose in Titanic (1997)?",
+      "Kate Winslet",
+      "Gloria Stuart",
+      "Kate Beckinsale",
+      "Gwyneth Paltrow"
+    ],
+    [
+      "Who played Baron Victor Frankenstein in The Curse of Frankenstein (1957)?",
+      "Peter Cushing",
+      "Boris Karloff",
+      "Vincent Price",
+      "Lon Chaney Jr."
+    ],
+    [
+      "Which actor plays the character \"Tommy Jarvis\" in \"Friday the 13th: The Final Chapter\" (1984)?",
+      "Corey Feldman",
+      "Macaulay Culkin",
+      "Mel Gibson",
+      "Mark Hamill"
+    ],
+    [
+      "Who played the main Ken opposite Margot Robbie in Barbie (2023)?",
+      "Ryan Gosling",
+      "Ryan Reynolds",
+      "Chris Pine",
+      "Will Ferrell"
+    ]
+  ],
+  "cover": "art/film-cast.webp",
+  "credit": "Admission tickets (Fluent Emoji 3D) by Microsoft Corporation (MIT)"
+}

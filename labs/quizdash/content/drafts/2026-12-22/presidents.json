@@ -1,0 +1,273 @@
+{
+  "id": "presidents",
+  "title": "US presidents",
+  "category": "Politics",
+  "color": "#9ab9f5",
+  "intro": "Trace US election campaigns and the people who have lived in the White House.",
+  "examples": [
+    [
+      "In what year did Gerald Ford become president?",
+      "1974"
+    ],
+    [
+      "Who was the first US president to serve two nonconsecutive terms?",
+      "Grover Cleveland"
+    ]
+  ],
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/world",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/history",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    [
+      "Which US president gave the famous \"Ich bin ein Berliner\" speech in 1963?",
+      "John F Kennedy",
+      "Gerald Ford",
+      "Jimmy Carter",
+      "Bill Clinton"
+    ],
+    [
+      "Who was the 45th President of the United States?",
+      "Donald Trump",
+      "Barack Obama",
+      "Bill Clinton",
+      "George Bush"
+    ],
+    [
+      "Which instrument did Bill Clinton play on The Arsenio Hall Show in 1992?",
+      "Saxophone",
+      "Baritone horn",
+      "Piano",
+      "Violin"
+    ],
+    [
+      "Whose 2016 presidential campaign slogan was \"Make America Great Again\"?",
+      "Donald Trump",
+      "Ted Cruz",
+      "Marco Rubio",
+      "Bernie Sanders"
+    ],
+    [
+      "Who took office immediately after Richard Nixon resigned?",
+      "Gerald Ford",
+      "Dwight D. Eisenhower",
+      "William McKinley",
+      "John Adams"
+    ],
+    [
+      "Which president erased the national debt of the United States?",
+      "Andrew Jackson",
+      "Ronald Reagan",
+      "John F. Kennedy",
+      "Franklin Roosevelt"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "George W. Bush lost the popular vote in the 2004 United States presidential election.",
+      "answer": false
+    },
+    [
+      "Who was the 40th President of the USA?",
+      "Ronald Reagan",
+      "Jimmy Carter",
+      "Bill Clinton",
+      "Richard Nixon"
+    ],
+    [
+      "Which U.S. President was famously 'attacked' by a swimming rabbit?",
+      "Jimmy Carter",
+      "Ronald Reagan",
+      "Lydon B. Johnson",
+      "Gerald Ford"
+    ],
+    [
+      "What is the full name of US president Bill Clinton?",
+      "William Jefferson Clinton",
+      "William Roosevelt Clinton",
+      "William Truman Clinton",
+      "William Lincoln Clinton"
+    ],
+    [
+      "For which election did Donald Trump seek the Reform Party’s presidential nomination?",
+      "2000",
+      "2012",
+      "1988",
+      "2008"
+    ],
+    [
+      "Which U.S. President was in office when the Gulf War began?",
+      "George H. W. Bush",
+      "Richard Nixon",
+      "George W. Bush",
+      "Ronald Regan"
+    ],
+    [
+      "Who was the first president of the United States?",
+      "George Washington",
+      "James Madison",
+      "Thomas Jefferson",
+      "James K. Polk"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The first televised presidential debate was between Jimmy Carter and Gerald Ford.",
+      "answer": false
+    },
+    [
+      "Who was the only US President to be elected four times?",
+      "Franklin Roosevelt",
+      "Theodore Roosevelt",
+      "George Washington",
+      "Abraham Lincoln"
+    ],
+    [
+      "Who was the first president born in the independent United States?",
+      "Martin Van Buren",
+      "John Adams",
+      "George Washington",
+      "James Monroe"
+    ],
+    [
+      "Which of the following United States Presidents served the shortest term in office?",
+      "William Henry Harrison",
+      "Zachary Taylor",
+      "James A. Garfield",
+      "Warren G. Harding"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Theodore Roosevelt ran as the Progressive Party candidate in 1912.",
+      "answer": true
+    },
+    [
+      "Which Founding Father later became the fifth president of the United States?",
+      "James Monroe",
+      "Alexander Hamilton",
+      "Samuel Adams",
+      "Roger Sherman"
+    ],
+    [
+      "How old was Lyndon B. Johnson when he assumed the role of President of the United States?",
+      "55",
+      "50",
+      "60",
+      "54"
+    ],
+    [
+      "Who was the President of the United States during the signing of the Gadsden Purchase?",
+      "Franklin Pierce",
+      "Andrew Johnson",
+      "Abraham Lincoln",
+      "James Polk"
+    ],
+    [
+      "In a famous childhood legend, which future US president admits to cutting a cherry tree?",
+      "George Washington",
+      "Abraham Lincoln",
+      "Thomas Jefferson",
+      "James Monroe"
+    ],
+    [
+      "Who was US president when the Berlin Wall fell?",
+      "George H. W. Bush",
+      "George Bush Jr.",
+      "Ronald Reagan",
+      "Bill Clinton"
+    ],
+    [
+      "What President signed legislation on July 29, 1958 to create NASA?",
+      "Eisenhower",
+      "Truman",
+      "Kennedy",
+      "Nixon"
+    ],
+    [
+      "What U.S. president was born in Westmoreland County, VA on April 28, 1758?",
+      "James Monroe",
+      "Thomas Jefferson",
+      "George Washington",
+      "James Madison"
+    ],
+    [
+      "Who was the 26th president of the United States?",
+      "Theodore Roosevelt",
+      "John Adams",
+      "Millard Fillmore",
+      "Gerald Ford"
+    ],
+    [
+      "What President spoke of a kinder, gentler nation and a thousand points of light?",
+      "George H. W. Bush",
+      "Gerald Ford",
+      "George W. Bush",
+      "Jimmy Carter"
+    ],
+    [
+      "Which former US president won the Nobel Peace Prize in 2002?",
+      "Jimmy Carter",
+      "William Clinton",
+      "George W. Bush",
+      "George Bush"
+    ],
+    [
+      "Which of these American Presidents was born in Plains, Georgia, USA?",
+      "Jimmy Carter",
+      "Ronald Reagan",
+      "Richard Nixon",
+      "Gerald Ford"
+    ],
+    [
+      "Who became president after Abraham Lincoln’s assassination?",
+      "Andrew Johnson",
+      "John Adams",
+      "Gerald Ford",
+      "William McKinley"
+    ],
+    [
+      "The slogan Tippecanoe and Tyler Too was used by which presidential candidate?",
+      "William Henry Harrison",
+      "John Tyler",
+      "Martin Van Buren",
+      "John C. Calhoun"
+    ],
+    [
+      "The 16th president of the United States came from Kentucky. Who was he?",
+      "Abraham Lincoln",
+      "Woodrow Wilson",
+      "John Adams",
+      "Richard Nixon"
+    ],
+    [
+      "Which U.S. state has been nicknamed The Mother of Presidents?",
+      "Virginia",
+      "New York",
+      "North Carolina",
+      "Ohio"
+    ],
+    [
+      "Which president was the principal author of the Declaration of Independence?",
+      "Thomas Jefferson",
+      "George Washington",
+      "James Madison",
+      "John Adams"
+    ],
+    [
+      "Which president’s two terms ran from 1953 to 1961?",
+      "Dwight D. Eisenhower",
+      "Gerald Ford",
+      "Ulysses S. Grant",
+      "John Adams"
+    ],
+    [
+      "Who followed Zachary Taylor as president in 1850?",
+      "Millard Fillmore",
+      "Dwight D. Eisenhower",
+      "Andrew Johnson",
+      "William McKinley"
+    ]
+  ],
+  "cover": "art/presidents.webp",
+  "credit": "Classical building (Fluent Emoji 3D) by Microsoft Corporation (MIT)"
+}

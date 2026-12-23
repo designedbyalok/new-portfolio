@@ -21,7 +21,9 @@
     "https://www.un.org/about-us/main-bodies",
     "https://www.un.org/en/about-us/history-of-the-un",
     "https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies_en",
-    "https://www.parliament.uk/about/how/"
+    "https://www.parliament.uk/about/how/",
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://opentdb.com/api_config.php"
   ],
   "questions": [
     [
@@ -163,6 +165,104 @@
       "3",
       "5",
       "6"
+    ],
+    {
+      "kind": "estimate",
+      "prompt": "How many member states does the United Nations have?",
+      "answer": 193,
+      "min": 100,
+      "max": 250,
+      "step": 1,
+      "tolerance": 2
+    },
+    {
+      "kind": "estimate",
+      "prompt": "How many permanent members sit on the UN Security Council?",
+      "answer": 5,
+      "min": 1,
+      "max": 15,
+      "step": 1,
+      "tolerance": 0
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Most of the European Union's main institutions are based in Brussels.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A majority of voters chose to stay in the EU in the UK’s 2016 referendum.",
+      "answer": false
+    },
+    [
+      "Which document established the United Nations in 1945?",
+      "UN Charter",
+      "Universal Declaration of Human Rights",
+      "Treaty of Rome",
+      "Geneva Convention"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Denmark has a monarch.",
+      "answer": true
+    },
+    [
+      "Which nation joined NATO as its 29th member in 2017?",
+      "Montenegro",
+      "Estonia",
+      "Andorra",
+      "Iceland"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The State of Queensland, Australia voted NO to a referendum for daylight savings in 1992.",
+      "answer": true
+    },
+    [
+      "Which father and son both served as Canadian prime minister?",
+      "Pierre and Justin Trudeau",
+      "Brian and Ben Mulroney",
+      "Lester and Geoffrey Pearson",
+      "John and Ben Diefenbaker"
+    ],
+    [
+      "What country saw a world record 315 million voters turn out for elections on May 20, 1991?",
+      "India",
+      "United States of America",
+      "Soviet Union",
+      "Poland"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Despite being seperated into multiple countries, The Scandinavian countries are unified by all having the same monarch.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "One of Donald Trump's 2016 Presidential Campaign promises was to build a border wall between the United States and Mexico.",
+      "answer": true
+    },
+    [
+      "Due to the Nagoya Resolution, China agreed to allow Taiwan to compete separately in international sporting events under what name?",
+      "Chinese Taipei",
+      "Chinese Taiwan",
+      "Republic of Taiwan",
+      "Republic of Taipei"
+    ],
+    [
+      "Starting from 2000, China banned manufacturing and sales of all video game consoles. On which year was this ban lifted?",
+      "2015",
+      "2012",
+      "2008",
+      "2017"
+    ],
+    [
+      "Which Native American tribe/nation requires at least one half blood quantum (equivalent to one parent) to be eligible for membership?",
+      "Yomba Shoshone Tribe",
+      "Standing Rock Sioux Tribe",
+      "Kiowa Tribe of Oklahoma",
+      "Pawnee Nation of Oklahoma"
     ]
-  ]
+  ],
+  "community": true
 }

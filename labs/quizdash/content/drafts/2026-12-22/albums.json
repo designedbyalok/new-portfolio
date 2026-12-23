@@ -1,0 +1,188 @@
+{
+  "extends": "albums",
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/music",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    [
+      "Which band recorded the album \"Parallel Lines\"?",
+      "Blondie",
+      "Paramore",
+      "Coldplay",
+      "The Police"
+    ],
+    [
+      "What is the name of the album released in 2014 by American band Maroon 5?",
+      "V",
+      "X",
+      "III",
+      "IV"
+    ],
+    [
+      "Which rap group released the album \"Straight Outta Compton\"?",
+      "N.W.A",
+      "Wu-Tang Clan",
+      "Run-D.M.C.",
+      "Beastie Boys"
+    ],
+    [
+      "Who produced the hip-hop album Deltron 3030?",
+      "Dan the Automator",
+      "Kendrick Lamar",
+      "Danger Mouse",
+      "CeeLo Green"
+    ],
+    [
+      "In what year did US band Weezer release Weezer (The White Album)?",
+      "2016",
+      "2001",
+      "2008",
+      "2019"
+    ],
+    [
+      "Which band released the album \"Sonic Highways\" in 2014?",
+      "Foo Fighters",
+      "Coldplay",
+      "Nickelback",
+      "The Flaming Lips"
+    ],
+    [
+      "The band Muse released their first album, Showbiz, in what year?",
+      "1999",
+      "1998",
+      "2000",
+      "2001"
+    ],
+    [
+      "Who designed the album cover for True Romance, an album by Estelle?",
+      "Rebecca Sugar",
+      "Matt Burnett",
+      "Ian Jones Quartey",
+      "Ben Leven"
+    ],
+    [
+      "Who recorded the 1975 album 'Captain Fantastic and the Brown Dirt Cowboy'?",
+      "Elton John",
+      "John Denver",
+      "Billy Joel",
+      "Joe Cocker"
+    ],
+    [
+      "What was the name of singer Frank Ocean's second studio album, which was released on August 20, 2016?",
+      "Blonde",
+      "Brunette",
+      "Black",
+      "Burgundy"
+    ],
+    [
+      "What animal is featured on the cover of English electronic music group The Prodigy's album, \"The Fat of the Land\"?",
+      "Crab",
+      "Fox",
+      "Elephant",
+      "Tiger"
+    ],
+    [
+      "Which of these bands was a featuring artist in Compton rapper Kendrick Lamar's 2017 album, \"DAMN.\"?",
+      "U2",
+      "Radiohead",
+      "Coldplay",
+      "Bon Jovi"
+    ],
+    [
+      "When was the 3rd album \"Notes from the Underground\" of the band \"Hollywood Undead\" released?",
+      "2013",
+      "2011",
+      "2014",
+      "2009"
+    ],
+    [
+      "Which of these is NOT the name of an album released by English singer-songwriter Adele?",
+      "12",
+      "19",
+      "21",
+      "25"
+    ],
+    [
+      "Which member of the English band \"The xx\" released their solo album \"In Colour\" in 2015?",
+      "Jamie xx",
+      "Romy Madley Croft",
+      "Oliver Sim",
+      "Baria Qureshi"
+    ],
+    [
+      "What is the first track on the Dave Matthews Band album \"Before These Crowded Streets\"?",
+      "Pantala Naga Pampa",
+      "Stay (Wasting Time)",
+      "Rapunzel",
+      "Don't Drink The Water"
+    ],
+    [
+      "Which Pink Floyd album has a prism splitting light on its cover?",
+      "The Dark Side of the Moon",
+      "Animals",
+      "The Wall",
+      "Wish You Were Here"
+    ],
+    [
+      "Who performed Day after Day, a track from the 1971 album, Straight Up?",
+      "Badfinger",
+      "Dave Mason",
+      "Traffic",
+      "Dan Hill"
+    ],
+    [
+      "Schoolboys in Disgrace was an album released in 1975 by what band?",
+      "The Kinks",
+      "Manfred Man",
+      "Pink Floyd",
+      "Frigid Pink"
+    ],
+    [
+      "Whose 1976 live album featured the hit Show Me the Way?",
+      "Peter Frampton",
+      "Elvis Presley",
+      "Elvis Costello",
+      "David Bowie"
+    ],
+    [
+      "Who recorded the 1977 album The Stranger?",
+      "Billy Joel",
+      "Elton John",
+      "David Bowie",
+      "John Lennon"
+    ],
+    [
+      "Who recorded Billie Jean for the album Thriller?",
+      "Michael Jackson",
+      "Alan Jackson",
+      "Bobby Brown",
+      "Paul Overstreet"
+    ],
+    [
+      "In what year did the band Foreigner release their album Double Vision?",
+      "1978",
+      "1979",
+      "1977",
+      "1976"
+    ],
+    [
+      "Who sang lead vocals on Korn's 1998 album Follow the Leader?",
+      "Jonathan Davis",
+      "Brian Welch",
+      "James Shaffer",
+      "David Silveria"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Mardi Gras was the final studio album by Creedence Clearwater Revival.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The first album released by British group, King Crimson, was The Cheerful Insanity of Giles, Giles and Fripp.",
+      "answer": false
+    }
+  ]
+}

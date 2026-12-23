@@ -1,0 +1,274 @@
+{
+  "id": "star-wars",
+  "title": "Star Wars films",
+  "category": "Movies",
+  "color": "#fbaa56",
+  "intro": "Visit the planets, ships and behind-the-scenes stories of a galaxy far away.",
+  "spoilers": true,
+  "landscape": true,
+  "examples": [
+    [
+      "Which actor plays Obi-Wan Kenobi in Star Wars Episodes I-III?",
+      "Ewan McGregor"
+    ],
+    [
+      "Which numbered Star Wars film follows immediately after Rogue One in the story?",
+      "Episode IV"
+    ]
+  ],
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/movies",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    {
+      "kind": "truefalse",
+      "prompt": "George Lucas directed the entire original Star Wars trilogy.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In the original Star Wars trilogy, Alec Guinness provided the voice for Darth Vader.",
+      "answer": false
+    },
+    [
+      "What is the orange and white bot's name in \"Star Wars: The Force Awakens\"?",
+      "BB-8",
+      "BB-3",
+      "AA-A",
+      "R2-D2"
+    ],
+    [
+      "What does TIE stand for in reference to the TIE Fighter in \"Star Wars\"?",
+      "Twin Ion Engine",
+      "Twin Iron Engine",
+      "Twin Intercepter Engine",
+      "Twin Inception Engine"
+    ],
+    [
+      "According to the Star Wars lore, what is Han Solo's home planet?",
+      "Corellia",
+      "Tatooine",
+      "Naboo",
+      "Coruscant"
+    ],
+    [
+      "Which icy planet houses the Rebel base at the start of The Empire Strikes Back?",
+      "Hoth",
+      "Endor",
+      "Tatooine",
+      "Dagobah"
+    ],
+    [
+      "Which subtitle was later given to the 1977 Star Wars film?",
+      "A New Hope",
+      "The Phantom Menace",
+      "The Force Awakens",
+      "Revenge of the Sith"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "In the original Star Wars trilogy, David Prowse was the actor who physically portrayed Darth Vader.",
+      "answer": true
+    },
+    [
+      "Which small forest dwellers help the Rebels on Endor?",
+      "Ewoks",
+      "Jawas",
+      "Gungans",
+      "Tuskens"
+    ],
+    [
+      "In Star Wars, what's the name of the new Government created after the defeat of the Galactic Empire?",
+      "The New Republic",
+      "The Rebel Alliance",
+      "The Crimson Dawn",
+      "The First Order"
+    ],
+    [
+      "In which conflict did Obi-Wan serve as a Jedi general alongside Anakin?",
+      "Clone Wars",
+      "Rebellion Uprising",
+      "Cold Wars",
+      "Imperial Wars"
+    ],
+    [
+      "Who goes with Luke to Mos Eisley and hires Han Solo for the trip to Alderaan?",
+      "Obi-Wan Kenobi",
+      "Bail Organa",
+      "Yoda",
+      "Leia Organa"
+    ],
+    [
+      "Which Gungan becomes a representative for Naboo in the Galactic Senate?",
+      "Jar Jar Binks",
+      "Bail Organa",
+      "Nute Gunray",
+      "Padme Amidala"
+    ],
+    [
+      "Who is Han Solo’s Wookiee co-pilot?",
+      "Chewbacca",
+      "Greedo",
+      "Boba Fett",
+      "Jabba the Hutt"
+    ],
+    [
+      "Who trains Luke on Dagobah?",
+      "Yoda",
+      "Mace Windu",
+      "Qui-Gon Jinn",
+      "Lando Calrissian"
+    ],
+    [
+      "Who plays Luke Skywalker in Star Wars: Episode 4?",
+      "Mark Hamill",
+      "Paul Bacon",
+      "Ewan McGregor",
+      "Samuel L Jackson"
+    ],
+    [
+      "Which character is frozen in carbonite in The Empire Strikes Back?",
+      "Han Solo",
+      "Luke Skywalker",
+      "Leia Organa",
+      "Chewbacca"
+    ],
+    [
+      "Which gold protocol droid accompanies R2-D2 in the original trilogy?",
+      "C-3PO",
+      "Battle Droid",
+      "Storm trooper",
+      "R-4"
+    ],
+    [
+      "Which planet houses the Galactic Senate in The Phantom Menace?",
+      "Coruscant",
+      "Naboo",
+      "Alderaan",
+      "Kamino"
+    ],
+    [
+      "Padme Amidala is the queen of which planet in the Star Wars universe?",
+      "Naboo",
+      "Coruscant",
+      "Alderaan",
+      "Corellia"
+    ],
+    [
+      "Who serves as the genetic template for the clone army?",
+      "Jango Fett",
+      "Boba Fett",
+      "Count Dooku",
+      "Qui-Gon Jinn"
+    ],
+    [
+      "Which senator adopts Leia at the end of Revenge of the Sith?",
+      "Bail Organa",
+      "Palpatine",
+      "Mon Mothma",
+      "Padmé Amidala"
+    ],
+    [
+      "Who gives R2-D2 a message for Obi-Wan Kenobi in A New Hope?",
+      "Princess Leia",
+      "Obi Wan Kenobi",
+      "Luke Skywalker",
+      "Anakin Skywalker"
+    ],
+    [
+      "Which cyborg general fights Obi-Wan with four lightsabers?",
+      "General Grievous",
+      "Emperor Palpatine",
+      "Darth Maul",
+      "Jango Fett"
+    ],
+    [
+      "On which desert planet does Rey work as a scavenger?",
+      "Jakku",
+      "Tatooine",
+      "Hoth",
+      "Endor"
+    ],
+    [
+      "What is the name of the child protected by Din Djarin?",
+      "Grogu",
+      "Ezra",
+      "Jabba",
+      "Wicket"
+    ],
+    [
+      "Which former Imperial security droid assists Cassian Andor?",
+      "K-2SO",
+      "R2-D2",
+      "C-3PO",
+      "BB-8"
+    ],
+    [
+      "Which Imperial officer commands the first Death Star in A New Hope?",
+      "Grand Moff Tarkin",
+      "Darth Vader",
+      "Emperor Palpatine",
+      "Han Solo"
+    ],
+    [
+      "Who directed The Last Jedi?",
+      "Rian Johnson",
+      "J. J. Abrams",
+      "George Lucas",
+      "Ron Howard"
+    ],
+    [
+      "Who plays the younger Han Solo in Solo: A Star Wars Story?",
+      "Alden Ehrenreich",
+      "Adam Driver",
+      "Donald Glover",
+      "Oscar Isaac"
+    ],
+    [
+      "Which Sith fights with a double-bladed lightsaber in The Phantom Menace?",
+      "Darth Maul",
+      "Count Dooku",
+      "Emperor Palpatine",
+      "Darth Vader"
+    ],
+    [
+      "Where does Star Wars character Obi-Wan kill General Grievous?",
+      "Utapau",
+      "Felucia",
+      "Kessel",
+      "Mustafar"
+    ],
+    [
+      "What are the white-armoured assault troops of the Galactic Empire called?",
+      "Stormtroopers",
+      "Battle Droids",
+      "Marines",
+      "Super Battle Droids"
+    ],
+    [
+      "Who plays Anakin Skywalker in Star Wars Episode 1: The Phantom Menace?",
+      "Jake Lloyd",
+      "Ian McDiarmid",
+      "Sylvester Styllone",
+      "Hayden Christiansen"
+    ],
+    [
+      "Who is the viceroy of the Trade Federation in The Phantom Menace?",
+      "Nute Gunray",
+      "Rune Haako",
+      "passel Argente",
+      "Poggle the Lesser"
+    ],
+    [
+      "Which former Jedi is also known as Darth Tyranus?",
+      "Count Dooku",
+      "Anakin Skywalker",
+      "General Grievous",
+      "Shalamagalagatamaga"
+    ]
+  ],
+  "cover": "art/star-wars.webp",
+  "credit": "Chott el Djerid - Lars homestead.jpg by Stefan Krasowski (CC BY 2.0)"
+}

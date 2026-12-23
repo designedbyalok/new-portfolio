@@ -6,15 +6,22 @@
     "dev": "bun --hot server.ts",
     "start": "bun server.ts",
     "test": "bun test",
+    "import:questions": "bun scripts/import-questions.ts",
     "check:draft": "bun scripts/library.ts --draft",
     "review": "bun scripts/review.ts",
-    "build:site": "bun scripts/library.ts && bun scripts/site.ts && node scripts/cards.mjs",
+    "build:site": "bun scripts/library.ts && node brand/awards.mjs && bun scripts/site.ts && node scripts/cards.mjs",
     "build:brand": "node scripts/brand.mjs",
     "cf:dev": "wrangler dev",
     "cf:deploy": "bun run build:site && wrangler deploy"
   },
   "devDependencies": {
+    "entities": "9.0.0",
     "flag-icons": "7.9.0",
     "wrangler": "4.173.1"
+  },
+  "dependencies": {
+    "better-auth": "^1.7.31",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }

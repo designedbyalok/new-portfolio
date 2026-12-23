@@ -1,0 +1,383 @@
+{
+  "id": "blizzard-games",
+  "title": "Blizzard games",
+  "category": "Gaming",
+  "color": "#56caff",
+  "intro": "Travel from fantasy worlds to team shooters in a tour of Blizzard games.",
+  "examples": [
+    [
+      "What is D.Va’s real name in Overwatch?",
+      "Hana Song"
+    ],
+    [
+      "What level could players reach when WoW Classic’s 20th Anniversary realms launched?",
+      "60"
+    ]
+  ],
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/video-games",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    [
+      "Which Overwatch hero wields a Rocket Hammer?",
+      "Reinhardt",
+      "Winston",
+      "Doomfist",
+      "Torbjörn"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "In Overwatch, Mercy is Pharah’s mother.",
+      "answer": false
+    },
+    [
+      "In \"Overwatch\", Coalescence is the name for the ultimate of which hero?",
+      "Moira",
+      "Zenyatta",
+      "Torbjorn",
+      "Symmetra"
+    ],
+    [
+      "What genre was the original Warcraft: Orcs & Humans?",
+      "Real-time strategy",
+      "First-person shooter",
+      "Turn-based tactics",
+      "Action RPG"
+    ],
+    [
+      "Which Overwatch hero is also known as Fareeha Amari?",
+      "Pharah",
+      "Ana",
+      "Sombra",
+      "Mei"
+    ],
+    [
+      "Which Overwatch hero leads the Deadlock Gang?",
+      "Ashe",
+      "Sombra",
+      "Tracer",
+      "Zarya"
+    ],
+    [
+      "Which Overwatch hero fights with a Scrap Gun?",
+      "Roadhog",
+      "Junkrat",
+      "Bastion",
+      "Torbjörn"
+    ],
+    [
+      "Which studio developed the original Diablo II?",
+      "Blizzard North",
+      "Valve",
+      "Obsidian Entertainment",
+      "Westwood Studios"
+    ],
+    [
+      "What was the first expansion for World of Warcraft?",
+      "The Burning Crusade",
+      "Wrath of the Lich King",
+      "Cataclysm",
+      "Legion"
+    ],
+    [
+      "Which continent did Wrath of the Lich King introduce?",
+      "Northrend",
+      "Pandaria",
+      "Kalimdor",
+      "Eastern Kingdoms"
+    ],
+    [
+      "Which of these Overwatch heroes is Brazilian?",
+      "Lúcio",
+      "Sombra",
+      "Cassidy",
+      "Symmetra"
+    ],
+    [
+      "Which dragon’s return triggers the events of Cataclysm?",
+      "Deathwing",
+      "Alexstrasza",
+      "Ysera",
+      "Nozdormu"
+    ],
+    [
+      "What new playable class arrived with Mists of Pandaria?",
+      "Monk",
+      "Warlock",
+      "Druid",
+      "Paladin"
+    ],
+    [
+      "Which new playable hero class arrived with Legion?",
+      "Demon Hunter",
+      "Death Knight",
+      "Warrior",
+      "Rogue"
+    ],
+    [
+      "Which expansion introduced player-built garrisons?",
+      "Warlords of Draenor",
+      "Legion",
+      "Shadowlands",
+      "Dragonflight"
+    ],
+    [
+      "Which insectoid race in StarCraft is associated with the Swarm?",
+      "Zerg",
+      "Terrans",
+      "Protoss",
+      "Orcs"
+    ],
+    [
+      "Which faction is the focus of the Wings of Liberty campaign?",
+      "Terrans",
+      "Zerg",
+      "Protoss",
+      "Scourge"
+    ],
+    [
+      "Which demon is summoned in the opening of Diablo IV?",
+      "Lilith",
+      "Diablo",
+      "Baal",
+      "Azmodan"
+    ],
+    [
+      "Who acts as Junkrat’s bodyguard in Overwatch?",
+      "Roadhog",
+      "Reaper",
+      "Wrecking Ball",
+      "Winston"
+    ],
+    [
+      "Hearthstone draws its original characters from which franchise?",
+      "Warcraft",
+      "Diablo",
+      "StarCraft",
+      "Overwatch"
+    ],
+    [
+      "How many players are on each team in Overwatch 2’s standard launch format?",
+      "Five",
+      "Six",
+      "Four",
+      "Eight"
+    ],
+    [
+      "In World of Warcraft Lore, four Old Gods created a giant and powerful creature. What was it called?",
+      "The Ancient One",
+      "Anomalous",
+      "Eater of Souls",
+      "The Lich King"
+    ],
+    [
+      "In \"World of Warcraft,\" what dragon appears in the human guise of Lord Victor Nefarius?",
+      "Nefarian",
+      "Nefarius",
+      "Neltharion",
+      "Nefaran"
+    ],
+    [
+      "In World of Warcraft lore, which of the following is known as the God of Spiders in the troll's loa beliefs?",
+      "Elortha no Shadra",
+      "Bwonsamdi",
+      "Hakkar",
+      "Shirvallah"
+    ],
+    [
+      "Which of the following Terran units from the RTS game Starcraft was first introduced in the expansion Brood War?",
+      "Medic",
+      "Wraith",
+      "Science Vessel",
+      "SCV"
+    ],
+    [
+      "Which of the following races cannot play a Hunter in World of Warcraft?",
+      "Gnome",
+      "Draenei",
+      "Dwarf",
+      "Tauren"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The Horde and the Alliance are the two playable factions in World of Warcraft.",
+      "answer": true
+    },
+    [
+      "In the third quest of Act III in Diablo II, how many items must be retrieved?",
+      "4",
+      "1",
+      "5",
+      "2"
+    ],
+    [
+      "Who must be rescued in the third quest of the game Diablo II?",
+      "Deckard Cain",
+      "Raven",
+      "Gheed",
+      "Flavie"
+    ],
+    [
+      "What is the title of the last quest in Act IV of the computer game Diablo II?",
+      "Terrors End",
+      "Diablo: Lord of Terror",
+      "Revenge",
+      "Restoration of Goodness"
+    ],
+    [
+      "What boss must be fought in the last quest in Act III of the computer game Diablo II?",
+      "Mephisto",
+      "Andariel",
+      "Diablo",
+      "Baal"
+    ],
+    [
+      "What is the last quest in Chapter I of the computer game Diablo II?",
+      "Sisters to the Slaughter",
+      "Fathers to the Slaughter",
+      "Brothers to the Slaughter",
+      "Mothers to the Slaughter"
+    ],
+    [
+      "What is the 2nd quest in the first chapter of the computer game Diablo II?",
+      "Sisters Burial Grounds",
+      "The Forgotten Tower",
+      "Den of Evil",
+      "The Search for Cain"
+    ],
+    [
+      "Which of the following is not a realm type in World of Warcraft?",
+      "RP",
+      "PvP",
+      "RP-PvP",
+      "Normal"
+    ],
+    [
+      "Which of the following is NOT a character class in World of Warcraft?",
+      "Blood-Elf",
+      "Warlock",
+      "Paladin",
+      "Druid"
+    ],
+    [
+      "Who must you talk to, in order to activate the Lam Esens Tome quest in the computer game Diablo II?",
+      "Alkor",
+      "Asheara",
+      "Ormus",
+      "Deckard Cain"
+    ],
+    [
+      "Which item must be formed, to succeed in the second quest of Chapter II of the computer game Diablo II?",
+      "Horadric Staff",
+      "Horadric Malus",
+      "Horadric Shaft",
+      "Horadric Headpiece"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "In World of Warcraft, it is sometimes necessary to fight other groups of players inside an instance.",
+      "answer": false
+    },
+    [
+      "What reward will you receive upon completing the first quest in Act IV of the game Diablo II?",
+      "Two skill points",
+      "Free repair",
+      "Free potions",
+      "Two points in your attributes"
+    ],
+    [
+      "What must be retrieved in the fifth quest of the first act of the computer game Diablo II?",
+      "Horadric Malus",
+      "Horadric Headpiece",
+      "Horadric Staff",
+      "Horadric Cube"
+    ],
+    [
+      "Who must be defeated in the first quest of the second chapter of the computer game Diablo II?",
+      "Radament",
+      "Duriel",
+      "Tal Rasha",
+      "Summoner"
+    ],
+    [
+      "Who do you have to talk in order to receive your first quest after creating a character in the game Diablo II?",
+      "Akara",
+      "Kashya",
+      "Warriv",
+      "Charsi"
+    ],
+    [
+      "Who must be saved in the last quest in Chapter II (The Seven Tombs) of the computer game Diablo II?",
+      "Tyrael",
+      "Ormus",
+      "Jamella",
+      "Halbu"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The ultimate phrase used by Pharah from Overwatch is: \"Justice rains from above!\"",
+      "answer": true
+    },
+    [
+      "Which Overwatch character says the line \"Heroes never die!\"?",
+      "Mercy",
+      "Reaper",
+      "Sonic",
+      "Ana"
+    ],
+    [
+      "Which one of these is NOT a character in the video game Overwatch",
+      "Garen",
+      "Reaper",
+      "Hana Song",
+      "Tracer"
+    ],
+    [
+      "In World of Warcraft, What was the name of the spell that caused a plague that famously killed millions of players in 2005?",
+      "Corrupted Blood",
+      "Necrotic Plague",
+      "Unbound Infestation",
+      "Mutated Infection"
+    ],
+    [
+      "In Diablo lore, this lesser evil spawned from one of the seven heads of Tathamet, and was known as the Maiden of Anguish.",
+      "Andariel",
+      "Valla",
+      "Malthael",
+      "Kashya"
+    ],
+    [
+      "In the game \"Overwatch,\" which quote does the hero \"McCree\" NOT say upon using his flashbang ability?",
+      "\"You done?\"",
+      "\"Whoa there.\"",
+      "\"Hold up now.\"",
+      "\"Don't move.\""
+    ],
+    [
+      "Who must be killed in the 5th quest in Chapter II of Diablo II?",
+      "Summoner",
+      "Hell Clan",
+      "Ghoul Lord",
+      "Specter"
+    ],
+    [
+      "What is your objective of the 4th quest of Chapter II in the game Diablo II?",
+      "to get the Journal",
+      "to kill the Summoner",
+      "to kill all monsters in the Arcane Sanctuary",
+      "to open the portal to the Kurast Docks"
+    ],
+    [
+      "The 5th quest in Act III of Diablo II is activated by Ormus, only if you are able to find this place.",
+      "Travincal",
+      "Kurast Bazaar",
+      "Durance of Hate",
+      "Upper Kurast"
+    ]
+  ],
+  "cover": "art/blizzard-games.webp",
+  "credit": "Ice (Fluent Emoji 3D) by Microsoft Corporation (MIT)",
+  "community": true
+}

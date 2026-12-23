@@ -45,6 +45,8 @@
     function hold() { if (state.on && Math.abs(window.scrollY - PARK) > 1) window.scrollTo(0, PARK); }
 
     function fit() {
+      // Closing a sheet can queue a focusout just before a new scene starts.
+      if (!gauge.isConnected) return;
       var box = gauge.getBoundingClientRect(); var zoomed = vv && vv.scale > 1.02;
       var free = Math.round(vv && !zoomed ? Math.min(box.height, vv.height) : box.height);
       if (!field) rest = free;
@@ -71,7 +73,7 @@
     /** Brings the field into view by moving its own scrolling box, never the page. */
     function reveal() {
       var f = field; window.setTimeout(function () {
-        var box = f && f === field && f.closest(".e2e-scroll"); if (!box) return;
+        var box = gauge.isConnected && f && f === field && f.closest(".e2e-scroll"); if (!box) return;
         var a = f.getBoundingClientRect(); var middle = document.body.getBoundingClientRect().top + state.height / 2;
         box.scrollBy({ top: a.top + a.height / 2 - middle, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       }, 60);
