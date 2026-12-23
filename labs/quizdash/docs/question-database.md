@@ -1,6 +1,6 @@
 # Question database
 
-Status: design agreed before implementation. Measured results are in [Measurements](#measurements).
+Status: implemented on this branch, not deployed. The design was written before the code; measured results are in [Measurements](#measurements).
 
 ## Decision
 
@@ -42,7 +42,7 @@ Random selection: `ORDER BY RANDOM()` reads every candidate row. The [MariaDB gu
 | R2 packs | Cheap storage | Rewrite objects | Same whole-pack parsing as KV | Rejected: no queries |
 | External Postgres (Neon) through Hyperdrive | Generous queries | SQL | [Free compute sleeps after 5 idle minutes](https://neon.com/docs/introduction/plans); a second database, secret and vendor | Rejected: no need Postgres would meet |
 
-[Read replication](https://developers.cloudflare.com/d1/best-practices/read-replication/) is not enabled. It needs the Sessions API, and a match makes one query inside a 3.2 second countdown.
+[Read replication](https://developers.cloudflare.com/d1/best-practices/read-replication/) is not enabled. It needs the Sessions API, and a match makes only one query, before its countdown starts.
 
 ## Categories: one table, not one per category
 
@@ -96,6 +96,8 @@ Seen questions stay as they are: the client sends compact hashes. A server-side 
 4. Apply in small ordered chunks. A topic's count is only raised after its rows exist and lowered before rows are deleted, so a stopped import never points at a missing row. Running it again finishes the job.
 5. `--max-writes` (default 60,000) stops before the daily allowance is spent. Removing more than 5% of rows needs `--allow-mass-removal`, which protects against running from the wrong branch.
 
+Changed questions reach running matches without a deploy. Topic lists, covers and counts shown in the web and iOS apps still come from the built catalog, so a new topic is visible only after the usual build and deploy.
+
 Remote imports use `wrangler d1 execute --command`, not `--file`: a file import takes the database offline while it runs, which would interrupt accounts and challenges.
 
 ## Rollout and rollback
@@ -108,8 +110,65 @@ Rollback: redeploy the previous Worker version, which carries its own bundled qu
 
 ## Scaling limits
 
-Filled from measurements below.
+Figures assume the Workers Free plan. Daily limits reset at 00:00 UTC and are shared by the whole account.
+
+| Questions | Rows read, mixed 7-question match | First import, row writes | Days at the default 60,000 budget | Database size |
+| --- | --- | --- | --- | --- |
+| 23,969 | about 46 (at most 49) | 24,090 | 1 | see below |
+| 50,000 | about 48 | about 50,200 | 1 | about 9 MB |
+| 100,000 | about 49 | about 100,200 | 2 (over the 100,000 daily limit in one day) | about 18 MB |
+| 200,000 | about 49 | about 200,200 | 4 | about 35 MB |
+
+Later batches cost only their changes: one write per added or edited question, two per removal that moves a row, plus one per topic whose count changes. The 384-question, 16-topic batch cost 417.
+
+**What runs out first is not the question count.** In order:
+
+1. **500 matches at once.** The arena's own room cap. Match 501 gets `busy`. A match lasts roughly 45 to 90 seconds, so this is about 5 to 10 match starts a second.
+2. **Worker and Durable Object requests (100,000 a day each).** An app duel uses about 4 Worker requests (session and socket, twice), so about 25,000 duels a day; web duels use about 2. A duel uses about 2.8 Durable Object requests (2 sockets, plus about 16 incoming messages billed 20:1), so about 35,000 duels a day.
+3. **D1 rows read (5,000,000 a day).** About 46 to 70 a match gives 70,000 to 100,000 matches a day. Topic counts add 56 rows a minute for each running copy of the code, at most about 81,000 a day for the arena. A player who has seen nearly everything in their topics can cost up to about 310 rows a match.
+4. **Challenges and accounts** share the 100,000 daily writes with imports.
+
+A match is one D1 query, and D1 runs one query at a time, so at these rates the database itself is far from busy.
+
+The single arena object stays inside the free duration allowance by design (one object awake all day is about 10,800 GB-s of 13,000). Beyond the limits above, the next step is the Workers Paid plan, then splitting the arena into several objects.
+
+One thing to watch after release: the free plan allows [50 D1 queries per invocation](https://developers.cloudflare.com/d1/platform/limits/). It is not clear from the documentation whether all queries made while one WebSocket stays open count as one invocation. If they do, a socket reused for dozens of rematches would start getting `busy`. Local tools do not enforce this limit, so it is untested.
 
 ## Measurements
 
-Pending.
+All local, on one 8-core Linux machine with `wrangler 4.173.1`. These are not production numbers: there is no network distance between the code and the database.
+
+Loading through `bun run db:questions --local`:
+
+| Step | Result |
+| --- | --- |
+| 23,585 questions, 40 topics, into empty tables | 23,673 row changes, 88 seconds |
+| Then the 56-topic set (+384 questions) | 417 row changes |
+| Same command again | 0 |
+
+Row changes were counted with temporary triggers. Every topic's count matched its pack, 23,969 in total.
+
+Deck selection, 500 decks each, against local D1. Larger sets are the real packs padded with synthetic copies. Time includes the local binding overhead.
+
+| Questions | Mixed 7: rows, p50, p99 | 10 from the largest topic: rows, p50, p99 | Rows written |
+| --- | --- | --- | --- |
+| 23,969 | 46.0, 4.4 ms, 8.2 ms | 69.7, 4.1 ms, 7.6 ms | 0 |
+| 49,999 | 48.1, 4.3 ms, 8.4 ms | 69.8, 4.3 ms, 7.8 ms | 0 |
+| 99,994 | 48.6, 4.3 ms, 7.8 ms | 69.9, 4.3 ms, 8.2 ms | 0 |
+| 200,013 | 48.8, 4.2 ms, 7.9 ms | 70.0, 4.2 ms, 7.4 ms | 0 |
+
+Each of these is one query. `EXPLAIN QUERY PLAN` shows `SEARCH q USING PRIMARY KEY (topic_id=? AND pool=? AND slot=?)` for the table; the only scan is over the list of wanted positions.
+
+Concurrent duels over WebSockets against `wrangler dev` with 200,013 questions. Time is from the second player joining to the match state arriving.
+
+| Simultaneous duels | Completed | p50 | p95 | p99 |
+| --- | --- | --- | --- | --- |
+| 1 | 1 | 9 ms | 9 ms | 9 ms |
+| 100 | 100 | 36 ms | 72 ms | 73 ms |
+| 300 | 300 | 73 ms | 141 ms | 146 ms |
+| 500 | 500 | 58 ms | 119 ms | 149 ms |
+| 600 | 500, then 100 refused `busy` | 67 ms | 100 ms | 128 ms |
+
+No answer reached a client before its reveal, and every revealed key matched the pack.
+
+Worker upload: 6,262 KiB (1,659 KiB gzip) before, 1,920 KiB (356 KiB gzip) after.
