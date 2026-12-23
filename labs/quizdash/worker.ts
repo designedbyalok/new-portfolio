@@ -22,11 +22,13 @@ interface Env extends AuthConfig {
 // however many matches run. Do not split it into one object per match.
 const DEVICE_HEADER = 'X-Quizdash-Device'
 
-// One per isolate, so topic counts are read once a minute rather than on every request.
-let shared: QuestionBank | undefined
-const questionBank = (env: Env) => shared ??= new QuestionBank(env.DB ? d1(env.DB) : {
+const questionDb = (env: Env) => env.DB ? d1(env.DB) : {
   all: async () => { throw new Error('No database binding') }
-})
+}
+// For challenges: one per isolate, so topic counts are read once a minute rather than on every
+// request. Requests must not wait on each other's queries, so nothing in flight is shared.
+let shared: QuestionBank | undefined
+const challengeBank = (env: Env) => shared ??= new QuestionBank(questionDb(env), Date.now, undefined, false)
 
 export default {
   async fetch(req: Request, env: Env) {
@@ -53,7 +55,7 @@ export default {
       const access = await authorize(req, env.SESSION_SECRET,false,accounts)
       if (!access.ok || !access.device) return new Response(null, {status: access.ok ? 401 : access.status})
       if (!env.DB) return Response.json({error:'unavailable', message:'Challenges are not configured.'}, {status:503})
-      return route(req, url.pathname, access.device, new Challenges(d1(env.DB), questionBank(env)))
+      return route(req, url.pathname, access.device, new Challenges(d1(env.DB), challengeBank(env)))
     }
     if (url.pathname !== '/ws') return env.ASSETS.fetch(req)
     if (req.headers.get('Upgrade') !== 'websocket') return new Response(null, {status:426})
@@ -77,7 +79,7 @@ export default {
 }
 
 export class QuizArena extends DurableObject<Env> {
-  arena = new Arena(questionBank(this.env))
+  arena = new Arena(new QuestionBank(questionDb(this.env)))
   devices = deviceSockets(DEVICE_SOCKETS)
   clock?: ReturnType<typeof setInterval>
   fetch(req: Request) {

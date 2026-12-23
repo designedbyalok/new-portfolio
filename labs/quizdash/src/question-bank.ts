@@ -58,7 +58,11 @@ export class QuestionBank implements Bank {
   private catalog?: Catalog
   private loading?: Promise<Catalog>
 
-  constructor(private db: QuestionDb, private now = Date.now, private timeout = QUERY_TIMEOUT_MS) {}
+  /**
+   * `coalesce` lets concurrent callers wait on one topic query. Leave it off where callers are
+   * separate Worker requests: a request must not wait on I/O that another request started.
+   */
+  constructor(private db: QuestionDb, private now = Date.now, private timeout = QUERY_TIMEOUT_MS, private coalesce = true) {}
 
   knows(topic: string) {
     if (!this.catalog) return undefined
@@ -175,7 +179,7 @@ export class QuestionBank implements Bank {
   private async load(force = false): Promise<Catalog> {
     const have = this.catalog
     if (!force && have && this.now() - have.at < CATALOG_TTL_MS) return have
-    this.loading ??= this.query<Info>(
+    const read = () => this.query<Info>(
       'SELECT id, category_id AS category, spoilers, choice_count AS n0, special_count AS n1 FROM topics WHERE choice_count > 0', [])
       .then(rows => {
         if (!rows.length) throw new Error('The question tables are empty')
@@ -184,8 +188,8 @@ export class QuestionBank implements Bank {
         for (const t of rows) if (!t.spoilers) categories.set(t.category, [...categories.get(t.category) ?? [], t.id])
         return this.catalog = { at: this.now(), topics: new Map(rows.map(t => [t.id, t])), categories: [...categories.values()] }
       })
-      .finally(() => { this.loading = undefined })
-    try { return await this.loading }
+    const pending = this.coalesce ? this.loading ??= read().finally(() => { this.loading = undefined }) : read()
+    try { return await pending }
     catch (error) {
       if (!have) throw error
       console.error('Using the last topic counts:', error)
