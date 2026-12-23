@@ -20,7 +20,7 @@ The iOS app uses the same mascot and a native mesh gradient. See [iOS design not
 
 ## Implementation and tests
 
-`src/arena.ts` runs the match clock, matchmaking, private room codes, answer visibility, scoring and rematches. `src/questions.ts` builds decks from validated files in [the library](content/README.md). The server shuffles choices before sending them. Direct rematches avoid the previous set.
+`src/arena.ts` runs the match clock, matchmaking, private room codes, answer visibility, scoring and rematches. `src/question-bank.ts` deals decks from the question tables in D1, which are imported from validated files in [the library](content/README.md). See [the question database](docs/question-database.md). The server shuffles choices before sending them. Direct rematches avoid the previous set.
 
 `server.ts` serves local files and WebSockets. `worker.ts` uses a Cloudflare Durable Object for a shared live queue. Rooms are in memory. Deploying or restarting interrupts live games. The client can reclaim an active seat for 15 seconds after a dropped socket while the page remains open. Waiting rooms expire after ten minutes and finished rooms after five. The casual rules use server arrival time, so connection latency can affect close finishes. The shared queue is transient. Account profiles and asynchronous challenges use SQLite locally and D1 on the Worker.
 
@@ -36,6 +36,8 @@ The iOS app uses the same mascot and a native mesh gradient. See [iOS design not
 Art and awards are packaged locally. Geist and Lucide licenses are in `public/`. ElevenLabs clips for match start, victory and award unlocks play alongside synthetic cues. Regenerate the app icon with `node brand/icon.mjs`. The game does not require an ElevenLabs account or API key. Reduced motion follows the device setting.
 
 ## Publishing and regression checks
+
+- The Worker reads questions from D1, not from the bundle. After packs change, run `bun run db:questions --remote --dry-run`, then without `--dry-run`. Before the first deploy of this version, run `bunx wrangler d1 migrations apply quizdash --remote` and import. For `bun run cf:dev`, do the same with `--local`. `bun start` loads the packs by itself.
 
 - Run `bun run build:site` to refresh the browser client, the iOS catalog and covers, quiz guides, share previews, robots.txt and the sitemap. Follow the [weekly review workflow](content/README.md).
 - Run `bun run build:brand` to regenerate the 1200 × 630 share card and install icons from local art using the portfolio graphics dependencies.

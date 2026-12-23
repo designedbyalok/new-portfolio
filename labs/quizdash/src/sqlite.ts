@@ -16,3 +16,11 @@ export function sqlite(path = ':memory:'): Db & { raw: Database } {
     run: async (sql, ...args) => ({ changes: db.query(sql).run(...(args as any[])).changes })
   }
 }
+
+/** The same database seen by the question importer. */
+export function sqliteTarget(db: Database) {
+  return {
+    query: async <T>(sql: string) => db.query(sql).all() as T[],
+    exec: async (statements: string[]) => { db.transaction(() => { for (const sql of statements) db.run(sql) })(); return undefined }
+  }
+}

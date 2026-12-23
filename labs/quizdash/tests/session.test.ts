@@ -1,3 +1,4 @@
+import {bank} from './bank'
 import { expect, test } from 'bun:test'
 import { issue, verify, authorize, limiter, deviceSockets } from '../src/session'
 import { Arena, type Client } from '../src/arena'
@@ -45,21 +46,23 @@ function client(now: () => number) {
   return {c, sent, get closed(){ return closed }}
 }
 
-test('old app versions are asked to update; current and web clients play', ()=>{
-  const arena = new Arena()
+test('old app versions are asked to update; current and web clients play', async ()=>{
+  const arena = new Arena(bank)
   const old = client(Date.now)
   arena.receive(old.c, JSON.stringify({v:0, action:'create', mode:'bot', topic:'flags', size:5}))
   expect(old.sent[0]).toMatchObject({type:'exit', kind:'update'})
   const app = client(Date.now)
   arena.receive(app.c, JSON.stringify({v:PROTOCOL, action:'create', mode:'bot', topic:'flags', size:5}))
+  await arena.settled()
   expect(app.sent[0]).toMatchObject({type:'state', v:PROTOCOL, phase:'ready'})
   const web = client(Date.now)
   arena.receive(web.c, JSON.stringify({action:'create', mode:'bot', topic:'flags', size:5}))
+  await arena.settled()
   expect(web.sent[0].type).toBe('state')
 })
 
 test('exit messages carry a stable kind', ()=>{
-  const arena = new Arena()
+  const arena = new Arena(bank)
   const a = client(Date.now)
   arena.receive(a.c, JSON.stringify({action:'join', code:'ZZZZZ'}))
   arena.receive(a.c, JSON.stringify({action:'create', mode:'random', topic:'nope', size:5}))
@@ -68,7 +71,7 @@ test('exit messages carry a stable kind', ()=>{
 
 test('flooding sockets are throttled, then closed', ()=>{
   let now = 0
-  const arena = new Arena(()=>now)
+  const arena = new Arena(bank, ()=>now)
   const spam = client(()=>now)
   arena.receive(spam.c, JSON.stringify({action:'create', mode:'private', topic:'flags', size:5}))
   const room = spam.c.player!.room

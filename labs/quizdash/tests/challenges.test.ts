@@ -1,10 +1,11 @@
 import { expect, test } from 'bun:test'
 import { Challenges, QUESTION_MS, GRACE_MS, TTL_MS, DAILY_CREATES, winner, route } from '../src/challenges'
 import { sqlite } from '../src/sqlite'
+import { bank } from './bank'
 
 function setup() {
   let now = 1_000_000
-  const ch = new Challenges(sqlite(), () => now)
+  const ch = new Challenges(sqlite(), bank, () => now)
   const step = (ms: number) => { now += ms }
   // Plays every question; `pick(turn, question)` returns a choice and a delay in ms, or null to time out.
   async function play(device: string, id: string, pick: (turn: number) => [number, number] | null) {

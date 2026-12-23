@@ -1,5 +1,6 @@
-import {packs} from './packs'
-import type {Pack} from '../scripts/library'
+// Question formats and scoring. No question content lives here: decks come from the
+// database through ./question-bank, so the Worker bundle holds no answers.
+import type {Entry} from '../scripts/library'
 
 export type Topic = string
 /** choice: pick one of four. truefalse: swipe true or false. estimate: slide to a number. order: tap items in order. */
@@ -29,7 +30,8 @@ export interface Question {
 /** A player's answer. Which field is set depends on the question kind. */
 export type Pick = { choice?: number, value?: number, order?: number[], time: number } | null
 
-function normalize(topic: string, row: any): Question {
+/** A pack entry, as written in content/live and stored in questions.body. */
+export function normalize(topic: string, row: Entry | any): Question {
   if (Array.isArray(row)) {
     const [prompt, ...options] = row
     return { topic, kind: 'choice', prompt, options }
@@ -49,20 +51,6 @@ function normalize(topic: string, row: any): Question {
   }
 }
 
-export const topics = packs.map(p=>p.id)
-const byTopic = new Map<string,Question[]>()
-const byCategory = new Map<string,string[]>()
-for(const pack of packs as Pack[]) {
-  const {id,category,spoilers,questions} = pack
-  byTopic.set(id, questions.map(row => normalize(id, row)))
-  // Keep spoiler-heavy quizzes opt-in and avoid weighting large categories more.
-  if (!spoilers) {
-    const group = byCategory.get(category) ?? []
-    group.push(id)
-    byCategory.set(category,group)
-  }
-}
-export const bank = Array.from(byTopic.values()).flat()
 export function shuffled<T>(input:T[]):T[] {
   const out = input.slice()
   for(let i=out.length-1;i>0;i--) {
@@ -83,18 +71,8 @@ export function questionHash(q:{image?:string, prompt:string}):string {
   return (h >>> 0).toString(36)
 }
 
-function mixedOrder() {
-  const groups = shuffled([...byCategory.values()]).map(ids=>shuffled(ids))
-  const order:string[]=[]
-  while(groups.some(ids=>ids.length)) for(const ids of groups) {
-    const id=ids.pop()
-    if(id) order.push(id)
-  }
-  return order
-}
-
 /** A question as played: options shown in random order, with the key for scoring. */
-function deal(q: Question) {
+export function deal(q: Question) {
   switch (q.kind) {
     case 'choice': {
       const options = shuffled(q.options)
@@ -108,43 +86,6 @@ function deal(q: Question) {
     default:
       return { ...q, key: q.answer as number | number[] }
   }
-}
-
-/**
- * Questions for a match. `kinds` lists the formats every player can answer; when more than
- * plain choice is allowed, one or two of the new formats are mixed in so each match has variety.
- */
-export function deck(topic: Topic, size:number, recent:string[] = [], kinds: Kind[] = CLASSIC) {
-  const order = topic==='mixed' ? mixedOrder() : [topic]
-  const used = new Set<string>(), prior = new Set(recent)
-  const allowed = (q: Question) => kinds.includes(q.kind)
-  const pickFrom = (pool: Question[]) => {
-    const fresh = pool.filter(q=>!prior.has(questionId(q)) && !prior.has(questionHash(q)))
-    const from = fresh.length ? fresh : pool
-    return from[Math.floor(Math.random()*from.length)]
-  }
-  const chosen = Array.from({length:size},(_,i)=>{
-    const candidates = byTopic.get(order[i%order.length])!.filter(q=>allowed(q) && !used.has(questionId(q)))
-    const q = pickFrom(candidates)
-    used.add(questionId(q))
-    return q
-  })
-  if (kinds.length > 1) {
-    const want = specialsOverride ?? (size >= 7 ? 2 : 1)
-    let have = chosen.filter(q => q.kind !== 'choice').length
-    for (const i of shuffled([...chosen.keys()])) {
-      if (have >= want) break
-      if (chosen[i].kind !== 'choice') continue
-      const specials = byTopic.get(order[i % order.length])!.filter(q => q.kind !== 'choice' && allowed(q) && !used.has(questionId(q)))
-      if (!specials.length) continue
-      const q = pickFrom(specials)
-      used.delete(questionId(chosen[i]))
-      used.add(questionId(q))
-      chosen[i] = q
-      have++
-    }
-  }
-  return chosen.map(deal)
 }
 
 export type Dealt = ReturnType<typeof deal>

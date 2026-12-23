@@ -1,4 +1,5 @@
-import { deck, topics, questionId, questionHash, visible as shown, readPick, isCorrect, roundWinner, CLASSIC, ALL_KINDS, type Topic, type Pick } from './questions'
+import { questionId, questionHash, visible as shown, readPick, isCorrect, roundWinner, CLASSIC, ALL_KINDS, type Topic, type Pick, type Dealt } from './questions'
+import type { Bank } from './question-bank'
 import { PROTOCOL, MIN_PROTOCOL, AVATARS, type ExitKind } from './protocol'
 import { limiter } from './session'
 
@@ -8,6 +9,9 @@ export interface Client {
   player?: Player
   close?: () => void
   limit?: ReturnType<typeof limiter>
+  /** A create waiting for topics to load, or a socket that closed meanwhile. */
+  pending?: boolean
+  gone?: boolean
 }
 type Player = {
   name: string, avatar: number, token: string, client?: Client, room: Room,
@@ -15,7 +19,7 @@ type Player = {
   /** Protocol the player's client speaks; 2 and up can answer the new question formats. */
   v: number
 }
-type Round = ReturnType<typeof deck>[number] & { picks: (Pick | null)[], winner: number }
+type Round = Dealt & { picks: (Pick | null)[], winner: number }
 interface Room {
   id: string
   code: string
@@ -31,6 +35,8 @@ interface Room {
   /** Compact hashes and IDs seen by players in this room so repeats are avoided across matches and rematches. */
   seen: Set<string>
   closed?: boolean
+  /** Fetching the next deck. Nobody can join or start the room meanwhile. */
+  loading?: boolean
 }
 const MAX_SEEN = 120
 function addSeen(target: Set<string>, raw: unknown) {
@@ -46,7 +52,19 @@ const duration = 10000
 
 export class Arena {
   rooms = new Map<string, Room>()
-  constructor(private now = Date.now) {}
+  /** Question fetches in flight. */
+  pending = new Set<Promise<void>>()
+  constructor(private bank: Bank, private now = Date.now) {}
+
+  /** Resolves once no fetch is in flight. */
+  async settled() {
+    while (this.pending.size) await Promise.all(this.pending)
+  }
+
+  private track(job: Promise<void>) {
+    this.pending.add(job)
+    job.finally(() => this.pending.delete(job))
+  }
 
   private add(room: Room, client: Client | undefined, name: string, avatar: number, v = PROTOCOL) {
     const player: Player = { name, avatar, token: crypto.randomUUID(), client, room, score: 0, bot: !client, v }
@@ -55,12 +73,26 @@ export class Arena {
   }
 
   private start(room: Room) {
-    room.id = crypto.randomUUID()
+    if (room.loading) return
+    room.loading = true
     for (const q of room.rounds) { room.seen.add(questionId(q)); room.seen.add(questionHash(q)) }
     // New formats only when every person in the room has an app that can answer them.
     const kinds = room.players.every(p => p.bot || p.v >= 2) ? ALL_KINDS : CLASSIC
-    room.rounds = deck(room.topic, room.size, [...room.seen], kinds)
-      .map(q => ({ ...q, picks: [null,null], winner: -1 }))
+    // The room may be gone, or closed after a rematch request, by the time the questions arrive.
+    const current = () => this.rooms.get(room.code) === room
+    this.track(this.bank.deck(room.topic, room.size, [...room.seen], kinds).then(questions => {
+      room.loading = false
+      if (current() && !room.closed) this.play(room, questions)
+    }).catch(error => {
+      console.error('Could not load questions:', error)
+      room.loading = false
+      if (current()) this.drop(room, 'busy', 'Questions are not loading right now. Please try again.')
+    }))
+  }
+
+  private play(room: Room, questions: Dealt[]) {
+    room.id = crypto.randomUUID()
+    room.rounds = questions.map(q => ({ ...q, picks: [null,null], winner: -1 }))
     for (const q of room.rounds) { room.seen.add(questionId(q)); room.seen.add(questionHash(q)) }
     room.turn = 0
     room.phase = 'ready'
@@ -99,6 +131,8 @@ export class Arena {
   }
 
   disconnect(client: Client, quit = false) {
+    // Quitting or closing while a create waits for topics cancels it.
+    client.gone = true
     const p = client.player
     if (!p || p.client !== client) return
     client.player = undefined
@@ -130,6 +164,12 @@ export class Arena {
     let msg
     try { msg = JSON.parse(raw) } catch { return }
     if (!msg || typeof msg !== 'object') return
+    this.handle(client, msg)
+  }
+
+  private handle(client: Client, msg: any) {
+    const fail = (kind: ExitKind, reason: string) => client.send({type:'exit', kind, reason, v:PROTOCOL})
+    if (client.pending) return
     // The web client ships with the server and sends no version. Apps must send v.
     if (msg.v !== undefined && !(Number.isInteger(msg.v) && msg.v >= MIN_PROTOCOL))
       return fail('update', 'Please update Quizdash to keep playing.')
@@ -150,7 +190,7 @@ export class Arena {
       }
       if (msg.action === 'join') {
         const room = this.rooms.get(msg.code)
-        if (!room || room.mode !== 'private' || room.phase !== 'waiting' || !room.players[0].client)
+        if (!room || room.mode !== 'private' || room.phase !== 'waiting' || room.players.length > 1 || !room.players[0].client)
           return fail('unavailable', 'Room unavailable. Check the code or ask for a new link.')
         if (msg.topic && msg.topic!==room.topic) return fail('mismatch', 'This link no longer matches the room.')
         addSeen(room.seen, msg.seen)
@@ -159,11 +199,24 @@ export class Arena {
       }
       if (msg.action !== 'create') return
       const {mode,topic,size} = msg
-      if (!['random','private','bot'].includes(mode) || ![5,7,10].includes(size) ||
-        !(topic === 'mixed' || topics.includes(topic))) return fail('invalid', 'Choose a topic and match length.')
+      const known = topic === 'mixed' ? true : typeof topic === 'string' ? this.bank.knows(topic) : false
+      if (known === undefined) {
+        // First create since the server started: load the topics, then handle it again.
+        client.pending = true
+        client.gone = false
+        return this.track(this.bank.ready().then(() => {
+          client.pending = false
+          if (!client.gone) this.handle(client, msg)
+        }).catch(error => {
+          console.error('Could not load topics:', error)
+          client.pending = false
+          fail('busy', 'Questions are not loading right now. Please try again.')
+        }))
+      }
+      if (!['random','private','bot'].includes(mode) || ![5,7,10].includes(size) || !known) return fail('invalid', 'Choose a topic and match length.')
       if (mode === 'random') {
         const matches = [...this.rooms.values()].filter(r => r.phase === 'waiting' &&
-          r.mode === mode && r.topic === topic && r.size === size && r.players[0].client)
+          r.mode === mode && r.topic === topic && r.size === size && r.players.length === 1 && r.players[0].client)
         if (matches.length) {
           const room = matches[Math.floor(Math.random() * matches.length)]
           this.add(room,client,name,avatar,version)
@@ -185,13 +238,13 @@ export class Arena {
     const {room} = player
     if (msg.action === 'leave') return this.disconnect(client,true)
     if (msg.id !== room.id) return
-    if (msg.action === 'practice' && room.phase === 'waiting' && room.mode === 'random')
+    if (msg.action === 'practice' && room.phase === 'waiting' && room.mode === 'random' && !room.loading)
       return this.practice(room)
-    if (msg.action === 'cancelAgain' && room.phase === 'end' && !room.closed) {
+    if (msg.action === 'cancelAgain' && room.phase === 'end' && !room.closed && !room.loading) {
       player.again = false
       return this.update(room)
     }
-    if (msg.action === 'again' && room.phase === 'end' && !room.closed) {
+    if (msg.action === 'again' && room.phase === 'end' && !room.closed && !room.loading) {
       player.again = true
       if (room.players.every(p => p.again || p.bot)) return this.start(room)
       return this.update(room)
@@ -239,7 +292,7 @@ export class Arena {
         room.botAt = Infinity
         this.pick(room, 1, botPick(room.rounds[room.turn], duration - (room.until - now)))
       }
-      if (now < room.until) continue
+      if (now < room.until || room.loading) continue
       if (room.phase === 'waiting' || room.phase === 'end') {
         this.drop(room,'expired','Room expired.')
       } else if (room.phase === 'play') {

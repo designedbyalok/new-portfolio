@@ -6,21 +6,27 @@ import { Challenges, route } from './src/challenges'
 import {identity,identityRoute} from './src/identity'
 import { Accounts, routeAccounts } from './src/accounts'
 import { verify } from './src/session'
-import { sqlite } from './src/sqlite'
-import { setSpecialsForTesting } from './src/questions'
+import { sqlite, sqliteTarget } from './src/sqlite'
+import { QuestionBank, setSpecialsForTesting } from './src/question-bank'
+import { library } from './scripts/library'
+import { sync } from './scripts/question-sync'
 import { networkInterfaces } from 'node:os'
 
 type Socket = Client & { device?: string }
 
 // Local only. Without SESSION_SECRET a random one is used, so app tokens last until restart.
 export function serve(port = Number(process.env.PORT || 3220), secret = process.env.SESSION_SECRET || crypto.randomUUID()) {
-  const arena = new Arena()
   const devices = deviceSockets(DEVICE_SOCKETS)
   // In memory unless CHALLENGES_DB names a file, so local challenges reset on restart.
   // Local testing: QD_SPECIALS=10 makes every question a slider, order or true/false one.
   if (process.env.QD_SPECIALS) setSpecialsForTesting(Number(process.env.QD_SPECIALS))
   const db = sqlite(process.env.CHALLENGES_DB || ':memory:')
-  const challenges = new Challenges(db)
+  // The local database is filled from content/live on start, through the same importer as D1.
+  const seeded = library().then(packs => sync(sqliteTarget(db.raw), packs, { allowMassRemoval: true }))
+  seeded.catch(error => console.error('Could not load questions:', error))
+  const bank = new QuestionBank({ all: async (sql, ...args) => { await seeded; return db.all(sql, ...args) } }, Date.now, 60000)
+  const arena = new Arena(bank)
+  const challenges = new Challenges(db, bank)
   const accounts = new Accounts(db, secret)
   const clock = setInterval(() => arena.tick(), 50)
   clock.unref()

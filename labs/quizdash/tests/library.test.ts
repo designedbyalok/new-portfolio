@@ -5,7 +5,7 @@ import {Library} from '../web/views'
 import {createElement} from 'react'
 import {renderToStaticMarkup} from 'react-dom/server'
 const shelves=(profile:any,sort:string,category:string,filter='')=>renderToStaticMarkup(createElement(Library,{profile,sort,category,filter}))
-import {deck} from '../src/questions'
+import {bank} from './bank'
 import {mkdtemp,writeFile} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
@@ -18,7 +18,7 @@ test('all metadata matches validated server packs and excludes answers',async()=
     expect(info[pack.id].questions).toBeUndefined()
   }
   for(let i=0;i<25;i++) {
-    const mixed=deck('mixed',7)
+    const mixed=await bank.deck('mixed',7)
     expect(mixed.some(q=>info[q.topic].spoilers)).toBe(false)
     expect(new Set(mixed.map(q=>info[q.topic].category)).size).toBe(7)
   }

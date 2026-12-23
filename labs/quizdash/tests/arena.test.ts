@@ -1,17 +1,19 @@
 import { describe, expect, test } from 'bun:test'
 import { Arena, type Client } from '../src/arena'
-import { bank, topics, deck, questionId, questionHash, readPick, isCorrect, roundWinner, visible, ALL_KINDS } from '../src/questions'
+import { questionId, questionHash, readPick, isCorrect, roundWinner, visible, ALL_KINDS } from '../src/questions'
+import { bank, questions, topics } from './bank'
 import { record, level, questionHash as browserHash, seenFor } from '../public/progress.js'
 
 function setup() {
   let now = 0
-  const arena = new Arena(()=>now)
+  const arena = new Arena(bank, ()=>now)
   const step = (ms:number) => { now+=ms; arena.tick() }
   function peer(name:string) {
     let state:any
     const client: Client = {send: msg=>state=structuredClone(msg)}
-    const act = (action:string,extra={}) => {
+    const act = async (action:string,extra={}) => {
       arena.receive(client, JSON.stringify({action,name,id:state?.id,turn:state?.turn,...extra}))
+      await arena.settled()
       return state
     }
     return {
@@ -21,54 +23,54 @@ function setup() {
     }
   }
   const a = peer('Ada'), b = peer('Lin')
-  function pair(){
-    a.create()
-    b.act('join',{code:a.state.code})
+  async function pair(){
+    await a.create()
+    await b.act('join',{code:a.state.code})
     step(3200)
     return a.client.player!.room
   }
   return {a,b,peer,arena,step,pair}
 }
 
-test('bank has complete topics and fresh, valid decks',()=>{
+test('bank has complete topics and fresh, valid decks',async ()=>{
   expect(topics.length).toBeGreaterThanOrEqual(21)
-  expect(new Set(bank.map(questionId)).size).toBe(bank.length)
-  for(const q of bank.filter(q => q.kind === 'choice')) {
+  expect(new Set(questions.map(questionId)).size).toBe(questions.length)
+  for(const q of questions.filter(q => q.kind === 'choice')) {
     expect(q.options).toHaveLength(4)
     expect(new Set(q.options.filter(Boolean)).size).toBe(4)
   }
   for(const topic of topics) {
     // Classic decks (web and older apps) only ever contain four-option questions.
-    const first = deck(topic,10)
-    const next = deck(topic,10,first.map(questionId))
+    const first = await bank.deck(topic,10)
+    const next = await bank.deck(topic,10,first.map(questionId))
     expect(new Set([...first,...next].map(questionId)).size).toBe(20)
     expect(first.every(q => q.kind === 'choice')).toBe(true)
-    for (const q of first) expect(q.options[q.key as number]).toBe(bank.find(row=>questionId(row)===questionId(q))!.options[0])
+    for (const q of first) expect(q.options[q.key as number]).toBe(questions.find(row=>questionId(row)===questionId(q))!.options[0])
   }
-  expect(new Set(deck('mixed',7).map(q=>q.topic)).size).toBe(7)
+  expect(new Set((await bank.deck('mixed',7)).map(q=>q.topic)).size).toBe(7)
 })
 
 describe('two-player rules',()=>{
-  test('only matches live players in the same queue',()=>{
+  test('only matches live players in the same queue',async ()=>{
     const {a,b,peer} = setup()
-    a.create('random')
-    expect(b.act('join',{code:a.state.code}).type).toBe('exit')
-    b.create('random','history')
-    peer('long').create('random','sports',10)
+    await a.create('random')
+    expect((await b.act('join',{code:a.state.code})).type).toBe('exit')
+    await b.create('random','history')
+    await peer('long').create('random','sports',10)
     expect(a.state.phase).toBe('waiting')
     const c = peer('third')
-    c.create('random')
+    await c.create('random')
     expect(c.state.phase).toBe('ready')
     expect(c.state.id).toBe(a.state.id)
     expect(c.state.token).not.toBe(a.state.token)
     expect(b.state.phase).toBe('waiting')
   })
 
-  test('first correct arrival wins, picks stay hidden and cannot be overwritten',()=>{
+  test('first correct arrival wins, picks stay hidden and cannot be overwritten',async ()=>{
     const {a,b,pair,step,peer} = setup()
-    const room = pair()
+    const room = await pair()
     const key = room.rounds[0].key
-    expect(peer('late').act('join',{code:a.state.code}).type).toBe('exit')
+    expect((await peer('late').act('join',{code:a.state.code})).type).toBe('exit')
     expect(a.state.question).toEqual(b.state.question)
     expect(a.state.question.key).toBeUndefined()
     expect(a.state.results).toHaveLength(0)
@@ -85,7 +87,7 @@ describe('two-player rules',()=>{
     expect(a.state.players[1].score).toBe(1)
     expect(a.state.players[0].score).toBe(0)
     step(2200)
-    a.act('pick',{turn:0,choice:key})
+    await a.act('pick',{turn:0,choice:key})
     a.pick(4)
     expect(room.rounds[1].picks[0]).toBeNull()
     a.pick((room.rounds[1].key+1)%4)
@@ -93,9 +95,9 @@ describe('two-player rules',()=>{
     expect(b.state.players[1].score).toBe(2)
   })
 
-  test('timeouts give no point when neither is right, and no second chance',()=>{
+  test('timeouts give no point when neither is right, and no second chance',async ()=>{
     const {a,b,pair,step} = setup()
-    const room = pair()
+    const room = await pair()
     a.pick((room.rounds[0].key+1)%4)
     step(10000)
     b.pick(room.rounds[0].key)
@@ -104,26 +106,26 @@ describe('two-player rules',()=>{
     expect(a.state.players.map(p=>p.score)).toEqual([0,0])
   })
 
-  test('only a valid reconnect restores a seat and a locked answer',()=>{
+  test('only a valid reconnect restores a seat and a locked answer',async ()=>{
     const {arena,a,b,pair,step,peer} = setup()
-    pair()
+    await pair()
     a.pick(1)
     const {token,code} = a.state
     arena.disconnect(a.client)
     expect(b.state.players[0].away).toBe(true)
     step(1200)
     const c = peer('new')
-    expect(c.act('resume',{code,token:'bad'}).type).toBe('exit')
-    expect(c.act('resume',{code,token}).choice).toBe(1)
+    expect((await c.act('resume',{code,token:'bad'})).type).toBe('exit')
+    expect((await c.act('resume',{code,token})).choice).toBe(1)
     arena.disconnect(c.client)
     step(16000)
     expect(b.state.type).toBe('exit')
     expect(arena.rooms.size).toBe(0)
   })
 
-  test('complete match, XP once per match, level crossing and mutual rematch',()=>{
+  test('complete match, XP once per match, level crossing and mutual rematch',async ()=>{
     const {a,b,pair,step} = setup()
-    const room = pair(), id = room.id
+    const room = await pair(), id = room.id
     const old = room.rounds.map(questionId)
     for (const q of room.rounds) { a.pick(q.key); b.pick(q.key); step(2200) }
     expect(a.state.phase).toBe('end')
@@ -133,26 +135,26 @@ describe('two-player rules',()=>{
     expect(record(profile,a.state)).toBeUndefined()
     expect(level(profile.stats.sports.xp)).toEqual({number:2,progress:25})
     expect(record({stats:{},history:[]},b.state).xp).toBe(50)
-    a.act('again')
+    await a.act('again')
     expect(a.state.phase).toBe('end')
     expect(b.state.players[0].again).toBe(true)
-    a.act('cancelAgain')
+    await a.act('cancelAgain')
     expect(b.state.players[0].again).toBe(false)
-    b.act('again')
+    await b.act('again')
     expect(a.state.phase).toBe('end')
-    a.act('again')
+    await a.act('again')
     expect(a.state.id).not.toBe(id)
     expect(a.state.phase).toBe('ready')
     expect(a.state.players[0].score).toBe(0)
     expect(room.rounds.some(q=>old.includes(q.prompt))).toBe(false)
   })
 
-  test('bot is opt-in, visibly labeled and plays a complete match',()=>{
+  test('bot is opt-in, visibly labeled and plays a complete match',async ()=>{
     const {a,step} = setup()
-    a.create('random','mixed',7)
+    await a.create('random','mixed',7)
     step(20000)
     expect(a.state.phase).toBe('waiting')
-    a.act('practice')
+    await a.act('practice')
     expect(a.state.players[1].bot).toBe(true)
     step(3200)
     for(let i=0;i<7;i++) {
@@ -162,17 +164,17 @@ describe('two-player rules',()=>{
       step(2200)
     }
     expect(a.state.phase).toBe('end')
-    a.act('again')
+    await a.act('again')
     expect(a.state.phase).toBe('ready')
   })
 })
 
-test('an invitation to another topic cannot consume a room, images reveal no answer keys',()=>{
+test('an invitation to another topic cannot consume a room, images reveal no answer keys',async ()=>{
   const {a,b,step}=setup()
-  a.create('private','flags')
+  await a.create('private','flags')
   const code=a.state.code
-  expect(b.act('join',{code,topic:'science'}).type).toBe('exit')
-  expect(b.act('join',{code,topic:'flags'}).preload).toHaveLength(5)
+  expect((await b.act('join',{code,topic:'science'})).type).toBe('exit')
+  expect((await b.act('join',{code,topic:'flags'})).preload).toHaveLength(5)
   step(3200)
   expect(b.state.question).toEqual(a.state.question)
   expect(b.state.question.image).toMatch(/^art\/flags\//)
@@ -183,25 +185,25 @@ test('an invitation to another topic cannot consume a room, images reveal no ans
 })
 
 /** Draws decks until one contains the requested format. */
-function dealt(kind: string, topic: string) {
+async function dealt(kind: string, topic: string) {
   for (let i = 0; i < 200; i++) {
-    const q = deck(topic, 10, [], ALL_KINDS).find(q => q.kind === kind)
+    const q = (await bank.deck(topic, 10, [], ALL_KINDS)).find(q => q.kind === kind)
     if (q) return q
   }
   throw new Error('no ' + kind + ' in ' + topic)
 }
 
 describe('new question formats', () => {
-  test('every pack has at least one, and full decks mix one or two in', () => {
-    for (const topic of topics) expect(bank.some(q => q.topic === topic && q.kind !== 'choice')).toBe(true)
+  test('every pack has at least one, and full decks mix one or two in', async ()=>{
+    for (const topic of topics) expect(questions.some(q => q.topic === topic && q.kind !== 'choice')).toBe(true)
     for (let i = 0; i < 20; i++) {
-      const specials = deck('mixed', 7, [], ALL_KINDS).filter(q => q.kind !== 'choice').length
+      const specials = (await bank.deck('mixed', 7, [], ALL_KINDS)).filter(q => q.kind !== 'choice').length
       expect(specials).toBeGreaterThanOrEqual(2)
     }
   })
 
-  test('what players see never contains the answer', () => {
-    for (const q of deck('science', 10, [], ALL_KINDS)) {
+  test('what players see never contains the answer', async ()=>{
+    for (const q of await bank.deck('science', 10, [], ALL_KINDS)) {
       const seen = JSON.stringify(visible(q))
       expect(seen).not.toContain('"key"')
       expect(seen).not.toContain('"answer"')
@@ -209,8 +211,8 @@ describe('new question formats', () => {
     }
   })
 
-  test('estimates: within tolerance is correct, and the closer guess wins', () => {
-    const q = dealt('estimate', 'history')
+  test('estimates: within tolerance is correct, and the closer guess wins', async ()=>{
+    const q = await dealt('estimate', 'history')
     const key = q.key as number
     expect(readPick(q, { value: q.max! + 1 }, 100)).toBeNull()
     expect(isCorrect(q, { value: key, time: 1 })).toBe(true)
@@ -220,39 +222,41 @@ describe('new question formats', () => {
     expect(roundWinner(q, { value: q.min!, time: 1 }, null)).toBe(key - q.min! > (q.max! - q.min!) * 0.25 ? -1 : 0)
   })
 
-  test('order: only the exact sequence counts; true or false takes two choices', () => {
-    const q = dealt('order', 'space')
+  test('order: only the exact sequence counts; true or false takes two choices', async ()=>{
+    const q = await dealt('order', 'space')
     const key = q.key as number[]
     expect(q.options.length).toBe(key.length)
     expect(readPick(q, { order: [0, 0, 1, 2] }, 1)).toBeNull()
     expect(isCorrect(q, { order: key, time: 1 })).toBe(true)
     expect(isCorrect(q, { order: [...key].reverse(), time: 1 })).toBe(false)
-    const tf = dealt('truefalse', 'nature')
+    const tf = await dealt('truefalse', 'nature')
     expect(tf.options).toEqual(['True', 'False'])
     expect(readPick(tf, { choice: 2 }, 1)).toBeNull()
   })
 
-  test('live rooms use new formats only when every player supports them', () => {
+  test('live rooms use new formats only when every player supports them', async ()=>{
     const { arena, step } = setup()
     const client = () => { let last: any; return { c: { send: (m: unknown) => { last = m } }, get last() { return last } } }
     const app = client(), web = client()
     arena.receive(app.c, JSON.stringify({ v: 2, action: 'create', mode: 'private', topic: 'mixed', size: 7, name: 'App' }))
     arena.receive(web.c, JSON.stringify({ action: 'join', code: app.last.code, name: 'Web' }))
+    await arena.settled()
     const room = (app.c as any).player.room
     expect(room.rounds.every((q: any) => q.kind === 'choice')).toBe(true)
     const solo = client()
     arena.receive(solo.c, JSON.stringify({ v: 2, action: 'create', mode: 'bot', topic: 'mixed', size: 7, name: 'Solo' }))
+    await arena.settled()
     expect((solo.c as any).player.room.rounds.some((q: any) => q.kind !== 'choice')).toBe(true)
     step(1)
   })
 
-  test('seen hashes avoid repeats across separate matches and keep client/server hashes identical', () => {
-    const first = deck('science', 10)
+  test('seen hashes avoid repeats across separate matches and keep client/server hashes identical', async ()=>{
+    const first = await bank.deck('science', 10)
     const hashes = first.map(q => {
       expect(browserHash(q)).toBe(questionHash(q))
       return questionHash(q)
     })
-    const next = deck('science', 10, hashes)
+    const next = await bank.deck('science', 10, hashes)
     expect(next.every(q => !hashes.includes(questionHash(q)))).toBe(true)
 
     const { a, arena } = setup()
@@ -260,7 +264,7 @@ describe('new question formats', () => {
     record(profile, { id: 'm1', topic: 'science', mode: 'bot', me: 0, players: [{ name: 'Ada', score: 1 }, { name: 'Dash', score: 0 }],
       results: first.map(q => ({ ...q, picks: [{ choice: q.key as number, time: 100 }, null], winner: 0 })) })
     expect(seenFor(profile, 'science')).toHaveLength(10)
-    a.act('create', { mode: 'bot', topic: 'science', size: 10, seen: seenFor(profile, 'science') })
+    await a.act('create', { mode: 'bot', topic: 'science', size: 10, seen: seenFor(profile, 'science') })
     const played = a.client.player!.room.rounds
     expect(played.every((q: any) => !hashes.includes(questionHash(q)))).toBe(true)
     arena.disconnect(a.client, true)

@@ -42,6 +42,6 @@ The first import downloads a pinned [Open Trivia DB snapshot](https://github.com
 
 ## After approval
 
-Only after review, merge the additions and source lists into their target file. Place the new file in `live/`, replace the cover proposal with a packaged image path and credit, then run `bun run build:site`, `bun run review` and `TEST_SOCKETS=1 bun test`. This updates the web bundle, metadata, share images and native catalog. Test an invite and both clients. Publishing the Worker and distributing an iOS build are separate release steps.
+Only after review, merge the additions and source lists into their target file. Place the new file in `live/`, replace the cover proposal with a packaged image path and credit, then run `bun run build:site`, `bun run review` and `TEST_SOCKETS=1 bun test`. This updates the web bundle, metadata, share images and native catalog. Then import the questions with `bun run db:questions --remote` (see [the question database](../docs/question-database.md)). Test an invite and both clients. Publishing the Worker and distributing an iOS build are separate release steps.
 
 For a partial release, retain the private review files. See the 2026-12-22 batch for a `sources/release.json` example. Its `newTopics` lists newly published quiz IDs. Its `entries` maps each released review ID to the target quiz, field and digest of the published entry. Draft validation checks the recorded items and reconstructs the original review without counting published additions twice.

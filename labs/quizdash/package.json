@@ -7,6 +7,7 @@
     "start": "bun server.ts",
     "test": "bun test",
     "import:questions": "bun scripts/import-questions.ts",
+    "db:questions": "bun scripts/db-questions.ts",
     "check:draft": "bun scripts/library.ts --draft",
     "review": "bun scripts/review.ts",
     "build:site": "bun scripts/library.ts && node brand/awards.mjs && bun scripts/site.ts && node scripts/cards.mjs",
