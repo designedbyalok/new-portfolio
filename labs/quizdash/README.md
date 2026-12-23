@@ -40,7 +40,7 @@ Art and awards are packaged locally. Geist and Lucide licenses are in `public/`.
 - Run `bun run build:site` to refresh the browser client, the iOS catalog and covers, quiz guides, share previews, robots.txt and the sitemap. Follow the [weekly review workflow](content/README.md).
 - Run `bun run build:brand` to regenerate the 1200 × 630 share card and install icons from local art using the portfolio graphics dependencies.
 - Run `TEST_LIVE=1 bun test` after a release to verify all canonical pages, guide links, metadata, share image and a five-question private duel on the published server. No public queue or real player is used.
-- The Edge to Edge assets are adapted from Alok Kumar’s portfolio skill. Update the source and the game copies together. Verify Safari with toolbars expanded, the installed web app, Android, iPad split view, both orientations, pinch zoom, reduced motion and the on-screen keyboard. The normal lobby scrolls. The match uses the immersive layout and an inner scroll area for small screens.
+- The Edge to Edge assets are adapted from Alok Kumar’s portfolio skill. Update the source and the game copies together. Verify Safari with toolbars expanded, the installed web app, Android, iPad split view, both orientations, pinch zoom, reduced motion and the on-screen keyboard. On iPhone Safari every game screen uses the immersive layout: the page is parked and the landing page, lobby and match scroll inside `#root`. Elsewhere the lobby scrolls with the window.
 
 ## Research and design
 

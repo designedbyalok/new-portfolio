@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { climbBand, rateDifficulty } from '../src/difficulty'
-import { deck } from '../src/questions'
+import { ALL_KINDS, deck, type Kind } from '../src/questions'
 
 test('wording decides easy, medium and hard', () => {
   expect(rateDifficulty('In which language is the film 3 Idiots?', 'Hindi')).toBe('easy')
@@ -29,4 +29,12 @@ test('easy and hard matches stay inside the band the player picked', () => {
   expect(deck('bollywood', 7, [], ['choice'], 'hard').every(q => q.difficulty === 'hard')).toBe(true)
   // A topic with no easy questions fills from the next nearest band.
   expect(deck('indian-books', 5, [], ['choice'], 'easy').every(q => q.difficulty === 'medium')).toBe(true)
+})
+
+test('a mixed climb match opens easy, whichever topics it draws', () => {
+  for (const kinds of [['choice'], ALL_KINDS] as Kind[][]) for (let i = 0; i < 60; i++) {
+    const played = deck('mixed', 7, [], kinds, 'climb')
+    expect(played.slice(0, 2).map(q => q.difficulty)).toEqual(['easy', 'easy'])
+    expect(new Set(played.map(q => q.topic)).size).toBe(7)
+  }
 })

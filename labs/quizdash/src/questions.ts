@@ -91,14 +91,27 @@ export function questionHash(q:{image?:string, prompt:string}):string {
   return (h >>> 0).toString(36)
 }
 
-function mixedOrder() {
-  const groups = shuffled([...byCategory.values()]).map(ids=>shuffled(ids))
-  const order:string[]=[]
-  while(groups.some(ids=>ids.length)) for(const ids of groups) {
-    const id=ids.pop()
-    if(id) order.push(id)
-  }
-  return order
+/**
+ * Topics for a mixed match, one per slot. No category repeats until each has had a turn, and
+ * each slot goes to a topic that `fits` its band, since most topics have no easy questions.
+ */
+function mixedTopics(bands: Difficulty[], fits: (id: string, band: Difficulty) => boolean) {
+  const left = new Map([...byCategory].map(([category, ids]) => [category, shuffled(ids)]))
+  const waiting = () => shuffled([...left.keys()].filter(c => left.get(c)!.length))
+  let round = waiting()
+  return bands.map(band => {
+    const find = (categories: string[]) => {
+      for (const c of categories) {
+        const id = left.get(c)!.find(id => fits(id, band))
+        if (id) return { c, id }
+      }
+    }
+    if (!round.length) round = waiting()
+    const { c, id } = find(round) ?? find(waiting()) ?? { c: round[0], id: left.get(round[0])![0] }
+    round = round.filter(x => x !== c)
+    left.set(c, left.get(c)!.filter(x => x !== id))
+    return id
+  })
 }
 
 /** A question as played: options shown in random order, with the key for scoring. */
@@ -126,7 +139,6 @@ const nearer = (band: Difficulty): Difficulty[] =>
   band === 'easy' ? ['easy', 'medium', 'hard'] : band === 'hard' ? ['hard', 'medium', 'easy'] : ['medium', 'easy', 'hard']
 
 export function deck(topic: Topic, size:number, recent:string[] = [], kinds: Kind[] = CLASSIC, difficulty: DifficultyChoice = 'climb') {
-  const order = topic==='mixed' ? mixedOrder() : [topic]
   const used = new Set<string>(), prior = new Set(recent)
   const allowed = (q: Question) => kinds.includes(q.kind)
   const pickFrom = (pool: Question[], band: Difficulty) => {
@@ -151,9 +163,18 @@ export function deck(topic: Topic, size:number, recent:string[] = [], kinds: Kin
     const classic = all.filter(q => q.kind === 'choice')
     return classic.length ? classic : all
   }
-  const chosen = Array.from({length:size},(_,i)=>{
-    const band = difficulty === 'climb' ? climbBand(i, size) : difficulty
-    const q = pickFrom(base(order[i%order.length]), band)
+  const bands = Array.from({length:size}, (_, i) => difficulty === 'climb' ? climbBand(i, size) : difficulty)
+  // A few fresh questions, so a topic with a single easy one doesn't keep repeating it.
+  const fits = (id: string, band: Difficulty) => {
+    let fresh = 0
+    for (const q of base(id)) {
+      if (q.difficulty === band && !prior.has(questionId(q)) && !prior.has(questionHash(q)) && ++fresh === 5) return true
+    }
+    return false
+  }
+  const order = topic==='mixed' ? mixedTopics(bands, fits) : bands.map(() => topic)
+  const chosen = bands.map((band, i) => {
+    const q = pickFrom(base(order[i]), band)
     used.add(questionId(q))
     return q
   })
@@ -163,10 +184,12 @@ export function deck(topic: Topic, size:number, recent:string[] = [], kinds: Kin
     for (const i of shuffled([...chosen.keys()])) {
       if (have >= want) break
       if (chosen[i].kind !== 'choice') continue
-      const band = difficulty === 'climb' ? climbBand(i, size) : difficulty
-      const specials = byTopic.get(order[i % order.length])!.filter(q => q.kind !== 'choice' && allowed(q))
-      if (!specials.some(q => !used.has(questionId(q)))) continue
-      const q = pickFrom(specials, band)
+      const band = bands[i]
+      const specials = byTopic.get(order[i])!.filter(q => q.kind !== 'choice' && allowed(q))
+      // Most of these formats are rated medium or hard, so a climb keeps its easy opening.
+      const open = specials.filter(q => !used.has(questionId(q)))
+      if (!open.length || (difficulty === 'climb' && band === 'easy' && !open.some(q => q.difficulty === 'easy'))) continue
+      const q = pickFrom(open, band)
       used.delete(questionId(chosen[i]))
       used.add(questionId(q))
       chosen[i] = q

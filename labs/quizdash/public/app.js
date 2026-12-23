@@ -11,12 +11,15 @@ const root = $('#root'), sheet = $('#sheet')
 import {sunrise} from '../web/sunrise.js'
 sunrise($('.sky canvas'))
 const edge = window.edgeToEdge
-let stopLayout = edge.start({park:false})
+// The page is parked from first paint (see edge-to-edge.css), so on iPhone the
+// lobby scrolls inside #root. Elsewhere the window scrolls as usual.
+function toTop() {
+  root.scrollTop=0
+  if(!edge.active())window.scrollTo(0,0)
+}
 function scene(active) {
-  stopLayout()
   document.body.classList.toggle('inMatch',active)
-  window.scrollTo(0,0)
-  stopLayout = edge.start({park:active})
+  toTop()
 }
 const sound = id => { if(profile.sound) chime(id) }
 let category='All'
@@ -76,6 +79,8 @@ function modal(label,body,cls='') {
   sheet.className = cls+" e2e-scroll"
   sheet.innerHTML = `<div class="line"><h2 id="heading">${label}</h2>${control('close','X','Close')}</div>${body}`
   if (!sheet.open) sheet.showModal()
+  // Start on the sheet itself, or the browser focuses and rings the close button.
+  sheet.focus({preventScroll:true})
   sheet.scrollTop = 0
 }
 function modes(){
@@ -370,11 +375,12 @@ function question() {
 function finish() {
   const {players,me,closed,topic,id} = game
   const won = outcome(players,me)
+  const behind = players[1-me].score-players[me].score
   const match = profile.history.find(m=>m.id===id)
   const index = profile.history.indexOf(match)
   return `<div class="center result">
     <div class="eyebrow">${icon('Trophy',18)} ${title(topic)}</div>
-    <h1>${won==='Win'?'You won!':won==='Draw'?'It’s a draw':'So close!'}</h1>
+    <h1>${won==='Win'?'You won!':won==='Draw'?'It’s a draw':behind===1?'So close!':'You lost'}</h1>
     <div class="versus">${fighter(me)}<b>${players[me].score} – ${players[1-me].score}</b>${fighter(1-me)}</div>
     ${match?`<div class="metrics summary">
       <div><strong>+${match.xp}</strong>XP</div>
@@ -476,7 +482,7 @@ document.addEventListener('click',e=>{
       window.setQuizdashMode(param)
       for(const item of sheet.querySelectorAll('.mode'))item.setAttribute('aria-pressed',String(item===button))
       break
-    case 'enter': home();window.scrollTo(0,0);sound('ready');break
+    case 'enter': home();toTop();sound('ready');break
     case 'cancelAgain': send({action:'cancelAgain'});break
     case 'account':
       modal(user?'Your account':'Sync progress','<div id="account"></div>')
@@ -512,7 +518,7 @@ document.addEventListener('click',e=>{
       else copy(text+' '+url)
       break
     }
-    case 'tab': tab=param; home(); window.scrollTo(0,0); break
+    case 'tab': tab=param; home(); toTop(); break
     case 'close': sheet.close(); break
     case 'join': join(); break
     case 'profile': settings(); break
@@ -541,7 +547,12 @@ document.addEventListener('click',e=>{
       filter=''
       $('#searchbox').hidden=true
       refreshLibrary()
-      $('.topiclist')?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})
+      {
+        const list=$('.topiclist'), behavior=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'
+        // scrollIntoView would move the parked page as well as the lobby.
+        if(list&&edge.active())root.scrollBy({top:list.getBoundingClientRect().top-root.getBoundingClientRect().top-edge.bleed().top,behavior})
+        else list?.scrollIntoView({block:'start',behavior})
+      }
       break
     }
     case 'search': {
