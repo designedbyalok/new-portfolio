@@ -609,3 +609,30 @@ summary{cursor:pointer;padding:8px}
 #email [role=status]:empty{margin-block:18px}
 .welcome .link strong{color:white;margin-left:4px}
 footer a.link,#email .privacy{display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--muted);font-size:13px;text-decoration:none}
+
+
+/* Edge to edge outside matches. While the page is parked (iPhone Safari), the
+   lobby scrolls inside #root, which runs on behind the status bar and toolbar. */
+html:not(.e2e) body:not(.inMatch) #root{overflow:visible}
+html.e2e body{display:flow-root}
+html.e2e body:not(.inMatch) #root{
+  height:calc(var(--e2e-height) + var(--e2e-top) + var(--e2e-bottom));
+  margin-top:calc(-1 * var(--e2e-top));
+  padding:var(--e2e-top) 0 var(--e2e-bottom);
+  -webkit-mask-image:linear-gradient(#0000 50px,#000 var(--e2e-top));mask-image:linear-gradient(#0000 50px,#000 var(--e2e-top));
+}
+/* #root stays unpositioned, so the tab bar hangs from body and never scrolls. */
+html.e2e nav{position:absolute;background:var(--panel)} /* the mask above stops its blur */
+/* A modal is in the top layer, so it is placed from the top of the document:
+   100px is PARK in edge-to-edge.js. */
+html.e2e dialog{
+  position:absolute;margin:0;translate:0 -100%;
+  inset:calc(100px + var(--e2e-slid,0px) + var(--e2e-height) + var(--e2e-bottom)) auto auto 0;
+  max-height:calc(var(--e2e-height) - 24px + var(--e2e-bottom));
+  padding-bottom:calc(24px + var(--e2e-bottom));
+}
+html.e2e dialog::backdrop{
+  position:absolute;inset:calc(100px - var(--e2e-top)) 0 auto;
+  height:calc(var(--e2e-height) + var(--e2e-top) + var(--e2e-bottom));
+}
+dialog:focus{outline:none}

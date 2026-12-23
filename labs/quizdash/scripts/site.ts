@@ -110,12 +110,13 @@ await writeFile(dir+'/index.html',`${documentHead(gameTitle,description,origin+'
   <script type="module" src="/client.js?v=${bundle.hash}"></script>
 </head>
 <body>
+  <script src="/edge-start.js"></script>
   <div class="sky e2e-bleed" aria-hidden="true"><canvas width="480" height="400"></canvas></div>
-  <div id="root">
+  <div id="root" class="e2e-scroll">
     ${renderToStaticMarkup(createElement(Welcome))}<div class="wrap">${footer()}</div>
     <noscript>Enable JavaScript to start a live game. You can still read the topic guides and try their warm-up questions.</noscript>
   </div>
-  <dialog id="sheet" aria-labelledby="heading"></dialog>
+  <dialog id="sheet" tabindex="-1" aria-labelledby="heading"></dialog>
   <div id="toast" class="e2e-fixed" role="status"></div>
 </body>
 </html>`)

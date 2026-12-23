@@ -64,7 +64,7 @@
       state.top = on ? (opts.top == null ? 72 : opts.top) : 0; state.bottom = on ? (opts.bottom == null ? 130 : opts.bottom) : 0;
       html.classList.toggle("e2e", on); html.classList.toggle("e2e-typing", typing);
       html.style.setProperty("--e2e-height", height + "px"); html.style.setProperty("--e2e-top", state.top + "px"); html.style.setProperty("--e2e-bottom", state.bottom + "px"); html.style.setProperty("--e2e-keyboard", covered + "px");
-      document.body.style.top = slid ? slid + "px" : "";
+      document.body.style.top = slid ? slid + "px" : ""; html.style.setProperty("--e2e-slid", slid + "px");
       void html.offsetHeight; hold();
       window.dispatchEvent(new CustomEvent("e2echange", { detail: { active: on, height: height, typing: typing } }));
       if (typing) reveal();
@@ -94,7 +94,7 @@
 
     stop = function () {
       offs.forEach(function (f) { f(); }); gauge.remove(); stop = null; state.on = state.typing = false; state.top = state.bottom = 0;
-      html.classList.remove("e2e", "e2e-typing"); ["--e2e-height", "--e2e-top", "--e2e-bottom", "--e2e-keyboard"].forEach(function (p) { html.style.removeProperty(p); }); document.body.style.top = "";
+      html.classList.remove("e2e", "e2e-typing"); ["--e2e-height", "--e2e-top", "--e2e-bottom", "--e2e-keyboard", "--e2e-slid"].forEach(function (p) { html.style.removeProperty(p); }); document.body.style.top = "";
     };
     return stop;
   }
