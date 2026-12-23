@@ -1,6 +1,6 @@
 # Question database
 
-Status: implemented on this branch, not deployed. The design was written before the code; measured results are in [Measurements](#measurements).
+Status: implemented on this branch, not deployed. The production tables are filled; the live Worker does not read them yet. The design was written before the code; measured results are in [Measurements](#measurements).
 
 ## Decision
 
@@ -114,10 +114,10 @@ Figures assume the Workers Free plan. Daily limits reset at 00:00 UTC and are sh
 
 | Questions | Rows read, mixed 7-question match | First import, row writes | Days at the default 60,000 budget | Database size |
 | --- | --- | --- | --- | --- |
-| 23,969 | about 46 (at most 49) | 24,090 | 1 | see below |
-| 50,000 | about 48 | about 50,200 | 1 | about 9 MB |
-| 100,000 | about 49 | about 100,200 | 2 (over the 100,000 daily limit in one day) | about 18 MB |
-| 200,000 | about 49 | about 200,200 | 4 | about 35 MB |
+| 23,969 | about 46 (at most 49) | 24,090 | 1 | 4.4 MB (production) |
+| 50,000 | about 48 | about 50,200 | 1 | about 9 MB (estimate) |
+| 100,000 | about 49 | about 100,200 | 2 (over the 100,000 daily limit in one day) | about 18 MB (estimate) |
+| 200,000 | about 49 | about 200,200 | 4 | about 37 MB (estimate) |
 
 Later batches cost only their changes: one write per added or edited question, two per removal that moves a row, plus one per topic whose count changes. The 384-question, 16-topic batch cost 417.
 
@@ -136,7 +136,7 @@ One thing to watch after release: the free plan allows [50 D1 queries per invoca
 
 ## Measurements
 
-All local, on one 8-core Linux machine with `wrangler 4.173.1`. These are not production numbers: there is no network distance between the code and the database.
+Except for the production load at the end, all local, on one 8-core Linux machine with `wrangler 4.173.1`. The local numbers are not production numbers: there is no network distance between the code and the database.
 
 Loading through `bun run db:questions --local`:
 
@@ -172,3 +172,7 @@ Concurrent duels over WebSockets against `wrangler dev` with 200,013 questions. 
 No answer reached a client before its reveal, and every revealed key matched the pack.
 
 Worker upload: 6,262 KiB (1,659 KiB gzip) before, 1,920 KiB (356 KiB gzip) after.
+
+### Production load, 24 December 2026
+
+Migration 0005 (new tables only) and the import ran against the `quizdash` D1 database. The database counted 24,090 rows written. It holds 23,969 questions in 56 topics and 9 categories, every topic's count and position range matching its pack, in 4.4 MB. A 49-position lookup on the largest topic read 49 rows in 0.5 ms of database time (APAC primary), and the topic counts read 56 rows. A second dry run reported nothing to write. The account and challenge tables were not touched.
