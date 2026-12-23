@@ -263,6 +263,27 @@ export const catalog = [
     "visual": false
   },
   {
+    "id": "bojack-horseman",
+    "title": "BoJack Horseman",
+    "category": "TV shows",
+    "color": "#a87ff3",
+    "cover": "art/bojack-horseman.webp",
+    "landscape": true,
+    "spoilers": true,
+    "count": 24,
+    "visual": false
+  },
+  {
+    "id": "bollywood",
+    "title": "Bollywood",
+    "category": "Movies",
+    "color": "#ff8f3f",
+    "cover": "art/bollywood.webp",
+    "landscape": true,
+    "count": 24,
+    "visual": false
+  },
+  {
     "id": "movie-sagas",
     "title": "Bond and Star Wars",
     "category": "Movies",
@@ -278,12 +299,44 @@ export const catalog = [
     "visual": false
   },
   {
+    "id": "brooklyn-nine-nine",
+    "title": "Brooklyn Nine-Nine",
+    "category": "TV shows",
+    "color": "#3d9df6",
+    "cover": "art/brooklyn-nine-nine.webp",
+    "landscape": true,
+    "spoilers": true,
+    "count": 24,
+    "visual": false
+  },
+  {
     "id": "big-cats",
     "title": "Cats big and small",
     "category": "Science",
     "color": "#ffad48",
     "cover": "art/big-cats.webp",
     "count": 73,
+    "visual": false
+  },
+  {
+    "id": "friends",
+    "title": "Friends",
+    "category": "TV shows",
+    "color": "#ed9458",
+    "cover": "art/friends.webp",
+    "landscape": true,
+    "spoilers": true,
+    "count": 24,
+    "visual": false
+  },
+  {
+    "id": "hollywood",
+    "title": "Hollywood",
+    "category": "Movies",
+    "color": "#f6c453",
+    "cover": "art/hollywood.webp",
+    "landscape": true,
+    "count": 24,
     "visual": false
   },
   {
@@ -300,6 +353,17 @@ export const catalog = [
     "visual": false
   },
   {
+    "id": "modern-family",
+    "title": "Modern Family",
+    "category": "TV shows",
+    "color": "#f48c5b",
+    "cover": "art/modern-family.webp",
+    "landscape": true,
+    "spoilers": true,
+    "count": 24,
+    "visual": false
+  },
+  {
     "id": "film-cast",
     "title": "Movie roles",
     "category": "Movies",
@@ -309,12 +373,34 @@ export const catalog = [
     "visual": false
   },
   {
+    "id": "new-girl",
+    "title": "New Girl",
+    "category": "TV shows",
+    "color": "#ff7aa2",
+    "cover": "art/new-girl.webp",
+    "landscape": true,
+    "spoilers": true,
+    "count": 24,
+    "visual": false
+  },
+  {
     "id": "nintendo",
     "title": "Nintendo games",
     "category": "Gaming",
     "color": "#a486ff",
     "cover": "art/nintendo.webp",
     "count": 191,
+    "visual": false
+  },
+  {
+    "id": "pluribus",
+    "title": "Pluribus",
+    "category": "TV shows",
+    "color": "#e07a5f",
+    "cover": "art/pluribus.webp",
+    "landscape": true,
+    "spoilers": true,
+    "count": 24,
     "visual": false
   },
   {
@@ -340,6 +426,17 @@ export const catalog = [
     "visual": false
   },
   {
+    "id": "rick-and-morty",
+    "title": "Rick and Morty",
+    "category": "TV shows",
+    "color": "#7ce868",
+    "cover": "art/rick-and-morty.webp",
+    "landscape": true,
+    "spoilers": true,
+    "count": 24,
+    "visual": false
+  },
+  {
     "id": "classic-rock",
     "title": "Rock and the Beatles",
     "category": "Music",
@@ -350,6 +447,50 @@ export const catalog = [
       "The Beatles"
     ],
     "count": 35,
+    "visual": false
+  },
+  {
+    "id": "seinfeld",
+    "title": "Seinfeld",
+    "category": "TV shows",
+    "color": "#ffd447",
+    "cover": "art/seinfeld.webp",
+    "landscape": true,
+    "spoilers": true,
+    "count": 24,
+    "visual": false
+  },
+  {
+    "id": "severance",
+    "title": "Severance",
+    "category": "TV shows",
+    "color": "#58a6ff",
+    "cover": "art/severance.webp",
+    "landscape": true,
+    "spoilers": true,
+    "count": 24,
+    "visual": false
+  },
+  {
+    "id": "shrinking",
+    "title": "Shrinking",
+    "category": "TV shows",
+    "color": "#4dc3a8",
+    "cover": "art/shrinking.webp",
+    "landscape": true,
+    "spoilers": true,
+    "count": 24,
+    "visual": false
+  },
+  {
+    "id": "silo",
+    "title": "Silo",
+    "category": "TV shows",
+    "color": "#9da5b4",
+    "cover": "art/silo.webp",
+    "landscape": true,
+    "spoilers": true,
+    "count": 24,
     "visual": false
   },
   {
@@ -366,6 +507,38 @@ export const catalog = [
       "The Office US"
     ],
     "count": 35,
+    "visual": false
+  },
+  {
+    "id": "stand-up-comedy",
+    "title": "Stand-up legends",
+    "category": "Comedy",
+    "color": "#ff6b6b",
+    "cover": "art/stand-up-comedy.webp",
+    "landscape": true,
+    "count": 24,
+    "visual": false
+  },
+  {
+    "id": "big-bang-theory",
+    "title": "The Big Bang Theory",
+    "category": "TV shows",
+    "color": "#ffb74d",
+    "cover": "art/big-bang-theory.webp",
+    "landscape": true,
+    "spoilers": true,
+    "count": 24,
+    "visual": false
+  },
+  {
+    "id": "office-us",
+    "title": "The Office US",
+    "category": "TV shows",
+    "color": "#5ea8d8",
+    "cover": "art/office-us.webp",
+    "landscape": true,
+    "spoilers": true,
+    "count": 24,
     "visual": false
   },
   {
