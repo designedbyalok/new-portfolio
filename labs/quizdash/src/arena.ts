@@ -1,4 +1,5 @@
 import { deck, topics, questionId, questionHash, visible as shown, readPick, isCorrect, roundWinner, CLASSIC, ALL_KINDS, type Topic, type Pick } from './questions'
+import { difficultyChoice, type DifficultyChoice } from './difficulty'
 import { PROTOCOL, MIN_PROTOCOL, AVATARS, type ExitKind } from './protocol'
 import { limiter } from './session'
 
@@ -21,6 +22,8 @@ interface Room {
   code: string
   topic: Topic | 'mixed'
   size: number
+  /** easy, medium, hard, or climb. People only meet others who picked the same one. */
+  difficulty: DifficultyChoice
   mode: 'random' | 'private' | 'bot'
   phase: 'waiting' | 'ready' | 'play' | 'reveal' | 'end'
   players: Player[]
@@ -59,7 +62,7 @@ export class Arena {
     for (const q of room.rounds) { room.seen.add(questionId(q)); room.seen.add(questionHash(q)) }
     // New formats only when every person in the room has an app that can answer them.
     const kinds = room.players.every(p => p.bot || p.v >= 2) ? ALL_KINDS : CLASSIC
-    room.rounds = deck(room.topic, room.size, [...room.seen], kinds)
+    room.rounds = deck(room.topic, room.size, [...room.seen], kinds, room.difficulty)
       .map(q => ({ ...q, picks: [null,null], winner: -1 }))
     for (const q of room.rounds) { room.seen.add(questionId(q)); room.seen.add(questionHash(q)) }
     room.turn = 0
@@ -159,11 +162,12 @@ export class Arena {
       }
       if (msg.action !== 'create') return
       const {mode,topic,size} = msg
+      const difficulty = difficultyChoice(msg.difficulty)
       if (!['random','private','bot'].includes(mode) || ![5,7,10].includes(size) ||
         !(topic === 'mixed' || topics.includes(topic))) return fail('invalid', 'Choose a topic and match length.')
       if (mode === 'random') {
         const matches = [...this.rooms.values()].filter(r => r.phase === 'waiting' &&
-          r.mode === mode && r.topic === topic && r.size === size && r.players[0].client)
+          r.mode === mode && r.topic === topic && r.size === size && r.difficulty === difficulty && r.players[0].client)
         if (matches.length) {
           const room = matches[Math.floor(Math.random() * matches.length)]
           this.add(room,client,name,avatar,version)
@@ -173,7 +177,7 @@ export class Arena {
       if (this.rooms.size >= 500) return fail('busy', 'All rooms are busy. Try again shortly.')
       let key = code()
       while (this.rooms.has(key)) key = code()
-      const room: Room = { id: crypto.randomUUID(), code:key, phase:'waiting', mode, topic, size,
+      const room: Room = { id: crypto.randomUUID(), code:key, phase:'waiting', mode, topic, size, difficulty,
         turn:0, players:[], rounds:[], seen: new Set(), until:this.now()+600000, botAt:Infinity }
       addSeen(room.seen, msg.seen)
       this.rooms.set(key,room)

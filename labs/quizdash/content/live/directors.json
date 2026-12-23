@@ -23,7 +23,15 @@
     "https://www.bfi.org.uk/",
     "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
     "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/movies",
-    "https://opentdb.com/api_config.php"
+    "https://opentdb.com/api_config.php",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/celebrities",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/general",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/newest",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/people",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/rated",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/literature",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/hobbies",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/humanities"
   ],
   "questions": [
     [
@@ -599,6 +607,403 @@
       "Quentin Tarantino",
       "Sergio Leone",
       "Frank Zappa"
+    ],
+    [
+      "Which 2003 movie, written and directed by Chris Rock, starred Bernie Mac as Chris Rocks brother?",
+      "Head of State",
+      "Friday",
+      "Colors",
+      "Get on the Bus"
+    ],
+    [
+      "Forest Whitaker was in this blockbuster movie directed by Oliver Stone.",
+      "Platoon",
+      "Any Given Sunday",
+      "JFK",
+      "Born on the Fourth of July"
+    ],
+    [
+      "In what US state was movie director and producer Steven Spielberg born on December 18, 1946?",
+      "Ohio",
+      "Tennessee",
+      "Mississippi",
+      "Oregon"
+    ],
+    [
+      "Which of these actors does not appear in the 1996 dark comedy movie The Cable Guy, directed by Ben Stiller?",
+      "Adam Sandler",
+      "Ben Stiller",
+      "Jack Black",
+      "Owen Wilson"
+    ],
+    [
+      "Mark Margolis appears in the 2007 movie, Gone, Baby, Gone which is the first movie directed by this man to be released.",
+      "Ben Affleck",
+      "Morgan Freeman",
+      "Matt Damon",
+      "Casey Affleck"
+    ],
+    [
+      "Danny Trejo is the cousin of this film director, famous for his movies Desperado, The Faculty, Once Upon a Time in Mexico and Sin City.",
+      "Robert Rodriguez",
+      "George A. Romero",
+      "Quentin Tarantino",
+      "Mike Nichols"
+    ],
+    [
+      "What famous movie director noticed the talent of Catherine Zeta-Jones and recommended her to the director of The Mask of Zorro?",
+      "Steven Spielberg",
+      "Martin Scorsese",
+      "James Cameron",
+      "Oliver Stone"
+    ],
+    [
+      "Lisa Minnelli starred in this 1976 musical movie directed by her father, Vincente Minnelli.",
+      "A Matter of Time",
+      "Stepping Out",
+      "Tell Me That You Love Me, Junie Moon",
+      "Thats Entertainment!"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Antonio Banderas starred in the movie Women on the Verge of a Nervous Breakdown, directed by Pedro Almodóvar.",
+      "answer": true
+    },
+    [
+      "The members of boy band B2K played in which movie, directed by Chris Stokes?",
+      "You Got Served",
+      "Bebes Kids",
+      "House Party 3",
+      "Fat Albert"
+    ],
+    [
+      "What renowned film director did actor Vincent DOnofrio play in 1994s film, Ed Wood?",
+      "Orson Welles",
+      "John Ford",
+      "Cecil B. Demille",
+      "Alfred Hitchcock"
+    ],
+    [
+      "In this movie, directed by Woody Allen, Jerry Orbach played a criminal, named Jack Rosenthal.",
+      "Crimes and Misdemeanors (1989)",
+      "Mad Dog Call (1961)",
+      "Last Exit to Brooklyn (1989)",
+      "The Gang That Couldnt Shoot straight (1971)"
+    ],
+    [
+      "What 2002 science fiction/horror movie, starring Mel Gibson and Joaquin Phoenix, was directed by M. Night Shyamalan?",
+      "Signs",
+      "Unbreakable",
+      "The Village",
+      "Lady in the water"
+    ],
+    [
+      "The movie Man on the Moon, directed by Milos Forman, was based on the life story of this legendary stand-up comedian.",
+      "Andy Kaufman",
+      "Jake Johannsen",
+      "Arsenio Hall",
+      "D.L. Hughley"
+    ],
+    [
+      "This 2007 movie about a rough gang that roamed a suburb of Sydney, was directed by Russell Crowe.",
+      "The Bra Boys",
+      "The Abbertons",
+      "Sydney Peak",
+      "South Dorchester"
+    ],
+    [
+      "Who is supposed to be killed in a snuff film in the 1997 movie The Brave, directed by and starring Johnny Depp?",
+      "Raphael",
+      "Raphaels brother",
+      "Raphaels wife",
+      "Raphaels children"
+    ],
+    [
+      "This movie, directed by Stanley Kubrick, stars Malcolm McDowell as Alex DeLarge.",
+      "A Clockwork Orange",
+      "A Backward Peach",
+      "A Future of Red",
+      "Soylent Green"
+    ],
+    [
+      "This movie, directed by Bo Welch, won the 2003 Raspberry award in the category, Worst Excuse for an Actual Movie.",
+      "Cat in the Hat",
+      "Charlies Angels:Full Throttle",
+      "Gigli",
+      "From Justin to Kelly"
+    ],
+    [
+      "In 1963, Frederico Fellini made a classic film about a harried movie director who had lost his inspiration. Can you name it?",
+      "8 1/2",
+      "le Dolce Vita",
+      "La Strada",
+      "Blow Up"
+    ],
+    [
+      "This film written and directed by Preston Sturgess deals with a director of escapist films, who goes looking for escape.",
+      "Sullivans Travels",
+      "My Travels with Charley",
+      "The Day of the Locusts",
+      "A Place in the Sun"
+    ],
+    [
+      "Which of these actors made his debut at the age of 5 in a movie written and directed by his father?",
+      "Robert Downey, Jr.",
+      "Robert Duvall",
+      "Robert Redford",
+      "Robert De Niro"
+    ],
+    [
+      "What is the name of Oprah Winfreys character in the 1985 drama movie The Color Purple directed by Steven Spielberg?",
+      "Sofia",
+      "Celie",
+      "Miss Millie",
+      "Nettie"
+    ],
+    [
+      "What kind of shark is the scary man-eating monster in the 1975 horror movie Jaws directed by Steven Spielberg?",
+      "Great white shark",
+      "Tiger shark",
+      "Whale shark",
+      "Grey shark"
+    ],
+    [
+      "What kind of dead life form does E.T. revive in the 1982 science fiction movie E.T. the Extra-Terrestrial directed by Steven Spielberg?",
+      "A dead flower",
+      "A dead mouse",
+      "A cut tomato",
+      "A dead fish"
+    ],
+    [
+      "Which movie, set in New York City, was written by Calogero Lorenzo Palminteri and directed by Robert De Niro?",
+      "A Bronx Tale - 1993",
+      "Mad Dog and Glory - 1993",
+      "This Boys Life - 1993",
+      "Heat - 1995"
+    ],
+    [
+      "What 2010 action thriller, starring Denzel Washington and Chris Pine, was the last movie directed by Tony Scott?",
+      "Unstoppable",
+      "Déjà Vu",
+      "The Taking of Pelham 123",
+      "The Fan"
+    ],
+    [
+      "Who directed the 2011 movie Midnight in Paris which focuses on a group of Americans visiting the French capital?",
+      "Woody Allen",
+      "Robert Redford",
+      "Steve McQueen",
+      "Guy Ritchie"
+    ],
+    [
+      "This movie, originally made in 1957, was adapted from a teleplay by Reginald Rose and directed by Sidney Lumet.",
+      "12 Angry Men",
+      "Death of a Salesman",
+      "Halloween",
+      "Lilies of the Field"
+    ],
+    [
+      "What historical fiction movie is based on Operation Wrath of God, which was directed by the Israeli government and the Mossad?",
+      "Munich",
+      "Judgment at Nuremberg",
+      "L. A. Confidential",
+      "Fear and Loathing in Las Vegas"
+    ],
+    [
+      "What 2002 musical film, directed by Rob Marshall, centers on two criminals-of-passion?",
+      "Chicago",
+      "Soul Men",
+      "Moulin Rouge",
+      "The Phantom of the Opera"
+    ],
+    [
+      "At the time of its release in 2009, this movie, directed by James Cameron, became the highest-grossing movie of all time.",
+      "Avatar",
+      "300",
+      "The Matrix",
+      "The Lord of the Rings: The Return of the King"
+    ],
+    [
+      "Who directed the 1970 movie Catch-22 which was adapted from Joseph Hellers novel of the same name?",
+      "Mike Nichols",
+      "MIlos Forman",
+      "Oliver Stone",
+      "Martin Scorsese"
+    ],
+    [
+      "This American epic romance and disaster film was directed by James Cameron and stars Leonardo Di Caprio.",
+      "Titanic",
+      "The Beach",
+      "The Man in the Iron Mask",
+      "Romeo + Juliet"
+    ],
+    [
+      "Which film directed by Martin Scorsese is based on the life of middleweight boxer Jake LaMotta?",
+      "Raging Bull",
+      "Broken Arrow",
+      "Far and Away",
+      "Midnight Sting"
+    ],
+    [
+      "Which of these is an Abbott Costello comedy horror movie, directed by Charles Barton and released in 1949?",
+      "Abbott and Costello Meet the Killer, Boris Karloff",
+      "Abbott Costello Meet Frankenstein",
+      "Abbott Costello Meet Dr. Jekyll Mr. Hyde",
+      "Abbott and Costello in the Foreign Legion"
+    ],
+    [
+      "What musical film directed by Gene Kelly starred Barbra Streisand?",
+      "Hello, Dolly",
+      "Funny Girl",
+      "Funny Lady",
+      "Guys and Dolls"
+    ],
+    [
+      "Audrey Hepburns final film appearance was in Always. Who directed the movie?",
+      "Steven Spielberg",
+      "Ron Howard",
+      "Billy Wilder",
+      "William Wyler"
+    ],
+    [
+      "The moral of this 2009 film, directed by Shimit Amin, is: Honesty will eventually win.",
+      "Rocket Singh: Salesman of the Year",
+      "Gooby",
+      "Goopy",
+      "Watch Over Us"
+    ],
+    [
+      "Name the 1956 movie musical directed by Walter Lang and based on the book Anna and the King of Siam by Margaret Landon.",
+      "The King and I",
+      "The Prince and I",
+      "The Queen and I",
+      "The Princess and I"
+    ],
+    [
+      "Francis Ford Coppola co-directed the 1989 movie New York Stories together with what celebrated film director?",
+      "Martin Scorsese",
+      "James Cameron",
+      "Steven Spielberg",
+      "Tim Burton"
+    ],
+    [
+      "The 1997 movie The Rainmaker, directed by Francis Ford Coppola, was based on the novel of the same by which celebrated author?",
+      "John Grisham",
+      "Umberto Eco",
+      "Agatha Christie",
+      "Steven King"
+    ],
+    [
+      "This 1984 crime movie, directed by Francis Ford Coppola and starring Richard Gere, centered on a popular 1930s jazz club in Harlem.",
+      "The Cotton Club",
+      "The Silk Club",
+      "The Velvet Club",
+      "The Suede Club"
+    ],
+    [
+      "Who directed the 1978 movie Midnight Express, which tells the harrowing story of an American college student visiting Turkey?",
+      "Alan Parker",
+      "Alfred Hitchcock",
+      "Danny Boyle",
+      "Ridley Scott"
+    ],
+    [
+      "Who directed the movie A Bronx Tale?",
+      "Robert De Niro",
+      "Eve Quizeditor",
+      "Reynaldo Villalobos",
+      "Chazz Palminteri"
+    ],
+    [
+      "What film directed by Ang Lee ends with Heath Ledger whispering, Jack, I swear.",
+      "Brokeback Mountain",
+      "Sense Sensibility",
+      "The Four Feathers",
+      "Crouching Tiger, Hidden Dragon"
+    ],
+    [
+      "Which film, directed by Ron Howard, stars Keanu Reeves as Tod Higgins?",
+      "Parenthood",
+      "Bill and Teds Excellent Adventure",
+      "Bram Stokers Dracula",
+      "Even Cowgirls Get the Blues"
+    ],
+    [
+      "Which movie, directed by Andrew Davis, stars Keanu Reeves as Eddie Kasalivich?",
+      "Chain Reaction",
+      "Dangerous Liaisons",
+      "Tune in Tomorrow",
+      "Much Ado about Nothing"
+    ],
+    [
+      "An actor, film director and producer, he has starred in popular sitcoms. His brother often has a cameo in the movies he directs.",
+      "Ron Howard",
+      "Joey Lawrence",
+      "Danny Bonaduce",
+      "Mark-Paul Gosselaar"
+    ],
+    [
+      "Which movie directed by Stephen Spielberg was filmed on the Hawaiian islands of Maui, Oahu and Kauai?",
+      "Jurassic Park",
+      "E.T. - The ExtraTerrestrial",
+      "Back to the Future (I)",
+      "Gremlins"
+    ],
+    [
+      "Who directed the only 1990s film included in the AFI Top Ten List?",
+      "Steven Spielberg",
+      "Francis Ford Coppola",
+      "Orson Welles",
+      "Stanley Donen"
+    ],
+    [
+      "Who directed the popular movie Stand By Me?",
+      "Rob Reiner",
+      "Ron Howard",
+      "Henry Winkler",
+      "Ernest Thomas"
+    ],
+    [
+      "This film directed by Taylor Hackford was based on a novel by Andrew Neiderman and featured Keanu Reeves and Charlize Theron.",
+      "The Devils Advocate",
+      "Sweet November",
+      "Monster",
+      "The Long Walk Home"
+    ],
+    [
+      "This 1997 science fiction movie directed by Robert Zemeckis was adapted from Carl Sagans novel of the same title.",
+      "Contact",
+      "Cosmos",
+      "Back to the Future",
+      "A.I.: Artificial Intelligence"
+    ],
+    [
+      "What novel by Jules Verne was used as a base for a 2008 3-D science fiction movie directed by Eric Brevig?",
+      "Journey to the Center of the Earth",
+      "From the Earth to the Moon",
+      "Twenty Thousand Leagues Under the Sea",
+      "Off on a Comet"
+    ],
+    [
+      "Name the 1994 movie, directed by Robert Zemeckis, in which the main character compared life to a box of chocolates.",
+      "'Forrest Gump'",
+      "What Lies Beneath",
+      "Charlie and the Chocolate Factory",
+      "Cast Away"
+    ],
+    [
+      "Who directed the movie Dreamgirls?",
+      "Bill Condon",
+      "Michael Bennett",
+      "James Krasinski",
+      "Tom Eyen"
+    ],
+    [
+      "What 1995 film, directed by Carlos Saura, features performances by Paco de Lucía, Joaquín Cortés and Manolo Sanlúcar?",
+      "Flamenco",
+      "Carmen",
+      "Bolero",
+      "Tango"
     ]
   ],
   "community": true

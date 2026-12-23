@@ -48,7 +48,7 @@ export const catalog = [
     "category": "World",
     "color": "#ffae79",
     "cover": "art/capitals.webp",
-    "count": 85,
+    "count": 103,
     "visual": false
   },
   {
@@ -66,7 +66,7 @@ export const catalog = [
     "category": "Politics",
     "color": "#ffb470",
     "cover": "art/indian-politics.webp",
-    "count": 23,
+    "count": 140,
     "visual": false
   },
   {
@@ -75,7 +75,7 @@ export const catalog = [
     "category": "Music",
     "color": "#f296d4",
     "cover": "art/albums.webp",
-    "count": 107,
+    "count": 179,
     "visual": false
   },
   {
@@ -84,7 +84,7 @@ export const catalog = [
     "category": "Movies",
     "color": "#b0b6ee",
     "cover": "art/directors.webp",
-    "count": 81,
+    "count": 138,
     "visual": false
   },
   {
@@ -93,7 +93,7 @@ export const catalog = [
     "category": "Sports",
     "color": "#8acfa2",
     "cover": "art/football.webp",
-    "count": 122,
+    "count": 138,
     "visual": false
   },
   {
@@ -111,7 +111,7 @@ export const catalog = [
     "category": "Sports",
     "color": "#ef926f",
     "cover": "art/cricket.webp",
-    "count": 23,
+    "count": 201,
     "visual": false
   },
   {
@@ -123,7 +123,7 @@ export const catalog = [
     "keywords": [
       "Rivers and lakes"
     ],
-    "count": 3791,
+    "count": 3797,
     "visual": false
   },
   {
@@ -132,7 +132,7 @@ export const catalog = [
     "category": "Movies",
     "color": "#ff686f",
     "cover": "art/movies.webp",
-    "count": 2255,
+    "count": 2261,
     "visual": false
   },
   {
@@ -165,7 +165,7 @@ export const catalog = [
     "category": "Music",
     "color": "#bb8aff",
     "cover": "art/music.webp",
-    "count": 2788,
+    "count": 2797,
     "visual": false
   },
   {
@@ -241,6 +241,26 @@ export const catalog = [
     "visual": false
   },
   {
+    "id": "gridiron",
+    "title": "American football",
+    "category": "Sports",
+    "color": "#e69360",
+    "cover": "art/gridiron.webp",
+    "count": 53,
+    "visual": false
+  },
+  {
+    "id": "anime",
+    "title": "Anime",
+    "category": "TV shows",
+    "color": "#7adeca",
+    "cover": "art/anime.webp",
+    "landscape": true,
+    "spoilers": true,
+    "count": 180,
+    "visual": false
+  },
+  {
     "id": "art-myth",
     "title": "Art and mythology",
     "category": "World",
@@ -254,12 +274,39 @@ export const catalog = [
     "visual": false
   },
   {
+    "id": "baseball",
+    "title": "Baseball",
+    "category": "Sports",
+    "color": "#f28496",
+    "cover": "art/baseball.webp",
+    "count": 106,
+    "visual": false
+  },
+  {
+    "id": "basketball",
+    "title": "Basketball",
+    "category": "Sports",
+    "color": "#ff9156",
+    "cover": "art/basketball.webp",
+    "count": 54,
+    "visual": false
+  },
+  {
     "id": "blizzard-games",
     "title": "Blizzard games",
     "category": "Gaming",
     "color": "#56caff",
     "cover": "art/blizzard-games.webp",
-    "count": 52,
+    "count": 53,
+    "visual": false
+  },
+  {
+    "id": "board-games",
+    "title": "Board games",
+    "category": "Gaming",
+    "color": "#c296ff",
+    "cover": "art/board-games.webp",
+    "count": 64,
     "visual": false
   },
   {
@@ -280,7 +327,7 @@ export const catalog = [
     "color": "#ff8f3f",
     "cover": "art/bollywood.webp",
     "landscape": true,
-    "count": 24,
+    "count": 9651,
     "visual": false
   },
   {
@@ -310,12 +357,59 @@ export const catalog = [
     "visual": false
   },
   {
+    "id": "cars",
+    "title": "Cars",
+    "category": "Lifestyle",
+    "color": "#ff85a3",
+    "cover": "art/cars.webp",
+    "count": 75,
+    "visual": false
+  },
+  {
+    "id": "cartoons",
+    "title": "Cartoons",
+    "category": "TV shows",
+    "color": "#ffa66b",
+    "cover": "art/cartoons.webp",
+    "landscape": true,
+    "spoilers": true,
+    "count": 98,
+    "visual": false
+  },
+  {
     "id": "big-cats",
     "title": "Cats big and small",
     "category": "Science",
     "color": "#ffad48",
     "cover": "art/big-cats.webp",
     "count": 73,
+    "visual": false
+  },
+  {
+    "id": "celebrities",
+    "title": "Celebrities",
+    "category": "Lifestyle",
+    "color": "#90caff",
+    "cover": "art/celebrities.webp",
+    "count": 1938,
+    "visual": false
+  },
+  {
+    "id": "comics",
+    "title": "Comics",
+    "category": "Arts",
+    "color": "#a5e281",
+    "cover": "art/comics.webp",
+    "count": 71,
+    "visual": false
+  },
+  {
+    "id": "computer-science",
+    "title": "Computers",
+    "category": "Science",
+    "color": "#70a4ff",
+    "cover": "art/computer-science.webp",
+    "count": 147,
     "visual": false
   },
   {
@@ -326,7 +420,7 @@ export const catalog = [
     "cover": "art/friends.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 24,
+    "count": 28,
     "visual": false
   },
   {
@@ -340,6 +434,87 @@ export const catalog = [
     "visual": false
   },
   {
+    "id": "indian-books",
+    "title": "Indian books",
+    "category": "Arts",
+    "color": "#c084fc",
+    "cover": "art/indian-books.webp",
+    "count": 161,
+    "visual": false
+  },
+  {
+    "id": "indian-celebrities",
+    "title": "Indian celebrities",
+    "category": "Lifestyle",
+    "color": "#f472b6",
+    "cover": "art/indian-celebrities.webp",
+    "count": 2575,
+    "visual": false
+  },
+  {
+    "id": "indian-cinema",
+    "title": "Indian cinema",
+    "category": "Movies",
+    "color": "#ff7a59",
+    "cover": "art/indian-cinema.webp",
+    "count": 5891,
+    "visual": false
+  },
+  {
+    "id": "indian-comedians",
+    "title": "Indian comedians",
+    "category": "Comedy",
+    "color": "#fb7185",
+    "cover": "art/indian-comedians.webp",
+    "count": 88,
+    "visual": false
+  },
+  {
+    "id": "indian-geography",
+    "title": "Indian geography",
+    "category": "World",
+    "color": "#3cb8a9",
+    "cover": "art/indian-geography.webp",
+    "count": 92,
+    "visual": false
+  },
+  {
+    "id": "indian-history",
+    "title": "Indian history",
+    "category": "World",
+    "color": "#e8b86d",
+    "cover": "art/indian-history.webp",
+    "count": 28,
+    "visual": false
+  },
+  {
+    "id": "indian-music",
+    "title": "Indian music",
+    "category": "Music",
+    "color": "#f59e0b",
+    "cover": "art/indian-music.webp",
+    "count": 364,
+    "visual": false
+  },
+  {
+    "id": "indian-shows",
+    "title": "Indian shows",
+    "category": "TV shows",
+    "color": "#7c6bf2",
+    "cover": "art/indian-shows.webp",
+    "count": 181,
+    "visual": false
+  },
+  {
+    "id": "indian-sports",
+    "title": "Indian sports",
+    "category": "Sports",
+    "color": "#34d399",
+    "cover": "art/indian-sports.webp",
+    "count": 35,
+    "visual": false
+  },
+  {
     "id": "math-computing",
     "title": "Math and computing",
     "category": "Science",
@@ -349,7 +524,7 @@ export const catalog = [
       "Math puzzles",
       "Computers"
     ],
-    "count": 47,
+    "count": 126,
     "visual": false
   },
   {
@@ -369,7 +544,16 @@ export const catalog = [
     "category": "Movies",
     "color": "#ff729e",
     "cover": "art/film-cast.webp",
-    "count": 603,
+    "count": 971,
+    "visual": false
+  },
+  {
+    "id": "mythology",
+    "title": "Mythology",
+    "category": "World",
+    "color": "#ffa943",
+    "cover": "art/mythology.webp",
+    "count": 49,
     "visual": false
   },
   {
@@ -389,7 +573,7 @@ export const catalog = [
     "category": "Gaming",
     "color": "#a486ff",
     "cover": "art/nintendo.webp",
-    "count": 191,
+    "count": 194,
     "visual": false
   },
   {
@@ -437,6 +621,15 @@ export const catalog = [
     "visual": false
   },
   {
+    "id": "waterways",
+    "title": "Rivers and lakes",
+    "category": "World",
+    "color": "#47caff",
+    "cover": "art/waterways.webp",
+    "count": 20,
+    "visual": false
+  },
+  {
     "id": "classic-rock",
     "title": "Rock and the Beatles",
     "category": "Music",
@@ -450,6 +643,15 @@ export const catalog = [
     "visual": false
   },
   {
+    "id": "rock",
+    "title": "Rock bands",
+    "category": "Music",
+    "color": "#ff729e",
+    "cover": "art/rock.webp",
+    "count": 55,
+    "visual": false
+  },
+  {
     "id": "seinfeld",
     "title": "Seinfeld",
     "category": "TV shows",
@@ -457,7 +659,7 @@ export const catalog = [
     "cover": "art/seinfeld.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 24,
+    "count": 35,
     "visual": false
   },
   {
@@ -520,6 +722,26 @@ export const catalog = [
     "visual": false
   },
   {
+    "id": "star-wars",
+    "title": "Star Wars films",
+    "category": "Movies",
+    "color": "#fbaa56",
+    "cover": "art/star-wars.webp",
+    "landscape": true,
+    "spoilers": true,
+    "count": 36,
+    "visual": false
+  },
+  {
+    "id": "beatles",
+    "title": "The Beatles",
+    "category": "Music",
+    "color": "#fb84a5",
+    "cover": "art/beatles.webp",
+    "count": 45,
+    "visual": false
+  },
+  {
     "id": "big-bang-theory",
     "title": "The Big Bang Theory",
     "category": "TV shows",
@@ -531,6 +753,15 @@ export const catalog = [
     "visual": false
   },
   {
+    "id": "human-body",
+    "title": "The human body",
+    "category": "Science",
+    "color": "#fa6f94",
+    "cover": "art/human-body.webp",
+    "count": 27,
+    "visual": false
+  },
+  {
     "id": "office-us",
     "title": "The Office US",
     "category": "TV shows",
@@ -538,7 +769,7 @@ export const catalog = [
     "cover": "art/office-us.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 24,
+    "count": 26,
     "visual": false
   },
   {
@@ -547,7 +778,7 @@ export const catalog = [
     "category": "Sports",
     "color": "#ffa24a",
     "cover": "art/olympics.webp",
-    "count": 125,
+    "count": 139,
     "visual": false
   },
   {
@@ -556,7 +787,27 @@ export const catalog = [
     "category": "Movies",
     "color": "#ffbf54",
     "cover": "art/oscars.webp",
-    "count": 121,
+    "count": 275,
+    "visual": false
+  },
+  {
+    "id": "simpsons",
+    "title": "The Simpsons",
+    "category": "TV shows",
+    "color": "#f980b6",
+    "cover": "art/simpsons.webp",
+    "landscape": true,
+    "spoilers": true,
+    "count": 38,
+    "visual": false
+  },
+  {
+    "id": "world-wars",
+    "title": "The world wars",
+    "category": "World",
+    "color": "#a7ce8a",
+    "cover": "art/world-wars.webp",
+    "count": 116,
     "visual": false
   },
   {
@@ -571,7 +822,7 @@ export const catalog = [
       "TV rewind",
       "The Simpsons"
     ],
-    "count": 4116,
+    "count": 4117,
     "visual": false
   },
   {
@@ -581,6 +832,15 @@ export const catalog = [
     "color": "#4bd7bf",
     "cover": "art/usa.webp",
     "count": 383,
+    "visual": false
+  },
+  {
+    "id": "presidents",
+    "title": "US presidents",
+    "category": "Politics",
+    "color": "#9ab9f5",
+    "cover": "art/presidents.webp",
+    "count": 179,
     "visual": false
   },
   {
@@ -595,6 +855,15 @@ export const catalog = [
       "American football"
     ],
     "count": 57,
+    "visual": false
+  },
+  {
+    "id": "world-leaders",
+    "title": "World leaders",
+    "category": "Politics",
+    "color": "#7edfa3",
+    "cover": "art/world-leaders.webp",
+    "count": 69,
     "visual": false
   }
 ]

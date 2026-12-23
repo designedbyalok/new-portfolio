@@ -1,0 +1,32 @@
+import { expect, test } from 'bun:test'
+import { climbBand, rateDifficulty } from '../src/difficulty'
+import { deck } from '../src/questions'
+
+test('wording decides easy, medium and hard', () => {
+  expect(rateDifficulty('In which language is the film 3 Idiots?', 'Hindi')).toBe('easy')
+  expect(rateDifficulty('What is the capital of Goa?', 'Panaji')).toBe('easy')
+  expect(rateDifficulty('In which sport did Neeraj Chopra win an Olympic medal?', 'Athletics')).toBe('easy')
+  expect(rateDifficulty('Who directed the Hindi film PK?', 'Rajkumar Hirani')).toBe('medium')
+  expect(rateDifficulty('Who wrote the book The God of Small Things?', 'Arundhati Roy')).toBe('medium')
+  expect(rateDifficulty('In which state is the city of Mumbai?', 'Maharashtra')).toBe('medium')
+  expect(rateDifficulty('In which year was the Hindi film 3 Idiots released?', '2009')).toBe('hard')
+  expect(rateDifficulty('Who was Prime Minister of India on 1 July 2013?', 'Manmohan Singh')).toBe('hard')
+  expect(rateDifficulty('How many stumps form a wicket at one end of the pitch?', '3')).toBe('hard')
+})
+
+test('a climb match moves from easy questions to hard ones', () => {
+  expect(climbBand(0, 7)).toBe('easy')
+  expect(climbBand(3, 7)).toBe('medium')
+  expect(climbBand(6, 7)).toBe('hard')
+  const played = deck('bollywood', 7, [], ['choice'], 'climb').map(q => q.difficulty)
+  expect(played.slice(0, 2)).toEqual(['easy', 'easy'])
+  expect(played.slice(2, 5).every(d => d === 'medium')).toBe(true)
+  expect(played.slice(5)).toEqual(['hard', 'hard'])
+})
+
+test('easy and hard matches stay inside the band the player picked', () => {
+  expect(deck('bollywood', 7, [], ['choice'], 'easy').every(q => q.difficulty === 'easy')).toBe(true)
+  expect(deck('bollywood', 7, [], ['choice'], 'hard').every(q => q.difficulty === 'hard')).toBe(true)
+  // A topic with no easy questions fills from the next nearest band.
+  expect(deck('indian-books', 5, [], ['choice'], 'easy').every(q => q.difficulty === 'medium')).toBe(true)
+})

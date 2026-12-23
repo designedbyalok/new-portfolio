@@ -7,8 +7,14 @@ import type { Db } from './challenges'
 export function sqlite(path = ':memory:'): Db & { raw: Database } {
   const db = new Database(path)
   const folder = join(import.meta.dir, '../migrations')
-  for (const file of readdirSync(folder).filter(f => f.endsWith('.sql')).sort())
-    db.exec(readFileSync(join(folder, file), 'utf8'))
+  for (const file of readdirSync(folder).filter(f => f.endsWith('.sql')).sort()) {
+    try {
+      db.exec(readFileSync(join(folder, file), 'utf8'))
+    } catch (error) {
+      // The local server reapplies every file on startup. A column added once should stay.
+      if (!String(error).includes('duplicate column name')) throw error
+    }
+  }
   return {
     raw: db,
     first: async (sql, ...args) => (db.query(sql).get(...(args as any[])) as any) ?? null,

@@ -20,7 +20,8 @@
   ],
   "sources": [
     "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
-    "https://opentdb.com/api_config.php"
+    "https://opentdb.com/api_config.php",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/brain-teasers"
   ],
   "questions": [
     [
@@ -337,6 +338,541 @@
       "2400",
       "1000",
       "1240"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Two days ago my son was three years old and next year he will be 6. This could be a correct statement.",
+      "answer": true
+    },
+    [
+      "What number comes next in the row - 31, 28, 31, 30,?",
+      "31",
+      "32",
+      "30",
+      "29"
+    ],
+    [
+      "If you were running a race and passed the person in second place, what place would you be in?",
+      "2nd",
+      "1st",
+      "3rd",
+      "Out of the race"
+    ],
+    [
+      "What number comes next: 1, 11, 21, 1211, 111221, 312211, 13112221?",
+      "1113213211",
+      "131122211211",
+      "11221311",
+      "31221113112221"
+    ],
+    [
+      "What is the largest number you can write out with numbers 1, 2, and 3?",
+      "10,460,353,203",
+      "6",
+      "123",
+      "321"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "You can put something between the digits 2 and 3 so that the resultant number is bigger than 2 and smaller than 3.",
+      "answer": true
+    },
+    [
+      "A row consists of 10 letters. The first six are - Z, O, T, T, F, F. Which is the tenth letter?",
+      "N",
+      "T",
+      "E",
+      "S"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Sometimes we see 10 but say 22, see 4 but say 16.",
+      "answer": true
+    },
+    [
+      "On the on-ramp to the freeway, I was behind an auto with the following plate: 4IS. What is the likely profession of the driver of this car?",
+      "Optometrist",
+      "Zoologist",
+      "Biologist",
+      "Geologist"
+    ],
+    [
+      "I always go up and down the stairs without moving.",
+      "A rug",
+      "A scarf",
+      "A curtain",
+      "A towel"
+    ],
+    [
+      "If the mother of a boy spanks him and then his father comes and does the same, who hurts the most?",
+      "The boy",
+      "The boys brother",
+      "The mother",
+      "The father"
+    ],
+    [
+      "Which letter behaves as a selfish friend?",
+      "P",
+      "S",
+      "A",
+      "D"
+    ],
+    [
+      "You always wear these flowers.",
+      "Tulips",
+      "Roses",
+      "Daises",
+      "Poppies"
+    ],
+    [
+      "12 candles were alight. The wind blew out 5 of them. How many candles were left?",
+      "12",
+      "0",
+      "7",
+      "5"
+    ],
+    [
+      "A team of two horses ran for 3 miles. How many miles did each of the horses run?",
+      "3",
+      "1.5",
+      "0",
+      "6"
+    ],
+    [
+      "How many times does the digit 3 occur in the numbers from 1 to 50?",
+      "15",
+      "14",
+      "10",
+      "13"
+    ],
+    [
+      "Four glasses and a jug weigh as mush as 17 iron balls do. The jug weighs as much as a glass and 7 balls. How many balls does the jug weigh?",
+      "9",
+      "8",
+      "10",
+      "5"
+    ],
+    [
+      "Three cats can eat 3 mice in 1.5 hours. How long will it take 10 cats to eat 20 mice?",
+      "3 hours",
+      "10 hours",
+      "6 hours",
+      "1.5 hour"
+    ],
+    [
+      "One watermelon weighs 10kg (22 lbs) plus the half of its own weight. How much does it weigh?",
+      "20kg (44 lbs)",
+      "10kg (22 lbs)",
+      "25kg (55 lbs)",
+      "5kg (11 lbs)"
+    ],
+    [
+      "Two dice are randomly thrown. What is the possibility that the number, formed by the two digits that come form the dice, is a prime?",
+      "5:12",
+      "5:18",
+      "19:36",
+      "35:36"
+    ],
+    [
+      "4, 7, 12, 19, 28, 39,??",
+      "52",
+      "11",
+      "67",
+      "78"
+    ],
+    [
+      "In what country can your spouse be jailed along with you if you are caught drinking and driving?",
+      "Malaysia",
+      "Pakistan",
+      "Germany",
+      "India"
+    ],
+    [
+      "Approximately how much money does the taxpayer spend on a prisoner serving a life sentence in California?",
+      "1,550,000",
+      "750,000",
+      "500,000",
+      "100,000"
+    ],
+    [
+      "What creature is responsible for the most human deaths?",
+      "The mosquito",
+      "The brown recluse spider",
+      "The hippo",
+      "The great white shark"
+    ],
+    [
+      "What is the largest county in the US?",
+      "San Bernadino, CA",
+      "Bernalillo, NM",
+      "Maricopa, AZ",
+      "Dade, FL"
+    ],
+    [
+      "I have four legs in the morning, two legs in the afternoon and three legs in the evening. What am I?",
+      "A human",
+      "A tortoise",
+      "A sloth",
+      "A raven"
+    ],
+    [
+      "This is the smartest letter.",
+      "Y",
+      "A",
+      "C",
+      "W"
+    ],
+    [
+      "Which is the month that allows women to talk the least?",
+      "February",
+      "December",
+      "August",
+      "March"
+    ],
+    [
+      "This is what you can see once in a minute, twice in a moment, but never in a thousand years.",
+      "The letter M",
+      "The sun",
+      "An eclipse",
+      "A Solstice"
+    ],
+    [
+      "With a red beard, gray mustache and black sideburns, the man had a distinct HIRSUTE quality. What does hirsute mean?",
+      "hairy, shaggy, covered in hair",
+      "mysterious, always in disguise",
+      "eccentric",
+      "multicolored"
+    ],
+    [
+      "Stacy was extremely annoyed by Jills PECCADILLO. Jill constantly ate food with her mouth open. What does the word peccadillo mean?",
+      "a petty fault",
+      "chewing loudly",
+      "vegetarian",
+      "disgusting manners"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "DERIDE means to laugh at someone with contempt.",
+      "answer": true
+    },
+    [
+      "When Jack and Jill went to see The Notebook, Jill was surprised at Jacks obvious display of his LACHRYMOSITY. What was Jack doing?",
+      "crying",
+      "talking loudly",
+      "laughing",
+      "sleeping"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "A CHORTLE is an tool used to cut pastry dough.",
+      "answer": false
+    },
+    [
+      "The rancid meat attracted flies and maggots and wafting from it was a FETID odor. What is the meaning of fetid?",
+      "stinking",
+      "chemical",
+      "sweet",
+      "food"
+    ],
+    [
+      "The king required FEALTY from all his vassals. What does the word fealty mean?",
+      "allegiance",
+      "food",
+      "payment, rent",
+      "livestock"
+    ],
+    [
+      "The vegetable rhubarb is delicious but its leaves are poisonous. What did rhubarb originally mean?",
+      "root of the barbarian",
+      "edible poison",
+      "beware",
+      "poisoned ruby"
+    ],
+    [
+      "What modern slang term once meant a carnival worker who performed disgusting tasks such as biting off the heads of live chickens?",
+      "Geek",
+      "Nerd",
+      "Dork",
+      "Freak"
+    ],
+    [
+      "What is heavier a pound of bricks or a pound of feathers?",
+      "Their weight is equal",
+      "There is no way to tell",
+      "The feathers",
+      "The bricks"
+    ],
+    [
+      "A farmer had 20 sheep. All but 8 died. How many are still alive?",
+      "8",
+      "0",
+      "12",
+      "15"
+    ],
+    [
+      "There is a branch with 10 birds on it. I shot 2 of them and then 1 more. How many birds are left on the branch?",
+      "0",
+      "2",
+      "8",
+      "7"
+    ],
+    [
+      "Joe had 29 pairs of socks. How many socks did he have?",
+      "58",
+      "60",
+      "56",
+      "29"
+    ],
+    [
+      "One iPod can hold 950 songs and 3 movies. How many iPods of this model would one person have to buy to have 27 movies and 8550 songs?",
+      "9",
+      "8",
+      "10",
+      "7"
+    ],
+    [
+      "In an office building, there are 350 windows and half as many doors. How many doors are there in 3 office buildings?",
+      "525",
+      "500",
+      "550",
+      "575"
+    ],
+    [
+      "A monster had double the amount of eyes he had ears, triple the amount of ears he had legs, and had six legs. How many eyes did he have?",
+      "36",
+      "34",
+      "26",
+      "41"
+    ],
+    [
+      "If I had $654,987, how much change is that?",
+      "65,498,700 cents",
+      "66,345,200 cents",
+      "65,783,500 cents",
+      "65,577,200 cents"
+    ],
+    [
+      "Five years ago the sum of the age of a sister and a brother was 8. What will be the same sum in 5 years?",
+      "28",
+      "It will not change.",
+      "18",
+      "13"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "In a room, there can be two mothers and two daughters, three women in total.",
+      "answer": true
+    },
+    [
+      "A woman once said about a man, I am not his wife but this mans mother is the mother-in-law of my mother. What were the man and the woman?",
+      "A daughter and a father",
+      "A daughter and a grandfather",
+      "A brother and a sister",
+      "A mother and a son"
+    ],
+    [
+      "Marsha dug her FUNEREAL attire out of the closet. It consisted of a black dress and a black overcoat. What does funereal mean?",
+      "having to do with a funeral",
+      "monotoned",
+      "frumpy",
+      "oversized"
+    ],
+    [
+      "The newly blooming lavender was a HARBINGER of spring. It was beautiful and fragrant. What does harbinger mean?",
+      "a sign of things to come",
+      "an ode",
+      "rebirth",
+      "pleasant to the senses"
+    ],
+    [
+      "It wasnt accidental it was pure KISMET that Joey fell in love with Laura. What does kismet mean?",
+      "fate, destiny",
+      "contrived, forced",
+      "planned",
+      "a happy accident"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "A QUAGMIRE is a difficult or precarious situation.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "To ESCHEW something means to be attracted to it.",
+      "answer": false
+    },
+    [
+      "After a long walk, two sons and two fathers find three apples. Each of them has an apple and they all go their way. How is that possible?",
+      "they were a boy, his father and his grandfather",
+      "the sons were cousins",
+      "one of them had a hidden apple",
+      "the sons were twins"
+    ],
+    [
+      "The name of what is coded in the following: 86,smopuim?",
+      "the name of a software product",
+      "it does not mean anything",
+      "a NASA aircraft",
+      "a secret CIA project"
+    ],
+    [
+      "What number multiplied by 10 equals the square of the same number, times 5?",
+      "2",
+      "4",
+      "5",
+      "10"
+    ],
+    [
+      "Which term refers to a king or prince in India?",
+      "raja",
+      "haraj",
+      "majah",
+      "namaste"
+    ],
+    [
+      "There are 15 birds sitting on the branches of a tree. A hunter goes by and shoots 3 of them. How many birds are left on the tree?",
+      "0",
+      "12",
+      "10",
+      "3"
+    ],
+    [
+      "A fish costs a dollar and half a fish. How much do 5 fish cost?",
+      "$10",
+      "$20",
+      "$15",
+      "$5"
+    ],
+    [
+      "A father has seven sons, and each son has one sister. How many children does the father have?",
+      "8",
+      "15",
+      "9",
+      "14"
+    ],
+    [
+      "This is a gun dog breed which is subdivided into Springer, Cocker, Cavalier King Charles, etc.",
+      "Spaniel",
+      "Collie",
+      "Labrador",
+      "Alsatian"
+    ],
+    [
+      "What family of animals has species called Oryx, Duiker, Dik-dik and Impala?",
+      "Antelope",
+      "Llamas",
+      "Deer",
+      "Buffalo"
+    ],
+    [
+      "What is the only venomous snake native to the British Isles?",
+      "Adder",
+      "Fox Snake",
+      "Bog Viper",
+      "Pembrokeshire Whip-snake"
+    ],
+    [
+      "This majestic bird can be golden, bald and tawny. One of the species is a symbol of the United States of America.",
+      "Eagle",
+      "Cuckoo",
+      "Vulture",
+      "Owl"
+    ],
+    [
+      "What is the name of the white crystalline sugar found in wood and straw?",
+      "Xylose",
+      "Xylene",
+      "Xylem",
+      "Xenon"
+    ],
+    [
+      "What X-word means a colourless, flammable liquid ingredient used to make synthetic resins, dyes and insecticides?",
+      "Xylene",
+      "Xylose",
+      "Xylem",
+      "Xenon"
+    ],
+    [
+      "What plant tissue conducts water and mineral salts from its roots to other parts of the plant and also provides mechanical support?",
+      "Xylem",
+      "Xylose",
+      "Xylene",
+      "Xebec"
+    ],
+    [
+      "Which word refers to a colourless, odourless gaseous element that occurs in trace amounts in air?",
+      "Xenon",
+      "Xylose",
+      "Xanthene",
+      "Xylene"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Cold is faster than hot.",
+      "answer": false
+    },
+    [
+      "Its quarter past three. Of how many degrees is the angle formed by the hands of the clock at this moment?",
+      "7.5",
+      "180",
+      "15",
+      "0"
+    ],
+    [
+      "Charlie asked Margaret how old she was and she answered him: In two years I will be twice as old as I was five years ago. How old is she?",
+      "12",
+      "6",
+      "7",
+      "24"
+    ],
+    [
+      "A mother has 6 daughters and each of them has a brother. How many children are there?",
+      "7",
+      "6",
+      "12",
+      "10"
+    ],
+    [
+      "What is the next letter in the sequence O, T, T, F, F, S, S, E,?",
+      "N",
+      "O",
+      "T",
+      "E"
+    ],
+    [
+      "This dessert was created for and named after a famous ballet dancer in 1926.",
+      "Pavlova",
+      "Sara Lee Gateaux",
+      "Tiramisu",
+      "Rocky Road"
+    ],
+    [
+      "What food can be Chinese, Jerusalem and Globe?",
+      "Artichoke",
+      "Curry",
+      "Cracker",
+      "Pork"
+    ],
+    [
+      "This food is one of the most versatile and convenient. You can boil it, fry it, poach it, scramble it, use it in baking. What is it?",
+      "Egg",
+      "Sugar",
+      "Fish",
+      "Wheat"
+    ],
+    [
+      "If there are three pineapples and you take two, how many will you have?",
+      "2",
+      "1",
+      "0",
+      "3"
+    ],
+    [
+      "What letter should be added the group of letters P, N, N, E, S, O, R, H, E, T, and I to form a twelve-letter word that is related to blood?",
+      "Y",
+      "P",
+      "S",
+      "A"
     ]
   ],
   "cover": "art/math.webp",

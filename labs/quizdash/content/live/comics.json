@@ -1,0 +1,513 @@
+{
+  "id": "comics",
+  "title": "Comics",
+  "category": "Arts",
+  "color": "#a5e281",
+  "intro": "Recall the heroes, creators and publishers of comics.",
+  "examples": [
+    [
+      "According to their longtime nickname, what kind of \"duo\" are Batman & Robin?",
+      "Dynamic"
+    ],
+    [
+      "Who is the creator of the comic series \"The Walking Dead\"?",
+      "Robert Kirkman"
+    ]
+  ],
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    [
+      "Which one of these superhero teams appears in the Invincible comics?",
+      "Guardians of the Globe",
+      "Avengers",
+      "Justice League",
+      "Teenage Mutant Ninja Turtles"
+    ],
+    [
+      "What is the alter-ego of the DC comics character \"Superman\"?",
+      "Clark Kent",
+      "Bruce Wayne",
+      "Arthur Curry",
+      "John Jones"
+    ],
+    [
+      "When was Marvel Comics founded?",
+      "1939",
+      "1932",
+      "1951",
+      "1936"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Deadpool's identity is Slade Wilson.",
+      "answer": false
+    },
+    [
+      "In Black Hammer, what city did the heroes save from the Anti-God?",
+      "Spiral City",
+      "Mega-City One",
+      "Rockwood",
+      "Star City"
+    ],
+    [
+      "What's the race of Invincible's father?",
+      "Viltrumite",
+      "Kryptonian",
+      "Kree",
+      "Irken"
+    ],
+    [
+      "Which planet did Superman come from?",
+      "Krypton",
+      "Avalon",
+      "Xolnar",
+      "Starhaven"
+    ],
+    [
+      "Which universe crossover was introduced in the \"Sonic the Hedgehog\" comic issue #247?",
+      "Mega Man",
+      "Super Mario Brothers",
+      "Alex Kidd",
+      "Super Monkey Ball"
+    ],
+    [
+      "In \"Homestuck\" what is Dave Strider's guardian?",
+      "Bro",
+      "Becquerel",
+      "Doc Scratch",
+      "Halley"
+    ],
+    [
+      "In \"Homestuck\" the \"Kingdom of Darkness\" is also known as?",
+      "Derse",
+      "Skaia",
+      "Prospit",
+      "The Medium"
+    ],
+    [
+      "In Calvin and Hobbes, what is the name of Susie's stuffed rabbit?",
+      "Mr. Bun",
+      "Mr. Bunbun",
+      "Mr. Rabbit",
+      "Mr. Hoppy"
+    ],
+    [
+      "In Calvin and Hobbes, what is the name of the babysitter's boyfriend?",
+      "Charlie",
+      "Dave",
+      "Charles",
+      "Nathaniel"
+    ],
+    [
+      "Who wrote the Batman comic series \"The Killing Joke\"?",
+      "Alan Moore",
+      "Bill Finger",
+      "Frank Miller",
+      "Jerry Siegel"
+    ],
+    [
+      "In Marvel Comics, Taurus is the founder and leader of which criminal organization?",
+      "Zodiac",
+      "Scorpio",
+      "Tiger Mafia",
+      "The Union"
+    ],
+    [
+      "Who created Ultron of Earth-616?",
+      "Henry Pym",
+      "Amadeus Cho",
+      "Tony Stark",
+      "Reed Richards"
+    ],
+    [
+      "Which \"Green Arrow\" sidekick commonly wears a baseball cap?",
+      "Roy Harper",
+      "Black Canary",
+      "Emiko Queen",
+      "Dick Grayson"
+    ],
+    [
+      "The stuffed tiger in Calvin and Hobbes is named after what philosopher?",
+      "Thomas Hobbes",
+      "David Hobbes",
+      "John Hobbes",
+      "Nathaniel Hobbes"
+    ],
+    [
+      "What is the designation given to the Marvel Cinematic Universe?",
+      "Earth-199999",
+      "Earth-616",
+      "Earth-10005",
+      "Earth-2008"
+    ],
+    [
+      "What otherworldly land does Thor come from?",
+      "Asgard",
+      "Midgard",
+      "Jotunheim",
+      "Sovengarde"
+    ],
+    [
+      "In the Hellboy universe, who founded the BPRD?",
+      "Trevor Bruttenholm",
+      "Kate Corrigan",
+      "Johann Kraus",
+      "Benjamin Daimio"
+    ],
+    [
+      "In Calvin and Hobbes, what is the name of the principal at Calvin's school?",
+      "Mr. Spittle",
+      "Mr. Boreman",
+      "Mr. Spitling",
+      "Mr. Moe"
+    ],
+    [
+      "In \"Sonic the Hedgehog\" comic, who was the creator of Roboticizer?",
+      "Professor Charles the Hedgehog",
+      "Julian Robotnik",
+      "Ivo Robotnik",
+      "Snively Robotnik"
+    ],
+    [
+      "Who authored The Adventures of Tintin?",
+      "Hergé",
+      "E.P. Jacobs",
+      "Rin Tin Tin",
+      "Chic Young"
+    ],
+    [
+      "What is the real name of the \"Master Of Magnetism\" Magneto?",
+      "Max Eisenhardt",
+      "Charles Xavier",
+      "Pietro Maximoff",
+      "Johann Schmidt"
+    ],
+    [
+      "In Black Hammer, what dimension does Colonel Weird travel through?",
+      "Para-Zone",
+      "Hyperspace",
+      "Mirror Universe",
+      "Phantom Zone"
+    ],
+    [
+      "Who was the inspiration for Cuthbert Calculus in the Tintin series?",
+      "Auguste Picard",
+      "Jacques Piccard",
+      "Will Morris",
+      "J. Cecil Maby"
+    ],
+    [
+      "Which Batman sidekick is the son of Talia al Ghul?",
+      "Damian Wayne",
+      "Dick Grayson",
+      "Tim Drake",
+      "Jason Todd"
+    ],
+    [
+      "What's the name of Batman's parents?",
+      "Thomas & Martha",
+      "Joey & Jackie",
+      "Jason & Sarah",
+      "Todd & Mira"
+    ],
+    [
+      "What's the weakness of american vampires (Scott Snyder's American Vampire)?",
+      "Gold",
+      "Sunlight",
+      "Wood",
+      "Silver"
+    ],
+    [
+      "Which of these game-based comics were published in 2011 by DC Comics?",
+      "Infamous",
+      "Left 4 Dead: The Sacrifice",
+      "Prototype",
+      "Kane & Lynch"
+    ],
+    [
+      "What is the full first name of the babysitter in Calvin and Hobbes?",
+      "Rosalyn",
+      "Rose",
+      "Ruby",
+      "Rachel"
+    ],
+    [
+      "In what Homestuck Update was [S] Game Over released?",
+      "October 25th, 2014",
+      "April 13th, 2009",
+      "April 8th, 2012",
+      "August 28th, 2003"
+    ],
+    [
+      "Which Doom Patrol member was a later addition, first appearing in 1989?",
+      "Crazy Jane",
+      "Elast-Girl",
+      "Robotman",
+      "Negative Man"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "In the comic book \"Archie\", Betty is friends with Veronica because she is rich.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In the webcomic Homestuck, the first character introduced is Dave Strider.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The X-Men's Storm and Nightcrawler were originally planned to be characters in DC Comics' Legion of Super-Heroes.",
+      "answer": true
+    },
+    [
+      "This Marvel superhero is often called \"The man without fear\".",
+      "Daredevil",
+      "Thor",
+      "Wolverine",
+      "Hulk"
+    ],
+    [
+      "The main six year old protagonist in Calvin and Hobbes is named after what theologian?",
+      "John Calvin",
+      "Calvin Klein",
+      "Calvin Coolidge",
+      "Phillip Calvin McGraw"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The \"Pepe\" meme originated from a comic drawn by Matt Furie called \"Boy's Club\"?",
+      "answer": true
+    },
+    [
+      "Who is the second person to take up the mantle of Night Owl in the Watchmen graphic novel?",
+      "Daniel Dreiberg",
+      "Nelson Gardner",
+      "Hollis Mason",
+      "Adrian Veidt"
+    ],
+    [
+      "What was the name of the first Robin in the Batman comics?",
+      "Dick Grayson",
+      "Bruce Wayne",
+      "Jason Todd",
+      "Tim Drake"
+    ],
+    [
+      "What is Hellboy's true name?",
+      "Anung Un Rama",
+      "Right Hand of Doom",
+      "Ogdru Jahad",
+      "Azzael"
+    ],
+    [
+      "What is the name of the comic about a young boy, and a tiger who is actually a stuffed animal?",
+      "Calvin and Hobbes",
+      "Winnie the Pooh",
+      "Albert and Pogo",
+      "Peanuts"
+    ],
+    [
+      "In Bionicle, who was formerly a Av-Matoran and is now the Toa of Light?",
+      "Takua",
+      "Jaller",
+      "Vakama",
+      "Tahu"
+    ],
+    [
+      "What is the name of the main character in the webcomic Gunnerkrigg Court by Tom Siddell?",
+      "Antimony",
+      "Bismuth",
+      "Mercury",
+      "Cobalt"
+    ],
+    [
+      "What is Homestuck character Gamzee's last name?",
+      "Makara",
+      "Makera",
+      "Makare",
+      "Makrea"
+    ],
+    [
+      "Who was the first American Vampire (Scott Snyder's American Vampire)?",
+      "Skinner Sweet",
+      "Hattie Hargrove",
+      "Pearl Jones",
+      "James \"Jim\" Book"
+    ],
+    [
+      "Better known by his nickname Logan, what is Wolverine's birth name?",
+      "James Howlett",
+      "Logan Wolf",
+      "Thomas Wilde",
+      "John Savage"
+    ],
+    [
+      "Which of the following rings from the DC Comics' \"Lantern Corps\" are classified as Parasitic?",
+      "Indigo (Compassion)",
+      "Green (Willpower)",
+      "White (Life)",
+      "Yellow (Fear)"
+    ],
+    [
+      "In the Batman comics, by what other name is the villain Dr. Jonathan Crane known?",
+      "Scarecrow",
+      "Bane",
+      "Calendar Man",
+      "Clayface"
+    ],
+    [
+      "In the Marvel Universe, the planet of Svartalfheim is home to what race?",
+      "Dark Elves",
+      "Frost Giants",
+      "Kronans",
+      "Skrulls"
+    ],
+    [
+      "In the webcomic \"Ava's Demon\", what sin is \"Nevy Nervine\" based off of?",
+      "Envy",
+      "Sloth",
+      "Wrath",
+      "Lust"
+    ],
+    [
+      "Which pulp hero made appearances in Hellboy and BPRD comics before getting his own spin-off?",
+      "Lobster Johnson",
+      "Roger the Homunculus",
+      "The Spider",
+      "The Wendigo"
+    ],
+    [
+      "When Batman trolls the online chat rooms, what alias does he use?",
+      "JonDoe297",
+      "iAmBatman",
+      "BWayne13",
+      "BW1129"
+    ],
+    [
+      "What are the Three Virtues of Bionicle?",
+      "Unity, Duty, Destiny",
+      "Build, Play, Change",
+      "Work, Play, Live",
+      "Forge, Build, Fight"
+    ],
+    [
+      "What are the names of the two \"Canon fan trolls\" in \"Homestuck\"?",
+      "Mierfa Durgas and Nektan Whelan",
+      "The Wrycrown and Voksea Olkido",
+      "Aikter Frekik and Xagrai Ollomu",
+      "Grekei Ceknux and Riya Camacho"
+    ],
+    [
+      "What is the real hair colour of the mainstream comic book version (Earth-616) of Daredevil?",
+      "Blonde",
+      "Auburn",
+      "Brown",
+      "Black"
+    ],
+    [
+      "What year was the first San Diego Comic-Con?",
+      "1970",
+      "2000",
+      "1990",
+      "1985"
+    ],
+    [
+      "In the \"Archie\" comics, who was Jughead's first girlfriend?",
+      "Joani",
+      "Ethel",
+      "Debbi",
+      "Margret"
+    ],
+    [
+      "In the Hellboy universe, what was Abe Sapien's birth name?",
+      "Langdon Everett Caul",
+      "Lord Baltimore",
+      "Sir Edward Grey",
+      "Landis Pope"
+    ],
+    [
+      "In 1978, Superman teamed up with what celebrity, to defeat an alien invasion?",
+      "Muhammad Ali",
+      "Mike Tyson",
+      "Sylvester Stallone",
+      "Arnold Schwarzenegger"
+    ],
+    [
+      "In what year did the first \"The Walking Dead\" comic come out?",
+      "2003",
+      "2001",
+      "2006",
+      "1999"
+    ],
+    [
+      "When was the Garfield comic first published?",
+      "1978",
+      "1982",
+      "1973",
+      "1988"
+    ],
+    [
+      "In the Homestuck Series, what is the alternate name for the Kingdom of Lights?",
+      "Prospit",
+      "No Name",
+      "Golden City",
+      "Yellow Moon"
+    ],
+    [
+      "In Marvel comics, which of the following is not one of the infinity stones?",
+      "Energy",
+      "Time",
+      "Power",
+      "Soul"
+    ],
+    [
+      "Which of the following superheros did Wonder Woman NOT have a love interest in?",
+      "Green Arrow",
+      "Superman",
+      "Batman",
+      "Steve Trevor"
+    ],
+    [
+      "In the DC Comics 2016 reboot, Rebirth, which speedster escaped from the Speed Force after he had been erased from existance?",
+      "Wally West",
+      "Johnny Quick",
+      "Jay Garrick",
+      "Eobard Thawne"
+    ],
+    [
+      "The success of DC Comics' Swamp Thing, Sandman, and other books in a similar style, led to the creation of what new imprint in 1993?",
+      "Vertigo",
+      "Impact",
+      "New Universe",
+      "Red Circle"
+    ],
+    [
+      "In Pre-Super Genesis universe of \"Sonic the Hedgehog\" comic, what was the name of Sally Acorn's brother?",
+      "Elias Acorn",
+      "Maximillian Acorn",
+      "Alexis Acorn",
+      "Frederick Acorn"
+    ],
+    [
+      "Found in the Marvel Comics fictional universe, what is the name of the nearly indestructible metal that coats Wolverine's bones and claws?",
+      "Adamantium",
+      "Titanium",
+      "Vibranium",
+      "Carbonadium"
+    ],
+    [
+      "Which issue of the \"Sonic the Hedgehog\" comic did Scourge the Hedgehog make his first appearance?",
+      "Sonic the Hedgehog #11",
+      "Sonic Universe #32",
+      "Sonic the Hedgehog #161",
+      "Sonic the Hedgehog #47"
+    ]
+  ],
+  "community": true,
+  "cover": "art/comics.webp",
+  "credit": "Open book (Fluent Emoji 3D) by Microsoft Corporation (MIT)"
+}

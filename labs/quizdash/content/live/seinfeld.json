@@ -17,7 +17,11 @@
   ],
   "sources": [
     "https://en.wikipedia.org/wiki/Seinfeld",
-    "https://en.wikipedia.org/wiki/List_of_Seinfeld_episodes"
+    "https://en.wikipedia.org/wiki/List_of_Seinfeld_episodes",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/celebrities",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/general",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/newest",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/literature"
   ],
   "questions": [
     [
@@ -183,9 +187,85 @@
       "kind": "truefalse",
       "prompt": "Seinfeld aired its series finale in May 1998.",
       "answer": true
-    }
+    },
+    [
+      "How much did Larry David get for the sale of the syndication rights for his role of co-creator of Seinfeld?",
+      "$200 million",
+      "$10 million",
+      "$100 million",
+      "$50 million"
+    ],
+    [
+      "How many times was Larry David nominated for an Emmy award for his work on the Seinfeld series?",
+      "12",
+      "6",
+      "19",
+      "7"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Britney Spears first husband, to whom she was married for a short time, had the same name as one of the actors on Seinfeld.",
+      "answer": true
+    },
+    [
+      "Which statement about the birth of actor Jerry Seinfeld is true?",
+      "He was born on 29 April 1954 in Brooklyn, New York",
+      "He was born on 29 April 1954 in The Bronx, New York",
+      "He was born on 29 April 1954 in Flushing, New York",
+      "He was born on 29 April 1954 in Massepequa, Long Island"
+    ],
+    [
+      "On the TV series Seinfeld\" Jerry was very smitten with the character played by actress Debra Messing. What stood in Jerrys way?",
+      "She was married and anti-Semitic.",
+      "She was divorced three times.",
+      "She was not a very neat person.",
+      "She wanted Jerry to change his job."
+    ],
+    [
+      "Jane Leeves, who is famous for her roles on Frasier and Seinfeld, first worked for which comedian?",
+      "Benny Hill",
+      "Tom Hendra",
+      "Jerry Lewis",
+      "Flip Wilson"
+    ],
+    [
+      "This standup comedian became famous as the large Massachusetts man attacked by a mugger in the next to last episode of Seinfeld.",
+      "John Pinette",
+      "Eric Bana",
+      "John Caponera",
+      "Jimmy Pardo"
+    ],
+    [
+      "What are the names of George Costanzas parents on the TV show Seinfeld?",
+      "Frank and Estelle",
+      "Fred and Jean",
+      "Gene and Estelle",
+      "Fred and Harriet"
+    ],
+    [
+      "He was the luckless lawyer for Cosmo Kramer in Seinfeld.",
+      "Jackie Chiles",
+      "Jimmy Lee Cofield",
+      "Joey Chadwick",
+      "Johnny Childress"
+    ],
+    [
+      "What movie title was translated in China as I Am That Guy From Seinfeld So Its Acceptable for Straight People to Enjoy This Gay Movie?",
+      "Love! Valour! Compassion!",
+      "The Brothers Sinclair",
+      "Friends and Family",
+      "Homo Heights"
+    ],
+    [
+      "In the Seinfeld episode The Seven, this character revealed that he wanted to name his first child Seven.",
+      "George Costanza",
+      "George Steinbrenner",
+      "Jerry Seinfeld",
+      "Cosmo Kramer"
+    ]
   ],
   "cover": "art/seinfeld.webp",
   "landscape": true,
-  "credit": "Tom's Restaurant, Seinfeld.jpg by Wally Gobetz (CC BY 2.0)"
+  "credit": "Tom's Restaurant, Seinfeld.jpg by Wally Gobetz (CC BY 2.0)",
+  "community": true
 }

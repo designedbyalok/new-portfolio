@@ -44,14 +44,16 @@ export function Welcome(){
 
 export function Lobby({sort}) {
   return <>
-    <section className="hero"><Sunny/><div className="heroContent">
-      <div className="eyebrow"><Symbol name="Swords"/> 1v1 trivia</div>
-      <h1>Quick match</h1>
-      <p>7 mixed questions<span className="divider"> · </span><br className="narrow"/>10 seconds each</p>
-      <div className="actions"><Action action="quick" glyph="Zap" style="pill light">Play now</Action><Action action="invite" glyph="UserRoundPlus" style="pill glass">Invite friend</Action></div>
-    </div></section>
+    <section className="quick">
+      <div>
+        <div className="eyebrow"><Symbol name="Swords"/> 1v1 trivia</div>
+        <h2>Quick match</h2>
+        <p>7 mixed questions · 10 seconds each</p>
+      </div>
+      <div className="actions"><Action action="quick" glyph="Zap" style="pill light">Play</Action><Action action="invite" glyph="UserRoundPlus" style="pill glass">Invite</Action></div>
+    </section>
     <section className="topiclist">
-      <div className="line"><h2>Explore quizzes</h2><div className="tools"><Action action="sort" style="sort" glyph="ArrowUpDown">{sort}</Action><Action action="search" glyph="Search" aria-label="Search topics" style="round"/></div></div>
+      <div className="line"><h2>Topics</h2><div className="tools"><Action action="sort" style="sort" glyph="ArrowUpDown">{sort}</Action><Action action="search" glyph="Search" aria-label="Search topics" style="round"/></div></div>
       <div id="searchbox" hidden><input type="search" placeholder="Search all quizzes and categories" aria-label="Search topics"/></div>
       <div id="library"/>
     </section>
@@ -74,11 +76,17 @@ function TopicCard({id,profile,full,poster,compact}){
   </div>
 }
 
-function Shelf({label,ids,poster,profile,full}){
+function Shelf({label,ids,poster,profile,full,wrap}){
   if(!ids.length) return null
   return <section className="shelf">{label&&<h3>{label}</h3>}
-    <div className={'grid'+(poster?' covers':full?' full':'')}>{ids.map(id=><TopicCard key={id} {...{id,poster,profile,full}}/>)}</div>
+    <div className={'grid'+(poster?' covers':'')+(full?' full':'')+(wrap?' wrap':'')}>{ids.map(id=><TopicCard key={id} {...{id,poster,profile,full}}/>)}</div>
   </section>
+}
+
+/** A category page section. Poster cards only when every topic in it is a wide cover, and the grid wraps. */
+function TopicBlock({label,ids,profile}){
+  if(!ids.length) return null
+  return <Shelf label={label} ids={ids} poster={ids.every(id=>info[id].landscape)} profile={profile} wrap/>
 }
 
 /** One lobby row: a title, a line about what is in it, a preview of three topics and See all. */
@@ -100,21 +108,31 @@ export function Library({profile,sort='Recommended',category='All',filter='',ful
   if(full||filter.trim()||(category==='All'&&sort!=='Recommended'))return <Shelf ids={keys} label={filter.trim()?'Search results':''} profile={profile} full={full}/>
   if(category!=='All'){
     const g=groups.find(g=>g.title===category)
+    const wide=(g?.broad??[]).filter(id=>keys.includes(id))
+    const specific=g?keys.filter(id=>!wide.includes(id)):keys
+    const both=wide.length&&specific.length
     return <>
-      <div className="shelfHead page"><div><Action action="category:All" style="back" glyph="ArrowLeft">All quizzes</Action>
+      <div className="shelfHead page"><div><Action action="category:All" style="back" glyph="ArrowLeft">All topics</Action>
         <h3>{category==='Saved'?'Saved':g?.title??category}</h3><p>{category==='Saved'?'Topics you starred':g?.subtitle??''}</p></div></div>
       {sort==='Recommended'?<>
-        <Shelf ids={keys.filter(k=>info[k].landscape)} profile={profile} poster/>
-        <Shelf ids={keys.filter(k=>!info[k].landscape)} profile={profile}/>
+        <TopicBlock label={both?'Wide quizzes':''} ids={wide.length?wide:specific} profile={profile}/>
+        {both&&<TopicBlock label="Topics" ids={specific} profile={profile}/>}
       </>:<Shelf ids={keys} profile={profile}/>}
     </>
   }
   const recent=[...new Set((profile.history??[]).map(h=>h.topic))].filter(k=>info[k])
   const saved=keys.filter(k=>profile.saved?.includes(k))
+  const browse=grouped(keys)
   return <>
     <GroupRow title="Jump back in" subtitle="Topics you played recently" ids={recent} profile={profile}/>
     <GroupRow title="Saved" subtitle="Topics you starred" ids={saved} more="Saved" profile={profile}/>
-    {grouped(keys).map(g=><GroupRow key={g.title} title={g.title} subtitle={g.subtitle} ids={g.ids} more={g.title} profile={profile}/>)}
+    <section className="shelf">
+      <div className="shelfHead"><div><h3>Browse topics</h3><p>Pick a category, then the quiz you know.</p></div></div>
+      <div className="folders">{browse.map(g=>
+        <button type="button" className="folder" data-do={'category:'+g.title} key={g.title}>
+          <strong>{g.title}</strong><span>{g.subtitle}</span><small>{g.ids.length===1?'1 topic':g.ids.length+' topics'}</small>
+        </button>)}</div>
+    </section>
   </>
 }
 

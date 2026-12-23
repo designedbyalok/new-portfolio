@@ -101,6 +101,8 @@ test('open challenges pair with someone who already played; never with yourself'
   expect(b).toEqual({ id: a.id, seat: 1 })
   // Different length: no match.
   expect((await ch.create('max', { mode: 'open', topic: 'space', size: 7 })).seat).toBe(0)
+  // Different difficulty: no match.
+  expect((await ch.create('noor', { mode: 'open', topic: 'space', size: 5, difficulty: 'hard' })).seat).toBe(0)
   await expect(ch.join('max', a.id, {})).rejects.toThrow('already accepted')
 })
 

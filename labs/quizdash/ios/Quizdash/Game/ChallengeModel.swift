@@ -4,13 +4,13 @@ import Observation
 /// How a challenge screen was opened.
 enum ChallengeLaunch: Identifiable, Hashable {
     /// Start a new one. "friend" makes a link to share; "open" plays against the next person on the topic.
-    case create(mode: String, topic: String, size: Int)
+    case create(mode: String, topic: String, size: Int, difficulty: String)
     /// Open an existing challenge from a link or the lobby list.
     case open(String)
 
     var id: String {
         switch self {
-        case .create(let mode, let topic, let size): "new-\(mode)-\(topic)-\(size)"
+        case .create(let mode, let topic, let size, let difficulty): "new-\(mode)-\(topic)-\(size)-\(difficulty)"
         case .open(let id): id
         }
     }
@@ -45,11 +45,11 @@ final class ChallengeModel {
     func begin() async {
         do {
             switch launch {
-            case .create(let mode, let topic, let size):
+            case .create(let mode, let topic, let size, let difficulty):
                 self.topic = topic
                 self.size = size
                 let seat = try await ChallengeAPI.create(mode: mode, topic: topic, size: size,
-                                                         name: profile.displayName, avatar: profile.avatar)
+                                                         name: profile.displayName, avatar: profile.avatar, difficulty: difficulty)
                 id = seat.id
                 summary = try await ChallengeAPI.summary(seat.id)
                 await countdown()

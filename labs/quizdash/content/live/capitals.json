@@ -22,7 +22,12 @@
     "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
     "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/world",
     "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/geography",
-    "https://opentdb.com/api_config.php"
+    "https://opentdb.com/api_config.php",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/general",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/newest",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/people",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/rated",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/religion-faith"
   ],
   "questions": [
     [
@@ -622,6 +627,128 @@
       "Cleveland",
       "Chillicothe",
       "Cincinnati"
+    ],
+    [
+      "The capital of Mongolia is this city.",
+      "Ulaanbaatar",
+      "Davao",
+      "Islamabad",
+      "Quezon"
+    ],
+    [
+      "This Chinese city, the capital of Hubei province, lies at the confluence of the Yangtze River and Han River.",
+      "Wuhan",
+      "Xia Jong",
+      "Fujian",
+      "Shanghai"
+    ],
+    [
+      "Which of these cities is not a capital of a country in the European Union?",
+      "Zurich",
+      "Warsaw",
+      "Copenhagen",
+      "Lisbon"
+    ],
+    [
+      "This is the 3rd largest city in Germany and the capital of its largest state, Bavaria.",
+      "Munich",
+      "Hamburg",
+      "Nuremberg",
+      "Berlin"
+    ],
+    [
+      "By what name did Marco Polo call the capital of China, present-day Beijing?",
+      "Cambaluc",
+      "Canton",
+      "Peijing",
+      "Nahnjing"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Conakry is the capital of Turkey.",
+      "answer": false
+    },
+    [
+      "The largest gay and lesbian rights march took place in the capital of this country.",
+      "The US",
+      "The UK",
+      "Canada",
+      "France"
+    ],
+    [
+      "What is the capital city of Bahrain?",
+      "Manama",
+      "Niamey",
+      "Bahrain City",
+      "Muscat"
+    ],
+    [
+      "During the Cold War, which city was the capital of West Germany?",
+      "Bonn",
+      "Munich",
+      "West Berlin",
+      "Frankfurt"
+    ],
+    [
+      "What city is the capital of the European Union?",
+      "The EU has no official capital.",
+      "Brussels",
+      "Strasbourg",
+      "Luxembourg"
+    ],
+    [
+      "What city is the capital of the United Arab Emirates?",
+      "Abu Dhabi",
+      "Al Riyadh",
+      "Dauha",
+      "Dubai"
+    ],
+    [
+      "In January, 2010 a 7.0-magnitude earthquake devastated the capital of this country and caused the death of 230,000 people.",
+      "Haiti",
+      "Chile",
+      "Cuba",
+      "Jamaica"
+    ],
+    [
+      "What is the state capital of the U.S. state of Delaware?",
+      "Dover",
+      "Providence",
+      "Wilmington",
+      "Annapolis"
+    ],
+    [
+      "Which king of Israel captured Jerusalem and made it the capital of his kingdom?",
+      "David",
+      "Solomon",
+      "Saul",
+      "Josiah"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Cheyenne has served as the state capital of Wyoming since Wyoming established its statehood in 1890.",
+      "answer": true
+    },
+    [
+      "Which state capital also served as a capital of the Confederate States of America?",
+      "Richmond",
+      "Harrisburg",
+      "Albany",
+      "Atlanta"
+    ],
+    [
+      "This city is the capital of Armenia.",
+      "Yerevan",
+      "Ararat",
+      "Tbilisi",
+      "Baku"
+    ],
+    [
+      "What city is called The capital of the Negev (desert)?",
+      "Beer Sheva",
+      "Netanya",
+      "Haifa",
+      "Jaffa"
     ]
   ],
   "community": true

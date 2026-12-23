@@ -1,0 +1,762 @@
+{
+  "id": "baseball",
+  "title": "Baseball",
+  "category": "Sports",
+  "color": "#f28496",
+  "intro": "Step up to the plate for questions on ballparks, seasons and the World Series.",
+  "examples": [
+    [
+      "What is the oldest team in Major League Baseball?",
+      "Atlanta Braves"
+    ],
+    [
+      "What is the most common type of pitch thrown by pitchers in baseball?",
+      "Fastball"
+    ]
+  ],
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/sports",
+    "https://opentdb.com/api_config.php",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/celebrities",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/general",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/newest",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/people",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/rated",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/literature",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/for-kids",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/religion-faith",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/entertainment"
+  ],
+  "questions": [
+    [
+      "What MLB player won his 7th MVP Award in 2004?",
+      "Barry Bonds",
+      "Roy Campanella",
+      "Stan Musial",
+      "Mike Schmidt"
+    ],
+    [
+      "Which one of the following players reached the 200+ home run career mark?",
+      "Tim Wallach",
+      "Bo Jackson",
+      "John Kruk",
+      "Matt Nokes"
+    ],
+    [
+      "Where were the Dodgers playing before they moved to L.A.?",
+      "Brooklyn, NY",
+      "Newark, NJ",
+      "Sacramento, CA",
+      "Washington, DC"
+    ],
+    [
+      "How many total wins did Jack Billingham have as a Reds pitcher?",
+      "75",
+      "88",
+      "110",
+      "97"
+    ],
+    [
+      "The Detroit Tigers won the World Series in which of the following years?",
+      "1984",
+      "1972",
+      "1971",
+      "1983"
+    ],
+    [
+      "Which of these Georgia teams was the 1983 Little League World Series?",
+      "Marietta, Ga.",
+      "Atlanta, Ga.",
+      "Burns, Ga.",
+      "Roswell, Ga."
+    ],
+    [
+      "Jeff Bagwell was drafted by the Red Sox but started his career with which team?",
+      "Astros",
+      "Mets",
+      "Orioles",
+      "Phillies"
+    ],
+    [
+      "Who was the second Major League Baseball switch-hitter to hit 500 home runs?",
+      "Eddie Murray",
+      "Harmon Killebrew",
+      "Eddie Mathews",
+      "Mickey Mantle"
+    ],
+    [
+      "Which one of the following MLB veterans hit over 20 home runs in a single season?",
+      "J.T. Snow",
+      "Tim Raines",
+      "Keith Hernandez",
+      "Mark Grace"
+    ],
+    [
+      "In what year was Ted Williams inducted into The Major league Baseball Hall of Fame?",
+      "1965",
+      "1966",
+      "1964",
+      "1967"
+    ],
+    [
+      "For which college did Reggie Jackson play baseball?",
+      "Arizona State",
+      "Florida",
+      "UCLA",
+      "Texas"
+    ],
+    [
+      "Which of these baseball nicknames comes from a 1990 hit movie?",
+      "Hot Diggerty Dog",
+      "Pat the Bat",
+      "O-Dog",
+      "The Perfect Storm"
+    ],
+    [
+      "Who managed the Reds to the World Series victory in 1975?",
+      "Sparky Anderson",
+      "Danny Murtaugh",
+      "Jack McKeon",
+      "Bill Plummer"
+    ],
+    [
+      "What two teams played in the 1989 World Series?",
+      "As vs. Giants",
+      "As vs. Dodgers",
+      "Twins vs. Cardinals",
+      "As vs. Reds"
+    ],
+    [
+      "How many games are in a Major League Baseball season per team?",
+      "162",
+      "155",
+      "160",
+      "170"
+    ],
+    [
+      "Who won the MVP of the 1969 World Series?",
+      "Don Clendenon",
+      "Jerry Koosman",
+      "Cleon Jones",
+      "Al Weis"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Phil Rizzuto had his number 2 retired by the New York Yankees.",
+      "answer": false
+    },
+    [
+      "What pitcher pitched a no hitter on July 4th 1983?",
+      "Dave Righetti",
+      "Bill Sudakis",
+      "John Tudor",
+      "Bob Stanley"
+    ],
+    [
+      "Roy Campanella starred for the Brooklyn Dodgers during the 1950s at which position?",
+      "Catcher",
+      "Second Base",
+      "First Base",
+      "Designated Hitter"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The New York Mets are the single oldest baseball team team without a no hitter.",
+      "answer": false
+    },
+    [
+      "Which US team won the Little League World Series championship game in 1970?",
+      "Wayne, N. J.",
+      "Gary, IN.",
+      "Campbell, CA.",
+      "St. Petersburg, FL."
+    ],
+    [
+      "Which team won the 1993 Little League World Series?",
+      "Long Beach, Ca.",
+      "Norwalk, CT.",
+      "Houston, TX.",
+      "Birmingham, AL."
+    ],
+    [
+      "How many major league baseball teams did Babe Ruth play for?",
+      "3",
+      "2",
+      "4",
+      "5"
+    ],
+    [
+      "What is the cap insignia of the Los Angeles Dodgers?",
+      "A over L",
+      "D over L",
+      "T over A",
+      "A over D"
+    ],
+    [
+      "Which Hall of Fame pitcher was known as Rapid Robert?",
+      "Bob Feller",
+      "Bob Turley",
+      "Bob Esposito",
+      "Bob Miller"
+    ],
+    [
+      "What year did Major League Baseball start giving out the Rookie of the Year Award?",
+      "1947",
+      "1945",
+      "1949",
+      "1951"
+    ],
+    [
+      "Comedians Abbott and Costellos most famous routine is Whos on First?. Which is the only baseball position not mentioned in that routine?",
+      "Rightfield",
+      "Centerfield",
+      "Leftfield",
+      "Shortstop"
+    ],
+    [
+      "Richard Widmarks daughter was married to this baseball great.",
+      "Sandy Koufax",
+      "Roger Maris",
+      "Joe Dimaggio",
+      "Mark McGuire"
+    ],
+    [
+      "During his lifetime Bob Hope was part-owner of the Cleveland Indians baseball team and what NFL football team?",
+      "Los Angeles Rams",
+      "Cleveland Browns",
+      "Dallas Cowboys",
+      "San Diego Chargers"
+    ],
+    [
+      "Moe Berg was a professional baseball player, a catcher. Which one of these statements about him is correct?",
+      "He was an international spy.",
+      "He was the only catcher to catch three no hitters.",
+      "He was the last out in Don Larsens perfect game.",
+      "He was on base when Ruth hit home run number 60."
+    ],
+    [
+      "Who was baseball announcer Joe Garagiolas best friend in childhood?",
+      "Yogi Berra",
+      "Stan Musial",
+      "Red Barber",
+      "Chris Schenkel"
+    ],
+    [
+      "Where is the Baseball Hall of Fame located?",
+      "Cooperstown, N.Y",
+      "New York, NY",
+      "Hoboken, NJ",
+      "Canton, OH"
+    ],
+    [
+      "Which Major League Baseball pitcher was nicknamed, The Spaceman?",
+      "Bill Lee",
+      "Dennis Rodman",
+      "Bill Romanowski",
+      "Mark Fidrytch"
+    ],
+    [
+      "Who was the first Major League Baseball player born in what was then called Czechoslovakia?",
+      "Elmer Valo",
+      "Reno Bertoia",
+      "Ernie Orvitz",
+      "Andy Pafko"
+    ],
+    [
+      "What was the previous name of the Los Angeles Dodgers?",
+      "The Brooklyn Dodgers",
+      "The Kansas City Dodgers",
+      "The Bronx Dodgers",
+      "The Baltimore Dodgers"
+    ],
+    [
+      "Which of these is the last name of the two brothers who have each won the Cy Young Award given to the best Major League Baseball pitchers?",
+      "Perry",
+      "Niekro",
+      "Dean",
+      "Hernandez"
+    ],
+    [
+      "In 1915, the great American baseball player of the 1920s, Babe Ruth, hit his first home against which team?",
+      "The Yankees",
+      "The Red Stockings",
+      "The White Sox",
+      "The Red Sox"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The first African-American professional baseball player played for Oakland in 1916.",
+      "answer": true
+    },
+    [
+      "Who was the first professional athlete in baseball history to hit a home run and score a touchdown in the same week?",
+      "Jim Thorpe",
+      "Bo Jackson",
+      "Mel Hubbard",
+      "Deion Sanders"
+    ],
+    [
+      "In Major League Baseball, who was the first pitcher to win 200 games in his career?",
+      "A.G.Spaulding",
+      "Walter Johnson",
+      "Cy Young",
+      "Babe Ruth"
+    ],
+    [
+      "Who was the first pitcher in major league baseball history to strike out over 3000 batters but to have less than 1000 bases on balls?",
+      "Ferguson Jenkins",
+      "Don Newcombe",
+      "Sandy Koufax",
+      "Nolan Ryan"
+    ],
+    [
+      "Which of these famous baseball players became the first major league player to hit two grand slams in one game?",
+      "Tony Lazzeri",
+      "Babe Ruth",
+      "Lou Gehrig",
+      "Bobby Bonds"
+    ],
+    [
+      "This former baseball player, born in Donora, Pa, has 3630 hits in his career - 1815 hits at home and 1815 hits on the road.",
+      "Stan Musial",
+      "Frank Thomas",
+      "Ken Griffey, Jr.",
+      "Ken Griffey"
+    ],
+    [
+      "Which team won the second World Series between the National League and the American League?",
+      "New York Giants",
+      "Pittsburgh Pirates",
+      "Providence Grays",
+      "New York Metropolitans"
+    ],
+    [
+      "Who was the fourth baseball player to hit 600 home runs in the US major leagues (Babe Ruth, of course, was the first)?",
+      "Barry Bonds",
+      "Ken Griffey, Jr.",
+      "Willie Mays",
+      "Sammy Sosa"
+    ],
+    [
+      "In what year was the World Series first broadcast on radio?",
+      "1922",
+      "1932",
+      "1912",
+      "1942"
+    ],
+    [
+      "He was the first Major League Baseball manager to win a World Series in both the National and American Leagues.",
+      "Sparky Anderson",
+      "John McGraw",
+      "Jim Leyland",
+      "Joe Torre"
+    ],
+    [
+      "He was the first African-American pitcher in Major League Baseball.",
+      "Dan Bankhead",
+      "Larry Doby",
+      "Joe Black",
+      "Don Newcombe"
+    ],
+    [
+      "Who was the first Major League Baseball player to hit four homers in one game and three triples in another game?",
+      "Willie Mays",
+      "Mickey Mantle",
+      "Tris Speaker",
+      "Joe Dimaggio"
+    ],
+    [
+      "Which set of numbers is most significant to baseball?",
+      "3,4,9",
+      "1,83,26",
+      "9,13,26",
+      "1,7,17"
+    ],
+    [
+      "What does the term baseball diamond denote?",
+      "Baseball field",
+      "An award",
+      "A female baseball player",
+      "A title given to the greatest baseball players"
+    ],
+    [
+      "Which baseball pitcher pitched 11 perfect innings, only to lose the game in the 12th?",
+      "Harvey Haddix",
+      "Warren Sphan",
+      "Lew Burdette",
+      "Johnnie Sain"
+    ],
+    [
+      "The book The Boys of Summer tells the story of this baseball team.",
+      "The Brooklyn Dodgers",
+      "The New York Yankees",
+      "The Saint Louis Cardinals",
+      "The Boston Celtics"
+    ],
+    [
+      "Elmer Valo, a Major League Baseball player and coach, is one of the few American major leaguers born in this country.",
+      "The Czech Republic",
+      "Germany",
+      "Surinam",
+      "Serbia"
+    ],
+    [
+      "Imaginary Dead Baseball Players Live in My Cornfield is the Chinese title of this movie.",
+      "Field of Dreams",
+      "The Perfect Game",
+      "The Wizard of Oz",
+      "North by Northwest"
+    ],
+    [
+      "This Lithuanian American baseball player, son of immigrant parents, was born and raised in upstate New York. Who is he?",
+      "Johnny Podres",
+      "Darius Kasparaitis",
+      "Dainius Zubrus",
+      "Eddie Waitkus"
+    ],
+    [
+      "I wondered why the baseball kept getting bigger. Add the next 4-word sentence.",
+      "Then it hit me.",
+      "Then there was light.",
+      "It was a balloon.",
+      "It was an illusion."
+    ],
+    [
+      "What sport other than baseball did Bing Crosby have an interest in?",
+      "thoroughbred horse racing",
+      "basketball",
+      "football",
+      "tennis"
+    ],
+    [
+      "Who was the first Major League Baseball pitcher to strike out ten consecutive batters?",
+      "Tom Seaver",
+      "Ron Davis",
+      "Blake Stein",
+      "Nolan Ryan"
+    ],
+    [
+      "Although he played a year for the New York Yankees organization, he was a number one selection for the Baltimore Colts.",
+      "John Elway",
+      "Bo Jackson",
+      "George Rodgers",
+      "Deion Sanders"
+    ],
+    [
+      "New York Mets pitcher Tom Glavine began his baseball career with which team?",
+      "Atlanta Braves",
+      "Philadephia Philles",
+      "Boston Red Sox",
+      "New York Yankees"
+    ],
+    [
+      "Baseball Hall of Famer Ryne Sandburg is best known as a player for the Chicago Cubs. Where else did he play?",
+      "Philadelphia",
+      "Arizona and Tampa Bay",
+      "Atlanta and New York Yankees",
+      "Philadelphia and Atlanta"
+    ],
+    [
+      "Roger Clemens has played for which teams in his baseball career?",
+      "Toronto, Boston, New York Yankees, Houston",
+      "Philadelphia, New York Mets, Oakland",
+      "Houston, New York",
+      "Chicago White Sox, Texas, New York Yankees, Houston"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The Rookie Jock-Name of the Year award should go to Minnesota Twins pitcher Boof Bonser, especially because its his real name, too.",
+      "answer": true
+    },
+    [
+      "What was Joe DiMaggios uniform number retired by the Yankees in 1952?",
+      "5",
+      "52",
+      "1",
+      "3"
+    ],
+    [
+      "What uniform number did baseball player Johnny Bench wear while with the Reds?",
+      "5",
+      "14",
+      "15",
+      "10"
+    ],
+    [
+      "This Major League Baseball All-Team member made his personal record-breaking 500th home run in June 1960 at the Cleavland Stadium.",
+      "Ted Williams",
+      "Babe Ruth",
+      "Mell Ott",
+      "Mickey Mantle"
+    ],
+    [
+      "He was a right-handed pitcher for the Yankees, Athletics, Indians and Mets. In 1962 he was the World Series MVP and won the Babe Ruth Award.",
+      "Ralph Terry",
+      "Abner Terry",
+      "Terry Pritchard",
+      "Bill Terry"
+    ],
+    [
+      "Who was manager of the Boston Red Sox when they won their first World Series in over 90 years?",
+      "Terry Francona",
+      "Abner Terry",
+      "Terry Barr",
+      "Terry Baker"
+    ],
+    [
+      "In 1954 this first baseman was elected to the Baseball Hall of Fame.",
+      "Bill Terry",
+      "Terry Francis",
+      "Ron Terry",
+      "Abner Terry"
+    ],
+    [
+      "In 1945 Fidel Castro entered the University of Havana. Besides studying law there he played which position for the schools baseball team?",
+      "Left-handed pitcher",
+      "Right-handed pitcher",
+      "First base",
+      "Centerfield"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "At the end of the movie Major League, the team of misfits beats the New York Yankees to win the World Series.",
+      "answer": false
+    },
+    [
+      "What was the name of the former major league baseball great who managed the Rockford Peaches in the movie A League of Their Own?",
+      "Jimmy Dugan",
+      "Billy McIntyre",
+      "Jackie Coogan",
+      "Honus Wagner"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The best pitcher on the team in the movie The Bad News Bears was a girl who pitched right handed.",
+      "answer": true
+    },
+    [
+      "In the film Ferris Buellers Day Off, on their day off Ferris and his friends go to a baseball game, played at this stadium.",
+      "Wrigley Field",
+      "Soldier Field",
+      "Comiskey Park",
+      "Chicago Stadium"
+    ],
+    [
+      "Marilyn Monroe married this famous baseball star in January 1954, after a two-year courtship.",
+      "Joe DiMaggio",
+      "Frank Sinatra",
+      "Dean Martin",
+      "Tom Ewell"
+    ],
+    [
+      "The Peanuts characters played baseball frequently. Who isnt matched with their usual position?",
+      "Lucy - 1st base",
+      "Pig Pen - Third base",
+      "Schroeder - Catcher",
+      "Charlie Brown - Pitcher"
+    ],
+    [
+      "This former Major League Baseball player was the first pitcher to win a World Series game in three different decades.",
+      "Jim Palmer of the Orioles",
+      "Roger Clemens of the Red Sox",
+      "Sandy Koufax of the Dodgers",
+      "Whitey Ford of the Yankees"
+    ],
+    [
+      "This Major League Baseball player for the Detroit Tigers was given the nickname, The Bird.",
+      "Mark Fidrych",
+      "Bill Lee",
+      "Dennis Rodman",
+      "Bill Romanowski"
+    ],
+    [
+      "How many seasons did baseball player Hank Aaron spend with the Milwaukee Brewers?",
+      "2",
+      "5",
+      "1",
+      "0"
+    ],
+    [
+      "Which of these is one of the nicknames of baseball player George Herman Ruth, also known as Babe Ruth?",
+      "The Sultan of Swat",
+      "The Iron Horse",
+      "The Boston Menace",
+      "The Yankee menace"
+    ],
+    [
+      "What is the minimum number of baseball players, allowed on the field at one time?",
+      "10",
+      "9",
+      "11",
+      "8"
+    ],
+    [
+      "This team won its first World Series title in 1980.",
+      "Philadelphia Phillies",
+      "Colorado Rockies",
+      "Houston Astros",
+      "Kansas City Royals"
+    ],
+    [
+      "What team defeated the New York Yankees in the 1960 World Series?",
+      "Pittsburgh Pirates",
+      "Los Angeles Dodgers",
+      "San Francisco Giants",
+      "St. Louis Cardinals"
+    ],
+    [
+      "What National League pitcher threw a perfect game against the New York Mets on Fathers day in 1964?",
+      "Jim Bunning",
+      "Bob Gibson",
+      "Warren Spahn",
+      "Sandy Koufax"
+    ],
+    [
+      "What player was widely regarded as the best left-handed pitcher in the American League before he was switched to playing the outfield?",
+      "Babe Ruth",
+      "Joe Dimaggio",
+      "Al Simmons",
+      "Ty Cobb"
+    ],
+    [
+      "In what year did the Dodgers move to Los Angeles breaking Brooklyns collective heart?",
+      "1957",
+      "1955",
+      "1952",
+      "1960"
+    ],
+    [
+      "Who was the first baseball player to have his uniform number retired?",
+      "Lou Gehrig",
+      "Joe Dimaggio",
+      "Babe Ruth",
+      "Miller Huggins"
+    ],
+    [
+      "What was Joe Dimaggios nickname while playing with the Yankees?",
+      "The Yankee Clipper",
+      "The San Francisco Kid",
+      "The Coffee Man",
+      "The Yankee Smoothie"
+    ],
+    [
+      "How many times did the Yankees win consecutive World Series crowns, before the start of the new millennium?",
+      "6",
+      "4",
+      "7",
+      "2"
+    ],
+    [
+      "How many times did Babe Ruth win the American League MVP award?",
+      "1",
+      "4",
+      "3",
+      "2"
+    ],
+    [
+      "Who was the first baseball player to be named rookie of the year?",
+      "Jackie Robinson",
+      "Mickey Mantle",
+      "Barry Bonds",
+      "Babe Ruth"
+    ],
+    [
+      "What is the name of the Kansas City baseball team whose stadium the ka-tet pass on their journey in the novel Wizard and Glass?",
+      "Monarchs",
+      "Royals",
+      "Twisters",
+      "Eagles"
+    ],
+    [
+      "What was written on Allies left-handed baseball glove, one of the most significant symbols in the novel The Catcher in the Rye?",
+      "poems",
+      "the name of his first girlfriend",
+      "the titles of his favourite books",
+      "the names of his siblings"
+    ],
+    [
+      "In Stephen Kings novel The Girl Who Loved Tom Gordon, what position did Tom Gordon play for the Boston Red Sox?",
+      "relief picher",
+      "shortstop",
+      "catcher",
+      "right field"
+    ],
+    [
+      "What is the wooden stick used to hit a baseball called?",
+      "Baseball Bat",
+      "Baseball Wand",
+      "Baseball Raquet",
+      "Baseball Club"
+    ],
+    [
+      "What color is a major league baseball?",
+      "White",
+      "Green",
+      "Black",
+      "Blue"
+    ],
+    [
+      "What is it called when you hit a baseball out of the park?",
+      "Home Run",
+      "Stolen Base",
+      "Hat Trick",
+      "3 Pointer"
+    ],
+    [
+      "What do you wear on your hand when playing the field in baseball?",
+      "Baseball Glove",
+      "Baseball Helmet",
+      "Baseball Mittens",
+      "Baseball Shoes"
+    ],
+    [
+      "In baseball, what is the name of the player who squats behind the hitter and catches the ball?",
+      "Catcher",
+      "Short Stop",
+      "Manager",
+      "Pitcher"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "When you run the bases in baseball you should run from 3rd base to 1st base.",
+      "answer": false
+    },
+    [
+      "What is the player who throws the ball to the hitter called in baseball?",
+      "Pitcher",
+      "Coach",
+      "Catcher",
+      "Short Stop"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Baseball is usually played indoors.",
+      "answer": false
+    },
+    [
+      "Which of these great home run hitters was Jewish?",
+      "Hank Greenberg",
+      "Tony Gwynn",
+      "Jimmy Foxx",
+      "King Kong Keller"
+    ],
+    [
+      "What position did cartoon character Snoopy play in Charlie Browns Little League baseball team?",
+      "Short Stop",
+      "Pitcher",
+      "Catcher",
+      "First base"
+    ],
+    [
+      "Emmett Kelly took a year off from the stage and circus to serve as mascot for which baseball team?",
+      "Brooklyn Dodgers",
+      "Los Angeles Dodgers",
+      "Kansas City Royals",
+      "New York Mets"
+    ]
+  ],
+  "community": true,
+  "cover": "art/baseball.webp",
+  "credit": "Baseball (Fluent Emoji 3D) by Microsoft Corporation (MIT)"
+}

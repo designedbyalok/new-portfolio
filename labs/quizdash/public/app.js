@@ -21,7 +21,14 @@ function scene(active) {
 const sound = id => { if(profile.sound) chime(id) }
 let category='All'
 let profile = read(), tab = 'Play', sort = 'Recommended', filter = ''
-let topic = 'mixed', size = 7, pending, game, socket, deadline, reconnecting, retry, toastTimer
+let topic = 'mixed', size = 7, difficulty = 'climb', pending, game, socket, deadline, reconnecting, retry, toastTimer
+const difficulties = [['easy','Easy'],['medium','Medium'],['hard','Hard'],['climb','Climb']]
+const difficultyNote = () => ({
+  climb:'Questions start easy and get harder.',
+  easy:'Recognition questions, such as a capital, a language or a sport.',
+  medium:'A middle set, such as who made something or where a city is.',
+  hard:'Exact years, counts and dates.'
+})[difficulty]
 let readyCount, tickCount, joining = new URLSearchParams(location.search).get('room')
 const displayName = () => profile.name || 'Player'
 const toast = message => {
@@ -101,7 +108,9 @@ function choose(k) {
   modal(p.category,`${p.landscape?`<img alt="" class="wide-shot" src="/${p.cover}">`:''}<div class="selected ${p.landscape?'strip':''}"  style="--tone:${colors[k]}">${p.landscape?'':art(k)}<div class="grow"><h2>${title(k)}</h2>
     <small>Level ${lv.number} · ${lv.progress}/100 XP${p.spoilers?' · Spoilers':p.visual?' · Picture quiz':''}</small></div>${saveButton(k)}</div>
     <div class="line"><strong>Questions</strong><div class="segments">${[5,7,10].map(n=>btn('size:'+n,n,n===size?'active':'',`aria-pressed="${size===n}"`)).join('')}</div></div>
-    <p class="muted">10 seconds each. First correct answer wins the point.</p>
+    <div class="line"><strong>Difficulty</strong></div>
+    <div class="segments compact">${difficulties.map(([id,label])=>btn('difficulty:'+id,label,id===difficulty?'active':'',`aria-pressed="${id===difficulty}"`)).join('')}</div>
+    <p class="muted" id="difficultyNote">${difficultyNote()}</p>
     <div class="stack">${
     btn('start:random',icon('Globe')+'Find opponent','pill light')+btn('start:private',icon('UserRoundPlus')+'Invite friend')+btn('start:bot',icon('Bot')+'Practice with bot','link')}</div>`)
 }
@@ -127,7 +136,8 @@ function review(index) {
 function rules() {
   modal('How to play',`<article><h3>Choose a duel</h3>Quick match covers seven topics. Pick a topic for a focused match of 5, 7 or 10 questions. Find a live player, send a room link or practice with Dash.</article>
   <article><h3>Be first and be right</h3>You get ten seconds and one try per question. The first correct answer to reach the server wins one point. Tap a choice or use keys 1–4. For estimates, the closest guess within a quarter of the range wins. Tap items in sequence for ordering rounds. Equal scores end in a draw.</article>
-  <article><h3>Level up</h3>Every correct answer earns 10 XP for its topic, plus 5 if you win the point. Finish the match to save XP on this device. Each 100 XP unlocks a level.</article>${btn('close','Got it','pill light') }`)
+  <article><h3>Level up</h3>Every correct answer earns 10 XP for its topic, plus 5 if you win the point. Finish the match to save XP on this device. Each 100 XP unlocks a level.</article>
+  <article><h3>Difficulty</h3>Easy asks you to recognize something. Hard asks for an exact year, count or date. Climb starts easy and gets harder through the match. A live opponent is someone who picked the same setting.</article>${btn('close','Got it','pill light') }`)
 }
 
 const send = data => {
@@ -238,7 +248,15 @@ function connect(request) {
   }
 }
 setInterval(()=>{ if (game && !reconnecting) send({action:'ping'}) },25000)
-function start(mode) { connect({action:'create',mode,size,topic,seen:seenFor(profile,topic)}) }
+function start(mode) { connect({action:'create',mode,size,topic,difficulty,seen:seenFor(profile,topic)}) }
+function mixed() {
+  topic='mixed'
+  size=7
+  modal('Mixed topics',`<p>Take the seven-question challenge. Play against a friend, a live player or Dash.</p>
+    <div class="segments compact">${difficulties.map(([id,label])=>btn('difficulty:'+id,label,id===difficulty?'active':'',`aria-pressed="${id===difficulty}"`)).join('')}</div>
+    <p class="muted" id="difficultyNote">${difficultyNote()}</p>
+    <div class="stack">${btn('start:random','Find opponent','pill light')}${btn('start:private','Invite friend')}${btn('start:bot','Practice with bot','link')}</div>`)
+}
 let inviteOrigin = location.origin
 if (['localhost','127.0.0.1','[::1]'].includes(location.hostname)) {
   fetch('/lan').then(res=>res.json()).then(({address})=>{
@@ -551,13 +569,22 @@ document.addEventListener('click',e=>{
     case 'topic': size=7; choose(param); break
     case 'size':
       size=+param
-      for(const b of sheet.querySelectorAll('.segments button')) {
+      for(const b of sheet.querySelectorAll('[data-do^="size:"]')) {
         b.classList.toggle('active',b===button)
         b.setAttribute('aria-pressed',String(b===button))
       }
       break
-    case 'quick': topic='mixed';size=7;start('random');break
-    case 'invite': topic='mixed';size=7;start('private');break
+    case 'difficulty':
+      difficulty=param
+      for(const b of sheet.querySelectorAll('[data-do^="difficulty:"]')) {
+        const on=b.dataset.do==='difficulty:'+param
+        b.classList.toggle('active',on)
+        b.setAttribute('aria-pressed',String(on))
+      }
+      { const note=sheet.querySelector('#difficultyNote'); if(note) note.textContent=difficultyNote() }
+      break
+    case 'quick':
+    case 'invite': mixed(); break
     case 'start': start(param); break
     case 'practice': send({action:'practice'}); break
     case 'again': send({action:'again'}); break
@@ -619,9 +646,5 @@ if (joining || selected || params.has('play')) {
   history.replaceState(null,'',location.pathname)
   if(joining) join(joining,topics.includes(selected)?selected:params.has('n')?'mixed':'',size)
   else if(topics.includes(selected)) choose(selected)
-  else if(params.has('play')) {
-    topic='mixed'
-    size=7
-    modal('Mixed topics',`<p>Take the seven-question challenge. Play against a friend, a live player or Dash.</p><div class="stack">${btn('start:random','Find opponent','pill light')}${btn('start:private','Invite friend')}${btn('start:bot','Practice with bot','link')}</div>`)
-  }
+  else if(params.has('play')) mixed()
 }

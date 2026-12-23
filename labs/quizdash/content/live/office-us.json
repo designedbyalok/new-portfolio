@@ -17,7 +17,9 @@
   ],
   "sources": [
     "https://en.wikipedia.org/wiki/The_Office_(American_TV_series)",
-    "https://en.wikipedia.org/wiki/List_of_The_Office_(American_TV_series)_episodes"
+    "https://en.wikipedia.org/wiki/List_of_The_Office_(American_TV_series)_episodes",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/celebrities",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/general"
   ],
   "questions": [
     [
@@ -183,9 +185,24 @@
       "kind": "truefalse",
       "prompt": "Dunder Mifflin is based in Cleveland, Ohio.",
       "answer": false
-    }
+    },
+    [
+      "Steve Carell played the part of Michael Scott in the television series The Office. What type of show is it?",
+      "Mockumentary",
+      "Reality",
+      "Medical Drama",
+      "Soap Opera"
+    ],
+    [
+      "In The Office, what alias does Michael Scott often use?",
+      "Michael Scarn",
+      "Art Van der Lay",
+      "David Wallace",
+      "Sara Tesasdale"
+    ]
   ],
   "cover": "art/office-us.webp",
   "landscape": true,
-  "credit": "The Office US illustration by Quizdash (Original project art)"
+  "credit": "The Office US illustration by Quizdash (Original project art)",
+  "community": true
 }

@@ -1,5 +1,6 @@
 import {packs} from './packs'
 import type {Pack} from '../scripts/library'
+import {climbBand, rateDifficulty, type Difficulty, type DifficultyChoice} from './difficulty'
 
 export type Topic = string
 /** choice: pick one of four. truefalse: swipe true or false. estimate: slide to a number. order: tap items in order. */
@@ -24,28 +25,35 @@ export interface Question {
   tolerance?: number
   /** order: what the first and last positions mean, such as Closest and Farthest. */
   labels?: [string, string]
+  /** easy, medium, or hard. Set from the wording when the deck is built. */
+  difficulty: Difficulty
 }
 
 /** A player's answer. Which field is set depends on the question kind. */
 export type Pick = { choice?: number, value?: number, order?: number[], time: number } | null
 
-function normalize(topic: string, row: any): Question {
+/** A pack entry, as written in content/live and stored in questions.body. */
+export function normalize(topic: string, row: any): Question {
   if (Array.isArray(row)) {
     const [prompt, ...options] = row
-    return { topic, kind: 'choice', prompt, options }
+    return { topic, kind: 'choice', prompt, options, difficulty: rateDifficulty(prompt, options[0] ?? '') }
   }
   switch (row.kind) {
     case 'truefalse':
-      return { topic, kind: 'truefalse', prompt: row.prompt, options: ['True', 'False'], answer: row.answer ? 0 : 1 }
+      return { topic, kind: 'truefalse', prompt: row.prompt, options: ['True', 'False'], answer: row.answer ? 0 : 1,
+               difficulty: rateDifficulty(row.prompt, row.answer ? 'True' : 'False') }
     case 'estimate': {
       const step = row.step ?? 1
       return { topic, kind: 'estimate', prompt: row.prompt, options: [], answer: row.answer, min: row.min, max: row.max,
-               step, unit: row.unit ?? '', tolerance: row.tolerance ?? Math.max(step, Math.round((row.max - row.min) * 0.02)) }
+               step, unit: row.unit ?? '', tolerance: row.tolerance ?? Math.max(step, Math.round((row.max - row.min) * 0.02)),
+               difficulty: rateDifficulty(row.prompt, String(row.answer)) }
     }
     case 'order':
-      return { topic, kind: 'order', prompt: row.prompt, options: row.items, labels: row.labels ?? ['First', 'Last'] }
+      return { topic, kind: 'order', prompt: row.prompt, options: row.items, labels: row.labels ?? ['First', 'Last'],
+               difficulty: rateDifficulty(row.prompt, '') }
     default:
-      return { topic, kind: 'choice', prompt: row.prompt, options: row.options, image: row.image, alt: row.alt }
+      return { topic, kind: 'choice', prompt: row.prompt, options: row.options, image: row.image, alt: row.alt,
+               difficulty: rateDifficulty(row.prompt, row.options?.[0] ?? '') }
   }
 }
 
@@ -114,18 +122,31 @@ function deal(q: Question) {
  * Questions for a match. `kinds` lists the formats every player can answer; when more than
  * plain choice is allowed, one or two of the new formats are mixed in so each match has variety.
  */
-export function deck(topic: Topic, size:number, recent:string[] = [], kinds: Kind[] = CLASSIC) {
+const nearer = (band: Difficulty): Difficulty[] =>
+  band === 'easy' ? ['easy', 'medium', 'hard'] : band === 'hard' ? ['hard', 'medium', 'easy'] : ['medium', 'easy', 'hard']
+
+export function deck(topic: Topic, size:number, recent:string[] = [], kinds: Kind[] = CLASSIC, difficulty: DifficultyChoice = 'climb') {
   const order = topic==='mixed' ? mixedOrder() : [topic]
   const used = new Set<string>(), prior = new Set(recent)
   const allowed = (q: Question) => kinds.includes(q.kind)
-  const pickFrom = (pool: Question[]) => {
-    const fresh = pool.filter(q=>!prior.has(questionId(q)) && !prior.has(questionHash(q)))
-    const from = fresh.length ? fresh : pool
-    return from[Math.floor(Math.random()*from.length)]
+  const pickFrom = (pool: Question[], band: Difficulty) => {
+    const unused = pool.filter(q => !used.has(questionId(q)))
+    const unseen = (list: Question[]) => list.filter(q => !prior.has(questionId(q)) && !prior.has(questionHash(q)))
+    // Use a fresh question from the nearest band before repeating one the player has seen.
+    for (const pass of [unseen, (list: Question[]) => list]) {
+      for (const want of nearer(band)) {
+        const list = pass(unused.filter(q => q.difficulty === want))
+        if (list.length) return list[Math.floor(Math.random() * list.length)]
+      }
+    }
+    const rest = unseen(unused)
+    const list = rest.length ? rest : unused
+    return list[Math.floor(Math.random() * list.length)]
   }
   const chosen = Array.from({length:size},(_,i)=>{
-    const candidates = byTopic.get(order[i%order.length])!.filter(q=>allowed(q) && !used.has(questionId(q)))
-    const q = pickFrom(candidates)
+    const band = difficulty === 'climb' ? climbBand(i, size) : difficulty
+    const candidates = byTopic.get(order[i%order.length])!.filter(allowed)
+    const q = pickFrom(candidates, band)
     used.add(questionId(q))
     return q
   })
@@ -135,9 +156,10 @@ export function deck(topic: Topic, size:number, recent:string[] = [], kinds: Kin
     for (const i of shuffled([...chosen.keys()])) {
       if (have >= want) break
       if (chosen[i].kind !== 'choice') continue
-      const specials = byTopic.get(order[i % order.length])!.filter(q => q.kind !== 'choice' && allowed(q) && !used.has(questionId(q)))
-      if (!specials.length) continue
-      const q = pickFrom(specials)
+      const band = difficulty === 'climb' ? climbBand(i, size) : difficulty
+      const specials = byTopic.get(order[i % order.length])!.filter(q => q.kind !== 'choice' && allowed(q))
+      if (!specials.some(q => !used.has(questionId(q)))) continue
+      const q = pickFrom(specials, band)
       used.delete(questionId(chosen[i]))
       used.add(questionId(q))
       chosen[i] = q

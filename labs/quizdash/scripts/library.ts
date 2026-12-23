@@ -27,10 +27,15 @@ export async function coverPath(file:string,draft?:string) {
 async function art(file:string,draft?:string) {
   assert((await stat(await coverPath(file,draft))).size>0,'Empty art file')
 }
+/** What makes two entries the same question: the wording without punctuation, or the picture. */
+export function entryKey(entry:Entry):string {
+  if (!Array.isArray(entry) && !entry.kind) return (entry as any).image
+  return (Array.isArray(entry) ? entry[0] : entry.prompt).toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'')
+}
 export function validateEntry(entry:Entry, seen:Set<string>) {
   const prompt = Array.isArray(entry) ? entry[0] : entry.prompt
   assert(text(prompt) && prompt.length<=140,'Invalid or long prompt')
-  const key = Array.isArray(entry) || entry.kind ? prompt.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'') : (entry as any).image
+  const key = entryKey(entry)
   assert(!seen.has(key),'Duplicate question: '+key)
   seen.add(key)
   if (!Array.isArray(entry) && entry.kind === 'truefalse') {

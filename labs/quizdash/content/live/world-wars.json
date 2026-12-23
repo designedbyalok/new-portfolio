@@ -1,0 +1,826 @@
+{
+  "id": "world-wars",
+  "title": "The world wars",
+  "category": "World",
+  "color": "#a7ce8a",
+  "intro": "Place the campaigns, alliances and events of the two world wars in context.",
+  "examples": [
+    [
+      "What was the code name for the German invasion of the Soviet Union in WW2?",
+      "Operation Barbarossa"
+    ],
+    [
+      "When did the United States formally declare war on Japan, entering World War II?",
+      "December 8, 1941"
+    ]
+  ],
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/history",
+    "https://opentdb.com/api_config.php",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/celebrities",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/general",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/newest",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/people",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/rated",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/literature",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/hobbies",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/religion-faith",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/entertainment"
+  ],
+  "questions": [
+    [
+      "Which of these countries remained neutral during World War II?",
+      "Switzerland",
+      "United Kingdom",
+      "France",
+      "Italy"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "In World War II, Hawker Typhoons served in the Pacific theater.",
+      "answer": false
+    },
+    [
+      "The Battle of the Somme in World War I took place in which country?",
+      "France",
+      "Germany",
+      "Italy",
+      "Austria"
+    ],
+    [
+      "What was the name of the planned invasion of Japan towards the end of World War II?",
+      "Operation Downfall",
+      "Operation Boarding Party",
+      "Operation Ironclad",
+      "Operation Aflame"
+    ],
+    [
+      "What event marked the start of World War II?",
+      "Invasion of Poland (1939)",
+      "Invasion of Russia (1942)",
+      "Battle of Britain (1940)",
+      "Invasion of Normandy (1944)"
+    ],
+    [
+      "How long did World War II last?",
+      "6 years",
+      "4 years",
+      "5 years",
+      "7 years"
+    ],
+    [
+      "Which one of these countries was NOT in the Central Powers during WWI?",
+      "Spain",
+      "Austria-Hungary",
+      "Turkey",
+      "Germany"
+    ],
+    [
+      "How many women joined the United States Armed Services during World War II?",
+      "350,000",
+      "225,000",
+      "100,000",
+      "500,000"
+    ],
+    [
+      "Which day did World War I begin?",
+      "July 28",
+      "January 28",
+      "June 28",
+      "April 28"
+    ],
+    [
+      "Which one of these was not a beach landing site in the Invasion of Normandy?",
+      "Silver",
+      "Gold",
+      "Juno",
+      "Sword"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Theodore Roosevelt Jr. was the only General involved in the initial assault on D-Day.",
+      "answer": true
+    },
+    [
+      "During World War I, which nation's monarchs were blood related?",
+      "England, Germany, Russia",
+      "France, Russia, Germany",
+      "Serbia, Russia, Croatia",
+      "Germany, Spain, Austria"
+    ],
+    [
+      "Which WWII tank ace is credited with having destroyed the most tanks?",
+      "Kurt Knispel",
+      "Michael Wittmann",
+      "Walter Kniep",
+      "Otto Carius"
+    ],
+    [
+      "When was the \"Siege of Leningrad\" lifted during World War II?",
+      "January 1944",
+      "September 1943",
+      "November 1943",
+      "March 1944"
+    ],
+    [
+      "On which aircraft carrier did the Doolitte Raid launch from on April 18, 1942 during World War II?",
+      "USS Hornet",
+      "USS Enterprise",
+      "USS Lexington",
+      "USS Saratoga"
+    ],
+    [
+      "The main objective of the German operation \"Case Blue\" during World War II was originally to capture what?",
+      "Caucasus",
+      "Stalingrad",
+      "Crimea",
+      "Voronezh"
+    ],
+    [
+      "Which naval battle was considered the turning point of the Pacific Ocean Theater during World War 2?",
+      "Battle of Midway",
+      "Attack on Truk Island",
+      "Attack on Pearl Harbor",
+      "Battle of the Coral Sea"
+    ],
+    [
+      "Where did the biggest amphibious operation during WW2 take place?",
+      "Okinawa",
+      "Italy",
+      "Normandy",
+      "Africa"
+    ],
+    [
+      "What nickname did Erwin Rommel get during World War II?",
+      "Desert Fox",
+      "Stealth",
+      "The Mole",
+      "The African Liberator"
+    ],
+    [
+      "When did the Germans invade Yugoslavia and Greece during World War II?",
+      "1941",
+      "1939",
+      "1943",
+      "1999"
+    ],
+    [
+      "Where did the D-Day invasion occur?",
+      "Normandy",
+      "Cherbourg",
+      "Minsk",
+      "Warsaw"
+    ],
+    [
+      "Who led the Vichy regime in France during WWII?",
+      "Marshall Petain",
+      "General Jean Martine Dubois",
+      "General Lemoines",
+      "Henri Desqueres"
+    ],
+    [
+      "Which of the following names is a name of a French general during World War II?",
+      "Henri Giraud",
+      "Arnaud Giraud",
+      "Jean Giraud",
+      "Oliver Giraud"
+    ],
+    [
+      "What was the codename for the amphibious assault on Normandy, France on 6 June 1944?",
+      "Neptune",
+      "Husky",
+      "Torch",
+      "Avalanche"
+    ],
+    [
+      "When did the Allies capture Tobruk during World War II?",
+      "1942",
+      "1943",
+      "1939",
+      "1941"
+    ],
+    [
+      "When did the United States enter World War II?",
+      "1941",
+      "1942",
+      "1940",
+      "1943"
+    ],
+    [
+      "Until which event did the US remain neutral in the Second World War?",
+      "The Pearl Harbor attack",
+      "Operation Barbarossa",
+      "The Siege of Leningrad",
+      "The battle of Kursk"
+    ],
+    [
+      "What day in 1944 is referred to as D-Day?",
+      "June 6",
+      "August 2",
+      "June 10",
+      "May 9"
+    ],
+    [
+      "Which of these countries was not neutral during WWII?",
+      "Greece",
+      "Portugal",
+      "Spain",
+      "Switzerland"
+    ],
+    [
+      "Gregory Peck starred in this 1949 movie about the US Air Force in World War II and the effects of war on enlisted men.",
+      "Twelve OClock High",
+      "Below Us the War",
+      "A Wing and a Prayer",
+      "The Billy Mitchell Story"
+    ],
+    [
+      "In WWI, Newfoundland lost about how many of its young men?",
+      "25%",
+      "2%",
+      "10%",
+      "5%"
+    ],
+    [
+      "Why was Richard Widmark unable to serve in the military during WWII?",
+      "perforated eardrum",
+      "flat feet",
+      "asthma",
+      "poor eyesight"
+    ],
+    [
+      "In what movie did Christopher Walken play the role of a World War II veteran and father of Frank Abagnale, Jr.?",
+      "Catch Me If You Can",
+      "The Opportunists",
+      "Last Man Standing",
+      "The Funeral"
+    ],
+    [
+      "This movie, starring Lloyd Bridges, Humphrey Bogart and Rex Ingram, is about an allied tank crew that captures a German battalion in WWII.",
+      "Sahara",
+      "A Walk in the Sun",
+      "The Brave Ones",
+      "The Tank Crew"
+    ],
+    [
+      "What movie stars George Peppard as a WWI ace pilot?",
+      "The Blue Max",
+      "The Blue Baron",
+      "The Red Baron",
+      "The Black Knight"
+    ],
+    [
+      "This is the number of points outlined by president Woodrow Wilson for reconstructing a new Europe following World War I.",
+      "14",
+      "12",
+      "24",
+      "27"
+    ],
+    [
+      "Which company built the A6M, aka Zero -- the fighter aircraft that was used in the attack on Pearl Harbor?",
+      "Mitsubishi",
+      "Toshiba",
+      "Isuzu",
+      "Mikayashi"
+    ],
+    [
+      "Nicknamed Mighty Mo (or Big Mo), this Iowa-class battleship from the end of World War II was the last battleship built by the United States.",
+      "USS Missouri",
+      "USS Illinois",
+      "USS Idaho",
+      "USS Minnesota"
+    ],
+    [
+      "Which of the listed words links a World War II destroyer, the band Teenage Fanclub and a murderous clown called Pennywise?",
+      "King",
+      "Kendo",
+      "Kettle",
+      "Kiki"
+    ],
+    [
+      "Which battleship was used by the US Navy during World War II, the Korean War, and the Vietnam War?",
+      "USS New Jersey (BB-62)",
+      "USS Arizona (BB-39)",
+      "USS Missouri (BB-63)",
+      "USS Iowa (BB-61)"
+    ],
+    [
+      "Which of the following battles was not fought during World War Two?",
+      "Battle of Jutland",
+      "Battle of Guadalcanal",
+      "Battle of Kursk",
+      "Battle of Tobruk"
+    ],
+    [
+      "This United States Navy aircraft was used widely during the Second World War.",
+      "F4U Corsair",
+      "B17 Flying Fortress",
+      "F-5 Tiger",
+      "P47 Thunderbolt"
+    ],
+    [
+      "Clark Gable was in the Army Air Corps during World War II. Who signed his discharge papers?",
+      "Ronald Reagan",
+      "Hap Arnold",
+      "John Marshall",
+      "George Patton"
+    ],
+    [
+      "Which countrys blue division helped Germany on the Eastern front during WWII?",
+      "Spain",
+      "Turkey",
+      "Italy",
+      "Japan"
+    ],
+    [
+      "This bloody battle, a turning point in World War II, was won by the Soviets in 1943.",
+      "Battle of Stalingrad",
+      "Battle of Leningrad",
+      "Battle of Moscow",
+      "Battle of Kiev"
+    ],
+    [
+      "Which company built the Zero, the top Japanese fighter in World War Two?",
+      "Mitsubishi",
+      "Nissan",
+      "Tachikowa",
+      "Nakajima"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "During World War II, no Axis troops landed on any of the 48 American states.",
+      "answer": false
+    },
+    [
+      "Soon after WWII, this Opel model was transferred to the Soviet Union and formed the basis for the Soviet car Moskvitch 400/420.",
+      "Kadett",
+      "Arena",
+      "Vectra",
+      "Rekord"
+    ],
+    [
+      "What is the name of the British sitcom about the Home Guard during World War II?",
+      "Dads Army",
+      "McHales Navy",
+      "Fathers Flyboys",
+      "Pops Platoon"
+    ],
+    [
+      "When did Russia declare war against Japan during World War II?",
+      "Two days after the bombing of Hiroshima",
+      "The day after the Battle of Kursk",
+      "The day after the Battle of Stalingrad",
+      "Two days after Germany surrendered."
+    ],
+    [
+      "Which World War One battles were the first ever fought by the Australian and New Zealand Army Corps (ANZAC) as a joint force?",
+      "Gallipoli battles",
+      "Galicia battles",
+      "Ghent battles",
+      "Georgetown battles"
+    ],
+    [
+      "What novel by Kurt Vonnegut is based on real life World War II events, written from the perspective of characters?",
+      "Slaughterhouse-Five",
+      "Cats Cradle",
+      "Breakfast of Champions, or Goodbye Blue Monday",
+      "Hocus Pocus"
+    ],
+    [
+      "World War one broke out in 1914 but the US did not enter the war as a belligerent until what year?",
+      "1917",
+      "1921",
+      "1915",
+      "1919"
+    ],
+    [
+      "Who was the military commander of US Army forces in Europe in World War One?",
+      "John Pershing",
+      "Douglas MacArthur",
+      "Dwight Eisenhower",
+      "George Patton"
+    ],
+    [
+      "Captain America was a hero of World War 2 in the 1960s. He wakes up from a frozen state on board a submarine. What group found him?",
+      "The Avengers",
+      "Squadron Supreme",
+      "The Teen Titans",
+      "Justice league of America"
+    ],
+    [
+      "William Powells last starring role was as Doc in this Henry Fonda WWII movie.",
+      "Mister Roberts",
+      "Take One False Step",
+      "Crossroads",
+      "War and Peace"
+    ],
+    [
+      "The Treaty of Versailles was one of the peace treaties that ended this war.",
+      "WWI",
+      "Spanish-American War",
+      "Korean War",
+      "WWII"
+    ],
+    [
+      "This spy for the Soviet Union worked as a journalist in both Germany and Japan during WWII.",
+      "Richard Sorge",
+      "Kim Philby",
+      "Guy Burgess",
+      "Donald Duart Maclean"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "During WWII Errol Flynn tried to enlist in the US armed forces.",
+      "answer": true
+    },
+    [
+      "What movie, set in post-World War I Berlin, featured Marlene Dietrich in her last screen appearance?",
+      "Just a Gigolo",
+      "Rancho Notorious",
+      "Touch of Evil",
+      "The Monte Carlo Story"
+    ],
+    [
+      "Who was the Japanese admiral in command of the Pearl Harbor Task Force?",
+      "Admiral Nagumo",
+      "Admiral Togo",
+      "Admiral Yamamoto",
+      "Admiral Matsushita"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The Japanese used 4 carriers in the attack on Pearl Harbor.",
+      "answer": false
+    },
+    [
+      "Who was the army general in command of the Hawaiian Islands at the time of the Japanese attack on Pearl Harbor?",
+      "General Short",
+      "General Marshall",
+      "General Paton",
+      "General Long"
+    ],
+    [
+      "What nickname was placed on the Japanese torpedo used at Pearl Harbor?",
+      "Long Lance",
+      "Speedy Weapon",
+      "Divine Wind",
+      "Hirohito"
+    ],
+    [
+      "What French painter was invited to the Palace of Versailles to paint Marie Antoinette?",
+      "Élisabeth-Louise Vigée-Le Brun",
+      "William Hogarth",
+      "Jean-Baptiste van Loo",
+      "Francis Hayman"
+    ],
+    [
+      "Which movie set in World War II focuses on two snipers trying to kill each other during the Battle of Stalingrad?",
+      "Enemy at the Gates",
+      "Attack!",
+      "Across the Pacific",
+      "Air Force"
+    ],
+    [
+      "He led US troops in WWI.",
+      "John Pershing",
+      "Hugh Marlowe",
+      "Hugo Montenega",
+      "Richard Carlson"
+    ],
+    [
+      "Although he was not the Allied Supreme Commander, he commanded US troops who were to land on D-Day.",
+      "Omar Bradley",
+      "Charles Grapewine",
+      "Dwight David Eisenhower",
+      "George S. Patton"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Audie Murphy suffered from shell shock and battle fatigue for years after WWII.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Audie Murphy received the metal of honor for his bravery in World War I.",
+      "answer": false
+    },
+    [
+      "Which armed service did Tony Curtis join during World War II?",
+      "Navy",
+      "Army",
+      "Coast Guard",
+      "Air force"
+    ],
+    [
+      "This Canadian doctor is widely credited for the invention of the first gas mask, in response to German use of poison gas during World War I.",
+      "Cluny MacPherson",
+      "Charles Macintosh",
+      "Kokichi Mikimoto",
+      "Akhil Madhani"
+    ],
+    [
+      "The Leigh Light named after its inventor Humphry de Verde Leigh, is a type of what British military device from World War II?",
+      "Anti-submarine device",
+      "Anti-aircraft device",
+      "Antiradar device",
+      "Anti-tank device"
+    ],
+    [
+      "This World War 2 general rushed to Belgium to rescue the 101st airborn.",
+      "George S. Patton",
+      "Dwight D. Eisenhower",
+      "Chesty Puller",
+      "Douglas McArthur"
+    ],
+    [
+      "William of Normandy lived during what period of time?",
+      "1028 to 1087",
+      "1035 to 1087",
+      "1028 to 1066",
+      "1020 to 1070"
+    ],
+    [
+      "William, Duke of Normandy, married whom?",
+      "Matilda of Flanders",
+      "Jane Grey",
+      "Anne of Cleves",
+      "Jane Seymour"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Edward the Confessor of England tried to gain support from William, Duke of Normandy, prior to the Norman Conquest.",
+      "answer": true
+    },
+    [
+      "By which king was William of Normandy knighted?",
+      "The King of France",
+      "The King of England",
+      "The King of Normandy",
+      "The King of Spain"
+    ],
+    [
+      "What is the name of the decisive battle of the Conquest of Normandy?",
+      "Battle of Hastings",
+      "Battle of Pevensey",
+      "Battle for Stamford Bridge",
+      "Battle for the Throne of England"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "During World War II Ronald Reagan made training videos for the US Army Air Corps.",
+      "answer": true
+    },
+    [
+      "This man was appointed to the rare rank of General of the Swiss Army during World War II.",
+      "Henri Guisan",
+      "Ulrich Wille",
+      "Hans Herzog",
+      "Christophe Keckesis"
+    ],
+    [
+      "He was a Jewish teacher, dressed like a vagabond, who taught a small number of distinguished students in post-World War II Europe.",
+      "Monsieur Chouchani",
+      "Emmanuel Levinas",
+      "Alan Greenspan",
+      "Julio Iglesias"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "At the time William II of England was crowned king, Normandy was a part of England.",
+      "answer": false
+    },
+    [
+      "Tom Selleck played this President in Ike: Countdown to D-Day.",
+      "Dwight D. Eisenhower",
+      "Harry S Truman",
+      "Noah Webster",
+      "Franklin Delano Roosevelt"
+    ],
+    [
+      "As a young boy this senator from Hawaii helped the fallen during and after the attack on Pearl Harbor.",
+      "Daniel Inouye",
+      "Howard Baker",
+      "Henry Jackson",
+      "Robert Dole"
+    ],
+    [
+      "What famous person from WWI does Snoopy pretend to battle from the top of his dog house in the comic strip Peanuts?",
+      "Red Baron",
+      "Vladimir Lenin",
+      "Fritz Fischer",
+      "Woodrow Wilson"
+    ],
+    [
+      "According to the M*A*S*H series, what unit of the Army did Colonel Potter belong to during World War I?",
+      "Cavalry",
+      "Infantry",
+      "Fighter Pilot",
+      "Engineer"
+    ],
+    [
+      "In M*A*S*H, Colonel Potter had received a Purple Heart during World War II. How did he suffer his injury?",
+      "His still blew up",
+      "Bobming raid",
+      "Cavalry charge",
+      "A mine"
+    ],
+    [
+      "With glorious red hair and a striking figure, this Love Goddess was the World War ll pinup.",
+      "Rita Hayworth",
+      "Lucille Ball",
+      "Katharine Hepburn",
+      "Greta Garbo"
+    ],
+    [
+      "What was the name of the ballistic missile weapon first used in the Second World War?",
+      "V-2",
+      "M2",
+      "Heinkel 188",
+      "JS-8"
+    ],
+    [
+      "An estimated 62 million people lost their lives during World War II. Which country gave the most casualties?",
+      "Soviet Union",
+      "United Kingdom",
+      "Germany",
+      "Poland"
+    ],
+    [
+      "Which of these countries managed to stay neutral throughout the Second World War?",
+      "Switzerland",
+      "Bulgaria",
+      "Finland",
+      "Canada"
+    ],
+    [
+      "In which battle between Germans and Russians, the Germans had the largest number of military machinery during WWII?",
+      "Battle of Kursk",
+      "Battle of Smolensk",
+      "Battle of Lenino",
+      "Battle of Oder-Neisse"
+    ],
+    [
+      "Which Japanese Vice Admiral commanded the Japanese military planes during the attack on Pearl Harbor on December 7th, 1941?",
+      "Chuichi Nagumo",
+      "Jamaguchi Tamon",
+      "Anami Korechika",
+      "Suziki Kantaro"
+    ],
+    [
+      "How many nations altogether fought on the side of the Allies in the Battle of Normandy that took place on June 6th, 1944?",
+      "12",
+      "9",
+      "3",
+      "7"
+    ],
+    [
+      "Who was the US Naval Commander in charge at Pearl Harbor, at the time of the attack?",
+      "Husband Kimmel",
+      "Walter Short",
+      "William Bull Halsey",
+      "Chester Nimitz"
+    ],
+    [
+      "The outbreak of World War II began with the German invasion of which European country?",
+      "Poland",
+      "France",
+      "Finland",
+      "Hungary"
+    ],
+    [
+      "No, Im all man. I even fought in WWII. Of course, I was wearing womens undergarments under my uniform. (1994)",
+      "Ed Wood",
+      "Deathwatch",
+      "Donnie Brasco",
+      "Whats Eating Gilbert Grape"
+    ],
+    [
+      "The sinking of which British ocean liner played a role in the United States entry into World War I?",
+      "Lusitania",
+      "Poseidon",
+      "Titanic",
+      "Atlantis"
+    ],
+    [
+      "On this date, very often assumed as the formal beginning of World War II in Europe, Germany invaded Poland.",
+      "1 September 1939",
+      "1 October 1939",
+      "10 March 1940",
+      "15 November 1939"
+    ],
+    [
+      "A conflict between which two Asian countries became the Pacific part of the Second World War?",
+      "China and Japan",
+      "China and Vietnam",
+      "Japan and Iran",
+      "Vietnam and Japan"
+    ],
+    [
+      "The Manhattan Project, a scientific research project during World War II, was aimed at quickly creating what kind of weapon?",
+      "Atomic bomb",
+      "Hydrogen bomb",
+      "Jet-fighter",
+      "Submarine"
+    ],
+    [
+      "Operation Barbarossa was the largest invasion during World War II, whereby Germany attempted to occupy which country?",
+      "Russia",
+      "The United Kingdom",
+      "France",
+      "China"
+    ],
+    [
+      "The attack on Pearl Harbor, which took place in December 1941, was carried out by which Asian country?",
+      "Japan",
+      "Vietnam",
+      "Korea",
+      "China"
+    ],
+    [
+      "Which of the following territories was not severely bombed by the Anglo-American forces during World War II?",
+      "Yugoslavia",
+      "Hiroshima and Nagasaki",
+      "Tokyo",
+      "Dresden"
+    ],
+    [
+      "How many people are estimated to have died in World War II?",
+      "About 60 million",
+      "About 15 million",
+      "About 30 million",
+      "About 90 million"
+    ],
+    [
+      "Even though Japan had been fighting China since 1937, historians consider this date the start of World War II.",
+      "1 September 1939",
+      "1 October 1939",
+      "8 September 1939",
+      "15 October 1939"
+    ],
+    [
+      "Who was commander of the Japanese warplanes that carried out the attack on Pearl Harbor?",
+      "Chuichi Nagumo",
+      "Chiang Kai-shek",
+      "Nasakoto Yakata",
+      "Mao Zedong"
+    ],
+    [
+      "After World War II, Central and Eastern European communist countries formed which of the following organizations?",
+      "The Warsaw pact",
+      "The Communist Manifesto",
+      "Soviet Union of Eastern Republics",
+      "The League of Nations"
+    ],
+    [
+      "Which American author is popularly known as the chronicler of the Jazz Age - the period between World War I and World War II?",
+      "F. Scott Fitzgerald",
+      "Ernest Hemingway",
+      "John Dos Passos",
+      "John Steinbeck"
+    ],
+    [
+      "During World War II John Steinbeck worked as a war correspondent for this newspaper.",
+      "New York Herald Tribune",
+      "San Francisco Chronicle",
+      "The New York Times",
+      "Los Angeles Times"
+    ],
+    [
+      "He graduated from Harvard in 1916. He wrote The Enormous Room (1922) about a prison camp during WWI.",
+      "e.e. cummings",
+      "Gary Porter",
+      "Robert Frost",
+      "Ernest Hemingway"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Americas entry into World War Two led to a ban on sliced bread starting in August 1943.",
+      "answer": false
+    },
+    [
+      "Who was famous for saying We will fight the War [WWII] as if there were no White Paper and the White paper as if there were no war.?",
+      "David Ben-Gurion",
+      "Menachem Begin",
+      "Moshe Dayan",
+      "Golda Meir"
+    ],
+    [
+      "Which of the following fictional heroes is a World War II veteran?",
+      "Captain America",
+      "Batman",
+      "Captain Commando",
+      "Thor"
+    ],
+    [
+      "Who was Captain Americas sidekick during World War II?",
+      "Bucky",
+      "Miss America",
+      "Union Jack",
+      "Flag Boy,"
+    ]
+  ],
+  "community": true,
+  "cover": "art/world-wars.webp",
+  "credit": "Military helmet (Fluent Emoji 3D) by Microsoft Corporation (MIT)"
+}

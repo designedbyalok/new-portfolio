@@ -17,7 +17,11 @@
   "sources": [
     "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
     "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/sports",
-    "https://opentdb.com/api_config.php"
+    "https://opentdb.com/api_config.php",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/celebrities",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/general",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/newest",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/people"
   ],
   "questions": [
     [
@@ -860,6 +864,98 @@
       "France - Handball",
       "The USA - basketball",
       "Football - Mexico"
+    ],
+    [
+      "What was the name of the song that actor Jackie Chan recorded for the 2008 Summer Olympics?",
+      "We Are Ready",
+      "The Spirit",
+      "We Are The Champions",
+      "The Time Has Come"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Sydney hosted the Olympic Games in the year 1998.",
+      "answer": false
+    },
+    [
+      "What year did the United States boycott the International Olympic Games?",
+      "1980",
+      "1972",
+      "1976",
+      "1984"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The standing long jump and the standing high jump were once Olympic sports.",
+      "answer": true
+    },
+    [
+      "What does an Olympic fencing hopeful do at noon each day after he leaves the office?",
+      "goes out to lunge",
+      "goes out to lunch",
+      "nothing hes just epee hes free for an hour",
+      "tries to foil the rest of the workers"
+    ],
+    [
+      "In what sport was the largest number of records set at the 2012 Summer Olympics?",
+      "swimming",
+      "cycling",
+      "athletics",
+      "weightlifting"
+    ],
+    [
+      "Where were the 1936 Summer Olympics held?",
+      "Berlin",
+      "Athens",
+      "Moscow",
+      "London"
+    ],
+    [
+      "During which Olympics were swimming goggles first used?",
+      "1976 Montreal",
+      "1984 Los Angeles",
+      "1980 Moscow",
+      "1906 Athens"
+    ],
+    [
+      "Who is the first swimmer in history to have won eight gold medals in a single Olympics?",
+      "Michael Phelps",
+      "Ian Thorpe",
+      "Matt Biondi",
+      "Johnny Weissmuller"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Pavarottis last performance on stage was at the 2006 Winter Olympics in Turin.",
+      "answer": true
+    },
+    [
+      "This sports official, who served as the seventh President of the International Olympic Committee, died in April 2010.",
+      "Juan Antonio Samaranch",
+      "Michael Morris",
+      "Jacques Rogge",
+      "Pierre de Coubertin"
+    ],
+    [
+      "Where was Olympic track star Usain Bolt born?",
+      "Jamaica",
+      "Brazil",
+      "Zimbabwe",
+      "USA"
+    ],
+    [
+      "This heavy athlete, nicknamed The Iranian Hercules, lifted 263.5 kg (589.9 lb) at the 2000 Summer Olympics.",
+      "Hossein Rezza Zadeh",
+      "Mohamad Khatami",
+      "Hossein Barkhah",
+      "Hossein Tavakoli"
+    ],
+    [
+      "Which Dutch speed skater, postman by profession, set a world record at the 1976 Winter Olympics?",
+      "Piete Kleine",
+      "Sten Stensen",
+      "Hans van Helden",
+      "Dan Immerfall"
     ]
   ],
   "cover": "art/olympics.webp",

@@ -1,0 +1,692 @@
+{
+  "id": "cartoons",
+  "title": "Cartoons",
+  "category": "TV shows",
+  "color": "#ffa66b",
+  "intro": "Match the characters and shows from classic and modern cartoons.",
+  "spoilers": true,
+  "landscape": true,
+  "examples": [
+    [
+      "What was the name of the sea witch in the 1989 Disney film \"The Little Mermaid\"?",
+      "Ursula"
+    ],
+    [
+      "In South Park, what is Stan's surname?",
+      "Marsh"
+    ]
+  ],
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    [
+      "Which Teenage Mutant Ninja Turtle traditionally wears an orange bandana?",
+      "Michelangelo",
+      "Leonardo",
+      "Donatello",
+      "Raphael"
+    ],
+    [
+      "Who is Winnie the Pooh's gloomy donkey friend?",
+      "Eeyore",
+      "Piglet",
+      "Tigger",
+      "Kanga"
+    ],
+    [
+      "In the show \"Steven Universe\", who are the main two employees of The Big Donut?",
+      "Sadie and Lars",
+      "Steven and James",
+      "Erik and Julie",
+      "Bob and May"
+    ],
+    [
+      "What is Everest's favorite food in the Nickelodeon/Nick Jr. series \"PAW Patrol\"?",
+      "Liver",
+      "Chicken",
+      "Steak",
+      "Caribou"
+    ],
+    [
+      "Who voices for Ruby in the animated series RWBY?",
+      "Lindsay Jones",
+      "Tara Strong",
+      "Jessica Nigri",
+      "Hayden Panettiere"
+    ],
+    [
+      "Who created the Cartoon Network series \"Adventure Time\"?",
+      "Pendleton Ward",
+      "J. G. Quintel",
+      "Ben Bocquelet",
+      "Rebecca Sugar"
+    ],
+    [
+      "What is the name of the city that The Flintstones is based in?",
+      "Bedrock",
+      "Stoneville",
+      "Rockhampton",
+      "Boulder City"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "In the \"Shrek\" film franchise, Donkey is played by Eddie Murphy.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Bill Cipher in the show \"Gravity Falls\" is the good guy.",
+      "answer": false
+    },
+    [
+      "Which 'Family Guy' character got his own spin-off show in 2009?",
+      "Cleveland Brown",
+      "Glenn Quagmire",
+      "Joe Swanson",
+      "The Greased-up Deaf Guy"
+    ],
+    [
+      "The song 'Little April Shower' features in which Disney cartoon film?",
+      "Bambi",
+      "Cinderella",
+      "Pinocchio",
+      "The Jungle Book"
+    ],
+    [
+      "What is the relationship between Rick and Morty in the show \"Rick and Morty\"?",
+      "Grandfather and Grandson",
+      "Father and Son",
+      "Best Friends",
+      "Crimefighting Partners"
+    ],
+    [
+      "Wendy O. Koopa appeared in the Super Mario DIC Cartoons, but what was she known as?",
+      "Kootie Pie",
+      "Sweetie Pie",
+      "Wendy Pie",
+      "Honey Pie"
+    ],
+    [
+      "Who created the Cartoon Network series \"Regular Show\"?",
+      "J. G. Quintel",
+      "Ben Bocquelet",
+      "Pendleton Ward",
+      "Rebecca Sugar"
+    ],
+    [
+      "What type of animal is Disney's Bambi?",
+      "Deer",
+      "Elephant",
+      "Wolf",
+      "Mouse"
+    ],
+    [
+      "Which cartoon family lives in 742 Evergreen Terrace, Springfield USA?",
+      "The Simpsons",
+      "The Hills",
+      "The Flintstones",
+      "The Griffins"
+    ],
+    [
+      "What is the surname of one of the male teachers in the BBC series Postman Pat?",
+      "Pringle",
+      "Walker",
+      "Dorito",
+      "Lays"
+    ],
+    [
+      "In the Pixar film, \"Toy Story\" what was the name of the child who owned the toys?",
+      "Andy",
+      "Edward",
+      "Danny",
+      "Matt"
+    ],
+    [
+      "What is Dipper's real name from \"Gravity Falls\"?",
+      "Mason Pines",
+      "Mable Pines",
+      "Jason Pines",
+      "Mark Pines"
+    ],
+    [
+      "What is the name of Sid's dog in \"Toy Story\"?",
+      "Scud",
+      "Buster",
+      "Whiskers",
+      "Mr. Jones"
+    ],
+    [
+      "In \"The Amazing World of Gumball\", who is the principal of Elmore Junior High?",
+      "Principal Brown",
+      "Principal Small",
+      "Principal Brawn",
+      "Principal Simeon"
+    ],
+    [
+      "Adam West was the mayor of which cartoon town?",
+      "Quahog",
+      "Springfield",
+      "South Park",
+      "Langley Falls"
+    ],
+    [
+      "In the Dreamworks animated movie \"Madagascar,\" who voices Maurice the lemur?",
+      "Cedric the Entertainer",
+      "Jack Black",
+      "Sacha Baron Cohen",
+      "Chris Rock"
+    ],
+    [
+      "What is the standard frame rate for animation?",
+      "24 FPS",
+      "12 FPS",
+      "30 FPS",
+      "60 FPS"
+    ],
+    [
+      "Which \"Toy Story\" character was voiced by Don Rickles?",
+      "Mr. Potato Head",
+      "Slinky Dog",
+      "Hamm",
+      "Rex"
+    ],
+    [
+      "In the animated series RWBY, what is the name of the weapon used by Weiss Schnee?",
+      "Myrtenaster",
+      "Gambol Shroud",
+      "Crescent Rose",
+      "Ember Celica"
+    ],
+    [
+      "The stop motion comedy show \"Robot Chicken\" was created by which of the following?",
+      "Seth Green",
+      "Seth MacFarlane",
+      "Seth Rogen",
+      "Seth Rollins"
+    ],
+    [
+      "What is the cartoon character, Andy Capp, known as in Germany?",
+      "Willi Wakker",
+      "Dick Tingeler",
+      "Helmut Schmacker",
+      "Rod Tapper"
+    ],
+    [
+      "Who voiced Finn in Adventure Time?",
+      "Jeremy Shada",
+      "Nolan North",
+      "John DiMaggio",
+      "Tom Kenny"
+    ],
+    [
+      "What is Scooby-Doo's real name?",
+      "Scoobert",
+      "Scooter",
+      "Scrappy",
+      "Shooby"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Blue Danube was one of the musical pieces featured in Disney's 1940's film Fantasia.",
+      "answer": false
+    },
+    [
+      "Nickelodeon is owned by what parent company?",
+      "Viacom",
+      "CBS",
+      "FOX",
+      "ABC"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Nickelodeon rejected the pilot to Adventure Time.",
+      "answer": true
+    },
+    [
+      "Who is the \"dumb blonde\" character in Nickelodeon's \"The Loud House\"?",
+      "Leni",
+      "Luan",
+      "Luna",
+      "Lincoln"
+    ],
+    [
+      "Which city did Anger berate for ruining pizza in \"Inside Out\"?",
+      "San Francisco",
+      "Minnesota",
+      "Washington",
+      "California"
+    ],
+    [
+      "What animated internet character is known to answer emails with his boxing gloves?",
+      "Strong Bad",
+      "Strong Sad",
+      "Strong Mad",
+      "Strong Glad"
+    ],
+    [
+      "Who is the only voice actor to have a speaking part in all of the Disney Pixar feature films?",
+      "John Ratzenberger",
+      "Tom Hanks",
+      "Dave Foley",
+      "Geoffrey Rush"
+    ],
+    [
+      "In My Little Pony, what is the name of Applejack's younger sister?",
+      "Apple Bloom",
+      "Red Delicious",
+      "Apple Sweets",
+      "Apple Fritter"
+    ],
+    [
+      "In \"Avatar: The Last Airbender\", which element does Aang begin to learn after being defrosted?",
+      "Water",
+      "Air",
+      "Earth",
+      "Fire"
+    ],
+    [
+      "What is the name of the creatures that the protagonists of the webshow RWBY fight against?",
+      "Grimm",
+      "Reavers",
+      "Heartless",
+      "Dark Ones"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Waylon Smithers from \"The Simpsons\" was originally black when he first appeared in the series.",
+      "answer": true
+    },
+    [
+      "What was the first Disney movie to use CGI?",
+      "The Black Cauldron",
+      "Tron",
+      "Toy Story",
+      "Fantasia"
+    ],
+    [
+      "In the 1993 Disney animated series \"Bonkers\", what is the name of Bonker's second partner?",
+      "Miranda Wright",
+      "Dick Tracy",
+      "Eddie Valiant",
+      "Dr. Ludwig von Drake"
+    ],
+    [
+      "In The Simpsons, which war did Seymour Skinner serve in the USA Army as a Green Beret?",
+      "Vietnam War",
+      "World War 2",
+      "World War 1",
+      "Cold War"
+    ],
+    [
+      "Which Sanrio character was introduced in 1996?",
+      "Pompompurin",
+      "My Melody",
+      "Badtz-Maru",
+      "Kerropi"
+    ],
+    [
+      "In \"The Simpsons\", where did Homer and Marge first meet?",
+      "At Summer Camp",
+      "At High School",
+      "At Church",
+      "At 742 Evergreen Terrace"
+    ],
+    [
+      "When did the last episode of \"Futurama\" air before returning in 2023?",
+      "September 4, 2013",
+      "December 25, 2010",
+      "March 28, 1999",
+      "November 4, 2021"
+    ],
+    [
+      "What was the number on Gerald's shirt in \"Hey Arnold!\"?",
+      "33",
+      "88",
+      "38",
+      "83"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Nutcracker Suite was one of the musical pieces featured in Disney's 1940's film Fantasia.",
+      "answer": true
+    },
+    [
+      "What Cartoon Network show aired its first episode on November 4th, 2013?",
+      "Steven Universe",
+      "Regular Show",
+      "Adventure Time",
+      "The Amazing World of Gumball"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Donald Duck played the role of Bob Cratchit in Disney's 1983 adaptation of A Christmas Carol.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Night on Bald Mountain was one of the musical pieces featured in Disney's 1940's film Fantasia.",
+      "answer": true
+    },
+    [
+      "In \"SpongeBob SquarePants\", what is the name of Sandy Cheek's place of residence?",
+      "Sandy's Treedome",
+      "\"The Dome\"",
+      "Sandy's Bubble",
+      "Auquatic Reseach Centre"
+    ],
+    [
+      "How many episodes were in season five of Samurai Jack?",
+      "10",
+      "12",
+      "11",
+      "13"
+    ],
+    [
+      "Which Hanna-Barbera cartoon character travelled with a canine companion named Beegle Beagle?",
+      "Grape Ape",
+      "Boss Gator",
+      "Wally Gator",
+      "Yogi Bear"
+    ],
+    [
+      "Before becoming the Autobot leader, Optimus Prime was known by what name on Cybertron?",
+      "Orion Pax",
+      "Long Haul",
+      "P-138",
+      "Teletran-1"
+    ],
+    [
+      "What is the name of Ruby Rose's weapon from RWBY?",
+      "Crescent Rose",
+      "Thorned Rosebud",
+      "Magnhild",
+      "Crooked Scythe"
+    ],
+    [
+      "The character White Diamond from Steven Universe, is voiced by who?",
+      "Christine Ebersole",
+      "Ellen McLain",
+      "Aly Michalka",
+      "Rihanna"
+    ],
+    [
+      "Which of these is NOT a catchphrase used by Rick Sanchez in the TV show \"Rick and Morty\"?",
+      "Slam dunk, nothing but net!",
+      "Hit the sack, Jack!",
+      "Rikki-Tikki-Tavi, biatch!",
+      "Wubba-lubba-dub-dub!"
+    ],
+    [
+      "Who created \"RWBY\"?",
+      "Monty Oum",
+      "Miles Luna",
+      "Kerry Shawcross",
+      "Shane Newville"
+    ],
+    [
+      "In the \"Star Wars\" universe, what species is Grand Admiral Thrawn?",
+      "Chiss",
+      "Gungans",
+      "Pantorans",
+      "Twi'lek"
+    ],
+    [
+      "What was the release date of the first episode of \"The Powerpuff Girls\"?",
+      "November 18, 1998",
+      "June 25, 1999",
+      "July 28, 2000",
+      "April 14, 2001"
+    ],
+    [
+      "Which of these characters from \"SpongeBob SquarePants\" is not a squid?",
+      "Gary",
+      "Orvillie",
+      "Squidward",
+      "Squidette"
+    ],
+    [
+      "Who voice acted the character Hiccup in the movie \"How to Train Your Dragon\"?",
+      "Jay Baruchel",
+      "Jack Brauchel",
+      "John Powell",
+      "Gerard Butler"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Snagglepuss was part of the Yogi Yahooies in the 1977 show Scooby's All-Star Laff-a-Lympics.",
+      "answer": false
+    },
+    [
+      "In \"Gravity Falls\", what does Quentin Trembley do when he is driven out from the White House?",
+      "Eat a salamander and jump out the window.",
+      "Leave in peace.",
+      "Jump out the window.",
+      "Release 1,000 captive salamanders into the white house."
+    ],
+    [
+      "In \"Rick and Morty\", from which dimension do Rick and Morty originate from?",
+      "C-137",
+      "J1977",
+      "C-136",
+      "C500-a"
+    ],
+    [
+      "Which of the following is not a Flintstones character?",
+      "Lord Rockingham IX",
+      "Rockhead Slate",
+      "The Great Gazoo",
+      "Barney Rubble"
+    ],
+    [
+      "Which cartoon family lives in 31 Spooner Street, Quahog, Rhode Island USA?",
+      "The Griffins",
+      "The Simpsons",
+      "The Jetsons",
+      "The Hills"
+    ],
+    [
+      "In the web-comic Homestuck, what is the name of the game the 4 kids play?",
+      "Sburb",
+      "Homesick",
+      "Husslie",
+      "Hiveswap"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The first ever episode of Family Guy, \"Death Has A Shadow,\" aired on January 1st, 2002.",
+      "answer": false
+    },
+    [
+      "In \"Gravity Falls\", the character Bill Cipher remarks that \"the universe is what?\"",
+      "A hologram",
+      "An illusion",
+      "A simulation",
+      "Corrupting"
+    ],
+    [
+      "Which of the following did not feature in the cartoon 'Wacky Races'?",
+      "The Dragon Wagon",
+      "The Bouldermobile",
+      "The Crimson Haybailer",
+      "The Compact Pussycat"
+    ],
+    [
+      "Which of these is NOT a Disney cartoon character?",
+      "Daffy Duck",
+      "Donald Duck",
+      "Daisy Duck",
+      "Scrooge McDuck"
+    ],
+    [
+      "What was the name of Jonny's pet dog in The Adventures of Jonny Quest?",
+      "Bandit",
+      "Lucky",
+      "Rocky",
+      "Max"
+    ],
+    [
+      "Who played Stan's dog in the South Park episode \"Big Gay Al's Big Gay Boat Ride\"?",
+      "George Clooney",
+      "Jay Leno",
+      "Matt Stone",
+      "Robert Smith"
+    ],
+    [
+      "What town was \"Springfield\" from \"The Simpsons\" originally named after?",
+      "Springfield, Oregon",
+      "Springfield, Missouri",
+      "Springfield, Illinois",
+      "Springfield, Massachusetts"
+    ],
+    [
+      "In the show \"Foster's Home For Imaginary Friends\", which character had an obsession with basketball?",
+      "Wilt",
+      "Coco",
+      "Mac",
+      "Cheese"
+    ],
+    [
+      "Butters Stotch, Pip Pirrup, and Wendy Testaburger are all characters in which long running animated TV series?",
+      "South Park",
+      "The Simpsons",
+      "Family Guy",
+      "Bob's Burgers"
+    ],
+    [
+      "Which one of these cartoon characters is NOT voiced by Rob Paulsen?",
+      "Max Tennyson (Ben 10)",
+      "Carl Wheezer (Jimmy Neutron)",
+      "Yakko Warner (Animaniacs)",
+      "The Mask (The Mask, TV Series)"
+    ],
+    [
+      "What is lost in Hawaiian and is also the name of a little girl in a 2002 film which features a alien named \"Stitch\"?",
+      "Lilo",
+      "Lolo",
+      "Lucy",
+      "Lulu"
+    ],
+    [
+      "What is the name of the Alligator that The Simpsons \"killed\" in the episode \"Kill The Alligator and Run\"?",
+      "Captain Jack",
+      "Captain Jake",
+      "Captain Hector",
+      "Captain Flynn"
+    ],
+    [
+      "In the show \"Fat Albert and the Cosby Kids\", what is the name of the characters' fictional gang?",
+      "The Junkyard Gang",
+      "The Trash Troupe",
+      "The Scrapyard Seven",
+      "The Rotten Posse"
+    ],
+    [
+      "What ability does Princess Sofia the First have from her amulet that allows her to breathe underwater?",
+      "Mermaid Transformation",
+      "Artificial Gills",
+      "Bubble Head",
+      "Bubble Shield"
+    ],
+    [
+      "Which episode from The Amazing World Of Gumball won the Childrens Choice Award at the British Animation Awards in 2016?",
+      "The Shell",
+      "The Limit",
+      "The Kids",
+      "The Gripes"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "In \"Avatar: The Last Airbender\" and \"The Legend of Korra\", Lavabending is a specialized bending technique of Firebending.",
+      "answer": false
+    },
+    [
+      "In \"My Little Pony: Friendship is Magic\", which of these ponies represents the quality of honesty?",
+      "Applejack",
+      "Twilight Sparkle",
+      "Pinkie Pie",
+      "Rarity"
+    ],
+    [
+      "Which singer provided the voice of Metroid's Mother Brain in the animated series \"Captain N: The Game Master\"?",
+      "Levi Stubbs",
+      "Freddie Mercury",
+      "Janet Jackson",
+      "Joan Jett"
+    ],
+    [
+      "Bugs Bunny, Tony the Tiger, and other bipedal animal characters are known as what type of character?",
+      "Anthropomorphic",
+      "Anthropolegic",
+      "Anthrologic",
+      "Anthrogenetic"
+    ],
+    [
+      "What was Maggie Simpson's first canonical word, not including the Tracey Ullman shorts?",
+      "Daddy.",
+      "Sequel?",
+      "Ja!",
+      "Rusty!"
+    ],
+    [
+      "In the TV show \"Rick and Morty\", Rick uses the catchphrase \"Wubba Lubba Dub Dub\", which means what in Birdperson?",
+      "I am in great pain, please help me.",
+      "I pray that my life ends soon.",
+      "Lets get this party started!",
+      "I am suffering, please help me."
+    ],
+    [
+      "Which of these cartoon girlfriends of popular characters first appeared before their boyfriends?",
+      "Olive Oyl",
+      "Minnie Mouse",
+      "Lola Bunny",
+      "Daisy Duck"
+    ],
+    [
+      "In the 1968 Cartoon Show \"Wacky Races\" what was the name of cavemen duo who rode in The Boulder Mobile?",
+      "The Slag Brothers",
+      "The Slate Brothers",
+      "The Rock Brothers",
+      "The Stone Brothers"
+    ],
+    [
+      "Benny, Brain, Fancy-Fancy, Spook and Choo-Choo were known associates of what Hanna Barbera cartoon character?",
+      "Top Cat",
+      "Yogi Bear",
+      "Snagglepuss",
+      "Scooby-Doo"
+    ],
+    [
+      "Townsend Coleman provided the voice for which turtle in the original 1987 series of \"Teenage Mutant Ninja Turtles\"?",
+      "Michelangelo",
+      "Leonardo",
+      "Donatello",
+      "Raphael"
+    ],
+    [
+      "In \"Gravity Falls\", how much does Waddles weigh when Mable wins him in \"The Time Traveler's Pig\"?",
+      "15 pounds",
+      "20 pounds",
+      "10 pounds",
+      "30 pounds"
+    ],
+    [
+      "Which of these is not a real character in the cartoon series My Little Pony: Friendship is Magic?",
+      "Rose Marene",
+      "Pinkie Pie",
+      "Maud Pie",
+      "Rainbow Dash"
+    ],
+    [
+      "In the 1969 Cartoon show \"Dastardly and Muttley in Their Flying Machines\", which were NOT one of the lyrics in the opening theme?",
+      "Stab him",
+      "Nab him",
+      "Jab him",
+      "Tab him"
+    ]
+  ],
+  "community": true,
+  "cover": "art/cartoons.webp",
+  "credit": "Clapper board (Fluent Emoji 3D) by Microsoft Corporation (MIT)"
+}

@@ -15,6 +15,8 @@ final class GameModel {
     private(set) var lastRecord: MatchRecord?
     /// Shown on the lobby after a match ends unexpectedly.
     var notice: String?
+    /// Difficulty of the match this player started. Climb when they did not pick.
+    private(set) var difficulty = "climb"
     var isPresented = false
 
     @ObservationIgnored private let profile: ProfileStore
@@ -33,8 +35,9 @@ final class GameModel {
 
     // MARK: Actions
 
-    func start(_ mode: MatchMode, topic: String, size: Int) {
-        open(ClientMessage(action: "create", mode: mode, topic: topic, size: size))
+    func start(_ mode: MatchMode, topic: String, size: Int, difficulty: String = "climb") {
+        self.difficulty = difficulty
+        open(ClientMessage(action: "create", mode: mode, topic: topic, size: size, difficulty: difficulty))
     }
 
     func join(code: String, topic: String? = nil) {

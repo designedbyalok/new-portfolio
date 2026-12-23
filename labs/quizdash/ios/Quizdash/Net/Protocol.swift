@@ -269,6 +269,8 @@ struct ClientMessage: Encodable {
     var mode: MatchMode?
     var topic: String?
     var size: Int?
+    /// easy, medium, hard, or climb. Omitted on older clients, which climb.
+    var difficulty: String?
     var name: String?
     var avatar: Int?
     var code: String?

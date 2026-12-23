@@ -1,0 +1,508 @@
+{
+  "id": "world-leaders",
+  "title": "World leaders",
+  "category": "Politics",
+  "color": "#7edfa3",
+  "intro": "Match leaders to their countries and turning points in political history.",
+  "examples": [
+    [
+      "In which present-day country was Joseph Stalin born?",
+      "Georgia"
+    ],
+    [
+      "Which Philippine president was ousted by the 1986 People Power Revolution?",
+      "Ferdinand Marcos"
+    ]
+  ],
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/world",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/history",
+    "https://opentdb.com/api_config.php",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/celebrities",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/general",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/newest",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/people",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/rated",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/for-kids",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/religion-faith"
+  ],
+  "questions": [
+    [
+      "Who was the Prime Minister of Japan when Japan declared war on the US?",
+      "Hideki Tojo",
+      "Michinomiya Hirohito",
+      "Isoroku Yamamoto",
+      "Fumimaro Konoe"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The Cold War ended in 1953, the year Stalin died.",
+      "answer": false
+    },
+    [
+      "Which party nominated Abraham Lincoln for president in 1860?",
+      "Republican",
+      "Democrat",
+      "Independent",
+      "Whig"
+    ],
+    [
+      "Who became Prime Minister of the United Kingdom in July 2016?",
+      "Theresa May",
+      "Boris Johnson",
+      "David Cameron",
+      "Tony Blair"
+    ],
+    [
+      "Who ruled Sweden when the Great Northern War began in 1700?",
+      "Charles XII",
+      "Per Albin Hansson",
+      "Peter the Great",
+      "Gustavus Adolphus"
+    ],
+    [
+      "The Panama Canal was finished under the administration of which U.S. president?",
+      "Woodrow Wilson",
+      "Franklin Delano Roosevelt",
+      "Herbert Hoover",
+      "Theodore Roosevelt"
+    ],
+    [
+      "Who led the Yugoslav communists during World War II?",
+      "Josip Broz Tito",
+      "Karadjordje Petrovic",
+      "Milos Obilic",
+      "Aleskandar Petrovic"
+    ],
+    [
+      "Who was the British Prime Minister at the outbreak of the Second World War?",
+      "Neville Chamberlain",
+      "Clement Attlee",
+      "Winston Churchill",
+      "Stanley Baldwin"
+    ],
+    [
+      "Who was elected leader of the UK Labour Party in September 2015?",
+      "Jeremy Corbyn",
+      "Ed Miliband",
+      "David Cameron",
+      "Theresa May"
+    ],
+    [
+      "Who became Canada’s first prime minister in 1867?",
+      "John A. Macdonald",
+      "John Abbott",
+      "Alexander Mackenzie",
+      "Robert Borden"
+    ],
+    [
+      "What was the real name of the Albanian national leader Skanderbeg?",
+      "Gjergj Kastrioti",
+      "Diturak Zhulati",
+      "Iskander Bejko",
+      "Mirash Krasniki"
+    ],
+    [
+      "Who was the Prime Minister of the United Kingdom for most of World War II?",
+      "Winston Churchill",
+      "Neville Chamberlain",
+      "Harold Macmillan",
+      "Edward Heath"
+    ],
+    [
+      "Which Czech playwright and dissident became president of Czechoslovakia in 1989?",
+      "Václav Havel",
+      "Mikhail Gorbatchev",
+      "Lech Wałęsa",
+      "Erich Honnecker"
+    ],
+    [
+      "Who is widely recognized as the leader of the Warsaw Ghetto Uprising during WW II?",
+      "Mordechai Anielewicz",
+      "Chaim Rumkowski",
+      "Henry Morgentaler",
+      "Hilary Minc"
+    ],
+    [
+      "In which year was François Mitterrand first elected president of France?",
+      "1981",
+      "1975",
+      "1987",
+      "1993"
+    ],
+    [
+      "What palace is known as the official residence of the President of Brazil?",
+      "Palácio da Alvorada",
+      "The Winter Palace",
+      "Potala Palace",
+      "Palacio do Planalto"
+    ],
+    [
+      "Which Chancellor united Germany in 1990?",
+      "Helmut Kohl",
+      "Erich Honecker",
+      "Egon Krenz",
+      "Angela Merkel"
+    ],
+    [
+      "Who is considered the first President of the Philippines?",
+      "Emilio Aguinaldo",
+      "Sergio Osmeña",
+      "Jose Laurel",
+      "Manuel Quezon"
+    ],
+    [
+      "Who is the first female President of the Philippines?",
+      "Corazon Aquino",
+      "Imelda Marcos",
+      "Luisa Pimentel",
+      "Gloria Macapagal Arroyo"
+    ],
+    [
+      "Who was the last leader of the Soviet Union?",
+      "Mikhail Gorbachev",
+      "Konstantin Chernenko",
+      "Nikita Khrushchev",
+      "Boris Yeltsin"
+    ],
+    [
+      "Who was the king of Sparta and leader of the 300 Spartans at the famous battle at Thermopylae?",
+      "Leonidas",
+      "Aristides",
+      "Pericles",
+      "Philip I"
+    ],
+    [
+      "Which party won control of both houses of the US Congress in the 1994 midterms?",
+      "Republican Party",
+      "Constitution Party",
+      "Democratic Party",
+      "Libertarian Party"
+    ],
+    [
+      "What statesman became the first President, under the Fifth Republic of France, in 1959?",
+      "Charles de Gaulle",
+      "Albert Lebrun",
+      "Vincent Auriol",
+      "Rene Coty"
+    ],
+    [
+      "Who commanded the Roman forces at the siege of Jerusalem in 70 CE?",
+      "Titus",
+      "Marcellus Aurelius",
+      "Vespasian",
+      "Valerian"
+    ],
+    [
+      "Name the Australian Prime Minister who was dismissed by Governor General Sir John Kerr?",
+      "Gough Whitlam",
+      "John Howard",
+      "Kevin Rudd",
+      "Malcolm Fraser"
+    ],
+    [
+      "What did Jean Michel Jarre, Ernest Hemingway, Mark Twain, Lord Byron, and Sir Winston Churchill all have for pets?",
+      "Cats",
+      "Birds",
+      "Horses",
+      "Dogs"
+    ],
+    [
+      "Which of the following persons was not a Prime Minister of Israel?",
+      "Chaim Weizmann",
+      "Benjamin Netanyahu",
+      "Moshe Sharett",
+      "Ehud Barak"
+    ],
+    [
+      "What is the official residence of the French Prime Minister?",
+      "Hotel Matignon",
+      "Hotel Jacques Santer",
+      "Hotel Poos",
+      "Hotel Christia Grobet"
+    ],
+    [
+      "Who was the British Prime Minister on February 14th 1940?",
+      "Chamberlain",
+      "Callaghan",
+      "Churchill",
+      "Canning"
+    ],
+    [
+      "This statesman, born in Houghton Hall, Norfolk in 1676, is generally regarded as the first Prime Minister of Great Britain.",
+      "Robert Walpole",
+      "David Gladstone",
+      "Henry Cavendish",
+      "Benjamin Disraeli"
+    ],
+    [
+      "What European politician and former Prime Minister co-wrote the anthem of a famous football club?",
+      "Silvio Berlusconi",
+      "Tony Blair",
+      "Vladimir Putin",
+      "Dominique de Villepin"
+    ],
+    [
+      "What actress won an Academy Award for her portrayal of British Prime Minister Margaret Thatcher in the movie The Iron Lady?",
+      "Meryl Streep",
+      "Judy Dench",
+      "Susan Sarandon",
+      "Helen Hunt"
+    ],
+    [
+      "Who of the following was NOT Prime Minister of the UK under Elizabeth II?",
+      "Clement Attlee",
+      "David Cameron",
+      "Margaret Thatcher",
+      "Winston Churchill"
+    ],
+    [
+      "This Bourbon King and his Prime Minister Cardinal Richelieu are described in Alexandre Dumas novel The Three Musketeers.",
+      "Louis XIII",
+      "Henry IV",
+      "Charles VIII",
+      "Philip II"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Sivio Berlusconi officially resigned as Prime Minister of Italy in 2011.",
+      "answer": true
+    },
+    [
+      "Who wrote A Week with Gandhi?",
+      "Louis Fischer",
+      "Sir John Hunt",
+      "E. M. Foster",
+      "Jawahar Lal Nehru"
+    ],
+    [
+      "She was the only woman to become Prime Minister of Great Britain.",
+      "Margaret Thatcher",
+      "Diane Julie Abbott",
+      "Queen Victoria",
+      "Elizabeth Furse"
+    ],
+    [
+      "Which British Prime Minister is considered to have saved his country during WW2?",
+      "Winston Churchill",
+      "Edward Heath",
+      "Neville Chamberlain",
+      "Edward Churchill"
+    ],
+    [
+      "1960, Sri Lanka. She became the worlds first female prime minister.",
+      "Sirimavo Bandaranaike",
+      "Golda Meïr",
+      "Indira Gandhi",
+      "Élisabeth Domitién"
+    ],
+    [
+      "In 1988 she became the Prime Minister of Pakistan. She was the first woman to head the government of an Islamic State.",
+      "Benazir Bhutto",
+      "Silva Pintasilgo",
+      "Gro Harlem Brundtland",
+      "Indira Gandhi"
+    ],
+    [
+      "She served as Prime Minister of the United Kingdom from 1979 to 1990, which makes her the first woman to hold this position in the UK.",
+      "Margaret Thatcher",
+      "Hanna Suchocka",
+      "Elisabeth Domitien",
+      "Edith Cresson"
+    ],
+    [
+      "Famous Indian spiritual leader Mohandas Karamchand Gandhi is widely known as Mahatma, which means what in Sanskrit?",
+      "Great Soul",
+      "Great Son",
+      "Great King",
+      "Great Eye"
+    ],
+    [
+      "In 1889, what professional education did Mahatma Gandhi receive at University College in London?",
+      "He became a barrister.",
+      "He became a theologian.",
+      "He became an anthropologist.",
+      "He became a psychologist."
+    ],
+    [
+      "In 1894, the Natal Indian Congress was founded by Mahatma Gandhi in South Africa, for what purpose?",
+      "To fight with the discrimination against Indians.",
+      "To organize the Indian people in London.",
+      "To spread the teachings of Buddha.",
+      "To preach vegetarianism."
+    ],
+    [
+      "During World War I, the famous spiritual leader Mahatma Gandhi encouraged the Indian people to do what?",
+      "To join the army and support the British.",
+      "To leave the country.",
+      "To stay home and never take part in a war.",
+      "To join the army and fight against the British."
+    ],
+    [
+      "What was the astrological sign of Indian spiritual leader Mahatma Gandhi?",
+      "Libra",
+      "Taurus",
+      "Virgo",
+      "Aquarius"
+    ],
+    [
+      "Angela Merkel, a trained scientist, is the first woman to become Chancellor of this country.",
+      "Germany",
+      "Sweden",
+      "Austria",
+      "Switzerland"
+    ],
+    [
+      "This politician, who became Israels first female Prime Minister, used to be called the best man in the government.",
+      "Golda Meir",
+      "Mary Robinson",
+      "Edith Cresson",
+      "Isabel Peron"
+    ],
+    [
+      "What female politician is not correctly matched with the country of which she was Prime Minister?",
+      "Eva Peron - Argentina",
+      "Benazir Bhutto - Pakistan",
+      "Indira Gandhi - India",
+      "Tansu Ciller - Turkey"
+    ],
+    [
+      "Which Canadian Prime Minister won the Nobel Peace Prize in 1957?",
+      "Lester B. Pearson",
+      "John Difenbaker",
+      "Wilfird Laurier",
+      "Pierre Elliott Trudeau"
+    ],
+    [
+      "This Prime Minister served only 9 months in office.",
+      "Joe Clark",
+      "John A MacDonald",
+      "Robert Borden",
+      "Brian Mulroney"
+    ],
+    [
+      "This Canadian Prime Minister, who served from November 15, 1948, to June 21, 1957, was born February 1, 1882 in Compton PQ.",
+      "Louis St. Laurent",
+      "Sir Wilfrid Laurier",
+      "Arthur Meighen",
+      "Sir Robert Borden"
+    ],
+    [
+      "This Canadian Prime Minister is considered to be \"the father of confederation.",
+      "Sir John A. Macdonald",
+      "Sir John Thompson",
+      "John Abbott",
+      "Alexander Mackenzie"
+    ],
+    [
+      "Being the 8th Prime Minister of the country, this politician led Canada through World War I.",
+      "Sir Robert Borden",
+      "Louis St. Laurent",
+      "Richard Bennett",
+      "Sir Charles Tupper"
+    ],
+    [
+      "Which Canadian Prime Minister spent a record 21 years in office?",
+      "William Lyon Mackenzie King",
+      "Sir Wilfrid Laurier",
+      "Sir Charles Tupper",
+      "Sir John Thompson"
+    ],
+    [
+      "Which Canadian Prime Minister was in office in the period between November 7, 1873 and October 8, 1878?",
+      "Alexander Mackenzie",
+      "Sir Mackenzie Bowell",
+      "John Abbott",
+      "John A. Macdonald"
+    ],
+    [
+      "What war was the UK involved in during Margaret Thatchers tenure as Prime Minister?",
+      "The Falklands War",
+      "The War in Bosnia and Herzegovina",
+      "The Gulf War",
+      "The Vietnam War"
+    ],
+    [
+      "Ariel Sharon, the 11th Prime Minister of Israel, was born in what year?",
+      "1928",
+      "1916",
+      "1939",
+      "1947"
+    ],
+    [
+      "Which best describes former Prime Minister Ariel Sharons family life?",
+      "He was married twice and has three sons.",
+      "He was married twice, divorced twice and has four sons.",
+      "He was married once and has two daughters and two sons.",
+      "He was never married but has four adopted sons."
+    ],
+    [
+      "What was the name of the first political party of Prime Minister Sharon?",
+      "Likud",
+      "Whig",
+      "Labor",
+      "Ha Eretz"
+    ],
+    [
+      "The 6th Prime Minister of Israel, Menachem Wolfovitch Begin was born in what year?",
+      "1913",
+      "1929",
+      "1932",
+      "1919"
+    ],
+    [
+      "When did Menachem Begin become the first Likud Prime Minister of Israel?",
+      "1977",
+      "1976",
+      "1975",
+      "1974"
+    ],
+    [
+      "The Camp David Accords were signed by Egyptian President Anwar Sadat and Israeli Prime Minister Menachem Begin in what year?",
+      "1978",
+      "1981",
+      "1979",
+      "1980"
+    ],
+    [
+      "When did Prime Minister Menachem Begin retire from public office?",
+      "1983",
+      "1992",
+      "1987",
+      "1997"
+    ],
+    [
+      "She was first lady of Russia from 2000 until 2008 when her husbands tenure as President ended and he was appointed prime minister of Russia.",
+      "Lyudmila Putina",
+      "Svetlana Medvedeva",
+      "Raisa Gorbatchova",
+      "Naina Yeltsina"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Winston Churchill was Prime Minister of Great Britain during World War II.",
+      "answer": true
+    },
+    [
+      "Roosevelt, Stalin and Churchill made important decisions about the consequences of the World War II, at which famous Conference?",
+      "The Yalta Conference",
+      "The Paris Conference",
+      "The London Conference",
+      "The Warsaw Conference"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "In Harry Potter and the Half-Blood Prince, The Minister of Magic came only once to visit the Prime Minister.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Junichiro Koizumi is a politician who served as Prime Minister of Japan.",
+      "answer": true
+    }
+  ],
+  "cover": "art/world-leaders.webp",
+  "credit": "Globe showing europe-africa (Fluent Emoji 3D) by Microsoft Corporation (MIT)",
+  "community": true
+}

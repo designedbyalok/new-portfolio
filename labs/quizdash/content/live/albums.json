@@ -22,7 +22,14 @@
     "https://music.apple.com/",
     "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
     "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/music",
-    "https://opentdb.com/api_config.php"
+    "https://opentdb.com/api_config.php",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/celebrities",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/general",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/newest",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/people",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/rated",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/literature",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/hobbies"
   ],
   "questions": [
     [
@@ -772,6 +779,500 @@
       "Pearl Jam",
       "The Smyths",
       "The Clash"
+    ],
+    [
+      "Friend of the Devil, Box of Rain and Attics of My Life are songs by The Grateful Dead, included in which album?",
+      "American Beauty",
+      "Anthem of the Sun",
+      "Without a Net",
+      "Infrared Roses"
+    ],
+    [
+      "Which of the following is NOT an album by Iron Maiden?",
+      "2 Minutes to Midnight",
+      "Piece of Mind",
+      "Dance of Death",
+      "Brave New World"
+    ],
+    [
+      "The song Only the Good Die Young appears on which Iron Maiden album?",
+      "Seventh Son of a Seventh Son",
+      "Powerslave",
+      "A Matter of Life and Death",
+      "Killers"
+    ],
+    [
+      "On which of Iron Maidens album covers does Eddie appear wearing a straight jacket?",
+      "Piece of Mind",
+      "Iron Maiden",
+      "Fear of the Dark",
+      "Killers"
+    ],
+    [
+      "On which of the following Iron Maidens album covers does Eddie appear as a face in the clouds?",
+      "Brave New World",
+      "No Prayer for the Dying",
+      "Piece of Mind",
+      "Seventh Son of a Seventh Son"
+    ],
+    [
+      "On the Iron Maiden album Live after Death, the intro before the first song, Aces High, contains which of the following?",
+      "excerpt from a speech by Winston Churchill",
+      "planes and gunfire",
+      "air raid siren",
+      "bomb dropping and exploding"
+    ],
+    [
+      "Where was the majority of Iron Maidens album Live After Death recorded?",
+      "Long Beach, USA",
+      "London, England",
+      "Manchester, England",
+      "Warsaw, Poland"
+    ],
+    [
+      "Which of the following is not a song from the Iron Maiden album Killers?",
+      "Children of the Damned",
+      "Wrathchild",
+      "Murders in the Rue Morgue",
+      "Purgatory"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Joaquin Phoenix won a Grammy Award for his work on the album Walk the Line.",
+      "answer": true
+    },
+    [
+      "How many members were there in Slipknot at the time of the recording of the Iowa album?",
+      "9",
+      "8",
+      "11",
+      "10"
+    ],
+    [
+      "What was Hank Williams Jr.s first number one album on the country charts?",
+      "Songs My Father Left Me",
+      "Five-O",
+      "Montana Cafe",
+      "Major Moves"
+    ],
+    [
+      "How many animals and insects are referenced on Weezers second album, Pinkerton?",
+      "11",
+      "3",
+      "2",
+      "7"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "In 1994 Milla Jovovich released a musical album.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Cardigans first album Emmerdale was named after a British soap opera.",
+      "answer": true
+    },
+    [
+      "What was the first single of The Cardigans sixth album Super Extra Gravity?",
+      "I Need Some Fine Wine And You, You Need To Be Nicer",
+      "Dont Blame Your Daughter",
+      "Lovefool",
+      "Godspell"
+    ],
+    [
+      "What was the name of The Cardigans first B-sides and Rarities album?",
+      "The Other Side of the Moon",
+      "The Dark Side of the Moon",
+      "The First Band on the Moon",
+      "Life"
+    ],
+    [
+      "What was the name of the fifth album recorded by The Cardigans?",
+      "Long Gone Before Daylight",
+      "For What Its Worth",
+      "Super Extra Gravity",
+      "Gran Turismo"
+    ],
+    [
+      "What is the name of Eddie Murphys debut solo album, released in 1985?",
+      "How Could It Be",
+      "Whatever",
+      "Nevermind",
+      "No Way"
+    ],
+    [
+      "What song was removed from Buffalo Springfields debut album so that their hit For What Its Worth could be added?",
+      "Baby, Dont Scold Me",
+      "Pay the Price",
+      "Sit Down, I Think I Love You",
+      "Go and Say Goodbye"
+    ],
+    [
+      "What is unusual about the Buffalo Springfield album Last Time Around?",
+      "It was released after the band broke up.",
+      "It had a scented innersleeve.",
+      "Three different versions were released.",
+      "It contains no original songs."
+    ],
+    [
+      "What is the title of Hilary Duffs first full-length studio album?",
+      "Metamorphosis",
+      "Hilary Duff",
+      "Denial",
+      "Dignity"
+    ],
+    [
+      "What album by Hilary Duff was released in April, 2007 and was certified Gold in the same year?",
+      "Dignity",
+      "Material Girls",
+      "Hilary Duff",
+      "Metamorphosis"
+    ],
+    [
+      "What is the name of Will Smiths illustrated book for children containing the lyrics of the song Big Willie Style from his first solo album?",
+      "Just the Two of Us",
+      "Chasing Forever",
+      "Dont Say Nothing",
+      "Its All Good"
+    ],
+    [
+      "What is the name of the debut album released by The Notorious B.I.G in 1994?",
+      "Ready to Die",
+      "M.A.F.I.A.",
+      "The Good and the Dead",
+      "Life After Death"
+    ],
+    [
+      "What is the title of the album by The Notorious B.I.G. released posthumously only 16 days after his death in 1997?",
+      "Life After Death",
+      "Ready to Die",
+      "Til Death Do Us Part",
+      "The Notorious B.I.G. Forever"
+    ],
+    [
+      "Radioheads second album The Bends is dedicated to this late famous comedian.",
+      "Bill Hciks",
+      "Chris Farley",
+      "Richard Pryor",
+      "John Belushi"
+    ],
+    [
+      "What is the name of Naomi Campbells debut music album, released in 1995?",
+      "Baby Woman",
+      "Black Panther",
+      "Naomi",
+      "Real Woman"
+    ],
+    [
+      "What is the name of Aretha Franklins debut album, recorded when she was fourteen?",
+      "Songs of Faith",
+      "Amazing Grace",
+      "Aretha Arrives",
+      "Aretha"
+    ],
+    [
+      "Originally in Dream Street, he has since had a platinum album called Beautiful Soul.",
+      "Jesse",
+      "John",
+      "Joey",
+      "Justin"
+    ],
+    [
+      "This album, which in 1977 won the Grammy Award for Best Comedy Album, was Steve Martins first.",
+      "Lets Get Small",
+      "Introducing Steve Martin",
+      "A Wild and Crazy Guy",
+      "Excuse Me!"
+    ],
+    [
+      "The final Led Zep album that featured previously unreleased studio music was titled Coda. What does Coda mean?",
+      "The end of a song",
+      "Satan",
+      "Death",
+      "A drunken stupor"
+    ],
+    [
+      "Which one of these songs is not included in Jennifer Love Hewitts album Lets Go Bang (1995)?",
+      "Rock the Roll",
+      "Cant Stand in the Way of Love",
+      "Everywhere I Go",
+      "Kiss Away from Heaven"
+    ],
+    [
+      "Rapper Bow Wow, who released his first album at the age of 13, starred in which 2005 movie?",
+      "Roll Bounce",
+      "Boyz in The Hood",
+      "Like Mike",
+      "Johnson Family Vacation"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Bob Newharts album The Button Down Mind of Bob Newhart outsold the cast album of The Sound of Music.",
+      "answer": true
+    },
+    [
+      "What is the debut album by Lindsay Lohan, released on December 7, 2004?",
+      "Speak",
+      "Rumors",
+      "A Little More Personal (Raw)",
+      "Talking"
+    ],
+    [
+      "In the late 1950s, Steve Allen used what pseudonym for his music album?",
+      "Buck Hammer",
+      "Sol Yaged",
+      "Nat Hentoff",
+      "Al Cohn"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Jerry Lewis had a top 20 music album.",
+      "answer": true
+    },
+    [
+      "What was the name of Vanessa Williams debut album, released in 1988?",
+      "The Right Stuff",
+      "The Sweetest Days",
+      "The Comfort Zone",
+      "Star Bright"
+    ],
+    [
+      "What is the name of Vanessa Williams eighth studio album, released on June 2, 2009?",
+      "The Real Thing",
+      "Everlasting Love",
+      "Woman",
+      "Vanessa"
+    ],
+    [
+      "What is the name of Mary J. Bliges debut album released on July 28, 1992 by Uptown Records?",
+      "Whats the 411?",
+      "Mary the First",
+      "Spiritual",
+      "Go Find"
+    ],
+    [
+      "What notable hip hop and RB artist supervised the creation of Mary J. Bliges debut album?",
+      "P. Diddy",
+      "R. Kelly",
+      "Jay-Z",
+      "Jermaine Dupri"
+    ],
+    [
+      "In 1984, they became the first rap group to have an album certified gold.",
+      "Run-D.M.C.",
+      "Sugarhill Gang",
+      "Naughty By Nature",
+      "Soul II Soul"
+    ],
+    [
+      "What album was released by the rock band Weezer in 2001?",
+      "The Green Album",
+      "Greenage",
+      "Rock it Green",
+      "Greenation"
+    ],
+    [
+      "What band released Bitter Sweet Symphony on 16 June, 1997 as the first single from their third album Urban Hymns?",
+      "The Verve",
+      "Blink-182",
+      "Blur",
+      "Foo Fighters"
+    ],
+    [
+      "What is the name of Marilyn Mansons 1995 remix album in which he included his cover of Eurythmics 1983 Sweet Dreams (Are Made of This)?",
+      "Smells Like Children",
+      "Portrait of an American Family",
+      "Antichrist Superstar",
+      "The Last Tour on Earth"
+    ],
+    [
+      "Which was the first music album to sell at least 20 million units?",
+      "Led Zeppelin - Led Zeppelin IV",
+      "Pink Floyd - The Wall",
+      "Billy Joel - Greatest HitsVolumes I and II",
+      "AC/DC - Back in Black"
+    ],
+    [
+      "In 1963 this soundtrack broke the record for the most weeks as the number one album on the Billboard charts.",
+      "West Side Story",
+      "The Body Guard",
+      "Saturday Night Fever",
+      "South Pacific"
+    ],
+    [
+      "Who was the first performer to have both the Billboard number one and number two album?",
+      "Bob Newhart",
+      "Willie Nelson",
+      "Frank Sinatra",
+      "Johnny Mathis"
+    ],
+    [
+      "The album Whitesnake 1987 by Whitesnake included three of these songs. Which is the odd one?",
+      "Fool For Your Loving",
+      "Here I Go Again",
+      "Still Of The Night",
+      "Is This Love"
+    ],
+    [
+      "What album is considered to be the first rap record?",
+      "Sugar Hill Gangss Rappers Delight",
+      "Public Enemys Fight the Power",
+      "Ike Turners Jet 88",
+      "Yannick Bruynoghes Big Bills Rap"
+    ],
+    [
+      "This musical group debuted on Saturday Night Live in 1978 and released an album called Briefcase Full of Blues that same year.",
+      "The Blues Brothers",
+      "Sunglasses and Briefcases",
+      "Dead Men Walking",
+      "The Killer Bees"
+    ],
+    [
+      "On the 2006 album Stadium Arcadium by the Red Hot Chili Peppers, which song is about the death of bassist Fleas dog?",
+      "Death of a Martian",
+      "Wet Sand",
+      "Tell Me Baby",
+      "Dani California"
+    ],
+    [
+      "Which feature on the surface of Mars inspired Iron Maidens song Face in The Sand, included in their album Dance Of Death?",
+      "The Face on Mars",
+      "The Skull on Mars",
+      "The Martian Belt",
+      "The Red Eye"
+    ],
+    [
+      "What guitarist and singer fronted a band whose debut album was titled Are You Experienced?",
+      "Jimi Hendrix",
+      "James Cagney",
+      "James Brown",
+      "Jim Morrison"
+    ],
+    [
+      "What English singer-songwriter recorded the album 50 Words for Snow, which consists of seven songs set against a backdrop of falling snow?",
+      "Kate Bush",
+      "Adelle",
+      "Bjork",
+      "Amy Winehouse"
+    ],
+    [
+      "What country singer/songwriter recorded an album titled Red Headed Stranger?",
+      "Willie Nelson",
+      "Kris Kristofferson",
+      "Garth Brooks",
+      "Kenny Rogers"
+    ],
+    [
+      "What is the name of Amy Winehouses 2006 album, which made her the first British female to win five Grammys?",
+      "Back to Black",
+      "The Fame Monster",
+      "Frank",
+      "Born This Way"
+    ],
+    [
+      "What is the title of Amy Winehouses debut album which spawned the singles Stronger Than Me, Take the Box, and Help Yourself?",
+      "Frank",
+      "On How Life Is",
+      "Black to Black",
+      "The Trouble with Being Myself"
+    ],
+    [
+      "What is the name of Amy Winehouses goddaughter whose debut album was released in 2009 through Amy Winehouses Lioness Records label?",
+      "Dionne Bromfield",
+      "Lily Allen",
+      "Duffy",
+      "Adele"
+    ],
+    [
+      "What pop rock band recorded the song Manic Monday on their studio 1986 album Different Light?",
+      "The Bangles",
+      "The Mamas the Papas",
+      "Apollonia 6",
+      "The Bee Gees"
+    ],
+    [
+      "What famous duo released their debut album, Wednesday Morning, 3 A.M. in 1964?",
+      "Simon Garfunkel",
+      "Pet Shop Boys",
+      "The Everly Brothers",
+      "Eurythmics"
+    ],
+    [
+      "What band recorded the song Dr. Livingstone, I Presume on their album In Search of the Lost Chord?",
+      "Moody Blues",
+      "The Eagles",
+      "The Rolling Stones",
+      "The Beatles"
+    ],
+    [
+      "Which musician released the album Diamonds and Pearls in 1991?",
+      "Prince",
+      "Madonna",
+      "Cher",
+      "Tina Turner"
+    ],
+    [
+      "Which album did Michael Jackson release in 1997?",
+      "Blood on the Dance Floor: HIStory in the Mix",
+      "Dangerous",
+      "Invincible",
+      "HIStory: Past, Present and Future, Book I"
+    ],
+    [
+      "What musician recorded the album White Snake and later used the album title as the name of his future band?",
+      "David Coverdale",
+      "David Byrne",
+      "David Gilmour",
+      "David Axelrod"
+    ],
+    [
+      "This Irish singer performed with her familys band Clannad before gaining fame with her solo album Watermark in 1988.",
+      "Enya",
+      "Andrea Corr",
+      "Dolores O'Riordan",
+      "Sinead OConnor"
+    ],
+    [
+      "Which of these legendary musicians released his album Nefertiti in 1968?",
+      "Miles Davis",
+      "Jimi Hendrix",
+      "Elvis Presley",
+      "John Lennon"
+    ],
+    [
+      "What actress from the popular 80s television show Night Court sang on Meat Loafs Bat Out Of Hell album (1977)?",
+      "Ellen Foley",
+      "Markie Post",
+      "Marsha Warfield",
+      "Joleen Lutz"
+    ],
+    [
+      "What was the name of the first comedy album that George Carlin released?",
+      "Take Offs and Put Ons",
+      "FM AM Class Clown",
+      "Toledo Window Box",
+      "Occupation: Foole"
+    ],
+    [
+      "Who sang Lido Shuffle, a song featured in the 1976 album, Silk Degrees?",
+      "Boz Scaggs",
+      "Phil Lynott",
+      "Tim Buckley",
+      "David - Clayton- Thomas"
+    ],
+    [
+      "What bands 7th studio album was titled Seventh Son of a Seventh Son?",
+      "Iron Maiden",
+      "The Rolling Stones",
+      "Judas Priest",
+      "Led Zeppelin"
+    ],
+    [
+      "Which British band performed the song Champagne Supernova that was included in the album (Whats the Story) Morning Glory?",
+      "Oasis",
+      "The Who",
+      "Blur",
+      "The Police"
     ]
   ],
   "community": true

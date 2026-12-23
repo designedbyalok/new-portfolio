@@ -193,10 +193,10 @@ private struct WaitingView: View {
                     SecondaryButton(title: "Play an async match", systemImage: "clock.arrow.2.circlepath") {
                         let (topic, size) = (state.topic, state.size)
                         game.leave()
-                        router.show(.create(mode: "open", topic: topic, size: size))
+                        router.show(.create(mode: "open", topic: topic, size: size, difficulty: game.difficulty))
                     }
                 }
-                Text("Looking for someone on the same topic and length.").font(.footnote).foregroundStyle(.secondary)
+                Text("Looking for someone on the same topic, length and difficulty.").font(.footnote).foregroundStyle(.secondary)
             }
         }
         .multilineTextAlignment(.center)

@@ -1,0 +1,519 @@
+{
+  "id": "cars",
+  "title": "Cars",
+  "category": "Lifestyle",
+  "color": "#ff85a3",
+  "intro": "From first models to famous marques, test what you know about cars.",
+  "examples": [
+    [
+      "Where are the cars of the brand \"Ferrari\" manufactured?",
+      "Italy"
+    ],
+    [
+      "What are the cylinder-like parts that pump up and down within the engine?",
+      "Pistons"
+    ]
+  ],
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://opentdb.com/api_config.php"
+  ],
+  "questions": [
+    [
+      "Which Italian city is home of the car manufacturer 'Fiat'?",
+      "Turin",
+      "Maranello",
+      "Modena",
+      "Rome"
+    ],
+    [
+      "Automobiles produced by Tesla Motors operate on which form of energy?",
+      "Electricity",
+      "Gasoline",
+      "Diesel",
+      "Nuclear"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "BMW M GmbH is a subsidiary of BMW AG that focuses on car performance.",
+      "answer": true
+    },
+    [
+      "What country was the Trabant 601 manufactured in?",
+      "East Germany",
+      "Soviet Union",
+      "Hungary",
+      "France"
+    ],
+    [
+      "What is the fastest road legal car in the world?",
+      "Koenigsegg Agera RS",
+      "Hennessy Venom GT",
+      "Bugatti Veyron Super Sport",
+      "Pagani Huayra BC"
+    ],
+    [
+      "Which car tire manufacturer is famous for its \"P Zero\" line?",
+      "Pirelli",
+      "Goodyear",
+      "Bridgestone",
+      "Michelin"
+    ],
+    [
+      "The Italian automaker Lamborghini uses what animal as its logo?",
+      "Bull",
+      "Bat",
+      "Horse",
+      "Snake"
+    ],
+    [
+      "The LS7 engine is how many cubic inches?",
+      "427",
+      "346",
+      "364",
+      "376"
+    ],
+    [
+      "The LS1 engine is how many cubic inches?",
+      "346",
+      "350",
+      "355",
+      "360"
+    ],
+    [
+      "Which of the following car manufacturers had a war named after it?",
+      "Toyota",
+      "Honda",
+      "Ford",
+      "Volkswagen"
+    ],
+    [
+      "The LS2 engine is how many cubic inches?",
+      "364",
+      "346",
+      "376",
+      "402"
+    ],
+    [
+      "How many wheels does a unicycle have?",
+      "1",
+      "4",
+      "3",
+      "6"
+    ],
+    [
+      "The LS3 engine is how many cubic inches?",
+      "376",
+      "346",
+      "364",
+      "427"
+    ],
+    [
+      "Jaguar Cars was previously owned by which car manfacturer?",
+      "Ford",
+      "Chrysler",
+      "General Motors",
+      "Fiat"
+    ],
+    [
+      "Which car manufacturer created the \"Aventador\"?",
+      "Lamborghini",
+      "Ferrari",
+      "Pagani",
+      "Bugatti"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The snowmobile was invented by Canadian Joseph-Armand Bombardier in 1937.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "When BMW was established in 1916, it was producing automobiles.",
+      "answer": false
+    },
+    [
+      "Which of these car models are produced by Lamborghini?",
+      "Aventador",
+      "Huayra",
+      "918",
+      "Chiron"
+    ],
+    [
+      "What manufacturer made the car used in Back to the Future?",
+      "DeLorean",
+      "Ford",
+      "Toyota",
+      "Daihatsu"
+    ],
+    [
+      "Which country has the international vehicle registration letter 'A'?",
+      "Austria",
+      "Afghanistan",
+      "Australia",
+      "Armenia"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Arriva is owned by the Deutsche Bahn.",
+      "answer": true
+    },
+    [
+      "Which of the following vehicles featured a full glass roof at base model?",
+      "Renault Avantime",
+      "Chevy Volt",
+      "Mercedes-Benz A-Class",
+      "Honda Odyssey"
+    ],
+    [
+      "Which supercar company is from Sweden?",
+      "Koenigsegg",
+      "Bugatti",
+      "Lamborghini",
+      "McLaren"
+    ],
+    [
+      "Which animal features on the logo for Abarth, the motorsport division of Fiat?",
+      "Scorpion",
+      "Snake",
+      "Bull",
+      "Horse"
+    ],
+    [
+      "Volkswagen's legendary VR6 engine has cylinders positioned at what degree angle?",
+      "15 Degree",
+      "30 Degree",
+      "45 Degree",
+      "90 Degree"
+    ],
+    [
+      "Which Japanese company is the world's largest manufacturer of motorcycles?",
+      "Honda",
+      "Yamaha",
+      "Suzuki",
+      "Kawasaki"
+    ],
+    [
+      "What engine is in the Lexus SC400?",
+      "1UZ-FE",
+      "2JZ-GTE",
+      "7M-GTE",
+      "5M-GE"
+    ],
+    [
+      "How much horsepower is produced by the SD40-2 Locomotive?",
+      "3,000",
+      "3,200",
+      "2,578",
+      "2,190"
+    ],
+    [
+      "What UK Train does NOT go over 125MPH?",
+      "Sprinter",
+      "Class 43",
+      "Javelin",
+      "Pendolino"
+    ],
+    [
+      "When was Cadillac founded?",
+      "1902",
+      "1964",
+      "1898",
+      "1985"
+    ],
+    [
+      "When was Tesla founded?",
+      "2003",
+      "2008",
+      "2005",
+      "2007"
+    ],
+    [
+      "Which of the following car models has been badge-engineered (rebadged) the most?",
+      "Isuzu Trooper",
+      "Holden Monaro",
+      "Suzuki Swift",
+      "Chevy Camaro"
+    ],
+    [
+      "Which Variable Valve Timing technology is used by BMW?",
+      "VANOS",
+      "VVT-iw",
+      "VVEL",
+      "MultiAir"
+    ],
+    [
+      "Which of these companies does NOT manufacture motorcycles?",
+      "Toyota",
+      "Honda",
+      "Kawasaki",
+      "Yamaha"
+    ],
+    [
+      "Which of the following passenger jets is the longest?",
+      "Boeing 747-8",
+      "Airbus A350-1000",
+      "Airbus A330-200",
+      "Boeing 787-10"
+    ],
+    [
+      "What year did the Chevrolet LUV mini truck make its debut?",
+      "1972",
+      "1982",
+      "1975",
+      "1973"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The full English name of the car manufacturer BMW is Bavarian Motor Works",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Honda Motor Corporation originates in Japan",
+      "answer": true
+    },
+    [
+      "What is the name of Nissan's most popular electric car?",
+      "Leaf",
+      "Tree",
+      "Deer",
+      "Roots"
+    ],
+    [
+      "The British Rail Class 700, Class 707 and the Class 717 are part of what train family?",
+      "Desiro City",
+      "Networker",
+      "Aventra",
+      "Electrostar"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The General Motors EV1 was the first street-legal production electric vehicle.",
+      "answer": false
+    },
+    [
+      "Which of the following countries has officially banned the civilian use of dash cams in cars?",
+      "Austria",
+      "United States",
+      "Czechia",
+      "South Korea"
+    ],
+    [
+      "What country is the Hussarya supercar, made by the car manufacturer \"Arrinera\", assembled in?",
+      "Poland",
+      "China",
+      "Sweden",
+      "Italy"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The Japanese Shinkansen beat the French TGV's speed record for fastest electric rail train.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Chevrolet Corvette has always been made exclusively with V8 engines only.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The majority of Subaru vehicles are made in China.",
+      "answer": false
+    },
+    [
+      "What do the 4 Rings in Audi's Logo represent?",
+      "Previously independent automobile manufacturers",
+      "States in which Audi makes the most sales",
+      "Main cities vital to Audi",
+      "Countries in which Audi makes the most sales"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Bugatti was an Italian car manufacturer.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "There is a Rolls-Royce model called the 'Spectre'",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The term \"GTO\" was originated by Ferrari?",
+      "answer": true
+    },
+    [
+      "Which of the following FIA Rally cars was approved for use in the Group B class first?",
+      "Porsche 911 Turbo",
+      "Audi Quattro A2",
+      "BMW M1",
+      "Lancia Rally 037"
+    ],
+    [
+      "What model was the sports car gifted to Yuri Gagarin by the French government in 1965?",
+      "Matra Djet",
+      "Porsche 911",
+      "Alpine A110",
+      "AC Cobra"
+    ],
+    [
+      "Which car is the first mass-produced hybrid vehicle?",
+      "Toyota Prius",
+      "Chevrolet Volt",
+      "Honda Fit",
+      "Peugeot 308 R HYbrid"
+    ],
+    [
+      "In 2014, over 6 million General Motors vehicles were recalled due to what critical flaw?",
+      "Faulty ignition switch",
+      "Malfunctioning gas pedal",
+      "Breaking fuel lines",
+      "Faulty brake pads"
+    ],
+    [
+      "The difference between the lengths of a Boeing 777-300ER and an Airbus A350-1000 is closest to:",
+      "0.1m",
+      "1m",
+      "10m",
+      "100m"
+    ],
+    [
+      "What was the name of the first front-wheel-drive car produced by Datsun (now Nissan)?",
+      "Cherry",
+      "Sunny",
+      "Bluebird",
+      "Skyline"
+    ],
+    [
+      "What car manufacturer gave away their patent for the seat-belt in the interest of saving lives?",
+      "Volvo",
+      "Ferrari",
+      "Ford",
+      "Renault"
+    ],
+    [
+      "Which one of these chassis codes are used by BMW 3-series?",
+      "E46",
+      "E39",
+      "E85",
+      "F10"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Ferrari has never made a V10 engine for any of its cars.",
+      "answer": false
+    },
+    [
+      "Which of these cars is NOT considered one of the 5 Modern Supercars by Ferrari?",
+      "Testarossa",
+      "Enzo Ferrari",
+      "F40",
+      "288 GTO"
+    ],
+    [
+      "Which car tire manufacturer is famous for its \"Eagle\" brand of tires, and is the official tire supplier of NASCAR?",
+      "Goodyear",
+      "Pirelli",
+      "Bridgestone",
+      "Michelin"
+    ],
+    [
+      "Which car brand does NOT belong to General Motors?",
+      "Ford",
+      "Buick",
+      "Cadillac",
+      "Chevrolet"
+    ],
+    [
+      "Which of the following collision avoidance systems helps airplanes avoid colliding with each other?",
+      "TCAS",
+      "GPWS",
+      "OCAS",
+      "TAWS"
+    ],
+    [
+      "Which one of the following is not made by Ford?",
+      "Camry",
+      "Fusion",
+      "Model A",
+      "F-150"
+    ],
+    [
+      "Which one is NOT the function of engine oil in car engines?",
+      "Combustion",
+      "Lubrication",
+      "Cooling",
+      "Reduce corrosion"
+    ],
+    [
+      "Which of the following is NOT a Russian car manufacturer?",
+      "BYD",
+      "Silant",
+      "Dragon",
+      "GAZ"
+    ],
+    [
+      "What part of an automobile engine uses lobes to open and close intake and exhaust valves, and allows an air/fuel mixture into the engine?",
+      "Camshaft",
+      "Piston",
+      "Drive shaft",
+      "Crankshaft"
+    ],
+    [
+      "Enzo Ferrari was originally an auto racer for what manufacturer before founding his own car company?",
+      "Alfa Romeo",
+      "Auto Union",
+      "Mercedes Benz",
+      "Bentley"
+    ],
+    [
+      "What nickname was given to Air Canada Flight 143 after it ran out of fuel and glided to safety in 1983?",
+      "Gimli Glider",
+      "Gimli Microlight",
+      "Gimli Chaser",
+      "Gimli Superb"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Mitsubishi Motors has had a 30-year partnership with Jackie Chan, whose movies have prominently featured their vehicles.",
+      "answer": true
+    },
+    [
+      "Which Audi does not use Haldex based all wheel drive system?",
+      "Audi A8",
+      "Audi TT",
+      "Audi S3",
+      "Audi A3"
+    ],
+    [
+      "Which one of the following is NOT a sub-company of the Volkswagen Group?",
+      "Opel",
+      "Porsche",
+      "Bugatti",
+      "Bentley"
+    ],
+    [
+      "Which of these is NOT a car model produced by Malaysian car manufacturer Proton?",
+      "Kelisa",
+      "Saga",
+      "Perdana",
+      "Inspira"
+    ],
+    [
+      "What kind of train was Stepney, a train on the Bluebell Railway notable for his appearance in \"The Railway Series\"?",
+      "LB&SCR A1X",
+      "LB&SCR E2",
+      "LB&SCR J1",
+      "LB&SCR D1"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "In 1993 Swedish car manufacturer Saab experimented with replacing the steering wheel with a joystick in a Saab 9000.",
+      "answer": true
+    }
+  ],
+  "community": true,
+  "cover": "art/cars.webp",
+  "credit": "Automobile (Fluent Emoji 3D) by Microsoft Corporation (MIT)"
+}

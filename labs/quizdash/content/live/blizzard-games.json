@@ -17,7 +17,8 @@
   "sources": [
     "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
     "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/video-games",
-    "https://opentdb.com/api_config.php"
+    "https://opentdb.com/api_config.php",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/entertainment"
   ],
   "questions": [
     [
@@ -375,6 +376,13 @@
       "Kurast Bazaar",
       "Durance of Hate",
       "Upper Kurast"
+    ],
+    [
+      "In Warcraft III:The Frozen Throne, Illidan Stormrage works for?",
+      "Kiljaeden",
+      "Tichondrius",
+      "Sargeras",
+      "Archimond"
     ]
   ],
   "cover": "art/blizzard-games.webp",

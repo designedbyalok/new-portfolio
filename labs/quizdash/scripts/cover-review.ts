@@ -6,11 +6,14 @@ import type {Pack} from './library'
 export async function coverReview(out:string,topics:Pack[]){
   const assets=relative(out,join(import.meta.dir,'../public'))
   const known=new Set(groups.flatMap(g=>g.categories))
-  const shelves=[...groups,{title:'More quizzes',categories:null}].map(g=>{
-    const list=topics.filter(p=>g.categories?g.categories.includes(p.category):!known.has(p.category))
-      .sort((a,b)=>Number(!!b.landscape)-Number(!!a.landscape))
-    if(!list.length)return ''
-    return `<section><h2>${esc(g.title)}</h2><div class="gallery covers">${list.map(p=>`
+  const extra=[...new Set(topics.map(p=>p.category).filter(c=>!known.has(c)))].map(title=>({title,categories:[title],broad:[] as string[]}))
+  const shelves=[...groups,...extra].map(g=>{
+    const list=topics.filter(p=>g.categories.includes(p.category))
+    const wide=g.broad.map(id=>list.find(p=>p.id===id)).filter((p): p is Pack => !!p)
+    const rest=list.filter(p=>!g.broad.includes(p.id)).sort((a,b)=>Number(!!b.landscape)-Number(!!a.landscape))
+    const ordered=[...wide,...rest]
+    if(!ordered.length)return ''
+    return `<section><h2>${esc(g.title)}</h2><div class="gallery covers">${ordered.map(p=>`
       <div class="slot${p.landscape?' wide':''}">
       <a class="tile${p.landscape?' poster':''}" href="review.html#${p.id}" style="--tone:${p.color}">
         <img class="art" src="${esc(p.cover)}" alt="">

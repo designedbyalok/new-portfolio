@@ -17,7 +17,9 @@
   ],
   "sources": [
     "https://en.wikipedia.org/wiki/Friends",
-    "https://en.wikipedia.org/wiki/List_of_Friends_episodes"
+    "https://en.wikipedia.org/wiki/List_of_Friends_episodes",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/general",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/hobbies"
   ],
   "questions": [
     [
@@ -183,9 +185,38 @@
       "kind": "truefalse",
       "prompt": "Phoebe's twin sister Ursula works at Central Perk.",
       "answer": false
-    }
+    },
+    [
+      "Name the two pets that Chandler Bing and Joey Tribbiani had when they roomed together on the Friends TV show.",
+      "a chicken and a duck",
+      "a cat and a dog",
+      "a pair of gerbils",
+      "a fish and a spider"
+    ],
+    [
+      "What character from the famous American sitcom Friends has the last name of Green?",
+      "Rachel",
+      "Janice",
+      "Chandler",
+      "Ross and Monica"
+    ],
+    [
+      "Dr. Ross Geller from the TV show Friends teaches paleontology at this university in New York City.",
+      "New York University",
+      "Rockefeller University",
+      "Columbia University",
+      "Fordham University"
+    ],
+    [
+      "Which of these toys is seen in Chandler and Joeys apartment on the TV show Friends?",
+      "Magna Doodle",
+      "Silly Puty",
+      "LEGO Building Blocks",
+      "Draughts"
+    ]
   ],
   "cover": "art/friends.webp",
   "landscape": true,
-  "credit": "Friends illustration by Quizdash (Original project art)"
+  "credit": "Friends illustration by Quizdash (Original project art)",
+  "community": true
 }

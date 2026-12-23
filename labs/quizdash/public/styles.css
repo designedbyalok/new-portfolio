@@ -67,7 +67,16 @@ p b,.caption b,h3 b{margin:0 5px;color:#ffffff80;font-weight:600}
 .hero .actions{margin-top:27px}
 .hero .pill{min-height:47px;padding:0 22px}
 .hero .light svg{fill:currentColor;stroke-width:2.5}
-.topiclist{margin-top:30px}
+.quick{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  margin-top:8px;padding:16px 20px;border-radius:24px;border:1px solid var(--border);
+  background:var(--wash,var(--panel));
+}
+.quick h2{font-size:22px;letter-spacing:-.04em;margin:1px 0 2px}
+.quick p{color:var(--muted);font-size:14px}
+.quick .actions{flex:none}
+.quick .pill{min-height:42px;padding:0 16px}
+.topiclist{margin-top:26px}
 .topiclist .line{margin-bottom:15px}
 .topiclist .tools{gap:20px}
 .topiclist .round{width:36px;height:36px}
@@ -125,6 +134,8 @@ dialog p{font-size:14px;margin:14px 0 20px;line-height:1.55}
 .mixed{display:grid;place-items:center;border-radius:50%;background:#a885ff24;color:var(--lav)}
 .selected small{margin-top:4px}
 .segments button{padding:0 15px;min-height:32px}
+.segments.compact{width:100%;margin:8px 0 0}
+.segments.compact button{flex:1;padding:0 6px;font-size:13px}
 input{border:1px solid #ffffff18;background:#ffffff0a;border-radius:15px;padding:13px 16px;width:100%;font-size:16px}
 form label{display:block;font-size:14px;margin-top:16px}
 label input{margin-top:7px}
@@ -467,6 +478,14 @@ summary{cursor:pointer;padding:8px}
 .bookmark{width:38px;height:38px;border-radius:50%;background:#13111d70;backdrop-filter:blur(15px);border:1px solid #ffffff40}
 .bookmark:after{position:absolute;content:'';inset:-4px}
 .grid.covers{grid-template-columns:repeat(3,minmax(0,1fr))}
+.folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.folder{
+  width:100%;min-height:124px;padding:16px;border-radius:20px;border:1px solid var(--border);
+  background:var(--wash,var(--panel));text-align:left;align-items:flex-start;flex-direction:column;gap:4px;justify-content:flex-start;
+}
+.folder strong{font-size:18px;letter-spacing:-.03em;font-weight:680}
+.folder span{color:var(--muted);font-size:14px;line-height:1.35;font-weight:450}
+.folder small{margin-top:auto;padding-top:12px;color:var(--muted);font-size:13px;font-weight:550}
 .covers .poster{position:relative;isolation:isolate;overflow:hidden;padding:17px;display:flex;align-items:flex-end;min-height:clamp(185px,19vw,216px);background:#191621}
 .covers .poster .art,.poster:after{position:absolute;inset:0;width:100%;height:100%;border-radius:0;object-fit:cover;filter:none;z-index:-2}
 .poster:after{content:'';z-index:-1;background:linear-gradient(180deg,#100e1800 18%,#100e1850 44%,#0c0914ed 100%)}
@@ -487,8 +506,13 @@ summary{cursor:pointer;padding:8px}
   .chip[aria-pressed=false]:hover,.bookmark:hover{background:#34303e}
 }
 @media(max-width:850px){
+  .quick{flex-direction:column;align-items:stretch}
+  .quick .actions{display:flex}
+  .quick .pill{flex:1}
   .grid.covers{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block:3px}
+  .grid.covers.wrap{display:grid;overflow:visible;grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}
   .covers .slot{flex:0 0 min(78%,310px);scroll-snap-align:start}
+  .covers.wrap .slot{flex:none;scroll-snap-align:none}
   .covers .poster{min-height:192px;flex-direction:row}
 }
 @media(max-width:650px){

@@ -1,0 +1,1249 @@
+{
+  "id": "presidents",
+  "title": "US presidents",
+  "category": "Politics",
+  "color": "#9ab9f5",
+  "intro": "Trace US election campaigns and the people who have lived in the White House.",
+  "examples": [
+    [
+      "In what year did Gerald Ford become president?",
+      "1974"
+    ],
+    [
+      "Who was the first US president to serve two nonconsecutive terms?",
+      "Grover Cleveland"
+    ]
+  ],
+  "sources": [
+    "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/world",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/history",
+    "https://opentdb.com/api_config.php",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/celebrities",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/general",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/newest",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/people",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/rated",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/literature",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/hobbies",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/religion-faith"
+  ],
+  "questions": [
+    [
+      "Which US president gave the famous \"Ich bin ein Berliner\" speech in 1963?",
+      "John F Kennedy",
+      "Gerald Ford",
+      "Jimmy Carter",
+      "Bill Clinton"
+    ],
+    [
+      "Who was the 45th President of the United States?",
+      "Donald Trump",
+      "Barack Obama",
+      "Bill Clinton",
+      "George Bush"
+    ],
+    [
+      "Whose 2016 presidential campaign slogan was \"Make America Great Again\"?",
+      "Donald Trump",
+      "Ted Cruz",
+      "Marco Rubio",
+      "Bernie Sanders"
+    ],
+    [
+      "Which president erased the national debt of the United States?",
+      "Andrew Jackson",
+      "Ronald Reagan",
+      "John F. Kennedy",
+      "Franklin Roosevelt"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "George W. Bush lost the popular vote in the 2004 United States presidential election.",
+      "answer": false
+    },
+    [
+      "Which U.S. President was famously 'attacked' by a swimming rabbit?",
+      "Jimmy Carter",
+      "Ronald Reagan",
+      "Lydon B. Johnson",
+      "Gerald Ford"
+    ],
+    [
+      "Which U.S. President was in office when the Gulf War began?",
+      "George H. W. Bush",
+      "Richard Nixon",
+      "George W. Bush",
+      "Ronald Regan"
+    ],
+    [
+      "Who was the first president of the United States?",
+      "George Washington",
+      "James Madison",
+      "Thomas Jefferson",
+      "James K. Polk"
+    ],
+    [
+      "Who was the only US President to be elected four times?",
+      "Franklin Roosevelt",
+      "Theodore Roosevelt",
+      "George Washington",
+      "Abraham Lincoln"
+    ],
+    [
+      "Who was the first president born in the independent United States?",
+      "Martin Van Buren",
+      "John Adams",
+      "George Washington",
+      "James Monroe"
+    ],
+    [
+      "Which of the following United States Presidents served the shortest term in office?",
+      "William Henry Harrison",
+      "Zachary Taylor",
+      "James A. Garfield",
+      "Warren G. Harding"
+    ],
+    [
+      "Which Founding Father later became the fifth president of the United States?",
+      "James Monroe",
+      "Alexander Hamilton",
+      "Samuel Adams",
+      "Roger Sherman"
+    ],
+    [
+      "How old was Lyndon B. Johnson when he assumed the role of President of the United States?",
+      "55",
+      "50",
+      "60",
+      "54"
+    ],
+    [
+      "Who was the President of the United States during the signing of the Gadsden Purchase?",
+      "Franklin Pierce",
+      "Andrew Johnson",
+      "Abraham Lincoln",
+      "James Polk"
+    ],
+    [
+      "Who was US president when the Berlin Wall fell?",
+      "George H. W. Bush",
+      "George Bush Jr.",
+      "Ronald Reagan",
+      "Bill Clinton"
+    ],
+    [
+      "What President signed legislation on July 29, 1958 to create NASA?",
+      "Eisenhower",
+      "Truman",
+      "Kennedy",
+      "Nixon"
+    ],
+    [
+      "What U.S. president was born in Westmoreland County, VA on April 28, 1758?",
+      "James Monroe",
+      "Thomas Jefferson",
+      "George Washington",
+      "James Madison"
+    ],
+    [
+      "What President spoke of a kinder, gentler nation and a thousand points of light?",
+      "George H. W. Bush",
+      "Gerald Ford",
+      "George W. Bush",
+      "Jimmy Carter"
+    ],
+    [
+      "Which former US president won the Nobel Peace Prize in 2002?",
+      "Jimmy Carter",
+      "William Clinton",
+      "George W. Bush",
+      "George Bush"
+    ],
+    [
+      "Which of these American Presidents was born in Plains, Georgia, USA?",
+      "Jimmy Carter",
+      "Ronald Reagan",
+      "Richard Nixon",
+      "Gerald Ford"
+    ],
+    [
+      "The slogan Tippecanoe and Tyler Too was used by which presidential candidate?",
+      "William Henry Harrison",
+      "John Tyler",
+      "Martin Van Buren",
+      "John C. Calhoun"
+    ],
+    [
+      "The 16th president of the United States came from Kentucky. Who was he?",
+      "Abraham Lincoln",
+      "Woodrow Wilson",
+      "John Adams",
+      "Richard Nixon"
+    ],
+    [
+      "Which U.S. state has been nicknamed The Mother of Presidents?",
+      "Virginia",
+      "New York",
+      "North Carolina",
+      "Ohio"
+    ],
+    [
+      "The 1998 movie Primary Colors, starring John Travolta, was inspired by the life of this U.S. President.",
+      "Bill Clinton",
+      "Ronald Reagan",
+      "George H. W. Bush",
+      "Jimmy Carter"
+    ],
+    [
+      "What American President did Anthony Hopkins portray in the 1997 Steven Spielberg movie Amistad?",
+      "John Quincy Adams",
+      "James Monroe",
+      "Andrew Jackson",
+      "Martin Van Buren"
+    ],
+    [
+      "The 44th President of the United States Barack Obama was born on August 4, 1961 in this US state.",
+      "Hawaii",
+      "California",
+      "Florida",
+      "Texas"
+    ],
+    [
+      "John F. Kennedy, 35th President of the United States, was born in this US state on May 29, 1917.",
+      "Massachusetts",
+      "Nevada",
+      "North Carolina",
+      "Utah"
+    ],
+    [
+      "In what US state was the 43rd President of the United States George W. Bush born on July 6, 1946?",
+      "Connecticut",
+      "Texas",
+      "Kentucky",
+      "Oregon"
+    ],
+    [
+      "What did Susan Sarandon announce she would do if John McCain were elected President of the United States?",
+      "She would move out of the country.",
+      "She would retire.",
+      "She would become a vegetarian.",
+      "She would shave her head."
+    ],
+    [
+      "Don Rickles performed at the second inaugural of this US President.",
+      "Reagan",
+      "Bush",
+      "Nixon",
+      "Clinton"
+    ],
+    [
+      "The 23rd US President was in office during this period.",
+      "1889 - 1893",
+      "1909 - 1913",
+      "1837 - 1841",
+      "1877 - 1881"
+    ],
+    [
+      "Which U.S. President is famous for saying I choose not to run?",
+      "Calvin Coolidge",
+      "Herbert Hoover",
+      "John Tyler",
+      "Warren G. Harding"
+    ],
+    [
+      "He was the only US President to win the Pulitzer Prize.",
+      "John F. Kennedy",
+      "Woodrow Wilson",
+      "Dwight D. Eisenhower",
+      "Lyndon B. Johnson"
+    ],
+    [
+      "Which U.S. president had the first bowling alley put in the White House?",
+      "Truman",
+      "Nixon",
+      "Eisenhower",
+      "Taft"
+    ],
+    [
+      "Which US President was nicknamed Young Hickory?",
+      "Polk",
+      "Jackson",
+      "Taylor",
+      "Martin Van Buren"
+    ],
+    [
+      "Who was the only US President to have never married?",
+      "Buchanan",
+      "Cleveland",
+      "McKinley",
+      "Taft"
+    ],
+    [
+      "Charles Darwin and this US president were born on the same day of the same year.",
+      "Abraham Lincoln",
+      "Jackson",
+      "Andrew Johnson",
+      "Washington"
+    ],
+    [
+      "This US President granted a posthumous pardon to Robert Edward Lee, a general of the Confederate forces during the American Civil War.",
+      "Gerald Ford",
+      "Richard Nixon",
+      "John Kennedy",
+      "Lyndon Johnson"
+    ],
+    [
+      "This US President, who was awarded the Nobel Peace Prize in 2002, graduated from the United States Naval Academy in 1946.",
+      "James Carter",
+      "Dwight Eisenhower",
+      "Lyndon Johnson",
+      "Gerald Ford"
+    ],
+    [
+      "Who was the first US President to die while in office?",
+      "William Henry Harrison",
+      "John Tyler",
+      "Martin Van Buren",
+      "Andrew Jackson"
+    ],
+    [
+      "This president, who is often called the Great Emancipator, was the first US President to impose an income tax.",
+      "Lincoln",
+      "Wilson",
+      "Hayes",
+      "Jackson"
+    ],
+    [
+      "Who was the first U.S. President born in the USA?",
+      "Van Buren",
+      "Madison",
+      "John Adams",
+      "Washington"
+    ],
+    [
+      "U.S. President Hardings administration was rocked by this scandal, involving oil.",
+      "Teapot Dome",
+      "Livingston-Heathcote",
+      "Skull Island",
+      "Credit Mobilier"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The ghost of the 16th President of the United States Abraham Lincoln is reported to be one of the ghosts that haunt the White House.",
+      "answer": true
+    },
+    [
+      "Which US President invented the baseball seventh inning stretch?",
+      "Taft",
+      "Hoover",
+      "Wilson",
+      "Harding"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "James Madison was the 3rd U.S. President.",
+      "answer": false
+    },
+    [
+      "Towards the beginning of the new millennium, who was the oldest person elected US President?",
+      "Reagan",
+      "John Adams",
+      "G. Herbert Bush",
+      "William H. Taft"
+    ],
+    [
+      "Before becoming US President in 1981, he was head of a labor union.",
+      "Reagan",
+      "Hoover",
+      "Truman",
+      "Johnson"
+    ],
+    [
+      "What is the full name of the 33rd US President?",
+      "Harry S. Truman",
+      "Harry Shine Truman",
+      "Harry Simpson Truman",
+      "Harry Simon Truman"
+    ],
+    [
+      "Who was the second US President to face impeachment?",
+      "William Clinton",
+      "William Blount",
+      "Andrew Johnson",
+      "Richard Nixon"
+    ],
+    [
+      "Who was the second Republican US President?",
+      "Ulysses Grant",
+      "Andrew Johnson",
+      "Abraham Lincoln",
+      "Rutherford B. Hayes"
+    ],
+    [
+      "Who was the fourth US president?",
+      "James Madison",
+      "James Monroe",
+      "John Quincy Adams",
+      "Thomas Jefferson"
+    ],
+    [
+      "This President was accused of fathering a child in a cloak room of the White House.",
+      "Harding",
+      "Grant",
+      "Jefferson",
+      "Van Buren"
+    ],
+    [
+      "Under which US President were the Barbary Wars fought?",
+      "Thomas Jefferson",
+      "James K. Polk",
+      "William McKinley",
+      "Teddy Roosevelt"
+    ],
+    [
+      "Who was the first US President to have vetoed over 600 pieces of legislation?",
+      "Franklin Delano Roosevelt",
+      "Andrew Johnson",
+      "Richard M. Nixon",
+      "Andrew Jackson"
+    ],
+    [
+      "Which United States President related a story about a murderous Bigfoot in a Wilderness Magazine?",
+      "Teddy Roosevelt",
+      "Harry Truman",
+      "U.S. Grant",
+      "Billy Carter"
+    ],
+    [
+      "John Adams was the second President of the United States. Who was the second Vice-President of the United States?",
+      "Thomas Jefferson",
+      "John Hancock",
+      "John Quincy Adams",
+      "Ben Franklin"
+    ],
+    [
+      "Who was the only American President to be elected to office in the Confederacy?",
+      "John Tyler",
+      "Zachary Taylor",
+      "Andrew Jackson",
+      "Millard Fillmore"
+    ],
+    [
+      "He was the first child born in the White House in Washington, D.C.",
+      "James Madison Randolph",
+      "James Franklin Jefferson",
+      "James Lee Washington",
+      "James Quincy Adams"
+    ],
+    [
+      "Which former US President said I know Im getting better at golf because I hit fewer spectators.",
+      "Ford",
+      "George W. Bush",
+      "Carter",
+      "Eisenhower"
+    ],
+    [
+      "Which of the following political figures was the first to fight a war as President of the United States?",
+      "Thomas Jefferson",
+      "James Monroe",
+      "Andrew Jackson",
+      "George Washington"
+    ],
+    [
+      "Who was President of the United States during World War One?",
+      "Woodrow Wilson",
+      "Theodore Roosevelt",
+      "William McKinley",
+      "Warren G. Harding"
+    ],
+    [
+      "The US President said that the purpose of the US fighting in World War One was which of the following?",
+      "to make the world safe for democracy",
+      "to destroy the German Empire",
+      "to gain colonies for the United States",
+      "to show that the US was a powerful nation"
+    ],
+    [
+      "What future US President fought as an artillery captain in World War One?",
+      "Harry Truman",
+      "Franklin Roosevelt",
+      "Calvin Coolidge",
+      "Herbert Hoover"
+    ],
+    [
+      "Which U.S. President declared June 14th as Flag Day?",
+      "Woodrow Wilson",
+      "Zachary Taylor",
+      "Grover Cleveland",
+      "Millard Fillmore"
+    ],
+    [
+      "He was the first US President to serve more that 8 years. His last words were: I have a terrific headache.",
+      "Franklin Delano Roosevelt",
+      "William T. Sherman",
+      "John Hammonds",
+      "Millard Filmore"
+    ],
+    [
+      "Retired Marine Corps Major General Smedley Butler claimed that wealthy businessmen were plotting to overthrow this US President.",
+      "Franklin Delano Roosevelt",
+      "Herbert Hoover",
+      "John F. Kennedy",
+      "Harry S. Truman"
+    ],
+    [
+      "What US President presided over the entombment of the Unknown Soldier of World War II and the Unknown Soldier of the Korean War?",
+      "Dwight D. Eisenhower",
+      "Harry S. Truman",
+      "John F. Kennedy",
+      "Lyndon B. Johnson"
+    ],
+    [
+      "In 2000, Bill Clinton became the first US President to visit this country.",
+      "Vietnam",
+      "Iran",
+      "Afghanistan",
+      "Iceland"
+    ],
+    [
+      "This 62 man was the first U.S. President who suffered from Brights Disease.",
+      "Chester A. Arthur",
+      "Abraham Lincoln",
+      "James Garfield",
+      "George Washington"
+    ],
+    [
+      "Who was the first preacher to become U.S. President?",
+      "James Garfield",
+      "Warren G. Harding",
+      "Chester A. Arthur",
+      "Calvin Coolidge"
+    ],
+    [
+      "Who was the first US President to have admittedly slept with a loaded gun under his pillow?",
+      "Franklin D. Roosevelt",
+      "Ronald Reagan",
+      "Woodrow Wilson",
+      "Harry S. Truman"
+    ],
+    [
+      "He was the only actor to become US President.",
+      "Ronald Reagan",
+      "Teddy Roosevelt",
+      "Franklin Delano Roosevelt",
+      "Bill Clinton"
+    ],
+    [
+      "What US general became the eighteenth President of the United States?",
+      "Ulysses S. Grant",
+      "Andrew Johnson",
+      "William Henry Harrison",
+      "Dwight D. Eisenhower"
+    ],
+    [
+      "Which US General became the Thirty-Fourth US President?",
+      "Dwight D. Eisenhower",
+      "Calvin Coolidge",
+      "Douglas MacArthur",
+      "George S. Patton"
+    ],
+    [
+      "What U.S. President served the shortest time in office?",
+      "William Henry Harrison",
+      "William McKinley",
+      "Andrew Jackson",
+      "Gerald Rudolph Ford"
+    ],
+    [
+      "What U.S. President led the nation in World War One?",
+      "Thomas Woodrow Wilson",
+      "Herbert Clark Hoover",
+      "John Calvin Coolidge",
+      "Theodore Roosevelt"
+    ],
+    [
+      "What U.S. President was a commanding Union General in the Civil War?",
+      "Ulysses Simpson Grant",
+      "Benjamin Harrison",
+      "Andrew Johnson",
+      "James Abram Garfield"
+    ],
+    [
+      "What U.S. President was first to use atomic weapons (1945)?",
+      "Harry Truman",
+      "Gerald Rudolph Ford",
+      "James Earl Carter",
+      "Ronald Wilson Reagan"
+    ],
+    [
+      "One of these pairs (US President - his nickname) is wrong.",
+      "James Buchanan - Fifty-cent Jimmy",
+      "Franklin Pierce - Young Hickory of Granite Hills",
+      "John Tyler - His Accidency",
+      "James K. Polk - Napoleon of the Stump"
+    ],
+    [
+      "What U.S. President resigned because of the Watergate affair?",
+      "Richard Milhous Nixon",
+      "Martin Van Buren",
+      "George H.W. Bush",
+      "Gerald Rudolph Ford"
+    ],
+    [
+      "What U.S. President is linked with the slogan: America For The Americans?",
+      "James Monroe",
+      "Rutherford Birchard Hayes",
+      "George Washington",
+      "William Henry Harrison"
+    ],
+    [
+      "He was Commander of the Continental Army during the War of Independence and, later,the first U.S. President to serve two terms.",
+      "George Washington",
+      "Chester Alan Arthur",
+      "Stephen Grover Cleveland",
+      "Warren Gamaliel Harding"
+    ],
+    [
+      "What U.S. President annexed Texas in 1845?",
+      "John Tyler",
+      "Zachary Taylor",
+      "William Henry Harrison",
+      "Millard Fillmore"
+    ],
+    [
+      "What U.S. President faced impeachment in 1868 for steadfastly opposing Radicals in Congress?",
+      "Andrew Johnson",
+      "Ulysses Simpson Grant",
+      "James Abram Garfield",
+      "James Buchanan"
+    ],
+    [
+      "Who was U.S. President during the fall of the Berlin Wall, and witnessed the end of the Cold War?",
+      "George Herbert Walker Bush",
+      "William Jefferson Clinton",
+      "Richard Milhous Nixon",
+      "Gerald Rudolph Ford"
+    ],
+    [
+      "Who is the first person to serve as both Vice President and President of the United States, without having been elected to either office?",
+      "Gerald R. Ford",
+      "Theodore Roosevelt",
+      "Calvin Coolidge",
+      "Lyndon Johnson"
+    ],
+    [
+      "Which U.S. President studied nuclear physics but made a career in politics and farming?",
+      "Jimmy Carter",
+      "Richard M. Nixon",
+      "Harry S. Truman",
+      "Dwight D. Eisenhower"
+    ],
+    [
+      "Who was the first U.S. President to be impeached?",
+      "Andrew Johnson",
+      "Andrew Jackson",
+      "Richard M. Nixon",
+      "William J. Clinton"
+    ],
+    [
+      "Which U.S. President was the first to formally commit American military troops to the war between North and South Vietnam?",
+      "John F. Kennedy",
+      "Harry S. Truman",
+      "Lyndon B. Johnson",
+      "Richard M. Nixon"
+    ],
+    [
+      "Under which U.S. President was the first atomic bomb developed?",
+      "Franklin D. Roosevelt",
+      "Harry S. Truman",
+      "Dwight D. Eisenhower",
+      "Herbert Hoover"
+    ],
+    [
+      "Who was the first U.S. President to take office while unmarried?",
+      "Thomas Jefferson",
+      "Grover Cleveland",
+      "James Buchanan",
+      "John Tyler"
+    ],
+    [
+      "Who was U.S. President Abraham Lincolns wife?",
+      "Mary",
+      "Marie Louise",
+      "Josephine",
+      "Isabelle"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Richard Nixon was not the first U.S. President to resign from office.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "George W. Bush became the 42nd President of the United States.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The 37th U.S. President, Richard Nixon was impeached due to the Watergate scandal.",
+      "answer": false
+    },
+    [
+      "How many terms can a U.S. president serve?",
+      "2",
+      "4",
+      "1",
+      "3"
+    ],
+    [
+      "Who served as the 23rd President of the United States?",
+      "Benjamin Harrison",
+      "Chester A. Arthur",
+      "James Garfield",
+      "William Mckinley"
+    ],
+    [
+      "Who was the first U.S. president to serve over 12 years?",
+      "Franklin D. Roosevelt",
+      "Grover Cleveland",
+      "Theodore Roosevelt",
+      "George Washington"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Franklin Delano Roosevelt became the first U.S. President to serve more than two terms.",
+      "answer": true
+    },
+    [
+      "This U.S. president gave the longest inauguration speech ever to that date.",
+      "William Henry Harrison",
+      "William Jefferson Clinton",
+      "Rutherford B. Hayes",
+      "John F. Kennedy"
+    ],
+    [
+      "Which U.S. president fathered 15 children: 8 with his first wife and 7 with his second wife?",
+      "John Tyler",
+      "Lyndon B. Johnson",
+      "Zachary Taylor",
+      "William Taft"
+    ],
+    [
+      "This U.S. president survived gall bladder surgery when he was 17 years of age.",
+      "James K. Polk",
+      "George Washington",
+      "Dwight Eisenhower",
+      "Abraham Lincoln"
+    ],
+    [
+      "Which U.S. president had his jaw removed?",
+      "Grover Cleveland",
+      "Ronald Reagan",
+      "William McKinley",
+      "James Garfield"
+    ],
+    [
+      "Which U.S. president published more than 16 books during his life?",
+      "Herbert Hoover",
+      "Franklin D. Roosevelt",
+      "Dwight D. Eisenhower",
+      "James E. Carter"
+    ],
+    [
+      "This U.S. president married his girlfriend just 3 months after meeting her.",
+      "George W. Bush",
+      "John Adams",
+      "Theodore Roosevelt",
+      "William J. Clinton"
+    ],
+    [
+      "Which U.S. president was related to 11 former presidents by blood or marriage?",
+      "FDR",
+      "John Adams",
+      "LBJ",
+      "JFK"
+    ],
+    [
+      "He was the first Roman Catholic US President and his father was a prominent businessman.",
+      "John Kennedy",
+      "Lyndon Johnson",
+      "James Carter",
+      "Franklin D. Roosevelt"
+    ],
+    [
+      "Who was the only 20th century US President who was not elected as President or Vice-President by the people of the United States?",
+      "Gerald Ford",
+      "Lyndon Johnson",
+      "William H. Taft",
+      "Richard Nixon"
+    ],
+    [
+      "Who was the only US President in the 20th century who served as a US Army general before he became President?",
+      "Dwight Eisenhower",
+      "James Carter",
+      "Herbert Hoover",
+      "Theodore Roosevelt"
+    ],
+    [
+      "This man served as U.S. President and was the primary writer of the Constitution.",
+      "James Madison",
+      "Thomas Jefferson.",
+      "John Adams",
+      "James Monroe"
+    ],
+    [
+      "This first lady saved a portrait of George Washington while the British burned the White House during the War of 1812.",
+      "Dolley Madison",
+      "Laura Bush",
+      "Susan B. Anthony",
+      "Martha Washington"
+    ],
+    [
+      "John Adams was the second President of the United States. He was educated in the field of law at this Ivy League university.",
+      "Harvard University",
+      "Princeton University",
+      "University of Pennsylvania",
+      "Yale University"
+    ],
+    [
+      "Who was President of the United States when the atomic bombs were dropped in August 1945?",
+      "Harry S. Truman",
+      "Theodor Roosevelt",
+      "Ronald Reagan",
+      "Franklin D. Roosevelt"
+    ],
+    [
+      "Who was the first U.S. President born in a hospital?",
+      "Jimmy Carter",
+      "Ronald Reagan",
+      "George H.W. Bush",
+      "Richard Nixon"
+    ],
+    [
+      "What U.S. President used the words When in the course of human events?",
+      "Thomas Jefferson",
+      "George Washington",
+      "James Madison",
+      "Ronald Reagan"
+    ],
+    [
+      "This First Lady banned cards and alcohol while living at the White House.",
+      "Sarah Childress Polk",
+      "Dolly Maddison",
+      "Lou Hoover",
+      "Grace Coolidge"
+    ],
+    [
+      "While in the White House this First Lady suffered from epileptic seizures.",
+      "Ida Saxton McKinley",
+      "Caroline Harrison",
+      "Pat Nixon",
+      "Mary Todd Lincoln"
+    ],
+    [
+      "Where was the first president of the United States of America, George Washington, buried?",
+      "Mount Vernon",
+      "The White House",
+      "Monticello",
+      "His private cemetery"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "George Washington lived in the White House.",
+      "answer": false
+    },
+    [
+      "What happened to the White House when James Madison, the fourth president, was in office?",
+      "was set on fire",
+      "was built",
+      "was flooded",
+      "exploded"
+    ],
+    [
+      "This suffragist is considered the first woman to run for President of the United States although her name was not printed on the ballot.",
+      "Victoria Woodhull",
+      "Evelyn Reed",
+      "Agnes Waters",
+      "Cynthia McKinney"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Gerald Ford was the first U.S. President to live past the age of 90.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "George Washington was elected by Congress and not by the Electoral College of the United States.",
+      "answer": false
+    },
+    [
+      "What US President was shot and later passed away only four months after his inauguration?",
+      "James A. Garfield",
+      "John F. Kennedy",
+      "Andrew Jackson",
+      "Abraham Lincoln"
+    ],
+    [
+      "What US President served more than two terms?",
+      "Franklin D. Roosevelt",
+      "Theodore Roosevelt",
+      "Thomas Jefferson",
+      "Grover Cleveland"
+    ],
+    [
+      "Which of these was physically the heaviest US President weighing over 300 pounds?",
+      "William Howard Taft",
+      "John Tyler",
+      "Zachary Taylor",
+      "John Quincy Adams"
+    ],
+    [
+      "This Founding Father and US President promoted the ideals of republicanism in the US and supported the separation of church and state.",
+      "Thomas Jefferson",
+      "James Monroe",
+      "Andrew Jackson",
+      "George Washington"
+    ],
+    [
+      "The son of a US President, he later became US President himself and took part in formulating the Monroe Doctrine.",
+      "John Quincy Adams",
+      "Franklin D. Roosevelt",
+      "George W. Bush",
+      "Zachary Taylor"
+    ],
+    [
+      "Who is the first US President to remain a lifelong bachelor?",
+      "James Buchanan",
+      "Calvin Coolidge",
+      "William McKinley",
+      "Benjamin Harrison"
+    ],
+    [
+      "Who was the last US President to be born in the 18th century?",
+      "James Buchanan",
+      "Abraham Lincoln",
+      "Franklin Pierce",
+      "Millard Fillmore"
+    ],
+    [
+      "George W. Bush, who became U.S. President in 2001, was born in which city?",
+      "New Haven, Connecticut, USA",
+      "Midland, USA",
+      "Houston, Texas, USA",
+      "Washington DC, USA"
+    ],
+    [
+      "In 2004, George W. Bush was reelected as which U.S. President in succession?",
+      "The 43rd president",
+      "The 40th president",
+      "The 53rd president",
+      "The 33rd president"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "U.S. President George W. Bush was the first Governor in Texas that was elected to two 4-year terms in a row.",
+      "answer": true
+    },
+    [
+      "In 1975, U.S. President George W. Bush received a masters degree in business administration from which university?",
+      "Harvard Business School",
+      "Texas AM",
+      "University of Texas",
+      "Princeton"
+    ],
+    [
+      "What US president had a daughter named Margaret who became a successful writer of fiction and non-fiction books?",
+      "Harry S. Truman",
+      "John F. Kennedy",
+      "Flanklin D. Roosevelt",
+      "Dwight D. Eisenhower"
+    ],
+    [
+      "In what month was the 26th President of the United States Theodore Roosevelt born?",
+      "October",
+      "April",
+      "January",
+      "June"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The 26th President of the United States, Theodore Roosevelt was very interested in mathematics during his childhood.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Richard Nixon was the 35th president of the United States.",
+      "answer": false
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Franklin D. Roosevelt was a New York state senator, before he became president of the United States.",
+      "answer": true
+    },
+    [
+      "He lived 1735-1826 and was the first US President to father a President. His last words were Thomas Jefferson still lives.",
+      "John Adams",
+      "James Monroe",
+      "James Madison",
+      "John Hancock"
+    ],
+    [
+      "Name the eighteenth US President who was in office from 1869 – 1877.",
+      "Ulysses S. Grant",
+      "Abraham Lincoln",
+      "Andrew Johnson",
+      "Rutheford B. Hayes"
+    ],
+    [
+      "Who was the thirty-fifth US President?",
+      "John Fitzgerald Kennedy",
+      "Dwight David Eisenhower",
+      "Lyndon Baynes Johnson",
+      "Franklin Delano Roosevelt"
+    ],
+    [
+      "Which American President was NOT a redhead?",
+      "Abraham Lincoln",
+      "George Washington",
+      "Martin Van Buren",
+      "Thomas Jefferson"
+    ],
+    [
+      "Which US President loved to cook and developed a recipe for vegetable soup?",
+      "Dwight D. Eisenhower",
+      "George Washington",
+      "Harry S. Truman",
+      "Calvin Coolidge"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "William Taft was the heaviest president of the United States.",
+      "answer": true
+    },
+    [
+      "Who is the first US President born on the 4th of July?",
+      "Calvin Coolidge",
+      "Rutherford Hayes",
+      "James Garfield",
+      "Woodrow Wilson"
+    ],
+    [
+      "Which US President was fined $20 for speeding with his horse and carriage?",
+      "Ulysses Grant",
+      "James Buchanan",
+      "Millard Fillmore",
+      "Theodore Roosevelt"
+    ],
+    [
+      "Where was George Washington inaugurated as first President of the United States?",
+      "New York City",
+      "Philadelphia",
+      "Washington, D.C.",
+      "Annapolis"
+    ],
+    [
+      "Who was a sheriff before being elected President of the United States?",
+      "Grover Cleveland",
+      "James Polk",
+      "Rutherford Hayes",
+      "Richard Nixon"
+    ],
+    [
+      "Who was a school principal before assuming the role of President of the United States?",
+      "Chester Arthur",
+      "Franklin Pierce",
+      "John Adams",
+      "Martin Van Buren"
+    ],
+    [
+      "Who was a male model before becoming President of the United States?",
+      "Gerald Ford",
+      "Richard Nixon",
+      "Bill Clinton",
+      "Lyndon Johnson"
+    ],
+    [
+      "This US President and his wife, Abigail, exchanged over 1,100 letters.",
+      "John Adams",
+      "Thomas Jefferson",
+      "George Washington",
+      "James Madison"
+    ],
+    [
+      "Which politician, who suffered from alcoholism, was the 14th President of the United States?",
+      "Franklin Pierce",
+      "Millard Fillmore",
+      "Abraham Lincoln",
+      "James Buchanan"
+    ],
+    [
+      "Which late President of the United States said the following, The world is more like it is now then it ever has before.?",
+      "Dwight D. Eisenhower",
+      "Franklin D. Roosevelt",
+      "Woodrow Wilson",
+      "Richard Nixon"
+    ],
+    [
+      "This U.S. President was in office from 1797 - 1801. He died on July 4, 1826.",
+      "John Adams",
+      "James Madison",
+      "Thomas Jefferson",
+      "George Washington"
+    ],
+    [
+      "Which U.S. President made the first transcontinental phone call from the Oval Office?",
+      "Woodrow Wilson",
+      "Calvin Coolidge",
+      "Warren G. Harding",
+      "William H. Taft"
+    ],
+    [
+      "When was U.S. president James Buchanan in office?",
+      "1857 - 1861",
+      "1869 - 1877",
+      "1877 - 1881",
+      "1861 - 1869"
+    ],
+    [
+      "Before becoming the 34th US President, he served as Supreme Commander of the Allied forces in Europe.",
+      "Dwight D. Eisenhower",
+      "Lyndon Johnson",
+      "Richard Nixon",
+      "Harry S. Truman"
+    ],
+    [
+      "On a mission over the Pacific as a torpedo bomber pilot this future US President was shot down by Japanese antiaircraft fire.",
+      "George H.W. Bush",
+      "Bill Clinton",
+      "Ronald Reagan",
+      "George W. Bush"
+    ],
+    [
+      "Name the First Lady who reportedly allowed her cows to graze on the White House lawn?",
+      "Eliza McCaudle Johnson",
+      "Julia Dent Grant",
+      "Mary Todd Lincoln",
+      "Jane Pierce"
+    ],
+    [
+      "This 9th U.S. President served a term of only 31 days.",
+      "William Harrison",
+      "James Garfield",
+      "Zachary Taylor",
+      "Benjamin Harrison"
+    ],
+    [
+      "He was U.S. President when the first 7 states seceded from the Union.",
+      "James Buchanan",
+      "Andrew Johnson",
+      "Abraham Lincoln",
+      "Millard Fillmore"
+    ],
+    [
+      "Who was the only U.S. President to serve as both President and Chief Justice?",
+      "William Taft",
+      "William McKinley",
+      "Woodrow Wilson",
+      "Calvin Coolidge"
+    ],
+    [
+      "Which of the following pairs contains a U.S. president and a vice president both not having been elected to the office?",
+      "Ford and Rockefeller",
+      "Johnson and Humphrey",
+      "Nixon and Ford",
+      "Carter and Mondale"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "John Travolta danced with the late Princess Diana at a White House dinner on 9 November 1985.",
+      "answer": true
+    },
+    [
+      "This man was not a US President.",
+      "Alexander Hamilton",
+      "George Washington",
+      "Thomas Jefferson",
+      "John Adams"
+    ],
+    [
+      "The 38th US President was born Leslie Lynch King, Jr. His name changed to Gerald Ford after this person.",
+      "His step-father",
+      "His grandfather",
+      "His father",
+      "His uncle"
+    ],
+    [
+      "Which one of these poems from Walt Whitmans masterpiece collection Leaves of Grass was dedicated to U.S. President Abraham Lincoln?",
+      "O Captain! My Captain!",
+      "Out of the Cradle Endlessly Rocking",
+      "Song of Myself",
+      "I Sing the Body Electric"
+    ],
+    [
+      "What US President was a peanut farmer from the south?",
+      "Jimmy Carter",
+      "John Quincy Adams",
+      "Abe Lincoln",
+      "George W Bush"
+    ],
+    [
+      "What American president was known for having an orchard garden with peach trees at his Moticello estate?",
+      "Thomas Jefferson",
+      "George Washington",
+      "Abraham Lincoln",
+      "John Adams"
+    ],
+    [
+      "Who was the first US President whose name appeared on the charter of a synagogue?",
+      "Franklin Pierce",
+      "Millard Fillmore",
+      "George Washington",
+      "John F. Kennedy"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "\"Yes We Can\" was one of Barack Obama's presidential campaign slogans.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The 2016 United States Presidential Election is the first time Hillary Clinton has run for President.",
+      "answer": false
+    },
+    [
+      "According to the United States Constitution, how old must a person be to be elected President of the United States?",
+      "35",
+      "30",
+      "40",
+      "45"
+    ],
+    [
+      "Which former US president used \"Let's Make America Great Again\" as his campaign slogan before Donald Trump's campaign?",
+      "Ronald Reagan",
+      "Jimmy Carter",
+      "Gerald Ford",
+      "Richard Nixon"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "During the 2016 United States presidential election, the State of California possessed the most electoral votes, having 55.",
+      "answer": true
+    },
+    [
+      "In United States history, how many vice presidents did Franklin D. Roosevelt have during his time in office as president?",
+      "3",
+      "1",
+      "2",
+      "0"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "George Clinton, Vice President of the United States (1805-1812), is an ancestor of President Bill Clinton.",
+      "answer": false
+    }
+  ],
+  "cover": "art/presidents.webp",
+  "credit": "Classical building (Fluent Emoji 3D) by Microsoft Corporation (MIT)",
+  "community": true
+}

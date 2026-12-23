@@ -17,7 +17,10 @@
   "sources": [
     "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
     "https://opentdb.com/api_config.php",
-    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/video-games"
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/video-games",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/general",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/rated",
+    "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/entertainment"
   ],
   "questions": [
     {
@@ -1294,7 +1297,24 @@
       "3",
       "5",
       "2"
-    ]
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The Wii is a game console released by Nintendo.",
+      "answer": true
+    },
+    [
+      "Which one of the following is not a Nintendo handheld device?",
+      "Nintendo UP",
+      "Game Boy Advance",
+      "Game Boy Color",
+      "Nintendo DS"
+    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Mario, probably the best-known video game character, first appeared in Donkey Kong in 1981. His brother Luigi first appeared in Mario Bros.",
+      "answer": true
+    }
   ],
   "cover": "art/nintendo.webp",
   "credit": "Video game (Fluent Emoji 3D) by Microsoft Corporation (MIT)",

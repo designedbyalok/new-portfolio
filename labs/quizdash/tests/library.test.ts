@@ -1,6 +1,7 @@
 import {test,expect} from 'bun:test'
 import {library,validateEntry} from '../scripts/library'
-import {info,topics} from '../public/lobby.js'
+import {folders,grouped,info,topics} from '../public/lobby.js'
+import {readFileSync} from 'node:fs'
 import {Library} from '../web/views'
 import {createElement} from 'react'
 import {renderToStaticMarkup} from 'react-dom/server'
@@ -23,12 +24,40 @@ test('all metadata matches validated server packs and excludes answers',async()=
     expect(new Set(mixed.map(q=>info[q.topic].category)).size).toBe(7)
   }
 })
+test('ios category folders match the web lobby',()=>{
+  const swift=readFileSync(new URL('../ios/Quizdash/Views/LobbyView.swift',import.meta.url),'utf8')
+  expect(swift).not.toContain('More quizzes')
+  expect(swift).not.toContain('TV & movies')
+  for(const folder of folders){
+    expect(swift).toContain(`"${folder.title}"`)
+    for(const id of folder.broad) expect(swift).toContain(`"${id}"`)
+    expect(topics).toEqual(expect.arrayContaining(folder.broad))
+  }
+  const names=new Set(folders.map(f=>f.title))
+  for(const id of topics) expect(names.has(info[id].category)).toBe(true)
+})
 test('saved filters, categories and cross-category search',()=>{
   const profile={stats:{},saved:['flags']}
   const saved=shelves(profile,'Recommended','Saved')
   expect(saved).toContain('World flags')
   expect(saved).not.toContain('Breaking Bad')
-  expect(shelves(profile,'Recommended','TV shows')).toContain('Breaking Bad')
+  const home=shelves(profile,'Recommended','All')
+  expect(home).toContain('Browse topics')
+  expect(home).toContain('TV shows')
+  expect(home).toContain('Movies')
+  const showsCount=grouped(topics).find(g=>g.title==='TV shows').ids.length
+  expect(home).toContain(`>${showsCount} topics<`)
+  expect(home).not.toContain('Breaking Bad')
+  expect(home).not.toContain('TV & movies')
+  expect(home).not.toContain('More quizzes')
+  const shows=shelves(profile,'Recommended','TV shows')
+  expect(shows).toContain('Wide quizzes')
+  expect(shows).toContain('TV rewind')
+  expect(shows.indexOf('TV rewind')).toBeLessThan(shows.indexOf('Breaking Bad'))
+  expect(shows).toContain('>Topics<')
+  expect(shows).toContain('Breaking Bad')
+  const world=shelves(profile,'Recommended','World')
+  expect(world.indexOf('Geography')).toBeLessThan(world.indexOf('World flags'))
   expect(shelves(profile,'Recommended','World','ted lasso')).toContain('Ted Lasso')
   expect(shelves(profile,'Recommended','All','friends')).toContain('Sitcom classics')
   expect(shelves(profile,'Recommended','All','basketball')).toContain('US sports')

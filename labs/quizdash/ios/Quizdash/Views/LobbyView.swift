@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Quick match followed by personal and themed shelves.
+/// A short quick match, your topics, then one folder per category.
 struct LobbyView: View {
     @Environment(CatalogStore.self) private var catalog
     @Environment(ProfileStore.self) private var profile
@@ -13,24 +13,23 @@ struct LobbyView: View {
         let query = search.trimmingCharacters(in: .whitespaces)
         return catalog.quizzes.filter {
             $0.title.localizedStandardContains(query) || $0.category.localizedStandardContains(query)
-                || TopicGroup.title(for: $0.category).localizedStandardContains(query)
         }
     }
 
-    /// Your own rows first, then one row per broad group.
-    private var shelves: [TopicGroup] {
+    /// Jump back in and Saved. Categories are folders, not rows of every topic.
+    private var personal: [TopicGroup] {
         var rows: [TopicGroup] = []
         var seen = Set<String>()
         let recent = profile.history.map(\.topic).filter { seen.insert($0).inserted }
             .compactMap { id in catalog.quizzes.first { $0.id == id } }
         if !recent.isEmpty {
-            rows.append(TopicGroup(id: "recent", title: "Jump back in", subtitle: "Topics you played recently", quizzes: Array(recent.prefix(8))))
+            rows.append(TopicGroup(id: "recent", title: "Jump back in", subtitle: "Topics you played recently", quizzes: Array(recent.prefix(8)), wide: []))
         }
         let saved = catalog.quizzes.filter { profile.saved.contains($0.id) }
         if !saved.isEmpty {
-            rows.append(TopicGroup(id: "saved", title: "Saved", subtitle: "Topics you starred", quizzes: saved))
+            rows.append(TopicGroup(id: "saved", title: "Saved", subtitle: "Topics you starred", quizzes: saved, wide: []))
         }
-        return rows + TopicGroup.all(catalog.quizzes)
+        return rows
     }
 
     var body: some View {
@@ -41,7 +40,8 @@ struct LobbyView: View {
                     if catalog.needsUpdate { UpdateBanner() }
                     if search.isEmpty {
                         DuelHero()
-                        ForEach(shelves) { TopicShelf(group: $0) }
+                        ForEach(personal) { TopicShelf(group: $0) }
+                        CategoryIndex()
                     } else {
                         TopicGrid(quizzes: results)
                     }
@@ -107,93 +107,130 @@ private struct UpdateBanner: View {
 
 private struct DuelHero: View {
     @Environment(GameModel.self) private var game
-    @Environment(\.dynamicTypeSize) private var type
-    @Environment(\.horizontalSizeClass) private var sizeClass
-    private var wide: Bool { sizeClass == .regular && !type.isAccessibilitySize }
-
+    @State private var difficulty = "climb"
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            VStack(alignment: .leading, spacing: 6) {
-                Label("1v1 trivia", systemImage: "bolt.fill")
-                    .font(.caption.weight(.bold)).textCase(.uppercase).tracking(1)
+        VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 4) {
                 Text("Quick match")
-                    .font(wide ? .largeTitle.weight(.heavy) : .title.weight(.heavy)).fontDesign(.rounded).tracking(-0.7)
-                Text("7 mixed questions\n10 seconds each")
-                    .font(.subheadline.weight(.medium)).foregroundStyle(.primary.opacity(0.76))
+                    .font(.title3.weight(.bold)).fontDesign(.rounded)
+                Text("7 mixed questions · 10 seconds each")
+                    .font(.subheadline).foregroundStyle(.secondary)
             }
-            .frame(maxWidth: .infinity, minHeight: 116, alignment: .leading)
-            .background(alignment: .trailing) {
-                if !wide && type <= .large {
-                    GeometryReader { g in
-                        let width = min(g.size.width * 0.43, 141)
-                        Sunny().frame(width: width, height: width)
-                            .position(x: g.size.width - width * 0.43, y: g.size.height * 0.48)
-                    }
-                }
+            Picker("Difficulty", selection: $difficulty) {
+                Text("Easy").tag("easy")
+                Text("Medium").tag("medium")
+                Text("Hard").tag("hard")
+                Text("Climb").tag("climb")
             }
+            .pickerStyle(.segmented)
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 10) { actions }
                 VStack(spacing: 8) { actions }
             }
         }
-        .frame(maxWidth: wide ? 325 : .infinity, alignment: .leading)
-        .padding(wide ? 30 : 20)
+        .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background {
-            Sunrise(card: true)
-            if wide {
-                GeometryReader { g in
-                    let s = min(g.size.height * 0.94, g.size.width * 0.32)
-                    Sunny().frame(width: s, height: s)
-                        .position(x: max(g.size.width * 0.76, g.size.width - s * 0.76), y: g.size.height * 0.5)
-                }
-            }
-        }
-        .clipShape(.card(30))
-        .overlay(RoundedRectangle.card(30).strokeBorder(Theme.border))
+        .background { Sunrise(card: true) }
+        .clipShape(.card(24))
+        .overlay(RoundedRectangle.card(24).strokeBorder(Theme.border))
         .padding(.top, Theme.s)
     }
 
     @ViewBuilder private var actions: some View {
         PrimaryButton(title: "Play", systemImage: "play.fill") {
-            game.start(.random, topic: "mixed", size: 7)
+            game.start(.random, topic: "mixed", size: 7, difficulty: difficulty)
         }
         SecondaryButton(title: "Invite", systemImage: "person.badge.plus") {
-            game.start(.private, topic: "mixed", size: 7)
+            game.start(.private, topic: "mixed", size: 7, difficulty: difficulty)
         }
     }
 }
 
-/// A broad group of topics. Eight content categories fold into five groups, so the
-/// lobby reads as a few clear rows instead of a filter bar plus extra headings.
+/// One category folder. `wide` lists the survey topics; the rest are specific.
+/// Keep `folders` in step with `folders` in public/lobby.js.
 struct TopicGroup: Identifiable, Hashable {
     let id: String
     let title: String
     let subtitle: String
     let quizzes: [Quiz]
+    /// Survey topic ids, in display order. Empty for Jump back in and Saved.
+    let wide: [String]
 
-    private static let groups: [(title: String, subtitle: String, categories: [String])] = [
-        ("TV & movies", "Shows, films and the people behind them", ["TV shows", "Movies"]),
-        ("Around the world", "Flags, capitals, history and politics", ["World", "Politics"]),
-        ("Sports", "Matches, players and records", ["Sports"]),
-        ("Science & nature", "Space, the elements and the living world", ["Science"]),
-        ("Music & games", "Artists, albums and video games", ["Music", "Gaming"])
+    static let folders: [(title: String, subtitle: String, broad: [String])] = [
+        ("TV shows", "Sitcoms, dramas and the shows you rewatch", ["tv-rewind", "sitcoms", "anime", "cartoons"]),
+        ("Movies", "Films, franchises and the people who make them", ["movies", "hollywood", "bollywood", "directors", "film-cast", "oscars"]),
+        ("Music", "Artists, albums and the decades", ["music"]),
+        ("Gaming", "Consoles, series and the games you know", ["gaming"]),
+        ("Sports", "The games, the teams and the records", ["sports", "us-sports"]),
+        ("World", "Flags, places, history and myth", ["geography", "history"]),
+        ("Politics", "Leaders and how countries are run", ["world-politics"]),
+        ("Science", "Space, nature and how things work", ["science", "nature"]),
+        ("Comedy", "Stand-up and the people on stage", []),
+        ("Arts", "Comics and drawn worlds", []),
+        ("Lifestyle", "Cars, fame and the rest of the week", [])
     ]
 
-    static func title(for category: String) -> String {
-        groups.first { $0.categories.contains(category) }?.title ?? "More quizzes"
-    }
-
-    /// Wide cover art leads each row; anything in a new category lands in "More quizzes".
+    /// One folder per real category. A category that is not in `folders` still gets its own.
     static func all(_ quizzes: [Quiz]) -> [TopicGroup] {
-        let known = Set(groups.flatMap(\.categories))
-        var rows = groups.map { g in
-            TopicGroup(id: g.title, title: g.title, subtitle: g.subtitle,
-                       quizzes: quizzes.filter { g.categories.contains($0.category) })
+        let known = Set(folders.map(\.title))
+        var rows: [TopicGroup] = folders.compactMap { folder in
+            let list = quizzes.filter { $0.category == folder.title }
+            guard !list.isEmpty else { return nil }
+            let wide = folder.broad.filter { id in list.contains { $0.id == id } }
+            let wideSet = Set(wide)
+            let ordered = wide.compactMap { id in list.first { $0.id == id } } + list.filter { !wideSet.contains($0.id) }
+            return TopicGroup(id: folder.title, title: folder.title, subtitle: folder.subtitle, quizzes: ordered, wide: wide)
         }
-        rows.append(TopicGroup(id: "more", title: "More quizzes", subtitle: "Everything else", quizzes: quizzes.filter { !known.contains($0.category) }))
-        return rows.filter { !$0.quizzes.isEmpty }
-            .map { TopicGroup(id: $0.id, title: $0.title, subtitle: $0.subtitle, quizzes: $0.quizzes.filter(\.landscape) + $0.quizzes.filter { !$0.landscape }) }
+        for title in Set(quizzes.map(\.category)).subtracting(known).sorted() {
+            let list = quizzes.filter { $0.category == title }
+            rows.append(TopicGroup(id: title, title: title, subtitle: "", quizzes: list, wide: []))
+        }
+        return rows
+    }
+}
+
+/// The category folders. Tapping one opens its topics.
+private struct CategoryIndex: View {
+    @Environment(CatalogStore.self) private var catalog
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Browse topics").font(.title3.weight(.bold)).fontDesign(.rounded)
+                Text("Pick a category, then the quiz you know.")
+                    .font(.subheadline).foregroundStyle(Color.primary.opacity(0.72))
+            }
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 158), spacing: 12)], alignment: .leading, spacing: 12) {
+                ForEach(TopicGroup.all(catalog.quizzes)) { group in
+                    NavigationLink(value: group) {
+                        CategoryCard(group: group)
+                    }
+                    .buttonStyle(PressScale())
+                }
+            }
+        }
+        .padding(.top, 4)
+    }
+}
+
+private struct CategoryCard: View {
+    let group: TopicGroup
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(group.title).font(.headline).fontDesign(.rounded)
+            if !group.subtitle.isEmpty {
+                Text(group.subtitle).font(.subheadline).foregroundStyle(.secondary).lineLimit(3)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Text(group.quizzes.count == 1 ? "1 topic" : "\(group.quizzes.count) topics")
+                .padding(.top, 8)
+                .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, minHeight: 124, alignment: .topLeading)
+        .glassCard()
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -265,15 +302,33 @@ private struct TopicShelf: View {
     }
 }
 
-/// "See all": every topic in one group as a grid.
+/// Every topic in one category. Survey topics sit above the specific ones.
 private struct TopicGroupView: View {
     let group: TopicGroup
 
+    private var wideQuizzes: [Quiz] {
+        group.wide.compactMap { id in group.quizzes.first { $0.id == id } }
+    }
+
+    private var specificQuizzes: [Quiz] {
+        let wide = Set(group.wide)
+        return group.quizzes.filter { !wide.contains($0.id) }
+    }
+
     var body: some View {
+        let wide = wideQuizzes
+        let specific = specificQuizzes
         ScrollView {
-            VStack(alignment: .leading, spacing: Theme.m) {
-                Text(group.subtitle).font(.subheadline).foregroundStyle(.secondary)
-                TopicGrid(quizzes: group.quizzes)
+            VStack(alignment: .leading, spacing: Theme.l) {
+                if !group.subtitle.isEmpty {
+                    Text(group.subtitle).font(.subheadline).foregroundStyle(.secondary)
+                }
+                if wide.isEmpty || specific.isEmpty {
+                    TopicGrid(quizzes: group.quizzes)
+                } else {
+                    section("Wide quizzes", wide)
+                    section("Topics", specific)
+                }
             }
             .padding(.horizontal, Theme.m + 4)
             .padding(.bottom, Theme.xl)
@@ -282,6 +337,13 @@ private struct TopicGroupView: View {
         }
         .background { MeshBackground(strength: 0.65) }
         .navigationTitle(group.title)
+    }
+
+    private func section(_ title: String, _ quizzes: [Quiz]) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(title).font(.title3.weight(.bold)).fontDesign(.rounded)
+            TopicGrid(quizzes: quizzes)
+        }
     }
 }
 
@@ -373,12 +435,22 @@ struct TopicDetailView: View {
     @Environment(Router.self) private var router
     let quiz: Quiz
     @State private var size: Int
+    @State private var difficulty = "climb"
     @State private var appeared = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     init(quiz: Quiz, initialSize: Int = 7) {
         self.quiz = quiz
         _size = State(initialValue: initialSize)
+    }
+
+    private var difficultyNote: String {
+        switch difficulty {
+        case "easy": "Recognition questions, such as a capital, a language or a sport."
+        case "hard": "Exact years, counts and dates."
+        case "medium": "A middle set, such as who made something or where a city is."
+        default: "Questions start easy and get harder."
+        }
     }
 
     var body: some View {
@@ -409,7 +481,15 @@ struct TopicDetailView: View {
                     }
                     .pickerStyle(.segmented)
                     .padding(.top, Theme.s)
-                    PrimaryButton(title: "Find opponent", systemImage: "person.2.fill") { game.start(.random, topic: quiz.id, size: size) }
+                    Picker("Difficulty", selection: $difficulty) {
+                        Text("Easy").tag("easy")
+                        Text("Medium").tag("medium")
+                        Text("Hard").tag("hard")
+                        Text("Climb").tag("climb")
+                    }
+                    .pickerStyle(.segmented)
+                    Text(difficultyNote).font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                    PrimaryButton(title: "Find opponent", systemImage: "person.2.fill") { game.start(.random, topic: quiz.id, size: size, difficulty: difficulty) }
                     Text("Ten seconds a question. First correct answer scores.")
                         .font(.footnote).foregroundStyle(.secondary)
                 }
@@ -419,13 +499,13 @@ struct TopicDetailView: View {
             }
 
             Section {
-                Button { game.start(.private, topic: quiz.id, size: size) } label: {
+                Button { game.start(.private, topic: quiz.id, size: size, difficulty: difficulty) } label: {
                     Row(title: "Invite a friend", detail: "Play live with a room code", symbol: "person.badge.plus")
                 }
-                Button { router.show(.create(mode: "friend", topic: quiz.id, size: size)) } label: {
+                Button { router.show(.create(mode: "friend", topic: quiz.id, size: size, difficulty: difficulty)) } label: {
                     Row(title: "Send a challenge", detail: "They play the same questions later", symbol: "paperplane")
                 }
-                Button { game.start(.bot, topic: quiz.id, size: size) } label: {
+                Button { game.start(.bot, topic: quiz.id, size: size, difficulty: difficulty) } label: {
                     Row(title: "Practice with Dash", detail: "Play a bot", symbol: "sparkles")
                 }
             } header: {
