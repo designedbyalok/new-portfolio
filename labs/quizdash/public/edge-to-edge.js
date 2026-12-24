@@ -8,7 +8,8 @@
  *   edgeToEdge.active()   is the page parked?
  *   edgeToEdge.typing()   is the on-screen keyboard open?
  *
- * Options: top, bottom (px drawn behind each bar), park (false: keyboard only)
+ * Options: top, bottom (px drawn behind each bar), park (false: keyboard only),
+ * scrollRoot (selector of the box that scrolls while parked: keeps the place on rotation)
  *
  * Sets --e2e-height, --e2e-top, --e2e-bottom and --e2e-keyboard on <html>, the classes `e2e`
  * (parked) and `e2e-typing` (keyboard open), and fires `e2echange` on window.
@@ -23,8 +24,15 @@
 
   /** Where bars are drawn over the page: iPhone, iOS 26 on, in a browser tab. */
   function overlaid() {
-    var v = /iPhone/.test(navigator.userAgent) && /Version\/(\d+)/.exec(navigator.userAgent);
-    return Boolean(v) && Number(v[1]) >= 26 && !navigator.standalone;
+    var ua = navigator.userAgent;
+    if (!/iPhone/.test(ua) || navigator.standalone) return false;
+    var safari = /Version\/(\d+)/.exec(ua);
+    if (safari) return Number(safari[1]) >= 26;
+    // Chrome replaces Safari's Version token. Some iPhones also freeze the OS
+    // token at 18, so check for the newer WebKit layout engine in that case.
+    var os = /iPhone OS (\d+)/.exec(ua);
+    return /CriOS\//.test(ua) && (Number(os && os[1]) >= 26 ||
+      (CSS.supports("-webkit-touch-callout", "none") && CSS.supports("anchor-name", "--qd")));
   }
   function isField(el) {
     return Boolean(el) && /^(INPUT|TEXTAREA)$/.test(el.tagName) && !/^(checkbox|radio|range|button|submit|reset|color|file)$/.test(el.type) && !el.readOnly;
@@ -34,7 +42,7 @@
     if (typeof window === "undefined" || !document.body) return function () {};
     if (stop) stop();
     var opts = options || {}; var html = document.documentElement; var vv = window.visualViewport;
-    var able = opts.park !== false && overlaid(); var field = null; var rest = 0; var last = ""; var offs = [];
+    var able = opts.park !== false && overlaid(); var field = null; var rest = 0; var last = ""; var wide = 0; var seen = 0; var offs = [];
     var listen = function (target, type, fn, o) { target.addEventListener(type, fn, o); offs.push(function () { target.removeEventListener(type, fn, o); }); };
 
     // Browsers disagree about innerHeight, and some resize their bars without
@@ -60,12 +68,19 @@
       var covered = typing && !on && vv ? Math.max(0, Math.round(box.height - vv.height - vv.offsetTop)) : 0;
       var now = [on, height, typing, slid, covered, Math.round(box.width)].join();
       if (now === last) { hold(); return; }
-      last = now; state.on = on; state.height = height; state.typing = typing;
+      // Turning the phone moves scrolling between the window and scrollRoot. Read
+      // the place before the styles change. PARK is never part of it.
+      var panel = state.on !== on && opts.scrollRoot && document.querySelector(opts.scrollRoot);
+      // Safari has already reset the window by now, so fall back to what was seen.
+      var place = panel ? (on ? window.scrollY || seen : panel.scrollTop) : 0;
+      if (panel) seen = 0;
+      wide = window.innerWidth; last = now; state.on = on; state.height = height; state.typing = typing;
       state.top = on ? (opts.top == null ? 72 : opts.top) : 0; state.bottom = on ? (opts.bottom == null ? 130 : opts.bottom) : 0;
       html.classList.toggle("e2e", on); html.classList.toggle("e2e-typing", typing);
       html.style.setProperty("--e2e-height", height + "px"); html.style.setProperty("--e2e-top", state.top + "px"); html.style.setProperty("--e2e-bottom", state.bottom + "px"); html.style.setProperty("--e2e-keyboard", covered + "px");
       document.body.style.top = slid ? slid + "px" : ""; html.style.setProperty("--e2e-slid", slid + "px");
       void html.offsetHeight; hold();
+      if (panel) { if (on) panel.scrollTop = place; else window.scrollTo(0, place); }
       window.dispatchEvent(new CustomEvent("e2echange", { detail: { active: on, height: height, typing: typing } }));
       if (typing) reveal();
     }
@@ -84,7 +99,7 @@
     listen(window, "resize", fit); listen(window, "pageshow", fit); listen(window, "load", fit);
     if (vv) { listen(vv, "resize", fit); listen(vv, "scroll", fit); }
     if (able) {
-      listen(window, "scroll", hold, { passive: true });
+      listen(window, "scroll", function () { if (!state.on && window.innerWidth === wide) seen = window.scrollY; hold(); }, { passive: true });
       try { history.scrollRestoration = "manual"; } catch (e) { /* older browsers */ }
       // The safety net for bars that change size in silence.
       var timer = window.setInterval(function () { if (!document.hidden) fit(); }, 400); offs.push(function () { window.clearInterval(timer); });
