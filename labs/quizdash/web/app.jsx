@@ -1,0 +1,40 @@
+import React from 'react'
+import {info} from '../public/lobby.js'
+import {Home,Category,Search} from './home'
+import {Topic,Backdrop} from './topic'
+import {Challenges,History,AwardsPage} from './profile'
+import {Match,VersusBackdrop} from './match'
+import {Challenge} from './challenge'
+
+/** What a new visitor sees. The home page is prerendered from exactly this. */
+export const blank = () => ({
+  view:{name:'home'}, size:7, difficulty:'climb', turns:0, details:null,
+  profile:{name:'',avatar:0,sound:true,saved:[],earned:{},stats:{},history:[],seen:{}}
+})
+export const inScene = s => !!(s.duel||s.game||s.connecting||s.view.name==='topic')
+export const inMatch = s => !!(s.duel||s.game||s.connecting)
+
+export function App({s,submit}) {
+  if(s.duel)return <Challenge duel={s.duel} profile={s.profile} submit={submit}/>
+  if(s.game||s.connecting)return <Match {...s} submit={submit}/>
+  const {name,id,q}=s.view
+  switch(name) {
+    case 'topic': return <Topic key={id} id={id} {...s} notice={s.notice} details={s.details?.[id]}/>
+    case 'category': return <Category key={id} name={id} {...s}/>
+    case 'search': return <Search q={q} {...s}/>
+    case 'challenges': return <Challenges {...s}/>
+    case 'history': return <History {...s}/>
+    case 'awards': return <AwardsPage {...s}/>
+    default: return <Home {...s}/>
+  }
+}
+
+/** Behind the page, so it can run on under the browser's bars. */
+export function Scenery({s}) {
+  if(!inScene(s))return null
+  if(s.game?.phase==='ready')return <VersusBackdrop game={s.game}/>
+  const duelling=s.duel&&['question','reveal','finished'].includes(s.duel.stage)
+  const id=s.duel?(duelling&&s.duel.turn?.question.topic||s.duel.topic):s.game?(s.game.question?.topic??s.game.topic):s.connecting?s.topic:s.view.id
+  const quiet=duelling||s.game&&['play','reveal','end'].includes(s.game.phase)
+  return <Backdrop key={id+!!quiet} id={info[id]?id:null} quiet={quiet}/>
+}

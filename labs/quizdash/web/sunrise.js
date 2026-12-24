@@ -47,12 +47,14 @@ export function sunrise(canvas) {
       gl.uniform1f(time, now * .001 % (Math.PI * 200))
       gl.drawArrays(gl.TRIANGLES, 0, 3)
       previous = now
+      canvas.hidden = false
     }
     frame = requestAnimationFrame(draw)
   }
   function resume() {
     cancelAnimationFrame(frame)
-    canvas.hidden = still.matches
+    // An undrawn canvas is black, so the gradient underneath shows until the first frame.
+    if (still.matches || !gl) canvas.hidden = true
     if (document.hidden || still.matches) return
     if (!gl || !program) {
       try { if (!setup()) { program = null; canvas.hidden = true; return } }

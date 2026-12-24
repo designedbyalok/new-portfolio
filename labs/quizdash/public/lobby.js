@@ -4,52 +4,71 @@ import {icons} from './icons.js'
 import {catalog} from './catalog.js'
 const info = Object.fromEntries(catalog.map(p=>[p.id,p]))
 const topics = catalog.map(p=>p.id)
-const colors = {...Object.fromEntries(catalog.map(p=>[p.id,p.color])),mixed:'#b7a3ff'}
 // Each content category is a folder. `broad` topics survey the folder; everything else is a specific topic.
 // Keep this list in step with TopicGroup.folders in ios/Quizdash/Game/TopicGroup.swift.
 const folders=[
-  {title:'TV shows',subtitle:'Sitcoms, dramas and the shows you rewatch',broad:['tv-rewind','sitcoms','anime','cartoons']},
-  {title:'Movies',subtitle:'Films, franchises and the people who make them',broad:['movies','hollywood','bollywood','directors','film-cast','oscars']},
-  {title:'Music',subtitle:'Artists, albums and the decades',broad:['music']},
-  {title:'Gaming',subtitle:'Consoles, series and the games you know',broad:['gaming']},
-  {title:'Sports',subtitle:'The games, the teams and the records',broad:['sports','us-sports']},
-  {title:'World',subtitle:'Flags, places, history and myth',broad:['geography','history']},
-  {title:'Politics',subtitle:'Leaders and how countries are run',broad:['world-politics']},
-  {title:'Science',subtitle:'Space, nature and how things work',broad:['science','nature']},
-  {title:'Comedy',subtitle:'Stand-up and the people on stage',broad:[]},
-  {title:'Arts',subtitle:'Comics and drawn worlds',broad:[]},
-  {title:'Lifestyle',subtitle:'Cars, fame and the rest of the week',broad:[]}
+  {title:'TV shows',icon:'indian-shows',subtitle:'Sitcoms, dramas and the shows you rewatch',broad:['tv-rewind','sitcoms','anime','cartoons']},
+  {title:'Movies',icon:'movies',subtitle:'Films, franchises and the people who make them',broad:['movies','hollywood','bollywood','directors','film-cast','oscars']},
+  {title:'Music',icon:'music',subtitle:'Artists, albums and the decades',broad:['music']},
+  {title:'Gaming',icon:'gaming',subtitle:'Consoles, series and the games you know',broad:['gaming']},
+  {title:'Sports',icon:'football',subtitle:'The games, the teams and the records',broad:['sports','us-sports']},
+  {title:'World',icon:'geography',subtitle:'Flags, places, history and myth',broad:['geography','history']},
+  {title:'Politics',icon:'world-politics',subtitle:'Leaders and how countries are run',broad:['world-politics']},
+  {title:'Science',icon:'science',subtitle:'Space, nature and how things work',broad:['science','nature']},
+  {title:'Comedy',icon:'indian-comedians',subtitle:'Stand-up and the people on stage',broad:[]},
+  {title:'Arts',icon:'comics',subtitle:'Comics and drawn worlds',broad:[]},
+  {title:'Lifestyle',icon:'cars',subtitle:'Cars, fame and the rest of the week',broad:[]}
 ]
 const knownCategories=new Set(folders.map(f=>f.title))
 const extraCategories=[...new Set(catalog.map(p=>p.category))].filter(c=>!knownCategories.has(c))
-const categories=['All','Saved',...folders.map(f=>f.title),...extraCategories]
 const groups=[
-  ...folders.map(f=>({title:f.title,subtitle:f.subtitle,categories:[f.title],broad:f.broad})),
-  ...extraCategories.map(title=>({title,subtitle:'',categories:[title],broad:[]}))
+  ...folders.map(f=>({title:f.title,subtitle:f.subtitle,icon:f.icon,categories:[f.title],broad:f.broad})),
+  ...extraCategories.map(title=>({title,subtitle:'',icon:'',categories:[title],broad:[]}))
 ]
-const title = k => k==='mixed' ? 'Mixed topics' : (info[k]?.title ?? 'Past quiz')
-const icon = (name,size=19) => `<svg width="${size}" height="${size}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`
+
+const title = k => k === 'mixed' ? 'Mixed topics' : info[k]?.title ?? k
+const icon = (name,size=18) => `<svg width="${size}" height="${size}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`
 const esc = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const avatar = n => `<img class="avatar" alt="" src="/art/player${n%2}.webp" style="filter:hue-rotate(${[0,115,230,55,170,290][Math.floor(n/2)%6]}deg)">`
-const art = k => k === 'mixed' ? `<span class="mixed">${icon('Shuffle',30)}</span>` : `<img class="art${info[k]?.landscape?' landscape':''}" alt="" src="/${info[k]?.cover ?? "art/geography.webp"}">`
 const btn = (action,label,cls='pill',extra='') => `<button type="button" data-do="${action}" class="${cls}" ${extra}>${label}</button>`
 const control = (action,glyph,label) => btn(action,icon(glyph,20),'round',`aria-label="${label}" title="${label}"`)
-const soundBtn = profile => control('sound', profile.sound?'Volume2':'VolumeX',profile.sound?'Mute sounds':'Enable sounds')
 
-function header(profile,tab='Play') {
-  return `<header>
-    ${btn('tab:Play','<img src="/art/sunny.webp" alt="" class="brandIcon">'+'Quizdash','brand')}
-    <nav aria-label="Main">${[['Play','Gamepad2'],['Progress','ChartNoAxesColumn'],['History','History']].map(([name,symbol])=>
-    btn('tab:'+name,icon(symbol)+name,tab===name?'active':'',tab===name?'aria-current="page"':'')).join('')}</nav>
-    <div class="tools">${btn('join',icon('Ticket',18)+'Join game','pill small')}${soundBtn(profile)}${btn('profile',avatar(profile.avatar),'profile','aria-label="Player settings"')}</div>
-  </header>`
+// ---------- Covers. Keep in step with ios/Quizdash/Views/Art.swift. ----------
+
+/** The horizontal center of interest in landscape art, so a vertical crop keeps its subject. */
+const centers={'breaking-bad':.72,'game-of-thrones':.66,'ted-lasso':.68,'big-bang-theory':.62,'seinfeld':.5,'bojack-horseman':.3,
+  'shrinking':.62,'star-wars':.42,'new-girl':.7,'bollywood':.62,'tv-mix':.37}
+const focus = file => centers[file.replace(/^art\/|\.webp$/g,'')] ?? .5
+// Marked landscape in the library, but the art is a cut-out icon.
+const cutouts=new Set(['anime','cartoons'])
+
+/** HSB to hex, the way the app shades its topic colors. */
+function hsb(h,s,b) {
+  const f=n=>{ const k=(n+h/60)%6; return b-b*s*Math.max(0,Math.min(k,4-k,1)) }
+  return '#'+[5,3,1].map(n=>Math.round(f(n)*255).toString(16).padStart(2,'0')).join('')
 }
+/** Shades of one topic color, dark enough for white text on full-screen pages. */
+function shades(hex) {
+  const [r,g,b]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255)
+  const max=Math.max(r,g,b), d=max-Math.min(r,g,b), s=max&&d/max
+  const h=!d?0:60*(max===r?((g-b)/d+6)%6:max===g?(b-r)/d+2:(r-g)/d+4)
+  const shade=(k,v)=>hsb(h,Math.min(1,s*k),v)
+  return {'--tone':hex,'--rich':shade(1.35,.82),'--deep':shade(1.4,.42),'--night':shade(1.3,.13)}
+}
+const mixedTone=shades('#7a3be8')
+for(const id of topics) {
+  const quiz=info[id]
+  quiz.scene=!!quiz.landscape && !cutouts.has(id)
+  quiz.tone=shades(quiz.color)
+  // TV, movies and books use vertical covers; everything else is a square tile.
+  quiz.format=['comics','indian-books'].includes(id)?'book':['TV shows','Movies'].includes(quiz.category)?'poster':'tile'
+}
+const tone = id => info[id]?.tone ?? mixedTone
 
-function footer(){return `<footer>${btn('rules',icon('CircleHelp',16)+'How to play','link')}<details><summary>Topic guides</summary>
-  <p>Play 1v1 trivia with friends, meet a live opponent or practice with a bot. The first correct answer wins the point. Earn XP for every correct answer.</p>
-  <div class="guides">${topics.map(k=>`<a href="/quiz/${k}/">${title(k)} quiz</a>`).join('')}</div></details><a class="link" href="/privacy/">Privacy policy</a></footer>`}
-
-export {info,ranked,folders,groups,grouped,categories,colors,topics,title,icon,esc,avatar,art,btn,control,soundBtn,header,footer}
+// Twelve avatars: two mascots in six hues, the same palette as the server and the app.
+const AVATARS=12
+const hues=[0,115,230,55,170,290]
+const hue = n => hues[Math.floor(n/2)%6]
+const fur = n => hsb(((n%2?22:262)+hue(n))%360,.78,.92)
 
 function ranked(profile,sort,filter='',group='All') {
   const needle=filter.trim().toLowerCase()
@@ -73,3 +92,12 @@ function grouped(keys){
     return {...g,ids:[...wide,...specific],wide,specific}
   }).filter(g=>g.ids.length)
 }
+
+const difficulties=[
+  {id:'climb',title:'Climb',icon:'TrendingUp',note:'Starts easier, gets harder'},
+  {id:'easy',title:'Easy',icon:'Leaf',note:'Well-known facts'},
+  {id:'medium',title:'Medium',icon:'Flame',note:'A fair test'},
+  {id:'hard',title:'Hard',icon:'Zap',note:'Years, counts and fine detail'}
+]
+
+export {info,ranked,folders,groups,grouped,topics,title,icon,esc,btn,control,focus,shades,tone,hsb,fur,hue,AVATARS,difficulties}

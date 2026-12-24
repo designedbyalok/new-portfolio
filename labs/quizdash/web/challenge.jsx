@@ -1,0 +1,65 @@
+import React from 'react'
+import {title,tone} from '../public/lobby.js'
+import {correct,solution} from '../public/answers.js'
+import {Symbol,Action,Avatar,topicLine} from './ui'
+import {GameBar,Segments,Timer,Countdown,QuestionStage,Feedback,Confetti} from './match'
+
+function Intro({s}) {
+  const {summary}=s,invited=summary.you!==0,who=summary.players.find(p=>p.seat===0)
+  return <main className="waiting" tabIndex="-1">
+    <div className="waitArt"><span className="pulsing"><Avatar n={who?.avatar??0}/></span></div>
+    <h1>{invited?`${who?.name??'A friend'} challenged you`:'Your challenge'}</h1>
+    <p>{topicLine(s.topic,s.size)} · 10 seconds each</p>
+    <p>You get the same questions. Answer correctly, and faster, to win each one.</p>
+    <div className="stack">{['join','play'].includes(summary.status)?<Action action="playChallenge" glyph="Play" fill className="pill primary" disabled={s.busy}>{summary.status==='play'?'Continue':'Play'}</Action>
+      :<><p role="status">{summary.status==='closed'?'Someone else already accepted this challenge.':'This challenge has expired.'}</p><Action action="leave" className="pill glass">Done</Action></>}</div>
+  </main>
+}
+
+function Play({s,submit}) {
+  const {turn,answer,mine,stage}=s,q=turn.question,reveal=stage==='reveal'
+  const [text,mood]=!reveal?[mine?'Checking…':'','']:!answer?['Out of time','loss']:answer.time==null?['Too late','loss']:answer.correct?[`Correct in ${(answer.time/1000).toFixed(1)} s`,'win']:['Not quite','loss']
+  return <main className="battle solo" tabIndex="-1"><div className="battleMiddle">
+    <QuestionStage key={turn.turn} q={q} turn={turn.turn} caption={`Question ${turn.turn+1} of ${turn.size}`} enabled={stage==='question'&&!mine} mine={mine} result={answer} submit={submit}/>
+    <Feedback text={text} mood={mood}/>
+  </div></main>
+}
+
+function Mark({pick,right,won}) {
+  return <span className={'mark'+(won?' won':'')}><Symbol name={!pick?'Minus':right?'Check':'X'} size={17}/><small>{pick?(pick.time/1000).toFixed(1)+' s':'–'}</small></span>
+}
+
+function Finished({s}) {
+  const c=s.summary,me=c.players.find(p=>p.seat===c.you),them=c.players.find(p=>p.seat!==c.you)
+  const done=c.status==='done',won=done&&me.score>them.score
+  const detail=done?`${me.score} – ${them.score} against ${them.name}`:c.status==='waiting'?`Waiting for ${them?.name??'your opponent'} to play. The result appears in Challenges.`
+    :c.mode==='open'?'The next player on this topic gets your questions. The result appears in Challenges.':'Send the link. Your friend gets the same questions and ten seconds each.'
+  return <main className="result" tabIndex="-1">
+    <section className="outcome">
+      <h1 className={won?'won':''}>{!done?`${me?.correct??0} of ${c.size} correct`:won?'You win!':me.score<them.score?'You lost':'It’s a draw'}</h1>
+      <p>{title(c.topic)}</p><p>{detail}</p>
+    </section>
+    {c.rounds&&<section className="recap versusTable"><h2>Question by question</h2>
+      <div className="tableHead" aria-hidden="true"><span className="grow"/><span>You</span><span>{them?.name??'Them'}</span></div>
+      <ol>{c.rounds.map((q,i)=><li key={i}><span className="grow"><span>{q.prompt}</span><strong>{solution(q)}</strong></span>
+        <Mark pick={q.picks[c.you]} right={correct(q,c.you)} won={q.winner===c.you}/><Mark pick={q.picks[1-c.you]} right={correct(q,1-c.you)} won={q.winner===1-c.you}/></li>)}</ol></section>}
+    <div className="dock">
+      {c.status==='open'&&c.mode==='friend'&&<Action action="shareChallenge" glyph="Send" className="pill primary">Send challenge</Action>}
+      <Action action="leave" className={'pill '+(c.status==='open'&&c.mode==='friend'?'glass':'primary')}>Done</Action>
+      <input id="invite" readOnly hidden aria-label="Challenge link"/>
+    </div>
+    {won&&<Confetti/>}
+  </main>
+}
+
+export function Challenge({duel,profile,submit}) {
+  const s=duel,playing=s.turn&&['question','reveal'].includes(s.stage)
+  return <div className={'arena '+(playing?'play':s.stage==='finished'?'end':'waiting')} style={tone(playing?s.turn.question.topic:s.topic)}>
+    {playing?<GameBar><Segments count={s.turn.size} color={i=>i<s.marks.length?(s.marks[i]===null?'none':s.marks[i]?'win':'loss'):i===s.turn.turn?'on':''}/><Timer deadline={s.deadline} active={s.stage==='question'}/></GameBar>:<GameBar sound={profile.sound}/>}
+    {s.stage==='loading'?<main className="waiting" tabIndex="-1"><span className="spinner"/><h1>Getting your questions…</h1></main>
+    :s.stage==='intro'?<Intro s={s}/>
+    :s.stage==='countdown'?<main className="waiting" tabIndex="-1"><Countdown deadline={s.deadline}/><p>{topicLine(s.topic,s.size)}</p></main>
+    :s.stage==='failed'?<main className="waiting" tabIndex="-1"><Symbol name="Send" size={40}/><h1>Challenge unavailable</h1><p role="alert">{s.message}</p><div className="stack"><Action action="leave" className="pill glass">Done</Action></div></main>
+    :s.stage==='finished'?<Finished s={s}/>:<Play s={s} submit={submit}/>}
+  </div>
+}

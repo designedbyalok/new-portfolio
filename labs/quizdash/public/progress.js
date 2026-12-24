@@ -75,3 +75,17 @@ export function record(profile, game) {
   profile.history = [match,...profile.history].slice(0,50)
   return match
 }
+/** XP for a finished challenge: 10 for each correct answer, once per challenge. */
+export function award(profile, id, results) {
+  profile.awarded ??= []
+  if (profile.awarded.includes(id)) return
+  profile.awarded = [id,...profile.awarded].slice(0,100)
+  for (const {topic, correct} of results) {
+    const stats = profile.stats[topic] ??= {xp:0,total:0,correct:0}
+    stats.total++
+    if (!correct) continue
+    stats.correct++
+    for (const tier of tiers) if (stats.xp<tier.xp && stats.xp+10>=tier.xp) (profile.earned ??= {})[topic+'.'+tier.xp] = Date.now()
+    stats.xp += 10
+  }
+}
