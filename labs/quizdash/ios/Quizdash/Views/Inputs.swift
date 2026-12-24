@@ -11,6 +11,8 @@ struct QuestionInput: View {
     let reveal: AnswerKey?
     /// The opponent's answer, shown on reveal where it helps (sliders).
     var theirs: Pick? = nil
+    /// Both mascots, to show who picked what after the reveal.
+    var mascots: (mine: Int, theirs: Int)? = nil
     let submit: (Answer) -> Void
 
     var body: some View {
@@ -26,7 +28,7 @@ struct QuestionInput: View {
     @ViewBuilder private var inputs: some View {
         switch question.kind {
         case .choice:
-            AnswerList(options: question.options, state: choiceState, enabled: enabled && chosen == nil) { submit(.choice($0)) }
+            AnswerList(options: question.options, state: choiceState, enabled: enabled && chosen == nil, faces: faces) { submit(.choice($0)) }
         case .truefalse:
             TrueFalseInput(prompt: question.prompt, enabled: enabled && chosen == nil, chosen: chosen?.choice,
                            reveal: reveal?.index, submit: { submit(.choice($0)) })
@@ -37,6 +39,11 @@ struct QuestionInput: View {
             OrderInput(question: question, enabled: enabled && chosen == nil, chosen: chosen,
                        reveal: reveal?.order, submit: submit)
         }
+    }
+
+    private func faces(_ i: Int) -> [Int] {
+        guard reveal != nil, let mascots else { return [] }
+        return (chosen?.choice == i ? [mascots.mine] : []) + (theirs?.choice == i ? [mascots.theirs] : [])
     }
 
     private func choiceState(_ i: Int) -> AnswerState {
@@ -93,11 +100,11 @@ struct TrueFalseInput: View {
             return nil
         }()
         return Text(prompt)
-            .font(.title2.weight(.bold))
+            .font(.title.weight(.heavy))
             .fontDesign(.rounded)
             .multilineTextAlignment(.center)
             .padding(Theme.l)
-            .frame(maxWidth: .infinity, minHeight: 330)
+            .frame(maxWidth: .infinity, minHeight: 230)
             .glassCard(radius: 32, tint: stamp?.color)
             .overlay(alignment: .top) {
                 if let stamp {

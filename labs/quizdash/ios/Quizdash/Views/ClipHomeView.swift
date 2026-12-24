@@ -40,7 +40,7 @@ struct ClipHomeView: View {
         .padding(.horizontal, Theme.l)
         .padding(.bottom, Theme.m)
         .frame(maxWidth: .infinity)
-        .background(GameBackground())
+        .background { MeshBackground() }
         .scrollDismissesKeyboard(.immediately)
         .appStoreOverlay(isPresented: $showStore) { SKOverlay.AppClipConfiguration(position: .bottom) }
         .alert("Match ended", isPresented: Binding(get: { game.notice != nil }, set: { if !$0 { game.notice = nil } })) {

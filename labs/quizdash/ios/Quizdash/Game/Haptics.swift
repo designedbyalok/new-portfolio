@@ -50,6 +50,10 @@ nonisolated final class Haptics: @unchecked Sendable {
     private static func events(_ cue: Cue) -> [CHHapticEvent] {
         switch cue {
         case .tap: return [tap(0, 0.45, 0.7)]
+        case .select: return [tap(0, 0.4, 0.9)]
+        case .open: return [tap(0, 0.35, 0.5), tap(0.09, 0.7, 0.7)]
+        case .back: return [tap(0, 0.4, 0.4)]
+        case .drawer: return [tap(0, 0.4, 0.5), tap(0.05, 0.3, 0.3)]
         case .lock: return [tap(0, 0.85, 0.95), tap(0.035, 0.4, 0.6)]
         case .right: return [tap(0, 0.6, 0.8), tap(0.07, 0.8, 0.9), tap(0.14, 1.0, 1.0), hum(0.14, 0.12, 0.25, 0.8)]
         case .close: return [tap(0, 0.55, 0.6), tap(0.08, 0.5, 0.7)]

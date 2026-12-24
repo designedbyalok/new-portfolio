@@ -11,13 +11,16 @@ struct AnswerList: View {
     let options: [String]
     let state: (Int) -> AnswerState
     let enabled: Bool
+    /// Mascots of whoever chose an answer, shown on it after the reveal.
+    var faces: (Int) -> [Int] = { _ in [] }
     let pick: (Int) -> Void
 
     var body: some View {
         VStack(spacing: 10) {
             ForEach(Array(options.enumerated()), id: \.offset) { i, option in
-                AnswerRow(index: i, text: option, state: state(i)) { pick(i) }
+                AnswerRow(index: i, text: option, state: state(i), faces: faces(i)) { pick(i) }
                     .disabled(!enabled)
+                    .modifier(Cascade(index: i))
             }
         }
     }
@@ -25,6 +28,20 @@ struct AnswerList: View {
 
 /// Four playful colors for the answer badges, so answers are easy to tell apart at a glance.
 let answerColors: [Color] = [.purple, .orange, .teal, .pink]
+
+/// Answers pop in one after another, fast enough not to cost thinking time.
+struct Cascade: ViewModifier {
+    let index: Int
+    @State private var shown = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func body(content: Content) -> some View {
+        content
+            .opacity(shown || reduceMotion ? 1 : 0)
+            .offset(y: shown || reduceMotion ? 0 : 26)
+            .onAppear { withAnimation(.spring(duration: 0.34, bounce: 0.3).delay(0.04 * Double(index))) { shown = true } }
+    }
+}
 
 private struct Bounce {
     var scale = 1.0
@@ -35,6 +52,7 @@ private struct AnswerRow: View {
     let index: Int
     let text: String
     let state: AnswerState
+    let faces: [Int]
     let action: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -44,31 +62,33 @@ private struct AnswerRow: View {
                 Text(["A", "B", "C", "D"][index % 4])
                     .font(.subheadline.weight(.heavy))
                     .fontDesign(.rounded)
-                    .foregroundStyle(.primary)
-                    .frame(width: 32, height: 32)
-                    .background(answerColors[index % 4].opacity(0.18).gradient, in: .card(10))
-                    .overlay(RoundedRectangle.card(10).strokeBorder(answerColors[index % 4].opacity(0.55)))
-                    .opacity(state == .dimmed ? 0.4 : 1)
+                    .frame(width: 34, height: 34)
+                    .background(solid == nil ? AnyShapeStyle(answerColors[index % 4].opacity(0.45).gradient) : AnyShapeStyle(foreground.opacity(0.16)), in: .card(11))
                     .accessibilityHidden(true)
                 Text(text)
-                    .font(.body.weight(.medium))
+                    .font(.body.weight(.semibold))
                     .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
+                ForEach(faces, id: \.self) { face in
+                    AvatarView(index: face, size: 30)
+                        .overlay(Circle().strokeBorder(.white, lineWidth: 2))
+                        .transition(.scale.combined(with: .opacity))
+                }
                 if let icon {
                     Image(systemName: icon)
-                        .font(.body.weight(.semibold))
-                        .foregroundStyle(tint)
+                        .font(.title3.weight(.bold))
                         .transition(.scale.combined(with: .opacity))
                 }
             }
-            .foregroundStyle(state == .dimmed ? .secondary : .primary)
-            .padding(.horizontal, Theme.m)
-            .padding(.vertical, 14)
-            .frame(minHeight: 56)
-            .glassCard(radius: 18, tint: state == .idle || state == .dimmed ? nil : tint)
-            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(stroke, lineWidth: state == .idle || state == .dimmed ? 0 : 2))
-            .shadow(color: state == .idle || state == .dimmed ? .clear : tint.opacity(0.45), radius: 12)
-            .contentShape(.card(16))
+            .foregroundStyle(foreground)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            .frame(minHeight: 60)
+            .background { if let solid { RoundedRectangle.card(20).fill(solid.gradient) } }
+            .glassCard(radius: 20)
+            .shadow(color: solid?.opacity(0.5) ?? .clear, radius: 14)
+            .opacity(state == .dimmed ? 0.5 : 1)
+            .contentShape(.card(20))
         }
         .buttonStyle(PressScale())
         .animation(.snappy(duration: 0.25), value: state)
@@ -100,22 +120,16 @@ private struct AnswerRow: View {
         default: nil
         }
     }
-    private var tint: Color {
+    /// Your pick turns white the moment you tap; the verdict turns it green or red.
+    private var solid: Color? {
         switch state {
-        case .correct: Theme.win
-        case .wrong: Theme.loss
-        default: Theme.accent
+        case .chosen: .white
+        case .correct: Theme.winFill
+        case .wrong: Theme.lossFill
+        default: nil
         }
     }
-    private var fill: Color {
-        switch state {
-        case .correct: Theme.win.opacity(0.14)
-        case .wrong: Theme.loss.opacity(0.14)
-        case .chosen: Theme.accent.opacity(0.14)
-        default: Theme.fill
-        }
-    }
-    private var stroke: Color { tint }
+    private var foreground: Color { state == .chosen ? .black : .primary }
     private var accessibilityValue: String {
         switch state {
         case .chosen: "Your answer"
@@ -128,9 +142,10 @@ private struct AnswerRow: View {
 
 /// Gentle press feedback for custom buttons.
 struct PressScale: ButtonStyle {
+    var depth = 0.96
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .scaleEffect(configuration.isPressed ? depth : 1)
             .animation(.snappy(duration: 0.2), value: configuration.isPressed)
     }
 }
@@ -143,7 +158,7 @@ struct ProgressSegments: View {
     var body: some View {
         HStack(spacing: Theme.xs) {
             ForEach(0..<count, id: \.self) { i in
-                Capsule().fill(color(i)).frame(height: 4)
+                Capsule().fill(color(i)).frame(height: 8)
             }
         }
         .animation(.smooth, value: (0..<count).map { color($0).description })
@@ -240,7 +255,7 @@ struct Fighter: View {
 
     var body: some View {
         VStack(spacing: Theme.s) {
-            AvatarView(index: avatar, size: 88)
+            AvatarView(index: avatar, size: 92)
                 .overlay(Circle().strokeBorder(crowned ? Color(hex: "#FFC045") : Theme.border, lineWidth: crowned ? 3 : 1))
                 .shadow(color: crowned ? Color.orange.opacity(0.38) : Color.black.opacity(0.12), radius: 14, y: 6)
                 .overlay(alignment: .top) {
@@ -296,52 +311,90 @@ struct Confetti: View {
     }
 }
 
-/// A small statistic: a value over a label.
+/// One result: a value over its label, in its own color.
 struct StatTile: View {
     let value: String
-    let label: String
-    var tint = Theme.accent
+    let label: LocalizedStringKey
+    let symbol: String
+    let tint: Color
 
     var body: some View {
-        VStack(spacing: 2) {
-            Text(value).font(.title3.weight(.bold).monospacedDigit())
-            Text(label).font(.caption).foregroundStyle(.secondary)
+        VStack(spacing: 4) {
+            Image(systemName: symbol).font(.subheadline.weight(.bold)).foregroundStyle(tint)
+            Text(value).font(.system(.title, design: .rounded, weight: .black).monospacedDigit())
+                .contentTransition(.numericText()).lineLimit(1).minimumScaleFactor(0.6)
+            Text(label).font(.footnote.weight(.semibold)).foregroundStyle(.white.opacity(0.85))
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 14)
-        .glassCard(radius: 18, tint: tint)
+        .glassCard(radius: 24, tint: tint)
         .accessibilityElement(children: .combine)
     }
 }
 
-/// Background for full-screen game views: the moving gradient, led by the topic's color.
-struct GameBackground: View {
-    var tint: Color = Theme.accent
+/// Side by side, or stacked when text is set to the accessibility sizes.
+struct AdaptiveStack<Content: View>: View {
+    var spacing: CGFloat = 10
+    var vertical: VerticalAlignment = .center
+    var horizontal: HorizontalAlignment = .center
+    @ViewBuilder var content: Content
+    @Environment(\.dynamicTypeSize) private var type
 
     var body: some View {
-        let palette = AccentTheme.current.palette
-        MeshBackground(colors: [tint, palette[0], palette[2], tint, palette[1]], strength: 1.1)
-            .animation(.smooth(duration: 0.8), value: tint)
+        let layout = type.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: horizontal, spacing: spacing))
+                                              : AnyLayout(HStackLayout(alignment: vertical, spacing: spacing))
+        layout { content }
     }
 }
 
-/// For questions without a picture: the topic's artwork, tilted a little, so the space
-/// above the answers carries the topic's character instead of sitting empty.
+/// A mascot's score, rising up the side of the screen toward a perfect game.
+struct ScoreRail: View {
+    let score: Int
+    let size: Int
+    let avatar: Int
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        let color = AvatarView.color(avatar)
+        Capsule().fill(.white.opacity(0.12)).frame(width: 8)
+            .overlay(alignment: .bottom) {
+                GeometryReader { g in
+                    Capsule().fill(color.gradient)
+                        .frame(height: score == 0 ? 8 : max(8, g.size.height * CGFloat(score) / CGFloat(max(1, size))))
+                        .shadow(color: color.opacity(0.9), radius: score == 0 ? 0 : 7)
+                        .frame(maxHeight: .infinity, alignment: .bottom)
+                }
+            }
+            .animation(reduceMotion ? nil : .spring(duration: 0.7, bounce: 0.35), value: score)
+            .accessibilityHidden(true)
+    }
+}
+
+/// The topic's art in whatever room is left between the prompt and the answers.
+/// It shrinks on small screens and with large text, and leaves when there is no room.
 struct TopicBadge: View {
-    let quiz: Quiz?
+    let quiz: Quiz
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var shown = false
 
     var body: some View {
-        if let quiz {
-            CoverImage(path: quiz.cover, color: quiz.color, ratio: 1, radius: 28)
-                .frame(width: 132)
-                .shadow(color: Color(hex: quiz.color).opacity(0.4), radius: 18, y: 10)
-                .rotationEffect(.degrees(shown || reduceMotion ? -4 : -14))
-                .scaleEffect(shown || reduceMotion ? 1 : 0.7)
+        GeometryReader { g in
+            let size = min(quiz.hasScene ? 170 : 150, g.size.height - 20)
+            if size > 64 {
+                Group {
+                    if quiz.hasScene {
+                        FocalArt(quiz: quiz).frame(width: min(g.size.width, size * 1.7), height: size)
+                            .clipShape(.card(26)).overlay(RoundedRectangle.card(26).strokeBorder(.white.opacity(0.25)))
+                            .shadow(color: .black.opacity(0.35), radius: 16, y: 8)
+                    } else {
+                        FloatingIcon(path: quiz.cover, size: size)
+                    }
+                }
+                .scaleEffect(shown || reduceMotion ? 1 : 0.6)
                 .opacity(shown ? 1 : 0)
-                .frame(maxWidth: .infinity)
-                .onAppear { withAnimation(.spring(duration: 0.5, bounce: 0.5).delay(0.1)) { shown = true } }
+                .frame(width: g.size.width, height: g.size.height)
+            }
         }
+        .onAppear { withAnimation(.spring(duration: 0.45, bounce: 0.4)) { shown = true } }
     }
 }

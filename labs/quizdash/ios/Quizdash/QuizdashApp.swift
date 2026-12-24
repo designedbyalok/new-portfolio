@@ -61,6 +61,7 @@ private struct RootView: View {
     @AppStorage(OnboardingView.key) private var onboarded = false
     @Environment(Router.self) private var router
     @Environment(ChallengeList.self) private var challenges
+    @State private var homeReady = false
 
     var body: some View {
         @Bindable var game = game
@@ -69,20 +70,21 @@ private struct RootView: View {
             #if APPCLIP
             ClipHomeView()
             #else
-            // Three tabs, like Apple Games. On iOS 26 the system draws them in Liquid Glass.
-            TabView(selection: $router.tab) {
-                Tab("Play", systemImage: "gamecontroller.fill", value: AppTab.play) { LobbyView() }
-                Tab("Challenges", systemImage: "paperplane.fill", value: AppTab.challenges) { ChallengesView() }
-                    .badge(challenges.items.filter { $0.state == .play }.count)
-                Tab("Profile", systemImage: "person.crop.circle.fill", value: AppTab.profile) { ProfileView() }
+            // One home screen with the profile drawer behind it.
+            // The splash draws first; Home is built behind it while the picture holds still.
+            ZStack {
+                if homeReady { DrawerHost { HomeView() } } else { Color("LaunchBackground").ignoresSafeArea() }
             }
+            .overlay { if router.splash { SplashView(settled: { homeReady = true }) { router.splash = false } } }
             .alert("Match ended", isPresented: Binding(get: { game.notice != nil }, set: { if !$0 { game.notice = nil } })) {
                 Button("OK", role: .cancel) {}
             } message: {
                 Text(game.notice ?? "")
             }
             .task { await challenges.refresh() }
-            .fullScreenCover(isPresented: Binding(get: { !onboarded && !game.isPresented && router.topicSheet == nil && router.challenge == nil }, set: { _ in })) { OnboardingView() }
+            // Changing the theme rebuilds this view after the splash is long gone.
+            .onAppear { if !router.splash { homeReady = true } }
+            .fullScreenCover(isPresented: Binding(get: { !onboarded && !router.splash && !game.isPresented && router.path.isEmpty && router.challenge == nil }, set: { _ in })) { OnboardingView() }
             #endif
         }
         .fullScreenCover(isPresented: $game.isPresented) { MatchView() }

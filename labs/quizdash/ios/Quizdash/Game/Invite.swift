@@ -37,19 +37,25 @@ enum Invite: Equatable {
     }
 }
 
-enum AppTab: Hashable { case play, challenges, profile }
+/// Every screen Home can push. `source` names the card a topic was opened from, so it zooms
+/// out of that card and back into it.
+enum Route: Hashable {
+    case topic(Quiz, size: Int, source: String)
+    case group(TopicGroup)
+    case search, challenges, awards, history, customize, account
+}
 
 /// Holds an invite until the screen that handles it is ready.
 @Observable
 final class Router {
-    var tab: AppTab = .play
+    var path: [Route] = []
+    /// The splash plays once, on a cold launch.
+    var splash = true
+    /// Whether the profile drawer is open.
+    var drawer = false
     /// Bumped when the accent color changes, to redraw the app in the new color.
     var themeVersion = 0
     var invite: Invite?
-    /// Topic sheet the lobby should open, from a link.
-    var topicSheet: Quiz?
-    /// Match length the link asked for, used as the topic sheet's starting choice.
-    var topicSize = 7
     /// Challenge screen to show, from a link, the lobby list or a button.
     var challenge: ChallengeLaunch?
 
@@ -59,6 +65,17 @@ final class Router {
             try? await Task.sleep(for: .milliseconds(450))
             challenge = launch
         }
+    }
+
+    /// Closes the drawer and moves to a screen.
+    func go(_ route: Route) {
+        drawer = false
+        path.append(route)
+    }
+
+    private func openTopic(_ id: String, size: Int, in catalog: CatalogStore) {
+        guard let quiz = catalog.quiz(id) else { return }
+        path = [.topic(quiz, size: size, source: "link")]
     }
 
     func open(_ url: URL, catalog: CatalogStore, game: GameModel) {
@@ -74,19 +91,19 @@ final class Router {
             return
         }
         if game.isPresented { game.leave() }
-        tab = .play
+        // Someone following a link wants the match, not the show.
+        splash = false
+        drawer = false
+        path = []
         switch invite {
         case .join(let code, let topic, _):
             game.join(code: code, topic: topic)
         case .challenge(let id):
-            topicSheet = nil
             show(.open(id))
         case .play(let topic, let size):
-            topicSize = size
-            topicSheet = catalog.quiz(topic)
+            openTopic(topic, size: size, in: catalog)
         case .topic(let topic):
-            topicSize = 7
-            topicSheet = catalog.quiz(topic)
+            openTopic(topic, size: 7, in: catalog)
         }
         #endif
     }
