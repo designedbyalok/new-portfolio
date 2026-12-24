@@ -6,15 +6,22 @@
 
 Run `bun start` from this directory and visit [localhost:3220](http://localhost:3220). Use `PORT=3221 bun start` to change the port. The runtime uses Bun and local assets only. For server hot reload, run `bun run dev`.
 
-- **Play now** queues two live players for seven mixed questions. Only players using the same server, topic and match length can meet. A waiting player can switch to the clearly identified bot.
-- **Invite friend** creates a mixed room. Share the link or enter the five-character code using **Join game**. The countdown starts on join. A local server only works on a reachable local network. If multiple network interfaces exist, open the correct LAN URL from the server output before sharing.
-- **Pick a topic** for a focused match of 5, 7 or 10 questions against a live opponent, a friend or Dash.
-- Tap to answer or use keys 1–4. The server accepts one answer per player in ten seconds. First correct arrival earns one point. The other player can still answer for XP. Scores tied after the last question stay tied.
+- **Quick match** queues two live players for seven mixed questions. Only players using the same server, topic and match length can meet. A waiting player can switch to the clearly identified bot.
+- **Friend** creates a private room. Share the link, or enter the five-character code from the ticket button. The countdown starts on join. A local server only works on a reachable local network. If multiple network interfaces exist, open the correct LAN URL from the server output before sharing.
+- **Open a topic** for a match of 5, 7 or 10 questions against a live opponent, a friend or Dash.
+- **Challenge** plays the questions now and sends them to a friend for later. See [the protocol](PROTOCOL.md). A finished challenge earns 10 XP for each correct answer.
+- Tap to answer or use keys 1–4 or A–D. Arrow keys answer true or false. The server accepts one answer per player in ten seconds. First correct arrival earns one point. The other player can still answer for XP. Scores tied after the last question stay tied.
 - Every correct answer earns 10 XP for its topic, plus 5 XP for winning the point. Each 100 XP adds a level. Finish the game to record progress. Guests keep progress on the device. Sign in with Google or verified email to sync XP, saved quizzes and awards between the browser and iOS. The last 50 match reviews stay on the device.
 
 ## Appearance
 
-Use the half-circle button on the welcome screen or open Player settings to choose System, Light or Dark. Appearance stays on the device. Sunshine is the default palette. The background uses a low-resolution WebGL shader with a static gradient fallback when WebGL is unavailable or Reduce Motion is enabled.
+The web game follows the iOS app: one home screen, a profile drawer behind the mascot, and full-screen topics and matches that stay dark in both modes. Phones, tablets (700px) and desktops (1000px) each have their own layout. Open the drawer and choose Customize for the mascot, name, sound and System, Light or Dark. Appearance stays on the device. Sunshine is the default palette. The background uses a low-resolution WebGL shader with a static gradient fallback when WebGL is unavailable or Reduce Motion is enabled.
+
+A short splash plays once per visit. The page is already usable underneath, and any press clears it. With Reduce Motion it is shorter and only fades.
+
+### Covers
+
+TV, movies and books use vertical 2:3 covers. Everything else is a square tile. `node scripts/covers.mjs` crops the vertical covers in `public/art/covers` and the quick match art from our own wide art in `public/art`. Set the crop center in `public/lobby.js` and keep it in step with `ios/Quizdash/Views/Art.swift`. The posters from `scripts/fetch-posters.ts` are for local iOS builds only. Never copy them into `public`.
 
 The iOS app uses the same mascot and a native mesh gradient. See [iOS design notes](ios/README.md#design) for the appearance controls.
 
@@ -26,7 +33,7 @@ The iOS app uses the same mascot and a native mesh gradient. See [iOS design not
 
 - `bun test` runs deterministic game tests.
 - `TEST_SOCKETS=1 bun test` also runs an end-to-end duel between two WebSocket clients on a temporary port.
-- See [the native app](ios/README.md) and [protocol](PROTOCOL.md). React components live in `web/` and share the live match controller in `public/app.js`. The welcome page is prerendered. The question bank stays on the server. Rebuild after source changes.
+- See [the native app](ios/README.md) and [protocol](PROTOCOL.md). React components live in `web/`. `public/app.js` holds the state, navigation and match socket, and `web/duel.js` plays challenges. The home page is prerendered. Shared styles are in `public/styles.css`, the game’s in `public/game.css` and iPhone Safari’s in `public/parked.css`. The question bank stays on the server. Rebuild after source changes.
 - Run `CHALLENGES_DB=.data/preview.sqlite bun start` for persistent preview accounts. Use a stable server-only `SESSION_SECRET` for sessions across restarts. Better Auth handles email and password on localhost or HTTPS. Native Apple and email identities stay separate. Guests can play without registration.
 - The Google Auth Platform project is `quizdash-518404`. Both clients use the web OAuth client. Its registered callbacks are `http://localhost:3220/api/auth/callback/google` and `https://quizdash.designedbyalok.com/api/auth/callback/google`. Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `SESSION_SECRET` and `RESEND_API_KEY` as server secrets only. Keep preview and production session secrets separate. Never upload the entire local environment.
 - The sending-only Resend key is restricted to `designedbyalok.com`. Verification and password reset codes expire after 10 minutes. The [privacy page](https://quizdash.designedbyalok.com/privacy/) is linked from the game and Google consent screen. Monitor the sender’s DNS status and delivery reports in Resend.
@@ -40,7 +47,7 @@ Art and awards are packaged locally. Geist and Lucide licenses are in `public/`.
 - Run `bun run build:site` to refresh the browser client, the iOS catalog and covers, quiz guides, share previews, robots.txt and the sitemap. Follow the [weekly review workflow](content/README.md).
 - Run `bun run build:brand` to regenerate the 1200 × 630 share card and install icons from local art using the portfolio graphics dependencies.
 - Run `TEST_LIVE=1 bun test` after a release to verify all canonical pages, guide links, metadata, share image and a five-question private duel on the published server. No public queue or real player is used.
-- The Edge to Edge assets are adapted from Alok Kumar’s portfolio skill. Update the source and the game copies together. Verify Safari with toolbars expanded, the installed web app, Android, iPad split view, both orientations, pinch zoom, reduced motion and the on-screen keyboard. On iPhone Safari every game screen uses the immersive layout: the page is parked and the landing page, lobby and match scroll inside `#root`. Elsewhere the lobby scrolls with the window.
+- The Edge to Edge assets are adapted from Alok Kumar’s portfolio skill. Update the source and the game copies together. Verify Safari with toolbars expanded, the installed web app, Android, iPad split view, both orientations, pinch zoom, reduced motion and the on-screen keyboard. On iPhone Safari every game screen uses the immersive layout: the page is parked and every screen scrolls inside `#root`. Elsewhere the window scrolls.
 
 ## Research and design
 

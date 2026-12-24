@@ -1,7 +1,7 @@
-import {footer} from '../public/lobby.js'
-import {Welcome} from '../web/views'
-import {createElement} from 'react'
-import {renderToStaticMarkup} from 'react-dom/server'
+import {App,blank} from '../web/app'
+import {Action} from '../web/ui'
+import {createElement as el} from 'react'
+import {renderToStaticMarkup,renderToString} from 'react-dom/server'
 import {mkdir,writeFile} from 'node:fs/promises'
 import {packs} from '../src/packs'
 import {esc} from '../public/lobby.js'
@@ -68,7 +68,6 @@ function documentHead(title:string,desc:string,url:string) {
   <link rel="preload" as="font" href="/geist.woff2" type="font/woff2" crossorigin>
   <script src="/appearance.js"></script>
   <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/sunshine.css">
   <script type="application/ld+json">${JSON.stringify(data)}</script>`
 }
 const brand=`<a class="brand" href="/"><img src="/art/sunny.webp" width="28" height="28" alt="">Quizdash</a>`
@@ -84,7 +83,7 @@ for (const pack of packs as Pack[]) {
     <img class="${pack.landscape?'wide-shot':'art'}" alt="" src="/${cover}">
     <h1>${title}</h1>
     <p>${esc(intro)}${pack.spoilers?' Includes spoilers.':''}</p>
-    <a class="pill light" href="/?topic=${k}">Play ${pack.title} trivia</a>
+    <a class="pill primary" href="/?topic=${k}">Play ${pack.title} trivia</a>
     <h2>Warm-up questions</h2>
     ${examples.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
     <h2>How to play</h2>
@@ -99,25 +98,36 @@ for (const pack of packs as Pack[]) {
   await writeFile(dir+path(k)+'index.html',html)
 }
 
+// Search and quick match in thumb reach on phones.
+const dock=[
+  el(Action,{key:1,action:'search',glyph:'Search',className:'field glass'},`Search ${topics.length} topics`),
+  el(Action,{key:2,action:'quick:random',glyph:'Zap',fill:true,size:26,className:'round primary','aria-label':'Play a quick match'} as any)
+].map(renderToStaticMarkup).join('')
+
 const result=await Bun.build({entrypoints:[dir+'/app.js'],target:'browser',minify:true,define:{'process.env.NODE_ENV':'"production"'}})
 if(!result.success)throw new AggregateError(result.logs)
 const bundle=result.outputs[0]
 await Bun.write(dir+'/client.js',bundle)
 await writeFile(dir+'/index.html',`${documentHead(gameTitle,description,origin+'/')}
-  <link rel="preload" as="image" href="/art/sunny.webp">
+  <link rel="preload" as="image" href="/art/rivals.webp">
+  <link rel="stylesheet" href="/game.css">
   <link rel="stylesheet" href="/edge-to-edge.css">
+  <link rel="stylesheet" href="/parked.css">
   <script src="/edge-to-edge.js"></script>
   <script type="module" src="/client.js?v=${bundle.hash}"></script>
 </head>
 <body>
   <script src="/edge-start.js"></script>
   <div class="sky e2e-bleed" aria-hidden="true"><canvas width="480" height="400"></canvas></div>
-  <div id="root" class="e2e-scroll">
-    ${renderToStaticMarkup(createElement(Welcome))}<div class="wrap">${footer()}</div>
-    <noscript>Enable JavaScript to start a live game. You can still read the topic guides and try their warm-up questions.</noscript>
-  </div>
+  <div id="backdrop" class="e2e-bleed" aria-hidden="true"></div>
+  <div id="root" class="e2e-scroll">${renderToString(el(App,{s:blank()}))}</div>
+  <noscript>Enable JavaScript to start a live game. You can still read the topic guides and try their warm-up questions.</noscript>
+  <div id="dock" class="e2e-fixed">${dock}</div>
+  <dialog id="drawer" class="e2e-scroll" tabindex="-1" aria-labelledby="drawerName"><div class="drawerBody"></div></dialog>
   <dialog id="sheet" tabindex="-1" aria-labelledby="heading"></dialog>
   <div id="toast" class="e2e-fixed" role="status"></div>
+  <div id="splash" class="e2e-bleed" aria-hidden="true" hidden><img src="/art/player0.webp" width="224" height="224" alt=""><span class="wordmark">Quizdash</span></div>
+  <script src="/splash.js"></script>
 </body>
 </html>`)
 await writeFile(dir+'/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>

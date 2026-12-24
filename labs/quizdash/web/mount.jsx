@@ -1,9 +1,23 @@
-import React from 'react'
-import {createRoot} from 'react-dom/client'
+import React,{useLayoutEffect,useState} from 'react'
+import {createRoot,hydrateRoot} from 'react-dom/client'
 import {flushSync} from 'react-dom'
-import {Lobby,Library,Awards,AwardDetail,AccountPanel} from './views'
-import {AnswerControl} from './inputs'
-const views={AnswerControl,Lobby,Library,Awards,AwardDetail,AccountPanel}
+import {App,Scenery,blank} from './app'
+import {Drawer} from './profile'
+import {AwardDetail,AccountPanel} from './account'
+
+/** Takes over the prerendered home page, then calls ready with a function that draws any later state. */
+export function start(root,scenery,submit,ready) {
+  const behind=createRoot(scenery)
+  function Root() {
+    const [s,set]=useState(blank)
+    useLayoutEffect(()=>ready(next=>flushSync(()=>{set({...next});behind.render(<Scenery s={next}/>)})),[])
+    return <App s={s} submit={submit}/>
+  }
+  hydrateRoot(root,<Root/>)
+}
+
+// Small views inside dialogs.
+const views={Drawer,AwardDetail,AccountPanel}
 const mounted=new Map()
 export function mount(selector,name,props){
   const node=document.querySelector(selector)

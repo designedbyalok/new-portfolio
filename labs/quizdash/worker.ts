@@ -42,7 +42,7 @@ export default {
       return routeAccounts(req, url.pathname, session, new Accounts(d1(env.DB), env.SESSION_SECRET))
     }
     if (url.pathname === '/api/challenges' || url.pathname.startsWith('/api/challenges/')) {
-      // Challenges need a device, so only app sessions can use them (web support comes later).
+      // Challenges need a device. The app and the web game both get one from /api/session.
       const access = await authorize(req, env.SESSION_SECRET,false,accounts)
       if (!access.ok || !access.device) return new Response(null, {status: access.ok ? 401 : access.status})
       if (!env.DB) return Response.json({error:'unavailable', message:'Challenges are not configured.'}, {status:503})

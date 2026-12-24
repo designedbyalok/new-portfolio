@@ -1,0 +1,38 @@
+/* iPhone Safari, while edge-to-edge.js parks the page. Loads after edge-to-edge.css.
+   Every screen scrolls inside #root, which runs on behind the status bar and toolbar. */
+html.e2e body{display:flow-root;overflow-x:clip}
+html.e2e #dock{transition:transform .38s var(--out)}
+html.e2e[data-drawer] :is(#root,#dock){transform:translateX(min(330px,84vw))}
+html.e2e #root{
+  height:calc(var(--e2e-height) + var(--e2e-top) + var(--e2e-bottom));
+  margin-top:calc(-1 * var(--e2e-top));
+  padding:var(--e2e-top) 0 var(--e2e-bottom);
+  -webkit-mask-image:linear-gradient(#0000 50px,#000 var(--e2e-top));mask-image:linear-gradient(#0000 50px,#000 var(--e2e-top));
+}
+/* The mask stops backdrop blur inside #root, so glass there is a little more solid. */
+html.e2e .dock{bottom:0}
+html.e2e .dock::after{content:'';position:absolute;inset:100% 0 auto;height:var(--e2e-bottom);background:var(--night)}
+/* A modal is in the top layer, so it is placed from the top of the document:
+   100px is PARK in edge-to-edge.js. */
+html.e2e #sheet{
+  position:absolute;margin:0;width:100%;max-width:none;border-radius:32px 32px 0 0;translate:0 -100%;
+  inset:calc(100px + var(--e2e-slid,0px) + var(--e2e-height) + var(--e2e-bottom)) auto auto 0;
+  max-height:calc(var(--e2e-height) - 24px + var(--e2e-bottom));
+  padding-bottom:calc(24px + var(--e2e-bottom));
+}
+html.e2e #drawer{
+  position:absolute;inset:calc(100px - var(--e2e-top)) auto auto 0;
+  height:calc(var(--e2e-height) + var(--e2e-top) + var(--e2e-bottom));
+  padding-top:calc(var(--e2e-top) + 16px);padding-bottom:calc(var(--e2e-bottom) + 20px);
+}
+html.e2e dialog::backdrop{
+  position:absolute;inset:calc(100px - var(--e2e-top)) 0 auto;
+  height:calc(var(--e2e-height) + var(--e2e-top) + var(--e2e-bottom));
+}
+/* The keyboard: sheets stand on it and drop what can wait. */
+html:not(.e2e).e2e-typing #sheet{position:fixed;inset:auto 0 var(--e2e-keyboard);margin:0 auto;max-height:calc(var(--e2e-height) - var(--safe-t) - 8px);border-radius:26px 26px 0 0}
+.e2e-typing #sheet{padding-top:14px}
+.e2e-typing #sheet form{gap:10px}
+.e2e-typing :is(#join p,#settings p,.faces,.setting){display:none}
+/* The backdrop reaches further below the screen than above it. This puts the versus seam back behind the countdown. */
+html.e2e .split{inset:calc(var(--e2e-top) - var(--e2e-bottom)) 0 0}

@@ -2,13 +2,20 @@
 (() => {
   const scheme = matchMedia('(prefers-color-scheme: dark)')
   const page = document.documentElement
-  let mode = 'system'
+  let mode = 'system', scene = ''
   try { mode = localStorage.getItem('quizdash.mode') || mode } catch {}
   function render() {
     const dark = mode === 'dark' || (mode === 'system' && scheme.matches)
     page.dataset.mode = mode
     page.dataset.scheme = dark ? 'dark' : 'light'
-    document.querySelector('meta[name=theme-color]').content = dark ? '#100f0e' : '#fffaf1'
+    document.querySelector('meta[name=theme-color]').content = scene || (dark ? '#100f0e' : '#fffaf1')
+  }
+  // Topic pages and matches are always dark and carry their own color.
+  window.setQuizdashScene = color => {
+    scene = color
+    if (color) page.dataset.scene = ''
+    else delete page.dataset.scene
+    render()
   }
   scheme.addEventListener('change', render)
   window.setQuizdashMode = value => {
@@ -17,4 +24,6 @@
     render()
   }
   render()
+  // The prerendered home page is hidden for a moment when the link leads elsewhere.
+  if (/[?&](topic|category|view|room|challenge)=/.test(location.search)) page.dataset.deep = ''
 })()
