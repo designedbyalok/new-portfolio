@@ -122,26 +122,23 @@ struct IslandRipples: View {
     }
 }
 
-/// The band around the Dynamic Island during a game: close on the far leading edge,
-/// something on each side of the island (scores, progress), the timer ring around it.
-/// Replaces the status bar, which game screens hide.
+/// The band around the Dynamic Island during a game: something on each side of the island
+/// (scores, progress) and the timer ring around it. Replaces the status bar, which game
+/// screens hide. The close button lives in the `GameBar` underneath.
 struct IslandBand<Leading: View, Trailing: View>: View {
     let island: CGRect
     var deadline: Date?
     var timerActive = false
     var ripples = false
-    let close: () -> Void
     @ViewBuilder var leading: Leading
     @ViewBuilder var trailing: Trailing
 
     var body: some View {
         let width = island.midX * 2
-        let leftStart: CGFloat = 58, gap: CGFloat = 10
+        let leftStart: CGFloat = 14, gap: CGFloat = 10
         ZStack(alignment: .topLeading) {
             if ripples { IslandRipples(island: island) }
             if let deadline { IslandTimer(island: island, deadline: deadline, active: timerActive) }
-            CloseButton(label: "Leave", action: close)
-                .position(x: 30, y: island.midY)
             leading
                 .frame(width: max(0, island.minX - gap - leftStart), alignment: .trailing)
                 .position(x: (leftStart + island.minX - gap) / 2, y: island.midY)
@@ -149,7 +146,7 @@ struct IslandBand<Leading: View, Trailing: View>: View {
                 .frame(width: max(0, width - 14 - island.maxX - gap), alignment: .leading)
                 .position(x: (island.maxX + gap + width - 14) / 2, y: island.midY)
         }
-        .frame(width: width, height: island.maxY + 26, alignment: .topLeading)
+        .frame(width: width, height: GameBar<EmptyView>.top, alignment: .topLeading)
     }
 }
 

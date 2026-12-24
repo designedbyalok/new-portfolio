@@ -6,7 +6,7 @@ const info = Object.fromEntries(catalog.map(p=>[p.id,p]))
 const topics = catalog.map(p=>p.id)
 const colors = {...Object.fromEntries(catalog.map(p=>[p.id,p.color])),mixed:'#b7a3ff'}
 // Each content category is a folder. `broad` topics survey the folder; everything else is a specific topic.
-// Keep this list in step with TopicGroup.folders in ios/Quizdash/Views/LobbyView.swift.
+// Keep this list in step with TopicGroup.folders in ios/Quizdash/Game/TopicGroup.swift.
 const folders=[
   {title:'TV shows',subtitle:'Sitcoms, dramas and the shows you rewatch',broad:['tv-rewind','sitcoms','anime','cartoons']},
   {title:'Movies',subtitle:'Films, franchises and the people who make them',broad:['movies','hollywood','bollywood','directors','film-cast','oscars']},

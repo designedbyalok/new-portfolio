@@ -9,11 +9,10 @@ struct MatchView: View {
     @Environment(CatalogStore.self) private var catalog
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    /// Mixed matches take the color of the current question's topic.
-    private var tint: Color {
-        let topic = game.state?.question?.topic ?? game.state?.topic
-        return topic.flatMap(catalog.quiz).map { Color(hex: $0.color) } ?? Theme.accent
-    }
+    @State private var leaving = false
+
+    /// Mixed matches take the world of the current question's topic.
+    private var quiz: Quiz? { (game.state?.question?.topic ?? game.state?.topic).flatMap(catalog.quiz) }
 
     var body: some View {
         GeometryReader { proxy in
@@ -24,14 +23,19 @@ struct MatchView: View {
                     IslandBand(island: island,
                                deadline: inQuestion ? game.deadline : nil,
                                timerActive: game.state?.phase == .play,
-                               ripples: game.state?.phase == .waiting || game.state == nil,
-                               close: { game.leave() }) {
+                               ripples: game.state?.phase == .waiting || game.state == nil) {
                         if inQuestion, let s = game.state { ScorePip(state: s, index: s.me) }
                     } trailing: {
                         if inQuestion, let s = game.state { ScorePip(state: s, index: s.opponent, trailing: true) }
                     }
-                } else {
-                    TopBar(deadline: game.deadline, timerActive: game.state?.phase == .play, showTimer: inQuestion) { game.leave() }
+                }
+                GameBar(close: { if inQuestion { leaving = true } else { game.leave() } }) {
+                    if inQuestion, let state = game.state {
+                        HStack(spacing: 14) {
+                            MatchProgress(state: state)
+                            if island == nil { TimerRing(deadline: game.deadline, active: state.phase == .play) }
+                        }
+                    }
                 }
                 Group {
                     if let state = game.state {
@@ -39,7 +43,7 @@ struct MatchView: View {
                         case .waiting: WaitingView(state: state)
                         case .ready: ReadyView(state: state)
                         case .play, .reveal: QuestionView(state: state, scoresInIsland: island != nil)
-                        case .end: ScrollView { ResultView(state: state).frame(minHeight: max(0,proxy.size.height - 92)) }.scrollBounceBehavior(.basedOnSize)
+                        case .end: ResultView(state: state)
                         }
                     } else {
                         VStack(spacing: Theme.m) {
@@ -55,13 +59,23 @@ struct MatchView: View {
             .ignoresSafeArea(.container, edges: island == nil ? [] : .top)
         }
         .background {
-            if game.state?.phase == .end {
-                Sunrise().opacity(0.40).background(Theme.background).ignoresSafeArea()
+            if let state = game.state, state.phase == .ready {
+                VersusBackdrop(top: state.avatar(state.opponent), bottom: state.avatar(state.me))
             } else {
-                GameBackground(tint: tint)
+                TopicBackdrop(quiz: quiz, vivid: !inQuestion && game.state?.phase != .end && game.state?.mode != .private)
+                    .id(quiz?.id).transition(.opacity)
             }
         }
+        .environment(\.colorScheme, .dark)
         .gameStatusBarHidden()
+        .alert("Leave this match?", isPresented: $leaving) {
+            Button("Leave", role: .destructive) { game.leave() }
+            Button("Keep playing", role: .cancel) {}
+        } message: {
+            Text("The match ends for both of you.")
+        }
+        // The match can finish while the question is on screen.
+        .onChange(of: inQuestion) { _, playing in if !playing { leaving = false } }
         .overlay(alignment: .top) {
             if game.reconnecting {
                 Label("Connection lost. Rejoining…", systemImage: "wifi.exclamationmark")
@@ -121,22 +135,39 @@ struct ScorePip: View {
 }
 
 /// Close on the leading side, the question timer in the center, balanced spacing on the trailing side.
-struct TopBar: View {
-    let deadline: Date
-    let timerActive: Bool
-    let showTimer: Bool
+/// Close and progress in one row, exactly where the back button sits on every other screen.
+struct GameBar<Middle: View>: View {
+    /// Where the row starts under a Dynamic Island, matching the system navigation bar.
+    static var top: CGFloat { 62 }
+
     let close: () -> Void
+    @ViewBuilder var middle: Middle
 
     var body: some View {
-        HStack {
+        HStack(spacing: 14) {
             CloseButton(label: "Leave", action: close)
-            Spacer()
-            if showTimer { TimerRing(deadline: deadline, active: timerActive).transition(.opacity) }
-            Spacer()
-            Color.clear.frame(width: 44, height: 44)
+            middle.frame(maxWidth: .infinity)
         }
-        .padding(.horizontal, Theme.s)
-        .frame(height: 52)
+        // Holds the button at the leading edge when there is nothing beside it.
+        .frame(maxWidth: .infinity, minHeight: 44, maxHeight: 44, alignment: .leading)
+        .padding(.horizontal, Theme.m)
+        .padding(.bottom, Theme.s)
+    }
+}
+
+/// How each question went, and which one is on.
+private struct MatchProgress: View {
+    let state: MatchState
+
+    var body: some View {
+        ProgressSegments(count: state.size) { i in
+            if i < state.results.count {
+                let w = state.results[i].winner
+                return w == state.me ? Theme.win : w == -1 ? Color.white.opacity(0.4) : Theme.loss
+            }
+            return .white.opacity(i == state.turn ? 1 : 0.18)
+        }
+        .padding(.trailing, Theme.xs)
     }
 }
 
@@ -158,7 +189,7 @@ private struct WaitingView: View {
     var body: some View {
         VStack(spacing: Theme.l) {
             Spacer()
-            PulsingAvatar(index: state.avatar(state.me))
+            if state.mode == .private { PulsingAvatar(index: state.avatar(state.me)) } else { OpponentSearch(me: state.avatar(state.me)) }
             if state.mode == .private {
                 VStack(spacing: Theme.s) {
                     Text("Invite a friend").font(.title.weight(.bold))
@@ -190,7 +221,7 @@ private struct WaitingView: View {
                 VStack(spacing: 10) {
                     SecondaryButton(title: "Play Dash instead", systemImage: "sparkles") { game.practice() }
                     // Nobody online: play against whoever plays this topic next, or played it last.
-                    SecondaryButton(title: "Play an async match", systemImage: "clock.arrow.2.circlepath") {
+                    SecondaryButton(title: "Play now, match later", systemImage: "clock.arrow.2.circlepath") {
                         let (topic, size) = (state.topic, state.size)
                         game.leave()
                         router.show(.create(mode: "open", topic: topic, size: size, difficulty: game.difficulty))
@@ -224,47 +255,126 @@ private struct PulsingAvatar: View {
     }
 }
 
+/// You, and a slot that spins through mascots until someone takes it.
+private struct OpponentSearch: View {
+    let me: Int
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        HStack(spacing: 18) {
+            AvatarView(index: me, size: 108).overlay(Circle().strokeBorder(.white, lineWidth: 4))
+            Image(systemName: "bolt.fill").font(.largeTitle.weight(.black)).foregroundStyle(.yellow.gradient)
+            TimelineView(.periodic(from: .now, by: reduceMotion ? 60 : 0.22)) { context in
+                let step = Int(context.date.timeIntervalSinceReferenceDate / 0.22)
+                ZStack {
+                    Circle().fill(.black.opacity(0.35))
+                    if reduceMotion {
+                        Image(systemName: "questionmark").font(.system(size: 44, weight: .black, design: .rounded))
+                    } else {
+                        AvatarView(index: step * 5 % AvatarView.count, size: 108).id(step)
+                            .transition(.asymmetric(insertion: .move(edge: .top), removal: .move(edge: .bottom)))
+                            .opacity(0.75)
+                    }
+                }
+                .frame(width: 108, height: 108).clipShape(.circle)
+                .overlay(Circle().strokeBorder(.white.opacity(0.6), style: StrokeStyle(lineWidth: 4, dash: [9, 7])))
+                .animation(.linear(duration: 0.2), value: step)
+            }
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+/// The screen cut in two: your rival above, you below, the countdown on the seam.
 private struct ReadyView: View {
     @Environment(GameModel.self) private var game
     @Environment(CatalogStore.self) private var catalog
     let state: MatchState
 
     var body: some View {
-        VStack(spacing: Theme.xl) {
-            Spacer()
-            Text("\(catalog.title(state.topic)) · \(state.size) questions")
-                .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.ink)
-            HStack(alignment: .center, spacing: Theme.s) {
-                Fighter(avatar: state.avatar(state.me), name: "You", enterFrom: -1)
-                VersusBolt()
-                Fighter(avatar: state.avatar(state.opponent), name: rival(state.players[state.opponent]), enterFrom: 1)
-            }
+        VStack(spacing: 0) {
+            Contender(avatar: state.avatar(state.opponent), name: rival(state.players[state.opponent]), from: 1)
+                .frame(maxHeight: .infinity)
             CountdownNumber(deadline: game.deadline)
-            Spacer()
-            Spacer()
+                .foregroundStyle(.black)
+                .frame(width: 116, height: 116)
+                .background(Color(hex: "#FFD32E").gradient, in: .circle)
+                .overlay(Circle().strokeBorder(.white, lineWidth: 6))
+                .shadow(color: .black.opacity(0.35), radius: 18, y: 8)
+            Contender(avatar: state.avatar(state.me), name: "You", from: -1)
+                .frame(maxHeight: .infinity)
+            Text("\(catalog.title(state.topic)) · \(state.size) questions")
+                .font(.headline).fontDesign(.rounded).foregroundStyle(.white)
+                .padding(.horizontal, 18).padding(.vertical, 12)
+                .background(.black.opacity(0.4), in: .capsule)
+                .padding(.bottom, Theme.m)
+        }
+        .frame(maxWidth: .infinity)
+    }
+}
+
+private struct Contender: View {
+    let avatar: Int
+    let name: String
+    /// The side it slides in from: -1 leading, 1 trailing.
+    let from: CGFloat
+    @State private var shown = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        VStack(spacing: 12) {
+            AvatarView(index: avatar, size: 136)
+                .overlay(Circle().strokeBorder(.white, lineWidth: 5))
+                .shadow(color: .black.opacity(0.3), radius: 18, y: 10)
+            Text(name).font(.system(.title, design: .rounded, weight: .black)).lineLimit(1).minimumScaleFactor(0.6)
+                .foregroundStyle(.white).shadow(color: .black.opacity(0.6), radius: 4, y: 1)
+        }
+        .offset(x: shown || reduceMotion ? 0 : from * 420)
+        .opacity(shown || !reduceMotion ? 1 : 0)
+        .onAppear { withAnimation(reduceMotion ? .easeIn(duration: 0.2) : .spring(duration: 0.6, bounce: 0.35)) { shown = true } }
+    }
+}
+
+/// Two fur colors meeting on a slant.
+private struct VersusBackdrop: View {
+    let top: Int
+    let bottom: Int
+    @State private var closed = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        GeometryReader { g in
+            let w = g.size.width, h = g.size.height
+            ZStack {
+                Color.black
+                AvatarView.color(top).mix(with: .black, by: 0.22)
+                    .clipShape(Slant(top: true)).offset(x: closed || reduceMotion ? 0 : w)
+                AvatarView.color(bottom).mix(with: .black, by: 0.22)
+                    .clipShape(Slant(top: false)).offset(x: closed || reduceMotion ? 0 : -w)
+                Path { p in p.move(to: CGPoint(x: 0, y: h * 0.56)); p.addLine(to: CGPoint(x: w, y: h * 0.44)) }
+                    .stroke(.white, lineWidth: 7).opacity(closed ? 1 : 0)
+            }
+        }
+        .ignoresSafeArea()
+        .onAppear { withAnimation(.spring(duration: 0.45, bounce: 0.1)) { closed = true } }
+        .accessibilityHidden(true)
+    }
+}
+
+struct Slant: Shape {
+    let top: Bool
+    nonisolated func path(in r: CGRect) -> Path {
+        Path { p in
+            p.move(to: CGPoint(x: 0, y: r.height * 0.56))
+            p.addLine(to: CGPoint(x: r.width, y: r.height * 0.44))
+            p.addLine(to: CGPoint(x: r.width, y: top ? 0 : r.height))
+            p.addLine(to: CGPoint(x: 0, y: top ? 0 : r.height))
+            p.closeSubpath()
         }
     }
 }
 
 func rival(_ p: Player) -> String { p.name + (p.bot == true ? " (bot)" : "") }
-
-/// The lightning bolt between the two players, as in the duel artwork.
-struct VersusBolt: View {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var shown = false
-
-    var body: some View {
-        Image(systemName: "bolt.fill")
-            .font(.system(.largeTitle, weight: .black))
-            .imageScale(.large)
-            .foregroundStyle(.yellow.gradient)
-            .shadow(color: .orange.opacity(0.6), radius: 10)
-            .scaleEffect(shown || reduceMotion ? 1 : 0.2)
-            .rotationEffect(.degrees(shown || reduceMotion ? 0 : -30))
-            .onAppear { withAnimation(.spring(duration: 0.5, bounce: 0.6).delay(0.25)) { shown = true } }
-            .accessibilityLabel("versus")
-    }
-}
 
 private struct QuestionView: View {
     @Environment(GameModel.self) private var game
@@ -275,25 +385,26 @@ private struct QuestionView: View {
 
     var body: some View {
         if let q = state.question {
-            VStack(alignment: .leading, spacing: Theme.m) {
+            VStack(spacing: 12) {
                 if !scoresInIsland { Scoreboard(state: state) }
-                ProgressSegments(count: state.size) { i in
-                    if i < state.results.count {
-                        let w = state.results[i].winner
-                        return w == state.me ? Theme.win : w == -1 ? Color.secondary.opacity(0.35) : Theme.loss
+                HStack(spacing: 14) {
+                    ScoreRail(score: state.players[state.me].score, size: state.size, avatar: state.avatar(state.me))
+                    VStack(spacing: 12) {
+                        QuestionStage(question: q, caption: "Question \(state.turn + 1) of \(state.size)", quiz: catalog.quiz(q.topic),
+                                      enabled: state.phase == .play, chosen: chosen,
+                                      reveal: state.phase == .reveal ? state.results.last?.key : nil,
+                                      theirs: state.phase == .reveal ? state.results.last?.pick(state.opponent) : nil,
+                                      mascots: (state.avatar(state.me), state.avatar(state.opponent))) { game.submit($0) }
+                            .id(state.turn)
+                            .transition(.question(reduceMotion))
+                        Feedback(state: state).frame(maxWidth: .infinity, minHeight: 36)
                     }
-                    return i == state.turn ? Theme.accent : Color.secondary.opacity(0.2)
+                    ScoreRail(score: state.players[state.opponent].score, size: state.size, avatar: state.avatar(state.opponent))
                 }
-                QuestionHeader(question: q, caption: "\(catalog.title(q.topic)) · Question \(state.turn + 1) of \(state.size)",
-                               quiz: catalog.quiz(q.topic))
-                Spacer(minLength: Theme.m)
-                QuestionInput(question: q, enabled: state.phase == .play, chosen: chosen,
-                              reveal: state.phase == .reveal ? state.results.last?.key : nil,
-                              theirs: state.phase == .reveal ? state.results.last?.pick(state.opponent) : nil) { game.submit($0) }
-                Feedback(state: state).frame(maxWidth: .infinity).frame(height: 24).padding(.bottom, Theme.s)
+                .padding(.horizontal, -8)
             }
-            .id(state.turn)
-            .transition(.question(reduceMotion))
+            .padding(.bottom, Theme.xs)
+            .animation(.app(reduceMotion), value: state.turn)
         }
     }
 
@@ -315,47 +426,57 @@ extension Answer {
     }
 }
 
-/// Caption, a playful hint for new formats, the prompt and its picture or topic art.
-/// True or false questions put the statement on the swipe card instead.
-struct QuestionHeader: View {
+/// One question from prompt to answers. Live matches and challenges both use it.
+/// True or false questions put the statement on the swipe card instead of up top.
+struct QuestionStage: View {
     let question: Question
     let caption: String
     let quiz: Quiz?
+    let enabled: Bool
+    let chosen: Answer?
+    let reveal: AnswerKey?
+    var theirs: Pick? = nil
+    var mascots: (mine: Int, theirs: Int)? = nil
+    let submit: (Answer) -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Theme.m) {
-            HStack(spacing: Theme.s) {
-                Text(caption).font(.footnote.weight(.medium)).foregroundStyle(.secondary)
-                Spacer(minLength: 0)
+        VStack(spacing: 14) {
+            HStack(spacing: 6) {
+                if let quiz { ArtImage(path: quiz.cover, fit: !quiz.hasScene).frame(width: 22, height: 22).clipShape(.card(6)) }
+                Text(quiz.map { "\($0.title) · \(caption)" } ?? caption).lineLimit(1)
                 if let hint {
-                    GlowPill(color: hint.color) {
-                        Label(hint.text, systemImage: hint.icon).font(.caption.weight(.bold)).foregroundStyle(.primary)
-                    }
-                    .fixedSize()
-                    .transition(.scale.combined(with: .opacity))
+                    Label(hint.text, systemImage: hint.icon).foregroundStyle(hint.color).fixedSize()
                 }
             }
+            .font(.footnote.weight(.semibold)).foregroundStyle(.white.opacity(0.85))
             if question.kind != .truefalse {
                 Text(question.prompt)
-                    .font((question.image == nil && question.kind == .choice ? Font.title : .title2).weight(.bold))
-                    .fixedSize(horizontal: false, vertical: true)
+                    .font((question.image == nil && question.kind == .choice ? Font.title : .title2).weight(.heavy)).fontDesign(.rounded)
+                    .multilineTextAlignment(.center)
+                    .minimumScaleFactor(0.6)
+                    .layoutPriority(1)
+                    .accessibilityAddTraits(.isHeader)
             }
             if let image = question.image {
-                QuestionImage(path: image, alt: question.alt).frame(maxWidth: .infinity)
-            } else if question.kind == .choice || question.kind == .estimate {
-                TopicBadge(quiz: quiz).padding(.top, Theme.m)
+                QuestionImage(path: image, alt: question.alt, maxWidth: 300).frame(maxWidth: .infinity)
+                Spacer(minLength: 0)
+            } else if question.kind != .order, let quiz {
+                TopicBadge(quiz: quiz)
+            } else {
+                Spacer(minLength: 0)
             }
+            QuestionInput(question: question, enabled: enabled, chosen: chosen, reveal: reveal, theirs: theirs, mascots: mascots, submit: submit)
         }
-        .padding(.top, Theme.s)
+        .frame(maxWidth: .infinity)
+        .padding(.top, 6)
     }
 
     private var hint: (text: String, icon: String, color: Color)? {
-        let palette = AccentTheme.current.palette
         switch question.kind {
         case .choice: return nil
-        case .truefalse: return ("Swipe it", "hand.draw.fill", palette[2])
-        case .estimate: return ("Closest wins", "slider.horizontal.3", palette[4])
-        case .order: return ("Tap in order", "list.number", palette[1])
+        case .truefalse: return ("Swipe it", "hand.draw.fill", .yellow)
+        case .estimate: return ("Closest wins", "slider.horizontal.3", .cyan)
+        case .order: return ("Tap in order", "list.number", .orange)
         }
     }
 }
@@ -407,6 +528,7 @@ private struct Feedback: View {
     var body: some View {
         let o = outcome
         HStack(spacing: Theme.s) {
+            if let success = o.success { Image(systemName: success ? "checkmark.circle.fill" : "xmark.circle.fill") }
             Text(o.text)
             if streak >= 2 {
                 Label("\(streak) in a row", systemImage: "flame.fill")
@@ -414,84 +536,187 @@ private struct Feedback: View {
                     .transition(.scale.combined(with: .opacity))
             }
         }
-            .font(.subheadline.weight(.semibold))
-            .foregroundStyle(o.color)
-            .contentTransition(.opacity)
+        .font(.subheadline.weight(.bold)).fontDesign(.rounded)
+        .foregroundStyle(o.color)
+        .contentTransition(.opacity)
+        .animation(.spring(duration: 0.35, bounce: 0.4), value: o.success)
+        .accessibilityElement(children: .combine)
     }
 }
 
+/// The outcome, what you earned, and one tap to go again. Actions stay pinned at the bottom.
 private struct ResultView: View {
     @Environment(GameModel.self) private var game
     @Environment(CatalogStore.self) private var catalog
     let state: MatchState
-    @State private var showStore = false
-
-    private var outcome: String {
-        let mine = state.players[state.me].score, theirs = state.players[state.opponent].score
-        return mine > theirs ? "You win" : mine < theirs ? "You lost" : "Draw"
-    }
+    @State private var landed = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        VStack(spacing: Theme.l) {
-            Spacer()
-            VStack(spacing: Theme.xs) {
-                Text(catalog.title(state.topic)).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.ink)
-                Text(outcome).font(.largeTitle.weight(.heavy)).fontDesign(.rounded)
-            }
-            HStack(alignment: .center, spacing: Theme.s) {
-                Fighter(avatar: state.avatar(state.me), name: "You",
-                        crowned: state.players[state.me].score > state.players[state.opponent].score)
-                Text("\(state.players[state.me].score) – \(state.players[state.opponent].score)")
-                    .font(.system(.largeTitle, design: .rounded, weight: .bold).monospacedDigit())
-                    .layoutPriority(1)
-                Fighter(avatar: state.avatar(state.opponent), name: rival(state.players[state.opponent]),
-                        crowned: state.players[state.opponent].score > state.players[state.me].score)
-            }
-            if let record = game.lastRecord {
-                HStack(spacing: 10) {
-                    StatTile(value: "+\(record.xp)", label: "XP")
-                    StatTile(value: "\(record.correct)/\(state.size)", label: "Correct", tint: .mint)
-                    StatTile(value: "\(record.streak)", label: "Best run", tint: .purple)
+        let mine = state.players[state.me].score, theirs = state.players[state.opponent].score
+        ScrollView {
+            VStack(spacing: 22) {
+                VStack(spacing: 2) {
+                    Text(mine > theirs ? "You win!" : mine < theirs ? (theirs - mine == 1 ? "So close!" : "You lost") : "It’s a draw")
+                        .font(.system(size: 54, weight: .black, design: .rounded))
+                        .minimumScaleFactor(0.6).lineLimit(1)
+                        .foregroundStyle(mine > theirs ? AnyShapeStyle(Color(hex: "#FFD32E").gradient) : AnyShapeStyle(.white))
+                        .scaleEffect(landed || reduceMotion ? 1 : 0.4)
+                        .accessibilityAddTraits(.isHeader)
+                    Text("\(catalog.title(state.topic)) · \(state.size) questions").font(.subheadline.weight(.semibold)).foregroundStyle(.white.opacity(0.85))
                 }
-                ForEach(record.awards ?? [], id: \.self) { key in
-                    let parts = key.components(separatedBy: ".")
-                    if let tier = AwardTier.all.first(where: { String($0.xp) == parts.last }) {
-                        AwardButton(topic: parts[0], tier: tier, compact: true).padding(10).glassCard(radius: 20)
+                HStack(spacing: Theme.s) {
+                    Fighter(avatar: state.avatar(state.me), name: "You", enterFrom: -1, crowned: mine > theirs)
+                    Text("\(landed ? mine : 0)–\(landed ? theirs : 0)")
+                        .font(.system(size: 50, weight: .black, design: .rounded).monospacedDigit())
+                        .contentTransition(.numericText()).fixedSize()
+                        .accessibilityLabel("\(mine) to \(theirs)")
+                    Fighter(avatar: state.avatar(state.opponent), name: rival(state.players[state.opponent]), enterFrom: 1, crowned: theirs > mine)
+                }
+                .padding(.top, 26)
+                if let record = game.lastRecord { Earnings(record: record, size: state.size, landed: landed) }
+                Recap(rounds: state.results, me: state.me)
+            }
+            .padding(.vertical, Theme.m)
+        }
+        .scrollIndicators(.hidden)
+        .scrollBounceBehavior(.basedOnSize)
+        .softTopEdge()
+        .floatingBar { ResultActions(state: state) }
+        .overlay { if mine > theirs { Confetti().ignoresSafeArea() } }
+        .onAppear { withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.7, bounce: 0.45).delay(0.15)) { landed = true } }
+    }
+}
+
+private struct Earnings: View {
+    @Environment(CatalogStore.self) private var catalog
+    @Environment(ProfileStore.self) private var profile
+    let record: MatchRecord
+    let size: Int
+    let landed: Bool
+
+    var body: some View {
+        VStack(spacing: 12) {
+            HStack(spacing: 10) {
+                StatTile(value: "+\(landed ? record.xp : 0)", label: "XP", symbol: "bolt.fill", tint: Color(hex: "#FFD32E"))
+                StatTile(value: "\(landed ? record.correct : 0)/\(size)", label: "Correct", symbol: "target", tint: Color(hex: "#5EE6A4"))
+                StatTile(value: "\(landed ? record.streak : 0)", label: "Best run", symbol: "flame.fill", tint: Color(hex: "#FF9B57"))
+            }
+            if let quiz = catalog.quiz(record.topic) {
+                let now = profile.level(quiz.id)
+                let leveled = record.upgrades.contains(quiz.id)
+                HStack(spacing: 14) {
+                    TopicCover(quiz: quiz, width: quiz.format == .tile ? 52 : 40)
+                    VStack(alignment: .leading, spacing: 7) {
+                        Text(leveled ? "Level up! You reached level \(now.number)" : "Level \(now.number) · \(100 - now.progress) XP to go")
+                            .font(.subheadline.weight(.bold)).fontDesign(.rounded)
+                        ProgressView(value: Double(landed ? now.progress : leveled ? 0 : max(0, now.progress - record.xp)), total: 100)
+                            .tint(Color(hex: "#FFD32E"))
+                            .animation(.smooth(duration: 1).delay(0.5), value: landed)
                     }
                 }
+                .padding(14)
+                .glassCard(radius: 24)
+                .accessibilityElement(children: .combine)
+            } else {
                 ForEach(record.upgrades, id: \.self) { topic in
                     Label("\(catalog.title(topic)) reached a new level", systemImage: "arrow.up.circle.fill")
                         .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.win)
                 }
             }
-            Spacer()
-            VStack(spacing: 10) {
-                if state.closed == true {
-                    Text("Your opponent left").font(.footnote).foregroundStyle(.secondary)
-                } else if state.players[state.me].again == true {
-                    Label("Rematch requested", systemImage: "hourglass").font(.subheadline).foregroundStyle(.secondary)
-                    Button("Cancel request") { game.cancelRematch() }
-                } else {
-                    if state.players[state.opponent].again == true {
-                        Text("\(state.players[state.opponent].name) wants a rematch").font(.subheadline)
-                    }
-                    PrimaryButton(title: state.players[state.opponent].again == true ? "Accept rematch" : (state.players[state.opponent].bot == true ? "Play again" : "Request rematch"),
-                                  systemImage: "arrow.clockwise") { game.again() }
+            ForEach(record.awards ?? [], id: \.self) { key in
+                let parts = key.components(separatedBy: ".")
+                if let tier = AwardTier.all.first(where: { String($0.xp) == parts.last }) {
+                    AwardButton(topic: parts[0], tier: tier, compact: true).padding(12).glassCard(radius: 24)
                 }
-                #if APPCLIP
-                SecondaryButton(title: "Get Quizdash for more topics", systemImage: "arrow.down.app") { showStore = true }
-                #endif
-                ShareLink(item: Config.server.appending(path: state.topic == "mixed" ? "" : "quiz/\(state.topic)/").appending(queryItems: [URLQueryItem(name:"play", value:"1"), URLQueryItem(name:"n",value:String(state.size))]), message: Text("I got \(game.lastRecord?.correct ?? 0)/\(state.size) right in \(catalog.title(state.topic)). Can you beat that?")) { Label("Share score",systemImage:"square.and.arrow.up") }
-                #if !APPCLIP
-                Button("Invite another friend") { game.start(.private, topic: state.topic, size: state.size) }
-                #endif
-                SecondaryButton(title: state.players[state.opponent].again == true ? "Decline and leave" : "Done") { game.leave() }
             }
-            .padding(.bottom, Theme.m)
         }
-        .overlay { if outcome == "You win" { Confetti().ignoresSafeArea() } }
+    }
+}
+
+/// Every question with its answer, so a miss teaches you something.
+private struct Recap: View {
+    let rounds: [Round]
+    let me: Int
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text("Your answers").font(.headline).fontDesign(.rounded).padding(.bottom, 10)
+            ForEach(Array(rounds.enumerated()), id: \.offset) { i, round in
+                let right = round.isCorrect(round.pick(me))
+                HStack(alignment: .firstTextBaseline, spacing: 12) {
+                    Image(systemName: right ? "checkmark.circle.fill" : "xmark.circle.fill")
+                        .foregroundStyle(right ? Theme.win : Theme.loss)
+                        .accessibilityLabel(right ? "Correct" : "Missed")
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(round.prompt).font(.subheadline).foregroundStyle(.white.opacity(0.85))
+                        Text(round.answerText).font(.subheadline.weight(.bold))
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .padding(.vertical, 10)
+                .accessibilityElement(children: .combine)
+                if i < rounds.count - 1 { Divider().overlay(.white.opacity(0.1)) }
+            }
+        }
+        .padding(18)
+        .background(.white.opacity(0.08), in: .card(24))
+    }
+}
+
+private struct ResultActions: View {
+    @Environment(GameModel.self) private var game
+    @Environment(CatalogStore.self) private var catalog
+    let state: MatchState
+    #if APPCLIP
+    @State private var showStore = false
+    #endif
+
+    private var shareURL: URL {
+        Config.publicSite.appending(path: state.topic == "mixed" ? "" : "quiz/\(state.topic)/")
+            .appending(queryItems: [URLQueryItem(name: "play", value: "1"), URLQueryItem(name: "n", value: String(state.size))])
+    }
+
+    var body: some View {
+        let other = state.players[state.opponent]
+        VStack(spacing: 10) {
+            if state.closed == true {
+                Text("Your opponent left").font(.subheadline.weight(.semibold)).foregroundStyle(.white.opacity(0.85))
+                #if !APPCLIP
+                PrimaryButton(title: "Find a new opponent", systemImage: "bolt.fill") {
+                    game.start(.random, topic: state.topic, size: state.size, difficulty: game.difficulty)
+                }
+                #endif
+            } else if state.players[state.me].again == true {
+                SecondaryButton(title: "Waiting for \(other.name)… Cancel", systemImage: "hourglass") { game.cancelRematch() }
+            } else {
+                if other.again == true { Text("\(other.name) wants a rematch!").font(.subheadline.weight(.bold)) }
+                PrimaryButton(title: other.again == true ? "Accept rematch" : other.bot == true ? "Play again" : "Rematch",
+                              systemImage: "arrow.clockwise") { game.again() }
+            }
+            GlassGroup {
+                HStack(spacing: 10) {
+                    SecondaryButton(title: "Done") { FX.play(.back); game.leave() }
+                    #if APPCLIP
+                    SecondaryButton(title: "Get the app", systemImage: "arrow.down.app") { showStore = true }
+                    #else
+                    Button { game.start(.private, topic: state.topic, size: state.size) } label: { circle("person.badge.plus") }
+                        .buttonStyle(PressScale()).glassCircle().accessibilityLabel("Invite a friend")
+                    #endif
+                    ShareLink(item: shareURL,
+                              message: Text("I got \(game.lastRecord?.correct ?? 0)/\(state.size) right in \(catalog.title(state.topic)). Can you beat that?")) { circle("square.and.arrow.up") }
+                        .buttonStyle(PressScale()).glassCircle().accessibilityLabel("Share score")
+                }
+            }
+        }
+        .foregroundStyle(.white)
+        .padding(.bottom, Theme.xs)
         #if APPCLIP
         .appStoreOverlay(isPresented: $showStore) { SKOverlay.AppClipConfiguration(position: .bottom) }
         #endif
+    }
+
+    private func circle(_ symbol: String) -> some View {
+        Image(systemName: symbol).font(.title3.weight(.semibold)).frame(width: 52, height: 52).contentShape(.circle)
     }
 }

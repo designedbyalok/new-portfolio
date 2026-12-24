@@ -91,6 +91,16 @@ final class ProfileStore {
 
     func level(_ topic: String) -> Level { Level(xp: stats[topic]?.xp ?? 0) }
 
+    /// One level across every topic, for the mascot's ring.
+    var overall: Level { Level(xp: stats.values.reduce(0) { $0 + $1.xp }) }
+    var wins: Int { history.count { $0.players[$0.me].score > $0.players[1 - $0.me].score } }
+
+    /// Topics you have earned XP in, best first.
+    func played(_ catalog: CatalogStore) -> [(quiz: Quiz, stats: TopicStats)] {
+        catalog.quizzes.compactMap { q in stats[q.id].flatMap { $0.xp > 0 ? (q, $0) : nil } }
+            .sorted { $0.stats.xp > $1.stats.xp }
+    }
+
     @discardableResult
     func record(_ game: MatchState) -> MatchRecord? {
         guard game.phase == .end else { return nil }

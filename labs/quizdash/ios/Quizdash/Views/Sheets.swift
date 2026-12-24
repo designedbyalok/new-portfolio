@@ -50,7 +50,7 @@ struct JoinSheet: View {
     }
 }
 
-// MARK: Challenges tab
+// MARK: Challenges
 
 struct ChallengesView: View {
     @Environment(ChallengeList.self) private var challenges
@@ -62,27 +62,27 @@ struct ChallengesView: View {
     private var finished: [ChallengeSummary] { challenges.items.filter { $0.state == .done } }
 
     var body: some View {
-        NavigationStack {
-            List {
-                if challenges.items.isEmpty {
-                    ContentUnavailableView {
-                        Label("No challenges yet", systemImage: "paperplane")
-                    } description: {
-                        Text("Open a topic and choose Send a challenge. Your friend plays the same questions whenever they like.")
-                    }
-                    .listRowBackground(Color.clear)
+        List {
+            if challenges.items.isEmpty {
+                ContentUnavailableView {
+                    Label("No challenges yet", systemImage: "paperplane")
+                } description: {
+                    Text("Play a topic, then dare a friend to beat you. They get the same questions and play whenever they like.")
+                } actions: {
+                    PrimaryButton(title: "Pick a topic", systemImage: "square.grid.2x2.fill") { router.path = [.search] }
                 }
-                section("Your turn", yourTurn)
-                section("Waiting", waiting)
-                section("Finished", finished)
+                .listRowBackground(Color.clear)
             }
-            .listStyle(.insetGrouped)
-            .scrollContentBackground(.hidden)
-            .background { MeshBackground(strength: 0.8) }
-            .navigationTitle("Challenges")
-            .refreshable { await challenges.refresh() }
-            .task { await challenges.refresh() }
+            section("Your turn", yourTurn)
+            section("Waiting", waiting)
+            section("Finished", finished)
         }
+        .listStyle(.insetGrouped)
+        .scrollContentBackground(.hidden)
+        .background { MeshBackground(strength: 0.65) }
+        .navigationTitle("Challenges")
+        .refreshable { await challenges.refresh() }
+        .task { await challenges.refresh() }
     }
 
     @ViewBuilder private func section(_ title: String, _ items: [ChallengeSummary]) -> some View {
@@ -129,84 +129,6 @@ private struct ChallengeRow: View {
             let me = item.me?.score ?? 0, them = item.rival?.score ?? 0
             return me > them ? ("Won \(me)–\(them)", Theme.win) : me < them ? ("Lost \(me)–\(them)", Theme.loss) : ("Draw", .secondary)
         default: return ("Closed", .secondary)
-        }
-    }
-}
-
-// MARK: Profile tab
-
-struct ProfileView: View {
-    @Environment(ProfileStore.self) private var profile
-    @Environment(AccountStore.self) private var account
-    @Environment(CatalogStore.self) private var catalog
-    private var played: [(quiz: Quiz, stats: TopicStats)] {
-        catalog.quizzes.compactMap { q in profile.stats[q.id].map { (q, $0) } }
-            .sorted { $0.stats.xp > $1.stats.xp }
-    }
-
-    var body: some View {
-        @Bindable var profile = profile
-        NavigationStack {
-            Form {
-                if !account.signedIn { SignInPromptSection() }
-                Section {
-                    NavigationLink { CustomizeView() } label: {
-                        HStack(spacing: Theme.m) {
-                            AvatarView(index: profile.avatar, size: 64)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(profile.displayName).font(.title2.weight(.heavy)).fontDesign(.rounded)
-                                Text("\(profile.history.count) matches · \(played.reduce(0) { $0 + $1.stats.xp }) XP")
-                                    .font(.subheadline).foregroundStyle(.secondary)
-                                Label("Customize", systemImage: "paintbrush.fill")
-                                    .font(.subheadline.weight(.semibold))
-                                    .foregroundStyle(Theme.ink)
-                                    .padding(.top, 2)
-                            }
-                        }
-                        .padding(.vertical, Theme.xs)
-                    }
-                }
-
-                Section("Awards") {
-                    if played.isEmpty {
-                        HStack {
-                            ForEach(AwardTier.all) { tier in
-                                AwardTier.art(tier.xp).resizable().scaledToFit().frame(maxWidth: 76)
-                            }
-                        }.frame(maxWidth: .infinity)
-                        Text("Earn 15 XP in any topic to collect your first award.").font(.subheadline).foregroundStyle(.secondary)
-                    } else {
-                        ForEach(played, id: \.quiz.id) { entry in
-                            DisclosureGroup(entry.quiz.title + " · " + String(entry.stats.xp) + " XP") {
-                                ForEach(AwardTier.all) { tier in AwardButton(topic: entry.quiz.id, tier: tier) }
-                            }
-                        }
-                    }
-                }
-                if account.signedIn { AccountSection() }
-
-                if !profile.history.isEmpty {
-                    Section("Recent matches") {
-                        ForEach(profile.history.prefix(10)) { match in
-                            let mine = match.players[match.me].score, theirs = match.players[1 - match.me].score
-                            HStack {
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(catalog.title(match.topic)).font(.subheadline.weight(.semibold))
-                                    Text("vs \(match.players[1 - match.me].name) · \(match.date.formatted(.relative(presentation: .named)))")
-                                        .font(.caption).foregroundStyle(.secondary)
-                                }
-                                Spacer()
-                                Text("\(mine)–\(theirs)")
-                                    .font(.subheadline.weight(.semibold).monospacedDigit())
-                                    .foregroundStyle(mine > theirs ? Theme.win : mine < theirs ? Theme.loss : .secondary)
-                            }
-                        }
-                    }
-                }
-            }
-            .scrollContentBackground(.hidden)
-            .background { MeshBackground(strength: 0.8) }
-            .navigationTitle("Profile")
         }
     }
 }

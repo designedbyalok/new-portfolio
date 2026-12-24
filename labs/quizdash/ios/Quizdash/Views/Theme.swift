@@ -25,8 +25,13 @@ enum Theme {
     static let win = adaptiveColor(light: UIColor(red: 0, green: 0.42, blue: 0.26, alpha: 1), dark: .systemMint)
     static let loss = adaptiveColor(light: UIColor(red: 0.74, green: 0.13, blue: 0.21, alpha: 1), dark: .systemRed)
 
+    /// Solid verdict fills that carry white text.
+    static let winFill = Color(hex: "#0B7F4C"), lossFill = Color(hex: "#C4283C")
+
     // 8-point spacing scale.
     static let xs: CGFloat = 4, s: CGFloat = 8, m: CGFloat = 16, l: CGFloat = 24, xl: CGFloat = 32
+    /// Side margin of every screen.
+    static let gutter: CGFloat = 20
     /// Card corner radius, continuous like system cards.
     static let radius: CGFloat = 22
 }
@@ -210,6 +215,11 @@ struct QuestionImage: View {
 struct AvatarView: View {
     static let count = 12
     static let hues: [Double] = [0, 115, 230, 55, 170, 290]
+    /// The mascot's fur color, for its side of the versus screen and its score bar.
+    static func color(_ index: Int) -> Color {
+        let hue = (index % 2 == 0 ? 262 : 22) + hues[(index / 2) % 6]
+        return Color(hue: hue.truncatingRemainder(dividingBy: 360) / 360, saturation: 0.78, brightness: 0.92)
+    }
     let index: Int
     var size: CGFloat = 44
 
@@ -303,14 +313,14 @@ struct CloseButton: View {
     var body: some View {
         Button(action: action) {
             Image(systemName: "xmark")
-                .font(.body.weight(.semibold))
-                .foregroundStyle(.secondary)
-                .frame(width: 34, height: 34)
-                .background(.regularMaterial, in: .circle)
+                .font(.title3.weight(.medium))
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                .foregroundStyle(.primary)
                 .frame(width: 44, height: 44)
-                .contentShape(.rect)
+                .contentShape(.circle)
         }
         .buttonStyle(.plain)
+        .glassCircle()
         .accessibilityLabel(label)
     }
 }
@@ -319,7 +329,7 @@ extension View {
     /// Progressive blur under the top bar as content scrolls beneath it (iOS 26 and later).
     @ViewBuilder func softTopEdge() -> some View {
         if #available(iOS 26.0, *) {
-            scrollEdgeEffectStyle(.soft, for: .top)
+            scrollEdgeEffectStyle(.soft, for: [.top, .bottom])
         } else {
             self
         }

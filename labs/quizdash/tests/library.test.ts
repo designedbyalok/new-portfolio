@@ -25,7 +25,7 @@ test('all metadata matches validated server packs and excludes answers',async()=
   }
 })
 test('ios category folders match the web lobby',()=>{
-  const swift=readFileSync(new URL('../ios/Quizdash/Views/LobbyView.swift',import.meta.url),'utf8')
+  const swift=readFileSync(new URL('../ios/Quizdash/Game/TopicGroup.swift',import.meta.url),'utf8')
   expect(swift).not.toContain('More quizzes')
   expect(swift).not.toContain('TV & movies')
   for(const folder of folders){

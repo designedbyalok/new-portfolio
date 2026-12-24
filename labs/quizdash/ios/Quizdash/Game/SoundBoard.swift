@@ -5,7 +5,7 @@ import os
 /// Every game moment, heard and felt. `FX.play` fires the sound and the matching haptic
 /// pattern together so they always line up.
 nonisolated enum Cue: Equatable {
-    case tap, lock, right, close, wrong, timeout, go, ready, queue, found, bolt, whoosh, point
+    case tap, select, open, back, drawer, lock, right, close, wrong, timeout, go, ready, queue, found, bolt, whoosh, point
     case tick(Int)      // seconds left: 3, 2, 1
     case streak(Int)    // correct answers in a row
     case opponentLocked, win, lose, draw, level
@@ -59,6 +59,16 @@ nonisolated final class SoundBoard: @unchecked Sendable {
         switch cue {
         case .tap:
             return [Note(hz: 5200, length: 0.018, volume: 0.05, noise: true), Note(hz: 1320, length: 0.035, volume: 0.025)]
+        // Navigation: airy and quiet, rising as you go in and falling as you come out.
+        case .select:
+            return [Note(hz: 5600, length: 0.014, volume: 0.04, noise: true), Note(hz: 1047, length: 0.05, volume: 0.03, hz2: 1319)]
+        case .open:
+            return [Note(hz: 700, length: 0.24, volume: 0.03, hz2: 5200, noise: true),
+                    Note(hz: 523, length: 0.1, volume: 0.045, hz2: 784, pan: -0.2), Note(hz: 1047, length: 0.2, delay: 0.09, volume: 0.035, pan: 0.2)]
+        case .back:
+            return [Note(hz: 3600, length: 0.16, volume: 0.022, hz2: 700, noise: true), Note(hz: 659, length: 0.1, volume: 0.03, hz2: 494)]
+        case .drawer:
+            return [Note(hz: 500, length: 0.2, volume: 0.028, hz2: 3200, pan: -0.5, noise: true), Note(hz: 587, length: 0.12, delay: 0.05, volume: 0.03, pan: -0.3)]
         case .lock:
             return [Note(hz: 6000, length: 0.02, volume: 0.05, noise: true),
                     Note(hz: 740, length: 0.07), Note(hz: 1109, length: 0.11, delay: 0.035)]

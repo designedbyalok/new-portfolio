@@ -10,12 +10,11 @@ struct ChallengeView: View {
     let launch: ChallengeLaunch
     @State private var model: ChallengeModel?
 
-    private var tint: Color {
-        let topic = model?.turn?.question?.topic ?? model?.topic
-        return topic.flatMap(catalog.quiz).map { Color(hex: $0.color) } ?? Theme.accent
-    }
+    private var quiz: Quiz? { (model?.turn?.question?.topic ?? model?.topic).flatMap(catalog.quiz) }
 
     private var inQuestion: Bool { model.map { [.question, .reveal].contains($0.stage) } ?? false }
+
+    private var finished: Bool { model?.stage == .finished }
 
     var body: some View {
         GeometryReader { proxy in
@@ -23,7 +22,7 @@ struct ChallengeView: View {
             VStack(spacing: 0) {
                 if let island {
                     IslandBand(island: island, deadline: inQuestion ? model?.deadline : nil,
-                               timerActive: model?.stage == .question, close: { dismiss() }) {
+                               timerActive: model?.stage == .question) {
                         if inQuestion, let model, let turn = model.turn {
                             Text("\(turn.turn + 1)/\(turn.size)")
                                 .font(.title3.weight(.heavy).monospacedDigit()).fontDesign(.rounded)
@@ -38,8 +37,14 @@ struct ChallengeView: View {
                                 .accessibilityLabel("\(model.marks.filter { $0 == true }.count) correct")
                         }
                     }
-                } else {
-                    TopBar(deadline: model?.deadline ?? .now, timerActive: model?.stage == .question, showTimer: inQuestion) { dismiss() }
+                }
+                GameBar(close: { dismiss() }) {
+                    if inQuestion, let model, let turn = model.turn {
+                        HStack(spacing: 14) {
+                            ChallengeProgress(marks: model.marks, turn: turn.turn, count: turn.size)
+                            if island == nil { TimerRing(deadline: model.deadline, active: model.stage == .question) }
+                        }
+                    }
                 }
                 Group {
                     if let model { Stage(model: model) } else { Color.clear }
@@ -49,13 +54,30 @@ struct ChallengeView: View {
             }
             .ignoresSafeArea(.container, edges: island == nil ? [] : .top)
         }
-        .background(GameBackground(tint: tint))
+        .background { TopicBackdrop(quiz: quiz, vivid: !inQuestion && !finished).animation(.smooth, value: quiz?.id) }
+        .environment(\.colorScheme, .dark)
         .gameStatusBarHidden()
         .task {
             let model = ChallengeModel(launch: launch, profile: profile)
             self.model = model
             await model.begin()
         }
+    }
+}
+
+private struct ChallengeProgress: View {
+    let marks: [Bool?]
+    let turn: Int
+    let count: Int
+
+    var body: some View {
+        ProgressSegments(count: count) { i in
+            if i < marks.count {
+                return marks[i].map { $0 ? Theme.win : Theme.loss } ?? .white.opacity(0.4)
+            }
+            return .white.opacity(i == turn ? 1 : 0.18)
+        }
+        .padding(.trailing, Theme.xs)
     }
 }
 
@@ -140,20 +162,8 @@ private struct Play: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.m) {
-            ProgressSegments(count: turn.size) { i in
-                if i < model.marks.count {
-                    switch model.marks[i] {
-                    case true?: return Theme.win
-                    case false?: return Theme.loss
-                    case nil: return Color.secondary.opacity(0.35)
-                    }
-                }
-                return i == turn.turn ? Theme.accent : Color.secondary.opacity(0.2)
-            }
-            QuestionHeader(question: question, caption: "\(catalog.title(question.topic)) · Question \(turn.turn + 1) of \(turn.size)",
-                           quiz: catalog.quiz(question.topic))
-            Spacer(minLength: Theme.m)
-            QuestionInput(question: question, enabled: model.stage == .question, chosen: model.picked,
+            QuestionStage(question: question, caption: "Question \(turn.turn + 1) of \(turn.size)", quiz: catalog.quiz(question.topic),
+                          enabled: model.stage == .question, chosen: model.picked,
                           reveal: model.stage == .reveal ? model.answer?.key : nil) { model.submit($0) }
             Text(feedback.text)
                 .font(.subheadline.weight(.semibold))

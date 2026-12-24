@@ -64,8 +64,10 @@ Playful on top, native underneath.
   - System text styles, with rounded SF for display type, so Dynamic Type works.
   - System colors for Light Mode, Dark Mode and Increase Contrast. Text on the accent stays above 4.5:1.
   - An 8-point spacing scale (`Theme`) and 44-point touch targets.
-  - Three tabs that pick up Liquid Glass on iOS 26.
+  - One home screen with floating Liquid Glass controls on iOS 26 (materials before that). Swipe from the left edge, or tap your mascot, for the profile drawer.
+  - The launch color flows into a short splash (`Views/SplashView.swift`). Home is built behind it, so the splash is never held up.
   - Every animation becomes a fade or stays still with Reduce Motion.
+- **Covers:** films, shows and books use vertical covers. `TMDB_API_KEY=... bun run posters` downloads real ones from TMDB and Open Library into `Resources/Posters`, which stays out of git. Without them the app shows our own art. Run it before archiving, and keep the TMDB credit in the drawer.
 - **Shared pieces:** live matches and challenges share `Views/Components.swift`.
 
 References from Mobbin: Apple Games (browse, category cards, game pages), Liven and Commons (question layout), Fixtured (results).

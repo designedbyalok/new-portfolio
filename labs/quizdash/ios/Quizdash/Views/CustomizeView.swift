@@ -45,49 +45,55 @@ struct CustomizeView: View {
         .background(Theme.background)
         .navigationTitle("Customize")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(.hidden, for: .navigationBar)
+        .toolbarColorScheme(.dark, for: .navigationBar)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Randomize", systemImage: "dice.fill") {
+                    profile.avatar = Int.random(in: 0..<AvatarView.count)
+                    accent = AccentTheme.allCases.randomElement()!.rawValue
+                    bump()
+                }
+            }
+        }
         .tint(Theme.ink)
         .onDisappear { if accent != startAccent { router.themeVersion += 1 } }
     }
 
-    /// The mascot on a stage tinted with its own hue. Hops whenever something changes.
+    /// The mascot on a stage lit in its own fur color, wearing the app's accent as a ring.
+    /// Hops whenever something changes.
     private var stage: some View {
         @Bindable var profile = profile
-        let chosen = AccentTheme(rawValue: accent) ?? .sunshine
-        return ZStack(alignment: .bottomTrailing) {
-            Sunrise(theme: chosen)
-            VStack(spacing: Theme.s) {
-                AvatarView(index: profile.avatar, size: 150)
-                    .shadow(color: .black.opacity(0.25), radius: 16, y: 10)
-                    .keyframeAnimator(initialValue: 0.0, trigger: reduceMotion ? 0 : hop) { view, y in view.offset(y: y) } keyframes: { _ in
-                        SpringKeyframe(-22, duration: 0.18)
-                        SpringKeyframe(0, duration: 0.45, spring: .bouncy)
-                    }
-                TextField("Your name", text: $profile.name, prompt: Text("Tap to add your name").foregroundStyle(.primary.opacity(0.7)))
-                    .font(.title2.weight(.heavy))
-                    .fontDesign(.rounded)
-                    .multilineTextAlignment(.center)
-                    .foregroundStyle(.primary)
-                    .textInputAutocapitalization(.words)
-                    .submitLabel(.done)
-                    .onChange(of: profile.name) { _, new in if new.count > 18 { profile.name = String(new.prefix(18)) } }
-                    .padding(.horizontal, Theme.xl)
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .padding(.bottom, 28)
-            Button {
-                profile.avatar = Int.random(in: 0..<AvatarView.count)
-                accent = AccentTheme.allCases.randomElement()!.rawValue
-                bump()
-            } label: {
-                Label("Randomize", systemImage: "dice.fill").font(.subheadline.weight(.semibold))
-            }
-            .buttonStyle(.borderedProminent)
-            .buttonBorderShape(.capsule)
-            .tint(.white)
-            .foregroundStyle(.black)
-            .padding(Theme.m)
+        let ring = (AccentTheme(rawValue: accent) ?? .sunshine).palette[0]
+        return VStack(spacing: Theme.m) {
+            AvatarView(index: profile.avatar, size: 150)
+                .overlay(Circle().inset(by: -8).stroke(ring, lineWidth: 6))
+                .padding(8)
+                .shadow(color: .black.opacity(0.3), radius: 18, y: 12)
+                .keyframeAnimator(initialValue: 0.0, trigger: reduceMotion ? 0 : hop) { view, y in view.offset(y: y) } keyframes: { _ in
+                    SpringKeyframe(-22, duration: 0.18)
+                    SpringKeyframe(0, duration: 0.45, spring: .bouncy)
+                }
+            TextField("Your name", text: $profile.name, prompt: Text("Add your name").foregroundStyle(Color.primary.opacity(0.7)))
+                .font(.title3.weight(.heavy)).fontDesign(.rounded)
+                .multilineTextAlignment(.center)
+                .textInputAutocapitalization(.words)
+                .submitLabel(.done)
+                .onChange(of: profile.name) { _, new in if new.count > 18 { profile.name = String(new.prefix(18)) } }
+                .padding(.horizontal, Theme.m).frame(maxWidth: 260, minHeight: 50)
+                .glassCapsule(interactive: true)
         }
-        .frame(height: 280)
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, Theme.m)
+        .background(alignment: .bottom) {
+            ZStack {
+                AvatarView.color(profile.avatar)
+                Rays().fill(.white.opacity(0.1))
+            }
+            .mask(LinearGradient(stops: [.init(color: .white.opacity(0.85), location: 0.35), .init(color: .clear, location: 1)], startPoint: .top, endPoint: .bottom))
+            .ignoresSafeArea(edges: .top)
+            .accessibilityHidden(true)
+        }
         .animation(.smooth, value: profile.avatar)
     }
 
