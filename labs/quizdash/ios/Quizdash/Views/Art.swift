@@ -61,11 +61,11 @@ extension Quiz {
     /// The poster without its lettering, for the full-screen page.
     var scene: UIImage? { Bundled.image(named: "scene-\(id).jpg") }
 
-    /// A painted scene rather than a cut-out icon. Judged from the picture itself: some
+    /// A photo or painted scene rather than a cut-out icon. Photos framed by hand are 800-pixel squares. Judged from the picture itself: some
     /// topics marked landscape in the catalog only have an icon.
     var hasScene: Bool {
         guard let image = Bundled.image(named: (cover as NSString).lastPathComponent) else { return landscape }
-        return image.size.width > image.size.height * 1.5
+        return image.size.width > image.size.height * 1.5 || (landscape && image.size.height >= 800)
     }
 }
 

@@ -1,7 +1,9 @@
 // Finds openly licensed covers for content/topic-plan.tsv. Nothing is generated.
 //   node scripts/source-covers.mjs search   download candidates and build contact sheets in .data/covers
 //   node scripts/source-covers.mjs lead     take the free lead photo of each Wikipedia article in .data/covers/articles.json
-//   node scripts/source-covers.mjs use      apply .data/covers/picks.json and the emoji covers
+//   node scripts/source-covers.mjs use [id…]  apply .data/covers/picks.json and the emoji covers, for all topics or just these
+// content/cover-crops.json frames a photo by hand: [left, top, size] of a square, left and size as
+// shares of the width and top as a share of the height. Use it when the automatic crop loses the subject.
 import { createRequire } from 'node:module'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -107,8 +109,10 @@ if (mode === 'search') {
   const found = existsSync(join(dir, 'candidates.json')) ? JSON.parse(readFileSync(join(dir, 'candidates.json'), 'utf8')) : {}
   const picks = existsSync(join(dir, 'picks.json')) ? JSON.parse(readFileSync(join(dir, 'picks.json'), 'utf8')) : {}
   const manifestFile = join(root, 'content/published-covers.json'), manifest = JSON.parse(readFileSync(manifestFile, 'utf8'))
+  const crops = JSON.parse(readFileSync(join(root, 'content/cover-crops.json'), 'utf8'))
   const rev = '1ffb34c752ecf5d402f04cfb4b392c77f57c54bc', today = '2026-12-24'
   for (const [id, , , cover] of rows) {
+    if (only.length && !only.includes(id)) continue
     const out = join(art, id + '.webp')
     const emoji = typeof picks[id] === 'string' ? picks[id] : picks[id] === undefined && cover.startsWith('e:') ? cover.slice(2) : null
     if (emoji === null && picks[id] === undefined) { console.log('no pick for', id); continue }
@@ -127,7 +131,11 @@ if (mode === 'search') {
       info = { ...found[id][picks[id]], changes: 'Cropped, resized and encoded as WebP', landscape: true }
       // Portraits of people keep the face when cropped from the top.
       const { width, height } = await sharp(original).metadata(), tall = height > width
-      webp = await sharp(original).rotate().resize(800, 400, { fit: 'cover', position: tall ? 'top' : 'attention' }).webp({ quality: 74 }).toBuffer()
+      if (crops[id]) {
+        const [x, y, size] = crops[id], side = Math.floor(width * size)
+        const at = { left: Math.min(width - side, Math.round(width * x)), top: Math.min(height - side, Math.round(height * y)) }
+        webp = await sharp(original).extract({ ...at, width: side, height: side }).resize(800, 800).webp({ quality: 74 }).toBuffer()
+      } else webp = await sharp(original).rotate().resize(800, 400, { fit: 'cover', position: tall ? 'top' : 'attention' }).webp({ quality: 74 }).toBuffer()
     }
     writeFileSync(out, webp)
     manifest[id] = { ...info, obtained: today, originalSHA256: sha(original), coverSHA256: sha(webp) }
