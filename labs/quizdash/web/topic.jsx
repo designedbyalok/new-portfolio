@@ -1,5 +1,5 @@
 import React,{useState} from 'react'
-import {info,difficulties,focus,tone} from '../public/lobby.js'
+import {asset,info,difficulties,focus,tone} from '../public/lobby.js'
 import {level} from '../public/progress.js'
 import {Symbol,Action,IconButton,Bar,Cover,TopBar} from './ui'
 
@@ -18,7 +18,7 @@ export function Topic({id,profile,size,difficulty,details,notice}) {
     <TopBar back="back" end={<IconButton action={'save:'+id} glyph="Bookmark" size={22} fill={saved} aria-pressed={!!saved} label={saved?'Remove from Saved':'Save'}/>}/>
     <main tabIndex="-1">
       <section className="stage">
-        <div className="topicArt" aria-hidden="true">{!quiz.scene&&<img className="floating" alt="" src={'/'+quiz.cover} width="256" height="256"/>}</div>
+        <div className="topicArt" aria-hidden="true">{!quiz.scene&&<img className="floating" alt="" src={asset(quiz.cover)} width="256" height="256"/>}</div>
         <div className="topicCopy">
           {notice&&<p className="notice" role="status">{notice}</p>}
           <h1>{quiz.title}</h1>
@@ -62,7 +62,7 @@ function Flip({q,a}) {
 export function Backdrop({id,quiet}) {
   const quiz=info[id]
   return <div className={'world'+(quiet?' quiet':'')+(quiz?.scene?' scene':'')} style={tone(id)}>
-    {quiz?.scene?<img alt="" src={'/'+quiz.cover} style={{'--focus':focusOf(quiz.cover)}}/>:<i className="rays"/>}
+    {quiz?.scene?<img alt="" src={asset(quiz.cover)} style={{'--focus':focusOf(quiz.cover)}}/>:<i className="rays"/>}
   </div>
 }
 

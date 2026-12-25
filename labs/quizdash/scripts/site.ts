@@ -4,7 +4,7 @@ import {createElement as el} from 'react'
 import {renderToStaticMarkup,renderToString} from 'react-dom/server'
 import {mkdir,writeFile} from 'node:fs/promises'
 import {packs} from '../src/packs'
-import {esc} from '../public/lobby.js'
+import {asset,esc} from '../public/lobby.js'
 import type {Pack} from './library'
 import credits from '../content/published-covers.json'
 const topics=packs.map(p=>p.id)
@@ -70,7 +70,7 @@ function documentHead(title:string,desc:string,url:string) {
   <link rel="stylesheet" href="/styles.css">
   <script type="application/ld+json">${JSON.stringify(data)}</script>`
 }
-const brand=`<a class="brand" href="/"><img src="/art/sunny.webp" width="28" height="28" alt="">Quizdash</a>`
+const brand=`<a class="brand" href="/"><img src="${asset('art/sunny.webp')}" width="28" height="28" alt="">Quizdash</a>`
 for (const pack of packs as Pack[]) {
   const {id:k,intro,examples,cover}=pack
   const title=pack.title+' trivia quiz'
@@ -80,7 +80,7 @@ for (const pack of packs as Pack[]) {
   <script src="/guide.js"></script>
   <main>
     ${brand}
-    <img class="${pack.landscape?'wide-shot':'art'}" alt="" src="/${cover}">
+    <img class="${pack.landscape?'wide-shot':'art'}" alt="" src="${asset(cover)}">
     <h1>${title}</h1>
     <p>${esc(intro)}${pack.spoilers?' Includes spoilers.':''}</p>
     <a class="pill primary" href="/?topic=${k}">Play ${pack.title} trivia</a>
@@ -109,7 +109,7 @@ if(!result.success)throw new AggregateError(result.logs)
 const bundle=result.outputs[0]
 await Bun.write(dir+'/client.js',bundle)
 await writeFile(dir+'/index.html',`${documentHead(gameTitle,description,origin+'/')}
-  <link rel="preload" as="image" href="/art/rivals.webp">
+  <link rel="preload" as="image" href="${asset('art/rivals.webp')}">
   <link rel="stylesheet" href="/game.css">
   <link rel="stylesheet" href="/edge-to-edge.css">
   <link rel="stylesheet" href="/parked.css">
@@ -126,7 +126,7 @@ await writeFile(dir+'/index.html',`${documentHead(gameTitle,description,origin+'
   <dialog id="drawer" class="e2e-scroll" tabindex="-1" aria-labelledby="drawerName"><div class="drawerBody"></div></dialog>
   <dialog id="sheet" tabindex="-1" aria-labelledby="heading"></dialog>
   <div id="toast" class="e2e-fixed" role="status"></div>
-  <div id="splash" class="e2e-bleed" aria-hidden="true" hidden><img src="/art/player0.webp" width="224" height="224" alt=""><span class="wordmark">Quizdash</span></div>
+  <div id="splash" class="e2e-bleed" aria-hidden="true" hidden><img src="${asset('art/player0.webp')}" width="224" height="224" alt=""><span class="wordmark">Quizdash</span></div>
   <script src="/splash.js"></script>
 </body>
 </html>`)

@@ -1,5 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react'
-import {groups,grouped,info,ranked,title,topics,tone,difficulties} from '../public/lobby.js'
+import {asset,groups,grouped,info,ranked,title,topics,tone,difficulties} from '../public/lobby.js'
 import {level} from '../public/progress.js'
 import {Symbol,Action,IconButton,LevelRing,Bar,Cover,TopBar,topicURL} from './ui'
 
@@ -27,7 +27,7 @@ function HomeBar({profile,turns}) {
 function QuickMatch({difficulty}) {
   const now=difficulties.find(d=>d.id===difficulty)
   return <section className="quick" aria-labelledby="quick">
-    <img className="rivals" alt="" src="/art/rivals.webp" width="1200" height="400" fetchPriority="high"/>
+    <img className="rivals" alt="" src={asset('art/rivals.webp')} width="1200" height="400" fetchPriority="high"/>
     <div className="quickText"><h2 id="quick">Quick match</h2><p>7 questions on anything</p></div>
     <label className="pick glass"><Symbol name={now.icon} size={18}/><span>{now.title}</span>
       <select id="quickDifficulty" aria-label="Difficulty" value={difficulty} onChange={()=>{}}>{difficulties.map(d=><option key={d.id} value={d.id}>{d.title}</option>)}</select>
@@ -43,7 +43,7 @@ function Categories({list}) {
   return <nav className="categories" aria-label="Categories">{list.map(g=>{
     const face=g.icon?'art/'+g.icon+'.webp':info[g.ids[0]].cover
     return <Action key={g.title} action={'category:'+g.title} href={categoryURL(g.title)} className="category" style={{'--tone':iconTone(g)}} aria-label={`${g.title}, ${g.ids.length} topics`}>
-      <span className="disc"><img alt="" src={'/'+face} width="64" height="64"/></span>{g.title}
+      <span className="disc"><img alt="" src={asset(face)} width="64" height="64"/></span>{g.title}
     </Action>
   })}</nav>
 }
@@ -140,7 +140,7 @@ export function Category({profile,name}) {
     <TopBar back="back"/>
     <main tabIndex="-1">
       <div className="pageHead"><div><h1>{name}</h1><p>{name==='Saved'?'Topics you saved':g?.subtitle??''}</p></div>
-        {g?.icon&&<img className="floating" alt="" src={'/art/'+g.icon+'.webp'} width="128" height="128"/>}</div>
+        {g?.icon&&<img className="floating" alt="" src={asset('art/'+g.icon+'.webp')} width="128" height="128"/>}</div>
       {ids.length?<CoverGrid ids={ids} profile={profile}/>:<Empty glyph="Bookmark" title={name==='Saved'?'No saved quizzes yet':'Nothing here yet'}>Open a topic and tap the bookmark to keep it here.</Empty>}
     </main>
   </div>

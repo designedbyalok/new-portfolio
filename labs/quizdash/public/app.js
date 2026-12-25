@@ -5,7 +5,7 @@ import {start as startViews,mount,clear} from '../web/mount.jsx'
 import {blank,inScene,inMatch} from '../web/app.jsx'
 import {tiers} from './awards.js'
 import {user,restore,authenticate,logout,push} from '../web/sync.js'
-import {info,topics,groups,title,icon,esc,btn,control,tone,fur,hue,AVATARS} from './lobby.js'
+import {asset,info,topics,groups,title,icon,esc,btn,control,tone,fur,hue,AVATARS} from './lobby.js'
 import {unlock,chime} from './audio.js'
 import {read,save,record,award,seenFor} from './progress.js'
 import {sunrise} from '../web/sunrise.js'
@@ -157,7 +157,7 @@ function openDrawer() {
 function closeDrawer() { if(drawer.open) drawer.close() }
 drawer.addEventListener('close',()=>{ delete page.dataset.drawer })
 
-const face = n => `<img alt="" class="avatar" src="/art/player${n%2}.webp" width="224" height="224" style="--fur:${fur(n)};filter:hue-rotate(${hue(n)}deg)">`
+const face = n => `<img alt="" class="avatar" src="${asset(`art/player${n%2}.webp`)}" width="224" height="224" style="--fur:${fur(n)};filter:hue-rotate(${hue(n)}deg)">`
 const modes = () => `<div class="options" role="group" aria-label="Appearance" style="--n:3;--at:${['system','light','dark'].indexOf(page.dataset.mode)}">${['System','Light','Dark'].map(name=>
   btn('mode:'+name.toLowerCase(),name,'',`aria-pressed="${page.dataset.mode===name.toLowerCase()}"`)).join('')}</div>`
 function customize() {
@@ -186,7 +186,7 @@ function review(index) {
   modal('Your answers',results.map((q,i)=>{
     const right = correct(q,me)
     return `<article><small>${i+1} · ${esc(title(q.topic))} · ${q.winner===me?'You won the point':q.winner===-1?'No point':'Their point'}</small>
-    <h3>${esc(q.prompt)}</h3>${q.image?`<img class="clue" src="/${esc(q.image)}" alt="${esc(q.alt)}">`:''}<div class="win">${icon('Check',17)} ${esc(solution(q))}</div>
+    <h3>${esc(q.prompt)}</h3>${q.image?`<img class="clue" src="${esc(asset(q.image))}" alt="${esc(q.alt)}">`:''}<div class="win">${icon('Check',17)} ${esc(solution(q))}</div>
     ${right?'':`<div class="loss">${icon('X',17)} ${esc(responseText(q,q.picks[me]))}</div>`}</article>`
   }).join(''),'review')
 }
@@ -283,7 +283,7 @@ function connect(request) {
       clearCues()
       if(next.phase==='ready') {
         sheet.close()
-        for(const path of next.preload??[]) { const image=new Image(); image.src='/'+path }
+        for(const path of next.preload??[]) { const image=new Image(); image.src=asset(path) }
         sound('ready')
         cue(next.left,[2,1])
       }

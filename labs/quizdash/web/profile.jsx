@@ -1,5 +1,5 @@
 import React from 'react'
-import {info,title,tone} from '../public/lobby.js'
+import {asset,info,title,tone} from '../public/lobby.js'
 import {level} from '../public/progress.js'
 import {tiers} from '../public/awards.js'
 import {Symbol,Action,Avatar,LevelRing,Bar,Cover,TopBar} from './ui'
@@ -76,12 +76,12 @@ export function Challenges({challenges}) {
 export function AwardsPage({profile}) {
   const list=played(profile)
   return <Page name="Awards">{list.length?list.map(id=><section key={id} className="awardTopic glass"><TopicProgress id={id} xp={profile.stats[id].xp}/><div className="medals">{tiers.map(t=><Medal key={t.xp} id={id} tier={t} profile={profile}/>)}</div></section>)
-    :<div className="empty"><div className="samples">{tiers.map(t=><img key={t.xp} src={'/art/award-'+t.xp+'.webp'} alt=""/>)}</div><h2>{tiers.length} awards to win in every topic</h2><p>Earn {tiers[0].xp} XP in any topic to collect your first.</p></div>}</Page>
+    :<div className="empty"><div className="samples">{tiers.map(t=><img key={t.xp} src={asset('art/award-'+t.xp+'.webp')} alt=""/>)}</div><h2>{tiers.length} awards to win in every topic</h2><p>Earn {tiers[0].xp} XP in any topic to collect your first.</p></div>}</Page>
 }
 export function Medal({id,tier,profile}) {
   const left=tier.xp-(profile.stats[id]?.xp??0)
   return <Action action={'award:'+id+'.'+tier.xp} className={'medal'+(left>0?' future':'')} style={{'--tone':tier.color}}>
-    <img src={'/art/award-'+tier.xp+'.webp'} alt="" width="64" height="64" loading="lazy"/><span><strong>{tier.name}</strong><small>{left>0?left+' XP to go':tier.xp+' XP'}</small></span>
+    <img src={asset('art/award-'+tier.xp+'.webp')} alt="" width="64" height="64" loading="lazy"/><span><strong>{tier.name}</strong><small>{left>0?left+' XP to go':tier.xp+' XP'}</small></span>
   </Action>
 }
 export {Avatar}
