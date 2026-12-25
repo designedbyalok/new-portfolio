@@ -56,7 +56,9 @@ const publicUser = (u: UserRow) => ({ id: u.id, name: u.name, avatar: u.avatar, 
 const userDevice = (id: string) => 'u_' + id
 
 export class Accounts {
-  constructor(private db: Db, private secret: string, private keys: KeySource = appleKeys, private now = Date.now) {}
+  constructor(private db: Db, private secret: string, private keys: KeySource = appleKeys, private now = Date.now,
+    /** Erases what the match server keeps about a player. */
+    private forget: (device: string) => unknown = () => {}) {}
 
   async resetSessions(identity:string) {
     await this.db.run('DELETE FROM "session" WHERE userId = ?',identity)
@@ -130,9 +132,14 @@ export class Accounts {
     return this.me(device)
   }
 
-  /** Deletes the account and its challenge history. */
+  /** Deletes the account, its challenge history and its recent questions. */
   async remove(device: string) {
     const user = await this.user(device)
+    // First, so a failure leaves the account in place and the player can try again.
+    try { await this.forget(userDevice(user.id)) } catch (error) {
+      console.error('Account deletion:', error)
+      throw new AccountError(503, 'unavailable', 'Could not delete your account. Try again.')
+    }
     await this.db.run('DELETE FROM attempts WHERE device = ?', userDevice(user.id))
     if (user.apple_sub.startsWith('email:')) {
       const identity=user.apple_sub.slice(6)

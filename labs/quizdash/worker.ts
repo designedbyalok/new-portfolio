@@ -34,7 +34,8 @@ const challengeBank = (env: Env) => shared ??= new QuestionBank(questionDb(env),
 export default {
   async fetch(req: Request, env: Env) {
     const url = new URL(req.url)
-    const accounts=env.DB && env.SESSION_SECRET ? new Accounts(d1(env.DB),env.SESSION_SECRET) : undefined
+    const accounts=env.DB && env.SESSION_SECRET ? new Accounts(d1(env.DB),env.SESSION_SECRET,undefined,undefined,
+      device => env.ARENA.get(env.ARENA.idFromName('quizdash')).forget(device)) : undefined
     if (identityRoute(url.pathname)) {
       if (!env.DB || !env.SESSION_SECRET) return Response.json({message:'Accounts unavailable.'},{status:503})
       return identity(req,env.DB,env.SESSION_SECRET,accounts!,env)
@@ -49,7 +50,7 @@ export default {
       if (!env.SESSION_SECRET || !env.DB) return Response.json({error:'unavailable', message:'Accounts are not configured.'}, {status:503})
       const token = req.headers.get('Authorization')?.match(/^Bearer (\S+)$/)?.[1]
       const session = token ? await accounts!.active(await verify(env.SESSION_SECRET, token)) : null
-      return routeAccounts(req, url.pathname, session, new Accounts(d1(env.DB), env.SESSION_SECRET))
+      return routeAccounts(req, url.pathname, session, accounts!)
     }
     if (url.pathname === '/api/challenges' || url.pathname.startsWith('/api/challenges/')) {
       // Challenges need a device. The app and the web game both get one from /api/session.
@@ -80,9 +81,12 @@ export default {
 }
 
 export class QuizArena extends DurableObject<Env> {
-  arena = new Arena(new QuestionBank(questionDb(this.env)), Date.now, new Recall(this.ctx.storage.sql))
+  recall = new Recall(this.ctx.storage.sql)
+  arena = new Arena(new QuestionBank(questionDb(this.env)), Date.now, this.recall)
   devices = deviceSockets(DEVICE_SOCKETS)
   clock?: ReturnType<typeof setInterval>
+  /** Called by the Worker when an account is deleted. */
+  forget(device: string) { this.recall.forget(device) }
   fetch(req: Request) {
     if (req.headers.get('Upgrade') !== 'websocket') return new Response(null,{status:426})
     const device = req.headers.get(DEVICE_HEADER) ?? undefined

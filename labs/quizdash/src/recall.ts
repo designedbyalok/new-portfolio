@@ -13,6 +13,8 @@ export const RECALL_DAYS = 30
 export class Recall {
   /** Least recently used device first. */
   private recent = new Map<string, string[]>()
+  /** Deleted accounts. A phone still connected must not start the list again. */
+  private deleted = new Set<string>()
 
   constructor(private sql?: Sql, private now = Date.now) {
     this.attempt(sql => {
@@ -36,12 +38,19 @@ export class Recall {
 
   /** One row written per player per match. */
   add(device: string | undefined, asked: string[]) {
-    if (!device || !asked.length) return
+    if (!device || !asked.length || this.deleted.has(device)) return
     const hashes = [...new Set([...asked, ...this.get(device)])].slice(0, RECALL)
     this.recent.delete(device)
     this.recent.set(device, hashes)
     if (this.recent.size > RECALL_DEVICES) this.recent.delete(this.recent.keys().next().value!)
     this.attempt(sql => sql.exec('INSERT OR REPLACE INTO recall (device, hashes, at) VALUES (?, ?, ?)', device, hashes.join(' '), this.now()))
+  }
+
+  /** Erases a deleted account's questions. Unlike the rest, a storage failure here must reach the caller. */
+  forget(device: string) {
+    this.sql?.exec('DELETE FROM recall WHERE device = ?', device)
+    this.recent.delete(device)
+    this.deleted.add(device)
   }
 
   /** Storage only improves variety, so a failure such as a spent daily limit must never stop a match. */

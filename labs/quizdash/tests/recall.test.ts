@@ -50,6 +50,19 @@ test('keeps the newest questions, up to a limit, and forgets idle players', () =
   expect(wake().get('ada')).toEqual([])
 })
 
+test('deleting an account erases its questions for good', () => {
+  const sql = storage(), recall = new Recall(sql)
+  recall.add('u_ada', ['a'])
+  recall.add('lin', ['b'])
+  recall.forget('u_ada')
+  // Still connected, and starting another match.
+  recall.add('u_ada', ['c'])
+  expect(recall.get('u_ada')).toEqual([])
+  expect(new Recall(sql).get('u_ada')).toEqual([])
+  expect(new Recall(sql).get('lin')).toEqual(['b'])
+  expect(() => new Recall({ exec: sql => { if (sql.startsWith('DELETE FROM recall WHERE device')) throw Error('Daily limit reached'); return { toArray: () => [] } } }).forget('u_ada')).toThrow()
+})
+
 test('a storage failure never stops a match', async () => {
   const error = console.error
   console.error = () => {}
