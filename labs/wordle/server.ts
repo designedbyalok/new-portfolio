@@ -6,6 +6,9 @@ import os from "node:os";
 import path from "node:path";
 import type { ServerWebSocket } from "bun";
 import { GameApi, errorResponse } from "./src/api";
+import { AuthApi } from "./src/auth";
+import { bunSqlite } from "./src/db-bun";
+import { randomSecret } from "./src/session";
 import { loadWordBank } from "./src/bank-node";
 import type { WordBank } from "./src/engine";
 
@@ -54,6 +57,17 @@ const SECURITY_HEADERS: Record<string, string> = {
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
 };
 
+/** The session secret kept beside the data, made on first start. */
+function storedSecret(file: string): string {
+  try {
+    const saved = fs.readFileSync(file, "utf8").trim();
+    if (saved) return saved;
+  } catch { /* first start */ }
+  const secret = randomSecret();
+  fs.writeFileSync(file, secret, { mode: 0o600 });
+  return secret;
+}
+
 export function createServer(opts?: { port?: number; bank?: WordBank; publicDir?: string }) {
   const bank = opts?.bank ?? loadWordBank();
   const publicDir = opts?.publicDir ?? path.join(APP_DIR, "public");
@@ -82,6 +96,21 @@ export function createServer(opts?: { port?: number; bank?: WordBank; publicDir?
   // With DATA_DIR set, rooms are saved to disk every few seconds and on
   // shutdown, and loaded back on start, so a restart doesn't end games.
   const dataDir = process.env.DATA_DIR;
+
+  // Accounts. They need no setup: with DATA_DIR they are kept in a SQLite file
+  // beside the rooms, otherwise in memory until the server stops. Outside
+  // production, with no email key, sign-in codes are printed here instead.
+  const keepAccounts = !!dataDir && !opts?.bank;
+  if (keepAccounts) fs.mkdirSync(dataDir, { recursive: true });
+  const auth = new AuthApi(bunSqlite(keepAccounts ? path.join(dataDir, "accounts.sqlite") : ":memory:"), {
+    secret: process.env.SESSION_SECRET || (keepAccounts ? storedSecret(path.join(dataDir, "auth-secret")) : randomSecret()),
+    googleClientId: process.env.GOOGLE_CLIENT_ID,
+    googleClientSecret: process.env.GOOGLE_CLIENT_SECRET,
+    resendApiKey: process.env.RESEND_API_KEY,
+    devCodes: !IS_PROD,
+  });
+  setInterval(() => auth.sweep().catch(() => {}), 15 * 60 * 1000).unref?.();
+
   if (dataDir && !opts?.bank) {
     const file = path.join(dataDir, "rooms.json");
     try {
@@ -125,6 +154,7 @@ export function createServer(opts?: { port?: number; bank?: WordBank; publicDir?
       if (pathname.startsWith("/api/")) {
         const ip = req.headers.get("fly-client-ip") || srv.requestIP(req)?.address || "local";
         try {
+          if (auth.handles(pathname)) return await auth.handle(req, ip);
           return await api.handle(req, ip);
         } catch (err) {
           return errorResponse(err);

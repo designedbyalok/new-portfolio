@@ -38,6 +38,52 @@ storage. Idle rooms are cleared after six hours by an alarm.
 `server.ts` (Bun) is for local development; the old Fly.io and Docker files are
 kept in case the game ever needs a regular server again.
 
+## Accounts
+
+Optional sign-in for the iOS app, so a name, streak and stats follow a person
+between devices. Rooms don't use it. The code is `src/auth.ts` (routes),
+`src/accounts.ts`, `src/session.ts`, `src/auth-email.ts` and `src/db.ts`; it
+stores a few rows in the same Durable Object's SQLite tables (`bun:sqlite`
+locally), with no D1, no extra bindings and no auth library.
+
+Routes (JSON; errors are `{ error, code }`; signed-in calls send
+`Authorization: Bearer <token>`):
+
+- `POST /api/session`: an optional guest session
+- `POST /api/auth/apple`: Sign in with Apple, from the app's identity token
+- `POST /api/auth/email/code`, `POST /api/auth/email/verify`: a 6-digit code by email, no password
+- `GET /api/auth/google`, `GET /api/auth/callback/google`, `POST /api/auth/exchange`: Google, handed back to the app at `guesswork://signin`
+- `POST /api/auth/refresh`: a fresh 30-day session
+- `GET`, `PUT`, `DELETE /api/me`: the account, its name, and deleting it
+- `GET`, `PUT /api/account/progress`: synced stats and daily results (merged on the server)
+
+Works locally with no setup (`bun run dev`): sessions, `/api/me`, progress and
+deleting an account. The session secret is made for you (kept in
+`DATA_DIR/auth-secret` when `DATA_DIR` is set, otherwise new each start, like
+the in-memory accounts). Email codes are printed to the server console and
+returned as `devCode` instead of being sent. Apple tokens are checked against
+Apple's public keys, which needs only internet access. Google answers
+`guesswork://signin?error=unavailable` until its two values are set. For
+`npm run cf:dev`, put `AUTH_DEV_CODES=1` in `.dev.vars` to get the same
+`devCode` behaviour.
+
+Production needs:
+
+- Worker secrets (`npx wrangler secret put <NAME>`): `RESEND_API_KEY`,
+  `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and optionally `SESSION_SECRET`
+  (without it the object makes one and keeps it in its storage). Never set
+  `AUTH_DEV_CODES` in production: it puts sign-in codes in the reply.
+- Resend: `designedbyalok.com` as a verified sending domain and a sending-only
+  key; mail comes from `accounts@designedbyalok.com`. Without the key, the
+  email route answers `EMAIL_UNAVAILABLE`.
+- Google Cloud console: an OAuth "Web application" client with the redirect
+  URIs `https://guesswork.designedbyalok.com/api/auth/callback/google` and
+  `http://localhost:3000/api/auth/callback/google`, and a consent screen with
+  an app name and privacy link.
+- Apple developer account: the Sign in with Apple capability on the App ID
+  `com.designedbyalok.guesswork` (the server accepts only that audience). No
+  Services ID, key or server secret.
+
 ## The world, the keyboard and the glove
 
 Every guess is a floor of a tower, and the whole interface sits over one 3D scene.
