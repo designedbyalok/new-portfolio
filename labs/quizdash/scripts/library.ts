@@ -165,6 +165,8 @@ async function writeCatalog(packs:Pack[]) {
     await mkdir(join(dest,'..'),{recursive:true})
     await copyFile(join(root,'public',cover),dest)
   }
+  const {pictures}=JSON.parse(await readFile(join(root,'content/category-art.json'),'utf8'))
+  for(const name of Object.keys(pictures)) await copyFile(join(root,'public/art/category-'+name+'.webp'),join(root,'ios/Quizdash/Resources/Art/category-'+name+'.webp'))
 }
 
 if (import.meta.main) {

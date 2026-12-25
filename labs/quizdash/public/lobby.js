@@ -6,29 +6,30 @@ import {art} from './art.js'
 const info = Object.fromEntries(catalog.map(p=>[p.id,p]))
 const topics = catalog.map(p=>p.id)
 // Each content category is a folder. `broad` topics survey the folder; everything else is a specific topic.
+// `icon` is a picture from content/category-art.json. `tone` is the topic whose color the folder takes.
 // Keep this list in step with TopicGroup.folders in ios/Quizdash/Game/TopicGroup.swift.
 const folders=[
-  {title:'India',icon:'india-gk',subtitle:'Cities, states, festivals and stories from home',broad:['india-gk','indian-states']},
-  {title:'TV shows',icon:'indian-shows',subtitle:'Sitcoms, dramas and the shows you rewatch',broad:['tv-rewind','sitcoms','anime','cartoons']},
-  {title:'Movies',icon:'movies',subtitle:'Films, franchises and the people who make them',broad:['movies','hollywood','bollywood','directors','film-cast','oscars']},
-  {title:'Music',icon:'music',subtitle:'Artists, albums and the decades',broad:['music']},
-  {title:'Gaming',icon:'gaming',subtitle:'Consoles, series and the games you know',broad:['gaming']},
-  {title:'Sports',icon:'football',subtitle:'The games, the teams and the records',broad:['sports','us-sports']},
-  {title:'World',icon:'geography',subtitle:'Flags, places, history and myth',broad:['general-knowledge','geography','history']},
-  {title:'Politics',icon:'world-politics',subtitle:'Leaders and how countries are run',broad:['world-politics']},
-  {title:'Science',icon:'science',subtitle:'Space, nature and how things work',broad:['science','nature']},
-  {title:'Tech',icon:'gadgets',subtitle:'Phones, gadgets, code and who invented what',broad:['gadgets','inventions']},
-  {title:'Business',icon:'brands',subtitle:'Brands, founders, logos and slogans',broad:['brands','companies-ceos']},
-  {title:'Food',icon:'indian-food',subtitle:'Street food, sweets and world kitchens',broad:['indian-food','world-food']},
-  {title:'Comedy',icon:'indian-comedians',subtitle:'Stand-up and the people on stage',broad:[]},
-  {title:'Arts',icon:'comics',subtitle:'Books, words, cameras and drawn worlds',broad:[]},
-  {title:'Lifestyle',icon:'cars',subtitle:'Cars, fame and the rest of the week',broad:[]}
+  {title:'India',icon:'category-india',tone:'india-gk',subtitle:'Cities, states, festivals and stories from home',broad:['india-gk','indian-states']},
+  {title:'TV shows',icon:'category-tv-shows',tone:'indian-shows',subtitle:'Sitcoms, dramas and the shows you rewatch',broad:['tv-rewind','sitcoms','anime','cartoons']},
+  {title:'Movies',icon:'category-movies',tone:'movies',subtitle:'Films, franchises and the people who make them',broad:['movies','hollywood','bollywood','directors','film-cast','oscars']},
+  {title:'Music',icon:'category-music',tone:'music',subtitle:'Artists, albums and the decades',broad:['music']},
+  {title:'Gaming',icon:'category-gaming',tone:'gaming',subtitle:'Consoles, series and the games you know',broad:['gaming']},
+  {title:'Sports',icon:'category-sports',tone:'football',subtitle:'The games, the teams and the records',broad:['sports','us-sports']},
+  {title:'World',icon:'category-world',tone:'geography',subtitle:'Flags, places, history and myth',broad:['general-knowledge','geography','history']},
+  {title:'Politics',icon:'category-politics',tone:'world-politics',subtitle:'Leaders and how countries are run',broad:['world-politics']},
+  {title:'Science',icon:'category-science',tone:'science',subtitle:'Space, nature and how things work',broad:['science','nature']},
+  {title:'Tech',icon:'category-tech',tone:'gadgets',subtitle:'Phones, gadgets, code and who invented what',broad:['gadgets','inventions']},
+  {title:'Business',icon:'category-business',tone:'brands',subtitle:'Brands, founders, logos and slogans',broad:['brands','companies-ceos']},
+  {title:'Food',icon:'category-food',tone:'indian-food',subtitle:'Street food, sweets and world kitchens',broad:['indian-food','world-food']},
+  {title:'Comedy',icon:'category-comedy',tone:'indian-comedians',subtitle:'Stand-up and the people on stage',broad:[]},
+  {title:'Arts',icon:'category-arts',tone:'comics',subtitle:'Books, words, cameras and drawn worlds',broad:[]},
+  {title:'Lifestyle',icon:'category-lifestyle',tone:'cars',subtitle:'Cars, fame and the rest of the week',broad:[]}
 ]
 const knownCategories=new Set(folders.map(f=>f.title))
 const extraCategories=[...new Set(catalog.map(p=>p.category))].filter(c=>!knownCategories.has(c))
 const groups=[
-  ...folders.map(f=>({title:f.title,subtitle:f.subtitle,icon:f.icon,categories:[f.title],broad:f.broad})),
-  ...extraCategories.map(title=>({title,subtitle:'',icon:'',categories:[title],broad:[]}))
+  ...folders.map(f=>({title:f.title,subtitle:f.subtitle,icon:f.icon,tone:f.tone,categories:[f.title],broad:f.broad})),
+  ...extraCategories.map(title=>({title,subtitle:'',icon:'',tone:'',categories:[title],broad:[]}))
 ]
 
 const title = k => k === 'mixed' ? 'Mixed topics' : info[k]?.title ?? k

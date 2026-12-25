@@ -10,28 +10,30 @@ struct TopicGroup: Identifiable, Hashable {
     /// Survey topic ids, in display order. Empty for Jump back in and Saved.
     let wide: [String]
 
-    /// The topic whose icon stands for the category.
+    /// The category's own 3D picture, listed in content/category-art.json.
     var icon: String {
-        switch title {
-        case "India": "art/india-gk.webp"
-        case "TV shows": "art/indian-shows.webp"
-        case "Movies": "art/movies.webp"
-        case "Music": "art/music.webp"
-        case "Gaming": "art/gaming.webp"
-        case "Sports": "art/football.webp"
-        case "World": "art/geography.webp"
-        case "Politics": "art/world-politics.webp"
-        case "Science": "art/science.webp"
-        case "Tech": "art/gadgets.webp"
-        case "Business": "art/brands.webp"
-        case "Food": "art/indian-food.webp"
-        case "Comedy": "art/indian-comedians.webp"
-        case "Arts": "art/comics.webp"
-        case "Lifestyle": "art/cars.webp"
-        default: quizzes.first?.cover ?? "art/sunny.webp"
-        }
+        let path = "art/category-\(title.lowercased().replacingOccurrences(of: " ", with: "-")).webp"
+        return Self.tones[title] == nil ? quizzes.first?.cover ?? "art/sunny.webp" : path
     }
-    var color: String { quizzes.first { $0.cover == icon }?.color ?? quizzes.first?.color ?? "#ffb530" }
+    /// The topic whose color each category takes.
+    private static let tones = [
+        "India": "india-gk",
+        "TV shows": "indian-shows",
+        "Movies": "movies",
+        "Music": "music",
+        "Gaming": "gaming",
+        "Sports": "football",
+        "World": "geography",
+        "Politics": "world-politics",
+        "Science": "science",
+        "Tech": "gadgets",
+        "Business": "brands",
+        "Food": "indian-food",
+        "Comedy": "indian-comedians",
+        "Arts": "comics",
+        "Lifestyle": "cars"
+    ]
+    var color: String { quizzes.first { $0.id == Self.tones[title] }?.color ?? quizzes.first?.color ?? "#ffb530" }
 
     static let folders: [(title: String, subtitle: String, broad: [String])] = [
         ("India", "Cities, states, festivals and stories from home", ["india-gk", "indian-states"]),
