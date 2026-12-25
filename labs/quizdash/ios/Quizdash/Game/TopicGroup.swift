@@ -10,7 +10,7 @@ struct TopicGroup: Identifiable, Hashable {
     /// Survey topic ids, in display order. Empty for Jump back in and Saved.
     let wide: [String]
 
-    /// The category's own 3D picture, listed in content/category-art.json.
+    /// The category's own 3D picture, listed in content/noto-art.json.
     var icon: String {
         let path = "art/category-\(title.lowercased().replacingOccurrences(of: " ", with: "-")).webp"
         return Self.tones[title] == nil ? quizzes.first?.cover ?? "art/sunny.webp" : path
