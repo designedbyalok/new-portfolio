@@ -176,3 +176,7 @@ Worker upload: 6,262 KiB (1,659 KiB gzip) before, 1,920 KiB (356 KiB gzip) after
 ### Production load, 24 December 2026
 
 Migration 0005 (new tables only) and the import ran against the `quizdash` D1 database. The database counted 24,090 rows written. It holds 23,969 questions in 56 topics and 9 categories, every topic's count and position range matching its pack, in 4.4 MB. A 49-position lookup on the largest topic read 49 rows in 0.5 ms of database time (APAC primary), and the topic counts read 56 rows. A second dry run reported nothing to write. The account and challenge tables were not touched.
+
+### Production load, 25 December 2026
+
+The bank grew to 113,476 questions in 260 topics and 15 categories. Migration 0007 added difficulty levels. The importer checked that every topic matches its pack.
