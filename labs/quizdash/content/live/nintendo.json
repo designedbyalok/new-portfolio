@@ -1311,9 +1311,499 @@
       "Nintendo DS"
     ],
     {
-      "kind": "truefalse",
-      "prompt": "Mario, probably the best-known video game character, first appeared in Donkey Kong in 1981. His brother Luigi first appeared in Mario Bros.",
-      "answer": true
+      "kind": "choice",
+      "prompt": "Leading the race in Mario Kart? Which dreaded shell comes hunting for first place?",
+      "options": [
+        "Blue shell",
+        "Green shell",
+        "Gold shell",
+        "Black shell"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You drop a fruit peel behind your kart and a rival spins out. Which fruit?",
+      "options": [
+        "Banana",
+        "Orange",
+        "Mango",
+        "Watermelon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Spiky shell, horns, bad temper. Who keeps kidnapping Princess Peach?",
+      "options": [
+        "Bowser",
+        "Wario",
+        "Donkey Kong",
+        "King Boo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Small Mario touches a red and white Super Mushroom. What happens?",
+      "options": [
+        "He grows bigger",
+        "He turns invisible",
+        "He falls asleep",
+        "He starts flying"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which loyal Mushroom Kingdom helper looks like he has a spotted mushroom for a head?",
+      "options": [
+        "Toad",
+        "Goomba",
+        "Lakitu",
+        "Yoshi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Stare at this Mario ghost and it shyly covers its face. Who is it?",
+      "options": [
+        "Boo",
+        "Thwomp",
+        "Goomba",
+        "Shy Guy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Round, cute and always hungry. What colour is Kirby?",
+      "options": [
+        "Pink",
+        "Green",
+        "Orange",
+        "White"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How does Kirby usually steal an enemy's powers?",
+      "options": [
+        "He swallows them",
+        "He shakes hands",
+        "He takes their photo",
+        "He wins a dance-off"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Donkey Kong guards a hoard of his favourite snack. What is it?",
+      "options": [
+        "Bananas",
+        "Coconuts",
+        "Peanuts",
+        "Pineapples"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What kind of animal is Donkey Kong?",
+      "options": [
+        "Gorilla",
+        "Donkey",
+        "Bear",
+        "Baboon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Forget the shirt. Which red item of clothing does Donkey Kong wear?",
+      "options": [
+        "A necktie",
+        "A scarf",
+        "A belt",
+        "A waistcoat"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Red cap, long tail and a much bigger gorilla buddy. Who is this Nintendo monkey?",
+      "options": [
+        "Diddy Kong",
+        "Cranky Kong",
+        "King Dedede",
+        "Toadette"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tennis, bowling and boxing in your living room, no sports shoes needed. Which game?",
+      "options": [
+        "Wii Sports",
+        "Mario Party",
+        "Splatoon",
+        "Nintendogs"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Nintendo console plays on the TV, then lifts out of its dock to go with you?",
+      "options": [
+        "Switch",
+        "GameCube",
+        "Wii",
+        "Nintendo 64"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The detachable controllers on the sides of a Nintendo Switch are called what?",
+      "options": [
+        "Joy-Cons",
+        "Nunchuks",
+        "Power Pads",
+        "Zappers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Flip open a Nintendo DS. How many screens are looking back at you?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was the party trick of the Nintendo 3DS?",
+      "options": [
+        "3D without glasses",
+        "Projecting on walls",
+        "Charging by sunlight",
+        "Folding into a watch"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "He gives you a home, then a loan to repay. Who is Animal Crossing's famous raccoon?",
+      "options": [
+        "Tom Nook",
+        "Isabelle",
+        "K.K. Slider",
+        "Captain Olimar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Animal Crossing's K.K. Slider is a dog who entertains everyone with what?",
+      "options": [
+        "A guitar",
+        "A drum kit",
+        "A piano",
+        "A trumpet"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Punch a yellow block in a Mario game and a coin pops out. What symbol is on it?",
+      "options": [
+        "Question mark",
+        "Dollar sign",
+        "Heart",
+        "Arrow"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At the end of a classic Super Mario Bros. level, what do you leap onto?",
+      "options": [
+        "A flagpole",
+        "A ladder",
+        "A moving train",
+        "A rope bridge"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mario is a plumber, so naturally he zips between secret areas through what?",
+      "options": [
+        "Green pipes",
+        "Red doors",
+        "Phone booths",
+        "Magic mirrors"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Finish the greeting of a cheerful plumber: It's-a ...",
+      "options": [
+        "Me, Mario!",
+        "Wahoo time!",
+        "You, Luigi!",
+        "Pizza, Peach!"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Castle beaten, boss gone, and Toad says Mario's princess is where?",
+      "options": [
+        "In another castle",
+        "On the moon",
+        "At the beach",
+        "Back home"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Green mushroom spotted in a Mario level! What do you get for grabbing it?",
+      "options": [
+        "An extra life",
+        "A faster car",
+        "Extra time",
+        "A new sword"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which item makes Mario flash, speeds up the music and lets him run through enemies?",
+      "options": [
+        "Super Star",
+        "Fire Flower",
+        "Super Mushroom",
+        "POW Block"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Greedy, yellow-capped and Mario's rude rival. Which letter is on Wario's hat?",
+      "options": [
+        "W",
+        "M",
+        "R",
+        "Y"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Colourful, floating in space and very easy to fall off. Name this Mario Kart track.",
+      "options": [
+        "Rainbow Road",
+        "Moo Moo Meadows",
+        "Luigi Circuit",
+        "Bowser's Castle"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lakitu lifts fallen Mario Kart racers back onto the track. What does he ride?",
+      "options": [
+        "A cloud",
+        "A broom",
+        "A turtle",
+        "A rocket"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Triforce in Zelda is made up of which golden shape?",
+      "options": [
+        "Triangles",
+        "Circles",
+        "Stars",
+        "Squares"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Brown, frowning, two feet and no arms. Which foe do you meet first in Super Mario Bros.?",
+      "options": [
+        "Goomba",
+        "Boo",
+        "Bob-omb",
+        "Chain Chomp"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Samus finds a tunnel too small to walk through. What can she turn into?",
+      "options": [
+        "A ball",
+        "A bird",
+        "A snake",
+        "A puddle"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which F-Zero racer yells his own name before a flaming punch in Super Smash Bros.?",
+      "options": [
+        "Captain Falcon",
+        "Fox McCloud",
+        "Little Mac",
+        "Meta Knight"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Falling blocks, full lines and an old Game Boy. Which puzzle game is this?",
+      "options": [
+        "Tetris",
+        "Dr. Mario",
+        "Kirby's Dream Land",
+        "Metroid II"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How does Link float down from high cliffs in Breath of the Wild?",
+      "options": [
+        "With a paraglider",
+        "On a dragon",
+        "With rocket boots",
+        "On a flying carpet"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Splatoon's Inklings switch between a kid form and which sea creature?",
+      "options": [
+        "Squid",
+        "Crab",
+        "Dolphin",
+        "Starfish"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does Yoshi use to grab enemies and gulp them down?",
+      "options": [
+        "His long tongue",
+        "His tail",
+        "His claws",
+        "His saddle"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Something with teeth is rising out of that green pipe! Which Mario enemy is it?",
+      "options": [
+        "Piranha Plant",
+        "Bullet Bill",
+        "Koopa Troopa",
+        "Shy Guy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "It barks, lunges and strains at its chain like an angry dog. Which Mario enemy?",
+      "options": [
+        "Chain Chomp",
+        "Thwomp",
+        "Dry Bones",
+        "Blooper"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose voice belts out Peaches in The Super Mario Bros. Movie of 2023?",
+      "options": [
+        "Jack Black",
+        "Chris Pratt",
+        "Seth Rogen",
+        "Will Ferrell"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dr. Mario fights colourful viruses by tossing what?",
+      "options": [
+        "Pills",
+        "Mushrooms",
+        "Bandages",
+        "Thermometers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dice, a game board and minigames that test friendships. Which Mario series?",
+      "options": [
+        "Mario Party",
+        "Mario Kart",
+        "Paper Mario",
+        "Mario Golf"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do you get to do in Super Mario Maker?",
+      "options": [
+        "Build your own levels",
+        "Design Mario's kitchen",
+        "Run a pizza shop",
+        "Direct a Mario film"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You stomp a green Koopa Troopa. What is left behind, ready to be kicked?",
+      "options": [
+        "Its shell",
+        "Its shoes",
+        "A bomb",
+        "A bone"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Nintendo DS game gave you a virtual puppy to walk, wash and train?",
+      "options": [
+        "Nintendogs",
+        "Duck Hunt",
+        "Pikmin",
+        "Star Fox"
+      ],
+      "level": "easy"
     }
   ],
   "cover": "art/nintendo.webp",

@@ -176,15 +176,6 @@
       "tolerance": 2
     },
     {
-      "kind": "estimate",
-      "prompt": "How many permanent members sit on the UN Security Council?",
-      "answer": 5,
-      "min": 1,
-      "max": 15,
-      "step": 1,
-      "tolerance": 0
-    },
-    {
       "kind": "truefalse",
       "prompt": "Most of the European Union's main institutions are based in Brussels.",
       "answer": true
@@ -2404,6 +2395,534 @@
       "prompt": "The United Nations has its own permanent standing army.",
       "answer": false,
       "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A donkey stands for the Democrats. Which animal stands for the Republicans?",
+      "options": [
+        "Elephant",
+        "Bear",
+        "Lion",
+        "Horse"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "1600 Pennsylvania Avenue is the address of which famous home?",
+      "options": [
+        "The White House",
+        "Buckingham Palace",
+        "Trump Tower",
+        "The Pentagon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Knock on the black door at 10 Downing Street. Whose home is it?",
+      "options": [
+        "The British prime minister's",
+        "The King's",
+        "The Mayor of London's",
+        "The Archbishop's"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What shape gives the US president's office its name?",
+      "options": [
+        "Oval",
+        "Circle",
+        "Hexagon",
+        "Square"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You're fired! Which reality show made this Donald Trump's catchphrase?",
+      "options": [
+        "The Apprentice",
+        "Shark Tank",
+        "Survivor",
+        "Big Brother"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What colour is the classic Make America Great Again cap?",
+      "options": [
+        "Red",
+        "Blue",
+        "Green",
+        "Yellow"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Messy blond hair, Brexit, and once stuck on a zip wire waving flags. Who?",
+      "options": [
+        "Boris Johnson",
+        "David Cameron",
+        "Tony Blair",
+        "Nigel Farage"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A British tabloid asked if Liz Truss could outlast which salad item? She lost.",
+      "options": [
+        "A lettuce",
+        "A tomato",
+        "A cucumber",
+        "A radish"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fingertips pressed into a diamond: whose famous hand pose was this?",
+      "options": [
+        "Angela Merkel",
+        "Theresa May",
+        "Hillary Clinton",
+        "Jacinda Ardern"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Zelensky swapped suits for which look after Russia's 2022 invasion?",
+      "options": [
+        "Olive green military style",
+        "White lab coats",
+        "Bright Hawaiian shirts",
+        "Black turtlenecks"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 2014 Russia seized Crimea from which country?",
+      "options": [
+        "Ukraine",
+        "Poland",
+        "Turkey",
+        "Romania"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Beret, beard, revolutionary, and a face on countless college T-shirts. Who is he?",
+      "options": [
+        "Che Guevara",
+        "Fidel Castro",
+        "Vladimir Lenin",
+        "Karl Marx"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fidel Castro led a revolution on which island?",
+      "options": [
+        "Cuba",
+        "Jamaica",
+        "Cyprus",
+        "Madagascar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chairman Mao's Little Red Book comes from which country?",
+      "options": [
+        "China",
+        "Vietnam",
+        "Japan",
+        "Mongolia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three generations of the Kim family have ruled where?",
+      "options": [
+        "North Korea",
+        "South Korea",
+        "Vietnam",
+        "Taiwan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A heavily guarded strip called the DMZ separates which pair?",
+      "options": [
+        "North and South Korea",
+        "India and Nepal",
+        "China and Japan",
+        "Iran and Iraq"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apartheid was a cruel system of racial separation in which country?",
+      "options": [
+        "South Africa",
+        "Kenya",
+        "Egypt",
+        "Nigeria"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nelson Mandela spent many of his prison years on which island?",
+      "options": [
+        "Robben Island",
+        "Alcatraz",
+        "Zanzibar",
+        "St Helena"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "I have a dream! Whose words still give people goosebumps?",
+      "options": [
+        "Martin Luther King Jr.",
+        "Malcolm X",
+        "Abraham Lincoln",
+        "Muhammad Ali"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tall black hat, beard and the Gettysburg Address. Name the US president.",
+      "options": [
+        "Abraham Lincoln",
+        "George Washington",
+        "Thomas Jefferson",
+        "Theodore Roosevelt"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two fingers up, cigar in mouth. What did Churchill's V sign stand for?",
+      "options": [
+        "Victory",
+        "Valour",
+        "Vengeance",
+        "Vote"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Malala Yousafzai is best known for standing up for what?",
+      "options": [
+        "Girls' education",
+        "Clean rivers",
+        "Space travel",
+        "Animal rights"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Swedish schoolgirl skipped class to sit outside parliament for the climate. Who?",
+      "options": [
+        "Greta Thunberg",
+        "Malala Yousafzai",
+        "Emma Watson",
+        "Licypriya Kangujam"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Dalai Lama made his home in which Indian hill town after leaving Tibet?",
+      "options": [
+        "Dharamshala",
+        "Darjeeling",
+        "Mussoorie",
+        "Ooty"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Brexit squashes two words together. What are they?",
+      "options": [
+        "British and exit",
+        "Bridge and exit",
+        "Brave and exist",
+        "Brussels and exit"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Backpacking from Paris to Rome? You can keep the same currency. Which one?",
+      "options": [
+        "Euro",
+        "Pound",
+        "Franc",
+        "Lira"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the word that comes first when you expand NATO.",
+      "options": [
+        "North",
+        "National",
+        "New",
+        "Naval"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tories is the everyday nickname of which British party?",
+      "options": [
+        "Conservatives",
+        "Labour",
+        "Greens",
+        "Liberal Democrats"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The US president flies in, and the aircraft becomes known by which call sign?",
+      "options": [
+        "Air Force One",
+        "Eagle One",
+        "Star One",
+        "Liberty One"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What title goes to the wife of a US president?",
+      "options": [
+        "First Lady",
+        "Lady Mayor",
+        "Queen Consort",
+        "Madam Speaker"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lost your passport on a trip abroad? Which Indian office can help you get home?",
+      "options": [
+        "The embassy",
+        "The Lok Sabha",
+        "The Election Commission",
+        "The Supreme Court"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An election won by a huge margin is named after which natural disaster?",
+      "options": [
+        "Landslide",
+        "Earthquake",
+        "Tornado",
+        "Tsunami"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "No king, and an elected head of state instead. What is such a country called?",
+      "options": [
+        "A republic",
+        "A kingdom",
+        "An empire",
+        "A colony"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "One ruler, total power, no real elections. What do you call this person?",
+      "options": [
+        "A dictator",
+        "A diplomat",
+        "A senator",
+        "A governor"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Countries punish a rival by cutting off trade and money. What are these penalties called?",
+      "options": [
+        "Sanctions",
+        "Subsidies",
+        "Summits",
+        "Surveys"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many guns are fired in the grand salute given to a visiting president in India?",
+      "options": [
+        "21",
+        "7",
+        "50",
+        "100"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A white bird with an olive branch says peace. Which bird is it?",
+      "options": [
+        "Dove",
+        "Swan",
+        "Crane",
+        "Seagull"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "During COVID, press briefings by which UN health agency were watched worldwide?",
+      "options": [
+        "WHO",
+        "UNESCO",
+        "IMF",
+        "WTO"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "UNICEF works mainly to help whom?",
+      "options": [
+        "Children",
+        "Farmers",
+        "Sailors",
+        "Astronauts"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Billionaires and presidents gather each winter in a snowy Swiss town. Which one?",
+      "options": [
+        "Davos",
+        "Geneva",
+        "Zurich",
+        "Interlaken"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Howdy, Modi! Which Texan city hosted that giant 2019 rally?",
+      "options": [
+        "Houston",
+        "Dallas",
+        "Austin",
+        "San Antonio"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India hosted world leaders at Bharat Mandapam in September 2023. Which summit was it?",
+      "options": [
+        "G20",
+        "G7",
+        "NATO",
+        "COP"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Taliban fighters swept back into Kabul in 2021. Which country's capital is that?",
+      "options": [
+        "Afghanistan",
+        "Iran",
+        "Iraq",
+        "Syria"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sheikh Hasina fled which country in August 2024 after huge student-led protests?",
+      "options": [
+        "Bangladesh",
+        "Pakistan",
+        "Nepal",
+        "Sri Lanka"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Aung San Suu Kyi became the face of democracy in which neighbour of India?",
+      "options": [
+        "Myanmar",
+        "Bhutan",
+        "Nepal",
+        "Bangladesh"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Cold War was a long standoff between the USA and which rival?",
+      "options": [
+        "Soviet Union",
+        "Japan",
+        "Britain",
+        "Brazil"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The hammer and sickle is the symbol of which political movement?",
+      "options": [
+        "Communism",
+        "Feminism",
+        "Capitalism",
+        "Monarchism"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Short legs, royal carpets: which dogs did Queen Elizabeth II adore?",
+      "options": [
+        "Corgis",
+        "Pugs",
+        "Dalmatians",
+        "Beagles"
+      ],
+      "level": "easy"
     }
   ],
   "community": true

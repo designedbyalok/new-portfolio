@@ -456,11 +456,6 @@
       "Robert Downey Jr.",
       "Josh Brolin"
     ],
-    {
-      "kind": "truefalse",
-      "prompt": "At the 77th Academy Awards, The Incredibles lost the award for best animated feature to Shrek 2.",
-      "answer": false
-    },
     [
       "The portrayal of which of these characters brought Tom Hanks an Academy Award for Best Actor?",
       "Andrew Beckett",
@@ -908,13 +903,6 @@
       "1"
     ],
     [
-      "Dustin Hoffman won his second Academy Award for his role in \"Rain Man\". From what developmental disorder did Hoffmans character suffer?",
-      "Autism",
-      "Retrograde amnesia",
-      "Dyslexia",
-      "Rett's syndrome"
-    ],
-    [
       "Marlon Brando received his first Academy Award for Best Actor for his performance in this 1954 movie.",
       "On the Waterfront",
       "Julius Caesar",
@@ -1220,13 +1208,6 @@
       "The Ghost and The Darkness",
       "The China Syndrome",
       "Jewel of The Nile"
-    ],
-    [
-      "For what 1988 movie did Michael Douglas win an Academy Award for best leading actor?",
-      "Wall Street",
-      "Basic Instinct",
-      "Jewel of The Nile",
-      "The War of The Roses"
     ],
     [
       "In which category did Meryl Streep win an Oscar for her role as Joanna Kramer in Kramer vs Kramer.",
@@ -1890,18 +1871,508 @@
       "Murial Hemingway",
       "Drew Barrymore"
     ],
-    {
-      "kind": "truefalse",
-      "prompt": "The director of the original film version of The Grapes of Wrath won an Oscar.",
-      "answer": true
-    },
     [
       "Who recorded the Academy Award-winning song to which Baby and Johnny performed their final dance in the 1987 movie Dirty Dancing?",
       "Bill Medley and Jennifer Warnes",
       "Maurice Williams the Zodiacs",
       "Otis Redding",
       "Patrick Swayze"
-    ]
+    ],
+    {
+      "kind": "choice",
+      "prompt": "Which RRR song got the whole Oscars dancing and won in 2023?",
+      "options": [
+        "Naatu Naatu",
+        "Dosti",
+        "Komuram Bheemudo",
+        "Etthara Jenda"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Mere paas maa hai,' said which Indian composer in his Oscar speech?",
+      "options": [
+        "A. R. Rahman",
+        "Ilaiyaraaja",
+        "M. M. Keeravaani",
+        "Pritam"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What colour is the Oscar statuette?",
+      "options": [
+        "Gold",
+        "Silver",
+        "Bronze",
+        "Black"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The figure on the Oscar trophy is a knight holding what?",
+      "options": [
+        "A sword",
+        "A shield",
+        "A film reel",
+        "A torch"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who walked on stage and slapped Chris Rock at the 2022 Oscars?",
+      "options": [
+        "Will Smith",
+        "Denzel Washington",
+        "Jamie Foxx",
+        "Samuel L. Jackson"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "After years of memes, which film finally won Leonardo DiCaprio an Oscar?",
+      "options": [
+        "The Revenant",
+        "Inception",
+        "Titanic",
+        "The Wolf of Wall Street"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Oscar winner from Korea has a poor family sneaking into a rich home?",
+      "options": [
+        "Parasite",
+        "Minari",
+        "Oldboy",
+        "Train to Busan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Joaquin Phoenix danced down the stairs and won an Oscar for which film?",
+      "options": [
+        "Joker",
+        "Her",
+        "Napoleon",
+        "Walk the Line"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Elsa's big number from Frozen took home an Oscar. Name it.",
+      "options": [
+        "Let It Go",
+        "Into the Unknown",
+        "How Far I'll Go",
+        "Remember Me"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Aamir Khan cricket film was nominated for an Oscar?",
+      "options": [
+        "Lagaan",
+        "Ghajar",
+        "Dangal",
+        "Rang De Basanti"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tamil Nadu, a caring couple and an orphaned baby animal. Which Indian short won?",
+      "options": [
+        "The Elephant Whisperers",
+        "Period. End of Sentence.",
+        "Smile Pinki",
+        "Writing with Fire"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Slumdog Millionaire follows a contestant on the Indian version of which show?",
+      "options": [
+        "Who Wants to Be a Millionaire",
+        "Deal or No Deal",
+        "The Weakest Link",
+        "Jeopardy!"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Life of Pi won four Oscars. Who shares the lifeboat with Pi?",
+      "options": [
+        "A Bengal tiger",
+        "A polar bear",
+        "A grey wolf",
+        "An African lion"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who shouted 'I'm the king of the world!' while collecting an Oscar for Titanic?",
+      "options": [
+        "James Cameron",
+        "Steven Spielberg",
+        "Ridley Scott",
+        "Peter Jackson"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which actor played Gandhi and won an Oscar for it?",
+      "options": [
+        "Ben Kingsley",
+        "Anthony Hopkins",
+        "Naseeruddin Shah",
+        "Roshan Seth"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Natalie Portman won her Oscar playing what in Black Swan?",
+      "options": [
+        "A ballet dancer",
+        "An opera singer",
+        "A figure skater",
+        "A pianist"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Emma Stone's first Oscar came for playing a struggling actress in which musical?",
+      "options": [
+        "La La Land",
+        "Chicago",
+        "Les Misérables",
+        "Mamma Mia!"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lady Gaga won an Oscar for which duet with Bradley Cooper?",
+      "options": [
+        "Shallow",
+        "Bad Romance",
+        "Falling Slowly",
+        "City of Stars"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Billie Eilish won an Oscar with What Was I Made For? Which film is it from?",
+      "options": [
+        "Barbie",
+        "Turning Red",
+        "Wicked",
+        "Elemental"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dressed in pink at the 2024 Oscars, who sang I'm Just Ken?",
+      "options": [
+        "Ryan Gosling",
+        "Ryan Reynolds",
+        "Simu Liu",
+        "Timothée Chalamet"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which clownfish got lost and swam off with a Best Animated Feature Oscar?",
+      "options": [
+        "Nemo",
+        "Dory",
+        "Bubbles",
+        "Gill"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A house tied to thousands of balloons floats away in which Oscar-winning cartoon?",
+      "options": [
+        "Up",
+        "Coco",
+        "Inside Out",
+        "Ratatouille"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Joy, Sadness and Anger run the control room in which Oscar winner?",
+      "options": [
+        "Inside Out",
+        "Soul",
+        "Encanto",
+        "Zootopia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Remember Me, from a film about Mexico's Day of the Dead, won an Oscar. Which film?",
+      "options": [
+        "Coco",
+        "Encanto",
+        "Moana",
+        "The Book of Life"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tall blue aliens on Pandora earned which film the visual effects Oscar?",
+      "options": [
+        "Avatar",
+        "District 9",
+        "Dune",
+        "Arrival"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ellen DeGeneres broke Twitter at the 2014 Oscars with a star-packed what?",
+      "options": [
+        "Selfie",
+        "Dance video",
+        "Singalong",
+        "Pillow fight"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Hunger Games star tripped on her dress on the way to her Best Actress Oscar?",
+      "options": [
+        "Jennifer Lawrence",
+        "Emma Watson",
+        "Shailene Woodley",
+        "Kristen Stewart"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Celebs pose in designer gowns on a carpet that is traditionally which colour?",
+      "options": [
+        "Red",
+        "Blue",
+        "Gold",
+        "Purple"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which city is home to the Oscars ceremony?",
+      "options": [
+        "Los Angeles",
+        "New York",
+        "Las Vegas",
+        "Chicago"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'And the Oscar goes to...' What does the presenter open to find the name?",
+      "options": [
+        "An envelope",
+        "A scroll",
+        "A locked box",
+        "A film can"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Christopher Nolan won his first directing Oscar for which film?",
+      "options": [
+        "Oppenheimer",
+        "Inception",
+        "Interstellar",
+        "Dunkirk"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Daniel Day-Lewis put on a beard and top hat to win an Oscar as which US president?",
+      "options": [
+        "Abraham Lincoln",
+        "Ulysses Grant",
+        "Theodore Roosevelt",
+        "Andrew Jackson"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gary Oldman won an Oscar for playing which British prime minister?",
+      "options": [
+        "Winston Churchill",
+        "Tony Blair",
+        "Clement Attlee",
+        "Neville Chamberlain"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Iron Lady won Meryl Streep an Oscar. Whom did she play?",
+      "options": [
+        "Margaret Thatcher",
+        "Queen Victoria",
+        "Indira Gandhi",
+        "Angela Merkel"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wakanda's outfits won the costume Oscar for which Marvel film?",
+      "options": [
+        "Black Panther",
+        "Thor: Ragnarok",
+        "Doctor Strange",
+        "Captain Marvel"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Golden became the first K-pop song to win an Oscar. Which film is it from?",
+      "options": [
+        "KPop Demon Hunters",
+        "Over the Moon",
+        "Turning Red",
+        "Parasite"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Bollywood star introduced the Naatu Naatu performance at the 2023 Oscars?",
+      "options": [
+        "Deepika Padukone",
+        "Priyanka Chopra",
+        "Alia Bhatt",
+        "Aishwarya Rai"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose first Oscar came for The Departed after decades of gangster classics?",
+      "options": [
+        "Martin Scorsese",
+        "Quentin Tarantino",
+        "Brian De Palma",
+        "Guy Ritchie"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Oscar-winning score of The Lion King is by which composer?",
+      "options": [
+        "Hans Zimmer",
+        "John Williams",
+        "Danny Elfman",
+        "James Horner"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Everything Everywhere All at Once swept the 2023 Oscars. Hopping between what drives the plot?",
+      "options": [
+        "Parallel universes",
+        "Distant planets",
+        "Video games",
+        "Other people's dreams"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A bunny cop and a sly fox crack a case in which Oscar-winning animation?",
+      "options": [
+        "Zootopia",
+        "Bolt",
+        "Sing",
+        "Madagascar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Flow, the wordless 2025 Oscar winner, follows which animal through a flood?",
+      "options": [
+        "A cat",
+        "A rabbit",
+        "A penguin",
+        "A fox"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Baymax, the huggable inflatable robot, stars in which Oscar winner?",
+      "options": [
+        "Big Hero 6",
+        "WALL-E",
+        "The Iron Giant",
+        "Robots"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Guillermo del Toro won an animation Oscar for retelling which wooden boy's story?",
+      "options": [
+        "Pinocchio",
+        "Peter Pan",
+        "Oliver Twist",
+        "Tom Thumb"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sandra Bullock spends the Oscar-winning film Gravity stranded where?",
+      "options": [
+        "In space",
+        "On an island",
+        "In a desert",
+        "Under the sea"
+      ],
+      "level": "easy"
+    }
   ],
   "cover": "art/oscars.webp",
   "credit": "Noto Emoji 3D, U+1F3C6 by Google LLC (SIL Open Font License 1.1)",
