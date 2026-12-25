@@ -41,13 +41,13 @@ function QuickMatch({difficulty}) {
 
 function Categories({list}) {
   return <nav className="categories" aria-label="Categories">{list.map(g=>{
-    const face=g.icon?'art/'+g.icon+'.webp':info[g.ids[0]].cover
+    const face=g.icon?'art/'+g.icon+'-small.webp':info[g.ids[0]].cover
     return <Action key={g.title} action={'category:'+g.title} href={categoryURL(g.title)} className="category" style={{'--tone':iconTone(g)}} aria-label={`${g.title}, ${g.ids.length} topics`}>
       <span className="disc"><img alt="" src={asset(face)} width="64" height="64"/></span>{g.title}
     </Action>
   })}</nav>
 }
-const iconTone = g => (g.ids.map(id=>info[id]).find(q=>q.cover==='art/'+g.icon+'.webp')??info[g.ids[0]]).color
+const iconTone = g => (info[g.tone]??info[g.ids[0]]).color
 
 /** A row of covers that scrolls sideways. Mouse users get arrows when there is more to see. */
 function Rail({label,children}) {
