@@ -1,6 +1,9 @@
 import {test, expect} from 'bun:test'
 import {topics} from './bank'
 import {join} from 'node:path'
+import {art} from '../public/art.js'
+import {asset} from '../public/lobby.js'
+import {fingerprints} from '../scripts/art'
 
 const domain = 'https://quizdash.designedbyalok.com'
 const files = join(import.meta.dir,'../public')
@@ -51,3 +54,14 @@ test('sitemap, titles, topic links, structured data and share image',async()=>{
     expect((await res.arrayBuffer()).byteLength).toBeGreaterThan(10000)
   }
 },30000)
+
+test('every picture address carries the fingerprint of the current file',async()=>{
+  // A failure here means a picture changed after the last build: run bun scripts/art.ts and bun scripts/site.ts.
+  expect(await fingerprints()).toEqual(art)
+  expect(asset('art/flags/001.webp')).toBe('/art/flags/001.webp?v='+art['flags/001'])
+  for(const path of ['/','/quiz/pune/','/quiz/flags/']) {
+    const used=[...(await get(path)).matchAll(/(?:src|href)="\/(art\/[^"?]+)(\?v=[0-9a-f]{8})?"/g)]
+    expect(used.length).toBeGreaterThan(1)
+    for(const [,file,v] of used) expect('/'+file+v).toBe(asset(file))
+  }
+})

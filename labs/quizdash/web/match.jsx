@@ -1,5 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react'
-import {info,title,topics,tone,fur,AVATARS} from '../public/lobby.js'
+import {asset,info,title,topics,tone,fur,AVATARS} from '../public/lobby.js'
 import {correct,solution} from '../public/answers.js'
 import {level} from '../public/progress.js'
 import {tiers} from '../public/awards.js'
@@ -70,10 +70,10 @@ export function QuestionStage({q,caption,turn,enabled,mine,result,theirs,faces,s
   useEffect(()=>{ if(document.activeElement===document.body)heading.current?.focus({preventScroll:true}) },[])
   const hint={truefalse:['Swipe it',''],estimate:['Closest wins',''],order:['Tap in order','']}[kind]
   return <div className={'questionStage '+kind+(q.image?' visual':'')}>
-    <p className="caption">{quiz&&<img alt="" className={quiz.scene?'scene':''} src={'/'+quiz.cover}/>}<span>{title(q.topic)} · {caption}</span>{hint&&<em>{hint[0]}</em>}</p>
+    <p className="caption">{quiz&&<img alt="" className={quiz.scene?'scene':''} src={asset(quiz.cover)}/>}<span>{title(q.topic)} · {caption}</span>{hint&&<em>{hint[0]}</em>}</p>
     {kind!=='truefalse'&&<h1 ref={heading} tabIndex="-1">{q.prompt}</h1>}
-    {q.image?<div className="room"><img className="clue" src={'/'+q.image} alt={q.alt}/></div>
-      :kind==='choice'&&quiz?<div className="room" aria-hidden="true"><img className={quiz.scene?'badge scene':'badge floating'} alt="" src={'/'+quiz.cover}/></div>:null}
+    {q.image?<div className="room"><img className="clue" src={asset(q.image)} alt={q.alt}/></div>
+      :kind==='choice'&&quiz?<div className="room" aria-hidden="true"><img className={quiz.scene?'badge scene':'badge floating'} alt="" src={asset(quiz.cover)}/></div>:null}
     <QuestionInput key={turn} {...{q,enabled,mine,result,theirs,faces,submit,heading}}/>
   </div>
 }
@@ -194,7 +194,7 @@ export function StatTile({glyph,value,label,color}) {
 export function Recap({rounds,me,name='Your answers'}) {
   return <section className="recap"><h2>{name}</h2><ol>{rounds.map((q,i)=>{
     const right=correct(q,me)
-    return <li key={i}><span className={right?'win':'loss'} role="img" aria-label={right?'Correct':'Missed'}><Symbol name={right?'Check':'X'} size={14}/></span><span className="grow"><span>{q.prompt}</span><strong>{solution(q)}</strong></span>{q.image&&<img src={'/'+q.image} alt={q.alt} loading="lazy"/>}</li>
+    return <li key={i}><span className={right?'win':'loss'} role="img" aria-label={right?'Correct':'Missed'}><Symbol name={right?'Check':'X'} size={14}/></span><span className="grow"><span>{q.prompt}</span><strong>{solution(q)}</strong></span>{q.image&&<img src={asset(q.image)} alt={q.alt} loading="lazy"/>}</li>
   })}</ol></section>
 }
 

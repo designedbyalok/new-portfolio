@@ -1,6 +1,6 @@
 import React from 'react'
 import {icons} from '../public/icons.js'
-import {info,title,tone,fur,hue} from '../public/lobby.js'
+import {asset,info,title,tone,fur,hue} from '../public/lobby.js'
 
 export function Symbol({name,size=20,fill}) {
   return <svg width={size} height={size} aria-hidden="true" viewBox="0 0 24 24" fill={fill?'currentColor':'none'} stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{__html:icons[name]}}/>
@@ -15,7 +15,7 @@ export function IconButton({label,...props}) {
   return <Action className="round" aria-label={label} title={label} {...props}/>
 }
 export function Avatar({n,className=''}) {
-  return <img className={'avatar '+className} alt="" src={'/art/player'+n%2+'.webp'} width="224" height="224" style={{filter:hue(n)?`hue-rotate(${hue(n)}deg)`:undefined,'--fur':fur(n)}}/>
+  return <img className={'avatar '+className} alt="" src={asset('art/player'+n%2+'.webp')} width="224" height="224" style={{filter:hue(n)?`hue-rotate(${hue(n)}deg)`:undefined,'--fur':fur(n)}}/>
 }
 /** A mascot inside a ring that fills toward the next level. */
 export function LevelRing({n,progress}) {
@@ -29,9 +29,9 @@ export const topicURL = id => '/quiz/'+id+'/'
 /** A topic's cover in its own format: a vertical poster or a square tile. */
 export function Cover({id,eager}) {
   const quiz=info[id]
-  if(!quiz) return <span className="cover tile mixed" style={tone(id)}><img alt="" src="/art/sunny.webp" loading="lazy" decoding="async"/></span>
+  if(!quiz) return <span className="cover tile mixed" style={tone(id)}><img alt="" src={asset('art/sunny.webp')} loading="lazy" decoding="async"/></span>
   return <span className={'cover '+quiz.format+(quiz.scene?' scene':'')} style={quiz.tone}>
-    <img alt="" src={'/'+(quiz.scene?quiz.cover.replace('art/','art/covers/'):quiz.cover)} loading={eager?undefined:'lazy'} decoding="async"/>
+    <img alt="" src={asset(quiz.scene?quiz.cover.replace('art/','art/covers/'):quiz.cover)} loading={eager?undefined:'lazy'} decoding="async"/>
     {quiz.format!=='tile'&&<span className="coverTitle" aria-hidden="true">{quiz.title}</span>}
   </span>
 }

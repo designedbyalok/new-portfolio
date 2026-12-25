@@ -2,6 +2,7 @@ import {icons} from './icons.js'
 
 
 import {catalog} from './catalog.js'
+import {art} from './art.js'
 const info = Object.fromEntries(catalog.map(p=>[p.id,p]))
 const topics = catalog.map(p=>p.id)
 // Each content category is a folder. `broad` topics survey the folder; everything else is a specific topic.
@@ -41,6 +42,8 @@ const control = (action,glyph,label) => btn(action,icon(glyph,20),'round',`aria-
 /** The horizontal center of interest in landscape art, so a vertical crop keeps its subject. */
 const centers={'breaking-bad':.72,'game-of-thrones':.66,'ted-lasso':.68,'big-bang-theory':.62,'seinfeld':.5,'bojack-horseman':.3,
   'shrinking':.62,'star-wars':.42,'new-girl':.7,'bollywood':.62,'tv-mix':.37}
+/** The address of a picture such as 'art/pune.webp', with its fingerprint so a changed picture is fetched again. */
+const asset = path => { const v=art[path.replace(/^art\/|\.webp$/g,'')]; return '/'+path+(v?'?v='+v:'') }
 const focus = file => centers[file.replace(/^art\/|\.webp$/g,'')] ?? .5
 // Marked landscape in the library, but the art is a cut-out icon.
 const cutouts=new Set(['anime','cartoons'])
@@ -105,4 +108,4 @@ const difficulties=[
   {id:'hard',title:'Hard',icon:'Zap',note:'Years, counts and fine detail'}
 ]
 
-export {info,ranked,folders,groups,grouped,topics,title,icon,esc,btn,control,focus,shades,tone,hsb,fur,hue,AVATARS,difficulties}
+export {info,ranked,folders,groups,grouped,topics,title,icon,esc,btn,control,focus,asset,shades,tone,hsb,fur,hue,AVATARS,difficulties}
