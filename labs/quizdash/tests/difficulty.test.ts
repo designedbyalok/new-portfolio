@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { climbBand, rateDifficulty } from '../src/difficulty'
-import { ALL_KINDS, type Kind } from '../src/questions'
-import { bank } from './bank'
+import { ALL_KINDS, normalize, type Kind } from '../src/questions'
+import { bank, packs } from './bank'
 
 test('wording decides easy, medium and hard', () => {
   expect(rateDifficulty('In which language is the film 3 Idiots?', 'Hindi')).toBe('easy')
@@ -28,8 +28,13 @@ test('a climb match moves from easy questions to hard ones', async () => {
 test('easy and hard matches stay inside the band the player picked', async () => {
   expect((await bank.deck('bollywood', 7, [], ['choice'], 'easy')).every(q => q.difficulty === 'easy')).toBe(true)
   expect((await bank.deck('bollywood', 7, [], ['choice'], 'hard')).every(q => q.difficulty === 'hard')).toBe(true)
-  // A topic with no easy questions fills from the next nearest band.
-  expect((await bank.deck('indian-books', 5, [], ['choice'], 'easy')).every(q => q.difficulty === 'medium')).toBe(true)
+  // A topic with no hard questions fills from the next nearest band.
+  expect((await bank.deck('indian-books', 5, [], ['choice'], 'hard')).every(q => q.difficulty === 'medium')).toBe(true)
+})
+
+test('every topic has enough easy questions for several matches', () => {
+  const thin = packs.map(p => [p.id, p.questions.map(q => normalize(p.id, q)).filter(q => q.kind === 'choice' && q.difficulty === 'easy').length] as const).filter(([, n]) => n < 40)
+  expect(thin).toEqual([])
 })
 
 test('a mixed climb match opens easy, whichever topics it draws', async () => {

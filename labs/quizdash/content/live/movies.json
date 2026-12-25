@@ -1183,11 +1183,6 @@
       "Jimmie Dimmick",
       "Butch Coolidge"
     ],
-    {
-      "kind": "truefalse",
-      "prompt": "In Alfred Hitchcock's film 'Psycho' it is said he used chocolate syrup to simulate the blood in the famous shower scene from",
-      "answer": true
-    },
     [
       "The 1939 movie \"The Wizard of Oz\" contained a horse that changed color, what material did they use to achieve this effect?",
       "Gelatin",
@@ -3259,13 +3254,6 @@
       "answer": true
     },
     [
-      "Were going to need a bigger boat is a line delivered in what thriller?",
-      "Jaws",
-      "The Perfect Storm",
-      "Speed 2 Cruise Control",
-      "Boat Trip"
-    ],
-    [
       "In the movie Joe Dirt, who is Joe Dirt talking to when he relates his life story?",
       "a radio station D.J.",
       "a TV newsman",
@@ -3913,11 +3901,6 @@
       "The Nanny Diaries",
       "The Spirit"
     ],
-    {
-      "kind": "truefalse",
-      "prompt": "Darth Vader is Luke Skywalker's father.",
-      "answer": true
-    },
     [
       "In what year was the movie Mirrors with Kiefer Sutherland released?",
       "2008",
@@ -5506,13 +5489,6 @@
       "Han Solo",
       "Leia",
       "Yoda"
-    ],
-    [
-      "Which Star Wars character said, Luke, I am your father.?",
-      "Darth Vader",
-      "The Emperor",
-      "Count Dooku",
-      "Darth Maul"
     ],
     [
       "In the 1985 movie Fletch, Fletch charges several meals to whose credit card?",
@@ -7839,11 +7815,6 @@
     ],
     {
       "kind": "truefalse",
-      "prompt": "Musician Huey Lewis appeared in the movie Back to the Future.",
-      "answer": true
-    },
-    {
-      "kind": "truefalse",
       "prompt": "Following the success of the movie Clueless, there was a series of books based on the movie.",
       "answer": true
     },
@@ -8729,11 +8700,6 @@
       "a turtle named Michael",
       "a parrot named Crackers"
     ],
-    {
-      "kind": "truefalse",
-      "prompt": "The author of the book that inspired A Christmas Story, Jean Shepherd, narrated the film.",
-      "answer": true
-    },
     [
       "What is the name of the butler in The Aristocats?",
       "Edgar",
@@ -8897,13 +8863,6 @@
       "1987 VW",
       "Project X",
       "Bertha"
-    ],
-    [
-      "What was the last name of Dorothy, the main character in the 1939 movie, The Wizard of Oz?",
-      "Gale",
-      "It was never mentioned",
-      "Grey",
-      "Gulch"
     ],
     [
       "Where was the local shooting done for the movie Jaws?",
@@ -9169,11 +9128,6 @@
       "Brunner and Lopez",
       "Brown and Smith"
     ],
-    {
-      "kind": "truefalse",
-      "prompt": "The movie Steel Magnolias was released in 1987.",
-      "answer": false
-    },
     {
       "kind": "truefalse",
       "prompt": "There are a total of 10 siblings in the talented Wayans family.",
@@ -10603,13 +10557,6 @@
       "Beautiful!",
       "Theres no place like home.",
       "Stay awake!"
-    ],
-    [
-      "This film tells the story of Cole Sear, a troubled boy remembered for uttering the words I see dead people.",
-      "The Sixth Sense",
-      "The Grudge",
-      "The unforgotten",
-      "The Ring"
     ],
     {
       "kind": "truefalse",
@@ -14800,11 +14747,6 @@
       "He can sing.",
       "He can paint."
     ],
-    {
-      "kind": "truefalse",
-      "prompt": "Doc Brown, the inventor in the movie Back to the Future, makes a time machine out of a Lamborghini.",
-      "answer": false
-    },
     [
       "What is the occupation of Dolly Partons character, Truvy Jones, in the 1989 comedy-drama movie Steel Magnolias?",
       "Beautician",
@@ -14873,11 +14815,6 @@
       "Letters from Iwo Jima",
       "Full Metal Jacket"
     ],
-    {
-      "kind": "truefalse",
-      "prompt": "Seth Rogen and Evan Goldberg wrote the movie Superbad and named the two main characters Seth and Evan.",
-      "answer": true
-    },
     [
       "The 2006 movie Little Miss Sunshine was co-produced by Marc Turtletaub. Which company did he found before becoming a movie producer?",
       "The Money Store",
@@ -15235,7 +15172,513 @@
       "Mulberry Street",
       "Mutation",
       "King of the Zombies"
-    ]
+    ],
+    {
+      "kind": "choice",
+      "prompt": "Heart racing before an exam? What do the 3 Idiots tell themselves?",
+      "options": [
+        "Aal izz well",
+        "Tension mat lo",
+        "Chak de",
+        "Jai ho"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mogambo khush hua! Which film is this villain from?",
+      "options": [
+        "Mr. India",
+        "Sholay",
+        "Karma",
+        "Shaan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "For two years, India asked why which man killed Baahubali?",
+      "options": [
+        "Kattappa",
+        "Bhallaladeva",
+        "Bijjaladeva",
+        "Kalakeya"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shah Rukh Khan coaches the women's team of which sport in Chak De! India?",
+      "options": [
+        "Hockey",
+        "Football",
+        "Kabaddi",
+        "Cricket"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mahavir Phogat trains his daughters in which sport in Dangal?",
+      "options": [
+        "Wrestling",
+        "Boxing",
+        "Weightlifting",
+        "Judo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Glasses, dhoti and a landline that never stops. Who is Hera Pheri's landlord?",
+      "options": [
+        "Baburao",
+        "Raju",
+        "Shyam",
+        "Kabira"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Basanti's faithful horse in Sholay is called what?",
+      "options": [
+        "Dhanno",
+        "Chetak",
+        "Badal",
+        "Toofan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Sholay, how does Jai like to settle a decision with Veeru?",
+      "options": [
+        "Tossing a coin",
+        "Arm wrestling",
+        "Drawing straws",
+        "Rolling dice"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Simran runs to grab Raj's hand at the end of DDLJ. What is he on?",
+      "options": [
+        "A moving train",
+        "A motorbike",
+        "A departing ship",
+        "A bus roof"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ishaan's letters dance on the page in Taare Zameen Par. What does he have?",
+      "options": [
+        "Dyslexia",
+        "Poor eyesight",
+        "Amnesia",
+        "Insomnia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Munna Bhai's jaadu ki jhappi is a magical what?",
+      "options": [
+        "Hug",
+        "Handshake",
+        "Massage",
+        "Slap"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Koi... Mil Gaya's little blue alien needs what to power up?",
+      "options": [
+        "Sunlight",
+        "Rainwater",
+        "Music",
+        "Chocolate"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pushpa Raj makes his fortune smuggling what?",
+      "options": [
+        "Red sandalwood",
+        "Gold biscuits",
+        "Ivory",
+        "Diamonds"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Suspenders, dust and that impossible hook step. Name the RRR song.",
+      "options": [
+        "Naatu Naatu",
+        "Saami Saami",
+        "Srivalli",
+        "Oo Antava"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which date did Drishyam turn into a yearly meme?",
+      "options": [
+        "2 October",
+        "15 August",
+        "14 November",
+        "1 April"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hakuna Matata! What does The Lion King's motto mean?",
+      "options": [
+        "No worries",
+        "Long live the king",
+        "Run faster",
+        "Good morning"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Simba's scheming uncle in The Lion King goes by which name?",
+      "options": [
+        "Scar",
+        "Mufasa",
+        "Zazu",
+        "Rafiki"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Disney queen belts out Let It Go while building an ice palace?",
+      "options": [
+        "Elsa",
+        "Anna",
+        "Moana",
+        "Ursula"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Olaf from Frozen loves warm hugs. What is he?",
+      "options": [
+        "A snowman",
+        "A reindeer",
+        "A troll",
+        "A polar bear"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Small, yellow and mad about which fruit? The Minions, of course.",
+      "options": [
+        "Bananas",
+        "Mangoes",
+        "Oranges",
+        "Pineapples"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Po's dad in Kung Fu Panda, Mr. Ping, runs what kind of shop?",
+      "options": [
+        "A noodle shop",
+        "A tea house",
+        "A toy shop",
+        "A sword smithy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Inside Out, which feeling is red and bursts into flames?",
+      "options": [
+        "Anger",
+        "Disgust",
+        "Fear",
+        "Joy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Grumpy Carl takes his whole house flying in Up. What lifts it?",
+      "options": [
+        "Balloons",
+        "Rockets",
+        "Kites",
+        "Birds"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Remy cooks his way to glory in which city in Ratatouille?",
+      "options": [
+        "Paris",
+        "Rome",
+        "London",
+        "Vienna"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Monsters, Inc. keeps the city's lights on by collecting children's what?",
+      "options": [
+        "Screams",
+        "Dreams",
+        "Toys",
+        "Tears"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "One bite and Snow White falls asleep. What did she eat?",
+      "options": [
+        "An apple",
+        "A gingerbread house",
+        "A pear",
+        "A strawberry"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A magic flower is running out of time in Beauty and the Beast. Which one?",
+      "options": [
+        "A rose",
+        "A lily",
+        "A tulip",
+        "A lotus"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which striped villain hunts Mowgli in The Jungle Book?",
+      "options": [
+        "Shere Khan",
+        "Bagheera",
+        "Baloo",
+        "Kaa"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fibbing is a bad idea for Pinocchio. What grows?",
+      "options": [
+        "His nose",
+        "His ears",
+        "His feet",
+        "His hair"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Harry Potter catches the Hogwarts Express from which platform?",
+      "options": [
+        "Nine and three-quarters",
+        "Seven and a half",
+        "Ten and a quarter",
+        "Thirteen"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the original Jumanji, what causes all the jungle chaos?",
+      "options": [
+        "A board game",
+        "A magic lamp",
+        "A cursed book",
+        "A broken television"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kevin is left Home Alone while his family flies to which city?",
+      "options": [
+        "Paris",
+        "London",
+        "Rome",
+        "Madrid"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does the ship hit in Titanic?",
+      "options": [
+        "An iceberg",
+        "A whale",
+        "Another ship",
+        "A lighthouse"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "King Kong makes his famous last stand on top of which building in 1933?",
+      "options": [
+        "Empire State Building",
+        "Eiffel Tower",
+        "Big Ben",
+        "Statue of Liberty"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Elliott and E.T. soar past the moon on what?",
+      "options": [
+        "A bicycle",
+        "A broomstick",
+        "A sledge",
+        "A skateboard"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "After dark, what goes wrong in Night at the Museum?",
+      "options": [
+        "The exhibits come alive",
+        "The paintings vanish",
+        "The lights turn green",
+        "The roof caves in"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bella falls for pale, sparkly Edward in Twilight. What is he?",
+      "options": [
+        "A vampire",
+        "A werewolf",
+        "A ghost",
+        "A wizard"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your mission, should you choose to accept it! What does the message do next?",
+      "options": [
+        "Self-destructs",
+        "Turns invisible",
+        "Starts singing",
+        "Prints a map"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A dad with a very particular set of skills hunts kidnappers. Which film?",
+      "options": [
+        "Taken",
+        "Die Hard",
+        "Speed",
+        "The Equalizer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "For Dom Toretto of Fast & Furious, nothing matters more than what?",
+      "options": [
+        "Family",
+        "Money",
+        "Fame",
+        "Revenge"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Stranded at sea, Pi shares his lifeboat with which big cat?",
+      "options": [
+        "A Bengal tiger",
+        "A lion",
+        "A leopard",
+        "A cheetah"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ask Ken in Barbie (2023) about his job and he says it is just what?",
+      "options": [
+        "Beach",
+        "Surf",
+        "Horse",
+        "Dance"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wax on, wax off! Mr. Miyagi is secretly teaching what?",
+      "options": [
+        "Karate",
+        "Car repair",
+        "Painting",
+        "Dancing"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Annabelle, from the Conjuring films, is a haunted what?",
+      "options": [
+        "Doll",
+        "Mirror",
+        "Painting",
+        "Piano"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "According to Forrest Gump's mum, life is like a box of what?",
+      "options": [
+        "Chocolates",
+        "Matches",
+        "Crayons",
+        "Fireworks"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose name is written under Woody's boot in Toy Story?",
+      "options": [
+        "Andy",
+        "Sid",
+        "Buzz",
+        "Al"
+      ],
+      "level": "easy"
+    }
   ],
   "sources": [
     "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",

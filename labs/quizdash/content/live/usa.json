@@ -38,11 +38,6 @@
       "1,225 ft",
       "1,960 ft"
     ],
-    {
-      "kind": "truefalse",
-      "prompt": "Alaska is the largest state in the United States.",
-      "answer": true
-    },
     [
       "Which year appears on Wisconsin’s state flag?",
       "1848",
@@ -1412,13 +1407,6 @@
       "answer": false
     },
     [
-      "Dwight D. Eisenhowers family settled in this state in 1892. Its capital city is Topeka.",
-      "Kansas",
-      "Minnesota",
-      "Nebraska",
-      "Washington"
-    ],
-    [
       "The juice of what fruit is used in the preparation of the very popular cocktail Blue Hawaii?",
       "Pineapple",
       "Watermelon",
@@ -1815,13 +1803,6 @@
       "10",
       "4"
     ],
-    [
-      "What was the first U.S. state to recognize Christmas as an official holiday?",
-      "Alabama",
-      "California",
-      "North Carolina",
-      "Georgia"
-    ],
     {
       "kind": "truefalse",
       "prompt": "The Dutch were those who brought the Christmas tree tradition to the United States.",
@@ -1973,13 +1954,6 @@
       "Washington,D.C.",
       "Virginia",
       "Washington"
-    ],
-    [
-      "The flag of what US state features a gold torch and nineteen stars on a blue rectangular field?",
-      "Indiana",
-      "Illinois",
-      "Idaho",
-      "Iowa"
     ],
     [
       "Which was the first US state to recognize Memorial Day as an official holiday?",
@@ -2615,7 +2589,524 @@
       "California",
       "Kansas",
       "Texas"
-    ]
+    ],
+    {
+      "kind": "choice",
+      "prompt": "The Big Apple is the nickname of which city?",
+      "options": [
+        "New York",
+        "Los Angeles",
+        "Boston",
+        "Seattle"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Casinos, neon lights and quick weddings. Which place is called Sin City?",
+      "options": [
+        "Las Vegas",
+        "Atlantic City",
+        "Miami",
+        "Reno"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Giant white letters on a hillside spell out which famous name?",
+      "options": [
+        "Hollywood",
+        "Manhattan",
+        "Broadway",
+        "California"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A bright orange-red bridge often half hidden in fog. Where are you?",
+      "options": [
+        "San Francisco",
+        "Chicago",
+        "New Orleans",
+        "Philadelphia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "King Kong climbs which New York skyscraper in the 1933 classic?",
+      "options": [
+        "Empire State Building",
+        "Chrysler Building",
+        "Flatiron Building",
+        "Rockefeller Center"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Where does a glittering ball drop at midnight every New Year's Eve?",
+      "options": [
+        "Times Square",
+        "Venice Beach",
+        "Capitol Hill",
+        "Fisherman's Wharf"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A bronze charging bull stands near which street of bankers and brokers?",
+      "options": [
+        "Wall Street",
+        "Bourbon Street",
+        "Sunset Boulevard",
+        "Lombard Street"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kevin befriends the pigeon lady of Home Alone 2 in which New York park?",
+      "options": [
+        "Central Park",
+        "Hyde Park",
+        "Golden Gate Park",
+        "Griffith Park"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Houston, we have a problem. In which state is that city?",
+      "options": [
+        "Texas",
+        "Florida",
+        "Ohio",
+        "Alabama"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mickey fans fly to which Florida city for Walt Disney World?",
+      "options": [
+        "Orlando",
+        "Tampa",
+        "Miami",
+        "Jacksonville"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was Alcatraz island famous for housing?",
+      "options": [
+        "A prison",
+        "A film studio",
+        "A zoo",
+        "A gold mine"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which giant waterfall do the USA and Canada share?",
+      "options": [
+        "Niagara Falls",
+        "Victoria Falls",
+        "Angel Falls",
+        "Jog Falls"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Say aloha, grab a flower garland and learn the hula. Which state is this?",
+      "options": [
+        "Hawaii",
+        "California",
+        "Louisiana",
+        "Alaska"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Japanese attack on which Hawaiian harbour pulled America into World War II?",
+      "options": [
+        "Pearl Harbor",
+        "Boston Harbor",
+        "Sydney Harbour",
+        "San Diego Bay"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kal Ho Naa Ho had Shah Rukh Khan spreading joy in which US city?",
+      "options": [
+        "New York",
+        "Chicago",
+        "San Francisco",
+        "Washington, D.C."
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Aamir Khan's circus and bike chases in Dhoom 3 play out in which city?",
+      "options": [
+        "Chicago",
+        "New York",
+        "Las Vegas",
+        "Miami"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sisters and brothers of America! Where did Swami Vivekananda say this in 1893?",
+      "options": [
+        "Chicago",
+        "Boston",
+        "New York",
+        "Detroit"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Techies, startups and a huge Indian crowd. What is this part of California called?",
+      "options": [
+        "Silicon Valley",
+        "Death Valley",
+        "Napa Valley",
+        "Monument Valley"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dosas and saris on Oak Tree Road, Edison. Which state has this famous Little India?",
+      "options": [
+        "New Jersey",
+        "Nevada",
+        "Colorado",
+        "Oregon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The K in KFC is a place. Which one?",
+      "options": [
+        "Kentucky",
+        "Kansas",
+        "Knoxville",
+        "Kalamazoo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Toto, I've a feeling we're not in which state anymore? Ask Dorothy.",
+      "options": [
+        "Kansas",
+        "Kentucky",
+        "Nebraska",
+        "Texas"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Walter White cooks up trouble in which New Mexico city?",
+      "options": [
+        "Albuquerque",
+        "Phoenix",
+        "El Paso",
+        "Tucson"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rocky runs up a long flight of museum steps in which city?",
+      "options": [
+        "Philadelphia",
+        "Boston",
+        "Pittsburgh",
+        "Baltimore"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dunder Mifflin's most famous branch is in which Pennsylvania city?",
+      "options": [
+        "Scranton",
+        "Philadelphia",
+        "Hershey",
+        "Gettysburg"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Spider-Man Peter Parker comes from which part of New York City?",
+      "options": [
+        "Queens",
+        "The Bronx",
+        "Staten Island",
+        "Harlem"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jake Peralta and Captain Holt solve crimes in which New York borough?",
+      "options": [
+        "Brooklyn",
+        "Manhattan",
+        "Queens",
+        "The Bronx"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "GTA's Vice City, full of beaches and neon, is a version of which real place?",
+      "options": [
+        "Miami",
+        "Las Vegas",
+        "San Diego",
+        "New Orleans"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mardi Gras beads, jazz bands and Creole food. Name the city.",
+      "options": [
+        "New Orleans",
+        "Nashville",
+        "Memphis",
+        "Atlanta"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Elvis Presley's Graceland welcomes fans in which city?",
+      "options": [
+        "Memphis",
+        "Las Vegas",
+        "Dallas",
+        "Denver"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Country music hopefuls carry a guitar to which place, known as Music City?",
+      "options": [
+        "Nashville",
+        "Seattle",
+        "Detroit",
+        "Orlando"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ford and other car giants gave which place the name Motor City?",
+      "options": [
+        "Detroit",
+        "Cleveland",
+        "St. Louis",
+        "Houston"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Space Needle and the first Starbucks belong to which rainy city?",
+      "options": [
+        "Seattle",
+        "Portland",
+        "Denver",
+        "Chicago"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "UFO hunters flock to which New Mexico town because of a 1947 crash?",
+      "options": [
+        "Roswell",
+        "Santa Fe",
+        "Salem",
+        "Sedona"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Top secret, deep in the Nevada desert and loved by alien theorists. What is it called?",
+      "options": [
+        "Area 51",
+        "Zone 9",
+        "Sector 7",
+        "Platform 9"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Everything is bigger here, or so the locals of which state say?",
+      "options": [
+        "Texas",
+        "Vermont",
+        "Delaware",
+        "Maryland"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "French fry fans, thank which state, the one best known for potatoes?",
+      "options": [
+        "Idaho",
+        "Florida",
+        "Hawaii",
+        "New York"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Old Faithful in Yellowstone draws crowds because it does what?",
+      "options": [
+        "Shoots hot water into the air",
+        "Glows in the dark",
+        "Rings every hour",
+        "Changes colour each month"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which scorching Californian desert spot has a name fit for a horror film?",
+      "options": [
+        "Death Valley",
+        "Skull Island",
+        "Devil's Kitchen",
+        "Ghost Ranch"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Number plates in which state call it the Grand Canyon State?",
+      "options": [
+        "Arizona",
+        "Utah",
+        "Colorado",
+        "Nevada"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tom Sawyer and Huck Finn had adventures beside which mighty river?",
+      "options": [
+        "Mississippi",
+        "Hudson",
+        "Colorado",
+        "Potomac"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Skiers heading to Colorado are after snow on which mountains?",
+      "options": [
+        "The Rockies",
+        "The Alps",
+        "The Andes",
+        "The Appalachians"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "America's military headquarters is named after its shape. What is it?",
+      "options": [
+        "The Pentagon",
+        "The Octagon",
+        "The Triangle",
+        "The Hexagon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A giant marble president sits in a chair, gazing across Washington. Who is he?",
+      "options": [
+        "Abraham Lincoln",
+        "George Washington",
+        "Thomas Jefferson",
+        "John F. Kennedy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Texas, Arizona and California all touch which southern neighbour?",
+      "options": [
+        "Mexico",
+        "Cuba",
+        "Brazil",
+        "Guatemala"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The USA's longest border is with which country?",
+      "options": [
+        "Canada",
+        "Mexico",
+        "Russia",
+        "Greenland"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "New York is not the capital of the USA. Which city is?",
+      "options": [
+        "Washington, D.C.",
+        "Philadelphia",
+        "Los Angeles",
+        "Chicago"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Superior, Michigan, Huron, Erie and Ontario are together known as what?",
+      "options": [
+        "The Great Lakes",
+        "The Twin Cities",
+        "The Thirteen Colonies",
+        "The Florida Keys"
+      ],
+      "level": "easy"
+    }
   ],
   "cover": "art/usa.webp",
   "credit": "Noto Emoji 3D, U+1F5FD by Google LLC (SIL Open Font License 1.1)",

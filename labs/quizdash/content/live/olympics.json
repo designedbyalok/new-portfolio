@@ -188,11 +188,6 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "The International Olympic committee was founded in 1894.",
-      "answer": true
-    },
-    {
-      "kind": "truefalse",
       "prompt": "The five colors on the Olympic represent five of the continents.",
       "answer": false
     },
@@ -805,18 +800,6 @@
       "Alexei Yagudin",
       "Dick Button",
       "Robin Cousins"
-    ],
-    {
-      "kind": "truefalse",
-      "prompt": "Members of the Russian Olympic team were taken hostage during the 1972 Summer Olympics in Munich.",
-      "answer": false
-    },
-    [
-      "Which versatile athlete, inducted into the Pro Football Hall of Fame in 1963, won Olympic gold medals in the pentathlon and decathlon?",
-      "Jim Thorpe",
-      "Kirk Gibson",
-      "Bo Jackson",
-      "Jim Brown"
     ],
     [
       "Which team won every competition they could between 2003-2007, including an Olympic Gold, 2 World Championships and 6 World League cups?",
@@ -2321,6 +2304,512 @@
       "prompt": "Football at the Olympics is played only in the host city.",
       "answer": false,
       "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Count the interlocking circles on the Olympic flag. How many rings are there?",
+      "options": [
+        "Five",
+        "Four",
+        "Six",
+        "Seven"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which colour fills the background of the Olympic flag?",
+      "options": [
+        "White",
+        "Blue",
+        "Gold",
+        "Green"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Third place at the Olympics still means a podium. Which medal do you get?",
+      "options": [
+        "Bronze",
+        "Silver",
+        "Copper",
+        "Platinum"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You win gold, you stand on the top step, a flag goes up. What plays?",
+      "options": [
+        "Your national anthem",
+        "The Olympic hymn",
+        "The host nation's anthem",
+        "A song you choose"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "P.V. Sindhu smashed her way to two Olympic medals in which sport?",
+      "options": [
+        "Badminton",
+        "Tennis",
+        "Table tennis",
+        "Squash"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India has won more Olympic golds in one team sport than in anything else. Which?",
+      "options": [
+        "Hockey",
+        "Football",
+        "Volleyball",
+        "Basketball"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dhyan Chand was nicknamed The Wizard for magic with what?",
+      "options": [
+        "A hockey stick",
+        "A cricket bat",
+        "A javelin",
+        "A football"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian sprinter was called the Flying Sikh?",
+      "options": [
+        "Milkha Singh",
+        "Balbir Singh",
+        "Fauja Singh",
+        "Jeev Milkha Singh"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Farhan Akhtar trained hard to play an Olympic runner in which film?",
+      "options": [
+        "Bhaag Milkha Bhaag",
+        "Paan Singh Tomar",
+        "Chandu Champion",
+        "Budhia Singh"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Payyoli Express sounds like a train, but it is which Indian runner's nickname?",
+      "options": [
+        "P.T. Usha",
+        "Hima Das",
+        "Dutee Chand",
+        "Anju Bobby George"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Neeraj Chopra comes from which wrestler-packed Indian state?",
+      "options": [
+        "Haryana",
+        "Gujarat",
+        "Kerala",
+        "Odisha"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Arshad Nadeem's father-in-law gifted him a very useful animal for his Paris gold. Which?",
+      "options": [
+        "A buffalo",
+        "A camel",
+        "A horse",
+        "A goat"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Arshad Nadeem threw the javelin to a famous gold for which country?",
+      "options": [
+        "Pakistan",
+        "Bangladesh",
+        "Afghanistan",
+        "Sri Lanka"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vinesh Phogat reached the Paris 2024 final but was disqualified. Why?",
+      "options": [
+        "She was just over the weight limit",
+        "She arrived late",
+        "She had an unapproved kit",
+        "She argued with a referee"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Assam's Lovlina Borgohain punched her way to a Tokyo bronze in which sport?",
+      "options": [
+        "Boxing",
+        "Judo",
+        "Karate",
+        "Wrestling"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bajrang Punia and Ravi Dahiya won Tokyo medals on which surface?",
+      "options": [
+        "A wrestling mat",
+        "A badminton court",
+        "A boxing ring",
+        "A running track"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Usain Bolt celebrated by leaning back and pointing at the sky. The pose copies what?",
+      "options": [
+        "A lightning bolt",
+        "An aeroplane",
+        "A cobra",
+        "A crescent moon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Flips, twists and a leotard full of sparkle: Simone Biles is a queen of what?",
+      "options": [
+        "Gymnastics",
+        "Figure skating",
+        "Diving",
+        "Trampoline"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Michael Phelps collected all those golds in which place?",
+      "options": [
+        "The swimming pool",
+        "The running track",
+        "The velodrome",
+        "The rowing lake"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which stroke has swimmers throwing both arms forward together, like wings?",
+      "options": [
+        "Butterfly",
+        "Backstroke",
+        "Front crawl",
+        "Sidestroke"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which swimming race begins with the athletes already in the water, not on the blocks?",
+      "options": [
+        "Backstroke",
+        "Butterfly",
+        "Breaststroke",
+        "Freestyle"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Roughly how far is an Olympic marathon?",
+      "options": [
+        "42 km",
+        "21 km",
+        "30 km",
+        "60 km"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Drop this in a 4x100 m relay and your team's dream is over. What is it?",
+      "options": [
+        "The baton",
+        "The torch",
+        "The flag",
+        "The whistle"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A flexible long stick helps you fly over a very high bar. Name the event.",
+      "options": [
+        "Pole vault",
+        "Long jump",
+        "High jump",
+        "Javelin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hop, step, then land in the sand. Which event is this?",
+      "options": [
+        "Triple jump",
+        "Long jump",
+        "High jump",
+        "Hurdles"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Spin inside a circle and fling a heavy, plate-shaped object. What are you throwing?",
+      "options": [
+        "A discus",
+        "A hammer",
+        "A javelin",
+        "A shot put"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many events must a decathlete finish?",
+      "options": [
+        "Ten",
+        "Five",
+        "Seven",
+        "Twelve"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Swim first, run last. What comes in the middle of a triathlon?",
+      "options": [
+        "Cycling",
+        "Rowing",
+        "Shooting",
+        "Horse riding"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What colour is the centre of an Olympic archery target?",
+      "options": [
+        "Yellow",
+        "Red",
+        "Black",
+        "Blue"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mask on, foil in hand, shout en garde! Which Olympic sport are you doing?",
+      "options": [
+        "Fencing",
+        "Archery",
+        "Judo",
+        "Kabaddi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Clean and jerk is not a laundry tip. It belongs to which sport?",
+      "options": [
+        "Weightlifting",
+        "Rowing",
+        "Wrestling",
+        "Gymnastics"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ribbon, hoop, ball and clubs all appear in which graceful Olympic sport?",
+      "options": [
+        "Rhythmic gymnastics",
+        "Artistic swimming",
+        "Figure skating",
+        "Trampoline"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Judo gave the Olympics a sport from which country?",
+      "options": [
+        "Japan",
+        "China",
+        "South Korea",
+        "Thailand"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "High kicks score big in taekwondo. Which country did the sport come from?",
+      "options": [
+        "South Korea",
+        "Japan",
+        "China",
+        "Vietnam"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Olympic racers cross the finish line backwards, every single time?",
+      "options": [
+        "Rowers",
+        "Cyclists",
+        "Hurdlers",
+        "Canoe sprinters"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a steeplechase, runners leap over barriers and also splash through what?",
+      "options": [
+        "A water jump",
+        "A mud slide",
+        "A foam pit",
+        "An ice bath"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Athletes sweep the ice madly with brooms in which Winter Olympic sport?",
+      "options": [
+        "Curling",
+        "Ice hockey",
+        "Speed skating",
+        "Bobsleigh"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ice hockey players do not chase a ball. What do they hit?",
+      "options": [
+        "A puck",
+        "A shuttlecock",
+        "A stone",
+        "A bail"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Spins, sparkly costumes and music on ice: which Winter Olympic sport is it?",
+      "options": [
+        "Figure skating",
+        "Curling",
+        "Luge",
+        "Ski cross"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 2004 the Summer Games came home to the city of the first modern Olympics. Which one?",
+      "options": [
+        "Athens",
+        "Rome",
+        "Paris",
+        "London"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which British diver was caught on camera knitting in the stands at Tokyo?",
+      "options": [
+        "Tom Daley",
+        "Jack Laugher",
+        "Adam Peaty",
+        "Max Whitlock"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which rapper carried the torch and cheered from the stands all through Paris 2024?",
+      "options": [
+        "Snoop Dogg",
+        "Eminem",
+        "Drake",
+        "50 Cent"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which tennis great finally won his missing Olympic gold at Paris 2024?",
+      "options": [
+        "Novak Djokovic",
+        "Roger Federer",
+        "Andy Murray",
+        "Carlos Alcaraz"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Champions often do this to their medals because photographers ask for it. What?",
+      "options": [
+        "Bite them",
+        "Toss them",
+        "Polish them",
+        "Balance them on their heads"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "No ropes, coloured holds and chalky hands. Bouldering is part of which Olympic sport?",
+      "options": [
+        "Sport climbing",
+        "Gymnastics",
+        "Modern pentathlon",
+        "Trampoline"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ollies, kickflips and teenage medallists: which street sport joined at Tokyo?",
+      "options": [
+        "Skateboarding",
+        "Parkour",
+        "Roller hockey",
+        "Breaking"
+      ],
+      "level": "easy"
     }
   ],
   "cover": "art/olympics.webp",

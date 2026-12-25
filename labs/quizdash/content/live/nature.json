@@ -184,11 +184,6 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "An octopus has three hearts.",
-      "answer": true
-    },
-    {
-      "kind": "truefalse",
       "prompt": "Bats are blind.",
       "answer": false
     },
@@ -1771,11 +1766,6 @@
       "prompt": "Elephants always give birth to twins.",
       "answer": false
     },
-    {
-      "kind": "truefalse",
-      "prompt": "Yorkshire Terriers are the smallest breed of dog in the world.",
-      "answer": false
-    },
     [
       "Representatives of three of these species produce venom of their own. Which is the odd species?",
       "Mosquitos",
@@ -2121,11 +2111,6 @@
       "Platypuses rely mainly on their hearing.",
       "They rely on their exceptional eyesight."
     ],
-    {
-      "kind": "truefalse",
-      "prompt": "The Orca (Killer Whale) is the largest species of dolphin.",
-      "answer": true
-    },
     [
       "Which of the following statements is true about the turtle-dove?",
       "They are viewed as a symbol of love.",
@@ -2273,11 +2258,6 @@
       "kind": "truefalse",
       "prompt": "Box turtles are safe to eat.",
       "answer": false
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "The Coyote is also known as The Prairie Wolf.",
-      "answer": true
     },
     [
       "Which of these mollusks is able to glide over in air for up to 50 meters (164 feet)?",
@@ -3474,11 +3454,6 @@
     ],
     {
       "kind": "truefalse",
-      "prompt": "Giraffes need less sleep than nearly every other animal.",
-      "answer": true
-    },
-    {
-      "kind": "truefalse",
       "prompt": "Dolphins are only found in the ocean.",
       "answer": false
     },
@@ -3493,13 +3468,6 @@
       "1 full year",
       "9 months",
       "3 months"
-    ],
-    [
-      "The giant pandas diet is 99% this.",
-      "bamboo",
-      "bananas",
-      "fish",
-      "honey"
     ],
     [
       "What type of food does the guinea pig naturally feed on?",
@@ -4085,13 +4053,6 @@
       "Sheep",
       "Insects",
       "Fish"
-    ],
-    [
-      "The Komodo dragon, the largest living lizard on Earth, lives in which part of the world?",
-      "Indonesia",
-      "North America",
-      "South-western China",
-      "Madagascar"
     ],
     [
       "How many recognized giraffe subspecies exist?",
@@ -4755,11 +4716,6 @@
       "Australia and Tasmania",
       "Australia and New Guinea"
     ],
-    {
-      "kind": "truefalse",
-      "prompt": "Turtles can breathe underwater.",
-      "answer": true
-    },
     [
       "What is the largest crocodilian in Africa?",
       "Nile crocodile",
@@ -5468,11 +5424,6 @@
       "Microphone bugs",
       "Pretty bugs"
     ],
-    {
-      "kind": "truefalse",
-      "prompt": "The endangered Komodo dragon is the largest living lizard in the world, growing to an average length of 2-3 meters (10 feet).",
-      "answer": true
-    },
     [
       "In marine science, ichthyology, branch of zoology closely related to marine biology and oceanography, is the study of what?",
       "Fish",
@@ -6226,7 +6177,469 @@
       "Sea Mice",
       "Ribbon Worms",
       "Lugworms"
-    ]
+    ],
+    {
+      "kind": "choice",
+      "prompt": "Rain clouds gather, a blue-green tail fans out and the dance begins. Which bird?",
+      "options": [
+        "Peacock",
+        "Parrot",
+        "Crow",
+        "Pigeon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rooted in muck, yet perfectly clean and pretty. Which is India's national flower?",
+      "options": [
+        "Lotus",
+        "Rose",
+        "Marigold",
+        "Jasmine"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Roots hang down from its branches and become new trunks. Which Indian tree?",
+      "options": [
+        "Banyan",
+        "Coconut",
+        "Neem",
+        "Eucalyptus"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Touch its leaves and they fold up shyly. What is this plant called in India?",
+      "options": [
+        "Chhui mui",
+        "Tulsi",
+        "Aloe vera",
+        "Money plant"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bitter leaves, and a twig your grandparents used as a toothbrush. Which tree?",
+      "options": [
+        "Neem",
+        "Mango",
+        "Ashoka",
+        "Gulmohar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The koel is known for secretly laying eggs in whose nest?",
+      "options": [
+        "The crow's",
+        "The eagle's",
+        "The owl's",
+        "The peacock's"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Big round eyes, silent wings and a head that swivels to look behind. Which bird?",
+      "options": [
+        "Owl",
+        "Hen",
+        "Duck",
+        "Sparrow"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How do most bats rest?",
+      "options": [
+        "Hanging upside down",
+        "Floating on water",
+        "Curled in a burrow",
+        "Standing on one leg"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which wild cat rules Gujarat's Gir forest?",
+      "options": [
+        "Asiatic lion",
+        "Snow leopard",
+        "Jaguar",
+        "Cheetah"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kaziranga in Assam is most famous for which armoured-looking giant?",
+      "options": [
+        "One-horned rhino",
+        "Hippo",
+        "Wild camel",
+        "Giraffe"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tiny lights blink on and off in the bushes on a summer night. Who is out?",
+      "options": [
+        "Fireflies",
+        "Moths",
+        "Crickets",
+        "Dragonflies"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kanjeevaram saris begin with a thread spun by which creature?",
+      "options": [
+        "Silkworm",
+        "Spider",
+        "Honeybee",
+        "Ladybird"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Snap! Which plant shuts its toothy leaves on careless insects?",
+      "options": [
+        "Venus flytrap",
+        "Sunflower",
+        "Water lily",
+        "Lavender"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which plant stores water in its fat stem and wears spines for desert life?",
+      "options": [
+        "Cactus",
+        "Fern",
+        "Rose",
+        "Bamboo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Plants make their own food using sunlight. What is the process called?",
+      "options": [
+        "Photosynthesis",
+        "Digestion",
+        "Germination",
+        "Pollination"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Count the rings in a cut tree trunk and you learn what?",
+      "options": [
+        "Its age",
+        "Its height",
+        "Its fruit yield",
+        "Its species"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dalchini, the spice in your biryani, comes from which part of a tree?",
+      "options": [
+        "Bark",
+        "Root",
+        "Flower",
+        "Seed"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Purple crocus flowers in Kashmir give us which costly spice?",
+      "options": [
+        "Saffron",
+        "Cardamom",
+        "Clove",
+        "Turmeric"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your morning Assam chai starts life as what on the plant?",
+      "options": [
+        "Leaves",
+        "Roots",
+        "Bark",
+        "Seeds"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which flower is famous for facing the sun when it is young and growing?",
+      "options": [
+        "Sunflower",
+        "Lotus",
+        "Tulip",
+        "Hibiscus"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Knock knock knock on a tree trunk, but nobody is at the door. Which bird?",
+      "options": [
+        "Woodpecker",
+        "Swan",
+        "Vulture",
+        "Flamingo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which black-and-white bird cannot fly but is a superb swimmer in icy seas?",
+      "options": [
+        "Penguin",
+        "Magpie",
+        "Stork",
+        "Puffin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A snail carries its home on its back. What is it?",
+      "options": [
+        "A shell",
+        "A leaf",
+        "A nest",
+        "A web"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which slow animal of South American trees shares its name with a word for laziness?",
+      "options": [
+        "Sloth",
+        "Lemur",
+        "Squirrel",
+        "Koala"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does a spider spin to catch its dinner?",
+      "options": [
+        "A web",
+        "A cocoon",
+        "A hive",
+        "A burrow"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A squid in danger squirts out what to confuse its attacker?",
+      "options": [
+        "Ink",
+        "Milk",
+        "Sand",
+        "Honey"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ghost of the mountains: which big cat hides in the high Himalayas of Ladakh?",
+      "options": [
+        "Snow leopard",
+        "Lion",
+        "Panther",
+        "Tiger"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bharatpur's Keoladeo park fills with winter visitors. What are they?",
+      "options": [
+        "Migratory birds",
+        "Polar bears",
+        "Sea turtles",
+        "Wild elephants"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which part of a scorpion delivers the sting?",
+      "options": [
+        "Its tail",
+        "Its claws",
+        "Its eyes",
+        "Its back legs"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sundarbans, tides and muddy roots. Which big cat swims there?",
+      "options": [
+        "Tiger",
+        "Lion",
+        "Cheetah",
+        "Puma"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Animals that sleep by day and roam at night are called what?",
+      "options": [
+        "Nocturnal",
+        "Aquatic",
+        "Extinct",
+        "Domestic"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which rainforest is so vast that people nickname it the lungs of the Earth?",
+      "options": [
+        "Amazon",
+        "Sherwood",
+        "Black Forest",
+        "Gir"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rajasthan's dunes belong to which desert?",
+      "options": [
+        "Thar",
+        "Sahara",
+        "Gobi",
+        "Kalahari"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dolphins and whales breathe through a hole found where?",
+      "options": [
+        "On top of the head",
+        "Under the belly",
+        "At the tip of the tail",
+        "Behind the fins"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which mosquitoes bite you for blood?",
+      "options": [
+        "Only the females",
+        "Only the males",
+        "Only the babies",
+        "Only the oldest"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cheetahs flew into Kuno National Park in 2022 from which country?",
+      "options": [
+        "Namibia",
+        "Brazil",
+        "Australia",
+        "Russia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cows chew the same food again after swallowing it. What is this called?",
+      "options": [
+        "Chewing the cud",
+        "Moulting",
+        "Grooming",
+        "Grafting"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sun behind you, drizzle in front. Which seven-coloured treat may appear?",
+      "options": [
+        "A rainbow",
+        "An eclipse",
+        "A comet",
+        "An aurora"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "King of fruits in India: which tree gives you Alphonso and Langda?",
+      "options": [
+        "Mango",
+        "Guava",
+        "Jackfruit",
+        "Papaya"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Small wall climber, loves tube lights and insects, drops its tail in panic. Who is it?",
+      "options": [
+        "House lizard",
+        "Squirrel",
+        "Cockroach",
+        "Mouse"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Water, oil, chutney and rope all come from which seaside tree?",
+      "options": [
+        "Coconut",
+        "Banyan",
+        "Teak",
+        "Pine"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which seed-spreading trick do dandelions use?",
+      "options": [
+        "Floating on the wind",
+        "Rolling downhill",
+        "Exploding with a bang",
+        "Sticking to fish"
+      ],
+      "level": "easy"
+    }
   ],
   "sources": [
     "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",

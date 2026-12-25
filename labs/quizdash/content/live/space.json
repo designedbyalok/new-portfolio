@@ -160,16 +160,6 @@
     ],
     {
       "kind": "estimate",
-      "prompt": "About how many minutes does sunlight take to reach Earth?",
-      "answer": 8,
-      "min": 0,
-      "max": 60,
-      "step": 1,
-      "unit": "min",
-      "tolerance": 1
-    },
-    {
-      "kind": "estimate",
       "prompt": "How many moons does Mars have?",
       "answer": 2,
       "min": 0,
@@ -360,21 +350,9 @@
       "The Roman asteroids",
       "The Martian asteroids"
     ],
-    [
-      "Mars has two natural satellites. What are their names?",
-      "Phobos and Deimos",
-      "Vulcan and Apollo",
-      "Tom and Jerry",
-      "Zeus and Hara"
-    ],
     {
       "kind": "truefalse",
       "prompt": "There are more than 500,000 craters on the moon that can be seen from Earth.",
-      "answer": true
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "Venus is classified as Earths sister planet.",
       "answer": true
     },
     {
@@ -693,13 +671,6 @@
       "Jupiter",
       "Venus",
       "Mercury",
-      "Mars"
-    ],
-    [
-      "Which planet has been described as a sister planet to Earth?",
-      "Venus",
-      "Mercury",
-      "Saturn",
       "Mars"
     ],
     [
@@ -1209,11 +1180,6 @@
       "prompt": "Olympus Mons lies on Mars.",
       "answer": true
     },
-    {
-      "kind": "truefalse",
-      "prompt": "Saturns moon Titan is the largest natural satellite in our Solar system.",
-      "answer": false
-    },
     [
       "On May 5, 1961, this man became the first U.S. astronaut in space.",
       "Alan Shepard",
@@ -1585,7 +1551,469 @@
       "Russian Federal Space Agency",
       "Canadian Space Agency",
       "Japan Aerospace Exploration Agency"
-    ]
+    ],
+    {
+      "kind": "choice",
+      "prompt": "You make a wish on a 'shooting star'. What have you really seen?",
+      "options": [
+        "A meteor",
+        "A dying star",
+        "A satellite",
+        "A tiny planet"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Indian stargazers call it Saptarishi. How many bright stars make up the pattern?",
+      "options": [
+        "Seven",
+        "Three",
+        "Five",
+        "Twelve"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Diwali night is extra dark for a reason. Which phase is the Moon in?",
+      "options": [
+        "New moon",
+        "Full moon",
+        "Half moon",
+        "Gibbous moon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Raksha Bandhan and Guru Purnima always arrive with which Moon?",
+      "options": [
+        "Full moon",
+        "New moon",
+        "Crescent moon",
+        "Half moon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Astronomers fondly call it a dirty snowball, and it grows a glowing tail. What is it?",
+      "options": [
+        "A comet",
+        "An asteroid",
+        "A nebula",
+        "A pulsar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which famous comet swings past Earth about every 76 years?",
+      "options": [
+        "Halley's Comet",
+        "Hale-Bopp",
+        "NEOWISE",
+        "Hyakutake"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Polish astronomer upset everyone by putting the Sun, not Earth, in the middle. Who?",
+      "options": [
+        "Copernicus",
+        "Ptolemy",
+        "Einstein",
+        "Hubble"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A wheelchair, a computer voice and A Brief History of Time. Which scientist?",
+      "options": [
+        "Stephen Hawking",
+        "Carl Sagan",
+        "Albert Einstein",
+        "Richard Feynman"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Our universe began by expanding from a hot, dense state. What is this theory called?",
+      "options": [
+        "The Big Bang",
+        "The Big Crunch",
+        "String theory",
+        "Relativity"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Elon Musk's rocket company goes by what name?",
+      "options": [
+        "SpaceX",
+        "Blue Origin",
+        "Virgin Galactic",
+        "Rocket Lab"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jeff Bezos also has a rocket company. Which one?",
+      "options": [
+        "Blue Origin",
+        "SpaceX",
+        "Skyroot",
+        "Boeing"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Musk launched one of his own cars towards deep space in 2018. Which make was it?",
+      "options": [
+        "Tesla",
+        "Ferrari",
+        "Ford",
+        "BMW"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "From Bengaluru, which agency runs India's space programme?",
+      "options": [
+        "ISRO",
+        "DRDO",
+        "NASA",
+        "HAL"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The name Chandrayaan is a clue. Where do these Indian craft travel?",
+      "options": [
+        "The Moon",
+        "Mars",
+        "The Sun",
+        "Venus"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's Aditya-L1 was built to study which fiery object?",
+      "options": [
+        "The Sun",
+        "Mars",
+        "Venus",
+        "Halley's Comet"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Her short trip to the space station in 2024 stretched to about nine months. Which astronaut?",
+      "options": [
+        "Sunita Williams",
+        "Kalpana Chawla",
+        "Sirisha Bandla",
+        "Mae Jemison"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "One hour on a watery planet costs seven years on Earth. Which film?",
+      "options": [
+        "Interstellar",
+        "Gravity",
+        "The Martian",
+        "Arrival"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Stranded on Mars in The Martian, what does Matt Damon's character grow to eat?",
+      "options": [
+        "Potatoes",
+        "Rice",
+        "Tomatoes",
+        "Mushrooms"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sandra Bullock is left drifting above Earth in which 2013 thriller?",
+      "options": [
+        "Gravity",
+        "Interstellar",
+        "Passengers",
+        "Apollo 13"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Moon makes no light of its own. Whose light does it reflect?",
+      "options": [
+        "The Sun's",
+        "Earth's cities'",
+        "Venus's",
+        "The North Star's"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "High tide, low tide. Whose gravity is mostly pulling the sea?",
+      "options": [
+        "The Moon's",
+        "Jupiter's",
+        "Mars's",
+        "Venus's"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "People call it a Blood Moon during a total lunar eclipse. What colour does it turn?",
+      "options": [
+        "Red",
+        "Blue",
+        "Green",
+        "Purple"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Follow the Dhruv Tara, or Pole Star, and you are heading in which direction?",
+      "options": [
+        "North",
+        "South",
+        "East",
+        "West"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Green curtains of light dance over Norway and Iceland. What is the show called?",
+      "options": [
+        "Northern Lights",
+        "Milky Way",
+        "Zodiacal light",
+        "Saint Elmo's fire"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A gold honeycomb mirror helps which telescope see the early universe?",
+      "options": [
+        "James Webb",
+        "Hubble",
+        "Kepler",
+        "Chandra"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Astronauts from many countries live and float in one big lab. Its short name?",
+      "options": [
+        "ISS",
+        "GPS",
+        "UFO",
+        "VLT"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why do stars seem to twinkle?",
+      "options": [
+        "Earth's air bends light",
+        "They switch on and off",
+        "Clouds pass over them",
+        "They spin very fast"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which bright planet do we call both the morning star and the evening star?",
+      "options": [
+        "Venus",
+        "Mars",
+        "Saturn",
+        "Neptune"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shanivar is named after Shani. Which planet is that?",
+      "options": [
+        "Saturn",
+        "Venus",
+        "Mercury",
+        "Mars"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Hindi, Brihaspati is the name of which giant planet?",
+      "options": [
+        "Jupiter",
+        "Saturn",
+        "Mars",
+        "Mercury"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Neil Armstrong took one small step for man. One giant leap for whom?",
+      "options": [
+        "Mankind",
+        "America",
+        "Science",
+        "The future"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "NASA sends up astronauts. What does Russia call its space travellers?",
+      "options": [
+        "Cosmonauts",
+        "Taikonauts",
+        "Vyomanauts",
+        "Aeronauts"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three stars in a row form a hunter's belt. Name the constellation.",
+      "options": [
+        "Orion",
+        "Leo",
+        "Scorpius",
+        "Gemini"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You weigh 60 kg on a bathroom scale here. What would it show on the Moon?",
+      "options": [
+        "About 10 kg",
+        "About 60 kg",
+        "About 120 kg",
+        "Exactly 0 kg"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A massive star ends its life in a gigantic explosion. What do we call that?",
+      "options": [
+        "Supernova",
+        "Eclipse",
+        "Solar flare",
+        "Equinox"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "For a few seconds, a total solar eclipse looks like which piece of jewellery?",
+      "options": [
+        "Diamond ring",
+        "Pearl necklace",
+        "Gold bangle",
+        "Silver anklet"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Indian legend, Rahu swallows the Sun or Moon. Which sky event does this explain?",
+      "options": [
+        "An eclipse",
+        "A rainbow",
+        "A meteor shower",
+        "A sunset"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A falling apple is said to have set Isaac Newton thinking about which force?",
+      "options": [
+        "Gravity",
+        "Magnetism",
+        "Friction",
+        "Electricity"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Toy Story's Buzz Lightyear shares his first name with which moonwalker?",
+      "options": [
+        "Buzz Aldrin",
+        "Alan Shepard",
+        "John Glenn",
+        "Yuri Gagarin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Those huge wing-like panels on satellites do what job?",
+      "options": [
+        "Make electricity",
+        "Flap to steer",
+        "Catch the wind",
+        "Block meteors"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'E.T. phone home' comes from a film about what kind of visitor?",
+      "options": [
+        "An alien",
+        "A robot",
+        "A ghost",
+        "A time traveller"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "ISRO's rockets roar off from which spaceport on the Andhra coast?",
+      "options": [
+        "Sriharikota",
+        "Rameswaram",
+        "Chandipur",
+        "Kanyakumari"
+      ],
+      "level": "easy"
+    }
   ],
   "sources": [
     "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/science-technology",

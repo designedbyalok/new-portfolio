@@ -247,13 +247,6 @@
       "Rapture",
       "City 17"
     ],
-    [
-      "How many squares make up each standard Tetris piece?",
-      "Four",
-      "Three",
-      "Five",
-      "Six"
-    ],
     {
       "kind": "truefalse",
       "prompt": "The game \"Jetpack Joyride\" was created by \"Redbrick Studios\".",
@@ -1044,13 +1037,6 @@
       "The Elephant"
     ],
     [
-      "Which of 2 Valve Games are set in the same universe?",
-      "Half-life and Portal",
-      "Portal and Left 4 Dead",
-      "Half-life and Left 4 Dead",
-      "Half-life and Counter Strike"
-    ],
-    [
       "Which Grand Theft Auto (GTA) games have the same setting?",
       "GTA V and GTA San Andreas",
       "GTA V and GTA Vice City",
@@ -1450,11 +1436,6 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "In 2019, Minecraft outsold Tetris to become the world's best-selling video game.",
-      "answer": true
-    },
-    {
-      "kind": "truefalse",
       "prompt": "Rollercoaster Tycoon 1 and 2 were developed by Chris Sawyer.",
       "answer": true
     },
@@ -1600,11 +1581,6 @@
       "Black Arrow",
       "The Engineers"
     ],
-    {
-      "kind": "truefalse",
-      "prompt": "Tetris is the #1 best-selling video game of all-time.",
-      "answer": false
-    },
     [
       "What household item make the characters of \"Steins; Gate\" travel through time?",
       "Microwave",
@@ -1632,18 +1608,6 @@
       "Teddie",
       "Marie",
       "Ryuji"
-    ],
-    {
-      "kind": "truefalse",
-      "prompt": "Each piece in Tetris is called a tetris.",
-      "answer": false
-    },
-    [
-      "In the video game, Half-life, what event started the Half-life universe as we know today?",
-      "The Resonance Cascade",
-      "World War 3",
-      "The Xen Attack",
-      "The Black Mesa Nuke"
     ],
     {
       "kind": "truefalse",
@@ -3407,13 +3371,6 @@
       "Proventus Avenicci",
       "Aval Atheron",
       "Arngeir"
-    ],
-    [
-      "What is the mod \"Cry of Fear\" based off of?",
-      "Half-Life",
-      "Counter Strike: Source",
-      "Half-Life 2",
-      "It's a stand alone game, not a mod"
     ],
     [
       "What song is played during the ending credits of Guitar Hero: World Tour?",
@@ -6278,13 +6235,6 @@
       "Dan"
     ],
     [
-      "In the online role-playing game RuneScape, what kind of fruit is grown in Karajama?",
-      "Bananas",
-      "Apples",
-      "Oranges",
-      "Pineapples"
-    ],
-    [
       "What animal is Santa on the 2005 RuneScape Christmas special?",
       "wolf",
       "polar bear",
@@ -6502,13 +6452,6 @@
       "prompt": "In the Crysis games Ceph Organisms are nicknamed Stalkers.",
       "answer": true
     },
-    [
-      "What is the very first car you drive in the Need for Speed: Most Wanted game?",
-      "BMW M3 GTR",
-      "Golf GTI",
-      "Corvette C6",
-      "Lamborghini Gallardo"
-    ],
     {
       "kind": "truefalse",
       "prompt": "Sasuke, one of the main characters in the anime series Naruto, is branded with a cursed seal.",
@@ -7050,11 +6993,6 @@
       "Marine",
       "Firebat"
     ],
-    {
-      "kind": "truefalse",
-      "prompt": "The creator of RuneScape was helped by his cousin in developing the game.",
-      "answer": true
-    },
     [
       "In Wonderland Online, which of these makes your level go up?",
       "Killing monsters",
@@ -8211,7 +8149,513 @@
       "Marking territory",
       "Digging holes",
       "Doing tricks"
-    ]
+    ],
+    {
+      "kind": "choice",
+      "prompt": "Mario's taller brother always wears which colour?",
+      "options": [
+        "Green",
+        "Yellow",
+        "Purple",
+        "Orange"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who keeps kidnapping Princess Peach?",
+      "options": [
+        "Bowser",
+        "Wario",
+        "Donkey Kong",
+        "Luigi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does Mario eat to grow bigger?",
+      "options": [
+        "A mushroom",
+        "A banana",
+        "A pizza",
+        "A carrot"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which friendly green dinosaur gives Mario a ride?",
+      "options": [
+        "Yoshi",
+        "Toad",
+        "Koopa",
+        "Birdo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Slip a rival up in Mario Kart by dropping which fruit peel?",
+      "options": [
+        "Banana",
+        "Orange",
+        "Mango",
+        "Watermelon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sonic races through loops grabbing which shiny objects?",
+      "options": [
+        "Gold rings",
+        "Silver stars",
+        "Red hearts",
+        "Blue gems"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Yellow, electric and adorable: which Pokemon rides on Ash's shoulder?",
+      "options": [
+        "Pikachu",
+        "Charmander",
+        "Squirtle",
+        "Jigglypuff"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 2016, people wandered parks staring at their phones to catch monsters. Which game?",
+      "options": [
+        "Pokemon Go",
+        "Candy Crush",
+        "Clash Royale",
+        "Temple Run"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which round gadget do trainers throw to catch a Pokemon?",
+      "options": [
+        "A Poke Ball",
+        "A magic net",
+        "A crystal orb",
+        "A frisbee"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A green, armless Minecraft monster sneaks up on you hissing. What does it do next?",
+      "options": [
+        "Explodes",
+        "Sings",
+        "Flies away",
+        "Steals your pickaxe"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Everything in Minecraft, even the sun, is famously which shape?",
+      "options": [
+        "Square",
+        "Round",
+        "Star-shaped",
+        "Triangular"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Winner winner! Which dinner completes the famous PUBG line?",
+      "options": [
+        "Chicken",
+        "Biryani",
+        "Turkey",
+        "Pizza"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How do PUBG players reach the island at the start of a match?",
+      "options": [
+        "By parachute",
+        "By submarine",
+        "By train",
+        "By bicycle"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "BGMI is the India version of which mobile hit?",
+      "options": [
+        "PUBG Mobile",
+        "Free Fire",
+        "Fortnite",
+        "Clash of Clans"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Furious birds are flung from a slingshot. Who stole their eggs?",
+      "options": [
+        "Green pigs",
+        "Red foxes",
+        "Black cats",
+        "Brown bears"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Every Nokia owner once chased a high score by growing which reptile?",
+      "options": [
+        "Snake",
+        "Lizard",
+        "Crocodile",
+        "Tortoise"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Aunties, uncles and bosses all sent you life requests for which sweet-matching game?",
+      "options": [
+        "Candy Crush Saga",
+        "Fruit Ninja",
+        "Cooking Fever",
+        "Cake Mania"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Steal an idol, then run for your life. Which endless runner is it?",
+      "options": [
+        "Temple Run",
+        "Subway Surfers",
+        "Jetpack Joyride",
+        "Crossy Road"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A grumpy inspector and his dog chase graffiti kids along railway tracks in which game?",
+      "options": [
+        "Subway Surfers",
+        "Temple Run",
+        "Hill Climb Racing",
+        "Angry Birds"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Swipe to slice melons and pineapples, but what must you never cut in Fruit Ninja?",
+      "options": [
+        "Bombs",
+        "Bananas",
+        "Apples",
+        "Leaves"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "One tap to flap, green pipes everywhere and instant rage. Name the game.",
+      "options": [
+        "Flappy Bird",
+        "Angry Birds",
+        "Tiny Wings",
+        "Doodle Jump"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which number must you roll to bring a token out in the usual Indian game of Ludo?",
+      "options": [
+        "6",
+        "2",
+        "4",
+        "5"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Snakes and Ladders, what happens if you land on a snake's mouth?",
+      "options": [
+        "You slide down",
+        "You climb up",
+        "You win",
+        "You swap places"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Protect this chess piece at all costs. Lose it and the game is over. Which?",
+      "options": [
+        "King",
+        "Queen",
+        "Rook",
+        "Bishop"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which chess piece can glide any distance in a straight line or diagonally?",
+      "options": [
+        "Queen",
+        "Pawn",
+        "King",
+        "Knight"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In which card game must you shout its name when you have one card left?",
+      "options": [
+        "Uno",
+        "Rummy",
+        "Teen Patti",
+        "Bluff"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A carrom player covets one red piece above all. What is it called?",
+      "options": [
+        "Queen",
+        "King",
+        "Striker",
+        "Joker"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your teammate types AFK. What is the K short for?",
+      "options": [
+        "Keyboard",
+        "Kitchen",
+        "Knockout",
+        "Killer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A gamer who is brand new and clueless gets called what?",
+      "options": [
+        "Noob",
+        "Boss",
+        "Tank",
+        "Pro"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two letters typed politely at the end of a match mean 'good game'. Which two?",
+      "options": [
+        "GG",
+        "GL",
+        "GM",
+        "GO"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Blame it on the wifi! What do gamers call that annoying delay online?",
+      "options": [
+        "Lag",
+        "Loot",
+        "Loop",
+        "Level"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gamers call it a buff when a character gets stronger. What do they call it when one gets weaker?",
+      "options": [
+        "A nerf",
+        "A loot",
+        "A spawn",
+        "A combo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A triangle, circle, cross and square. Whose controller has these buttons?",
+      "options": [
+        "PlayStation",
+        "Xbox",
+        "Nintendo Switch",
+        "Atari"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Steal a car, dodge the cops, ignore the mission. What does GTA stand for?",
+      "options": [
+        "Grand Theft Auto",
+        "Global Theft Action",
+        "Gangster Town Auto",
+        "Grand Turbo Arena"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ezio leaps off towers and lands safely in hay. Which game series is this?",
+      "options": [
+        "Assassin's Creed",
+        "God of War",
+        "Tomb Raider",
+        "Halo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two pistols, a long braid and a love of ancient tombs. Who is she?",
+      "options": [
+        "Lara Croft",
+        "Jill Valentine",
+        "Chun-Li",
+        "Princess Zelda"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kratos, the furious Spartan, stars in which series?",
+      "options": [
+        "God of War",
+        "Mortal Kombat",
+        "Assassin's Creed",
+        "Prince of Persia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ryu and Ken throw blue fireballs while yelling what?",
+      "options": [
+        "Hadouken",
+        "Kamehameha",
+        "Fatality",
+        "Geronimo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A deep voice booms 'Finish him!' Which fighting game are you playing?",
+      "options": [
+        "Mortal Kombat",
+        "Tekken",
+        "Street Fighter",
+        "Soulcalibur"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shirtless commandos Bill and Lance fight aliens in which 8-bit cartridge classic?",
+      "options": [
+        "Contra",
+        "Duck Hunt",
+        "Bomberman",
+        "Excitebike"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kick and chain-whip rival bikers at full speed in which 90s PC favourite?",
+      "options": [
+        "Road Rash",
+        "Need for Speed",
+        "Carmageddon",
+        "Mario Kart"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Peashooters and sunflowers guard your lawn against whom?",
+      "options": [
+        "Zombies",
+        "Robots",
+        "Aliens",
+        "Pirates"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Remove the pool ladder and wait... Which life-simulation game made players this cruel?",
+      "options": [
+        "The Sims",
+        "FarmVille",
+        "SimCity",
+        "Stardew Valley"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Link carries the sword, but whose name is in the title of his games?",
+      "options": [
+        "Zelda",
+        "Peach",
+        "Samus",
+        "Daisy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Barrels rolling down at Mario were thrown by which giant ape?",
+      "options": [
+        "Donkey Kong",
+        "King Kong",
+        "George",
+        "Caesar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which card game did bored office workers play alone on old Windows PCs?",
+      "options": [
+        "Solitaire",
+        "Bridge",
+        "Spades",
+        "Rummy"
+      ],
+      "level": "easy"
+    }
   ],
   "sources": [
     "https://github.com/lipschultz/open-trivia-dataset/blob/77d8e3cb5c8e264d50220eee75cfe08d233b1910/data/all_questions.json",
