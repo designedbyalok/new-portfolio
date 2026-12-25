@@ -53,16 +53,14 @@ noscript{display:block;padding:20px;text-align:center}
 @keyframes float{50%{translate:0 -7px}}
 .notice{background:#00000059;border-radius:16px;padding:10px 16px;font-size:15px;margin-bottom:14px}
 
-/* Covers: vertical posters and books, square tiles. */
+/* Covers: vertical posters and square tiles. */
 .cover{position:relative;display:block;overflow:hidden;border-radius:18px;aspect-ratio:1;isolation:isolate;
   background:radial-gradient(circle at 50% 30%,#ffffff40,transparent 60%),linear-gradient(var(--rich),var(--deep))}
-.cover:is(.poster,.book){aspect-ratio:2/3}
-.cover.book{border-radius:7px 16px 16px 7px}
-.cover.book::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0004,#fff3 3%,#0003 6%,transparent 10%)}
+.cover.poster{aspect-ratio:2/3}
 .cover img{position:absolute;inset:14%;width:72%;height:72%;object-fit:contain}
-.cover:is(.poster,.book):not(.scene) img{inset:12% 9% auto;width:82%;height:auto;aspect-ratio:1}
+.cover.poster:not(.scene) img{inset:12% 9% auto;width:82%;height:auto;aspect-ratio:1}
 .cover.scene img{inset:0;width:100%;height:100%;object-fit:cover}
-.cover:is(.poster,.book)::before{content:'';position:absolute;inset:45% 0 0;z-index:1;background:linear-gradient(transparent,#000000b8 85%)}
+.cover.poster::before{content:'';position:absolute;inset:45% 0 0;z-index:1;background:linear-gradient(transparent,#000000b8 85%)}
 .coverTitle{position:absolute;z-index:2;inset:auto 8% 6%;color:#fff;text-align:center;text-transform:uppercase;text-wrap:balance;
   font-weight:850;font-size:calc(var(--w,140px)*.125);line-height:1.02;letter-spacing:-.03em;text-shadow:0 1px 6px #0008}
 .cover::selection{background:none}

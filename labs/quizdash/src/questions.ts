@@ -1,6 +1,7 @@
-import {packs} from './packs'
-import type {Pack} from '../scripts/library'
-import {climbBand, rateDifficulty, type Difficulty, type DifficultyChoice} from './difficulty'
+// Question formats and scoring. No question content lives here: decks come from the
+// database through ./question-bank, so the Worker bundle holds no answers.
+import type {Entry} from '../scripts/library'
+import {rateDifficulty, type Difficulty} from './difficulty'
 
 export type Topic = string
 /** choice: pick one of four. truefalse: swipe true or false. estimate: slide to a number. order: tap items in order. */
@@ -33,7 +34,7 @@ export interface Question {
 export type Pick = { choice?: number, value?: number, order?: number[], time: number } | null
 
 /** A pack entry, as written in content/live and stored in questions.body. */
-export function normalize(topic: string, row: any): Question {
+export function normalize(topic: string, row: Entry | any): Question {
   if (Array.isArray(row)) {
     const [prompt, ...options] = row
     return { topic, kind: 'choice', prompt, options, difficulty: rateDifficulty(prompt, options[0] ?? '') }
@@ -41,36 +42,22 @@ export function normalize(topic: string, row: any): Question {
   switch (row.kind) {
     case 'truefalse':
       return { topic, kind: 'truefalse', prompt: row.prompt, options: ['True', 'False'], answer: row.answer ? 0 : 1,
-               difficulty: rateDifficulty(row.prompt, row.answer ? 'True' : 'False') }
+               difficulty: row.level ?? rateDifficulty(row.prompt, row.answer ? 'True' : 'False') }
     case 'estimate': {
       const step = row.step ?? 1
       return { topic, kind: 'estimate', prompt: row.prompt, options: [], answer: row.answer, min: row.min, max: row.max,
                step, unit: row.unit ?? '', tolerance: row.tolerance ?? Math.max(step, Math.round((row.max - row.min) * 0.02)),
-               difficulty: rateDifficulty(row.prompt, String(row.answer)) }
+               difficulty: row.level ?? rateDifficulty(row.prompt, String(row.answer)) }
     }
     case 'order':
       return { topic, kind: 'order', prompt: row.prompt, options: row.items, labels: row.labels ?? ['First', 'Last'],
-               difficulty: rateDifficulty(row.prompt, '') }
+               difficulty: row.level ?? rateDifficulty(row.prompt, '') }
     default:
       return { topic, kind: 'choice', prompt: row.prompt, options: row.options, image: row.image, alt: row.alt,
-               difficulty: rateDifficulty(row.prompt, row.options?.[0] ?? '') }
+               difficulty: row.level ?? rateDifficulty(row.prompt, row.options?.[0] ?? '') }
   }
 }
 
-export const topics = packs.map(p=>p.id)
-const byTopic = new Map<string,Question[]>()
-const byCategory = new Map<string,string[]>()
-for(const pack of packs as Pack[]) {
-  const {id,category,spoilers,questions} = pack
-  byTopic.set(id, questions.map(row => normalize(id, row)))
-  // Keep spoiler-heavy quizzes opt-in and avoid weighting large categories more.
-  if (!spoilers) {
-    const group = byCategory.get(category) ?? []
-    group.push(id)
-    byCategory.set(category,group)
-  }
-}
-export const bank = Array.from(byTopic.values()).flat()
 export function shuffled<T>(input:T[]):T[] {
   const out = input.slice()
   for(let i=out.length-1;i>0;i--) {
@@ -80,6 +67,16 @@ export function shuffled<T>(input:T[]):T[] {
   return out
 }
 export const questionId = (q:{image?:string, prompt:string})=>q.image || q.prompt
+/**
+ * The sentence pattern behind a prompt, with names, titles and numbers blanked out, so
+ * "Who created Friends?" and "Who created Seinfeld?" count as the same kind of question.
+ */
+export function shape(prompt: string): string {
+  return (prompt[0].toLowerCase() + prompt.slice(1))
+    .replace(/"[^"]*"|“[^”]*”/g, '#')
+    .replace(/\p{Lu}[\p{L}\p{N}'’.!-]*(?:\s+(?:(?:of|the|and|de|ka|ki|ke)\s+)?[\p{Lu}\p{N}][\p{L}\p{N}'’.!-]*)*/gu, '#')
+    .replace(/\d+/g, '#')
+}
 /** Compact deterministic hash (FNV-1a base36) shared with the browser for seen-question tracking. */
 export function questionHash(q:{image?:string, prompt:string}):string {
   const s = questionId(q)
@@ -91,31 +88,8 @@ export function questionHash(q:{image?:string, prompt:string}):string {
   return (h >>> 0).toString(36)
 }
 
-/**
- * Topics for a mixed match, one per slot. No category repeats until each has had a turn, and
- * each slot goes to a topic that `fits` its band, since most topics have no easy questions.
- */
-function mixedTopics(bands: Difficulty[], fits: (id: string, band: Difficulty) => boolean) {
-  const left = new Map([...byCategory].map(([category, ids]) => [category, shuffled(ids)]))
-  const waiting = () => shuffled([...left.keys()].filter(c => left.get(c)!.length))
-  let round = waiting()
-  return bands.map(band => {
-    const find = (categories: string[]) => {
-      for (const c of categories) {
-        const id = left.get(c)!.find(id => fits(id, band))
-        if (id) return { c, id }
-      }
-    }
-    if (!round.length) round = waiting()
-    const { c, id } = find(round) ?? find(waiting()) ?? { c: round[0], id: left.get(round[0])![0] }
-    round = round.filter(x => x !== c)
-    left.set(c, left.get(c)!.filter(x => x !== id))
-    return id
-  })
-}
-
 /** A question as played: options shown in random order, with the key for scoring. */
-function deal(q: Question) {
+export function deal(q: Question) {
   switch (q.kind) {
     case 'choice': {
       const options = shuffled(q.options)
@@ -131,79 +105,7 @@ function deal(q: Question) {
   }
 }
 
-/**
- * Questions for a match. `kinds` lists the formats every player can answer; when more than
- * plain choice is allowed, one or two of the new formats are mixed in so each match has variety.
- */
-const nearer = (band: Difficulty): Difficulty[] =>
-  band === 'easy' ? ['easy', 'medium', 'hard'] : band === 'hard' ? ['hard', 'medium', 'easy'] : ['medium', 'easy', 'hard']
-
-export function deck(topic: Topic, size:number, recent:string[] = [], kinds: Kind[] = CLASSIC, difficulty: DifficultyChoice = 'climb') {
-  const used = new Set<string>(), prior = new Set(recent)
-  const allowed = (q: Question) => kinds.includes(q.kind)
-  const pickFrom = (pool: Question[], band: Difficulty) => {
-    const unused = pool.filter(q => !used.has(questionId(q)))
-    const unseen = (list: Question[]) => list.filter(q => !prior.has(questionId(q)) && !prior.has(questionHash(q)))
-    // Use a fresh question from the nearest band before repeating one the player has seen.
-    for (const pass of [unseen, (list: Question[]) => list]) {
-      for (const want of nearer(band)) {
-        const list = pass(unused.filter(q => q.difficulty === want))
-        if (list.length) return list[Math.floor(Math.random() * list.length)]
-      }
-    }
-    const rest = unseen(unused)
-    const list = rest.length ? rest : unused
-    return list[Math.floor(Math.random() * list.length)]
-  }
-  // Fill with four-option questions first, then swap in one or two other formats.
-  // Picking from every format up front can land three specials before that swap runs.
-  const base = (topicId: string) => {
-    const all = byTopic.get(topicId)!.filter(allowed)
-    if (kinds.length <= 1) return all
-    const classic = all.filter(q => q.kind === 'choice')
-    return classic.length ? classic : all
-  }
-  const bands = Array.from({length:size}, (_, i) => difficulty === 'climb' ? climbBand(i, size) : difficulty)
-  // A few fresh questions, so a topic with a single easy one doesn't keep repeating it.
-  const fits = (id: string, band: Difficulty) => {
-    let fresh = 0
-    for (const q of base(id)) {
-      if (q.difficulty === band && !prior.has(questionId(q)) && !prior.has(questionHash(q)) && ++fresh === 5) return true
-    }
-    return false
-  }
-  const order = topic==='mixed' ? mixedTopics(bands, fits) : bands.map(() => topic)
-  const chosen = bands.map((band, i) => {
-    const q = pickFrom(base(order[i]), band)
-    used.add(questionId(q))
-    return q
-  })
-  if (kinds.length > 1) {
-    const want = specialsOverride ?? (size >= 7 ? 2 : 1)
-    let have = chosen.filter(q => q.kind !== 'choice').length
-    for (const i of shuffled([...chosen.keys()])) {
-      if (have >= want) break
-      if (chosen[i].kind !== 'choice') continue
-      const band = bands[i]
-      const specials = byTopic.get(order[i])!.filter(q => q.kind !== 'choice' && allowed(q))
-      // Most of these formats are rated medium or hard, so a climb keeps its easy opening.
-      const open = specials.filter(q => !used.has(questionId(q)))
-      if (!open.length || (difficulty === 'climb' && band === 'easy' && !open.some(q => q.difficulty === 'easy'))) continue
-      const q = pickFrom(open, band)
-      used.delete(questionId(chosen[i]))
-      used.add(questionId(q))
-      chosen[i] = q
-      have++
-    }
-  }
-  return chosen.map(deal)
-}
-
 export type Dealt = ReturnType<typeof deal>
-
-/** Local testing only (the Bun server's QD_SPECIALS): how many new-format questions per match. */
-let specialsOverride: number | null = null
-export function setSpecialsForTesting(n: number | null) { specialsOverride = n }
 
 /** What a player sees: never the answer. */
 export function visible(q: Dealt) {

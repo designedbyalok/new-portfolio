@@ -78,13 +78,17 @@
       "Montana",
       "Connecticut"
     ],
-    [
-      "In which state is Mount Rushmore?",
-      "South Dakota",
-      "North Dakota",
-      "Montana",
-      "Wyoming"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Mount Rushmore is in which state?",
+      "options": [
+        "South Dakota",
+        "North Dakota",
+        "Montana",
+        "Wyoming"
+      ],
+      "level": "medium"
+    },
     [
       "What was the 33rd US state admitted to the Union?",
       "Oregon",

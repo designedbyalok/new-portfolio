@@ -1,0 +1,2682 @@
+{
+  "id": "psychology",
+  "title": "Psychology and the mind",
+  "category": "Science",
+  "color": "#ff765f",
+  "intro": "Mind tricks, famous experiments, odd phobias and why your brain fools you.",
+  "examples": [
+    [
+      "What is the fear of cats called?",
+      "Ailurophobia"
+    ],
+    [
+      "Which word means being unable to sleep?",
+      "Insomnia"
+    ],
+    [
+      "Which scientist gave his name to a disease of memory loss in old age?",
+      "Alzheimer"
+    ]
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Psychology",
+    "https://en.wikipedia.org/wiki/List_of_cognitive_biases",
+    "https://en.wikipedia.org/wiki/List_of_phobias",
+    "https://en.wikipedia.org/wiki/Optical_illusion",
+    "https://www.apa.org/"
+  ],
+  "keywords": [
+    "psychology",
+    "mind",
+    "brain",
+    "biases",
+    "phobias",
+    "dreams"
+  ],
+  "cover": "art/psychology.webp",
+  "credit": "Brain (Fluent Emoji 3D) by Microsoft Corporation (MIT)",
+  "questions": [
+    {
+      "kind": "choice",
+      "prompt": "A bell rings, a dog drools. Whose famous research is this?",
+      "options": [
+        "Ivan Pavlov",
+        "B. F. Skinner",
+        "Sigmund Freud",
+        "John B. Watson"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your phone buzzed in your pocket, except it did not. What is this called?",
+      "options": [
+        "Phantom vibration",
+        "Tinnitus",
+        "Sleep paralysis",
+        "Déjà vu"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Volunteers played guards and inmates in a university basement. Which experiment?",
+      "options": [
+        "Stanford prison experiment",
+        "Milgram experiment",
+        "Robbers Cave experiment",
+        "Asch line experiment"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fear of spiders goes by which name?",
+      "options": [
+        "Arachnophobia",
+        "Ophidiophobia",
+        "Entomophobia",
+        "Cynophobia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You have watched a dull film for two hours and stay because you paid. Which trap is this?",
+      "options": [
+        "Sunk cost fallacy",
+        "Halo effect",
+        "Gambler's fallacy",
+        "Anchoring bias"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Humans use only 10 percent of their brains.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the memory type that lets you cycle after ten years without practice.",
+      "options": [
+        "Procedural memory",
+        "Episodic memory",
+        "Semantic memory",
+        "Echoic memory"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Blue and black, or white and gold? What object split the internet in 2015?",
+      "options": [
+        "A dress",
+        "A sneaker",
+        "A handbag",
+        "A curtain"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What links Id, Ego and Superego?",
+      "options": [
+        "Freud's model of the mind",
+        "Jung's personality types",
+        "Maslow's hierarchy",
+        "Piaget's child stages"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Psychologist Daniel Kahneman won the economics Nobel.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A child gets one sweet now, or two if she waits. Which treat made this test famous?",
+      "options": [
+        "Marshmallow",
+        "Gummy bear",
+        "Lollipop",
+        "Jelly bean"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lightning strikes, coin lands heads five times, so tails is 'due'. Name this mistake.",
+      "options": [
+        "Gambler's fallacy",
+        "Hindsight bias",
+        "Bandwagon effect",
+        "Optimism bias"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A seahorse-shaped brain part is vital for new memories. Name it.",
+      "options": [
+        "Hippocampus",
+        "Amygdala",
+        "Cerebellum",
+        "Thalamus"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Seeing a face in a cloud or a car's front is known as what?",
+      "options": [
+        "Pareidolia",
+        "Synaesthesia",
+        "Hallucination",
+        "Paramnesia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two lines are equal, but arrow-like fins make one look longer. Which illusion?",
+      "options": [
+        "Müller-Lyer illusion",
+        "Ponzo illusion",
+        "Ebbinghaus illusion",
+        "Café wall illusion"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Most vivid dreams happen during which phase of sleep?",
+      "options": [
+        "REM sleep",
+        "Light sleep",
+        "Deep sleep",
+        "Drowsiness"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "People who know very little often overrate their skill. Which effect describes this?",
+      "options": [
+        "Dunning-Kruger effect",
+        "Barnum effect",
+        "Spotlight effect",
+        "Pygmalion effect"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Milgram's famous study, what did volunteers believe they were giving a stranger?",
+      "options": [
+        "Electric shocks",
+        "Sleeping pills",
+        "Loud noises",
+        "Ice baths"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Pavlov won his Nobel Prize for work on digestion.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 2015 Pixar film turns Joy, Sadness and Anger into characters?",
+      "options": [
+        "Inside Out",
+        "Soul",
+        "Up",
+        "Coco"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The word 'phobia' comes from Phobos, a god in which mythology?",
+      "options": [
+        "Greek",
+        "Norse",
+        "Egyptian",
+        "Roman"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A crowd watches, yet nobody helps because everyone expects someone else to. What is it?",
+      "options": [
+        "Bystander effect",
+        "Mere exposure effect",
+        "False consensus effect",
+        "Hawthorne effect"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "H.M., a hugely studied patient, lost which ability after brain surgery in 1953?",
+      "options": [
+        "Forming new lasting memories",
+        "Recognising familiar faces",
+        "Speaking full sentences",
+        "Moving his left side"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A sugar pill makes you feel better because you expect it to. Name the effect.",
+      "options": [
+        "Placebo effect",
+        "Halo effect",
+        "Butterfly effect",
+        "Doppler effect"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Everyone in the room lies about the length of a line. What was Solomon Asch testing?",
+      "options": [
+        "Conformity",
+        "Eyesight",
+        "Creativity",
+        "Obedience"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Acrophobia would make which outing hardest?",
+      "options": [
+        "A glass skywalk",
+        "A crowded market",
+        "A dark cinema",
+        "A dog park"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order Maslow's needs from the base of the pyramid up",
+      "items": [
+        "Food and water",
+        "Safety",
+        "Love and belonging",
+        "Esteem"
+      ],
+      "level": "hard",
+      "labels": [
+        "Base",
+        "Top"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Your brain normally ignores the nose that sits in your field of view.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You reread a word until it sounds like nonsense. What is happening?",
+      "options": [
+        "Semantic satiation",
+        "Tip of the tongue",
+        "Word blindness",
+        "Cognitive dissonance"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Aamir Khan film brought dyslexia into everyday conversation in India?",
+      "options": [
+        "Taare Zameen Par",
+        "3 Idiots",
+        "Ghajini",
+        "Dangal"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ghajini's hero relies on tattoos and Polaroids because of which condition?",
+      "options": [
+        "Anterograde amnesia",
+        "Dyslexia",
+        "Narcolepsy",
+        "Schizophrenia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who believed all humans share a 'collective unconscious' full of archetypes?",
+      "options": [
+        "Carl Jung",
+        "Alfred Adler",
+        "Erik Erikson",
+        "Carl Rogers"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Smelling a certain soap takes you straight to your nani's house. Which writer is this effect named after?",
+      "options": [
+        "Marcel Proust",
+        "Leo Tolstoy",
+        "Franz Kafka",
+        "James Joyce"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You only read news that agrees with you. Which bias is at work?",
+      "options": [
+        "Confirmation bias",
+        "Hindsight bias",
+        "Negativity bias",
+        "Status quo bias"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Being left-brained or right-brained decides whether you are logical or creative.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Knowing in a dream that you are dreaming makes it what kind of dream?",
+      "options": [
+        "Lucid",
+        "Recurring",
+        "Prophetic",
+        "Fever"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rabbit or duck? What do you call a picture with two valid readings?",
+      "options": [
+        "Ambiguous figure",
+        "Impossible object",
+        "Afterimage",
+        "Mirage"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which psychologist gave us the attachment test called the Strange Situation?",
+      "options": [
+        "Mary Ainsworth",
+        "Anna Freud",
+        "Melanie Klein",
+        "Karen Horney"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A shop shows a ₹9,999 MRP first so ₹3,999 feels cheap. Which bias is it using?",
+      "options": [
+        "Anchoring",
+        "Framing by loss",
+        "Recency",
+        "Self-serving bias"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did baby monkeys cling to in Harry Harlow's studies?",
+      "options": [
+        "A soft cloth mother",
+        "A heated blanket",
+        "A ticking clock",
+        "A stuffed bear"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Trypophobia is an aversion to clusters of what?",
+      "options": [
+        "Small holes",
+        "Sharp needles",
+        "Loud sounds",
+        "Bright lights"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your stomach drops and heart races before an interview. Which hormone is surging?",
+      "options": [
+        "Adrenaline",
+        "Melatonin",
+        "Insulin",
+        "Oestrogen"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sleep paralysis usually strikes at which moment?",
+      "options": [
+        "While falling asleep or waking",
+        "In the middle of deep sleep",
+        "Halfway through a nap",
+        "During a sleepwalk"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Stare at a red patch, then at a white wall. Roughly what colour ghost image appears?",
+      "options": [
+        "Blue-green",
+        "Orange",
+        "Purple",
+        "Yellow"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A hostage grows fond of the captor. Which city gave this response its name?",
+      "options": [
+        "Stockholm",
+        "Helsinki",
+        "Lima",
+        "Oslo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Lima syndrome' describes which reversal?",
+      "options": [
+        "Captors feel for their hostages",
+        "Patients diagnose their doctors",
+        "Children parent their parents",
+        "Fans turn against their idol"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Digits in your short-term memory: which 'magical number' did George Miller propose?",
+      "options": [
+        "Seven",
+        "Four",
+        "Ten",
+        "Twelve"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Spot the odd one out among classic brain teasers and illusions.",
+      "options": [
+        "Rorschach inkblots",
+        "Penrose stairs",
+        "Necker cube",
+        "Kanizsa triangle"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do people look at and describe in the Rorschach test?",
+      "options": [
+        "Inkblots",
+        "Family photos",
+        "Cloud videos",
+        "Colour cards"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Astrology blurbs feel personal because they fit nearly everyone. Which effect is it?",
+      "options": [
+        "Barnum effect",
+        "Pygmalion effect",
+        "Zeigarnik effect",
+        "Hawthorne effect"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A tray of orders forgotten once paid inspired which effect about unfinished tasks?",
+      "options": [
+        "Zeigarnik effect",
+        "Stroop effect",
+        "Ringelmann effect",
+        "Von Restorff effect"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Read the ink colour, not the word: RED printed in blue. Which test is this?",
+      "options": [
+        "Stroop test",
+        "Turing test",
+        "Rorschach test",
+        "Wason test"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which organ do you associate with the 'amygdala'?",
+      "options": [
+        "Brain",
+        "Kidney",
+        "Liver",
+        "Heart"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did many viewers fail to notice while counting basketball passes?",
+      "options": [
+        "A person in a gorilla suit",
+        "A clown on a unicycle",
+        "A player with no ball",
+        "A dog crossing the court"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Claustrophobia flares up in which place?",
+      "options": [
+        "A packed lift",
+        "A wide beach",
+        "A tall bridge",
+        "A deep forest"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Triskaidekaphobes may avoid a hotel floor with which number?",
+      "options": [
+        "13",
+        "7",
+        "9",
+        "4"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tetraphobia, common in East Asia, is the fear of which number?",
+      "options": [
+        "4",
+        "13",
+        "8",
+        "40"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'I knew India would win!' you say after the match. Which bias is talking?",
+      "options": [
+        "Hindsight bias",
+        "Anchoring bias",
+        "Status quo bias",
+        "Framing effect"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Skinner boxes trained animals through rewards. What is this learning called?",
+      "options": [
+        "Operant conditioning",
+        "Classical conditioning",
+        "Latent learning",
+        "Observational learning"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Yawning can spread from one person to another.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Put these milestones in order, earliest first",
+      "items": [
+        "Wundt opens his psychology lab",
+        "Freud's Interpretation of Dreams",
+        "Milgram's shock study",
+        "Stanford prison experiment"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country was home to the first psychology laboratory, opened by Wilhelm Wundt?",
+      "options": [
+        "Germany",
+        "Austria",
+        "France",
+        "Switzerland"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Freud practised for most of his life in which city?",
+      "options": [
+        "Vienna",
+        "Berlin",
+        "Zurich",
+        "Paris"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who wrote 'Thinking, Fast and Slow'?",
+      "options": [
+        "Daniel Kahneman",
+        "Malcolm Gladwell",
+        "Dan Ariely",
+        "Steven Pinker"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Kahneman's book, which job belongs to System 2?",
+      "options": [
+        "Working out 17 times 24",
+        "Reading an angry face",
+        "Flinching at a loud bang",
+        "Finishing 'bread and ...'"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Losing ₹500 hurts more than finding ₹500 pleases. What is this called?",
+      "options": [
+        "Loss aversion",
+        "Risk seeking",
+        "Buyer's remorse",
+        "Scarcity effect"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Only 2 left in stock!' Which mental button is the shopping app pressing?",
+      "options": [
+        "Scarcity",
+        "Nostalgia",
+        "Guilt",
+        "Gratitude"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Some people taste words or see letters in colour. Name it.",
+      "options": [
+        "Synaesthesia",
+        "Dyscalculia",
+        "Aphantasia",
+        "Prosopagnosia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A person with aphantasia cannot do what?",
+      "options": [
+        "Picture things in the mind",
+        "Tell left from right",
+        "Recognise faces",
+        "Feel physical pain"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Prosopagnosia makes it hard to recognise what?",
+      "options": [
+        "Faces",
+        "Colours",
+        "Voices",
+        "Numbers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An extrovert typically recharges how?",
+      "options": [
+        "By being around people",
+        "By reading alone",
+        "By sleeping longer",
+        "By avoiding parties"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kajol's character in U Me Aur Hum slowly loses her memory to which illness?",
+      "options": [
+        "Alzheimer's disease",
+        "Parkinson's disease",
+        "Brain tumour",
+        "Epilepsy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The four-letter personality type INFP comes from which test?",
+      "options": [
+        "Myers-Briggs",
+        "Big Five",
+        "Enneagram",
+        "Stanford-Binet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 'O' in the OCEAN personality model stands for what?",
+      "options": [
+        "Openness",
+        "Optimism",
+        "Obedience",
+        "Originality"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which is NOT one of the Big Five personality traits?",
+      "options": [
+        "Intelligence",
+        "Neuroticism",
+        "Agreeableness",
+        "Extraversion"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "OCD stands for obsessive-compulsive what?",
+      "options": [
+        "Disorder",
+        "Depression",
+        "Disease",
+        "Delusion"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Baby Albert was taught to fear which animal in a notorious 1920 study?",
+      "options": [
+        "White rat",
+        "Black cat",
+        "Brown dog",
+        "Green parrot"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "To frighten Little Albert, researchers paired the animal with what?",
+      "options": [
+        "A loud clang",
+        "A bright flash",
+        "A cold splash",
+        "A sour taste"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A song stuck on loop in your head is nicknamed what?",
+      "options": [
+        "Earworm",
+        "Brainwave",
+        "Eardrum",
+        "Mindmap"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The moon looks huge near the horizon because it is closer to us then.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Ames room makes two friends look like what?",
+      "options": [
+        "A giant and a dwarf",
+        "Identical twins",
+        "Floating heads",
+        "Mirror images"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You assume everyone noticed the stain on your kurta. Which effect is this?",
+      "options": [
+        "Spotlight effect",
+        "Halo effect",
+        "Mandela effect",
+        "Primacy effect"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Many people swear a jailed leader died in the 1980s. Which effect is named after him?",
+      "options": [
+        "Mandela effect",
+        "Gandhi effect",
+        "Lincoln effect",
+        "Castro effect"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A good-looking person is assumed to be honest and smart too. What is it?",
+      "options": [
+        "Halo effect",
+        "Mere exposure effect",
+        "Decoy effect",
+        "Spotlight effect"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You buy large popcorn because medium costs nearly the same. What is the medium?",
+      "options": [
+        "A decoy",
+        "An anchor",
+        "A nudge fee",
+        "A loss leader"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which psychologist showed that a leading question could alter memories of a car crash?",
+      "options": [
+        "Elizabeth Loftus",
+        "Mary Ainsworth",
+        "Brenda Milner",
+        "Carol Dweck"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Carol Dweck is best known for which pair of ideas?",
+      "options": [
+        "Fixed and growth mindset",
+        "Nature and nurture",
+        "Id and ego",
+        "Fast and slow thinking"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Being praised, falling in love, winning a game: which 'reward' chemical gets the credit?",
+      "options": [
+        "Dopamine",
+        "Melatonin",
+        "Cortisol",
+        "Histamine"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which chemical is often nicknamed the 'cuddle hormone'?",
+      "options": [
+        "Oxytocin",
+        "Cortisol",
+        "Adrenaline",
+        "Ghrelin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which hormone is most closely tied to long-lasting stress?",
+      "options": [
+        "Cortisol",
+        "Oxytocin",
+        "Melatonin",
+        "Leptin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sunlight fades and you feel drowsy. Which hormone is rising?",
+      "options": [
+        "Melatonin",
+        "Adrenaline",
+        "Cortisol",
+        "Dopamine"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Phineas Gage survived an iron rod through his head. What was his job?",
+      "options": [
+        "Railway foreman",
+        "Coal miner",
+        "Shipbuilder",
+        "Blacksmith"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Seeing a friend stub a toe makes you wince. Which brain cells are often credited?",
+      "options": [
+        "Mirror neurons",
+        "Motor neurons",
+        "Grid cells",
+        "Rod cells"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Most children grow out of night terrors.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Somnambulism is the formal word for which night-time habit?",
+      "options": [
+        "Sleepwalking",
+        "Snoring",
+        "Teeth grinding",
+        "Sleep talking"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Teeth grinding in your sleep is called what?",
+      "options": [
+        "Bruxism",
+        "Narcolepsy",
+        "Insomnia",
+        "Apnoea"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You dream of falling and your whole body twitches awake. What is that?",
+      "options": [
+        "Hypnic jerk",
+        "Knee reflex",
+        "Tonic spasm",
+        "Startle tic"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Narcolepsy causes a person to do what?",
+      "options": [
+        "Fall asleep without warning",
+        "Stay awake for days",
+        "Forget their own name",
+        "Act out their dreams"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Dogs show REM sleep too, which is why their paws may twitch.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which psychologist's 'slip' is a mistake that reveals hidden thoughts?",
+      "options": [
+        "Freud",
+        "Jung",
+        "Pavlov",
+        "Skinner"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A therapist's couch, a cigar and dream analysis. Who comes to mind?",
+      "options": [
+        "Sigmund Freud",
+        "Carl Jung",
+        "William James",
+        "Jean Piaget"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pour juice into a taller glass and a small child says there is more. Who studied this?",
+      "options": [
+        "Jean Piaget",
+        "Lev Vygotsky",
+        "John Bowlby",
+        "Erik Erikson"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order Piaget's stages of childhood thinking",
+      "items": [
+        "Sensorimotor",
+        "Preoperational",
+        "Concrete operational",
+        "Formal operational"
+      ],
+      "level": "hard",
+      "labels": [
+        "First",
+        "Last"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Peekaboo amazes babies because they lack which idea?",
+      "options": [
+        "Object permanence",
+        "Depth perception",
+        "Self-control",
+        "Theory of mind"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sally hides a marble, Anne moves it. What does this test check in children?",
+      "options": [
+        "Theory of mind",
+        "Short-term memory",
+        "Colour vision",
+        "Hand-eye coordination"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Children watched adults hit an inflatable doll, then copied them. What was the doll called?",
+      "options": [
+        "Bobo",
+        "Coco",
+        "Momo",
+        "Toto"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who ran the inflatable doll studies on copying aggression?",
+      "options": [
+        "Albert Bandura",
+        "Philip Zimbardo",
+        "Leon Festinger",
+        "Stanley Milgram"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fear of flying in planes is also called what?",
+      "options": [
+        "Aerophobia",
+        "Agoraphobia",
+        "Astraphobia",
+        "Aquaphobia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A person with cynophobia crosses the road to avoid what?",
+      "options": [
+        "Dogs",
+        "Cats",
+        "Clowns",
+        "Crowds"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Coulrophobia got a boost from Pennywise. What is feared?",
+      "options": [
+        "Clowns",
+        "Dolls",
+        "Balloons",
+        "Sewers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Thunder and lightning trigger which phobia?",
+      "options": [
+        "Astraphobia",
+        "Nyctophobia",
+        "Pyrophobia",
+        "Anemophobia"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nomophobia, a very modern worry, is about being without what?",
+      "options": [
+        "A mobile phone",
+        "A partner",
+        "Money",
+        "A job"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ophidiophobia would ruin which Indian festival's rituals?",
+      "options": [
+        "Nag Panchami",
+        "Raksha Bandhan",
+        "Lohri",
+        "Onam"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Public speaking terrifies you. Pick the phobia.",
+      "options": [
+        "Glossophobia",
+        "Xenophobia",
+        "Autophobia",
+        "Haphephobia"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Agoraphobia is best described as fear of what?",
+      "options": [
+        "Places hard to escape from",
+        "Heights with no railing",
+        "Animals with sharp claws",
+        "Being left in the dark"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A person with mysophobia would hate touching which thing most?",
+      "options": [
+        "A bus handrail",
+        "A sealed book",
+        "Fresh laundry",
+        "Clean cutlery"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which is a fear of the dark?",
+      "options": [
+        "Nyctophobia",
+        "Acrophobia",
+        "Hydrophobia",
+        "Pyrophobia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hydrophobia is an old name for which disease, because patients cannot swallow water?",
+      "options": [
+        "Rabies",
+        "Tetanus",
+        "Cholera",
+        "Malaria"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Facing a fear in small, safe steps is which treatment?",
+      "options": [
+        "Exposure therapy",
+        "Art therapy",
+        "Dream analysis",
+        "Shock therapy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "CBT is a common talking therapy. What does the C stand for?",
+      "options": [
+        "Cognitive",
+        "Clinical",
+        "Calming",
+        "Conscious"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A psychiatrist, unlike most psychologists, is trained first as what?",
+      "options": [
+        "A medical doctor",
+        "A social worker",
+        "A school teacher",
+        "A brain surgeon"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Schizophrenia means having several personalities.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Swiss psychiatrist Eugen Bleuler coined which word?",
+      "options": [
+        "Schizophrenia",
+        "Hysteria",
+        "Psychopath",
+        "Hypnosis"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hypnosis takes its name from Hypnos, Greek god of what?",
+      "options": [
+        "Sleep",
+        "Dreams",
+        "Memory",
+        "Magic"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Morpheus in The Matrix shares a name with the Greek god of what?",
+      "options": [
+        "Dreams",
+        "War",
+        "Doors",
+        "Truth"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The word 'mesmerise' comes from Franz Mesmer, a what?",
+      "options": [
+        "Physician",
+        "Magician",
+        "Poet",
+        "Clockmaker"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which film drops thieves into a dream inside a dream inside a dream?",
+      "options": [
+        "Inception",
+        "Memento",
+        "Shutter Island",
+        "Paprika"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Inception, what does Cobb spin to check whether he is dreaming?",
+      "options": [
+        "A top",
+        "A coin",
+        "A dice",
+        "A ring"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Memento and Ghajini share a hero with trouble making new what?",
+      "options": [
+        "Memories",
+        "Friends",
+        "Choices",
+        "Identities"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bhool Bhulaiyaa's Avni is diagnosed on screen with which condition?",
+      "options": [
+        "Dissociative identity disorder",
+        "Obsessive-compulsive disorder",
+        "Bipolar disorder",
+        "Post-traumatic stress"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shah Rukh Khan's character in My Name Is Khan has which condition?",
+      "options": [
+        "Asperger's syndrome",
+        "Tourette's syndrome",
+        "Dyslexia",
+        "Progeria"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rani Mukerji's teacher in Hichki lives with which condition?",
+      "options": [
+        "Tourette syndrome",
+        "Dyslexia",
+        "Narcolepsy",
+        "Epilepsy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "John Nash, the maths genius in A Beautiful Mind, lived with which illness?",
+      "options": [
+        "Schizophrenia",
+        "Bipolar disorder",
+        "Alzheimer's disease",
+        "Epilepsy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Inside Out character turns out to be the one Riley truly needs?",
+      "options": [
+        "Sadness",
+        "Fear",
+        "Disgust",
+        "Anger"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which emotion is missing from the main five in the first Inside Out?",
+      "options": [
+        "Surprise",
+        "Disgust",
+        "Fear",
+        "Sadness"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Deliberately making someone doubt their own memory is called what?",
+      "options": [
+        "Gaslighting",
+        "Ghosting",
+        "Stonewalling",
+        "Love bombing"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Gaslighting' takes its name from what?",
+      "options": [
+        "A stage play",
+        "A court case",
+        "A street prank",
+        "A lab experiment"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You feel like a fraud despite real success. Name this feeling.",
+      "options": [
+        "Impostor syndrome",
+        "Peter Pan syndrome",
+        "Savant syndrome",
+        "Stockholm syndrome"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'I have been here before!' you say in a brand new town. Which feeling is it?",
+      "options": [
+        "Déjà vu",
+        "Jamais vu",
+        "Presque vu",
+        "Nostalgia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jamais vu is the opposite of déjà vu. What does it feel like?",
+      "options": [
+        "The familiar seems strange",
+        "The strange seems familiar",
+        "A word is almost recalled",
+        "A dream comes true"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Smokers who know it is harmful but light up feel which clash?",
+      "options": [
+        "Cognitive dissonance",
+        "Confirmation bias",
+        "Learned helplessness",
+        "Reverse psychology"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who developed the idea of cognitive dissonance?",
+      "options": [
+        "Leon Festinger",
+        "Kurt Lewin",
+        "Gordon Allport",
+        "Abraham Maslow"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A caged animal stops trying to escape even when it can. Which idea did this inspire?",
+      "options": [
+        "Learned helplessness",
+        "Cognitive dissonance",
+        "Regression to the mean",
+        "Social loafing"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a group project, some people quietly put in less effort. What is it?",
+      "options": [
+        "Social loafing",
+        "Groupthink",
+        "Scapegoating",
+        "Role conflict"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nobody at the meeting objects because they want harmony. Which term fits?",
+      "options": [
+        "Groupthink",
+        "Brainstorming",
+        "Social loafing",
+        "Crowd surfing"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Everyone is buying it, so I should too.' Name the effect.",
+      "options": [
+        "Bandwagon effect",
+        "Halo effect",
+        "Placebo effect",
+        "Barnum effect"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You disliked a song, but after hearing it everywhere you love it. Why?",
+      "options": [
+        "Mere exposure effect",
+        "Contrast effect",
+        "Decoy effect",
+        "Spotlight effect"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "People overvalue a wobbly shelf because they built it. Which brand names this effect?",
+      "options": [
+        "IKEA",
+        "LEGO",
+        "Bosch",
+        "Ferrari"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'90% fat free' sells better than '10% fat'. Which effect is that?",
+      "options": [
+        "Framing effect",
+        "Placebo effect",
+        "Primacy effect",
+        "Spotlight effect"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bombers returned full of holes, so armour the spots with none. Which bias is avoided?",
+      "options": [
+        "Survivorship bias",
+        "Hindsight bias",
+        "Anchoring bias",
+        "Recency bias"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Planes feel riskier than cars after a crash is all over TV. Which shortcut is this?",
+      "options": [
+        "Availability heuristic",
+        "Sunk cost fallacy",
+        "Planning fallacy",
+        "Halo effect"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'I will reach in 5 minutes,' says a friend still at home. Which fallacy fits best?",
+      "options": [
+        "Planning fallacy",
+        "Straw man fallacy",
+        "Gambler's fallacy",
+        "Slippery slope"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You blame a rude driver's character, not his emergency. Which error is this?",
+      "options": [
+        "Fundamental attribution error",
+        "Hot-hand fallacy",
+        "Base rate neglect",
+        "Naive realism"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You topped the exam due to talent, failed due to the paper. Which bias?",
+      "options": [
+        "Self-serving bias",
+        "Hindsight bias",
+        "Negativity bias",
+        "Authority bias"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You learn a new word and suddenly it is everywhere. What is this called?",
+      "options": [
+        "Baader-Meinhof phenomenon",
+        "Mandela effect",
+        "Capgras delusion",
+        "Zeigarnik effect"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Leaving organ donation as the default raises sign-ups. Which bias helps?",
+      "options": [
+        "Status quo bias",
+        "Optimism bias",
+        "Halo effect",
+        "Outcome bias"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A teacher expects more, and the pupils improve. Which effect?",
+      "options": [
+        "Pygmalion effect",
+        "Placebo effect",
+        "Hawthorne effect",
+        "Dunning-Kruger effect"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Workers perform better when they know they are watched. Which factory named the effect?",
+      "options": [
+        "Hawthorne Works",
+        "Bethlehem Steel",
+        "River Rouge",
+        "Homestead Works"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "More choices always make shoppers happier.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A famous jam-tasting study tested what?",
+      "options": [
+        "Too many choices",
+        "Colour and taste",
+        "Sugar addiction",
+        "Brand loyalty"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Of a long shopping list, you recall the first few items best. Which effect?",
+      "options": [
+        "Primacy effect",
+        "Recency effect",
+        "Spacing effect",
+        "Contrast effect"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Revising a little every day beats one long night. Which effect explains it?",
+      "options": [
+        "Spacing effect",
+        "Stroop effect",
+        "Halo effect",
+        "Primacy effect"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who memorised nonsense syllables to chart the 'forgetting curve'?",
+      "options": [
+        "Hermann Ebbinghaus",
+        "William James",
+        "Alfred Binet",
+        "Gustav Fechner"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Placing items to remember around an imagined house is which technique?",
+      "options": [
+        "Memory palace",
+        "Mind map",
+        "Flash cards",
+        "Chunking"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Splitting a phone number into small groups to remember it is called what?",
+      "options": [
+        "Chunking",
+        "Clustering",
+        "Stacking",
+        "Looping"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "VIBGYOR helps you recall rainbow colours. What is such a trick called?",
+      "options": [
+        "Mnemonic",
+        "Metaphor",
+        "Palindrome",
+        "Homonym"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Paris is in France' is which type of long-term memory?",
+      "options": [
+        "Semantic",
+        "Episodic",
+        "Procedural",
+        "Iconic"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your first day of college, recalled like a film scene. Which memory type?",
+      "options": [
+        "Episodic",
+        "Semantic",
+        "Procedural",
+        "Sensory"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vivid recall of where you were at shocking news is called what?",
+      "options": [
+        "Flashbulb memory",
+        "Muscle memory",
+        "Working memory",
+        "Screen memory"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Vivid, confident memories are always accurate.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Adults can rarely recall life before about which age?",
+      "options": [
+        "Three",
+        "Seven",
+        "Nine",
+        "Eleven"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "London cabbies who learned every street had a larger part of what?",
+      "options": [
+        "Hippocampus",
+        "Cerebellum",
+        "Amygdala",
+        "Brain stem"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A never-ending staircase that loops forever. Which family gave it its name?",
+      "options": [
+        "Penrose",
+        "Escher",
+        "Hering",
+        "Necker"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which artist drew monks climbing an endless staircase?",
+      "options": [
+        "M. C. Escher",
+        "Salvador Dalí",
+        "René Magritte",
+        "Bridget Riley"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Grey dots flicker where white lines cross on a black grid. Which illusion?",
+      "options": [
+        "Hermann grid",
+        "Café wall",
+        "Kanizsa triangle",
+        "Müller-Lyer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two orange circles are equal, but the one ringed by big circles seems smaller. Name it.",
+      "options": [
+        "Ebbinghaus illusion",
+        "Ponzo illusion",
+        "Zöllner illusion",
+        "Moon illusion"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Railway tracks drawn converging make the upper bar look longer. Whose illusion?",
+      "options": [
+        "Ponzo",
+        "Hering",
+        "Necker",
+        "Rubin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two faces, or one object between them? What is the object in Rubin's picture?",
+      "options": [
+        "Vase",
+        "Candle",
+        "Tree",
+        "Key"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Say 'ba' while a video shows lips saying 'ga', and many hear 'da'. Which effect?",
+      "options": [
+        "McGurk effect",
+        "Doppler effect",
+        "Stroop effect",
+        "Cocktail party effect"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You hear your name across a noisy shaadi hall. Which effect is named for such events?",
+      "options": [
+        "Cocktail party effect",
+        "Dance floor effect",
+        "Dinner table effect",
+        "Wedding band effect"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A recording from 2018 split the internet between Yanny and what?",
+      "options": [
+        "Laurel",
+        "Lauren",
+        "Harvey",
+        "Lenny"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Each human eye has a natural blind spot.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the rubber hand illusion, stroking a fake hand makes people feel what?",
+      "options": [
+        "The fake hand is theirs",
+        "Their hand has vanished",
+        "The table is moving",
+        "Their fingers are longer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Amputees may still feel a missing arm. Which simple object helps in therapy?",
+      "options": [
+        "A mirror",
+        "A magnet",
+        "A candle",
+        "A feather"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian-born neuroscientist pioneered mirror box therapy?",
+      "options": [
+        "V. S. Ramachandran",
+        "Sudhir Kakar",
+        "Raj Persaud",
+        "Har Gobind Khorana"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Capgras delusion makes a person believe what?",
+      "options": [
+        "A loved one is an impostor",
+        "They are already dead",
+        "They are made of glass",
+        "A celebrity loves them"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A person with Cotard's delusion may insist they are what?",
+      "options": [
+        "Dead",
+        "Royal",
+        "Invisible",
+        "A wolf"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Being overwhelmed by art in Florence gives which syndrome?",
+      "options": [
+        "Stendhal syndrome",
+        "Paris syndrome",
+        "Jerusalem syndrome",
+        "Venice syndrome"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Paris syndrome affects tourists for which reason?",
+      "options": [
+        "The city disappoints them",
+        "The food makes them ill",
+        "The art overwhelms them",
+        "The heights scare them"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Objects or body parts seem the wrong size. Which storybook syndrome is this?",
+      "options": [
+        "Alice in Wonderland",
+        "Peter Pan",
+        "Cinderella",
+        "Rapunzel"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A person who lies about illness in a child to gain attention shows which syndrome?",
+      "options": [
+        "Munchausen by proxy",
+        "Stockholm",
+        "Tourette",
+        "Savant"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A hypochondriac worries constantly about what?",
+      "options": [
+        "Being ill",
+        "Being robbed",
+        "Being late",
+        "Being poor"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fight, flight or what third reaction to danger?",
+      "options": [
+        "Freeze",
+        "Forgive",
+        "Forget",
+        "Fume"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Someone is 'seeing red'. Which emotion do they mean?",
+      "options": [
+        "Anger",
+        "Envy",
+        "Fear",
+        "Sadness"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Paul Ekman became famous for studying what?",
+      "options": [
+        "Facial expressions",
+        "Dream symbols",
+        "Ink stains",
+        "Handwriting"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Duchenne smile looks genuine because it involves which area?",
+      "options": [
+        "Eyes",
+        "Chin",
+        "Nose",
+        "Neck"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A polygraph directly detects lies.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these does a classic polygraph measure?",
+      "options": [
+        "Sweating",
+        "Pupil colour",
+        "Brain waves",
+        "Voice accent"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "PTSD is most associated with what kind of experience?",
+      "options": [
+        "Trauma",
+        "Boredom",
+        "Success",
+        "Hunger"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Of these psychology landmarks, which arrived first?",
+      "options": [
+        "Pavlov's dog research",
+        "Milgram's shock study",
+        "Maslow's hierarchy of needs",
+        "The Bobo doll study"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Alfred Binet's early intelligence test was made to help which group?",
+      "options": [
+        "Schoolchildren",
+        "Soldiers",
+        "Pilots",
+        "Prisoners"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "By design, what is the average IQ score?",
+      "options": [
+        "100",
+        "120",
+        "90",
+        "150"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "EQ made Daniel Goleman famous. What does the E stand for?",
+      "options": [
+        "Emotional",
+        "Executive",
+        "Ethical",
+        "Educational"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At the top of Maslow's pyramid sits which need?",
+      "options": [
+        "Self-actualisation",
+        "Friendship",
+        "Esteem",
+        "Safety"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bipolar disorder swings between depression and what?",
+      "options": [
+        "Mania",
+        "Amnesia",
+        "Phobia",
+        "Apathy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "SAD, a winter low mood, is short for which affective disorder?",
+      "options": [
+        "Seasonal",
+        "Social",
+        "Serious",
+        "Sudden"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Listening to Mozart permanently makes babies smarter.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Doing two demanding tasks at once usually slows you down.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Freud first trained as a doctor.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "People born blind never dream.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dreams of people blind from birth rely mostly on what?",
+      "options": [
+        "Sound and touch",
+        "Flashes of colour",
+        "Remembered faces",
+        "Moving shadows"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "It is dangerous to wake a sleepwalker because it can kill them.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which chemist reportedly dreamt of a snake biting its tail and thought of benzene?",
+      "options": [
+        "August Kekulé",
+        "Dmitri Mendeleev",
+        "John Dalton",
+        "Robert Bunsen"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Beatles tune did Paul McCartney say came to him in a dream?",
+      "options": [
+        "Yesterday",
+        "Help!",
+        "Hey Jude",
+        "Penny Lane"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which mathematician said the goddess Namagiri showed him formulas in dreams?",
+      "options": [
+        "Srinivasa Ramanujan",
+        "Harish-Chandra",
+        "C. R. Rao",
+        "D. R. Kaprekar"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Teen Randy Gardner stayed awake 11 days in 1964 for what?",
+      "options": [
+        "A science fair",
+        "A radio prize",
+        "A TV show",
+        "An army test"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A usual full sleep cycle lasts about how long?",
+      "options": [
+        "90 minutes",
+        "20 minutes",
+        "3 hours",
+        "5 hours"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Most people have several dreams a night, even if they recall none.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your 24-hour body clock follows which rhythm?",
+      "options": [
+        "Circadian",
+        "Lunar",
+        "Alpha",
+        "Cardiac"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these sleep phases from drifting off onward",
+      "items": [
+        "Light sleep, stage 1",
+        "Stage 2 with sleep spindles",
+        "Deep sleep, stage 3",
+        "First REM period"
+      ],
+      "level": "hard",
+      "labels": [
+        "First",
+        "Last"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Odd one out: which is not a neurotransmitter?",
+      "options": [
+        "Insulin",
+        "Serotonin",
+        "Dopamine",
+        "GABA"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these brain moments by age, youngest first",
+      "items": [
+        "Social smile",
+        "Pointing at things",
+        "First sentences",
+        "Passing a false-belief test"
+      ],
+      "level": "hard",
+      "labels": [
+        "Youngest",
+        "Oldest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Damage to Broca's area mostly affects what?",
+      "options": [
+        "Speaking",
+        "Hearing",
+        "Balance",
+        "Smell"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wernicke's area is mainly tied to which skill?",
+      "options": [
+        "Understanding language",
+        "Judging distance",
+        "Keeping balance",
+        "Tasting food"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At the back of your head sits the lobe for which sense?",
+      "options": [
+        "Sight",
+        "Smell",
+        "Taste",
+        "Touch"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The left side of the brain mostly controls which side of the body?",
+      "options": [
+        "Right",
+        "Left",
+        "Upper",
+        "Lower"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A placebo can ease symptoms even when patients know it is a placebo.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Reading head bumps to judge character was which debunked craze?",
+      "options": [
+        "Phrenology",
+        "Graphology",
+        "Palmistry",
+        "Iridology"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Graphologists claim to read personality from what?",
+      "options": [
+        "Handwriting",
+        "Head shape",
+        "Eye colour",
+        "Birth order"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Healthy people faked hearing voices to enter hospitals in 1973. Whose study?",
+      "options": [
+        "David Rosenhan",
+        "Stanley Milgram",
+        "Solomon Asch",
+        "Martin Seligman"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the Robbers Cave study, who was split into rival groups?",
+      "options": [
+        "Boys at a summer camp",
+        "Office workers",
+        "Army recruits",
+        "Trainee nurses"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Philip Zimbardo's prison study was meant to run two weeks. When did it stop?",
+      "options": [
+        "After six days",
+        "After one day",
+        "After a month",
+        "After ten weeks"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Milgram's experiment, the person screaming was what?",
+      "options": [
+        "An actor",
+        "A prisoner",
+        "A medical student",
+        "Milgram himself"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rats in a maze built 'cognitive maps', said which psychologist?",
+      "options": [
+        "Edward Tolman",
+        "Edward Thorndike",
+        "Clark Hull",
+        "Ivan Pavlov"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Edward Thorndike's puzzle boxes tested which animals?",
+      "options": [
+        "Cats",
+        "Pigeons",
+        "Rabbits",
+        "Crows"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Your brain keeps working while you sleep.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "B. F. Skinner once trained which birds to guide missiles?",
+      "options": [
+        "Pigeons",
+        "Parrots",
+        "Hawks",
+        "Crows"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kohler's chimps stacked boxes to reach what?",
+      "options": [
+        "Bananas",
+        "A window",
+        "A ball",
+        "Honey"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The horse Clever Hans seemed to do sums. How did he really do it?",
+      "options": [
+        "Reading people's body language",
+        "Following hidden whistles",
+        "Counting painted marks",
+        "Copying a second horse"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The mirror test, with a dot on the face, checks an animal for what?",
+      "options": [
+        "Self-recognition",
+        "Aggression",
+        "Memory",
+        "Obedience"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Being absorbed in work until time vanishes: Csikszentmihalyi's name for it?",
+      "options": [
+        "Flow",
+        "Zen",
+        "Bliss",
+        "Trance"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Money, praise or marks as a reason to study count as which motivation?",
+      "options": [
+        "Extrinsic",
+        "Intrinsic",
+        "Inherent",
+        "Instinctive"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Yerkes-Dodson law says you perform best under how much pressure?",
+      "options": [
+        "A moderate amount",
+        "None at all",
+        "The maximum",
+        "It never matters"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pull to refresh hooks you with unpredictable rewards. Which machine works the same way?",
+      "options": [
+        "Slot machine",
+        "Vending machine",
+        "Ticket machine",
+        "Washing machine"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "NIMHANS, India's leading mental health institute, is in which city?",
+      "options": [
+        "Bengaluru",
+        "Pune",
+        "Hyderabad",
+        "Chandigarh"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "World Mental Health Day falls on 10 of which month?",
+      "options": [
+        "October",
+        "April",
+        "June",
+        "December"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's free mental health helpline launched in 2022 has which name?",
+      "options": [
+        "Tele MANAS",
+        "Kiran Setu",
+        "Mann Mitra",
+        "Asha Line"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these therapy and theory pioneers by birth, earliest first",
+      "items": [
+        "Sigmund Freud",
+        "Carl Jung",
+        "Abraham Maslow",
+        "Aaron Beck"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    }
+  ]
+}

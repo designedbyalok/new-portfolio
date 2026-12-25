@@ -1,0 +1,3516 @@
+{
+  "id": "artificial-intelligence",
+  "title": "Artificial intelligence",
+  "category": "Tech",
+  "color": "#8f7bff",
+  "intro": "From Turing's big question to chatbots and movie robots, see how smart you are about smart machines.",
+  "landscape": true,
+  "examples": [
+    [
+      "What do the letters AI stand for?",
+      "Artificial intelligence"
+    ],
+    [
+      "Which company makes the ChatGPT chatbot?",
+      "OpenAI"
+    ],
+    [
+      "Bixby is the voice assistant on which brand's phones?",
+      "Samsung"
+    ]
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Artificial_intelligence",
+    "https://en.wikipedia.org/wiki/Turing_test",
+    "https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov",
+    "https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol",
+    "https://en.wikipedia.org/wiki/History_of_artificial_intelligence"
+  ],
+  "keywords": [
+    "ai",
+    "chatbot",
+    "robots",
+    "machine learning",
+    "neural networks",
+    "turing"
+  ],
+  "cover": "art/artificial-intelligence.webp",
+  "credit": "SoftBank pepper.JPG by Tokumeigakarinoaoshima (CC0)",
+  "questions": [
+    {
+      "kind": "choice",
+      "prompt": "Which game did IBM's Deep Blue play to beat a world champion?",
+      "options": [
+        "Chess",
+        "Go",
+        "Checkers",
+        "Poker"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A judge types to two hidden players and guesses which one is a machine. What is this?",
+      "options": [
+        "Turing test",
+        "Voight-Kampff test",
+        "Rorschach test",
+        "Captcha test"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fan Hui was the first professional beaten by which game-playing AI?",
+      "options": [
+        "AlphaGo",
+        "Deep Blue",
+        "Libratus",
+        "Watson"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "When a chatbot confidently makes up a fact, people say it is doing what?",
+      "options": [
+        "Hallucinating",
+        "Overfitting",
+        "Fine-tuning",
+        "Tokenising"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did Alan Turing call his test in the 1950 paper?",
+      "options": [
+        "The imitation game",
+        "The thinking game",
+        "The mirror game",
+        "The deception game"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'I'll be back.' Which film's killer cyborg made this line famous?",
+      "options": [
+        "The Terminator",
+        "RoboCop",
+        "Blade Runner",
+        "Westworld"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "HAL 9000 calmly refuses to open the pod bay doors for which astronaut?",
+      "options": [
+        "Dave",
+        "Frank",
+        "Cooper",
+        "Ripley"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The T in ChatGPT stands for what?",
+      "options": [
+        "Transformer",
+        "Transfer",
+        "Training",
+        "Translator"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Garry Kasparov beat Deep Blue in their 1996 match, before losing the rematch a year later.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which humanoid robot was granted Saudi Arabian citizenship in 2017?",
+      "options": [
+        "Sophia",
+        "Pepper",
+        "Asimo",
+        "Ameca"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Eight Google researchers wrote 'Attention Is All You Need'. What did the paper introduce?",
+      "options": [
+        "The transformer",
+        "The perceptron",
+        "The chatbot",
+        "The decision tree"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A 1960s chatbot played therapist and turned your words into questions. Name it.",
+      "options": [
+        "ELIZA",
+        "PARRY",
+        "ALICE",
+        "Cleverbot"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chitti, the robot who falls for his maker's girlfriend, belongs to which Tamil film?",
+      "options": [
+        "Enthiran",
+        "Ra.One",
+        "Vikram",
+        "Indru Netru Naalai"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A model aces its practice data but flops on anything new. What went wrong?",
+      "options": [
+        "Overfitting",
+        "Underfitting",
+        "Quantisation",
+        "Tokenisation"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 1956 summer workshop that launched AI as a field was held at which college?",
+      "options": [
+        "Dartmouth",
+        "Stanford",
+        "Harvard",
+        "Princeton"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do the letters LLM stand for?",
+      "options": [
+        "Large language model",
+        "Linked learning machine",
+        "Long logic memory",
+        "Layered language method"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Move 37 stunned commentators in 2016. Who was sitting across the board from AlphaGo?",
+      "options": [
+        "Lee Sedol",
+        "Ke Jie",
+        "Fan Hui",
+        "Garry Kasparov"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which lonely man falls in love with an operating system called Samantha in Her?",
+      "options": [
+        "Theodore",
+        "Caleb",
+        "Nathan",
+        "Deckard"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "IBM's Watson was named after whom?",
+      "options": [
+        "An early IBM boss",
+        "Sherlock Holmes's friend",
+        "The DNA scientist",
+        "Bell's phone assistant"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these machine triumphs, earliest first",
+      "items": [
+        "Deep Blue beats Kasparov",
+        "Watson wins Jeopardy!",
+        "AlphaGo beats Lee Sedol",
+        "ChatGPT is released"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "ChatGPT opened to the public near the end of which year?",
+      "options": [
+        "2022",
+        "2020",
+        "2021",
+        "2023"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Neural networks are loosely inspired by which organ?",
+      "options": [
+        "Brain",
+        "Heart",
+        "Eye",
+        "Liver"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out: which of these is not a chatbot?",
+      "options": [
+        "TensorFlow",
+        "Claude",
+        "Gemini",
+        "Copilot"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lidar on a self-driving car measures distance using what?",
+      "options": [
+        "Laser light",
+        "Sound waves",
+        "Radio waves",
+        "Magnetic fields"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which robot maker did Hyundai take control of in 2021?",
+      "options": [
+        "Boston Dynamics",
+        "iRobot",
+        "SoftBank Robotics",
+        "Agility Robotics"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Passing the Turing test proves that a machine is conscious.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Text you type to tell an AI what you want is called a what?",
+      "options": [
+        "Prompt",
+        "Token",
+        "Label",
+        "Patch"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ava, a robot with a see-through body, outsmarts Caleb in which film?",
+      "options": [
+        "Ex Machina",
+        "I, Robot",
+        "Chappie",
+        "Her"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Frank Rosenblatt built an early learning machine in the late 1950s. Its name?",
+      "options": [
+        "Perceptron",
+        "Logic Theorist",
+        "Neocognitron",
+        "Boltzmann machine"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You train an AI on photos tagged 'cat' or 'dog'. What kind of learning is that?",
+      "options": [
+        "Supervised",
+        "Unsupervised",
+        "Reinforcement",
+        "Federated"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 2016 Microsoft chatbot was pulled within a day after trolls taught it nasty tweets?",
+      "options": [
+        "Tay",
+        "Zo",
+        "Cortana",
+        "Xiaoice"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Asimov's stories, the First Law says a robot must never do what?",
+      "options": [
+        "Harm a human",
+        "Disobey a human",
+        "Lie to a human",
+        "Leave its owner"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Honda's walking robot that once played football with Obama was called?",
+      "options": [
+        "ASIMO",
+        "Pepper",
+        "Atlas",
+        "AIBO"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 1997 Deep Blue could weigh up roughly how many chess positions a second?",
+      "options": [
+        "200 million",
+        "2 million",
+        "20,000",
+        "2 trillion"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Geoffrey Hinton shared the 2024 Nobel Prize in which subject?",
+      "options": [
+        "Physics",
+        "Chemistry",
+        "Medicine",
+        "Economics"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Marvel hero chats with an AI butler called J.A.R.V.I.S.?",
+      "options": [
+        "Iron Man",
+        "Captain America",
+        "Doctor Strange",
+        "Black Panther"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A model that turns random static into a picture step by step is called a what?",
+      "options": [
+        "Diffusion model",
+        "Decision tree",
+        "Search engine",
+        "Expert system"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "AlphaGo Zero learned Go without studying any human games.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The small chunks of text a language model reads are called what?",
+      "options": [
+        "Tokens",
+        "Pixels",
+        "Cookies",
+        "Packets"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Ra.One, SRK's blue-suited hero steps out of what?",
+      "options": [
+        "A video game",
+        "A comic book",
+        "A spaceship",
+        "A mirror"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 1997 rematch against Deep Blue took place in which city?",
+      "options": [
+        "New York",
+        "Philadelphia",
+        "Moscow",
+        "London"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "HAL 9000 sings which old song as his mind is slowly switched off?",
+      "options": [
+        "Daisy Bell",
+        "Auld Lang Syne",
+        "Blue Danube",
+        "Yankee Doodle"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which word describes AI that makes new text, images or music?",
+      "options": [
+        "Generative",
+        "Predictive",
+        "Reactive",
+        "Symbolic"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "ImageNet was a huge collection of what?",
+      "options": [
+        "Labelled photos",
+        "Recorded voices",
+        "Translated books",
+        "Chess games"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fei-Fei Li is best known for leading the creation of what?",
+      "options": [
+        "ImageNet",
+        "AlphaFold",
+        "PyTorch",
+        "Siri"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was Sony's famous robot pet, AIBO?",
+      "options": [
+        "A dog",
+        "A cat",
+        "A seal",
+        "A parrot"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "PARO, the cuddly robot used in care homes, looks like which animal?",
+      "options": [
+        "Baby seal",
+        "Puppy",
+        "Kitten",
+        "Koala"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A quiet period when AI funding and hype collapse is known as an AI what?",
+      "options": [
+        "Winter",
+        "Eclipse",
+        "Drought",
+        "Blackout"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Alan Turing helped crack which wartime cipher machine?",
+      "options": [
+        "Enigma",
+        "Purple",
+        "Colossus",
+        "Typex"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Every AI chatbot searches the internet before it answers.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 2012 network crushed the ImageNet contest and lit the deep learning fire?",
+      "options": [
+        "AlexNet",
+        "ResNet",
+        "LeNet",
+        "VGGNet"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A robot boy longs to be real and win his mother's love. Which Spielberg film?",
+      "options": [
+        "A.I. Artificial Intelligence",
+        "Bicentennial Man",
+        "Real Steel",
+        "Minority Report"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "GPU chips made for gaming became AI's workhorse. What does the G stand for?",
+      "options": [
+        "Graphics",
+        "General",
+        "Gigabyte",
+        "Game"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which company did Demis Hassabis co-found before Google bought it?",
+      "options": [
+        "DeepMind",
+        "OpenAI",
+        "Anthropic",
+        "Cohere"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The film The Imitation Game shows Turing naming his codebreaking machine what?",
+      "options": [
+        "Christopher",
+        "Joan",
+        "Victoria",
+        "Enigma"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rewarding an AI for good moves, like giving a dog treats, is called what?",
+      "options": [
+        "Reinforcement learning",
+        "Supervised learning",
+        "Transfer learning",
+        "Unsupervised learning"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does AlphaFold predict?",
+      "options": [
+        "Protein shapes",
+        "Weather patterns",
+        "Chess openings",
+        "Share prices"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's government platform for breaking language barriers with AI has which name?",
+      "options": [
+        "Bhashini",
+        "DigiYatra",
+        "UMANG",
+        "DIKSHA"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Name the test that asks you to click on every traffic light to prove you are human.",
+      "options": [
+        "CAPTCHA",
+        "FIDO",
+        "OTP",
+        "HTTPS"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In CAPTCHA, whose name does the letter T stand for?",
+      "options": [
+        "Turing",
+        "Tesla",
+        "Turk",
+        "Torvalds"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "WALL-E's sleek white robot crush is called what?",
+      "options": [
+        "EVE",
+        "AVA",
+        "AUTO",
+        "ADA"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sam Altman was fired and brought back within days in November 2023. By which company?",
+      "options": [
+        "OpenAI",
+        "Anthropic",
+        "Stability AI",
+        "Inflection AI"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Deep Blue learned chess by itself using a deep neural network.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Libratus and Pluribus are AIs famous for beating professionals at what?",
+      "options": [
+        "Poker",
+        "Bridge",
+        "StarCraft",
+        "Backgammon"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fake videos that swap one person's face onto another are called what?",
+      "options": [
+        "Deepfakes",
+        "Photobombs",
+        "Screeners",
+        "Holograms"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mobile phones fly out of people's hands and form a giant bird. Which Rajinikanth film?",
+      "options": [
+        "2.0",
+        "Enthiran",
+        "Kaala",
+        "Sivaji"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bujji, the talking car AI in Kalki 2898 AD, is voiced by which actor?",
+      "options": [
+        "Keerthy Suresh",
+        "Samantha",
+        "Anushka Shetty",
+        "Nithya Menen"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was the Mechanical Turk, the 18th-century chess wonder, really hiding?",
+      "options": [
+        "A human chess player",
+        "A set of magnets",
+        "A trained monkey",
+        "A steam engine"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which popular game show did IBM Watson win in 2011?",
+      "options": [
+        "Jeopardy!",
+        "Wheel of Fortune",
+        "Mastermind",
+        "The Weakest Link"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Yann LeCun's early neural nets famously learned to read what?",
+      "options": [
+        "Handwritten digits",
+        "Road signs",
+        "Sheet music",
+        "Face scans"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a neural net, what are weights?",
+      "options": [
+        "Adjustable numbers on connections",
+        "Sizes of the training files",
+        "Speeds of the computer chips",
+        "Lengths of the answers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which robot from Star Wars says he is fluent in over six million forms of communication?",
+      "options": [
+        "C-3PO",
+        "R2-D2",
+        "BB-8",
+        "K-2SO"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which computer scientist is credited with coining the term artificial intelligence?",
+      "options": [
+        "John McCarthy",
+        "Marvin Minsky",
+        "Alan Turing",
+        "Claude Shannon"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The company behind the Claude chatbot is called what?",
+      "options": [
+        "Anthropic",
+        "Cohere",
+        "Mistral",
+        "Perplexity"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A model has 7B in its name. What is B counting?",
+      "options": [
+        "Billions of parameters",
+        "Bytes of memory",
+        "Books it has read",
+        "Bits in each word"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Google's Bard chatbot was renamed in February 2024. What did it become?",
+      "options": [
+        "Gemini",
+        "Gemma",
+        "LaMDA",
+        "PaLM"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An error about which telescope embarrassed Google in Bard's launch ad?",
+      "options": [
+        "James Webb",
+        "Hubble",
+        "Kepler",
+        "Chandra"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Teams of robots compete at RoboCup. Which sport was it built around?",
+      "options": [
+        "Football",
+        "Cricket",
+        "Rugby",
+        "Hockey"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Roomba became famous for doing which chore?",
+      "options": [
+        "Vacuuming",
+        "Ironing",
+        "Dishwashing",
+        "Window cleaning"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "An AI that predicts the next word is the engine behind most chatbots.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which early AI star shuffled coloured blocks in a virtual world on command?",
+      "options": [
+        "SHRDLU",
+        "ELIZA",
+        "MYCIN",
+        "DENDRAL"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "MYCIN, a 1970s expert system, gave advice on what?",
+      "options": [
+        "Bacterial infections",
+        "Tax returns",
+        "Chess endings",
+        "Oil drilling"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which film has humans living in a simulation while machines use them for power?",
+      "options": [
+        "The Matrix",
+        "Inception",
+        "Tron",
+        "Total Recall"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Will Smith distrusts robots, then teams up with one named Sonny. The film?",
+      "options": [
+        "I, Robot",
+        "I Am Legend",
+        "Real Steel",
+        "Men in Black"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What links Geoffrey Hinton, Yann LeCun and Yoshua Bengio?",
+      "options": [
+        "They shared the 2018 Turing Award",
+        "They co-founded DeepMind",
+        "They wrote the transformer paper",
+        "They built Deep Blue"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Go, the board game AlphaGo mastered, began in which country?",
+      "options": [
+        "China",
+        "Japan",
+        "South Korea",
+        "Mongolia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was the main thing DALL-E made from your words?",
+      "options": [
+        "Images",
+        "Songs",
+        "Spreadsheets",
+        "Phone calls"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "DALL-E's name blends a Pixar robot with which artist?",
+      "options": [
+        "Salvador Dali",
+        "Pablo Picasso",
+        "Frida Kahlo",
+        "Claude Monet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which board game did Arthur Samuel teach an IBM computer to learn in the 1950s?",
+      "options": [
+        "Checkers",
+        "Chess",
+        "Backgammon",
+        "Othello"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Early AI image makers were mocked for getting which body part wrong?",
+      "options": [
+        "Hands",
+        "Knees",
+        "Noses",
+        "Shoulders"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "ISRO's half-humanoid built for Gaganyaan test flights has which name?",
+      "options": [
+        "Vyommitra",
+        "Pragyan",
+        "Mitra",
+        "Rashmi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian company released the AI model and assistant called Krutrim?",
+      "options": [
+        "Ola",
+        "Jio",
+        "Zomato",
+        "Infosys"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "R2-D2 mostly speaks in what?",
+      "options": [
+        "Beeps and whistles",
+        "Broken English",
+        "Sign lights only",
+        "Deep growls"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "AI pioneer Marvin Minsky advised Stanley Kubrick on which film?",
+      "options": [
+        "2001: A Space Odyssey",
+        "The Shining",
+        "A Clockwork Orange",
+        "Dr. Strangelove"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which self-aware network starts a nuclear war in The Terminator?",
+      "options": [
+        "Skynet",
+        "Cyberdyne",
+        "VIKI",
+        "The Matrix"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "RAG helps a chatbot by letting it do what first?",
+      "options": [
+        "Fetch relevant documents",
+        "Delete old chats",
+        "Lower its volume",
+        "Ask a human expert"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Bigger AI models are always more accurate than smaller ones.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Chinese Room argument, questioning if machines understand, came from which thinker?",
+      "options": [
+        "John Searle",
+        "Daniel Dennett",
+        "Noam Chomsky",
+        "David Chalmers"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which company makes the voice assistant Alexa?",
+      "options": [
+        "Amazon",
+        "Apple",
+        "Google",
+        "Samsung"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Baymax, the huggable healthcare robot, stars in which animated film?",
+      "options": [
+        "Big Hero 6",
+        "Wreck-It Ralph",
+        "Robots",
+        "The Mitchells vs. the Machines"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nearly all the training scans were healthy, so the AI calls everyone healthy. Why?",
+      "options": [
+        "Imbalanced data",
+        "Data poisoning",
+        "Prompt injection",
+        "Model collapse"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "AlphaGo beat a top Go player roughly how long after Deep Blue's chess win?",
+      "options": [
+        "20 years",
+        "5 years",
+        "10 years",
+        "40 years"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lee Sedol managed to win how many games against AlphaGo in their 2016 match?",
+      "options": [
+        "One",
+        "None",
+        "Two",
+        "Three"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lee Sedol's brilliant wedge against AlphaGo is remembered by which move number?",
+      "options": [
+        "78",
+        "37",
+        "42",
+        "101"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Turing's face appears on which British banknote?",
+      "options": [
+        "50 pounds",
+        "5 pounds",
+        "10 pounds",
+        "20 pounds"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hidden text on a web page tricks an AI helper into misbehaving. What is this attack called?",
+      "options": [
+        "Prompt injection",
+        "Phishing",
+        "Brute force",
+        "Data mining"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A neural network with many layers gives us which popular term?",
+      "options": [
+        "Deep learning",
+        "Wide learning",
+        "Big data",
+        "Cloud computing"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "PARRY, a 1972 chatbot, imitated a person with what condition?",
+      "options": [
+        "Paranoia",
+        "Amnesia",
+        "Insomnia",
+        "Dyslexia"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "ELIZA's name comes from a flower seller in which play?",
+      "options": [
+        "Pygmalion",
+        "Hamlet",
+        "The Tempest",
+        "A Doll's House"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rosie the robot maid worked for which cartoon family?",
+      "options": [
+        "The Jetsons",
+        "The Flintstones",
+        "The Simpsons",
+        "The Addams Family"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Robot' entered English thanks to a play by which writer?",
+      "options": [
+        "Karel Capek",
+        "Isaac Asimov",
+        "H. G. Wells",
+        "Jules Verne"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The word robot comes from a Czech word linked to what?",
+      "options": [
+        "Forced labour",
+        "Metal man",
+        "Clever toy",
+        "Moving statue"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The word robotics was popularised by which science fiction writer?",
+      "options": [
+        "Isaac Asimov",
+        "Arthur C. Clarke",
+        "Philip K. Dick",
+        "Ray Bradbury"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out: three of these make images, one does not.",
+      "options": [
+        "Whisper",
+        "Midjourney",
+        "Stable Diffusion",
+        "DALL-E"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "OpenAI's Whisper turns what into text?",
+      "options": [
+        "Speech",
+        "Photos",
+        "Handwriting",
+        "Music notes"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which social network did Grok, the xAI chatbot, first arrive on?",
+      "options": [
+        "X",
+        "Reddit",
+        "Instagram",
+        "LinkedIn"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The verb grok, to understand deeply, was invented by which novelist?",
+      "options": [
+        "Robert Heinlein",
+        "Frank Herbert",
+        "William Gibson",
+        "Ray Bradbury"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "SoftBank, the company behind Pepper the robot, is from which country?",
+      "options": [
+        "Japan",
+        "South Korea",
+        "China",
+        "Taiwan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Neural networks were first dreamed up in the 2010s.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Put these chatbots in order, oldest first",
+      "items": [
+        "ELIZA",
+        "ALICE",
+        "Siri",
+        "ChatGPT"
+      ],
+      "level": "hard",
+      "labels": [
+        "Oldest",
+        "Newest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "People argue about when AGI will arrive. What does the G stand for?",
+      "options": [
+        "General",
+        "Generative",
+        "Global",
+        "Genius"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which philosopher's thought experiment has an AI turning the world into paperclips?",
+      "options": [
+        "Nick Bostrom",
+        "Peter Singer",
+        "John Searle",
+        "Daniel Dennett"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Backpropagation helps a neural network do what?",
+      "options": [
+        "Learn from its mistakes",
+        "Copy itself to a backup",
+        "Browse older web pages",
+        "Run without electricity"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Spot, Boston Dynamics' yellow robot, walks like which animal?",
+      "options": [
+        "Dog",
+        "Crab",
+        "Ostrich",
+        "Spider"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Boston Dynamics' Atlas went viral for landing which gym move?",
+      "options": [
+        "Backflip",
+        "Bench press",
+        "Pull-up",
+        "Rope climb"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Boston Dynamics began as a spin-off from which university?",
+      "options": [
+        "MIT",
+        "Stanford",
+        "Carnegie Mellon",
+        "Caltech"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Star Trek: The Next Generation, which android serves on the Enterprise?",
+      "options": [
+        "Data",
+        "Bishop",
+        "Marvin",
+        "Roy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Marvin the Paranoid Android was dreamed up by which author?",
+      "options": [
+        "Douglas Adams",
+        "Terry Pratchett",
+        "Neil Gaiman",
+        "Roald Dahl"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Deckard hunts replicants in rainy Los Angeles. Name the 1982 film.",
+      "options": [
+        "Blade Runner",
+        "The Terminator",
+        "RoboCop",
+        "Logan's Run"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Blade Runner, which test exposes replicants by measuring emotional response?",
+      "options": [
+        "Voight-Kampff",
+        "Rorschach",
+        "Myers-Briggs",
+        "Kobayashi Maru"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tony Stark and Bruce Banner accidentally create which AI villain?",
+      "options": [
+        "Ultron",
+        "Thanos",
+        "Vision",
+        "Loki"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In I, Robot, which central computer decides humans need controlling?",
+      "options": [
+        "VIKI",
+        "HAL",
+        "MOTHER",
+        "GERTY"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "TARS and CASE, the blocky helper robots, travel in which film?",
+      "options": [
+        "Interstellar",
+        "Gravity",
+        "The Martian",
+        "Ad Astra"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "GERTY, a robot with emoji faces, keeps an astronaut company in which film?",
+      "options": [
+        "Moon",
+        "Sunshine",
+        "Passengers",
+        "Solaris"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hugh Jackman trains a boxing robot called Atom in which film?",
+      "options": [
+        "Real Steel",
+        "Chappie",
+        "Logan",
+        "Pacific Rim"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Robin Williams plays an android who wants to be human. The film?",
+      "options": [
+        "Bicentennial Man",
+        "Jumanji",
+        "Flubber",
+        "Toys"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shahid Kapoor falls for Sifra, only to learn she is a robot. Who plays Sifra?",
+      "options": [
+        "Kriti Sanon",
+        "Kiara Advani",
+        "Shraddha Kapoor",
+        "Mrunal Thakur"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chitti's creator, also played by Rajinikanth, is which scientist?",
+      "options": [
+        "Dr Vaseegaran",
+        "Dr Bohra",
+        "Dr Richard",
+        "Dr Shekhar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which rival scientist turns Chitti evil in Enthiran?",
+      "options": [
+        "Dr Bohra",
+        "Dr Vaseegaran",
+        "Pakshi Rajan",
+        "Siva"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the Hindi sitcom Karishma Kaa Karishma, who is Karishma?",
+      "options": [
+        "A robot girl",
+        "A tiny genie",
+        "A ghost child",
+        "A time traveller"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Doraemon, the gadget-pulling robot, is modelled on which animal?",
+      "options": [
+        "Cat",
+        "Bear",
+        "Penguin",
+        "Raccoon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A tiny AI that learns from a bigger one is trained by which method?",
+      "options": [
+        "Distillation",
+        "Evaporation",
+        "Fermentation",
+        "Filtration"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does temperature control in a chatbot?",
+      "options": [
+        "How random its replies are",
+        "How hot its chips get",
+        "How polite its tone is",
+        "How fast it types"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which activation function simply turns every negative number into zero?",
+      "options": [
+        "ReLU",
+        "Sigmoid",
+        "Softmax",
+        "Tanh"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "AI trained on unfair history can repeat that unfairness. What is this called?",
+      "options": [
+        "Bias",
+        "Lag",
+        "Noise",
+        "Drift"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A chatbot's context window is a limit on what?",
+      "options": [
+        "Text it can handle at once",
+        "Users who can log in",
+        "Languages it can speak",
+        "Hours it can stay online"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "GAN, the 2014 idea with two duelling networks, came from which researcher?",
+      "options": [
+        "Ian Goodfellow",
+        "Andrej Karpathy",
+        "Ilya Sutskever",
+        "Andrew Ng"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a GAN, the generator tries to fool which rival?",
+      "options": [
+        "The discriminator",
+        "The transformer",
+        "The encoder",
+        "The optimiser"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A machine must have a body to count as AI.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Google Brain's 2012 network taught itself to spot what in YouTube videos?",
+      "options": [
+        "Cats",
+        "Cars",
+        "Babies",
+        "Footballs"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 1969 book's gloomy maths helped cool interest in early neural nets?",
+      "options": [
+        "Perceptrons",
+        "Cybernetics",
+        "Superintelligence",
+        "Parallel Distributed Processing"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Max Tegmark's book Life 3.0 is about humans living with what?",
+      "options": [
+        "Advanced AI",
+        "Alien visitors",
+        "Endless youth",
+        "Mars colonies"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which co-founder of OpenAI also runs Tesla and SpaceX?",
+      "options": [
+        "Elon Musk",
+        "Sam Altman",
+        "Greg Brockman",
+        "Ilya Sutskever"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "DeepMind co-founder Mustafa Suleyman became AI chief at which giant in 2024?",
+      "options": [
+        "Microsoft",
+        "Apple",
+        "Meta",
+        "Amazon"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Turing's 1936 paper imagined a simple machine reading symbols from what?",
+      "options": [
+        "An endless tape",
+        "A pack of cards",
+        "A spinning drum",
+        "A glowing screen"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Alan Turing lived to see Deep Blue beat Kasparov.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Turing worked on wartime codes at which country house?",
+      "options": [
+        "Bletchley Park",
+        "Chequers",
+        "Blenheim Palace",
+        "Hatfield House"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Computing's top prize, nicknamed its Nobel, honours whom?",
+      "options": [
+        "Alan Turing",
+        "Ada Lovelace",
+        "Charles Babbage",
+        "Grace Hopper"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "At noughts and crosses, a perfect computer player can always avoid losing.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "AlphaZero mastered Go, shogi and which other game?",
+      "options": [
+        "Chess",
+        "Poker",
+        "Bridge",
+        "Scrabble"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "DeepMind's AlphaStar reached Grandmaster level in which video game?",
+      "options": [
+        "StarCraft II",
+        "Dota 2",
+        "League of Legends",
+        "Counter-Strike"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "OpenAI Five was a team of bots that beat champions at which game?",
+      "options": [
+        "Dota 2",
+        "StarCraft II",
+        "Fortnite",
+        "Valorant"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these DeepMind systems, earliest first",
+      "items": [
+        "AlphaGo",
+        "AlphaZero",
+        "AlphaFold 2"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which free chess engine is far stronger than any human today?",
+      "options": [
+        "Stockfish",
+        "Catfish",
+        "Swordfish",
+        "Jellyfish"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "AI defeated a world Go champion before it defeated a world chess champion.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "DeepMind's early AI learned to play which old console's games, like Breakout?",
+      "options": [
+        "Atari 2600",
+        "Sega Mega Drive",
+        "Game Boy",
+        "PlayStation"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At Breakout, what clever trick did DeepMind's AI discover?",
+      "options": [
+        "Tunnelling behind the bricks",
+        "Pausing before each loss",
+        "Moving two paddles at once",
+        "Hiding the ball off screen"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "After losing in 1997, Kasparov accused the Deep Blue team of what?",
+      "options": [
+        "Human help during a game",
+        "Noise during his turns",
+        "Changing the time limit",
+        "Moving a piece illegally"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ke Jie, beaten by AlphaGo in 2017, comes from which country?",
+      "options": [
+        "China",
+        "Japan",
+        "South Korea",
+        "Taiwan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The documentary AlphaGo follows a match held in which city?",
+      "options": [
+        "Seoul",
+        "Tokyo",
+        "Beijing",
+        "London"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Zero-shot means an AI attempts a task without what?",
+      "options": [
+        "Examples",
+        "Electricity",
+        "Internet",
+        "Memory"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The attention mechanism scores each word against others using queries, keys and what?",
+      "options": [
+        "Values",
+        "Locks",
+        "Labels",
+        "Vectors"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "AI that handles text, pictures and sound together is described as what?",
+      "options": [
+        "Multimodal",
+        "Multilingual",
+        "Multiplayer",
+        "Multicore"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The attention paper's title winks at a love song by which band?",
+      "options": [
+        "The Beatles",
+        "Queen",
+        "ABBA",
+        "The Rolling Stones"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did the original transformer paper mainly test itself on?",
+      "options": [
+        "Translating languages",
+        "Driving cars",
+        "Playing Go",
+        "Folding proteins"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "word2vec made which royal sum famous: king minus man plus woman equals?",
+      "options": [
+        "Queen",
+        "Princess",
+        "Empress",
+        "Duchess"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A famous 2018 Google language model shares its name with which Sesame Street pal?",
+      "options": [
+        "Bert",
+        "Ernie",
+        "Grover",
+        "Oscar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The P in GPT means the model was trained beforehand. What is the word?",
+      "options": [
+        "Pre-trained",
+        "Programmed",
+        "Predictive",
+        "Processed"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An embedding turns a word into what?",
+      "options": [
+        "A list of numbers",
+        "A small picture",
+        "A short sound clip",
+        "A secret password"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Learning from raw, untagged data by finding its patterns is called what?",
+      "options": [
+        "Unsupervised learning",
+        "Supervised learning",
+        "Reinforcement learning",
+        "Imitation learning"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Point your camera at a plant and which Google tool names it?",
+      "options": [
+        "Lens",
+        "Maps",
+        "Keep",
+        "Meet"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Clippy, the eager Office assistant, took what form?",
+      "options": [
+        "A paperclip",
+        "A stapler",
+        "A pencil",
+        "A sticky note"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cortana, Microsoft's old assistant, was named after a character from which game?",
+      "options": [
+        "Halo",
+        "Portal",
+        "Mass Effect",
+        "Half-Life"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "GLaDOS, the sarcastic AI who promises cake, runs the labs in which game?",
+      "options": [
+        "Portal",
+        "Half-Life",
+        "BioShock",
+        "System Shock"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "SmarterChild chatted with teens in the early 2000s on which app?",
+      "options": [
+        "AOL Instant Messenger",
+        "WhatsApp",
+        "Facebook Messenger",
+        "BlackBerry Messenger"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "AI detectors can prove with certainty that a student used ChatGPT.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 2023, US lawyers were fined for filing what, courtesy of ChatGPT?",
+      "options": [
+        "Fake court cases",
+        "A love poem",
+        "Secret client files",
+        "A blank document"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Pope in a stylish white puffer jacket fooled the internet in 2023. How was it made?",
+      "options": [
+        "With an AI image tool",
+        "By a film costume team",
+        "With a lookalike actor",
+        "By a wax museum"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "That viral puffer jacket Pope picture was created using which tool?",
+      "options": [
+        "Midjourney",
+        "DALL-E",
+        "Stable Diffusion",
+        "Adobe Firefly"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "ChatGPT's voice Sky was pulled in 2024 for sounding like which star?",
+      "options": [
+        "Scarlett Johansson",
+        "Emma Stone",
+        "Anne Hathaway",
+        "Jennifer Lawrence"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Hollywood writers went on strike in 2023. AI limits were one demand.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country's startup is behind the chatbot DeepSeek?",
+      "options": [
+        "China",
+        "India",
+        "Singapore",
+        "South Korea"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country temporarily blocked ChatGPT in 2023 over privacy worries?",
+      "options": [
+        "Italy",
+        "Spain",
+        "Germany",
+        "Greece"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mistral, the AI company named after a wind, is based in which country?",
+      "options": [
+        "France",
+        "Spain",
+        "Canada",
+        "Switzerland"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Meta's open family of AI models is named after which animal?",
+      "options": [
+        "Llama",
+        "Falcon",
+        "Orca",
+        "Panda"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apple's voice assistant answers to which name?",
+      "options": [
+        "Siri",
+        "Bixby",
+        "Alexa",
+        "Cortana"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "MuZero went beyond AlphaZero because it was never told what?",
+      "options": [
+        "The rules of the games",
+        "The names of its rivals",
+        "The size of the board",
+        "The number of players"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Uncanny valley describes our reaction to robots that look what?",
+      "options": [
+        "Almost human",
+        "Too tiny",
+        "Very old",
+        "Like animals"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who proposed the uncanny valley idea in 1970?",
+      "options": [
+        "Masahiro Mori",
+        "Hiroshi Ishiguro",
+        "Osamu Tezuka",
+        "Shigeru Miyamoto"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Moravec's paradox says what is surprisingly hard for robots?",
+      "options": [
+        "Walking like a toddler",
+        "Multiplying big numbers",
+        "Playing chess well",
+        "Remembering long lists"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Self-driving taxis from Waymo belong to the same parent as which company?",
+      "options": [
+        "Google",
+        "Apple",
+        "Amazon",
+        "Tesla"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The DARPA Grand Challenge of 2004 raced driverless cars across what?",
+      "options": [
+        "A desert",
+        "A frozen lake",
+        "A rainforest",
+        "An airport"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "No car finished the first DARPA Grand Challenge in 2004.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "NASA's Perseverance rover steers itself around rocks on which world?",
+      "options": [
+        "Mars",
+        "The Moon",
+        "Venus",
+        "Titan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shakey, a pioneering mobile robot, was built by a lab in which US state?",
+      "options": [
+        "California",
+        "Texas",
+        "New York",
+        "Massachusetts"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What job do robots like da Vinci help with?",
+      "options": [
+        "Surgery",
+        "Farming",
+        "Painting",
+        "Teaching"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Unimate, the first industrial robot, went to work at which carmaker?",
+      "options": [
+        "General Motors",
+        "Ford",
+        "Toyota",
+        "Volkswagen"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Robots at Amazon's warehouses mainly started out by moving what?",
+      "options": [
+        "Shelves of goods",
+        "Delivery trucks",
+        "Office chairs",
+        "Customers' trolleys"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kismet, a robot head with big ears and lips, was built to show what?",
+      "options": [
+        "Emotions",
+        "Chess moves",
+        "Weather reports",
+        "Magic tricks"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Teaching a ready-made AI model extra skills with your own examples is called what?",
+      "options": [
+        "Fine-tuning",
+        "Beta testing",
+        "Overclocking",
+        "Rebooting"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Google designed its own chip for AI work. What is it called?",
+      "options": [
+        "TPU",
+        "GPU",
+        "CPU",
+        "NPU"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In TPU, the AI chip, what does the T stand for?",
+      "options": [
+        "Tensor",
+        "Turing",
+        "Token",
+        "Thread"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Leather jacket fan Jensen Huang leads which AI chip giant?",
+      "options": [
+        "Nvidia",
+        "Intel",
+        "AMD",
+        "Qualcomm"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nvidia first made its name selling chips to which crowd?",
+      "options": [
+        "Gamers",
+        "Bankers",
+        "Astronauts",
+        "Filmgoers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "CUDA, a favourite of AI developers, comes from which company?",
+      "options": [
+        "Nvidia",
+        "Google",
+        "AMD",
+        "Microsoft"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "PyTorch, a toolkit for building AI, first came from which company?",
+      "options": [
+        "Facebook",
+        "Google",
+        "Amazon",
+        "IBM"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which programming language is most associated with building AI models?",
+      "options": [
+        "Python",
+        "PHP",
+        "COBOL",
+        "Swift"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "John McCarthy created which programming language, long a favourite in AI labs?",
+      "options": [
+        "Lisp",
+        "Prolog",
+        "Fortran",
+        "Smalltalk"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hugging Face, the hub for sharing AI models, took its name from what?",
+      "options": [
+        "An emoji",
+        "A soft toy",
+        "A comic strip",
+        "A children's song"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "AI helps your email app catch junk messages. What are these messages called?",
+      "options": [
+        "Spam",
+        "Cookies",
+        "Malware",
+        "Cache"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Netflix once offered a million dollars to anyone who could improve what?",
+      "options": [
+        "Movie recommendations",
+        "Video streaming speed",
+        "Subtitle translations",
+        "Password security"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your phone unlocks by looking at you. Which AI skill is at work?",
+      "options": [
+        "Facial recognition",
+        "Speech synthesis",
+        "Machine translation",
+        "Route planning"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do airports in India use DigiYatra's face scans for?",
+      "options": [
+        "Paperless entry",
+        "Seat upgrades",
+        "Baggage weighing",
+        "Meal orders"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Farmers can chat with Kisan e-Mitra, an Indian government AI bot, about which scheme?",
+      "options": [
+        "PM-KISAN",
+        "Ayushman Bharat",
+        "Ujjwala Yojana",
+        "Digital Locker"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India hosted a global AI Impact Summit in February 2026 in which city?",
+      "options": [
+        "New Delhi",
+        "Bengaluru",
+        "Hyderabad",
+        "Mumbai"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sarvam AI, a startup building models for Indian languages, is based in which city?",
+      "options": [
+        "Bengaluru",
+        "Pune",
+        "Chennai",
+        "Jaipur"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Raj Reddy, an Indian-born AI pioneer, won which famous computing prize?",
+      "options": [
+        "Turing Award",
+        "Fields Medal",
+        "Abel Prize",
+        "Booker Prize"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Raj Reddy is best known for early work in which area?",
+      "options": [
+        "Speech recognition",
+        "Chess engines",
+        "Robot surgery",
+        "Image generation"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ashish Vaswani, first name on the transformer paper, studied where in India?",
+      "options": [
+        "BIT Mesra",
+        "IIT Bombay",
+        "BITS Pilani",
+        "NIT Trichy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What made Sana, a news anchor Aaj Tak introduced in 2023, unusual?",
+      "options": [
+        "She was AI-generated",
+        "She spoke in Sanskrit",
+        "She was ten years old",
+        "She sang the headlines"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Manav, a 3D-printed humanoid robot, was developed in which country?",
+      "options": [
+        "India",
+        "Japan",
+        "Iran",
+        "Vietnam"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Kalki 2898 AD, Bujji is the trusty companion of which character?",
+      "options": [
+        "Bhairava",
+        "Ashwatthama",
+        "Kaali",
+        "Yaskin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Robot, the Hindi title of Enthiran, who plays Sana?",
+      "options": [
+        "Aishwarya Rai",
+        "Amy Jackson",
+        "Deepika Padukone",
+        "Shriya Saran"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Amy Jackson plays Nila in 2.0. What is Nila?",
+      "options": [
+        "A humanoid robot",
+        "A bird scientist",
+        "A phone engineer",
+        "A news anchor"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Pixar robot spends his days squashing rubbish into neat cubes?",
+      "options": [
+        "WALL-E",
+        "EVE",
+        "BURN-E",
+        "MO"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "AUTO, the autopilot that refuses to return to Earth, is the villain of which film?",
+      "options": [
+        "WALL-E",
+        "Passengers",
+        "Elysium",
+        "Oblivion"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What kind of insect keeps WALL-E company on Earth?",
+      "options": [
+        "Cockroach",
+        "Cricket",
+        "Ladybird",
+        "Beetle"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A giant metal robot chooses to be Superman for a boy named Hogarth. Which film?",
+      "options": [
+        "The Iron Giant",
+        "Robots",
+        "Big Hero 6",
+        "Astro Boy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A shipwrecked robot raises a gosling in which 2024 animated film?",
+      "options": [
+        "The Wild Robot",
+        "Robot Dreams",
+        "Ron's Gone Wrong",
+        "Next Gen"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Roz, a robot washed up on an island, learns to speak with whom?",
+      "options": [
+        "Animals",
+        "Pirates",
+        "Mermaids",
+        "Trees"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which killer doll, built as a child's AI companion, dances down a corridor in a 2022 film?",
+      "options": [
+        "M3GAN",
+        "Annabelle",
+        "Chucky",
+        "Brahms"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Optimus Prime leads which team of good robots?",
+      "options": [
+        "Autobots",
+        "Decepticons",
+        "Cylons",
+        "Sentinels"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Arnold Schwarzenegger's classic Terminator is which model?",
+      "options": [
+        "T-800",
+        "T-1000",
+        "T-X",
+        "T-3000"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The T-1000 in Terminator 2 is made of what?",
+      "options": [
+        "Liquid metal",
+        "Carbon fibre",
+        "Glass",
+        "Living wood"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Westworld's robot hosts were mainly built to bring which setting to life?",
+      "options": [
+        "The Wild West",
+        "Ancient Egypt",
+        "Outer space",
+        "Pirate islands"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Matrix agent multiplies himself to fight Neo?",
+      "options": [
+        "Smith",
+        "Brown",
+        "Jones",
+        "Johnson"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Matrix's sharp-suited Agent Smith is what, really?",
+      "options": [
+        "A computer program",
+        "A cloned human",
+        "A hidden android",
+        "A hacked soldier"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fritz Lang gave cinema one of its first famous robots in which 1927 film?",
+      "options": [
+        "Metropolis",
+        "Nosferatu",
+        "Modern Times",
+        "Frankenstein"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Joi', a hologram companion, loves Ryan Gosling's K in which sequel?",
+      "options": [
+        "Blade Runner 2049",
+        "Tron: Legacy",
+        "Terminator Genisys",
+        "Alien: Covenant"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Do Androids Dream of Electric Sheep? inspired which film?",
+      "options": [
+        "Blade Runner",
+        "Ex Machina",
+        "I, Robot",
+        "Westworld"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who speaks as the unseen operating system Samantha in the film Her?",
+      "options": [
+        "Scarlett Johansson",
+        "Amy Adams",
+        "Rooney Mara",
+        "Emily Blunt"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vision, the android Avenger, falls in love with whom?",
+      "options": [
+        "Wanda",
+        "Natasha",
+        "Gamora",
+        "Carol"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which AI replaces J.A.R.V.I.S. in Tony Stark's suits?",
+      "options": [
+        "F.R.I.D.A.Y.",
+        "E.D.I.T.H.",
+        "K.A.R.E.N.",
+        "H.E.R.B.I.E."
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Mission: Impossible Dead Reckoning, the rogue AI villain is known by what name?",
+      "options": [
+        "The Entity",
+        "The Syndicate",
+        "The Oracle",
+        "The Architect"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "WOPR, a military computer, learns nuclear war cannot be won in which 1983 film?",
+      "options": [
+        "WarGames",
+        "Tron",
+        "Short Circuit",
+        "Brazil"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A military computer realises nuclear war is pointless after playing itself at what, in a 1983 film?",
+      "options": [
+        "Tic-tac-toe",
+        "Checkers",
+        "Hangman",
+        "Snakes and ladders"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "KITT, the witty talking car, belongs to which TV series?",
+      "options": [
+        "Knight Rider",
+        "Airwolf",
+        "The A-Team",
+        "MacGyver"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Iron Man-loving tech boss named his home AI Jarvis in 2016?",
+      "options": [
+        "Mark Zuckerberg",
+        "Jeff Bezos",
+        "Bill Gates",
+        "Tim Cook"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Asimov's famous robot rules began with how many laws?",
+      "options": [
+        "Three",
+        "Two",
+        "Five",
+        "Ten"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Asimov later added a higher law protecting humanity. What did he number it?",
+      "options": [
+        "Zeroth",
+        "Fourth",
+        "Tenth",
+        "Minus one"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A robot must obey human orders under Asimov's Second Law, except when?",
+      "options": [
+        "It would harm a human",
+        "It is running on low power",
+        "It has a better idea",
+        "It is off duty"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Every real robot is legally required to follow Asimov's laws.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The term robot is only used for machines shaped like humans.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Today's AI models were trained partly on text gathered from the public web.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "AI can write computer code.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Machine learning is one branch of artificial intelligence.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A chatbot usually writes its reply a small chunk at a time.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Turing wrote a chess program before any computer could run it, so he played its moves by hand.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Large neural networks can be so complex that even their makers cannot fully explain an answer.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these robots by first appearance, earliest first",
+      "items": [
+        "Metropolis robot Maria",
+        "R2-D2",
+        "The Terminator",
+        "WALL-E"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these OpenAI models, oldest first",
+      "items": [
+        "GPT-2",
+        "GPT-3",
+        "GPT-4"
+      ],
+      "level": "medium",
+      "labels": [
+        "Oldest",
+        "Newest"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these assistants by arrival, oldest first",
+      "items": [
+        "Clippy",
+        "Siri",
+        "Alexa",
+        "Google Assistant"
+      ],
+      "level": "hard",
+      "labels": [
+        "Oldest",
+        "Newest"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Smallest to largest: arrange these AI ideas",
+      "items": [
+        "Large language models",
+        "Deep learning",
+        "Machine learning",
+        "Artificial intelligence"
+      ],
+      "level": "medium",
+      "labels": [
+        "Narrowest",
+        "Broadest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "OpenAI held back the full version of which model in 2019, fearing misuse?",
+      "options": [
+        "GPT-2",
+        "GPT-3",
+        "DALL-E",
+        "Codex"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "GitHub Copilot was built to help people do what?",
+      "options": [
+        "Write code",
+        "Fly drones",
+        "Plan holidays",
+        "Edit photos"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Coding by simply telling an AI what you want got which nickname in 2025?",
+      "options": [
+        "Vibe coding",
+        "Mood coding",
+        "Lazy coding",
+        "Ghost coding"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who coined the phrase vibe coding?",
+      "options": [
+        "Andrej Karpathy",
+        "Sam Altman",
+        "Linus Torvalds",
+        "Andrew Ng"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Andrew Ng taught millions about machine learning through which platform he co-founded?",
+      "options": [
+        "Coursera",
+        "Udemy",
+        "Khan Academy",
+        "edX"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sora, launched by OpenAI, was built to generate what?",
+      "options": [
+        "Videos",
+        "Voices",
+        "Spreadsheets",
+        "Logos"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "People turned photos into Studio Ghibli style art in 2025 using which chatbot?",
+      "options": [
+        "ChatGPT",
+        "Alexa",
+        "Siri",
+        "Cleverbot"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Suno is an AI tool popular for making what?",
+      "options": [
+        "Songs",
+        "Presentations",
+        "Passport photos",
+        "Maps"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "AI-made junk flooding social feeds has earned which nickname?",
+      "options": [
+        "Slop",
+        "Mush",
+        "Fluff",
+        "Crumbs"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chatbots famously miscounted a letter in which fruit's name?",
+      "options": [
+        "Strawberry",
+        "Pineapple",
+        "Banana",
+        "Raspberry"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A 2021 paper mockingly compared language models to which bird?",
+      "options": [
+        "Parrot",
+        "Crow",
+        "Mynah",
+        "Owl"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Garbage in, garbage out' warns AI builders about what?",
+      "options": [
+        "Bad data",
+        "Weak batteries",
+        "Old screens",
+        "Slow typing"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A set of step-by-step instructions a computer follows is called what?",
+      "options": [
+        "Algorithm",
+        "Archive",
+        "Avatar",
+        "Antenna"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which AI method reaches answers by a branching flowchart of questions?",
+      "options": [
+        "Decision tree",
+        "Diffusion",
+        "Voice cloning",
+        "Backpropagation"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The confusion matrix is used to measure what?",
+      "options": [
+        "A classifier's mistakes",
+        "A robot's walking speed",
+        "A chatbot's mood",
+        "A chip's temperature"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your boss's genuine email lands in spam. What has the filter made?",
+      "options": [
+        "A false positive",
+        "A false negative",
+        "A true positive",
+        "A true negative"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "AI that can plan steps and use tools for you is often called an AI what?",
+      "options": [
+        "Agent",
+        "Oracle",
+        "Avatar",
+        "Mascot"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "MCP, a way to plug AI into outside tools, was introduced by which company?",
+      "options": [
+        "Anthropic",
+        "OpenAI",
+        "Google",
+        "Meta"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Asking a model to work through a problem step by step is known as chain of what?",
+      "options": [
+        "Thought",
+        "Command",
+        "Custody",
+        "Events"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "RLHF improves chatbots using feedback from whom?",
+      "options": [
+        "Humans",
+        "Other robots",
+        "Search engines",
+        "Satellites"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shrinking a model by storing its numbers less precisely is called what?",
+      "options": [
+        "Quantisation",
+        "Distillation",
+        "Augmentation",
+        "Annotation"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Flipping and cropping photos to get more training examples is called data what?",
+      "options": [
+        "Augmentation",
+        "Encryption",
+        "Compression",
+        "Migration"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do AI trainers call one full pass through the training data?",
+      "options": [
+        "Epoch",
+        "Era",
+        "Orbit",
+        "Innings"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gradient descent is often compared to doing what in fog?",
+      "options": [
+        "Walking down a hill",
+        "Sailing to an island",
+        "Climbing a ladder",
+        "Crossing a bridge"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "CNNs, used in AI, shine at which kind of data?",
+      "options": [
+        "Images",
+        "Tax records",
+        "Phone numbers",
+        "Passwords"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The C in CNN, the image-reading network, stands for what?",
+      "options": [
+        "Convolutional",
+        "Computational",
+        "Cognitive",
+        "Connected"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the LSTM network, what does the M stand for?",
+      "options": [
+        "Memory",
+        "Model",
+        "Machine",
+        "Matrix"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ameca, famous for its lifelike facial expressions, was built in which country?",
+      "options": [
+        "United Kingdom",
+        "United States",
+        "Japan",
+        "Germany"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tesla's humanoid robot shares its name with a Transformers hero. Which?",
+      "options": [
+        "Optimus",
+        "Bumblebee",
+        "Ironhide",
+        "Jazz"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sophia the robot's face was partly inspired by which film star?",
+      "options": [
+        "Audrey Hepburn",
+        "Marilyn Monroe",
+        "Grace Kelly",
+        "Ingrid Bergman"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Unitree robots danced with hankies at China's 2025 gala for which festival?",
+      "options": [
+        "Spring Festival",
+        "Mid-Autumn Festival",
+        "Dragon Boat Festival",
+        "Lantern Festival"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Japan's quirky Henn na Hotel became famous for its staff being what?",
+      "options": [
+        "Robots",
+        "Retired actors",
+        "Schoolchildren",
+        "Trained monkeys"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is a cobot?",
+      "options": [
+        "A robot that works beside people",
+        "A robot that makes other robots",
+        "A robot that swims underwater",
+        "A robot controlled by thought"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A flying robot used for wedding videos and crop spraying is called a what?",
+      "options": [
+        "Drone",
+        "Rover",
+        "Probe",
+        "Glider"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Google DeepMind's robot arm reached amateur level at which sport in 2024?",
+      "options": [
+        "Table tennis",
+        "Badminton",
+        "Tennis",
+        "Squash"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Demis Hassabis was a child prodigy at which game?",
+      "options": [
+        "Chess",
+        "Scrabble",
+        "Go",
+        "Bridge"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before AI fame, Demis Hassabis helped design which 1994 video game?",
+      "options": [
+        "Theme Park",
+        "SimCity",
+        "Age of Empires",
+        "Lemmings"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 2024 Chemistry Nobel rewarded AI work on which molecules?",
+      "options": [
+        "Proteins",
+        "Plastics",
+        "Sugars",
+        "Vitamins"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Geoffrey Hinton quit which company in 2023 to speak freely about AI risks?",
+      "options": [
+        "Google",
+        "Microsoft",
+        "OpenAI",
+        "Meta"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which British mathematician and wartime codebreaker coined the phrase intelligence explosion?",
+      "options": [
+        "I. J. Good",
+        "Alan Turing",
+        "Max Newman",
+        "Gordon Welchman"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The singularity describes a future when AI does what?",
+      "options": [
+        "Outgrows human intelligence",
+        "Runs out of electricity",
+        "Merges into one website",
+        "Stops learning new things"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ray Kurzweil, the AI futurist, called his famous 2005 book The Singularity Is what?",
+      "options": [
+        "Near",
+        "Here",
+        "Coming",
+        "Late"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ada Lovelace doubted machines could do what, a view Turing later argued with?",
+      "options": [
+        "Originate ideas",
+        "Add big numbers",
+        "Print tables",
+        "Follow orders"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Logic Theorist, a 1956 program, was built to do what?",
+      "options": [
+        "Prove maths theorems",
+        "Play checkers",
+        "Translate Russian",
+        "Compose music"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "AARON, Harold Cohen's long-running program, was known for making what?",
+      "options": [
+        "Paintings",
+        "Poems",
+        "Jokes",
+        "Perfumes"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The AI portrait sold by Christie's in 2018 showed which fictional man?",
+      "options": [
+        "Edmond de Belamy",
+        "Dorian Gray",
+        "Jay Gatsby",
+        "Victor Frankenstein"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 2022, an AI image won a prize at a state fair in which US state?",
+      "options": [
+        "Colorado",
+        "Texas",
+        "Ohio",
+        "Iowa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Blake Lemoine claimed in 2022 that which Google AI had feelings?",
+      "options": [
+        "LaMDA",
+        "BERT",
+        "AlphaGo",
+        "Duplex"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Google Duplex wowed crowds in 2018 by doing what over the phone?",
+      "options": [
+        "Booking a haircut",
+        "Singing a duet",
+        "Ordering a taxi",
+        "Reading the news"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Black Mirror's Be Right Back, a grieving woman uses AI to recreate whom?",
+      "options": [
+        "Her partner",
+        "Her mother",
+        "Her child",
+        "Her boss"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "BharatGPT's Indian language model Hanooman is named after a god who carried what?",
+      "options": [
+        "A mountain",
+        "A conch",
+        "A flute",
+        "A trident"
+      ],
+      "level": "easy"
+    }
+  ]
+}

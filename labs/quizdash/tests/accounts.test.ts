@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import { Accounts, verifyApple, APPLE_ISSUER, routeAccounts } from '../src/accounts'
 import { Challenges } from '../src/challenges'
+import { bank } from './bank'
 import { issue, verify } from '../src/session'
 import { sqlite } from '../src/sqlite'
 
@@ -33,7 +34,7 @@ test('Apple identity tokens: valid ones pass, tampered or foreign ones fail', as
 test('sign in creates one account, moves guest challenges, syncs profile, deletes cleanly', async () => {
   const db = sqlite()
   const accounts = new Accounts(db, secret, keys, () => now)
-  const challenges = new Challenges(db, () => now)
+  const challenges = new Challenges(db, bank, () => now)
   const guest = await issue(secret, now)
   const { id } = await challenges.create(guest.device, { mode: 'friend', topic: 'flags', size: 5 })
 

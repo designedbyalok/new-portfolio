@@ -53,7 +53,9 @@ if (import.meta.main) {
   const total = packs.reduce((n, p) => n + p.questions.length, 0)
   console.log(`Validated ${packs.length} topics, ${total} questions. Reading ${where}.`)
 
-  const result = await sync(target, packs, { dryRun: values['dry-run'], maxWrites,
+  // macOS has no 128 KB cap on one argument, so fewer and larger Wrangler calls work there.
+  const chunk = process.platform === 'darwin' ? { bytes: 400000, rows: 2500 } : undefined
+  const result = await sync(target, packs, { dryRun: values['dry-run'], maxWrites, chunk,
     allowMassRemoval: values['allow-mass-removal'], log: console.log })
   const sum = (field: 'added' | 'edited' | 'removed') => result.changes.reduce((n, c) => n + c[field], 0)
   console.log(`${sum('added')} added, ${sum('edited')} edited, ${sum('removed')} removed. ` +

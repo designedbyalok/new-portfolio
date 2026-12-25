@@ -1,0 +1,2600 @@
+{
+  "id": "weather",
+  "title": "Weather and Earth",
+  "category": "Science",
+  "color": "#7ccf5a",
+  "intro": "From monsoon clouds to sleeping volcanoes, see how well you know your wild planet.",
+  "examples": [
+    [
+      "Which gas makes up most of the air we breathe?",
+      "Nitrogen"
+    ],
+    [
+      "What do we call a scientist who studies the weather?",
+      "Meteorologist"
+    ],
+    [
+      "Which instrument measures air pressure?",
+      "Barometer"
+    ]
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Monsoon_of_South_Asia",
+    "https://mausam.imd.gov.in/",
+    "https://cloudatlas.wmo.int/",
+    "https://www.usgs.gov/programs/earthquake-hazards",
+    "https://volcano.si.edu/"
+  ],
+  "keywords": [
+    "weather",
+    "monsoon",
+    "cyclone",
+    "earthquake",
+    "volcano",
+    "clouds"
+  ],
+  "cover": "art/weather.webp",
+  "credit": "Cloud with lightning and rain (Fluent Emoji 3D) by Microsoft Corporation (MIT)",
+  "questions": [
+    {
+      "kind": "choice",
+      "prompt": "Tall, dark and carrying thunder. Which cloud should send you running indoors?",
+      "options": [
+        "Cumulonimbus",
+        "Cirrostratus",
+        "Altocumulus",
+        "Stratocumulus"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which coastal state usually welcomes the southwest monsoon onto mainland India first?",
+      "options": [
+        "Kerala",
+        "Goa",
+        "Tamil Nadu",
+        "Karnataka"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The calmest part of a cyclone is which part?",
+      "options": [
+        "Eye",
+        "Eyewall",
+        "Rainband",
+        "Outer edge"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A seismograph is the tool for recording what?",
+      "options": [
+        "Ground shaking",
+        "Wind speed",
+        "Air pressure",
+        "Ocean depth"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Molten rock is magma underground. What is it called once it reaches the surface?",
+      "options": [
+        "Lava",
+        "Basalt",
+        "Obsidian",
+        "Pumice"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A pumice stone from the bathroom shelf began life where?",
+      "options": [
+        "A volcano",
+        "A coral reef",
+        "A glacier",
+        "A river bed"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian state holds the villages famous as the wettest places on Earth?",
+      "options": [
+        "Meghalaya",
+        "Assam",
+        "Kerala",
+        "Sikkim"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What gives Earth its seasons?",
+      "options": [
+        "The tilt of its axis",
+        "Its distance from the Sun",
+        "The pull of the Moon",
+        "The speed of its spin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Blue light bounces around the air far more than red. Which everyday sight does that explain?",
+      "options": [
+        "A blue daytime sky",
+        "A double rainbow",
+        "Forked lightning",
+        "Morning fog"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Thin, white and wispy like a horse's tail. Name the cloud.",
+      "options": [
+        "Cirrus",
+        "Stratus",
+        "Cumulus",
+        "Nimbostratus"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chennai gets most of its rain from which system?",
+      "options": [
+        "Northeast monsoon",
+        "Southwest monsoon",
+        "Western disturbances",
+        "Mango showers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hurricane, typhoon, cyclone: what really separates the three names?",
+      "options": [
+        "Where the storm forms",
+        "How fast it spins",
+        "How much it rains",
+        "How long it lasts"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On the surface directly above where an earthquake starts, you are standing on the what?",
+      "options": [
+        "Epicentre",
+        "Hypocentre",
+        "Fault plane",
+        "Mantle"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's only confirmed active volcano rises from which sea?",
+      "options": [
+        "Andaman Sea",
+        "Arabian Sea",
+        "Laccadive Sea",
+        "Gulf of Mannar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Taj Mahal is clad in a rock that used to be limestone. Which rock?",
+      "options": [
+        "Marble",
+        "Granite",
+        "Sandstone",
+        "Slate"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The hottest air temperature on the official record books, 56.7°C, was measured in which place?",
+      "options": [
+        "Death Valley",
+        "Sahara Desert",
+        "Thar Desert",
+        "Dubai"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Earth is closest to the Sun in which month?",
+      "options": [
+        "January",
+        "June",
+        "March",
+        "September"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "To spot a rainbow in the evening, where should the Sun be?",
+      "options": [
+        "Behind you",
+        "In front of you",
+        "Directly overhead",
+        "Hidden below the horizon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Fog is basically a cloud touching the ground.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mango showers in Kerala and Karnataka arrive in which season?",
+      "options": [
+        "Just before the monsoon",
+        "Peak monsoon",
+        "Deep winter",
+        "Just after Diwali"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cyclones in India's neighbourhood borrow names from lists supplied by whom?",
+      "options": [
+        "Countries of the region",
+        "School contests in India",
+        "Ship captains",
+        "United Nations staff in New York"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "P waves, S waves, surface waves. Which reach a seismograph first?",
+      "options": [
+        "P waves",
+        "S waves",
+        "Love waves",
+        "Rayleigh waves"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which city was buried by Mount Vesuvius in AD 79?",
+      "options": [
+        "Pompeii",
+        "Athens",
+        "Carthage",
+        "Troy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shiny, black and glassy, and once chipped into arrowheads. Which volcanic rock?",
+      "options": [
+        "Obsidian",
+        "Basalt",
+        "Slate",
+        "Coal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The coldest natural air temperature ever measured by a thermometer came from which continent?",
+      "options": [
+        "Antarctica",
+        "Asia",
+        "North America",
+        "Europe"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "When Delhi sweats through June, what season is it in Sydney?",
+      "options": [
+        "Winter",
+        "Summer",
+        "Spring",
+        "Autumn"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On Mars, a sunset has an unusual glow near the Sun. What colour?",
+      "options": [
+        "Blue",
+        "Green",
+        "Purple",
+        "Deep red"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Flat, grey and covering the sky like a bedsheet. Which cloud family?",
+      "options": [
+        "Stratus",
+        "Cirrus",
+        "Cumulus",
+        "Cumulonimbus"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these clouds by usual height, lowest first",
+      "items": [
+        "Stratus",
+        "Altocumulus",
+        "Cirrus"
+      ],
+      "level": "hard",
+      "labels": [
+        "Lowest",
+        "Highest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "The word monsoon traces back to an Arabic word for what?",
+      "options": [
+        "Season",
+        "Ocean",
+        "Blessing",
+        "Thunder"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Odisha was hit by a super cyclone in which year, still remembered as a turning point?",
+      "options": [
+        "1999",
+        "1984",
+        "2008",
+        "1977"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 2001 Republic Day earthquake devastated which Gujarat region?",
+      "options": [
+        "Kutch",
+        "Saurashtra",
+        "Surat",
+        "Dang"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mount Fuji belongs to which type of volcano?",
+      "options": [
+        "Stratovolcano",
+        "Shield volcano",
+        "Cinder cone",
+        "Lava dome"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out by how it forms.",
+      "options": [
+        "Sandstone",
+        "Granite",
+        "Basalt",
+        "Obsidian"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mawsynram's great wet rival, once the more famous of the two, is which town?",
+      "options": [
+        "Cherrapunji",
+        "Shillong",
+        "Agumbe",
+        "Mahabaleshwar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How long is a day at the North Pole in midsummer?",
+      "options": [
+        "24 hours of light",
+        "About 18 hours of light",
+        "Exactly 12 hours of light",
+        "About 6 hours of light"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why does a sunset look red?",
+      "options": [
+        "Blue light is scattered away",
+        "Air gets hotter at dusk",
+        "The Sun cools slightly",
+        "Oceans reflect warm light"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Saucer clouds over mountains get mistaken for UFOs. What are they called?",
+      "options": [
+        "Lenticular",
+        "Mammatus",
+        "Noctilucent",
+        "Undulatus"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Winter rain over north India is often brought by western disturbances. Where do these systems start?",
+      "options": [
+        "Mediterranean region",
+        "Bay of Bengal",
+        "South China Sea",
+        "Horn of Africa"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tropical cyclones almost never form right on the equator because what is too weak there?",
+      "options": [
+        "Coriolis effect",
+        "Sunlight",
+        "Gravity",
+        "Ocean salt"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A magnitude 6 quake shakes the ground how much more than a magnitude 5, on the measuring scale?",
+      "options": [
+        "10 times",
+        "2 times",
+        "5 times",
+        "100 times"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hawaii's islands were built mainly by what?",
+      "options": [
+        "Volcanoes",
+        "Coral reefs",
+        "River mud",
+        "Meteor strikes"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The black rock of the Deccan Plateau is mostly which type?",
+      "options": [
+        "Basalt",
+        "Granite",
+        "Limestone",
+        "Marble"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dallol, a ghost settlement famous for record average heat, is in which country?",
+      "options": [
+        "Ethiopia",
+        "Iran",
+        "Kuwait",
+        "Australia"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Equal day and night: what is this event called?",
+      "options": [
+        "Equinox",
+        "Solstice",
+        "Eclipse",
+        "Perihelion"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why do astronauts in orbit see a black sky even in sunlight?",
+      "options": [
+        "No air to scatter light",
+        "The Sun looks dimmer",
+        "Their windows are tinted",
+        "Earth blocks the glow"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A cloud can weigh hundreds of tonnes and still float.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ghanan Ghanan in Lagaan has villagers celebrating the arrival of what?",
+      "options": [
+        "Rain clouds",
+        "Harvest",
+        "Spring",
+        "Tax relief"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cyclones south of the equator spin which way when seen from above?",
+      "options": [
+        "Clockwise",
+        "Anticlockwise",
+        "They do not spin",
+        "Either way, at random"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Ring of Fire surrounds which ocean?",
+      "options": [
+        "Pacific",
+        "Atlantic",
+        "Indian",
+        "Arctic"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Krakatoa's thunderous 1883 eruption happened in which present-day country?",
+      "options": [
+        "Indonesia",
+        "Philippines",
+        "Japan",
+        "Papua New Guinea"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fossils turn up most often in which rock family?",
+      "options": [
+        "Sedimentary",
+        "Igneous",
+        "Metamorphic",
+        "Volcanic glass"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The highest reliable temperature recorded in India, 51°C in 2016, came from which Rajasthan town?",
+      "options": [
+        "Phalodi",
+        "Churu",
+        "Jaisalmer",
+        "Bikaner"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The traditional Indian calendar splits the year into how many ritus?",
+      "options": [
+        "6",
+        "4",
+        "3",
+        "8"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Seen from the Moon's surface, what colour is the daytime sky?",
+      "options": [
+        "Black",
+        "Blue",
+        "Grey",
+        "White"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pouch-like bulges hanging under a storm cloud. What is the name?",
+      "options": [
+        "Mammatus",
+        "Lenticular",
+        "Altostratus",
+        "Contrail"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kalbaisakhi storms rattle which state before the monsoon?",
+      "options": [
+        "West Bengal",
+        "Kerala",
+        "Gujarat",
+        "Punjab"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A cyclone's name for its loud, violent ring of strongest winds?",
+      "options": [
+        "Eyewall",
+        "Eye",
+        "Trough",
+        "Storm surge"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A quake under the sea can trigger which giant waves?",
+      "options": [
+        "Tsunamis",
+        "Spring tides",
+        "Neap tides",
+        "Monsoon swells"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these eruptions, earliest first",
+      "items": [
+        "Vesuvius buries Pompeii",
+        "Tambora",
+        "Krakatoa",
+        "Mount St. Helens"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Heat and pressure turn shale into which rock used for old school writing boards?",
+      "options": [
+        "Slate",
+        "Marble",
+        "Quartzite",
+        "Granite"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Antarctica counts as a desert.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Holi arrives as which season takes over in north India?",
+      "options": [
+        "Spring",
+        "Autumn",
+        "Monsoon",
+        "Winter"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Planes sometimes draw white lines across the sky. What are they mostly made of?",
+      "options": [
+        "Ice crystals",
+        "Engine smoke",
+        "Dust",
+        "Leaked fuel"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Warm water in the tropical Pacific, and worry for Indian farmers. Which climate pattern?",
+      "options": [
+        "El Niño",
+        "La Niña",
+        "Gulf Stream",
+        "Polar vortex"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A cyclone's deadliest threat on a low coast is often not wind but what?",
+      "options": [
+        "Storm surge",
+        "Lightning",
+        "Hail",
+        "Dust"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which part of India falls in seismic Zone V, long marked as the highest risk?",
+      "options": [
+        "The northeast",
+        "Coastal Goa",
+        "Telangana",
+        "Madurai region"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mauna Loa and Kilauea are neighbours on which island?",
+      "options": [
+        "Hawaii (Big Island)",
+        "Java",
+        "Sicily",
+        "Iceland"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do rubies and sapphires share?",
+      "options": [
+        "Both are corundum",
+        "Both are quartz",
+        "Both are carbon",
+        "Both are beryl"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which is the driest non-polar desert on Earth?",
+      "options": [
+        "Atacama",
+        "Gobi",
+        "Kalahari",
+        "Thar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On 21 June the Sun stands straight above which line?",
+      "options": [
+        "Tropic of Cancer",
+        "Equator",
+        "Tropic of Capricorn",
+        "Arctic Circle"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Northern lights are also called what?",
+      "options": [
+        "Aurora borealis",
+        "Aurora australis",
+        "Alpenglow",
+        "Zodiacal light"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Clouds that look like cotton balls on a sunny day are usually which type?",
+      "options": [
+        "Cumulus",
+        "Cirrus",
+        "Stratus",
+        "Nimbostratus"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mumbai sits on the rainy side of the Western Ghats. Pune's drier position is called what?",
+      "options": [
+        "Rain shadow",
+        "Heat island",
+        "Cold front",
+        "Dust bowl"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A tornado and a cyclone are the same thing.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Small shakes that follow a big earthquake are called what?",
+      "options": [
+        "Aftershocks",
+        "Foreshocks",
+        "Tremolos",
+        "Landslips"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Paricutin in Mexico became famous because it did what in 1943?",
+      "options": [
+        "Grew out of a farmer's field",
+        "Erupted under a glacier",
+        "Sank below the sea",
+        "Froze a lake solid"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which is the hardest natural mineral on the Mohs scale?",
+      "options": [
+        "Diamond",
+        "Topaz",
+        "Quartz",
+        "Corundum"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Snow has fallen in the Sahara Desert.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Loo, the harsh summer visitor of north India, is what?",
+      "options": [
+        "A hot dry wind",
+        "A sudden hailstorm",
+        "A thick fog",
+        "A cold sea breeze"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A rare flash seen at the edge of the setting Sun is what colour?",
+      "options": [
+        "Green",
+        "Violet",
+        "White",
+        "Orange"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Electric blue night clouds that glow after sunset, higher than any others, are called what?",
+      "options": [
+        "Noctilucent",
+        "Lenticular",
+        "Nimbostratus",
+        "Altocumulus"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which two branches does the southwest monsoon split into around India?",
+      "options": [
+        "Arabian Sea and Bay of Bengal",
+        "Red Sea and Persian Gulf",
+        "Pacific and Atlantic",
+        "Andaman and South China Sea"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A storm must reach what sustained wind speed for the US to call it a hurricane?",
+      "options": [
+        "119 km/h",
+        "62 km/h",
+        "200 km/h",
+        "250 km/h"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The strongest earthquake ever recorded, magnitude 9.5 in 1960, hit which country?",
+      "options": [
+        "Chile",
+        "Japan",
+        "Indonesia",
+        "Mexico"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Eyjafjallajökull, nightmare of newsreaders, grounded European flights in which year?",
+      "options": [
+        "2010",
+        "2004",
+        "2015",
+        "1999"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Table salt left behind by evaporating seawater forms which rock?",
+      "options": [
+        "Halite",
+        "Gypsum",
+        "Chalk",
+        "Shale"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 2020, a single lightning flash stretched about how far across the southern United States?",
+      "options": [
+        "768 km",
+        "76 km",
+        "248 km",
+        "1,768 km"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which falls first in the calendar year for the northern half of the world?",
+      "options": [
+        "Spring equinox",
+        "Summer solstice",
+        "Autumn equinox",
+        "Winter solstice"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The sky turns yellow-brown over Delhi in May. What is the likeliest cause?",
+      "options": [
+        "Dust from the west",
+        "Volcanic ash",
+        "Sea spray",
+        "Pollen from the hills"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these on the Mohs scale, softest first",
+      "items": [
+        "Talc",
+        "Calcite",
+        "Quartz",
+        "Diamond"
+      ],
+      "level": "hard",
+      "labels": [
+        "Softest",
+        "Hardest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "All rainbows are actually parts of full circles.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lonar Lake in Maharashtra fills a hole punched into basalt by what?",
+      "options": [
+        "A meteorite",
+        "A volcano",
+        "A glacier",
+        "An earthquake"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rain that evaporates before it touches the ground is called what?",
+      "options": [
+        "Virga",
+        "Sleet",
+        "Drizzle",
+        "Graupel"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Hindi film songs, sawan is loved for bringing what?",
+      "options": [
+        "Rain",
+        "Snow",
+        "Falling leaves",
+        "Heat"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "During a cyclone the wind suddenly drops and the sky clears. What should you do?",
+      "options": [
+        "Stay inside, more is coming",
+        "Head out, it is over",
+        "Go down to the beach",
+        "Open every window"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The moment magnitude scale has largely replaced which famous earthquake scale among scientists?",
+      "options": [
+        "Richter",
+        "Beaufort",
+        "Saffir-Simpson",
+        "Fujita"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mount Etna towers over which Italian island?",
+      "options": [
+        "Sicily",
+        "Sardinia",
+        "Capri",
+        "Elba"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Coal is mostly the remains of ancient what?",
+      "options": [
+        "Plants",
+        "Fish",
+        "Dinosaurs",
+        "Shells"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Count the seconds between flash and thunder. What are you estimating?",
+      "options": [
+        "How far the lightning is",
+        "How strong the wind is",
+        "How long rain will last",
+        "How tall the cloud is"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cloud brings long, steady, dull rain instead of a dramatic storm?",
+      "options": [
+        "Nimbostratus",
+        "Cumulonimbus",
+        "Cirrus",
+        "Altocumulus"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The usual textbook date for the monsoon reaching Kerala is around when?",
+      "options": [
+        "1 June",
+        "1 May",
+        "15 July",
+        "15 August"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fani, Amphan and Yaas all came from which stretch of water?",
+      "options": [
+        "Bay of Bengal",
+        "Arabian Sea",
+        "South China Sea",
+        "Persian Gulf"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What are the giant moving slabs of Earth's outer shell called?",
+      "options": [
+        "Tectonic plates",
+        "Magma chambers",
+        "Ice shelves",
+        "Trade belts"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Himalayas rise because the Indian plate is pushing into which plate?",
+      "options": [
+        "Eurasian",
+        "African",
+        "Pacific",
+        "Australian"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A supervolcano sleeps under which famous American national park?",
+      "options": [
+        "Yellowstone",
+        "Yosemite",
+        "Grand Canyon",
+        "Zion"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which rock is light enough to float on water?",
+      "options": [
+        "Pumice",
+        "Basalt",
+        "Granite",
+        "Marble"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian town, called the gateway to Ladakh, is known for savage winter cold?",
+      "options": [
+        "Dras",
+        "Manali",
+        "Gulmarg",
+        "Leh"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's four-month Chaturmas period broadly overlaps with which season?",
+      "options": [
+        "Monsoon",
+        "Winter",
+        "Spring",
+        "Peak summer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why does the sky not look violet, though violet scatters even more than blue?",
+      "options": [
+        "Our eyes see blue better",
+        "Violet is too slow",
+        "Oceans absorb violet",
+        "Clouds block violet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cirrus clouds are made mainly of what?",
+      "options": [
+        "Ice crystals",
+        "Warm droplets",
+        "Dust grains",
+        "Salt spray"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A break in the monsoon means what for most of India's plains?",
+      "options": [
+        "A dry spell mid-season",
+        "The first rains",
+        "A sudden cold wave",
+        "The final retreat"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does the Dvorak technique estimate from satellite pictures?",
+      "options": [
+        "Cyclone strength",
+        "Quake depth",
+        "Volcano age",
+        "Rainbow width"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which quake waves cannot cross Earth's liquid outer core?",
+      "options": [
+        "Shear waves",
+        "Pressure waves",
+        "Sound waves",
+        "Primary waves"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The bowl or opening at the top of a volcano is called what?",
+      "options": [
+        "Crater",
+        "Delta",
+        "Vent shaft",
+        "Moraine"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Red Fort and Humayun's Tomb owe their colour to which stone?",
+      "options": [
+        "Red sandstone",
+        "Red granite",
+        "Laterite",
+        "Pink marble"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The driest valleys on Earth, almost free of ice, sit on which continent?",
+      "options": [
+        "Antarctica",
+        "Africa",
+        "Australia",
+        "Asia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The shortest day of the year in India falls in which month?",
+      "options": [
+        "December",
+        "January",
+        "November",
+        "February"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these sky sights needs both sunshine and water droplets?",
+      "options": [
+        "Rainbow",
+        "Aurora",
+        "Meteor shower",
+        "Eclipse"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mist and fog differ mainly in what?",
+      "options": [
+        "How far you can see",
+        "Their colour",
+        "Their smell",
+        "The time of day"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Agumbe, nicknamed the Cherrapunji of the South, lies in which state?",
+      "options": [
+        "Karnataka",
+        "Kerala",
+        "Tamil Nadu",
+        "Goa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Severe cyclone names in India are announced by which department's scientists?",
+      "options": [
+        "Weather",
+        "Fisheries",
+        "Space",
+        "Shipping"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "During strong shaking indoors, what is the classic safety advice?",
+      "options": [
+        "Drop, cover, hold on",
+        "Run to the lift",
+        "Stand on a balcony",
+        "Lie beside a window"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The year without a summer, 1816, followed the eruption of which volcano?",
+      "options": [
+        "Tambora",
+        "Vesuvius",
+        "Etna",
+        "Pinatubo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pressed limestone can become marble. What does pressed sandstone become?",
+      "options": [
+        "Quartzite",
+        "Slate",
+        "Obsidian",
+        "Granite"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which place holds the record for the coldest thermometer reading, minus 89.2°C?",
+      "options": [
+        "Vostok Station",
+        "South Pole Station",
+        "Oymyakon",
+        "Mount Everest"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Earth's axis is tilted by about how much?",
+      "options": [
+        "23.5 degrees",
+        "12 degrees",
+        "45 degrees",
+        "5 degrees"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the scattering that makes the sky blue named after?",
+      "options": [
+        "Rayleigh",
+        "Doppler",
+        "Newton",
+        "Kelvin"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hail usually falls from which cloud?",
+      "options": [
+        "Cumulonimbus",
+        "Stratus",
+        "Cirrus",
+        "Altostratus"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian desert region stays dry partly because the Aravallis run parallel to the monsoon winds?",
+      "options": [
+        "Thar",
+        "Rann of Kutch",
+        "Cold desert of Spiti",
+        "Deccan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Mawsynram is in the Khasi Hills.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cyclones weaken quickly after landfall mainly because they lose what?",
+      "options": [
+        "Warm sea water",
+        "Sunlight",
+        "Salt",
+        "Their name"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Koyna earthquake of 1967 is often linked to what?",
+      "options": [
+        "A large reservoir",
+        "A volcano",
+        "A meteor strike",
+        "Coal mining"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pahoehoe and aa are Hawaiian words for types of what?",
+      "options": [
+        "Lava",
+        "Wind",
+        "Rain",
+        "Cloud"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Quartz sand is melted to make which everyday material?",
+      "options": [
+        "Glass",
+        "Rubber",
+        "Plastic",
+        "Steel"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these places by typical yearly rain, driest first",
+      "items": [
+        "Atacama Desert",
+        "Jaisalmer",
+        "Mumbai",
+        "Mawsynram"
+      ],
+      "level": "hard",
+      "labels": [
+        "Driest",
+        "Wettest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Makar Sankranti is linked to the Sun beginning which journey?",
+      "options": [
+        "Northward",
+        "Southward",
+        "Westward",
+        "Below the horizon"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A ring around the Moon often appears when light passes through what?",
+      "options": [
+        "Thin icy clouds",
+        "Volcanic smoke",
+        "City smog",
+        "Falling rain"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Luke Howard, an amateur scientist, gave us names still used daily for what?",
+      "options": [
+        "Clouds",
+        "Winds",
+        "Volcanoes",
+        "Earthquakes"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The southwest monsoon begins its September retreat from which part of India?",
+      "options": [
+        "The northwest",
+        "The far south",
+        "The northeast",
+        "The east coast"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which direction do cyclones in the Bay of Bengal spin, seen from above?",
+      "options": [
+        "Anticlockwise",
+        "Clockwise",
+        "They switch daily",
+        "Neither, they drift"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 2015 Gorkha earthquake struck which country?",
+      "options": [
+        "Nepal",
+        "Bhutan",
+        "Pakistan",
+        "Myanmar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A volcano that has not erupted for ages but may wake up is called what?",
+      "options": [
+        "Dormant",
+        "Extinct",
+        "Active",
+        "Eroded"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Granite cools slowly underground. What does that give it?",
+      "options": [
+        "Large visible crystals",
+        "A glassy shine",
+        "Many air holes",
+        "Fossil layers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Venezuela's Lake Maracaibo is world famous for which weather show?",
+      "options": [
+        "Lightning storms",
+        "Snowfall",
+        "Sandstorms",
+        "Fog bows"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Sun is directly overhead at noon somewhere in India at least once a year.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Moonlight can make rainbows too.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Compared with a clear winter night, a cloudy one usually feels how?",
+      "options": [
+        "Warmer",
+        "Colder",
+        "Windier",
+        "Exactly the same"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Petrichor is the name for which loved smell?",
+      "options": [
+        "Rain on dry earth",
+        "Sea breeze",
+        "Burning leaves",
+        "Fresh snow"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cyclone Tauktae in May 2021 came at India from which side?",
+      "options": [
+        "Arabian Sea",
+        "Bay of Bengal",
+        "Palk Strait",
+        "Gulf of Mannar"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The San Andreas Fault runs through which US state?",
+      "options": [
+        "California",
+        "Florida",
+        "Texas",
+        "Alaska"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Mount Kilimanjaro is a volcano.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which stone is shaped into sil batta and kitchen counters for its toughness?",
+      "options": [
+        "Granite",
+        "Chalk",
+        "Gypsum",
+        "Soapstone"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The largest single hailstone by width on record in the US was closest in size to what?",
+      "options": [
+        "A football",
+        "A golf ball",
+        "A lemon",
+        "A car tyre"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Uttarayan's kites fly in which month?",
+      "options": [
+        "January",
+        "March",
+        "August",
+        "October"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Moments before sunrise and after sunset, what do photographers call the soft blue spell?",
+      "options": [
+        "Blue hour",
+        "Golden hour",
+        "Magic noon",
+        "Twilight zone"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fishermen fear a red sky at which time, says the old sailor's rhyme?",
+      "options": [
+        "Morning",
+        "Night",
+        "Noon",
+        "Midnight"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A cloudburst is basically what?",
+      "options": [
+        "Very heavy rain in a small area",
+        "A cloud exploding with lightning",
+        "Hail with strong wind",
+        "Snow melting in mid-air"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which sea-level pressure change usually hints that a storm is approaching?",
+      "options": [
+        "It falls",
+        "It rises",
+        "It stays fixed",
+        "It doubles"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Odd one out: which is not a scale for storms or wind?",
+      "options": [
+        "Mercalli",
+        "Beaufort",
+        "Fujita",
+        "Saffir-Simpson"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 2004 disaster began with a huge quake off Sumatra?",
+      "options": [
+        "Indian Ocean tsunami",
+        "Kashmir earthquake",
+        "Latur earthquake",
+        "Cyclone Nargis"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Maharashtra's Ajanta and Ellora caves were carved into rock created by which event?",
+      "options": [
+        "Ancient lava floods",
+        "A glacier's retreat",
+        "Coral growth",
+        "River floods"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these gems is made by a living creature rather than by rock processes?",
+      "options": [
+        "Pearl",
+        "Emerald",
+        "Topaz",
+        "Garnet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Oymyakon, a very cold inhabited village, is in which country?",
+      "options": [
+        "Russia",
+        "Canada",
+        "Norway",
+        "Mongolia"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Earth is nearest the Sun in January, yet Delhi shivers. Why?",
+      "options": [
+        "The north is tilted away",
+        "The Sun is dimmer then",
+        "The Moon blocks heat",
+        "Earth spins faster"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why are most clouds white?",
+      "options": [
+        "Droplets scatter all colours",
+        "Water is naturally white",
+        "They are full of snow",
+        "They reflect the Moon"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Every snowflake pattern is typically based on how many sides?",
+      "options": [
+        "6",
+        "5",
+        "8",
+        "4"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which hill station near Pune and Satara gets drenched every monsoon and is loved for strawberries?",
+      "options": [
+        "Mahabaleshwar",
+        "Matheran",
+        "Coorg",
+        "Lansdowne"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Atlantic storm names like Katrina are retired when they do what?",
+      "options": [
+        "Cause great damage",
+        "Last over a week",
+        "Cross the equator",
+        "Get misspelt"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Scientists can predict the exact day and time of a major earthquake.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which volcano's 1980 blast tore off its side in Washington state?",
+      "options": [
+        "Mount St. Helens",
+        "Mount Rainier",
+        "Mount Hood",
+        "Mauna Kea"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Giant's Causeway, with its thousands of six-sided columns, is made of what?",
+      "options": [
+        "Basalt",
+        "Limestone",
+        "Granite",
+        "Chalk"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does a rain gauge reading of 10 mm mean?",
+      "options": [
+        "Water 10 mm deep on flat ground",
+        "Drops 10 mm wide",
+        "Rain for 10 minutes",
+        "Clouds 10 mm thick"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these ritus as they come, starting with spring",
+      "items": [
+        "Vasant",
+        "Grishma",
+        "Varsha",
+        "Sharad"
+      ],
+      "level": "easy",
+      "labels": [
+        "First",
+        "Last"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Seven colours of a rainbow were famously listed by whom?",
+      "options": [
+        "Isaac Newton",
+        "Galileo Galilei",
+        "C. V. Raman",
+        "Albert Einstein"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Clouds form when water vapour does what?",
+      "options": [
+        "Condenses",
+        "Evaporates",
+        "Freezes the Sun's rays",
+        "Dissolves in dust"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Assam's yearly floods are linked to the monsoon and which mighty river?",
+      "options": [
+        "Brahmaputra",
+        "Godavari",
+        "Yamuna",
+        "Narmada"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cyclone Biparjoy's name came from which country, where it means disaster?",
+      "options": [
+        "Bangladesh",
+        "Pakistan",
+        "Oman",
+        "Sri Lanka"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 1993 Latur earthquake shook which state?",
+      "options": [
+        "Maharashtra",
+        "Gujarat",
+        "Karnataka",
+        "Uttarakhand"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Lava is always the deadliest part of an eruption.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Stalactites hold tight to the ceiling. Which mineral usually builds them?",
+      "options": [
+        "Calcite",
+        "Quartz",
+        "Mica",
+        "Talc"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A 1958 landslide sent water 524 metres up a slope at Lituya Bay. Which US state?",
+      "options": [
+        "Alaska",
+        "Hawaii",
+        "California",
+        "Oregon"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Leaves in Delhi's parks fall heavily around March, unlike London's, which fall in which season?",
+      "options": [
+        "Autumn",
+        "Summer",
+        "Spring",
+        "Late winter"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ladakh's Hanle is prized by stargazers for what?",
+      "options": [
+        "Very dark skies",
+        "Nightly auroras",
+        "Permanent rainbows",
+        "Warm nights"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Weather is short term. What is the usual span used to describe climate?",
+      "options": [
+        "30 years",
+        "5 years",
+        "1 year",
+        "100 years"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which is worse shelter during lightning?",
+      "options": [
+        "Under a lone tree",
+        "Inside a closed car",
+        "Inside a pukka house",
+        "Inside a school"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A jet stream is what?",
+      "options": [
+        "Fast wind high up",
+        "A hot ocean current",
+        "A plane's exhaust",
+        "A mountain river"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Volcanic ash clouds can produce their own lightning.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which is a sign that a tsunami may be close?",
+      "options": [
+        "The sea pulls back suddenly",
+        "The sky turns green",
+        "Birds stop singing",
+        "The tide turns warm"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fool's gold is the nickname of which mineral?",
+      "options": [
+        "Pyrite",
+        "Mica",
+        "Topaz",
+        "Bauxite"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Rocks never change from one type to another.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's first rains make which fried snack trend with chai?",
+      "options": [
+        "Pakora",
+        "Jalebi",
+        "Papad",
+        "Chikki"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Every planet in the solar system has a blue sky.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rime, hoar and black are all types of what?",
+      "options": [
+        "Ice or frost",
+        "Lava",
+        "Dust storm",
+        "Cloud"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An orange alert from the India Meteorological Department means what?",
+      "options": [
+        "Be prepared",
+        "No warning",
+        "Take action now",
+        "All clear"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Contrails, stratus, fog. What links them?",
+      "options": [
+        "All are water in the air",
+        "All need aircraft",
+        "All are smoke",
+        "All bring heavy rain"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The fluffy rows nicknamed a mackerel sky are usually made of which cloud?",
+      "options": [
+        "Cirrocumulus",
+        "Cumulonimbus",
+        "Nimbostratus",
+        "Stratus"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which festival boat race in Kerala shows off waters filled by the rains?",
+      "options": [
+        "Nehru Trophy",
+        "Hornbill",
+        "Pushkar Mela",
+        "Rann Utsav"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The India-wide monsoon normally covers the entire country by around when?",
+      "options": [
+        "Early July",
+        "Early May",
+        "Late August",
+        "Mid October"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Retreating monsoon heat and stickiness in north India has which common name?",
+      "options": [
+        "October heat",
+        "Mango heat",
+        "Indian winter",
+        "Loo season"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hurricanes are graded 1 to 5 on which scale?",
+      "options": [
+        "Saffir-Simpson",
+        "Mercalli",
+        "Richter",
+        "Beaufort"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The deadly 1970 Bhola cyclone struck what is now which country?",
+      "options": [
+        "Bangladesh",
+        "Myanmar",
+        "Sri Lanka",
+        "Pakistan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cyclone Mocha, spelt like the coffee, was named after a port in which country?",
+      "options": [
+        "Yemen",
+        "Oman",
+        "Italy",
+        "Ethiopia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The deeper an earthquake starts, the more damage it always does.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which scale rates an earthquake by what people felt and what broke?",
+      "options": [
+        "Mercalli",
+        "Richter",
+        "Moment magnitude",
+        "Mohs"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these earthquakes, earliest first",
+      "items": [
+        "Quetta",
+        "Bhuj",
+        "Kashmir (Muzaffarabad)",
+        "Gorkha, Nepal"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Moon has quakes too. What are they called?",
+      "options": [
+        "Moonquakes",
+        "Lunar tides",
+        "Starquakes",
+        "Craterquakes"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country has the famous black sand beach at Vik, thanks to its volcanoes?",
+      "options": [
+        "Iceland",
+        "Norway",
+        "Scotland",
+        "Denmark"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The tallest volcano in the solar system, Olympus Mons, is on which world?",
+      "options": [
+        "Mars",
+        "Venus",
+        "Io",
+        "Mercury"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Barren Island is home to India's active volcano. Which territory is it part of?",
+      "options": [
+        "Andaman and Nicobar",
+        "Lakshadweep",
+        "Puducherry",
+        "Daman and Diu"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pinatubo's 1991 eruption cooled the world slightly. In which country is it?",
+      "options": [
+        "Philippines",
+        "Indonesia",
+        "Japan",
+        "Chile"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A fast, burning avalanche of gas and ash from a volcano is called what?",
+      "options": [
+        "Pyroclastic flow",
+        "Lahar",
+        "Lava tube",
+        "Geyser"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Iceland and Hawaii have long natural tunnels you can walk through. What carved them?",
+      "options": [
+        "Flowing lava",
+        "Glaciers",
+        "Sea waves",
+        "Wind"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The softest mineral on the Mohs scale goes into which bathroom product?",
+      "options": [
+        "Talcum powder",
+        "Toothbrushes",
+        "Soap",
+        "Shampoo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Pencil lead and diamond are made of the same element.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "White cliffs in southern England are made of which rock?",
+      "options": [
+        "Chalk",
+        "Marble",
+        "Granite",
+        "Slate"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Laterite, the red building block of many homes in Goa and Kerala, gets its colour from what?",
+      "options": [
+        "Iron",
+        "Copper",
+        "Brick dust",
+        "Coral"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Makrana in Rajasthan is famous for which stone?",
+      "options": [
+        "White marble",
+        "Pink sandstone",
+        "Black granite",
+        "Yellow limestone"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hot, rainy and with no real winter all year. Which line runs through this climate?",
+      "options": [
+        "Equator",
+        "Arctic Circle",
+        "Tropic of Cancer",
+        "Antarctic Circle"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 1996 cyclone set a wind gust record at Barrow Island, Australia?",
+      "options": [
+        "Olivia",
+        "Tracy",
+        "Yasi",
+        "Debbie"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these deserts by size, largest first",
+      "items": [
+        "Antarctic",
+        "Sahara",
+        "Gobi",
+        "Thar"
+      ],
+      "level": "hard",
+      "labels": [
+        "Largest",
+        "Smallest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cherrapunji holds a record for the most rain in 12 months, about how much?",
+      "options": [
+        "26 metres",
+        "6 metres",
+        "2 metres",
+        "60 metres"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Six months of night happens at which location?",
+      "options": [
+        "South Pole",
+        "Reykjavik",
+        "Leh",
+        "Cape Town"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Seasons on the equator are mostly told apart by what?",
+      "options": [
+        "Rain, not heat",
+        "Snowfall",
+        "Leaf colour",
+        "Day length"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kashmir's chinar trees turn blazing red in which season?",
+      "options": [
+        "Autumn",
+        "Spring",
+        "Summer",
+        "Winter"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kashmir's harshest 40-day winter spell is known by what name?",
+      "options": [
+        "Chillai Kalan",
+        "Baisakhi",
+        "Loo",
+        "Sharad"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which planet is tipped over so much that it rolls around the Sun on its side?",
+      "options": [
+        "Uranus",
+        "Neptune",
+        "Saturn",
+        "Mars"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The southern lights are called what?",
+      "options": [
+        "Aurora australis",
+        "Aurora borealis",
+        "Fata Morgana",
+        "Zodiacal light"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a double rainbow, what is odd about the fainter bow?",
+      "options": [
+        "Its colours are reversed",
+        "It has only two colours",
+        "It sits inside the main bow",
+        "It moves faster"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which gas usually gives auroras their common green glow?",
+      "options": [
+        "Oxygen",
+        "Nitrogen",
+        "Hydrogen",
+        "Carbon dioxide"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bright false suns beside the real one are called what?",
+      "options": [
+        "Sun dogs",
+        "Sun cats",
+        "Solar flares",
+        "Sunspots"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The sky is blue because it reflects the ocean.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Water on a hot road that is not there: what are you seeing?",
+      "options": [
+        "A mirage",
+        "A sun dog",
+        "Dew",
+        "An aurora"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Thunder without lightning is possible.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Wizard of Oz carries Dorothy away by which weather?",
+      "options": [
+        "Tornado",
+        "Blizzard",
+        "Flood",
+        "Hailstorm"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian state sees the famous Living Root Bridges, grown in endless rain?",
+      "options": [
+        "Meghalaya",
+        "Mizoram",
+        "Nagaland",
+        "Sikkim"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these layers of Earth, surface first",
+      "items": [
+        "Crust",
+        "Mantle",
+        "Outer core",
+        "Inner core"
+      ],
+      "level": "hard",
+      "labels": [
+        "Outermost",
+        "Deepest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Earthquakes and volcanoes only happen on land.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You look up and want to stay dry. Which cloud is least likely to rain on you?",
+      "options": [
+        "Cirrus",
+        "Cumulonimbus",
+        "Nimbostratus",
+        "Stratus"
+      ],
+      "level": "medium"
+    }
+  ]
+}

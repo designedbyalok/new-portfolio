@@ -1,0 +1,5066 @@
+{
+  "id": "animals",
+  "title": "Animal kingdom",
+  "category": "Science",
+  "color": "#ff6fa3",
+  "intro": "Roars, runners, cosy burrows and very odd babies. How wild is your animal knowledge?",
+  "examples": [
+    [
+      "What is a baby cow called?",
+      "Calf"
+    ],
+    [
+      "Which animal is India's national animal?",
+      "Tiger"
+    ],
+    [
+      "Which big ape beats its chest?",
+      "Gorilla"
+    ]
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Animal",
+    "https://en.wikipedia.org/wiki/List_of_animal_names",
+    "https://en.wikipedia.org/wiki/Fastest_animals",
+    "https://en.wikipedia.org/wiki/Wildlife_of_India"
+  ],
+  "keywords": [
+    "animals",
+    "wildlife",
+    "baby animals",
+    "animal sounds",
+    "nature",
+    "zoo"
+  ],
+  "cover": "art/animals.webp",
+  "credit": "Lion (Fluent Emoji 3D) by Microsoft Corporation (MIT)",
+  "questions": [
+    {
+      "kind": "choice",
+      "prompt": "Fastest thing on four legs over a short sprint?",
+      "options": [
+        "Cheetah",
+        "Lion",
+        "Pronghorn",
+        "Greyhound"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "It can't match a cheetah's sprint, but this American runner keeps going far longer. Name it.",
+      "options": [
+        "Pronghorn",
+        "Bison",
+        "Coyote",
+        "Moose"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A joey rides around in whose pouch?",
+      "options": [
+        "Kangaroo",
+        "Lemur",
+        "Meerkat",
+        "Sloth"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lions form a pride. What do crows form?",
+      "options": [
+        "A murder",
+        "A parliament",
+        "A gaggle",
+        "A pandemonium"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which animal is famous for a laugh that isn't really about jokes?",
+      "options": [
+        "Spotted hyena",
+        "Jackal",
+        "Wild dog",
+        "Leopard"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A cheetah can roar just like a lion.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mowgli's friend Baloo would sleep in what kind of home?",
+      "options": [
+        "A den",
+        "A sett",
+        "A drey",
+        "A holt"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do you call a baby swan?",
+      "options": [
+        "Cygnet",
+        "Gosling",
+        "Squab",
+        "Eyas"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these by top speed, slowest first",
+      "items": [
+        "Giant tortoise",
+        "Human sprinter",
+        "Ostrich",
+        "Cheetah"
+      ],
+      "level": "hard",
+      "labels": [
+        "Slowest",
+        "Fastest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Beavers build two things. The dam holds back water. What is the home called?",
+      "options": [
+        "Lodge",
+        "Warren",
+        "Sett",
+        "Burrow"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kittens, cubs, pups: which of these animals has kittens?",
+      "options": [
+        "Rabbit",
+        "Wolf",
+        "Fox",
+        "Bear"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out by the name of its baby.",
+      "options": [
+        "Horse",
+        "Elephant",
+        "Whale",
+        "Giraffe"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In water, which bird is the fastest swimmer?",
+      "options": [
+        "Gentoo penguin",
+        "Emperor penguin",
+        "Pelican",
+        "Mallard duck"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How do African elephants send rumbles that humans mostly can't hear?",
+      "options": [
+        "Infrasound",
+        "Ultrasound",
+        "Electric pulses",
+        "Echolocation"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Peacocks shout loudest around which season in India?",
+      "options": [
+        "Monsoon",
+        "Winter",
+        "Early spring",
+        "Autumn"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "If someone says 'a parliament' at a bird park, they mean a group of what?",
+      "options": [
+        "Owls",
+        "Parrots",
+        "Crows",
+        "Eagles"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which insect lives in a hive with a queen, workers and drones?",
+      "options": [
+        "Honeybee",
+        "Dragonfly",
+        "Grasshopper",
+        "Cricket"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Prickly parent, soft-spined newborn. What is a baby hedgehog called?",
+      "options": [
+        "Hoglet",
+        "Leveret",
+        "Piglet",
+        "Elver"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "This tall African animal gives birth standing up, so its baby drops almost two metres. Which one?",
+      "options": [
+        "Giraffe",
+        "Zebra",
+        "Elephant",
+        "Camel"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Peregrine falcons hit their record speeds doing what?",
+      "options": [
+        "Diving at prey",
+        "Flying level",
+        "Racing rivals",
+        "Riding tailwinds"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which animal's group is called a crash?",
+      "options": [
+        "Rhinoceros",
+        "Hippopotamus",
+        "Buffalo",
+        "Elephant"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dhole, the whistling hunter of Indian forests, is a wild what?",
+      "options": [
+        "Dog",
+        "Cat",
+        "Boar",
+        "Goat"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What links a sett, a holt and a drey?",
+      "options": [
+        "They're animal homes",
+        "They're baby animals",
+        "They're group names",
+        "They're animal calls"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Male, big mane, loud roar. How far can a lion's roar carry on a still night?",
+      "options": [
+        "About 8 km",
+        "About 800 m",
+        "About 25 km",
+        "About 50 km"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rabbits dig burrows. Where do hares usually have their babies?",
+      "options": [
+        "In the open, in a form",
+        "Deep in a warren",
+        "In a hollow tree",
+        "In a river bank"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is a young hare called?",
+      "options": [
+        "Leveret",
+        "Kit",
+        "Fawn",
+        "Cria"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A group of flamingos has which very fitting name?",
+      "options": [
+        "Flamboyance",
+        "Ostentation",
+        "Murmuration",
+        "Exaltation"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Roadside fortune tellers in India traditionally used which bird to pick a card?",
+      "options": [
+        "Parakeet",
+        "Myna",
+        "Pigeon",
+        "Crow"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sloths come down from their trees about once a week. Why?",
+      "options": [
+        "To poop",
+        "To drink",
+        "To mate",
+        "To sleep"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Weaver birds are master builders. Who mostly weaves the baya's hanging nest?",
+      "options": [
+        "The male",
+        "The female",
+        "Older chicks",
+        "The whole flock"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Red foxes scream in winter nights and scare people. What is usually behind it?",
+      "options": [
+        "Mating season",
+        "Hunger",
+        "Fear of dogs",
+        "Lost cubs"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "All clownfish are born male.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Couples of which ape sing loud duets in the forests of Assam?",
+      "options": [
+        "Hoolock gibbon",
+        "Bonnet macaque",
+        "Slow loris",
+        "Hanuman langur"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A foal is the baby of which animal?",
+      "options": [
+        "Horse",
+        "Goat",
+        "Sheep",
+        "Pig"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which land snake is usually named the fastest?",
+      "options": [
+        "Black mamba",
+        "King cobra",
+        "Saw-scaled viper",
+        "Russell's viper"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A newborn zebra follows its mother closely at first. What does it learn from her?",
+      "options": [
+        "Her stripes, smell and call",
+        "Which grass is safe",
+        "How to kick lions",
+        "The way to water"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose home is a web that some species eat and rebuild daily?",
+      "options": [
+        "Spider",
+        "Silkworm",
+        "Termite",
+        "Weaver ant"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Unlike the lion and tiger, which cat chirps almost like a bird?",
+      "options": [
+        "Cheetah",
+        "Jaguar",
+        "Leopard",
+        "Black panther"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does a pistol shrimp snap to make a bang that stuns prey?",
+      "options": [
+        "A claw",
+        "Its tail",
+        "Its jaws",
+        "Its shell"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cow calls 'moo'. What is the word for a donkey's noisy call?",
+      "options": [
+        "Bray",
+        "Neigh",
+        "Bleat",
+        "Bellow"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Emperor penguin eggs spend the Antarctic winter where?",
+      "options": [
+        "On the father's feet",
+        "In a pebble nest",
+        "Under the mother",
+        "Buried in snow"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A crocodile's gentle side: how does a mother mugger move her hatchlings?",
+      "options": [
+        "In her mouth",
+        "On her tail",
+        "On her back only",
+        "By pushing with her snout"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these pairs are right. Which one is wrong?",
+      "options": [
+        "Wolves, a tower",
+        "Lions, a pride",
+        "Crows, a murder",
+        "Owls, a parliament"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Snails carry their homes wherever they go. What is that home?",
+      "options": [
+        "A shell",
+        "A cocoon",
+        "A husk",
+        "A hive"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A hippo can outrun most people over a short distance on land.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Hindi stories, 'gaj' is which animal?",
+      "options": [
+        "Elephant",
+        "Horse",
+        "Camel",
+        "Bull"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Naked mole rats live a lot like ants. What does that mean?",
+      "options": [
+        "One queen breeds",
+        "They can fly",
+        "They farm fungus",
+        "They lay eggs"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cuckoos skip nest-building. What do they do instead?",
+      "options": [
+        "Use other birds' nests",
+        "Lay eggs on bare ground",
+        "Carry eggs with them",
+        "Bury eggs in sand"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A kid in a farmyard is a young what?",
+      "options": [
+        "Goat",
+        "Sheep",
+        "Cow",
+        "Hen"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In India, the koel's egg often ends up with which unlucky foster parent?",
+      "options": [
+        "Crow",
+        "Peacock",
+        "Vulture",
+        "Owl"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Place these in order of pregnancy length, shortest first",
+      "items": [
+        "Mouse",
+        "Dog",
+        "Human",
+        "Elephant"
+      ],
+      "level": "hard",
+      "labels": [
+        "Shortest",
+        "Longest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Listen for the 'saw cutting wood' sound in an Indian jungle. Which big cat is it?",
+      "options": [
+        "Leopard",
+        "Tiger",
+        "Lion",
+        "Snow leopard"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who says it with a hiss, a hood and a sway?",
+      "options": [
+        "Cobra",
+        "Python",
+        "Krait",
+        "Rat snake"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A colony of termites can build what above ground?",
+      "options": [
+        "A tall mud mound",
+        "A paper comb",
+        "A silk tent",
+        "A wax tower"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Eyas' is the name for a chick of which kind of bird?",
+      "options": [
+        "Hawk",
+        "Duck",
+        "Parrot",
+        "Pigeon"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which slowpoke is so slow that algae can grow in its fur?",
+      "options": [
+        "Sloth",
+        "Koala",
+        "Panda",
+        "Porcupine"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The sailfish is famous for being which kind of record holder?",
+      "options": [
+        "Fastest fish",
+        "Deepest diver",
+        "Longest fish",
+        "Loudest fish"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Puppies are born with their eyes shut.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which animal's babies hitch a ride on mum's back right after climbing out of her eggs' sac?",
+      "options": [
+        "Wolf spider",
+        "Honeybee",
+        "Cockroach",
+        "Butterfly"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Swiftlets, whose nests go into a famous soup, build them mostly from what?",
+      "options": [
+        "Saliva",
+        "Seaweed",
+        "Mud",
+        "Feathers"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fish swim in a school. Whales swim in a what?",
+      "options": [
+        "Pod",
+        "Pack",
+        "Swarm",
+        "Brood"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why do male crickets chirp at night?",
+      "options": [
+        "To attract females",
+        "To scare bats",
+        "To keep warm",
+        "To find food"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Howler monkeys use a special throat bone to be what?",
+      "options": [
+        "Extremely loud",
+        "Good climbers",
+        "Fast eaters",
+        "Poison resistant"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which animal is known for sleeping while hanging upside down in caves?",
+      "options": [
+        "Bat",
+        "Owl",
+        "Squirrel",
+        "Mongoose"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is a baby alpaca called?",
+      "options": [
+        "Cria",
+        "Cygnet",
+        "Joey",
+        "Whelp"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tigers are lonely types, but if you saw several together, you'd call them a what?",
+      "options": [
+        "Streak",
+        "Pride",
+        "Clowder",
+        "Skulk"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In which animal's clan are the females the bosses?",
+      "options": [
+        "Spotted hyena",
+        "Grey wolf",
+        "Lion",
+        "Chimpanzee"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How do snakes hear if they have no outer ears?",
+      "options": [
+        "Vibrations through the jaw",
+        "With the tongue",
+        "Through the eyes",
+        "With heat pits"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which great ape builds a fresh leafy nest to sleep in almost every night?",
+      "options": [
+        "Orangutan",
+        "Gibbon",
+        "Baboon",
+        "Langur"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which bird is sent off with letters in 'Kabootar ja ja ja'?",
+      "options": [
+        "Pigeon",
+        "Parrot",
+        "Crow",
+        "Swan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Polar bears and penguins share the same icy home.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Prairie dogs are not dogs. What are they?",
+      "options": [
+        "Squirrels",
+        "Foxes",
+        "Rabbits",
+        "Weasels"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Arctic terns are famous for the longest what?",
+      "options": [
+        "Yearly migration",
+        "Bill of any bird",
+        "Wingspan",
+        "Song of any bird"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A caterpillar spins itself a cosy case. What is a silkworm's case called?",
+      "options": [
+        "Cocoon",
+        "Cob",
+        "Comb",
+        "Cone"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "When a wolf howls alone, what is it most likely doing?",
+      "options": [
+        "Calling its pack",
+        "Greeting the moon",
+        "Scaring prey",
+        "Falling asleep"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do you call a group of ants living together?",
+      "options": [
+        "Colony",
+        "Flock",
+        "Herd",
+        "Pride"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Born pink and bean-sized, which baby crawls straight into a pouch?",
+      "options": [
+        "Kangaroo",
+        "Panda",
+        "Rabbit",
+        "Squirrel"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these by eggs in one nest, fewest first",
+      "items": [
+        "Emperor penguin",
+        "Pigeon",
+        "Peahen",
+        "Sea turtle"
+      ],
+      "level": "hard",
+      "labels": [
+        "Fewest",
+        "Most"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "A baby deer is a what?",
+      "options": [
+        "Fawn",
+        "Foal",
+        "Calf only",
+        "Lamb"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The tigress keeps newborn cubs hidden. For how long do tiger cubs usually stay with her?",
+      "options": [
+        "About two years",
+        "About two months",
+        "About six months",
+        "About six years"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Woodpeckers hammer trees for food, for nests and for what else?",
+      "options": [
+        "To talk to others",
+        "To sharpen beaks",
+        "To store water",
+        "To keep warm"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A matriarch leads them, and their babies suck their trunks for comfort. Who are they?",
+      "options": [
+        "Elephants",
+        "Tapirs",
+        "Elephant seals",
+        "Anteaters"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which burrower lives in a sett that generations of its family may keep digging?",
+      "options": [
+        "Badger",
+        "Mole",
+        "Rabbit",
+        "Meerkat"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How does a hummingbird make its hum?",
+      "options": [
+        "Beating wings",
+        "Vibrating its throat",
+        "Clicking its beak",
+        "Rubbing its feet"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Name the insect whose loud 'singing' comes from drum-like parts on its belly.",
+      "options": [
+        "Cicada",
+        "Ladybird",
+        "Butterfly",
+        "Dragonfly"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In which home would you find a queen, soldiers and fungus gardens?",
+      "options": [
+        "Termite mound",
+        "Wasp nest",
+        "Beehive",
+        "Spider web"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why do people hardly ever see baby pigeons?",
+      "options": [
+        "They stay in the nest till big",
+        "They look just like sparrows",
+        "They hatch only in forests",
+        "They come out only at night"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A baby blue whale drinks how much milk a day?",
+      "options": [
+        "Around 200 litres",
+        "Around 20 litres",
+        "Around 2 litres",
+        "Around 2,000 litres"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A trumpet, a rumble and a roar can all come from which animal?",
+      "options": [
+        "Elephant",
+        "Lion",
+        "Rhino",
+        "Walrus"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wild boar piglets are born with what pattern?",
+      "options": [
+        "Stripes",
+        "Spots",
+        "Rings",
+        "Plain black"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sambar deer give a sharp 'dhonk' in an Indian forest. What are they usually saying?",
+      "options": [
+        "A predator is near",
+        "Water is found",
+        "Follow the leader",
+        "This is my patch"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Greyhounds are fast, but which dog-family member holds pace for hours in packs across Africa?",
+      "options": [
+        "African wild dog",
+        "Bat-eared fox",
+        "Fennec fox",
+        "Black-backed jackal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Eagles raise chicks in a huge high nest. What is it called?",
+      "options": [
+        "Eyrie",
+        "Aviary",
+        "Coop",
+        "Roost"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A newborn elephant usually weighs more than a grown man.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these animals by typical top speed on land, slowest first",
+      "items": [
+        "Sloth",
+        "House mouse",
+        "Elephant",
+        "Horse"
+      ],
+      "level": "hard",
+      "labels": [
+        "Slowest",
+        "Fastest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "The pebble thief! Which birds steal stones from each other's nests?",
+      "options": [
+        "Adelie penguins",
+        "Flamingos",
+        "Puffins",
+        "Albatrosses"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Male seahorses do something almost no other dads do. What?",
+      "options": [
+        "Get pregnant",
+        "Make milk",
+        "Build nests of sand",
+        "Sing to the eggs"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chi-chi-chi! Small, brown, once in every Indian courtyard and now missed in cities. Which bird?",
+      "options": [
+        "House sparrow",
+        "Tailorbird",
+        "Bulbul",
+        "Sunbird"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A newborn giant panda weighs about as much as what?",
+      "options": [
+        "A bar of soap",
+        "A cricket bat",
+        "A full water bottle",
+        "A house cat"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which sea creature's group is called a smack, fitting for something that stings?",
+      "options": [
+        "Jellyfish",
+        "Sea urchin",
+        "Stingray",
+        "Lionfish"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fennec foxes have giant ears. Which kind of home ground explains them?",
+      "options": [
+        "Hot desert",
+        "Snowy tundra",
+        "Rainforest",
+        "Mangrove swamp"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tailorbirds are named for what skill?",
+      "options": [
+        "Stitching leaves into a nest",
+        "Cutting grass into strips",
+        "Measuring twigs",
+        "Wearing a neat black collar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which animal makes the loudest clicks of any creature?",
+      "options": [
+        "Sperm whale",
+        "Bottlenose dolphin",
+        "Lion",
+        "Howler monkey"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ducklings follow the first moving thing they see after hatching. What is this called?",
+      "options": [
+        "Imprinting",
+        "Migrating",
+        "Moulting",
+        "Brooding"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A squirrel's ball-shaped nest up in a tree goes by what name?",
+      "options": [
+        "Drey",
+        "Sett",
+        "Lair",
+        "Form"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cats mostly meow at whom?",
+      "options": [
+        "Humans",
+        "Other adult cats",
+        "Birds",
+        "Dogs"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An elver is the young of which slippery fish?",
+      "options": [
+        "Eel",
+        "Catfish",
+        "Salmon",
+        "Lamprey"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "One hump or two, it carries fat, not water. Which animal?",
+      "options": [
+        "Camel",
+        "Yak",
+        "Zebu",
+        "Bison"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A sprinting cheetah can take about how long to go from 0 to nearly 100 km/h?",
+      "options": [
+        "3 seconds",
+        "10 seconds",
+        "20 seconds",
+        "30 seconds"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hanuman langurs often bark from treetops. Which animals below benefit most?",
+      "options": [
+        "Chital",
+        "Tigers",
+        "Leopards",
+        "Pythons"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mother hen says 'cluck'. What do her babies say?",
+      "options": [
+        "Cheep",
+        "Quack",
+        "Honk",
+        "Coo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A 'puggle' is the baby of which egg-laying mammal?",
+      "options": [
+        "Echidna",
+        "Armadillo",
+        "Pangolin",
+        "Hedgehog"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Orca, humpback, sperm whale: which one is actually a dolphin?",
+      "options": [
+        "Orca",
+        "Humpback",
+        "Sperm whale",
+        "All whales are"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hermit crabs live in homes they did not make. What do they use?",
+      "options": [
+        "Empty snail shells",
+        "Dead coral",
+        "Fish skulls",
+        "Hollow driftwood"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A tortoise's shell is joined to its backbone and ribs.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The gharial is named after the 'ghara' on the male's snout. What does it help him do?",
+      "options": [
+        "Make buzzing sounds",
+        "Store fish",
+        "Breathe underwater",
+        "Dig nests"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which snake shakes the tip of its tail to buzz a warning?",
+      "options": [
+        "Rattlesnake",
+        "King cobra",
+        "Python",
+        "Black mamba"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Weaver ants, common on Indian mango trees, glue leaf homes with silk from whom?",
+      "options": [
+        "Their own larvae",
+        "Nearby spiders",
+        "Silkworms",
+        "The queen"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Quick off the mark: how do kangaroos save energy at higher speeds?",
+      "options": [
+        "Springy tendons",
+        "Lighter bones",
+        "Running on all fours",
+        "Holding their breath"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Baby bears are cubs, baby cats are kittens. Baby seals are what?",
+      "options": [
+        "Pups",
+        "Calves",
+        "Chicks",
+        "Kids"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does a female scorpion do that most arachnids do not?",
+      "options": [
+        "Give live birth",
+        "Spin a web nest",
+        "Lay eggs in water",
+        "Feed young milk"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bees tell nestmates where flowers are by doing what?",
+      "options": [
+        "A waggle dance",
+        "A loud song",
+        "Dropping petals",
+        "Drawing in wax"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which African animal's herd makes the famous river crossing in the Great Migration?",
+      "options": [
+        "Wildebeest",
+        "Elephant",
+        "Giraffe",
+        "Hippopotamus"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hyenas look like dogs. Which group are they closer relatives of?",
+      "options": [
+        "Cats and mongooses",
+        "Wolves and foxes",
+        "Bears and pandas",
+        "Weasels and otters"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these by how long the mother is pregnant, shortest first",
+      "items": [
+        "Hamster",
+        "Cat",
+        "Goat",
+        "Horse"
+      ],
+      "level": "hard",
+      "labels": [
+        "Shortest",
+        "Longest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "A cow, a whale, an elephant and a rhino walk into a nursery. What do all their babies share?",
+      "options": [
+        "The name calf",
+        "Being born in water",
+        "Spotted skin",
+        "Hatching from eggs"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Flamingo chicks are born pink.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Where does a snow leopard mother usually raise her cubs?",
+      "options": [
+        "A rocky den",
+        "A tree hollow",
+        "A snow tunnel",
+        "A river bank burrow"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dung beetles have been shown to steer at night using what?",
+      "options": [
+        "The Milky Way",
+        "Street lamps",
+        "The wind",
+        "Other beetles' trails"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Mor' in Hindi, and dancing before the rains. Which bird?",
+      "options": [
+        "Peacock",
+        "Partridge",
+        "Swan",
+        "Crane"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mantis shrimps are famed for speed. Speed of what?",
+      "options": [
+        "Their punch",
+        "Their swimming",
+        "Their growth",
+        "Their blinking"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An exaltation is the lovely name for a group of which singing birds?",
+      "options": [
+        "Larks",
+        "Sparrows",
+        "Crows",
+        "Cuckoos"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Polar bear mothers give birth inside what?",
+      "options": [
+        "A snow den",
+        "An ice raft",
+        "A cave of rocks",
+        "A seal's hole"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian bird walls its mate inside a tree hole while she nests?",
+      "options": [
+        "Great hornbill",
+        "Indian roller",
+        "Barn owl",
+        "Painted stork"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A hippo spends the day in water, then goes where at night?",
+      "options": [
+        "Onto land to graze",
+        "Into deep caves",
+        "Out to sea",
+        "Up on rocks to hunt"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bats squeak and listen for the echo. What is this skill called?",
+      "options": [
+        "Echolocation",
+        "Hibernation",
+        "Camouflage",
+        "Migration"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cubs are born with spots that mostly fade as they grow up?",
+      "options": [
+        "Lion",
+        "Leopard",
+        "Jaguar",
+        "Cheetah"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A baby platypus drinks milk, but mum has no nipples. How does it feed?",
+      "options": [
+        "Licks it off her skin",
+        "Sips it from a leaf",
+        "Through a pouch tube",
+        "From her bill"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Geese on the ground are a gaggle. Flying in a V, they become a what?",
+      "options": [
+        "Skein",
+        "School",
+        "Clutch",
+        "Squadron"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A wolf cub's gang of parents, aunts and siblings is called a what?",
+      "options": [
+        "Pack",
+        "Herd",
+        "Colony",
+        "Shoal"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The heat of the nest decides if baby crocodiles are male or female.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The kiwi lays a remarkable egg. Remarkable for what?",
+      "options": [
+        "Huge for her body",
+        "Shaped like a cube",
+        "Bright blue colour",
+        "Soft like rubber"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which slow bear of Indian forests has a shaggy coat and slurps termites noisily?",
+      "options": [
+        "Sloth bear",
+        "Sun bear",
+        "Himalayan black bear",
+        "Brown bear"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A cat's purr always means it is happy.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How does a sea turtle hatchling usually find the ocean at night?",
+      "options": [
+        "Heads for the brightest horizon",
+        "Follows its mother",
+        "Smells fish",
+        "Follows other animals' tracks"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In which Indian state do olive ridley turtles nest en masse at Gahirmatha?",
+      "options": [
+        "Odisha",
+        "Kerala",
+        "Goa",
+        "Gujarat"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which bird steals the show by turning its head almost all the way round?",
+      "options": [
+        "Owl",
+        "Vulture",
+        "Heron",
+        "Pigeon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The basilisk lizard is so quick on its feet that it can do what?",
+      "options": [
+        "Run on water",
+        "Climb glass upside down",
+        "Outrun a horse",
+        "Glide between trees"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Coral reefs are built by which living things?",
+      "options": [
+        "Tiny animals called polyps",
+        "Sea grass roots",
+        "Shell-making fish",
+        "Underwater fungi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fluffy, yellowish and trotting behind a mother goose. What is it called?",
+      "options": [
+        "Gosling",
+        "Duckling",
+        "Cygnet",
+        "Poult"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bar-headed geese, winter visitors to India, are famous for flying over what?",
+      "options": [
+        "The Himalayas",
+        "The Pacific Ocean",
+        "The Sahara",
+        "The South Pole"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A mule comes from which pair of parents?",
+      "options": [
+        "Male donkey, female horse",
+        "Male horse, female donkey",
+        "Two donkeys",
+        "Zebra and horse"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which animal's family lives in a 'warren'?",
+      "options": [
+        "Rabbit",
+        "Bear",
+        "Fox",
+        "Otter"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Meerkats take turns standing tall. What job is that one doing?",
+      "options": [
+        "Lookout",
+        "Food taster",
+        "Babysitter",
+        "Digger"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these homes from smallest builder to largest",
+      "items": [
+        "Termite mound",
+        "Weaver bird nest",
+        "Beaver lodge",
+        "Polar bear den"
+      ],
+      "level": "hard",
+      "labels": [
+        "Smallest builder",
+        "Largest builder"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which hunter's cubs are born with a silvery mantle of fur down their backs?",
+      "options": [
+        "Cheetah",
+        "Leopard",
+        "Tiger",
+        "Caracal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A foal can do what within a few hours of birth?",
+      "options": [
+        "Stand and walk",
+        "Eat only grass",
+        "Carry a rider",
+        "Neigh in tune"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dragonflies spend most of their lives as what?",
+      "options": [
+        "Underwater nymphs",
+        "Flying adults",
+        "Eggs in trees",
+        "Caterpillars on leaves"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Swifts are extreme fliers. What can common swifts do for up to ten months?",
+      "options": [
+        "Stay in the air",
+        "Go without food",
+        "Hold one song",
+        "Sleep in burrows"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The lyrebird of Australia is a star mimic. Which sound has it been filmed copying?",
+      "options": [
+        "A camera shutter",
+        "A human laugh track",
+        "A tabla solo",
+        "A train ticket machine"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which pet's babies are pups, though it squeaks and runs on a wheel?",
+      "options": [
+        "Hamster",
+        "Rabbit",
+        "Parrot",
+        "Cat"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A litter of armadillos of the nine-banded kind is usually what?",
+      "options": [
+        "Four identical babies",
+        "One giant baby",
+        "Twins, one of each sex",
+        "A dozen eggs"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which animal is the world's tallest baby at birth, about six feet?",
+      "options": [
+        "Giraffe",
+        "Ostrich",
+        "Camel",
+        "Elephant"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What sort of home does a trapdoor spider make?",
+      "options": [
+        "A burrow with a lid",
+        "A web across a doorway",
+        "A folded leaf",
+        "A floating bubble"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "If your dog's ears go up at a silent whistle, what are they hearing?",
+      "options": [
+        "Very high pitch",
+        "Very low pitch",
+        "Ground shaking",
+        "Your breathing"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rabbits warn each other of danger by doing what?",
+      "options": [
+        "Thumping their feet",
+        "Clapping their ears",
+        "Whistling",
+        "Flashing their teeth"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Indian blackbuck is built for speed. Which hunter, now being brought back, once chased it?",
+      "options": [
+        "Cheetah",
+        "Snow leopard",
+        "Clouded leopard",
+        "Dhole"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Baby koalas eat something surprising called pap. What is it?",
+      "options": [
+        "Mum's special poop",
+        "Chewed bark",
+        "Eucalyptus honey",
+        "Regurgitated ants"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these makes a sound without any lungs or voice box?",
+      "options": [
+        "Cricket",
+        "Frog",
+        "Parrot",
+        "Gecko"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tuk-tuk-tuk in the summer heat! Which bird is nicknamed for sounding like a metalworker?",
+      "options": [
+        "Coppersmith barbet",
+        "Common myna",
+        "Asian koel",
+        "Purple sunbird"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A group of leopards has a very active name. What is it?",
+      "options": [
+        "A leap",
+        "A pounce",
+        "A dash",
+        "A prowl"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dolphins greet each other with 'signature whistles'. What do these work like?",
+      "options": [
+        "Names",
+        "Maps",
+        "Threats",
+        "Lullabies"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sheep say baa and have babies called what?",
+      "options": [
+        "Lambs",
+        "Kids",
+        "Calves",
+        "Fawns"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The brown hare's best trick to shake off a faster hunter is what?",
+      "options": [
+        "Sudden zigzag turns",
+        "Playing dead",
+        "Diving into a burrow",
+        "Climbing a slope backwards"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Octopus mothers do what while guarding their eggs?",
+      "options": [
+        "Stop eating",
+        "Change sex",
+        "Build a reef",
+        "Sleep all day"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Male and female tigers share cub care equally.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which clingy baby rides on its mother's back after leaving her pouch and lives in gum trees?",
+      "options": [
+        "Koala",
+        "Sugar glider",
+        "Red panda",
+        "Sloth"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does 'orangutan' mean in Malay?",
+      "options": [
+        "Person of the forest",
+        "Red old man",
+        "King of trees",
+        "Quiet climber"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Barn owls don't really hoot. What sound are they known for?",
+      "options": [
+        "A harsh screech",
+        "A soft coo",
+        "A quack",
+        "A whistle like a kettle"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wasps build their papery nests out of what?",
+      "options": [
+        "Chewed wood",
+        "Dried mud only",
+        "Beeswax",
+        "Spider silk"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cheetahs are fast, but how long can they keep up top speed?",
+      "options": [
+        "Less than a minute",
+        "About ten minutes",
+        "About half an hour",
+        "Over an hour"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which lizard gets its name from the call it makes?",
+      "options": [
+        "Gecko",
+        "Skink",
+        "Iguana",
+        "Chameleon"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Queen bee or worker? What decides which one a female larva becomes?",
+      "options": [
+        "Its food",
+        "Its egg colour",
+        "The weather",
+        "Its birth order"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A bloat, a pod or a herd: which animal can be all three?",
+      "options": [
+        "Hippopotamus",
+        "Dolphin",
+        "Buffalo",
+        "Seal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A lizard loses its tail in your fingers. What happens next?",
+      "options": [
+        "A new tail grows",
+        "It dies in an hour",
+        "It stays tailless forever",
+        "The tail becomes a lizard"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Many baby birds have an 'egg tooth'. What is it for?",
+      "options": [
+        "Breaking out of the shell",
+        "Chewing worms",
+        "Fighting siblings",
+        "Gripping the nest"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these by length of life in the wild, shortest first",
+      "items": [
+        "Adult mayfly",
+        "House mouse",
+        "Tiger",
+        "Giant tortoise"
+      ],
+      "level": "hard",
+      "labels": [
+        "Shortest",
+        "Longest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which big deer-like antelope, the 'blue bull', gallops across North Indian fields?",
+      "options": [
+        "Nilgai",
+        "Barasingha",
+        "Chinkara",
+        "Sambar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cat lives in family groups while most others live alone?",
+      "options": [
+        "Lion",
+        "Tiger",
+        "Leopard",
+        "Snow leopard"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The barking deer of Indian forests has what other name?",
+      "options": [
+        "Muntjac",
+        "Chital",
+        "Chousingha",
+        "Barasingha"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Humpback whale songs are sung by whom?",
+      "options": [
+        "Males",
+        "Mothers",
+        "Calves",
+        "The oldest female"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Prairie dog 'towns' are networks of what?",
+      "options": [
+        "Underground tunnels",
+        "Grass huts",
+        "Hollow logs",
+        "Rock piles"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A bird-watcher sees a sky full of starlings swirling like smoke. What is it called?",
+      "options": [
+        "Murmuration",
+        "Migration",
+        "Constellation",
+        "Congregation"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pangolins are often mistaken for reptiles. What are they?",
+      "options": [
+        "Mammals",
+        "Birds",
+        "Amphibians",
+        "Reptiles after all"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How does a mother bat find her own pup in a cave packed with babies?",
+      "options": [
+        "Its call and smell",
+        "Its colour",
+        "Its fixed spot number",
+        "Its wing shape"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which fast shark is regarded as the quickest of all sharks?",
+      "options": [
+        "Shortfin mako",
+        "Great white",
+        "Tiger shark",
+        "Hammerhead"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tigers greet friends with a soft puffing snort. What is it called?",
+      "options": [
+        "Chuff",
+        "Purr",
+        "Growl",
+        "Yowl"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A female kangaroo can keep one joey in the pouch while another does what?",
+      "options": [
+        "Waits as a paused embryo",
+        "Grows in a second pouch",
+        "Sleeps in a burrow",
+        "Stays with the father"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Male frogs puff up a throat bag in the rains. Why?",
+      "options": [
+        "To make calls louder",
+        "To store water",
+        "To float better",
+        "To swallow insects"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A 'spiderling' floats off to a new home on silk thread. What is this travel called?",
+      "options": [
+        "Ballooning",
+        "Kiting",
+        "Surfing",
+        "Drifting"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which bird cannot fly but sprints on two legs at about 70 km/h?",
+      "options": [
+        "Ostrich",
+        "Emu",
+        "Cassowary",
+        "Penguin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Clouded, common and snow: these are kinds of what?",
+      "options": [
+        "Leopard",
+        "Bear",
+        "Fox",
+        "Python"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wombats' burrows are cosy, but their poop is the famous part. What shape is it?",
+      "options": [
+        "Cubes",
+        "Spirals",
+        "Rings",
+        "Stars"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "King cobras can make a low sound unlike most snakes. What is it compared to?",
+      "options": [
+        "A dog's growl",
+        "A cat's meow",
+        "A bird's chirp",
+        "A frog's croak"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Baby turtles hatch from eggs buried where?",
+      "options": [
+        "In beach sand",
+        "On sea weed",
+        "Inside coral",
+        "In river weeds"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tasmanian devils got their name mostly because of what?",
+      "options": [
+        "Creepy screams at night",
+        "Red horns",
+        "Fire-like fur",
+        "Poisonous bite"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Baby elephants use their trunks perfectly from day one.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The sociable weaver of southern Africa builds what kind of nest?",
+      "options": [
+        "A giant shared one",
+        "A floating raft",
+        "A buried cup",
+        "A single hanging bag"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which reptile carries its home on its back and pulls its head in when scared?",
+      "options": [
+        "Tortoise",
+        "Chameleon",
+        "Crocodile",
+        "Monitor lizard"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Swans are often said to be silent, but the mute swan can hiss and snort.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Penguins slide across ice on their bellies. What is this called?",
+      "options": [
+        "Tobogganing",
+        "Skating",
+        "Surfing",
+        "Sledging"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Red pandas and giant pandas share a food. But which family is closest to red pandas?",
+      "options": [
+        "Raccoons and weasels",
+        "Bears",
+        "Cats",
+        "Monkeys"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which insect's home has six-sided wax cells?",
+      "options": [
+        "Honeybee",
+        "Termite",
+        "Ant",
+        "Moth"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is a male lion's main job in the pride?",
+      "options": [
+        "Guarding it from rival males",
+        "Teaching cubs to climb",
+        "Finding water holes",
+        "Choosing the lead lioness"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cubs of the Asiatic lion are born in the wild only in which Indian state?",
+      "options": [
+        "Gujarat",
+        "Rajasthan",
+        "Madhya Pradesh",
+        "Maharashtra"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these usually raise young as a couple. Which one leaves it to mum?",
+      "options": [
+        "Tiger",
+        "Sarus crane",
+        "Hoolock gibbon",
+        "Golden jackal"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dolphins jump, click and whistle. How do they breathe?",
+      "options": [
+        "Through a blowhole",
+        "With gills",
+        "Through their skin",
+        "Through their mouth only"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vervet monkeys are known for having different alarm calls for what?",
+      "options": [
+        "Different predators",
+        "Different seasons",
+        "Different friends",
+        "Different fruits"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "When a honeybee stings a person, why does it usually die?",
+      "options": [
+        "Its barbed sting gets stuck",
+        "It runs out of venom",
+        "The queen rejects it",
+        "It forgets the way home"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A 'cackle' is a very apt name for a group of which animal?",
+      "options": [
+        "Hyena",
+        "Monkey",
+        "Duck",
+        "Turkey"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which bird stores fish in a stretchy throat pouch as it scoops?",
+      "options": [
+        "Pelican",
+        "Stork",
+        "Heron",
+        "Kingfisher"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Puffins are nicknamed for looking like clowns. Where do they nest?",
+      "options": [
+        "In burrows",
+        "In tree tops",
+        "On floating ice",
+        "In old crow nests"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Snow leopard, unlike a tiger, cannot do which thing?",
+      "options": [
+        "Roar",
+        "Climb",
+        "Leap",
+        "Swim"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these mammals by size at birth, smallest first",
+      "items": [
+        "Giant panda",
+        "Human",
+        "Giraffe",
+        "Blue whale"
+      ],
+      "level": "hard",
+      "labels": [
+        "Smallest",
+        "Largest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which animal's stripes are as unique as a fingerprint and hide it in tall grass?",
+      "options": [
+        "Tiger",
+        "Leopard",
+        "Cheetah",
+        "Hyena"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A group of kangaroos has a crowd-like name. What is it?",
+      "options": [
+        "Mob",
+        "Army",
+        "Gang",
+        "Riot"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mudskippers, seen in the Sundarbans, are fish that can do what?",
+      "options": [
+        "Move about on land",
+        "Fly for short hops",
+        "Live in hot springs",
+        "Sing to crabs"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Drongos are tricksters. What do they fake to steal food?",
+      "options": [
+        "Alarm calls",
+        "Injuries",
+        "Nests",
+        "Eggs"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A bird called the shikra hunts in Indian towns. What is it?",
+      "options": [
+        "A small hawk",
+        "A large owl",
+        "A tiny vulture",
+        "A crow"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How do elephants use their big ears on a hot day?",
+      "options": [
+        "Fan themselves cool",
+        "Swat away birds",
+        "Shade their babies",
+        "Collect rainwater"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Young flamingos get pink from food like algae and shrimp.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sea turtle mums often return to which beach to lay eggs?",
+      "options": [
+        "Near where they hatched",
+        "The nearest rocky one",
+        "The one with most crabs",
+        "A new one every time"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Elephant shrews are tiny sprinters. How do they keep escape routes ready?",
+      "options": [
+        "They clear trails",
+        "They dig 100 holes",
+        "They mark trees",
+        "They follow ants"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A cat's baby is a kitten. A lion's baby is a what?",
+      "options": [
+        "Cub",
+        "Pup",
+        "Kit",
+        "Calf"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 'river horse' got its name from Greek, though it is no horse?",
+      "options": [
+        "Hippopotamus",
+        "Rhinoceros",
+        "Walrus",
+        "Manatee"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cats walk by moving both legs on one side, then both on the other. Which other animal does this?",
+      "options": [
+        "Camel",
+        "Horse at a trot",
+        "Dog at a trot",
+        "Rabbit"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these really does build a bubble home underwater?",
+      "options": [
+        "Diving bell spider",
+        "Water strider",
+        "Pond snail",
+        "Whirligig beetle"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is a bear's long winter sleep called?",
+      "options": [
+        "Hibernation",
+        "Migration",
+        "Moulting",
+        "Incubation"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gir National Park in Gujarat is the last wild home of which Asian animal?",
+      "options": [
+        "Asiatic lion",
+        "Bengal tiger",
+        "Snow leopard",
+        "Clouded leopard"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "One horn, armour-like skin, and Kaziranga is its most famous address. Who is it?",
+      "options": [
+        "Indian rhinoceros",
+        "Wild water buffalo",
+        "Gaur",
+        "Nilgai"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A gharial's long, thin snout is built mainly for catching what?",
+      "options": [
+        "Fish",
+        "Deer",
+        "Turtles",
+        "Monkeys"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out: it is the only one that is not a bird.",
+      "options": [
+        "Bat",
+        "Kiwi",
+        "Emu",
+        "Penguin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The nilgai's name means blue cow, but it is actually a type of what?",
+      "options": [
+        "Antelope",
+        "Deer",
+        "Wild cattle",
+        "Horse"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Each eye moves on its own, so it can look two ways at once. Which reptile?",
+      "options": [
+        "Chameleon",
+        "Gecko",
+        "Iguana",
+        "Monitor lizard"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Cheetahs cannot roar.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Spotted cat, with small dots inside its rosettes. Which one is it?",
+      "options": [
+        "Jaguar",
+        "Leopard",
+        "Cheetah",
+        "Serval"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Flamingos turn pink mainly because of what?",
+      "options": [
+        "Their food",
+        "Sunburn",
+        "Their age",
+        "Cold water"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian state is home to the sangai, the dancing deer of a floating national park?",
+      "options": [
+        "Manipur",
+        "Assam",
+        "Mizoram",
+        "Tripura"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these group names are real. Which one is made up?",
+      "options": [
+        "A chapter of tigers",
+        "A tower of giraffes",
+        "A parliament of owls",
+        "A crash of rhinos"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wombats are famous for droppings of what odd shape?",
+      "options": [
+        "Cubes",
+        "Rings",
+        "Stars",
+        "Spirals"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Ostriches bury their heads in the sand when frightened.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which bird can fly backwards and hover like a helicopter?",
+      "options": [
+        "Hummingbird",
+        "Swift",
+        "Kingfisher",
+        "Swallow"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cheetahs were flown to India in 2022 from which country?",
+      "options": [
+        "Namibia",
+        "Kenya",
+        "Iran",
+        "Tanzania"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kuno National Park, India's cheetah address, is in which state?",
+      "options": [
+        "Madhya Pradesh",
+        "Rajasthan",
+        "Gujarat",
+        "Maharashtra"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do the pangolin, the echidna and the giant anteater all lack?",
+      "options": [
+        "Teeth",
+        "Tongues",
+        "Claws",
+        "Tails"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An octopus has blood of which unexpected colour?",
+      "options": [
+        "Blue",
+        "Green",
+        "Yellow",
+        "Purple"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tail up, black and white stripes, terrible smell. Which animal just warned you?",
+      "options": [
+        "Skunk",
+        "Badger",
+        "Raccoon",
+        "Lemur"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Goats have pupils of what shape?",
+      "options": [
+        "Horizontal rectangle",
+        "Vertical slit",
+        "Perfect circle",
+        "Crescent"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these by top speed on land, fastest first",
+      "items": [
+        "Cheetah",
+        "Greyhound",
+        "Human sprinter",
+        "Giant tortoise"
+      ],
+      "level": "hard",
+      "labels": [
+        "Fastest",
+        "Slowest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Bulls charge because the colour red makes them angry.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Seal or sea lion: which one has visible ear flaps?",
+      "options": [
+        "Sea lion",
+        "Seal",
+        "Both",
+        "Neither"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The mugger is an Indian species of what?",
+      "options": [
+        "Crocodile",
+        "Snake",
+        "Vulture",
+        "Wild dog"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which tiny animal can survive drying out, freezing and even a trip into open space?",
+      "options": [
+        "Tardigrade",
+        "Springtail",
+        "Dust mite",
+        "Water flea"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Villagers call it susu, after the puffing noise it makes when it breathes. Which river animal?",
+      "options": [
+        "Ganges dolphin",
+        "Smooth-coated otter",
+        "Gharial",
+        "Softshell turtle"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How does the Ganges river dolphin find its way in muddy water?",
+      "options": [
+        "Echolocation",
+        "Sharp eyesight",
+        "Whisker touch",
+        "Body heat"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your friend swears a goldfish forgets everything in three seconds. Is that true?",
+      "options": [
+        "No, it can remember for months",
+        "No, about one minute",
+        "Yes, but only in bowls",
+        "Yes, roughly three seconds"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which big cat of the Himalayas is nicknamed the ghost of the mountains?",
+      "options": [
+        "Snow leopard",
+        "Clouded leopard",
+        "Caracal",
+        "Lynx"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The nest of an eagle is known as an what?",
+      "options": [
+        "Eyrie",
+        "Aviary",
+        "Apiary",
+        "Earth"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Beavers block streams by building what?",
+      "options": [
+        "Dams",
+        "Webs",
+        "Hives",
+        "Burrows"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bhimashankar near Pune protects the shekru, a maroon tree-dweller with a huge tail. What is it?",
+      "options": [
+        "Giant squirrel",
+        "Civet",
+        "Slender loris",
+        "Pine marten"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Polar bears have white skin under their fur.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which bird weaves the hanging, bottle-shaped nests seen on Indian palm trees?",
+      "options": [
+        "Baya weaver",
+        "House sparrow",
+        "Red-vented bulbul",
+        "Common myna"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A koala's fingerprints look surprisingly like those of which creature?",
+      "options": [
+        "Humans",
+        "Cats",
+        "Bears",
+        "Kangaroos"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rabbit or hare: whose babies are born furry with their eyes open?",
+      "options": [
+        "Hare",
+        "Rabbit",
+        "Both",
+        "Neither"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian bird of prey crashed in numbers because of the cattle painkiller diclofenac?",
+      "options": [
+        "Vulture",
+        "Brahminy kite",
+        "Shikra",
+        "Osprey"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Largest animal ever known, and it eats tiny krill. Name it.",
+      "options": [
+        "Blue whale",
+        "Whale shark",
+        "Sperm whale",
+        "Megalodon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What sort of animal is a whale shark?",
+      "options": [
+        "A fish",
+        "A mammal",
+        "A whale",
+        "A reptile"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nagaland's Doyang reservoir is famous for huge flocks of which visiting raptor?",
+      "options": [
+        "Amur falcon",
+        "Peregrine falcon",
+        "Steppe eagle",
+        "Black kite"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At rest, which of these usually folds its wings upright over its back?",
+      "options": [
+        "Butterfly",
+        "Moth",
+        "Housefly",
+        "Beetle"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Lemmings throw themselves off cliffs in deliberate mass suicide.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dholes hunt in packs in Indian forests. What are they?",
+      "options": [
+        "Wild dogs",
+        "Hyenas",
+        "Jackals",
+        "Wolves"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which mammal rolls into a ball of overlapping scales when threatened?",
+      "options": [
+        "Pangolin",
+        "Hedgehog",
+        "Porcupine",
+        "Echidna"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mongoose versus cobra: the mongoose mainly wins thanks to what?",
+      "options": [
+        "Speed and venom resistance",
+        "Poisonous bite",
+        "Thick shell",
+        "Hypnotic stare"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In which sea animal does the father get pregnant?",
+      "options": [
+        "Seahorse",
+        "Starfish",
+        "Manta ray",
+        "Cuttlefish"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Only one of these big cats cannot properly roar. Which?",
+      "options": [
+        "Snow leopard",
+        "Jaguar",
+        "Lion",
+        "Tiger"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Red head, grey body, taller than many people, and a symbol of faithful couples. Which bird?",
+      "options": [
+        "Sarus crane",
+        "Painted stork",
+        "Great egret",
+        "Siberian crane"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The axolotl's party trick is regrowing lost limbs. Which country is its wild home?",
+      "options": [
+        "Mexico",
+        "Brazil",
+        "Australia",
+        "Japan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which insect turns its rear end into a cold light bulb to find a mate?",
+      "options": [
+        "Firefly",
+        "Cicada",
+        "Dragonfly",
+        "Mayfly"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A joey can be the baby of which pair?",
+      "options": [
+        "Kangaroo and koala",
+        "Emu and ostrich",
+        "Panda and bear",
+        "Seal and walrus"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Put these eggs in order, biggest first",
+      "items": [
+        "Ostrich",
+        "Goose",
+        "Chicken",
+        "Hummingbird"
+      ],
+      "level": "hard",
+      "labels": [
+        "Biggest",
+        "Smallest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Giraffes and humans have the same number of neck bones.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "So what is actually inside a camel's hump?",
+      "options": [
+        "Fat",
+        "Water",
+        "Muscle",
+        "Bone"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's wild ass, the khur, roams which landscape?",
+      "options": [
+        "Little Rann of Kutch",
+        "Sundarbans",
+        "Valley of Flowers",
+        "Silent Valley"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Great Indian bustards often die by hitting what?",
+      "options": [
+        "Power lines",
+        "Glass towers",
+        "Speeding trains",
+        "Fishing nets"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shaggy black coat, long claws, mad about termites and honey. Which Indian bear?",
+      "options": [
+        "Sloth bear",
+        "Sun bear",
+        "Brown bear",
+        "Black bear"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A gharial is the only crocodilian where adult males grow a pot-like knob on the snout.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why do vultures often have bald heads?",
+      "options": [
+        "Cleaner feeding and cooling",
+        "Better hearing",
+        "Old age",
+        "To scare rivals"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fastest creature on the planet when it dives for prey?",
+      "options": [
+        "Peregrine falcon",
+        "Cheetah",
+        "Sailfish",
+        "Golden eagle"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "An elephant can jump if it is scared enough.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which monkey with a silver mane lives only in the Western Ghats?",
+      "options": [
+        "Lion-tailed macaque",
+        "Rhesus macaque",
+        "Golden langur",
+        "Hanuman langur"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The golden langur is found in Bhutan and which Indian state?",
+      "options": [
+        "Assam",
+        "Kerala",
+        "Odisha",
+        "Sikkim"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do you call a home where bees are kept by people?",
+      "options": [
+        "Apiary",
+        "Aviary",
+        "Formicary",
+        "Aquarium"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Snakes smell mainly with help from which body part?",
+      "options": [
+        "Tongue",
+        "Tail",
+        "Scales",
+        "Eyelids"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Olive ridley turtles come ashore in huge numbers to nest on Gahirmatha beach. Which state?",
+      "options": [
+        "Odisha",
+        "Gujarat",
+        "Kerala",
+        "Karnataka"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Such a mass turtle nesting event goes by which Spanish word?",
+      "options": [
+        "Arribada",
+        "Siesta",
+        "Tortuga",
+        "Corrida"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sleeping with half the brain awake is a trick used by which animal?",
+      "options": [
+        "Dolphin",
+        "Dog",
+        "Lion",
+        "Horse"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A daddy longlegs is the world's most venomous spider but cannot bite you.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cat, often mistaken for a small leopard, is West Bengal's state animal and loves wetlands?",
+      "options": [
+        "Fishing cat",
+        "Jungle cat",
+        "Caracal",
+        "Rusty-spotted cat"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Domed shell, stumpy elephant-like legs, no interest in swimming. Who is this?",
+      "options": [
+        "Tortoise",
+        "Sea turtle",
+        "Terrapin",
+        "Horseshoe crab"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The world's smallest wild pig lives in Assam's grasslands. What is it called?",
+      "options": [
+        "Pygmy hog",
+        "Warthog",
+        "Peccary",
+        "Babirusa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which bird is so good at copying that wild ones imitate camera shutters and chainsaws?",
+      "options": [
+        "Lyrebird",
+        "Cuckoo",
+        "Woodpecker",
+        "Kookaburra"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cuckoos are notorious for laying eggs where?",
+      "options": [
+        "In other birds' nests",
+        "Under water",
+        "In snake burrows",
+        "On rooftops"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The koel often tricks which bird into raising its chicks?",
+      "options": [
+        "Crow",
+        "Peacock",
+        "Parakeet",
+        "Pigeon"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Owls can turn their heads about how far?",
+      "options": [
+        "270 degrees",
+        "90 degrees",
+        "180 degrees",
+        "360 degrees"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The hangul, a red deer, is the pride of Dachigam. Where is that?",
+      "options": [
+        "Kashmir",
+        "Ladakh",
+        "Himachal Pradesh",
+        "Uttarakhand"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these are insects. Which one is the outsider?",
+      "options": [
+        "Scorpion",
+        "Grasshopper",
+        "Beetle",
+        "Wasp"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A shrimp that punches so fast it makes the water flash. What is it?",
+      "options": [
+        "Mantis shrimp",
+        "Pistol shrimp",
+        "Tiger prawn",
+        "Cleaner shrimp"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Platypus males carry what on their hind legs?",
+      "options": [
+        "Venomous spurs",
+        "Suction cups",
+        "Electric organs",
+        "Spare teeth"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which pair of mammals lays eggs?",
+      "options": [
+        "Platypus and echidna",
+        "Bat and sloth",
+        "Koala and wombat",
+        "Otter and beaver"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gaur, often called the Indian bison, are really the world's largest wild what?",
+      "options": [
+        "Cattle",
+        "Deer",
+        "Goats",
+        "Antelopes"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A tiger's stripes appear on its skin as well as its fur.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The binturong, or bearcat, of Northeast India smells like which snack?",
+      "options": [
+        "Buttered popcorn",
+        "Roasted coffee",
+        "Vanilla cake",
+        "Fried fish"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The great white, the hammerhead, the tiger: which animal comes in all three types?",
+      "options": [
+        "Shark",
+        "Eagle",
+        "Whale",
+        "Beetle"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Indian or African elephant: whose ears are bigger?",
+      "options": [
+        "African",
+        "Indian",
+        "Both are the same",
+        "Depends on age"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ants, ladybirds and honeybees all have how many legs?",
+      "options": [
+        "Six",
+        "Four",
+        "Eight",
+        "Ten"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which bird migrates from Arctic to Antarctic and back every year?",
+      "options": [
+        "Arctic tern",
+        "Albatross",
+        "Bar-headed goose",
+        "Snowy owl"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The bar-headed goose, a winter visitor to India, is famous for crossing what?",
+      "options": [
+        "The Himalayas",
+        "The Sahara",
+        "The Pacific",
+        "The Atlantic"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country's wild dog is the dingo?",
+      "options": [
+        "Australia",
+        "South Africa",
+        "India",
+        "Argentina"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Blackbuck males and females differ how?",
+      "options": [
+        "Males are darker with long horns",
+        "Females are darker with long horns",
+        "Males are smaller and hornless",
+        "Females have longer spiral horns"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mosquitoes that bite you are always what?",
+      "options": [
+        "Female",
+        "Male",
+        "Newborn",
+        "Infected"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which animal is the closest living relative of humans, along with the bonobo?",
+      "options": [
+        "Chimpanzee",
+        "Gorilla",
+        "Orangutan",
+        "Gibbon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dogs do not sweat all over. They do it mostly through which part?",
+      "options": [
+        "Paw pads",
+        "Ears",
+        "Nose tip",
+        "Tail"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A whole family of these striped, long-snouted Madagascar animals includes King Julien. What are they?",
+      "options": [
+        "Lemurs",
+        "Meerkats",
+        "Raccoons",
+        "Marmosets"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hippos ooze a reddish fluid that people once called blood sweat. What does it do?",
+      "options": [
+        "Works like sunscreen",
+        "Attracts mates",
+        "Marks territory",
+        "Cools the blood"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A newborn giraffe's welcome to the world is a fall of nearly two metres.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose bite force is among the strongest ever measured in a living animal?",
+      "options": [
+        "Saltwater crocodile",
+        "Spotted hyena",
+        "African lion",
+        "Grizzly bear"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Black mask, ringed tail, raids your dustbin at night. Which American animal is this?",
+      "options": [
+        "Raccoon",
+        "Red panda",
+        "Opossum",
+        "Badger"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Red pandas are found wild in which of these Indian states?",
+      "options": [
+        "Sikkim",
+        "Rajasthan",
+        "Odisha",
+        "Goa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Despite the shared name, the giant panda is most closely related to what?",
+      "options": [
+        "Bears",
+        "Raccoons",
+        "Red pandas",
+        "Koalas"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rhino horn is made mostly of the same material as which part of you?",
+      "options": [
+        "Fingernails",
+        "Teeth",
+        "Bones",
+        "Cartilage"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A butterfly landing on a leaf can taste it with which body part?",
+      "options": [
+        "Feet",
+        "Wings",
+        "Belly",
+        "Eyes"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the bird that cannot fly.",
+      "options": [
+        "Cassowary",
+        "Hornbill",
+        "Bustard",
+        "Pelican"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The great hornbill is the state bird of Kerala and which northeastern state?",
+      "options": [
+        "Arunachal Pradesh",
+        "Manipur",
+        "Assam",
+        "Tripura"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At nesting time, a female hornbill seals herself inside what?",
+      "options": [
+        "A tree hole",
+        "A mud mound",
+        "A cave crack",
+        "A leaf bag"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Honeybees tell hive mates where the flowers are by doing what?",
+      "options": [
+        "A waggle dance",
+        "Leaving a scent map",
+        "Drawing in wax",
+        "Humming a tune"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A honeybee dies after stinging a human, but a wasp can sting again and again.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do you call the male bee whose main job is to mate with the queen?",
+      "options": [
+        "Drone",
+        "Worker",
+        "Scout",
+        "Forager"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which animal is said to laugh, but is really just chatting with its clan?",
+      "options": [
+        "Spotted hyena",
+        "Jackal",
+        "Wild dog",
+        "Baboon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who runs a spotted hyena clan?",
+      "options": [
+        "Females",
+        "The oldest male",
+        "The largest male",
+        "Twin brothers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Elephant herds are led by an older female. What is she called?",
+      "options": [
+        "Matriarch",
+        "Duchess",
+        "Queen",
+        "Doe"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Elephants can pick up rumbles too low for human ears. What are such sounds called?",
+      "options": [
+        "Infrasound",
+        "Ultrasound",
+        "White noise",
+        "Subwave"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The spike of a narwhal is really what?",
+      "options": [
+        "A tooth",
+        "A horn",
+        "A bone",
+        "A fin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Only one of these sea creatures is actually a fish. Which?",
+      "options": [
+        "Seahorse",
+        "Starfish",
+        "Jellyfish",
+        "Cuttlefish"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Jellyfish manage without a brain or a heart.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these are mammals. Which one breathes with gills?",
+      "options": [
+        "Manta ray",
+        "Dugong",
+        "Orca",
+        "Porpoise"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sailors' mermaid tales may owe something to which gentle sea grazer found in the Gulf of Mannar?",
+      "options": [
+        "Dugong",
+        "Beluga",
+        "Sea otter",
+        "Walrus"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sea otters are often photographed doing what while they nap?",
+      "options": [
+        "Holding paws",
+        "Standing up",
+        "Blowing bubbles",
+        "Hugging fish"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does a sea otter use to crack open shellfish?",
+      "options": [
+        "A stone",
+        "Its tail",
+        "A coconut",
+        "Its elbows"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these pregnancies, shortest first",
+      "items": [
+        "Mouse",
+        "Dog",
+        "Human",
+        "Elephant"
+      ],
+      "level": "hard",
+      "labels": [
+        "Shortest",
+        "Longest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Elephants are pregnant for roughly how long?",
+      "options": [
+        "22 months",
+        "9 months",
+        "12 months",
+        "36 months"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kitten, cub, calf, foal: which one belongs to a horse?",
+      "options": [
+        "Foal",
+        "Calf",
+        "Cub",
+        "Kitten"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A baby swan has its own name. What is it?",
+      "options": [
+        "Cygnet",
+        "Gosling",
+        "Eaglet",
+        "Squab"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A leveret grows up to be what?",
+      "options": [
+        "Hare",
+        "Otter",
+        "Deer",
+        "Eel"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Where does a badger call home?",
+      "options": [
+        "Sett",
+        "Drey",
+        "Lodge",
+        "Form"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Look up: a drey in the tree is the untidy nest of which animal?",
+      "options": [
+        "Squirrel",
+        "Fox",
+        "Monkey",
+        "Civet"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Termite mounds in India are often taken over by which uninvited tenant?",
+      "options": [
+        "Snakes",
+        "Parrots",
+        "Otters",
+        "Bats"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A snake charmer's cobra is really following what?",
+      "options": [
+        "The movement of the pipe",
+        "The high notes",
+        "The crowd's clapping",
+        "The smell of milk"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of India's big four venomous snakes makes a sizzling sound by rubbing its scales?",
+      "options": [
+        "Saw-scaled viper",
+        "Russell's viper",
+        "Common krait",
+        "Spectacled cobra"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "It hunts at night, may slip into bedding, and its bite can be almost painless. Which snake?",
+      "options": [
+        "Common krait",
+        "Rat snake",
+        "Rock python",
+        "Green vine snake"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The rat snake, or dhaman, is what to humans?",
+      "options": [
+        "Non-venomous",
+        "Deadly venomous",
+        "A blood drinker",
+        "A skin irritant"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's longest venomous snake mostly eats what?",
+      "options": [
+        "Other snakes",
+        "Frogs",
+        "Monkeys",
+        "Bird eggs"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Slow worm: it looks like a snake, but what is it?",
+      "options": [
+        "A legless lizard",
+        "An earthworm",
+        "An eel",
+        "A caterpillar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A lizard on your wall drops its tail when grabbed. Why?",
+      "options": [
+        "To distract the attacker",
+        "To run in circles",
+        "To poison the attacker",
+        "To lay eggs"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How do geckos stick to a smooth ceiling?",
+      "options": [
+        "Tiny hairs on their toes",
+        "Sticky saliva",
+        "Suction cups",
+        "Hooked claws"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A chameleon's tongue can be longer than its body.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chameleons change colour mainly for mood and temperature, rather than for what?",
+      "options": [
+        "Matching any background",
+        "Attracting mates",
+        "Warning rivals",
+        "Warming up"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which lizard can sprint across water on its hind legs?",
+      "options": [
+        "Basilisk",
+        "Komodo dragon",
+        "Thorny devil",
+        "Skink"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The world's largest lizard shares its name with an Indonesian island. Which?",
+      "options": [
+        "Komodo dragon",
+        "Java dragon",
+        "Bali monitor",
+        "Sumatra dragon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Crocodile eggs hatch male or female depending on what?",
+      "options": [
+        "Nest temperature",
+        "Moon phase",
+        "Size of the egg",
+        "Mother's age"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does the crocodile bank near Mahabalipuram, started by Romulus Whitaker, breed and protect?",
+      "options": [
+        "Crocodilians",
+        "Sea turtles",
+        "Flamingos",
+        "Dolphins"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Rajasthan sanctuary, once a duck-shooting reserve, is now a paradise for birdwatchers?",
+      "options": [
+        "Keoladeo in Bharatpur",
+        "Sariska in Alwar",
+        "Tal Chhapar in Churu",
+        "Kumbhalgarh"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tal Chhapar in Rajasthan is best known for herds of which spiral-horned antelope?",
+      "options": [
+        "Blackbuck",
+        "Chinkara",
+        "Chousingha",
+        "Chiru"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What makes India's chousingha different from other antelopes?",
+      "options": [
+        "It has four horns",
+        "It has no horns",
+        "It climbs trees",
+        "It has a trunk"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Bishnoi community of Rajasthan is celebrated for protecting which animals?",
+      "options": [
+        "Blackbuck and chinkara",
+        "Camels and horses",
+        "Wolves and foxes",
+        "Peacocks and owls"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tigers of the Sundarbans are unusually good at what?",
+      "options": [
+        "Swimming",
+        "Climbing cliffs",
+        "Living in snow",
+        "Hunting in packs"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Wild tigers and wild lions both live in India.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mix a male lion with a tigress. What is the cub called?",
+      "options": [
+        "Liger",
+        "Tigon",
+        "Leopon",
+        "Jaglion"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "White tigers trace back to Mohan, a cub found in Rewa. What gives them that coat?",
+      "options": [
+        "A rare gene",
+        "Snowy habitat",
+        "Albinism",
+        "Old age"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is a black panther, the Bagheera of Indian jungles?",
+      "options": [
+        "A dark leopard",
+        "A dark tiger",
+        "A separate species",
+        "A dark jungle cat"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Saya, a celebrity black panther, made which Karnataka forest famous with photographers?",
+      "options": [
+        "Kabini",
+        "Bandipur",
+        "Bhadra",
+        "Dandeli"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The clouded leopard is the state animal of which hill state?",
+      "options": [
+        "Meghalaya",
+        "Sikkim",
+        "Uttarakhand",
+        "Nagaland"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "One of the smallest wild cats on Earth lives in India. Which is it?",
+      "options": [
+        "Rusty-spotted cat",
+        "Leopard cat",
+        "Jungle cat",
+        "Desert cat"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "House cats cannot enjoy the taste of what?",
+      "options": [
+        "Sweetness",
+        "Saltiness",
+        "Bitterness",
+        "Sourness"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which dog breed from Tamil Nadu is a slim sighthound once used for hunting hares?",
+      "options": [
+        "Chippiparai",
+        "Gaddi",
+        "Bakharwal",
+        "Himalayan sheepdog"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Basenji is an odd dog because it rarely does what?",
+      "options": [
+        "Barks",
+        "Runs",
+        "Sheds",
+        "Wags"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Old coal miners carried which small bird underground, since it warned of poisonous gas?",
+      "options": [
+        "Canary",
+        "Parrot",
+        "Pigeon",
+        "Finch"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fastest pair of feet among birds belongs to whom?",
+      "options": [
+        "Ostrich",
+        "Emu",
+        "Roadrunner",
+        "Cassowary"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which bird has the longest wings, tip to tip, of any alive?",
+      "options": [
+        "Wandering albatross",
+        "Andean condor",
+        "Great white pelican",
+        "Bald eagle"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Swifts are amazing because some can spend months doing what?",
+      "options": [
+        "Flying without landing",
+        "Living underwater",
+        "Going without sound",
+        "Sitting on one egg"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A woodpecker's tongue wraps around the back of its skull.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Penguins and polar bears never meet in the wild. Why?",
+      "options": [
+        "They live at opposite poles",
+        "One is nocturnal",
+        "Bears fear water",
+        "Penguins migrate"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "There is a penguin that lives right near the equator. Where?",
+      "options": [
+        "Galapagos Islands",
+        "Madagascar",
+        "Maldives",
+        "Hawaii"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Male emperor penguins spend the Antarctic winter balancing an egg on their what?",
+      "options": [
+        "Feet",
+        "Back",
+        "Beak",
+        "Wing"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does a small pebble mean between Adelie penguins?",
+      "options": [
+        "Nest material worth stealing",
+        "A swimming weight",
+        "A toy for chicks",
+        "A weapon in fights"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What makes a peacock's blue feathers look blue?",
+      "options": [
+        "Structure that bends light",
+        "Blue pigment",
+        "Blue blood",
+        "Berries in its diet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Peahens have the long, eye-spotted train too.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Indian villages, whose loud call is taken as a sign that rain is near?",
+      "options": [
+        "Peacock",
+        "House crow",
+        "Spotted owlet",
+        "Jungle babbler"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Noisy, brown and nearly always in groups of about seven. India calls them saat bhai. Which bird?",
+      "options": [
+        "Jungle babbler",
+        "House sparrow",
+        "Common myna",
+        "Spotted dove"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Siberian crane once visited India each winter. Where was its famous stop?",
+      "options": [
+        "Bharatpur",
+        "Chilika",
+        "Pulicat",
+        "Nal Sarovar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chilika's Mangalajodi village is a success story because poachers became what?",
+      "options": [
+        "Bird guides",
+        "Boat racers",
+        "Salt traders",
+        "Turtle vets"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which duck has its Hindi name chakwa, and folklore of lovers kept apart at night?",
+      "options": [
+        "Ruddy shelduck",
+        "Mallard",
+        "Spot-billed duck",
+        "Northern pintail"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A tigress teaching her cubs, a croc fight, a lake palace: Machli was the star of which park?",
+      "options": [
+        "Ranthambore",
+        "Corbett",
+        "Kanha",
+        "Tadoba"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Barasingha is named after having roughly how many antler points?",
+      "options": [
+        "Twelve",
+        "Six",
+        "Four",
+        "Twenty"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Antlers fall off and regrow. Which of these animals does that?",
+      "options": [
+        "Sambar",
+        "Nilgai",
+        "Blackbuck",
+        "Gaur"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which spotted deer is the one you are most likely to see on an Indian safari?",
+      "options": [
+        "Chital",
+        "Sambar",
+        "Muntjac",
+        "Hangul"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The barking deer barks for what main reason?",
+      "options": [
+        "To warn of danger",
+        "To call its pups",
+        "To scare fish",
+        "To greet humans"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The tiny mouse deer lives in Indian forests. What is its other name?",
+      "options": [
+        "Chevrotain",
+        "Muntjac",
+        "Gazelle",
+        "Duiker"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which creature can survive being frozen in winter, heart stopped, then hop away in spring?",
+      "options": [
+        "Wood frog",
+        "Bullfrog",
+        "Tree squirrel",
+        "Hedgehog"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Western Ghats purple frog spends most of its life where?",
+      "options": [
+        "Underground",
+        "In treetops",
+        "In rivers",
+        "In caves"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cicadas make their deafening monsoon music mostly to do what?",
+      "options": [
+        "Attract mates",
+        "Scare birds",
+        "Cool down",
+        "Warn of rain"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Some American cicadas stay underground for 13 or how many years?",
+      "options": [
+        "17",
+        "15",
+        "21",
+        "25"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A female praying mantis sometimes eats whom after a date?",
+      "options": [
+        "Her mate",
+        "Her mother",
+        "Her eggs",
+        "Her own legs"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Ounce for ounce, spider silk can be stronger than steel.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which insect's cocoons, boiled and unwound, become Kanjivaram sarees?",
+      "options": [
+        "Silk moth",
+        "Lac insect",
+        "Honeybee",
+        "Monarch butterfly"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Assam's golden silk comes from a silkworm that lives almost nowhere else. Its name?",
+      "options": [
+        "Muga",
+        "Tussar",
+        "Eri",
+        "Mulberry"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The shiny coating lac, used for bangles, comes from which kind of creature?",
+      "options": [
+        "An insect",
+        "A snail",
+        "A fish",
+        "A bird"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cobra, king cobra, python, krait: which one kills by squeezing?",
+      "options": [
+        "Python",
+        "King cobra",
+        "Krait",
+        "Cobra"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The king cobra is not a true cobra.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these can turn its stomach inside out to eat?",
+      "options": [
+        "Starfish",
+        "Crab",
+        "Sea cucumber",
+        "Lobster"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An animal called the immortal jellyfish earns its name how?",
+      "options": [
+        "It can return to its young stage",
+        "It cannot be eaten",
+        "It never stops growing",
+        "It lives without water"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hermit crabs grow. What must they keep finding?",
+      "options": [
+        "Bigger shells",
+        "New partners",
+        "Warmer seas",
+        "Softer sand"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Clownfish are safe among the stinging arms of which sea creature?",
+      "options": [
+        "Sea anemone",
+        "Jellyfish",
+        "Sea urchin",
+        "Octopus"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "If the boss female clownfish dies, what happens to the top male?",
+      "options": [
+        "He turns into a female",
+        "He leaves the reef",
+        "He stops eating",
+        "He loses his stripes"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does an electric eel turn out to be, biologically?",
+      "options": [
+        "Not a true eel",
+        "Not a fish",
+        "A sea snake",
+        "A kind of worm"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A mudskipper, common in Indian mangroves, is a fish that can do what?",
+      "options": [
+        "Walk on land",
+        "Sing",
+        "Fly for minutes",
+        "Spin webs"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An archerfish hunts insects sitting above the water by doing what?",
+      "options": [
+        "Spitting water at them",
+        "Flashing light",
+        "Leaping onto branches",
+        "Playing dead"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Puffed up like a spiky football, and deadly if cooked wrong in Japan. Which fish?",
+      "options": [
+        "Pufferfish",
+        "Lionfish",
+        "Stonefish",
+        "Anglerfish"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The deep sea anglerfish carries what on its head?",
+      "options": [
+        "A glowing lure",
+        "A sharp horn",
+        "A third eye",
+        "A suction disc"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which animals existed on Earth before trees did?",
+      "options": [
+        "Sharks",
+        "Snakes",
+        "Birds",
+        "Crocodiles"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Greenland shark is a record-breaker for what?",
+      "options": [
+        "Long life",
+        "Speed",
+        "Leaping",
+        "Bright colour"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Line up these animals by typical lifespan, shortest first",
+      "items": [
+        "Adult mayfly",
+        "House mouse",
+        "Dog",
+        "Asian elephant"
+      ],
+      "level": "hard",
+      "labels": [
+        "Shortest",
+        "Longest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Koalas eat almost nothing except which leaves?",
+      "options": [
+        "Eucalyptus",
+        "Bamboo",
+        "Mango",
+        "Acacia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Vampire bats really exist, and they feed on blood.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Blind as a bat? Actually, bats are what?",
+      "options": [
+        "Able to see",
+        "Born without eyes",
+        "Blind only by day",
+        "Blind in one eye"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What makes bats unique among mammals?",
+      "options": [
+        "True flight",
+        "Laying eggs",
+        "Cold blood",
+        "Living in groups"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The flying squirrels of Indian forests do not fly. What do they do?",
+      "options": [
+        "Glide on skin flaps",
+        "Swing on tails",
+        "Ride on birds",
+        "Bounce off trunks"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Big round eyes, no hurry, and hunted because of superstition. Which small primate lives in South India?",
+      "options": [
+        "Slender loris",
+        "Tarsier",
+        "Aye-aye",
+        "Bushbaby"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India has just one kind of ape. Which?",
+      "options": [
+        "Hoolock gibbon",
+        "Orangutan",
+        "Bonobo",
+        "Hanuman langur"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Monkey or ape: what do apes lack?",
+      "options": [
+        "A tail",
+        "Thumbs",
+        "Fingernails",
+        "Eyebrows"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gorillas in the wild build what every evening?",
+      "options": [
+        "A fresh nest",
+        "A stone wall",
+        "A fire",
+        "A mud bath"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Langurs and chital are often seen together in Indian forests. What do the deer gain?",
+      "options": [
+        "Dropped leaves and alarm calls",
+        "Shade and warmth",
+        "Grooming and milk",
+        "Protection from rain"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which safari sound tells an Indian guide that a tiger may be close?",
+      "options": [
+        "Chital alarm calls",
+        "Peacocks dancing",
+        "Frogs croaking",
+        "Bees buzzing"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pugmark is a word trackers use for what?",
+      "options": [
+        "A footprint",
+        "A claw scratch",
+        "A tail drag",
+        "A roar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did Project Tiger, begun in 1973, set out to do?",
+      "options": [
+        "Save wild tigers",
+        "Count circus tigers",
+        "Export tigers",
+        "Breed white tigers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which park, India's first national park, was known as Hailey when it opened in 1936?",
+      "options": [
+        "Jim Corbett",
+        "Kaziranga",
+        "Bandipur",
+        "Dudhwa"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dudhwa in Uttar Pradesh brought back which giant, moved in from Assam and Nepal?",
+      "options": [
+        "Rhinoceros",
+        "Wild buffalo",
+        "Elephant",
+        "Gharial"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A dead-looking opossum on the road may be doing what?",
+      "options": [
+        "Faking it",
+        "Hatching eggs",
+        "Hibernating",
+        "Sunbathing"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Porcupines can shoot their quills at enemies.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which animal can close its nostrils against a sandstorm?",
+      "options": [
+        "Camel",
+        "Horse",
+        "Donkey",
+        "Llama"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The double-humped camel is a treat for tourists in which Indian valley?",
+      "options": [
+        "Nubra",
+        "Spiti",
+        "Kangra",
+        "Araku"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The kharai camels of Kutch are famous for doing what?",
+      "options": [
+        "Swimming to mangroves",
+        "Climbing trees",
+        "Pulling trains",
+        "Living in snow"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shahtoosh shawls are banned because they need the wool of which animal?",
+      "options": [
+        "Tibetan antelope",
+        "Pashmina goat",
+        "Yak",
+        "Angora rabbit"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pashmina comes from the soft undercoat of what?",
+      "options": [
+        "A goat",
+        "A sheep",
+        "A yak",
+        "A rabbit"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cross a yak with a cow and you get a hardy Himalayan worker called what?",
+      "options": [
+        "Dzo",
+        "Mithun",
+        "Mule",
+        "Zebu"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A mule has which two parents?",
+      "options": [
+        "Male donkey, female horse",
+        "Male horse, female zebra",
+        "Two small horses",
+        "Male donkey, female zebra"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The mithun, a prized bovine, is a state animal in which part of India?",
+      "options": [
+        "The Northeast",
+        "The Deccan",
+        "Kutch",
+        "Kashmir"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which bird can swallow stones to help grind food, runs like a scooter and lays giant eggs?",
+      "options": [
+        "Ostrich",
+        "Turkey",
+        "Flamingo",
+        "Stork"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Crows can recognise individual human faces and hold a grudge.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these is the odd one out for being active mostly by day?",
+      "options": [
+        "Meerkat",
+        "Owl",
+        "Aardvark",
+        "Slow loris"
+      ],
+      "level": "medium"
+    }
+  ]
+}

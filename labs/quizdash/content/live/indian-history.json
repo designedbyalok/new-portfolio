@@ -21,201 +21,2573 @@
     "https://creativecommons.org/publicdomain/zero/1.0/"
   ],
   "questions": [
-    [
-      "In which state is the Agra Fort?",
-      "Uttar Pradesh",
-      "Odisha",
-      "Jharkhand",
-      "Tripura"
-    ],
-    [
-      "In which state is the Kaziranga National Park?",
-      "Assam",
-      "Nagaland",
-      "Tamil Nadu",
-      "West Bengal"
-    ],
-    [
-      "In which state is Nalanda mahavihara?",
-      "Bihar",
-      "Kerala",
-      "Madhya Pradesh",
-      "Goa"
-    ],
-    [
-      "In which state is the Mahabodhi Temple?",
-      "Bihar",
-      "Himachal Pradesh",
-      "West Bengal",
-      "Jharkhand"
-    ],
-    [
-      "In which state is Sarnath?",
-      "Uttar Pradesh",
-      "Sikkim",
-      "Telangana",
-      "Haryana"
-    ],
-    [
-      "In which state is Bhimbetka rock shelters?",
-      "Madhya Pradesh",
-      "Meghalaya",
-      "Sikkim",
-      "Punjab"
-    ],
-    [
-      "In which state is the Keoladeo National Park?",
-      "Rajasthan",
-      "Meghalaya",
-      "Gujarat",
-      "Telangana"
-    ],
-    [
-      "In which state is the Sundarbans National Park?",
-      "West Bengal",
-      "Nagaland",
-      "Haryana",
-      "Tamil Nadu"
-    ],
-    [
-      "In which state is the Konark Sun Temple?",
-      "Odisha",
-      "Haryana",
-      "Punjab",
-      "Chhattisgarh"
-    ],
-    [
-      "In which state is the Sanchi Stupa?",
-      "Madhya Pradesh",
-      "Gujarat",
-      "Meghalaya",
-      "Odisha"
-    ],
-    [
-      "In which state is the Manas National Park?",
-      "Assam",
-      "Arunachal Pradesh",
-      "Haryana",
-      "Mizoram"
-    ],
-    [
-      "In which state is Jantar Mantar?",
-      "Rajasthan",
-      "Uttar Pradesh",
-      "Gujarat",
-      "Madhya Pradesh"
-    ],
-    [
-      "In which state is Dholavira?",
-      "Gujarat",
-      "Sikkim",
-      "Assam",
-      "Punjab"
-    ],
-    [
-      "In which state is the Hill Forts of Rajasthan?",
-      "Rajasthan",
-      "Uttar Pradesh",
-      "Telangana",
-      "Andhra Pradesh"
-    ],
-    [
-      "In which state is the Great Living Chola Temples?",
-      "Tamil Nadu",
-      "Haryana",
-      "Assam",
-      "Andhra Pradesh"
-    ],
-    [
-      "In which state is Rani ki Vav?",
-      "Gujarat",
-      "Manipur",
-      "Uttar Pradesh",
-      "Jharkhand"
-    ],
-    [
-      "In which state is Santiniketan?",
-      "West Bengal",
-      "Andhra Pradesh",
-      "Telangana",
-      "Himachal Pradesh"
-    ],
-    [
-      "In which state is the Khangchendzonga National Park?",
-      "Sikkim",
-      "Meghalaya",
-      "Odisha",
-      "Goa"
-    ],
-    [
-      "In which state is the Champaner-Pavagadh Archaeological Park?",
-      "Gujarat",
-      "Goa",
-      "Odisha",
-      "Assam"
-    ],
-    [
-      "In which state is the Great Himalayan National Park?",
-      "Himachal Pradesh",
-      "Tripura",
-      "Uttar Pradesh",
-      "Chhattisgarh"
-    ],
-    [
-      "In which state is the Ramappa Temple?",
-      "Telangana",
-      "Rajasthan",
-      "Arunachal Pradesh",
-      "Tamil Nadu"
-    ],
-    [
-      "In which state is the Khajuraho Group of Monuments?",
-      "Madhya Pradesh",
-      "Assam",
-      "Rajasthan",
-      "Gujarat"
-    ],
-    [
-      "In which state is Moidam?",
-      "Assam",
-      "Gujarat",
-      "Uttar Pradesh",
-      "Tamil Nadu"
-    ],
-    [
-      "In which state is the Churches and convents of Goa?",
-      "Goa",
-      "Madhya Pradesh",
-      "Chhattisgarh",
-      "Assam"
-    ],
-    [
-      "In which state is Historic City of Ahmadabad?",
-      "Gujarat",
-      "Himachal Pradesh",
-      "Uttar Pradesh",
-      "Nagaland"
-    ],
-    [
-      "In which state is Descent of the Ganges?",
-      "Tamil Nadu",
-      "Punjab",
-      "Sikkim",
-      "West Bengal"
-    ],
-    [
-      "In which state is Charaideo deoshal?",
-      "Assam",
-      "Uttar Pradesh",
-      "Meghalaya",
-      "Rajasthan"
-    ],
-    [
-      "In which state is Dhal ni Pol?",
-      "Gujarat",
-      "Nagaland",
-      "Jharkhand",
-      "Rajasthan"
-    ]
+    {
+      "kind": "choice",
+      "prompt": "The Agra Fort is in which state?",
+      "options": [
+        "Uttar Pradesh",
+        "Odisha",
+        "Jharkhand",
+        "Tripura"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Only one of these is found in Assam. Which?",
+      "options": [
+        "The Kaziranga National Park",
+        "Descent of the Ganges",
+        "Lucknow",
+        "The Great Himalayan National Park"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You are in Bihar. Which of these can you visit?",
+      "options": [
+        "Nalanda mahavihara",
+        "Santiniketan",
+        "The Keoladeo National Park",
+        "Lucknow"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these is in Bihar?",
+      "options": [
+        "The Mahabodhi Temple",
+        "Vasai-Virar",
+        "The Sanchi Stupa",
+        "Kolkata"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Only one of these is found in Uttar Pradesh. Which?",
+      "options": [
+        "Sarnath",
+        "The Hill Forts of Rajasthan",
+        "Faridabad",
+        "Vasai-Virar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Find Bhimbetka rock shelters on the map. Which state?",
+      "options": [
+        "Madhya Pradesh",
+        "Meghalaya",
+        "Sikkim",
+        "Punjab"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Only one of these is found in Rajasthan. Which?",
+      "options": [
+        "The Keoladeo National Park",
+        "Varanasi",
+        "The Great Himalayan National Park",
+        "Mount Rushmore"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these is in West Bengal?",
+      "options": [
+        "The Sundarbans National Park",
+        "Bhopal",
+        "Aurangabad",
+        "Ahmedabad"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these is in Odisha?",
+      "options": [
+        "The Konark Sun Temple",
+        "Rajkot",
+        "Ghaziabad",
+        "Hyderabad"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your train is headed to the Sanchi Stupa. Which state is that?",
+      "options": [
+        "Madhya Pradesh",
+        "Gujarat",
+        "Meghalaya",
+        "Odisha"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these is in Assam?",
+      "options": [
+        "The Manas National Park",
+        "The Sanchi Stupa",
+        "Rani ki Vav",
+        "Kolkata"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these is in Rajasthan?",
+      "options": [
+        "Jantar Mantar",
+        "Kanpur",
+        "The Khangchendzonga National Park",
+        "The Sanchi Stupa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which state would you travel to for Dholavira?",
+      "options": [
+        "Gujarat",
+        "Sikkim",
+        "Assam",
+        "Punjab"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Hill Forts of Rajasthan is in which state?",
+      "options": [
+        "Rajasthan",
+        "Uttar Pradesh",
+        "Telangana",
+        "Andhra Pradesh"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Find the Great Living Chola Temples on the map. Which state?",
+      "options": [
+        "Tamil Nadu",
+        "Haryana",
+        "Assam",
+        "Andhra Pradesh"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You are in Gujarat. Which of these can you visit?",
+      "options": [
+        "Rani ki Vav",
+        "Jodhpur",
+        "The Konark Sun Temple",
+        "Navi Mumbai"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your train is headed to Santiniketan. Which state is that?",
+      "options": [
+        "West Bengal",
+        "Andhra Pradesh",
+        "Telangana",
+        "Himachal Pradesh"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Find the Khangchendzonga National Park on the map. Which state?",
+      "options": [
+        "Sikkim",
+        "Meghalaya",
+        "Odisha",
+        "Goa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Find the Champaner-Pavagadh Archaeological Park on the map. Which state?",
+      "options": [
+        "Gujarat",
+        "Goa",
+        "Odisha",
+        "Assam"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Only one of these is found in Himachal Pradesh. Which?",
+      "options": [
+        "The Great Himalayan National Park",
+        "Varanasi",
+        "Bhimbetka rock shelters",
+        "Charaideo deoshal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You are in Telangana. Which of these can you visit?",
+      "options": [
+        "The Ramappa Temple",
+        "Aurangabad",
+        "The Agra Fort",
+        "Ranchi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Khajuraho Group of Monuments is in which state?",
+      "options": [
+        "Madhya Pradesh",
+        "Assam",
+        "Rajasthan",
+        "Gujarat"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Find Moidam on the map. Which state?",
+      "options": [
+        "Assam",
+        "Gujarat",
+        "Uttar Pradesh",
+        "Tamil Nadu"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You are in Goa. Which of these can you visit?",
+      "options": [
+        "The Churches and convents of Goa",
+        "Bhopal",
+        "Moidam",
+        "Kanpur"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Historic City of Ahmadabad is in which state?",
+      "options": [
+        "Gujarat",
+        "Himachal Pradesh",
+        "Uttar Pradesh",
+        "Nagaland"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Find Descent of the Ganges on the map. Which state?",
+      "options": [
+        "Tamil Nadu",
+        "Punjab",
+        "Sikkim",
+        "West Bengal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your train is headed to Charaideo deoshal. Which state is that?",
+      "options": [
+        "Assam",
+        "Uttar Pradesh",
+        "Meghalaya",
+        "Rajasthan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Only one of these is found in Gujarat. Which?",
+      "options": [
+        "Dhal ni Pol",
+        "Varanasi",
+        "The Sundarbans National Park",
+        "Faridabad"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "After which bloody war did Ashoka turn away from conquest?",
+      "options": [
+        "Kalinga",
+        "Panipat",
+        "Plassey",
+        "Tarain"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's national emblem comes from a pillar put up by which emperor?",
+      "options": [
+        "Ashoka",
+        "Akbar",
+        "Harsha",
+        "Samudragupta"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Great Bath, a brick tank older than most ancient cities, was found at which site?",
+      "options": [
+        "Mohenjo-daro",
+        "Taxila",
+        "Hampi",
+        "Pataliputra"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A tiny bronze figure, hand on hip, arm full of bangles. What do we call her?",
+      "options": [
+        "Dancing Girl",
+        "Didarganj Yakshi",
+        "Priest-King",
+        "Bani Thani"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Indus Valley cities had covered drains along their streets.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Scholars finally cracked the Indus Valley script in the 1920s.",
+      "answer": false,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At which Indus site did archaeologists find a dockyard-like basin in Gujarat?",
+      "options": [
+        "Lothal",
+        "Kalibangan",
+        "Rakhigarhi",
+        "Banawali"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Arthashastra, a manual on running a state, is credited to whom?",
+      "options": [
+        "Kautilya",
+        "Kalidasa",
+        "Patanjali",
+        "Vatsyayana"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Megasthenes came to the Mauryan court as an envoy of which people?",
+      "options": [
+        "Greeks",
+        "Chinese",
+        "Persians",
+        "Arabs"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which king fought Alexander at the Hydaspes, today's Jhelum?",
+      "options": [
+        "Porus",
+        "Bimbisara",
+        "Dhana Nanda",
+        "Ambhi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pataliputra, capital of the Mauryas, sits under which modern city?",
+      "options": [
+        "Patna",
+        "Varanasi",
+        "Bhopal",
+        "Kanpur"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these empires, earliest first",
+      "items": [
+        "Maurya",
+        "Gupta",
+        "Chola under Rajaraja",
+        "Mughal"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "For centuries nobody could read Ashoka's Brahmi inscriptions. Who cracked them in the 1830s?",
+      "options": [
+        "James Prinsep",
+        "William Jones",
+        "John Marshall",
+        "Max Mueller"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Meghadutam and Abhijnanasakuntalam came from which Sanskrit writer?",
+      "options": [
+        "Kalidasa",
+        "Tulsidas",
+        "Banabhatta",
+        "Amir Khusrau"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Aryabhata explained the daily movement of the stars by saying what?",
+      "options": [
+        "The Earth spins on its axis",
+        "The sky is a turning wheel",
+        "The Moon pulls the stars",
+        "The Sun circles the stars"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which ancient Indian text is famous for describing surgery, including nose repair?",
+      "options": [
+        "Sushruta Samhita",
+        "Natyashastra",
+        "Manasollasa",
+        "Ashtadhyayi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Brahmagupta is celebrated for writing down rules for calculating with what?",
+      "options": [
+        "Zero",
+        "Decimals",
+        "Logarithms",
+        "Imaginary numbers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "That famous rust-resistant Iron Pillar in Delhi is usually linked to which dynasty?",
+      "options": [
+        "Gupta",
+        "Mughal",
+        "Tughlaq",
+        "Rajput Tomar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Gupta king shown on his coins playing the veena. Who?",
+      "options": [
+        "Samudragupta",
+        "Skandagupta",
+        "Harshavardhana",
+        "Kanishka"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fa-Hien and Hiuen Tsang travelled to India mainly in search of what?",
+      "options": [
+        "Buddhist texts",
+        "Silk and spices",
+        "A sea route",
+        "Gold mines"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hiuen Tsang wrote warmly about which king, who ruled from Kannauj?",
+      "options": [
+        "Harshavardhana",
+        "Prithviraj Chauhan",
+        "Dharmapala",
+        "Raja Bhoja"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chess is widely believed to have grown out of which old Indian game?",
+      "options": [
+        "Chaturanga",
+        "Pachisi",
+        "Ganjifa",
+        "Kabaddi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Saka era, used in India's national calendar, starts in which year?",
+      "options": [
+        "78 CE",
+        "57 BCE",
+        "320 CE",
+        "606 CE"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kanishka, a great patron of Buddhism, belonged to which dynasty?",
+      "options": [
+        "Kushan",
+        "Satavahana",
+        "Shunga",
+        "Pallava"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Chola fleets once raided kingdoms in Southeast Asia.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Carved from the top down out of a single rock. Which temple is this?",
+      "options": [
+        "Kailasa Temple, Ellora",
+        "Meenakshi Temple, Madurai",
+        "Sun Temple, Modhera",
+        "Virupaksha Temple, Hampi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Kailasa Temple at Ellora was made under which dynasty?",
+      "options": [
+        "Rashtrakuta",
+        "Hoysala",
+        "Vijayanagara",
+        "Pallava"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The caves famous for ancient Buddhist paintings, spotted by a British hunting party in 1819?",
+      "options": [
+        "Ajanta",
+        "Elephanta",
+        "Badami",
+        "Udayagiri"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Prithviraj Chauhan won one battle at Tarain and lost the next. To whom?",
+      "options": [
+        "Muhammad of Ghor",
+        "Mahmud of Ghazni",
+        "Alauddin Khalji",
+        "Timur"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who was the only woman to rule the Delhi Sultanate?",
+      "options": [
+        "Razia Sultan",
+        "Chand Bibi",
+        "Nur Jahan",
+        "Mumtaz Mahal"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Work on the Qutub Minar began under which ruler?",
+      "options": [
+        "Qutb-ud-din Aibak",
+        "Sher Shah Suri",
+        "Shah Jahan",
+        "Ibrahim Lodi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shifting his capital from Delhi to Daulatabad made which sultan famous?",
+      "options": [
+        "Muhammad bin Tughlaq",
+        "Alauddin Khalji",
+        "Balban",
+        "Sikandar Lodi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Muhammad bin Tughlaq's token coins failed for a very modern reason. What?",
+      "options": [
+        "People made fakes",
+        "They melted in summer",
+        "Nobody could lift them",
+        "They ran out in a week"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Alauddin Khalji is remembered for controlling what in Delhi's markets?",
+      "options": [
+        "Prices",
+        "Music",
+        "Opening hours",
+        "Shop colours"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The traveller Ibn Battuta, who served as a judge in Delhi, came from where?",
+      "options": [
+        "Morocco",
+        "Venice",
+        "China",
+        "Portugal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nicknamed Tuti-e-Hind, the Parrot of India. Which poet?",
+      "options": [
+        "Amir Khusrau",
+        "Mirza Ghalib",
+        "Kabir",
+        "Rahim"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these Delhi Sultanate dynasties, earliest first",
+      "items": [
+        "Mamluk (Slave)",
+        "Khalji",
+        "Tughlaq",
+        "Sayyid",
+        "Lodi"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tenali Ramakrishna, hero of so many childhood tales, was at whose court?",
+      "options": [
+        "Krishnadevaraya",
+        "Akbar",
+        "Raja Bhoja",
+        "Tipu Sultan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first Mughal emperor of India?",
+      "options": [
+        "Babur",
+        "Humayun",
+        "Akbar",
+        "Timur"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 1526, Babur beat which sultan at Panipat?",
+      "options": [
+        "Ibrahim Lodi",
+        "Sher Shah Suri",
+        "Rana Sanga",
+        "Bahadur Shah"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Babur missed melons so much that he wrote about them in his memoir.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which ruler pushed Humayun out of India for about fifteen years?",
+      "options": [
+        "Sher Shah Suri",
+        "Rana Pratap",
+        "Hemu",
+        "Shivaji"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Our currency gets its name from the rupiya, a silver coin standardised by whom?",
+      "options": [
+        "Sher Shah Suri",
+        "Jahangir",
+        "Lord Curzon",
+        "Ashoka"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A fall on the stairs of his library led to which Mughal emperor's death?",
+      "options": [
+        "Humayun",
+        "Babur",
+        "Aurangzeb",
+        "Jahangir"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hemu, who briefly held Delhi, faced Akbar's army in which battle?",
+      "options": [
+        "Second Battle of Panipat",
+        "Battle of Khanwa",
+        "Battle of Chausa",
+        "First Battle of Tarain"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Mughal emperor abolished the jizya tax and held interfaith debates?",
+      "options": [
+        "Akbar",
+        "Aurangzeb",
+        "Babur",
+        "Shah Alam II"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Among Akbar's courtiers, who became the witty hero of countless folk tales?",
+      "options": [
+        "Birbal",
+        "Todar Mal",
+        "Tansen",
+        "Man Singh"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Land measured, revenue fixed, books balanced. Which of Akbar's ministers ran this?",
+      "options": [
+        "Todar Mal",
+        "Tansen",
+        "Faizi",
+        "Rahim"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ain-i-Akbari, a detailed account of Akbar's empire, was written by whom?",
+      "options": [
+        "Abul Fazl",
+        "Badauni",
+        "Birbal",
+        "Gulbadan Begum"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Akbar's city near Agra, lived in only briefly. Name it.",
+      "options": [
+        "Fatehpur Sikri",
+        "Shahjahanabad",
+        "Daulatabad",
+        "Tughlaqabad"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Humayunnama was written by Gulbadan Begum. How was she related to Humayun?",
+      "options": [
+        "Sister",
+        "Wife",
+        "Mother",
+        "Daughter"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chetak was the beloved horse of which Rajput ruler?",
+      "options": [
+        "Maharana Pratap",
+        "Prithviraj Chauhan",
+        "Rana Sanga",
+        "Rana Kumbha"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At Haldighati, who led the Mughal army against Maharana Pratap?",
+      "options": [
+        "Man Singh of Amber",
+        "Akbar himself",
+        "Bairam Khan",
+        "Prince Salim"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before becoming emperor, Jahangir was known by which name?",
+      "options": [
+        "Salim",
+        "Khurram",
+        "Dara",
+        "Murad"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Coins were struck in the name of which powerful Mughal empress?",
+      "options": [
+        "Nur Jahan",
+        "Jodha Bai",
+        "Mumtaz Mahal",
+        "Roshanara"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sir Thomas Roe, ambassador of England's King James I, visited whose court?",
+      "options": [
+        "Jahangir",
+        "Akbar",
+        "Aurangzeb",
+        "Humayun"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mumtaz Mahal was the wife of which emperor?",
+      "options": [
+        "Shah Jahan",
+        "Akbar",
+        "Jahangir",
+        "Aurangzeb"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Taj Mahal was painted black during Shah Jahan's reign.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dara Shikoh had which sacred Hindu texts translated into Persian?",
+      "options": [
+        "The Upanishads",
+        "The Puranas",
+        "The Arthashastra",
+        "The Natyashastra"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chandni Chowk's original design is credited to which Mughal princess?",
+      "options": [
+        "Jahanara",
+        "Zeb-un-Nissa",
+        "Gulbadan",
+        "Roshanara"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Legend says Shivaji slipped out of Agra hidden in what?",
+      "options": [
+        "Baskets of sweets",
+        "A hay cart",
+        "A water barrel",
+        "A palanquin of dancers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jijabai was the mother of which leader?",
+      "options": [
+        "Shivaji",
+        "Tipu Sultan",
+        "Maharana Pratap",
+        "Bajirao I"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tanaji Malusare gave his life winning back which fort near Pune?",
+      "options": [
+        "Kondhana",
+        "Raigad",
+        "Janjira",
+        "Pratapgad"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Maratha naval commander Kanhoji Angre worked mostly along which coast?",
+      "options": [
+        "Konkan",
+        "Coromandel",
+        "Malabar",
+        "Kutch"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ashtapradhan was Shivaji's council of how many ministers?",
+      "options": [
+        "Eight",
+        "Five",
+        "Nine",
+        "Twelve"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Peshwas ran Maratha affairs from which city?",
+      "options": [
+        "Pune",
+        "Nagpur",
+        "Satara",
+        "Kolhapur"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "From first to last, line up these battles",
+      "items": [
+        "First Panipat",
+        "Haldighati",
+        "Plassey",
+        "Third Panipat"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Guru founded the Khalsa in 1699?",
+      "options": [
+        "Guru Gobind Singh",
+        "Guru Nanak",
+        "Guru Arjan",
+        "Guru Tegh Bahadur"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Guru Nanak's Kartarpur stay is linked to which river?",
+      "options": [
+        "Ravi",
+        "Sutlej",
+        "Beas",
+        "Jhelum"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sher-e-Punjab, the ruler who gave the Golden Temple its gold. Who?",
+      "options": [
+        "Maharaja Ranjit Singh",
+        "Banda Singh Bahadur",
+        "Bhagat Singh",
+        "Hari Singh Nalwa"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lachit Borphukan of the Ahom kingdom beat the Mughals in which river battle?",
+      "options": [
+        "Saraighat",
+        "Buxar",
+        "Chausa",
+        "Samugarh"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Ahom kingdom ruled for about 600 years in the valley of which river?",
+      "options": [
+        "Brahmaputra",
+        "Ganga",
+        "Teesta",
+        "Mahanadi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who is known as the Tiger of Mysore?",
+      "options": [
+        "Tipu Sultan",
+        "Hyder Ali",
+        "Krishnaraja Wadiyar",
+        "Kittur Chennamma"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Packed in iron tubes, which Mysore weapon rattled the British?",
+      "options": [
+        "Rockets",
+        "Grenades",
+        "Muskets",
+        "Crossbows"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A mechanical toy of a tiger attacking a European man belonged to whom?",
+      "options": [
+        "Tipu Sultan",
+        "Wajid Ali Shah",
+        "Ranjit Singh",
+        "Siraj ud-Daulah"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tipu's Tiger can be seen today in which museum?",
+      "options": [
+        "Victoria and Albert, London",
+        "Salar Jung, Hyderabad",
+        "The Louvre, Paris",
+        "Indian Museum, Kolkata"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ahilyabai, a queen remembered for building temples across India, ruled which state?",
+      "options": [
+        "Indore",
+        "Gwalior",
+        "Baroda",
+        "Jhansi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vasco da Gama first landed near which Indian city in 1498?",
+      "options": [
+        "Calicut",
+        "Goa",
+        "Surat",
+        "Mumbai"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bombay reached the English crown as part of what?",
+      "options": [
+        "A royal wedding dowry",
+        "A treaty with Shivaji",
+        "A war with the French",
+        "A purchase from the Mughals"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Afonso de Albuquerque captured which place for the Portuguese in 1510?",
+      "options": [
+        "Goa",
+        "Cochin",
+        "Pondicherry",
+        "Daman"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pondicherry was the main Indian base of which European power?",
+      "options": [
+        "France",
+        "Denmark",
+        "Holland",
+        "Portugal"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Denmark once had a trading settlement in India. Where?",
+      "options": [
+        "Tranquebar",
+        "Chandernagore",
+        "Nagapattinam",
+        "Mahe"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Siraj ud-Daulah lost Bengal to the East India Company at which battle?",
+      "options": [
+        "Plassey",
+        "Buxar",
+        "Panipat",
+        "Wandiwash"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Indian slang his name still means traitor, thanks to Plassey. Who?",
+      "options": [
+        "Mir Jafar",
+        "Mir Qasim",
+        "Shuja ud-Daulah",
+        "Tatya Tope"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "After which 1764 battle did the Company gain the right to collect Bengal's revenue?",
+      "options": [
+        "Buxar",
+        "Plassey",
+        "Porto Novo",
+        "Assaye"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Travancore's King Marthanda Varma defeated which European company at Colachel?",
+      "options": [
+        "The Dutch",
+        "The French",
+        "The English",
+        "The Danes"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Name the odd one out: three were Mughal emperors.",
+      "options": [
+        "Sher Shah Suri",
+        "Akbar II",
+        "Jahandar Shah",
+        "Farrukhsiyar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Prince Khurram later ruled under which name?",
+      "options": [
+        "Shah Jahan",
+        "Jahangir",
+        "Aurangzeb",
+        "Bahadur Shah I"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Akbar built the Red Fort in Delhi.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Nalanda drew students from as far away as China.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Main apni Jhansi nahi doongi. Whose famous words?",
+      "options": [
+        "Rani Lakshmibai",
+        "Ahilyabai Holkar",
+        "Begum Hazrat Mahal",
+        "Kittur Chennamma"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The sepoy whose attack at Barrackpore came weeks before the 1857 uprising?",
+      "options": [
+        "Mangal Pandey",
+        "Tatya Tope",
+        "Nana Sahib",
+        "Kunwar Singh"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What about the new Enfield rifle upset sepoys in 1857?",
+      "options": [
+        "Its greased cartridges",
+        "Its heavy barrel",
+        "Its loud noise",
+        "Its foreign lettering"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 1857 rebels in Delhi declared which ageing poet their leader?",
+      "options": [
+        "Bahadur Shah Zafar",
+        "Mirza Ghalib",
+        "Wajid Ali Shah",
+        "Shah Alam II"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who led the 1857 revolt in Lucknow after Awadh's nawab was sent away?",
+      "options": [
+        "Begum Hazrat Mahal",
+        "Zeenat Mahal",
+        "Rani Avantibai",
+        "Jhalkaribai"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Around 80 years old, which Bihar zamindar took on the British in 1857?",
+      "options": [
+        "Kunwar Singh",
+        "Nana Sahib",
+        "Birsa Munda",
+        "Tilka Manjhi"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wajid Ali Shah, the music-loving nawab, was moved from Lucknow to which city?",
+      "options": [
+        "Calcutta",
+        "Madras",
+        "Rangoon",
+        "Bombay"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "After 1857, who took over ruling India from the East India Company?",
+      "options": [
+        "The British Crown",
+        "The Bank of England",
+        "The Royal Navy",
+        "The Church of England"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dalhousie's rule let the British seize states whose king had no natural heir. Its name?",
+      "options": [
+        "Doctrine of Lapse",
+        "Subsidiary Alliance",
+        "Permanent Settlement",
+        "Ryotwari System"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Birsa Munda's movement, the Ulgulan, rose in which present-day state?",
+      "options": [
+        "Jharkhand",
+        "Assam",
+        "Gujarat",
+        "Kerala"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Brothers Sidhu and Kanhu rallied which community against the British in 1855?",
+      "options": [
+        "Santhals",
+        "Mundas",
+        "Bhils",
+        "Gonds"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Farmers in Bengal rose up in 1859 against being forced to grow what?",
+      "options": [
+        "Indigo",
+        "Opium",
+        "Jute",
+        "Tea"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Raja Ram Mohan Roy fought to end which practice, banned in 1829?",
+      "options": [
+        "Sati",
+        "Child labour",
+        "Dowry",
+        "Untouchability"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which reformer pushed for the 1856 law letting Hindu widows remarry?",
+      "options": [
+        "Ishwar Chandra Vidyasagar",
+        "Swami Dayanand",
+        "Keshab Chandra Sen",
+        "Ram Mohan Roy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jotirao Phule founded which society in 1873?",
+      "options": [
+        "Satyashodhak Samaj",
+        "Arya Samaj",
+        "Brahmo Samaj",
+        "Prarthana Samaj"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose 1893 Chicago speech opened by greeting sisters and brothers of America?",
+      "options": [
+        "Swami Vivekananda",
+        "Mahatma Gandhi",
+        "Rabindranath Tagore",
+        "Sri Aurobindo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Back to the Vedas was the call of which Arya Samaj founder?",
+      "options": [
+        "Dayanand Saraswati",
+        "Ramakrishna",
+        "Narayana Guru",
+        "Vivekananda"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "One caste, one religion, one God for humankind, taught which Kerala reformer?",
+      "options": [
+        "Narayana Guru",
+        "Ayyankali",
+        "Adi Shankara",
+        "Basavanna"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Riding a bullock cart on a road closed to his community made which reformer a legend?",
+      "options": [
+        "Ayyankali",
+        "Periyar",
+        "Jotirao Phule",
+        "Narayana Guru"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Vaikom Satyagraha was about the right to use what?",
+      "options": [
+        "Roads near a temple",
+        "A salt pan",
+        "A village well",
+        "A railway station"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sir Syed Ahmad Khan's college grew into which university?",
+      "options": [
+        "Aligarh Muslim University",
+        "Jamia Millia Islamia",
+        "Osmania University",
+        "Banaras Hindu University"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Banaras Hindu University was founded by which freedom fighter?",
+      "options": [
+        "Madan Mohan Malaviya",
+        "Lala Lajpat Rai",
+        "Motilal Nehru",
+        "Rajendra Prasad"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Women could vote in India's very first general election.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which city was India's capital under the British until 1911?",
+      "options": [
+        "Calcutta",
+        "Bombay",
+        "Madras",
+        "Agra"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who designed much of New Delhi along with Herbert Baker?",
+      "options": [
+        "Edwin Lutyens",
+        "Le Corbusier",
+        "Laurie Baker",
+        "George Wittet"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Gateway of India marks a visit by which British monarch?",
+      "options": [
+        "George V",
+        "Queen Victoria",
+        "Edward VII",
+        "George VI"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Grand Old Man of India, and author of the drain of wealth idea?",
+      "options": [
+        "Dadabhai Naoroji",
+        "Gopal Krishna Gokhale",
+        "Pherozeshah Mehta",
+        "Surendranath Banerjee"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dadabhai Naoroji won a seat in which country's parliament?",
+      "options": [
+        "Britain",
+        "France",
+        "Ireland",
+        "South Africa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lal, Bal, Pal: who was Lal?",
+      "options": [
+        "Lala Lajpat Rai",
+        "Lal Bahadur Shastri",
+        "Madan Lal Dhingra",
+        "Motilal Nehru"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lord Curzon's 1905 partition split which province?",
+      "options": [
+        "Bengal",
+        "Punjab",
+        "Bihar",
+        "Madras"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Burning foreign cloth and buying Indian goods. What was this movement called?",
+      "options": [
+        "Swadeshi",
+        "Khilafat",
+        "Home Rule",
+        "Bhoodan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "V.O. Chidambaram Pillai took on the British by starting what?",
+      "options": [
+        "A shipping company",
+        "A railway line",
+        "A salt works",
+        "A cotton exchange"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Kakori heist of 1925 targeted what?",
+      "options": [
+        "A train carrying government cash",
+        "A police armoury",
+        "A treasury in Lucknow",
+        "A ship full of gold"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sarfaroshi ki Tamanna is forever tied to Ram Prasad Bismil, but who wrote it?",
+      "options": [
+        "Bismil Azimabadi",
+        "Ashfaqulla Khan",
+        "Muhammad Iqbal",
+        "Hasrat Mohani"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hasrat Mohani is credited with which slogan?",
+      "options": [
+        "Inquilab Zindabad",
+        "Jai Hind",
+        "Vande Mataram",
+        "Do or Die"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Asked his name in court, a teenage rebel said it was Freedom. Who was he?",
+      "options": [
+        "Chandrashekhar Azad",
+        "Bhagat Singh",
+        "Sukhdev",
+        "Khudiram Bose"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who threw bombs into the Central Assembly alongside Bhagat Singh?",
+      "options": [
+        "Batukeshwar Dutt",
+        "Sukhdev",
+        "Rajguru",
+        "Jatin Das"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jatin Das is remembered for a 63-day protest in jail. What kind?",
+      "options": [
+        "A hunger strike",
+        "A vow of silence",
+        "A prison strike",
+        "A sit-in"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Surya Sen, known as Masterda, led a raid on an armoury in which town?",
+      "options": [
+        "Chittagong",
+        "Kakori",
+        "Dacca",
+        "Midnapore"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Udham Singh was seeking justice for which tragedy?",
+      "options": [
+        "Jallianwala Bagh",
+        "The Bengal famine",
+        "The Kakori hangings",
+        "Chauri Chaura"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jallianwala Bagh is in which city?",
+      "options": [
+        "Amritsar",
+        "Lahore",
+        "Jalandhar",
+        "Ludhiana"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rabindranath Tagore gave up which honour after Jallianwala Bagh?",
+      "options": [
+        "His knighthood",
+        "His Nobel Prize",
+        "His university post",
+        "His royal pension"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "General Dyer ordered the Jallianwala Bagh firing on which festival day?",
+      "options": [
+        "Baisakhi",
+        "Diwali",
+        "Lohri",
+        "Holi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dandi March was a protest against a tax on what?",
+      "options": [
+        "Salt",
+        "Cotton",
+        "Tea",
+        "Land"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "From which ashram did Gandhi set out on the Dandi March?",
+      "options": [
+        "Sabarmati",
+        "Sevagram",
+        "Phoenix",
+        "Tolstoy Farm"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before leading India's struggle, Gandhi worked as a lawyer in which country?",
+      "options": [
+        "South Africa",
+        "Kenya",
+        "Egypt",
+        "Canada"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gandhi's first big satyagraha in India, in 1917, was for farmers of which place?",
+      "options": [
+        "Champaran",
+        "Kheda",
+        "Bardoli",
+        "Chauri Chaura"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bardoli's 1928 farmers' protest gave Vallabhbhai Patel which title?",
+      "options": [
+        "Sardar",
+        "Mahatma",
+        "Netaji",
+        "Deshbandhu"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why did Gandhi call off the Non-Cooperation Movement in 1922?",
+      "options": [
+        "Violence at Chauri Chaura",
+        "A deal with the Viceroy",
+        "A failed monsoon",
+        "His own illness"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Do or Die was Gandhi's call during which movement?",
+      "options": [
+        "Quit India",
+        "Non-Cooperation",
+        "Civil Disobedience",
+        "Swadeshi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who hoisted the flag at Bombay's Gowalia Tank in August 1942?",
+      "options": [
+        "Aruna Asaf Ali",
+        "Usha Mehta",
+        "Kasturba Gandhi",
+        "Sucheta Kripalani"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Usha Mehta ran what in secret during Quit India?",
+      "options": [
+        "A radio station",
+        "A printing press",
+        "A field hospital",
+        "A weapons store"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Give me blood and I will give you freedom. Whose rallying cry?",
+      "options": [
+        "Subhas Chandra Bose",
+        "Bhagat Singh",
+        "Chandrashekhar Azad",
+        "Bipin Chandra Pal"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rani of Jhansi Regiment was the women's wing of which army?",
+      "options": [
+        "Azad Hind Fauj",
+        "British Indian Army",
+        "Ghadar Party",
+        "Jhansi's own army of 1857"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Captain Lakshmi of the INA was, by profession, a what?",
+      "options": [
+        "Doctor",
+        "Lawyer",
+        "Teacher",
+        "Pilot"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Subhas Chandra Bose left Germany for Asia in 1943 aboard what?",
+      "options": [
+        "A submarine",
+        "An airship",
+        "A cargo ship",
+        "A hospital train"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Ghadar Party was started by Indians living where?",
+      "options": [
+        "North America",
+        "Japan",
+        "South Africa",
+        "Singapore"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 1914 ship of mostly Sikh passengers was turned away from Vancouver?",
+      "options": [
+        "Komagata Maru",
+        "SS Rajputana",
+        "SS Hindustan",
+        "SS Gallia"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Madame Bhikaiji Cama raised an early Indian flag abroad, in which country?",
+      "options": [
+        "Germany",
+        "France",
+        "Japan",
+        "Britain"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Nightingale of India?",
+      "options": [
+        "Sarojini Naidu",
+        "Annie Besant",
+        "Vijaya Lakshmi Pandit",
+        "Kasturba Gandhi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pandita Ramabai is remembered mainly for her work for whom?",
+      "options": [
+        "Widows and girls",
+        "Mill workers",
+        "Soldiers",
+        "Sailors"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Khudai Khidmatgars, Ghaffar Khan's peaceful volunteers, wore which colour?",
+      "options": [
+        "Red",
+        "White",
+        "Green",
+        "Blue"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rani Gaidinliu joined the freedom struggle as a teenager in which part of India?",
+      "options": [
+        "The Northeast",
+        "Kashmir",
+        "The Deccan",
+        "Gujarat"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these movements, earliest first",
+      "items": [
+        "Swadeshi",
+        "Non-Cooperation",
+        "Dandi March",
+        "Quit India"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Simon Commission got a famous welcome in 1928. What did crowds shout?",
+      "options": [
+        "Simon Go Back",
+        "Long Live Simon",
+        "Do or Die",
+        "Delhi Chalo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why did Indians boycott the Simon Commission?",
+      "options": [
+        "It had no Indian members",
+        "It met only in London",
+        "It raised the salt tax",
+        "It banned newspapers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Cellular Jail, known as Kala Pani, stands in which islands?",
+      "options": [
+        "Andaman",
+        "Lakshadweep",
+        "Diu",
+        "Maldives"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At midnight on 14 August 1947, who gave the Tryst with Destiny speech?",
+      "options": [
+        "Jawaharlal Nehru",
+        "Rajendra Prasad",
+        "Mahatma Gandhi",
+        "C. Rajagopalachari"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Where was Gandhi on 15 August 1947?",
+      "options": [
+        "Calcutta",
+        "Delhi",
+        "Sabarmati",
+        "Wardha"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The last Viceroy of British India?",
+      "options": [
+        "Lord Mountbatten",
+        "Lord Wavell",
+        "Lord Curzon",
+        "Lord Irwin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Radcliffe Line was drawn by a lawyer who had never been to India before.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pingali Venkayya is remembered for his part in designing what?",
+      "options": [
+        "The national flag",
+        "The rupee symbol",
+        "The Ashoka Chakra medal",
+        "The Parliament House"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who chaired the committee that drafted India's Constitution?",
+      "options": [
+        "B.R. Ambedkar",
+        "Rajendra Prasad",
+        "Sardar Patel",
+        "K.M. Munshi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Artists led by whom decorated the pages of the original Constitution?",
+      "options": [
+        "Nandalal Bose",
+        "Jamini Roy",
+        "M.F. Husain",
+        "Raja Ravi Varma"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "B.R. Ambedkar led a 1927 march in Mahad for the right to do what?",
+      "options": [
+        "Drink from a public tank",
+        "Enter a temple",
+        "Vote in elections",
+        "Study at a college"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Hindi is named the national language in the Constitution.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sardar Patel and which civil servant brought the princely states into India?",
+      "options": [
+        "V.P. Menon",
+        "H.M. Patel",
+        "B.N. Rau",
+        "P.N. Haksar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Operation Polo brought which princely state into India?",
+      "options": [
+        "Hyderabad",
+        "Junagadh",
+        "Kashmir",
+        "Goa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's first general election as a republic was won by which party?",
+      "options": [
+        "Congress",
+        "Swatantra",
+        "Jan Sangh",
+        "Communist Party of India"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Potti Sreeramulu's fast in 1952 led to the creation of which state?",
+      "options": [
+        "Andhra",
+        "Karnataka",
+        "Kerala",
+        "Haryana"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Portuguese rule in Goa ended in 1947 along with British rule.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vinoba Bhave walked village to village asking people to give what?",
+      "options": [
+        "Land",
+        "Gold",
+        "Grain",
+        "Cattle"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian city gave its name to a 1972 peace pact between India and Pakistan?",
+      "options": [
+        "Shimla",
+        "Agra",
+        "Lahore",
+        "Tashkent"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shastri signed a peace deal in 1966 in which city?",
+      "options": [
+        "Tashkent",
+        "Shimla",
+        "Geneva",
+        "Karachi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 1971 war led to the birth of which country?",
+      "options": [
+        "Bangladesh",
+        "Myanmar",
+        "Bhutan",
+        "Sri Lanka"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Indira Gandhi ended which privilege of former maharajas in 1971?",
+      "options": [
+        "Privy purses",
+        "Royal titles in Britain",
+        "Free rail travel",
+        "Private armies"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Emergency of 1975 was declared under which Prime Minister?",
+      "options": [
+        "Indira Gandhi",
+        "Morarji Desai",
+        "Rajiv Gandhi",
+        "Lal Bahadur Shastri"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Villagers hugged trees to save them. Which 1970s movement in the Himalayas?",
+      "options": [
+        "Chipko",
+        "Narmada Bachao",
+        "Silent Valley",
+        "Appiko"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who is called the father of India's Green Revolution?",
+      "options": [
+        "M.S. Swaminathan",
+        "Verghese Kurien",
+        "Vikram Sarabhai",
+        "Homi Bhabha"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Operation Flood made India a giant in producing what?",
+      "options": [
+        "Milk",
+        "Wheat",
+        "Rice",
+        "Fish"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's first satellite, launched in 1975, took whose name?",
+      "options": [
+        "Aryabhata",
+        "Bhaskara",
+        "Rohini",
+        "Charaka"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Prime Minister was in office when the 1991 economic reforms began?",
+      "options": [
+        "P.V. Narasimha Rao",
+        "Rajiv Gandhi",
+        "V.P. Singh",
+        "Chandra Shekhar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "As finance minister, who presented the landmark 1991 budget?",
+      "options": [
+        "Manmohan Singh",
+        "Pranab Mukherjee",
+        "Yashwant Sinha",
+        "P. Chidambaram"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Place these moments of free India in order",
+      "items": [
+        "First general election",
+        "Goa joins India",
+        "Bangladesh war",
+        "The Emergency"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "India became a republic on which day?",
+      "options": [
+        "26 January 1950",
+        "15 August 1947",
+        "26 November 1949",
+        "2 October 1950"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's first Governor General after Mountbatten, and the only Indian to hold the post?",
+      "options": [
+        "C. Rajagopalachari",
+        "Rajendra Prasad",
+        "S. Radhakrishnan",
+        "Vallabhbhai Patel"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which leader's birthday is marked as National Unity Day?",
+      "options": [
+        "Vallabhbhai Patel",
+        "Jawaharlal Nehru",
+        "Subhas Chandra Bose",
+        "B.R. Ambedkar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Navratnas, nine gems, of legend sat at the court of which king?",
+      "options": [
+        "Vikramaditya",
+        "Harsha",
+        "Ashoka",
+        "Bimbisara"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A doctor who treated the Buddha, now remembered in Indian medicine. Who?",
+      "options": [
+        "Jivaka",
+        "Charaka",
+        "Sushruta",
+        "Nagarjuna"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gautama Buddha gave his first sermon at which place?",
+      "options": [
+        "Sarnath",
+        "Bodh Gaya",
+        "Kushinagar",
+        "Lumbini"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mahavira, the 24th Tirthankara, was a teacher of which faith?",
+      "options": [
+        "Jainism",
+        "Buddhism",
+        "Sikhism",
+        "Zoroastrianism"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ajatashatru's father, a king who befriended the Buddha, was who?",
+      "options": [
+        "Bimbisara",
+        "Chandragupta",
+        "Udayin",
+        "Pushyamitra"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Rigveda is written in which language?",
+      "options": [
+        "Sanskrit",
+        "Pali",
+        "Prakrit",
+        "Tamil"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ashoka's children Mahinda and Sanghamitta carried Buddhism to which island?",
+      "options": [
+        "Sri Lanka",
+        "Java",
+        "Bali",
+        "Sumatra"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Silappatikaram, the story of Kannagi's anklet, is written in which language?",
+      "options": [
+        "Tamil",
+        "Telugu",
+        "Malayalam",
+        "Sanskrit"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kannagi, in the Tamil epic, burns which city?",
+      "options": [
+        "Madurai",
+        "Kanchipuram",
+        "Puhar",
+        "Thanjavur"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which spice drew Roman ships to ancient Kerala's ports?",
+      "options": [
+        "Black pepper",
+        "Red chilli",
+        "Saffron",
+        "Vanilla"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Chillies were in Indian kitchens long before the Portuguese arrived.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Potatoes and tomatoes both came to India from the Americas.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Muziris, a port famous in Roman times, was on which coast?",
+      "options": [
+        "Malabar",
+        "Coromandel",
+        "Konkan",
+        "Kathiawar"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Basavanna, whose vachanas questioned caste, lived in which present-day state?",
+      "options": [
+        "Karnataka",
+        "Kerala",
+        "Odisha",
+        "Gujarat"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Meera's songs were devoted to whom?",
+      "options": [
+        "Krishna",
+        "Shiva",
+        "Rama",
+        "Ganesha"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kabir is said to have earned his living as a what?",
+      "options": [
+        "Weaver",
+        "Potter",
+        "Goldsmith",
+        "Boatman"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these poet-saints, earliest first",
+      "items": [
+        "Basavanna",
+        "Kabir",
+        "Tulsidas",
+        "Tukaram"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sikh soldiers made a famous last stand at Saragarhi in 1897. How many were they?",
+      "options": [
+        "21",
+        "300",
+        "101",
+        "50"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Haifa in Israel honours Indian cavalry who fought there in which war?",
+      "options": [
+        "First World War",
+        "Second World War",
+        "Crimean War",
+        "Boer War"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kohima and Imphal, 1944. Indian and British troops halted which army?",
+      "options": [
+        "Japanese",
+        "German",
+        "Chinese",
+        "Italian"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Bengal famine of 1943 happened during which war?",
+      "options": [
+        "Second World War",
+        "First World War",
+        "Indo-Pak War",
+        "Boer War"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Sikkim became an Indian state in 1947.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Kittur Chennamma fought the British decades before 1857.",
+      "answer": true,
+      "level": "hard"
+    }
   ]
 }

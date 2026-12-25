@@ -1,0 +1,5245 @@
+{
+  "id": "inventions",
+  "title": "Inventions",
+  "category": "Tech",
+  "color": "#35c9b1",
+  "intro": "From happy accidents to patent fights, meet the ideas behind the things you use every day.",
+  "examples": [
+    [
+      "Which writing tool did George Washington's era dip in ink?",
+      "Quill"
+    ],
+    [
+      "Which toy flies on a string and stars on Makar Sankranti?",
+      "Kite"
+    ],
+    [
+      "What did Thomas Edison call his famous New Jersey lab town?",
+      "Menlo Park"
+    ]
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Timeline_of_historic_inventions",
+    "https://en.wikipedia.org/wiki/List_of_Indian_inventions_and_discoveries",
+    "https://en.wikipedia.org/wiki/List_of_inventors",
+    "https://www.invent.org/inductees"
+  ],
+  "keywords": [
+    "inventions",
+    "inventors",
+    "patents",
+    "discoveries",
+    "gadgets",
+    "history"
+  ],
+  "cover": "art/inventions.webp",
+  "credit": "Light bulb (Fluent Emoji 3D) by Microsoft Corporation (MIT)",
+  "questions": [
+    {
+      "kind": "choice",
+      "prompt": "Mr Watson, come here. Which invention first carried those words?",
+      "options": [
+        "Telephone",
+        "Radio",
+        "Telegraph",
+        "Phonograph"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two brothers who ran a bicycle shop ended up giving the world what?",
+      "options": [
+        "A powered aeroplane",
+        "The motorcycle",
+        "The hot air balloon",
+        "The petrol car"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Burrs stuck to a dog's fur after a walk. What did that annoyance inspire?",
+      "options": [
+        "Velcro",
+        "Barbed wire",
+        "The zip",
+        "Sticky tape"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mouldy lab dish, holiday just over, bacteria mysteriously dead. What had been found?",
+      "options": [
+        "Penicillin",
+        "Insulin",
+        "Aspirin",
+        "Quinine"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A chocolate bar melting in an engineer's pocket led to which kitchen machine?",
+      "options": [
+        "Microwave oven",
+        "Induction cooktop",
+        "Pressure cooker",
+        "Electric toaster"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A swinging lamp caught his eye, a telescope showed him Jupiter's moons. Which Italian?",
+      "options": [
+        "Galileo Galilei",
+        "Leonardo da Vinci",
+        "Evangelista Torricelli",
+        "Alessandro Volta"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which came first?",
+      "options": [
+        "Bicycle",
+        "Aeroplane",
+        "Zip fastener",
+        "Ballpoint pen"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The can opener arrived decades after the tin can.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before proper can openers, how did early tins suggest you get in?",
+      "options": [
+        "Chisel and hammer",
+        "Boiling water",
+        "A coin and twist",
+        "Scissors"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did ancient Indians call the game that grew into chess?",
+      "options": [
+        "Chaturanga",
+        "Pachisi",
+        "Moksha Patam",
+        "Ganjifa"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Moksha Patam taught children about virtue and vice. What do we call it now?",
+      "options": [
+        "Snakes and Ladders",
+        "Ludo",
+        "Carrom",
+        "Chess"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Akbar is said to have played it on a courtyard board. Its modern pocket cousin?",
+      "options": [
+        "Ludo",
+        "Carrom",
+        "Checkers",
+        "Backgammon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose telegraph code turns SOS into three dots, three dashes, three dots?",
+      "options": [
+        "Samuel Morse",
+        "Louis Braille",
+        "Charles Wheatstone",
+        "Guglielmo Marconi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "He lost his sight as a child and gave blind readers six raised dots. Who?",
+      "options": [
+        "Louis Braille",
+        "Samuel Morse",
+        "Isaac Pitman",
+        "Louis Pasteur"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Night writing, a dot code Braille improved on, was meant for whom?",
+      "options": [
+        "Soldiers",
+        "Sailors",
+        "Miners",
+        "Monks"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the one NOT credited to ancient China.",
+      "options": [
+        "Eyeglasses",
+        "Paper",
+        "Gunpowder",
+        "Magnetic compass"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Paper, the compass, gunpowder. Which one completes China's Four Great Inventions?",
+      "options": [
+        "Printing",
+        "Silk",
+        "Porcelain",
+        "The wheelbarrow"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gutenberg's big contribution to Europe around 1450 was printing with what?",
+      "options": [
+        "Movable metal type",
+        "Steam power",
+        "Carved stone slabs",
+        "Photographic plates"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Edison invented the very first electric light of any kind.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Englishman showed a carbon filament bulb around the same time as Edison?",
+      "options": [
+        "Joseph Swan",
+        "Michael Faraday",
+        "James Watt",
+        "Charles Babbage"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Filament choices: what did Edison's team use for long-lasting early bulbs?",
+      "options": [
+        "Carbonised bamboo",
+        "Silver wire",
+        "Spun glass",
+        "Copper thread"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "AC against DC. Which two names fought the War of the Currents?",
+      "options": [
+        "Westinghouse and Edison",
+        "Bell and Marconi",
+        "Faraday and Volta",
+        "Ford and Benz"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "He sold his AC motor patents to Westinghouse and died in a New York hotel. Who?",
+      "options": [
+        "Nikola Tesla",
+        "Alessandro Volta",
+        "Thomas Edison",
+        "Georg Ohm"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Frogs' legs twitched, two Italians argued, and one stacked metal discs. Result?",
+      "options": [
+        "The battery",
+        "The electric motor",
+        "The light bulb",
+        "The lightning rod"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A key, a kite and a thunderstorm. Which founding father is this story about?",
+      "options": [
+        "Benjamin Franklin",
+        "Thomas Jefferson",
+        "George Washington",
+        "Alexander Hamilton"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Benjamin Franklin gets credit for all but one of these. Which?",
+      "options": [
+        "Steam engine",
+        "Bifocal glasses",
+        "Lightning rod",
+        "Glass armonica"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Watt did not invent the steam engine. Whose engine was he repairing in 1764?",
+      "options": [
+        "Thomas Newcomen's",
+        "George Stephenson's",
+        "Richard Trevithick's",
+        "Robert Fulton's"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Horsepower was popularised to sell which machines?",
+      "options": [
+        "Steam engines",
+        "Motor cars",
+        "Tractors",
+        "Electric motors"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rocket, winner of the 1829 Rainhill Trials, was what?",
+      "options": [
+        "A steam locomotive",
+        "A hot air balloon",
+        "A racing bicycle",
+        "A paddle steamer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Put these ways to travel in order of invention, earliest first",
+      "items": [
+        "Hot air balloon",
+        "Steam locomotive",
+        "Petrol car",
+        "Aeroplane"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "A sheep, a duck and a rooster were early passengers on which invention?",
+      "options": [
+        "Hot air balloon",
+        "Submarine",
+        "Steam train",
+        "Parachute"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first people to fly free in a balloon took off from which city?",
+      "options": [
+        "Paris",
+        "London",
+        "Rome",
+        "Vienna"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Karl Benz's 1886 patent vehicle had how many wheels?",
+      "options": [
+        "Three",
+        "Two",
+        "Four",
+        "Six"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On the first long car trip in 1888, what did the driver use to unclog a fuel line?",
+      "options": [
+        "A hatpin",
+        "A hair comb",
+        "A fountain pen",
+        "A knitting needle"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Low on fuel, Bertha Benz bought cleaning solvent from which shop?",
+      "options": [
+        "A pharmacy",
+        "A bakery",
+        "A blacksmith's",
+        "A tailor's"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Henry Ford invented the car.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ford's moving assembly line borrowed ideas from which grim workplace?",
+      "options": [
+        "Meatpacking plants",
+        "Coal mines",
+        "Cotton mills",
+        "Shipyards"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "His engine needs no spark plug, and his surname is on every fuel pump. Who?",
+      "options": [
+        "Rudolf Diesel",
+        "Nikolaus Otto",
+        "Gottlieb Daimler",
+        "Felix Wankel"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nikolaus Otto's name is tied to which kind of engine?",
+      "options": [
+        "Four-stroke engine",
+        "Jet engine",
+        "Steam turbine",
+        "Rotary engine"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rubber stuck to a hot stove, goes the story, and he had cracked vulcanising. Who?",
+      "options": [
+        "Charles Goodyear",
+        "John Dunlop",
+        "Harvey Firestone",
+        "Charles Macintosh"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The fax machine was patented before the telephone.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A vet's son found his tricycle ride too bumpy. What did his father create?",
+      "options": [
+        "Air-filled tyres",
+        "Padded saddles",
+        "Spring suspension",
+        "Rubber handlebars"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Britain a mac keeps you dry. Which inventor is it named after?",
+      "options": [
+        "Charles Macintosh",
+        "John McAdam",
+        "Thomas Burberry",
+        "Joseph Macmillan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tarmac hides the surname of which Scottish road builder?",
+      "options": [
+        "John McAdam",
+        "Thomas Telford",
+        "James Watt",
+        "Charles Macintosh"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which breakfast favourite came out of the Battle Creek health sanitarium kitchen?",
+      "options": [
+        "Corn flakes",
+        "Muesli",
+        "Pancake mix",
+        "Rolled oats"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first Coca-Cola was mixed up by a man of which profession?",
+      "options": [
+        "Pharmacist",
+        "Chef",
+        "Brewer",
+        "Sweet maker"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Food in jars and tins took off after a prize offered to feed whose army?",
+      "options": [
+        "Napoleon's",
+        "Genghis Khan's",
+        "Alexander's",
+        "Queen Victoria's"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nicolas Appert preserved food in what before tin cans took over?",
+      "options": [
+        "Glass bottles",
+        "Clay pots",
+        "Wooden barrels",
+        "Lead boxes"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shampoo gets its name from which Indian word?",
+      "options": [
+        "Champi",
+        "Chameli",
+        "Sabun",
+        "Champa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who opened a shampooing bath house in Brighton and treated British royals?",
+      "options": [
+        "Sake Dean Mahomed",
+        "Dadabhai Naoroji",
+        "Abdul Karim",
+        "Raja Ram Mohan Roy"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The oldest known buttons, made of shell, turned up at which civilisation's sites?",
+      "options": [
+        "Indus Valley",
+        "Ancient Egypt",
+        "Mesopotamia",
+        "Ancient Greece"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Harappan site is famous for its Great Bath and covered drains?",
+      "options": [
+        "Mohenjo-daro",
+        "Lothal",
+        "Dholavira",
+        "Kalibangan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "J.C. Bose proved plants respond to stimuli using which instrument he built?",
+      "options": [
+        "Crescograph",
+        "Spectroscope",
+        "Seismograph",
+        "Barograph"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Long before 5G, J.C. Bose was in Calcutta experimenting with what?",
+      "options": [
+        "Millimetre radio waves",
+        "X-ray tubes",
+        "Nuclear fission",
+        "Laser beams"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which mathematician wrote rules for doing sums with zero in 628 CE?",
+      "options": [
+        "Brahmagupta",
+        "Aryabhata",
+        "Bhaskara II",
+        "Varahamihira"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wootz, prized for legendary Damascus blades, was a South Indian form of what?",
+      "options": [
+        "Steel",
+        "Bronze",
+        "Copper",
+        "Brass"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tipu Sultan's Mysorean rockets stood out because their tubes were made of what?",
+      "options": [
+        "Iron",
+        "Bamboo",
+        "Clay",
+        "Brass"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mysorean rockets inspired which British rocket used in the Napoleonic wars?",
+      "options": [
+        "Congreve rocket",
+        "Hale rocket",
+        "Katyusha",
+        "Bazooka"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which fibre-cleaning tool did India use centuries before Whitney's cotton gin?",
+      "options": [
+        "Charkhi roller gin",
+        "Spinning jenny",
+        "Power loom",
+        "Flying shuttle"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Spinning jenny, water frame, power loom. Which industry did they transform?",
+      "options": [
+        "Textiles",
+        "Mining",
+        "Printing",
+        "Farming"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The spinning jenny is credited to which Englishman?",
+      "options": [
+        "James Hargreaves",
+        "Richard Arkwright",
+        "Samuel Crompton",
+        "Edmund Cartwright"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which home machine did tailors in 1830s Paris riot against, fearing for their jobs?",
+      "options": [
+        "Sewing machine",
+        "Steam iron",
+        "Washing machine",
+        "Spinning wheel"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lockstitch lawsuit, 1850s: whose patent did Isaac Singer end up paying for?",
+      "options": [
+        "Elias Howe",
+        "Eli Whitney",
+        "Elisha Otis",
+        "Elisha Gray"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Levi Strauss shared his 1873 jeans patent with a tailor. What was the clever bit?",
+      "options": [
+        "Copper rivets",
+        "Zip fly",
+        "Belt loops",
+        "Indigo dye"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The word denim points to which French town?",
+      "options": [
+        "Nimes",
+        "Nantes",
+        "Nice",
+        "Nancy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dungarees take their name from cloth made near which Indian city?",
+      "options": [
+        "Mumbai",
+        "Chennai",
+        "Kolkata",
+        "Surat"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A safety brake, a crowd, and a cut rope. What was Elisha Otis demonstrating?",
+      "options": [
+        "Elevator",
+        "Cable car",
+        "Parachute",
+        "Roller coaster"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did rich hotel guests prefer before lifts made top floors desirable?",
+      "options": [
+        "Lower floors",
+        "Attic rooms",
+        "Corner towers",
+        "Basement suites"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Early Harrods customers were offered brandy after riding which scary novelty?",
+      "options": [
+        "Escalator",
+        "Revolving door",
+        "Electric taxi",
+        "Glass lift"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A 1974 supermarket scan made barcode history. What was the item?",
+      "options": [
+        "Chewing gum",
+        "Cola can",
+        "Soap bar",
+        "Cereal box"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first barcode idea was drawn in the sand on which kind of outing?",
+      "options": [
+        "A beach trip",
+        "A desert safari",
+        "A golf game",
+        "A camel ride"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Joseph Woodland's first barcode took its cue from what?",
+      "options": [
+        "Morse code",
+        "Zebra stripes",
+        "Piano keys",
+        "Braille"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "One of these was a wartime secret first. Which?",
+      "options": [
+        "Radar",
+        "Television",
+        "Telephone",
+        "Refrigerator"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A coiled part fell off a shelf and seemed to walk away. Which toy was born?",
+      "options": [
+        "Slinky",
+        "Yo-yo",
+        "Pogo stick",
+        "Spinning top"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kids know it as a squishy toy. What was Play-Doh first sold to clean?",
+      "options": [
+        "Wallpaper",
+        "Silverware",
+        "Carpets",
+        "Windows"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Silly Putty came from a wartime hunt for a substitute for what?",
+      "options": [
+        "Rubber",
+        "Leather",
+        "Glass",
+        "Chewing gum"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hungarian journalist, smudgy ink, tired of refilling. What did Biro create?",
+      "options": [
+        "Ballpoint pen",
+        "Fountain pen",
+        "Felt tip marker",
+        "Mechanical pencil"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pencil lead contains no lead at all. What is it really?",
+      "options": [
+        "Graphite",
+        "Charcoal",
+        "Coal",
+        "Zinc"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did people rub out pencil marks with before rubber erasers?",
+      "options": [
+        "Bread",
+        "Wool",
+        "Sponge",
+        "Cork"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which came along last?",
+      "options": [
+        "Pencil with attached eraser",
+        "Graphite pencil",
+        "Rubber eraser",
+        "Quill pen"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "QWERTY was designed for which machine?",
+      "options": [
+        "Typewriter",
+        "Telegraph",
+        "Computer",
+        "Adding machine"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Correction fluid was invented by a typist who also loved painting.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bette Nesmith Graham, who invented Liquid Paper, was mum to a member of which band?",
+      "options": [
+        "The Monkees",
+        "The Beach Boys",
+        "The Doors",
+        "The Byrds"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which duo of brothers held a famous paid film show in Paris in 1895?",
+      "options": [
+        "Lumiere",
+        "Montgolfier",
+        "Wright",
+        "Michelin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bombay's first film screening, in 1896, was held at which hotel?",
+      "options": [
+        "Watson's Hotel",
+        "Taj Mahal Palace",
+        "Great Eastern Hotel",
+        "Hotel Majestic"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You press the button, we do the rest. Which invention was being sold?",
+      "options": [
+        "Kodak camera",
+        "Singer sewing machine",
+        "Bell telephone",
+        "Hoover vacuum"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How long did Niepce's oldest surviving camera photograph take to expose?",
+      "options": [
+        "Several hours or more",
+        "About ten seconds",
+        "About two minutes",
+        "About one second"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these ways of recording life, earliest first",
+      "items": [
+        "Photograph",
+        "Phonograph",
+        "Cinema",
+        "Television"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Edison's phonograph first played back which nursery rhyme?",
+      "options": [
+        "Mary Had a Little Lamb",
+        "Humpty Dumpty",
+        "Baa Baa Black Sheep",
+        "Jack and Jill"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The phonograph used cylinders. Who switched to flat discs?",
+      "options": [
+        "Emile Berliner",
+        "Alexander Graham Bell",
+        "Guglielmo Marconi",
+        "Lee de Forest"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Edison wanted people to answer the phone with hello. What did Bell prefer?",
+      "options": [
+        "Ahoy",
+        "Greetings",
+        "Good day",
+        "Speak"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On the same day as Bell in 1876, who else filed telephone papers?",
+      "options": [
+        "Elisha Gray",
+        "Thomas Edison",
+        "Antonio Meucci",
+        "Joseph Henry"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Italian-born inventor did the US House honour in 2002 for telephone work?",
+      "options": [
+        "Antonio Meucci",
+        "Guglielmo Marconi",
+        "Alessandro Volta",
+        "Enrico Fermi"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "John Logie Baird's early TV demo gave the world its first look at what?",
+      "options": [
+        "A ventriloquist's dummy",
+        "A football match",
+        "A royal wedding",
+        "A cartoon mouse"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which farm boy is said to have dreamed up electronic TV while ploughing rows?",
+      "options": [
+        "Philo Farnsworth",
+        "Lee de Forest",
+        "Edwin Armstrong",
+        "Vladimir Zworykin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which dangerous product made Alfred Nobel his fortune?",
+      "options": [
+        "Dynamite",
+        "Gunpowder",
+        "Poison gas",
+        "Machine guns"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Safety matches became safer because one key chemical moved where?",
+      "options": [
+        "Onto the box",
+        "Into the wax",
+        "Into the wood",
+        "Inside the drawer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Lighters were invented before the friction match.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Persian polymath described crank machines and an elephant clock in 1206. Who?",
+      "options": [
+        "Al-Jazari",
+        "Al-Khwarizmi",
+        "Ibn Sina",
+        "Omar Khayyam"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rolled paper to a patient's chest, then a wooden tube. Which doctor's tool resulted?",
+      "options": [
+        "Stethoscope",
+        "Thermometer",
+        "Syringe",
+        "Otoscope"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wilhelm Rontgen photographed his wife's hand and saw bones. What had he found?",
+      "options": [
+        "X-rays",
+        "Radio waves",
+        "Ultrasound",
+        "Gamma rays"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why did Rontgen call his discovery X-rays?",
+      "options": [
+        "X stood for unknown",
+        "They crossed paths",
+        "It was his tenth try",
+        "X was his initial"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Edward Jenner's smallpox vaccine began with a disease caught from which animal?",
+      "options": [
+        "Cow",
+        "Pig",
+        "Horse",
+        "Chicken"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The word vaccine comes from the Latin for which animal?",
+      "options": [
+        "Cow",
+        "Rat",
+        "Dog",
+        "Sheep"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ancient surgeon Sushruta is celebrated for rebuilding which body part?",
+      "options": [
+        "Nose",
+        "Hand",
+        "Knee",
+        "Jaw"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sugar, salt, clean water. Dilip Mahalanabis used this in 1971 to fight which illness?",
+      "options": [
+        "Cholera",
+        "Malaria",
+        "Smallpox",
+        "Typhoid"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Upendranath Brahmachari's urea stibamine was a breakthrough against which disease?",
+      "options": [
+        "Kala-azar",
+        "Leprosy",
+        "Plague",
+        "Tuberculosis"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which affordable Indian limb lets users squat, walk barefoot and even climb trees?",
+      "options": [
+        "Jaipur Foot",
+        "Madras Foot",
+        "Delhi Foot",
+        "Bombay Foot"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ram Chandra Sharma, who shaped an artificial foot with Dr P.K. Sethi, was a what?",
+      "options": [
+        "Craftsman",
+        "Physicist",
+        "Army officer",
+        "Shoe shop owner"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Aspirin's story starts with the bark of which tree?",
+      "options": [
+        "Willow",
+        "Neem",
+        "Cinchona",
+        "Oak"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which early anaesthetic was a party gas before dentists tried it?",
+      "options": [
+        "Nitrous oxide",
+        "Chloroform",
+        "Ether",
+        "Carbon dioxide"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Banting and Best did their key 1921 insulin experiments on which animals?",
+      "options": [
+        "Dogs",
+        "Cats",
+        "Monkeys",
+        "Horses"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A wife who kept cutting her fingers while cooking inspired which product?",
+      "options": [
+        "Band-Aid",
+        "Rubber gloves",
+        "Safety razor",
+        "Vegetable peeler"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "King C. Gillette made his name with which bathroom item?",
+      "options": [
+        "Safety razor",
+        "Toothbrush",
+        "Shaving foam",
+        "Hair comb"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Stiff boar hair on a handle was the early form of which daily item?",
+      "options": [
+        "Toothbrush",
+        "Mop",
+        "Shoe polish",
+        "Loofah"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which material replaced animal hair in toothbrushes in 1938?",
+      "options": [
+        "Nylon",
+        "Polyester",
+        "Rubber",
+        "Rayon"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Alexander Cumming's S-shaped pipe of 1775 kept what out of the house?",
+      "options": [
+        "Toilet smells",
+        "Rainwater",
+        "Rats",
+        "Chimney smoke"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Thomas Crapper invented the flush toilet.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which queen's godson designed an early flushing toilet for her?",
+      "options": [
+        "Elizabeth I",
+        "Victoria",
+        "Mary I",
+        "Anne"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which port town of the Indus Valley is known for its ancient dockyard?",
+      "options": [
+        "Lothal",
+        "Harappa",
+        "Kalibangan",
+        "Rakhigarhi"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An earl too busy gambling to stop for dinner gave us the name of which food?",
+      "options": [
+        "Sandwich",
+        "Burger",
+        "Pizza",
+        "Hot dog"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Earl who lent the sandwich its name had which first name?",
+      "options": [
+        "John",
+        "Edward",
+        "Henry",
+        "George"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Left outside overnight by an 11-year-old, stick and all. Which treat was born?",
+      "options": [
+        "Ice lolly",
+        "Ice cream cone",
+        "Milkshake",
+        "Jelly"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 1908 Thomas Sullivan sent samples in silk pouches and customers dunked them. Of what?",
+      "options": [
+        "Tea",
+        "Coffee",
+        "Cocoa",
+        "Mustard"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which sweetener was found by a chemist who forgot to wash his hands before dinner?",
+      "options": [
+        "Saccharin",
+        "Stevia",
+        "Honey",
+        "Molasses"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sold as medicine in the 1830s, which condiment came in pill form?",
+      "options": [
+        "Tomato ketchup",
+        "Mustard",
+        "Mayonnaise",
+        "Soy sauce"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A dentist helped invent which sugary fairground treat?",
+      "options": [
+        "Candyfloss",
+        "Toffee apple",
+        "Marshmallow",
+        "Popcorn"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why was the first successful bubble gum pink?",
+      "options": [
+        "It was the only dye handy",
+        "It tasted of strawberry",
+        "It matched the wrapper",
+        "Pink dye was cheapest"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The best thing since... complete the saying about a 1928 bakery invention.",
+      "options": [
+        "Sliced bread",
+        "Butter toast",
+        "Hot buns",
+        "Cream crackers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Frozen fish seen in the Arctic cold inspired whose food empire?",
+      "options": [
+        "Clarence Birdseye",
+        "Henry Heinz",
+        "Milton Hershey",
+        "John Kellogg"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Margarine was a French answer to a call for cheap what?",
+      "options": [
+        "Butter",
+        "Cheese",
+        "Lard",
+        "Olive oil"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Joseph Priestley hung water over a brewery vat. Which drink did that lead to?",
+      "options": [
+        "Soda water",
+        "Beer",
+        "Tonic",
+        "Lemonade"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Denis Papin's steam digester of 1679 is the ancestor of which Indian kitchen staple?",
+      "options": [
+        "Pressure cooker",
+        "Tandoor",
+        "Mixer grinder",
+        "Idli steamer"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which part stops a pressure cooker from bursting if the main vent gets blocked?",
+      "options": [
+        "Safety valve",
+        "Rubber gasket",
+        "Lid handle",
+        "Base plate"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Keeps chai hot for hours. The vacuum flask was first built by whom?",
+      "options": [
+        "James Dewar",
+        "Michael Faraday",
+        "Lord Kelvin",
+        "Robert Boyle"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before picnics and chai, the vacuum flask was made to store what?",
+      "options": [
+        "Very cold liquids",
+        "Hot soup",
+        "Strong acids",
+        "Blood samples"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Willis Carrier's cooling machine was built in 1902. What do we call it?",
+      "options": [
+        "Air conditioner",
+        "Refrigerator",
+        "Ceiling fan",
+        "Ice maker"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first modern air conditioner was built for a business doing what?",
+      "options": [
+        "Printing",
+        "Baking",
+        "Weaving",
+        "Banking"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Josephine Cochrane was tired of chipped china. What did she invent?",
+      "options": [
+        "Dishwasher",
+        "Drying rack",
+        "Plastic plates",
+        "Rubber gloves"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Early powered vacuum cleaners reached homes how?",
+      "options": [
+        "Horse-drawn carts with long hoses",
+        "Rented from the post office",
+        "Pushed by three servants",
+        "Built into the chimney"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Stainless steel was found while Harry Brearley was trying to improve what?",
+      "options": [
+        "Gun barrels",
+        "Cutlery",
+        "Railway tracks",
+        "Surgical tools"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bakelite, used in old phones and switches, was an early form of what?",
+      "options": [
+        "Plastic",
+        "Glass",
+        "Rubber",
+        "Ceramic"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Celluloid was pushed forward by the hunt for ivory-free what?",
+      "options": [
+        "Billiard balls",
+        "Piano keys",
+        "Chess pieces",
+        "Hair combs"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An 18-year-old tried to make quinine and got a purple dye. Who?",
+      "options": [
+        "William Perkin",
+        "Humphry Davy",
+        "John Dalton",
+        "Robert Bunsen"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which colour became a Victorian craze after a lab accident made it cheap?",
+      "options": [
+        "Mauve",
+        "Indigo",
+        "Scarlet",
+        "Turquoise"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Slippery, accidental, now on your dosa tawa. What is it?",
+      "options": [
+        "Teflon",
+        "Silicone",
+        "Enamel",
+        "Bakelite"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Roy Plunkett sawed open a gas cylinder in 1938 because it seemed to be what?",
+      "options": [
+        "Empty",
+        "Leaking",
+        "Frozen",
+        "Rusted"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which tiny fastener did Walter Hunt sketch to clear a small debt?",
+      "options": [
+        "Safety pin",
+        "Paperclip",
+        "Drawing pin",
+        "Hook and eye"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Norwegians wore it on their lapels to defy the Nazis. Which office item?",
+      "options": [
+        "Paperclip",
+        "Pencil",
+        "Rubber band",
+        "Name badge"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The zip got its catchy name from a company making what?",
+      "options": [
+        "Rubber boots",
+        "Jeans",
+        "Tents",
+        "Mail bags"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which one of these started out as footwear for Persian horse riders?",
+      "options": [
+        "High heels",
+        "Flip-flops",
+        "Ballet shoes",
+        "Clogs"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the invention that came from a woman, not a man.",
+      "options": [
+        "Windscreen wiper",
+        "Pneumatic tyre",
+        "Safety razor",
+        "Ballpoint pen"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mary Anderson noticed tram drivers struggling in what weather, then fixed it?",
+      "options": [
+        "Snow and sleet",
+        "Dust storms",
+        "Thick fog",
+        "Blinding sun"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hollywood star Hedy Lamarr co-patented a radio idea meant to guide what?",
+      "options": [
+        "Torpedoes",
+        "Taxis",
+        "Submarines",
+        "Weather balloons"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Often called the first computer programmer, she was Lord Byron's daughter. Who?",
+      "options": [
+        "Ada Lovelace",
+        "Mary Shelley",
+        "Grace Hopper",
+        "Marie Curie"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose Analytical Engine was a computer on paper, never finished in his lifetime?",
+      "options": [
+        "Charles Babbage",
+        "Alan Turing",
+        "Blaise Pascal",
+        "George Boole"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Punched cards controlled which machine long before computers used them?",
+      "options": [
+        "Jacquard loom",
+        "Steam hammer",
+        "Printing press",
+        "Church organ"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Teenage Blaise Pascal built a calculator to help his father with what job?",
+      "options": [
+        "Tax work",
+        "Farming",
+        "Astronomy",
+        "Navigation"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who dreamed up Monopoly's ancestor, The Landlord's Game?",
+      "options": [
+        "Lizzie Magie",
+        "Charles Darrow",
+        "Milton Bradley",
+        "Alfred Butts"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Landlord's Game was meant to teach players the danger of what?",
+      "options": [
+        "Greedy landlords",
+        "Bank robbery",
+        "Too much saving",
+        "Lazy workers"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A PE teacher nailed up peach baskets one winter. Which sport did he invent?",
+      "options": [
+        "Basketball",
+        "Volleyball",
+        "Handball",
+        "Netball"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Badminton rules were shaped by British officers in which Indian city?",
+      "options": [
+        "Pune",
+        "Shimla",
+        "Ooty",
+        "Kochi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Modern polo was learned by the British from players in which Indian state?",
+      "options": [
+        "Manipur",
+        "Rajasthan",
+        "Punjab",
+        "Assam"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which board game was invented by an out-of-work American architect in the 1930s?",
+      "options": [
+        "Scrabble",
+        "Chess",
+        "Ludo",
+        "Cluedo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Snooker was dreamed up in 1875 in which Indian city?",
+      "options": [
+        "Jabalpur",
+        "Lucknow",
+        "Mysuru",
+        "Nagpur"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fibonacci numbers appeared in Indian writing on what, long before Fibonacci?",
+      "options": [
+        "Poetry",
+        "Temple building",
+        "Medicine",
+        "Astrology"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which ancient scholar's work on verse used patterns similar to binary?",
+      "options": [
+        "Pingala",
+        "Panini",
+        "Patanjali",
+        "Charaka"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rust-resistant for 1,600 years or so, where does the famous Iron Pillar stand?",
+      "options": [
+        "Qutb complex, Delhi",
+        "Sanchi, Bhopal",
+        "Hampi, Karnataka",
+        "Sarnath, Varanasi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which sweet stuff was first crystallised in India and spread worldwide?",
+      "options": [
+        "Sugar",
+        "Honey",
+        "Chocolate",
+        "Vanilla"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "English borrowed the word candy from Sanskrit khanda, through Arabic and French.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "For centuries, India was the world's only major source of which gem?",
+      "options": [
+        "Diamond",
+        "Emerald",
+        "Opal",
+        "Ruby"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kites, silk, tea and fireworks began in China. Which of these did not?",
+      "options": [
+        "Ballpoint pen",
+        "Wheelbarrow",
+        "Porcelain",
+        "Paper money"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "People enjoyed fireworks centuries before the friction match existed.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hans Lippershey tried to patent it, Galileo aimed it upward. What is it?",
+      "options": [
+        "Telescope",
+        "Microscope",
+        "Sextant",
+        "Barometer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Dutch cloth merchant spotted tiny animalcules through his handmade lenses?",
+      "options": [
+        "Antonie van Leeuwenhoek",
+        "Christiaan Huygens",
+        "Hans Lippershey",
+        "Baruch Spinoza"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Christiaan Huygens made timekeeping far better with which clock?",
+      "options": [
+        "Pendulum clock",
+        "Water clock",
+        "Quartz clock",
+        "Cuckoo clock"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "John Harrison's sea clocks solved which sailors' headache?",
+      "options": [
+        "Finding longitude",
+        "Predicting storms",
+        "Avoiding scurvy",
+        "Measuring depth"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "order",
+      "prompt": "Arrange these timekeepers from oldest to newest",
+      "items": [
+        "Sundial",
+        "Pendulum clock",
+        "Quartz clock",
+        "Atomic clock"
+      ],
+      "level": "medium",
+      "labels": [
+        "Oldest",
+        "Newest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Anders Celsius first set his scale with water boiling at which number?",
+      "options": [
+        "0",
+        "100",
+        "32",
+        "212"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Eureka! Which Greek also lends his name to a water-lifting screw?",
+      "options": [
+        "Archimedes",
+        "Euclid",
+        "Pythagoras",
+        "Ptolemy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hero of Alexandria's temple vending machine sold what for a coin?",
+      "options": [
+        "Holy water",
+        "Wine",
+        "Olive oil",
+        "Incense"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A 2,000-year-old geared device from a Greek shipwreck predicted what?",
+      "options": [
+        "Movements of the sky",
+        "Earthquakes",
+        "Tides at sea",
+        "Olympic winners"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Leonardo da Vinci built and flew a working helicopter.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these ways to write, earliest first",
+      "items": [
+        "Quill pen",
+        "Graphite pencil",
+        "Typewriter",
+        "Ballpoint pen"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Penny Black was the world's first what?",
+      "options": [
+        "Adhesive postage stamp",
+        "Black rubber tyre",
+        "Fountain pen ink",
+        "Paper banknote"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Asia's first postage stamps, the 1852 Scinde Dawk, were issued in which city?",
+      "options": [
+        "Karachi",
+        "Calcutta",
+        "Bombay",
+        "Lahore"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's first telegraph line, in 1850, linked Calcutta to where?",
+      "options": [
+        "Diamond Harbour",
+        "Agra",
+        "Darjeeling",
+        "Dacca"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was the pigeon's job at the start of Reuters' news business?",
+      "options": [
+        "Carrying share prices",
+        "Sending war orders",
+        "Delivering love letters",
+        "Spying on rivals"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Marconi's 1901 Atlantic radio test used which letter?",
+      "options": [
+        "S",
+        "A",
+        "M",
+        "X"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Marconi and Braun shared a Nobel. Which Indian pioneer do many feel was overlooked?",
+      "options": [
+        "Jagadish Chandra Bose",
+        "C.V. Raman",
+        "Satyendra Nath Bose",
+        "Meghnad Saha"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Glowing roadside studs copied which animal's shining eyes?",
+      "options": [
+        "Cat",
+        "Owl",
+        "Deer",
+        "Fox"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first traffic light outside London's Parliament in 1868 ran on what?",
+      "options": [
+        "Gas",
+        "Electricity",
+        "Candles",
+        "Clockwork"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which bicycle came with one huge wheel and one tiny one?",
+      "options": [
+        "Penny-farthing",
+        "Boneshaker",
+        "Safety bicycle",
+        "Tandem"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The safety bicycle of the 1880s was called safe compared with what?",
+      "options": [
+        "High-wheeled bicycles",
+        "Horse carriages",
+        "Steam cars",
+        "Early motorcycles"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Glidden's 1874 design fenced the American West. What was it?",
+      "options": [
+        "Barbed wire",
+        "Chain link",
+        "Electric fence",
+        "Picket fence"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Frank Whittle and Hans von Ohain worked separately on which breakthrough?",
+      "options": [
+        "Jet engine",
+        "Helicopter",
+        "Radar",
+        "Rocket fuel"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Early military tanks got their odd name because they were passed off as what?",
+      "options": [
+        "Water carriers",
+        "Fuel stores",
+        "Farm tractors",
+        "Fish containers"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Four small things that changed daily life. Which came first?",
+      "options": [
+        "Tin can",
+        "Zip",
+        "Safety pin",
+        "Paperclip"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Chinese invention tells sailors where north is?",
+      "options": [
+        "Magnetic compass",
+        "Sextant",
+        "Astrolabe",
+        "Barometer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Chinese mandarins carried parasols long before Londoners carried umbrellas.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jonas Hanway was mocked in 18th-century London for carrying what?",
+      "options": [
+        "An umbrella",
+        "A pocket watch",
+        "A walking stick",
+        "A paper fan"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sheffield, 1913, and a steel that refused to rust. Which kitchen item benefited most?",
+      "options": [
+        "Cutlery",
+        "Crockery",
+        "Chopping board",
+        "Rolling pin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "James Naismith's sport first used baskets with the bottoms still in.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Alexander Graham Bell spent much of his career teaching which group?",
+      "options": [
+        "Deaf students",
+        "Naval cadets",
+        "Opera singers",
+        "Blind veterans"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The first Wright flight covered less distance than a jumbo jet's wingspan.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How long did the Wright brothers' very first powered flight last?",
+      "options": [
+        "12 seconds",
+        "2 minutes",
+        "5 minutes",
+        "30 minutes"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Near which US town did the Wrights make their first powered flight?",
+      "options": [
+        "Kitty Hawk",
+        "Dayton",
+        "Roswell",
+        "Cape Canaveral"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Brazilian pioneer do many of his countrymen call the father of flight?",
+      "options": [
+        "Alberto Santos-Dumont",
+        "Otto Lilienthal",
+        "Louis Bleriot",
+        "Igor Sikorsky"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A pilot's need for free hands helped Cartier popularise which men's accessory?",
+      "options": [
+        "Wristwatch",
+        "Bow tie",
+        "Sunglasses",
+        "Leather belt"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Igor Sikorsky's name is linked to which flying machine?",
+      "options": [
+        "Helicopter",
+        "Airship",
+        "Glider",
+        "Jet fighter"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these flew first?",
+      "options": [
+        "Airship",
+        "Aeroplane",
+        "Helicopter",
+        "Jet plane"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Zeppelins were named after a German with which title?",
+      "options": [
+        "Count",
+        "Baron",
+        "Prince",
+        "Duke"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Early microwave ovens for restaurants were about as tall as a grown adult.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these home comforts, earliest first",
+      "items": [
+        "Flush toilet",
+        "Light bulb",
+        "Air conditioner",
+        "Microwave oven"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Percy Spencer noticed melting chocolate near a magnetron. What was a magnetron for?",
+      "options": [
+        "Radar sets",
+        "X-ray machines",
+        "Radio dramas",
+        "Welding torches"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did Percy Spencer's team famously test next, sending bits everywhere?",
+      "options": [
+        "An egg",
+        "A potato",
+        "A tomato",
+        "A sausage"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which snack did Percy Spencer pop beside the magnetron?",
+      "options": [
+        "Popcorn",
+        "Peanuts",
+        "Rice puffs",
+        "Papad"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before carts rolled, early wheels were spinning for which craftspeople?",
+      "options": [
+        "Potters",
+        "Weavers",
+        "Carpenters",
+        "Barbers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ancient Egyptians wrote on papyrus. What was it made from?",
+      "options": [
+        "A reed-like plant",
+        "Goat skin",
+        "Tree bark",
+        "Pressed cotton"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Old Indian manuscripts were often written on the leaves of which tree?",
+      "options": [
+        "Palm",
+        "Banyan",
+        "Mango",
+        "Teak"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cai Lun is traditionally credited with improving which product?",
+      "options": [
+        "Paper",
+        "Silk",
+        "Gunpowder",
+        "Porcelain"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gunpowder was found by Chinese alchemists who were seeking what?",
+      "options": [
+        "Long life",
+        "Better fireworks",
+        "Stronger glass",
+        "Cheaper salt"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Bengali scientist founded Bengal Chemicals, an early Indian drug company?",
+      "options": [
+        "Prafulla Chandra Ray",
+        "Meghnad Saha",
+        "Satyendra Nath Bose",
+        "Jagadish Chandra Bose"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Marconi began the world's first radio experiments while working in Calcutta.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shankar Abaji Bhise, nicknamed the Edison of India, came from which city?",
+      "options": [
+        "Mumbai",
+        "Kolkata",
+        "Chennai",
+        "Lahore"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these codes and layouts, earliest first",
+      "items": [
+        "Braille",
+        "Morse code",
+        "QWERTY keyboard"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Early Indian riders, over 2,000 years ago, used a stirrup that held only what?",
+      "options": [
+        "The big toe",
+        "The heel",
+        "The knee",
+        "The ankle"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nobel left his fortune for prizes. Which prize was NOT in his will?",
+      "options": [
+        "Economics",
+        "Peace",
+        "Literature",
+        "Medicine"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dynamite was a safer way of handling which touchy liquid?",
+      "options": [
+        "Nitroglycerine",
+        "Petrol",
+        "Mercury",
+        "Sulphuric acid"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Ancient Romans built with a concrete so good that some of it still stands.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Portland cement was named because it looked like what?",
+      "options": [
+        "A building stone",
+        "A grey horse",
+        "A ship's hull",
+        "A type of clay pot"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Eiffel's tower was built as a gateway for what?",
+      "options": [
+        "A world's fair",
+        "An Olympics",
+        "A royal wedding",
+        "A war victory"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "George Ferris built his giant wheel to rival which landmark?",
+      "options": [
+        "Eiffel Tower",
+        "Big Ben",
+        "Statue of Liberty",
+        "Tower Bridge"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The crossword began life in 1913 under which name?",
+      "options": [
+        "Word-Cross",
+        "Letter Box",
+        "Clue Grid",
+        "Black Squares"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Teddy bears are named after which US president?",
+      "options": [
+        "Theodore Roosevelt",
+        "Franklin Roosevelt",
+        "Woodrow Wilson",
+        "William Taft"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The World Wide Web is older than the ballpoint pen.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Wright brothers were trained engineers with university degrees.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which one did its inventor really set out to make?",
+      "options": [
+        "Dynamo",
+        "Mauve dye",
+        "Penicillin",
+        "Saccharin"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three were happy accidents, one was years of planned work. Which one was planned?",
+      "options": [
+        "Aeroplane",
+        "Teflon",
+        "Microwave oven",
+        "Silly Putty"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Put these medical breakthroughs in order, earliest first",
+      "items": [
+        "Smallpox vaccine",
+        "Stethoscope",
+        "X-ray",
+        "Penicillin"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Paper money appeared in China centuries before Europe used it.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lee de Forest's Audion of 1906 was a type of what?",
+      "options": [
+        "Vacuum tube",
+        "Loudspeaker",
+        "Microphone",
+        "Battery"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Seat belts for cars were around, but Nils Bohlin's 1959 version added what?",
+      "options": [
+        "A third anchor point",
+        "An airbag",
+        "A metal buckle",
+        "Extra padding"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Volvo did what with its three-point seat belt patent?",
+      "options": [
+        "Let rivals use it free",
+        "Sold it to Ford",
+        "Kept it secret",
+        "Lost it in court"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Trevor Baylis's clockwork radio needed no batteries. How did you power it?",
+      "options": [
+        "Wind it up",
+        "Leave it in sun",
+        "Shake it",
+        "Fill it with water"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which spinning device became a symbol of India's freedom struggle?",
+      "options": [
+        "Charkha",
+        "Handloom",
+        "Spinning jenny",
+        "Potter's wheel"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A dog listening to a gramophone became HMV's famous logo. What was his name?",
+      "options": [
+        "Nipper",
+        "Lassie",
+        "Laika",
+        "Toto"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Galileo invented the telescope.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Peanut butter was invented by George Washington Carver.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Burrs stuck to a dog's fur inspired which noisy fastener?",
+      "options": [
+        "Velcro",
+        "Zip",
+        "Press stud",
+        "Safety pin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Post-it Notes exist because a chemist trying for a super strong glue got what instead?",
+      "options": [
+        "A weak, reusable glue",
+        "A glue that glowed",
+        "A glue that never dried",
+        "A glue that melted paper"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bubble Wrap began life as a failed attempt at which home item?",
+      "options": [
+        "Textured wallpaper",
+        "Shower curtains",
+        "Mattress covers",
+        "Floor tiles"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Play-Doh was first sold to clean what?",
+      "options": [
+        "Wallpaper",
+        "Car engines",
+        "Silver cutlery",
+        "Oil paintings"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A naval engineer knocked a spring off a shelf and watched it walk. Which toy did he make?",
+      "options": [
+        "Slinky",
+        "Yo-yo",
+        "Pogo stick",
+        "Jack-in-the-box"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The shampoo you use takes its name from which Indian word?",
+      "options": [
+        "Champi",
+        "Shikakai",
+        "Chameli",
+        "Sabun"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian state gave the world the Jaipur Foot, an affordable artificial limb?",
+      "options": [
+        "Rajasthan",
+        "Gujarat",
+        "Punjab",
+        "Haryana"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chaturanga, an old Indian war game, grew into which modern game?",
+      "options": [
+        "Chess",
+        "Ludo",
+        "Carrom",
+        "Checkers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ludo is a simplified version of which Indian game?",
+      "options": [
+        "Pachisi",
+        "Gyan Chaupar",
+        "Chaturanga",
+        "Pallanguzhi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Snakes and Ladders began in India as a lesson in what?",
+      "options": [
+        "Good and bad deeds",
+        "Counting money",
+        "Farming seasons",
+        "War tactics"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Coca-Cola was created by a man of which profession?",
+      "options": [
+        "Pharmacist",
+        "Baker",
+        "Brewer",
+        "Dentist"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Alfred Nobel, of peace prize fame, made his fortune from which invention?",
+      "options": [
+        "Dynamite",
+        "Machine gun",
+        "Gunpowder",
+        "Torpedo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Edison pushed 'hello' for phone calls. Which greeting did Bell want?",
+      "options": [
+        "Ahoy",
+        "Hey",
+        "Greetings",
+        "Good day"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two men filed telephone papers on the same day in 1876. Bell was one. Who was the other?",
+      "options": [
+        "Elisha Gray",
+        "Antonio Meucci",
+        "Thomas Edison",
+        "Samuel Morse"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian scientist showed wireless waves ringing a bell in Kolkata in the 1890s?",
+      "options": [
+        "J. C. Bose",
+        "C. V. Raman",
+        "Meghnad Saha",
+        "P. C. Ray"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The lighter was invented before the modern friction match.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Thomas Edison made the first ever electric light.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Bluetooth is named after a Viking-age king.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Nintendo began by making playing cards.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Great Wall of China is older than the invention of the printing press by Gutenberg.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Isaac Newton invented the refrigerator.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The inventor of the World Wide Web patented it and became a billionaire.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Teflon was discovered by accident during work on what?",
+      "options": [
+        "Refrigerant gases",
+        "Rocket paint",
+        "Raincoats",
+        "Frying pans"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "William Perkin was hunting a malaria cure and accidentally made what?",
+      "options": [
+        "A purple dye",
+        "A perfume",
+        "A plastic",
+        "An explosive"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Penicillin was spotted when what spoiled a lab dish of bacteria?",
+      "options": [
+        "Mould",
+        "Coffee",
+        "Sunlight",
+        "Salt water"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A rubber and sulphur mix met a hot stove. Whose name later went on tyres?",
+      "options": [
+        "Charles Goodyear",
+        "John Dunlop",
+        "Andre Michelin",
+        "Harvey Firestone"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which tyre pioneer was a vet who fixed up his son's bumpy tricycle?",
+      "options": [
+        "John Boyd Dunlop",
+        "Charles Goodyear",
+        "Andre Michelin",
+        "Giovanni Pirelli"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Saccharin was found because a chemist forgot to do what before dinner?",
+      "options": [
+        "Wash his hands",
+        "Remove his coat",
+        "Lock his lab",
+        "Label a bottle"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Safety glass came from a flask that fell and did not shatter. What had coated it inside?",
+      "options": [
+        "A plastic film",
+        "Candle wax",
+        "Honey",
+        "Silver paint"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "X-rays earned their X because Rontgen thought they were what?",
+      "options": [
+        "Unknown",
+        "Extra strong",
+        "Crossing over",
+        "Tenth in a series"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first famous human X-ray showed the hand of whose wife?",
+      "options": [
+        "Wilhelm Rontgen",
+        "Pierre Curie",
+        "Thomas Edison",
+        "Henri Becquerel"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these everyday finds, earliest first",
+      "items": [
+        "Safety pin",
+        "Zip fastener",
+        "Velcro",
+        "Post-it Notes"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these writing tools, earliest first",
+      "items": [
+        "Quill pen",
+        "Pencil",
+        "Ballpoint pen",
+        "Gel pen"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these ways to hear music, earliest first",
+      "items": [
+        "Phonograph",
+        "Cassette tape",
+        "Compact disc",
+        "iPod"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which is the odd one out among accidental discoveries?",
+      "options": [
+        "Telephone",
+        "Penicillin",
+        "Teflon",
+        "Microwave oven"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these were named after people. Which was not?",
+      "options": [
+        "Velcro",
+        "Diesel engine",
+        "Jacuzzi",
+        "Biro"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these games have Indian roots. Which does not?",
+      "options": [
+        "Backgammon",
+        "Chess",
+        "Ludo",
+        "Snakes and Ladders"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the one Leonardo da Vinci did NOT sketch",
+      "options": [
+        "Steam train",
+        "Flying machine",
+        "Parachute",
+        "Armoured vehicle"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Velcro is a blend of the French words for velvet and what?",
+      "options": [
+        "Hook",
+        "Clothes",
+        "Sticky",
+        "Dog"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Biro is a common name for which everyday item?",
+      "options": [
+        "Ballpoint pen",
+        "Pencil sharpener",
+        "Stapler",
+        "Eraser"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Laszlo Biro borrowed which quick-drying material for his pen?",
+      "options": [
+        "Newspaper ink",
+        "House paint",
+        "Shoe polish",
+        "Fountain pen ink"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Louis Braille built his reading system out of what?",
+      "options": [
+        "Raised dots",
+        "Carved letters",
+        "Knotted strings",
+        "Cut-out shapes"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Braille grew out of a code designed for soldiers reading where?",
+      "options": [
+        "In the dark",
+        "Under water",
+        "On horseback",
+        "In code books"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Heroine of the silent screen, co-inventor of frequency hopping. Who is she?",
+      "options": [
+        "Hedy Lamarr",
+        "Greta Garbo",
+        "Marlene Dietrich",
+        "Ingrid Bergman"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On a snowy tram ride, Mary Anderson dreamt up which car part?",
+      "options": [
+        "Windscreen wiper",
+        "Rear-view mirror",
+        "Headlight",
+        "Car heater"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Josephine Cochrane wanted her fine china to stop chipping. What did she invent?",
+      "options": [
+        "A dishwasher",
+        "Bubble wrap",
+        "A folding table",
+        "Rubber gloves"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Stephanie Kwolek's lab find now stops bullets. What is it?",
+      "options": [
+        "Kevlar",
+        "Nylon",
+        "Teflon",
+        "Lycra"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A secretary tired of typing errors mixed paint at home. What did she create?",
+      "options": [
+        "Correction fluid",
+        "Highlighter ink",
+        "Carbon paper",
+        "Sticky tape"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ada Lovelace wrote notes on whose never-finished computing machine?",
+      "options": [
+        "Charles Babbage",
+        "Alan Turing",
+        "Blaise Pascal",
+        "George Boole"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ada Lovelace's father was which famous poet?",
+      "options": [
+        "Lord Byron",
+        "John Keats",
+        "Percy Shelley",
+        "William Wordsworth"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which woman designed the Landlord's Game, the ancestor of Monopoly?",
+      "options": [
+        "Lizzie Magie",
+        "Ruth Handler",
+        "Margaret Knight",
+        "Marion Donovan"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ruth Handler named which doll after her daughter?",
+      "options": [
+        "Barbie",
+        "Raggedy Ann",
+        "Cabbage Patch",
+        "Polly Pocket"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which fizzy drink did a chemist sell in Atlanta as a tonic in 1886?",
+      "options": [
+        "Coca-Cola",
+        "Pepsi",
+        "Fanta",
+        "Dr Pepper"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fanta was born in wartime in which country, when cola syrup ran out?",
+      "options": [
+        "Germany",
+        "Italy",
+        "Brazil",
+        "Spain"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Legend says potato chips were born in New York when a diner complained fries were too what?",
+      "options": [
+        "Thick",
+        "Salty",
+        "Cold",
+        "Oily"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ice lollies are said to have come from an 11-year-old who left what outside overnight?",
+      "options": [
+        "A soda drink with a stick",
+        "A bowl of custard",
+        "A glass of milk",
+        "A jar of jam"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which snack did Ruth Wakefield create at the Toll House Inn?",
+      "options": [
+        "Chocolate chip cookie",
+        "Brownie",
+        "Doughnut",
+        "Popcorn ball"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Corn flakes began as food for patients at a health retreat. Which family ran it?",
+      "options": [
+        "Kellogg",
+        "Nestle",
+        "Quaker",
+        "Cadbury"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Instant noodles were created by Momofuku Ando in which country?",
+      "options": [
+        "Japan",
+        "China",
+        "South Korea",
+        "Thailand"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "UPI, India's instant payment system, was built by which body?",
+      "options": [
+        "NPCI",
+        "RBI",
+        "SEBI",
+        "UIDAI"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Scan a QR code at a chai stall. Which country gave us the QR code?",
+      "options": [
+        "Japan",
+        "South Korea",
+        "USA",
+        "China"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "QR codes were first made to keep track of what?",
+      "options": [
+        "Car parts",
+        "Library books",
+        "Train tickets",
+        "Groceries"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The black and white pattern of the QR code was inspired by which board game?",
+      "options": [
+        "Go",
+        "Chess",
+        "Checkers",
+        "Othello"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first item sold by scanning a supermarket barcode was a pack of what?",
+      "options": [
+        "Chewing gum",
+        "Cigarettes",
+        "Cornflakes",
+        "Batteries"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The barcode's lines were first drawn by its inventor where?",
+      "options": [
+        "In beach sand",
+        "On a napkin",
+        "On a blackboard",
+        "On a frosted window"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which plug-in standard is Indian-American engineer Ajay Bhatt linked with?",
+      "options": [
+        "USB",
+        "HDMI",
+        "Ethernet",
+        "VGA"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vinod Dham is often called the father of which chip?",
+      "options": [
+        "Pentium",
+        "Snapdragon",
+        "Ryzen",
+        "Apple M1"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Narinder Singh Kapany, born in Moga, is called the father of what?",
+      "options": [
+        "Fibre optics",
+        "Solar cells",
+        "Laser printing",
+        "Satellite TV"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sabeer Bhatia co-founded which free email service in 1996?",
+      "options": [
+        "Hotmail",
+        "Rediffmail",
+        "Yahoo Mail",
+        "AOL Mail"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The capital letters in the original HoTMaiL spelled out what?",
+      "options": [
+        "HTML",
+        "HTTP",
+        "HOME",
+        "HTTM"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Simputer was an Indian handheld made for whom?",
+      "options": [
+        "People new to computers",
+        "Fighter pilots",
+        "Stock brokers",
+        "Film editors"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's Pin Code system uses how many digits?",
+      "options": [
+        "6",
+        "5",
+        "7",
+        "8"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Yusuf Hamied's pharma company made low-cost HIV drugs. Which company?",
+      "options": [
+        "Cipla",
+        "Sun Pharma",
+        "Lupin",
+        "Dr Reddy's"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's election machines are known by which three letters?",
+      "options": [
+        "EVM",
+        "EPM",
+        "VVM",
+        "EVT"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A sugarcane field, a clay fridge, no power bill. What did Mansukhbhai Prajapati call it?",
+      "options": [
+        "MittiCool",
+        "ClayFresh",
+        "GreenChill",
+        "MatkaMax"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Arunachalam Muruganantham's machine made low-cost versions of what?",
+      "options": [
+        "Sanitary pads",
+        "Water filters",
+        "Baby incubators",
+        "Solar lamps"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Akshay Kumar film draws on inventor Arunachalam Muruganantham's life?",
+      "options": [
+        "Pad Man",
+        "Toilet: Ek Prem Katha",
+        "Mission Mangal",
+        "Airlift"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sushruta is famous for early methods of rebuilding which body part?",
+      "options": [
+        "Nose",
+        "Ear",
+        "Thumb",
+        "Knee"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's Iron Pillar in Delhi amazes scientists because it barely does what?",
+      "options": [
+        "Rusts",
+        "Bends",
+        "Casts a shadow",
+        "Warms up"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Damascus swords relied on wootz steel from which region?",
+      "options": [
+        "South India",
+        "Persia",
+        "Turkey",
+        "China"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mysore's rockets under Tipu Sultan inspired which later British rocket?",
+      "options": [
+        "Congreve rocket",
+        "Hale rocket",
+        "Stokes rocket",
+        "Whitehead rocket"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cotton gin, spinning wheel, power loom. What do all three help make?",
+      "options": [
+        "Cloth",
+        "Paper",
+        "Sugar",
+        "Flour"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The decimal system with zero reached Europe through scholars of which world?",
+      "options": [
+        "Arab",
+        "Roman",
+        "Viking",
+        "Mongol"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tin cans came decades before which obvious partner?",
+      "options": [
+        "Can opener",
+        "Steam engine",
+        "Printing press",
+        "Glass bottle"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cataract surgery is described in an ancient Indian text named after which surgeon?",
+      "options": [
+        "Sushruta",
+        "Charaka",
+        "Nagarjuna",
+        "Bhaskara"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first webcam watched what, so Cambridge staff could avoid a wasted walk?",
+      "options": [
+        "A coffee pot",
+        "A printer",
+        "A car park",
+        "A lunch queue"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first computer mouse had a shell made of what?",
+      "options": [
+        "Wood",
+        "Steel",
+        "Bakelite",
+        "Glass"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who showed off the computer mouse in 1968's famous 'Mother of All Demos'?",
+      "options": [
+        "Douglas Engelbart",
+        "Steve Wozniak",
+        "Alan Kay",
+        "Dennis Ritchie"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which phone maker's engineer made the first handheld mobile call in 1973?",
+      "options": [
+        "Motorola",
+        "Nokia",
+        "Ericsson",
+        "Siemens"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Martin Cooper's first mobile call went to whom?",
+      "options": [
+        "A rival at Bell Labs",
+        "His wife",
+        "The US President",
+        "A newspaper editor"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The world's first text message, sent in December 1992, said what?",
+      "options": [
+        "Merry Christmas",
+        "Hello world",
+        "Can you hear me",
+        "Happy New Year"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ray Tomlinson picked which symbol for email addresses?",
+      "options": [
+        "@",
+        "#",
+        "&",
+        "*"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Emoji first became popular on phones in which country?",
+      "options": [
+        "Japan",
+        "USA",
+        "Finland",
+        "South Korea"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Emoji and emotion share the same word root.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Kodak, the film giant, had an engineer build an early digital camera in 1975.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did Tim Berners-Lee give the world while working at CERN?",
+      "options": [
+        "World Wide Web",
+        "Email",
+        "Wi-Fi",
+        "Google Search"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The World Wide Web and the internet are the same invention.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The karaoke machine was invented in which country?",
+      "options": [
+        "Japan",
+        "Philippines",
+        "South Korea",
+        "USA"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Karaoke means 'empty' plus which other word?",
+      "options": [
+        "Orchestra",
+        "Stage",
+        "Voice",
+        "Song"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Selfie sticks existed before smartphones did.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which one was invented most recently?",
+      "options": [
+        "Bluetooth",
+        "GPS",
+        "Email",
+        "Compact disc"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "GPS was first built for whom?",
+      "options": [
+        "The US military",
+        "Taxi companies",
+        "Airline pilots",
+        "Map publishers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's own satellite navigation system goes by which name?",
+      "options": [
+        "NavIC",
+        "Bhuvan",
+        "Aryabhata",
+        "GAGAN"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "CAPTCHA tests are named with a nod to which computing pioneer?",
+      "options": [
+        "Alan Turing",
+        "Ada Lovelace",
+        "Grace Hopper",
+        "John von Neumann"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "reCAPTCHA cleverly used human typing to help digitise what?",
+      "options": [
+        "Old books",
+        "Bank cheques",
+        "Street maps",
+        "Medical records"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Grace Hopper's team taped what into a logbook as an actual computer bug?",
+      "options": [
+        "A moth",
+        "A spider",
+        "A beetle",
+        "A cockroach"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Rubik's Cube was created by a teacher of what?",
+      "options": [
+        "Architecture",
+        "Chemistry",
+        "Music",
+        "Geography"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Erno Rubik came from which country?",
+      "options": [
+        "Hungary",
+        "Poland",
+        "Austria",
+        "Romania"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How long did Erno Rubik take to solve his own cube the first time?",
+      "options": [
+        "About a month",
+        "About an hour",
+        "About a week",
+        "About a year"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Super Soaker water gun was invented by an engineer who worked with whom?",
+      "options": [
+        "NASA",
+        "Disney",
+        "Ford",
+        "Kodak"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Frisbee got its name from a company that baked what?",
+      "options": [
+        "Pies",
+        "Pizza",
+        "Biscuits",
+        "Bread rolls"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Yo-yos are older than bicycles.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Trampolines got their start when a teenage gymnast watched what kind of performer?",
+      "options": [
+        "Trapeze artists",
+        "Tightrope walkers",
+        "Fire eaters",
+        "Lion tamers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Basketball's inventor first used what as hoops?",
+      "options": [
+        "Peach baskets",
+        "Barrel rings",
+        "Fishing nets",
+        "Milk crates"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Basketball was invented as an indoor game for which season?",
+      "options": [
+        "Winter",
+        "Summer",
+        "Monsoon",
+        "Autumn"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Volleyball and basketball were both born in which US state?",
+      "options": [
+        "Massachusetts",
+        "New York",
+        "Kansas",
+        "Ohio"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Badminton takes its name from a house in which country?",
+      "options": [
+        "England",
+        "India",
+        "Scotland",
+        "Denmark"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before badminton, a similar game played by British officers was named after which Indian city?",
+      "options": [
+        "Poona",
+        "Madras",
+        "Lucknow",
+        "Simla"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Snooker was born among British officers in India. Which city claims it?",
+      "options": [
+        "Jabalpur",
+        "Kanpur",
+        "Agra",
+        "Nagpur"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Modern polo spread to the world from which Indian state?",
+      "options": [
+        "Manipur",
+        "Rajasthan",
+        "Punjab",
+        "Assam"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these games by age, oldest first",
+      "items": [
+        "Chess",
+        "Basketball",
+        "Scrabble",
+        "Tetris"
+      ],
+      "level": "hard",
+      "labels": [
+        "Oldest",
+        "Newest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tetris was created by a programmer in which city?",
+      "options": [
+        "Moscow",
+        "Kyiv",
+        "Warsaw",
+        "Prague"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these inventions, earliest first",
+      "items": [
+        "Bicycle",
+        "Aeroplane",
+        "Helicopter flight",
+        "Space rocket to orbit"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these home helpers, earliest first",
+      "items": [
+        "Sewing machine",
+        "Vacuum cleaner",
+        "Microwave oven",
+        "Robot vacuum"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these storage formats, earliest first",
+      "items": [
+        "Floppy disk",
+        "CD-ROM",
+        "USB flash drive",
+        "Blu-ray disc"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Traffic lights existed before petrol cars.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first traffic light, in London in 1868, was powered by what?",
+      "options": [
+        "Gas",
+        "Electricity",
+        "Steam",
+        "Clockwork"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose wife took his car on a long secret trip in 1888 and proved it worked?",
+      "options": [
+        "Karl Benz",
+        "Henry Ford",
+        "Gottlieb Daimler",
+        "Ferdinand Porsche"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On the first long-distance car trip, fuel was bought from what kind of shop?",
+      "options": [
+        "A pharmacy",
+        "A bakery",
+        "A blacksmith",
+        "A grocery"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Electric cars were on the roads before the year 1900.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Volvo gave away the patent for which life-saving invention?",
+      "options": [
+        "Three-point seat belt",
+        "Airbag",
+        "Anti-lock brakes",
+        "Child car seat"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The man behind Volvo's greatest safety idea had earlier worked on what for planes?",
+      "options": [
+        "Ejection seats",
+        "Landing gear",
+        "Oxygen masks",
+        "Cockpit glass"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cruise control was thought up by Ralph Teetor, who could not do what?",
+      "options": [
+        "See",
+        "Hear",
+        "Walk",
+        "Read"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An early diesel engine shown in Paris ran on which kitchen item?",
+      "options": [
+        "Peanut oil",
+        "Vinegar",
+        "Butter",
+        "Sugar syrup"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cat's eyes on the road were inspired by what?",
+      "options": [
+        "A cat's glowing eyes",
+        "A lighthouse beam",
+        "Firefly light",
+        "A diamond ring"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Safety lifts became famous when Elisha Otis did what at a fair?",
+      "options": [
+        "Had the rope cut",
+        "Jumped off the roof",
+        "Raced up the stairs",
+        "Lifted an elephant"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Without which invention would skyscrapers be a nightmare for tenants?",
+      "options": [
+        "Lift",
+        "Doorbell",
+        "Skylight",
+        "Radiator"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Eiffel Tower was built by a firm that also worked inside which statue?",
+      "options": [
+        "Statue of Liberty",
+        "Christ the Redeemer",
+        "David",
+        "The Motherland Calls"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jeans were made tougher by adding tiny copper what?",
+      "options": [
+        "Rivets",
+        "Zips",
+        "Chains",
+        "Hooks"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Levi Strauss teamed up with Jacob Davis, who had which job?",
+      "options": [
+        "Tailor",
+        "Miner",
+        "Cowboy",
+        "Shoemaker"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "High heels were worn early on by Persian men doing what?",
+      "options": [
+        "Riding horses",
+        "Dancing at court",
+        "Climbing hills",
+        "Crossing rivers"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The raincoat called a mackintosh is named after what?",
+      "options": [
+        "Its Scottish inventor",
+        "A rainy town",
+        "A type of apple",
+        "A sheep breed"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Umbrellas in ancient times were mostly used to block what?",
+      "options": [
+        "Sun",
+        "Rain",
+        "Snow",
+        "Arrows"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sunglasses once helped which people hide their faces, in old China?",
+      "options": [
+        "Judges",
+        "Doctors",
+        "Soldiers",
+        "Tax collectors"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ancient Romans used which odd liquid to clean clothes?",
+      "options": [
+        "Urine",
+        "Sea water",
+        "Wine",
+        "Olive oil"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Toothbrushes with bristles were first used in which country?",
+      "options": [
+        "China",
+        "England",
+        "India",
+        "Egypt"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before soap, Indians washed hair with which lathering nut?",
+      "options": [
+        "Reetha",
+        "Badam",
+        "Supari",
+        "Akhrot"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Toilet paper sold on a roll is older than the television.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Elizabethan courtier built an early flush toilet for his queen's palace?",
+      "options": [
+        "John Harington",
+        "Walter Raleigh",
+        "Francis Drake",
+        "Robert Dudley"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Indus Valley cities had which feature that amazes archaeologists today?",
+      "options": [
+        "Covered drains",
+        "Glass windows",
+        "Iron bridges",
+        "Lifts"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bindeshwar Pathak founded which toilet movement?",
+      "options": [
+        "Sulabh",
+        "Swachh",
+        "Goonj",
+        "Barefoot"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who won a Nobel Prize for the blue LED, along with two others?",
+      "options": [
+        "Shuji Nakamura",
+        "Akio Morita",
+        "Hideki Yukawa",
+        "Shinya Yamanaka"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why was the blue LED such a big deal?",
+      "options": [
+        "It made white LEDs possible",
+        "It used no electricity",
+        "It was the first LED",
+        "It could charge phones"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which colour of LED came first for shoppers?",
+      "options": [
+        "Red",
+        "Blue",
+        "White",
+        "Green"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wireless charging, AC motor, giant sparks. Which inventor links them?",
+      "options": [
+        "Nikola Tesla",
+        "Thomas Edison",
+        "Michael Faraday",
+        "George Westinghouse"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Tesla the car company was founded by Nikola Tesla.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "AC vs DC, the war of currents. Who backed DC?",
+      "options": [
+        "Thomas Edison",
+        "Nikola Tesla",
+        "George Westinghouse",
+        "Michael Faraday"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Alessandro Volta's first battery came after a quarrel about twitching what?",
+      "options": [
+        "Frog legs",
+        "Fish tails",
+        "Bird wings",
+        "Snake skins"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lithium-ion batteries won a 2019 Nobel. Who became the oldest winner at 97?",
+      "options": [
+        "John Goodenough",
+        "Akira Yoshino",
+        "Stanley Whittingham",
+        "Peter Higgs"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The stethoscope was invented so doctors could avoid what?",
+      "options": [
+        "Pressing an ear to a chest",
+        "Drawing blood",
+        "Shining bright light",
+        "Touching the wrist"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first stethoscope was made from what?",
+      "options": [
+        "Rolled-up paper",
+        "A brass horn",
+        "A seashell",
+        "A rubber hose"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Edward Jenner's smallpox vaccine idea came from which workers?",
+      "options": [
+        "Milkmaids",
+        "Bakers",
+        "Shepherds",
+        "Miners"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sambhunath De of Kolkata is remembered for finding the toxin behind which disease?",
+      "options": [
+        "Cholera",
+        "Typhoid",
+        "Malaria",
+        "Plague"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ronald Ross proved mosquitoes carry malaria while working in which country?",
+      "options": [
+        "India",
+        "Kenya",
+        "Brazil",
+        "Burma"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The oral rehydration mix that saved millions is mainly water, salt and what?",
+      "options": [
+        "Sugar",
+        "Lemon",
+        "Honey",
+        "Milk"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dilip Mahalanabis proved ORS works during which year's refugee crisis?",
+      "options": [
+        "1971",
+        "1947",
+        "1965",
+        "1984"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first heart transplant took place in which country?",
+      "options": [
+        "South Africa",
+        "USA",
+        "UK",
+        "France"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Durga, India's first test-tube baby, arrived in the same year as the world's first. Which?",
+      "options": [
+        "1978",
+        "1968",
+        "1988",
+        "1998"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Louise Brown is famous as the world's first what?",
+      "options": [
+        "IVF baby",
+        "Transplant patient",
+        "Vaccine volunteer",
+        "X-ray patient"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The compass, gunpowder and paper all came from which country?",
+      "options": [
+        "China",
+        "Egypt",
+        "Greece",
+        "India"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out: which is NOT a traditional Chinese invention?",
+      "options": [
+        "Reading glasses",
+        "Paper",
+        "Gunpowder",
+        "Porcelain"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Fireworks came before guns.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gutenberg is said to have adapted which drink-making machine for printing?",
+      "options": [
+        "Wine press",
+        "Beer barrel",
+        "Coffee grinder",
+        "Tea roller"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which book did Gutenberg famously print in the 1450s?",
+      "options": [
+        "The Bible",
+        "The Odyssey",
+        "Canterbury Tales",
+        "Divine Comedy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Movable type was used in Asia before Gutenberg's press.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Paper money was first used in which country?",
+      "options": [
+        "China",
+        "England",
+        "India",
+        "Persia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Glass spectacles were first made in which country?",
+      "options": [
+        "Italy",
+        "Germany",
+        "England",
+        "China"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two sights, one lens. Which US founding father is credited with bifocals?",
+      "options": [
+        "Benjamin Franklin",
+        "Thomas Jefferson",
+        "George Washington",
+        "John Adams"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Benjamin Franklin never patented his lightning rod.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who gave the world the polio vaccine and refused to patent it, saying 'could you patent the sun'?",
+      "options": [
+        "Jonas Salk",
+        "Louis Pasteur",
+        "Alexander Fleming",
+        "Edward Jenner"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The polio drops many Indian kids got came from whose oral vaccine?",
+      "options": [
+        "Albert Sabin",
+        "Jonas Salk",
+        "Robert Koch",
+        "Joseph Lister"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Insulin's discoverers sold the patent for how much each?",
+      "options": [
+        "One dollar",
+        "A thousand dollars",
+        "A million dollars",
+        "Ten thousand dollars"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Listerine is named after a surgeon known for what?",
+      "options": [
+        "Clean surgery",
+        "Dental braces",
+        "Eye drops",
+        "Painless births"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bakelite, an early plastic, was invented by a chemist from which country?",
+      "options": [
+        "Belgium",
+        "France",
+        "Austria",
+        "Sweden"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Celluloid was developed as a stand-in for ivory in which game's balls?",
+      "options": [
+        "Billiards",
+        "Golf",
+        "Polo",
+        "Croquet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nylon first wowed shoppers in 1940 as which item?",
+      "options": [
+        "Stockings",
+        "Raincoats",
+        "Shirts",
+        "Umbrellas"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gore-Tex keeps out rain thanks to a stretched form of which material?",
+      "options": [
+        "Teflon",
+        "Nylon",
+        "Rubber",
+        "Kevlar"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Zips were first meant to replace what on boots?",
+      "options": [
+        "Hooks and buttons",
+        "Rope",
+        "Safety pins",
+        "Glue"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Walter Hunt sold the rights to which tiny item to clear a small debt?",
+      "options": [
+        "Safety pin",
+        "Paper clip",
+        "Drawing pin",
+        "Needle threader"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The World Wide Web, Velcro and cellophane. Which country links them?",
+      "options": [
+        "Switzerland",
+        "France",
+        "Germany",
+        "Belgium"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Penicillin, television and the ATM. Which nation's inventors link them?",
+      "options": [
+        "Scotland",
+        "Ireland",
+        "Wales",
+        "Canada"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "John Shepherd-Barron, linked with the first London ATM, was born in which Indian city?",
+      "options": [
+        "Shillong",
+        "Kolkata",
+        "Mumbai",
+        "Shimla"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why do ATM PINs have four digits, by the inventor's own story?",
+      "options": [
+        "His wife could recall four",
+        "Banks had 9,999 clients",
+        "Keypads had four rows",
+        "The law required it"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "John Logie Baird is best known for demonstrating what in the 1920s?",
+      "options": [
+        "Television",
+        "Radio",
+        "Radar",
+        "Colour film"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Philo Farnsworth dreamed up electronic TV as a teen while working in what?",
+      "options": [
+        "A potato field",
+        "A coal mine",
+        "A cinema",
+        "A bakery"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Early TV remotes had a cord. What was the first one called?",
+      "options": [
+        "Lazy Bones",
+        "Space Command",
+        "Magic Wand",
+        "Easy Chair"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Snickometer in cricket relies on what?",
+      "options": [
+        "Sound",
+        "Heat",
+        "Radar",
+        "Lasers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hot Spot in cricket borrows what kind of camera?",
+      "options": [
+        "Infrared",
+        "X-ray",
+        "Night-sky",
+        "Underwater"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jagadish Chandra Bose built the crescograph to measure what?",
+      "options": [
+        "Plant growth",
+        "Earthquakes",
+        "Heartbeats",
+        "Star distance"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "J. C. Bose was keen to patent everything he made.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Bengali doctor created India's first test-tube baby but got little credit in life?",
+      "options": [
+        "Subhash Mukhopadhyay",
+        "Bidhan Chandra Roy",
+        "Upendranath Brahmachari",
+        "Radha Gobinda Kar"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Upendranath Brahmachari's medicine fought which disease?",
+      "options": [
+        "Kala-azar",
+        "Smallpox",
+        "Leprosy",
+        "Tuberculosis"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shivkar Talpade is linked to a claimed early flying machine at which beach?",
+      "options": [
+        "Chowpatty, Mumbai",
+        "Marina, Chennai",
+        "Puri, Odisha",
+        "Juhu, Mumbai"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A clay fridge, a washing machine run by pedals. What Hindi word fits such fixes?",
+      "options": [
+        "Jugaad",
+        "Dabba",
+        "Tamasha",
+        "Mela"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which famous Indian car was launched with a promised price of one lakh rupees?",
+      "options": [
+        "Tata Nano",
+        "Maruti 800",
+        "Tata Indica",
+        "Hyundai Santro"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's indelible election ink is made in which city?",
+      "options": [
+        "Mysuru",
+        "Nashik",
+        "Jaipur",
+        "Kanpur"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Indelible ink's staying power comes from which metal's salt?",
+      "options": [
+        "Silver",
+        "Copper",
+        "Zinc",
+        "Iron"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hawkins and Prestige are Indian household names for which invention?",
+      "options": [
+        "Pressure cooker",
+        "Mixer grinder",
+        "Gas stove",
+        "Water purifier"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sumeet became a legend in Indian kitchens for which machine?",
+      "options": [
+        "Mixer grinder",
+        "Gas stove",
+        "Water filter",
+        "Rice cooker"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Turning cane juice into sugar crystals was first mastered in which country?",
+      "options": [
+        "India",
+        "Brazil",
+        "Cuba",
+        "China"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The words candy and sugar both trace back to which language?",
+      "options": [
+        "Sanskrit",
+        "Latin",
+        "Greek",
+        "Mandarin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Cotton cloth was spun in the Indus Valley thousands of years ago.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cloth from Dhaka was so fine it was compared to woven air?",
+      "options": [
+        "Muslin",
+        "Khadi",
+        "Pashmina",
+        "Silk"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Calico, a cotton cloth, takes its name from which Indian city?",
+      "options": [
+        "Kozhikode",
+        "Kolkata",
+        "Kochi",
+        "Kanpur"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jodhpurs, dungarees, pyjamas. What links these words?",
+      "options": [
+        "English took them from India",
+        "English took them from France",
+        "They are brand names",
+        "They are surnames"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The idea of India's Aadhaar was led by which tech founder?",
+      "options": [
+        "Nandan Nilekani",
+        "Narayana Murthy",
+        "Azim Premji",
+        "Shiv Nadar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Wright brothers ran which business before flying?",
+      "options": [
+        "A bicycle shop",
+        "A clock shop",
+        "A kite factory",
+        "A garage"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which powered flight pioneer was Brazilian and a hero in Paris?",
+      "options": [
+        "Alberto Santos-Dumont",
+        "Louis Bleriot",
+        "Otto Lilienthal",
+        "Igor Sikorsky"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Hot air balloons carried people before trains did.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first Montgolfier balloon passengers were a sheep, a rooster and which bird?",
+      "options": [
+        "A duck",
+        "A pigeon",
+        "A goose",
+        "A parrot"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which RAF officer patented a jet engine design in 1930?",
+      "options": [
+        "Frank Whittle",
+        "Barnes Wallis",
+        "James Dyson",
+        "Reginald Mitchell"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Plane black boxes are actually which bright colour?",
+      "options": [
+        "Orange",
+        "Yellow",
+        "Green",
+        "Red"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The black box recorder was pioneered by David Warren from which country?",
+      "options": [
+        "Australia",
+        "Canada",
+        "New Zealand",
+        "Ireland"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wi-Fi owes a key patent to a science agency in which country?",
+      "options": [
+        "Australia",
+        "Finland",
+        "Israel",
+        "India"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Wi-Fi officially stands for Wireless Fidelity.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Wright brothers' first powered flight in 1903 lasted over an hour.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these are named after real people. Which is not?",
+      "options": [
+        "Nylon",
+        "Sandwich",
+        "Saxophone",
+        "Cardigan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The saxophone was invented by a man from which country?",
+      "options": [
+        "Belgium",
+        "France",
+        "Italy",
+        "USA"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The hashtag was first proposed on Twitter by a user, not by the company.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Pencils contain lead that can poison you.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pineapple on pizza, called Hawaiian, was dreamt up in which country?",
+      "options": [
+        "Canada",
+        "USA",
+        "Italy",
+        "Australia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tea bags became popular after customers did what with a merchant's silk samples?",
+      "options": [
+        "Dunked them whole",
+        "Sewed them shut",
+        "Wore them",
+        "Posted them back"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The barcode was in shops before the QR code existed.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which safety gadget did Humphry Davy design for coal miners?",
+      "options": [
+        "A lamp",
+        "A helmet",
+        "A whistle",
+        "A rope"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "James Watt invented the very first steam engine.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "James Watt compared engines with which working animal to sell them?",
+      "options": [
+        "Horse",
+        "Ox",
+        "Donkey",
+        "Elephant"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many failed prototypes is James Dyson said to have made of his vacuum?",
+      "options": [
+        "5,126",
+        "126",
+        "1,012",
+        "20,500"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Viagra was first being tested as a treatment for what?",
+      "options": [
+        "Heart trouble",
+        "Migraine",
+        "Hair loss",
+        "Asthma"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Superglue was first rejected by its makers for what reason?",
+      "options": [
+        "It stuck to everything",
+        "It smelled awful",
+        "It never dried",
+        "It was too costly"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mauve, matches, corn flakes. What links their discovery?",
+      "options": [
+        "Happy accidents",
+        "Wartime secrets",
+        "Royal orders",
+        "School projects"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Sony Walkman was the first gadget to play recorded music.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Aspirin's key ingredient was inspired by the bark of which tree?",
+      "options": [
+        "Willow",
+        "Neem",
+        "Oak",
+        "Birch"
+      ],
+      "level": "medium"
+    }
+  ]
+}

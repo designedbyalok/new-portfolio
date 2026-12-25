@@ -1,0 +1,3508 @@
+{
+  "id": "chess",
+  "title": "Chess",
+  "category": "Sports",
+  "color": "#4aa8f0",
+  "intro": "From chaturanga to Chennai's champions: forks, blunders and brilliant moves await.",
+  "examples": [
+    [
+      "Which chess piece wears a cross on its crown in most sets?",
+      "King"
+    ],
+    [
+      "Which Indian city is known as the country's chess capital?",
+      "Chennai"
+    ],
+    [
+      "What do you say when you attack the enemy king?",
+      "Check"
+    ]
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Chess",
+    "https://en.wikipedia.org/wiki/World_Chess_Championship",
+    "https://en.wikipedia.org/wiki/Viswanathan_Anand",
+    "https://en.wikipedia.org/wiki/The_Queen%27s_Gambit_(miniseries)",
+    "https://www.fide.com/"
+  ],
+  "keywords": [
+    "chess",
+    "gukesh",
+    "anand",
+    "carlsen",
+    "checkmate",
+    "shatranj"
+  ],
+  "cover": "art/chess.webp",
+  "credit": "Chess pawn (Fluent Emoji 3D) by Microsoft Corporation (MIT)",
+  "questions": [
+    {
+      "kind": "choice",
+      "prompt": "Volcanic ash grounded flights, so this Indian took a long road trip to his 2010 title match in Sofia. Who?",
+      "options": [
+        "Viswanathan Anand",
+        "Koneru Humpy",
+        "Pentala Harikrishna",
+        "Krishnan Sasikiran"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A pawn that reaches the far end may become a second queen even if the first is still on the board.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Beth Harmon learns the game in an orphanage basement. Who teaches her?",
+      "options": [
+        "The janitor",
+        "The cook",
+        "The headmistress",
+        "The gardener"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "1.e4 c5 starts which fighting defence?",
+      "options": [
+        "Sicilian Defence",
+        "French Defence",
+        "Caro-Kann Defence",
+        "Scandinavian Defence"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which company built Deep Blue?",
+      "options": [
+        "IBM",
+        "Intel",
+        "Microsoft",
+        "Apple"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Chaturanga' points to the four limbs of an army. Which of these was not one of them?",
+      "options": [
+        "Archers",
+        "Elephants",
+        "Chariots",
+        "Cavalry"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your king is not in check, but you have no legal move. What is this called?",
+      "options": [
+        "Stalemate",
+        "Checkmate",
+        "Zugzwang",
+        "Perpetual check"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Magnus Carlsen gave up his world title in 2023 without losing it. Why?",
+      "options": [
+        "He lacked the motivation to play",
+        "He failed to qualify",
+        "He retired from all chess",
+        "He missed the entry deadline"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gukesh was how old when he became world champion in 2024?",
+      "options": [
+        "18",
+        "16",
+        "20",
+        "22"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Hindi, a chess player's 'oont' is which piece?",
+      "options": [
+        "Bishop",
+        "Rook",
+        "Knight",
+        "Queen"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nickname match: who was the 'Magician from Riga'?",
+      "options": [
+        "Mikhail Tal",
+        "Tigran Petrosian",
+        "Boris Spassky",
+        "Vasily Smyslov"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You touch your knight, then spot a better bishop move. In a tournament, what must you do?",
+      "options": [
+        "Move the knight",
+        "Move the bishop",
+        "Skip the turn",
+        "Offer a draw"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Put these world champions in order of first title win",
+      "items": [
+        "Bobby Fischer",
+        "Garry Kasparov",
+        "Viswanathan Anand",
+        "Magnus Carlsen"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which move lets you shift two of your own pieces in one turn?",
+      "options": [
+        "Castling",
+        "En passant",
+        "Promotion",
+        "Fianchetto"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Satyajit Ray film has two nawabs lost in chess while the British take Awadh. Name it.",
+      "options": [
+        "Shatranj Ke Khilari",
+        "Jalsaghar",
+        "Ghare Baire",
+        "Mahanagar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who did Gukesh beat to become world champion in Singapore?",
+      "options": [
+        "Ding Liren",
+        "Magnus Carlsen",
+        "Ian Nepomniachtchi",
+        "Fabiano Caruana"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Checkmate' grew out of the Persian phrase 'shah mat'. What does 'shah' mean?",
+      "options": [
+        "King",
+        "War",
+        "Trap",
+        "Death"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the Italian Game, White's bishop aims at a weak black pawn. On which square?",
+      "options": [
+        "f7",
+        "d7",
+        "e6",
+        "h7"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vishy is the friendly short name of which chess legend?",
+      "options": [
+        "Viswanathan Anand",
+        "Vidit Gujrathi",
+        "Vladimir Kramnik",
+        "Veselin Topalov"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A bishop that starts on a dark square can later stand on a light square.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Benny Watts, Beth's rival in The Queen's Gambit, is known for which piece of clothing?",
+      "options": [
+        "Cowboy hat",
+        "Bow tie",
+        "Beret",
+        "Leather gloves"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "One piece attacks two enemy pieces at the same time. What is the tactic called?",
+      "options": [
+        "Fork",
+        "Pin",
+        "Skewer",
+        "Block"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which champion lost the famous 1997 match to a computer?",
+      "options": [
+        "Garry Kasparov",
+        "Anatoly Karpov",
+        "Vladimir Kramnik",
+        "Viswanathan Anand"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was the name of the machine that came before Deep Blue, borrowed from The Hitchhiker's Guide?",
+      "options": [
+        "Deep Thought",
+        "Marvin",
+        "Deep Fritz",
+        "Zaphod"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 2022 Olympiad mascot Thambi wore a veshti and a shirt. Which chess piece was his head?",
+      "options": [
+        "Knight",
+        "King",
+        "Rook",
+        "Pawn"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many pawns does each player start with?",
+      "options": [
+        "8",
+        "6",
+        "10",
+        "16"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out: three are openings, one is a checkmate pattern.",
+      "options": [
+        "Back-rank mate",
+        "Ruy Lopez",
+        "Caro-Kann",
+        "Queen's Gambit"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which brother and sister from Chennai are both grandmasters?",
+      "options": [
+        "Praggnanandhaa and Vaishali",
+        "Gukesh and Harika",
+        "Nihal and Divya",
+        "Arjun and Humpy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The quickest checkmate in chess takes Black just two moves. What is it called?",
+      "options": [
+        "Fool's mate",
+        "Scholar's mate",
+        "Legal's mate",
+        "Smothered mate"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "1.e4 e5 2.Ke2 is a joke opening loved by streamers. What is it called?",
+      "options": [
+        "Bongcloud Attack",
+        "Fried Liver Attack",
+        "Halloween Gambit",
+        "Grob Attack"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bobby Fischer played for which country?",
+      "options": [
+        "United States",
+        "Canada",
+        "Iceland",
+        "Soviet Union"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fischer and Spassky's 1972 'Match of the Century' was held in which chilly capital?",
+      "options": [
+        "Reykjavik",
+        "Helsinki",
+        "Moscow",
+        "Oslo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Anya Taylor-Joy played which chess prodigy on Netflix?",
+      "options": [
+        "Beth Harmon",
+        "Vera Menchik",
+        "Alma Wheatley",
+        "Phiona Mutesi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a tournament game, you make your move. What must your hand do next?",
+      "options": [
+        "Press the clock",
+        "Shake hands",
+        "Raise a finger",
+        "Turn the scoresheet"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A smothered mate is delivered by which piece?",
+      "options": [
+        "Knight",
+        "Queen",
+        "Rook",
+        "Bishop"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dibyendu Barua, India's second grandmaster, is from which chess-mad city?",
+      "options": [
+        "Kolkata",
+        "Chennai",
+        "Nagpur",
+        "Hyderabad"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Gambit' comes from an Italian word linked to which wrestling-style trick?",
+      "options": [
+        "Tripping someone up",
+        "Twisting an arm",
+        "Pulling hair",
+        "Pinning shoulders"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does a '#' at the end of a chess move mean?",
+      "options": [
+        "Checkmate",
+        "Check",
+        "Capture",
+        "Draw offer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which piece did medieval Europe turn from a weak adviser into the strongest on the board?",
+      "options": [
+        "Queen",
+        "Rook",
+        "Bishop",
+        "Knight"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "At the start, each queen stands on a square of her own colour.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "World Rapid 2024, New York: Magnus Carlsen walked out in a row over what?",
+      "options": [
+        "His jeans",
+        "His phone",
+        "His chair",
+        "His coffee"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Deep Blue won the last game of the 1997 match after Kasparov slipped in which defence?",
+      "options": [
+        "Caro-Kann",
+        "Sicilian",
+        "King's Indian",
+        "Petrov"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's open and women's teams both won Olympiad gold in 2024. In which city?",
+      "options": [
+        "Budapest",
+        "Batumi",
+        "Baku",
+        "Istanbul"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which piece moves only along diagonals?",
+      "options": [
+        "Bishop",
+        "Rook",
+        "Knight",
+        "King"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Two kings can legally stand on squares right next to each other.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Amitabh Bachchan plays a chess teacher in a wheelchair in which 2016 thriller?",
+      "options": [
+        "Wazir",
+        "Te3n",
+        "Pink",
+        "Badla"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "En passant is a special capture that belongs to only one piece. Which?",
+      "options": [
+        "Pawn",
+        "Knight",
+        "King",
+        "Queen"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Magnus Carlsen comes from which country?",
+      "options": [
+        "Norway",
+        "Sweden",
+        "Denmark",
+        "Iceland"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before Gukesh, whose record was it to be the youngest undisputed world champion?",
+      "options": [
+        "Garry Kasparov",
+        "Magnus Carlsen",
+        "Mikhail Tal",
+        "Bobby Fischer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Sort these pieces by most squares each can reach from the centre of an empty board",
+      "items": [
+        "King",
+        "Rook",
+        "Queen"
+      ],
+      "level": "hard",
+      "labels": [
+        "Fewest",
+        "Most"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "A chance to capture en passant lasts how long?",
+      "options": [
+        "One move only",
+        "The whole game",
+        "Until the next check",
+        "Until someone castles"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Harry Potter and the Philosopher's Stone, who leads the giant chess game?",
+      "options": [
+        "Ron",
+        "Hermione",
+        "Harry",
+        "Neville"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian took the 2025 Women's World Cup as a teenager from Nagpur?",
+      "options": [
+        "Divya Deshmukh",
+        "Vantika Agrawal",
+        "Savitha Shri",
+        "Tania Sachdev"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A rook is worth roughly how many pawns?",
+      "options": [
+        "5",
+        "3",
+        "7",
+        "9"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which city hosted Anand's 2013 title defence, a home match he lost?",
+      "options": [
+        "Chennai",
+        "New Delhi",
+        "Mumbai",
+        "Hyderabad"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'The Turk' amazed Europe as a chess-playing machine in the 1700s. What was its secret?",
+      "options": [
+        "A person hid inside",
+        "It used magnets",
+        "It played memorised games",
+        "Birds moved the arms"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Queen, bishop and an early attack on f7: beginners fear which four-move mate?",
+      "options": [
+        "Scholar's mate",
+        "Fool's mate",
+        "Back-rank mate",
+        "Arabian mate"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A game of chess can end in a draw.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Alice crosses a giant chessboard in Through the Looking-Glass. She begins as which piece?",
+      "options": [
+        "Pawn",
+        "Queen",
+        "Knight",
+        "Rook"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which champion went 125 classical games in a row unbeaten, a run that ended in 2020?",
+      "options": [
+        "Magnus Carlsen",
+        "Ding Liren",
+        "Vladimir Kramnik",
+        "Levon Aronian"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Comedian Samay Raina's lockdown chess streams made which national event for comedians popular?",
+      "options": [
+        "Comedians on Board",
+        "Checkmate Comedy",
+        "Pawn Stars India",
+        "Laugh Olympiad"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the rating system used for chess players called?",
+      "options": [
+        "Elo",
+        "Par",
+        "Dan",
+        "Seed"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Elo system carries the surname of a man who taught which subject?",
+      "options": [
+        "Physics",
+        "History",
+        "Music",
+        "Law"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Beth's pre-game ritual at night: where does she picture the pieces moving?",
+      "options": [
+        "On the ceiling",
+        "On her pillow",
+        "On the window",
+        "In a mirror"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the only piece you can never capture?",
+      "options": [
+        "King",
+        "Queen",
+        "Rook",
+        "Pawn"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The French Defence begins 1.e4 and which reply?",
+      "options": [
+        "e6",
+        "c6",
+        "d5",
+        "g6"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Uganda's Phiona Mutesi inspired which Disney film?",
+      "options": [
+        "Queen of Katwe",
+        "Pawn Sacrifice",
+        "Life of a King",
+        "Critical Thinking"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tobey Maguire swapped the Spider-Man suit to play which chess champion in Pawn Sacrifice?",
+      "options": [
+        "Bobby Fischer",
+        "Boris Spassky",
+        "Paul Morphy",
+        "Garry Kasparov"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country is home to the ancient game chaturanga?",
+      "options": [
+        "India",
+        "Greece",
+        "China",
+        "Egypt"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "You may castle if your king has moved and then gone back to its starting square.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "1.d4 Nf6 2.c4 g6 3.Nc3 Bg7: which defence is Black heading for?",
+      "options": [
+        "King's Indian",
+        "Nimzo-Indian",
+        "Queen's Indian",
+        "Slav"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which champion did Anand face in his 1995 match on top of New York's World Trade Center?",
+      "options": [
+        "Garry Kasparov",
+        "Gata Kamsky",
+        "Anatoly Karpov",
+        "Nigel Short"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lose this piece and most beginners feel like resigning at once. It is worth nine points. Which?",
+      "options": [
+        "Queen",
+        "Bishop",
+        "Rook",
+        "Knight"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A piece cannot move because the king behind it would be exposed. What is it?",
+      "options": [
+        "Pinned",
+        "Forked",
+        "Skewered",
+        "Trapped"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian won the first ever Khel Ratna, for the early 1990s?",
+      "options": [
+        "Viswanathan Anand",
+        "Leander Paes",
+        "Geet Sethi",
+        "Karnam Malleswari"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country's Javokhir Sindarov took the world title from Gukesh in December 2026?",
+      "options": [
+        "Uzbekistan",
+        "Kazakhstan",
+        "Azerbaijan",
+        "Armenia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Ghoda' on an Indian chessboard is which piece?",
+      "options": [
+        "Knight",
+        "Rook",
+        "Bishop",
+        "Pawn"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gukesh's win in 2024 came in the last game. Which piece did Ding Liren wrongly move, allowing it?",
+      "options": [
+        "Rook",
+        "Queen",
+        "Knight",
+        "Pawn"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Dragon Variation is a line of which opening?",
+      "options": [
+        "Sicilian Defence",
+        "French Defence",
+        "Ruy Lopez",
+        "English Opening"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which free, open-source chess site has a horse logo and carries no ads?",
+      "options": [
+        "Lichess",
+        "Chess.com",
+        "Chess24",
+        "Playchess"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A pawn's very first move may be how long?",
+      "options": [
+        "One or two squares",
+        "Only one square",
+        "Up to three squares",
+        "Any distance"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 'Immortal Game' of 1851 is loved because the winner gave away what?",
+      "options": [
+        "His queen and both rooks",
+        "All eight pawns",
+        "Only one knight",
+        "Both bishops at once"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who won the Immortal Game, played in London in 1851?",
+      "options": [
+        "Adolf Anderssen",
+        "Paul Morphy",
+        "Wilhelm Steinitz",
+        "Howard Staunton"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Opera Game was won by an American in a Paris theatre box. Who was he?",
+      "options": [
+        "Paul Morphy",
+        "Harry Pillsbury",
+        "Frank Marshall",
+        "Reuben Fine"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "If a player's clock hits zero and the rival has enough pieces to mate, the player...",
+      "options": [
+        "Loses",
+        "Gets a bonus minute",
+        "Draws",
+        "Restarts"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Queen's Gambit: after 1.d4 d5, White offers a pawn on which square?",
+      "options": [
+        "c4",
+        "e4",
+        "f4",
+        "b4"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was unusual about Fischer in game two of the 1972 match?",
+      "options": [
+        "He did not show up",
+        "He played blindfold",
+        "He won in ten moves",
+        "He wore sunglasses"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Judit Polgar, often called the strongest woman ever to play, is from which country?",
+      "options": [
+        "Hungary",
+        "Georgia",
+        "Russia",
+        "Romania"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Kasparov beat Deep Blue in their first match, in 1996.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Four Indian stars: which one is from Kerala?",
+      "options": [
+        "Nihal Sarin",
+        "Arjun Erigaisi",
+        "Vidit Gujrathi",
+        "Pentala Harikrishna"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does the word 'zugzwang' describe?",
+      "options": [
+        "Any move makes things worse",
+        "A king trapped in the middle",
+        "A pawn about to promote",
+        "An illegal move"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these pieces by usual value",
+      "items": [
+        "Pawn",
+        "Knight",
+        "Rook",
+        "Queen"
+      ],
+      "level": "medium",
+      "labels": [
+        "Lowest",
+        "Highest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many bishops are on the board when a game begins?",
+      "options": [
+        "4",
+        "2",
+        "6",
+        "8"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Howard Staunton's name lives on in every tournament hall. What carries it?",
+      "options": [
+        "The standard piece design",
+        "The chess clock",
+        "The scoresheet",
+        "The rating list"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At the start of a game, which piece stands on g1?",
+      "options": [
+        "Knight",
+        "Bishop",
+        "Rook",
+        "Queen"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A king, a clock, boxing gloves and eleven rounds. Which hybrid sport?",
+      "options": [
+        "Chess boxing",
+        "Speed chess",
+        "Bughouse",
+        "Hand and Brain"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian state was home to the 2022 Chess Olympiad?",
+      "options": [
+        "Tamil Nadu",
+        "Kerala",
+        "Karnataka",
+        "Telangana"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Castling lets the king jump out of check.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which piece can never move backwards?",
+      "options": [
+        "Pawn",
+        "King",
+        "Bishop",
+        "Rook"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tears in his eyes, what did Gukesh do on the board just after winning the 2024 title?",
+      "options": [
+        "Set the pieces back up",
+        "Signed the king",
+        "Knocked over the kings",
+        "Pocketed a pawn"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The London System is known for White's early bishop move to which square?",
+      "options": [
+        "f4",
+        "b5",
+        "c4",
+        "g2"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A bishop and a knight are usually given the same value. How many points?",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "5"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "He won two matches 6-0 in 1971, became champion a year later, then vanished from chess. Who?",
+      "options": [
+        "Bobby Fischer",
+        "Boris Spassky",
+        "Mikhail Botvinnik",
+        "Anatoly Karpov"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You castle using the king and which other piece?",
+      "options": [
+        "Rook",
+        "Bishop",
+        "Queen",
+        "Knight"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sagar Shah and his team made which Indian chess site and YouTube channel a fan favourite?",
+      "options": [
+        "ChessBase India",
+        "Chess.com India",
+        "Chess Talk",
+        "Agadmator"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three positions repeat with the same player to move. What may a player claim?",
+      "options": [
+        "A draw",
+        "A win",
+        "Extra time",
+        "A new game"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "World champion Wilhelm Steinitz won the first official title match in 1886 against whom?",
+      "options": [
+        "Johannes Zukertort",
+        "Emanuel Lasker",
+        "Mikhail Chigorin",
+        "Isidor Gunsberg"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which chess family has a mother, Nagalakshmi, whose proud photo went viral in 2023?",
+      "options": [
+        "Praggnanandhaa's",
+        "Gukesh's",
+        "Arjun Erigaisi's",
+        "Nihal Sarin's"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Praggnanandhaa lost the final of the 2023 World Cup to whom?",
+      "options": [
+        "Magnus Carlsen",
+        "Fabiano Caruana",
+        "Hikaru Nakamura",
+        "Ding Liren"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A pawn captures by moving...",
+      "options": [
+        "Diagonally forward",
+        "Straight ahead",
+        "Sideways",
+        "Backwards"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Stockfish is the name of a very strong chess...",
+      "options": [
+        "Engine",
+        "Opening",
+        "Clock",
+        "Tournament"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "AlphaZero learned chess in 2017 mainly by doing what?",
+      "options": [
+        "Playing against itself",
+        "Studying grandmaster games",
+        "Copying Stockfish",
+        "Reading opening books"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In chess notation, which letter stands for the knight?",
+      "options": [
+        "N",
+        "K",
+        "H",
+        "J"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You spot 'O-O' on a chess scoresheet. What happened?",
+      "options": [
+        "Kingside castling",
+        "Queenside castling",
+        "A drawn game",
+        "A double check"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Magnus Carlsen's sudden exit from the 2022 Sinquefield Cup came after he lost to which teen?",
+      "options": [
+        "Hans Niemann",
+        "Alireza Firouzja",
+        "Vincent Keymer",
+        "Praggnanandhaa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "When he quit that 2022 event, Carlsen posted a clip of which football manager?",
+      "options": [
+        "Jose Mourinho",
+        "Pep Guardiola",
+        "Alex Ferguson",
+        "Jurgen Klopp"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which show sent chess set sales soaring in late 2020?",
+      "options": [
+        "The Queen's Gambit",
+        "Money Heist",
+        "The Crown",
+        "Squid Game"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Beth's Russian nightmare opponent in The Queen's Gambit is called?",
+      "options": [
+        "Borgov",
+        "Luchenko",
+        "Laev",
+        "Girev"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dudley from Harry Potter turns up in The Queen's Gambit as which chess player?",
+      "options": [
+        "Harry Beltik",
+        "Benny Watts",
+        "D.L. Townes",
+        "Matt"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Queen's Gambit began life as a novel by whom?",
+      "options": [
+        "Walter Tevis",
+        "Stefan Zweig",
+        "Vladimir Nabokov",
+        "Stephen King"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Beth's white coat and cap in the final scene make her look like which piece?",
+      "options": [
+        "White queen",
+        "White king",
+        "White rook",
+        "White bishop"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In the show, Beth Harmon is based on a real American world champion.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which best friend from the orphanage comes back to help Beth?",
+      "options": [
+        "Jolene",
+        "Cleo",
+        "Annette",
+        "Margaret"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In chess, 'mate in three' means what?",
+      "options": [
+        "Checkmate is three moves away",
+        "Three pieces give check",
+        "Three draws in a row",
+        "Three players on a team"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A bishop on b2 or g2, tucked beside the castled king. What is this setup called?",
+      "options": [
+        "Fianchetto",
+        "Outpost",
+        "Battery",
+        "Blockade"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which opening honours a Spanish priest of the 1500s?",
+      "options": [
+        "Ruy Lopez",
+        "Italian Game",
+        "Evans Gambit",
+        "Philidor Defence"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "1.e4 d5 asks a question at once. Name the opening.",
+      "options": [
+        "Scandinavian Defence",
+        "Pirc Defence",
+        "Alekhine's Defence",
+        "Slav Defence"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the final phase of a chess game, with few pieces left, called?",
+      "options": [
+        "Endgame",
+        "Middlegame",
+        "Overtime",
+        "Injury time"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "King and lone bishop against king: what is the result?",
+      "options": [
+        "A draw",
+        "A win for the bishop",
+        "A win on time",
+        "Fifty more moves"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "From a corner square, how many squares can a knight jump to?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "1"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A knight always lands on a square of the opposite colour.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A knight in the middle of an empty board can reach how many squares?",
+      "options": [
+        "8",
+        "6",
+        "4",
+        "12"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian became world champion in 2007, 2008, 2010 and 2012?",
+      "options": [
+        "Viswanathan Anand",
+        "Pentala Harikrishna",
+        "Krishnan Sasikiran",
+        "Surya Ganguly"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Speedy young Anand earned which weather-linked nickname?",
+      "options": [
+        "Lightning Kid",
+        "Thunder Boy",
+        "Storm King",
+        "Cyclone Kid"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Anand's autobiography, published in 2019, is titled what?",
+      "options": [
+        "Mind Master",
+        "Deep Thinking",
+        "The Test of My Life",
+        "Playing It My Way"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Garry Kasparov's book about his fight with Deep Blue is called?",
+      "options": [
+        "Deep Thinking",
+        "Mind Master",
+        "The Silicon King",
+        "Endgame"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who first taught little Viswanathan Anand to play?",
+      "options": [
+        "His mother",
+        "His grandfather",
+        "His brother",
+        "A school teacher"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "As a boy, Anand sharpened his chess on TV puzzles while living in which country?",
+      "options": [
+        "Philippines",
+        "Singapore",
+        "Malaysia",
+        "Iran"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Anand won his 2008 title match in Bonn against which Russian?",
+      "options": [
+        "Vladimir Kramnik",
+        "Alexander Morozevich",
+        "Peter Svidler",
+        "Anatoly Karpov"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Moscow, 2012: Anand kept his crown in rapid tie-breaks against which challenger?",
+      "options": [
+        "Boris Gelfand",
+        "Vassily Ivanchuk",
+        "Peter Leko",
+        "Levon Aronian"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order Anand's title-match rivals as he faced them",
+      "items": [
+        "Vladimir Kramnik",
+        "Veselin Topalov",
+        "Boris Gelfand",
+        "Magnus Carlsen"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gukesh and Praggnanandhaa both studied at which famous Chennai school chain?",
+      "options": [
+        "Velammal",
+        "Padma Seshadri",
+        "DAV",
+        "Chinmaya"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mental coach Paddy Upton helped Gukesh in 2024. Which Indian team had he worked with before?",
+      "options": [
+        "2011 World Cup cricket team",
+        "1983 World Cup cricket team",
+        "2008 Olympic archery team",
+        "2018 women's cricket team"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What habit at the board makes Gukesh look as if he is meditating?",
+      "options": [
+        "Closing his eyes",
+        "Folding his palms",
+        "Facing the wall",
+        "Humming softly"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gukesh's father Rajinikanth works as what?",
+      "options": [
+        "ENT surgeon",
+        "Chess coach",
+        "Bank manager",
+        "Film editor"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At Norway Chess 2025, who banged the table after losing to Gukesh?",
+      "options": [
+        "Magnus Carlsen",
+        "Hikaru Nakamura",
+        "Fabiano Caruana",
+        "Wei Yi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gukesh earned his 2024 title shot by winning the Candidates in which city?",
+      "options": [
+        "Toronto",
+        "Madrid",
+        "Berlin",
+        "Yekaterinburg"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Gukesh was the first Indian to win the classical world title.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does GM stand for beside a chess player's name?",
+      "options": [
+        "Grandmaster",
+        "Game Master",
+        "Gold Medallist",
+        "General Manager"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which title comes just below grandmaster?",
+      "options": [
+        "International Master",
+        "FIDE Master",
+        "Candidate Master",
+        "National Master"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A player usually needs a 2500 rating plus how many 'norms' to become a grandmaster?",
+      "options": [
+        "3",
+        "1",
+        "5",
+        "7"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "FIDE, chess's world body, takes its short name from which language?",
+      "options": [
+        "French",
+        "Latin",
+        "German",
+        "Russian"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Gens una sumus' is the FIDE motto. What does it mean?",
+      "options": [
+        "We are one family",
+        "Mind over matter",
+        "Play with honour",
+        "Victory through thought"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "International Chess Day falls on 20 July. What does the date mark?",
+      "options": [
+        "FIDE's founding",
+        "Fischer's birthday",
+        "The first Olympiad",
+        "Deep Blue's win"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Garry Kasparov was born in Baku, a city in which present-day country?",
+      "options": [
+        "Azerbaijan",
+        "Armenia",
+        "Georgia",
+        "Uzbekistan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kasparov took the crown in 1985 from which long-time rival?",
+      "options": [
+        "Anatoly Karpov",
+        "Viktor Korchnoi",
+        "Boris Spassky",
+        "Mikhail Tal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why did the 1984-85 Karpov versus Kasparov match end with no winner?",
+      "options": [
+        "It was stopped after months",
+        "Both players resigned",
+        "The hall flooded",
+        "A computer error"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Karpov became champion in 1975 without playing the title match. Why?",
+      "options": [
+        "Fischer would not play",
+        "Spassky fell ill",
+        "He won a coin toss",
+        "The venue shut down"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "After quitting pro chess in 2005, Garry Kasparov became a loud critic of which leader?",
+      "options": [
+        "Vladimir Putin",
+        "Boris Yeltsin",
+        "Mikhail Gorbachev",
+        "Ilham Aliyev"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 1999, Kasparov played a huge online game against which opponent?",
+      "options": [
+        "The world, by vote",
+        "A team of 50 computers",
+        "All former champions",
+        "The Russian army"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kasparov's title fell in 2000 to a solid defence nicknamed the 'Wall'. Which one?",
+      "options": [
+        "Berlin Defence",
+        "Petrov Defence",
+        "French Defence",
+        "Slav Defence"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who took the world title from Kasparov in London in 2000?",
+      "options": [
+        "Vladimir Kramnik",
+        "Viswanathan Anand",
+        "Alexei Shirov",
+        "Nigel Short"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these machine moments",
+      "items": [
+        "The Turk tours Europe",
+        "Deep Blue beats Kasparov",
+        "AlphaZero beats Stockfish"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Anatoly Karpov slowly squeezed his rivals. Which animal was he compared to?",
+      "options": [
+        "Boa constrictor",
+        "Crocodile",
+        "Spider",
+        "Octopus"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Iron' was the nickname of which defence-first champion from the Soviet era?",
+      "options": [
+        "Tigran Petrosian",
+        "Mikhail Tal",
+        "Vasily Smyslov",
+        "Boris Spassky"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The wise man in the wheat and chessboard legend asked for one grain on square one. What next?",
+      "options": [
+        "Double it each square",
+        "Add one each square",
+        "Triple it each square",
+        "Same on each square"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a standard modern set, which piece looks like a castle tower?",
+      "options": [
+        "Rook",
+        "Bishop",
+        "Queen",
+        "King"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The name 'rook' goes back to the Persian 'rukh'. What did it mean?",
+      "options": [
+        "Chariot",
+        "Tower",
+        "Elephant",
+        "Ship"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Spanish the bishop is called 'alfil'. Which animal hides in that word?",
+      "options": [
+        "Elephant",
+        "Camel",
+        "Horse",
+        "Lion"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "French players call the bishop 'fou'. What is that in English?",
+      "options": [
+        "Jester",
+        "Runner",
+        "Priest",
+        "Archer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chess travelled from India to Europe mainly through which region first?",
+      "options": [
+        "Persia",
+        "China",
+        "Siberia",
+        "Ethiopia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Lewis chessmen, with their worried-looking queens, were found on an island of which country?",
+      "options": [
+        "Scotland",
+        "Norway",
+        "Iceland",
+        "Ireland"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Lewis chessmen were mostly carved from what?",
+      "options": [
+        "Walrus ivory",
+        "Oak wood",
+        "Marble",
+        "Whale skin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which chess piece's job title in Hindi, 'wazir', means a royal minister?",
+      "options": [
+        "Queen",
+        "Bishop",
+        "Rook",
+        "Knight"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Set the board correctly: the square in each player's near right corner should be...",
+      "options": [
+        "Light",
+        "Dark",
+        "Either colour",
+        "Marked with a dot"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many different first moves does White have?",
+      "options": [
+        "20",
+        "16",
+        "18",
+        "24"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chess960 shuffles the back-row pieces. Which champion came up with it?",
+      "options": [
+        "Bobby Fischer",
+        "Garry Kasparov",
+        "Magnus Carlsen",
+        "Jose Raul Capablanca"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chess960 gets its number from what?",
+      "options": [
+        "Possible starting positions",
+        "Seconds on the clock",
+        "Players at its launch",
+        "Points needed to win"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Blitz, bullet, rapid. Which is the fastest?",
+      "options": [
+        "Bullet",
+        "Blitz",
+        "Rapid",
+        "Classical"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In an Armageddon game, Black starts with less time. What does Black get in return?",
+      "options": [
+        "A draw counts as a win",
+        "An extra pawn",
+        "The first move",
+        "A takeback"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A tiny bonus of seconds added after each move is called what?",
+      "options": [
+        "Increment",
+        "Overtime",
+        "Adjournment",
+        "Handicap"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In bughouse, a wild team version, captured pieces go where?",
+      "options": [
+        "To your partner",
+        "Back in the box",
+        "To the referee",
+        "Back to their start"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A bishop and queen on the same diagonal, aiming at one target, form a...",
+      "options": [
+        "Battery",
+        "Fork",
+        "Pawn chain",
+        "Fortress"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A 'skewer' differs from a pin because which piece is in front?",
+      "options": [
+        "The more valuable one",
+        "The less valuable one",
+        "Always a pawn",
+        "Always the king"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Moving one piece away reveals a check from another. What is this?",
+      "options": [
+        "Discovered check",
+        "Double check",
+        "Perpetual check",
+        "Cross-check"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "If you are in double check, what is the only legal reply?",
+      "options": [
+        "Move the king",
+        "Block one checker",
+        "Capture either piece",
+        "Castle to safety"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A pawn with no enemy pawns able to stop it ahead is called what?",
+      "options": [
+        "Passed pawn",
+        "Backward pawn",
+        "Isolated pawn",
+        "Doubled pawn"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two pawns of one colour on the same file are known as...",
+      "options": [
+        "Doubled pawns",
+        "Twin towers",
+        "Passed pawns",
+        "Hanging pawns"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Promoting to a knight or rook instead of a queen is called what?",
+      "options": [
+        "Underpromotion",
+        "Half promotion",
+        "Demotion",
+        "Swindle"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why might a strong player promote to a rook, not a queen?",
+      "options": [
+        "To avoid stalemate",
+        "To save time",
+        "To earn more points",
+        "To allow castling"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Your pawn may promote to a king.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The fifty-move rule resets when a capture is made or which piece moves?",
+      "options": [
+        "Pawn",
+        "King",
+        "Rook",
+        "Queen"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does a player say before straightening a piece without meaning to move it?",
+      "options": [
+        "J'adoube",
+        "En garde",
+        "Zugzwang",
+        "Touche"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A score of '1/2-1/2' means what?",
+      "options": [
+        "The game was drawn",
+        "The game was paused",
+        "Both players lost",
+        "White won on time"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What usually ends a chess game politely when a player knows they are lost?",
+      "options": [
+        "Resigning",
+        "Castling",
+        "Stalemating",
+        "Timing out on purpose"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two exclamation marks after a move, like Rxf7!!, mean what?",
+      "options": [
+        "Brilliant move",
+        "Double check",
+        "Bad mistake",
+        "Two pieces taken"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A move marked '?!' is considered...",
+      "options": [
+        "Dubious",
+        "Brilliant",
+        "Forced",
+        "Illegal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In streamer slang, what have you done if you 'hung' your queen?",
+      "options": [
+        "Left it free to be taken",
+        "Traded it evenly",
+        "Trapped it on purpose",
+        "Kept it at home"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A bot cat named Mittens drove Chess.com players mad in 2023.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Levy Rozman, famous for 'Guess the Elo', uses which online name?",
+      "options": [
+        "GothamChess",
+        "agadmator",
+        "BotezLive",
+        "ChessNetwork"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sisters Alexandra and Andrea made losing your queen a meme known as what?",
+      "options": [
+        "Botez Gambit",
+        "Danish Gambit",
+        "Budapest Gambit",
+        "Polgar Gambit"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Takes, takes, takes' and speedy online play: which American streamer is a five-time US champion?",
+      "options": [
+        "Hikaru Nakamura",
+        "Wesley So",
+        "Levon Aronian",
+        "Daniel Naroditsky"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Hathi' at an Indian chess table means which piece?",
+      "options": [
+        "Rook",
+        "Queen",
+        "Knight",
+        "Pawn"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What are the 'files' on a chessboard?",
+      "options": [
+        "The columns",
+        "The rows",
+        "The diagonals",
+        "The corner squares"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ten-year reigns are long, but who held the world title for 27 years?",
+      "options": [
+        "Emanuel Lasker",
+        "Garry Kasparov",
+        "Mikhail Botvinnik",
+        "Anatoly Karpov"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cuba's only world champion, he was admired for making chess look easy. Who?",
+      "options": [
+        "Jose Raul Capablanca",
+        "Alexander Alekhine",
+        "Max Euwe",
+        "Leinier Dominguez"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Carlsen's 2018 title match had twelve classical games. How many ended in draws?",
+      "options": [
+        "All twelve",
+        "Nine",
+        "Six",
+        "None"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Game six of Carlsen versus Nepomniachtchi in 2021 set a title-match record for what?",
+      "options": [
+        "Most moves",
+        "Fewest moves",
+        "Most captures",
+        "Earliest queen trade"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which challenger took Carlsen to rapid tie-breaks in New York in 2016?",
+      "options": [
+        "Sergey Karjakin",
+        "Fabiano Caruana",
+        "Ian Nepomniachtchi",
+        "Levon Aronian"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "As a boy of 13, Magnus Carlsen drew a rapid game with Garry Kasparov.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Magnus Carlsen once topped the global table in which non-chess game?",
+      "options": [
+        "Fantasy Premier League",
+        "Football Manager",
+        "Candy Crush Saga",
+        "Online Monopoly"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Magnus Carlsen guest-starred as himself in which cartoon?",
+      "options": [
+        "The Simpsons",
+        "Family Guy",
+        "South Park",
+        "Futurama"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a 2014 TV blitz, Carlsen checkmated which tech billionaire in seconds?",
+      "options": [
+        "Bill Gates",
+        "Elon Musk",
+        "Mark Zuckerberg",
+        "Jeff Bezos"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At World Blitz 2024, Carlsen and which rival agreed to share the gold?",
+      "options": [
+        "Ian Nepomniachtchi",
+        "Hikaru Nakamura",
+        "Alireza Firouzja",
+        "Jan-Krzysztof Duda"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "After Carlsen gave up his crown, Ding Liren beat whom to win it in 2023?",
+      "options": [
+        "Ian Nepomniachtchi",
+        "Fabiano Caruana",
+        "Hikaru Nakamura",
+        "Anish Giri"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ding Liren was the first men's world champion from which country?",
+      "options": [
+        "China",
+        "Japan",
+        "South Korea",
+        "Vietnam"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 2025 men's World Cup was held in which beachy Indian state?",
+      "options": [
+        "Goa",
+        "Kerala",
+        "Odisha",
+        "Gujarat"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 2025 men's World Cup trophy was named after which player?",
+      "options": [
+        "Viswanathan Anand",
+        "Mir Sultan Khan",
+        "Manuel Aaron",
+        "Bobby Fischer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Name the Uzbek who won the World Cup on Indian soil in 2025.",
+      "options": [
+        "Javokhir Sindarov",
+        "Nodirbek Abdusattorov",
+        "Nodirbek Yakubboev",
+        "Rustam Kasimdzhanov"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian won the 2026 Women's Candidates?",
+      "options": [
+        "Vaishali Rameshbabu",
+        "Koneru Humpy",
+        "Divya Deshmukh",
+        "Harika Dronavalli"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Women's Candidates of 2026 earned its winner a title match with which champion?",
+      "options": [
+        "Ju Wenjun",
+        "Hou Yifan",
+        "Tan Zhongyi",
+        "Lei Tingjie"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who did Divya Deshmukh beat in the 2025 Women's World Cup final?",
+      "options": [
+        "Koneru Humpy",
+        "Tan Zhongyi",
+        "Lei Tingjie",
+        "Harika Dronavalli"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Winning that 2025 World Cup made Divya Deshmukh a grandmaster at once.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who was the first Indian woman to earn the full grandmaster title?",
+      "options": [
+        "Koneru Humpy",
+        "Harika Dronavalli",
+        "Subbaraman Vijayalakshmi",
+        "Tania Sachdev"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these Indian women by when they became grandmasters",
+      "items": [
+        "Koneru Humpy",
+        "Harika Dronavalli",
+        "Vaishali Rameshbabu",
+        "Divya Deshmukh"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Humpy won World Rapid gold in 2019 and again in which year?",
+      "options": [
+        "2024",
+        "2021",
+        "2022",
+        "2023"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Heavily pregnant, which Indian star helped win Olympiad bronze at Chennai in 2022?",
+      "options": [
+        "Harika Dronavalli",
+        "Koneru Humpy",
+        "Vaishali Rameshbabu",
+        "Bhakti Kulkarni"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which commentator is also an Indian Olympiad player, often heard on World Championship streams?",
+      "options": [
+        "Tania Sachdev",
+        "Koneru Humpy",
+        "Savitha Shri",
+        "Divya Deshmukh"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three sisters named Khadilkar ruled Indian women's chess in the 1970s. Which state were they from?",
+      "options": [
+        "Maharashtra",
+        "Tamil Nadu",
+        "West Bengal",
+        "Andhra Pradesh"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Punjab-born player won the British title three times while serving an aristocrat?",
+      "options": [
+        "Mir Sultan Khan",
+        "Manuel Aaron",
+        "Pravin Thipsay",
+        "Dibyendu Barua"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before grandmasters, India had its first International Master. Who?",
+      "options": [
+        "Manuel Aaron",
+        "Viswanathan Anand",
+        "Pravin Thipsay",
+        "Raja Ravisekhar"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Arjun Erigaisi comes from which Telangana city?",
+      "options": [
+        "Warangal",
+        "Karimnagar",
+        "Nizamabad",
+        "Khammam"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 2024, Arjun Erigaisi followed Anand in crossing which rating mark?",
+      "options": [
+        "2800",
+        "2700",
+        "2750",
+        "2850"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vidit Gujrathi grew up in which wine-loving Maharashtra city?",
+      "options": [
+        "Nashik",
+        "Pune",
+        "Nagpur",
+        "Kolhapur"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Marottichal is called India's chess village. In which state is it?",
+      "options": [
+        "Kerala",
+        "Tamil Nadu",
+        "Goa",
+        "Karnataka"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chess helped Marottichal's people leave behind which habit?",
+      "options": [
+        "Drinking",
+        "Betting on cricket",
+        "Smoking beedis",
+        "Watching TV serials"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A chess Olympiad is an event for...",
+      "options": [
+        "National teams",
+        "School children only",
+        "Retired champions",
+        "Computer engines"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Chess is a regular medal sport at the Summer Olympics.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India retained a trophy for best combined Olympiad result in 2026. Whose name is on it?",
+      "options": [
+        "Nona Gaprindashvili",
+        "Vera Menchik",
+        "Judit Polgar",
+        "Mikhail Botvinnik"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "After Olympiad gold in 2024, Indian players copied the slow trophy walk of which cricketer?",
+      "options": [
+        "Rohit Sharma",
+        "Virat Kohli",
+        "MS Dhoni",
+        "Hardik Pandya"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Uzbekistan won 2026 Olympiad gold at home. In which Silk Road city?",
+      "options": [
+        "Samarkand",
+        "Bukhara",
+        "Khiva",
+        "Tashkent"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The country where chess is a compulsory primary school subject, home of Levon Aronian. Which?",
+      "options": [
+        "Armenia",
+        "Georgia",
+        "Hungary",
+        "Norway"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In the Global Chess League, men and women play in the same team.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which is the traditional seaside home of the Tata Steel Masters each January?",
+      "options": [
+        "Wijk aan Zee",
+        "Scheveningen",
+        "Monte Carlo",
+        "Biel"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which player broke Fischer's youngest-grandmaster record in 1991?",
+      "options": [
+        "Judit Polgar",
+        "Peter Leko",
+        "Garry Kasparov",
+        "Susan Polgar"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Abhimanyu Mishra became the youngest grandmaster ever in 2021. Which country does he play for?",
+      "options": [
+        "United States",
+        "India",
+        "Canada",
+        "England"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gukesh missed the youngest-grandmaster record by only 17 days. Who held it then?",
+      "options": [
+        "Sergey Karjakin",
+        "Magnus Carlsen",
+        "Judit Polgar",
+        "Praggnanandhaa"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who was the first women's world champion?",
+      "options": [
+        "Vera Menchik",
+        "Nona Gaprindashvili",
+        "Maia Chiburdanidze",
+        "Lyudmila Rudenko"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Queen's Gambit upset Nona Gaprindashvili with a false line. What did it say?",
+      "options": [
+        "She had never faced men",
+        "She had lost to Beth",
+        "She was not a champion",
+        "She had given up chess"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Polgar sisters' father raised them to test which idea?",
+      "options": [
+        "Geniuses are made, not born",
+        "Girls prefer rapid chess",
+        "Memory fades with age",
+        "Sleep improves play"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Judit Polgar never beat a reigning world number one.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which chess attack sounds like something from a butcher's frying pan?",
+      "options": [
+        "Fried Liver Attack",
+        "Marshall Attack",
+        "Trompowsky Attack",
+        "Grob Attack"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the Fried Liver Attack, White gives up which piece to drag the king out?",
+      "options": [
+        "Knight",
+        "Bishop",
+        "Rook",
+        "Queen"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "1.c4 on move one. What is the opening called?",
+      "options": [
+        "English Opening",
+        "Dutch Opening",
+        "Bird's Opening",
+        "Vienna Game"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Dutch Defence meets 1.d4 with which pawn move?",
+      "options": [
+        "f5",
+        "d5",
+        "g6",
+        "c5"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "1.e4 c6 is a solid favourite of many club players. Name it.",
+      "options": [
+        "Caro-Kann Defence",
+        "Slav Defence",
+        "Philidor Defence",
+        "Pirc Defence"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "1.e4 Nf6 dares White to chase the knight. Which champion is it named after?",
+      "options": [
+        "Alekhine",
+        "Capablanca",
+        "Steinitz",
+        "Euwe"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The pawn-grabbing King's Gambit offers which White pawn?",
+      "options": [
+        "The f-pawn",
+        "The c-pawn",
+        "The b-pawn",
+        "The h-pawn"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A grandmaster's trip to a New York zoo led to which nickname for 1.b4?",
+      "options": [
+        "Orangutan",
+        "Hippopotamus",
+        "Elephant",
+        "Black Lion"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "1.e4 e5 2.Nf3 Nc6 3.Bb5. Which opening is on the board?",
+      "options": [
+        "Ruy Lopez",
+        "Italian Game",
+        "Scotch Game",
+        "Vienna Game"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Halloween Gambit scares opponents by giving up what very early?",
+      "options": [
+        "A knight",
+        "A rook",
+        "The queen",
+        "Two bishops"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Najdorf' is a famous branch of which opening?",
+      "options": [
+        "Sicilian Defence",
+        "French Defence",
+        "Queen's Gambit",
+        "King's Indian Defence"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Evans Gambit was dreamed up by a Welshman who worked as what?",
+      "options": [
+        "Ship's captain",
+        "Coal miner",
+        "Clergyman",
+        "Railway engineer"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The word 'Indian' in King's Indian Defence nods to a 19th-century player from which region?",
+      "options": [
+        "Bengal",
+        "Punjab",
+        "Mysore",
+        "Awadh"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Queen's Gambit is an opening where White gives away the queen.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "If Black takes the c4 pawn in the Queen's Gambit, the line is called...",
+      "options": [
+        "Accepted",
+        "Declined",
+        "Exchanged",
+        "Captured"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Catalan mixes a Queen's Gambit setup with which White bishop placement?",
+      "options": [
+        "g2",
+        "b5",
+        "f4",
+        "d3"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Good openings usually fight for which part of the board?",
+      "options": [
+        "The centre",
+        "The corners",
+        "The a-file",
+        "The back row"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Beginners bring this piece out too early and get chased around. Which?",
+      "options": [
+        "Queen",
+        "Knight",
+        "Bishop",
+        "King's pawn"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Mating with king, bishop and knight alone is possible against a bare king.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "King and two knights against a bare king: can White force checkmate?",
+      "options": [
+        "No",
+        "Yes, in under 50 moves",
+        "Only in a corner",
+        "Only with the move"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Lucena position is a winning trick with a pawn and which other piece?",
+      "options": [
+        "Rook",
+        "Knight",
+        "Bishop",
+        "Queen"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A king trapped behind its own unmoved pawns is hit by a rook. Which mate?",
+      "options": [
+        "Back-rank mate",
+        "Smothered mate",
+        "Fool's mate",
+        "Epaulette mate"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Zwischenzug' is German for what sort of surprise?",
+      "options": [
+        "An in-between move",
+        "A quiet retreat",
+        "A double attack",
+        "A lost tempo"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You keep checking the king forever because you are losing. What are you aiming for?",
+      "options": [
+        "A draw",
+        "A faster win",
+        "More clock time",
+        "A pawn promotion"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which castling moves the rook further: kingside or queenside?",
+      "options": [
+        "Queenside",
+        "Kingside",
+        "Equal distance",
+        "Depends on colour"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "May you castle queenside if only the b-file square is attacked?",
+      "options": [
+        "Yes",
+        "No",
+        "Only as White",
+        "Only in the endgame"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A rook that is under attack stops you from castling with it.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many queens could one player have at once in theory?",
+      "options": [
+        "9",
+        "8",
+        "2",
+        "16"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which piece is worth the least?",
+      "options": [
+        "Pawn",
+        "Bishop",
+        "Knight",
+        "Rook"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Knights and bishops are 'minor pieces'. Which are the 'major pieces'?",
+      "options": [
+        "Rooks and queens",
+        "Kings and queens",
+        "Kings and rooks",
+        "Pawns and kings"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A knight's path is usually compared to which letter?",
+      "options": [
+        "L",
+        "T",
+        "Z",
+        "V"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shatranj, chess's older cousin, had no queen. Which weak piece stood in her place?",
+      "options": [
+        "The minister",
+        "The camel",
+        "The archer",
+        "The prince"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the Shatranj Ke Khilari film, who plays Nawab Wajid Ali Shah?",
+      "options": [
+        "Amjad Khan",
+        "Sanjeev Kumar",
+        "Saeed Jaffrey",
+        "Victor Banerjee"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Hindi writer wrote the story behind the film Shatranj Ke Khilari?",
+      "options": [
+        "Premchand",
+        "Bhisham Sahni",
+        "Mohan Rakesh",
+        "Harivansh Rai Bachchan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A folk tale says Mandodari invented chess to keep her war-loving husband busy. Who was he?",
+      "options": [
+        "Ravana",
+        "Duryodhana",
+        "Kansa",
+        "Vali"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Sheh aur maat' in everyday Hindi roughly means what?",
+      "options": [
+        "Check and mate",
+        "King and queen",
+        "War and peace",
+        "Win and lose"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In The Seventh Seal, a knight home from the Crusades plays chess against whom?",
+      "options": [
+        "Death",
+        "The Devil",
+        "His brother",
+        "A bishop"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An old man plays both sides of the board in a park. Which Pixar short?",
+      "options": [
+        "Geri's Game",
+        "Bao",
+        "Piper",
+        "Lifted"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "HAL 9000 beats an astronaut at chess in which film?",
+      "options": [
+        "2001: A Space Odyssey",
+        "Alien",
+        "Blade Runner",
+        "WarGames"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which X-Men pair of friends turned foes often meet over a chessboard?",
+      "options": [
+        "Professor X and Magneto",
+        "Cyclops and Wolverine",
+        "Beast and Mystique",
+        "Storm and Jean Grey"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two ABBA members wrote a musical called Chess. Which hit song came from it?",
+      "options": [
+        "One Night in Bangkok",
+        "Super Trouper",
+        "Waterloo",
+        "Money, Money, Money"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A chess piece appears on the cover of which Twilight book?",
+      "options": [
+        "Breaking Dawn",
+        "New Moon",
+        "Eclipse",
+        "Twilight"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Searching for Bobby Fischer is about which real chess kid?",
+      "options": [
+        "Josh Waitzkin",
+        "Magnus Carlsen",
+        "Hikaru Nakamura",
+        "Gata Kamsky"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the Harry Potter chess scene, Ron rides which piece?",
+      "options": [
+        "Knight",
+        "Bishop",
+        "Rook",
+        "King"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which modern artist nearly gave up art for chess?",
+      "options": [
+        "Marcel Duchamp",
+        "Pablo Picasso",
+        "Salvador Dali",
+        "Henri Matisse"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which French ruler is said to have lost to the chess-playing Turk?",
+      "options": [
+        "Napoleon",
+        "Louis XIV",
+        "Charles de Gaulle",
+        "Louis Philippe"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which US founding father wrote an essay called The Morals of Chess?",
+      "options": [
+        "Benjamin Franklin",
+        "Thomas Jefferson",
+        "George Washington",
+        "John Adams"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Amazon named a work marketplace after a famous fake chess machine. Which?",
+      "options": [
+        "Mechanical Turk",
+        "Deep Thought",
+        "Automaton",
+        "Kempelen"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A chess program on paper, run by hand in the 1950s, came from which codebreaker?",
+      "options": [
+        "Alan Turing",
+        "Claude Shannon",
+        "John von Neumann",
+        "Ada Lovelace"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "There are more possible chess games than atoms in the observable universe, by Shannon's estimate.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A cup of yogurt sparked a row at the 1978 title match. Karpov was facing whom?",
+      "options": [
+        "Viktor Korchnoi",
+        "Garry Kasparov",
+        "Boris Spassky",
+        "Jan Timman"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 2006 title match between Kramnik and Topalov nearly collapsed over what?",
+      "options": [
+        "Toilet visits",
+        "A broken clock",
+        "Seating order",
+        "Loud fans"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Boris Spassky did what after Fischer's brilliant sixth game in 1972?",
+      "options": [
+        "Applauded",
+        "Stormed out",
+        "Demanded a rematch",
+        "Broke a pawn"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fischer and Spassky met again for a rematch in which year?",
+      "options": [
+        "1992",
+        "1975",
+        "1984",
+        "2001"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pawns are the soul of chess, said a French master who also composed operas. Who?",
+      "options": [
+        "Philidor",
+        "Morphy",
+        "Tartakower",
+        "La Bourdonnais"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Dutch maths teacher beat Alekhine for the title in 1935?",
+      "options": [
+        "Max Euwe",
+        "Jan Timman",
+        "Anish Giri",
+        "Jan Hein Donner"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these champions by when they first won the title",
+      "items": [
+        "Steinitz",
+        "Capablanca",
+        "Botvinnik",
+        "Karpov"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these title winners",
+      "items": [
+        "Magnus Carlsen",
+        "Ding Liren",
+        "Gukesh",
+        "Javokhir Sindarov"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Blindfold chess players usually follow the game how?",
+      "options": [
+        "By hearing the moves",
+        "By touching the pieces",
+        "By smelling the wood",
+        "By watching a mirror"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many players fight in a standard Candidates Tournament?",
+      "options": [
+        "8",
+        "4",
+        "12",
+        "16"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is a simul?",
+      "options": [
+        "One expert plays many people",
+        "A match with no clock",
+        "Two teams share a board",
+        "A game against a computer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A player 'sandbags' online. What are they doing?",
+      "options": [
+        "Losing on purpose to drop rating",
+        "Playing with no openings",
+        "Using two accounts for speed",
+        "Stalling in lost positions"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these time controls",
+      "items": [
+        "Bullet",
+        "Blitz",
+        "Rapid",
+        "Classical"
+      ],
+      "level": "medium",
+      "labels": [
+        "Shortest",
+        "Longest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hand and Brain is a team format. What does the 'Brain' do?",
+      "options": [
+        "Names the piece to move",
+        "Moves the pieces",
+        "Presses the clock",
+        "Picks the opening"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In normal over-the-board chess, players may ask a phone for hints.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Anand won a surprise World Rapid title in 2017. In which city?",
+      "options": [
+        "Riyadh",
+        "Doha",
+        "Dubai",
+        "Almaty"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 2022, Anand took up which job in chess's world body?",
+      "options": [
+        "Deputy president",
+        "Chief arbiter",
+        "Head of anti-cheating",
+        "Treasurer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these milestones for Indian chess",
+      "items": [
+        "Anand becomes a grandmaster",
+        "Humpy becomes a grandmaster",
+        "Chennai hosts the Olympiad",
+        "Gukesh wins the world title"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The queen can move like a rook and a bishop combined.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A rook may move diagonally if it has not moved before.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Checkmate wins the game even if you have fewer pieces left.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A chess king can move two squares every turn.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "You are allowed to make a move that leaves your own king in check.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A pawn can move forward onto a square already held by an enemy piece.",
+      "answer": false,
+      "level": "easy"
+    }
+  ]
+}

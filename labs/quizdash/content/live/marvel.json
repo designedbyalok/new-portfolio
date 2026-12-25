@@ -1,0 +1,5458 @@
+{
+  "id": "marvel",
+  "title": "Marvel movies",
+  "category": "Movies",
+  "color": "#7ccf5a",
+  "intro": "Suit up for a battle of heroes, villains, gadgets and one very handy pair of web shooters.",
+  "examples": [
+    [
+      "What is Captain America's shield made of?",
+      "Vibranium"
+    ],
+    [
+      "Which green giant does Bruce Banner turn into?",
+      "Hulk"
+    ],
+    [
+      "What is the name of Thor's first hammer?",
+      "Mjolnir"
+    ]
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Marvel_Cinematic_Universe",
+    "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films",
+    "https://en.wikipedia.org/wiki/List_of_films_based_on_Marvel_Comics_publications",
+    "https://www.marvel.com/movies"
+  ],
+  "keywords": [
+    "mcu",
+    "avengers",
+    "iron man",
+    "spider-man",
+    "thanos",
+    "x-men"
+  ],
+  "cover": "art/marvel.webp",
+  "credit": "Shield (Fluent Emoji 3D) by Microsoft Corporation (MIT)",
+  "questions": [
+    {
+      "kind": "choice",
+      "prompt": "A box of scraps and a cave. Which Marvel hero built his first suit there?",
+      "options": [
+        "Iron Man",
+        "War Machine",
+        "Ant-Man",
+        "Falcon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose entire vocabulary is basically three words, always in the same order?",
+      "options": [
+        "Groot",
+        "Drax",
+        "Korg",
+        "Mantis"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before he was called Vision, whose voice was Tony Stark already hearing every day?",
+      "options": [
+        "JARVIS",
+        "FRIDAY",
+        "EDITH",
+        "Ultron"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vibranium comes from which hidden African nation?",
+      "options": [
+        "Wakanda",
+        "Sokovia",
+        "Genosha",
+        "Latveria"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two-headed axe, hammer on one side, tree arm for a handle. What is it?",
+      "options": [
+        "Stormbreaker",
+        "Mjolnir",
+        "Gungnir",
+        "Hofund"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "He can do this all day. Who says so, even mid-beating?",
+      "options": [
+        "Steve Rogers",
+        "Bucky Barnes",
+        "Sam Wilson",
+        "Clint Barton"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Infinity Stone was hidden inside Loki's sceptre?",
+      "options": [
+        "Mind Stone",
+        "Space Stone",
+        "Power Stone",
+        "Reality Stone"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In The Avengers, Loki brags about his army. What does Tony say the team has?",
+      "options": [
+        "A Hulk",
+        "A plan",
+        "A Thor",
+        "A shield"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nick Fury's scary-looking lost eye was actually the work of whom?",
+      "options": [
+        "Goose the Flerken",
+        "Ronan the Accuser",
+        "Alexander Pierce",
+        "The Winter Soldier"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The actor who plays Happy Hogan also directed the first Iron Man film.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does Thor loudly demand after smashing his coffee mug in a small-town diner?",
+      "options": [
+        "Another one",
+        "A bigger mug",
+        "His hammer",
+        "Some mead"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A dance-off to save the planet Xandar. Which villain was left completely confused?",
+      "options": [
+        "Ronan the Accuser",
+        "Ego",
+        "Taserface",
+        "Malekith"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these villains by their first MCU film, earliest first",
+      "items": [
+        "Obadiah Stane",
+        "Loki",
+        "Aldrich Killian",
+        "Ego"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which brilliant teenager runs the labs in Wakanda and roasts her royal brother?",
+      "options": [
+        "Shuri",
+        "Okoye",
+        "Nakia",
+        "Ayo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does Drax claim he has mastered in Infinity War, while eating a snack?",
+      "options": [
+        "Standing so still he is invisible",
+        "Reading minds from a distance",
+        "Sleeping with his eyes open",
+        "Holding his breath for hours"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Zemo wanted to break up the Avengers because of what happened in which country?",
+      "options": [
+        "Sokovia",
+        "Wakanda",
+        "Germany",
+        "Romania"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Infinity Stone does Doctor Strange wear around his neck?",
+      "options": [
+        "Time Stone",
+        "Mind Stone",
+        "Soul Stone",
+        "Space Stone"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Tesseract glows blue. Which stone is it hiding?",
+      "options": [
+        "Space Stone",
+        "Mind Stone",
+        "Power Stone",
+        "Time Stone"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which villain's plan involved the Convergence of the Nine Realms?",
+      "options": [
+        "Malekith",
+        "Hela",
+        "Surtur",
+        "Laufey"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Once JARVIS is gone, which AI takes over inside Tony Stark's helmet?",
+      "options": [
+        "FRIDAY",
+        "KAREN",
+        "EDITH",
+        "HERBIE"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Peter Parker's suit in Homecoming talks to him. What does he name the AI?",
+      "options": [
+        "Karen",
+        "Friday",
+        "Edith",
+        "Betty"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hulk calls which smug Asgardian a puny god?",
+      "options": [
+        "Loki",
+        "Odin",
+        "Heimdall",
+        "Thor"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who gets the idea for toppling Giant-Man from The Empire Strikes Back, that really old movie?",
+      "options": [
+        "Spider-Man",
+        "Star-Lord",
+        "Falcon",
+        "Vision"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vision, being worthy, casually hands Thor his hammer in which film?",
+      "options": [
+        "Avengers: Age of Ultron",
+        "Captain America: Civil War",
+        "Thor: Ragnarok",
+        "Avengers: Infinity War"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which obsessive hoarder ran a museum on Knowhere and kept Cosmo the dog?",
+      "options": [
+        "The Collector",
+        "The Grandmaster",
+        "The Broker",
+        "Ego"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Howard the Duck pops up in the post-credits scene of the first Guardians of the Galaxy.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Peter Quill's most precious possession plays Awesome Mix Vol. 1. What is it?",
+      "options": [
+        "A Walkman",
+        "A boombox",
+        "An iPod",
+        "A Zune"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What device replaces Star-Lord's lost music player at the end of Vol. 2?",
+      "options": [
+        "A Zune",
+        "An iPod",
+        "A Discman",
+        "A Walkman"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which soldier becomes the Abomination in The Incredible Hulk?",
+      "options": [
+        "Emil Blonsky",
+        "Brock Rumlow",
+        "Thaddeus Ross",
+        "Helmut Zemo"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who is the archer of the original six Avengers?",
+      "options": [
+        "Hawkeye",
+        "Falcon",
+        "Black Widow",
+        "Winter Soldier"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hawkeye's big secret in Age of Ultron turned out to be what?",
+      "options": [
+        "A wife and kids on a farm",
+        "A twin brother in SHIELD",
+        "A past as a HYDRA agent",
+        "A cottage with Natasha"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "I am inevitable, says Thanos. What does Tony reply before snapping?",
+      "options": [
+        "I am Iron Man",
+        "I love you 3000",
+        "Avengers, assemble",
+        "Not today"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Love you 3000. Who said it to Tony first?",
+      "options": [
+        "Morgan",
+        "Pepper",
+        "Peter",
+        "Happy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was the name of the doctor who shared the cave with Tony in Iron Man?",
+      "options": [
+        "Ho Yinsen",
+        "Abraham Erskine",
+        "Helen Cho",
+        "Erik Selvig"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dr Abraham Erskine picked skinny Steve Rogers for the serum mostly because of what?",
+      "options": [
+        "He was a good man",
+        "He was a chemist",
+        "He had rare blood",
+        "He knew German"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At boot camp, how did skinny Steve get the flag down when nobody could climb the pole?",
+      "options": [
+        "Pulled the pin so the pole fell",
+        "Threw a rock at the rope",
+        "Asked Peggy to shoot it down",
+        "Drove a jeep into the pole"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Captain America's arch enemy in the first film has which very literal name?",
+      "options": [
+        "Red Skull",
+        "Black Skull",
+        "Iron Skull",
+        "Death's Head"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Where does Red Skull turn up decades later, guarding the Soul Stone?",
+      "options": [
+        "Vormir",
+        "Titan",
+        "Morag",
+        "Nidavellir"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which planet do we see Thanos call home in Infinity War, now in ruins?",
+      "options": [
+        "Titan",
+        "Vormir",
+        "Xandar",
+        "Sakaar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which daughter of Thanos has blue skin and a lot of metal parts?",
+      "options": [
+        "Nebula",
+        "Gamora",
+        "Proxima Midnight",
+        "Mantis"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Peter Dinklage plays the giant dwarf who forges Stormbreaker. What is his name?",
+      "options": [
+        "Eitri",
+        "Volstagg",
+        "Skurge",
+        "Kraglin"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Infinity War, whose dying star had to be restarted to forge Thor's new weapon?",
+      "options": [
+        "Nidavellir's",
+        "Vormir's",
+        "Xandar's",
+        "Titan's"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rocket looks like which Earth animal, though he hates hearing it?",
+      "options": [
+        "Raccoon",
+        "Fox",
+        "Badger",
+        "Otter"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Thor keeps calling Rocket by the name of a completely different animal. Which one?",
+      "options": [
+        "Rabbit",
+        "Squirrel",
+        "Hamster",
+        "Beaver"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who voices Rocket in the Guardians films?",
+      "options": [
+        "Bradley Cooper",
+        "Chris Pratt",
+        "Vin Diesel",
+        "Ryan Reynolds"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which MCU hero's day job at Baskin-Robbins ended once they found out about his prison record?",
+      "options": [
+        "Scott Lang",
+        "Clint Barton",
+        "Peter Quill",
+        "Sam Wilson"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which insects does Scott Lang ride and command?",
+      "options": [
+        "Ants",
+        "Bees",
+        "Wasps",
+        "Beetles"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Scott Lang gives his flying ride in the first Ant-Man film a punny name. Which?",
+      "options": [
+        "Ant-thony",
+        "Ant-onio",
+        "Ant-oinette",
+        "Buzz"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose rambling, lip-synced storytelling steals the show in the Ant-Man films?",
+      "options": [
+        "Luis",
+        "Kurt",
+        "Dave",
+        "Hank Pym"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What villain does Darren Cross suit up as in Ant-Man?",
+      "options": [
+        "Yellowjacket",
+        "Whirlwind",
+        "Crossfire",
+        "Ghost"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Ancient One leads the sorcerers at which Himalayan base?",
+      "options": [
+        "Kamar-Taj",
+        "Kun-Lun",
+        "Ta Lo",
+        "Wundagore"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Doctor Strange was what kind of doctor before he found magic?",
+      "options": [
+        "Neurosurgeon",
+        "Heart surgeon",
+        "Dentist",
+        "Psychiatrist"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dormammu, I've come to bargain. Which hero gets stuck on repeat on purpose?",
+      "options": [
+        "Doctor Strange",
+        "Star-Lord",
+        "Loki",
+        "Thor"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which villain leads the Zealots who steal pages from the Ancient One's book?",
+      "options": [
+        "Kaecilius",
+        "Mordo",
+        "Malekith",
+        "Ronan"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Strange's joke about one-name celebrities falls flat, but whose song is Wong later caught enjoying?",
+      "options": [
+        "Beyonce",
+        "Rihanna",
+        "Adele",
+        "Shakira"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which magical item picks Doctor Strange and even wipes his face for him?",
+      "options": [
+        "Cloak of Levitation",
+        "Boots of Valtorr",
+        "Eye of Agamotto",
+        "Wand of Watoomb"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do MCU sorcerers wear on two fingers to open sparkling portals?",
+      "options": [
+        "Sling ring",
+        "Quantum band",
+        "Power stone",
+        "Web shooter"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Thor: Ragnarok sends Thor into a gladiator arena on which junk planet?",
+      "options": [
+        "Sakaar",
+        "Knowhere",
+        "Xandar",
+        "Contraxia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "He's a friend from work! Who is Thor so happy to see in the arena?",
+      "options": [
+        "Hulk",
+        "Loki",
+        "Valkyrie",
+        "Iron Man"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who runs the Contest of Champions and melts people with a stick, very cheerfully?",
+      "options": [
+        "The Grandmaster",
+        "The Collector",
+        "Skurge",
+        "Ego"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these Thanos-hunted stones as he collects them in Infinity War",
+      "items": [
+        "Power",
+        "Space",
+        "Reality",
+        "Soul"
+      ],
+      "level": "hard",
+      "labels": [
+        "First",
+        "Later"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hela is the goddess of what?",
+      "options": [
+        "Death",
+        "War",
+        "Mischief",
+        "Winter"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "His revolution failed because he did not print enough pamphlets. Which gladiator?",
+      "options": [
+        "Korg",
+        "Miek",
+        "Hulk",
+        "Skurge"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Hela catches Mjolnir with one bare hand and shatters it.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which wall-crawler villain is Liz's dad in Homecoming?",
+      "options": [
+        "Vulture",
+        "Shocker",
+        "Mysterio",
+        "Scorpion"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Avenger recruits Peter Parker from his Queens apartment in Civil War?",
+      "options": [
+        "Tony Stark",
+        "Steve Rogers",
+        "Clint Barton",
+        "Bruce Banner"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Peter Parker lifts tonnes of rubble in Homecoming by looking at what first?",
+      "options": [
+        "His reflection in a puddle",
+        "A photo of Aunt May",
+        "A message from Tony",
+        "A broken web shooter"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Quentin Beck's powers as Mysterio were mostly made of what?",
+      "options": [
+        "Drones and projections",
+        "Ancient magic",
+        "Pym Particles",
+        "Mind control gas"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tony gave Peter a pair of glasses called EDITH. What does the E stand for?",
+      "options": [
+        "Even",
+        "Every",
+        "Earth",
+        "Emergency"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Peter's best friend Ned loves which toy set, including a giant Death Star?",
+      "options": [
+        "LEGO",
+        "Hot Wheels",
+        "Funko Pop",
+        "Meccano"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which hero flies with mechanical wings before getting the shield?",
+      "options": [
+        "Falcon",
+        "War Machine",
+        "Vulture",
+        "Star-Lord"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On your left! Which running buddies share this joke?",
+      "options": [
+        "Steve and Sam",
+        "Steve and Bucky",
+        "Tony and Rhodey",
+        "Clint and Natasha"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three helicarriers, millions of targets. What was the scheme called in The Winter Soldier?",
+      "options": [
+        "Project Insight",
+        "Project Pegasus",
+        "Project Rebirth",
+        "Project Dawn"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Winter Soldier's metal arm is his right one.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Winter Soldier turns out to be which old friend of Steve's?",
+      "options": [
+        "Bucky Barnes",
+        "Howard Stark",
+        "Dum Dum Dugan",
+        "Sam Wilson"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "SHIELD was secretly infected by which old enemy organisation?",
+      "options": [
+        "HYDRA",
+        "AIM",
+        "The Hand",
+        "The Ten Rings"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose mind lived on in 1970s computer tapes in a SHIELD bunker?",
+      "options": [
+        "Arnim Zola",
+        "Red Skull",
+        "Howard Stark",
+        "Baron Strucker"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is Killmonger's Wakandan birth name?",
+      "options": [
+        "N'Jadaka",
+        "N'Jobu",
+        "M'Baku",
+        "T'Chaka"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wakandans cross their arms over the chest. What do they say with it?",
+      "options": [
+        "Wakanda forever",
+        "Avengers assemble",
+        "Long live T'Chaka",
+        "Hail Bast"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "M'Baku threatens to feed Agent Ross to his children, then laughs. What is the punchline?",
+      "options": [
+        "They are vegetarians",
+        "He has no children",
+        "They are goats",
+        "They already ate"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which purple herb-flower gives the Black Panther his powers?",
+      "options": [
+        "The Heart-Shaped Herb",
+        "The Moon Lotus",
+        "The Panther Root",
+        "The Ghost Orchid"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Klaue replaced his lost arm with what in Black Panther?",
+      "options": [
+        "A sonic cannon",
+        "A vibranium claw",
+        "A laser whip",
+        "A drill"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who chopped off Ulysses Klaue's arm?",
+      "options": [
+        "Ultron",
+        "T'Challa",
+        "Bucky",
+        "Killmonger"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which spear-wielding general leads the Dora Milaje in Black Panther?",
+      "options": [
+        "Okoye",
+        "Shuri",
+        "Ramonda",
+        "Nakia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Put these Steve Rogers moments in film order",
+      "items": [
+        "Jumps on a dummy grenade",
+        "Meets Sam on a morning run",
+        "Splits from Tony over the Accords",
+        "Dances with Peggy at last"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ivan Vanko fights Iron Man on a race track. What are his weapons?",
+      "options": [
+        "Electric whips",
+        "Ice blades",
+        "Twin hammers",
+        "Flaming swords"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Mandarin in Iron Man 3 turned out to be what?",
+      "options": [
+        "A hired actor",
+        "A HYDRA robot",
+        "A Skrull",
+        "Tony's cousin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which star of the film Gandhi plays the menacing Mandarin seen on TV in Iron Man 3?",
+      "options": [
+        "Ben Kingsley",
+        "Ian McKellen",
+        "Anthony Hopkins",
+        "Patrick Stewart"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which weapons maker is Tony Stark's try-hard rival in Iron Man 2?",
+      "options": [
+        "Justin Hammer",
+        "Obadiah Stane",
+        "Aldrich Killian",
+        "Norman Osborn"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tony's best friend James Rhodes wears which grey suit?",
+      "options": [
+        "War Machine",
+        "Iron Patriot",
+        "Hulkbuster",
+        "Mark 1"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "War Machine was briefly painted red, white and blue. What was it called then?",
+      "options": [
+        "Iron Patriot",
+        "Captain Iron",
+        "Star Machine",
+        "Liberty Suit"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tony calls on Veronica in Age of Ultron. Which giant suit arrives?",
+      "options": [
+        "Hulkbuster",
+        "Iron Monger",
+        "Igor",
+        "Mark 1"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Age of Ultron, what were Tony and friends trying to do with Mjolnir at the party?",
+      "options": [
+        "Lift it",
+        "Paint it",
+        "Melt it",
+        "Hide it"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "During the party lifting contest, whose tug made Mjolnir budge a tiny bit?",
+      "options": [
+        "Steve Rogers",
+        "Tony Stark",
+        "Bruce Banner",
+        "Clint Barton"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which twins from Sokovia volunteered for HYDRA's experiments with the sceptre?",
+      "options": [
+        "Wanda and Pietro",
+        "Yelena and Natasha",
+        "Kraglin and Yondu",
+        "Nebula and Gamora"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The snap in Infinity War wiped out what share of living things?",
+      "options": [
+        "Half",
+        "A third",
+        "Two thirds",
+        "Ninety percent"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Avenger tells Loki she has red in her ledger?",
+      "options": [
+        "Black Widow",
+        "Maria Hill",
+        "Pepper Potts",
+        "Scarlet Witch"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bruce Banner was hiding as a doctor in which Indian city when Natasha found him?",
+      "options": [
+        "Kolkata",
+        "Mumbai",
+        "Delhi",
+        "Chennai"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hulk explains why he can switch on in a second: what is his secret?",
+      "options": [
+        "He is always angry",
+        "He counts to three",
+        "He holds his breath",
+        "He thinks of Betty"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A radioactive spider bite, a Queens address and a very worried aunt. Which hero?",
+      "options": [
+        "Spider-Man",
+        "Ant-Man",
+        "Daredevil",
+        "Black Widow"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Upside-down, in the rain, mask half off. Who kissed Tobey Maguire's Spider-Man?",
+      "options": [
+        "Mary Jane",
+        "Gwen Stacy",
+        "Betty Brant",
+        "Liz Allan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Tobey Maguire's Spider-Man has to build his own mechanical web shooters.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Four metal arms fused to his spine. Which scientist is this?",
+      "options": [
+        "Doctor Octopus",
+        "Green Goblin",
+        "The Lizard",
+        "Electro"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which hero's father figure tells him that with great power comes great responsibility in the 2002 film?",
+      "options": [
+        "Uncle Ben",
+        "Norman Osborn",
+        "J. Jonah Jameson",
+        "Dr Connors"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "J.K. Simmons shouts for pictures of Spider-Man as which newspaper boss?",
+      "options": [
+        "J. Jonah Jameson",
+        "Robbie Robertson",
+        "Ben Urich",
+        "Perry White"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How does Spider-Man stop the runaway train in Spider-Man 2?",
+      "options": [
+        "Webs stretched to buildings",
+        "Lifting it off the rails",
+        "Smashing the brakes",
+        "Feet jammed on the track all the way"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Finger guns, dark fringe, street dancing. Which film gave us bully Maguire?",
+      "options": [
+        "Spider-Man 3",
+        "Spider-Man 2",
+        "Spider-Man",
+        "Spider-Man: Homecoming"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Irrfan Khan appears in which superhero film as a man working for Oscorp?",
+      "options": [
+        "The Amazing Spider-Man",
+        "Spider-Man 3",
+        "Fantastic Four",
+        "The Wolverine"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Six claws, a bad temper and a love for the word bub. Name him.",
+      "options": [
+        "Wolverine",
+        "Sabretooth",
+        "Beast",
+        "Cyclops"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What metal coats Wolverine's skeleton?",
+      "options": [
+        "Adamantium",
+        "Vibranium",
+        "Uru",
+        "Titanium"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Wolverine's bone claws are natural. Only the metal coating was added later.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which X-Men leader and Magneto are old friends who always end up on opposite sides?",
+      "options": [
+        "Professor X",
+        "Cyclops",
+        "Beast",
+        "Wolverine"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why does Magneto wear that odd helmet?",
+      "options": [
+        "To block telepaths",
+        "To boost his magnetism",
+        "To hide a scar",
+        "To breathe in space"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Take off his ruby glasses and the wall behind you is gone. Which mutant?",
+      "options": [
+        "Cyclops",
+        "Gambit",
+        "Havok",
+        "Iceman"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which X-Men film sends Wolverine's mind back to the 1970s to stop the Sentinels?",
+      "options": [
+        "Days of Future Past",
+        "First Class",
+        "Apocalypse",
+        "The Last Stand"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Time in a Bottle plays while a speedster rearranges a kitchen gunfight. Who is he?",
+      "options": [
+        "Quicksilver",
+        "Nightcrawler",
+        "Gambit",
+        "Kid Flash"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The blue teleporter who invades the White House at the start of X2 is who?",
+      "options": [
+        "Nightcrawler",
+        "Mystique",
+        "Beast",
+        "Azazel"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Halle Berry controlled lightning as which mutant?",
+      "options": [
+        "Storm",
+        "Rogue",
+        "Jean Grey",
+        "Mystique"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rogue's touch does what to other mutants?",
+      "options": [
+        "Drains their powers",
+        "Turns them to stone",
+        "Reads their future",
+        "Heals their wounds"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Logan, which young girl shares Wolverine's claws?",
+      "options": [
+        "Laura",
+        "Kitty",
+        "Jubilee",
+        "Illyana"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before Deadpool talked to the camera, X-Men Origins made which mistake with him?",
+      "options": [
+        "Sewed his mouth shut",
+        "Gave him no swords",
+        "Made him a robot",
+        "Made him a villain's pet"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which red-suited mercenary knows he is in a movie?",
+      "options": [
+        "Deadpool",
+        "Daredevil",
+        "Ant-Man",
+        "Winter Soldier"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dopinder drives Deadpool around in what?",
+      "options": [
+        "A taxi",
+        "An auto rickshaw",
+        "A school bus",
+        "An ice cream van"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which actor born in Delhi plays cab driver Dopinder in Deadpool?",
+      "options": [
+        "Karan Soni",
+        "Kumail Nanjiani",
+        "Kunal Nayyar",
+        "Dev Patel"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Deadpool's elderly flatmate, who is blind and just as rude as him, is called what?",
+      "options": [
+        "Blind Al",
+        "Aunt Al",
+        "Old Mary",
+        "Granny Goodness"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The same actor played the Human Torch and Captain America. Who?",
+      "options": [
+        "Chris Evans",
+        "Chris Pratt",
+        "Michael B. Jordan",
+        "Ryan Reynolds"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Reed Richards of the Fantastic Four can do what?",
+      "options": [
+        "Stretch like rubber",
+        "Turn invisible",
+        "Burst into flames",
+        "Lift a bus"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Orange rocky skin and a big heart. Which Fantastic Four member?",
+      "options": [
+        "The Thing",
+        "Human Torch",
+        "Silver Surfer",
+        "Mr Fantastic"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Silver Surfer works as a herald for which planet-eating giant?",
+      "options": [
+        "Galactus",
+        "Dormammu",
+        "Ego",
+        "Celestial Arishem"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wesley Snipes hunts vampires as which half-vampire hero, years before the MCU?",
+      "options": [
+        "Blade",
+        "Morbius",
+        "Ghost Rider",
+        "Moon Knight"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Before Iron Man, no film based on a Marvel comic had ever been a box office hit.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Flaming skull, chain, motorcycle, Nicolas Cage. Which film?",
+      "options": [
+        "Ghost Rider",
+        "Constantine",
+        "The Punisher",
+        "Daredevil"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ben Affleck was a Marvel hero long before he was Batman. Which one?",
+      "options": [
+        "Daredevil",
+        "The Punisher",
+        "Ghost Rider",
+        "Cyclops"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these first solo films by release",
+      "items": [
+        "Blade",
+        "X-Men",
+        "Iron Man",
+        "Ant-Man"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cheerful old man in glasses popped up for a tiny role in film after film?",
+      "options": [
+        "Stan Lee",
+        "Jack Kirby",
+        "Steve Ditko",
+        "Kevin Feige"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Stan Lee's cameo in The Winter Soldier has him guarding a museum. What gets stolen?",
+      "options": [
+        "Captain America's old uniform",
+        "The shield",
+        "The Tesseract",
+        "Howard Stark's flying car"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A FedEx man played by Stan Lee mispronounces whose name in Civil War?",
+      "options": [
+        "Tony Stark",
+        "Steve Rogers",
+        "Thor",
+        "Peter Parker"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Thor: Ragnarok, what does Stan Lee do to Thor?",
+      "options": [
+        "Cuts his hair",
+        "Sells him to the arena",
+        "Serves him a drink",
+        "Steals his cape"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Spider-Man was co-created by Stan Lee and which artist?",
+      "options": [
+        "Steve Ditko",
+        "Jack Kirby",
+        "Bob Kane",
+        "Jim Lee"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Captain America punched which real dictator on his very first comic cover?",
+      "options": [
+        "Hitler",
+        "Mussolini",
+        "Stalin",
+        "Franco"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In his first comic appearance, what colour was the Hulk?",
+      "options": [
+        "Grey",
+        "Green",
+        "Red",
+        "Blue"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the comics, Thor's hammer turns into which everyday object for Donald Blake?",
+      "options": [
+        "A walking stick",
+        "An umbrella",
+        "A cricket bat",
+        "A doctor's torch"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bruce Banner became the Hulk after exposure to which rays?",
+      "options": [
+        "Gamma",
+        "Cosmic",
+        "Beta",
+        "Ultraviolet"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who played Bruce Banner in the first MCU film about the Hulk, before being recast?",
+      "options": [
+        "Edward Norton",
+        "Eric Bana",
+        "Mark Ruffalo",
+        "Lou Ferrigno"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these big-screen Spider-Men by their first film",
+      "items": [
+        "Tobey Maguire",
+        "Andrew Garfield",
+        "Tom Holland"
+      ],
+      "level": "easy",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Life of Pi director also made the 2003 film Hulk?",
+      "options": [
+        "Ang Lee",
+        "Louis Leterrier",
+        "Sam Raimi",
+        "Bryan Singer"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Don Cheadle took over which role from Terrence Howard?",
+      "options": [
+        "James Rhodes",
+        "Nick Fury",
+        "Sam Wilson",
+        "Happy Hogan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which actor plays Tony Stark?",
+      "options": [
+        "Robert Downey Jr.",
+        "Chris Evans",
+        "Jeremy Renner",
+        "Mark Ruffalo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "After the Battle of New York, the Avengers sit silently eating what?",
+      "options": [
+        "Shawarma",
+        "Pizza",
+        "Burgers",
+        "Tacos"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tony sits inside a giant doughnut in Iron Man 2 before being told off by whom?",
+      "options": [
+        "Nick Fury",
+        "Pepper Potts",
+        "Agent Coulson",
+        "Rhodey"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which element-inventing clue did Howard Stark leave for Tony in Iron Man 2?",
+      "options": [
+        "A model of an expo city",
+        "A coded song",
+        "A notebook in Russian",
+        "A painting"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tony's first arc reactor returns to him with which words engraved around it?",
+      "options": [
+        "Proof that Tony Stark has a heart",
+        "I am Iron Man",
+        "To my favourite genius",
+        "Built in a cave"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The arc reactor in Tony's chest originally kept what away from his heart?",
+      "options": [
+        "Shrapnel",
+        "Poison",
+        "A bullet",
+        "Nanobots"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Obadiah Stane's huge grey suit is known as what?",
+      "options": [
+        "Iron Monger",
+        "War Machine",
+        "Titanium Man",
+        "Crimson Dynamo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What problem did Tony warn Obadiah's suit had not solved at high altitude?",
+      "options": [
+        "Icing",
+        "Fuel",
+        "Radio loss",
+        "Overheating"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pepper Potts wears an Iron Man-style suit in the Endgame battle. Fans call it what?",
+      "options": [
+        "Rescue",
+        "Ironheart",
+        "Iron Maiden",
+        "Valkyrie"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which SHIELD agent treasured his vintage Captain America trading cards?",
+      "options": [
+        "Phil Coulson",
+        "Jasper Sitwell",
+        "Maria Hill",
+        "Brock Rumlow"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who says he can bring the Avengers together in the first MCU post-credits scene?",
+      "options": [
+        "Nick Fury",
+        "Phil Coulson",
+        "Howard Stark",
+        "Maria Hill"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What object does Coulson find in the desert at the end of Iron Man 2?",
+      "options": [
+        "A hammer",
+        "A cube",
+        "A frozen shield",
+        "A sceptre"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which villain's grinning face closes The Avengers in its mid-credits scene?",
+      "options": [
+        "Thanos",
+        "Loki",
+        "Ultron",
+        "Red Skull"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fine, I'll do it myself. Whose gauntlet-grabbing teaser line is this?",
+      "options": [
+        "Thanos",
+        "Ultron",
+        "Ronan",
+        "Loki"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which post-credits scene shows Captain America lecturing viewers about patience?",
+      "options": [
+        "Spider-Man: Homecoming",
+        "Ant-Man",
+        "Doctor Strange",
+        "Captain America: Civil War"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At the end of Infinity War, Fury uses an old pager to contact whom?",
+      "options": [
+        "Captain Marvel",
+        "Doctor Strange",
+        "Hawkeye",
+        "Ant-Man"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Baby Groot's big dance number at the start of Vol. 2 is set to which band?",
+      "options": [
+        "Electric Light Orchestra",
+        "ABBA",
+        "Queen",
+        "Fleetwood Mac"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Yondu controls his deadly arrow how?",
+      "options": [
+        "By whistling",
+        "By snapping",
+        "With a joystick",
+        "By blinking"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "I'm Mary Poppins, y'all! Which blue Ravager proudly shouts this?",
+      "options": [
+        "Yondu",
+        "Nebula",
+        "Kraglin",
+        "Ronan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kurt Russell's Ego is not just a man. What is he really?",
+      "options": [
+        "A living planet",
+        "A sentient star",
+        "A robot",
+        "A Skrull"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Guardian takes everything literally and never lets metaphors go over his head?",
+      "options": [
+        "Drax",
+        "Gamora",
+        "Mantis",
+        "Rocket"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mantis can do what by touching someone?",
+      "options": [
+        "Feel their emotions",
+        "See their death",
+        "Copy their face",
+        "Erase their memory"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Peter Quill first sings and kicks space rodents on which planet?",
+      "options": [
+        "Morag",
+        "Xandar",
+        "Knowhere",
+        "Titan"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Star-Lord tells Gamora about a legend of dancing. Which film is it?",
+      "options": [
+        "Footloose",
+        "Grease",
+        "Dirty Dancing",
+        "Saturday Night Fever"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which prison do the Guardians break out of together?",
+      "options": [
+        "The Kyln",
+        "The Raft",
+        "The Vault",
+        "The Fridge"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The underwater prison that held Team Cap in Civil War is called what?",
+      "options": [
+        "The Raft",
+        "The Kyln",
+        "The Cube",
+        "The Ark"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which film has the airport fight between two halves of the Avengers?",
+      "options": [
+        "Captain America: Civil War",
+        "Avengers: Age of Ultron",
+        "Avengers: Infinity War",
+        "Captain America: The Winter Soldier"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The airport battle in Civil War takes place in which country?",
+      "options": [
+        "Germany",
+        "USA",
+        "Austria",
+        "Nigeria"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the hero who fought on Tony's side at the airport.",
+      "options": [
+        "Black Panther",
+        "Ant-Man",
+        "Falcon",
+        "Hawkeye"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the hero who fought on Steve's side at the airport.",
+      "options": [
+        "Scarlet Witch",
+        "Vision",
+        "Spider-Man",
+        "War Machine"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does Tony discover on the old 1991 video that Zemo plays him?",
+      "options": [
+        "Bucky killed his parents",
+        "Steve worked for HYDRA",
+        "Howard built Ultron",
+        "Fury faked his death"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Sokovia Accords would put the Avengers under the control of what?",
+      "options": [
+        "The United Nations",
+        "The CIA",
+        "SHIELD",
+        "The White House"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Thor once lived with a flatmate named Darryl in Marvel's joke short films.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bucky and Steve grew up together in which part of New York?",
+      "options": [
+        "Brooklyn",
+        "Queens",
+        "Harlem",
+        "The Bronx"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which British agent was Steve's great love in the 1940s?",
+      "options": [
+        "Peggy Carter",
+        "Sharon Carter",
+        "Maria Hill",
+        "Jane Foster"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What date did Steve miss because he crashed a plane into the ice?",
+      "options": [
+        "A dance with Peggy",
+        "Bucky's birthday",
+        "A wedding",
+        "A film premiere"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In which city does Steve wake up inside a fake 1940s hospital room?",
+      "options": [
+        "New York",
+        "London",
+        "Washington DC",
+        "Paris"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which detail tells Steve his 1940s hospital room is fake?",
+      "options": [
+        "A baseball game on the radio",
+        "The nurse's shoes",
+        "A calendar",
+        "A ringing phone"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Captain America's first shield in the 1940s stage show was perfectly round.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Avenger rides a missile's path into a wormhole to save New York?",
+      "options": [
+        "Iron Man",
+        "Thor",
+        "Hulk",
+        "Captain America"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Captain America gives just one order to Hulk in the Battle of New York. What is it?",
+      "options": [
+        "Smash",
+        "Jump",
+        "Catch",
+        "Climb"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Loki's helmet is famous for what?",
+      "options": [
+        "Long curved horns",
+        "Big wings",
+        "A red plume",
+        "Spikes on the back"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Loki was born an Asgardian and is Thor's younger half-brother by blood.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who is Loki's real father, as he learns in the first Thor film?",
+      "options": [
+        "Laufey",
+        "Odin",
+        "Surtur",
+        "Bor"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Idris Elba guards the Bifrost as which all-seeing Asgardian?",
+      "options": [
+        "Heimdall",
+        "Volstagg",
+        "Fandral",
+        "Hogun"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Bifrost is what kind of bridge?",
+      "options": [
+        "A rainbow bridge",
+        "A bridge of bones",
+        "A frozen bridge",
+        "A bridge of vines"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Natalie Portman plays which scientist who hits Thor with her van?",
+      "options": [
+        "Jane Foster",
+        "Darcy Lewis",
+        "Betty Ross",
+        "Helen Cho"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Darcy proudly brings down Thor on their first meeting with what?",
+      "options": [
+        "A taser",
+        "A shovel",
+        "Pepper spray",
+        "A frying pan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which rock-solid Asgard armour guards Odin's vault and blasts fire in New Mexico?",
+      "options": [
+        "The Destroyer",
+        "The Executioner",
+        "The Berserker",
+        "The Sentry"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whosoever holds this hammer must be what?",
+      "options": [
+        "Worthy",
+        "Royal",
+        "Brave",
+        "Asgardian"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Reality Stone spent The Dark World as a flowing red liquid. What was it called?",
+      "options": [
+        "The Aether",
+        "The Orb",
+        "The Tesseract",
+        "The Casket"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Star-Lord steals an orb in his first film. Which stone is inside?",
+      "options": [
+        "Power Stone",
+        "Soul Stone",
+        "Reality Stone",
+        "Mind Stone"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What must you give up to earn the Soul Stone?",
+      "options": [
+        "Someone you love",
+        "Your memories",
+        "Your right arm",
+        "Years of your life"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two Avengers fight each other on Vormir to be the one who falls. Name the pair.",
+      "options": [
+        "Hawkeye and Black Widow",
+        "Iron Man and Captain America",
+        "Nebula and War Machine",
+        "Thor and Rocket"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many Infinity Stones does Thanos need for his full set?",
+      "options": [
+        "Six",
+        "Five",
+        "Seven",
+        "Eight"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Thanos made his Infinity Gauntlet himself, in his own forge.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "I went for the head. Which Avenger says this in Endgame?",
+      "options": [
+        "Thor",
+        "Hulk",
+        "Hawkeye",
+        "Captain Marvel"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Clue hunt: gaming, beer, a cardigan and a cabin in Norway. Who is hiding from his grief in Endgame?",
+      "options": [
+        "Thor",
+        "Hulk",
+        "Hawkeye",
+        "Bucky"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which small animal accidentally frees Ant-Man from the Quantum Realm in Endgame?",
+      "options": [
+        "A rat",
+        "A cat",
+        "A pigeon",
+        "A dog"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which phrase does Captain America whisper in a lift in Endgame to escape a fight?",
+      "options": [
+        "Hail Hydra",
+        "Avengers, assemble",
+        "On your left",
+        "Trust me"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Captain America fights which surprise opponent in Endgame's time heist?",
+      "options": [
+        "His own past self",
+        "Bucky",
+        "Red Skull",
+        "Crossbones"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Endgame, who first tells Cap on your left as the portals open?",
+      "options": [
+        "Falcon",
+        "Black Panther",
+        "Bucky",
+        "Doctor Strange"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many winning futures did Doctor Strange see out of more than 14 million?",
+      "options": [
+        "One",
+        "Two",
+        "Three",
+        "Ten"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Loki succeeds in grabbing the Tesseract and escaping during Endgame's trip to 2012.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hulk is beaten up by Thanos in Infinity War and then refuses to do what?",
+      "options": [
+        "Come out of Banner",
+        "Eat",
+        "Wear a suit",
+        "Talk to Thor"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Black Order member is a telekinetic creep with a very polite voice, called Squidward by Tony?",
+      "options": [
+        "Ebony Maw",
+        "Corvus Glaive",
+        "Cull Obsidian",
+        "Proxima Midnight"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A teenager feels his spider-sense tingle on a school bus in Infinity War. What does he see?",
+      "options": [
+        "A ring-shaped spaceship",
+        "A falling bridge",
+        "A giant portal in the river",
+        "Iron Man crashing"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Thanos appears for the first time in the MCU in which film?",
+      "options": [
+        "The Avengers",
+        "Guardians of the Galaxy",
+        "Avengers: Age of Ultron",
+        "Thor: The Dark World"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Josh Brolin played Thanos and also which Deadpool 2 character?",
+      "options": [
+        "Cable",
+        "Colossus",
+        "Juggernaut",
+        "Black Tom"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which villain sings a creepy version of a Pinocchio song about having no strings?",
+      "options": [
+        "Ultron",
+        "Loki",
+        "Mysterio",
+        "Ego"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Avenger did Ultron's vibranium body end up helping to create?",
+      "options": [
+        "Vision",
+        "War Machine",
+        "Scarlet Witch",
+        "Winter Soldier"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hawkeye tells Wanda that if she steps out of the door, she becomes what?",
+      "options": [
+        "An Avenger",
+        "A target",
+        "A soldier",
+        "A legend"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The MCU's Quicksilver and the X-Men films' Quicksilver were played by the same actor.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was the Avengers' old foe Crossbones called before he took that name?",
+      "options": [
+        "Brock Rumlow",
+        "Jack Rollins",
+        "Georges Batroc",
+        "Jasper Sitwell"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which French-speaking mercenary fights Captain America on a ship in The Winter Soldier?",
+      "options": [
+        "Batroc",
+        "Rumlow",
+        "Strucker",
+        "Klaue"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tony trapped Peter Parker's early suit in a kid-safe mode. What was it named?",
+      "options": [
+        "Training Wheels",
+        "Baby Steps",
+        "Junior Mode",
+        "Learner Plates"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Peter's school trip in Homecoming goes wrong at which famous landmark?",
+      "options": [
+        "Washington Monument",
+        "Statue of Liberty",
+        "Eiffel Tower",
+        "Lincoln Memorial"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Where does Mysterio stage his big water monster attack on Peter's trip?",
+      "options": [
+        "Venice",
+        "Prague",
+        "London",
+        "Paris"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Peter tells Tony his friendly neighbourhood plan at the end of Homecoming by doing what?",
+      "options": [
+        "Turning down the Avengers",
+        "Quitting school",
+        "Burning the suit",
+        "Moving to Boston"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Aunt May walks in on Peter in his suit in the final moments of which film?",
+      "options": [
+        "Spider-Man: Homecoming",
+        "Spider-Man: Far From Home",
+        "The Amazing Spider-Man",
+        "Spider-Man 2"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which actor plays T'Challa, the king of Wakanda?",
+      "options": [
+        "Chadwick Boseman",
+        "Michael B. Jordan",
+        "Daniel Kaluuya",
+        "Winston Duke"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What are those? Shuri teases her brother about which part of his royal outfit?",
+      "options": [
+        "His sandals",
+        "His necklace",
+        "His helmet",
+        "His robe"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "T'Challa and Killmonger's fathers were what to each other?",
+      "options": [
+        "Brothers",
+        "Cousins",
+        "Best friends",
+        "Rival kings"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "T'Challa first appears in the MCU in his own solo film.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which language do Wakandans speak on screen, borrowed from real South Africa?",
+      "options": [
+        "Xhosa",
+        "Swahili",
+        "Zulu",
+        "Afrikaans"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Bollywood star gave Deadpool 2 its Hindi voice?",
+      "options": [
+        "Ranveer Singh",
+        "Tiger Shroff",
+        "Varun Dhawan",
+        "Shahid Kapoor"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hope van Dyne fights in her own flying suit. What is her hero name?",
+      "options": [
+        "The Wasp",
+        "Stinger",
+        "Hornet",
+        "Yellowjacket"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hank Pym's particles do what?",
+      "options": [
+        "Change size",
+        "Bend time",
+        "Turn things invisible",
+        "Heal wounds"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which toy train gag plays out in the first Ant-Man film's bedroom fight?",
+      "options": [
+        "It turns giant and bursts outside",
+        "It carries Cassie to safety",
+        "It shrinks into a lock",
+        "It chases the police"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ghost, from Ant-Man and the Wasp, has which strange condition?",
+      "options": [
+        "She phases through objects",
+        "She cannot stop growing",
+        "She ages backwards",
+        "She reads every mind nearby"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Benedict Cumberbatch plays Doctor Strange and also performed which other role in that film?",
+      "options": [
+        "Dormammu",
+        "The Ancient One",
+        "Kaecilius",
+        "The Cloak"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tilda Swinton plays which bald, tea-serving master in Doctor Strange?",
+      "options": [
+        "The Ancient One",
+        "Wong",
+        "Mordo",
+        "Madame Web"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Doctor Strange's hands were ruined by what?",
+      "options": [
+        "A car crash",
+        "A fire",
+        "A failed spell",
+        "A duel with Mordo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Immigrant Song blasts in which Thor film?",
+      "options": [
+        "Thor: Ragnarok",
+        "Thor",
+        "Thor: The Dark World",
+        "Thor: Love and Thunder"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fire giant Surtur needs what to be reborn at full size and destroy Asgard?",
+      "options": [
+        "The Eternal Flame",
+        "The Casket of Ancient Winters",
+        "The Tesseract",
+        "The Warsong"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Thor lost which body part fighting Hela?",
+      "options": [
+        "His right eye",
+        "His left hand",
+        "His left ear",
+        "Two fingers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In Ragnarok, Skurge names his pair of guns Des and Troy, so together they destroy.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Loki turned himself into which animal to trick young Thor, who loved it and picked it up?",
+      "options": [
+        "A snake",
+        "A rabbit",
+        "A horse",
+        "A cat"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Get help! What is this trick that Thor and Loki pull in Ragnarok?",
+      "options": [
+        "One pretends to be hurt, then gets thrown",
+        "One hides inside a barrel",
+        "Both dress as guards",
+        "Both pretend to surrender"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sam Raimi's Green Goblin was played by which actor?",
+      "options": [
+        "Willem Dafoe",
+        "Alfred Molina",
+        "Thomas Haden Church",
+        "James Franco"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who inherits the Green Goblin role from his father in Spider-Man 3?",
+      "options": [
+        "Harry Osborn",
+        "Eddie Brock",
+        "Flint Marko",
+        "Curt Connors"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Eddie Brock works in which job when he meets the symbiote in Venom?",
+      "options": [
+        "Reporter",
+        "Chef",
+        "Police officer",
+        "Pilot"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Venom, the oily alien, has two big weaknesses. One is fire. What is the other?",
+      "options": [
+        "Loud sound",
+        "Bright light",
+        "Salt water",
+        "Cold"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Miles Morales is the hero of which animated film?",
+      "options": [
+        "Spider-Man: Into the Spider-Verse",
+        "Big Hero 6",
+        "The Incredibles",
+        "Spider-Man: Homecoming"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Baymax's film Big Hero 6 is loosely based on a Marvel comic.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hugh Jackman first played Wolverine because another actor's shoot overran. Who was first cast?",
+      "options": [
+        "Dougray Scott",
+        "Russell Crowe",
+        "Mel Gibson",
+        "Gerard Butler"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mystique's power in the X-Men films is what?",
+      "options": [
+        "Taking anyone's shape",
+        "Reading minds",
+        "Making fire",
+        "Walking through walls"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jean Grey loses control as which fiery force?",
+      "options": [
+        "Phoenix",
+        "Dark Star",
+        "Inferno",
+        "Nova"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vision has an Infinity Stone set in his forehead. What colour is it?",
+      "options": [
+        "Yellow",
+        "Blue",
+        "Green",
+        "Purple"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose voice did Spider-Man have in the Hindi version of Spider-Man: Homecoming?",
+      "options": [
+        "Tiger Shroff",
+        "Hrithik Roshan",
+        "Varun Dhawan",
+        "Ranveer Singh"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these beats from Endgame",
+      "items": [
+        "Tony is rescued from space",
+        "Scott escapes the Quantum Realm",
+        "The team splits up for the time heist",
+        "Portals open behind Cap"
+      ],
+      "level": "hard",
+      "labels": [
+        "First",
+        "Last"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Black Panther's suit in his solo film can absorb hits and blast the energy back.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In Endgame, Captain America lifts Mjolnir in the final battle against Thanos.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Hawkeye fought alongside the Avengers in Infinity War.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Vin Diesel has recorded Groot's lines in several languages.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In Guardians of the Galaxy, the Nova Corps are based on Sakaar.",
+      "answer": false,
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Tony Stark keeps his identity as Iron Man secret at the end of his first film.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Robert Downey Jr. returned to Marvel in 2024 with a new role. Which one?",
+      "options": [
+        "Doctor Doom",
+        "Mister Sinister",
+        "Kang",
+        "Norman Osborn"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which man carried the shield officially before Sam took it back?",
+      "options": [
+        "John Walker",
+        "Isaiah Bradley",
+        "Clint Barton",
+        "Joaquin Torres"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Endgame has no post-credits scene, but one sound plays at the very end. What is it?",
+      "options": [
+        "Hammering metal",
+        "A pager beeping",
+        "Thunder rolling",
+        "A finger snap"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vormir demands a life for a stone. Which one is kept there?",
+      "options": [
+        "Soul Stone",
+        "Mind Stone",
+        "Power Stone",
+        "Time Stone"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bruce Banner's cousin is a lawyer who turns green. Who is she?",
+      "options": [
+        "Jennifer Walters",
+        "Jessica Jones",
+        "Jane Foster",
+        "Betty Ross"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Harry Styles turns up in the credits of which Marvel film?",
+      "options": [
+        "Eternals",
+        "The Marvels",
+        "Shang-Chi",
+        "Love and Thunder"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Deadpool & Wolverine tricks fans by bringing back Chris Evans as whom?",
+      "options": [
+        "Johnny Storm",
+        "Steve Rogers",
+        "Reed Richards",
+        "Bobby Drake"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Tesseract from the first Avengers film hides which Infinity Stone?",
+      "options": [
+        "Space Stone",
+        "Power Stone",
+        "Mind Stone",
+        "Reality Stone"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Miss Minutes, the TVA's cheerful mascot, is what kind of object?",
+      "options": [
+        "A clock",
+        "A calendar",
+        "A calculator",
+        "An hourglass"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which villain does Ethan Hawke play in Moon Knight?",
+      "options": [
+        "Arthur Harrow",
+        "Alexander Pierce",
+        "Quentin Beck",
+        "Helmut Zemo"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ben Grimm of the Fantastic Four is covered in what?",
+      "options": [
+        "Orange rock",
+        "Green scales",
+        "Silver metal",
+        "Blue ice"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was the first sitcom era WandaVision copied?",
+      "options": [
+        "1950s",
+        "1960s",
+        "1970s",
+        "1980s"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Agatha's mysterious 'Teen' is really which hero?",
+      "options": [
+        "Wiccan",
+        "Speed",
+        "Hulkling",
+        "Kid Loki"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hercules is revealed in Thor: Love and Thunder. Which Ted Lasso star plays him?",
+      "options": [
+        "Brett Goldstein",
+        "Phil Dunster",
+        "Jason Sudeikis",
+        "Nick Mohammed"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who is the villain of Deadpool & Wolverine, twin of Charles Xavier?",
+      "options": [
+        "Cassandra Nova",
+        "Emma Frost",
+        "Jean Grey",
+        "Moira MacTaggert"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose awkward club dance in The Falcon and the Winter Soldier became a meme?",
+      "options": [
+        "Zemo",
+        "Bucky",
+        "Sam",
+        "John Walker"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Farhan Akhtar makes a brief appearance in which Marvel series?",
+      "options": [
+        "Ms. Marvel",
+        "Moon Knight",
+        "Hawkeye",
+        "She-Hulk"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is Loki holding together on his throne at the close of season two?",
+      "options": [
+        "Branches of time",
+        "Infinity Stones",
+        "The Bifrost",
+        "The Nine Realms"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A hammer in a New Mexico crater is the closing tease of which film?",
+      "options": [
+        "Iron Man 2",
+        "Iron Man",
+        "The Incredible Hulk",
+        "Captain America: The First Avenger"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Oscar Isaac wraps up in white bandages to play which Marvel hero?",
+      "options": [
+        "Moon Knight",
+        "White Vision",
+        "Ghost Rider",
+        "Iron Fist"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of that new metal in Brave New World?",
+      "options": [
+        "Adamantium",
+        "Uru",
+        "Vibranium",
+        "Carbonadium"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jet skis are the big love of which TVA analyst in Loki?",
+      "options": [
+        "Mobius",
+        "Casey",
+        "B-15",
+        "Ouroboros"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Captain America gives a lecture on patience after the credits of which film?",
+      "options": [
+        "Spider-Man: Homecoming",
+        "Ant-Man",
+        "Thor: Ragnarok",
+        "Captain America: Civil War"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Winter Soldier is the second film to feature Bucky Barnes.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kamala Khan is the biggest fan of which Avenger?",
+      "options": [
+        "Captain Marvel",
+        "Black Widow",
+        "Scarlet Witch",
+        "Iron Man"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Captain America punched Hitler on the cover of his very first comic.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lucky, a one-eyed dog who loves pizza, belongs to which hero's show?",
+      "options": [
+        "Hawkeye",
+        "She-Hulk",
+        "Jessica Jones",
+        "Loki"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'It was ___ all along.' Which name completes the WandaVision tune?",
+      "options": [
+        "Agatha",
+        "Wanda",
+        "Mephisto",
+        "Monica"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Stan Lee gives Thor an unwanted haircut in which film?",
+      "options": [
+        "Thor: Ragnarok",
+        "Thor",
+        "Thor: The Dark World",
+        "Avengers: Infinity War"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "She-Hulk breaks into Marvel's office to argue with K.E.V.I.N. What is it?",
+      "options": [
+        "An AI robot",
+        "A Skrull",
+        "A vending machine",
+        "A hologram of Hulk"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The new metal fought over in Brave New World is found on which celestial giant?",
+      "options": [
+        "Tiamut",
+        "Arishem",
+        "Ego",
+        "Eson"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Fantastic Four: First Steps, Reed Richards is played by whom?",
+      "options": [
+        "Pedro Pascal",
+        "John Krasinski",
+        "Ioan Gruffudd",
+        "Miles Teller"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shawarma after saving New York. Which film ends with that silent team meal?",
+      "options": [
+        "The Avengers",
+        "Age of Ultron",
+        "Civil War",
+        "Iron Man 3"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does Galactus demand in exchange for sparing Earth in First Steps?",
+      "options": [
+        "Reed and Sue's child",
+        "The Baxter Building",
+        "Johnny's flame",
+        "The Time Stone"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sylvie from Loki is best described as what?",
+      "options": [
+        "A Loki variant",
+        "Loki's daughter",
+        "A TVA judge",
+        "Hela's twin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A planet where people talk by singing appears in The Marvels. Name it.",
+      "options": [
+        "Aladna",
+        "Hala",
+        "Xandar",
+        "Contraxia"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Stan Lee's last filmed MCU cameo that reached cinemas was in Avengers: Endgame.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Baby Groot dances in a pot while someone freezes each time he looks. Who is it?",
+      "options": [
+        "Drax",
+        "Rocket",
+        "Gamora",
+        "Yondu"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bruce Banner is found working as a doctor in which Indian city in The Avengers?",
+      "options": [
+        "Kolkata",
+        "Mumbai",
+        "Varanasi",
+        "Chennai"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nosy neighbour Agnes in WandaVision is played by whom?",
+      "options": [
+        "Kathryn Hahn",
+        "Aubrey Plaza",
+        "Kat Dennings",
+        "Elizabeth Olsen"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In No Way Home, a blind lawyer catches a brick thrown at Peter's window. Name him.",
+      "options": [
+        "Matt Murdock",
+        "Foggy Nelson",
+        "Jeff Walters",
+        "Marc Spector"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Harry Styles plays Eros, who is the brother of which villain?",
+      "options": [
+        "Thanos",
+        "Ronan",
+        "Hela",
+        "Kang"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which schemer, hiring misfits across the MCU, is played by Julia Louis-Dreyfus?",
+      "options": [
+        "Valentina",
+        "Madame Hydra",
+        "Sharon Carter",
+        "Maria Hill"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "President Ross turns into which monster in Captain America: Brave New World?",
+      "options": [
+        "Red Hulk",
+        "Abomination",
+        "Leader",
+        "Grey Hulk"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wanda traps a whole New Jersey town inside her sitcom. What is the town called?",
+      "options": [
+        "Westview",
+        "Eastwick",
+        "Lakeview",
+        "Riverdale"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which planet-eating giant threatens Earth in The Fantastic Four: First Steps?",
+      "options": [
+        "Galactus",
+        "Dormammu",
+        "Arishem",
+        "Ego"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian actor plays Kingo's loyal valet, Karun, in Eternals?",
+      "options": [
+        "Harish Patel",
+        "Anupam Kher",
+        "Paresh Rawal",
+        "Boman Irani"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which agency arrests Loki for messing with the timeline?",
+      "options": [
+        "TVA",
+        "SHIELD",
+        "SWORD",
+        "HYDRA"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Train to Busan hero Ma Dong-seok plays which punching Eternal?",
+      "options": [
+        "Gilgamesh",
+        "Ikaris",
+        "Druig",
+        "Phastos"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nick Fury first mentions the Avenger Initiative after the credits of which film?",
+      "options": [
+        "Iron Man",
+        "Iron Man 2",
+        "Thor",
+        "The Incredible Hulk"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "David Harbour squeezes into a red suit as which Russian super soldier?",
+      "options": [
+        "Red Guardian",
+        "Crimson Dynamo",
+        "Winter Soldier",
+        "Omega Red"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Channing Tatum finally got to play which card-throwing mutant in Deadpool & Wolverine?",
+      "options": [
+        "Gambit",
+        "Nightcrawler",
+        "Bullseye",
+        "Havok"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "WandaVision fans screamed when which X-Men actor turned up as 'Pietro'?",
+      "options": [
+        "Evan Peters",
+        "James McAvoy",
+        "Hugh Jackman",
+        "Tye Sheridan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Bob's dark other half in Thunderbolts*?",
+      "options": [
+        "The Void",
+        "The Shadow",
+        "The Hood",
+        "The Abyss"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the 2025 film, the name Thunderbolts comes from what in Yelena's childhood?",
+      "options": [
+        "Her football team",
+        "Her family dog",
+        "Her school bus",
+        "Her favourite cartoon"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the Infinity War post-credits scene, Fury drops a pager. Whose symbol lights up?",
+      "options": [
+        "Captain Marvel",
+        "Captain America",
+        "Doctor Strange",
+        "Black Panther"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Marvels keep swapping places whenever they do what?",
+      "options": [
+        "Use their powers",
+        "Say a name",
+        "Fall asleep",
+        "Touch each other"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At the end of Thunderbolts*, the team is presented to the press under what name?",
+      "options": [
+        "The New Avengers",
+        "The Defenders",
+        "Dark Avengers",
+        "West Coast Avengers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wesley Snipes surprised cinemas in Deadpool & Wolverine by returning as which hero?",
+      "options": [
+        "Blade",
+        "Luke Cage",
+        "Falcon",
+        "War Machine"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Tom Holland is American in real life.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Aubrey Plaza's Rio Vidal in Agatha All Along turns out to be whom?",
+      "options": [
+        "Death",
+        "Mephisto",
+        "Nightmare",
+        "Hela"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What family heirloom unlocks Kamala Khan's powers on screen?",
+      "options": [
+        "A bangle",
+        "A ring",
+        "A necklace",
+        "An anklet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Moon Knight serves which bird-skulled Egyptian god?",
+      "options": [
+        "Khonshu",
+        "Anubis",
+        "Horus",
+        "Osiris"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At a party in Iron Man, Tony mistakes a man in a robe for which celebrity? It is Stan Lee.",
+      "options": [
+        "Hugh Hefner",
+        "Larry King",
+        "Hulk Hogan",
+        "Clint Eastwood"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Evan Peters is Fox's Quicksilver. Who played the one in Age of Ultron?",
+      "options": [
+        "Aaron Taylor-Johnson",
+        "Sebastian Stan",
+        "Nicholas Hoult",
+        "Tye Sheridan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Silver Surfer in First Steps is Shalla-Bal, played by which Ozark star?",
+      "options": [
+        "Julia Garner",
+        "Laura Linney",
+        "Sofia Hublitz",
+        "Jessica Frances Dukes"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kamala Khan's story is set in which city?",
+      "options": [
+        "Jersey City",
+        "Brooklyn",
+        "Boston",
+        "Chicago"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before Harrison Ford, who played General Ross in the MCU?",
+      "options": [
+        "William Hurt",
+        "Sam Elliott",
+        "Robert Redford",
+        "Tommy Lee Jones"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Iman Vellani was already a huge Marvel fan before she was cast as Kamala Khan.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chris Evans played a different Marvel hero before Captain America. Which one?",
+      "options": [
+        "Human Torch",
+        "Cyclops",
+        "Iceman",
+        "Ghost Rider"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Spider-Man first appeared in a comic called The Avengers.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Echo, the lead of her own Marvel series, first appeared in which show?",
+      "options": [
+        "Hawkeye",
+        "Daredevil",
+        "Ms. Marvel",
+        "Moon Knight"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who plays Kingo, the immortal who becomes a Bollywood star in Eternals?",
+      "options": [
+        "Kumail Nanjiani",
+        "Karan Soni",
+        "Himesh Patel",
+        "Riz Ahmed"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Star-Lord dances through a ruined planet, kicks a rat-like creature and steals an orb. Where is he?",
+      "options": [
+        "Morag",
+        "Xandar",
+        "Vormir",
+        "Knowhere"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At the end of Far From Home, who tells the whole world Spider-Man's real name?",
+      "options": [
+        "Mysterio",
+        "Vulture",
+        "Doctor Octopus",
+        "Nick Fury"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Madisynn, two n's and one y, becomes whose TV buddy in She-Hulk?",
+      "options": [
+        "Wong",
+        "Daredevil",
+        "Abomination",
+        "Hulk"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Goose looks like a pet cat. What is he really?",
+      "options": [
+        "A Flerken",
+        "A Skrull",
+        "A Kree",
+        "A Celestial"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Charlize Theron arrives as Clea right at the end of which film?",
+      "options": [
+        "Doctor Strange in the Multiverse of Madness",
+        "Spider-Man: No Way Home",
+        "Thor: Love and Thunder",
+        "Guardians of the Galaxy Vol. 3"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "X-23 fights beside Wolverine in both Logan and Deadpool & Wolverine. Who plays her?",
+      "options": [
+        "Dafne Keen",
+        "Millie Bobby Brown",
+        "Bella Ramsey",
+        "Isabela Merced"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Doctor Strange gives up which stone to save Tony Stark on Titan?",
+      "options": [
+        "Time Stone",
+        "Mind Stone",
+        "Soul Stone",
+        "Space Stone"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Korean star plays the singing Prince Yan in The Marvels?",
+      "options": [
+        "Park Seo-joon",
+        "Lee Jung-jae",
+        "Ma Dong-seok",
+        "Song Joong-ki"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wilson Fisk is better known by what name?",
+      "options": [
+        "Kingpin",
+        "Hammerhead",
+        "Tombstone",
+        "Bullseye"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which boy-band hit does Deadpool dance to while digging up trouble in the 2024 film?",
+      "options": [
+        "Bye Bye Bye",
+        "Backstreet's Back",
+        "I Want It That Way",
+        "No Strings Attached"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Matt Damon plays an actor on stage in Thor: Ragnarok. Whose role is he acting?",
+      "options": [
+        "Loki",
+        "Thor",
+        "Odin",
+        "Heimdall"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which duck pops up in the Guardians of the Galaxy post-credits scene?",
+      "options": [
+        "Howard",
+        "Donald",
+        "Daffy",
+        "Darkwing"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In the comics, Black Panther arrived before the Falcon did.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who plays the stage version of Hela in Thor: Love and Thunder?",
+      "options": [
+        "Melissa McCarthy",
+        "Rebel Wilson",
+        "Amy Schumer",
+        "Kristen Wiig"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which hero is a gift shop worker with a second personality called Marc?",
+      "options": [
+        "Steven Grant",
+        "Matt Murdock",
+        "Danny Rand",
+        "Dane Whitman"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who was left guarding the Soul Stone, cursed to guide others to it?",
+      "options": [
+        "Red Skull",
+        "Ebony Maw",
+        "The Collector",
+        "Ego"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Hugh Jackman is as short as Wolverine is in the comics.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ke Huy Quan joins Loki season two as which TVA repairman?",
+      "options": [
+        "Ouroboros",
+        "Mobius",
+        "Casey",
+        "Victor Timely"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Yelena keeps teasing Natasha in Black Widow about what?",
+      "options": [
+        "Her landing pose",
+        "Her red hair",
+        "Her accent",
+        "Her driving"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which actress plays Yelena Belova?",
+      "options": [
+        "Florence Pugh",
+        "Hailee Steinfeld",
+        "Kathryn Newton",
+        "Saoirse Ronan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before the Mind Stone reached Vision, it was hidden inside what?",
+      "options": [
+        "Loki's sceptre",
+        "Ultron's core",
+        "Hela's crown",
+        "Ronan's hammer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Yelena's favourite outfit in Black Widow has lots of pockets. What is it?",
+      "options": [
+        "A vest",
+        "A skirt",
+        "A raincoat",
+        "A pair of jeans"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "One Loki variant in the Void is an animal in a horned helmet. Which animal?",
+      "options": [
+        "Alligator",
+        "Goat",
+        "Raven",
+        "Wolf"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fake 80s jingles, Broadway tunes: 'Rogers: The Musical' first appears in which series?",
+      "options": [
+        "Hawkeye",
+        "She-Hulk",
+        "WandaVision",
+        "Loki"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which stone sat on Vision's forehead?",
+      "options": [
+        "Mind Stone",
+        "Soul Stone",
+        "Time Stone",
+        "Reality Stone"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who hands Sam Wilson the Captain America shield in Endgame?",
+      "options": [
+        "Steve Rogers",
+        "Bucky Barnes",
+        "Nick Fury",
+        "Peggy Carter"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Put these Infinity Stones in the order Thanos gets them in Infinity War",
+      "items": [
+        "Power",
+        "Space",
+        "Reality",
+        "Soul",
+        "Time"
+      ],
+      "level": "hard",
+      "labels": [
+        "First",
+        "Last"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "H.E.R.B.I.E. in First Steps is what?",
+      "options": [
+        "A family robot",
+        "A talking car",
+        "A space monkey",
+        "A smart fridge"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Hulk was grey in his very first comic.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kamala is pulled back to which historic event in Ms. Marvel?",
+      "options": [
+        "The Partition of 1947",
+        "The Revolt of 1857",
+        "The Salt March",
+        "The 1971 war"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Bob' in Thunderbolts* gains godlike power as whom?",
+      "options": [
+        "Sentry",
+        "Hyperion",
+        "Nova",
+        "Wonder Man"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Iron Man was the first Marvel superhero to appear in comics.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A giant ant plays the drums at the end of which film?",
+      "options": [
+        "Ant-Man and the Wasp",
+        "Ant-Man",
+        "Quantumania",
+        "Avengers: Endgame"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Ms. Marvel, Fawad Khan plays Hasan. How is he related to Kamala?",
+      "options": [
+        "Great-grandfather",
+        "Grandfather",
+        "Uncle",
+        "Father"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Aether is the liquid form of which Infinity Stone?",
+      "options": [
+        "Reality Stone",
+        "Space Stone",
+        "Soul Stone",
+        "Power Stone"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A delivery man asks for 'Tony Stank'. Who played him?",
+      "options": [
+        "Stan Lee",
+        "Jon Favreau",
+        "Joe Russo",
+        "Taika Waititi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dopinder, the Deadpool franchise's taxi driver, is played by whom?",
+      "options": [
+        "Karan Soni",
+        "Kumail Nanjiani",
+        "Kal Penn",
+        "Dev Patel"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Eternals is directed by a Best Director Oscar winner. Who?",
+      "options": [
+        "Chloe Zhao",
+        "Kathryn Bigelow",
+        "Jane Campion",
+        "Greta Gerwig"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Daredevil's home patch of New York is called what?",
+      "options": [
+        "Hell's Kitchen",
+        "Harlem",
+        "Queens",
+        "Brooklyn Heights"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Edward Norton played Bruce Banner in The Avengers.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Riri Williams, or Ironheart, debuted in which film?",
+      "options": [
+        "Wakanda Forever",
+        "The Marvels",
+        "Eternals",
+        "Quantumania"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which hero first joined the MCU in Captain America: Civil War, swinging in to grab a shield?",
+      "options": [
+        "Spider-Man",
+        "Black Panther",
+        "Ant-Man",
+        "Vision"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who does the spell make everyone forget at the end of No Way Home?",
+      "options": [
+        "Peter Parker",
+        "Doctor Strange",
+        "Harry Osborn",
+        "May Parker"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sherlock on TV and Sorcerer in cinema. Which actor?",
+      "options": [
+        "Benedict Cumberbatch",
+        "Robert Downey Jr.",
+        "Martin Freeman",
+        "Tom Hiddleston"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who is stuck in the Quantum Realm when the snap happens?",
+      "options": [
+        "Scott Lang",
+        "Hope van Dyne",
+        "Hank Pym",
+        "Janet van Dyne"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "order",
+      "prompt": "Arrange these Thor films by release",
+      "items": [
+        "Thor",
+        "The Dark World",
+        "Ragnarok",
+        "Love and Thunder"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which MCU star is known for spilling film secrets by accident?",
+      "options": [
+        "Tom Holland",
+        "Chris Evans",
+        "Paul Rudd",
+        "Jeremy Renner"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A creature chews the wires and frees Scott Lang in Endgame. Which animal?",
+      "options": [
+        "A rat",
+        "A squirrel",
+        "A cat",
+        "A raccoon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sam tells Steve to hear one Marvin Gaye album to catch up on what he missed. Which?",
+      "options": [
+        "Trouble Man",
+        "What's Going On",
+        "Let's Get It On",
+        "Here, My Dear"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Irrfan Khan played Dr Ratha in which superhero film?",
+      "options": [
+        "The Amazing Spider-Man",
+        "Spider-Man 3",
+        "Iron Man 3",
+        "Doctor Strange"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Happy Hogan is played by the man who directed Iron Man. Who?",
+      "options": [
+        "Jon Favreau",
+        "Joss Whedon",
+        "Shane Black",
+        "Joe Johnston"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these by when the story happens",
+      "items": [
+        "Steve gets the serum",
+        "Fury meets Carol",
+        "Loki invades New York",
+        "Thanos snaps"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rock creature Korg is voiced by which filmmaker?",
+      "options": [
+        "Taika Waititi",
+        "James Gunn",
+        "Ryan Coogler",
+        "Sam Raimi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pom Klementieff plays which antennae-wearing Guardian?",
+      "options": [
+        "Mantis",
+        "Nebula",
+        "Gamora",
+        "Ayesha"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Thor's hammer in the MCU is made from vibranium.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Natalie Portman's Jane Foster takes up which weapon in Love and Thunder?",
+      "options": [
+        "Mjolnir",
+        "Stormbreaker",
+        "Gungnir",
+        "Dragonfang"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Black Panther was nominated for the Best Picture Oscar.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mumbattan is home to which version of Spider-Man?",
+      "options": [
+        "Pavitr Prabhakar",
+        "Miguel O'Hara",
+        "Miles Morales",
+        "Hobie Brown"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tom Hiddleston first auditioned for which role before getting Loki?",
+      "options": [
+        "Thor",
+        "Hawkeye",
+        "Captain America",
+        "Heimdall"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ned Leeds is the best friend of which hero?",
+      "options": [
+        "Spider-Man",
+        "Ant-Man",
+        "Ms. Marvel",
+        "Hawkeye"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Everyone fails to lift Thor's hammer at the party, but whose try makes it budge?",
+      "options": [
+        "Steve Rogers",
+        "Tony Stark",
+        "Bruce Banner",
+        "Clint Barton"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Oscar winner is the villain Obadiah Stane in Iron Man?",
+      "options": [
+        "Jeff Bridges",
+        "Ben Kingsley",
+        "Mickey Rourke",
+        "Sam Rockwell"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'He may have been your father, boy, but he wasn't your daddy.' Who says it?",
+      "options": [
+        "Yondu",
+        "Ego",
+        "Kraglin",
+        "Drax"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which actress plays Thor's sister Hela?",
+      "options": [
+        "Cate Blanchett",
+        "Tilda Swinton",
+        "Eva Green",
+        "Angelina Jolie"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Thanos comes from which home world?",
+      "options": [
+        "Titan",
+        "Hala",
+        "Xandar",
+        "Sakaar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Groot's full vocabulary, most of the time, is just three words.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cricketer voiced Pavitr Prabhakar in the Hindi and Punjabi versions of Across the Spider-Verse?",
+      "options": [
+        "Shubman Gill",
+        "Virat Kohli",
+        "Rishabh Pant",
+        "Shikhar Dhawan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'He's a friend from work!' Thor shouts this about whom?",
+      "options": [
+        "Hulk",
+        "Loki",
+        "Valkyrie",
+        "Korg"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How did Nick Fury lose his eye?",
+      "options": [
+        "A Flerken scratch",
+        "A Hydra bullet",
+        "A Skrull knife",
+        "A car crash"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The big hero fight in Civil War happens at an airport in which country?",
+      "options": [
+        "Germany",
+        "Austria",
+        "Romania",
+        "Nigeria"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'On your left' is a running joke between Steve and whom?",
+      "options": [
+        "Sam Wilson",
+        "Bucky Barnes",
+        "Tony Stark",
+        "Scott Lang"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Carol Danvers crashes through the roof of which kind of shop?",
+      "options": [
+        "A video rental store",
+        "A record shop",
+        "A toy store",
+        "A pizza place"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Wakanda ___' Which word completes the salute?",
+      "options": [
+        "Forever",
+        "Rises",
+        "Always",
+        "United"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Grandmaster hosts gladiator fights on which junk planet?",
+      "options": [
+        "Sakaar",
+        "Knowhere",
+        "Morag",
+        "Titan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Hail Hydra' in the Endgame lift scene is whispered by whom?",
+      "options": [
+        "Captain America",
+        "Black Widow",
+        "Agent Sitwell",
+        "Loki"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mjolnir is crushed by one hand in Thor: Ragnarok. Whose?",
+      "options": [
+        "Hela's",
+        "Surtur's",
+        "Hulk's",
+        "Loki's"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ultron tries to destroy the world by lifting and dropping a city. In which country?",
+      "options": [
+        "Sokovia",
+        "Latveria",
+        "Wakanda",
+        "Symkaria"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wolverine's claws are coated in which metal?",
+      "options": [
+        "Adamantium",
+        "Vibranium",
+        "Uru",
+        "Titanium"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "E.D.I.T.H. are Tony's gift glasses. What does the name stand for?",
+      "options": [
+        "Even Dead, I'm The Hero",
+        "Every Day I Try Harder",
+        "Earth's Defence In Tony's Hands",
+        "Even Danger Isn't Too Hard"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Karen Gillan shaved her head to play whom?",
+      "options": [
+        "Nebula",
+        "Ayesha",
+        "Okoye",
+        "Ancient One"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which adopted daughters of Thanos are always at odds?",
+      "options": [
+        "Gamora and Nebula",
+        "Hela and Sylvie",
+        "Mantis and Nebula",
+        "Gamora and Proxima"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Peter Quill names his ship after an American actress. What is it called?",
+      "options": [
+        "Milano",
+        "Benatar",
+        "Monroe",
+        "Farrah"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pavitr gets annoyed when Miles uses which doubled-up phrase?",
+      "options": [
+        "Chai tea",
+        "Naan bread",
+        "ATM machine",
+        "Lassi drink"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Christian Bale left Gotham to play which god-hating killer?",
+      "options": [
+        "Gorr",
+        "Malekith",
+        "Kurse",
+        "Ronan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which toy train character towers over a child's room fight in Ant-Man?",
+      "options": [
+        "Thomas",
+        "Percy",
+        "Gordon",
+        "Chuggington"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A broken-handed surgeon walks into Kamar-Taj. Who is he?",
+      "options": [
+        "Stephen Strange",
+        "Bruce Banner",
+        "Hank Pym",
+        "Christine Palmer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Knowhere is a mining colony built inside what?",
+      "options": [
+        "A Celestial's head",
+        "A dead star",
+        "A crashed ship",
+        "A hollow moon"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Dormammu, I've come to bargain.' What trick makes this work?",
+      "options": [
+        "A time loop",
+        "A mirror maze",
+        "A truth spell",
+        "A body swap"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Andrew Garfield's Spider-Man saves whom from a fall in No Way Home?",
+      "options": [
+        "MJ",
+        "Ned",
+        "May",
+        "Gwen"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Endgame, what has Thanos hung up like a scarecrow on his farm?",
+      "options": [
+        "His armour",
+        "His sword",
+        "His cape",
+        "His gauntlet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ant-Man's motormouth friend Luis is played by whom?",
+      "options": [
+        "Michael Pena",
+        "Oscar Isaac",
+        "Diego Luna",
+        "Pedro Pascal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ian McKellen's Magneto and Patrick Stewart's Xavier love playing which game?",
+      "options": [
+        "Chess",
+        "Poker",
+        "Bridge",
+        "Backgammon"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who rules the underwater kingdom of Talokan?",
+      "options": [
+        "Namor",
+        "Attuma",
+        "Triton",
+        "M'Baku"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Alexander Pierce, secretly Hydra, is played by which Hollywood legend?",
+      "options": [
+        "Robert Redford",
+        "Michael Douglas",
+        "Al Pacino",
+        "Jeff Bridges"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "order",
+      "prompt": "Release order: put these MCU films in the right sequence",
+      "items": [
+        "Iron Man",
+        "Thor",
+        "The Avengers",
+        "Ant-Man"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Namor flies using wings on which part of his body?",
+      "options": [
+        "Ankles",
+        "Wrists",
+        "Back",
+        "Shoulders"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which villain does James Spader voice in the Avengers series?",
+      "options": [
+        "Ultron",
+        "Thanos",
+        "Dormammu",
+        "Ego"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cosmo, the telekinetic dog of Knowhere, comes from which space programme?",
+      "options": [
+        "Soviet",
+        "American",
+        "Chinese",
+        "Indian"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'You know, I'm something of a scientist myself.' Whose famous line?",
+      "options": [
+        "Norman Osborn",
+        "Otto Octavius",
+        "Curt Connors",
+        "Bruce Banner"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'I am inevitable.' Who says it?",
+      "options": [
+        "Thanos",
+        "Ultron",
+        "Galactus",
+        "Hela"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which AI takes over in Tony's helmet after J.A.R.V.I.S.?",
+      "options": [
+        "F.R.I.D.A.Y.",
+        "E.D.I.T.H.",
+        "K.A.R.E.N.",
+        "H.O.M.E.R."
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of Thanos's followers tortures Doctor Strange with floating needles?",
+      "options": [
+        "Ebony Maw",
+        "Cull Obsidian",
+        "Corvus Glaive",
+        "Proxima Midnight"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Agent Coulson's treasured set of vintage trading cards shows whom?",
+      "options": [
+        "Captain America",
+        "Bucky Barnes",
+        "Peggy Carter",
+        "Howling Commandos"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The heart-shaped herb gives power to which hero?",
+      "options": [
+        "Black Panther",
+        "Iron Fist",
+        "Moon Knight",
+        "Namor"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Doctor Octopus in No Way Home first fought which actor's Spider-Man?",
+      "options": [
+        "Tobey Maguire",
+        "Andrew Garfield",
+        "Tom Holland",
+        "Nicholas Hammond"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which day does Steve promise Peggy to meet her at the Stork Club?",
+      "options": [
+        "Saturday",
+        "Friday",
+        "Sunday",
+        "New Year's Eve"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Drax is played by a former WWE wrestler.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Loki is Odin's biological son.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Drax believes he can become invisible by doing what?",
+      "options": [
+        "Standing very still",
+        "Holding his breath",
+        "Closing his eyes",
+        "Painting himself blue"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mantis and Drax kidnap which Hollywood actor as a Christmas gift for Quill?",
+      "options": [
+        "Kevin Bacon",
+        "David Hasselhoff",
+        "Patrick Swayze",
+        "Tom Selleck"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who calls Rocket 'Rabbit' throughout Infinity War?",
+      "options": [
+        "Thor",
+        "Drax",
+        "Star-Lord",
+        "Tony Stark"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gollum star Andy Serkis plays which arms dealer in Black Panther?",
+      "options": [
+        "Ulysses Klaue",
+        "Everett Ross",
+        "Justin Hammer",
+        "Aldrich Killian"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vibranium built up Wakanda. How did it reach Earth?",
+      "options": [
+        "A meteorite",
+        "A volcano",
+        "A Kree ship",
+        "An Asgardian gift"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who plays Killmonger in Black Panther?",
+      "options": [
+        "Michael B. Jordan",
+        "Daniel Kaluuya",
+        "Winston Duke",
+        "Jonathan Majors"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Endgame, which hero finally wields Mjolnir against Thanos?",
+      "options": [
+        "Captain America",
+        "Captain Marvel",
+        "Star-Lord",
+        "Black Panther"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Phase Four order: line up these releases",
+      "items": [
+        "Black Widow",
+        "Shang-Chi",
+        "Eternals",
+        "No Way Home"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Zoe Saldana, Karen Gillan, Dave Bautista. Which film series brought them together?",
+      "options": [
+        "Guardians of the Galaxy",
+        "The Avengers",
+        "Ant-Man",
+        "Black Panther"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The 2008 film The Incredible Hulk starred Mark Ruffalo.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which two MCU stars both played Sherlock Holmes elsewhere?",
+      "options": [
+        "Downey Jr. and Cumberbatch",
+        "Hiddleston and Holland",
+        "Ruffalo and Evans",
+        "Freeman and Bettany"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Robert Downey Jr. won an Oscar for playing Tony Stark.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Screaming goats pull the boat in which Marvel film?",
+      "options": [
+        "Thor: Love and Thunder",
+        "Thor: Ragnarok",
+        "Guardians Vol. 3",
+        "Eternals"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Peter Parker's school trip in Far From Home includes Venice.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Spider-Man villain is Liz's dad in Homecoming?",
+      "options": [
+        "Vulture",
+        "Shocker",
+        "Scorpion",
+        "Lizard"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why does Tony attack Bucky at the end of Civil War?",
+      "options": [
+        "He killed Tony's parents",
+        "He burned Tony's lab",
+        "He stole a suit",
+        "He betrayed Rhodey"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Loki was born a Frost Giant.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'I am Iron Man' ends the first Iron Man film. Where is Tony when he says it?",
+      "options": [
+        "At a press conference",
+        "In a courtroom",
+        "On a talk show",
+        "At an army base"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'You didn't see that coming?' Which speedster says this?",
+      "options": [
+        "Quicksilver",
+        "The Flash",
+        "Makkari",
+        "Ghost"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Skrulls worry everyone because they can do what?",
+      "options": [
+        "Change shape",
+        "Read minds",
+        "Stop time",
+        "Turn invisible"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Peter Dinklage plays which giant dwarf in Infinity War?",
+      "options": [
+        "Eitri",
+        "Volstagg",
+        "Korg",
+        "Surtur"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "order",
+      "prompt": "Sort these Tom Holland outings",
+      "items": [
+        "Civil War",
+        "Homecoming",
+        "Infinity War",
+        "Far From Home"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who among these was dusted by Thanos's snap?",
+      "options": [
+        "Bucky Barnes",
+        "James Rhodes",
+        "Bruce Banner",
+        "Okoye"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which hero has a father named Wenwu?",
+      "options": [
+        "Shang-Chi",
+        "Shuri",
+        "Kate Bishop",
+        "Namor"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Thanos first appears on screen in Avengers: Age of Ultron.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Venom is always hungry. Apart from brains, which treat does he crave?",
+      "options": [
+        "Chocolate",
+        "Ice cream",
+        "Doughnuts",
+        "Marshmallows"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Bring me Thanos!' Thor lands in Wakanda with whom?",
+      "options": [
+        "Rocket and Groot",
+        "Drax and Mantis",
+        "Hulk and Loki",
+        "Star-Lord and Gamora"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which role did Don Cheadle take over from Terrence Howard?",
+      "options": [
+        "War Machine",
+        "Falcon",
+        "Nick Fury",
+        "Heimdall"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Trevor Slattery is a failed actor who pretended to be whom?",
+      "options": [
+        "The Mandarin",
+        "Whiplash",
+        "Kang",
+        "The Ancient One"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these were snapped away in Infinity War. Who survived?",
+      "options": [
+        "Rocket",
+        "Groot",
+        "Drax",
+        "Mantis"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chris Hemsworth's daughter shares her first name with which country?",
+      "options": [
+        "India",
+        "Kenya",
+        "Jordan",
+        "Georgia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Peter Quill's Walkman mixtape in the first Guardians film has what title?",
+      "options": [
+        "Awesome Mix Vol. 1",
+        "Star Hits Vol. 1",
+        "Groovy Mix Vol. 1",
+        "Quill's Best Vol. 1"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Smallest to biggest: rank these Marvel folk by usual size",
+      "items": [
+        "Ant-Man shrunk",
+        "Rocket",
+        "Hulk",
+        "Galactus"
+      ],
+      "level": "medium",
+      "labels": [
+        "Smallest",
+        "Biggest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who does Wong fight in a cage in Shang-Chi?",
+      "options": [
+        "Abomination",
+        "Hulk",
+        "Razor Fist",
+        "Death Dealer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Martin Freeman of Sherlock fame plays whom in Black Panther?",
+      "options": [
+        "Everett Ross",
+        "Ulysses Klaue",
+        "Phil Coulson",
+        "Jimmy Woo"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Captain America's shield is made of adamantium in the MCU.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these are Skrulls and one is a Kree. Spot the Kree.",
+      "options": [
+        "Ronan",
+        "Talos",
+        "Soren",
+        "G'iah"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Peter's pal Ned happily calls himself what?",
+      "options": [
+        "The guy in the chair",
+        "The man in the van",
+        "The brains of the web",
+        "The voice in the ear"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Morgan Stark asks Happy Hogan for which food in Endgame?",
+      "options": [
+        "Cheeseburgers",
+        "Pancakes",
+        "Doughnuts",
+        "Pizza"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Faceless furry Morris in Shang-Chi is best friends with whom?",
+      "options": [
+        "Trevor Slattery",
+        "Katy",
+        "Wong",
+        "Xialing"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the one who is NOT an original Avenger from the 2012 film.",
+      "options": [
+        "Vision",
+        "Hawkeye",
+        "Thor",
+        "Black Widow"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Black Widow and Hawkeye have both gone to Vormir together.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which creature was Rocket's sweet otter friend in Guardians Vol. 3?",
+      "options": [
+        "Lylla",
+        "Floor",
+        "Teefs",
+        "Cosmo"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Awkwafina's Katy works what job at the start of Shang-Chi?",
+      "options": [
+        "Valet parking",
+        "Bus driving",
+        "Dog walking",
+        "Pizza delivery"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which X-Men leader is known as Professor X?",
+      "options": [
+        "Charles Xavier",
+        "Erik Lehnsherr",
+        "Scott Summers",
+        "Hank McCoy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Peggy and Steve finally share what in the last scene of Endgame?",
+      "options": [
+        "A dance",
+        "A dinner",
+        "A train ride",
+        "A milkshake"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Stephen Strange travels to which city to find Kamar-Taj?",
+      "options": [
+        "Kathmandu",
+        "Lhasa",
+        "Thimphu",
+        "Dharamshala"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kurt Russell plays a living planet. What is he called?",
+      "options": [
+        "Ego",
+        "Eson",
+        "Mogo",
+        "Arishem"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The High Evolutionary is the cruel villain of which film?",
+      "options": [
+        "Guardians of the Galaxy Vol. 3",
+        "Thor: Love and Thunder",
+        "Eternals",
+        "The Marvels"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Doctor Strange's fussy red garment has a mind of its own. What is it?",
+      "options": [
+        "The Cloak of Levitation",
+        "The Scarf of Shadows",
+        "The Robe of Vishanti",
+        "The Shawl of Agamotto"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which music star made a Marvel Anthem for Indian fans before Avengers: Endgame?",
+      "options": [
+        "A.R. Rahman",
+        "Pritam",
+        "Vishal Dadlani",
+        "Anirudh Ravichander"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'I can do this all day.' Whose line is this?",
+      "options": [
+        "Steve Rogers",
+        "Clint Barton",
+        "Peter Quill",
+        "Sam Wilson"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shuri asks T'Challa 'What are those?' about what?",
+      "options": [
+        "His sandals",
+        "His claws",
+        "His car",
+        "His necklace"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Venom's human host Eddie Brock is played by whom?",
+      "options": [
+        "Tom Hardy",
+        "Woody Harrelson",
+        "Riz Ahmed",
+        "Jared Leto"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gorr's adopted-by-Thor daughter in Love and Thunder is played by whose real child?",
+      "options": [
+        "Chris Hemsworth",
+        "Christian Bale",
+        "Taika Waititi",
+        "Natalie Portman"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Paul Rudd's Scott Lang once worked at which ice cream chain?",
+      "options": [
+        "Baskin-Robbins",
+        "Dairy Queen",
+        "Haagen-Dazs",
+        "Cold Stone"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Led Zeppelin track roars over Thor's battles in Ragnarok. Which one?",
+      "options": [
+        "Immigrant Song",
+        "Kashmir",
+        "Black Dog",
+        "Whole Lotta Love"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hawkeye's secret in Age of Ultron shocks the team. What is it?",
+      "options": [
+        "He has a family",
+        "He is a Hydra spy",
+        "He is colour-blind",
+        "He is a Skrull"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before J.A.R.V.I.S. became Vision, he was only a voice. Whose?",
+      "options": [
+        "Paul Bettany",
+        "James Spader",
+        "Benedict Cumberbatch",
+        "Tom Hiddleston"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On Titan, Strange looks at 14,000,605 futures. In how many do the heroes win?",
+      "options": [
+        "One",
+        "Two",
+        "Seven",
+        "Fourteen"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Which hero debuted first in comics? Earliest first",
+      "items": [
+        "Captain America",
+        "Spider-Man",
+        "Black Panther",
+        "Deadpool"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who supplies the handle of Thor's axe Stormbreaker?",
+      "options": [
+        "Groot",
+        "Eitri",
+        "Rocket",
+        "Heimdall"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which actor links Batman, Birdman and Vulture?",
+      "options": [
+        "Michael Keaton",
+        "Val Kilmer",
+        "George Clooney",
+        "Christian Bale"
+      ],
+      "level": "medium"
+    }
+  ]
+}

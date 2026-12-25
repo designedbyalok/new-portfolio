@@ -1,0 +1,2782 @@
+{
+  "id": "goa",
+  "title": "Goa",
+  "category": "India",
+  "color": "#35c9b1",
+  "intro": "Beaches, balcaos, bebinca and big history: how well do you really know Goa?",
+  "landscape": true,
+  "examples": [
+    [
+      "What is the capital of Goa?",
+      "Panaji"
+    ],
+    [
+      "Which sea do Goan beaches face?",
+      "Arabian Sea"
+    ],
+    [
+      "What fruit, along with coconut palms, gives us feni?",
+      "Cashew apple"
+    ]
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Goa",
+    "https://en.wikipedia.org/wiki/Goan_cuisine",
+    "https://en.wikipedia.org/wiki/Churches_and_convents_of_Goa",
+    "https://goatourism.gov.in/",
+    "https://en.wikipedia.org/wiki/Annexation_of_Goa"
+  ],
+  "keywords": [
+    "goa",
+    "panjim",
+    "beaches",
+    "konkani",
+    "feni",
+    "portuguese"
+  ],
+  "cover": "art/goa.webp",
+  "credit": "Side Elevation of Basilica of Bom Jesus.jpg by iMahesh (CC BY-SA 4.0)",
+  "questions": [
+    {
+      "kind": "choice",
+      "prompt": "Which Goan fort did the Dil Chahta Hai trio sit on, staring at the sea?",
+      "options": [
+        "Chapora",
+        "Aguada",
+        "Reis Magos",
+        "Tiracol"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Susegad describes what kind of Goan mood?",
+      "options": [
+        "Relaxed and content",
+        "Angry and impatient",
+        "Homesick",
+        "Madly in love"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Feni comes from cashew apples or the sap of which tree?",
+      "options": [
+        "Coconut palm",
+        "Date palm",
+        "Jackfruit",
+        "Mahua"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose remains rest in a silver casket inside the Basilica of Bom Jesus?",
+      "options": [
+        "St Francis Xavier",
+        "St Anthony",
+        "St Cajetan",
+        "St Thomas"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "19 December is a big day in Goa. What does it mark?",
+      "options": [
+        "Liberation from Portugal",
+        "Full statehood",
+        "The Opinion Poll",
+        "Arrival of Vasco da Gama"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the beach that is NOT in North Goa.",
+      "options": [
+        "Palolem",
+        "Vagator",
+        "Arambol",
+        "Candolim"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Layers of egg yolk, coconut milk and ghee, baked one at a time. Which Goan dessert?",
+      "options": [
+        "Bebinca",
+        "Dodol",
+        "Serradura",
+        "Neureos"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Portuguese word for water hides in the name of which Goan fort?",
+      "options": [
+        "Aguada",
+        "Chapora",
+        "Corjuem",
+        "Cabo de Rama"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dudhsagar Falls gets its name from what white liquid?",
+      "options": [
+        "Milk",
+        "Coconut water",
+        "Buttermilk",
+        "Toddy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "King Momo rules Goa during which celebration?",
+      "options": [
+        "Carnival",
+        "Shigmo",
+        "Sao Joao",
+        "Bonderam"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At Sao Joao in June, what do merrymakers famously jump into?",
+      "options": [
+        "Village wells",
+        "Mud pits",
+        "Bonfires",
+        "Salt pans"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vindaloo's Portuguese ancestor was meat marinated in garlic and what?",
+      "options": [
+        "Wine or wine vinegar",
+        "Olive oil and lemon",
+        "Coconut and jaggery",
+        "Beer and mustard"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which river does Panaji sit beside?",
+      "options": [
+        "Mandovi",
+        "Zuari",
+        "Chapora",
+        "Sal"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Panjim's colourful Latin Quarter, full of old Portuguese-style homes, is called what?",
+      "options": [
+        "Fontainhas",
+        "Miramar",
+        "Altinho",
+        "Campal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was the operation that ended Portuguese rule in Goa called?",
+      "options": [
+        "Operation Vijay",
+        "Operation Meghdoot",
+        "Operation Polo",
+        "Operation Cactus"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Olive Ridley turtles come ashore to nest at which North Goa beach?",
+      "options": [
+        "Morjim",
+        "Baga",
+        "Anjuna",
+        "Sinquerim"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these beaches from north to south",
+      "items": [
+        "Arambol",
+        "Baga",
+        "Colva",
+        "Palolem"
+      ],
+      "level": "hard",
+      "labels": [
+        "Northernmost",
+        "Southernmost"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Zombies crash a rave on an island near Goa. Name the Saif Ali Khan film.",
+      "options": [
+        "Go Goa Gone",
+        "Finding Fanny",
+        "Bombay to Goa",
+        "Phantom"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Goan poder arrives on a bicycle, honking a horn. What does he sell?",
+      "options": [
+        "Bread",
+        "Fish",
+        "Toddy",
+        "Ice cream"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before Panaji took over, the capital sat at which now quiet riverside town?",
+      "options": [
+        "Old Goa",
+        "Margao",
+        "Ponda",
+        "Mapusa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which sultanate held Goa when Afonso de Albuquerque captured it in 1510?",
+      "options": [
+        "Bijapur",
+        "Ahmednagar",
+        "Golconda",
+        "Bidar"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Portuguese rule in Goa lasted longer than British rule in India.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Anjuna's famous weekly flea market is held on which day?",
+      "options": [
+        "Wednesday",
+        "Friday",
+        "Saturday",
+        "Monday"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A bright green Goan chicken dish with roots in Portuguese Africa. What is it?",
+      "options": [
+        "Cafreal",
+        "Xacuti",
+        "Vindaloo",
+        "Ambot tik"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cartoonist's village scenes and crowded bars define Goa on posters and mugs?",
+      "options": [
+        "Mario Miranda",
+        "R. K. Laxman",
+        "Abu Abraham",
+        "Sudhir Dar"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dev borem korum, mog, susegad. Which language are these Goan words from?",
+      "options": [
+        "Konkani",
+        "Marathi",
+        "Tulu",
+        "Portuguese"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ask for a 'pilot' in Goa and what turns up?",
+      "options": [
+        "A motorcycle taxi",
+        "A boat captain",
+        "A trek guide",
+        "A bus conductor"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which wildlife claim to fame belongs to Goa's Chorao island?",
+      "options": [
+        "A bird sanctuary in mangroves",
+        "A lion safari",
+        "A crocodile farm",
+        "A tiger reserve"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Voyager spacecraft carry a song by which Goa-born singer?",
+      "options": [
+        "Kesarbai Kerkar",
+        "Lata Mangeshkar",
+        "Kishori Amonkar",
+        "Lorna Cordeiro"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which purple-red souring fruit colours a glass of sol kadhi?",
+      "options": [
+        "Kokum",
+        "Tamarind",
+        "Jamun",
+        "Pomegranate"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before Aguada became a heritage attraction, its lower fort served as what?",
+      "options": [
+        "A jail",
+        "A casino",
+        "A mint",
+        "A hospital"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 1967 Goans voted on whether to merge with which neighbour?",
+      "options": [
+        "Maharashtra",
+        "Karnataka",
+        "Gujarat",
+        "Kerala"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Goa became a full state in 1961, right after liberation.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How does Goa rank among Indian states by area?",
+      "options": [
+        "Smallest",
+        "Second smallest",
+        "Third smallest",
+        "Fourth smallest"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shah Rukh Khan plays a beach-loving therapist in Goa in which film?",
+      "options": [
+        "Dear Zindagi",
+        "Kabhi Haan Kabhi Naa",
+        "Josh",
+        "Chennai Express"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Finish the Konkani thank you: Dev borem ...",
+      "options": [
+        "Korum",
+        "Asundi",
+        "Mhunta",
+        "Vetam"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dona Paula's sea-facing Cabo palace is now whose residence?",
+      "options": [
+        "The Governor",
+        "The Chief Minister",
+        "The Navy chief",
+        "The Archbishop"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do giant Narkasur effigies burned across Goa welcome?",
+      "options": [
+        "Diwali",
+        "Holi",
+        "Dussehra",
+        "Ganesh Chaturthi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which festival has villagers of Marcel rolling joyfully in mud?",
+      "options": [
+        "Chikal Kalo",
+        "Shigmo",
+        "Sangodd",
+        "Zagor"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bonderam on Divar island is known for a mock battle over what?",
+      "options": [
+        "Flags",
+        "Boats",
+        "Coconuts",
+        "Bulls"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Goa's bus corporation, Kadamba, is named after what?",
+      "options": [
+        "A royal dynasty",
+        "A river",
+        "A hill fort",
+        "A freedom fighter"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Goa's third district was notified on the last day of 2025. What is it called?",
+      "options": [
+        "Kushavati",
+        "Gomantak",
+        "Zuari",
+        "Mhadei"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which South Goa beach, a neat crescent near Canacona, is known for silent headphone parties?",
+      "options": [
+        "Palolem",
+        "Colva",
+        "Miramar",
+        "Bogmalo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vinegary, spicy pickle-like prawns, eaten a spoon at a time. Name the dish.",
+      "options": [
+        "Balchao",
+        "Caldine",
+        "Kismur",
+        "Xacuti"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Urrak is best described as what?",
+      "options": [
+        "First distillation of cashew juice",
+        "Aged coconut feni",
+        "Fermented rice beer",
+        "Spiced palm toddy"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "IFFI found a permanent home in Goa in 2004. What does the I at the end stand for?",
+      "options": [
+        "India",
+        "International",
+        "Institute",
+        "Industry"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Hindu spring festival fills Goa's streets with floats and folk dancers?",
+      "options": [
+        "Shigmo",
+        "Onam",
+        "Bihu",
+        "Baisakhi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which two states share land borders with Goa?",
+      "options": [
+        "Maharashtra and Karnataka",
+        "Karnataka and Kerala",
+        "Maharashtra and Gujarat",
+        "Maharashtra and Telangana"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lohia's 1946 speech for civil liberties in Goa was made in which town?",
+      "options": [
+        "Margao",
+        "Mapusa",
+        "Ponda",
+        "Vasco"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Panjim's 18th June Road honours a 1946 event led by whom?",
+      "options": [
+        "Ram Manohar Lohia",
+        "Jawaharlal Nehru",
+        "Subhas Chandra Bose",
+        "Dayanand Bandodkar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Name the Chief Minister of Goa who became India's Defence Minister in 2014.",
+      "options": [
+        "Manohar Parrikar",
+        "Pratapsingh Rane",
+        "Digambar Kamat",
+        "Laxmikant Parsekar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "White zigzag stairs climb to Panjim's most photographed church. Who is it dedicated to?",
+      "options": [
+        "Mother Mary",
+        "St Catherine",
+        "St Cajetan",
+        "St Anthony"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Se Cathedral looks lopsided today. Why?",
+      "options": [
+        "One bell tower collapsed",
+        "Its dome was never built",
+        "A cannonball hit it",
+        "The ground sank"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Basilica of Bom Jesus is bare reddish stone outside. Which stone?",
+      "options": [
+        "Laterite",
+        "Marble",
+        "Granite",
+        "Slate"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chicken Xacuti gets its nutty depth from roasted spices and what else?",
+      "options": [
+        "Coconut",
+        "Cashew butter",
+        "Peanuts",
+        "Yogurt"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Goan pao with a pocket, dusted in wheat bran. What is it called?",
+      "options": [
+        "Poi",
+        "Undo",
+        "Katro",
+        "Sanna"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Goan bread is shaped like a bangle and good for dunking in tea?",
+      "options": [
+        "Kankon",
+        "Poi",
+        "Undo",
+        "Katre pao"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Goa's two airports are at Dabolim and where else?",
+      "options": [
+        "Mopa",
+        "Ponda",
+        "Mapusa",
+        "Canacona"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dabolim airport shares its runway with which service?",
+      "options": [
+        "Indian Navy",
+        "Indian Air Force",
+        "Coast Guard Academy",
+        "BSF"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ajay Devgn's Drishyam family lives in which fictional Goan place?",
+      "options": [
+        "Pandolim",
+        "Shivgarh",
+        "Pocolim",
+        "Malgudi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On which October date did Drishyam's Vijay Salgaonkar claim to be at a satsang in Panaji?",
+      "options": [
+        "2 October",
+        "10 October",
+        "15 October",
+        "31 October"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Finding Fanny plays out in which made-up Goan village?",
+      "options": [
+        "Pocolim",
+        "Pandolim",
+        "Aldona",
+        "Assagao"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Amitabh Bachchan's first film, Saat Hindustani, was about freeing which place?",
+      "options": [
+        "Goa",
+        "Hyderabad",
+        "Pondicherry",
+        "Kashmir"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Matt Damon spy film opens with him hiding in Goa. Which one?",
+      "options": [
+        "The Bourne Supremacy",
+        "The Bourne Identity",
+        "The Bourne Ultimatum",
+        "Jason Bourne"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You are at Goa's busiest railway station. What is the board likely to say?",
+      "options": [
+        "Madgaon",
+        "Karmali",
+        "Thivim",
+        "Canacona"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "FC Goa's nickname celebrates which animal?",
+      "options": [
+        "Gaur",
+        "Tiger",
+        "Crocodile",
+        "Leopard"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "FC Goa play ISL home games at Fatorda, a part of which city?",
+      "options": [
+        "Margao",
+        "Panaji",
+        "Vasco",
+        "Mapusa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the football club that is NOT from Goa.",
+      "options": [
+        "Mohun Bagan",
+        "Dempo",
+        "Salgaocar",
+        "Churchill Brothers"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Goa-born batter scored a famous 212 in the Caribbean in 1971?",
+      "options": [
+        "Dilip Sardesai",
+        "Ajit Wadekar",
+        "Eknath Solkar",
+        "Vijay Manjrekar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which singer from Siolim gave us Pyar To Hona Hi Tha and Humma Humma?",
+      "options": [
+        "Remo Fernandes",
+        "Lucky Ali",
+        "Hariharan",
+        "Lesle Lewis"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tiatr is a Goan form of what?",
+      "options": [
+        "Musical theatre",
+        "Boat racing",
+        "Sword dance",
+        "Wedding lunch"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which slow Goan song form of love and longing usually leads into a faster dulpod?",
+      "options": [
+        "Mando",
+        "Fado",
+        "Fugdi",
+        "Ovi"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A clay pot with an animal-skin mouth keeps the beat in Goan folk music. Name it.",
+      "options": [
+        "Ghumot",
+        "Dholki",
+        "Tasha",
+        "Mridangam"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Goan sausage often shows up stuffed in pao?",
+      "options": [
+        "Chourico",
+        "Salami",
+        "Mortadella",
+        "Pepperoni"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Serradura, Goa's cream and biscuit pudding, means what in Portuguese?",
+      "options": [
+        "Sawdust",
+        "Snowfall",
+        "Beach sand",
+        "Honeycomb"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A mild yellow curry of coconut milk and turmeric on a Goan menu is probably what?",
+      "options": [
+        "Caldine",
+        "Vindaloo",
+        "Recheado",
+        "Sorpotel"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Baga's best known nightlife street is named after which club?",
+      "options": [
+        "Tito's",
+        "Curlies",
+        "Thalassa",
+        "Hilltop"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Many beach shacks in Goa are taken down every monsoon.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Legend says Goa rose from the sea after whose arrow flew?",
+      "options": [
+        "Parashurama",
+        "Rama",
+        "Arjuna",
+        "Eklavya"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Goan fort is named after a Ramayana hero said to have stayed there?",
+      "options": [
+        "Cabo de Rama",
+        "Reis Magos",
+        "Tiracol",
+        "Corjuem"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Reis Magos fort takes its name from which Bible figures?",
+      "options": [
+        "The Three Wise Men",
+        "The Four Evangelists",
+        "The Twelve Apostles",
+        "The Archangels"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which island is reached by ferry from Old Goa, Ribandar and Naroa?",
+      "options": [
+        "Divar",
+        "Grande",
+        "Anjediva",
+        "Elephanta"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which festival is celebrated in Goa just before the fasting season of Lent?",
+      "options": [
+        "Carnival",
+        "Christmas",
+        "Sao Joao",
+        "Three Kings Feast"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Goa's floating casinos are anchored on which river?",
+      "options": [
+        "Mandovi",
+        "Zuari",
+        "Tiracol",
+        "Talpona"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bobby, Trikaal and Josh all share which backdrop?",
+      "options": [
+        "Goa",
+        "Daman",
+        "Pondicherry",
+        "Alibaug"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Mangeshkar surname traces back to a temple village near which Goan town?",
+      "options": [
+        "Ponda",
+        "Mapusa",
+        "Bicholim",
+        "Quepem"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tambdi Surla's stone temple survived in the forest. Which god is it for?",
+      "options": [
+        "Shiva",
+        "Vishnu",
+        "Ganesha",
+        "Surya"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shanta Durga, one of Goa's best loved temples, honours a goddess who made peace between whom?",
+      "options": [
+        "Shiva and Vishnu",
+        "Indra and Krishna",
+        "Rama and Parashurama",
+        "Brahma and Shiva"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does the 'Bom Jesus' in Goa's famous basilica mean?",
+      "options": [
+        "Good Jesus",
+        "Big Jesus",
+        "Holy Child",
+        "Risen Jesus"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Goa's old churches and convents are a UNESCO World Heritage Site.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "St Francis Xavier belonged to which religious order?",
+      "options": [
+        "Jesuits",
+        "Franciscans",
+        "Dominicans",
+        "Augustinians"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Roughly how often is the grand public exposition of St Francis Xavier's relics held?",
+      "options": [
+        "Every 10 years",
+        "Every 5 years",
+        "Every 12 years",
+        "Every 25 years"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "St Francis Xavier died on an island off the coast of which country?",
+      "options": [
+        "China",
+        "Japan",
+        "Portugal",
+        "Sri Lanka"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose statue stands on the Viceroy's Arch in Old Goa?",
+      "options": [
+        "Vasco da Gama",
+        "Francis Xavier",
+        "Christopher Columbus",
+        "Luis de Camoes"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "St Cajetan's Church in Old Goa borrowed its look from which building?",
+      "options": [
+        "St Peter's Basilica, Rome",
+        "Notre-Dame, Paris",
+        "Jeronimos Monastery, Lisbon",
+        "Westminster Abbey, London"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A single broken tower remains of which grand complex in Old Goa?",
+      "options": [
+        "St Augustine",
+        "St Cajetan",
+        "St Paul's College",
+        "Santa Monica"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Vasco da Gama first landed in India on a Goan beach.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Goan port town carries a Portuguese explorer's name?",
+      "options": [
+        "Vasco",
+        "Margao",
+        "Panaji",
+        "Valpoi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which part of Goa became Portuguese only in the 1700s, in the 'New Conquests'?",
+      "options": [
+        "Ponda",
+        "Bardez",
+        "Salcete",
+        "Tiswadi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Portugal's dictator during the 1961 liberation of Goa was who?",
+      "options": [
+        "Salazar",
+        "Franco",
+        "Caetano",
+        "Mussolini"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who was Prime Minister when Indian troops marched into Goa?",
+      "options": [
+        "Jawaharlal Nehru",
+        "Lal Bahadur Shastri",
+        "Indira Gandhi",
+        "Morarji Desai"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The military operation to free Goa in 1961 dragged on for six months.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Portuguese warship fought the Indian Navy off Goa in 1961?",
+      "options": [
+        "Afonso de Albuquerque",
+        "Vasco da Gama",
+        "Sao Gabriel",
+        "Santa Maria"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two more territories left Portuguese hands along with Goa in December 1961. Which?",
+      "options": [
+        "Daman and Diu",
+        "Dadra and Nagar Haveli",
+        "Mahe and Karaikal",
+        "Lakshadweep and Minicoy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dayanand Bandodkar holds which first in Goan politics?",
+      "options": [
+        "First Chief Minister",
+        "First Governor",
+        "First Speaker",
+        "First Goan MP"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shashikala Kakodkar was the first woman to do what in Goa?",
+      "options": [
+        "Serve as Chief Minister",
+        "Fly a plane",
+        "Win a football trophy",
+        "Act in a Konkani film"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Baga-bound tourists on a bus often change at which North Goa market town?",
+      "options": [
+        "Mapusa",
+        "Margao",
+        "Vasco",
+        "Canacona"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Anjuna is to Wednesday as Mapusa's big market is to which day?",
+      "options": [
+        "Friday",
+        "Sunday",
+        "Tuesday",
+        "Thursday"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "After dark on Saturdays, shoppers head to a famous seasonal night market at which place?",
+      "options": [
+        "Arpora",
+        "Agonda",
+        "Chandor",
+        "Saligao"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A road lined with leaning coconut palms in Parra became famous mainly thanks to what?",
+      "options": [
+        "Instagram and films",
+        "A marathon",
+        "A ghost story",
+        "A bullock race"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which part of Goa would you pick for quieter Agonda, Patnem and Galgibaga beaches?",
+      "options": [
+        "The far south",
+        "The far north",
+        "Around Panaji",
+        "Around Mapusa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Goan beach is so good for turtles that it is nicknamed Turtle Beach?",
+      "options": [
+        "Galgibaga",
+        "Vagator",
+        "Calangute",
+        "Majorda"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Calangute and Baga lie next to each other on the same coast.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which beach is the closest of these to central Panaji?",
+      "options": [
+        "Miramar",
+        "Palolem",
+        "Arambol",
+        "Cavelossim"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hippies made it famous in the 60s and trance parties followed. Which beach village?",
+      "options": [
+        "Anjuna",
+        "Benaulim",
+        "Miramar",
+        "Varca"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Arambol is loved for a rare pairing beside the sea. What is it?",
+      "options": [
+        "A freshwater lake",
+        "A snow-fed stream",
+        "A lava cave",
+        "A salt desert"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Benaulim's name is linked to what in the Parashurama legend?",
+      "options": [
+        "A fallen arrow",
+        "A broken axe",
+        "A golden cow",
+        "A lost ring"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You are on Goa's northernmost beach, near Tiracol. Where are you?",
+      "options": [
+        "Querim",
+        "Mandrem",
+        "Ashwem",
+        "Vagator"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Goan spot gives its name to both a jetty and a tale of doomed love?",
+      "options": [
+        "Dona Paula",
+        "Sinquerim",
+        "Bogmalo",
+        "Miramar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these stages of making cashew feni, first to last",
+      "items": [
+        "Pick ripe cashew apples",
+        "Crush out the juice",
+        "Ferment the juice",
+        "Distil it"
+      ],
+      "level": "hard",
+      "labels": [
+        "First",
+        "Last"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Xit kodi, eaten in Goan homes almost daily, is what?",
+      "options": [
+        "Rice and curry",
+        "Bread and butter",
+        "Fish and chips",
+        "Idli and chutney"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What makes the masala called recheado look so fiery?",
+      "options": [
+        "Red chillies",
+        "Beetroot",
+        "Kokum",
+        "Tomato puree"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ambot tik promises two tastes in its name. Which two?",
+      "options": [
+        "Sour and spicy",
+        "Sweet and salty",
+        "Bitter and sweet",
+        "Smoky and sour"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Patoleo, a sweet of rice and jaggery, is steamed inside which leaf?",
+      "options": [
+        "Turmeric",
+        "Banana",
+        "Betel",
+        "Lotus"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Goa's half-moon Christmas sweet, a cousin of karanji, is called what?",
+      "options": [
+        "Neureo",
+        "Dodol",
+        "Bolinha",
+        "Perad"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bolinhas on a Goan Christmas tray are biscuits flavoured with what?",
+      "options": [
+        "Coconut",
+        "Coffee",
+        "Orange peel",
+        "Sesame"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dodol is dark, sticky and made with coconut milk plus which sweetener?",
+      "options": [
+        "Jaggery",
+        "Honey",
+        "White sugar",
+        "Maple syrup"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kuswar in a Goan Christian home is what?",
+      "options": [
+        "A platter of Christmas sweets",
+        "A wedding veil",
+        "A fishing song",
+        "A carved doorway"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fluffy steamed rice cakes, often raised with toddy, go with sorpotel. Name them.",
+      "options": [
+        "Sannas",
+        "Appams",
+        "Neer dosas",
+        "Puttu"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Cashew feni is made from the nut, not the fruit.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Feni holds a GI tag, just like Darjeeling tea. What does GI stand for?",
+      "options": [
+        "Geographical Indication",
+        "Government Inspected",
+        "Genuine Ingredient",
+        "General Index"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which fresh juice, tapped at cashew time, is sipped before it is ever distilled?",
+      "options": [
+        "Neero",
+        "Urrak",
+        "Sol kadhi",
+        "Toddy vinegar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Moira, a village in Bardez, lends its name to a giant variety of which fruit?",
+      "options": [
+        "Banana",
+        "Jackfruit",
+        "Papaya",
+        "Pineapple"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ask a Goan for the king of local mangoes. Which name will you likely hear?",
+      "options": [
+        "Mankurad",
+        "Dasheri",
+        "Langda",
+        "Himsagar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Khola village in Canacona is known for a tagged variety of which kitchen staple?",
+      "options": [
+        "Chilli",
+        "Ginger",
+        "Onion",
+        "Garlic"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sachin Tendulkar is a famous fan of which Betalbatim restaurant?",
+      "options": [
+        "Martin's Corner",
+        "Britto's",
+        "Thalassa",
+        "Gunpowder"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lairai Devi's zatra at Shirgao is known for devotees walking over what?",
+      "options": [
+        "Hot embers",
+        "Broken shells",
+        "Rose petals",
+        "Wet clay"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At Sao Joao, revellers wear a leafy, flowery kopel on which part of the body?",
+      "options": [
+        "Head",
+        "Wrist",
+        "Waist",
+        "Ankle"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cucumbers are the traditional offering at which Goan church feast?",
+      "options": [
+        "St Anne at Talaulim",
+        "St Francis at Old Goa",
+        "Three Kings at Reis Magos",
+        "St Anthony at Siolim"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Goan fishermen tie boats together into a stage for which June feast?",
+      "options": [
+        "Sangodd",
+        "Bonderam",
+        "Zagor",
+        "Chikal Kalo"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Crisp golden fish in a Goan thali often gets its crunch from a coating of what?",
+      "options": [
+        "Semolina",
+        "Oats",
+        "Sago",
+        "Poppy seeds"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The matoli, a canopy of wild fruits and leaves, is hung in Goan homes for which festival?",
+      "options": [
+        "Ganesh Chaturthi",
+        "Diwali",
+        "Shigmo",
+        "Holi"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ganesh Chaturthi in Goa is commonly called by what short name?",
+      "options": [
+        "Chovoth",
+        "Padwa",
+        "Dusro",
+        "Punav"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Purple Fest, first held in Goa in 2023, celebrates whom?",
+      "options": [
+        "People with disabilities",
+        "Fishermen",
+        "Senior citizens",
+        "Cashew farmers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which electronic music festival made its name on Goa's beaches from 2007?",
+      "options": [
+        "Sunburn",
+        "NH7 Weekender",
+        "Ziro",
+        "Mood Indigo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "December in Panaji brings a big multi-arts festival with a lucky-sounding name. Which?",
+      "options": [
+        "Serendipity",
+        "Kala Ghoda",
+        "Jaipur Lit Fest",
+        "Hornbill"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the top prize at IFFI in Goa called?",
+      "options": [
+        "Golden Peacock",
+        "Golden Lotus",
+        "Golden Elephant",
+        "Golden Conch"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kala Academy, Panaji's riverside arts centre, was designed by which architect?",
+      "options": [
+        "Charles Correa",
+        "B. V. Doshi",
+        "Laurie Baker",
+        "Raj Rewal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Abbe Faria's Panjim statue looms over a fainting woman. What did he pioneer?",
+      "options": [
+        "Hypnotism",
+        "Surgery",
+        "Astronomy",
+        "Theatre"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "St Joseph Vaz, who grew up in Goa, is best known as the Apostle of which country?",
+      "options": [
+        "Sri Lanka",
+        "Japan",
+        "Mozambique",
+        "Myanmar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rare lozenge-shaped window panes in old Goan homes were made from what?",
+      "options": [
+        "Oyster shells",
+        "Fish scales",
+        "Tortoiseshell",
+        "Mica"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Blue-and-white painted tiles on Goan nameplates go by which Portuguese name?",
+      "options": [
+        "Azulejos",
+        "Balcaos",
+        "Arrobas",
+        "Janelas"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Neighbours gossip on the balcao. Which part of a Goan house is it?",
+      "options": [
+        "The front porch with seats",
+        "The prayer room",
+        "The kitchen garden",
+        "The attic"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A grand Chandor mansion is split between two wings of which family?",
+      "options": [
+        "Menezes Braganza",
+        "Figueiredo",
+        "Miranda",
+        "Deshprabhu"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Goa Chitra in Benaulim is a museum that collects what?",
+      "options": [
+        "Old farm tools",
+        "Vintage perfumes",
+        "Film posters",
+        "Shipwreck gold"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Near Bogmalo, a museum shows off old Sea Harriers and other aircraft. Whose museum is it?",
+      "options": [
+        "Naval aviation",
+        "Indian Railways",
+        "ISRO",
+        "Border Roads"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's first printing press began work in Goa in which century?",
+      "options": [
+        "16th",
+        "15th",
+        "18th",
+        "19th"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The national institute NIO at Dona Paula studies what?",
+      "options": [
+        "The sea",
+        "Forests",
+        "Monuments",
+        "Tropical diseases"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which engineering institute has a campus at Zuarinagar in Goa?",
+      "options": [
+        "BITS Pilani",
+        "VIT Vellore",
+        "Manipal",
+        "SRM"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mhadei is the local name for which river as it flows through Goa?",
+      "options": [
+        "Mandovi",
+        "Zuari",
+        "Sal",
+        "Chapora"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The third bridge over the Mandovi, opened in 2019, honours which leader?",
+      "options": [
+        "Atal Bihari Vajpayee",
+        "Manohar Parrikar",
+        "Mahatma Gandhi",
+        "Dayanand Bandodkar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Goa's khazan lands are reclaimed fields that grow rice and what else?",
+      "options": [
+        "Fish",
+        "Tea",
+        "Silkworms",
+        "Pearls"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Travellers on foot ride many of Goa's river ferries free of charge.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Usgalimal's riverbank draws visitors to see what?",
+      "options": [
+        "Prehistoric rock carvings",
+        "Dinosaur eggs",
+        "A meteor crater",
+        "Roman coins"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Netravali, a temple tank has a curious habit. What does it do?",
+      "options": [
+        "Bubbles",
+        "Glows",
+        "Turns red",
+        "Freezes"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Goan boats stay ashore for a yearly ban in June and July. What is banned?",
+      "options": [
+        "Mechanised fishing",
+        "River ferries",
+        "Lighthouse visits",
+        "Salt making"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mapusa, Assagao and Siolim are all in which part of Goa?",
+      "options": [
+        "North",
+        "South",
+        "East",
+        "Islands"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Goa was a union territory alongside which two places until 1987?",
+      "options": [
+        "Daman and Diu",
+        "Dadra and Silvassa",
+        "Mahe and Yanam",
+        "Karwar and Belgaum"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the count of Indian states, what number was Goa when it joined in 1987?",
+      "options": [
+        "25th",
+        "22nd",
+        "28th",
+        "18th"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these Goan milestones came first?",
+      "options": [
+        "Liberation",
+        "The Opinion Poll",
+        "Statehood",
+        "IFFI moving to Goa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Goa's family law famously applies one civil code to people of all faiths.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Goan nationalist T. B. Cunha is often called the father of what?",
+      "options": [
+        "Goan nationalism",
+        "Konkani cinema",
+        "Goan football",
+        "The Goan press"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Pintos' Revolt of 1787 began in which Bardez village?",
+      "options": [
+        "Candolim",
+        "Siolim",
+        "Aldona",
+        "Moira"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which South Goa village is remembered for its 1583 uprising against the Portuguese?",
+      "options": [
+        "Cuncolim",
+        "Loutolim",
+        "Chandor",
+        "Colva"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Portuguese called the capital Nova Goa. What do we call it now?",
+      "options": [
+        "Panaji",
+        "Old Goa",
+        "Margao",
+        "Vasco da Gama"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Portuguese-era Panaji grew around whose old summer palace?",
+      "options": [
+        "Adil Shah",
+        "Tipu Sultan",
+        "Shivaji",
+        "Krishnadevaraya"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Repeated outbreaks of what drove people out of Old Goa?",
+      "options": [
+        "Disease",
+        "Wildfires",
+        "Earthquakes",
+        "Locusts"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Old Goa was once so grand it was nicknamed what?",
+      "options": [
+        "Rome of the East",
+        "Paris of the East",
+        "Venice of the East",
+        "Athens of the East"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Portuguese epic poet spent time in Goa in the 1500s?",
+      "options": [
+        "Luis de Camoes",
+        "Fernando Pessoa",
+        "Jose Saramago",
+        "Eca de Queiros"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Panaji's Garcia de Orta garden is named after a pioneer of what?",
+      "options": [
+        "Medicinal plants",
+        "Sea navigation",
+        "Church music",
+        "Map printing"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A former Portuguese Prime Minister with Goan roots was nicknamed Babush. Who?",
+      "options": [
+        "Antonio Costa",
+        "Mario Soares",
+        "Jose Socrates",
+        "Pedro Passos Coelho"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Goa was still under foreign rule when India won independence in 1947.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pondicherry had the French. Goa had the...",
+      "options": [
+        "Portuguese",
+        "Dutch",
+        "Danes",
+        "British"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out by colonial past.",
+      "options": [
+        "Pondicherry",
+        "Goa",
+        "Daman",
+        "Diu"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these liberations and mergers, earliest first",
+      "items": [
+        "Hyderabad",
+        "Dadra and Nagar Haveli",
+        "Goa",
+        "Sikkim"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tiracol fort stands on the far side of its river, near which district of Maharashtra?",
+      "options": [
+        "Sindhudurg",
+        "Ratnagiri",
+        "Kolhapur",
+        "Satara"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fort Aguada's round old landmark guided ships at night. What is it?",
+      "options": [
+        "A lighthouse",
+        "A windmill",
+        "A bell tower",
+        "A water clock"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chapora fort's name comes from Shahpura, meaning what?",
+      "options": [
+        "Town of the Shah",
+        "Fort of tigers",
+        "Hill of the wind",
+        "Red river"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which inland river-island fort near Aldona is small enough to walk around in minutes?",
+      "options": [
+        "Corjuem",
+        "Aguada",
+        "Cabo de Rama",
+        "Tiracol"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Reis Magos fort looks across the Mandovi at which city?",
+      "options": [
+        "Panaji",
+        "Margao",
+        "Vasco",
+        "Ponda"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Colva, Benaulim and Varca belong to which stretch of Goa?",
+      "options": [
+        "The south coast",
+        "The north coast",
+        "Divar island",
+        "The Western Ghats"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the beach that is NOT in South Goa.",
+      "options": [
+        "Mandrem",
+        "Agonda",
+        "Colva",
+        "Majorda"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which beach pair is busiest with shacks, water sports and weekend crowds?",
+      "options": [
+        "Baga and Calangute",
+        "Agonda and Patnem",
+        "Querim and Tiracol",
+        "Galgibaga and Polem"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Butterfly Beach near Palolem is usually reached by trek or what?",
+      "options": [
+        "Boat",
+        "Cable car",
+        "Metro",
+        "Toy train"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three sit on the same North Goa coast. Which is an inland village?",
+      "options": [
+        "Aldona",
+        "Candolim",
+        "Vagator",
+        "Ashwem"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Morjim's Cyrillic menus earned it which nickname?",
+      "options": [
+        "Little Russia",
+        "Little Italy",
+        "Little Israel",
+        "Little Greece"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Grande Island day trips from Goa are sold mainly for what?",
+      "options": [
+        "Snorkelling and diving",
+        "Skiing",
+        "Wine tasting",
+        "Tiger spotting"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Early boat rides off Sinquerim and Palolem usually promise a glimpse of which animal?",
+      "options": [
+        "Dolphins",
+        "Penguins",
+        "Seals",
+        "Blue whales"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "On most Goan beaches you can watch the sun rise out of the sea.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sunset over which Goan peninsula town overlooks both the Mandovi and Zuari mouths?",
+      "options": [
+        "Dona Paula",
+        "Mapusa",
+        "Ponda",
+        "Margao"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rental scooters in Goa usually wear black plates with which colour letters?",
+      "options": [
+        "Yellow",
+        "White",
+        "Green",
+        "Red"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A car's number plate starts with GA. Where is it registered?",
+      "options": [
+        "Goa",
+        "Gujarat",
+        "Gurugram",
+        "Guwahati"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kha, piye aani majja kar is King Momo's order. What does it tell Goans?",
+      "options": [
+        "Eat, drink and be merry",
+        "Sing, dance and pray",
+        "Work, save and rest",
+        "Wake, bathe and fast"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Goan says 'mog asundi' as a goodbye. What are they wishing you?",
+      "options": [
+        "Let there be love",
+        "Eat well",
+        "Travel safely",
+        "Sleep tight"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "If a Goan calls you patrao, what are they calling you?",
+      "options": [
+        "Boss",
+        "Brother",
+        "Thief",
+        "Priest"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kitem in Konkani is a question. Which one?",
+      "options": [
+        "What?",
+        "Where?",
+        "Who?",
+        "When?"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Romi Konkani is Konkani written in which script?",
+      "options": [
+        "Roman",
+        "Devanagari",
+        "Kannada",
+        "Malayalam"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first Konkani writer to win the Jnanpith was who?",
+      "options": [
+        "Ravindra Kelekar",
+        "Damodar Mauzo",
+        "Pundalik Naik",
+        "Bakibab Borkar"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Damodar Mauzo, Jnanpith winner from Majorda, writes mainly in which language?",
+      "options": [
+        "Konkani",
+        "Marathi",
+        "English",
+        "Portuguese"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In fugdi, a folk dance of Goan women, what do dancers usually form?",
+      "options": [
+        "Circles",
+        "Pyramids",
+        "Long marching lines",
+        "Pairs with swords"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bobby's Na Mangun Sona Chandi echoes a Goan dekhni in which a dancer asks whom for a ride?",
+      "options": [
+        "A boatman",
+        "A bullock driver",
+        "A soldier",
+        "A pilot"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who is known as the Nightingale of Goa?",
+      "options": [
+        "Lorna Cordeiro",
+        "Usha Uthup",
+        "Asha Puthli",
+        "Hema Sardesai"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A violin teacher from Majorda lent his name to Amitabh's most famous Easter egg song. Who?",
+      "options": [
+        "Anthony Gonsalves",
+        "Chris Perry",
+        "Sebastian D'Souza",
+        "Frank Fernand"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Goa trance grew out of parties held mostly where?",
+      "options": [
+        "Beaches",
+        "Cathedrals",
+        "Railway yards",
+        "Tea estates"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Painter F. N. Souza, co-founder of the Progressive Artists' Group, was from which Goan village?",
+      "options": [
+        "Saligao",
+        "Loutolim",
+        "Chandor",
+        "Assolna"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before Hindi films, Lata Mangeshkar's father Dinanath was known for what?",
+      "options": [
+        "Marathi stage music",
+        "Goan football",
+        "Portuguese poetry",
+        "Newspaper cartoons"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three friends, a Goa trip by rail and a bag mix-up. Which Kunal Kemmu-directed comedy?",
+      "options": [
+        "Madgaon Express",
+        "Go Goa Gone",
+        "Golmaal",
+        "Dhamaal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jaikant Shikre, the villain who runs his racket from Goa, belongs to which film?",
+      "options": [
+        "Singham",
+        "Wanted",
+        "Dabangg",
+        "Rowdy Rathore"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Shyam Benegal film is about a Goan family in 1961?",
+      "options": [
+        "Trikaal",
+        "Mandi",
+        "Junoon",
+        "Kalyug"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A lovable failure, a band and a girl named Anna in Goa. Which SRK film?",
+      "options": [
+        "Kabhi Haan Kabhi Naa",
+        "Yes Boss",
+        "Chamatkar",
+        "Raju Ban Gaya Gentleman"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shah Rukh and Aishwarya play twins in Goa in which film?",
+      "options": [
+        "Josh",
+        "Devdas",
+        "Mohabbatein",
+        "Shakti"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Khamoshi: The Musical is set in Goa and stars Manisha Koirala with which hero?",
+      "options": [
+        "Salman Khan",
+        "Aamir Khan",
+        "Anil Kapoor",
+        "Ajay Devgn"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hrithik Roshan plays a paralysed magician in a Goan mansion in which film?",
+      "options": [
+        "Guzaarish",
+        "Kaabil",
+        "Lakshya",
+        "Fiza"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 1972 comedy Bombay to Goa mostly takes place on what?",
+      "options": [
+        "A bus",
+        "A train",
+        "A ship",
+        "A plane"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The rail line past Dudhsagar climbs through which ghat?",
+      "options": [
+        "Braganza",
+        "Bhor",
+        "Thal",
+        "Palakkad"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Chennai Express, a train stops beside which Goan waterfall?",
+      "options": [
+        "Dudhsagar",
+        "Arvalem",
+        "Hivrem",
+        "Kesarval"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dudhsagar lies next to which Goan wildlife sanctuary?",
+      "options": [
+        "Bhagwan Mahaveer",
+        "Salim Ali",
+        "Bondla",
+        "Cotigao"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Goa's state animal is the biggest wild ox around. Name it.",
+      "options": [
+        "Gaur",
+        "Nilgai",
+        "Water buffalo",
+        "Yak"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Goa's state bird is a small yellow bulbul with a throat of which colour?",
+      "options": [
+        "Red-orange",
+        "Sky blue",
+        "White",
+        "Purple"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The matti, Goa's state tree, is nicknamed after a reptile because of its bark. Which one?",
+      "options": [
+        "Crocodile",
+        "Python",
+        "Turtle",
+        "Chameleon"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the river that does NOT flow in Goa.",
+      "options": [
+        "Savitri",
+        "Zuari",
+        "Talpona",
+        "Sal"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Mandovi and Zuari are linked by a canal known for crocodiles. Which?",
+      "options": [
+        "Cumbarjua",
+        "Buckingham",
+        "Conolly",
+        "Indira"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Arvalem in Bicholim offers a waterfall and what ancient sight nearby?",
+      "options": [
+        "Rock-cut caves",
+        "A stepwell",
+        "A stone observatory",
+        "A Roman theatre"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which mineral was barged down Goa's rivers for export for decades?",
+      "options": [
+        "Iron ore",
+        "Coal",
+        "Gold",
+        "Diamond"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mormugao in Goa is known mainly as what?",
+      "options": [
+        "A sea port",
+        "A hill station",
+        "A desert camp",
+        "A tea town"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tourists near Ponda most often sign up for a guided walk through which farms?",
+      "options": [
+        "Spice",
+        "Tulip",
+        "Apple",
+        "Tea"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Goa's inland east is walled by which mountain range?",
+      "options": [
+        "Western Ghats",
+        "Satpura",
+        "Vindhya",
+        "Eastern Ghats"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Divar, Chorao and St Estevam are all what?",
+      "options": [
+        "River islands",
+        "Hill forts",
+        "Beaches",
+        "Waterfalls"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Konkan Railway runs through Goa. Which other state does it cross into to the south?",
+      "options": [
+        "Karnataka",
+        "Tamil Nadu",
+        "Telangana",
+        "Gujarat"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Thivim station is the handiest stop for which part of Goa?",
+      "options": [
+        "The Mapusa and Baga side",
+        "The Palolem side",
+        "The Vasco side",
+        "The Mollem side"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A visitor books a train to Karmali. Which sight is nearest?",
+      "options": [
+        "Old Goa's churches",
+        "Palolem beach",
+        "Dudhsagar Falls",
+        "Chapora fort"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Margao is the main city of North Goa.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Goa's Assembly meets across the river from Panaji. Where?",
+      "options": [
+        "Porvorim",
+        "Ribandar",
+        "Bambolim",
+        "Altinho"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many seats does the Goa Assembly have?",
+      "options": [
+        "40",
+        "60",
+        "30",
+        "70"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Goa sends how many members to the Lok Sabha?",
+      "options": [
+        "2",
+        "1",
+        "4",
+        "6"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Goa falls under which High Court?",
+      "options": [
+        "Bombay",
+        "Karnataka",
+        "Delhi",
+        "Gujarat"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which sport did Goa declare its state sport?",
+      "options": [
+        "Football",
+        "Cricket",
+        "Hockey",
+        "Kabaddi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Moga, mascot of the 2023 National Games in Goa, was which animal?",
+      "options": [
+        "A gaur",
+        "A dolphin",
+        "A turtle",
+        "A peacock"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Brahmanand Sankhwalkar captained India in football from which position?",
+      "options": [
+        "Goalkeeper",
+        "Striker",
+        "Winger",
+        "Centre-back"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kunbi, revived by designer Wendell Rodricks, is a Goan what?",
+      "options": [
+        "Sari",
+        "Hat",
+        "Necklace",
+        "Shoe"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Goan designer from Colvale turned village drapes into high fashion?",
+      "options": [
+        "Wendell Rodricks",
+        "Manish Malhotra",
+        "Rohit Bal",
+        "Tarun Tahiliani"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Portuguese-era Goans lit up church facades in white. What gave the walls that colour?",
+      "options": [
+        "Lime wash",
+        "Rice flour",
+        "Chalk paint",
+        "Marble dust"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Loutolim's Big Foot attraction shows off what?",
+      "options": [
+        "Old Goan village life",
+        "Vintage race cars",
+        "Wax film stars",
+        "Naval relics"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Assagao was nicknamed the village of what?",
+      "options": [
+        "Flowers",
+        "Potters",
+        "Mangoes",
+        "Boatmen"
+      ],
+      "level": "medium"
+    }
+  ]
+}

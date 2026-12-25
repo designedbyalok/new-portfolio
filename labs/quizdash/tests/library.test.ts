@@ -6,7 +6,7 @@ import {App,blank} from '../web/app'
 import {createElement} from 'react'
 import {renderToStaticMarkup} from 'react-dom/server'
 const screen=(view:any,profile={})=>renderToStaticMarkup(createElement(App,{s:{...blank(),view,profile:{...blank().profile,...profile}}} as any))
-import {deck} from '../src/questions'
+import {bank} from './bank'
 import {mkdtemp,writeFile} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
@@ -19,7 +19,7 @@ test('all metadata matches validated server packs and excludes answers',async()=
     expect(info[pack.id].questions).toBeUndefined()
   }
   for(let i=0;i<25;i++) {
-    const mixed=deck('mixed',7)
+    const mixed=await bank.deck('mixed',7)
     expect(mixed.some(q=>info[q.topic].spoilers)).toBe(false)
     expect(new Set(mixed.map(q=>info[q.topic].category)).size).toBe(7)
   }
@@ -47,10 +47,10 @@ test('home has a shelf for every category and links to every topic',()=>{
   expect(mine.match(/class="continue"/g)).toHaveLength(1)
   expect(mine).toContain('data-do="category:Saved"')
 })
-test('TV, movies and books use vertical covers and the rest are tiles',()=>{
+test('TV and movies use vertical covers and the rest are tiles',()=>{
   for(const id of topics) {
     const {category,format}=info[id]
-    expect(format!=='tile').toBe(['TV shows','Movies'].includes(category)||['comics','indian-books'].includes(id))
+    expect(format!=='tile').toBe(['TV shows','Movies'].includes(category))
   }
 })
 test('every cover on the web is our own art',()=>{

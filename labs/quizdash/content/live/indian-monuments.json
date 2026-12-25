@@ -1,0 +1,3442 @@
+{
+  "id": "indian-monuments",
+  "title": "Monuments of India",
+  "category": "India",
+  "color": "#ffb93d",
+  "intro": "Forts, tombs, temples and stepwells, plus the stories your tour guide swore were true.",
+  "landscape": true,
+  "examples": [
+    [
+      "Which Agra monument did Shah Jahan build for Mumtaz Mahal?",
+      "Taj Mahal"
+    ],
+    [
+      "Which city would you visit to see the Charminar?",
+      "Hyderabad"
+    ],
+    [
+      "Amber Fort overlooks which lake near Jaipur?",
+      "Maota Lake"
+    ]
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_India",
+    "https://whc.unesco.org/en/statesparties/in",
+    "https://asi.nic.in/",
+    "https://en.wikipedia.org/wiki/Taj_Mahal",
+    "https://en.wikipedia.org/wiki/Qutb_Minar_complex"
+  ],
+  "keywords": [
+    "monuments",
+    "forts",
+    "temples",
+    "taj mahal",
+    "unesco",
+    "heritage"
+  ],
+  "cover": "art/indian-monuments.webp",
+  "credit": "Qutb Minar 2022.jpg by Wasir kasab (CC BY 4.0)",
+  "questions": [
+    {
+      "kind": "choice",
+      "prompt": "Shah Jahan spent his last years locked up, looking across the Yamuna at his wife's tomb. From where?",
+      "options": [
+        "Agra Fort",
+        "Red Fort",
+        "Fatehpur Sikri",
+        "Gwalior Fort"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A wall of 953 little windows so royal women could watch the street unseen. Which building?",
+      "options": [
+        "Hawa Mahal",
+        "City Palace, Udaipur",
+        "Amber Fort",
+        "Jal Mahal"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Four minarets, a mosque on top and a bangle market at its feet. Name it.",
+      "options": [
+        "Charminar",
+        "Gol Gumbaz",
+        "Bibi Ka Maqbara",
+        "Buland Darwaza"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which tomb gets called the Taj of the Deccan?",
+      "options": [
+        "Bibi Ka Maqbara",
+        "Gol Gumbaz",
+        "Ibrahim Rauza",
+        "Qutb Shahi Tombs"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The PM hoists the flag from its ramparts every 15 August. Which monument?",
+      "options": [
+        "Red Fort",
+        "India Gate",
+        "Rashtrapati Bhavan",
+        "Purana Qila"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whisper at one end of its gallery and a friend hears you across the dome. Where are you?",
+      "options": [
+        "Gol Gumbaz, Vijayapura",
+        "Bara Imambara, Lucknow",
+        "Golconda Fort, Hyderabad",
+        "Jama Masjid, Delhi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Clap at the gate and guards on the hilltop could hear it. Which fort is famous for this?",
+      "options": [
+        "Golconda",
+        "Daulatabad",
+        "Chittorgarh",
+        "Gwalior"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Twelve pairs of stone wheels and a team of horses. What is this temple shaped like?",
+      "options": [
+        "A chariot",
+        "A ship",
+        "A lotus",
+        "A mountain"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "European sailors called it the Black Pagoda. Which temple is it?",
+      "options": [
+        "Konark Sun Temple",
+        "Jagannath Temple",
+        "Shore Temple",
+        "Lingaraj Temple"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "And which temple did those same sailors call the White Pagoda?",
+      "options": [
+        "Jagannath Temple, Puri",
+        "Mukteshvara Temple, Bhubaneswar",
+        "Shore Temple, Mahabalipuram",
+        "Rajarani Temple, Bhubaneswar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At Ellora, the Kailasa temple was carved in an unusual direction. Which way?",
+      "options": [
+        "From the top down",
+        "From the bottom up",
+        "From the back out",
+        "From the middle outward"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Kailasa temple at Ellora was put together from giant stone blocks.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which gate was built to welcome a British king and later saw the last British troops leave?",
+      "options": [
+        "Gateway of India",
+        "India Gate",
+        "Delhi Gate",
+        "Kashmiri Gate"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out: three are stepwells, one is not.",
+      "options": [
+        "Buland Darwaza",
+        "Rani ki Vav",
+        "Chand Baori",
+        "Agrasen ki Baoli"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "PK sat in this Delhi stepwell near Connaught Place. Which one?",
+      "options": [
+        "Agrasen ki Baoli",
+        "Rajon ki Baoli",
+        "Gandhak ki Baoli",
+        "Chand Baori"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Flip the newer 200 rupee note. Which monument do you see?",
+      "options": [
+        "Sanchi Stupa",
+        "Konark Sun Temple",
+        "Hampi chariot",
+        "Ellora caves"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The stone chariot on the 50 rupee note stands in which ruined city?",
+      "options": [
+        "Hampi",
+        "Mahabalipuram",
+        "Pattadakal",
+        "Halebidu"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On the chocolate brown 10 rupee note, what is pictured on the back?",
+      "options": [
+        "Konark Sun Temple wheel",
+        "Sanchi Stupa gateway",
+        "Ashoka Pillar at Sarnath",
+        "Hampi stone chariot"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The greenish yellow 20 rupee note carries which monument?",
+      "options": [
+        "Ellora Caves",
+        "Ajanta Caves",
+        "Elephanta Caves",
+        "Sanchi Stupa"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which monument is on the back of the newer 500 rupee note?",
+      "options": [
+        "Red Fort",
+        "Parliament House",
+        "Qutb Minar",
+        "India Gate"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "It has stood in the open for about 1,600 years with barely any rust. What is it?",
+      "options": [
+        "Iron Pillar of Delhi",
+        "Ashoka Pillar at Vaishali",
+        "Kirti Stambha",
+        "Topra Pillar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Iron Pillar stands inside which complex?",
+      "options": [
+        "Qutb complex",
+        "Red Fort",
+        "Purana Qila",
+        "Humayun's Tomb"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Qutb-ud-din Aibak began the Qutb Minar. Which ruler carried it up further?",
+      "options": [
+        "Iltutmish",
+        "Balban",
+        "Alauddin Khalji",
+        "Muhammad bin Tughlaq"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "He dreamed of a tower twice as tall as the Qutb Minar. Only a stump, Alai Minar, exists. Who?",
+      "options": [
+        "Alauddin Khalji",
+        "Firoz Shah Tughlaq",
+        "Sikandar Lodi",
+        "Sher Shah Suri"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Built by a widow for her husband, it was a trial run for the Taj's garden tomb look. Which tomb?",
+      "options": [
+        "Humayun's Tomb",
+        "Safdarjung's Tomb",
+        "Akbar's Tomb",
+        "Jahangir's Tomb"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Agra tomb is nicknamed the Baby Taj?",
+      "options": [
+        "Itmad-ud-Daulah",
+        "Akbar's Tomb",
+        "Chini ka Rauza",
+        "Mariam's Tomb"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Baby Taj in Agra was commissioned for her father by which powerful woman?",
+      "options": [
+        "Nur Jahan",
+        "Mumtaz Mahal",
+        "Jahanara Begum",
+        "Jodha Bai"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Where was Mumtaz Mahal first buried before the Taj was ready?",
+      "options": [
+        "Burhanpur",
+        "Aurangabad",
+        "Lahore",
+        "Fatehpur Sikri"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which stone gives the Taj Mahal its white glow?",
+      "options": [
+        "Makrana marble",
+        "Kota stone",
+        "Dholpur sandstone",
+        "Jaisalmer limestone"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Old photos prove a black Taj once stood across the Yamuna.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Taj Mahal's minarets lean slightly outward, so they would fall away from the tomb.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Couples tie threads on marble screens at whose tomb in Fatehpur Sikri?",
+      "options": [
+        "Salim Chishti",
+        "Nizamuddin Auliya",
+        "Moinuddin Chishti",
+        "Bakhtiyar Kaki"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fatehpur Sikri was Akbar's capital, yet he left it within about how long?",
+      "options": [
+        "15 years",
+        "50 years",
+        "2 years",
+        "80 years"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "One carved central pillar holds up a platform with four bridges. Which Fatehpur Sikri hall?",
+      "options": [
+        "Diwan-i-Khas",
+        "Diwan-i-Aam",
+        "Panch Mahal",
+        "Jodha Bai's Palace"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's national emblem comes from a pillar top found at which place?",
+      "options": [
+        "Sarnath",
+        "Sanchi",
+        "Bodh Gaya",
+        "Nalanda"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Lion Capital has how many lions in all?",
+      "options": [
+        "Four",
+        "Three",
+        "Two",
+        "Six"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which emperor first built the Great Stupa at Sanchi?",
+      "options": [
+        "Ashoka",
+        "Harsha",
+        "Kanishka",
+        "Akbar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sanchi's carved gateways are known by what name?",
+      "options": [
+        "Toranas",
+        "Gopurams",
+        "Chhatris",
+        "Jharokhas"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On early Sanchi carvings, Buddha is often shown not as a person but as what?",
+      "options": [
+        "Footprints and a tree",
+        "A lion and a crown",
+        "A flute and a cow",
+        "A bow and arrow"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Mahabodhi Temple marks the place where Buddha did what?",
+      "options": [
+        "Attained enlightenment",
+        "Was born",
+        "Gave his first sermon",
+        "Passed away"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cave site has Buddhist, Hindu and Jain caves side by side?",
+      "options": [
+        "Ellora",
+        "Ajanta",
+        "Elephanta",
+        "Karla"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You take a ferry from the Gateway of India to see which rock-cut caves?",
+      "options": [
+        "Elephanta Caves",
+        "Kanheri Caves",
+        "Karla Caves",
+        "Ajanta Caves"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The star of Elephanta is a huge three-faced sculpture of which god?",
+      "options": [
+        "Shiva",
+        "Vishnu",
+        "Brahma",
+        "Ganesha"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Portuguese visitors named Elephanta after a stone elephant. Where is that elephant kept?",
+      "options": [
+        "Mumbai's Byculla zoo",
+        "Goa's Fort Aguada",
+        "Delhi's National Museum",
+        "Pune's Shaniwar Wada"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Prehistoric people painted hunters, dancers and animals on these Madhya Pradesh rocks. Where?",
+      "options": [
+        "Bhimbetka",
+        "Khajuraho",
+        "Bagh Caves",
+        "Udayagiri"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Erotic scenes make up most of the carvings at Khajuraho.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Raja Raja Chola's giant temple in Thanjavur is dedicated to which god?",
+      "options": [
+        "Shiva",
+        "Vishnu",
+        "Murugan",
+        "Surya"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "People swear its tower never casts a shadow at noon. The shadow is there. Which temple?",
+      "options": [
+        "Brihadisvara, Thanjavur",
+        "Meenakshi, Madurai",
+        "Virupaksha, Hampi",
+        "Shore Temple, Mahabalipuram"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Thanjavur Big Temple is built mainly from which stone?",
+      "options": [
+        "Granite",
+        "Marble",
+        "Sandstone",
+        "Laterite"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Madurai temple is known for tall gopurams packed with thousands of painted figures?",
+      "options": [
+        "Meenakshi Amman Temple",
+        "Brihadisvara Temple",
+        "Ramanathaswamy Temple",
+        "Kapaleeshwarar Temple"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A big boulder sits on a slope at Mahabalipuram and never rolls. What is its popular name?",
+      "options": [
+        "Krishna's Butter Ball",
+        "Bhima's Football",
+        "Hanuman's Pebble",
+        "Arjuna's Marble"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mahabalipuram's five rathas are named after whom?",
+      "options": [
+        "The Pandavas and Draupadi",
+        "Rama and his brothers",
+        "The Pallava kings",
+        "The five elements"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Long ago, sailors talked of Seven Pagodas on this coast. Which site did they mean?",
+      "options": [
+        "Mahabalipuram",
+        "Rameswaram",
+        "Puri",
+        "Dwarka"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Musical pillars that ring when tapped are at which Hampi temple?",
+      "options": [
+        "Vijaya Vittala Temple",
+        "Virupaksha Temple",
+        "Hazara Rama Temple",
+        "Achyutaraya Temple"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hampi was the capital of which empire?",
+      "options": [
+        "Vijayanagara",
+        "Chola",
+        "Maratha",
+        "Chalukya"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At Hampi, what was the domed building with eleven big chambers used for?",
+      "options": [
+        "Housing elephants",
+        "Storing grain",
+        "Minting coins",
+        "Holding prisoners"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A pillar here seems to hang, letting cloth slide under it. Which temple?",
+      "options": [
+        "Veerabhadra Temple, Lepakshi",
+        "Virupaksha Temple, Hampi",
+        "Chennakeshava Temple, Belur",
+        "Ramappa Temple, Palampet"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "It is said to use bricks so light they float, and it is named after its sculptor. Which temple?",
+      "options": [
+        "Ramappa Temple",
+        "Lepakshi Temple",
+        "Thousand Pillar Temple",
+        "Lingaraj Temple"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Star-shaped platforms and lace-like soapstone carving. Which dynasty's signature is this?",
+      "options": [
+        "Hoysala",
+        "Pallava",
+        "Chandela",
+        "Solanki"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these are Hoysala temples. Which one is the odd one out?",
+      "options": [
+        "Virupaksha, Pattadakal",
+        "Chennakeshava, Belur",
+        "Hoysaleswara, Halebidu",
+        "Keshava, Somanathapura"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which South Indian palace lights up with nearly a lakh of bulbs at Dasara?",
+      "options": [
+        "Mysore Palace",
+        "Bangalore Palace",
+        "Chowmahalla Palace",
+        "Padmanabhapuram Palace"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mysore Palace was designed by Henry Irwin after the older one was lost to what?",
+      "options": [
+        "A fire at a wedding",
+        "An earthquake",
+        "A river flood",
+        "A siege by Tipu"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rani Padmini's story is tied to which fort?",
+      "options": [
+        "Chittorgarh",
+        "Mehrangarh",
+        "Kumbhalgarh",
+        "Junagarh"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Rajasthan fort boasts a wall about 36 km long?",
+      "options": [
+        "Kumbhalgarh",
+        "Chittorgarh",
+        "Ranthambore",
+        "Taragarh"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which fort still has thousands of people living inside its walls?",
+      "options": [
+        "Jaisalmer Fort",
+        "Mehrangarh Fort",
+        "Amber Fort",
+        "Junagarh Fort"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mehrangarh Fort looks down on which blue city?",
+      "options": [
+        "Jodhpur",
+        "Udaipur",
+        "Bikaner",
+        "Bundi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Batman climbs out of a pit in The Dark Knight Rises. Which Indian fort towers over it outside?",
+      "options": [
+        "Mehrangarh",
+        "Amber",
+        "Jaisalmer",
+        "Golconda"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A single lamp fills this hall with stars, and tourists love it at Amber Fort. What is it called?",
+      "options": [
+        "Sheesh Mahal",
+        "Moti Mahal",
+        "Rang Mahal",
+        "Jal Mahal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vijay Stambha, the Tower of Victory, was raised by which Rana?",
+      "options": [
+        "Rana Kumbha",
+        "Rana Pratap",
+        "Rana Sanga",
+        "Rana Udai Singh"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jantar Mantar in Jaipur is full of giant instruments for doing what?",
+      "options": [
+        "Watching the sky",
+        "Making music",
+        "Weighing gold",
+        "Pumping water"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sawai Jai Singh built five Jantar Mantars. Which city did NOT get one?",
+      "options": [
+        "Lucknow",
+        "Ujjain",
+        "Varanasi",
+        "Mathura"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Samrat Yantra at Jaipur's Jantar Mantar is the world's largest what?",
+      "options": [
+        "Stone sundial",
+        "Brass telescope",
+        "Water clock",
+        "Celestial globe"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shivaji was crowned Chhatrapati at which fort?",
+      "options": [
+        "Raigad",
+        "Pratapgad",
+        "Shivneri",
+        "Sinhagad"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shivaji Maharaj was born at which hill fort near Junnar?",
+      "options": [
+        "Shivneri",
+        "Torna",
+        "Raigad",
+        "Rajgad"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "This sea fort off the Konkan coast was famously never captured by the Marathas. Which?",
+      "options": [
+        "Murud-Janjira",
+        "Sindhudurg",
+        "Vijaydurg",
+        "Suvarnadurg"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Afzal Khan met Shivaji for the last time below which fort?",
+      "options": [
+        "Pratapgad",
+        "Panhala",
+        "Purandar",
+        "Lohagad"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Built for the Peshwas in Pune, with spikes on its gate against elephants. Which place?",
+      "options": [
+        "Shaniwar Wada",
+        "Aga Khan Palace",
+        "Lal Mahal",
+        "Vishrambaug Wada"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Built to give people work during a famine, it has a huge hall with no beams. Name it.",
+      "options": [
+        "Bara Imambara",
+        "Rumi Darwaza",
+        "Chota Imambara",
+        "Dilkusha Kothi"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Bhool Bhulaiya in Lucknow is a maze found inside which monument?",
+      "options": [
+        "Bara Imambara",
+        "Chota Imambara",
+        "The Residency",
+        "Chattar Manzil"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these by when they were built, oldest first",
+      "items": [
+        "Sanchi Stupa",
+        "Kailasa Temple, Ellora",
+        "Qutb Minar",
+        "Taj Mahal",
+        "Gateway of India"
+      ],
+      "level": "hard",
+      "labels": [
+        "Oldest",
+        "Newest"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these Delhi landmarks, oldest first",
+      "items": [
+        "Qutb Minar",
+        "Humayun's Tomb",
+        "Red Fort",
+        "India Gate",
+        "Lotus Temple"
+      ],
+      "level": "medium",
+      "labels": [
+        "Oldest",
+        "Newest"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Rank these by height, tallest first",
+      "items": [
+        "Statue of Unity",
+        "Qutb Minar",
+        "India Gate",
+        "Gateway of India"
+      ],
+      "level": "medium",
+      "labels": [
+        "Tallest",
+        "Shortest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "The names on India Gate honour whom?",
+      "options": [
+        "Soldiers of World War I and Afghan wars",
+        "Leaders of the 1857 uprising",
+        "Martyrs of the Quit India movement",
+        "Heroes of the 1971 war"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India Gate and Rashtrapati Bhavan share an architect. Who?",
+      "options": [
+        "Edwin Lutyens",
+        "Herbert Baker",
+        "Le Corbusier",
+        "George Wittet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who designed Delhi's circular old Parliament House alongside Lutyens?",
+      "options": [
+        "Herbert Baker",
+        "Le Corbusier",
+        "Louis Kahn",
+        "Robert Chisholm"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Many think it inspired the old Parliament's round shape. Which temple in Madhya Pradesh?",
+      "options": [
+        "Chausath Yogini, Mitaoli",
+        "Kandariya Mahadeva, Khajuraho",
+        "Bhojeshwar, Bhojpur",
+        "Omkareshwar, Khandwa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A flower-shaped house of worship in Delhi, open to every faith. Which community built it?",
+      "options": [
+        "Baha'i",
+        "Jain",
+        "Parsi",
+        "Buddhist"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Lotus Temple contains no idols at all.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Kolkata landmark in white marble remembers a British queen?",
+      "options": [
+        "Victoria Memorial",
+        "Writers' Building",
+        "Marble Palace",
+        "St. Paul's Cathedral"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The angel turning in the wind on top of Kolkata's Victoria Memorial is called what?",
+      "options": [
+        "Angel of Victory",
+        "Angel of Peace",
+        "Lady of Bengal",
+        "Spirit of Empire"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "CST, once Victoria Terminus, is one of the few UNESCO sites that also works as what?",
+      "options": [
+        "A railway station",
+        "A courthouse",
+        "A hospital",
+        "A hotel"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Slumdog Millionaire's Jai Ho dance happens on the platforms of which heritage building?",
+      "options": [
+        "Chhatrapati Shivaji Terminus",
+        "Howrah Junction",
+        "Churchgate Station",
+        "Old Delhi Junction"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The body of which saint rests in Goa's Basilica of Bom Jesus?",
+      "options": [
+        "Francis Xavier",
+        "Thomas the Apostle",
+        "Mother Teresa",
+        "Ignatius of Loyola"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vasco da Gama was first buried in a church in which Indian city?",
+      "options": [
+        "Kochi",
+        "Panaji",
+        "Kozhikode",
+        "Chennai"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which freedom struggle prison in Port Blair was nicknamed Kala Pani?",
+      "options": [
+        "Cellular Jail",
+        "Yerwada Jail",
+        "Alipore Jail",
+        "Tihar Jail"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cellular Jail got its name from its cells. What made them so harsh?",
+      "options": [
+        "Every prisoner was kept alone",
+        "They were under water",
+        "They had no roof",
+        "They held fifty men each"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bullet marks still show on the walls of this Amritsar garden. Which place?",
+      "options": [
+        "Jallianwala Bagh",
+        "Company Bagh",
+        "Ram Bagh",
+        "Sikandar Bagh"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which ruler had the Golden Temple covered in gold?",
+      "options": [
+        "Maharaja Ranjit Singh",
+        "Guru Gobind Singh",
+        "Maharaja Dalip Singh",
+        "Banda Singh Bahadur"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Golden Temple has four entrances. What do they stand for?",
+      "options": [
+        "Welcome to people from every side",
+        "The four Vedas",
+        "The four seasons",
+        "The four sons of the Guru"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Safdarjung's Tomb is often called the last flicker of which style?",
+      "options": [
+        "Mughal garden tombs",
+        "Lodi octagonal tombs",
+        "Rajput chhatris",
+        "Tughlaq forts"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sher Shah Suri's tomb sits in the middle of a lake in which town?",
+      "options": [
+        "Sasaram",
+        "Patna",
+        "Jaunpur",
+        "Kannauj"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ruins of a huge ancient university, once full of monks and books, lie in Bihar. Name it.",
+      "options": [
+        "Nalanda",
+        "Takshashila",
+        "Valabhi",
+        "Pushpagiri"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Takshashila, the famous ancient centre of learning, is a monument in Bihar.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How tall is the Statue of Unity, matching the number of seats in Gujarat's assembly?",
+      "options": [
+        "182 metres",
+        "153 metres",
+        "208 metres",
+        "93 metres"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Off Kanyakumari, a rock memorial marks where which monk is said to have meditated?",
+      "options": [
+        "Swami Vivekananda",
+        "Adi Shankara",
+        "Ramana Maharshi",
+        "Sri Aurobindo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A giant stone poet stands in the sea at Kanyakumari. Who is he?",
+      "options": [
+        "Thiruvalluvar",
+        "Subramania Bharati",
+        "Kamban",
+        "Ilango Adigal"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "That poet statue at Kanyakumari is 133 feet tall. What does the 133 stand for?",
+      "options": [
+        "Chapters in the Tirukkural",
+        "Years he lived",
+        "Temples in Tamil Nadu",
+        "Kings he served"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Raided and rebuilt many times, this Gujarat shoreline temple is a jyotirlinga. Which?",
+      "options": [
+        "Somnath",
+        "Dwarkadhish",
+        "Nageshwar",
+        "Modhera Sun Temple"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Gujarat temple faces a deep stepped tank lined with over a hundred tiny shrines?",
+      "options": [
+        "Modhera Sun Temple",
+        "Somnath Temple",
+        "Dwarkadhish Temple",
+        "Ambaji Temple"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Modhera, Konark and Martand share the same main deity. Who?",
+      "options": [
+        "Surya",
+        "Shiva",
+        "Vishnu",
+        "Indra"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Bollywood song Bismil in Haider was shot at the ruins of which Kashmir temple?",
+      "options": [
+        "Martand Sun Temple",
+        "Shankaracharya Temple",
+        "Avantiswami Temple",
+        "Kheer Bhawani Temple"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Plain outside, breathtaking white marble inside. Which Jain temples are on Mount Abu?",
+      "options": [
+        "Dilwara",
+        "Ranakpur",
+        "Palitana",
+        "Sonagiri"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "This Rajasthan Jain temple has 1,444 marble pillars, no two said to be alike. Where?",
+      "options": [
+        "Ranakpur",
+        "Dilwara",
+        "Osian",
+        "Nakoda"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A 57 foot figure carved from one rock gets a milk and saffron bath every 12 years or so. Who?",
+      "options": [
+        "Bahubali",
+        "Mahavira",
+        "Adinatha",
+        "Parshvanatha"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In which town does the giant Bahubali of the Mahamastakabhisheka stand?",
+      "options": [
+        "Shravanabelagola",
+        "Belur",
+        "Badami",
+        "Udupi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The world's longest temple corridor is claimed by which island temple?",
+      "options": [
+        "Ramanathaswamy, Rameswaram",
+        "Meenakshi, Madurai",
+        "Ranganathaswamy, Srirangam",
+        "Nataraja, Chidambaram"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A secret vault, B, was left unopened while treasure elsewhere stunned everyone. Which temple?",
+      "options": [
+        "Padmanabhaswamy",
+        "Tirumala Venkateswara",
+        "Guruvayur",
+        "Sabarimala"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which temple is known for the cosmic dancer Shiva and an empty space worshipped as a secret?",
+      "options": [
+        "Nataraja, Chidambaram",
+        "Kailasanathar, Kanchipuram",
+        "Arunachaleswarar, Tiruvannamalai",
+        "Jambukeswarar, Trichy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rajendra Chola built his own Big Temple to mark his march to the Ganga. Where?",
+      "options": [
+        "Gangaikonda Cholapuram",
+        "Thiruvidaimarudur",
+        "Tiruvannamalai",
+        "Kanchipuram"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three sites make up the UNESCO Great Living Chola Temples. Which one is NOT on the list?",
+      "options": [
+        "Nataraja, Chidambaram",
+        "Brihadisvara, Thanjavur",
+        "Airavatesvara, Darasuram",
+        "Gangaikonda Cholapuram"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Red cliffs, a green lake and four rock-cut caves. Which Chalukya capital is this?",
+      "options": [
+        "Badami",
+        "Aihole",
+        "Hampi",
+        "Bidar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Over a hundred early temples make this village a nickname: cradle of Indian temple building. Which?",
+      "options": [
+        "Aihole",
+        "Halebidu",
+        "Lakkundi",
+        "Talakad"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Kandariya Mahadeva is the largest temple in which group?",
+      "options": [
+        "Khajuraho",
+        "Pattadakal",
+        "Osian",
+        "Bhubaneswar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which city is called the Temple City of India, home to Lingaraj and Mukteshvara?",
+      "options": [
+        "Bhubaneswar",
+        "Varanasi",
+        "Kanchipuram",
+        "Ujjain"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Raja Bhoj left one huge temple unfinished, with a towering lingam inside. Where?",
+      "options": [
+        "Bhojpur",
+        "Ujjain",
+        "Orchha",
+        "Mandu"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rock-cut caves at Udayagiri near Vidisha show Vishnu lifting the Earth in which form?",
+      "options": [
+        "Varaha the boar",
+        "Matsya the fish",
+        "Kurma the tortoise",
+        "Narasimha the man-lion"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which hill temple in Guwahati holds the big Ambubachi Mela every year?",
+      "options": [
+        "Kamakhya",
+        "Umananda",
+        "Navagraha",
+        "Basistha"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ahom kings watched buffalo fights and games from this boat-roofed pavilion. Name it.",
+      "options": [
+        "Rang Ghar",
+        "Talatal Ghar",
+        "Kareng Ghar",
+        "Kamalabari Satra"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Moidams of Assam joined the UNESCO list in 2024. What are they?",
+      "options": [
+        "Burial mounds of Ahom royals",
+        "Bamboo watchtowers",
+        "Stone bridges of the Kacharis",
+        "Tea estate mansions"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mawphlang and Nartiang are known for giant standing stones. Which state are they in?",
+      "options": [
+        "Meghalaya",
+        "Nagaland",
+        "Mizoram",
+        "Tripura"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's largest Buddhist monastery sits high in Arunachal Pradesh. Which one?",
+      "options": [
+        "Tawang",
+        "Tabo",
+        "Hemis",
+        "Rumtek"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A mud-walled monastery from 996 CE is nicknamed the Ajanta of the Himalayas. Which?",
+      "options": [
+        "Tabo",
+        "Key",
+        "Dhankar",
+        "Thiksey"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Ladakh monastery is known for its big masked festival in honour of Padmasambhava?",
+      "options": [
+        "Hemis",
+        "Diskit",
+        "Alchi",
+        "Lamayuru"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nine storeys, often compared to Lhasa's Potala. Which Ladakh landmark?",
+      "options": [
+        "Leh Palace",
+        "Basgo Fort",
+        "Stok Palace",
+        "Shanti Stupa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chandigarh's Open Hand monument was designed by which architect?",
+      "options": [
+        "Le Corbusier",
+        "Edwin Lutyens",
+        "Louis Kahn",
+        "Charles Correa"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rock Garden of Chandigarh, built in secret by Nek Chand, is made mostly from what?",
+      "options": [
+        "Broken bangles and waste",
+        "Himalayan marble",
+        "Imported glass",
+        "Old railway tracks"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which architect gave IIM Ahmedabad its giant brick circles?",
+      "options": [
+        "Louis Kahn",
+        "Le Corbusier",
+        "B. V. Doshi",
+        "Laurie Baker"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which was the first Indian city to become a UNESCO World Heritage City?",
+      "options": [
+        "Ahmedabad",
+        "Jaipur",
+        "Varanasi",
+        "Hyderabad"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shake one minaret and the other trembles. Jhulta Minar is in which city?",
+      "options": [
+        "Ahmedabad",
+        "Hyderabad",
+        "Lucknow",
+        "Bijapur"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A stone window carved like a tangled tree became a symbol of Ahmedabad. Where is it?",
+      "options": [
+        "Sidi Saiyyed Mosque",
+        "Jama Masjid",
+        "Sarkhej Roza",
+        "Rani Sipri Mosque"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gandhi set out on the Dandi March from which Ahmedabad landmark?",
+      "options": [
+        "Sabarmati Ashram",
+        "Bhadra Fort",
+        "Teen Darwaza",
+        "Kankaria Lake"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A well with five floors below ground, built under a queen's name near Ahmedabad. Which?",
+      "options": [
+        "Adalaj Stepwell",
+        "Rani ki Vav",
+        "Surya Kund",
+        "Toorji ka Jhalra"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rani ki Vav lay hidden for centuries under what?",
+      "options": [
+        "Silt from the Saraswati river",
+        "A fort wall",
+        "A sugarcane field",
+        "Desert sand from Kutch"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rani Udayamati had Rani ki Vav built in memory of whom?",
+      "options": [
+        "Her husband Bhima I",
+        "Her father",
+        "Her son Karna",
+        "Her guru"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chand Baori, with about 3,500 steps, is in which Rajasthan village?",
+      "options": [
+        "Abhaneri",
+        "Mandawa",
+        "Khimsar",
+        "Pushkar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which ancient Gujarat city in the Rann of Kutch had clever reservoirs and a large signboard?",
+      "options": [
+        "Dholavira",
+        "Lothal",
+        "Surkotada",
+        "Champaner"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Harappan site is famous for what many experts call a dockyard?",
+      "options": [
+        "Lothal",
+        "Kalibangan",
+        "Rakhigarhi",
+        "Dholavira"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Champaner-Pavagadh in Gujarat grew into a capital under which sultan?",
+      "options": [
+        "Mahmud Begada",
+        "Ahmad Shah I",
+        "Bahadur Shah",
+        "Muzaffar Shah"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "About 73 metres of red sandstone and brick, begun by a former slave general. Which tower?",
+      "options": [
+        "Qutb Minar",
+        "Chand Minar",
+        "Vijay Stambha",
+        "Jhulta Minar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chand Minar stands within which Deccan fort?",
+      "options": [
+        "Daulatabad",
+        "Golconda",
+        "Bidar",
+        "Ahmednagar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Muhammad bin Tughlaq shifted people from Delhi to which fort town, then changed his mind?",
+      "options": [
+        "Daulatabad",
+        "Warangal",
+        "Gulbarga",
+        "Mandu"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bidriware and a giant Bahmani fort come from which Karnataka city?",
+      "options": [
+        "Bidar",
+        "Kalaburagi",
+        "Vijayapura",
+        "Raichur"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Malik-e-Maidan, Ruler of the Plains, is kept in Vijayapura. What is it?",
+      "options": [
+        "A giant cannon",
+        "A war drum",
+        "A royal carriage",
+        "A temple bell"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which building in Vijayapura is said to have inspired the Taj with its minarets?",
+      "options": [
+        "Ibrahim Rauza",
+        "Gol Gumbaz",
+        "Bara Kaman",
+        "Jod Gumbaz"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jaivana, once the world's largest cannon on wheels, sits in which Jaipur fort?",
+      "options": [
+        "Jaigarh",
+        "Nahargarh",
+        "Amber",
+        "Achrol"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Aamir, Siddharth and friends hang out drinking here in Rang De Basanti. Which Jaipur fort?",
+      "options": [
+        "Nahargarh",
+        "Jaigarh",
+        "Amber",
+        "Moti Doongri"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A palace that looks like it is floating in Man Sagar Lake. What is it?",
+      "options": [
+        "Jal Mahal, Jaipur",
+        "Lake Palace, Udaipur",
+        "Jag Mandir, Udaipur",
+        "Neermahal, Tripura"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The northeast has its own water palace, Neermahal. Which state is it in?",
+      "options": [
+        "Tripura",
+        "Manipur",
+        "Assam",
+        "Mizoram"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "James Bond floated around Udaipur's Lake Palace in which film?",
+      "options": [
+        "Octopussy",
+        "Moonraker",
+        "The Spy Who Loved Me",
+        "Live and Let Die"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Priyanka Chopra and Nick Jonas married at which golden Jodhpur palace?",
+      "options": [
+        "Umaid Bhawan",
+        "Rambagh",
+        "Laxmi Niwas",
+        "Samode"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Umaid Bhawan was partly built to give work to people hit by what?",
+      "options": [
+        "Drought and famine",
+        "A plague",
+        "A war with Bikaner",
+        "A cyclone"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Rajasthan fort sits in the plains, not on a hill, and was almost never captured?",
+      "options": [
+        "Junagarh, Bikaner",
+        "Mehrangarh, Jodhpur",
+        "Taragarh, Bundi",
+        "Amber, Jaipur"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mud walls that swallowed British cannonballs earned it the name Iron Fort. Which?",
+      "options": [
+        "Lohagarh, Bharatpur",
+        "Gagron, Jhalawar",
+        "Nahargarh, Jaipur",
+        "Taragarh, Ajmer"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Rajasthan fort sits inside a tiger reserve?",
+      "options": [
+        "Ranthambore",
+        "Kumbhalgarh",
+        "Chittorgarh",
+        "Jaisalmer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jaisalmer Fort is a yellow fort that glows at sunset. What is its local nickname?",
+      "options": [
+        "Sonar Quila",
+        "Lal Quila",
+        "Purana Quila",
+        "Lohagarh"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Satyajit Ray made that same Jaisalmer fort famous in a film about which detective?",
+      "options": [
+        "Feluda",
+        "Byomkesh Bakshi",
+        "Kakababu",
+        "Kiriti Roy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Blue ducks and elephants run in tile across this fort's Man Mandir palace. Which fort?",
+      "options": [
+        "Gwalior",
+        "Jhansi",
+        "Kalinjar",
+        "Orchha"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "One of the world's oldest written zeros is on a temple wall in which fort?",
+      "options": [
+        "Gwalior",
+        "Asirgarh",
+        "Kalinjar",
+        "Chanderi"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Legend says Rani Lakshmibai leapt on horseback from which fort with her son?",
+      "options": [
+        "Jhansi",
+        "Gwalior",
+        "Kalpi",
+        "Datia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sher Shah Suri met his end in a gunpowder blast while besieging which fort?",
+      "options": [
+        "Kalinjar",
+        "Rohtas",
+        "Chunar",
+        "Raisen"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mandu's palace built between two lakes looks like a boat. What is it called?",
+      "options": [
+        "Jahaz Mahal",
+        "Hindola Mahal",
+        "Rewa Kund",
+        "Ashrafi Mahal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mandu keeps alive the love story of Baz Bahadur and whom?",
+      "options": [
+        "Rani Roopmati",
+        "Mrignayani",
+        "Rani Durgavati",
+        "Mastani"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rows of royal chhatris beside the Betwa river are a postcard view of which town?",
+      "options": [
+        "Orchha",
+        "Maheshwar",
+        "Mandu",
+        "Datia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At Orchha, a king is worshipped as a god in a palace turned temple. Who?",
+      "options": [
+        "Rama",
+        "Krishna",
+        "Shiva",
+        "Hanuman"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Maheshwar's riverside fort and ghats are linked to which queen?",
+      "options": [
+        "Ahilyabai Holkar",
+        "Rani Lakshmibai",
+        "Tarabai",
+        "Rani Durgavati"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mani Ratnam's Bombay song Tu Hi Re was shot at which sea fort in Kerala?",
+      "options": [
+        "Bekal",
+        "Palakkad",
+        "St. Angelo",
+        "Anchuthengu"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these are in Andhra Pradesh. Which caves are the odd one out?",
+      "options": [
+        "Badami Caves",
+        "Borra Caves",
+        "Undavalli Caves",
+        "Belum Caves"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Undavalli caves near Vijayawada hold a huge reclining figure of whom?",
+      "options": [
+        "Vishnu",
+        "Buddha",
+        "Mahavira",
+        "Shiva"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Hyderabad palace was the seat of the Nizams, with Belgian chandeliers in its grand hall?",
+      "options": [
+        "Chowmahalla",
+        "Falaknuma",
+        "King Kothi",
+        "Purani Haveli"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Salman Khan's family hosted Arpita's wedding at which hilltop palace shaped like a scorpion?",
+      "options": [
+        "Falaknuma",
+        "Taj Krishna",
+        "Chowmahalla",
+        "Umaid Bhawan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "People say Charminar was put up to mark the end of what?",
+      "options": [
+        "A plague",
+        "A famine",
+        "A Mughal siege",
+        "A flood"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A tunnel legend links Charminar to which other landmark?",
+      "options": [
+        "Golconda Fort",
+        "Falaknuma Palace",
+        "Mecca Masjid",
+        "Hussain Sagar"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Some bricks of which Hyderabad building are said to be made with soil from a holy city?",
+      "options": [
+        "Mecca Masjid",
+        "Charminar",
+        "Spanish Mosque",
+        "Toli Masjid"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who made Hyderabad and commissioned the Charminar?",
+      "options": [
+        "Muhammad Quli Qutb Shah",
+        "Asaf Jah I",
+        "Ibrahim Adil Shah",
+        "Osman Ali Khan"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A thousand-pillared temple and four stone gateways are the pride of which Telangana city?",
+      "options": [
+        "Warangal",
+        "Nizamabad",
+        "Karimnagar",
+        "Khammam"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The stone gateway on Telangana's state emblem comes from which dynasty's fort?",
+      "options": [
+        "Kakatiya",
+        "Satavahana",
+        "Bahmani",
+        "Qutb Shahi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Golghar in Patna looks like a giant beehive. Why was it built?",
+      "options": [
+        "To store grain",
+        "To store gunpowder",
+        "To hold prisoners",
+        "To watch the river"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Golghar's builders got one thing awkwardly wrong, people say. What?",
+      "options": [
+        "Its doors open inward",
+        "It has no doors",
+        "It tilts to one side",
+        "Its stairs lead nowhere"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Kolkata bridge is often said to have been built without nuts and bolts?",
+      "options": [
+        "Howrah Bridge",
+        "Vidyasagar Setu",
+        "Bally Bridge",
+        "Nivedita Setu"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rani Rashmoni founded which riverside temple linked to Ramakrishna?",
+      "options": [
+        "Dakshineswar Kali Temple",
+        "Kalighat Temple",
+        "Belur Math",
+        "Tarapith Temple"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bishnupur in Bengal is loved for temples covered in what?",
+      "options": [
+        "Terracotta panels",
+        "Mirror work",
+        "Black granite",
+        "Gold leaf"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hazarduari Palace, linked to the Nawabs of Bengal, is in which town?",
+      "options": [
+        "Murshidabad",
+        "Cooch Behar",
+        "Bishnupur",
+        "Krishnanagar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Hazarduari Palace has a thousand doors, but around 100 of them are fake.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hampi's Lotus Mahal sits in the Zenana Enclosure. Who was that area for?",
+      "options": [
+        "Royal women",
+        "Foreign traders",
+        "Wrestlers",
+        "Temple priests"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Lucknow's Rumi Darwaza is a copy of a gate in Delhi.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Lucknow ruin still carries scars from the siege of 1857?",
+      "options": [
+        "The Residency",
+        "La Martiniere",
+        "Chattar Manzil",
+        "Dilkusha Garden"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Living Root Bridges of Meghalaya were cast in concrete to look like roots.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these Mughal tombs by who died first",
+      "items": [
+        "Humayun",
+        "Akbar",
+        "Mumtaz Mahal",
+        "Aurangzeb"
+      ],
+      "level": "hard",
+      "labels": [
+        "First",
+        "Last"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these states from north to south by their monuments",
+      "items": [
+        "Leh Palace",
+        "Qutb Minar",
+        "Sanchi Stupa",
+        "Charminar",
+        "Shore Temple"
+      ],
+      "level": "medium",
+      "labels": [
+        "North",
+        "South"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "The tourist Golden Triangle links the Red Fort, the Taj and the monuments of which third city?",
+      "options": [
+        "Jaipur",
+        "Udaipur",
+        "Varanasi",
+        "Gwalior"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Edakkal Caves hold ancient rock engravings. Which hill district are they in?",
+      "options": [
+        "Wayanad",
+        "Idukki",
+        "Coorg",
+        "Nilgiris"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "White stone, tall spires and a Tamil link to an apostle. Whose tomb is under San Thome in Chennai?",
+      "options": [
+        "Thomas",
+        "Peter",
+        "Paul",
+        "Andrew"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Kochi synagogue area is known for hand-painted Chinese floor tiles?",
+      "options": [
+        "Paradesi, Mattancherry",
+        "Magen David, Kolkata",
+        "Knesset Eliyahoo, Mumbai",
+        "Judah Hyam, Delhi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "This wooden palace near Kanyakumari sits in Tamil Nadu but is run by Kerala. Which?",
+      "options": [
+        "Padmanabhapuram",
+        "Mattancherry",
+        "Krishnapuram",
+        "Hill Palace"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fort St. George, the first big English fort in India, stands in which city?",
+      "options": [
+        "Chennai",
+        "Kolkata",
+        "Surat",
+        "Kochi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ross Island's ruined church wrapped in tree roots is in which island group?",
+      "options": [
+        "Andamans",
+        "Lakshadweep",
+        "Nicobars",
+        "Diu"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which town had a Danish fort on the Tamil coast?",
+      "options": [
+        "Tharangambadi",
+        "Nagapattinam",
+        "Cuddalore",
+        "Pulicat"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nadir Shah carried off a jewelled seat from the Red Fort in 1739. What was it called?",
+      "options": [
+        "Peacock Throne",
+        "Lion Throne",
+        "Golden Howdah",
+        "Marble Throne"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shah Rukh fans know Chandni Chowk. Which Mughal princess is credited with planning it?",
+      "options": [
+        "Jahanara",
+        "Roshanara",
+        "Zeb-un-Nissa",
+        "Gulbadan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 1945 trials were held inside the Red Fort and stirred the whole country?",
+      "options": [
+        "INA trials",
+        "Meerut conspiracy trials",
+        "Lahore conspiracy trials",
+        "Kakori trials"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On which day of the week is the Taj Mahal shut to tourists?",
+      "options": [
+        "Friday",
+        "Monday",
+        "Sunday",
+        "Tuesday"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Workers slather mud packs on the Taj Mahal, a bit like a face mask. Why?",
+      "options": [
+        "To pull out yellow stains",
+        "To fill cracks",
+        "To keep birds away",
+        "To cool the dome"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Taj Mahal is perfectly symmetrical except for one thing. What?",
+      "options": [
+        "Shah Jahan's cenotaph",
+        "The main gate",
+        "The mosque",
+        "One of the minarets"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The decorated tombs tourists see in the Taj are empty; the real graves lie below.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Historians have solid proof that Shah Jahan had the Taj workers' hands cut off.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which architect is usually credited with the Taj Mahal?",
+      "options": [
+        "Ustad Ahmad Lahori",
+        "Mirak Mirza Ghiyas",
+        "Amanat Khan",
+        "Ustad Isa Afandi"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Flowers in the Taj's walls are not painted. How were they made?",
+      "options": [
+        "Gems set into marble",
+        "Coloured glass baked on",
+        "Dyed plaster",
+        "Woven metal thread"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which poet called the Taj Mahal a teardrop on the cheek of time?",
+      "options": [
+        "Rabindranath Tagore",
+        "Mirza Ghalib",
+        "Sarojini Naidu",
+        "Allama Iqbal"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On a Mughal charbagh plan, a garden is split into how many parts?",
+      "options": [
+        "Four",
+        "Three",
+        "Six",
+        "Eight"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Humayun slipped on the steps of his library and died. Which Delhi fort was he in?",
+      "options": [
+        "Purana Qila",
+        "Red Fort",
+        "Tughlaqabad",
+        "Siri Fort"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bahadur Shah Zafar was captured in 1857 while sheltering at which monument?",
+      "options": [
+        "Humayun's Tomb",
+        "Safdarjung's Tomb",
+        "Purana Qila",
+        "Jama Masjid"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A saint's curse is said to have doomed this giant Delhi fort. Which one?",
+      "options": [
+        "Tughlaqabad",
+        "Purana Qila",
+        "Salimgarh",
+        "Siri"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "People leave letters to djinns in the ruins of which Delhi monument?",
+      "options": [
+        "Feroz Shah Kotla",
+        "Hauz Khas",
+        "Jamali Kamali",
+        "Lodi Gardens"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A cricket stadium in Delhi was long known by the name of which neighbouring ruin?",
+      "options": [
+        "Feroz Shah Kotla",
+        "Purana Qila",
+        "Tughlaqabad",
+        "Hauz Khas"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which emperor built Delhi's Jama Masjid?",
+      "options": [
+        "Shah Jahan",
+        "Akbar",
+        "Aurangzeb",
+        "Babur"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Morning walkers and picnickers share this Delhi park with 15th century tombs. Which park?",
+      "options": [
+        "Lodi Gardens",
+        "Nehru Park",
+        "Buddha Jayanti Park",
+        "Mughal Gardens"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At Hauz Khas, now ringed by cafes, what does the word hauz mean?",
+      "options": [
+        "Water tank",
+        "Garden",
+        "Market",
+        "Tower"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A plain black platform with an eternal flame in Delhi, and the words He Ram. Which memorial?",
+      "options": [
+        "Raj Ghat",
+        "Shanti Vana",
+        "Vijay Ghat",
+        "Kisan Ghat"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Akbar's own tomb is just outside Agra. In which place?",
+      "options": [
+        "Sikandra",
+        "Fatehpur Sikri",
+        "Mathura",
+        "Firozabad"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Panch Mahal at Fatehpur Sikri gets its name from its five what?",
+      "options": [
+        "Storeys",
+        "Domes",
+        "Courtyards",
+        "Queens"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which British viceroy gifted the hanging lamp inside the Taj Mahal?",
+      "options": [
+        "Lord Curzon",
+        "Lord Ripon",
+        "Lord Mountbatten",
+        "Lord Dalhousie"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Agra Fort, Red Fort and Fatehpur Sikri share one main building stone. Which?",
+      "options": [
+        "Red sandstone",
+        "White marble",
+        "Black basalt",
+        "Grey granite"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which stone makes up the walls of Ajanta, Ellora and many Maratha forts?",
+      "options": [
+        "Basalt",
+        "Granite",
+        "Marble",
+        "Limestone"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Many old Goan churches and Bekal Fort use a rusty, pitted stone. Which?",
+      "options": [
+        "Laterite",
+        "Soapstone",
+        "Slate",
+        "Marble"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why could Hoysala sculptors carve jewellery so fine at Belur?",
+      "options": [
+        "Soapstone is soft when fresh",
+        "They used iron moulds",
+        "They carved in wax first",
+        "They worked in wood"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which body looks after most of India's protected monuments?",
+      "options": [
+        "Archaeological Survey of India",
+        "National Museum Institute",
+        "Survey of India",
+        "Indian Heritage Hotels"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who was the first head of the Archaeological Survey of India?",
+      "options": [
+        "Alexander Cunningham",
+        "John Marshall",
+        "James Prinsep",
+        "Mortimer Wheeler"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ashoka's inscriptions puzzled everyone until which man cracked the Brahmi script?",
+      "options": [
+        "James Prinsep",
+        "William Jones",
+        "Alexander Cunningham",
+        "Max Mueller"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At Dhauli, a stone elephant and Ashoka's edicts overlook the site of which war?",
+      "options": [
+        "Kalinga",
+        "Plassey",
+        "Panipat",
+        "Kurukshetra"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At which Bihar site does an Ashokan pillar still stand with a single lion on top?",
+      "options": [
+        "Vaishali",
+        "Bodh Gaya",
+        "Rajgir",
+        "Nalanda"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's oldest surviving rock-cut caves, polished like mirrors, are where?",
+      "options": [
+        "Barabar, Bihar",
+        "Karla, Maharashtra",
+        "Udayagiri, Odisha",
+        "Badami, Karnataka"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Buddha gave his first sermon at Sarnath, close to which city?",
+      "options": [
+        "Varanasi",
+        "Patna",
+        "Gaya",
+        "Lucknow"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dhamek and Chaukhandi are both what kind of monument?",
+      "options": [
+        "Stupas",
+        "Stepwells",
+        "Forts",
+        "Mosques"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bodhisattva Padmapani, holding a lotus, is a famous painting in which caves?",
+      "options": [
+        "Ajanta",
+        "Elephanta",
+        "Ellora",
+        "Bagh"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Ajanta caves curve around a river bend shaped like what?",
+      "options": [
+        "A horseshoe",
+        "An arrow",
+        "A figure of eight",
+        "A spiral"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Karla, Bhaja and Kanheri were all carved mainly for monks of which religion?",
+      "options": [
+        "Buddhism",
+        "Jainism",
+        "Hinduism",
+        "Sikhism"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Mughal emperor's son built Bibi Ka Maqbara for his mother in Aurangabad?",
+      "options": [
+        "Aurangzeb",
+        "Akbar",
+        "Shah Jahan",
+        "Jahangir"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Panchakki in Aurangabad put river water to work doing what?",
+      "options": [
+        "Grinding grain",
+        "Ringing bells",
+        "Cooling a palace",
+        "Lifting a gate"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose line says that at Konark, the language of stone surpasses the language of man?",
+      "options": [
+        "Rabindranath Tagore",
+        "Jawaharlal Nehru",
+        "Mark Twain",
+        "Swami Vivekananda"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Legend says ships were pulled off course by a giant magnet atop which temple?",
+      "options": [
+        "Konark Sun Temple",
+        "Shore Temple",
+        "Somnath Temple",
+        "Dwarkadhish Temple"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A fresh flag is tied by a climber on the top of which Odisha temple every day?",
+      "options": [
+        "Jagannath, Puri",
+        "Lingaraj, Bhubaneswar",
+        "Rajarani, Bhubaneswar",
+        "Tara Tarini, Ganjam"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "During the 2013 floods, a huge boulder stopped behind this temple and shielded it. Which?",
+      "options": [
+        "Kedarnath",
+        "Badrinath",
+        "Tungnath",
+        "Gangotri"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A wooden temple among Manali's cedars honours Bhima's wife. What is her name?",
+      "options": [
+        "Hidimba",
+        "Subhadra",
+        "Ulupi",
+        "Chitrangada"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Its name means one less than a crore, and giant faces stare from the rocks. Which site?",
+      "options": [
+        "Unakoti, Tripura",
+        "Udayagiri, Odisha",
+        "Dhauli, Odisha",
+        "Sirpur, Chhattisgarh"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bhoramdeo, a small temple with bold carvings, is called the Khajuraho of which state?",
+      "options": [
+        "Chhattisgarh",
+        "Jharkhand",
+        "Odisha",
+        "Telangana"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A huge open-air relief shows a river falling to Earth, and a cat doing penance. Where?",
+      "options": [
+        "Mahabalipuram",
+        "Badami",
+        "Hampi",
+        "Ellora"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which dynasty carved the monuments of Mahabalipuram?",
+      "options": [
+        "Pallava",
+        "Chola",
+        "Pandya",
+        "Chera"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 2004 tsunami exposed old carvings near which Tamil Nadu temple?",
+      "options": [
+        "Shore Temple",
+        "Ramanathaswamy Temple",
+        "Brihadisvara Temple",
+        "Nataraja Temple"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do you call the huge gateway tower of a South Indian temple?",
+      "options": [
+        "Gopuram",
+        "Shikhara",
+        "Mandapa",
+        "Garbhagriha"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a Hindu temple, what is the garbhagriha?",
+      "options": [
+        "The inner sanctum",
+        "The kitchen",
+        "The flagpole",
+        "The dance hall"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jharokha, a favourite of Rajput palaces, is what part of a building?",
+      "options": [
+        "A hanging balcony",
+        "A sunken garden",
+        "A secret tunnel",
+        "A water spout"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A carved stone screen that lets air in but keeps stares out. What is it called?",
+      "options": [
+        "Jali",
+        "Chhajja",
+        "Chhatri",
+        "Toran"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which temple style, with a curved tower, is typical of North India?",
+      "options": [
+        "Nagara",
+        "Dravida",
+        "Vesara",
+        "Gothic"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Baoli, vav and pushkarini are names for structures built around what?",
+      "options": [
+        "Water",
+        "Fire",
+        "Graves",
+        "Horses"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hawa Mahal's pink front is said to copy the crown of which god?",
+      "options": [
+        "Krishna",
+        "Shiva",
+        "Rama",
+        "Indra"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jaipur's old city was painted pink to welcome whom in 1876?",
+      "options": [
+        "The Prince of Wales",
+        "The Viceroy's wife",
+        "The Nizam of Hyderabad",
+        "The Maharaja of Mysore"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two gigantic silver urns in Jaipur's City Palace carried what to England?",
+      "options": [
+        "Ganga water",
+        "Rose perfume",
+        "Gold coins",
+        "Mango pickle"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Jaipur museum shows off an Egyptian mummy?",
+      "options": [
+        "Albert Hall Museum",
+        "Hawa Mahal Museum",
+        "Amrapali Museum",
+        "Anokhi Museum"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A board here says no entry after sunset, and ghost fans love it. Which Rajasthan fort?",
+      "options": [
+        "Bhangarh",
+        "Ranthambore",
+        "Achalgarh",
+        "Neemrana"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kuldhara near Jaisalmer draws tourists because it is what?",
+      "options": [
+        "An abandoned village",
+        "A sunken temple",
+        "A salt palace",
+        "A meteor crater"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rana Pratap was born in which hill fort of Mewar?",
+      "options": [
+        "Kumbhalgarh",
+        "Chittorgarh",
+        "Ranthambore",
+        "Mandalgarh"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dil Chahta Hai made this Goan fort above Vagator beach a must for friend groups. Which?",
+      "options": [
+        "Chapora",
+        "Aguada",
+        "Reis Magos",
+        "Cabo de Rama"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fort Aguada's name comes from the Portuguese for what?",
+      "options": [
+        "Water",
+        "Lighthouse",
+        "Angel",
+        "Gunpowder"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's Portuguese sea forts include one on which island off Gujarat?",
+      "options": [
+        "Diu",
+        "Elephanta",
+        "Majuli",
+        "Pamban"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gandhi and Kasturba were held at which Pune palace after the Quit India call?",
+      "options": [
+        "Aga Khan Palace",
+        "Shaniwar Wada",
+        "Vishrambaug Wada",
+        "Raj Bhavan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Young Shivaji is said to have raided Shaista Khan at which Pune house?",
+      "options": [
+        "Lal Mahal",
+        "Shaniwar Wada",
+        "Nana Wada",
+        "Kesari Wada"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shivaji built Sindhudurg, a fort in the sea, near which town?",
+      "options": [
+        "Malvan",
+        "Alibaug",
+        "Ratnagiri",
+        "Dapoli"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tanaji Malusare's daring night climb was at which fort, once named Kondhana?",
+      "options": [
+        "Sinhagad",
+        "Rajgad",
+        "Torna",
+        "Lohagad"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "UNESCO listed 12 Maratha forts in 2025. Which one is in Tamil Nadu?",
+      "options": [
+        "Gingee",
+        "Panhala",
+        "Salher",
+        "Khanderi"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "George Wittet designed which of these Mumbai landmarks?",
+      "options": [
+        "Gateway of India",
+        "Rajabai Clock Tower",
+        "Taj Mahal Palace hotel",
+        "Haji Ali Dargah"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mumbai's Rajabai Clock Tower took cues from which London landmark?",
+      "options": [
+        "Big Ben",
+        "Tower Bridge",
+        "St Paul's Cathedral",
+        "Westminster Abbey"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "High tide cuts off the path to which Mumbai shrine?",
+      "options": [
+        "Haji Ali Dargah",
+        "Mount Mary Church",
+        "Mumba Devi Temple",
+        "Siddhivinayak Temple"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Domes, arches and Gothic touches mixed by British-era architects. What is this style called?",
+      "options": [
+        "Indo-Saracenic",
+        "Art Deco",
+        "Brutalist",
+        "Indo-Greek"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Government's Work is God's Work is written on which Bengaluru building?",
+      "options": [
+        "Vidhana Soudha",
+        "Attara Kacheri",
+        "Bangalore Palace",
+        "Cubbon Library"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bangalore Palace's towers remind visitors of which English landmark?",
+      "options": [
+        "Windsor Castle",
+        "Buckingham Palace",
+        "Tower of London",
+        "Hampton Court"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tipu Sultan fell defending which island fort town?",
+      "options": [
+        "Srirangapatna",
+        "Chitradurga",
+        "Mandya",
+        "Channapatna"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Obavva fought off soldiers with a wooden pestle at which Karnataka fort?",
+      "options": [
+        "Chitradurga",
+        "Bellary",
+        "Bidar",
+        "Raichur"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Kolkata mansion was the birthplace of Rabindranath Tagore?",
+      "options": [
+        "Jorasanko Thakurbari",
+        "Marble Palace",
+        "Shobhabazar Rajbari",
+        "Belvedere House"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tagore's university town in Bengal joined the UNESCO list in 2023. Name it.",
+      "options": [
+        "Santiniketan",
+        "Serampore",
+        "Kalimpong",
+        "Bishnupur"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Belur Math near Kolkata mixes temple, church and mosque shapes. Whose vision was it?",
+      "options": [
+        "Swami Vivekananda",
+        "Sri Aurobindo",
+        "Raja Ram Mohan Roy",
+        "Ishwar Chandra Vidyasagar"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out among these Indian UNESCO sites.",
+      "options": [
+        "Kaziranga",
+        "Hampi",
+        "Pattadakal",
+        "Khajuraho"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Agra Fort and the Taj were among India's first UNESCO sites in 1983. Which pair joined them?",
+      "options": [
+        "Ajanta and Ellora",
+        "Hampi and Khajuraho",
+        "Sanchi and Sarnath",
+        "Konark and Puri"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which train carries UNESCO World Heritage status?",
+      "options": [
+        "Darjeeling toy train",
+        "Palace on Wheels",
+        "Deccan Queen",
+        "Vistadome of Araku"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these has never been on UNESCO's World Heritage list as of 2024?",
+      "options": [
+        "Charminar",
+        "Rani ki Vav",
+        "Jaipur's walled city",
+        "Qutb Minar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Golden Temple in Amritsar is listed as a UNESCO World Heritage Site as of 2024.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Golden Temple stands in the middle of a sacred what?",
+      "options": [
+        "Pool",
+        "Forest",
+        "Fort",
+        "Garden"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Bodhi tree seen at Bodh Gaya now is the very same one Buddha sat under.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wagah's evening ceremony happens near which monument-rich city?",
+      "options": [
+        "Amritsar",
+        "Jammu",
+        "Jaisalmer",
+        "Chandigarh"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rashtrapati Bhavan's dome is widely linked to which ancient monument?",
+      "options": [
+        "Sanchi Stupa",
+        "Konark Temple",
+        "Ellora Kailasa",
+        "Nalanda"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these builders of famous monuments, earliest first",
+      "items": [
+        "Ashoka",
+        "Raja Raja Chola",
+        "Iltutmish",
+        "Akbar",
+        "Shah Jahan"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these rock-cut wonders by age, oldest first",
+      "items": [
+        "Barabar Caves",
+        "Ajanta's Padmapani cave",
+        "Kailasa Temple, Ellora",
+        "Gwalior's giant Jain statues"
+      ],
+      "level": "hard",
+      "labels": [
+        "Oldest",
+        "Newest"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Go west to east on the map with these landmarks",
+      "items": [
+        "Somnath Temple",
+        "Gateway of India",
+        "Taj Mahal",
+        "Konark Sun Temple",
+        "Victoria Memorial"
+      ],
+      "level": "medium",
+      "labels": [
+        "West",
+        "East"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these Mughal-era monuments, oldest first",
+      "items": [
+        "Humayun's Tomb",
+        "Buland Darwaza",
+        "Taj Mahal",
+        "Safdarjung's Tomb"
+      ],
+      "level": "medium",
+      "labels": [
+        "Oldest",
+        "Newest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Delhi's Qutb Minar leans slightly from the vertical.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Hawa Mahal is a five-storey building with a very thin, screen-like upper part.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Red Fort was called Lal Qila by Shah Jahan from the day it opened.",
+      "answer": false,
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "India Gate was originally named the All India War Memorial.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Gol Gumbaz has one of the largest domes in the world, and no pillars hold it up inside.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Most of Konark's main tower is still standing at its full height.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Ajanta's painted caves are older than the Taj Mahal by more than a thousand years.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Fatehpur Sikri means City of Flowers.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which saint's prophecy of a son led Akbar to build a city at Sikri?",
+      "options": [
+        "Salim Chishti",
+        "Nizamuddin Auliya",
+        "Bulleh Shah",
+        "Kabir"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The emperor buried at Khuldabad near Ellora has a plain, open grave. Who is he?",
+      "options": [
+        "Aurangzeb",
+        "Babur",
+        "Jahangir",
+        "Bahadur Shah I"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Mughal emperor's tomb is in Kabul, not India?",
+      "options": [
+        "Babur",
+        "Humayun",
+        "Akbar",
+        "Aurangzeb"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A huge Ayodhya temple opened in January 2024 with a five-year-old form of which god inside?",
+      "options": [
+        "Rama",
+        "Krishna",
+        "Hanuman",
+        "Shiva"
+      ],
+      "level": "easy"
+    }
+  ]
+}

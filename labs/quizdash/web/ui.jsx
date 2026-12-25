@@ -26,7 +26,7 @@ export function Bar({value}) {
 }
 export const topicURL = id => '/quiz/'+id+'/'
 
-/** A topic's cover in its own format: a vertical poster or book, or a square tile. */
+/** A topic's cover in its own format: a vertical poster or a square tile. */
 export function Cover({id,eager}) {
   const quiz=info[id]
   if(!quiz) return <span className="cover tile mixed" style={tone(id)}><img alt="" src="/art/sunny.webp" loading="lazy" decoding="async"/></span>

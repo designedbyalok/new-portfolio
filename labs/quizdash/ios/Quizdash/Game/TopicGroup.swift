@@ -13,6 +13,7 @@ struct TopicGroup: Identifiable, Hashable {
     /// The topic whose icon stands for the category.
     var icon: String {
         switch title {
+        case "India": "art/india-gk.webp"
         case "TV shows": "art/indian-shows.webp"
         case "Movies": "art/movies.webp"
         case "Music": "art/music.webp"
@@ -21,6 +22,9 @@ struct TopicGroup: Identifiable, Hashable {
         case "World": "art/geography.webp"
         case "Politics": "art/world-politics.webp"
         case "Science": "art/science.webp"
+        case "Tech": "art/gadgets.webp"
+        case "Business": "art/brands.webp"
+        case "Food": "art/indian-food.webp"
         case "Comedy": "art/indian-comedians.webp"
         case "Arts": "art/comics.webp"
         case "Lifestyle": "art/cars.webp"
@@ -30,16 +34,20 @@ struct TopicGroup: Identifiable, Hashable {
     var color: String { quizzes.first { $0.cover == icon }?.color ?? quizzes.first?.color ?? "#ffb530" }
 
     static let folders: [(title: String, subtitle: String, broad: [String])] = [
+        ("India", "Cities, states, festivals and stories from home", ["india-gk", "indian-states"]),
         ("TV shows", "Sitcoms, dramas and the shows you rewatch", ["tv-rewind", "sitcoms", "anime", "cartoons"]),
         ("Movies", "Films, franchises and the people who make them", ["movies", "hollywood", "bollywood", "directors", "film-cast", "oscars"]),
         ("Music", "Artists, albums and the decades", ["music"]),
         ("Gaming", "Consoles, series and the games you know", ["gaming"]),
         ("Sports", "The games, the teams and the records", ["sports", "us-sports"]),
-        ("World", "Flags, places, history and myth", ["geography", "history"]),
+        ("World", "Flags, places, history and myth", ["general-knowledge", "geography", "history"]),
         ("Politics", "Leaders and how countries are run", ["world-politics"]),
         ("Science", "Space, nature and how things work", ["science", "nature"]),
+        ("Tech", "Phones, gadgets, code and who invented what", ["gadgets", "inventions"]),
+        ("Business", "Brands, founders, logos and slogans", ["brands", "companies-ceos"]),
+        ("Food", "Street food, sweets and world kitchens", ["indian-food", "world-food"]),
         ("Comedy", "Stand-up and the people on stage", []),
-        ("Arts", "Comics and drawn worlds", []),
+        ("Arts", "Books, words, cameras and drawn worlds", []),
         ("Lifestyle", "Cars, fame and the rest of the week", [])
     ]
 

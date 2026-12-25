@@ -117,13 +117,6 @@
       "Wrestling"
     ],
     [
-      "Which actor played the Joker in The Dark Knight?",
-      "Heath Ledger",
-      "Joaquin Phoenix",
-      "Jack Nicholson",
-      "Jared Leto"
-    ],
-    [
       "Which film follows a family of undercover superheroes?",
       "The Incredibles",
       "Inside Out",
@@ -2192,13 +2185,12 @@
       "Heidi Klum",
       "Tyra Banks"
     ],
-    [
-      "Who wrote the book on which the war film The Longest Day is based?",
-      "Cornelius Ryan",
-      "Jack Seddon",
-      "Roamin Gary",
-      "James Jones"
-    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Jack Seddon is the author of on which the war film The Longest Day is based.",
+      "answer": false,
+      "level": "medium"
+    },
     [
       "What year did the horror film \"Carrie\" first hit the movie theatres?",
       "1976",
@@ -9960,13 +9952,17 @@
       "Susan",
       "Betty"
     ],
-    [
-      "Who wrote the book on which the 2008 western Appaloosa is based?",
-      "Robert B. Parker",
-      "Larry McMurtry",
-      "Edward Buscombe",
-      "John Wayne"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Who wrote on which the 2008 western Appaloosa is based?",
+      "options": [
+        "Robert B. Parker",
+        "Larry McMurtry",
+        "Edward Buscombe",
+        "John Wayne"
+      ],
+      "level": "medium"
+    },
     [
       "In the movie Dirty Dancing, Lisa says there is a pretty view from where?",
       "The 1st Tee",

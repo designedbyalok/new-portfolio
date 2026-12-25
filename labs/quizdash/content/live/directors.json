@@ -314,20 +314,23 @@
       "Frank Darabont",
       "Michael Bay"
     ],
-    [
-      "Who directed the 1973 film \"American Graffiti\"?",
-      "George Lucas",
-      "Ron Howard",
-      "Francis Ford Coppola",
-      "Steven Spielberg"
-    ],
-    [
-      "Who directed the 1982 film 48 Hrs.?",
-      "Walter Hill",
-      "Ron Howard",
-      "Martin Scorcese",
-      "Henry Winkler"
-    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Steven Spielberg called the shots on the 1973 film \"American Graffiti\".",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who sat in the director's chair for 48 Hrs.?",
+      "options": [
+        "Walter Hill",
+        "Ron Howard",
+        "Martin Scorcese",
+        "Henry Winkler"
+      ],
+      "level": "medium"
+    },
     [
       "Who directed The Princess Bride?",
       "Rob Reiner",
@@ -440,13 +443,12 @@
       "Mel Brooks",
       "Alfred Hitchcock"
     ],
-    [
-      "Who directed the 2006 film The Departed?",
-      "Martin Scorsese",
-      "Francis Ford Coppola",
-      "Michael Mann",
-      "Brian De Palma"
-    ],
+    {
+      "kind": "truefalse",
+      "prompt": "The Departed was directed by Martin Scorsese.",
+      "answer": true,
+      "level": "medium"
+    },
     [
       "Which director directed the movie \"Pan's Labyrinth\"?",
       "Guillermo Del Toro",
@@ -524,13 +526,12 @@
       "Rob Reiner",
       "Shimon Bentzvi"
     ],
-    [
-      "Who directed the horror film House of 1000 Corpses?",
-      "Rob Zombie",
-      "Rob Schnider",
-      "Rob Reiner",
-      "Robbie Williams"
-    ],
+    {
+      "kind": "truefalse",
+      "prompt": "House of 1000 Corpses was directed by Rob Schnider.",
+      "answer": false,
+      "level": "medium"
+    },
     [
       "Who directed the 1985 movie St. Elmos Fire?",
       "Joel Schumacher",
@@ -566,13 +567,12 @@
       "Josee Dayan",
       "Nikki Caro"
     ],
-    [
-      "Who directed the 1944 film Arsenic and Old Lace, which is based on a play by Joseph Kesselring?",
-      "Frank Capra",
-      "WIlford Jackson",
-      "Alfred Hitchcock",
-      "Charles Chaplin"
-    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Arsenic and Old Lace, which is based on a play by Joseph Kesselring was directed by Frank Capra.",
+      "answer": true,
+      "level": "medium"
+    },
     [
       "Who is the director of the 1964 comedy movie Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb?",
       "Stanley Kubrick",
@@ -1004,7 +1004,1358 @@
       "Carmen",
       "Bolero",
       "Tango"
-    ]
+    ],
+    {
+      "kind": "choice",
+      "prompt": "Blink and you miss him: which director slips a tiny cameo into hits like Taal and Pardes?",
+      "options": [
+        "Subhash Ghai",
+        "Yash Chopra",
+        "Sooraj Barjatya",
+        "Rajkumar Santoshi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Leela in Sanjay Leela Bhansali's name is a tribute to whom?",
+      "options": [
+        "His mother",
+        "His sister",
+        "His dance teacher",
+        "His first heroine"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before the grand sets, what was Bhansali's first film as director?",
+      "options": [
+        "Khamoshi: The Musical",
+        "Hum Dil De Chuke Sanam",
+        "Black",
+        "Devdas"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A college hero played by Jr NTR launched Rajamouli's career. Name that first film.",
+      "options": [
+        "Student No. 1",
+        "Simhadri",
+        "Chatrapathi",
+        "Yamadonga"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Rajamouli's Eega, a murdered lover returns for revenge as what?",
+      "options": [
+        "A housefly",
+        "A mosquito",
+        "A snake",
+        "A crow"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The writer of Bajrangi Bhaijaan is also the father of which director?",
+      "options": [
+        "S. S. Rajamouli",
+        "Kabir Khan",
+        "Atlee",
+        "Sukumar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rajamouli makes a quick cameo in Baahubali: The Beginning. What is he doing?",
+      "options": [
+        "Selling liquor",
+        "Leading an army",
+        "Rowing a boat",
+        "Reading a royal order"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which future director played Shah Rukh's friend Rocky in Dilwale Dulhania Le Jayenge?",
+      "options": [
+        "Karan Johar",
+        "Farhan Akhtar",
+        "Nikkhil Advani",
+        "Rohit Shetty"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Karan Johar directed Kal Ho Naa Ho.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the pair of directors who are brother and sister.",
+      "options": [
+        "Farhan Akhtar and Zoya Akhtar",
+        "Reema Kagti and Imtiaz Ali",
+        "Kiran Rao and Anurag Kashyap",
+        "Meghna Gulzar and Vishal Bhardwaj"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vishal Bhardwaj turned three Shakespeare tragedies into Hindi films. Which play is not among them?",
+      "options": [
+        "King Lear",
+        "Macbeth",
+        "Othello",
+        "Hamlet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "That Jungle Book song about a flower in a chaddi was composed by which future director?",
+      "options": [
+        "Vishal Bhardwaj",
+        "Anurag Basu",
+        "Sajid Khan",
+        "Dibakar Banerjee"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was Satyajit Ray's day job before he became a filmmaker?",
+      "options": [
+        "Advertising artist",
+        "School teacher",
+        "Railway clerk",
+        "Newspaper reporter"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Satyajit Ray also wrote bestselling mysteries. Which sleuth did he create?",
+      "options": [
+        "Feluda",
+        "Byomkesh Bakshi",
+        "Kakababu",
+        "Karamchand"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two nawabs play chess while Awadh falls. Which film took Satyajit Ray into Hindi-Urdu cinema?",
+      "options": [
+        "Shatranj Ke Khilari",
+        "Umrao Jaan",
+        "Garm Hava",
+        "Junoon"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Satyajit Ray composed the music for many of his own films.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which star announced Satyajit Ray's honorary Oscar on stage in 1992?",
+      "options": [
+        "Audrey Hepburn",
+        "Meryl Streep",
+        "Elizabeth Taylor",
+        "Sophia Loren"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order Satyajit Ray's Apu films, earliest first",
+      "items": [
+        "Pather Panchali",
+        "Aparajito",
+        "Apur Sansar"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Hindi film veteran plays arms dealer Priya in Christopher Nolan's Tenet?",
+      "options": [
+        "Dimple Kapadia",
+        "Shabana Azmi",
+        "Neena Gupta",
+        "Zeenat Aman"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Michael Caine was Nolan's lucky charm for years. Which of these films has no Caine?",
+      "options": [
+        "Oppenheimer",
+        "Inception",
+        "Interstellar",
+        "The Prestige"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A broke writer trails strangers around London in which debut feature by Christopher Nolan?",
+      "options": [
+        "Following",
+        "Memento",
+        "Insomnia",
+        "Doodlebug"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Matt Damon sails home in Christopher Nolan's follow-up to Oppenheimer. What is it called?",
+      "options": [
+        "The Odyssey",
+        "The Iliad",
+        "Troy",
+        "Ulysses"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Quentin Tarantino has long said he will stop after how many films?",
+      "options": [
+        "Ten",
+        "Seven",
+        "Twelve",
+        "Fifteen"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tarantino plays Jimmie, a man very proud of his coffee, in which of his films?",
+      "options": [
+        "Pulp Fiction",
+        "Reservoir Dogs",
+        "Death Proof",
+        "Django Unchained"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Where did Quentin Tarantino work before he became famous?",
+      "options": [
+        "A video rental store",
+        "A comic book shop",
+        "A record label",
+        "A film museum"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Red Apple is a made-up cigarette brand that keeps turning up in whose films?",
+      "options": [
+        "Quentin Tarantino",
+        "Martin Scorsese",
+        "David Lynch",
+        "Guy Ritchie"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Quentin Tarantino directed Natural Born Killers.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which director was known as the Master of Suspense?",
+      "options": [
+        "Alfred Hitchcock",
+        "Orson Welles",
+        "Billy Wilder",
+        "Fritz Lang"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Alfred Hitchcock never won the Oscar for Best Director.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lifeboat is set entirely at sea. How did Hitchcock sneak in his usual cameo?",
+      "options": [
+        "In a newspaper advert",
+        "As a floating body",
+        "As a voice on the radio",
+        "In a sailor's locket"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did Hitchcock use as blood in the black-and-white shower scene in Psycho?",
+      "options": [
+        "Chocolate syrup",
+        "Tomato ketchup",
+        "Red wine",
+        "Beetroot juice"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A scruffy man chewing a carrot in rainy Bree is which director's cameo in his own film?",
+      "options": [
+        "Peter Jackson",
+        "Guillermo del Toro",
+        "Ridley Scott",
+        "Sam Raimi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "If the last ten minutes flip the whole story, you may be watching which director known for twists?",
+      "options": [
+        "M. Night Shyamalan",
+        "Michael Bay",
+        "Ron Howard",
+        "James Cameron"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cars flip, Scorpios fly and cops enter in slow motion. Whose film universe is this?",
+      "options": [
+        "Rohit Shetty",
+        "Abbas-Mustan",
+        "Kabir Khan",
+        "Sajid Nadiadwala"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Ram Gopal Varma gangster film did a young Anurag Kashyap co-write?",
+      "options": [
+        "Satya",
+        "Company",
+        "Sarkar",
+        "Rangeela"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Anurag Kashyap's first film as director got stuck and missed theatres. Which one?",
+      "options": [
+        "Paanch",
+        "Gulaal",
+        "No Smoking",
+        "Ugly"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Abhay Deol as a hungover modern Devdas: which Anurag Kashyap film is it?",
+      "options": [
+        "Dev.D",
+        "Gulaal",
+        "Bombay Velvet",
+        "Manmarziyaan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Anurag Kashyap directed Udaan, the film about a boy and his strict father in Jamshedpur.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sonakshi Sinha battles a crooked cop played by director Anurag Kashyap in which film?",
+      "options": [
+        "Akira",
+        "Noor",
+        "Force 2",
+        "Ittefaq"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which director acted as Yakub Memon in Anurag Kashyap's Black Friday?",
+      "options": [
+        "Imtiaz Ali",
+        "Tigmanshu Dhulia",
+        "Sriram Raghavan",
+        "Vikramaditya Motwane"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before Jab We Met, Imtiaz Ali debuted with a romance starring Abhay Deol. Which one?",
+      "options": [
+        "Socha Na Tha",
+        "Ek Chalis Ki Last Local",
+        "Ahista Ahista",
+        "Manorama Six Feet Under"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Spot boys, light men and stars all take a bow in the end credits. Whose films made this a habit?",
+      "options": [
+        "Farah Khan",
+        "Karan Johar",
+        "Anees Bazmee",
+        "David Dhawan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Long before Laapataa Ladies, which Mumbai film was Kiran Rao's first as director?",
+      "options": [
+        "Dhobi Ghat",
+        "Peepli Live",
+        "Talaash",
+        "The Lunchbox"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which film about a dyslexic boy was Aamir Khan's first as credited director?",
+      "options": [
+        "Taare Zameen Par",
+        "Secret Superstar",
+        "Stanley Ka Dabba",
+        "Sitaare Zameen Par"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ajay Devgn stars in all four, but which one did he not direct?",
+      "options": [
+        "Singham",
+        "Shivaay",
+        "Runway 34",
+        "Bholaa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Awara, Shree 420, Bobby. Which director-star was called the Showman of Hindi cinema?",
+      "options": [
+        "Raj Kapoor",
+        "Guru Dutt",
+        "Dev Anand",
+        "Manoj Kumar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dev Anand kept a promise to a friend and let him direct Baazi. Who was the friend?",
+      "options": [
+        "Guru Dutt",
+        "Chetan Anand",
+        "Raj Khosla",
+        "Vijay Anand"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Guru Dutt film, a flop then and a classic now, follows the fall of a film director?",
+      "options": [
+        "Kaagaz Ke Phool",
+        "Pyaasa",
+        "Aar Paar",
+        "Mr. & Mrs. '55"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which film did Dadasaheb Phalke make in 1913, giving India its first full-length feature?",
+      "options": [
+        "Raja Harishchandra",
+        "Alam Ara",
+        "Kisan Kanya",
+        "Shree Pundalik"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who called the shots on Sholay?",
+      "options": [
+        "Ramesh Sippy",
+        "Prakash Mehra",
+        "Manmohan Desai",
+        "Yash Chopra"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "After Sholay, Ramesh Sippy brought which Partition saga to Doordarshan?",
+      "options": [
+        "Buniyaad",
+        "Tamas",
+        "Hum Log",
+        "Nukkad"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mother India was Mehboob Khan's remake of his own earlier film. Which one?",
+      "options": [
+        "Aurat",
+        "Andaz",
+        "Aan",
+        "Roti"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "No villains, just warm middle-class laughs: who made Gol Maal (1979) and Chupke Chupke?",
+      "options": [
+        "Hrishikesh Mukherjee",
+        "Basu Chatterjee",
+        "Gulzar",
+        "Sai Paranjpye"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who won the first Filmfare Award for Best Director, for Do Bigha Zamin?",
+      "options": [
+        "Bimal Roy",
+        "Mehboob Khan",
+        "Raj Kapoor",
+        "V. Shantaram"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chiffon saris and Swiss Alps. Which director has a statue in Interlaken?",
+      "options": [
+        "Yash Chopra",
+        "Raj Kapoor",
+        "Karan Johar",
+        "Subhash Ghai"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Yash Chopra's last film as director had Shah Rukh defusing bombs. Name it.",
+      "options": [
+        "Jab Tak Hai Jaan",
+        "Veer-Zaara",
+        "Main Hoon Na",
+        "Dil Se"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these Aditya Chopra films, earliest first",
+      "items": [
+        "Dilwale Dulhania Le Jayenge",
+        "Mohabbatein",
+        "Rab Ne Bana Di Jodi",
+        "Befikre"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Salman keeps getting the same name in Sooraj Barjatya's family films. What is it?",
+      "options": [
+        "Prem",
+        "Raj",
+        "Rahul",
+        "Sameer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A. R. Rahman's big break was Roja. Which director took that chance on him?",
+      "options": [
+        "Mani Ratnam",
+        "Shankar",
+        "Ram Gopal Varma",
+        "K. Balachander"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Mani Ratnam film does not belong to his trilogy on love amid unrest?",
+      "options": [
+        "Guru",
+        "Roja",
+        "Bombay",
+        "Dil Se"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mani Ratnam's first film was not in Tamil. Which language was it in?",
+      "options": [
+        "Kannada",
+        "Malayalam",
+        "Telugu",
+        "Hindi"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Anil Kapoor's one-day chief minister in Nayak came from a Tamil hit by the same director. Who?",
+      "options": [
+        "Shankar",
+        "A. R. Murugadoss",
+        "Priyadarshan",
+        "Prabhu Deva"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which director made Ghajini twice, first with Suriya and then with Aamir?",
+      "options": [
+        "A. R. Murugadoss",
+        "Gautham Menon",
+        "Shankar",
+        "Atlee"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Arjun Reddy in Telugu, Kabir Singh in Hindi. Who directed both?",
+      "options": [
+        "Sandeep Reddy Vanga",
+        "Trivikram Srinivas",
+        "Puri Jagannadh",
+        "Sukumar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What links Kaithi, Vikram and Leo?",
+      "options": [
+        "They share Lokesh Kanagaraj's universe",
+        "They all star Vijay",
+        "They are all remakes",
+        "They are all set in Kerala"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rocky Bhai's gold mines and Prabhas in Salaar came from which director?",
+      "options": [
+        "Prashanth Neel",
+        "Sukumar",
+        "Rishab Shetty",
+        "Lokesh Kanagaraj"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which director worked with Allu Arjun on both Arya and Pushpa?",
+      "options": [
+        "Sukumar",
+        "Trivikram Srinivas",
+        "Boyapati Srinu",
+        "Surender Reddy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tamil hitmaker Atlee made his Hindi debut as director with which Shah Rukh film?",
+      "options": [
+        "Jawan",
+        "Pathaan",
+        "Dunki",
+        "Raees"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two Malayali nurses sharing a Mumbai flat won Payal Kapadia a top Cannes prize in 2024. Name the film.",
+      "options": [
+        "All We Imagine as Light",
+        "Girls Will Be Girls",
+        "Santosh",
+        "The Great Indian Kitchen"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "New York elected Zohran Mamdani mayor in 2025. Which director is his mother?",
+      "options": [
+        "Mira Nair",
+        "Deepa Mehta",
+        "Gurinder Chadha",
+        "Aparna Sen"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Deepa Mehta named a trilogy after the elements. Which of these did she skip?",
+      "options": [
+        "Air",
+        "Fire",
+        "Earth",
+        "Water"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Football against her parents' wishes, then Jane Austen in Amritsar. Which director made both films?",
+      "options": [
+        "Gurinder Chadha",
+        "Mira Nair",
+        "Deepa Mehta",
+        "Nandita Das"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Odd career: Mr. India, then Bandit Queen, then Cate Blanchett as Elizabeth. Who is it?",
+      "options": [
+        "Shekhar Kapur",
+        "Vidhu Vinod Chopra",
+        "Ketan Mehta",
+        "Govind Nihalani"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "R.E.M.'s Losing My Religion video was made by which Indian-born director?",
+      "options": [
+        "Tarsem Singh",
+        "M. Night Shyamalan",
+        "Asif Kapadia",
+        "Shekhar Kapur"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Slumdog Millionaire's director also staged which grand opening ceremony?",
+      "options": [
+        "London 2012 Olympics",
+        "Delhi 2010 Commonwealth Games",
+        "Rio 2016 Olympics",
+        "South Africa 2010 World Cup"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At the 2010 Oscars, Kathryn Bigelow won Best Director over which ex-husband?",
+      "options": [
+        "James Cameron",
+        "Quentin Tarantino",
+        "Jason Reitman",
+        "Michael Mann"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who went straight from an Oscar for Nomadland to Marvel's Eternals?",
+      "options": [
+        "Chloé Zhao",
+        "Greta Gerwig",
+        "Patty Jenkins",
+        "Ava DuVernay"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bagels, hot dog fingers and a multiverse. The directing duo behind the film share which first name?",
+      "options": [
+        "Daniel",
+        "Joel",
+        "Anthony",
+        "Matt"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who holds the record with four Best Director Oscars?",
+      "options": [
+        "John Ford",
+        "Steven Spielberg",
+        "William Wyler",
+        "Frank Capra"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hollywood's Three Amigos are Mexican directors who are close friends. Who is not one of them?",
+      "options": [
+        "Robert Rodriguez",
+        "Alfonso Cuarón",
+        "Guillermo del Toro",
+        "Alejandro G. Iñárritu"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Alfonso Cuarón made just one Harry Potter film. Which?",
+      "options": [
+        "Prisoner of Azkaban",
+        "Goblet of Fire",
+        "Chamber of Secrets",
+        "Order of the Phoenix"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which director also plays Korg, the soft-spoken rock warrior in Thor: Ragnarok?",
+      "options": [
+        "Taika Waititi",
+        "James Gunn",
+        "Jon Favreau",
+        "Joss Whedon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Iron Man's director also plays Tony Stark's driver and bodyguard. What is the character's name?",
+      "options": [
+        "Happy Hogan",
+        "Phil Coulson",
+        "James Rhodes",
+        "Edwin Jarvis"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose music gave Spielberg's Jaws, E.T. and Jurassic Park their famous themes?",
+      "options": [
+        "John Williams",
+        "Hans Zimmer",
+        "Ennio Morricone",
+        "James Horner"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What nickname did the crew give the troublesome mechanical shark in Spielberg's Jaws?",
+      "options": [
+        "Bruce",
+        "Jerry",
+        "Chomper",
+        "Duke"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Spielberg released Jurassic Park and Schindler's List in the same year.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "George Lucas directed The Empire Strikes Back.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Tim Burton directed The Nightmare Before Christmas.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kubrick used lenses made for NASA to film candlelit rooms in which film?",
+      "options": [
+        "Barry Lyndon",
+        "Eyes Wide Shut",
+        "Spartacus",
+        "Paths of Glory"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "After five Best Director losses, which film finally won Scorsese the Oscar?",
+      "options": [
+        "The Departed",
+        "Goodfellas",
+        "The Aviator",
+        "Gangs of New York"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Scorsese feature first put De Niro and DiCaprio together under his direction?",
+      "options": [
+        "Killers of the Flower Moon",
+        "The Irishman",
+        "Shutter Island",
+        "The Aviator"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rosebud is the mystery word in which debut feature by a 25-year-old Orson Welles?",
+      "options": [
+        "Citizen Kane",
+        "Touch of Evil",
+        "The Third Man",
+        "Casablanca"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Fistful of Dollars borrowed its plot from which Kurosawa film?",
+      "options": [
+        "Yojimbo",
+        "Rashomon",
+        "Ikiru",
+        "Throne of Blood"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Squinting eyes, long silences and Clint Eastwood in a poncho. Whose westerns are these?",
+      "options": [
+        "Sergio Leone",
+        "John Ford",
+        "Sam Peckinpah",
+        "Howard Hawks"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three brothers cross India by train in which Wes Anderson film?",
+      "options": [
+        "The Darjeeling Limited",
+        "The Royal Tenenbaums",
+        "Moonrise Kingdom",
+        "The French Dispatch"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bayhem is fan slang for the non-stop explosions of which director?",
+      "options": [
+        "Michael Bay",
+        "Zack Snyder",
+        "Roland Emmerich",
+        "Guy Ritchie"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "White doves flutter through gunfights in whose action films?",
+      "options": [
+        "John Woo",
+        "Jackie Chan",
+        "Ang Lee",
+        "Johnnie To"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Streaks of light across the lens are a running joke about which Star Trek director?",
+      "options": [
+        "J. J. Abrams",
+        "Christopher Nolan",
+        "Rian Johnson",
+        "Gareth Edwards"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ice cream ties together Shaun of the Dead, Hot Fuzz and The World's End. Which brand names the trilogy?",
+      "options": [
+        "Cornetto",
+        "Magnum",
+        "Häagen-Dazs",
+        "Twister"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fans demanded the Snyder Cut because which director had finished Justice League in 2017?",
+      "options": [
+        "Joss Whedon",
+        "James Gunn",
+        "Matt Reeves",
+        "David Ayer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Alan Smithee is credited on many films. Who is he?",
+      "options": [
+        "A fake name for directors who disown a film",
+        "A stunt director who worked in secret",
+        "A studio boss who loved cameos",
+        "A critic who turned to directing"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who described subtitles as a one-inch barrier while accepting a Golden Globe?",
+      "options": [
+        "Bong Joon Ho",
+        "Park Chan-wook",
+        "Ang Lee",
+        "Pedro Almodóvar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A man is locked in a room for 15 years in Oldboy (2003). Which Korean director made it?",
+      "options": [
+        "Park Chan-wook",
+        "Bong Joon Ho",
+        "Kim Jee-woon",
+        "Lee Chang-dong"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Ang Lee won the Best Director Oscar for Life of Pi.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who actually sketched the famous drawing of Rose seen in Titanic?",
+      "options": [
+        "James Cameron",
+        "Leonardo DiCaprio",
+        "Kate Winslet",
+        "A museum artist"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which director rode a one-man submarine to the bottom of the Mariana Trench in 2012?",
+      "options": [
+        "James Cameron",
+        "Ridley Scott",
+        "Werner Herzog",
+        "Luc Besson"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "He was Calendar in Mr. India, and later directed Tere Naam. Who?",
+      "options": [
+        "Satish Kaushik",
+        "Anupam Kher",
+        "Annu Kapoor",
+        "Mahesh Manjrekar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ramadhir Singh in Gangs of Wasseypur is played by the director of which film?",
+      "options": [
+        "Paan Singh Tomar",
+        "Masaan",
+        "Newton",
+        "Talvar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which dance star directed Salman in Wanted and Akshay in Rowdy Rathore?",
+      "options": [
+        "Prabhu Deva",
+        "Ganesh Acharya",
+        "Remo D'Souza",
+        "Raghava Lawrence"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Madgaon Express was the directing debut of which Golmaal actor?",
+      "options": [
+        "Kunal Kemmu",
+        "Shreyas Talpade",
+        "Tusshar Kapoor",
+        "Arshad Warsi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "R. Madhavan directed himself as a real ISRO scientist in Rocketry. Who was the scientist?",
+      "options": [
+        "Nambi Narayanan",
+        "Vikram Sarabhai",
+        "Homi Bhabha",
+        "Satish Dhawan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which lyricist directed Angoor, where Sanjeev Kumar and Deven Verma both play twins?",
+      "options": [
+        "Gulzar",
+        "Javed Akhtar",
+        "Anand Bakshi",
+        "Majrooh Sultanpuri"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Farmers chipped in two rupees each to fund which Shyam Benegal film about milk?",
+      "options": [
+        "Manthan",
+        "Ankur",
+        "Nishant",
+        "Mandi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shah Rukh's co-star in TV's Circus later directed him in Swades. Who?",
+      "options": [
+        "Ashutosh Gowariker",
+        "Aziz Mirza",
+        "Kundan Shah",
+        "Makarand Deshpande"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which director gave Rajinikanth his first film role, in Apoorva Raagangal?",
+      "options": [
+        "K. Balachander",
+        "Bharathiraja",
+        "S. P. Muthuraman",
+        "Mani Ratnam"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sanjay Leela Bhansali once staged an opera in Paris. Which queen was it about?",
+      "options": [
+        "Padmavati",
+        "Mastani",
+        "Jodhaa",
+        "Lakshmibai"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Bhansali composed the songs of Goliyon Ki Raasleela Ram-Leela himself.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before Munna Bhai, Rajkumar Hirani could be seen on TV in an ad for which brand?",
+      "options": [
+        "Fevicol",
+        "Nirma",
+        "Cadbury",
+        "Bajaj"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these Rajkumar Hirani films, earliest first",
+      "items": [
+        "Munna Bhai M.B.B.S.",
+        "3 Idiots",
+        "PK",
+        "Sanju"
+      ],
+      "level": "easy",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "From reborn warrior to Naatu Naatu: put these Rajamouli hits in order",
+      "items": [
+        "Magadheera",
+        "Eega",
+        "Baahubali: The Beginning",
+        "RRR"
+      ],
+      "level": "easy",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Parshya, Archi and the song Zingaat: which director gave Marathi cinema Sairat?",
+      "options": [
+        "Nagraj Manjule",
+        "Ravi Jadhav",
+        "Chaitanya Tamhane",
+        "Mahesh Manjrekar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A blind pianist who may not be blind sits at the heart of which Sriram Raghavan thriller?",
+      "options": [
+        "Andhadhun",
+        "Badlapur",
+        "Johnny Gaddaar",
+        "Merry Christmas"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mohanlal starred in the original Drishyam. Which Malayalam director made it?",
+      "options": [
+        "Jeethu Joseph",
+        "Lijo Jose Pellissery",
+        "Priyadarshan",
+        "Anwar Rasheed"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ranbir as a messy-haired slacker with a camera: what was Ayan Mukerji's first film?",
+      "options": [
+        "Wake Up Sid",
+        "Yeh Jawaani Hai Deewani",
+        "Rockstar",
+        "Tamasha"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How's the josh? Uri was the directing debut of which filmmaker?",
+      "options": [
+        "Aditya Dhar",
+        "Neeraj Pandey",
+        "Vishnuvardhan",
+        "Siddharth Anand"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Baburao, Raju and Shyam in the first Hera Pheri were directed by whom?",
+      "options": [
+        "Priyadarshan",
+        "Anees Bazmee",
+        "Neeraj Vora",
+        "David Dhawan"
+      ],
+      "level": "easy"
+    }
   ],
   "community": true
 }

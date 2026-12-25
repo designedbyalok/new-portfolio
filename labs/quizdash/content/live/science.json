@@ -4255,13 +4255,12 @@
       "Speed and intensity",
       "Wavelength and frequency"
     ],
-    [
-      "In which city was Albert Einstein born?",
-      "Ulm",
-      "Berlin",
-      "Bonn",
-      "Munich"
-    ],
+    {
+      "kind": "truefalse",
+      "prompt": "Albert Einstein was born in Bonn.",
+      "answer": false,
+      "level": "medium"
+    },
     [
       "Law of Inertia is also referred to as this.",
       "Newtons First Law",
@@ -7111,13 +7110,17 @@
       "Nothing at all",
       "Their health"
     ],
-    [
-      "In which year was Albert Einstein born?",
-      "1879",
-      "1869",
-      "1899",
-      "1889"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Guess the birth year: Albert Einstein.",
+      "options": [
+        "1879",
+        "1869",
+        "1899",
+        "1889"
+      ],
+      "level": "hard"
+    },
     [
       "If you flip a fair coin three times what is the probability you will get three heads?",
       "one out of eight",

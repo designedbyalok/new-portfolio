@@ -1,0 +1,3441 @@
+{
+  "id": "landmarks",
+  "title": "World landmarks",
+  "category": "World",
+  "color": "#35c9b1",
+  "intro": "Towers, temples, wonders and the odd leaning mistake: a world tour in ten-second stops.",
+  "landscape": true,
+  "examples": [
+    [
+      "Which Indian city has the seaside Gateway of India?",
+      "Mumbai"
+    ],
+    [
+      "Which desert country is home to the pyramids of Giza?",
+      "Egypt"
+    ],
+    [
+      "Which Italian city has canals for streets?",
+      "Venice"
+    ]
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/New_7_Wonders_of_the_World",
+    "https://en.wikipedia.org/wiki/Seven_Wonders_of_the_Ancient_World",
+    "https://en.wikipedia.org/wiki/Eiffel_Tower",
+    "https://en.wikipedia.org/wiki/List_of_tallest_statues",
+    "https://whc.unesco.org/en/list/"
+  ],
+  "keywords": [
+    "landmarks",
+    "wonders",
+    "towers",
+    "statues",
+    "monuments",
+    "travel"
+  ],
+  "cover": "art/landmarks.webp",
+  "credit": "Front view of Statue of Liberty (cropped).jpg by AskALotl (CC0)",
+  "questions": [
+    {
+      "kind": "choice",
+      "prompt": "Which landmark did Paris nearly pull down after 20 years, until radio saved it?",
+      "options": [
+        "Eiffel Tower",
+        "Arc de Triomphe",
+        "Louvre Pyramid",
+        "Sacré-Coeur"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A crown, a torch and broken chains at her feet. Who is she?",
+      "options": [
+        "Statue of Liberty",
+        "Christ the Redeemer",
+        "The Motherland Calls",
+        "Brandenburg Quadriga"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The name Big Ben originally belonged to which part of the London landmark?",
+      "options": [
+        "The great bell",
+        "The clock face",
+        "The whole tower",
+        "The minute hand"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Eiffel Tower grows slightly taller in summer.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the one that is NOT in Rome.",
+      "options": [
+        "Leaning Tower",
+        "Trevi Fountain",
+        "Colosseum",
+        "Pantheon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tourists in Pisa love which photo pose?",
+      "options": [
+        "Pretending to hold up the tower",
+        "Pretending to lift the tower",
+        "Jumping over the tower",
+        "Kissing the tower"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gustave Eiffel's company also engineered the inner skeleton of which icon?",
+      "options": [
+        "Statue of Liberty",
+        "Christ the Redeemer",
+        "Big Ben",
+        "Brooklyn Bridge"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Christ the Redeemer opens his arms over which city?",
+      "options": [
+        "Rio de Janeiro",
+        "São Paulo",
+        "Buenos Aires",
+        "Lisbon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What covers the outer surface of Christ the Redeemer?",
+      "options": [
+        "Soapstone tiles",
+        "White marble",
+        "Painted copper",
+        "Polished granite"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sails or shells on a harbour, and Finding Nemo's city. Which landmark?",
+      "options": [
+        "Sydney Opera House",
+        "Marina Bay Sands",
+        "Burj Al Arab",
+        "Lotus Temple"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The architect of the Sydney Opera House came from which country?",
+      "options": [
+        "Denmark",
+        "Finland",
+        "Australia",
+        "Netherlands"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Jørn Utzon attended the grand opening of his Sydney Opera House.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tom Cruise climbed the outside of which building in Mission: Impossible Ghost Protocol?",
+      "options": [
+        "Burj Khalifa",
+        "Petronas Towers",
+        "Taipei 101",
+        "Shanghai Tower"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before a last-minute rename at its 2010 opening, Burj Khalifa was known as what?",
+      "options": [
+        "Burj Dubai",
+        "Burj Emirates",
+        "Burj Maktoum",
+        "Burj Al Noor"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which building held the world's tallest title just before Burj Khalifa?",
+      "options": [
+        "Taipei 101",
+        "Petronas Towers",
+        "Willis Tower",
+        "Empire State Building"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Put these former tallest buildings in order of completion",
+      "items": [
+        "Chrysler Building",
+        "Empire State Building",
+        "Petronas Towers",
+        "Taipei 101"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shah Rukh Khan's Don 2 and countless honeymoon photos: the Petronas Towers stand in which city?",
+      "options": [
+        "Kuala Lumpur",
+        "Singapore",
+        "Bangkok",
+        "Jakarta"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What joins the Petronas Twin Towers partway up?",
+      "options": [
+        "A double-decker skybridge",
+        "A glass swimming pool",
+        "A revolving restaurant",
+        "A cable car"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which wonder is carved into rose-red rock and starred in Indiana Jones and the Last Crusade?",
+      "options": [
+        "Petra",
+        "Abu Simbel",
+        "Machu Picchu",
+        "Persepolis"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Petra lies in which modern country?",
+      "options": [
+        "Jordan",
+        "Egypt",
+        "Lebanon",
+        "Israel"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Petra's Treasury takes its name from a legend that riches were hidden in what?",
+      "options": [
+        "A stone urn",
+        "A secret well",
+        "A royal coffin",
+        "A buried chest"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who carved the city of Petra?",
+      "options": [
+        "Nabataeans",
+        "Phoenicians",
+        "Hittites",
+        "Sumerians"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Machu Picchu is high up in which mountain range?",
+      "options": [
+        "Andes",
+        "Rockies",
+        "Alps",
+        "Atlas"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which animals often photobomb visitors at Machu Picchu?",
+      "options": [
+        "Llamas",
+        "Yaks",
+        "Ibex",
+        "Bison"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How did Inca builders hold the finest walls of Machu Picchu together?",
+      "options": [
+        "Precisely cut stones, no mortar",
+        "Volcanic ash cement",
+        "Melted copper joints",
+        "Clay and straw paste"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which kitchen staple went into the mortar of Ming-era sections of the Great Wall?",
+      "options": [
+        "Sticky rice",
+        "Soy sauce",
+        "Tofu",
+        "Tea leaves"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Badaling and Mutianyu are popular places to visit which landmark?",
+      "options": [
+        "Great Wall of China",
+        "Forbidden City",
+        "Terracotta Army",
+        "Potala Palace"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Great Wall's eastern end meets the sea at a spot nicknamed after which creature's head?",
+      "options": [
+        "Dragon",
+        "Tiger",
+        "Tortoise",
+        "Phoenix"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "El Castillo at Chichen Itza was built by which people?",
+      "options": [
+        "Maya",
+        "Inca",
+        "Aztec",
+        "Olmec"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At the equinox, a shadow creature seems to slither down the steps of Chichen Itza. Which one?",
+      "options": [
+        "A serpent",
+        "A jaguar",
+        "A crocodile",
+        "A scorpion"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Add up every step on El Castillo, including the top platform, and what number do you get?",
+      "options": [
+        "365",
+        "100",
+        "260",
+        "108"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many of the seven ancient wonders are still standing?",
+      "options": [
+        "One",
+        "Two",
+        "Three",
+        "None"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the one that was NOT among the ancient seven wonders.",
+      "options": [
+        "Colosseum of Rome",
+        "Colossus of Rhodes",
+        "Lighthouse of Alexandria",
+        "Hanging Gardens of Babylon"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which ancient wonder has never been firmly located, so some doubt it existed?",
+      "options": [
+        "Hanging Gardens of Babylon",
+        "Temple of Artemis",
+        "Colossus of Rhodes",
+        "Mausoleum at Halicarnassus"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The word mausoleum comes from whom?",
+      "options": [
+        "King Mausolus",
+        "Emperor Maxentius",
+        "Goddess Maia",
+        "General Marius"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What kind of disaster toppled the Colossus of Rhodes?",
+      "options": [
+        "An earthquake",
+        "A tsunami",
+        "A volcanic eruption",
+        "A lightning fire"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Taj Mahal is on the New Seven Wonders list. Which of these is NOT?",
+      "options": [
+        "Angkor Wat",
+        "Petra",
+        "Colosseum",
+        "Machu Picchu"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which national flag shows Angkor Wat?",
+      "options": [
+        "Cambodia",
+        "Thailand",
+        "Laos",
+        "Myanmar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lara Croft: Tomb Raider made which root-tangled Angkor temple famous?",
+      "options": [
+        "Ta Prohm",
+        "Bayon",
+        "Banteay Srei",
+        "Preah Khan"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Huge smiling stone faces cover the towers of which temple near Angkor Wat?",
+      "options": [
+        "Bayon",
+        "Borobudur",
+        "Prambanan",
+        "Wat Pho"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Great Sphinx has a human head and which animal's body?",
+      "options": [
+        "Lion",
+        "Bull",
+        "Jackal",
+        "Horse"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Popular legend blames Napoleon's troops for destroying what?",
+      "options": [
+        "The Sphinx's nose",
+        "The Colossus's leg",
+        "Venus de Milo's arms",
+        "The Parthenon's roof"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The pyramids of Giza stand at the edge of a big city, near fast-food outlets.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "For nearly four thousand years, the tallest human-made structure on Earth was which one?",
+      "options": [
+        "Great Pyramid of Giza",
+        "Lighthouse of Alexandria",
+        "Lincoln Cathedral",
+        "Ziggurat of Ur"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which English cathedral, once topped by a giant spire, is said to have been the world's tallest building?",
+      "options": [
+        "Lincoln",
+        "Salisbury",
+        "Canterbury",
+        "York Minster"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Khufu, Khafre and Menkaure: what do they have at Giza?",
+      "options": [
+        "A pyramid each",
+        "A Sphinx each",
+        "A shared tomb",
+        "A twin obelisk"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why were the temples of Abu Simbel cut up and moved in the 1960s?",
+      "options": [
+        "A dam was flooding the site",
+        "Desert sand buried them",
+        "War reached the area",
+        "A highway needed the land"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which landmark did King Kong climb in the classic 1933 film?",
+      "options": [
+        "Empire State Building",
+        "Chrysler Building",
+        "Statue of Liberty",
+        "Brooklyn Bridge"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "New York's tallest Art Deco icon often glows saffron, white and green in August. Which?",
+      "options": [
+        "Empire State Building",
+        "Chrysler Building",
+        "Rockefeller Center",
+        "Woolworth Building"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which sea god stands at the centre of Rome's Trevi Fountain?",
+      "options": [
+        "Oceanus",
+        "Neptune",
+        "Triton",
+        "Poseidon"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tossing a coin into the Trevi Fountain is said to guarantee what?",
+      "options": [
+        "A return to Rome",
+        "Instant wealth",
+        "A long life",
+        "Good exam marks"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Coins fished from the Trevi Fountain go mainly to what?",
+      "options": [
+        "A Catholic charity",
+        "The mayor's office",
+        "Rome's metro",
+        "The Italian army"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Roman arena hosted gladiators and could seat tens of thousands?",
+      "options": [
+        "Colosseum",
+        "Circus Maximus",
+        "Pantheon",
+        "Theatre of Marcellus"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Colosseum's name probably comes from a colossal statue of which emperor?",
+      "options": [
+        "Nero",
+        "Augustus",
+        "Caligula",
+        "Trajan"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Colosseum was sometimes flooded for mock sea battles, according to Roman writers.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What lets sunlight and rain straight into Rome's Pantheon?",
+      "options": [
+        "An open hole in the dome",
+        "A missing side wall",
+        "A glass skylight",
+        "A retractable roof"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Pantheon in Rome still holds which record among domes?",
+      "options": [
+        "Largest unreinforced concrete one",
+        "Tallest marble one",
+        "Heaviest copper one",
+        "Oldest wooden one"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why does the Tower of Pisa lean?",
+      "options": [
+        "Soft ground under it",
+        "An earthquake pushed it",
+        "Built tilted on purpose",
+        "A wartime bomb"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Leaning Tower of Pisa was built to do which job?",
+      "options": [
+        "Bell tower",
+        "Lighthouse",
+        "Watchtower",
+        "Prison"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Leaning Tower is the only leaning tower in Pisa.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Stonehenge is found in which country?",
+      "options": [
+        "England",
+        "Ireland",
+        "Scotland",
+        "Wales"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On which day do crowds gather at Stonehenge to watch the sunrise line up?",
+      "options": [
+        "Summer solstice",
+        "Easter Sunday",
+        "New Year's Day",
+        "Halloween"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Stonehenge's smaller bluestones were hauled from where?",
+      "options": [
+        "Wales",
+        "Cornwall",
+        "Normandy",
+        "Ireland"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Moai, the giant stone heads, look out from which island?",
+      "options": [
+        "Easter Island",
+        "Bali",
+        "Tahiti",
+        "Madagascar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Easter Island heads actually have bodies.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Easter Island belongs to which country?",
+      "options": [
+        "Chile",
+        "Peru",
+        "New Zealand",
+        "Ecuador"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Some moai wear a pukao. What does it represent?",
+      "options": [
+        "A topknot of hair",
+        "A royal beard",
+        "A fishing basket",
+        "A sun disc"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which San Francisco icon is painted a shade called International Orange?",
+      "options": [
+        "Golden Gate Bridge",
+        "Transamerica Pyramid",
+        "Alcatraz lighthouse",
+        "Coit Tower"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "San Francisco's fog has a popular name on social media. Which?",
+      "options": [
+        "Karl",
+        "Steve",
+        "Gary",
+        "Frank"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Thames crossing do visitors often wrongly call London Bridge?",
+      "options": [
+        "Tower Bridge",
+        "Westminster Bridge",
+        "Millennium Bridge",
+        "Waterloo Bridge"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An old London Bridge was sold and rebuilt in which US state?",
+      "options": [
+        "Arizona",
+        "Texas",
+        "Florida",
+        "Nevada"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which London bridge got the nickname the Wobbly Bridge soon after opening?",
+      "options": [
+        "Millennium Bridge",
+        "Tower Bridge",
+        "Lambeth Bridge",
+        "Hungerford Bridge"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Six ravens must stay at which London landmark, or legend says the kingdom falls?",
+      "options": [
+        "Tower of London",
+        "Buckingham Palace",
+        "St Paul's Cathedral",
+        "Windsor Castle"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Koh-i-Noor is displayed with the Crown Jewels at which place?",
+      "options": [
+        "Tower of London",
+        "British Museum",
+        "Kensington Palace",
+        "Westminster Abbey"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Barcelona church has been under construction since 1882?",
+      "options": [
+        "Sagrada Família",
+        "Barcelona Cathedral",
+        "Santa Maria del Mar",
+        "Sant Pau"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Antoni Gaudí designed a dreamy Barcelona park with a mosaic lizard. Name it.",
+      "options": [
+        "Park Güell",
+        "Retiro Park",
+        "Montjuïc Park",
+        "Ciutadella Park"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gaudí joked that his client for the Sagrada Família was not in a hurry. Who was the client?",
+      "options": [
+        "God",
+        "The King",
+        "The Pope",
+        "The Mayor"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nine colourful onion domes beside Moscow's Red Square. Which building?",
+      "options": [
+        "St Basil's Cathedral",
+        "Kazan Cathedral",
+        "Winter Palace",
+        "Bolshoi Theatre"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A legend says which ruler blinded St Basil's architect so he could never repeat it?",
+      "options": [
+        "Ivan the Terrible",
+        "Peter the Great",
+        "Boris Godunov",
+        "Nicholas II"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Berlin's most famous gate has a chariot on top. Which gate?",
+      "options": [
+        "Brandenburg Gate",
+        "Ishtar Gate",
+        "Holsten Gate",
+        "Charles Gate"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Babylon's blue-tiled Ishtar Gate is rebuilt inside a museum in which city?",
+      "options": [
+        "Berlin",
+        "London",
+        "Paris",
+        "Baghdad"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was Istanbul's Hagia Sophia first built as?",
+      "options": [
+        "A church",
+        "A palace",
+        "A mosque",
+        "A library"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Istanbul's Blue Mosque gets its nickname from what?",
+      "options": [
+        "Its interior tiles",
+        "Its painted domes",
+        "The sea beside it",
+        "Its night lights"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Sort these by age, oldest first",
+      "items": [
+        "Great Pyramid of Giza",
+        "Parthenon",
+        "Colosseum",
+        "Hagia Sophia"
+      ],
+      "level": "hard",
+      "labels": [
+        "Oldest",
+        "Newest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Parthenon sits on which famous hill?",
+      "options": [
+        "Acropolis",
+        "Palatine",
+        "Mount Olympus",
+        "Capitoline"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which US city has a full-size replica of the Parthenon?",
+      "options": [
+        "Nashville",
+        "Las Vegas",
+        "Philadelphia",
+        "New Orleans"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Venetian hotel, a mini Eiffel Tower and a Sphinx on one street. Which city?",
+      "options": [
+        "Las Vegas",
+        "Dubai",
+        "Orlando",
+        "Macau"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Neuschwanstein Castle is said to have inspired which cartoon castle?",
+      "options": [
+        "Sleeping Beauty Castle",
+        "Hogwarts",
+        "Shrek's Far Far Away",
+        "Castle Grayskull"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Neuschwanstein was built by a Bavarian king with which nickname?",
+      "options": [
+        "Mad King Ludwig",
+        "Iron King Otto",
+        "Sun King Max",
+        "Lion King Karl"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Neuschwanstein was built as a working medieval fortress.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mannequins? No, 8,000 clay soldiers guarding an emperor. What are they called?",
+      "options": [
+        "Terracotta Army",
+        "Jade Guards",
+        "Imperial Legion",
+        "Clay Dynasty"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who first dug up the Terracotta Army in 1974?",
+      "options": [
+        "Farmers digging a well",
+        "Soldiers on a drill",
+        "Students on a trek",
+        "Miners seeking coal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Terracotta Army guards the tomb of which emperor?",
+      "options": [
+        "Qin Shi Huang",
+        "Kublai Khan",
+        "Emperor Wu of Han",
+        "Yongle"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Terracotta soldiers were originally painted in bright colours.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which walled palace in Beijing was off limits to ordinary people for centuries?",
+      "options": [
+        "Forbidden City",
+        "Summer Palace",
+        "Temple of Heaven",
+        "Potala Palace"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Potala Palace, once the Dalai Lama's winter home, is in which city?",
+      "options": [
+        "Lhasa",
+        "Thimphu",
+        "Kathmandu",
+        "Leh"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "This snow-capped Japanese landmark is a volcano, not just a postcard. Name it.",
+      "options": [
+        "Mount Fuji",
+        "Mount Aso",
+        "Mount Tate",
+        "Mount Takao"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Thousands of orange torii gates climb a hill at which Kyoto shrine?",
+      "options": [
+        "Fushimi Inari",
+        "Itsukushima",
+        "Meiji Jingu",
+        "Kinkaku-ji"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tokyo Tower was modelled on which European landmark?",
+      "options": [
+        "Eiffel Tower",
+        "Atomium",
+        "Blackpool Tower",
+        "Berlin TV Tower"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Tokyo Tower is taller than the Eiffel Tower.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A glass pyramid is the entrance to which museum?",
+      "options": [
+        "The Louvre",
+        "Musée d'Orsay",
+        "The Prado",
+        "The Uffizi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The architect of the Louvre's glass pyramid was born in which country?",
+      "options": [
+        "China",
+        "Japan",
+        "France",
+        "Canada"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A hunchbacked bell-ringer made which cathedral famous?",
+      "options": [
+        "Notre-Dame de Paris",
+        "Chartres Cathedral",
+        "Reims Cathedral",
+        "Sacré-Coeur"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Notre-Dame de Paris reopened in December 2024 after what?",
+      "options": [
+        "A devastating fire",
+        "A flood",
+        "An earthquake",
+        "A terror alert"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which writer's novel helped spark the 19th-century rescue of Notre-Dame?",
+      "options": [
+        "Victor Hugo",
+        "Alexandre Dumas",
+        "Émile Zola",
+        "Jules Verne"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Twelve avenues fan out from which Paris monument?",
+      "options": [
+        "Arc de Triomphe",
+        "Place Vendôme column",
+        "Panthéon",
+        "Bastille column"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Arc de Triomphe was ordered by which leader?",
+      "options": [
+        "Napoleon",
+        "Louis XIV",
+        "Charles de Gaulle",
+        "Louis XVI"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mirrors, gardens and Marie Antoinette. Which palace?",
+      "options": [
+        "Versailles",
+        "Schönbrunn",
+        "Fontainebleau",
+        "Buckingham"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which peace treaty was signed in the Hall of Mirrors in 1919?",
+      "options": [
+        "Treaty of Versailles",
+        "Treaty of Paris",
+        "Treaty of Vienna",
+        "Treaty of Utrecht"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Paris landmark wears its pipes and escalators on the outside?",
+      "options": [
+        "Centre Pompidou",
+        "Grande Arche",
+        "Palais Garnier",
+        "Montparnasse Tower"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Phantom haunts which real Paris building?",
+      "options": [
+        "Palais Garnier",
+        "Moulin Rouge",
+        "Les Invalides",
+        "Grand Palais"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which ship-shaped hotel in Dubai stands on its own artificial island?",
+      "options": [
+        "Burj Al Arab",
+        "Atlantis The Palm",
+        "Jumeirah Beach Hotel",
+        "Address Downtown"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dubai's Burj Al Arab was shaped to look like what?",
+      "options": [
+        "A ship's sail",
+        "A falcon's wing",
+        "A date palm",
+        "A desert tent"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Palm Jumeirah is a famous man-made what?",
+      "options": [
+        "Island",
+        "Lake",
+        "Forest",
+        "Mountain"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Dubai landmark looks like a giant golden picture border?",
+      "options": [
+        "Dubai Frame",
+        "Cayan Tower",
+        "Museum of the Future",
+        "Ain Dubai"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Flowing calligraphy forms the windows of which ring-shaped Dubai building?",
+      "options": [
+        "Museum of the Future",
+        "Dubai Opera",
+        "Etihad Museum",
+        "Dubai Frame"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Giant metal supertrees light up at night in which country?",
+      "options": [
+        "Singapore",
+        "Malaysia",
+        "South Korea",
+        "Qatar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A boat-like deck with an infinity pool rests on three towers. Which hotel?",
+      "options": [
+        "Marina Bay Sands",
+        "Raffles Hotel",
+        "Fullerton Hotel",
+        "Atlantis The Royal"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Singapore's Merlion has a lion's head and whose body?",
+      "options": [
+        "A fish",
+        "A dragon",
+        "A snake",
+        "A horse"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Moshe Safdie designed Marina Bay Sands. What did he say inspired the three towers?",
+      "options": [
+        "Decks of cards",
+        "Chopsticks",
+        "Bamboo stalks",
+        "Surfboards"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mount Rushmore shows four US presidents. Which of these is NOT there?",
+      "options": [
+        "John F. Kennedy",
+        "George Washington",
+        "Abraham Lincoln",
+        "Theodore Roosevelt"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Mount Rushmore's carvings were planned to show the presidents down to the waist.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Native American warrior is being carved into a mountain not far from Mount Rushmore?",
+      "options": [
+        "Crazy Horse",
+        "Geronimo",
+        "Tecumseh",
+        "Cochise"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Martin Luther King Jr gave his I Have a Dream speech on the steps of which memorial?",
+      "options": [
+        "Lincoln Memorial",
+        "Jefferson Memorial",
+        "Washington Monument",
+        "US Capitol"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Washington Monument changes shade partway up. Why?",
+      "options": [
+        "Building stopped for years",
+        "Pollution stained the base",
+        "The top was repainted",
+        "Lightning scorched the top"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What shape is the Washington Monument?",
+      "options": [
+        "An obelisk",
+        "A dome",
+        "A step pyramid",
+        "An arch"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Al Capone was locked up on which San Francisco island?",
+      "options": [
+        "Alcatraz",
+        "Angel Island",
+        "Ellis Island",
+        "Treasure Island"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Millions of immigrants were processed at which island near the Statue of Liberty?",
+      "options": [
+        "Ellis Island",
+        "Governors Island",
+        "Coney Island",
+        "Roosevelt Island"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Statue of Liberty was originally green.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why did the Statue of Liberty turn green?",
+      "options": [
+        "Copper reacted with air",
+        "Moss grew over it",
+        "It was repainted",
+        "Sea salt dyed iron"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Statue of Liberty's crown has how many rays?",
+      "options": [
+        "Seven",
+        "Five",
+        "Nine",
+        "Eleven"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Hollywood sign once had four extra letters. What did they spell?",
+      "options": [
+        "LAND",
+        "CITY",
+        "PARK",
+        "HILL"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was the Hollywood sign first put up to advertise?",
+      "options": [
+        "A housing development",
+        "A film studio",
+        "A theme park",
+        "A silent movie"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A gleaming Chicago sculpture is nicknamed after which food?",
+      "options": [
+        "Bean",
+        "Peanut",
+        "Egg",
+        "Olive"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Mumbai-born artist created Chicago's Cloud Gate?",
+      "options": [
+        "Anish Kapoor",
+        "Subodh Gupta",
+        "Atul Dodiya",
+        "Jitish Kallat"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chicago's Willis Tower was known by what name for decades?",
+      "options": [
+        "Sears Tower",
+        "Hancock Tower",
+        "Tribune Tower",
+        "Trump Tower"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "St Louis is known for a giant steel version of what?",
+      "options": [
+        "An arch",
+        "A ring",
+        "A spire",
+        "A star"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Toronto's skyline is dominated by which needle-like structure?",
+      "options": [
+        "CN Tower",
+        "Space Needle",
+        "Calgary Tower",
+        "Sky Tower"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Seattle's most famous landmark sounds like it could stitch a galaxy. Name it.",
+      "options": [
+        "Space Needle",
+        "Sky Tower",
+        "Star Spire",
+        "Reunion Tower"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cities do these belong to, in order: Space Needle, CN Tower, Sky Tower?",
+      "options": [
+        "Seattle, Toronto, Auckland",
+        "Toronto, Seattle, Sydney",
+        "Seattle, Calgary, Wellington",
+        "Chicago, Toronto, Auckland"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which landmark straddles the US and Canada border?",
+      "options": [
+        "Niagara Falls",
+        "Yosemite Falls",
+        "Grand Canyon",
+        "Old Faithful"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Victoria Falls has a local name meaning the smoke that does what?",
+      "options": [
+        "Thunders",
+        "Dances",
+        "Weeps",
+        "Sings"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Victoria Falls lies between Zambia and which other country?",
+      "options": [
+        "Zimbabwe",
+        "Mozambique",
+        "Namibia",
+        "Tanzania"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Angel Falls was named after heavenly angels.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pixar's Up based Paradise Falls on which real waterfall?",
+      "options": [
+        "Angel Falls",
+        "Iguazu Falls",
+        "Niagara Falls",
+        "Victoria Falls"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Iguazu Falls sits on the border of Brazil and which country?",
+      "options": [
+        "Argentina",
+        "Uruguay",
+        "Bolivia",
+        "Peru"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Grand Canyon was carved mainly by which river?",
+      "options": [
+        "Colorado",
+        "Mississippi",
+        "Rio Grande",
+        "Missouri"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Name the giant red rock in central Australia that is sacred to the Anangu.",
+      "options": [
+        "Uluru",
+        "Kata Tjuta",
+        "Wave Rock",
+        "Bungle Bungles"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Uluru was known to many tourists by which colonial-era name?",
+      "options": [
+        "Ayers Rock",
+        "Cook's Rock",
+        "Flinders Rock",
+        "Table Rock"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Climbing Uluru has been banned since 2019.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which flat-topped mountain watches over Cape Town?",
+      "options": [
+        "Table Mountain",
+        "Mount Kenya",
+        "Drakensberg",
+        "Lion's Head"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Clouds rolling over Cape Town's Table Mountain are nicknamed what?",
+      "options": [
+        "The tablecloth",
+        "The white veil",
+        "The bedsheet",
+        "The napkin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The highest mountain in Africa stands in Tanzania. Name it.",
+      "options": [
+        "Kilimanjaro",
+        "Mount Kenya",
+        "Mount Meru",
+        "Table Mountain"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tibetans know Everest by which name?",
+      "options": [
+        "Chomolungma",
+        "Sagarmatha",
+        "Annapurna",
+        "Kangrinboqe"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these mountains by height, lowest first",
+      "items": [
+        "Mount Fuji",
+        "Matterhorn",
+        "Kilimanjaro",
+        "Everest"
+      ],
+      "level": "hard",
+      "labels": [
+        "Lowest",
+        "Highest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shwedagon, covered in gold, is the pride of which country?",
+      "options": [
+        "Myanmar",
+        "Thailand",
+        "Sri Lanka",
+        "Vietnam"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Thousands of old temples and sunrise balloon rides: which place in Myanmar?",
+      "options": [
+        "Bagan",
+        "Mandalay",
+        "Inle",
+        "Yangon"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The world's largest Buddhist temple stands in a mostly Muslim country. Which temple?",
+      "options": [
+        "Borobudur",
+        "Prambanan",
+        "Angkor Thom",
+        "Boudhanath"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indonesian temple complex is dedicated to Brahma, Vishnu and Shiva?",
+      "options": [
+        "Prambanan",
+        "Borobudur",
+        "Tanah Lot",
+        "Uluwatu"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tanah Lot, the Instagram-famous sea temple, is on which island?",
+      "options": [
+        "Bali",
+        "Java",
+        "Lombok",
+        "Phuket"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Bangkok's Emerald Buddha is really made of emerald.",
+      "answer": false,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bangkok's Wat Pho is known for a 46-metre Buddha in what pose?",
+      "options": [
+        "Reclining",
+        "Standing",
+        "Walking",
+        "Meditating"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which rock fortress in Sri Lanka has giant lion paws at its entrance?",
+      "options": [
+        "Sigiriya",
+        "Dambulla",
+        "Galle Fort",
+        "Adam's Peak"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Boudhanath and Swayambhunath are famous stupas in which city?",
+      "options": [
+        "Kathmandu",
+        "Lhasa",
+        "Thimphu",
+        "Colombo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Tiger's Nest monastery clings to a cliff in which country?",
+      "options": [
+        "Bhutan",
+        "Nepal",
+        "Tibet",
+        "Mongolia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who is said to have flown to Bhutan's Tiger's Nest on a tigress?",
+      "options": [
+        "Guru Padmasambhava",
+        "Milarepa",
+        "Atisha",
+        "Tsongkhapa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Buddhas of Bamiyan, carved into a cliff, stood in which country?",
+      "options": [
+        "Afghanistan",
+        "Pakistan",
+        "Uzbekistan",
+        "Iran"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Samarkand's three grand madrasas surround which square?",
+      "options": [
+        "Registan",
+        "Naqsh-e Jahan",
+        "Tahrir",
+        "Taksim"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Isfahan's Naqsh-e Jahan Square is in which country?",
+      "options": [
+        "Iran",
+        "Iraq",
+        "Turkey",
+        "Uzbekistan"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Persepolis was burned after which conqueror captured it?",
+      "options": [
+        "Alexander the Great",
+        "Genghis Khan",
+        "Timur",
+        "Julius Caesar"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "White mineral terraces give Turkey's Pamukkale a name meaning what?",
+      "options": [
+        "Cotton castle",
+        "Snow mountain",
+        "Milk river",
+        "Salt palace"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The ruins of the Temple of Artemis lie near which ancient city?",
+      "options": [
+        "Ephesus",
+        "Troy",
+        "Corinth",
+        "Olympia"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which red-walled palace crowns the Spanish city of Granada?",
+      "options": [
+        "Alhambra",
+        "Alcázar",
+        "El Escorial",
+        "Mezquita"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Alhambra comes from an Arabic name meaning the what one?",
+      "options": [
+        "Red",
+        "High",
+        "Golden",
+        "Hidden"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Frank Gehry's titanium-clad museum changed the fortunes of which Spanish city?",
+      "options": [
+        "Bilbao",
+        "Valencia",
+        "Seville",
+        "Málaga"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Córdoba's Mezquita, famous for striped arches, is home to what today?",
+      "options": [
+        "A cathedral",
+        "A royal palace",
+        "A university",
+        "A synagogue"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Copenhagen's Little Mermaid sits on what?",
+      "options": [
+        "A rock by the water",
+        "A fountain rim",
+        "A ship's bow",
+        "A giant shell"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who wrote the tale behind Copenhagen's Little Mermaid statue?",
+      "options": [
+        "Hans Christian Andersen",
+        "The Brothers Grimm",
+        "Charles Perrault",
+        "Astrid Lindgren"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Manneken Pis, a cheeky little fountain boy, belongs to which city?",
+      "options": [
+        "Brussels",
+        "Amsterdam",
+        "Vienna",
+        "Zurich"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Brussels has a huge building shaped like an iron crystal. What is it called?",
+      "options": [
+        "Atomium",
+        "Unisphere",
+        "Biosphere",
+        "Crystal Palace"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Windmills at Kinderdijk are a postcard of which country?",
+      "options": [
+        "Netherlands",
+        "Belgium",
+        "Denmark",
+        "Germany"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A medieval stone bridge lined with statues crosses the Vltava. Which city?",
+      "options": [
+        "Prague",
+        "Budapest",
+        "Vienna",
+        "Kraków"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Prague's Dancing House is nicknamed after which movie pair?",
+      "options": [
+        "Fred and Ginger",
+        "Laurel and Hardy",
+        "Tom and Jerry",
+        "Romeo and Juliet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Prague's Old Town crowd gathers every hour to watch what?",
+      "options": [
+        "An astronomical clock",
+        "A changing guard",
+        "A cannon firing",
+        "A singing fountain"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which river flows under Budapest's Chain Bridge?",
+      "options": [
+        "Danube",
+        "Vltava",
+        "Rhine",
+        "Elbe"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Venice's Bridge of Sighs connected the Doge's Palace to what?",
+      "options": [
+        "A prison",
+        "A church",
+        "A casino",
+        "A shipyard"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Venice's best-known bridge, lined with little shops, is which?",
+      "options": [
+        "Rialto",
+        "Ponte Vecchio",
+        "Accademia",
+        "Bridge of Sighs"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shops line Ponte Vecchio in Florence. What do they mostly sell?",
+      "options": [
+        "Gold and jewellery",
+        "Leather shoes",
+        "Fresh fish",
+        "Silk scarves"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Florence's cathedral dome was the masterpiece of whom?",
+      "options": [
+        "Brunelleschi",
+        "Michelangelo",
+        "Bernini",
+        "Bramante"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Michelangelo painted the ceiling of which chapel?",
+      "options": [
+        "Sistine Chapel",
+        "Medici Chapel",
+        "Pauline Chapel",
+        "Sainte-Chapelle"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bernini designed the great curved colonnade in front of which church?",
+      "options": [
+        "St Peter's Basilica",
+        "St Paul's Cathedral",
+        "Milan Cathedral",
+        "St Mark's Basilica"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vesuvius buried which Roman town in ash?",
+      "options": [
+        "Pompeii",
+        "Ostia",
+        "Ravenna",
+        "Verona"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tourists in Verona queue to see a balcony linked to which character?",
+      "options": [
+        "Juliet",
+        "Portia",
+        "Desdemona",
+        "Rapunzel"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Russian word kremlin means what?",
+      "options": [
+        "Fortress",
+        "Red square",
+        "Winter palace",
+        "Parliament"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Tsar Bell in Moscow is famous for never having what?",
+      "options": [
+        "Been rung",
+        "Been finished",
+        "Been moved",
+        "Been photographed"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Catherine the Great's art filled which St Petersburg landmark, now a giant museum?",
+      "options": [
+        "Hermitage",
+        "Tretyakov",
+        "Peterhof",
+        "Pushkin House"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Motherland Calls, a giant sword-raising statue, marks which battle?",
+      "options": [
+        "Stalingrad",
+        "Kursk",
+        "Borodino",
+        "Leningrad"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "order",
+      "prompt": "Put these bridges in order of opening",
+      "items": [
+        "Brooklyn Bridge",
+        "Tower Bridge",
+        "Sydney Harbour Bridge",
+        "Golden Gate Bridge"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Statue of Liberty stood in Paris before it reached New York.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Locals call the Sydney Harbour Bridge by which everyday object?",
+      "options": [
+        "The Coathanger",
+        "The Umbrella",
+        "The Toaster",
+        "The Ladder"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these Paris sights by opening",
+      "items": [
+        "Notre-Dame",
+        "Eiffel Tower",
+        "Centre Pompidou",
+        "Louvre Pyramid"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "The world's tallest statue, unveiled in 2018, honours which Indian leader?",
+      "options": [
+        "Sardar Patel",
+        "Mahatma Gandhi",
+        "B. R. Ambedkar",
+        "Subhas Chandra Bose"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's Statue of Unity is roughly how many times as tall as the Statue of Liberty's figure?",
+      "options": [
+        "Four",
+        "Two",
+        "Six",
+        "Ten"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which love story is behind the Taj Mahal?",
+      "options": [
+        "Shah Jahan and Mumtaz",
+        "Jahangir and Noor Jahan",
+        "Akbar and Jodha",
+        "Salim and Anarkali"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Historians have solid proof that the Taj Mahal builders had their hands cut off.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bangladesh has built its own version of which Indian landmark?",
+      "options": [
+        "Taj Mahal",
+        "Hawa Mahal",
+        "Charminar",
+        "Red Fort"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gaudí kept the Sagrada Família lower than Montjuïc hill. Why?",
+      "options": [
+        "Not to outdo God's work",
+        "A city height law",
+        "Fear of lightning",
+        "To save on stone"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out by continent.",
+      "options": [
+        "Table Mountain",
+        "Eiffel Tower",
+        "Colosseum",
+        "Stonehenge"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these are towers people climb. Which one is a natural rock?",
+      "options": [
+        "Uluru",
+        "Eiffel Tower",
+        "CN Tower",
+        "Burj Khalifa"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What links Petra, Machu Picchu and Chichen Itza?",
+      "options": [
+        "All on the New Seven Wonders",
+        "All built by the Inca",
+        "All in South America",
+        "All ancient wonders"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What links the Lighthouse of Alexandria and the Colossus of Rhodes?",
+      "options": [
+        "Both stood by a harbour",
+        "Both stood in Egypt",
+        "Both survive today",
+        "Both were tombs"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The ancient Lighthouse of Alexandria is also known by which name?",
+      "options": [
+        "Pharos",
+        "Philae",
+        "Karnak",
+        "Memphis"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A 15th-century fort built with stones from the Lighthouse of Alexandria carries whose name?",
+      "options": [
+        "Qaitbay",
+        "Saladin",
+        "Baybars",
+        "Ramses"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Egyptian city has the Valley of the Kings across its river?",
+      "options": [
+        "Luxor",
+        "Cairo",
+        "Alexandria",
+        "Aswan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Howard Carter became famous for finding whose tomb in 1922?",
+      "options": [
+        "Tutankhamun",
+        "Ramses II",
+        "Cleopatra",
+        "Nefertiti"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ancient Egyptian obelisks stand in London, New York and Paris. What are the first two nicknamed?",
+      "options": [
+        "Cleopatra's Needles",
+        "Pharaoh's Fingers",
+        "Nefertiti's Pins",
+        "Isis's Pillars"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Luxor Obelisk stands in which Paris square?",
+      "options": [
+        "Place de la Concorde",
+        "Place Vendôme",
+        "Place des Vosges",
+        "Place de la Bastille"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Eleven medieval churches cut from living rock draw pilgrims to Lalibela. Which country?",
+      "options": [
+        "Ethiopia",
+        "Kenya",
+        "Sudan",
+        "Egypt"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How were the famous churches of Lalibela made?",
+      "options": [
+        "Carved down into solid rock",
+        "Built from mud bricks",
+        "Stacked from river stones",
+        "Dug inside natural caves"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Great Mosque of Djenné, in Mali, is made mainly of what?",
+      "options": [
+        "Mud brick",
+        "Red sandstone",
+        "Coral stone",
+        "Timber"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The people of Djenné gather each year to do what to their Great Mosque?",
+      "options": [
+        "Replaster its walls",
+        "Repaint its domes",
+        "Rebuild its gate",
+        "Polish its tiles"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which huge mosque in Casablanca stands partly over the Atlantic?",
+      "options": [
+        "Hassan II Mosque",
+        "Koutoubia Mosque",
+        "Al-Azhar Mosque",
+        "Al-Qarawiyyin Mosque"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Kaaba stands in the courtyard of the Grand Mosque in which city?",
+      "options": [
+        "Mecca",
+        "Medina",
+        "Jerusalem",
+        "Riyadh"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A giant clock tower looks down on Mecca. What is unusual about its clock?",
+      "options": [
+        "Its faces are among the largest",
+        "It runs backwards",
+        "It has no hands",
+        "It has only one face"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Abu Dhabi landmark is known for white domes and a vast hand-knotted carpet?",
+      "options": [
+        "Sheikh Zayed Grand Mosque",
+        "Louvre Abu Dhabi",
+        "Emirates Palace",
+        "Qasr Al Watan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Dome of the Rock gleams gold over which city?",
+      "options": [
+        "Jerusalem",
+        "Damascus",
+        "Istanbul",
+        "Cairo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Prayers on folded paper are tucked into the cracks of which wall?",
+      "options": [
+        "Western Wall",
+        "Hadrian's Wall",
+        "Berlin Wall",
+        "Great Wall of China"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The longest surviving stretch of the Berlin Wall is now covered in what?",
+      "options": [
+        "Murals",
+        "Ivy",
+        "Mirrors",
+        "Posters"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the open-air gallery on the Berlin Wall called?",
+      "options": [
+        "East Side Gallery",
+        "Checkpoint Charlie",
+        "Tiergarten",
+        "Museum Island"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hadrian's Wall crosses which country from coast to coast?",
+      "options": [
+        "England",
+        "Scotland",
+        "Wales",
+        "Ireland"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Loch Ness is famous for a monster. Which castle ruin overlooks the loch?",
+      "options": [
+        "Urquhart Castle",
+        "Edinburgh Castle",
+        "Stirling Castle",
+        "Balmoral Castle"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which castle sits on an extinct volcano above Scotland's capital?",
+      "options": [
+        "Edinburgh Castle",
+        "Stirling Castle",
+        "Eilean Donan",
+        "Balmoral Castle"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Legend credits the Giant's Causeway to which mythical figure?",
+      "options": [
+        "Finn McCool",
+        "King Arthur",
+        "Robin Hood",
+        "Cú Chulainn"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What shape are most of the Giant's Causeway's rock columns?",
+      "options": [
+        "Hexagonal",
+        "Square",
+        "Triangular",
+        "Perfectly round"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "People lie on their backs and kiss which Irish stone for the gift of the gab?",
+      "options": [
+        "Blarney Stone",
+        "Rosetta Stone",
+        "Stone of Scone",
+        "Tara Stone"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The changing of the guard draws crowds to which London address?",
+      "options": [
+        "Buckingham Palace",
+        "Kensington Palace",
+        "10 Downing Street",
+        "Hampton Court"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which giant wheel on the Thames was meant to be temporary?",
+      "options": [
+        "London Eye",
+        "Singapore Flyer",
+        "Wiener Riesenrad",
+        "Ain Dubai"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vienna's old giant wheel, the Riesenrad, turns in which park?",
+      "options": [
+        "Prater",
+        "Tivoli",
+        "Tiergarten",
+        "Hyde Park"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose tower is Big Ben's tower officially named after since 2012?",
+      "options": [
+        "Elizabeth II",
+        "Queen Victoria",
+        "Prince Albert",
+        "Winston Churchill"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "London's glassy pointed skyscraper is nicknamed what?",
+      "options": [
+        "The Shard",
+        "The Needle",
+        "The Icicle",
+        "The Blade"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which food nickname does London's 30 St Mary Axe go by?",
+      "options": [
+        "The Gherkin",
+        "The Pickle Jar",
+        "The Banana",
+        "The Aubergine"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "London's curved Walkie Talkie building became infamous for doing what in 2013?",
+      "options": [
+        "Melting parts of a car",
+        "Swaying in the wind",
+        "Losing its windows",
+        "Blocking phone signals"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nelson stands on a column in which London square?",
+      "options": [
+        "Trafalgar",
+        "Leicester",
+        "Sloane",
+        "Russell"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which statues guard the base of Nelson's Column?",
+      "options": [
+        "Four lions",
+        "Four eagles",
+        "Four horses",
+        "Four unicorns"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Christopher Wren's most famous domed church is which?",
+      "options": [
+        "St Paul's Cathedral",
+        "Westminster Abbey",
+        "Westminster Cathedral",
+        "Southwark Cathedral"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "British monarchs are traditionally crowned in which building?",
+      "options": [
+        "Westminster Abbey",
+        "St Paul's Cathedral",
+        "Windsor Castle",
+        "Tower of London"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A whispering gallery runs inside the dome of which London church?",
+      "options": [
+        "St Paul's Cathedral",
+        "Westminster Abbey",
+        "Temple Church",
+        "St Martin-in-the-Fields"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The whispering gallery in London has an Indian cousin at which monument?",
+      "options": [
+        "Gol Gumbaz",
+        "Charminar",
+        "Humayun's Tomb",
+        "Bibi Ka Maqbara"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which building houses the office of the US president?",
+      "options": [
+        "White House",
+        "Capitol",
+        "Pentagon",
+        "Supreme Court"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many sides does the US military's headquarters building have?",
+      "options": [
+        "Five",
+        "Six",
+        "Eight",
+        "Four"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which New York skyscraper has steel eagles and a sunburst Art Deco crown?",
+      "options": [
+        "Chrysler Building",
+        "Empire State Building",
+        "Woolworth Building",
+        "One World Trade Center"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Chrysler Building's spire was secretly built inside the tower.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "One World Trade Center's height of 1,776 feet refers to what?",
+      "options": [
+        "Year of US independence",
+        "Number of windows",
+        "Year New York was founded",
+        "Its street address"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The triangular Flatiron Building got its name from which household item?",
+      "options": [
+        "A clothes iron",
+        "A frying pan",
+        "A doorstop",
+        "A cake slice"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "When her husband fell ill, Emily Roebling helped finish which bridge?",
+      "options": [
+        "Brooklyn Bridge",
+        "Golden Gate Bridge",
+        "Manhattan Bridge",
+        "Tower Bridge"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "P. T. Barnum once led elephants over which bridge to prove it was safe?",
+      "options": [
+        "Brooklyn Bridge",
+        "Tower Bridge",
+        "Golden Gate Bridge",
+        "Pont Neuf"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "New Year's Eve, a glittering ball drops. Where?",
+      "options": [
+        "Times Square",
+        "Trafalgar Square",
+        "Union Square",
+        "Red Square"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Times Square was named after what?",
+      "options": [
+        "A newspaper",
+        "A giant clock",
+        "A theatre",
+        "A hotel"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rocky Balboa's famous run up the steps happens at a museum in which city?",
+      "options": [
+        "Philadelphia",
+        "Boston",
+        "New York",
+        "Chicago"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Liberty Bell is best known for having what?",
+      "options": [
+        "A crack",
+        "No clapper",
+        "A hidden message",
+        "Two tones"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "This geyser in Yellowstone is loved for its regular eruptions. Which one?",
+      "options": [
+        "Old Faithful",
+        "Steamboat",
+        "Castle Geyser",
+        "Great Fountain"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ships cross from the Atlantic to the Pacific through which shortcut, opened in 1914?",
+      "options": [
+        "Panama Canal",
+        "Suez Canal",
+        "Kiel Canal",
+        "Corinth Canal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ever Given got stuck in which waterway in 2021?",
+      "options": [
+        "Suez Canal",
+        "Panama Canal",
+        "Bosphorus",
+        "Strait of Hormuz"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Las Vegas's Sphere is famous for what?",
+      "options": [
+        "Its giant glowing screen",
+        "Its glass roller coaster",
+        "Its rooftop beach",
+        "Its spinning rooms"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A US theme park has a giant silver golf ball. Which park?",
+      "options": [
+        "Epcot",
+        "Magic Kingdom",
+        "Universal Studios",
+        "SeaWorld"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Easter Island is also known by which Polynesian name?",
+      "options": [
+        "Rapa Nui",
+        "Aotearoa",
+        "Bora Bora",
+        "Rarotonga"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Nazca Lines, best seen from the air, are in which country?",
+      "options": [
+        "Peru",
+        "Mexico",
+        "Chile",
+        "Bolivia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these is a real Nazca Lines figure?",
+      "options": [
+        "Hummingbird",
+        "Elephant",
+        "Tiger",
+        "Peacock"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The world's largest salt flat turns into a mirror after rain. Which country has it?",
+      "options": [
+        "Bolivia",
+        "Chile",
+        "Argentina",
+        "Peru"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which American explorer brought Machu Picchu to world attention in 1911?",
+      "options": [
+        "Hiram Bingham",
+        "Robert Peary",
+        "George Mallory",
+        "Thor Heyerdahl"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Machu Picchu was once the capital of the Inca Empire.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Teotihuacan, near Mexico City, has two giant pyramids named after what?",
+      "options": [
+        "Sun and Moon",
+        "Day and Night",
+        "Fire and Water",
+        "King and Queen"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Oscar Niemeyer designed the landmarks of which planned capital?",
+      "options": [
+        "Brasília",
+        "Canberra",
+        "Islamabad",
+        "Astana"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rio's Sugarloaf Mountain is usually reached by what?",
+      "options": [
+        "Cable car",
+        "Funicular tram",
+        "River boat",
+        "Rope bridge"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Lightning often strikes Rio's Christ the Redeemer.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bigger than Rio's, a statue of Christ rises at Świebodzin in which country?",
+      "options": [
+        "Poland",
+        "Portugal",
+        "Croatia",
+        "Lithuania"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Christ statue across the river from Lisbon was inspired by one in which city?",
+      "options": [
+        "Rio de Janeiro",
+        "Rome",
+        "Havana",
+        "Jerusalem"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lisbon's 25 de Abril Bridge is constantly compared to which other bridge?",
+      "options": [
+        "Golden Gate Bridge",
+        "Tower Bridge",
+        "Brooklyn Bridge",
+        "Sydney Harbour Bridge"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Custard tarts and a riverside tower: Belém is a district of which city?",
+      "options": [
+        "Lisbon",
+        "Porto",
+        "Madrid",
+        "Barcelona"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Blue domes and white houses on a volcanic Greek island. Which one?",
+      "options": [
+        "Santorini",
+        "Mykonos",
+        "Crete",
+        "Corfu"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Monasteries perched on giant rock pillars: which Greek site?",
+      "options": [
+        "Meteora",
+        "Delphi",
+        "Mycenae",
+        "Mount Athos"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Parthenon Marbles, long claimed by Greece, are shown at which museum?",
+      "options": [
+        "British Museum",
+        "The Louvre",
+        "The Met",
+        "Vatican Museums"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An explosion wrecked the Parthenon in 1687. What had been stored inside?",
+      "options": [
+        "Gunpowder",
+        "Olive oil",
+        "Fireworks",
+        "Grain spirit"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The word Acropolis roughly means what?",
+      "options": [
+        "High city",
+        "Sacred stone",
+        "White temple",
+        "House of gods"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Croatian city's walls doubled as King's Landing in Game of Thrones?",
+      "options": [
+        "Dubrovnik",
+        "Split",
+        "Zadar",
+        "Pula"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mont Saint-Michel, the abbey island, is regularly surrounded by what?",
+      "options": [
+        "Fast tides",
+        "Lava fields",
+        "Lavender",
+        "Vineyards"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bran Castle in Romania is marketed to tourists as whose home?",
+      "options": [
+        "Dracula",
+        "Frankenstein",
+        "Bluebeard",
+        "Rasputin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Bram Stoker visited Transylvania many times before writing Dracula.",
+      "answer": false,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Neuschwanstein stands in which German state?",
+      "options": [
+        "Bavaria",
+        "Saxony",
+        "Hesse",
+        "Brandenburg"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which German cathedral with twin spires survived heavy wartime bombing beside the Rhine?",
+      "options": [
+        "Cologne",
+        "Ulm",
+        "Berlin",
+        "Dresden"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tianducheng, a housing estate in China, copies which city?",
+      "options": [
+        "Paris",
+        "London",
+        "Venice",
+        "New York"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Oriental Pearl Tower lights up which city's riverfront?",
+      "options": [
+        "Shanghai",
+        "Beijing",
+        "Hong Kong",
+        "Guangzhou"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Beijing's CCTV headquarters is jokingly known as the big what?",
+      "options": [
+        "Pants",
+        "Boot",
+        "Donut",
+        "Hat"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Bird's Nest and Water Cube were built for which event?",
+      "options": [
+        "2008 Olympics",
+        "2010 World Expo",
+        "2010 Asian Games",
+        "2022 World Cup"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Avatar's floating mountains are linked to the stone pillars of which Chinese park?",
+      "options": [
+        "Zhangjiajie",
+        "Guilin",
+        "Huangshan",
+        "Jiuzhaigou"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Taipei 101 hangs a giant steel ball inside. What is its job?",
+      "options": [
+        "Reduce swaying",
+        "Store rainwater",
+        "Balance the lifts",
+        "Generate power"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hong Kong's Tian Tan statue shows which figure?",
+      "options": [
+        "Buddha",
+        "Confucius",
+        "Guanyin",
+        "Mazu"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hiroshima's skeletal domed building was left standing as what?",
+      "options": [
+        "A peace memorial",
+        "A royal tomb",
+        "An observatory",
+        "A train station"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which floating-looking red gate stands in the sea off Hiroshima?",
+      "options": [
+        "Itsukushima",
+        "Fushimi Inari",
+        "Heian Jingu",
+        "Meiji Jingu"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kyoto's Kinkaku-ji is covered in what?",
+      "options": [
+        "Gold leaf",
+        "Silver leaf",
+        "Red lacquer",
+        "White tiles"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Kyoto's Silver Pavilion is covered in real silver.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Maiden's Tower, with its legend of a princess and a snake, guards the water in which city?",
+      "options": [
+        "Istanbul",
+        "Izmir",
+        "Thessaloniki",
+        "Athens"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three towers shaped like flames light up which capital?",
+      "options": [
+        "Baku",
+        "Tbilisi",
+        "Yerevan",
+        "Tashkent"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Door to Hell, a burning gas crater, is in which country?",
+      "options": [
+        "Turkmenistan",
+        "Kazakhstan",
+        "Azerbaijan",
+        "Mongolia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Statue of Genghis Khan on horseback near Ulaanbaatar gleams in which metal?",
+      "options": [
+        "Stainless steel",
+        "Bronze",
+        "Copper",
+        "Cast iron"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Halong Bay's name refers to a descending what?",
+      "options": [
+        "Dragon",
+        "Moon",
+        "Phoenix",
+        "Star"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two giant stone hands seem to hold up which bridge in Vietnam?",
+      "options": [
+        "Golden Bridge",
+        "Dragon Bridge",
+        "Long Bien Bridge",
+        "Japanese Bridge"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these statues by height, shortest first",
+      "items": [
+        "Copenhagen's Little Mermaid",
+        "Christ the Redeemer",
+        "Spring Temple Buddha",
+        "Statue of Unity"
+      ],
+      "level": "hard",
+      "labels": [
+        "Shortest",
+        "Tallest"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these by when they were finished",
+      "items": [
+        "Leaning Tower of Pisa",
+        "Taj Mahal",
+        "Eiffel Tower",
+        "Burj Khalifa"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Australia's Great Barrier Reef lies off which state?",
+      "options": [
+        "Queensland",
+        "Victoria",
+        "Tasmania",
+        "New South Wales"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Melbourne's coast has a set of sea stacks named after which group?",
+      "options": [
+        "Twelve Apostles",
+        "Seven Sisters",
+        "Three Kings",
+        "Four Evangelists"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Great Barrier Reef is a man-made structure.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Eiffel Tower is mostly made of steel.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Eiffel Tower was built to mark 100 years of which event?",
+      "options": [
+        "French Revolution",
+        "Napoleon's birth",
+        "The Louvre's opening",
+        "Battle of Waterloo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Parisians have a nickname for the Eiffel Tower. What does it mean?",
+      "options": [
+        "Iron Lady",
+        "Old Giant",
+        "Steel Rose",
+        "Metal Queen"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which con artist is famous for selling the Eiffel Tower for scrap?",
+      "options": [
+        "Victor Lustig",
+        "Frank Abagnale",
+        "Charles Ponzi",
+        "Natwarlal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Natwarlal is India's answer to Lustig. Which monument is he said to have sold?",
+      "options": [
+        "Taj Mahal",
+        "Charminar",
+        "Hawa Mahal",
+        "Gateway of India"
+      ],
+      "level": "medium"
+    }
+  ]
+}
