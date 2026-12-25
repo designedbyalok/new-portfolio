@@ -46,6 +46,8 @@ Art and awards are packaged locally. Geist and Lucide licenses are in `public/`.
 
 - Run `bun run build:site` to refresh the browser client, the iOS catalog and covers, quiz guides, share previews, robots.txt and the sitemap. Follow the [weekly review workflow](content/README.md).
 - Category pictures are 3D art from Google's Noto Emoji (SIL Open Font License 1.1), listed in `content/noto-art.json`. `node scripts/noto-art.mjs` downloads them; run `bun run build:site` afterwards.
+
+Lego and Indian states use two Wikimedia Commons pictures instead: `node scripts/commons-art.mjs`.
 - Pictures in `public/art` are served with a fingerprint of their contents (`scripts/art.ts`, part of `build:site`), so browsers fetch a changed one straight after a deploy. Give new image tags `asset('art/…')` from `public/lobby.js`.
 - Run `bun run build:brand` to regenerate the 1200 × 630 share card and install icons from local art using the portfolio graphics dependencies.
 - Run `TEST_LIVE=1 bun test` after a release to verify all canonical pages, guide links, metadata, share image and a five-question private duel on the published server. No public queue or real player is used.
