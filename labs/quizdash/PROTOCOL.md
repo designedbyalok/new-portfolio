@@ -69,7 +69,7 @@ The first message on a socket must be `create`, `join` or `resume`.
 | `leave` | | Leave the room. A live match ends for the opponent |
 | `ping` | | Keep the socket open. At most every 25 seconds |
 
-`seen` lists up to 120 hashes (`questionHash` in `src/questions.ts`) of questions the player has already had, newest first, so new ones are dealt. The server also remembers what each device was asked while it stays awake.
+`seen` lists up to 120 hashes (`questionHash` in `src/questions.ts`) of questions the player has already had, newest first, so new ones are dealt. The server also remembers the last 200 questions each device was asked in live matches, for 30 days.
 
 `id` is the match id from the latest state. Messages with an old `id` are ignored.
 
