@@ -298,4 +298,27 @@ describe('new question formats', () => {
     expect(played.every((q: any) => !hashes.includes(questionHash(q)))).toBe(true)
     arena.disconnect(a.client, true)
   })
+
+  test('a new room does not repeat what either player was asked in the last one', async () => {
+    const { arena } = setup()
+    const player = (device: string) => {
+      const client: Client = { send: () => {}, device }
+      return client
+    }
+    const play = async () => {
+      // Fresh sockets that send no history, like the first iPhone app.
+      const [ada, lin] = [player('ada'), player('lin')]
+      arena.receive(ada, JSON.stringify({ action: 'create', v: 2, mode: 'private', topic: 'modern-family', size: 10, difficulty: 'easy' }))
+      await arena.settled()
+      arena.receive(lin, JSON.stringify({ action: 'join', v: 2, code: ada.player!.room.code }))
+      await arena.settled()
+      const asked = ada.player!.room.rounds.map(questionHash)
+      arena.disconnect(ada, true)
+      arena.disconnect(lin, true)
+      return asked
+    }
+    const all = [...await play(), ...await play(), ...await play()]
+    expect(all).toHaveLength(30)
+    expect(new Set(all).size).toBe(30)
+  })
 })

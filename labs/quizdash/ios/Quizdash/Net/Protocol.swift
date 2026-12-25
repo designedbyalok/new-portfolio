@@ -152,6 +152,13 @@ enum AnswerKey: Codable, Hashable {
 }
 
 struct Round: Codable, Hashable {
+    /// Same FNV-1a base-36 hash as `questionHash` on the server, over UTF-16 units.
+    var hash: String {
+        var h: UInt32 = 0x811c9dc5
+        for unit in (image ?? prompt).utf16 { h = (h ^ UInt32(unit)) &* 0x01000193 }
+        return String(h, radix: 36)
+    }
+
     let topic: String
     let prompt: String
     let options: [String]
@@ -279,4 +286,6 @@ struct ClientMessage: Encodable {
     var choice: Int?
     var value: Double?
     var order: [Int]?
+    /// Hashes of questions already played, so the server deals new ones.
+    var seen: [String]?
 }

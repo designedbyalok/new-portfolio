@@ -3,6 +3,7 @@ import {tiers} from "./awards.js"
 const initial = () => ({name:'',avatar:0,sound:true,saved:[],earned:{},stats:{},history:[],seen:{}})
 let storageKey = 'quizdash.v1'
 export const scope=id=>{storageKey='quizdash.v1'+(id?'.'+id:'')}
+
 export function questionHash(q) {
   const s = q?.image || q?.prompt
   if (!s) return ''
@@ -30,6 +31,12 @@ export function seenFor(profile, topic, limit = 80) {
   }
   return Array.isArray(seen[topic]) ? seen[topic].slice(0, limit) : []
 }
+function see(profile, topic, hash) {
+  if (!hash) return
+  profile.seen ??= {}
+  const list = Array.isArray(profile.seen[topic]) ? profile.seen[topic] : []
+  profile.seen[topic] = [hash, ...list.filter(x => x !== hash)].slice(0, MAX_SEEN_PER_TOPIC)
+}
 export function read() {
   try { return {...initial(), ...JSON.parse(localStorage.getItem(storageKey))} }
   catch { return initial() }
@@ -47,12 +54,7 @@ export function record(profile, game) {
   const match = {id, topic, mode, me, results, players, date: Date.now(), xp:0, awards:[], upgrades:[], correct:0, streak:0}
   let streak=0
   for (const q of results) {
-    const h = questionHash(q)
-    if (h) {
-      profile.seen ??= {}
-      const list = Array.isArray(profile.seen[q.topic]) ? profile.seen[q.topic] : []
-      profile.seen[q.topic] = [h, ...list.filter(x => x !== h)].slice(0, MAX_SEEN_PER_TOPIC)
-    }
+    see(profile, q.topic, questionHash(q))
     const stats = profile.stats[q.topic] ??= {xp:0,total:0,correct:0}
     const correct = isCorrect(q,me)
     streak = correct ? streak+1 : 0
@@ -80,7 +82,8 @@ export function award(profile, id, results) {
   profile.awarded ??= []
   if (profile.awarded.includes(id)) return
   profile.awarded = [id,...profile.awarded].slice(0,100)
-  for (const {topic, correct} of results) {
+  for (const {topic, hash, correct} of results) {
+    see(profile, topic, hash)
     const stats = profile.stats[topic] ??= {xp:0,total:0,correct:0}
     stats.total++
     if (!correct) continue

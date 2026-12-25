@@ -69,7 +69,7 @@ export function serve(port = Number(process.env.PORT || 3220), secret = process.
       return new Response(file,{headers:{'Cache-Control':path.startsWith('/art/') || path.startsWith('/sounds/')?'public, max-age=604800':path==='/client.js'&&url.searchParams.has('v')?'public, max-age=31536000, immutable':'no-cache','X-Content-Type-Options':'nosniff'}})
     },
     websocket: {
-      idleTimeout: 120, maxPayloadLength: 1024,
+      idleTimeout: 120, maxPayloadLength: 2048,
       open(ws) {
         ws.data.send = msg => { ws.send(JSON.stringify(msg)) }
         ws.data.close = () => ws.close(1008, 'rate')

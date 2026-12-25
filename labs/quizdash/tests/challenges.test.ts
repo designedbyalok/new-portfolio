@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import { Challenges, QUESTION_MS, GRACE_MS, TTL_MS, DAILY_CREATES, winner, route } from '../src/challenges'
 import { sqlite } from '../src/sqlite'
+import { questionHash } from '../src/questions'
 import { bank } from './bank'
 
 function setup() {
@@ -158,4 +159,15 @@ test('protocol 2 challenges include new formats and score each one', async () =>
     const q = await ch.next('ada', c.id)
     return ch.answer('ada', c.id, { turn: q.turn, value: 5 })
   })).rejects.toThrow('does not fit')
+})
+
+test('a player\'s next challenges do not repeat questions they have had', async () => {
+  const db = sqlite(), ch = new Challenges(db, bank)
+  const hashes = async (id: string) =>
+    (JSON.parse((await db.first<{ deck: string }>('SELECT deck FROM challenges WHERE id = ?', id))!.deck) as any[]).map(questionHash)
+  const make = (seen?: string[]) => ch.create('ada', { mode: 'friend', topic: 'modern-family', size: 7, difficulty: 'easy', v: 2, seen })
+  const live = (await bank.deck('modern-family', 10, [], undefined, 'easy')).map(questionHash)
+  const all = [...live]
+  for (let i = 0; i < 3; i++) all.push(...await hashes((await make(live)).id))
+  expect(new Set(all).size).toBe(31)
 })

@@ -1,6 +1,7 @@
 // Asynchronous challenges: both players answer the same questions at different times.
 // See "4. Challenges" in PROTOCOL.md. The server times every answer.
 import {correct} from '../public/answers.js'
+import {questionHash} from '../public/progress.js'
 
 const KEY='quizdash.device'
 function session() { try { return JSON.parse(localStorage.getItem(KEY)) } catch { return null } }
@@ -29,7 +30,7 @@ async function call(method,path='',body) {
 export const listChallenges = () => call('GET')
 
 /** Plays one challenge alone against the clock. `launch` is {id} to open one, or {mode,topic,size,difficulty} to start one. */
-export function createDuel(launch,{name,avatar,sound,award,change}) {
+export function createDuel(launch,{name,avatar,seen,sound,award,change}) {
   const s={stage:'loading',topic:launch.topic??'mixed',size:launch.size??7,marks:[],deadline:0}
   let id=launch.id,gone=false
   const timers=new Set()
@@ -64,7 +65,7 @@ export function createDuel(launch,{name,avatar,sound,award,change}) {
   const finish=guard(async()=>{
     const summary=await call('GET','/'+id)
     if(gone)return
-    if(summary.rounds&&summary.you!=null)award(id,summary.rounds.map(q=>({topic:q.topic,correct:correct(q,summary.you)})))
+    if(summary.rounds&&summary.you!=null)award(id,summary.rounds.map(q=>({topic:q.topic,hash:questionHash(q),correct:correct(q,summary.you)})))
     set({stage:'finished',summary})
     const [mine,theirs]=[summary.you,1-summary.you].map(seat=>summary.players.find(p=>p.seat===seat)?.score)
     sound(summary.status==='done'&&mine>theirs?'win':'end')
@@ -72,7 +73,7 @@ export function createDuel(launch,{name,avatar,sound,award,change}) {
   const begin=guard(async()=>{
     if(!id) {
       const {mode,topic,size,difficulty}=launch
-      id=(await call('POST','',{mode,topic,size,difficulty,name,avatar,v:2})).id
+      id=(await call('POST','',{mode,topic,size,difficulty,name,avatar,seen,v:2})).id
       set({summary:await call('GET','/'+id)})
       return countdown()
     }

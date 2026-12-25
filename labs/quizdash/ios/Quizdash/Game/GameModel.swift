@@ -37,11 +37,11 @@ final class GameModel {
 
     func start(_ mode: MatchMode, topic: String, size: Int, difficulty: String = "climb") {
         self.difficulty = difficulty
-        open(ClientMessage(action: "create", mode: mode, topic: topic, size: size, difficulty: difficulty))
+        open(ClientMessage(action: "create", mode: mode, topic: topic, size: size, difficulty: difficulty, seen: profile.seen(topic)))
     }
 
     func join(code: String, topic: String? = nil) {
-        open(ClientMessage(action: "join", topic: topic, code: code.uppercased()))
+        open(ClientMessage(action: "join", topic: topic, code: code.uppercased(), seen: profile.seen(topic ?? "mixed")))
     }
 
     func practice() { send(ClientMessage(action: "practice")) }

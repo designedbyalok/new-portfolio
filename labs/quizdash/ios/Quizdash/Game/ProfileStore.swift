@@ -40,6 +40,8 @@ final class ProfileStore {
     private(set) var stats: [String: TopicStats]
     private(set) var history: [MatchRecord]
     @ObservationIgnored private var awarded: Set<String>
+    /// Questions played per topic as hashes, newest first, so the server can deal new ones.
+    @ObservationIgnored private var asked: [String: [String]]
     /// Called after every save, so the account can sync.
     @ObservationIgnored var onChange: (() -> Void)?
 
@@ -51,6 +53,7 @@ final class ProfileStore {
         var history: [MatchRecord] = []
         var awarded: Set<String>? = []
         var earned: [String:Double]?
+        var asked: [String: [String]]?
     }
     @ObservationIgnored private var file = URL.applicationSupportDirectory.appending(path: "profile.json")
     @ObservationIgnored private var switching = false
@@ -71,6 +74,7 @@ final class ProfileStore {
         history = record.history
         earned = record.earned ?? [:]
         awarded = record.awarded ?? []
+        asked = record.asked ?? Self.asked(in: record.history)
     }
 
     init() {
@@ -82,6 +86,7 @@ final class ProfileStore {
         stats = stored.stats
         history = stored.history
         awarded = stored.awarded ?? []
+        asked = stored.asked ?? Self.asked(in: stored.history)
     }
 
     var displayName: String {
@@ -99,6 +104,31 @@ final class ProfileStore {
     func played(_ catalog: CatalogStore) -> [(quiz: Quiz, stats: TopicStats)] {
         catalog.quizzes.compactMap { q in stats[q.id].flatMap { $0.xp > 0 ? (q, $0) : nil } }
             .sorted { $0.stats.xp > $1.stats.xp }
+    }
+
+    /// Hashes of the latest questions played on a topic, or across all of them for a mixed match.
+    func seen(_ topic: String, limit: Int = 80) -> [String] {
+        guard topic == "mixed" else { return Array((asked[topic] ?? []).prefix(limit)) }
+        let longest = asked.values.map(\.count).max() ?? 0
+        var out: [String] = []
+        for i in 0..<longest where out.count < limit {
+            for list in asked.values where i < list.count { out.append(list[i]) }
+        }
+        return Array(out.prefix(limit))
+    }
+
+    private static func add(_ rounds: [Round], to asked: inout [String: [String]]) {
+        for q in rounds {
+            let hash = q.hash
+            asked[q.topic] = Array(([hash] + (asked[q.topic] ?? []).filter { $0 != hash }).prefix(200))
+        }
+    }
+
+    /// Matches saved before `asked` was stored.
+    private static func asked(in history: [MatchRecord]) -> [String: [String]] {
+        var asked: [String: [String]] = [:]
+        for match in history.reversed() { add(match.results, to: &asked) }
+        return asked
     }
 
     @discardableResult
@@ -128,15 +158,17 @@ final class ProfileStore {
             if Level(xp: s.xp).number != before { match.upgrades.append(q.topic) }
             stats[q.topic] = s
         }
+        Self.add(game.results, to: &asked)
         history = Array(([match] + history).prefix(50))
         save()
         return match
     }
 
     /// XP for a finished challenge, once per challenge: 10 per correct answer.
-    func award(challenge id: String, results: [(topic: String, correct: Bool)]) {
+    func award(challenge id: String, results: [(topic: String, correct: Bool)], asked rounds: [Round] = []) {
         guard !awarded.contains(id) else { return }
         awarded.insert(id)
+        Self.add(rounds, to: &asked)
         for (topic, correct) in results {
             var s = stats[topic] ?? TopicStats()
             s.total += 1
@@ -163,7 +195,7 @@ final class ProfileStore {
 
     private func save() {
         guard !switching else { return }
-        let stored = Stored(name: name, avatar: avatar, saved: saved, stats: stats, history: history, awarded: awarded, earned: earned)
+        let stored = Stored(name: name, avatar: avatar, saved: saved, stats: stats, history: history, awarded: awarded, earned: earned, asked: asked)
         guard let data = try? JSONEncoder().encode(stored) else { return }
         try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
         try? data.write(to: file, options: .atomic)

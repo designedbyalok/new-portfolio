@@ -88,6 +88,13 @@ export function questionHash(q:{image?:string, prompt:string}):string {
   return (h >>> 0).toString(36)
 }
 
+/** Question hashes a client says it has already played, ignoring anything malformed. */
+export const MAX_SEEN = 120
+export function seenHashes(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return []
+  return raw.slice(0, MAX_SEEN).filter(item => typeof item === 'string' && /^[0-9a-z]{1,8}$/.test(item))
+}
+
 /** A question as played: options shown in random order, with the key for scoring. */
 export function deal(q: Question) {
   switch (q.kind) {
