@@ -1,0 +1,190 @@
+{
+  "id": "music",
+  "category": "Music",
+  "title": "Music",
+  "color": "#bb8aff",
+  "order": 104,
+  "cover": "art/music.webp",
+  "credit": "Original Quizdash illustration",
+  "intro": "How well do you know your albums, instruments and musical terms? Challenge a friend to identify performers and the language of sheet music.",
+  "examples": [
+    [
+      "How many semitones are in a Western chromatic octave?",
+      "Twelve. Start on any piano key and count each key up to the next one of the same name."
+    ],
+    [
+      "What is an a cappella performance?",
+      "Singing without instrumental accompaniment. Singers can create the rhythm with their voices too."
+    ]
+  ],
+  "questions": [
+    [
+      "How many strings does a standard violin have?",
+      "4",
+      "5",
+      "6",
+      "8"
+    ],
+    [
+      "Which band recorded Abbey Road?",
+      "The Beatles",
+      "Queen",
+      "Pink Floyd",
+      "The Doors"
+    ],
+    [
+      "What does BPM stand for in music?",
+      "Beats per minute",
+      "Bars per measure",
+      "Bass pitch mode",
+      "Beats per melody"
+    ],
+    [
+      "How many keys are on a standard full-size piano?",
+      "88",
+      "76",
+      "92",
+      "64"
+    ],
+    [
+      "Which singer released the album 21?",
+      "Adele",
+      "Beyoncé",
+      "Rihanna",
+      "Lorde"
+    ],
+    [
+      "Which instrument is Ravi Shankar best known for playing?",
+      "Sitar",
+      "Tabla",
+      "Sarod",
+      "Flute"
+    ],
+    [
+      "Who composed The Four Seasons?",
+      "Vivaldi",
+      "Mozart",
+      "Bach",
+      "Chopin"
+    ],
+    [
+      "Which artist recorded Purple Rain?",
+      "Prince",
+      "David Bowie",
+      "Elton John",
+      "Stevie Wonder"
+    ],
+    [
+      "What does forte mean on a score?",
+      "Loud",
+      "Slow",
+      "Soft",
+      "Fast"
+    ],
+    [
+      "Which genre began in Jamaica in the late 1960s?",
+      "Reggae",
+      "Jazz",
+      "Disco",
+      "Grunge"
+    ],
+    [
+      "Who was the lead singer of Queen on Bohemian Rhapsody?",
+      "Freddie Mercury",
+      "David Bowie",
+      "Sting",
+      "Robert Plant"
+    ],
+    [
+      "A standard guitar has how many strings?",
+      "6",
+      "4",
+      "5",
+      "7"
+    ],
+    [
+      "Which artist released the album Thriller?",
+      "Michael Jackson",
+      "Prince",
+      "Lionel Richie",
+      "Marvin Gaye"
+    ],
+    [
+      "Which city is widely known as the birthplace of jazz?",
+      "New Orleans",
+      "Memphis",
+      "Chicago",
+      "Detroit"
+    ],
+    [
+      "Which of these is a woodwind instrument?",
+      "Clarinet",
+      "Trumpet",
+      "Trombone",
+      "Cello"
+    ],
+    [
+      "What does a sharp sign do to a natural note?",
+      "Raises it a semitone",
+      "Lowers it a semitone",
+      "Doubles its duration",
+      "Makes it louder"
+    ],
+    [
+      "Which duo released Random Access Memories?",
+      "Daft Punk",
+      "Justice",
+      "Disclosure",
+      "The Chemical Brothers"
+    ],
+    [
+      "Which band recorded The Dark Side of the Moon?",
+      "Pink Floyd",
+      "Led Zeppelin",
+      "Radiohead",
+      "The Who"
+    ],
+    [
+      "What is a group of three musicians called?",
+      "Trio",
+      "Quartet",
+      "Quintet",
+      "Duet"
+    ],
+    [
+      "Which composer wrote Für Elise?",
+      "Beethoven",
+      "Schubert",
+      "Handel",
+      "Debussy"
+    ],
+    {
+      "kind": "estimate",
+      "prompt": "How many keys does a standard piano have?",
+      "answer": 88,
+      "min": 40,
+      "max": 120,
+      "step": 1,
+      "tolerance": 0
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these instruments from lowest to highest pitch",
+      "items": [
+        "Tuba",
+        "Trombone",
+        "Trumpet",
+        "Piccolo"
+      ],
+      "labels": [
+        "Lowest",
+        "Highest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A violin has four strings.",
+      "answer": true
+    }
+  ]
+}

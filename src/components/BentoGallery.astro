@@ -156,7 +156,10 @@ const lightboxData = JSON.stringify(
     align-items: center;
     justify-content: center;
     gap: clamp(8px, 2vw, 24px);
-    padding: clamp(10px, 2.5vw, 28px);
+    padding: max(clamp(10px, 2.5vw, 28px), var(--safe-top, 0px))
+      max(clamp(10px, 2.5vw, 28px), var(--safe-right, 0px))
+      max(clamp(10px, 2.5vw, 28px), var(--safe-bottom, 0px))
+      max(clamp(10px, 2.5vw, 28px), var(--safe-left, 0px));
     background: color-mix(in oklab, var(--bg) 90%, transparent);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);

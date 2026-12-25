@@ -1,0 +1,189 @@
+{
+  "id": "cricket",
+  "title": "Cricket",
+  "category": "Sports",
+  "color": "#ef926f",
+  "order": 12,
+  "cover": "art/cricket.webp",
+  "credit": "Original Quizdash illustration",
+  "intro": "From boundary calls to iconic World Cup finals, test how well you know the game across its three major international formats.",
+  "examples": [
+    [
+      "What is a crease?",
+      "A line marked on the pitch to help judge play."
+    ],
+    [
+      "What shape is a cricket pitch?",
+      "A long rectangle in the middle of the field."
+    ]
+  ],
+  "sources": [
+    "https://www.icc-cricket.com/news/icc-mens-cricket-world-cup-the-story-so-far",
+    "https://www.lords.org/mcc/the-laws-of-cricket"
+  ],
+  "questions": [
+    [
+      "How many stumps form a wicket at one end of the pitch?",
+      "3",
+      "2",
+      "4",
+      "5"
+    ],
+    [
+      "What does LBW stand for?",
+      "Leg before wicket",
+      "Left bat wide",
+      "Leg behind wicket",
+      "Long ball wide"
+    ],
+    [
+      "How long is a standard cricket pitch in yards?",
+      "22",
+      "20",
+      "24",
+      "18"
+    ],
+    [
+      "How many runs does a batter score for a normal boundary hit that bounces first?",
+      "4",
+      "6",
+      "3",
+      "5"
+    ],
+    [
+      "What is a batter’s score of zero called when dismissed?",
+      "Duck",
+      "Goose",
+      "Birdie",
+      "Eagle"
+    ],
+    [
+      "Which team won the inaugural men’s Cricket World Cup in 1975?",
+      "West Indies",
+      "Australia",
+      "England",
+      "India"
+    ],
+    [
+      "Who captained India to the 1983 men’s Cricket World Cup title?",
+      "Kapil Dev",
+      "Sunil Gavaskar",
+      "Ravi Shastri",
+      "Mohinder Amarnath"
+    ],
+    [
+      "Which team did India beat in the 2011 men’s World Cup final?",
+      "Sri Lanka",
+      "Australia",
+      "Pakistan",
+      "New Zealand"
+    ],
+    [
+      "How many overs does each side normally face in a T20 innings?",
+      "20",
+      "10",
+      "50",
+      "40"
+    ],
+    [
+      "What is an over with no runs charged to the bowler called?",
+      "Maiden",
+      "Powerplay",
+      "Free hit",
+      "Follow-on"
+    ],
+    [
+      "How many runs is a normal boundary worth when the ball clears the rope on the full off the bat?",
+      "6",
+      "4",
+      "5",
+      "7"
+    ],
+    [
+      "Which player usually stands directly behind the stumps to receive deliveries?",
+      "Wicketkeeper",
+      "Bowler",
+      "Mid-on",
+      "Long leg"
+    ],
+    [
+      "How many players are on a standard cricket team?",
+      "11",
+      "9",
+      "10",
+      "12"
+    ],
+    [
+      "How many bails normally sit on top of three stumps?",
+      "2",
+      "1",
+      "3",
+      "4"
+    ],
+    [
+      "Which country won the 1992 men’s Cricket World Cup?",
+      "Pakistan",
+      "England",
+      "Sri Lanka",
+      "India"
+    ],
+    [
+      "What is three wickets taken by a bowler in three consecutive deliveries called?",
+      "Hat-trick",
+      "Triple century",
+      "Super Over",
+      "Maiden"
+    ],
+    [
+      "Which team won the 2019 men’s ODI World Cup?",
+      "England",
+      "New Zealand",
+      "Australia",
+      "India"
+    ],
+    [
+      "How many scheduled days does a standard men’s Test match usually have?",
+      "5",
+      "3",
+      "4",
+      "7"
+    ],
+    [
+      "Which team won the 2023 men’s ODI World Cup?",
+      "Australia",
+      "India",
+      "South Africa",
+      "New Zealand"
+    ],
+    [
+      "What does ODI stand for in cricket?",
+      "One Day International",
+      "Official Day Innings",
+      "One Delivery Interval",
+      "Open Day International"
+    ],
+    {
+      "kind": "estimate",
+      "prompt": "How many balls are in a standard over?",
+      "answer": 6,
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "tolerance": 0
+    },
+    {
+      "kind": "estimate",
+      "prompt": "How many players does a cricket team have on the field?",
+      "answer": 11,
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "tolerance": 0
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A Test match can last up to five days.",
+      "answer": true
+    }
+  ]
+}

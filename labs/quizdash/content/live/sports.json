@@ -1,0 +1,200 @@
+{
+  "id": "sports",
+  "category": "Sports",
+  "title": "Sports",
+  "color": "#ff994b",
+  "order": 102,
+  "cover": "art/sports.webp",
+  "credit": "Original Quizdash illustration",
+  "intro": "Race a friend through cricket, football, tennis and more. Find out who remembers the little rules that decide a match.",
+  "examples": [
+    [
+      "How many runs is a century in cricket?",
+      "100. A double century is 200 runs by one batter in an innings."
+    ],
+    [
+      "What does deuce mean in a standard tennis game?",
+      "The score is tied at 40–40 or tied again after advantage. Winning the game from deuce takes two points in a row."
+    ]
+  ],
+  "questions": [
+    [
+      "How many players per team are on court in standard basketball?",
+      "5",
+      "6",
+      "7",
+      "9"
+    ],
+    [
+      "Which tennis Grand Slam is played on grass?",
+      "Wimbledon",
+      "US Open",
+      "French Open",
+      "Australian Open"
+    ],
+    [
+      "In cricket, how many legal balls make a standard over?",
+      "6",
+      "5",
+      "8",
+      "10"
+    ],
+    [
+      "Which sport uses a shuttlecock?",
+      "Badminton",
+      "Squash",
+      "Tennis",
+      "Table tennis"
+    ],
+    [
+      "What is one stroke under par called in golf?",
+      "Birdie",
+      "Eagle",
+      "Bogey",
+      "Albatross"
+    ],
+    [
+      "How many rings are on the Olympic flag?",
+      "5",
+      "4",
+      "6",
+      "7"
+    ],
+    [
+      "Which country won the 2022 men's FIFA World Cup?",
+      "Argentina",
+      "France",
+      "Brazil",
+      "Croatia"
+    ],
+    [
+      "Which sport features the pommel horse?",
+      "Gymnastics",
+      "Polo",
+      "Fencing",
+      "Equestrian"
+    ],
+    [
+      "How long is a marathon in kilometres?",
+      "42.195",
+      "40.5",
+      "45.25",
+      "39.9"
+    ],
+    [
+      "Which country did Usain Bolt represent?",
+      "Jamaica",
+      "Trinidad and Tobago",
+      "United States",
+      "Kenya"
+    ],
+    [
+      "How many points is a free throw worth in basketball?",
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    [
+      "Which race awards a yellow jersey to the overall leader?",
+      "Tour de France",
+      "Giro d’Italia",
+      "Vuelta a España",
+      "Indianapolis 500"
+    ],
+    [
+      "Which event comes first in a standard triathlon?",
+      "Swimming",
+      "Cycling",
+      "Running",
+      "Rowing"
+    ],
+    [
+      "What does love mean in tennis scoring?",
+      "Zero",
+      "A tie",
+      "Game point",
+      "A fault"
+    ],
+    [
+      "Which sport awards the Stanley Cup?",
+      "Ice hockey",
+      "Baseball",
+      "Basketball",
+      "Rugby"
+    ],
+    [
+      "In which sport is the Ashes series played?",
+      "Cricket",
+      "Rugby",
+      "Football",
+      "Tennis"
+    ],
+    [
+      "How many players start on a football pitch for one soccer team?",
+      "11",
+      "9",
+      "12",
+      "10"
+    ],
+    [
+      "Which fencing weapon has the whole body as its target?",
+      "Épée",
+      "Foil",
+      "Sabre",
+      "Rapier"
+    ],
+    [
+      "Which country hosted the 2016 Summer Olympics?",
+      "Brazil",
+      "China",
+      "Japan",
+      "Greece"
+    ],
+    [
+      "What color flag ends a Formula One race?",
+      "Black and white checks",
+      "Solid yellow",
+      "Solid green",
+      "Red and yellow stripes"
+    ],
+    {
+      "kind": "estimate",
+      "prompt": "How many players does each rugby union team have on the field?",
+      "answer": 15,
+      "min": 5,
+      "max": 40,
+      "step": 1,
+      "tolerance": 0
+    },
+    {
+      "kind": "estimate",
+      "prompt": "How many minutes of regulation time are in an NBA game?",
+      "answer": 48,
+      "min": 20,
+      "max": 120,
+      "step": 1,
+      "unit": "min",
+      "tolerance": 2
+    },
+    {
+      "kind": "order",
+      "prompt": "Order by players per team on the field, fewest first",
+      "items": [
+        "Basketball",
+        "Volleyball",
+        "Baseball",
+        "Soccer"
+      ],
+      "labels": [
+        "Fewest",
+        "Most"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A marathon is 42.195 kilometres long.",
+      "answer": true
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "id": "breaking-bad",
+  "title": "Breaking Bad",
+  "category": "TV shows",
+  "color": "#8ce5bb",
+  "order": 1,
+  "cover": "art/breaking-bad.webp",
+  "credit": "Original Quizdash illustration",
+  "intro": "Take a trip through Albuquerque. Match aliases, businesses and family connections across all five seasons.",
+  "examples": [
+    [
+      "Which network originally aired the show in the US?",
+      "AMC premiered the series in 2008."
+    ],
+    [
+      "What is the title of the sequel film?",
+      "El Camino follows Jesse after the series."
+    ]
+  ],
+  "sources": [
+    "https://ce.amc.com/series/breaking-bad",
+    "https://en.wikipedia.org/wiki/Breaking_Bad",
+    "https://en.wikipedia.org/wiki/List_of_Breaking_Bad_episodes"
+  ],
+  "questions": [
+    [
+      "Which city is home to the White family?",
+      "Albuquerque",
+      "Tucson",
+      "El Paso",
+      "Phoenix"
+    ],
+    [
+      "What subject does Walt teach at the start?",
+      "Chemistry",
+      "Biology",
+      "Physics",
+      "Mathematics"
+    ],
+    [
+      "Which actor plays Jesse Pinkman?",
+      "Aaron Paul",
+      "Dean Norris",
+      "Bob Odenkirk",
+      "Bryan Cranston"
+    ],
+    [
+      "What alias does Walt choose?",
+      "Heisenberg",
+      "Schrödinger",
+      "Einstein",
+      "Oppenheimer"
+    ],
+    [
+      "Which agency employs Hank Schrader?",
+      "DEA",
+      "CIA",
+      "FBI",
+      "NSA"
+    ],
+    [
+      "What kind of business do Walt and Skyler buy?",
+      "Car wash",
+      "Laundromat",
+      "Car dealership",
+      "Bowling alley"
+    ],
+    [
+      "Who runs Los Pollos Hermanos?",
+      "Gus Fring",
+      "Tuco Salamanca",
+      "Saul Goodman",
+      "Mike Ehrmantraut"
+    ],
+    [
+      "What vehicle serves as Walt and Jesse’s first mobile lab?",
+      "RV",
+      "School bus",
+      "Ambulance",
+      "Box truck"
+    ],
+    [
+      "Which company did Walt help found with Elliott?",
+      "Gray Matter",
+      "Madrigal",
+      "Vamonos Pest",
+      "Beneke Fabricators"
+    ],
+    [
+      "How does Hector Salamanca usually communicate?",
+      "A bell",
+      "A whistle",
+      "A keyboard",
+      "A radio"
+    ],
+    [
+      "What is the first name of Skyler’s sister?",
+      "Marie",
+      "Jane",
+      "Lydia",
+      "Andrea"
+    ],
+    [
+      "Which color is especially associated with Marie?",
+      "Purple",
+      "Orange",
+      "Green",
+      "Yellow"
+    ],
+    [
+      "What name does Walter Jr. prefer to use at school?",
+      "Flynn",
+      "Finn",
+      "Frank",
+      "Felix"
+    ],
+    [
+      "Which lawyer becomes Walt and Jesse’s fixer?",
+      "Saul Goodman",
+      "Howard Hamlin",
+      "Cliff Main",
+      "Rich Schweikart"
+    ],
+    [
+      "What does Walt throw onto the roof of his house?",
+      "Pizza",
+      "A hat",
+      "A phone",
+      "A sandwich"
+    ],
+    [
+      "What is hidden above Gus’s underground lab at street level?",
+      "Industrial laundry",
+      "A diner",
+      "A tire shop",
+      "A pharmacy"
+    ],
+    [
+      "Which actor plays Walter White?",
+      "Bryan Cranston",
+      "Giancarlo Esposito",
+      "Jonathan Banks",
+      "Dean Norris"
+    ],
+    [
+      "Who is Jesse’s landlord and love interest in season two?",
+      "Jane Margolis",
+      "Lydia Rodarte-Quayle",
+      "Andrea Cantillo",
+      "Gretchen Schwartz"
+    ],
+    [
+      "What is the title of the final episode?",
+      "Felina",
+      "Ozymandias",
+      "Granite State",
+      "Face Off"
+    ],
+    [
+      "Which object is a recurring symbol after the plane collision?",
+      "Pink teddy bear",
+      "Silver watch",
+      "Yellow umbrella",
+      "Red bicycle"
+    ],
+    {
+      "kind": "estimate",
+      "prompt": "How many seasons does Breaking Bad have?",
+      "answer": 5,
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "tolerance": 0
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Breaking Bad is set in Albuquerque, New Mexico.",
+      "answer": true
+    }
+  ],
+  "landscape": true,
+  "spoilers": true
+}

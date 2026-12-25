@@ -1,0 +1,182 @@
+{
+  "id": "game-of-thrones",
+  "title": "Game of Thrones",
+  "category": "TV shows",
+  "color": "#91c9ff",
+  "order": 2,
+  "cover": "art/game-of-thrones.webp",
+  "credit": "Original Quizdash illustration",
+  "intro": "Travel from Winterfell to the Wall. Test your memory of the great houses, their alliances and the people who serve them.",
+  "examples": [
+    [
+      "Who wrote the books behind the show?",
+      "George R. R. Martin wrote A Song of Ice and Fire."
+    ],
+    [
+      "Where did the series premiere in the US?",
+      "HBO aired the first season in 2011."
+    ]
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Game_of_Thrones_season_1",
+    "https://en.wikipedia.org/wiki/List_of_Game_of_Thrones_characters"
+  ],
+  "questions": [
+    [
+      "Which house rules Winterfell at the start?",
+      "Stark",
+      "Arryn",
+      "Tyrell",
+      "Greyjoy"
+    ],
+    [
+      "Which animal appears on the Lannister sigil?",
+      "Lion",
+      "Wolf",
+      "Stag",
+      "Eagle"
+    ],
+    [
+      "What is the capital of the Seven Kingdoms?",
+      "King’s Landing",
+      "Oldtown",
+      "Braavos",
+      "Riverrun"
+    ],
+    [
+      "What is the name of Arya’s small sword?",
+      "Needle",
+      "Ice",
+      "Oathkeeper",
+      "Longclaw"
+    ],
+    [
+      "Who plays Tyrion Lannister?",
+      "Peter Dinklage",
+      "Sean Bean",
+      "Kit Harington",
+      "Charles Dance"
+    ],
+    [
+      "Which order guards the Wall?",
+      "Night’s Watch",
+      "Kingsguard",
+      "Golden Company",
+      "Second Sons"
+    ],
+    [
+      "What is the name of Jon Snow’s direwolf?",
+      "Ghost",
+      "Summer",
+      "Grey Wind",
+      "Shaggydog"
+    ],
+    [
+      "Which Stark child is the eldest daughter?",
+      "Sansa",
+      "Arya",
+      "Lyanna",
+      "Meera"
+    ],
+    [
+      "Who is king when the first episode begins?",
+      "Robert Baratheon",
+      "Joffrey Baratheon",
+      "Aerys Targaryen",
+      "Tommen Baratheon"
+    ],
+    [
+      "Where is the Iron Bank located?",
+      "Braavos",
+      "Pentos",
+      "Qarth",
+      "Meereen"
+    ],
+    [
+      "Which title is associated with Daenerys?",
+      "Mother of Dragons",
+      "Queen of Thorns",
+      "The Red Woman",
+      "Lady of the Vale"
+    ],
+    [
+      "What is the ancestral home of House Lannister?",
+      "Casterly Rock",
+      "Dragonstone",
+      "Highgarden",
+      "Storm’s End"
+    ],
+    [
+      "Which house has a golden rose as its sigil?",
+      "Tyrell",
+      "Martell",
+      "Stark",
+      "Tully"
+    ],
+    [
+      "Who is known as the Kingslayer?",
+      "Jaime Lannister",
+      "Sandor Clegane",
+      "Jorah Mormont",
+      "Bronn"
+    ],
+    [
+      "Which city is home to the Citadel of the maesters?",
+      "Oldtown",
+      "Winterfell",
+      "Sunspear",
+      "Harrenhal"
+    ],
+    [
+      "Which character is nicknamed Littlefinger?",
+      "Petyr Baelish",
+      "Varys",
+      "Renly Baratheon",
+      "Davos Seaworth"
+    ],
+    [
+      "What is the name of the great Stark sword carried by Ned?",
+      "Ice",
+      "Heartsbane",
+      "Dawn",
+      "Widow’s Wail"
+    ],
+    [
+      "Who teaches Arya swordplay in King’s Landing?",
+      "Syrio Forel",
+      "Jaqen H’ghar",
+      "Brienne of Tarth",
+      "Barristan Selmy"
+    ],
+    [
+      "Which sea separates Westeros from the west coast of Essos?",
+      "Narrow Sea",
+      "Sunset Sea",
+      "Jade Sea",
+      "Summer Sea"
+    ],
+    [
+      "Which house rules the Iron Islands at the start?",
+      "Greyjoy",
+      "Bolton",
+      "Mormont",
+      "Frey"
+    ],
+    {
+      "kind": "estimate",
+      "prompt": "How many seasons does Game of Thrones have?",
+      "answer": 8,
+      "min": 1,
+      "max": 25,
+      "step": 1,
+      "tolerance": 0
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Game of Thrones is based on books by George R. R. Martin.",
+      "answer": true
+    }
+  ],
+  "landscape": true,
+  "spoilers": true
+}

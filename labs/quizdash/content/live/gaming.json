@@ -1,0 +1,190 @@
+{
+  "id": "gaming",
+  "category": "Gaming",
+  "title": "Gaming",
+  "color": "#f379b4",
+  "order": 106,
+  "cover": "art/gaming.webp",
+  "credit": "Original Quizdash illustration",
+  "intro": "Test your knowledge of classic consoles, video game genres and tabletop strategy. Bring a friend who can switch from a chessboard to a controller.",
+  "examples": [
+    [
+      "What does HUD stand for in a video game?",
+      "Heads-up display. It shows information like health or score during play."
+    ],
+    [
+      "What is a stalemate in chess?",
+      "The player to move has no legal move and is not in check. The game is a draw."
+    ]
+  ],
+  "questions": [
+    [
+      "How many squares are on a standard chessboard?",
+      "64",
+      "72",
+      "81",
+      "100"
+    ],
+    [
+      "In games, what does NPC stand for?",
+      "Non-player character",
+      "New player class",
+      "Next power combo",
+      "Network player code"
+    ],
+    [
+      "Which company made the original PlayStation?",
+      "Sony",
+      "Microsoft",
+      "Sega",
+      "Nintendo"
+    ],
+    [
+      "What is a speedrunner trying to minimize?",
+      "Completion time",
+      "Damage dealt",
+      "Frames per second",
+      "Inventory space"
+    ],
+    [
+      "Which game uses seven shapes made from four squares each?",
+      "Tetris",
+      "Minesweeper",
+      "Sudoku",
+      "Pong"
+    ],
+    [
+      "Which game is known for building with blocks and mining ore?",
+      "Minecraft",
+      "Rocket League",
+      "Overwatch",
+      "Portal"
+    ],
+    [
+      "In chess, which piece can jump over other pieces in an L shape?",
+      "Knight",
+      "Rook",
+      "Queen",
+      "Bishop"
+    ],
+    [
+      "Which company launched the Dreamcast?",
+      "Sega",
+      "Atari",
+      "Nintendo",
+      "Sony"
+    ],
+    [
+      "What does RPG stand for in video game genres?",
+      "Role-playing game",
+      "Rapid puzzle game",
+      "Random player group",
+      "Real physics game"
+    ],
+    [
+      "In which game do cars play soccer?",
+      "Rocket League",
+      "Gran Turismo",
+      "Forza Horizon",
+      "Need for Speed"
+    ],
+    [
+      "Which studio developed Portal?",
+      "Valve",
+      "Bungie",
+      "Ubisoft",
+      "Rockstar"
+    ],
+    [
+      "Which console popularized motion controls with a handheld remote in 2006?",
+      "Wii",
+      "Xbox One",
+      "PlayStation 2",
+      "Dreamcast"
+    ],
+    [
+      "How many distinct digits fill a standard Sudoku row?",
+      "9",
+      "8",
+      "10",
+      "6"
+    ],
+    [
+      "What does a higher frame rate usually make smoother?",
+      "Motion",
+      "Audio pitch",
+      "Internet speed",
+      "Color depth"
+    ],
+    [
+      "Which genre features a shrinking safe zone and a last survivor?",
+      "Battle royale",
+      "Rhythm",
+      "Racing",
+      "Visual novel"
+    ],
+    [
+      "Which company created the Xbox?",
+      "Microsoft",
+      "Apple",
+      "Sega",
+      "Sony"
+    ],
+    [
+      "In which game do crewmates try to spot impostors?",
+      "Among Us",
+      "Fall Guys",
+      "Stardew Valley",
+      "Terraria"
+    ],
+    [
+      "Which chess piece moves diagonally only?",
+      "Bishop",
+      "Rook",
+      "Knight",
+      "Queen"
+    ],
+    [
+      "How many sides does a D20 die have?",
+      "20",
+      "12",
+      "10",
+      "6"
+    ],
+    [
+      "What does PvP mean?",
+      "Player versus player",
+      "Play via proxy",
+      "Points via practice",
+      "Pause versus play"
+    ],
+    {
+      "kind": "estimate",
+      "prompt": "In what year was the original Super Mario Bros. released?",
+      "answer": 1985,
+      "min": 1970,
+      "max": 2010,
+      "step": 1,
+      "tolerance": 1
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these consoles by release, earliest first",
+      "items": [
+        "NES",
+        "PlayStation",
+        "Xbox 360",
+        "Nintendo Switch"
+      ],
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Minecraft is the best-selling video game of all time.",
+      "answer": true
+    }
+  ]
+}

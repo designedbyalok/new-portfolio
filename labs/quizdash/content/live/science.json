@@ -1,0 +1,200 @@
+{
+  "id": "science",
+  "category": "Science",
+  "title": "Science",
+  "color": "#55dfbd",
+  "order": 103,
+  "cover": "art/science.webp",
+  "credit": "Original Quizdash illustration",
+  "intro": "Try short science questions on the human body, chemical elements, forces and everyday physics. Each correct answer builds your science level.",
+  "examples": [
+    [
+      "What does a seismometer detect?",
+      "Ground motion. A network of these instruments helps locate earthquakes."
+    ],
+    [
+      "What turns liquid water into water vapor at its surface?",
+      "Evaporation. Water can evaporate well below its boiling point."
+    ]
+  ],
+  "questions": [
+    [
+      "Which element has the symbol K?",
+      "Potassium",
+      "Krypton",
+      "Calcium",
+      "Carbon"
+    ],
+    [
+      "What is the SI unit of force?",
+      "Newton",
+      "Joule",
+      "Watt",
+      "Pascal"
+    ],
+    [
+      "Which cell structures make proteins?",
+      "Ribosomes",
+      "Lysosomes",
+      "Vacuoles",
+      "Centrioles"
+    ],
+    [
+      "What is the pH of pure water at 25°C?",
+      "7",
+      "0",
+      "5",
+      "14"
+    ],
+    [
+      "Which gas makes up most of Earth’s atmosphere?",
+      "Nitrogen",
+      "Oxygen",
+      "Carbon dioxide",
+      "Hydrogen"
+    ],
+    [
+      "Which metal is liquid at 20°C?",
+      "Mercury",
+      "Iron",
+      "Silver",
+      "Aluminium"
+    ],
+    [
+      "What is the hardest naturally occurring mineral?",
+      "Diamond",
+      "Quartz",
+      "Topaz",
+      "Corundum"
+    ],
+    [
+      "Which organ produces insulin?",
+      "Pancreas",
+      "Liver",
+      "Stomach",
+      "Kidney"
+    ],
+    [
+      "What is the atomic number of carbon?",
+      "6",
+      "8",
+      "12",
+      "4"
+    ],
+    [
+      "Which particle has a negative electric charge?",
+      "Electron",
+      "Proton",
+      "Neutron",
+      "Photon"
+    ],
+    [
+      "Which vitamin can skin make in sunlight?",
+      "Vitamin D",
+      "Vitamin C",
+      "Vitamin B12",
+      "Vitamin K"
+    ],
+    [
+      "What is a change from solid directly to gas called?",
+      "Sublimation",
+      "Condensation",
+      "Deposition",
+      "Melting"
+    ],
+    [
+      "Which type of wave cannot travel through a vacuum?",
+      "Sound",
+      "Light",
+      "Radio",
+      "X-ray"
+    ],
+    [
+      "What does the A in DNA stand for?",
+      "Acid",
+      "Atom",
+      "Adenine",
+      "Amino"
+    ],
+    [
+      "How many bones are in a typical adult human skeleton?",
+      "206",
+      "180",
+      "300",
+      "242"
+    ],
+    [
+      "Which color has the longest wavelength in visible light?",
+      "Red",
+      "Blue",
+      "Green",
+      "Violet"
+    ],
+    [
+      "Which instrument measures atmospheric pressure?",
+      "Barometer",
+      "Thermometer",
+      "Hygrometer",
+      "Anemometer"
+    ],
+    [
+      "Which blood cells transport most of our oxygen?",
+      "Red blood cells",
+      "Platelets",
+      "Lymphocytes",
+      "Neutrophils"
+    ],
+    [
+      "What is the chemical formula for table salt?",
+      "NaCl",
+      "KCl",
+      "NaOH",
+      "HCl"
+    ],
+    [
+      "Which scientist proposed general relativity?",
+      "Albert Einstein",
+      "Isaac Newton",
+      "Marie Curie",
+      "Niels Bohr"
+    ],
+    {
+      "kind": "estimate",
+      "prompt": "At what temperature does water boil at sea level, in degrees Fahrenheit?",
+      "answer": 212,
+      "min": 100,
+      "max": 300,
+      "step": 1,
+      "unit": "°F",
+      "tolerance": 3
+    },
+    {
+      "kind": "estimate",
+      "prompt": "How many bones are in the adult human body?",
+      "answer": 206,
+      "min": 100,
+      "max": 400,
+      "step": 1,
+      "tolerance": 4
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these from smallest to largest",
+      "items": [
+        "Atom",
+        "Virus",
+        "Bacterium",
+        "Grain of sand"
+      ],
+      "labels": [
+        "Smallest",
+        "Largest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Sound travels faster in water than in air.",
+      "answer": true
+    }
+  ]
+}

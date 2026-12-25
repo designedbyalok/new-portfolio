@@ -1,0 +1,196 @@
+{
+  "id": "nature",
+  "category": "Science",
+  "title": "Nature",
+  "color": "#91ce6f",
+  "order": 107,
+  "cover": "art/nature.webp",
+  "credit": "Original Quizdash illustration",
+  "intro": "From the forest floor to the open ocean, identify plants, animal groups and the adaptations that let them survive.",
+  "examples": [
+    [
+      "What animal builds a coral reef?",
+      "A coral polyp. Many tiny polyps build the hard skeletons that form the reef."
+    ],
+    [
+      "What does a caterpillar become after the pupa stage?",
+      "A butterfly or a moth. Both belong to the insect order Lepidoptera."
+    ]
+  ],
+  "questions": [
+    [
+      "Which animal is the largest living mammal?",
+      "Blue whale",
+      "African elephant",
+      "Orca",
+      "Humpback whale"
+    ],
+    [
+      "Which plant group produces cones instead of flowers?",
+      "Conifers",
+      "Orchids",
+      "Grasses",
+      "Lilies"
+    ],
+    [
+      "How many hearts does an octopus have?",
+      "3",
+      "1",
+      "2",
+      "4"
+    ],
+    [
+      "Which bird can fly backwards for sustained periods?",
+      "Hummingbird",
+      "Ostrich",
+      "Puffin",
+      "Eagle"
+    ],
+    [
+      "What is a group of lions called?",
+      "Pride",
+      "Pod",
+      "Pack",
+      "Herd"
+    ],
+    [
+      "Which of these mammals lays eggs?",
+      "Platypus",
+      "Koala",
+      "Dolphin",
+      "Otter"
+    ],
+    [
+      "Which of these is a marsupial?",
+      "Wombat",
+      "Rabbit",
+      "Panda",
+      "Sloth"
+    ],
+    [
+      "What pigment gives leaves their green color?",
+      "Chlorophyll",
+      "Melanin",
+      "Carotene",
+      "Hemoglobin"
+    ],
+    [
+      "Which is the fastest land animal over short distances?",
+      "Cheetah",
+      "Lion",
+      "Greyhound",
+      "Horse"
+    ],
+    [
+      "Which insect makes honey from nectar?",
+      "Honeybee",
+      "Ladybug",
+      "Cicada",
+      "Dragonfly"
+    ],
+    [
+      "What do giant pandas eat most of the time?",
+      "Bamboo",
+      "Fish",
+      "Eucalyptus",
+      "Berries"
+    ],
+    [
+      "Which tree produces acorns?",
+      "Oak",
+      "Maple",
+      "Birch",
+      "Pine"
+    ],
+    [
+      "Which living bird is the tallest?",
+      "Ostrich",
+      "Emu",
+      "Cassowary",
+      "Crane"
+    ],
+    [
+      "What type of organism is a mushroom?",
+      "Fungus",
+      "Plant",
+      "Bacterium",
+      "Alga"
+    ],
+    [
+      "How many legs does a spider have?",
+      "8",
+      "6",
+      "10",
+      "12"
+    ],
+    [
+      "Which continent is home to wild polar bears?",
+      "North America",
+      "Antarctica",
+      "Africa",
+      "Australia"
+    ],
+    [
+      "Which of these is a true fish?",
+      "Seahorse",
+      "Starfish",
+      "Jellyfish",
+      "Cuttlefish"
+    ],
+    [
+      "Which animal is famous for building dams?",
+      "Beaver",
+      "Otter",
+      "Badger",
+      "Mole"
+    ],
+    [
+      "What kind of animal is a Komodo dragon?",
+      "Lizard",
+      "Snake",
+      "Salamander",
+      "Crocodile"
+    ],
+    [
+      "Which ecosystem is dominated by trees with roots in salty coastal water?",
+      "Mangrove forest",
+      "Tundra",
+      "Savanna",
+      "Alpine forest"
+    ],
+    {
+      "kind": "estimate",
+      "prompt": "About how fast can a cheetah run, in km/h?",
+      "answer": 110,
+      "min": 40,
+      "max": 300,
+      "step": 1,
+      "unit": "km/h",
+      "tolerance": 12
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these animals from heaviest to lightest",
+      "items": [
+        "Blue whale",
+        "African elephant",
+        "Giraffe",
+        "Lion"
+      ],
+      "labels": [
+        "Heaviest",
+        "Lightest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "An octopus has three hearts.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Bats are blind.",
+      "answer": false
+    }
+  ]
+}

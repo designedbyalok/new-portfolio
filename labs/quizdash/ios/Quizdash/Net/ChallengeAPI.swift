@@ -1,0 +1,125 @@
+import Foundation
+import Observation
+
+// Async challenges: see "4. Challenges" in PROTOCOL.md.
+
+struct ChallengePlayer: Codable, Hashable {
+    let seat: Int
+    let name: String
+    let avatar: Int
+    let finished: Bool
+    let progress: Int
+    let score: Int?
+    let correct: Int?
+}
+
+struct ChallengeSummary: Codable, Identifiable, Hashable {
+    enum Status: String { case join, closed, play, open, waiting, done, expired }
+
+    let id: String
+    let topic: String
+    let size: Int
+    let mode: String
+    let createdAt: Double
+    let expiresAt: Double
+    let you: Int?
+    let status: String
+    let players: [ChallengePlayer]
+    let rounds: [Round]?
+
+    var state: Status { Status(rawValue: status) ?? .closed }
+    var me: ChallengePlayer? { players.first { $0.seat == you } }
+    var rival: ChallengePlayer? { players.first { $0.seat != you } }
+    var creator: ChallengePlayer? { players.first { $0.seat == 0 } }
+
+    /// Link that opens the app, the App Clip, or the web page for this challenge.
+    var shareURL: URL {
+        var parts = URLComponents(url: Config.publicSite.appending(path: topic == "mixed" ? "/" : "quiz/\(topic)/"),
+                                  resolvingAgainstBaseURL: false)!
+        parts.queryItems = [URLQueryItem(name: "challenge", value: id)]
+        return parts.url!
+    }
+}
+
+struct ChallengeTurn: Codable {
+    let done: Bool
+    let turn: Int
+    let size: Int
+    let left: Double?
+    let question: Question?
+}
+
+struct ChallengeAnswer: Codable {
+    let turn: Int
+    let key: AnswerKey
+    let correct: Bool
+    let time: Double?
+    let done: Bool
+}
+
+struct ChallengeSeat: Codable {
+    let id: String
+    let seat: Int
+}
+
+struct ChallengeError: Error, Codable, LocalizedError {
+    let error: String
+    let message: String
+    var errorDescription: String? { message }
+
+    static let network = ChallengeError(error: "network", message: "Couldn't reach Quizdash. Check your connection and try again.")
+}
+
+enum ChallengeAPI {
+    static func create(mode: String, topic: String, size: Int, name: String, avatar: Int) async throws -> ChallengeSeat {
+        try await call("POST", "", ["mode": mode, "topic": topic, "size": size, "name": name, "avatar": avatar, "v": Wire.version])
+    }
+    static func join(_ id: String, name: String, avatar: Int) async throws -> ChallengeSeat {
+        try await call("POST", "/\(id)/join", ["name": name, "avatar": avatar])
+    }
+    static func next(_ id: String) async throws -> ChallengeTurn { try await call("POST", "/\(id)/next") }
+    static func answer(_ id: String, turn: Int, answer: Answer) async throws -> ChallengeAnswer {
+        var body: [String: Any] = ["turn": turn]
+        switch answer {
+        case .choice(let i): body["choice"] = i
+        case .value(let v): body["value"] = v
+        case .order(let o): body["order"] = o
+        }
+        return try await call("POST", "/\(id)/answer", body)
+    }
+    static func summary(_ id: String) async throws -> ChallengeSummary { try await call("GET", "/\(id)") }
+    static func list() async throws -> [ChallengeSummary] { try await call("GET", "") }
+
+    private static func call<T: Decodable>(_ method: String, _ path: String, _ body: [String: Any]? = nil) async throws -> T {
+        for attempt in 0..<2 {
+            let token = try await SessionStore.shared.token()
+            var request = URLRequest(url: URL(string: Config.server.absoluteString + "/api/challenges" + path)!)
+            request.httpMethod = method
+            request.timeoutInterval = 8
+            request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+            if let body {
+                request.httpBody = try JSONSerialization.data(withJSONObject: body)
+                request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            }
+            guard let (data, response) = try? await URLSession.shared.data(for: request) else { throw ChallengeError.network }
+            let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+            if status == 401 && attempt == 0 {
+                SessionStore.shared.invalidate()
+                continue
+            }
+            guard status == 200 else { throw (try? JSONDecoder().decode(ChallengeError.self, from: data)) ?? .network }
+            return try JSONDecoder().decode(T.self, from: data)
+        }
+        throw ChallengeError.network
+    }
+}
+
+/// The player's recent challenges for the lobby. Refreshed when the lobby appears.
+@Observable
+final class ChallengeList {
+    private(set) var items: [ChallengeSummary] = []
+
+    func refresh() async {
+        if let items = try? await ChallengeAPI.list() { self.items = items }
+    }
+}

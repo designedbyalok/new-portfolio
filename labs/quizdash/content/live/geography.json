@@ -1,0 +1,196 @@
+{
+  "id": "geography",
+  "category": "World",
+  "title": "Geography",
+  "color": "#61adff",
+  "order": 100,
+  "cover": "art/geography.webp",
+  "credit": "Original Quizdash illustration",
+  "intro": "Travel from island nations to landlocked capitals. Test your sense of direction with borders, rivers and coastlines.",
+  "examples": [
+    [
+      "What country is home to the city of Bergen?",
+      "Norway. Bergen sits on the west coast among the fjords."
+    ],
+    [
+      "Which river runs through Budapest?",
+      "The Danube. It separates Buda on the west bank from Pest on the east."
+    ]
+  ],
+  "questions": [
+    [
+      "Which city sits on both sides of the Bosphorus?",
+      "Istanbul",
+      "Athens",
+      "Cairo",
+      "Venice"
+    ],
+    [
+      "Which country completely surrounds Lesotho?",
+      "South Africa",
+      "Kenya",
+      "Botswana",
+      "Namibia"
+    ],
+    [
+      "What is the capital of Canada?",
+      "Ottawa",
+      "Toronto",
+      "Montréal",
+      "Vancouver"
+    ],
+    [
+      "Which river flows through Paris?",
+      "Seine",
+      "Rhine",
+      "Danube",
+      "Thames"
+    ],
+    [
+      "Which ocean lies east of Madagascar?",
+      "Indian",
+      "Pacific",
+      "Atlantic",
+      "Arctic"
+    ],
+    [
+      "The Atacama Desert is mostly in which country?",
+      "Chile",
+      "Egypt",
+      "India",
+      "Australia"
+    ],
+    [
+      "Which country has a maple leaf on its flag?",
+      "Canada",
+      "Ireland",
+      "Denmark",
+      "Japan"
+    ],
+    [
+      "Which is the largest island outside the continents?",
+      "Greenland",
+      "Madagascar",
+      "Borneo",
+      "New Guinea"
+    ],
+    [
+      "Which of these countries borders Portugal?",
+      "Spain",
+      "Italy",
+      "France",
+      "Germany"
+    ],
+    [
+      "In which country would you find Kyoto?",
+      "Japan",
+      "China",
+      "South Korea",
+      "Thailand"
+    ],
+    [
+      "Which sea separates Europe from northern Africa?",
+      "Mediterranean",
+      "Caspian",
+      "Baltic",
+      "Red"
+    ],
+    [
+      "Which capital is closest to the Equator?",
+      "Quito",
+      "Oslo",
+      "London",
+      "Tokyo"
+    ],
+    [
+      "Which African country has the most pyramids?",
+      "Sudan",
+      "Egypt",
+      "Algeria",
+      "Libya"
+    ],
+    [
+      "What is the capital of New Zealand?",
+      "Wellington",
+      "Auckland",
+      "Christchurch",
+      "Queenstown"
+    ],
+    [
+      "Which mountain range runs along western South America?",
+      "Andes",
+      "Alps",
+      "Rockies",
+      "Urals"
+    ],
+    [
+      "Which Indian state is home to Jaipur?",
+      "Rajasthan",
+      "Gujarat",
+      "Kerala",
+      "Goa"
+    ],
+    [
+      "Which of these countries has no coastline?",
+      "Bolivia",
+      "Ecuador",
+      "Uruguay",
+      "Peru"
+    ],
+    [
+      "The Great Barrier Reef lies off which coast of Australia?",
+      "Northeast",
+      "Southwest",
+      "Northwest",
+      "Southeast"
+    ],
+    [
+      "Which country is home to the ancient city of Petra?",
+      "Jordan",
+      "Greece",
+      "Iran",
+      "Lebanon"
+    ],
+    [
+      "What is the world's largest hot desert?",
+      "Sahara",
+      "Gobi",
+      "Kalahari",
+      "Thar"
+    ],
+    {
+      "kind": "estimate",
+      "prompt": "How tall is Mount Everest, in metres?",
+      "answer": 8849,
+      "min": 7500,
+      "max": 9500,
+      "step": 1,
+      "unit": "m",
+      "tolerance": 150
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these oceans from largest to smallest",
+      "items": [
+        "Pacific",
+        "Atlantic",
+        "Indian",
+        "Arctic"
+      ],
+      "labels": [
+        "Largest",
+        "Smallest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Nile flows north into the Mediterranean Sea.",
+      "answer": true
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Australia is wider from east to west than the Moon's diameter.",
+      "answer": true
+    }
+  ]
+}
