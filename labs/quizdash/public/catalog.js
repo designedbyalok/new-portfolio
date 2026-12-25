@@ -443,7 +443,7 @@ export const catalog = [
     "category": "Tech",
     "color": "#ffb93d",
     "cover": "art/apple-mac.webp",
-    "landscape": true,
+    "landscape": false,
     "keywords": [
       "apple",
       "mac",
