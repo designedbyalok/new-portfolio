@@ -1,4 +1,4 @@
-import { questionId, questionHash, visible as shown, readPick, isCorrect, roundWinner, CLASSIC, ALL_KINDS, type Topic, type Pick, type Dealt } from './questions'
+import { questionId, questionHash, seenHashes, visible as shown, readPick, isCorrect, roundWinner, CLASSIC, ALL_KINDS, type Topic, type Pick, type Dealt } from './questions'
 import { difficultyChoice, type DifficultyChoice } from './difficulty'
 import type { Bank } from './question-bank'
 import { PROTOCOL, MIN_PROTOCOL, AVATARS, type ExitKind } from './protocol'
@@ -7,6 +7,8 @@ import { limiter } from './session'
 type Send = (msg: unknown) => void
 export interface Client {
   send: Send
+  /** From the session. Lets the server recall what this player was already asked. */
+  device?: string
   player?: Player
   close?: () => void
   limit?: ReturnType<typeof limiter>
@@ -41,14 +43,8 @@ interface Room {
   /** Fetching the next deck. Nobody can join or start the room meanwhile. */
   loading?: boolean
 }
-const MAX_SEEN = 120
-function addSeen(target: Set<string>, raw: unknown) {
-  if (!Array.isArray(raw)) return
-  for (const item of raw) {
-    if (target.size >= MAX_SEEN * 2) break
-    if (typeof item === 'string' && /^[0-9a-z]{1,8}$/.test(item)) target.add(item)
-  }
-}
+// Questions remembered per device, and devices remembered, while the arena stays awake.
+const RECALL = 200, RECALL_DEVICES = 2000
 const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 const code = () => Array.from(crypto.getRandomValues(new Uint8Array(5)), v => alphabet[v % 32]).join('')
 const duration = 10000
@@ -57,7 +53,16 @@ export class Arena {
   rooms = new Map<string, Room>()
   /** Question fetches in flight. */
   pending = new Set<Promise<void>>()
+  /** Hashes of the questions each device was last asked, newest first. Least recently used device first. */
+  private recall = new Map<string, string[]>()
   constructor(private bank: Bank, private now = Date.now) {}
+
+  private remember(device: string, asked: string[]) {
+    const before = this.recall.get(device) ?? []
+    this.recall.delete(device)
+    this.recall.set(device, [...new Set([...asked, ...before])].slice(0, RECALL))
+    if (this.recall.size > RECALL_DEVICES) this.recall.delete(this.recall.keys().next().value!)
+  }
 
   /** Resolves once no fetch is in flight. */
   async settled() {
@@ -79,6 +84,8 @@ export class Arena {
     if (room.loading) return
     room.loading = true
     for (const q of room.rounds) { room.seen.add(questionId(q)); room.seen.add(questionHash(q)) }
+    // A new room knows nothing of earlier ones, and not every app sends what it has seen.
+    for (const { client } of room.players) for (const h of this.recall.get(client?.device ?? '') ?? []) room.seen.add(h)
     // New formats only when every person in the room has an app that can answer them.
     const kinds = room.players.every(p => p.bot || p.v >= 2) ? ALL_KINDS : CLASSIC
     // The room may be gone, or closed after a rematch request, by the time the questions arrive.
@@ -97,6 +104,7 @@ export class Arena {
     room.id = crypto.randomUUID()
     room.rounds = questions.map(q => ({ ...q, picks: [null,null], winner: -1 }))
     for (const q of room.rounds) { room.seen.add(questionId(q)); room.seen.add(questionHash(q)) }
+    for (const { client } of room.players) if (client?.device) this.remember(client.device, room.rounds.map(questionHash))
     room.turn = 0
     room.phase = 'ready'
     room.until = this.now() + 3200
@@ -196,7 +204,7 @@ export class Arena {
         if (!room || room.mode !== 'private' || room.phase !== 'waiting' || room.players.length > 1 || !room.players[0].client)
           return fail('unavailable', 'Room unavailable. Check the code or ask for a new link.')
         if (msg.topic && msg.topic!==room.topic) return fail('mismatch', 'This link no longer matches the room.')
-        addSeen(room.seen, msg.seen)
+        for (const h of seenHashes(msg.seen)) room.seen.add(h)
         this.add(room,client,name,avatar,version)
         return this.start(room)
       }
@@ -232,7 +240,7 @@ export class Arena {
       while (this.rooms.has(key)) key = code()
       const room: Room = { id: crypto.randomUUID(), code:key, phase:'waiting', mode, topic, size, difficulty,
         turn:0, players:[], rounds:[], seen: new Set(), until:this.now()+600000, botAt:Infinity }
-      addSeen(room.seen, msg.seen)
+      for (const h of seenHashes(msg.seen)) room.seen.add(h)
       this.rooms.set(key,room)
       this.add(room,client,name,avatar,version)
       if (mode === 'bot') return this.practice(room)

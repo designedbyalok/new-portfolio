@@ -49,7 +49,8 @@ final class ChallengeModel {
                 self.topic = topic
                 self.size = size
                 let seat = try await ChallengeAPI.create(mode: mode, topic: topic, size: size,
-                                                         name: profile.displayName, avatar: profile.avatar, difficulty: difficulty)
+                                                         name: profile.displayName, avatar: profile.avatar, difficulty: difficulty,
+                                                         seen: profile.seen(topic))
                 id = seat.id
                 summary = try await ChallengeAPI.summary(seat.id)
                 await countdown()
@@ -168,7 +169,7 @@ final class ChallengeModel {
             let summary = try await ChallengeAPI.summary(id)
             self.summary = summary
             if let rounds = summary.rounds, let you = summary.you {
-                profile.award(challenge: id, results: rounds.map { ($0.topic, $0.isCorrect($0.pick(you))) })
+                profile.award(challenge: id, results: rounds.map { ($0.topic, $0.isCorrect($0.pick(you))) }, asked: rounds)
             }
             stage = .finished
             if summary.state == .done, let me = summary.me?.score, let them = summary.rival?.score {

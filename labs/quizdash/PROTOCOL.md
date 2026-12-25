@@ -59,8 +59,8 @@ The first message on a socket must be `create`, `join` or `resume`.
 
 | action | fields | meaning |
 |---|---|---|
-| `create` | `mode` (`random`, `private`, `bot`), `topic` (a quiz id or `mixed`), `size` (5, 7 or 10), `name` (18 characters), `avatar` (0 to 11: mascot `avatar % 2`, hue rotation `[0, 115, 230, 55, 170, 290][avatar / 2]` degrees) | Queue for a live player, open a private room or play Dash |
-| `join` | `code`, optional `topic`, `name`, `avatar` | Join a private room. The match starts immediately |
+| `create` | `mode` (`random`, `private`, `bot`), `topic` (a quiz id or `mixed`), `size` (5, 7 or 10), `name` (18 characters), `avatar` (0 to 11: mascot `avatar % 2`, hue rotation `[0, 115, 230, 55, 170, 290][avatar / 2]` degrees), optional `seen` | Queue for a live player, open a private room or play Dash |
+| `join` | `code`, optional `topic`, `name`, `avatar`, optional `seen` | Join a private room. The match starts immediately |
 | `resume` | `code`, `token` (the room token from the last state, not the session token) | Reclaim a seat within 15 seconds of a dropped socket |
 | `practice` | `id` | While waiting in the random queue, play Dash instead |
 | `pick` | `id`, `turn`, and the field for the question's `kind` (see [Question kinds](#question-kinds)) | Answer the current question. Only the first pick counts |
@@ -68,6 +68,8 @@ The first message on a socket must be `create`, `join` or `resume`.
 | `cancelAgain` | `id` | Withdraw your pending request while viewing the result. |
 | `leave` | | Leave the room. A live match ends for the opponent |
 | `ping` | | Keep the socket open. At most every 25 seconds |
+
+`seen` lists up to 120 hashes (`questionHash` in `src/questions.ts`) of questions the player has already had, newest first, so new ones are dealt. The server also remembers what each device was asked while it stays awake.
 
 `id` is the match id from the latest state. Messages with an old `id` are ignored.
 
@@ -136,7 +138,7 @@ Async matches. Both players answer the same questions, at different times, withi
 
 | request | body | returns |
 |---|---|---|
-| `POST /api/challenges` | `mode` (`friend` or `open`), `topic`, `size`, `name`, `avatar`, `v` (2 to include the new question kinds) | `{id, seat}`. An `open` challenge first takes over one that another player has finished on the same topic and length (`seat` 1). Otherwise it creates a new one (`seat` 0) |
+| `POST /api/challenges` | `mode` (`friend` or `open`), `topic`, `size`, `name`, `avatar`, optional `seen`, `v` (2 to include the new question kinds) | `{id, seat}`. An `open` challenge first takes over one that another player has finished on the same topic and length (`seat` 1). Otherwise it creates a new one (`seat` 0) |
 | `GET /api/challenges` | | Your challenges from the last week, newest first, without questions |
 | `GET /api/challenges/:id` | | Summary. `rounds` is included only after you have played |
 | `POST /api/challenges/:id/join` | `name`, `avatar` | `{id, seat}`. Takes the free seat |

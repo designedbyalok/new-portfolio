@@ -1,7 +1,7 @@
 // Async challenges on the Worker and D1, with no Durable Object involved.
 // Each question costs two Worker requests (next, answer) and two row writes, so the free
 // plan's 100,000 daily writes cover several thousand challenge plays a day.
-import { visible, readPick, isCorrect, roundWinner, CLASSIC, ALL_KINDS, type Dealt, type Pick } from './questions'
+import { questionHash, seenHashes, visible, readPick, isCorrect, roundWinner, CLASSIC, ALL_KINDS, type Dealt, type Pick } from './questions'
 import { difficultyChoice } from './difficulty'
 import type { Bank } from './question-bank'
 import { AVATARS } from './protocol'
@@ -83,12 +83,21 @@ export class Challenges {
     const id = newId()
     // Apps on protocol 2 and later get the new formats too.
     const kinds = Number.isInteger(body?.v) && body.v >= 2 ? ALL_KINDS : CLASSIC
-    const questions: Entry[] = await this.fromBank(bank => bank.deck(topic, size, [], kinds, difficulty))
+    const seen = [...seenHashes(body?.seen), ...await this.asked(device)]
+    const questions: Entry[] = await this.fromBank(bank => bank.deck(topic, size, seen, kinds, difficulty))
     await this.db.run('INSERT INTO challenges (id, topic, size, mode, difficulty, deck, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
       id, topic, size, mode, difficulty, JSON.stringify(questions), now, now + TTL_MS)
     await this.db.run('INSERT INTO attempts (challenge_id, seat, device, name, avatar, started_at) VALUES (?, 0, ?, ?, ?, ?)',
       id, device, player.name, player.avatar, now)
     return { id, seat: 0 }
+  }
+
+  /** Questions from this device's latest challenges, so the next one does not repeat them. */
+  private async asked(device: string) {
+    const rows = await this.db.all<{ deck: string }>(
+      `SELECT c.deck FROM attempts a JOIN challenges c ON c.id = a.challenge_id
+       WHERE a.device = ? ORDER BY a.started_at DESC LIMIT 20`, device)
+    return rows.flatMap(r => (JSON.parse(r.deck) as Entry[]).map(questionHash))
   }
 
   async join(device: string, id: string, body: any) {
@@ -257,7 +266,7 @@ export async function route(req: Request, path: string, device: string, challeng
 
 async function readBody(req: Request) {
   const text = await req.text()
-  if (text.length > 1024) throw new ChallengeError(413, 'invalid', 'Request too large.')
+  if (text.length > 2048) throw new ChallengeError(413, 'invalid', 'Request too large.')
   if (!text) return {}
   try { return JSON.parse(text) } catch { throw new ChallengeError(400, 'invalid', 'Invalid JSON.') }
 }

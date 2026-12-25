@@ -342,6 +342,7 @@ function startDuel(launch) {
   enterMatch()
   duel = createDuel(launch,{
     name:displayName(), avatar:S.profile.avatar, sound,
+    seen:launch.topic ? seenFor(S.profile,launch.topic) : undefined,
     award(id,results) { S.profile=read(); award(S.profile,id,results); persist() },
     change() { S.duel={...duel.state}; draw() }
   })

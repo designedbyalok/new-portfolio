@@ -71,8 +71,8 @@ struct ChallengeError: Error, Codable, LocalizedError {
 }
 
 enum ChallengeAPI {
-    static func create(mode: String, topic: String, size: Int, name: String, avatar: Int, difficulty: String = "climb") async throws -> ChallengeSeat {
-        try await call("POST", "", ["mode": mode, "topic": topic, "size": size, "difficulty": difficulty, "name": name, "avatar": avatar, "v": Wire.version])
+    static func create(mode: String, topic: String, size: Int, name: String, avatar: Int, difficulty: String = "climb", seen: [String] = []) async throws -> ChallengeSeat {
+        try await call("POST", "", ["mode": mode, "topic": topic, "size": size, "difficulty": difficulty, "name": name, "avatar": avatar, "seen": seen, "v": Wire.version])
     }
     static func join(_ id: String, name: String, avatar: Int) async throws -> ChallengeSeat {
         try await call("POST", "/\(id)/join", ["name": name, "avatar": avatar])

@@ -88,6 +88,7 @@ export class QuizArena extends DurableObject<Env> {
     if (!this.devices.open(device)) return new Response(null,{status:429})
     const [browser, socket] = Object.values(new WebSocketPair())
     const client: Client = {
+      device,
       send: msg => { if (socket.readyState === 1) socket.send(JSON.stringify(msg)) },
       close: () => socket.close(1008, 'rate'),
       limit: limiter()
