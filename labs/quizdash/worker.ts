@@ -8,6 +8,7 @@ import {identity,identityRoute} from './src/identity'
 import { Accounts, routeAccounts } from './src/accounts'
 import { verify } from './src/session'
 import { QuestionBank } from './src/question-bank'
+import { Recall } from './src/recall'
 
 import type {AuthConfig} from './src/auth-email'
 interface Env extends AuthConfig {
@@ -79,7 +80,7 @@ export default {
 }
 
 export class QuizArena extends DurableObject<Env> {
-  arena = new Arena(new QuestionBank(questionDb(this.env)))
+  arena = new Arena(new QuestionBank(questionDb(this.env)), Date.now, new Recall(this.ctx.storage.sql))
   devices = deviceSockets(DEVICE_SOCKETS)
   clock?: ReturnType<typeof setInterval>
   fetch(req: Request) {
