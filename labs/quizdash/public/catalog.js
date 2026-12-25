@@ -478,7 +478,7 @@ export const catalog = [
     "title": "Art and mythology",
     "category": "World",
     "color": "#ff956e",
-    "cover": "art/art-history.webp",
+    "cover": "art/art-myth.webp",
     "keywords": [
       "Art history",
       "Mythology"
@@ -2392,7 +2392,7 @@ export const catalog = [
     "title": "Math and computing",
     "category": "Science",
     "color": "#49dfc1",
-    "cover": "art/math.webp",
+    "cover": "art/math-computing.webp",
     "keywords": [
       "Math puzzles",
       "Computers"
@@ -2907,7 +2907,7 @@ export const catalog = [
     "title": "Presidents and leaders",
     "category": "Politics",
     "color": "#7edfa3",
-    "cover": "art/world-leaders.webp",
+    "cover": "art/political-leaders.webp",
     "keywords": [
       "World leaders",
       "US presidents"
@@ -3080,7 +3080,7 @@ export const catalog = [
     "title": "Rock and the Beatles",
     "category": "Music",
     "color": "#ff729e",
-    "cover": "art/rock.webp",
+    "cover": "art/classic-rock.webp",
     "keywords": [
       "Rock bands",
       "The Beatles"
@@ -3676,7 +3676,7 @@ export const catalog = [
     "title": "US sports",
     "category": "Sports",
     "color": "#f28496",
-    "cover": "art/baseball.webp",
+    "cover": "art/us-sports.webp",
     "keywords": [
       "Baseball",
       "Basketball",

@@ -6,7 +6,7 @@ import {art} from './art.js'
 const info = Object.fromEntries(catalog.map(p=>[p.id,p]))
 const topics = catalog.map(p=>p.id)
 // Each content category is a folder. `broad` topics survey the folder; everything else is a specific topic.
-// `icon` is a picture from content/category-art.json. `tone` is the topic whose color the folder takes.
+// `icon` is a picture from content/noto-art.json. `tone` is the topic whose color the folder takes.
 // Keep this list in step with TopicGroup.folders in ios/Quizdash/Game/TopicGroup.swift.
 const folders=[
   {title:'India',icon:'category-india',tone:'india-gk',subtitle:'Cities, states, festivals and stories from home',broad:['india-gk','indian-states']},
