@@ -5,6 +5,7 @@ import { AASA_PATH, aasaResponse } from './src/applinks'
 import { Challenges, route } from './src/challenges'
 import {identity,identityRoute} from './src/identity'
 import { Accounts, routeAccounts } from './src/accounts'
+import { Recall } from './src/recall'
 import { verify } from './src/session'
 import { sqlite, sqliteTarget } from './src/sqlite'
 import { QuestionBank, setSpecialsForTesting } from './src/question-bank'
@@ -25,9 +26,10 @@ export function serve(port = Number(process.env.PORT || 3220), secret = process.
   const seeded = library().then(packs => sync(sqliteTarget(db.raw), packs, { allowMassRemoval: true }))
   seeded.catch(error => console.error('Could not load questions:', error))
   const bank = new QuestionBank({ all: async (sql, ...args) => { await seeded; return db.all(sql, ...args) } }, Date.now, 60000)
-  const arena = new Arena(bank)
+  const recall = new Recall()
+  const arena = new Arena(bank, Date.now, recall)
   const challenges = new Challenges(db, bank)
-  const accounts = new Accounts(db, secret)
+  const accounts = new Accounts(db, secret, undefined, undefined, device => recall.forget(device))
   const clock = setInterval(() => arena.tick(), 50)
   clock.unref()
   const server = Bun.serve<Socket>({

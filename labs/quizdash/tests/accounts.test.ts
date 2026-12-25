@@ -58,6 +58,27 @@ test('sign in creates one account, moves guest challenges, syncs profile, delete
   expect(await challenges.list(session.device)).toEqual([])
 })
 
+test('deleting an account clears its recent questions first, and can be retried', async () => {
+  const forgotten: string[] = []
+  let down = true
+  const accounts = new Accounts(sqlite(), secret, keys, () => now, async device => {
+    if (down) throw Error('unreachable')
+    forgotten.push(device)
+  })
+  const { token } = await accounts.signInWithApple({ identityToken: await appleToken(good) })
+  const session = await verify(secret, token, now)
+  const remove = () => routeAccounts(new Request('http://x/api/me', { method: 'DELETE' }), '/api/me', session, accounts)
+  const error = console.error
+  console.error = () => {}
+  try { expect((await remove()).status).toBe(503) } finally { console.error = error }
+  // Nothing was deleted, so the player can try again.
+  expect((await accounts.me(session!.device)).id).toBeTruthy()
+  down = false
+  expect((await remove()).status).toBe(204)
+  expect(forgotten).toEqual([session!.device])
+  await expect(accounts.me(session!.device)).rejects.toThrow('no longer exists')
+})
+
 test('account routes', async () => {
   const accounts = new Accounts(sqlite(), secret, keys, () => now)
   const call = (method: string, path: string, body?: object, session: any = null) =>
