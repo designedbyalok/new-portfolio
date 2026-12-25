@@ -8,10 +8,12 @@ export interface Target {
   /** Runs the statements in order. Returns rows written when the database reports it. */
   exec(statements: string[]): Promise<number | undefined>
 }
-export interface SyncOptions { dryRun?: boolean, maxWrites?: number, allowMassRemoval?: boolean, log?: (line: string) => void }
+export interface SyncOptions { dryRun?: boolean, maxWrites?: number, allowMassRemoval?: boolean, log?: (line: string) => void,
+  /** Limits for one exec call. */
+  chunk?: { bytes: number, rows: number } }
 
 type Category = { id: string, title: string, position: number }
-type Topic = { id: string, category_id: string, title: string, spoilers: number, community: number, choice_count: number, special_count: number }
+type Topic = { id: string, category_id: string, title: string, spoilers: number, community: number, choice_count: number, special_count: number, levels?: string }
 type Row = { topic_id: string, pool: number, slot: number, body: string }
 export type State = { categories: Category[], topics: Topic[], rows: Row[] }
 /** A statement and the rows it writes. */
@@ -25,6 +27,8 @@ const STATEMENT_BYTES = 40000, CHUNK_BYTES = 90000, CHUNK_ROWS = 400
 export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const quote = (s: string) => "'" + s.replaceAll("'", "''") + "'"
 const bytes = (s: string) => new TextEncoder().encode(s).length
+/** One letter a question, e, m or h, for topics.levels. */
+const levelOf = (topic: string, body: string) => normalize(topic, JSON.parse(body)).difficulty[0]
 const poolOf = (topic: string, entry: Entry) => normalize(topic, entry).kind === 'choice' ? 0 : 1
 
 export function desired(packs: Pack[]) {
@@ -99,8 +103,9 @@ export function plan(packs: Pack[], state: State) {
   for (const topic of [...want.topics, ...gone]) {
     const change = { topic: topic.id, added: 0, edited: 0, removed: 0 }
     const removing = gone.includes(topic)
-    const counts: { column: string, count: number, old: number }[] = []
+    const counts: { column: string, count: number }[] = []
     const shrink: Step[] = []
+    let levels = ''
     for (const pool of [0, 1]) {
       const k = topic.id + ' ' + pool
       const slots = have.get(k) ?? new Map<number, string>()
@@ -124,16 +129,19 @@ export function plan(packs: Pack[], state: State) {
       const writes: [number, string][] = []
       for (let slot = 0; slot < size; slot++) {
         const body = final[slot] ?? fill.shift()!
+        levels += levelOf(topic.id, body)
         if (slots.get(slot) !== body) writes.push([slot, body])
       }
       steps.push(...inserts(topic.id, pool, writes))
       const column = pool ? 'special_count' : 'choice_count'
       const old = haveTopics.get(topic.id)?.[column] ?? 0
-      if (old !== size) counts.push({ column, count: size, old })
+      if (old !== size) counts.push({ column, count: size })
       const excess = [...slots.keys()].filter(slot => slot >= size).length
       if (excess) shrink.push({ writes: excess, sql: `DELETE FROM questions WHERE topic_id = ${quote(topic.id)} AND pool = ${pool} AND slot >= ${size}` })
     }
-    if (counts.length) steps.push({ writes: 1, sql: `UPDATE topics SET ${counts.map(c => c.column + ' = ' + c.count).join(', ')} WHERE id = ${quote(topic.id)}` })
+    const set = counts.map(c => c.column + ' = ' + c.count)
+    if (haveTopics.get(topic.id)?.levels !== levels) set.push('levels = ' + quote(levels))
+    if (set.length) steps.push({ writes: 1, sql: `UPDATE topics SET ${set.join(', ')} WHERE id = ${quote(topic.id)}` })
     steps.push(...shrink)
     if (removing) steps.push({ writes: 1, sql: `DELETE FROM topics WHERE id = ${quote(topic.id)}` })
     if (change.added || change.edited || change.removed) changes.push(change)
@@ -163,12 +171,12 @@ function inserts(topic: string, pool: number, writes: [number, string][]): Step[
   return steps
 }
 
-export function chunks(steps: Step[]) {
+export function chunks(steps: Step[], limit = { bytes: CHUNK_BYTES, rows: CHUNK_ROWS }) {
   const out: Step[][] = []
   let size = 0, rows = 0
   for (const step of steps) {
     const n = bytes(step.sql) + 2
-    if (!out.length || size + n > CHUNK_BYTES || rows + step.writes > CHUNK_ROWS) { out.push([]); size = 0; rows = 0 }
+    if (!out.length || size + n > limit.bytes || rows + step.writes > limit.rows) { out.push([]); size = 0; rows = 0 }
     out[out.length - 1].push(step)
     size += n; rows += step.writes
   }
@@ -176,7 +184,7 @@ export function chunks(steps: Step[]) {
 }
 
 export async function sync(db: Target, packs: Pack[], options: SyncOptions = {}) {
-  const { dryRun, maxWrites = Infinity, allowMassRemoval, log = () => {} } = options
+  const { dryRun, maxWrites = Infinity, allowMassRemoval, chunk: limit, log = () => {} } = options
   const result = plan(packs, await current(db))
   for (const c of result.changes) log(`${c.topic}: +${c.added} ~${c.edited} -${c.removed}`)
   if (!allowMassRemoval && result.removedKeys > Math.max(20, result.storedRows * 0.05)) {
@@ -186,7 +194,7 @@ export async function sync(db: Target, packs: Pack[], options: SyncOptions = {})
     log(message)
   }
   let written = 0, planned = 0, reported = true
-  if (!dryRun) for (const chunk of chunks(result.steps)) {
+  if (!dryRun) for (const chunk of chunks(result.steps, limit)) {
     const writes = chunk.reduce((n, s) => n + s.writes, 0)
     if (planned + writes > maxWrites) break
     const rows = await db.exec(chunk.map(s => s.sql))

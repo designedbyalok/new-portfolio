@@ -67,7 +67,7 @@ Playful on top, native underneath.
   - One home screen with floating Liquid Glass controls on iOS 26 (materials before that). Swipe from the left edge, or tap your mascot, for the profile drawer.
   - The launch color flows into a short splash (`Views/SplashView.swift`). Home is built behind it, so the splash is never held up.
   - Every animation becomes a fade or stays still with Reduce Motion.
-- **Covers:** films, shows and books use vertical covers. `TMDB_API_KEY=... bun run posters` downloads real ones from TMDB and Open Library into `Resources/Posters`, which stays out of git. Without them the app shows our own art. Run it before archiving, and keep the TMDB credit in the drawer.
+- **Covers:** films and shows use vertical covers; every other topic is a square tile. `TMDB_API_KEY=... bun run posters` downloads real ones from TMDB and Open Library into `Resources/Posters`, which stays out of git. Without them the app shows our own art. Run it before archiving, and keep the TMDB credit in the drawer.
 - **Shared pieces:** live matches and challenges share `Views/Components.swift`.
 
 References from Mobbin: Apple Games (browse, category cards, game pages), Liven and Commons (question layout), Fixtured (results).

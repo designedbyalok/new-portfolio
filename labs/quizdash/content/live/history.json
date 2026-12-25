@@ -5540,13 +5540,17 @@
       "MP44",
       "MG32"
     ],
-    [
-      "Who directed the 1987 film Full Metal Jacket?",
-      "Stanley Kubrick",
-      "Oliver Stone",
-      "Roy Kovic",
-      "Brian DePalma"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Name the director behind the 1987 film Full Metal Jacket.",
+      "options": [
+        "Stanley Kubrick",
+        "Oliver Stone",
+        "Roy Kovic",
+        "Brian DePalma"
+      ],
+      "level": "medium"
+    },
     [
       "What was the name of the first jet-powered fighter used in World War II?",
       "Me-262",

@@ -13168,13 +13168,17 @@
       "Deism",
       "Communism"
     ],
-    [
-      "Who wrote the book Festivus: The Holiday for the Rest of Us?",
-      "Allen Salkin",
-      "Jerry Stiller",
-      "Dan OKeefe",
-      "Larry David"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Which of these books came from Allen Salkin?",
+      "options": [
+        "Festivus: The Holiday for the Rest of Us",
+        "A Flight of Pigeons",
+        "Kanyasulkam",
+        "Glory of Iqbal"
+      ],
+      "level": "medium"
+    },
     [
       "One of the following pairs (state - its capital) is wrong.",
       "North Dakota - Fargo",

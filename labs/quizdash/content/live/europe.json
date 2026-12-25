@@ -1,0 +1,3534 @@
+{
+  "id": "europe",
+  "title": "Europe",
+  "category": "World",
+  "color": "#7ccf5a",
+  "intro": "From fjords to flamenco, see how well you know Europe's places, plates and palaces.",
+  "landscape": true,
+  "examples": [
+    [
+      "Which country is home to the city of Seville?",
+      "Spain"
+    ],
+    [
+      "What is the capital of Norway?",
+      "Oslo"
+    ],
+    [
+      "Which country gave the world spaghetti carbonara?",
+      "Italy"
+    ]
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Europe",
+    "https://en.wikipedia.org/wiki/Flags_of_Europe",
+    "https://en.wikipedia.org/wiki/European_microstates",
+    "https://european-union.europa.eu/index_en",
+    "https://en.wikipedia.org/wiki/European_cuisine"
+  ],
+  "keywords": [
+    "europe",
+    "european countries",
+    "eurotrip",
+    "capitals",
+    "flags",
+    "landmarks"
+  ],
+  "cover": "art/europe.webp",
+  "credit": "Schloss Neuschwanstein (45 mm).jpg by AuHaidhausen (CC BY 4.0)",
+  "questions": [
+    {
+      "kind": "choice",
+      "prompt": "Raj and Simran's Eurail romance in DDLJ made Indians dream of which mountain country?",
+      "options": [
+        "Switzerland",
+        "Austria",
+        "Norway",
+        "Slovenia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A white cross on a red square, not a rectangle. Whose flag?",
+      "options": [
+        "Switzerland",
+        "Denmark",
+        "Austria",
+        "Georgia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bangers and mash: what are the bangers?",
+      "options": [
+        "Sausages",
+        "Fried eggs",
+        "Meatballs",
+        "Baked beans"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Vatican City is smaller than Monaco.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bulls chase runners through the streets of which Spanish city every July?",
+      "options": [
+        "Pamplona",
+        "Valencia",
+        "Seville",
+        "Bilbao"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country's flag shows a two-headed black eagle on plain red?",
+      "options": [
+        "Albania",
+        "Serbia",
+        "Montenegro",
+        "Austria"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gondolas, masks and no cars on the streets. Which city?",
+      "options": [
+        "Venice",
+        "Naples",
+        "Genoa",
+        "Trieste"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out: Oslo, Bergen, Trondheim, Malmo",
+      "options": [
+        "Malmo",
+        "Oslo",
+        "Bergen",
+        "Trondheim"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country is completely surrounded by Italy, along with Vatican City?",
+      "options": [
+        "San Marino",
+        "Monaco",
+        "Andorra",
+        "Malta"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Danish children built with it first, and parents worldwide have stepped on it since. Which toy?",
+      "options": [
+        "Lego",
+        "Meccano",
+        "Playmobil",
+        "Rubik's Cube"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these capitals from west to east",
+      "items": [
+        "Lisbon",
+        "Paris",
+        "Berlin",
+        "Warsaw"
+      ],
+      "level": "hard",
+      "labels": [
+        "West",
+        "East"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do Danes call their cosy mood of candles, blankets and good company?",
+      "options": [
+        "Hygge",
+        "Lagom",
+        "Fika",
+        "Sisu"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which river flows through both Vienna and Budapest?",
+      "options": [
+        "Danube",
+        "Rhine",
+        "Elbe",
+        "Vistula"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Spain's La Tomatina festival, what do people do with tomatoes?",
+      "options": [
+        "Throw them at each other",
+        "Race them downhill",
+        "Carve them into lanterns",
+        "Stack them into towers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The hit film Zindagi Na Milegi Dobara featured La Tomatina. Which town hosts it?",
+      "options": [
+        "Bunol",
+        "Ronda",
+        "Toledo",
+        "Girona"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The word sauna comes from which country's language?",
+      "options": [
+        "Finland",
+        "Sweden",
+        "Iceland",
+        "Norway"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Brussels sits in which country?",
+      "options": [
+        "Belgium",
+        "Netherlands",
+        "Luxembourg",
+        "France"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Little Mermaid statue sits on a rock in which harbour city?",
+      "options": [
+        "Copenhagen",
+        "Stockholm",
+        "Helsinki",
+        "Hamburg"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Eiffel Tower was built as a permanent monument from day one.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which two countries share a border that runs through cafes and houses in the town of Baarle?",
+      "options": [
+        "Belgium and the Netherlands",
+        "France and Luxembourg",
+        "Germany and Denmark",
+        "Austria and Switzerland"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Greek salad's crumbly white cheese is called what?",
+      "options": [
+        "Feta",
+        "Halloumi",
+        "Ricotta",
+        "Manchego"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Italian city leans on its tower for fame?",
+      "options": [
+        "Pisa",
+        "Siena",
+        "Bologna",
+        "Verona"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Transylvania, home of the Dracula legend, is in which country?",
+      "options": [
+        "Romania",
+        "Hungary",
+        "Bulgaria",
+        "Slovakia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bran Castle draws Dracula fans, but which real prince's nickname meant the Impaler?",
+      "options": [
+        "Vlad III",
+        "Matthias Corvinus",
+        "Stephen the Great",
+        "Michael the Brave"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Paella comes from which country?",
+      "options": [
+        "Spain",
+        "Portugal",
+        "Italy",
+        "Greece"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What colour is the cross on Finland's flag?",
+      "options": [
+        "Blue",
+        "Red",
+        "Yellow",
+        "White"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Nordic country is an island republic with volcanoes, geysers and very few trees?",
+      "options": [
+        "Iceland",
+        "Faroe Islands",
+        "Norway",
+        "Denmark"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Surnames ending in -dottir are a clue that a woman's family comes from where?",
+      "options": [
+        "Iceland",
+        "Finland",
+        "Latvia",
+        "Netherlands"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "London's Big Ben is, strictly speaking, the name of what?",
+      "options": [
+        "The bell",
+        "The clock face",
+        "The tower's spire",
+        "The architect"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On the Union Jack, which UK nation has no symbol of its own?",
+      "options": [
+        "Wales",
+        "Scotland",
+        "England",
+        "Northern Ireland"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these countries by area, biggest first",
+      "items": [
+        "France",
+        "Germany",
+        "Portugal",
+        "Belgium"
+      ],
+      "level": "hard",
+      "labels": [
+        "Biggest",
+        "Smallest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country is famous for tulips, windmills and wooden clogs?",
+      "options": [
+        "Netherlands",
+        "Belgium",
+        "Denmark",
+        "Austria"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Dutch city hosts the International Court of Justice?",
+      "options": [
+        "The Hague",
+        "Amsterdam",
+        "Rotterdam",
+        "Utrecht"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Hague is the official capital of the Netherlands.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pierogi are Poland's answer to momos. What are they?",
+      "options": [
+        "Stuffed dumplings",
+        "Potato pancakes",
+        "Stuffed cabbage leaves",
+        "Grilled sausages"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country's flag is simply Poland's turned upside down, but is not in Europe?",
+      "options": [
+        "Indonesia",
+        "Singapore",
+        "Bahrain",
+        "Japan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which tiny state is squeezed between Switzerland and Austria?",
+      "options": [
+        "Liechtenstein",
+        "Andorra",
+        "San Marino",
+        "Luxembourg"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pristina is the capital of which place that declared independence in 2008?",
+      "options": [
+        "Kosovo",
+        "Montenegro",
+        "North Macedonia",
+        "Moldova"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which queen's reign of 70 years ended in September 2022?",
+      "options": [
+        "Elizabeth II",
+        "Margrethe II",
+        "Beatrix",
+        "Victoria"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Danish queen gave up her throne in January 2024?",
+      "options": [
+        "Margrethe II",
+        "Beatrix",
+        "Sonja",
+        "Silvia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do you eat with fondue in Switzerland's classic version?",
+      "options": [
+        "Bread dipped in melted cheese",
+        "Prawns dipped in butter",
+        "Pretzels dipped in mustard",
+        "Apples dipped in honey"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Oktoberfest is the pride of which German city?",
+      "options": [
+        "Munich",
+        "Cologne",
+        "Hamburg",
+        "Frankfurt"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Most of Oktoberfest usually takes place in September.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Checkpoint Charlie was a crossing point in which divided city?",
+      "options": [
+        "Berlin",
+        "Vienna",
+        "Budapest",
+        "Prague"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Prague's old town clock puts on a small show every hour. What appears?",
+      "options": [
+        "Moving apostle figures",
+        "A crowing iron lion",
+        "Dancing bears",
+        "A knights' joust"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Charles Bridge crosses which river in Prague?",
+      "options": [
+        "Vltava",
+        "Danube",
+        "Oder",
+        "Morava"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country is shaped like a boot?",
+      "options": [
+        "Italy",
+        "Croatia",
+        "Greece",
+        "Portugal"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The boot of Italy looks as if it is kicking which island?",
+      "options": [
+        "Sicily",
+        "Sardinia",
+        "Corsica",
+        "Capri"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dubrovnik doubled as King's Landing in Game of Thrones. Which country is it in?",
+      "options": [
+        "Croatia",
+        "Montenegro",
+        "Malta",
+        "Slovenia"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country does Corsica belong to?",
+      "options": [
+        "France",
+        "Italy",
+        "Spain",
+        "Monaco"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Santorini's postcards usually show which colour of church domes?",
+      "options": [
+        "Blue",
+        "Red",
+        "Green",
+        "Gold"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Zeus and friends were said to live on which Greek mountain?",
+      "options": [
+        "Olympus",
+        "Parnassus",
+        "Athos",
+        "Ida"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Finland and Norway both share a land border with Russia.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kaliningrad belongs to Russia but is cut off from it. Which two countries border it?",
+      "options": [
+        "Poland and Lithuania",
+        "Latvia and Estonia",
+        "Finland and Estonia",
+        "Belarus and Latvia"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Flamenco stamps, claps and guitars belong to which country?",
+      "options": [
+        "Spain",
+        "Portugal",
+        "Italy",
+        "Romania"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fado, a music full of longing, is a tradition of which country?",
+      "options": [
+        "Portugal",
+        "Spain",
+        "Greece",
+        "Croatia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pastel de nata is a Portuguese treat. What is it?",
+      "options": [
+        "Custard tart",
+        "Almond biscuit",
+        "Rice pudding",
+        "Fried doughnut"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Portuguese-ruled Indian territory until 1961 still loves its pao. Which one?",
+      "options": [
+        "Goa",
+        "Puducherry",
+        "Mahe",
+        "Chandannagar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which European country once ruled Tranquebar, now Tharangambadi in Tamil Nadu?",
+      "options": [
+        "Denmark",
+        "Sweden",
+        "Spain",
+        "Belgium"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which street food do Belgians proudly claim, even though its English name credits France?",
+      "options": [
+        "French fries",
+        "French toast",
+        "Croissants",
+        "Crepes"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Manneken Pis, a famously cheeky little fountain statue, stands in which city?",
+      "options": [
+        "Brussels",
+        "Amsterdam",
+        "Antwerp",
+        "Lyon"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which river runs through London?",
+      "options": [
+        "Thames",
+        "Severn",
+        "Mersey",
+        "Avon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Scottish outfit with a pleated tartan skirt: what is the skirt called?",
+      "options": [
+        "Kilt",
+        "Sporran",
+        "Lederhosen",
+        "Tam"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Haggis is traditionally cooked in what?",
+      "options": [
+        "A sheep's stomach",
+        "A clay pot",
+        "A hollow loaf",
+        "Seaweed"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which animal is Scotland's national animal?",
+      "options": [
+        "Unicorn",
+        "Red deer",
+        "Lion",
+        "Golden eagle"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Saint Patrick's Day turns the world green for which country?",
+      "options": [
+        "Ireland",
+        "Scotland",
+        "Wales",
+        "Malta"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kiss it and you gain the gift of the gab. Which Irish stone?",
+      "options": [
+        "Blarney Stone",
+        "Stone of Scone",
+        "Rosetta Stone",
+        "Rok Stone"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Dublin is the capital of Northern Ireland.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ireland's flag is green, white and orange. Which country's flag looks like it reversed?",
+      "options": [
+        "Ivory Coast",
+        "India",
+        "Niger",
+        "Italy"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Matterhorn's pointy shape inspired the look of which chocolate bar?",
+      "options": [
+        "Toblerone",
+        "Kinder Bueno",
+        "Milka",
+        "Lindt Excellence"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mont Blanc's name simply means what?",
+      "options": [
+        "White mountain",
+        "High mountain",
+        "Cold mountain",
+        "Holy mountain"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which mountain range forms a natural wall between France and Spain?",
+      "options": [
+        "Pyrenees",
+        "Alps",
+        "Carpathians",
+        "Apennines"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Skiing, duty-free shopping and a spot between France and Spain. Which small country?",
+      "options": [
+        "Andorra",
+        "Monaco",
+        "Liechtenstein",
+        "Gibraltar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "One of Andorra's two co-princes is the bishop of Urgell. Who is the other?",
+      "options": [
+        "The French president",
+        "The king of Spain",
+        "The pope",
+        "The prince of Monaco"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Monte Carlo's casino is off limits to gamblers from which group?",
+      "options": [
+        "Monaco's own citizens",
+        "French citizens",
+        "Royalty",
+        "Racing drivers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hollywood star Grace Kelly became princess of where?",
+      "options": [
+        "Monaco",
+        "Luxembourg",
+        "Belgium",
+        "Sweden"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The guards at the Vatican wear striped uniforms. Which country do they come from?",
+      "options": [
+        "Switzerland",
+        "Italy",
+        "Austria",
+        "Spain"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Michelangelo painted which part of the Sistine Chapel between 1508 and 1512?",
+      "options": [
+        "The ceiling",
+        "The floor",
+        "The front door",
+        "The outer dome"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Toss a coin over your shoulder to return to Rome. Where?",
+      "options": [
+        "Trevi Fountain",
+        "Spanish Steps",
+        "Pantheon",
+        "Piazza Navona"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hallstatt, a lakeside village so pretty that China built a copy, is in which country?",
+      "options": [
+        "Austria",
+        "Switzerland",
+        "Germany",
+        "Slovenia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Sound of Music was set around which Austrian city?",
+      "options": [
+        "Salzburg",
+        "Vienna",
+        "Graz",
+        "Innsbruck"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lake Bled, with a church on its tiny island, is in which country?",
+      "options": [
+        "Slovenia",
+        "Croatia",
+        "Slovakia",
+        "Austria"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Slovakia's capital Bratislava lies right beside the border with Austria.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which pair did Czechoslovakia peacefully split into in 1993?",
+      "options": [
+        "Czech Republic and Slovakia",
+        "Slovenia and Slovakia",
+        "Czech Republic and Slovenia",
+        "Hungary and Slovakia"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Goulash, a paprika-rich stew, is the pride of which country?",
+      "options": [
+        "Hungary",
+        "Poland",
+        "Finland",
+        "Belgium"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Buda and Pest joined to form Budapest. What separates the two sides?",
+      "options": [
+        "A river",
+        "A mountain pass",
+        "A Roman wall",
+        "A ring road"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cube-shaped craze did a Hungarian professor invent?",
+      "options": [
+        "Rubik's Cube",
+        "Sudoku",
+        "Tetris",
+        "Jenga"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Moscow's Red Square has a cathedral with swirling, colourful domes. Whose name does it carry?",
+      "options": [
+        "Saint Basil",
+        "Saint Peter",
+        "Saint Isaac",
+        "Saint Sofia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Open one wooden doll, find another inside. What are these Russian dolls called?",
+      "options": [
+        "Matryoshka",
+        "Babushka scarves",
+        "Balalaika",
+        "Samovar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country is the largest lying entirely within Europe?",
+      "options": [
+        "Ukraine",
+        "France",
+        "Spain",
+        "Sweden"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these cities from north to south",
+      "items": [
+        "Helsinki",
+        "Berlin",
+        "Rome",
+        "Athens"
+      ],
+      "level": "hard",
+      "labels": [
+        "North",
+        "South"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ukraine's blue and yellow flag is often said to show what?",
+      "options": [
+        "Sky over wheat fields",
+        "Sea over sand",
+        "Rivers and gold",
+        "Mountains and sunflowers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which building did Paris nearly lose to fire in April 2019?",
+      "options": [
+        "Notre-Dame",
+        "Louvre",
+        "Sacre-Coeur",
+        "Moulin Rouge"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The glass pyramid outside the Louvre is as old as the palace.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mona Lisa hangs in Paris, but which country was her painter from?",
+      "options": [
+        "Italy",
+        "Spain",
+        "France",
+        "Netherlands"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On 14 July, France celebrates Bastille Day. What was the Bastille?",
+      "options": [
+        "A prison",
+        "A palace",
+        "A cathedral",
+        "A market"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tour de France leaders wear a jersey of which colour?",
+      "options": [
+        "Yellow",
+        "Pink",
+        "Green",
+        "Red"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In which country would you eat smorrebrod, open sandwiches on dark rye?",
+      "options": [
+        "Denmark",
+        "Germany",
+        "Czech Republic",
+        "Netherlands"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Swedes stop work for coffee, a bun and a chat. What is this break called?",
+      "options": [
+        "Fika",
+        "Siesta",
+        "Smorgasbord",
+        "Hygge"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "IKEA's restaurant is famous for which Swedish food?",
+      "options": [
+        "Meatballs",
+        "Pickled eel",
+        "Waffles",
+        "Pancake rolls"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Abba won Eurovision in 1974 with Waterloo. Which country did they represent?",
+      "options": [
+        "Sweden",
+        "Norway",
+        "Denmark",
+        "Finland"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Waterloo, where Napoleon met his final defeat, is in which modern country?",
+      "options": [
+        "Belgium",
+        "France",
+        "England",
+        "Germany"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What links Vienna, Geneva and Nairobi?",
+      "options": [
+        "They host major UN offices",
+        "They hosted Olympic Games",
+        "They are national capitals",
+        "They lie on the Rhine"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which tunnel train lets you ride from London to Paris under the sea?",
+      "options": [
+        "Eurostar",
+        "Thalys",
+        "Glacier Express",
+        "Orient Express"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Neuschwanstein, the castle that inspired Disney, stands in which country?",
+      "options": [
+        "Germany",
+        "Austria",
+        "Switzerland",
+        "France"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Neuschwanstein was built for which king, nicknamed the fairy-tale king?",
+      "options": [
+        "Ludwig II",
+        "Frederick the Great",
+        "Wilhelm II",
+        "Otto I"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Twelve gold stars in a circle on blue. Which body's flag?",
+      "options": [
+        "European Union",
+        "NATO",
+        "United Nations",
+        "The Commonwealth"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The EU flag has one star for each member country.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country voted to leave the EU in a 2016 referendum?",
+      "options": [
+        "United Kingdom",
+        "Greece",
+        "Norway",
+        "Hungary"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the one that is NOT in the European Union",
+      "options": [
+        "Norway",
+        "Sweden",
+        "Denmark",
+        "Finland"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Switzerland is a member of the European Union.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Passport checks vanish across much of Europe thanks to which visa area?",
+      "options": [
+        "Schengen",
+        "Benelux",
+        "Balkan",
+        "Baltic"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Schengen Area is named after a village in which country?",
+      "options": [
+        "Luxembourg",
+        "Belgium",
+        "Germany",
+        "Austria"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Benelux is a nickname for three neighbours. Which country is NOT one of them?",
+      "options": [
+        "France",
+        "Belgium",
+        "Netherlands",
+        "Luxembourg"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Estonia, Latvia and Lithuania are together called what?",
+      "options": [
+        "Baltic states",
+        "Balkan states",
+        "Nordic states",
+        "Low Countries"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order the Baltic states from north to south",
+      "items": [
+        "Estonia",
+        "Latvia",
+        "Lithuania"
+      ],
+      "level": "hard",
+      "labels": [
+        "North",
+        "South"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Riga is the capital of which country?",
+      "options": [
+        "Latvia",
+        "Lithuania",
+        "Estonia",
+        "Belarus"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which city do people call the City of Light?",
+      "options": [
+        "Paris",
+        "Vienna",
+        "Milan",
+        "Stockholm"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three clues: seven hills, yellow trams and custard tarts. Which capital?",
+      "options": [
+        "Lisbon",
+        "Rome",
+        "Madrid",
+        "Athens"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sagrada Familia, a church begun in 1882, took over a century to build. Which city?",
+      "options": [
+        "Barcelona",
+        "Madrid",
+        "Seville",
+        "Lisbon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which architect designed Barcelona's Park Guell with its mosaic lizard?",
+      "options": [
+        "Antoni Gaudi",
+        "Santiago Calatrava",
+        "Joan Miro",
+        "Le Corbusier"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Alhambra is a grand Moorish palace in which country?",
+      "options": [
+        "Spain",
+        "Portugal",
+        "Morocco",
+        "Malta"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At midnight on New Year's Eve, Spaniards gulp down twelve of what?",
+      "options": [
+        "Grapes",
+        "Olives",
+        "Almonds",
+        "Oysters"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "When does Spain traditionally give children their big presents, thanks to the Three Kings?",
+      "options": [
+        "6 January",
+        "24 December",
+        "1 January",
+        "14 February"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country's afternoon nap tradition gave us the word siesta?",
+      "options": [
+        "Spain",
+        "Italy",
+        "Greece",
+        "France"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tapas are best described as what?",
+      "options": [
+        "Small shared plates",
+        "Sweet pastries",
+        "Cold soups",
+        "Grilled skewers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gazpacho would surprise a first-timer because it is a soup served how?",
+      "options": [
+        "Cold",
+        "Inside bread",
+        "Frozen on a stick",
+        "With ice cream"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gibraltar sits beside Spain but belongs to which country?",
+      "options": [
+        "United Kingdom",
+        "Portugal",
+        "Morocco",
+        "France"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wild monkeys roam in only one place in Europe. Where?",
+      "options": [
+        "Gibraltar",
+        "Sicily",
+        "Crete",
+        "Corsica"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Neapolitans take which food so seriously that UNESCO listed the skill of making it?",
+      "options": [
+        "Pizza",
+        "Lasagne",
+        "Risotto",
+        "Gelato"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Margherita pizza is linked to Queen Margherita of which country?",
+      "options": [
+        "Italy",
+        "Spain",
+        "France",
+        "Austria"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ordering just a latte in Rome may get you a glass of what?",
+      "options": [
+        "Milk",
+        "Hot chocolate",
+        "Black coffee",
+        "Water"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "When do Italians traditionally drink cappuccino?",
+      "options": [
+        "In the morning",
+        "After dinner",
+        "Only on Sundays",
+        "With pizza at night"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Italian city hosts the Palio, a horse race around its main square?",
+      "options": [
+        "Siena",
+        "Parma",
+        "Turin",
+        "Padua"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which volcano buried Pompeii?",
+      "options": [
+        "Vesuvius",
+        "Etna",
+        "Stromboli",
+        "Krakatoa"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Europe's tallest active volcano smokes over Sicily. Which one?",
+      "options": [
+        "Etna",
+        "Vesuvius",
+        "Hekla",
+        "Santorini"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Juliet's famous balcony draws tourists to which Italian city?",
+      "options": [
+        "Verona",
+        "Venice",
+        "Milan",
+        "Florence"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The leaning tower that tourists pretend to hold up was built to be what?",
+      "options": [
+        "A bell tower",
+        "A lighthouse",
+        "A watchtower",
+        "A prison"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Florence's most famous Michelangelo statue shows which giant-slayer?",
+      "options": [
+        "David",
+        "Hercules",
+        "Perseus",
+        "Samson"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "La Scala opera house and The Last Supper are both in which Italian city?",
+      "options": [
+        "Milan",
+        "Florence",
+        "Naples",
+        "Turin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which bridge in Florence is lined with jewellery shops?",
+      "options": [
+        "Ponte Vecchio",
+        "Rialto",
+        "Bridge of Sighs",
+        "Charles Bridge"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Prisoners supposedly took a last look at Venice while crossing which bridge?",
+      "options": [
+        "Bridge of Sighs",
+        "Rialto Bridge",
+        "Ponte Vecchio",
+        "Tower Bridge"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country's name means black mountain?",
+      "options": [
+        "Montenegro",
+        "Bulgaria",
+        "Moldova",
+        "Belarus"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these by population in 2020, largest first",
+      "items": [
+        "Germany",
+        "Italy",
+        "Greece",
+        "Malta"
+      ],
+      "level": "hard",
+      "labels": [
+        "Largest",
+        "Smallest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Yugoslavia broke up into several countries. Which of these was NOT part of it?",
+      "options": [
+        "Bulgaria",
+        "Serbia",
+        "Croatia",
+        "Slovenia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Belgrade, a capital at the meeting of the Sava and Danube, is in which country?",
+      "options": [
+        "Serbia",
+        "Bosnia and Herzegovina",
+        "Bulgaria",
+        "Croatia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Stari Most, a stone arch where divers leap into the river, stands in which town?",
+      "options": [
+        "Mostar",
+        "Sarajevo",
+        "Split",
+        "Kotor"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An archduke was shot in 1914, sparking World War I. In which city?",
+      "options": [
+        "Sarajevo",
+        "Vienna",
+        "Belgrade",
+        "Budapest"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "North Macedonia added North to its name after a long dispute with which neighbour?",
+      "options": [
+        "Greece",
+        "Albania",
+        "Serbia",
+        "Turkey"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nodding means no and shaking your head means yes in which country, to visitors' confusion?",
+      "options": [
+        "Bulgaria",
+        "Poland",
+        "Austria",
+        "Portugal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bulgaria is a world star at growing which flower for perfume oil?",
+      "options": [
+        "Rose",
+        "Jasmine",
+        "Lavender",
+        "Tulip"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sofia is a capital city as well as a girl's name. Whose capital?",
+      "options": [
+        "Bulgaria",
+        "Romania",
+        "Slovenia",
+        "Moldova"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bucharest and Budapest get mixed up all the time. Which country is Bucharest in?",
+      "options": [
+        "Romania",
+        "Hungary",
+        "Bulgaria",
+        "Serbia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Parthenon in Athens was a temple to which goddess?",
+      "options": [
+        "Athena",
+        "Aphrodite",
+        "Hera",
+        "Artemis"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do Greeks famously shout while smashing plates?",
+      "options": [
+        "Opa",
+        "Prost",
+        "Skol",
+        "Bravo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Greek island is home to the ruins of Knossos and the Minotaur myth?",
+      "options": [
+        "Crete",
+        "Rhodes",
+        "Corfu",
+        "Mykonos"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A blue glass eye hangs in many Greek homes, much like a nazar battu in India. What does it ward off?",
+      "options": [
+        "The evil eye",
+        "Bad weather",
+        "Ghost ships",
+        "Nightmares"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Halloumi, the cheese that squeaks and grills well, comes from which island?",
+      "options": [
+        "Cyprus",
+        "Malta",
+        "Sicily",
+        "Crete"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nicosia is often called the last divided capital in Europe. Of which country?",
+      "options": [
+        "Cyprus",
+        "Malta",
+        "Moldova",
+        "Kosovo"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Malta's flag carries a medal given by which country's king for wartime bravery?",
+      "options": [
+        "Britain",
+        "Italy",
+        "France",
+        "Spain"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Istanbul sits on two continents. Which two?",
+      "options": [
+        "Europe and Asia",
+        "Europe and Africa",
+        "Asia and Africa",
+        "Europe and Oceania"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which strait separates the European and Asian sides of Istanbul?",
+      "options": [
+        "Bosphorus",
+        "Gibraltar",
+        "Dardanelles",
+        "Messina"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country's national football team wears orange, though its flag has none?",
+      "options": [
+        "Netherlands",
+        "Belgium",
+        "Ireland",
+        "Denmark"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A narrow canal house in Amsterdam draws queues because which young diarist hid there?",
+      "options": [
+        "Anne Frank",
+        "Sophie Scholl",
+        "Malala Yousafzai",
+        "Zlata Filipovic"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cyclists rule the roads, and canals ring the centre. Which capital?",
+      "options": [
+        "Amsterdam",
+        "Brussels",
+        "Berlin",
+        "Dublin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Much of the Netherlands lies below sea level.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Van Gogh painted The Starry Night while staying in which country?",
+      "options": [
+        "France",
+        "Netherlands",
+        "Belgium",
+        "Spain"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rotterdam is famous for being Europe's busiest what?",
+      "options": [
+        "Seaport",
+        "Airport",
+        "Railway station",
+        "Fish market"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Stroopwafels are thin waffles stuck together with what?",
+      "options": [
+        "Caramel syrup",
+        "Cheese",
+        "Peanut butter",
+        "Raspberry jam"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Antwerp has close ties with Gujarati traders because of which business?",
+      "options": [
+        "Diamonds",
+        "Silk",
+        "Tea",
+        "Spices"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tintin and his dog Snowy were created by an artist from which country?",
+      "options": [
+        "Belgium",
+        "France",
+        "Netherlands",
+        "Switzerland"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Asterix's village holds out against the Romans in which land?",
+      "options": [
+        "Gaul",
+        "Britannia",
+        "Hispania",
+        "Germania"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which blue cartoon characters began life in a Belgian comic?",
+      "options": [
+        "Smurfs",
+        "Moomins",
+        "Minions",
+        "Barbapapa"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Moomins, those round white hippo-like trolls, come from which country?",
+      "options": [
+        "Finland",
+        "Norway",
+        "Sweden",
+        "Iceland"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Santa's official hometown Rovaniemi is in which country's Lapland?",
+      "options": [
+        "Finland",
+        "Sweden",
+        "Norway",
+        "Iceland"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Finland is known as the land of a thousand what?",
+      "options": [
+        "Lakes",
+        "Islands",
+        "Castles",
+        "Reindeer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Finnish belongs to the same language family as which other tongue?",
+      "options": [
+        "Hungarian",
+        "Swedish",
+        "Lithuanian",
+        "Polish"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do the Danish, Norwegian and Swedish flags have in common?",
+      "options": [
+        "An off-centre cross",
+        "A lion",
+        "Three stripes",
+        "A crown"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Norway's deep, narrow sea inlets between cliffs are known by which word?",
+      "options": [
+        "Fjords",
+        "Lochs",
+        "Lagoons",
+        "Geysers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Every year Norway gives which city a giant Christmas tree as thanks for wartime help?",
+      "options": [
+        "London",
+        "New York",
+        "Paris",
+        "Moscow"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tradition says one Nobel Prize is awarded in Oslo, not Stockholm. Which one?",
+      "options": [
+        "Peace",
+        "Literature",
+        "Medicine",
+        "Physics"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In the far north of Norway, the summer sun does not set for weeks.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Stockholm syndrome got its name from what kind of event in 1973?",
+      "options": [
+        "A bank robbery",
+        "A royal wedding",
+        "A shipwreck",
+        "A hospital strike"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Swedish Midsummer crowds hop like frogs around what?",
+      "options": [
+        "A decorated pole",
+        "A bonfire",
+        "A stone circle",
+        "A frozen lake"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which fierce Scandinavian seafarers raided Europe in longships?",
+      "options": [
+        "Vikings",
+        "Celts",
+        "Saxons",
+        "Cossacks"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Viking warriors really wore horned helmets into battle.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Greenland and the Faroe Islands belong to which kingdom?",
+      "options": [
+        "Denmark",
+        "Norway",
+        "Sweden",
+        "United Kingdom"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Reykjavik is the capital of which country?",
+      "options": [
+        "Iceland",
+        "Greenland",
+        "Finland",
+        "Estonia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Blue Lagoon, a steamy milky-blue spa, is a must-do near which capital?",
+      "options": [
+        "Reykjavik",
+        "Oslo",
+        "Helsinki",
+        "Copenhagen"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Eyjafjallajokull grounded thousands of flights in 2010. What is it?",
+      "options": [
+        "A volcano",
+        "A storm",
+        "An air traffic system",
+        "An iceberg"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Iceland is mostly covered in ice while Greenland is mostly green.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Oresund link lets you drive between Copenhagen and which Swedish city?",
+      "options": [
+        "Malmo",
+        "Gothenburg",
+        "Stockholm",
+        "Uppsala"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Brandenburg Gate is a landmark of which city?",
+      "options": [
+        "Berlin",
+        "Munich",
+        "Vienna",
+        "Zurich"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Berlin Wall came down in which famous year?",
+      "options": [
+        "1989",
+        "1979",
+        "1991",
+        "1999"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bavarian men often wear leather shorts to Oktoberfest. What are they called?",
+      "options": [
+        "Lederhosen",
+        "Dirndl",
+        "Loden",
+        "Kilts"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hansel and Gretel, Rapunzel and Snow White were collected by which German brothers?",
+      "options": [
+        "Grimm",
+        "Wright",
+        "Lumiere",
+        "Schumann"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cuckoo clocks are the pride of which wooded German region?",
+      "options": [
+        "Black Forest",
+        "Bavarian Alps",
+        "Ruhr Valley",
+        "Rhineland"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Currywurst, a sausage under spiced ketchup, is a street snack from which country?",
+      "options": [
+        "Germany",
+        "Austria",
+        "Poland",
+        "England"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is unusual about many stretches of the German Autobahn?",
+      "options": [
+        "No fixed speed limit",
+        "No overtaking",
+        "No trucks at all",
+        "Traffic drives on the left"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which European tongue uses the greeting Guten Tag?",
+      "options": [
+        "German",
+        "Dutch",
+        "Danish",
+        "Polish"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sachertorte, a rich chocolate cake with apricot jam, belongs to which city?",
+      "options": [
+        "Vienna",
+        "Paris",
+        "Zurich",
+        "Prague"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lipizzaner horses perform their ballet-like steps at the Spanish Riding School. Which city is it in?",
+      "options": [
+        "Vienna",
+        "Madrid",
+        "Seville",
+        "Lisbon"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mozart was born in Salzburg, so which modern country claims him?",
+      "options": [
+        "Austria",
+        "Germany",
+        "Switzerland",
+        "Czech Republic"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Schonbrunn was the summer palace of which royal family?",
+      "options": [
+        "Habsburgs",
+        "Romanovs",
+        "Bourbons",
+        "Tudors"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Austrian empress Elisabeth, star of films and Netflix's The Empress, had which nickname?",
+      "options": [
+        "Sisi",
+        "Lili",
+        "Mimi",
+        "Coco"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Afternoon tea in England usually comes with scones, jam and what?",
+      "options": [
+        "Clotted cream",
+        "Mayonnaise",
+        "Custard",
+        "Blue cheese"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Devon and Cornwall argue over scones. What is the fight about?",
+      "options": [
+        "Whether jam or cream goes first",
+        "Whether to add raisins",
+        "Whether to toast them",
+        "Whether to use butter"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which prehistoric stone circle draws crowds at the summer solstice?",
+      "options": [
+        "Stonehenge",
+        "Carnac",
+        "Newgrange",
+        "Hadrian's Wall"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hadrian's Wall was built by which people?",
+      "options": [
+        "Romans",
+        "Vikings",
+        "Normans",
+        "Saxons"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A shy monster, a deep Scottish lake and many blurry photos. Which loch?",
+      "options": [
+        "Loch Ness",
+        "Loch Lomond",
+        "Loch Awe",
+        "Loch Fyne"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Legend says the Tower of London falls if which birds leave?",
+      "options": [
+        "Ravens",
+        "Swans",
+        "Owls",
+        "Falcons"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Koh-i-Noor sits among the Crown Jewels. Where are visitors able to see them?",
+      "options": [
+        "Tower of London",
+        "Buckingham Palace",
+        "Windsor Castle",
+        "British Museum"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "People often call it London Bridge, but the one with two towers that opens is what?",
+      "options": [
+        "Tower Bridge",
+        "Westminster Bridge",
+        "Millennium Bridge",
+        "Waterloo Bridge"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Edinburgh's huge August festival of comedy and shows is nicknamed what?",
+      "options": [
+        "The Fringe",
+        "The Proms",
+        "The Carnival",
+        "The Highland Fling"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At a Burns Night supper, Scots read a poem addressed to which dish?",
+      "options": [
+        "Haggis",
+        "Shortbread",
+        "Smoked salmon",
+        "Porridge"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which UK capital's name do locals often pronounce as Caerdydd?",
+      "options": [
+        "Cardiff",
+        "Belfast",
+        "Edinburgh",
+        "Swansea"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Giant's Causeway is a coast of what?",
+      "options": [
+        "Six-sided stone columns",
+        "White chalk cliffs",
+        "Black sand dunes",
+        "Pink granite arches"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Guinness, the dark stout with a creamy head, is tied to which city?",
+      "options": [
+        "Dublin",
+        "Cork",
+        "Belfast",
+        "Glasgow"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which instrument appears on Irish coins and passports?",
+      "options": [
+        "Harp",
+        "Bagpipes",
+        "Fiddle",
+        "Flute"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "St Patrick is said to have used which plant to explain the Trinity?",
+      "options": [
+        "Shamrock",
+        "Thistle",
+        "Daffodil",
+        "Heather"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Match the rose to England and the thistle to Scotland. Which flower is worn for Wales?",
+      "options": [
+        "Daffodil",
+        "Tulip",
+        "Bluebell",
+        "Lily"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Buckingham Palace is home base of which ceremony with bearskin hats?",
+      "options": [
+        "Changing of the Guard",
+        "Trooping of the Tartan",
+        "Running of the Bulls",
+        "March of the Lancers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Henry VIII is remembered for having how many wives?",
+      "options": [
+        "Six",
+        "Four",
+        "Eight",
+        "Three"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these British monarchs, earliest first",
+      "items": [
+        "Henry VIII",
+        "Elizabeth I",
+        "Victoria",
+        "George VI"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rhyme fans: divorced, beheaded, died; divorced, beheaded, survived. Whose wives?",
+      "options": [
+        "Henry VIII",
+        "Charles II",
+        "Louis XIV",
+        "Ivan the Terrible"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which French king built Versailles into a dazzling palace and was called the Sun King?",
+      "options": [
+        "Louis XIV",
+        "Louis XVI",
+        "Henry IV",
+        "Francis I"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Let them eat cake is often pinned on her, though there is no proof. Who?",
+      "options": [
+        "Marie Antoinette",
+        "Josephine Bonaparte",
+        "Catherine de Medici",
+        "Madame de Pompadour"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The French army once followed a teenage girl in armour. Who was she?",
+      "options": [
+        "Joan of Arc",
+        "Marianne",
+        "Charlotte Corday",
+        "Eleanor of Aquitaine"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The word croissant refers to which shape?",
+      "options": [
+        "Crescent",
+        "Feather",
+        "Star",
+        "Shell"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Escargots on a French menu are what?",
+      "options": [
+        "Snails",
+        "Frogs' legs",
+        "Mussels",
+        "Eel"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ratatouille is a stew made mainly of what?",
+      "options": [
+        "Vegetables",
+        "Duck",
+        "Seafood",
+        "Beef"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "By law in France, a sparkling wine must come from where to be called Champagne?",
+      "options": [
+        "The Champagne region",
+        "Anywhere near Paris",
+        "The Loire Valley",
+        "Any French vineyard"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How do many French people greet friends, to a shy tourist's surprise?",
+      "options": [
+        "Kisses on the cheek",
+        "A deep bow",
+        "A forehead touch",
+        "A salute"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mont Saint-Michel, an abbey on a rock, becomes an island thanks to what?",
+      "options": [
+        "High tides",
+        "Melting snow",
+        "River floods",
+        "A man-made dam"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Film stars climb the red carpet each May at which French Riviera city?",
+      "options": [
+        "Cannes",
+        "Nice",
+        "Marseille",
+        "Saint-Tropez"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Paris has a white-domed church on the hill of Montmartre. Which one?",
+      "options": [
+        "Sacre-Coeur",
+        "Notre-Dame",
+        "Sainte-Chapelle",
+        "Pantheon"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Statue of Liberty was a gift to America from which country?",
+      "options": [
+        "France",
+        "Britain",
+        "Italy",
+        "Netherlands"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "France's longest land border is actually with which country?",
+      "options": [
+        "Brazil",
+        "Spain",
+        "Germany",
+        "Belgium"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A French president lives in the Elysee Palace, not at Versailles.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Strasbourg, home of the European Parliament's main chamber, is in which country?",
+      "options": [
+        "France",
+        "Germany",
+        "Belgium",
+        "Luxembourg"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Raclette, a mountain favourite, involves scraping what onto potatoes?",
+      "options": [
+        "Melted cheese",
+        "Truffle",
+        "Butter",
+        "Smoked fish"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Germany's Black Forest gateau gets its kick from which fruit?",
+      "options": [
+        "Cherries",
+        "Blueberries",
+        "Apricots",
+        "Plums"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bern is Switzerland's seat of government, yet most people guess which bigger city?",
+      "options": [
+        "Zurich",
+        "Basel",
+        "Lucerne",
+        "Lausanne"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Interlaken has a statue of which Bollywood director, thanking him for Swiss song scenes?",
+      "options": [
+        "Yash Chopra",
+        "Karan Johar",
+        "Raj Kapoor",
+        "Subhash Ghai"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jungfraujoch is sold to tourists as the Top of Europe. How do most reach it?",
+      "options": [
+        "By mountain train",
+        "By ferry",
+        "By hot-air balloon",
+        "By horse cart"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the language that is NOT a national language of Switzerland",
+      "options": [
+        "Dutch",
+        "Romansh",
+        "Italian",
+        "French"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "William Tell shot an apple off whose head?",
+      "options": [
+        "His son's",
+        "A king's",
+        "His brother's",
+        "A guard's"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which organisation's emblem is the Swiss flag with its colours swapped?",
+      "options": [
+        "Red Cross",
+        "UNICEF",
+        "World Bank",
+        "Interpol"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A giant physics lab under the Swiss-French border has a Nataraja statue. Which one?",
+      "options": [
+        "CERN",
+        "ESA",
+        "ISRO",
+        "Max Planck Institute"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bern's name and flag are both linked to which animal?",
+      "options": [
+        "Bear",
+        "Wolf",
+        "Eagle",
+        "Bull"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Luxembourg is ruled by a person with what title?",
+      "options": [
+        "Grand Duke",
+        "King",
+        "Prince-Bishop",
+        "Emperor"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which royal title does the head of state of Monaco hold?",
+      "options": [
+        "Prince",
+        "King",
+        "Duke",
+        "Sultan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Spain has been a republic without a break since Franco died.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these countries dropped their kings long ago. Which still has one?",
+      "options": [
+        "Belgium",
+        "Portugal",
+        "Italy",
+        "Austria"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these Nordic countries have a royal family. Which is a republic?",
+      "options": [
+        "Finland",
+        "Sweden",
+        "Norway",
+        "Denmark"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Anastasia films play with a legend about a lost daughter of which country's last tsar?",
+      "options": [
+        "Russia",
+        "Bulgaria",
+        "Serbia",
+        "Romania"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Russian ruler travelled in disguise, built a new capital and taxed beards?",
+      "options": [
+        "Peter the Great",
+        "Ivan the Terrible",
+        "Nicholas II",
+        "Boris Godunov"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Hermitage museum fills a former Winter Palace. In which city?",
+      "options": [
+        "Saint Petersburg",
+        "Moscow",
+        "Kyiv",
+        "Warsaw"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Borscht owes its deep red colour to what?",
+      "options": [
+        "Beetroot",
+        "Tomato",
+        "Red chilli",
+        "Cherries"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "UNESCO put borscht cooking on its urgent safeguarding list in 2022. Which country's?",
+      "options": [
+        "Ukraine",
+        "Poland",
+        "Lithuania",
+        "Moldova"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Easter in Ukraine means pysanky. What are they?",
+      "options": [
+        "Decorated eggs",
+        "Straw dolls",
+        "Sweet breads",
+        "Paper lanterns"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chandeliers, mosaics and marble make which capital's metro stations feel like palaces?",
+      "options": [
+        "Moscow",
+        "Berlin",
+        "Vienna",
+        "Madrid"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Minsk is the capital of which country?",
+      "options": [
+        "Belarus",
+        "Lithuania",
+        "Ukraine",
+        "Moldova"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chisinau is a capital few can place. Which country is it in?",
+      "options": [
+        "Moldova",
+        "Belarus",
+        "North Macedonia",
+        "Albania"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Warsaw rebuilt its old town almost from scratch after which war?",
+      "options": [
+        "World War II",
+        "World War I",
+        "The Cold War",
+        "The Crimean War"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Polish city has a legend of a dragon living under Wawel Castle?",
+      "options": [
+        "Krakow",
+        "Gdansk",
+        "Warsaw",
+        "Poznan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Marie Curie named the element polonium after which country?",
+      "options": [
+        "Poland",
+        "Portugal",
+        "Russia",
+        "France"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A hidden Polish mine near Krakow has chapels and chandeliers carved out of what?",
+      "options": [
+        "Salt",
+        "Coal",
+        "Marble",
+        "Amber"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Amber, the golden fossil resin, washes up mainly on the shores of which sea?",
+      "options": [
+        "Baltic",
+        "Black",
+        "Adriatic",
+        "Aegean"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On Easter Monday in Poland, what do friends happily do to each other?",
+      "options": [
+        "Splash water",
+        "Smear colours",
+        "Swap shoes",
+        "Throw flour"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country's people drink the most beer per head and gave the world Pilsner?",
+      "options": [
+        "Czech Republic",
+        "Ireland",
+        "Germany",
+        "Belgium"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The word robot first appeared in a play from which country?",
+      "options": [
+        "Czechoslovakia",
+        "Germany",
+        "Russia",
+        "Austria"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Prague's Dancing House has a nickname from which film dance pair?",
+      "options": [
+        "Fred and Ginger",
+        "Tom and Jerry",
+        "Bonnie and Clyde",
+        "Danny and Sandy"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Bone Church near Kutna Hora has a chandelier made of what?",
+      "options": [
+        "Human bones",
+        "Deer antlers",
+        "Glass bottles",
+        "Old swords"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Adriatic Sea separates Croatia from which country?",
+      "options": [
+        "Italy",
+        "Greece",
+        "Spain",
+        "Albania"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which item of men's office wear is named after Croats?",
+      "options": [
+        "Necktie",
+        "Belt",
+        "Cufflinks",
+        "Waistcoat"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Croatia's football shirt and coat of arms share which pattern?",
+      "options": [
+        "Red and white checks",
+        "Blue and gold stripes",
+        "Black and red diamonds",
+        "Green and white hoops"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Diocletian's Palace forms the living heart of which Croatian city?",
+      "options": [
+        "Split",
+        "Zagreb",
+        "Pula",
+        "Zadar"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The spotted dog breed Dalmatian takes its name from a coast in which country?",
+      "options": [
+        "Croatia",
+        "Italy",
+        "Greece",
+        "Albania"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ljubljana, the capital whose spelling defeats everyone, has which creature as its symbol?",
+      "options": [
+        "Dragon",
+        "Bear",
+        "Griffin",
+        "Wolf"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tirana is the capital of the country where Mother Teresa's family roots lay. Which one?",
+      "options": [
+        "Albania",
+        "Croatia",
+        "Serbia",
+        "Bulgaria"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mother Teresa was born in Skopje. Which country's capital is that now?",
+      "options": [
+        "North Macedonia",
+        "Albania",
+        "Kosovo",
+        "Bosnia and Herzegovina"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which sea lies between Turkey, Ukraine, Romania and Bulgaria?",
+      "options": [
+        "Black Sea",
+        "Baltic Sea",
+        "Caspian Sea",
+        "Aegean Sea"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Rhine reaches the sea in which country?",
+      "options": [
+        "Netherlands",
+        "Germany",
+        "Belgium",
+        "France"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Europe's longest river never leaves Russia. Which one is it?",
+      "options": [
+        "Volga",
+        "Danube",
+        "Don",
+        "Dnieper"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which mountains are treated as Europe's eastern edge?",
+      "options": [
+        "Urals",
+        "Carpathians",
+        "Tatras",
+        "Balkans"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "If the Caucasus counts as Europe, which peak is its highest?",
+      "options": [
+        "Mount Elbrus",
+        "Mont Blanc",
+        "Matterhorn",
+        "Zugspitze"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before the euro, Germans paid with which currency?",
+      "options": [
+        "Mark",
+        "Franc",
+        "Guilder",
+        "Krone"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pesetas were once spent on the beaches of which country?",
+      "options": [
+        "Spain",
+        "Portugal",
+        "Greece",
+        "Italy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the country that does NOT use the euro",
+      "options": [
+        "Denmark",
+        "Ireland",
+        "Finland",
+        "Austria"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Vatican City uses the euro.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Poland still uses its own money instead of the euro. What is it called?",
+      "options": [
+        "Zloty",
+        "Forint",
+        "Koruna",
+        "Leu"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Trulli are whitewashed stone huts with cone roofs. Which country are they in?",
+      "options": [
+        "Italy",
+        "Portugal",
+        "Greece",
+        "Malta"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Paris cleared tonnes of what from the Pont des Arts bridge in 2015?",
+      "options": [
+        "Love padlocks",
+        "Coins",
+        "Chewing gum",
+        "Old bicycles"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mind the gap is a phrase tourists associate with which city's trains?",
+      "options": [
+        "London",
+        "Paris",
+        "Berlin",
+        "Dublin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What links Bath in England, Baden-Baden in Germany and Budapest?",
+      "options": [
+        "Thermal springs",
+        "Leaning towers",
+        "Film festivals",
+        "Old royal zoos"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out by location: Louvre, Prado, Orsay, Pompidou Centre",
+      "options": [
+        "Prado",
+        "Louvre",
+        "Orsay",
+        "Pompidou Centre"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Guernica, Picasso's huge anti-war painting, hangs in which city?",
+      "options": [
+        "Madrid",
+        "Paris",
+        "Barcelona",
+        "Bilbao"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Portugal grows about half the world's supply of which wine-bottle material?",
+      "options": [
+        "Cork",
+        "Oak",
+        "Beeswax",
+        "Clay"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Porto gave its name to port. What sort of drink is it?",
+      "options": [
+        "Sweet fortified wine",
+        "Dark beer",
+        "Herbal gin",
+        "Apple cider"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vindaloo grew out of a dish brought to Goa by people from which country?",
+      "options": [
+        "Portugal",
+        "France",
+        "Netherlands",
+        "England"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cabo da Roca in Portugal is a selfie spot because it is mainland Europe's what?",
+      "options": [
+        "Westernmost point",
+        "Highest cliff",
+        "Southernmost point",
+        "Oldest lighthouse"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The French once governed a seaside Indian town whose streets are still called rues. Which town?",
+      "options": [
+        "Puducherry",
+        "Daman",
+        "Kochi",
+        "Diu"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kochi's Mattancherry Palace was built by the Portuguese but is named after whom?",
+      "options": [
+        "The Dutch",
+        "The Danes",
+        "The French",
+        "The British"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rosti is a crisp Swiss favourite made from which vegetable?",
+      "options": [
+        "Potato",
+        "Carrot",
+        "Cabbage",
+        "Turnip"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kapellbrucke, a covered wooden bridge with a water tower, is the star of which Swiss city?",
+      "options": [
+        "Lucerne",
+        "Geneva",
+        "Zurich",
+        "Basel"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Portugal's Livraria Lello is often wrongly linked to Harry Potter. What is it?",
+      "options": [
+        "A bookshop",
+        "A railway station",
+        "A university hall",
+        "A theatre"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Channel Tunnel lets passengers drive their own car through it.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Istanbul's Hagia Sophia was a church long before it became a mosque.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Buy a ticket to Tivoli Gardens in Copenhagen and what are you visiting?",
+      "options": [
+        "An amusement park",
+        "A royal cemetery",
+        "A tulip farm",
+        "A zoo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Glass from the island of Murano is a prized souvenir of which city?",
+      "options": [
+        "Venice",
+        "Naples",
+        "Palermo",
+        "Genoa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lace up for the camino, a long pilgrim walk ending at Santiago de Compostela. Which country?",
+      "options": [
+        "Spain",
+        "Portugal",
+        "France",
+        "Italy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Russia, Slovenia and Slovakia all use which three flag colours?",
+      "options": [
+        "White, blue and red",
+        "Green, white and red",
+        "Black, red and gold",
+        "Blue, yellow and red"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Black, red and gold stripes, stacked flat. Whose flag?",
+      "options": [
+        "Germany",
+        "Belgium",
+        "Romania",
+        "Lithuania"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Black, yellow and red stripes standing upright. Whose flag?",
+      "options": [
+        "Belgium",
+        "Germany",
+        "Romania",
+        "Andorra"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Romania and Chad have almost identical flags.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tzatziki is Greece's cousin of raita. Yogurt, garlic and which vegetable go into it?",
+      "options": [
+        "Cucumber",
+        "Spinach",
+        "Aubergine",
+        "Carrot"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Moussaka and baba ganoush both lean on which vegetable, our baingan?",
+      "options": [
+        "Aubergine",
+        "Courgette",
+        "Pumpkin",
+        "Okra"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Surstromming is a Swedish tin best opened outdoors because of the smell. What is inside?",
+      "options": [
+        "Fermented herring",
+        "Aged goat cheese",
+        "Pickled cabbage",
+        "Smoked reindeer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vaporetti are the water buses of which city?",
+      "options": [
+        "Venice",
+        "Amsterdam",
+        "Bruges",
+        "Hamburg"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Belfast built which doomed ship that sank in 1912?",
+      "options": [
+        "Titanic",
+        "Lusitania",
+        "Britannic",
+        "Bismarck"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Liverpool and Hamburg both claim a piece of which band's early story?",
+      "options": [
+        "The Beatles",
+        "Queen",
+        "The Rolling Stones",
+        "Oasis"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ireland's leprechauns are said to hide a pot of gold where?",
+      "options": [
+        "At the end of a rainbow",
+        "Under a bridge",
+        "Inside a hollow tree",
+        "Beneath a church bell"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The world's smallest country has its own post office and stamps.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which tiny state claims to be the world's oldest surviving republic?",
+      "options": [
+        "San Marino",
+        "Andorra",
+        "Malta",
+        "Liechtenstein"
+      ],
+      "level": "hard"
+    }
+  ]
+}

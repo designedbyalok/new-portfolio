@@ -1,0 +1,4478 @@
+{
+  "id": "harry-potter",
+  "title": "Harry Potter",
+  "category": "Movies",
+  "color": "#ff765f",
+  "intro": "Grab your wand and see if your Hogwarts letter was well deserved.",
+  "landscape": true,
+  "examples": [
+    [
+      "What shape is the scar on Harry's forehead?",
+      "A lightning bolt"
+    ],
+    [
+      "From which platform does the Hogwarts Express leave?",
+      "Nine and three-quarters"
+    ],
+    [
+      "Which sport is played on flying broomsticks?",
+      "Quidditch"
+    ]
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Harry_Potter",
+    "https://en.wikipedia.org/wiki/Hogwarts",
+    "https://en.wikipedia.org/wiki/Magical_creatures_in_Harry_Potter",
+    "https://www.harrypotter.com/",
+    "https://harrypotter.fandom.com/wiki/Main_Page"
+  ],
+  "keywords": [
+    "harry potter",
+    "hogwarts",
+    "wizard",
+    "quidditch",
+    "rowling",
+    "voldemort"
+  ],
+  "cover": "art/harry-potter.webp",
+  "credit": "The Jacobite (aka Hogwarts Express) - geograph.org.uk - 7444687.jpg by Ralph Greig (CC BY-SA 2.0)",
+  "questions": [
+    {
+      "kind": "choice",
+      "prompt": "Loyal, patient and never afraid of hard work. Where does the Sorting Hat put you?",
+      "options": [
+        "Hufflepuff",
+        "Ravenclaw",
+        "Gryffindor",
+        "Slytherin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Forget the films. In the Harry Potter books, which animal stands for Ravenclaw?",
+      "options": [
+        "Eagle",
+        "Raven",
+        "Owl",
+        "Falcon"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Harry begged the Sorting Hat for anything but one house. Which?",
+      "options": [
+        "Slytherin",
+        "Hufflepuff",
+        "Ravenclaw",
+        "Durmstrang"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Sorting Hat seriously considered another house for Hermione. Which one?",
+      "options": [
+        "Ravenclaw",
+        "Hufflepuff",
+        "Slytherin",
+        "Gryffindor was the only choice"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "No password here: you answer a riddle to enter whose common room?",
+      "options": [
+        "Ravenclaw",
+        "Gryffindor",
+        "Hufflepuff",
+        "Slytherin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tap the wrong barrel and you get drenched in vinegar. Whose common room are you trying to enter?",
+      "options": [
+        "Hufflepuff",
+        "Slytherin",
+        "Ravenclaw",
+        "Gryffindor"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Harry and Ron sneak into the Slytherin common room in book two. What is the password?",
+      "options": [
+        "Pure-blood",
+        "Parselmouth",
+        "Caput Draconis",
+        "Salazar"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "When the Fat Lady's portrait was slashed, which overexcited knight took over her job?",
+      "options": [
+        "Sir Cadogan",
+        "Sir Nicholas",
+        "Sir Patrick",
+        "The Bloody Baron"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose portrait swings open to let Gryffindors in?",
+      "options": [
+        "The Fat Lady",
+        "The Grey Lady",
+        "Phineas Nigellus",
+        "Ariana Dumbledore"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A cheerful monk floats over the Hufflepuff table at dinner. Who is he?",
+      "options": [
+        "The Fat Friar",
+        "Nearly Headless Nick",
+        "Professor Binns",
+        "The Bloody Baron"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ravenclaw's silent ghost turns out to be a founder's daughter. What was her first name?",
+      "options": [
+        "Helena",
+        "Rowena",
+        "Helga",
+        "Ariana"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In the Harry Potter books, both Patil twins are in Gryffindor.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the one who is NOT a Slytherin.",
+      "options": [
+        "Zacharias Smith",
+        "Blaise Zabini",
+        "Theodore Nott",
+        "Millicent Bulstrode"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these are Hufflepuffs. Who is the outsider?",
+      "options": [
+        "Terry Boot",
+        "Ernie Macmillan",
+        "Hannah Abbott",
+        "Justin Finch-Fletchley"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before she haunted a bathroom, Moaning Myrtle belonged to which house?",
+      "options": [
+        "Ravenclaw",
+        "Hufflepuff",
+        "Slytherin",
+        "Gryffindor"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ten last-minute points for standing up to his friends won Gryffindor the House Cup. Who earned them?",
+      "options": [
+        "Neville Longbottom",
+        "Seamus Finnigan",
+        "Dean Thomas",
+        "Percy Weasley"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Red gems rush down the Hogwarts hourglass. Which house just scored?",
+      "options": [
+        "Gryffindor",
+        "Slytherin",
+        "Hufflepuff",
+        "Ravenclaw"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Greenish light, stone walls and a spot beneath the lake. Whose common room?",
+      "options": [
+        "Slytherin",
+        "Ravenclaw",
+        "Hufflepuff",
+        "Gryffindor"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Complete the Hogwarts founder's name: Godric, Helga, Salazar and ...",
+      "options": [
+        "Rowena",
+        "Minerva",
+        "Bathilda",
+        "Morgana"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sirius Black shocked his family by not being sorted into which house?",
+      "options": [
+        "Slytherin",
+        "Gryffindor",
+        "Ravenclaw",
+        "Hufflepuff"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Peter Pettigrew betrayed his friends, so he must have been in Slytherin.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "According to Rowling's later writing, which house did the legendary Merlin belong to?",
+      "options": [
+        "Slytherin",
+        "Ravenclaw",
+        "Gryffindor",
+        "Hufflepuff"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A suitcase full of beasts and a yellow and black scarf. Which Hufflepuff is this?",
+      "options": [
+        "Newt Scamander",
+        "Cedric Diggory",
+        "Rubeus Hagrid",
+        "Charlie Weasley"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Translate the Hogwarts motto: never tickle a sleeping ...",
+      "options": [
+        "Dragon",
+        "Troll",
+        "Giant",
+        "Basilisk"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose head did the Sorting Hat originally sit on?",
+      "options": [
+        "Godric Gryffindor",
+        "Albus Dumbledore",
+        "Salazar Slytherin",
+        "Merlin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Sorting Hat sings the same song every year.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which house did Albus Dumbledore belong to as a student?",
+      "options": [
+        "Gryffindor",
+        "Ravenclaw",
+        "Hufflepuff",
+        "Slytherin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tiny, brilliant at charms, and head of Ravenclaw. Name him.",
+      "options": [
+        "Filius Flitwick",
+        "Horace Slughorn",
+        "Cuthbert Binns",
+        "Quirinus Quirrell"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Blue and silver is a film invention. What are Ravenclaw's colours in the books?",
+      "options": [
+        "Blue and bronze",
+        "Blue and white",
+        "Blue and gold",
+        "Blue and black"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The lights go out in the dormitory. Which word makes your wand glow?",
+      "options": [
+        "Lumos",
+        "Nox",
+        "Accio",
+        "Incendio"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your wand is lit and Filch is coming. What do you whisper to put it out?",
+      "options": [
+        "Nox",
+        "Finite",
+        "Quietus",
+        "Reducio"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Swish and flick! What is this wand movement for?",
+      "options": [
+        "Making things fly",
+        "Disarming someone",
+        "Unlocking doors",
+        "Starting a fire"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who gets a famous pronunciation lesson on Wingardium Leviosa from Hermione?",
+      "options": [
+        "Ron",
+        "Harry",
+        "Neville",
+        "Seamus"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How did Ron knock out the troll in the girls' bathroom?",
+      "options": [
+        "Dropped its own club on it",
+        "Stunned it with his wand",
+        "Tripped it with a rope",
+        "Pushed a sink onto it"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "It knocks the wand from an enemy's hand, and Harry uses it on everyone. Name the spell.",
+      "options": [
+        "Expelliarmus",
+        "Stupefy",
+        "Protego",
+        "Impedimenta"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Locked out of your PG room? Hermione would mutter this.",
+      "options": [
+        "Alohomora",
+        "Colloportus",
+        "Aguamenti",
+        "Obliviate"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Facing a dragon in the Triwizard Tournament, what did Harry summon with Accio?",
+      "options": [
+        "His Firebolt",
+        "The golden egg",
+        "Gryffindor's sword",
+        "His Invisibility Cloak"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "To beat a Boggart, you shout Riddikulus and force yourself to do what?",
+      "options": [
+        "Imagine something funny",
+        "Think of your mother",
+        "Shut your eyes",
+        "Name your worst fear"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What fuels a Patronus?",
+      "options": [
+        "A happy memory",
+        "A drop of blood",
+        "Pure anger",
+        "A secret wish"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Harry tried an unknown spell marked 'for enemies' on Draco. What was it?",
+      "options": [
+        "Sectumsempra",
+        "Levicorpus",
+        "Muffliato",
+        "Confringo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Put the Unforgivable Curses in the order the fake Moody shows them to Harry's class",
+      "items": [
+        "Imperius",
+        "Cruciatus",
+        "Killing Curse"
+      ],
+      "level": "medium",
+      "labels": [
+        "First",
+        "Last"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hermione protected her parents before the horcrux hunt by doing what?",
+      "options": [
+        "Changing their memories",
+        "Turning them invisible",
+        "Hiding them at Hogwarts",
+        "Giving them Polyjuice"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why did Gilderoy Lockhart's memory charm hit Lockhart himself?",
+      "options": [
+        "He used Ron's broken wand",
+        "Harry blocked it with a mirror",
+        "He mispronounced it",
+        "Fawkes knocked his arm"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which friend did Hermione freeze stiff in the first story, then apologise to?",
+      "options": [
+        "Neville",
+        "Ron",
+        "Dean",
+        "Seamus"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Want to gossip in class? This Half-Blood Prince spell fills nearby ears with buzzing.",
+      "options": [
+        "Muffliato",
+        "Silencio",
+        "Quietus",
+        "Sonorus"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dangling upside down by one ankle! Which spell hit you?",
+      "options": [
+        "Levicorpus",
+        "Locomotor Mortis",
+        "Wingardium Leviosa",
+        "Tarantallegra"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shouting Protego gives you what?",
+      "options": [
+        "A magical shield",
+        "A burst of flame",
+        "A louder voice",
+        "A burst of speed"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who repairs Harry's glasses on the Hogwarts Express in the first film?",
+      "options": [
+        "Hermione",
+        "Ron",
+        "Percy",
+        "The trolley witch"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "No microphone at the Quidditch World Cup. How does the commentator make his voice boom?",
+      "options": [
+        "Sonorus",
+        "Engorgio",
+        "Reducto",
+        "Muffliato"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A skull with a snake for a tongue fills the sky. Which word put it there?",
+      "options": [
+        "Morsmordre",
+        "Serpensortia",
+        "Avada Kedavra",
+        "Fiendfyre"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At the Duelling Club, Draco's spell shoots a live snake at Harry. What does he shout?",
+      "options": [
+        "Serpensortia",
+        "Rictusempra",
+        "Morsmordre",
+        "Vipera Evanesca"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your legs will not stop doing a mad quickstep. Which jinx is it?",
+      "options": [
+        "Tarantallegra",
+        "Rictusempra",
+        "Impedimenta",
+        "Jelly-Legs"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mumbai summer, empty bottle. Which spell fills it with water?",
+      "options": [
+        "Aguamenti",
+        "Scourgify",
+        "Glacius",
+        "Tergeo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cedric and Fleur breathed under the lake using the same trick. What was it?",
+      "options": [
+        "Bubble-Head Charm",
+        "Gillyweed",
+        "Shark transfiguration",
+        "A Merpeople amulet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Viktor Krum swam to his hostage with the head of which animal?",
+      "options": [
+        "Shark",
+        "Dolphin",
+        "Eel",
+        "Otter"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the Half-Blood Prince film, who mends Harry's broken nose?",
+      "options": [
+        "Luna Lovegood",
+        "Nymphadora Tonks",
+        "Hermione Granger",
+        "Madam Pomfrey"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Fidelius Charm hides a house inside a person. What is that person called?",
+      "options": [
+        "Secret-Keeper",
+        "Bonder",
+        "Unspeakable",
+        "Obliviator"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Snape makes an Unbreakable Vow to protect Draco. Who asks him to?",
+      "options": [
+        "Narcissa Malfoy",
+        "Lucius Malfoy",
+        "Bellatrix Lestrange",
+        "Albus Dumbledore"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Someone secretly jinxed Cormac McLaggen's Quidditch tryout. Who?",
+      "options": [
+        "Hermione",
+        "Ginny",
+        "Harry",
+        "Luna"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Slughorn is so impressed by a hex that he invites its caster to his club. Whose Bat-Bogey Hex was it?",
+      "options": [
+        "Ginny's",
+        "Hermione's",
+        "Luna's",
+        "Cho's"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "I have always wanted to use that spell! What had Professor McGonagall just done?",
+      "options": [
+        "Woken the castle's statues",
+        "Set fire to Snape's robes",
+        "Turned a desk into a pig",
+        "Sealed the Great Hall"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ron is kissing Lavender. What does a heartbroken Hermione send flying at him?",
+      "options": [
+        "A flock of birds",
+        "A shower of books",
+        "A swarm of bees",
+        "Burning paper planes"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Harry's and Voldemort's wands refuse to fight each other properly. Why?",
+      "options": [
+        "Their feathers share a phoenix",
+        "Both are made of holly",
+        "Both were made for Tom Riddle",
+        "Lily enchanted them both"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Snape teaches Harry to shut his mind against intruders. What is this skill?",
+      "options": [
+        "Occlumency",
+        "Legilimency",
+        "Divination",
+        "Transfiguration"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A blaze Crabbe could not control destroyed Ravenclaw's diadem. What was this cursed fire?",
+      "options": [
+        "Fiendfyre",
+        "Gubraithian fire",
+        "Bluebell flames",
+        "Incendio"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lost in the maze, Harry says Point Me. What does his wand do?",
+      "options": [
+        "Points north",
+        "Points to the exit",
+        "Points to the Cup",
+        "Points to danger"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order Wilkie Twycross's three Ds of Apparition as he lists them",
+      "items": [
+        "Destination",
+        "Determination",
+        "Deliberation"
+      ],
+      "level": "hard",
+      "labels": [
+        "First",
+        "Last"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "You Apparate, but an eyebrow stays behind. What is the magical word for this mishap?",
+      "options": [
+        "Splinching",
+        "Scourging",
+        "Squibbing",
+        "Vanishing"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Killing Curse comes with a flash of which colour?",
+      "options": [
+        "Green",
+        "Red",
+        "Purple",
+        "White"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the second film, Ron's transfiguration goes wrong. His goblet ends up with what?",
+      "options": [
+        "Fur and a tail",
+        "Wings and a beak",
+        "Eight hairy legs",
+        "Eyes and fangs"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Harry plunges off his broom in the third film. Which spell does Dumbledore use to slow his fall?",
+      "options": [
+        "Arresto Momentum",
+        "Wingardium Leviosa",
+        "Immobulus",
+        "Impedimenta"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Peskipiksi Pesternomi! Which teacher tried this useless spell?",
+      "options": [
+        "Gilderoy Lockhart",
+        "Quirinus Quirrell",
+        "Sybill Trelawney",
+        "Horace Slughorn"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What silver animal bursts from Harry's wand to drive Dementors away?",
+      "options": [
+        "A stag",
+        "A doe",
+        "A wolf",
+        "A phoenix"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Playful and clever, Hermione's Patronus swims through the air. Which animal is it?",
+      "options": [
+        "Otter",
+        "Swan",
+        "Beaver",
+        "Seal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ron's Patronus is a small dog. Which breed?",
+      "options": [
+        "Jack Russell terrier",
+        "Yorkshire terrier",
+        "Beagle",
+        "Dachshund"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which animal does Luna Lovegood conjure as a Patronus?",
+      "options": [
+        "Hare",
+        "Moth",
+        "Swan",
+        "Fox"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A silver lynx interrupts Bill and Fleur's wedding with terrible news. Whose Patronus is it?",
+      "options": [
+        "Kingsley Shacklebolt",
+        "Arthur Weasley",
+        "Remus Lupin",
+        "Alastor Moody"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Ironic but true: Dolores Umbridge can cast a cat Patronus.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Falling in love changed Tonks's Patronus. What did it become?",
+      "options": [
+        "A wolf",
+        "A dog",
+        "A jack rabbit",
+        "A stag"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Snape in a vulture hat and an old lady's dress! Whose Boggart was that?",
+      "options": [
+        "Neville",
+        "Ron",
+        "Harry",
+        "Seamus"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A silvery-white orb hangs in the air when Lupin faces a Boggart. What is it?",
+      "options": [
+        "The full moon",
+        "A crystal ball",
+        "A prophecy",
+        "A Snitch"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the book, what does Hermione's exam Boggart look like?",
+      "options": [
+        "McGonagall saying she failed",
+        "Snape taking away her wand",
+        "A burning library",
+        "Her parents forgetting her"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hermione once trapped an Animagus in a glass jar. Who was it?",
+      "options": [
+        "Rita Skeeter",
+        "Peter Pettigrew",
+        "Dolores Umbridge",
+        "Bellatrix Lestrange"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which teacher welcomes Harry's class by turning from a cat into a human in the first film?",
+      "options": [
+        "McGonagall",
+        "Sprout",
+        "Trelawney",
+        "Hooch"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Of the four Marauders, who was a werewolf rather than an Animagus?",
+      "options": [
+        "Remus Lupin",
+        "Sirius Black",
+        "James Potter",
+        "Peter Pettigrew"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Harry could use the Imperius Curse only because he was the Chosen One; nobody else could.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Molly Weasley won a famous duel at the Battle of Hogwarts. Against whom?",
+      "options": [
+        "Bellatrix Lestrange",
+        "Narcissa Malfoy",
+        "Alecto Carrow",
+        "Dolores Umbridge"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Avada Kedavra has no counter-curse, yet one baby survived it.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Slughorn cries Anapneo in the train. What problem does it fix?",
+      "options": [
+        "A student choking",
+        "A spilt potion",
+        "A nosebleed",
+        "A jammed door"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lupin warns Harry that one spell has become his giveaway signature. Which?",
+      "options": [
+        "Expelliarmus",
+        "Expecto Patronum",
+        "Stupefy",
+        "Accio"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does Scourgify do for a lazy hosteller?",
+      "options": [
+        "Cleans up a mess",
+        "Cooks instant noodles",
+        "Irons a shirt",
+        "Silences an alarm"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Same spell family, opposite effects: Engorgio enlarges. What shrinks things back?",
+      "options": [
+        "Reducio",
+        "Reducto",
+        "Relashio",
+        "Rennervate"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these spells brings a stunned person back to their senses?",
+      "options": [
+        "Rennervate",
+        "Reparo",
+        "Episkey",
+        "Relashio"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In class, the fake Moody demonstrates the Unforgivable Curses on which creatures?",
+      "options": [
+        "Spiders",
+        "Rats",
+        "Toads",
+        "Beetles"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Hermione is the first of the trio to cast a Patronus that takes an animal form.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Killing Curse needs only the right words; the caster's intent does not matter.",
+      "answer": false,
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Students under 17 are not allowed to do magic outside school.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dobby drops a pudding at the Dursleys' home. Who gets the Ministry's warning for the spell?",
+      "options": [
+        "Harry",
+        "Dobby",
+        "Lucius Malfoy",
+        "Arthur Weasley"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What links Harry Potter, Tom Riddle and Salazar Slytherin?",
+      "options": [
+        "They could talk to snakes",
+        "They were Seekers",
+        "They were in Slytherin",
+        "They were Animagi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "One of these is not an Unforgivable Curse. Spot it.",
+      "options": [
+        "Sectumsempra",
+        "Crucio",
+        "Imperio",
+        "Avada Kedavra"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bow first, keep eye contact, and never insult it. Which creature is Hagrid talking about?",
+      "options": [
+        "Hippogriff",
+        "Centaur",
+        "Thestral",
+        "Unicorn"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Draco calls Buckbeak a 'great ugly brute'. What happens next?",
+      "options": [
+        "Buckbeak slashes his arm",
+        "Buckbeak flies away with him",
+        "Buckbeak spits at him",
+        "Buckbeak chases him to the lake"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why can some Hogwarts students see Thestrals while others cannot?",
+      "options": [
+        "They have seen death",
+        "They are pure-blood",
+        "They speak Parseltongue",
+        "They have a Seer's gift"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three heads, one trapdoor and a silly name. What did Hagrid call this dog?",
+      "options": [
+        "Fluffy",
+        "Fang",
+        "Norbert",
+        "Aragog"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How do you send Hagrid's three-headed dog to sleep?",
+      "options": [
+        "Play it music",
+        "Scratch its belly",
+        "Feed it rock cakes",
+        "Turn off the lights"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hagrid's baby dragon Norbert later got a new name. Why?",
+      "options": [
+        "It was actually a girl",
+        "Charlie disliked the name",
+        "The Ministry banned it",
+        "It learnt to talk"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hagrid's giant spider friend in the Forbidden Forest is called what?",
+      "options": [
+        "Aragog",
+        "Mosag",
+        "Grawp",
+        "Nagini"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Spiders flee from it, but which everyday sound kills a Basilisk?",
+      "options": [
+        "A rooster crowing",
+        "A dog barking",
+        "A church bell",
+        "A baby crying"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A bird that bursts into flames and starts again. What was Dumbledore's one called?",
+      "options": [
+        "Fawkes",
+        "Hedwig",
+        "Errol",
+        "Buckbeak"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Basilisk venom was killing Harry in the Chamber. What healed him?",
+      "options": [
+        "Phoenix tears",
+        "A bezoar",
+        "Unicorn blood",
+        "Mandrake juice"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Crookshanks was right all along about one Weasley pet. Which?",
+      "options": [
+        "Scabbers the rat",
+        "Errol the owl",
+        "Pigwidgeon the owl",
+        "Arnold the Pygmy Puff"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What clue linked Scabbers the rat to Peter Pettigrew?",
+      "options": [
+        "A missing toe",
+        "A torn ear",
+        "A silver paw",
+        "A scar on his tail"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A master presents clothes and the elf goes free. Which item freed Dobby?",
+      "options": [
+        "A sock",
+        "A glove",
+        "A hat",
+        "A scarf"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who tricked Lucius Malfoy into freeing Dobby?",
+      "options": [
+        "Harry",
+        "Hermione",
+        "Dumbledore",
+        "Ginny"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A sacked house-elf drowns her sorrows in Butterbeer at Hogwarts. Who is she?",
+      "options": [
+        "Winky",
+        "Hokey",
+        "Dobby",
+        "Kreacher"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kreacher finally warms to Harry after receiving whose old locket as a gift?",
+      "options": [
+        "Regulus Black",
+        "Sirius Black",
+        "Walburga Black",
+        "Phineas Black"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A goblin helps Harry break into Gringotts, then runs off with the prize he wanted. Name him.",
+      "options": [
+        "Griphook",
+        "Bogrod",
+        "Ragnok",
+        "Gornuk"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which centaur ends up teaching Divination at Hogwarts?",
+      "options": [
+        "Firenze",
+        "Bane",
+        "Ronan",
+        "Magorian"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hagrid brings his 'little' brother home to the Forbidden Forest. What sort of creature is Grawp?",
+      "options": [
+        "A giant",
+        "A troll",
+        "An ogre",
+        "A centaur"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Freshly caught and electric blue, they hang Neville from a chandelier in the film. What are they?",
+      "options": [
+        "Cornish pixies",
+        "Doxies",
+        "Gnomes",
+        "Nargles"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Earmuffs on! Which screaming plant is Professor Sprout repotting?",
+      "options": [
+        "Mandrake",
+        "Devil's Snare",
+        "Venomous Tentacula",
+        "Gillyweed"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How do you calm the Whomping Willow?",
+      "options": [
+        "Press a knot on its trunk",
+        "Sing it a lullaby",
+        "Water its roots",
+        "Bow to it three times"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shiny coins vanish near this burrowing creature, so Hagrid uses it for treasure hunts. What is it?",
+      "options": [
+        "Niffler",
+        "Kneazle",
+        "Crup",
+        "Bowtruckle"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Stick-like and hard to spot, which creature guards trees used for wand wood?",
+      "options": [
+        "Bowtruckle",
+        "Flobberworm",
+        "Grindylow",
+        "Doxy"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hagrid's fourth-year class must raise Blast-Ended Skrewts. What do these creatures do?",
+      "options": [
+        "Shoot sparks from one end",
+        "Sing before sunrise",
+        "Turn invisible when scared",
+        "Hypnotise their owners"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Dementor just passed by. What does Professor Lupin hand you?",
+      "options": [
+        "Chocolate",
+        "Butterbeer",
+        "A lemon drop",
+        "Pumpkin juice"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What happens in a Dementor's Kiss?",
+      "options": [
+        "Your soul is sucked out",
+        "Your memories are erased",
+        "You turn into a Dementor",
+        "Your magic disappears"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Match the dragon: which one did Harry face in the first task?",
+      "options": [
+        "Hungarian Horntail",
+        "Chinese Fireball",
+        "Swedish Short-Snout",
+        "Common Welsh Green"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How did the trio escape from deep inside Gringotts?",
+      "options": [
+        "On a dragon's back",
+        "Through a Floo fireplace",
+        "In a mine cart",
+        "By Portkey"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dazzling dancers cheered for Bulgaria at the Quidditch World Cup. What were they?",
+      "options": [
+        "Veela",
+        "Sirens",
+        "Leprechauns",
+        "Nymphs"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Leprechaun gold is a great gift. It keeps its value forever.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which champion had a Veela for a grandmother?",
+      "options": [
+        "Fleur Delacour",
+        "Viktor Krum",
+        "Cedric Diggory",
+        "Cho Chang"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your shoes are missing. Luna Lovegood blames which mischievous creatures?",
+      "options": [
+        "Nargles",
+        "Wrackspurts",
+        "Gnomes",
+        "Pixies"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Luna and her father dream of finding one rare animal. Which?",
+      "options": [
+        "Crumple-Horned Snorkack",
+        "Blibbering Humdinger",
+        "Hebridean Black",
+        "Long-tailed Fwooper"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Brain feeling fuzzy? Luna says which invisible creature has floated into your ears?",
+      "options": [
+        "Wrackspurt",
+        "Nargle",
+        "Doxy",
+        "Billywig"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Voldemort kept drinking the blood of which animal to stay alive in the first book?",
+      "options": [
+        "Unicorn",
+        "Phoenix",
+        "Dragon",
+        "Hippogriff"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Neville keeps losing Trevor. What is Trevor?",
+      "options": [
+        "A toad",
+        "A rat",
+        "An owl",
+        "A cat"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ginny buys a tiny purple pet from her brothers' joke shop. What is it?",
+      "options": [
+        "A Pygmy Puff",
+        "A Puffskein",
+        "A Kneazle",
+        "A Fizzing Whizbee"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Peeves the Poltergeist is a big part of the books. How many of the eight films is he seen in?",
+      "options": [
+        "None",
+        "One",
+        "Two",
+        "Four"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A ghoul in pyjamas pretends to be which Weasley in the last book?",
+      "options": [
+        "Ron",
+        "Percy",
+        "Ginny",
+        "George"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dead bodies rise from a lake to grab Harry in Half-Blood Prince. What are they called?",
+      "options": [
+        "Inferi",
+        "Dementors",
+        "Lethifolds",
+        "Banshees"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which werewolf bit Remus Lupin as a child?",
+      "options": [
+        "Fenrir Greyback",
+        "Antonin Dolohov",
+        "Walden Macnair",
+        "Corban Yaxley"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order the Triwizard Tournament's challenges",
+      "items": [
+        "Dragons",
+        "Black Lake",
+        "Maze"
+      ],
+      "level": "medium",
+      "labels": [
+        "First task",
+        "Final task"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these threats by the book in which Harry first meets them",
+      "items": [
+        "Basilisk",
+        "Dementors",
+        "Hungarian Horntail",
+        "Inferi"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Neville kills Nagini with what?",
+      "options": [
+        "Gryffindor's sword",
+        "A Basilisk fang",
+        "The Killing Curse",
+        "Hagrid's crossbow"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Hedwig is a female owl in the story.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Hagrid's dog Fang looks scary but is a big coward.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dumbledore's brother runs a pub and is fond of which animals?",
+      "options": [
+        "Goats",
+        "Cats",
+        "Toads",
+        "Owls"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A tiny, hyperactive owl arrives as an apology for a lost rat. What does Ginny name him?",
+      "options": [
+        "Pigwidgeon",
+        "Errol",
+        "Hermes",
+        "Arnold"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Moony, Wormtail, Padfoot and Prongs present their greatest creation. What is it?",
+      "options": [
+        "The Marauder's Map",
+        "The Invisibility Cloak",
+        "The Whomping Willow",
+        "The Knight Bus"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You are done snooping with the Marauder's Map. What do you say to wipe it blank?",
+      "options": [
+        "Mischief managed",
+        "I am up to no good",
+        "Finite Incantatem",
+        "Evanesco"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Put the Marauders in the order they sign their famous map",
+      "items": [
+        "Moony",
+        "Wormtail",
+        "Padfoot",
+        "Prongs"
+      ],
+      "level": "hard",
+      "labels": [
+        "First name",
+        "Last name"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who hands Harry the Marauder's Map?",
+      "options": [
+        "Fred and George",
+        "Remus Lupin",
+        "Sirius Black",
+        "Argus Filch"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Read its name backwards and the secret is out. What does the Mirror of Erised show?",
+      "options": [
+        "What you desire most",
+        "How you will die",
+        "Your true enemy",
+        "Your past mistakes"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dumbledore claims he sees himself in the Mirror of Erised holding what?",
+      "options": [
+        "Woollen socks",
+        "Lemon drops",
+        "The Elder Wand",
+        "A family photo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does Ron see himself holding in the Mirror of Erised, besides the House Cup?",
+      "options": [
+        "The Quidditch Cup",
+        "A pile of gold",
+        "A new wand",
+        "The Triwizard Cup"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How did Hermione attend several classes at the same hour in third year?",
+      "options": [
+        "With a Time-Turner",
+        "With Polyjuice Potion",
+        "With a Pensieve",
+        "With a Doubling Charm"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Neville's glass ball glows red. What is the Remembrall telling him?",
+      "options": [
+        "He has forgotten something",
+        "Someone is lying nearby",
+        "He is in danger",
+        "He is late for class"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Remembrall has one annoying flaw. Which?",
+      "options": [
+        "It never says what you forgot",
+        "It screams until you remember",
+        "It works only at night",
+        "It works only for pure-bloods"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Click, and the street lamps go dark. Who inherits Dumbledore's Deluminator?",
+      "options": [
+        "Ron",
+        "Harry",
+        "Hermione",
+        "Neville"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Too many thoughts in your head? Which stone basin stores them for Dumbledore?",
+      "options": [
+        "The Pensieve",
+        "The Goblet of Fire",
+        "The Foe-Glass",
+        "The Mirror of Erised"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Harry and Cedric grab the Triwizard Cup and land in a graveyard. What had the Cup become?",
+      "options": [
+        "A Portkey",
+        "A Horcrux",
+        "A Time-Turner",
+        "A Vanishing Cabinet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which battered object carried Harry and the Weasleys to the Quidditch World Cup?",
+      "options": [
+        "An old boot",
+        "A rusty kettle",
+        "A torn umbrella",
+        "A flat football"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wand, stone and cloak. Together, what are they called?",
+      "options": [
+        "The Deathly Hallows",
+        "The Horcruxes",
+        "The Founders' relics",
+        "The Triwizard prizes"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the Tale of the Three Brothers, which gift let its owner hide from Death for years?",
+      "options": [
+        "The cloak",
+        "The wand",
+        "The stone",
+        "The ring"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "I open at the close. Where is this message written?",
+      "options": [
+        "On a Golden Snitch",
+        "On the Marauder's Map",
+        "On a Hogwarts gate",
+        "On Lily's gravestone"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was hiding inside the Snitch that Dumbledore left to Harry?",
+      "options": [
+        "The Resurrection Stone",
+        "A piece of the Elder Wand",
+        "A Basilisk fang",
+        "Lily's wedding ring"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "order",
+      "prompt": "Arrange these Horcruxes in the order they were destroyed",
+      "items": [
+        "Diary",
+        "Ring",
+        "Locket",
+        "Cup",
+        "Diadem"
+      ],
+      "level": "medium",
+      "labels": [
+        "First",
+        "Last"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ginny poured out her secrets to a diary, and it wrote back. Whose memory was inside?",
+      "options": [
+        "Tom Riddle",
+        "Salazar Slytherin",
+        "Regulus Black",
+        "Severus Snape"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who destroys Slytherin's locket with the sword?",
+      "options": [
+        "Ron",
+        "Harry",
+        "Hermione",
+        "Neville"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Voldemort's Horcruxes: which of these was never one?",
+      "options": [
+        "Gryffindor's sword",
+        "Hufflepuff's cup",
+        "Ravenclaw's diadem",
+        "Slytherin's locket"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A red envelope starts smoking at breakfast. What does Ron's mum's letter do next?",
+      "options": [
+        "Screams at him",
+        "Explodes with ink",
+        "Turns into a bat",
+        "Bites his fingers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rita Skeeter's pen makes up juicy lies by itself. What is it called?",
+      "options": [
+        "Quick-Quotes Quill",
+        "Self-Correcting Quill",
+        "Auto-Answer Quill",
+        "Spell-Checking Quill"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Miss the train and what do you do? Harry and Ron reached Hogwarts in second year by what?",
+      "options": [
+        "A flying car",
+        "The Knight Bus",
+        "A pair of brooms",
+        "Hagrid's motorbike"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Arthur Weasley's enchanted car was which model?",
+      "options": [
+        "Ford Anglia",
+        "Morris Minor",
+        "Mini Cooper",
+        "Austin Seven"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Stick out your wand hand on a lonely street. Which purple ride turns up?",
+      "options": [
+        "The Knight Bus",
+        "The Hogwarts Express",
+        "A Thestral carriage",
+        "A Ministry car"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Harry's first broom arrives at breakfast in book one. What is it?",
+      "options": [
+        "Nimbus 2000",
+        "Nimbus 2001",
+        "Firebolt",
+        "Cleansweep Seven"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who secretly sent Harry his Firebolt?",
+      "options": [
+        "Sirius Black",
+        "Professor McGonagall",
+        "Remus Lupin",
+        "Dobby"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "It tastes awful, needs a hair, and turns you into someone else. Name the potion.",
+      "options": [
+        "Polyjuice Potion",
+        "Felix Felicis",
+        "Veritaserum",
+        "Amortentia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hermione's Polyjuice disguise goes wrong in second year. What does she turn into?",
+      "options": [
+        "Half cat, half girl",
+        "Half toad, half girl",
+        "Millicent's twin",
+        "A very old lady"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which potion would every cricket fan sip before a World Cup final for pure luck?",
+      "options": [
+        "Felix Felicis",
+        "Veritaserum",
+        "Amortentia",
+        "Draught of Peace"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three drops and your friend spills every secret. What did you slip into the chai?",
+      "options": [
+        "Veritaserum",
+        "Amortentia",
+        "Polyjuice",
+        "Wolfsbane"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Amortentia smells different to everyone. Which smell does Hermione say aloud in class?",
+      "options": [
+        "New parchment",
+        "Broomstick polish",
+        "Treacle tart",
+        "Old leather"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A bezoar can save you from most poisons. Where is it found?",
+      "options": [
+        "In a goat's stomach",
+        "In a dragon's claw",
+        "Under a toad's tongue",
+        "Inside a phoenix egg"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lockhart 'fixes' Harry's broken arm. What actually happens?",
+      "options": [
+        "The bones vanish",
+        "The arm turns to stone",
+        "The arm grows longer",
+        "The bones turn to glass"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What horrid drink regrows missing bones overnight?",
+      "options": [
+        "Skele-Gro",
+        "Pepperup Potion",
+        "Dittany",
+        "Wolfsbane Potion"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How do you open Hagrid's vicious Monster Book of Monsters safely?",
+      "options": [
+        "Stroke its spine",
+        "Tickle its cover",
+        "Read it a poem",
+        "Feed it a biscuit"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Draco sneaks Death Eaters into Hogwarts using a pair of which objects?",
+      "options": [
+        "Vanishing Cabinets",
+        "Two-way mirrors",
+        "Portkeys",
+        "Hands of Glory"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fred and George sell a gadget for eavesdropping through doors. What is it?",
+      "options": [
+        "Extendable Ears",
+        "Decoy Detonators",
+        "Sneakoscopes",
+        "Skiving Snackboxes"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Umbridge's detention quill needs no ink. What does it write with?",
+      "options": [
+        "The student's own blood",
+        "The student's tears",
+        "Invisible magic dye",
+        "Melted silver"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How does Dumbledore's Army secretly share meeting times?",
+      "options": [
+        "Fake gold coins",
+        "Enchanted badges",
+        "Chocolate Frog cards",
+        "Folded paper birds"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Weasley family clock does not tell the time. What does it show?",
+      "options": [
+        "Where each person is",
+        "Who is telling lies",
+        "What is for dinner",
+        "Who needs a bath"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Holly on the outside. What is at the core of Harry's first wand?",
+      "options": [
+        "Phoenix feather",
+        "Dragon heartstring",
+        "Unicorn hair",
+        "Thestral tail hair"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "order",
+      "prompt": "From smallest to largest, arrange the wizarding coins",
+      "items": [
+        "Knut",
+        "Sickle",
+        "Galleon"
+      ],
+      "level": "medium",
+      "labels": [
+        "Smallest value",
+        "Largest value"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Harry reaches the Philosopher's Stone past these obstacles. Order them",
+      "items": [
+        "Three-headed dog",
+        "Devil's Snare",
+        "Flying keys",
+        "Giant chess game"
+      ],
+      "level": "hard",
+      "labels": [
+        "First",
+        "Last"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hermione starts S.P.E.W. to win rights for whom?",
+      "options": [
+        "House-elves",
+        "Goblins",
+        "Werewolves",
+        "Centaurs"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dumbledore tries a Bertie Bott's bean in the hospital wing. Which unlucky flavour does he get?",
+      "options": [
+        "Earwax",
+        "Vomit",
+        "Bogey",
+        "Soap"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Nicolas Flamel, linked to the Philosopher's Stone, was a real person in history.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Harry's Invisibility Cloak once belonged to his father, James.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Sword of Gryffindor can destroy Horcruxes because it was dipped in unicorn blood.",
+      "answer": false,
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Harry uses the Elder Wand to repair his own broken wand in the last book.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Floo powder works best when you throw it over a flying broom.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In the books, the Philosopher's Stone can turn metal into gold.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cat on a wall all day, strict bun by night. Which Hogwarts professor?",
+      "options": [
+        "Minerva McGonagall",
+        "Pomona Sprout",
+        "Sybill Trelawney",
+        "Rolanda Hooch"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pink cardigans, kitten plates and a sugary little cough. Who is she?",
+      "options": [
+        "Dolores Umbridge",
+        "Rita Skeeter",
+        "Petunia Dursley",
+        "Sybill Trelawney"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Hogwarts teacher died, then simply turned up to teach the next morning?",
+      "options": [
+        "Professor Binns",
+        "Professor Quirrell",
+        "Professor Flitwick",
+        "Professor Kettleburn"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who hides a second face beneath a purple turban?",
+      "options": [
+        "Quirrell",
+        "Lockhart",
+        "Slughorn",
+        "Karkaroff"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gilderoy Lockhart's talent was one spell. What did it do?",
+      "options": [
+        "Erased memories",
+        "Changed faces",
+        "Forced the truth",
+        "Copied handwriting"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Turn to page 394' is a classic line by which teacher?",
+      "options": [
+        "Severus Snape",
+        "Remus Lupin",
+        "Minerva McGonagall",
+        "Alastor Moody"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was Lupin's class about on the day Snape took over and demanded page 394?",
+      "options": [
+        "Werewolves",
+        "Boggarts",
+        "Dementors",
+        "Vampires"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Crystallised pineapple is the surest bribe for which professor?",
+      "options": [
+        "Horace Slughorn",
+        "Filius Flitwick",
+        "Albus Dumbledore",
+        "Pomona Sprout"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How does Professor Slughorn disguise himself when Dumbledore and Harry visit?",
+      "options": [
+        "As an armchair",
+        "As a grandfather clock",
+        "As a piano",
+        "As a rolled-up carpet"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Mad-Eye Moody who taught Harry in his fourth year was really whom?",
+      "options": [
+        "Barty Crouch Jr",
+        "Peter Pettigrew",
+        "Igor Karkaroff",
+        "Ludo Bagman"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Trelawney's prophecy about Harry and Voldemort was made during what?",
+      "options": [
+        "Her job interview",
+        "A Divination exam",
+        "The Yule Ball",
+        "A staff meeting"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Where did Dumbledore first hear Trelawney's prophecy about the Dark Lord?",
+      "options": [
+        "The Hog's Head",
+        "The Leaky Cauldron",
+        "The Three Broomsticks",
+        "Madam Puddifoot's"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which centaur becomes a Hogwarts teacher?",
+      "options": [
+        "Firenze",
+        "Bane",
+        "Ronan",
+        "Magorian"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hagrid takes over which subject in Harry's third year?",
+      "options": [
+        "Care of Magical Creatures",
+        "Herbology",
+        "Defence Against the Dark Arts",
+        "Ancient Runes"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Earmuffs on! Whose class makes you repot screaming plants?",
+      "options": [
+        "Professor Sprout",
+        "Professor Sinistra",
+        "Professor Vector",
+        "Professor Burbage"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before teaching, which tiny professor was a duelling champion?",
+      "options": [
+        "Filius Flitwick",
+        "Cuthbert Binns",
+        "Horace Slughorn",
+        "Silvanus Kettleburn"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Professor Vector teaches the subject Hermione adores. Which one?",
+      "options": [
+        "Arithmancy",
+        "Ancient Runes",
+        "Muggle Studies",
+        "Astronomy"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At midnight, telescope ready, you are in whose class?",
+      "options": [
+        "Professor Sinistra",
+        "Professor Vector",
+        "Professor Hooch",
+        "Professor Babbling"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Snape finally gets the Defence Against the Dark Arts job in which book?",
+      "options": [
+        "Half-Blood Prince",
+        "Order of the Phoenix",
+        "Goblet of Fire",
+        "Deathly Hallows"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order Harry's Defence teachers, earliest first",
+      "items": [
+        "Quirrell",
+        "Lockhart",
+        "Lupin",
+        "Umbridge"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Professor Snape is the head of Slytherin when Harry starts school.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who is the grumpy Hogwarts caretaker with a nosy cat?",
+      "options": [
+        "Argus Filch",
+        "Rubeus Hagrid",
+        "Mundungus Fletcher",
+        "Aberforth Dumbledore"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Filch's big secret is that he cannot do magic. What is the word for him?",
+      "options": [
+        "Squib",
+        "Muggle",
+        "Half-blood",
+        "Animagus"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cat-loving neighbour of the Dursleys was quietly keeping an eye on Harry?",
+      "options": [
+        "Arabella Figg",
+        "Bathilda Bagshot",
+        "Marge Dursley",
+        "Augusta Longbottom"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Madam Pince would throw you out for eating a chocolate. Where are you?",
+      "options": [
+        "Hogwarts library",
+        "Hospital wing",
+        "Honeydukes",
+        "Great Hall"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Broken bones, missing bones, petrified friends. Who treats them all at Hogwarts?",
+      "options": [
+        "Madam Pomfrey",
+        "Madam Hooch",
+        "Madam Pince",
+        "Madam Rosmerta"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Umbridge takes which grand new title after pushing her way into Hogwarts?",
+      "options": [
+        "High Inquisitor",
+        "Chief Examiner",
+        "Grand Sorceress",
+        "Supreme Governor"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do Umbridge's detention lines get written in?",
+      "options": [
+        "The student's own blood",
+        "Invisible ink",
+        "Dragon's blood",
+        "Melted wax"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which teacher is held above Voldemort's dinner table as Deathly Hallows opens?",
+      "options": [
+        "Charity Burbage",
+        "Aurora Sinistra",
+        "Septima Vector",
+        "Pomona Sprout"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Carrow siblings at Hogwarts are called Amycus and who?",
+      "options": [
+        "Alecto",
+        "Bellatrix",
+        "Narcissa",
+        "Andromeda"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Professor McGonagall was in Ravenclaw when she studied at Hogwarts.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Dumbledore was teaching Potions when he first met Tom Riddle.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which subject did Dumbledore teach before he became headmaster?",
+      "options": [
+        "Transfiguration",
+        "Charms",
+        "Potions",
+        "History of Magic"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Headmaster Dippet ran Hogwarts when which student was at school?",
+      "options": [
+        "Tom Riddle",
+        "Lily Evans",
+        "Sirius Black",
+        "Gilderoy Lockhart"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How is Sirius Black related to Harry?",
+      "options": [
+        "Godfather",
+        "Uncle",
+        "Cousin",
+        "Stepfather"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sirius Black and Bellatrix Lestrange are related how?",
+      "options": [
+        "Cousins",
+        "Siblings",
+        "Uncle and niece",
+        "Former spouses"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bellatrix is whose aunt?",
+      "options": [
+        "Draco Malfoy",
+        "Neville Longbottom",
+        "Tom Riddle",
+        "Pansy Parkinson"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tonks and Draco have never had a family dinner, but they are what?",
+      "options": [
+        "First cousins",
+        "Half-siblings",
+        "Aunt and nephew",
+        "Second cousins once removed"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Narcissa, Bellatrix and which third Black sister, cut off for marrying a Muggle-born?",
+      "options": [
+        "Andromeda",
+        "Walburga",
+        "Druella",
+        "Merope"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Teddy, the baby born during Deathly Hallows, is the son of Tonks and whom?",
+      "options": [
+        "Remus Lupin",
+        "Bill Weasley",
+        "Charlie Weasley",
+        "Kingsley Shacklebolt"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who becomes godfather to Teddy Lupin?",
+      "options": [
+        "Harry Potter",
+        "Ron Weasley",
+        "Bill Weasley",
+        "Neville Longbottom"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Petunia Dursley is what to Harry?",
+      "options": [
+        "His mother's sister",
+        "His father's sister",
+        "His mother's cousin",
+        "His father's cousin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Aunt Marge, who floats away like a balloon, is whose sister?",
+      "options": [
+        "Vernon Dursley",
+        "Petunia Dursley",
+        "James Potter",
+        "Lily Potter"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Voldemort's mother belonged to which fallen pure-blood family?",
+      "options": [
+        "Gaunt",
+        "Lestrange",
+        "Black",
+        "Rosier"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How did Merope Gaunt probably win over the handsome Tom Riddle Senior?",
+      "options": [
+        "A love potion",
+        "A Confundus Charm",
+        "A Time-Turner",
+        "A family curse"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Aunt Petunia never knew magic existed until Harry got his letter.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fleur Delacour marries which Weasley brother?",
+      "options": [
+        "Bill",
+        "Charlie",
+        "Percy",
+        "George"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Weasley brother would rather have dragons than a desk job?",
+      "options": [
+        "Charlie",
+        "Bill",
+        "Percy",
+        "Fred"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these Weasleys by age, oldest first",
+      "items": [
+        "Bill",
+        "Charlie",
+        "Percy",
+        "Ron",
+        "Ginny"
+      ],
+      "level": "medium",
+      "labels": [
+        "Oldest",
+        "Youngest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Weasley is the only girl among the seven children?",
+      "options": [
+        "Ginny",
+        "Molly",
+        "Fleur",
+        "Muriel"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Weasley fell out with his family over loyalty to the Ministry?",
+      "options": [
+        "Percy",
+        "Bill",
+        "George",
+        "Charlie"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Molly Weasley's maiden name was what?",
+      "options": [
+        "Prewett",
+        "Longbottom",
+        "Bones",
+        "McKinnon"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Neville was brought up mainly by whom?",
+      "options": [
+        "His grandmother",
+        "His aunt",
+        "His uncle",
+        "His elder brother"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which wizard almost had Harry's destiny, as he fitted the same prophecy?",
+      "options": [
+        "Neville Longbottom",
+        "Draco Malfoy",
+        "Ron Weasley",
+        "Cedric Diggory"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Neville's parents are in which place?",
+      "options": [
+        "St Mungo's Hospital",
+        "Azkaban",
+        "Godric's Hollow graveyard",
+        "Nurmengard"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The gruff barman of the Hog's Head is whose brother?",
+      "options": [
+        "Albus Dumbledore",
+        "Severus Snape",
+        "Rubeus Hagrid",
+        "Cornelius Fudge"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dumbledore's younger sister, lost in a tragic duel, was named what?",
+      "options": [
+        "Ariana",
+        "Kendra",
+        "Honoria",
+        "Elladora"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Harry and Ginny's second son carries the names of which two headmasters?",
+      "options": [
+        "Dumbledore and Snape",
+        "Dumbledore and Dippet",
+        "Snape and McGonagall",
+        "Dippet and Black"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Harry's daughter is named after Lily and which friend?",
+      "options": [
+        "Luna",
+        "Hermione",
+        "Molly",
+        "Minerva"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rose and Hugo are the children of whom?",
+      "options": [
+        "Ron and Hermione",
+        "Harry and Ginny",
+        "Bill and Fleur",
+        "George and Angelina"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Luna's father Xenophilius edits which offbeat magazine?",
+      "options": [
+        "The Quibbler",
+        "Witch Weekly",
+        "The Daily Prophet",
+        "Transfiguration Today"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do Hermione's Muggle parents do for a living?",
+      "options": [
+        "Dentists",
+        "Teachers",
+        "Lawyers",
+        "Pharmacists"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hagrid's giant half-brother, hidden in the Forbidden Forest, is called what?",
+      "options": [
+        "Grawp",
+        "Golgomath",
+        "Karkus",
+        "Aragog"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hagrid is half giant. Which of his parents was the giant?",
+      "options": [
+        "His mother",
+        "His father",
+        "His grandfather",
+        "His grandmother"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Harry is distantly related to Voldemort through which family of brothers?",
+      "options": [
+        "The Peverells",
+        "The Prewetts",
+        "The Lestranges",
+        "The Creeveys"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who are the twins that Harry and Ron take to the Yule Ball?",
+      "options": [
+        "Parvati and Padma",
+        "Hestia and Flora",
+        "Lavender and Pansy",
+        "Hannah and Susan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which platform do you need for the Hogwarts Express?",
+      "options": [
+        "9¾",
+        "7½",
+        "10¾",
+        "8½"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Hogwarts Express leaves from which London station?",
+      "options": [
+        "King's Cross",
+        "Paddington",
+        "Euston",
+        "Victoria"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The film's flying car whizzes past a curved Scottish viaduct. Its name?",
+      "options": [
+        "Glenfinnan",
+        "Ribblehead",
+        "Forth",
+        "Pontcysyllte"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which tree wrecks Ron and Harry's flying car?",
+      "options": [
+        "Whomping Willow",
+        "Elder Tree",
+        "Mandrake Tree",
+        "Wiggentree"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A secret tunnel under the Whomping Willow comes out where?",
+      "options": [
+        "The Shrieking Shack",
+        "Honeydukes cellar",
+        "The Hog's Head",
+        "Hagrid's hut"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A tunnel behind the one-eyed witch statue is perfect for sweet lovers. Why?",
+      "options": [
+        "It leads to Honeydukes",
+        "It leads to the kitchens",
+        "It opens at Zonko's",
+        "It opens into Slughorn's office"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Want a midnight snack at Hogwarts? You enter the kitchens by tickling a painted what?",
+      "options": [
+        "Pear",
+        "Cat",
+        "Knight",
+        "Troll"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hogwarts kitchens are closest to which house common room?",
+      "options": [
+        "Hufflepuff",
+        "Ravenclaw",
+        "Gryffindor",
+        "Slytherin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You must solve a riddle, not say a password, to enter which common room?",
+      "options": [
+        "Ravenclaw",
+        "Hufflepuff",
+        "Slytherin",
+        "Gryffindor"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Greenish light and a lake overhead. Whose common room is this?",
+      "options": [
+        "Slytherin",
+        "Hufflepuff",
+        "Ravenclaw",
+        "Gryffindor"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose portrait guards Gryffindor Tower and demands a password?",
+      "options": [
+        "The Fat Lady",
+        "Sir Cadogan",
+        "Phineas Nigellus",
+        "Violet"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which mad little knight fills in when the Fat Lady's portrait is slashed?",
+      "options": [
+        "Sir Cadogan",
+        "Sir Nicholas",
+        "Sir Patrick",
+        "Sir Godric"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Moaning Myrtle's bathroom hides the way into which place?",
+      "options": [
+        "Chamber of Secrets",
+        "Room of Requirement",
+        "Shrieking Shack",
+        "Astronomy Tower"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Walk past it three times thinking hard about your need. What appears?",
+      "options": [
+        "Room of Requirement",
+        "Chamber of Secrets",
+        "Mirror of Erised",
+        "Platform Nine and Three-Quarters"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dumbledore's Army trained in which spot?",
+      "options": [
+        "Room of Requirement",
+        "The Shrieking Shack",
+        "The Forbidden Forest",
+        "Trophy Room"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tap the right brick behind the Leaky Cauldron and where do you go?",
+      "options": [
+        "Diagon Alley",
+        "Knockturn Alley",
+        "Hogsmeade",
+        "Godric's Hollow"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A slip of the tongue in the fireplace takes Harry to which shop?",
+      "options": [
+        "Borgin and Burkes",
+        "Flourish and Blotts",
+        "Ollivanders",
+        "Eeylops Owl Emporium"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "School robes are bought from Madam who?",
+      "options": [
+        "Malkin",
+        "Rosmerta",
+        "Puddifoot",
+        "Pince"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Paper confetti, pink frills and couples everywhere. Where did Harry take Cho in Hogsmeade?",
+      "options": [
+        "Madam Puddifoot's",
+        "The Three Broomsticks",
+        "Honeydukes",
+        "The Hog's Head"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Weasleys' Wizard Wheezes got its start-up money from where?",
+      "options": [
+        "Harry's Triwizard winnings",
+        "A Gringotts loan",
+        "Sirius Black's vault",
+        "Ludo Bagman's debts"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Weasleys' Wizard Wheezes stands at which Diagon Alley number?",
+      "options": [
+        "93",
+        "12",
+        "4",
+        "713"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Number Four, Privet Drive is whose address?",
+      "options": [
+        "The Dursleys",
+        "The Weasleys",
+        "The Blacks",
+        "The Malfoys"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Order of the Phoenix hides at 12 Grimmauld Place. Whose family home is it?",
+      "options": [
+        "Sirius Black's",
+        "Remus Lupin's",
+        "Alastor Moody's",
+        "Albus Dumbledore's"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A crooked, stacked-up house near Ottery St Catchpole. Which family lives in it?",
+      "options": [
+        "The Weasleys",
+        "The Lovegoods",
+        "The Diggorys",
+        "The Longbottoms"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dobby is buried beside which seaside home?",
+      "options": [
+        "Shell Cottage",
+        "Spinner's End",
+        "The Burrow",
+        "Malfoy Manor"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Snape's gloomy house is on which street?",
+      "options": [
+        "Spinner's End",
+        "Privet Drive",
+        "Magnolia Crescent",
+        "Knockturn Alley"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In which village were Harry's parents living when Voldemort found them?",
+      "options": [
+        "Godric's Hollow",
+        "Little Hangleton",
+        "Hogsmeade",
+        "Little Whinging"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Voldemort gets his body back in the graveyard of which village?",
+      "options": [
+        "Little Hangleton",
+        "Godric's Hollow",
+        "Ottery St Catchpole",
+        "Hogsmeade"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which prison was built by Grindelwald, only to hold him in the end?",
+      "options": [
+        "Nurmengard",
+        "Azkaban",
+        "Durmstrang",
+        "Ilvermorny"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A red phone box in London is the visitors' entrance to what?",
+      "options": [
+        "The Ministry of Magic",
+        "Diagon Alley",
+        "St Mungo's Hospital",
+        "Gringotts Bank"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "St Mungo's Hospital hides behind which kind of building?",
+      "options": [
+        "A closed department store",
+        "An empty theatre",
+        "An old railway shed",
+        "A disused church"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dumbledore has a scar shaped like a map of what?",
+      "options": [
+        "The London Underground",
+        "The Hogwarts grounds",
+        "The British Isles",
+        "Diagon Alley"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hogsmeade trips need a signed form. From which year can students go?",
+      "options": [
+        "Third",
+        "Second",
+        "Fourth",
+        "Fifth"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "To a Muggle passing by, Hogwarts looks like a grand country hotel.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Hogsmeade is said to be the only all-wizarding village in Britain.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In the books, Hogwarts has a girls' staircase that turns into a slide when boys try to climb it.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Students can Apparate freely inside Hogwarts once they pass the test.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gringotts Bank is run mainly by which beings?",
+      "options": [
+        "Goblins",
+        "House-elves",
+        "Centaurs",
+        "Trolls"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order Harry's homes and hideouts, first to last",
+      "items": [
+        "Cupboard under the stairs",
+        "Gryffindor Tower",
+        "12 Grimmauld Place",
+        "Shell Cottage"
+      ],
+      "level": "hard",
+      "labels": [
+        "First",
+        "Last"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which poltergeist torments Hogwarts in the books but never made the final films?",
+      "options": [
+        "Peeves",
+        "The Bloody Baron",
+        "Nearly Headless Nick",
+        "The Fat Friar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Books: Ravenclaw and Gryffindor. Films: both Gryffindor. Which twins?",
+      "options": [
+        "The Patils",
+        "The Weasleys",
+        "The Carrows",
+        "The Creeveys"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the book, who gives Harry gillyweed for the second Triwizard task?",
+      "options": [
+        "Dobby",
+        "Neville",
+        "Cedric",
+        "Moaning Myrtle"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the Goblet of Fire film, who gives Harry the gillyweed?",
+      "options": [
+        "Neville",
+        "Dobby",
+        "Hermione",
+        "Cedric"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Harry repairs his old holly wand with the Elder Wand in the book. What about the film?",
+      "options": [
+        "He just snaps the Elder Wand",
+        "He buries the Elder Wand",
+        "He gives it to Ron",
+        "He puts it in a museum"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What colour are Harry's eyes in the books, though not in the films?",
+      "options": [
+        "Green",
+        "Brown",
+        "Grey",
+        "Hazel"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hermione's Yule Ball gown is pink on screen. What colour is it in the book?",
+      "options": [
+        "Periwinkle blue",
+        "Emerald green",
+        "Scarlet",
+        "Golden yellow"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hermione's elf rights campaign was left out of the films. What was it called?",
+      "options": [
+        "S.P.E.W.",
+        "O.W.L.",
+        "N.E.W.T.",
+        "E.L.F."
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which house-elf, sacked by Mr Crouch, appears in the books but not the films?",
+      "options": [
+        "Winky",
+        "Kreacher",
+        "Hokey",
+        "Dobby"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the Half-Blood Prince film, Death Eaters burn down which home, a scene not in the book?",
+      "options": [
+        "The Burrow",
+        "Hagrid's hut",
+        "Shell Cottage",
+        "The Lovegood house"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Moony, Wormtail, Padfoot, Prongs. Who was NOT one of these four mapmakers?",
+      "options": [
+        "Severus Snape",
+        "James Potter",
+        "Peter Pettigrew",
+        "Remus Lupin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The third film never explains which fact about the Marauders' Map?",
+      "options": [
+        "Who made it",
+        "How to open it",
+        "How to wipe it",
+        "What it shows"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Did you put your name in the Goblet of Fire?' How does book Dumbledore ask it?",
+      "options": [
+        "Calmly",
+        "Shouting",
+        "In tears",
+        "While laughing"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the last film, Voldemort's body breaks into flakes. What happens in the book?",
+      "options": [
+        "He falls like an ordinary man",
+        "He turns into a snake",
+        "He burns to ash",
+        "He is dragged off by Dementors"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ron's sacrifice wins which life-size game in the first story?",
+      "options": [
+        "Chess",
+        "Gobstones",
+        "Exploding Snap",
+        "Draughts"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the first book, Snape's test guarding the Stone was a logic puzzle. Who solved it?",
+      "options": [
+        "Hermione",
+        "Harry",
+        "Ron",
+        "Neville"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the first book, which boy joins Harry for the Forbidden Forest detention? In the film it is Ron.",
+      "options": [
+        "Neville",
+        "Seamus",
+        "Dean",
+        "Percy"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first film's boa constrictor escape happens at a zoo on whose birthday?",
+      "options": [
+        "Dudley's",
+        "Harry's",
+        "Uncle Vernon's",
+        "Piers Polkiss's"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which actor played Dumbledore in the first two films?",
+      "options": [
+        "Richard Harris",
+        "Michael Gambon",
+        "Ian McKellen",
+        "Jim Broadbent"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Michael Gambon first wore Dumbledore's beard in which film?",
+      "options": [
+        "Prisoner of Azkaban",
+        "Goblet of Fire",
+        "Chamber of Secrets",
+        "Order of the Phoenix"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Harry's Patronus and his father's Animagus form are the same animal.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "He was Hans Gruber in Die Hard before he taught Potions. Who?",
+      "options": [
+        "Alan Rickman",
+        "Gary Oldman",
+        "Ralph Fiennes",
+        "Jason Isaacs"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before haunting Gotham as Batman, Robert Pattinson played which champion?",
+      "options": [
+        "Cedric Diggory",
+        "Viktor Krum",
+        "Oliver Wood",
+        "Roger Davies"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Commissioner Gordon in The Dark Knight is played by which Harry Potter actor?",
+      "options": [
+        "Gary Oldman",
+        "David Thewlis",
+        "Timothy Spall",
+        "Brendan Gleeson"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Doctor Who fans know him as the Tenth Doctor. Which Potter villain did he play?",
+      "options": [
+        "Barty Crouch Jr",
+        "Lucius Malfoy",
+        "Igor Karkaroff",
+        "Fenrir Greyback"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Queen Elizabeth II in The Crown, and which Hogwarts teacher on screen?",
+      "options": [
+        "Dolores Umbridge",
+        "Sybill Trelawney",
+        "Pomona Sprout",
+        "Minerva McGonagall"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "One actor played both Professor Flitwick and Griphook in the final films. Who?",
+      "options": [
+        "Warwick Davis",
+        "Verne Troyer",
+        "Toby Jones",
+        "Timothy Spall"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Emma Thompson, of Sense and Sensibility, plays which dreamy professor?",
+      "options": [
+        "Trelawney",
+        "Sprout",
+        "Hooch",
+        "Grubbly-Plank"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Domhnall Gleeson plays Bill Weasley. Which character does his real father play?",
+      "options": [
+        "Mad-Eye Moody",
+        "Arthur Weasley",
+        "Cornelius Fudge",
+        "Horace Slughorn"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bonnie Wright's character ends up marrying which co-star's character?",
+      "options": [
+        "Daniel Radcliffe",
+        "Rupert Grint",
+        "Matthew Lewis",
+        "Tom Felton"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which director made the first two Harry Potter films, after Home Alone?",
+      "options": [
+        "Chris Columbus",
+        "David Yates",
+        "Mike Newell",
+        "Alfonso Cuarón"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Prisoner of Azkaban's director later won an Oscar for Gravity. Who?",
+      "options": [
+        "Alfonso Cuarón",
+        "Guillermo del Toro",
+        "Mike Newell",
+        "Alejandro G. Iñárritu"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these films by release, earliest first",
+      "items": [
+        "Chamber of Secrets",
+        "Goblet of Fire",
+        "Half-Blood Prince",
+        "Deathly Hallows Part 2"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which book was split into two films?",
+      "options": [
+        "Deathly Hallows",
+        "Order of the Phoenix",
+        "Goblet of Fire",
+        "Half-Blood Prince"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The longest book of the seven is which one?",
+      "options": [
+        "Order of the Phoenix",
+        "Deathly Hallows",
+        "Goblet of Fire",
+        "Half-Blood Prince"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Voldemort does not appear in person in which book?",
+      "options": [
+        "Prisoner of Azkaban",
+        "Goblet of Fire",
+        "Philosopher's Stone",
+        "Order of the Phoenix"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "American readers got the Sorcerer's Stone. What did Indian readers get?",
+      "options": [
+        "The Philosopher's Stone",
+        "The Alchemist's Stone",
+        "The Wizard's Stone",
+        "The Magician's Stone"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Hindi, the first Harry Potter book carries which mythical stone in its title?",
+      "options": [
+        "Paras Patthar",
+        "Nagmani",
+        "Kohinoor",
+        "Chintamani"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Hindi books work Garuda into the name of which Hogwarts house?",
+      "options": [
+        "Gryffindor",
+        "Ravenclaw",
+        "Slytherin",
+        "Hufflepuff"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A 2007 Durga Puja pandal modelled on Hogwarts caused a legal fuss in which city?",
+      "options": [
+        "Kolkata",
+        "Mumbai",
+        "Guwahati",
+        "Patna"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Voldemort's snake has a name that echoes the Sanskrit for a female serpent. What is it?",
+      "options": [
+        "Nagini",
+        "Vasuki",
+        "Manasa",
+        "Takshaka"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many players does one Quidditch team put in the air?",
+      "options": [
+        "7",
+        "6",
+        "9",
+        "11"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which ball ends a Quidditch match once caught?",
+      "options": [
+        "Golden Snitch",
+        "Quaffle",
+        "Bludger",
+        "Remembrall"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Catching the Snitch adds how many points?",
+      "options": [
+        "150",
+        "100",
+        "50",
+        "200"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Put the Quaffle through a hoop. How many points is that?",
+      "options": [
+        "10",
+        "5",
+        "20",
+        "15"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Sorting Hat places Harry in Gryffindor without a moment's doubt.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many Chasers are in a Quidditch side?",
+      "options": [
+        "3",
+        "2",
+        "4",
+        "1"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cricket has a bat for the ball. Which Quidditch player carries a bat for Bludgers?",
+      "options": [
+        "Beater",
+        "Keeper",
+        "Chaser",
+        "Seeker"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A wicketkeeper would feel at home in which Quidditch position?",
+      "options": [
+        "Keeper",
+        "Beater",
+        "Seeker",
+        "Chaser"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fred and George Weasley play in which Quidditch position?",
+      "options": [
+        "Beaters",
+        "Chasers",
+        "Seekers",
+        "Keepers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ginny Weasley turns professional with which all-witch Quidditch team?",
+      "options": [
+        "Holyhead Harpies",
+        "Chudley Cannons",
+        "Puddlemere United",
+        "Appleby Arrows"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ron loyally supports which hopeless orange-clad team?",
+      "options": [
+        "Chudley Cannons",
+        "Wimbourne Wasps",
+        "Montrose Magpies",
+        "Tutshill Tornados"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Oliver Wood leaves school and joins which Quidditch club?",
+      "options": [
+        "Puddlemere United",
+        "Chudley Cannons",
+        "Montrose Magpies",
+        "Falmouth Falcons"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Viktor Krum plays Quidditch for which country?",
+      "options": [
+        "Bulgaria",
+        "Romania",
+        "Russia",
+        "Hungary"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who won the 1994 Quidditch World Cup final, despite Krum getting the Snitch?",
+      "options": [
+        "Ireland",
+        "Bulgaria",
+        "England",
+        "Peru"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bulgaria brought Veela to the World Cup. What did Ireland bring?",
+      "options": [
+        "Leprechauns",
+        "Pixies",
+        "Banshees",
+        "Fairies"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Harry catches his very first Snitch in an odd way. How?",
+      "options": [
+        "In his mouth",
+        "In his hood",
+        "With his feet",
+        "Up his sleeve"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who bewitches Harry's broom during his first Quidditch match?",
+      "options": [
+        "Quirrell",
+        "Snape",
+        "Lucius Malfoy",
+        "Marcus Flint"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Harry's first racing broom was which model?",
+      "options": [
+        "Nimbus 2000",
+        "Firebolt",
+        "Cleansweep Seven",
+        "Comet 260"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lucius Malfoy buys the whole Slytherin team which brooms?",
+      "options": [
+        "Nimbus 2001",
+        "Firebolt",
+        "Nimbus 2000",
+        "Comet 260"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What wrecks Harry's Nimbus 2000 after it blows away mid-match?",
+      "options": [
+        "Whomping Willow",
+        "A Bludger",
+        "The giant squid",
+        "A Dementor"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these brooms by when Harry's world first shows them",
+      "items": [
+        "Nimbus 2000",
+        "Nimbus 2001",
+        "Firebolt"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Madam Hooch does what at Hogwarts?",
+      "options": [
+        "Teaches flying",
+        "Runs the library",
+        "Heals injuries",
+        "Guards the kitchens"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose cheeky match commentary keeps getting told off by McGonagall?",
+      "options": [
+        "Lee Jordan",
+        "Seamus Finnigan",
+        "Dean Thomas",
+        "Colin Creevey"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which dreamy Ravenclaw gives a gloriously off-topic Quidditch commentary?",
+      "options": [
+        "Luna Lovegood",
+        "Cho Chang",
+        "Padma Patil",
+        "Marietta Edgecombe"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gryffindor's captain when Harry first joins the team is who?",
+      "options": [
+        "Oliver Wood",
+        "Angelina Johnson",
+        "Charlie Weasley",
+        "Katie Bell"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "After Oliver Wood leaves, who becomes Gryffindor captain in Harry's fifth year?",
+      "options": [
+        "Angelina Johnson",
+        "Katie Bell",
+        "Alicia Spinnet",
+        "Fred Weasley"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Weasley is our King' began as what?",
+      "options": [
+        "A Slytherin taunt",
+        "A Gryffindor cheer",
+        "A Weasley lullaby",
+        "A Hufflepuff joke"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose jinxed Bludger breaks Harry's arm in his second year?",
+      "options": [
+        "Dobby's",
+        "Draco Malfoy's",
+        "Tom Riddle's",
+        "Lockhart's"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lockhart tries to fix Harry's broken arm. What goes wrong?",
+      "options": [
+        "The bones vanish",
+        "It turns purple",
+        "It grows feathers",
+        "It bends backwards"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which potion painfully regrows missing bones?",
+      "options": [
+        "Skele-Gro",
+        "Pepperup Potion",
+        "Wolfsbane Potion",
+        "Felix Felicis"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A Quidditch match can end with the team that caught the Snitch losing.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In Quidditch lore, a match has no set time limit and one is said to have lasted months.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Harry was the youngest house Quidditch player in about a century.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Neville Longbottom plays Keeper for Gryffindor in the sixth book.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Real people play a version of Quidditch on foot, holding a broom. Its newer official name?",
+      "options": [
+        "Quadball",
+        "Broomball",
+        "Hoopball",
+        "Snitchball"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'I open at the close' is engraved on which object?",
+      "options": [
+        "The first Snitch Harry caught",
+        "Slytherin's locket",
+        "The Deluminator",
+        "The Marauder's Map"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was hidden inside the Snitch that Dumbledore left Harry?",
+      "options": [
+        "Resurrection Stone",
+        "Horcrux fragment",
+        "Philosopher's Stone",
+        "A basilisk fang"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dumbledore's will leaves Ron which light-stealing gadget?",
+      "options": [
+        "Deluminator",
+        "Sneakoscope",
+        "Remembrall",
+        "Pensieve"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hermione inherits which storybook from Dumbledore?",
+      "options": [
+        "The Tales of Beedle the Bard",
+        "Hogwarts: A History",
+        "Quidditch Through the Ages",
+        "Fantastic Beasts"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Read 'Erised' backwards. What does that mirror show you?",
+      "options": [
+        "Desire",
+        "Destiny",
+        "Death",
+        "Danger"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which object lets Hermione attend several classes at once?",
+      "options": [
+        "Time-Turner",
+        "Portkey",
+        "Pensieve",
+        "Remembrall"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Swirl in a silvery memory and dive in. What is this stone basin?",
+      "options": [
+        "Pensieve",
+        "Foe-Glass",
+        "Sneakoscope",
+        "Goblet of Fire"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An old boot at the World Cup and a trophy in the maze were both what?",
+      "options": [
+        "Portkeys",
+        "Horcruxes",
+        "Sneakoscopes",
+        "Decoys"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Neville's glass ball fills with red smoke. What is it telling him?",
+      "options": [
+        "He forgot something",
+        "Someone is lying",
+        "Danger is near",
+        "He is late"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the one that is NOT a Deathly Hallow",
+      "options": [
+        "Sorting Hat",
+        "Elder Wand",
+        "Resurrection Stone",
+        "Invisibility Cloak"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the one that was never a Horcrux",
+      "options": [
+        "Gryffindor's sword",
+        "Hufflepuff's cup",
+        "Ravenclaw's diadem",
+        "Slytherin's locket"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Neville destroys which Horcrux?",
+      "options": [
+        "Nagini",
+        "The diadem",
+        "The locket",
+        "The ring"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who stabs Hufflepuff's cup with a basilisk fang?",
+      "options": [
+        "Hermione",
+        "Ron",
+        "Harry",
+        "Neville"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ron uses which weapon to destroy the locket?",
+      "options": [
+        "Gryffindor's sword",
+        "Basilisk fang",
+        "Fiendfyre",
+        "The Elder Wand"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order the destruction of these Horcruxes, first to last",
+      "items": [
+        "Riddle's diary",
+        "Gaunt ring",
+        "Slytherin's locket",
+        "Hufflepuff's cup",
+        "Nagini"
+      ],
+      "level": "hard",
+      "labels": [
+        "First",
+        "Last"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "The note inside the fake locket was signed R.A.B. Who was that?",
+      "options": [
+        "Regulus Black",
+        "Rodolphus Lestrange",
+        "Rabastan Lestrange",
+        "Rufus Scrimgeour"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hermione's tiny beaded bag holds a tent, books and even a portrait. Why?",
+      "options": [
+        "Undetectable Extension Charm",
+        "Shrinking Solution",
+        "Vanishing Spell",
+        "A Time-Turner inside"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Harry's and Voldemort's wands both contain feathers from whom?",
+      "options": [
+        "Fawkes",
+        "Buckbeak",
+        "Hedwig",
+        "A Thestral"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dumbledore's Army members get secret meeting times from fake what?",
+      "options": [
+        "Coins",
+        "Quills",
+        "Badges",
+        "Chocolate Frog cards"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which family clock shows where people are, not the time?",
+      "options": [
+        "The Weasleys'",
+        "The Malfoys'",
+        "The Blacks'",
+        "The Lovegoods'"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Howlers arrive in what form?",
+      "options": [
+        "A red envelope",
+        "A black feather",
+        "A talking portrait",
+        "A green flame"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ron gets a Howler after the flying car crash. Whose voice booms out of it?",
+      "options": [
+        "Molly Weasley",
+        "Arthur Weasley",
+        "Minerva McGonagall",
+        "Percy Weasley"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Harry tricks Lucius into freeing Dobby by hiding what in Riddle's diary?",
+      "options": [
+        "A sock",
+        "A glove",
+        "A scarf",
+        "A handkerchief"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What links a rat, a dog and a stag in Harry Potter?",
+      "options": [
+        "The Marauders' Animagus forms",
+        "Hogwarts house pets",
+        "Dumbledore's Patronuses",
+        "Hagrid's creatures"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What links Peter Pettigrew, Rita Skeeter and Sirius Black?",
+      "options": [
+        "Secret Animagi",
+        "Ex-Hogwarts teachers",
+        "Azkaban escapees",
+        "Slytherin students"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these taught at Hogwarts. Who did not?",
+      "options": [
+        "Igor Karkaroff",
+        "Gilderoy Lockhart",
+        "Alecto Carrow",
+        "Wilhelmina Grubbly-Plank"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which school arrives at Hogwarts by a ship rising out of the lake?",
+      "options": [
+        "Durmstrang",
+        "Beauxbatons",
+        "Ilvermorny",
+        "Castelobruxo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Giant flying horses pull the carriage of which visiting school?",
+      "options": [
+        "Beauxbatons",
+        "Durmstrang",
+        "Mahoutokoro",
+        "Uagadou"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hagrid falls for the headmistress of which school?",
+      "options": [
+        "Beauxbatons",
+        "Durmstrang",
+        "Ilvermorny",
+        "Uagadou"
+      ],
+      "level": "medium"
+    }
+  ]
+}

@@ -1,0 +1,3565 @@
+{
+  "id": "web-development",
+  "title": "Web development",
+  "category": "Tech",
+  "color": "#ff765f",
+  "intro": "From stubborn divs to missing pages, see how well you know the web behind your browser.",
+  "examples": [
+    [
+      "Which HTML tag makes a table row?",
+      "tr"
+    ],
+    [
+      "Which HTML tag starts a new paragraph?",
+      "p"
+    ],
+    [
+      "Which status code means Internal Server Error?",
+      "500"
+    ]
+  ],
+  "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web",
+    "https://en.wikipedia.org/wiki/Web_development",
+    "https://react.dev/learn",
+    "https://www.w3.org/WAI/fundamentals/accessibility-intro/",
+    "https://web.dev/articles/vitals"
+  ],
+  "keywords": [
+    "html",
+    "css",
+    "javascript",
+    "react",
+    "browser",
+    "frontend"
+  ],
+  "cover": "art/web-development.webp",
+  "credit": "Globe with meridians (Fluent Emoji 3D) by Microsoft Corporation (MIT)",
+  "questions": [
+    {
+      "kind": "choice",
+      "prompt": "A page has vanished and the server shrugs. Which status code do you see?",
+      "options": [
+        "404",
+        "403",
+        "500",
+        "301"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In CSS, what does the C stand for?",
+      "options": [
+        "Cascading",
+        "Creative",
+        "Coded",
+        "Combined"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "JavaScript's typeof null famously returns which answer?",
+      "options": [
+        "object",
+        "null",
+        "undefined",
+        "boolean"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Blue atom logo, components and hooks. Which library is it?",
+      "options": [
+        "React",
+        "Angular",
+        "Vue",
+        "Svelte"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your request is fine, but you never logged in. Which code fits best?",
+      "options": [
+        "401",
+        "403",
+        "404",
+        "409"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the HTML tag that gives you the biggest heading by default.",
+      "options": [
+        "h1",
+        "h6",
+        "head",
+        "header"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Chrome user hits a dead connection. Which creature appears?",
+      "options": [
+        "A pixel dinosaur",
+        "A sleeping cat",
+        "A sad robot",
+        "A lost penguin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which React hook runs side effects such as setting up a subscription?",
+      "options": [
+        "useEffect",
+        "useMemo",
+        "useState",
+        "useRef"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Screen readers cannot see your photo. Which image attribute speaks for it?",
+      "options": [
+        "alt",
+        "src",
+        "title",
+        "rel"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Little Bobby Tables, a school and a lost student database. Which attack is the joke about?",
+      "options": [
+        "SQL injection",
+        "Cross-site scripting",
+        "Phishing",
+        "Denial of service"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "JavaScript is just a shorter name for Java.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Green logo, templates with v-if, created by Evan You. Name the framework.",
+      "options": [
+        "Vue",
+        "Angular",
+        "Ember",
+        "Svelte"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which value does '5' - 2 give in JavaScript, where '5' is a string?",
+      "options": [
+        "3",
+        "52",
+        "NaN",
+        "5"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Spot the odd one out: Chrome, Edge, Opera, Firefox.",
+      "options": [
+        "Firefox",
+        "Chrome",
+        "Edge",
+        "Opera"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You want text to go bold using CSS. Which property do you reach for?",
+      "options": [
+        "font-weight",
+        "font-style",
+        "text-weight",
+        "font-variant"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The short and stout status code 418 says the server is a what?",
+      "options": [
+        "Teapot",
+        "Coffee mug",
+        "Pressure cooker",
+        "Toaster"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which SQL keyword reads rows from a table?",
+      "options": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DROP"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Largest Contentful Paint measures which part of the experience?",
+      "options": [
+        "Loading speed",
+        "Visual stability",
+        "Tap response",
+        "Colour contrast"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "ARIA is best described as help for which users?",
+      "options": [
+        "People using assistive technology",
+        "People on slow networks",
+        "People on old browsers",
+        "People without JavaScript"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these browsers by first public release, oldest first",
+      "items": [
+        "Netscape Navigator",
+        "Internet Explorer",
+        "Firefox",
+        "Chrome"
+      ],
+      "level": "hard",
+      "labels": [
+        "Oldest",
+        "Newest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "A fixed navbar covers your popup. Which CSS property decides who sits on top?",
+      "options": [
+        "z-index",
+        "opacity",
+        "overflow",
+        "display"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "JavaScript adds 0.1 and 0.2. What does it actually give you?",
+      "options": [
+        "0.30000000000000004",
+        "0.3",
+        "0.29999",
+        "0.33"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lanes, tracks and template areas are the language of which CSS layout?",
+      "options": [
+        "Grid",
+        "Flexbox",
+        "Float",
+        "Table"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which tag wraps clickable links in HTML?",
+      "options": [
+        "a",
+        "link",
+        "href",
+        "nav"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Built by Guillermo Rauch's company Vercel, it adds server rendering to React. Name it.",
+      "options": [
+        "Next.js",
+        "Nuxt",
+        "Gatsby",
+        "Remix"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which status code says 'slow down, too many requests'?",
+      "options": [
+        "429",
+        "408",
+        "503",
+        "413"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before Chromium, Microsoft Edge used an engine with which name?",
+      "options": [
+        "EdgeHTML",
+        "WebKit",
+        "Gecko",
+        "Presto"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "MongoDB stores its data mainly as what?",
+      "options": [
+        "Documents",
+        "Spreadsheets",
+        "Graphs",
+        "Fixed tables"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pressing Tab on a web page usually does what?",
+      "options": [
+        "Moves focus to the next control",
+        "Opens a new browser tab",
+        "Zooms into the page",
+        "Scrolls to the bottom"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lazy loading an image means the browser waits until when?",
+      "options": [
+        "It is near the visible screen",
+        "The user clicks reload",
+        "The whole page is printed",
+        "Midnight on the server"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In CSS, a class selector starts with which symbol?",
+      "options": [
+        "A dot",
+        "A hash",
+        "An asterisk",
+        "A colon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which one is NOT a falsy value in JavaScript?",
+      "options": [
+        "An empty array",
+        "Zero",
+        "An empty string",
+        "NaN"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In React, what does a list item need so updates track the right row?",
+      "options": [
+        "key",
+        "id",
+        "ref",
+        "index"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The code 200 is a server's way of saying what?",
+      "options": [
+        "OK",
+        "Moved",
+        "Not allowed",
+        "Try later"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Safari is powered by which rendering engine?",
+      "options": [
+        "WebKit",
+        "Blink",
+        "Gecko",
+        "Trident"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "HTML has a tag called marquee that once made text do what?",
+      "options": [
+        "Scroll across the page",
+        "Blink on and off",
+        "Glow in the dark",
+        "Turn upside down"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The blink tag in HTML was a real thing.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Red shield logo, TypeScript code, and Google as its parent. Which framework?",
+      "options": [
+        "Angular",
+        "React",
+        "Vue",
+        "Ember"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A join with no match on the right still keeps every left row. Which join?",
+      "options": [
+        "LEFT JOIN",
+        "INNER JOIN",
+        "RIGHT JOIN",
+        "CROSS JOIN"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "WCAG level AA asks normal text to have at least what contrast ratio?",
+      "options": [
+        "4.5 to 1",
+        "3 to 1",
+        "7 to 1",
+        "2 to 1"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A page jumps just as you tap, and you hit an ad. Which web vital catches this?",
+      "options": [
+        "Cumulative Layout Shift",
+        "Largest Contentful Paint",
+        "Time to First Byte",
+        "First Contentful Paint"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Yellow square logo with two black letters. Which language?",
+      "options": [
+        "JavaScript",
+        "TypeScript",
+        "Python",
+        "PHP"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The box model, from inside out: content, then what comes next?",
+      "options": [
+        "Padding",
+        "Border",
+        "Margin",
+        "Outline"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "HTTP 301 and 302 both redirect you. What makes 301 special?",
+      "options": [
+        "It is permanent",
+        "It is faster",
+        "It needs a login",
+        "It hides the address"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which hook holds a counter's value inside a React function component?",
+      "options": [
+        "useState",
+        "useEffect",
+        "useContext",
+        "useCallback"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The padlock near a web address tells you what?",
+      "options": [
+        "The connection is encrypted",
+        "The site is government run",
+        "The site has no ads",
+        "The seller is honest"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Firefox grew from the ashes of which older browser?",
+      "options": [
+        "Netscape",
+        "Opera",
+        "Safari",
+        "Mosaic"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "One of these is a real CSS unit, equal to the width of the zero character. Which?",
+      "options": [
+        "ch",
+        "zw",
+        "cw",
+        "zr"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A database index is mostly there to do what?",
+      "options": [
+        "Speed up lookups",
+        "Encrypt passwords",
+        "Back up tables",
+        "Stop duplicate logins"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which tag makes a numbered list in HTML?",
+      "options": [
+        "ol",
+        "ul",
+        "li",
+        "dl"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Flexbox beginners' favourite trick: which property centres items along the main axis?",
+      "options": [
+        "justify-content",
+        "align-items",
+        "text-align",
+        "place-self"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In JavaScript, [] + [] produces what?",
+      "options": [
+        "An empty string",
+        "An empty array",
+        "Zero",
+        "undefined"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Write less, do more' was the motto of which library?",
+      "options": [
+        "jQuery",
+        "Backbone",
+        "React",
+        "Lodash"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Status codes starting with 5 blame whom?",
+      "options": [
+        "The server",
+        "The user",
+        "The browser",
+        "The network cable"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A button made from a plain div often fails which visitors first?",
+      "options": [
+        "Keyboard users",
+        "Mouse users",
+        "Tablet owners",
+        "Dark mode fans"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "CDN servers sit in cities like Mumbai and Chennai mainly to cut what?",
+      "options": [
+        "Distance to the user",
+        "Lines of code",
+        "Database size",
+        "Screen brightness"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before it was called JavaScript, the language was briefly named what?",
+      "options": [
+        "LiveScript",
+        "JScript",
+        "WebScript",
+        "CoffeeScript"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "NaN is equal to itself in JavaScript.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which React feature lets you skip passing props through ten layers?",
+      "options": [
+        "Context",
+        "Fragments",
+        "Portals",
+        "Strict Mode"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which part of an HTML page holds what visitors actually see?",
+      "options": [
+        "body",
+        "head",
+        "meta",
+        "title"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which privacy browser has a lion as its logo?",
+      "options": [
+        "Brave",
+        "Vivaldi",
+        "DuckDuckGo",
+        "Opera"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the database that keeps data in memory and is loved for caching.",
+      "options": [
+        "Redis",
+        "PostgreSQL",
+        "SQLite",
+        "MySQL"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "CSS colour #000000 is which shade?",
+      "options": [
+        "Black",
+        "White",
+        "Red",
+        "Grey"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You log in fine, but the admin page refuses you. Which code fits?",
+      "options": [
+        "403",
+        "401",
+        "404",
+        "302"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "One extra equals sign: '1' == 1 is true, but what is '1' === 1?",
+      "options": [
+        "false",
+        "true",
+        "NaN",
+        "1"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ruby is to Rails as Python is to what?",
+      "options": [
+        "Django",
+        "Laravel",
+        "Spring",
+        "Express"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The viewport meta tag exists mainly to fix pages on which screens?",
+      "options": [
+        "Phones",
+        "Projectors",
+        "Televisions",
+        "Printers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On a keyboard, which key do you press to hard reload with Ctrl and Shift?",
+      "options": [
+        "R",
+        "T",
+        "F",
+        "S"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Skip links on a website let keyboard users jump past what?",
+      "options": [
+        "The navigation",
+        "The footer",
+        "The cookie notice",
+        "The login form"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which file format did Google introduce to shrink web images, later joined by AVIF?",
+      "options": [
+        "WebP",
+        "GIF",
+        "BMP",
+        "TIFF"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which command throws away a whole SQL table, structure included?",
+      "options": [
+        "DROP TABLE",
+        "DELETE FROM",
+        "TRUNCATE TABLE",
+        "ALTER TABLE"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The CSS rule 'margin: 0 auto' is a classic way to do what?",
+      "options": [
+        "Centre a block sideways",
+        "Hide a block",
+        "Stretch a block",
+        "Pin a block to the top"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "React was born at which company?",
+      "options": [
+        "Facebook",
+        "Google",
+        "Netflix",
+        "Airbnb"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which JavaScript keyword makes a variable you cannot reassign?",
+      "options": [
+        "const",
+        "let",
+        "var",
+        "static"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Put these HTTP codes in number order, smallest first",
+      "items": [
+        "OK",
+        "Moved Permanently",
+        "Bad Request",
+        "Bad Gateway"
+      ],
+      "level": "hard",
+      "labels": [
+        "Smallest",
+        "Largest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "A video on your site should have captions chiefly to help whom?",
+      "options": [
+        "Deaf and hard of hearing viewers",
+        "Colour blind viewers",
+        "Left-handed viewers",
+        "Viewers with small screens"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Minifying a JavaScript file removes what?",
+      "options": [
+        "Spaces and comments",
+        "Bugs and errors",
+        "Unused images",
+        "Browser cookies"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which attribute on a link holds the address it goes to?",
+      "options": [
+        "href",
+        "src",
+        "url",
+        "alt"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Svelte's big idea is doing its work at which stage?",
+      "options": [
+        "Compile time",
+        "Page scroll time",
+        "Login time",
+        "Database time"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Peek inside HTTP: which two words do its two Ts stand for?",
+      "options": [
+        "Text and Transfer",
+        "Text and Transport",
+        "Transfer and Type",
+        "Traffic and Text"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "typeof NaN in JavaScript gives you which cheeky answer?",
+      "options": [
+        "number",
+        "NaN",
+        "undefined",
+        "object"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Internet Explorer's job of downloading other browsers ended when Microsoft retired it in which year?",
+      "options": [
+        "2022",
+        "2012",
+        "2016",
+        "2019"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You want space between a card's text and its border. Which CSS property?",
+      "options": [
+        "padding",
+        "margin",
+        "gap",
+        "outline"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The SQL clause that filters rows before grouping is what?",
+      "options": [
+        "WHERE",
+        "HAVING",
+        "ORDER BY",
+        "LIMIT"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two people edit one record and the server detects a clash. Which code suits it?",
+      "options": [
+        "409 Conflict",
+        "410 Gone",
+        "405 Method Not Allowed",
+        "422 Unprocessable Content"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tailwind CSS styles a page mostly through what?",
+      "options": [
+        "Small utility classes",
+        "Ready-made themes",
+        "Inline SVG files",
+        "JavaScript variables"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "For a screen reader, a purely decorative image should have which alt text?",
+      "options": [
+        "Left empty",
+        "The file name",
+        "The word image",
+        "The page title"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which data format looks like JavaScript objects and is loved by APIs?",
+      "options": [
+        "JSON",
+        "XML",
+        "CSV",
+        "YAML"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gzip and Brotli do what for a website?",
+      "options": [
+        "Compress files",
+        "Block hackers",
+        "Resize images",
+        "Check spelling"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which array method changes the original array instead of returning a new one?",
+      "options": [
+        "sort",
+        "map",
+        "filter",
+        "slice"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In React, plain data handed from parent to child goes by which name?",
+      "options": [
+        "Props",
+        "State",
+        "Refs",
+        "Hooks"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The internet and the web are the same thing.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Opening a private or incognito window hides your browsing from whom?",
+      "options": [
+        "Others using that device",
+        "Your internet provider",
+        "The websites you visit",
+        "Your office network"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which HTML element is the honest choice for a page's main menu links?",
+      "options": [
+        "nav",
+        "aside",
+        "section",
+        "menuitem"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "These selectors all target one element with clashing colours. Which wins?",
+      "options": [
+        "ID selector",
+        "Class selector",
+        "Tag selector",
+        "Universal selector"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which web server's logo and name bring a feather to mind?",
+      "options": [
+        "Apache",
+        "Nginx",
+        "Caddy",
+        "Tomcat"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A blue elephant is the mascot of which database?",
+      "options": [
+        "PostgreSQL",
+        "MySQL",
+        "MongoDB",
+        "Oracle"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dolphin in the logo, common in PHP projects. Which database?",
+      "options": [
+        "MySQL",
+        "Redis",
+        "SQLite",
+        "Cassandra"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "async and await in JavaScript are a neater way to work with what?",
+      "options": [
+        "Promises",
+        "Loops",
+        "Classes",
+        "Regular expressions"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which status code did Ray Bradbury's burning books novel inspire?",
+      "options": [
+        "451",
+        "418",
+        "411",
+        "508"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Node.js let developers run JavaScript where it had rarely lived before. Where?",
+      "options": [
+        "On servers",
+        "Inside Photoshop",
+        "On smart cards",
+        "In email subjects"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does the F12 key usually open in a desktop browser?",
+      "options": [
+        "Developer tools",
+        "Print window",
+        "Bookmarks",
+        "Full screen"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "WordPress is written mainly in which server language?",
+      "options": [
+        "PHP",
+        "Ruby",
+        "Java",
+        "Python"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A colour blind user misses your red error border. Best fix?",
+      "options": [
+        "Add an error message in text",
+        "Make the red brighter",
+        "Make the border thicker",
+        "Switch it to green"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the greatest number of HTML h1 headings a page may legally contain?",
+      "options": [
+        "There is no limit",
+        "One",
+        "Six",
+        "Two"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Debouncing a search box means waiting for what before calling the server?",
+      "options": [
+        "A pause in typing",
+        "A page refresh",
+        "A second click",
+        "A faster network"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Copying one array into another with three dots uses which JavaScript syntax?",
+      "options": [
+        "Spread",
+        "Closure",
+        "Hoisting",
+        "Generator"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does HTML's M stand for?",
+      "options": [
+        "Markup",
+        "Machine",
+        "Mobile",
+        "Multi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tatkal booking opens and the site buckles. Which code means 'service unavailable'?",
+      "options": [
+        "503",
+        "403",
+        "405",
+        "201"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which CSS property changes the colour of text?",
+      "options": [
+        "color",
+        "font-color",
+        "text-color",
+        "foreground"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Math.max() with nothing passed in returns which surprise?",
+      "options": [
+        "-Infinity",
+        "0",
+        "undefined",
+        "NaN"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sites must ask you to sign in again when this small browser file is cleared. What is it?",
+      "options": [
+        "Cookie",
+        "Favicon",
+        "Sitemap",
+        "Stylesheet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "React compares a lightweight copy of the page before touching the real one. Name that copy.",
+      "options": [
+        "Virtual DOM",
+        "Shadow DOM",
+        "Service worker",
+        "Render tree"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The tiny icon on a browser tab is called what?",
+      "options": [
+        "Favicon",
+        "Avatar",
+        "Emoji",
+        "Thumbnail"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What should every form input have so screen readers can announce it?",
+      "options": [
+        "A label",
+        "A border",
+        "A placeholder colour",
+        "A tooltip"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "ACID keeps bank transfers safe. In databases, what does the A stand for?",
+      "options": [
+        "Atomicity",
+        "Accuracy",
+        "Availability",
+        "Authentication"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Laravel is a favourite framework for developers of which language?",
+      "options": [
+        "PHP",
+        "Python",
+        "Ruby",
+        "Go"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "CSS animations stutter least when you animate transform and which other property?",
+      "options": [
+        "opacity",
+        "width",
+        "top",
+        "margin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A website that adjusts itself to phone, tablet and laptop is called what?",
+      "options": [
+        "Responsive",
+        "Reactive",
+        "Recursive",
+        "Relational"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "CSS can centre a div vertically these days without any JavaScript.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "JavaScript's plain sort() is given 1, 9 and 10. What order comes out?",
+      "options": [
+        "1, 10, 9",
+        "1, 9, 10",
+        "10, 9, 1",
+        "9, 1, 10"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Adding a new record to a SQL table starts with which command?",
+      "options": [
+        "INSERT",
+        "SELECT",
+        "CREATE",
+        "ADD"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "GET, POST and PUT are HTTP what?",
+      "options": [
+        "Methods",
+        "Headers",
+        "Status codes",
+        "Cookies"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Spot the odd one out: Next.js, Nuxt, SvelteKit, PostgreSQL.",
+      "options": [
+        "PostgreSQL",
+        "Next.js",
+        "Nuxt",
+        "SvelteKit"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A horizontal line across a page needs which HTML tag?",
+      "options": [
+        "hr",
+        "br",
+        "li",
+        "tr"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which tool did Kent C. Dodds make popular with tests that act like a user?",
+      "options": [
+        "Testing Library",
+        "Selenium",
+        "Mocha",
+        "Storybook"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The web was born at CERN, a lab better known for studying what?",
+      "options": [
+        "Particles",
+        "Planets",
+        "Viruses",
+        "Earthquakes"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In flexbox, which property adds space between items without margins?",
+      "options": [
+        "gap",
+        "space",
+        "gutter",
+        "padding"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You upgrade from http to https. What does the S stand for?",
+      "options": [
+        "Secure",
+        "Speed",
+        "Standard",
+        "Server"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which React hook can point at a DOM node, say to focus an input?",
+      "options": [
+        "useRef",
+        "useMemo",
+        "useReducer",
+        "useId"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "For heading order, which jump confuses screen reader users?",
+      "options": [
+        "h2 straight to h4",
+        "h1 to h2",
+        "h3 back to h2",
+        "h2 to another h2"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Nest these HTML tags properly, outermost first",
+      "items": [
+        "table",
+        "tbody",
+        "tr",
+        "td"
+      ],
+      "level": "hard",
+      "labels": [
+        "Outermost",
+        "Innermost"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "A safe login table never keeps your actual password. What does it store instead?",
+      "options": [
+        "A salted hash",
+        "A screenshot",
+        "A short hint",
+        "A reversed copy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ctrl and T in most browsers does what?",
+      "options": [
+        "Opens a new tab",
+        "Opens the task manager",
+        "Prints the page",
+        "Translates the page"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Where should 'let' variables stay, unlike the leaky old 'var'?",
+      "options": [
+        "Inside their block",
+        "Inside the browser cache",
+        "Inside the HTML head",
+        "Inside the whole window"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which code tells the browser 'your saved copy is still good'?",
+      "options": [
+        "304 Not Modified",
+        "204 No Content",
+        "206 Partial Content",
+        "307 Temporary Redirect"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "CORS errors annoy every beginner. What does the O stand for?",
+      "options": [
+        "Origin",
+        "Open",
+        "Object",
+        "Online"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The gatekeeper called robots.txt gives polite instructions to whom?",
+      "options": [
+        "Search engine crawlers",
+        "Payment gateways",
+        "Antivirus apps",
+        "Website designers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tim Berners-Lee is known for inventing which of these?",
+      "options": [
+        "World Wide Web",
+        "Email",
+        "Google Search",
+        "Wi-Fi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "One of these is not a real semantic HTML tag. Which?",
+      "options": [
+        "sidebar",
+        "article",
+        "footer",
+        "aside"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bootstrap first came out of which social media company?",
+      "options": [
+        "Twitter",
+        "Facebook",
+        "LinkedIn",
+        "Orkut"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "JavaScript developers call the lifting of declarations to the top what?",
+      "options": [
+        "Hoisting",
+        "Bubbling",
+        "Currying",
+        "Casting"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Interaction to Next Paint replaced which Core Web Vital in 2024?",
+      "options": [
+        "First Input Delay",
+        "Speed Index",
+        "Time to Interactive",
+        "Total Blocking Time"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The attribute that tells an img tag where its picture lives?",
+      "options": [
+        "src",
+        "href",
+        "alt",
+        "link"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A primary key in a table must always be what?",
+      "options": [
+        "Unique",
+        "A number",
+        "Encrypted",
+        "Alphabetical"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Works on my machine' is exactly the headache which tool set out to cure?",
+      "options": [
+        "Docker",
+        "Figma",
+        "Postman",
+        "Webpack"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Placeholder text is a good replacement for a form label.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which CSS value makes an element vanish and leave no gap?",
+      "options": [
+        "display: none",
+        "visibility: hidden",
+        "opacity: 0",
+        "color: transparent"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ryan Dahl created Node.js, then built which rival from regrets?",
+      "options": [
+        "Deno",
+        "Bun",
+        "Express",
+        "Yarn"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which value does Boolean('false') give in JavaScript, with 'false' as a string?",
+      "options": [
+        "true",
+        "false",
+        "undefined",
+        "null"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A React component's name should begin with what?",
+      "options": [
+        "A capital letter",
+        "An underscore",
+        "A dollar sign",
+        "The word use"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The browser called Mosaic mattered because it popularised what?",
+      "options": [
+        "Images alongside text",
+        "Private tabs",
+        "Video calls",
+        "Browser extensions"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which HTML tag drops you to a new line inside a paragraph?",
+      "options": [
+        "br",
+        "lb",
+        "nl",
+        "hr"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You typed a web address. Which system turns the name into an IP number?",
+      "options": [
+        "DNS",
+        "CDN",
+        "FTP",
+        "SSL"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your Swiggy orders sit in a table. Which SQL function adds up the money spent?",
+      "options": [
+        "SUM",
+        "COUNT",
+        "TOTAL",
+        "AVG"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which SQL clause filters groups, such as cities with over 100 orders?",
+      "options": [
+        "HAVING",
+        "WHERE",
+        "LIMIT",
+        "DISTINCT"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "TypeScript is a superset of which language?",
+      "options": [
+        "JavaScript",
+        "Java",
+        "C++",
+        "Python"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The @media rule in CSS is mostly used for what?",
+      "options": [
+        "Different screen sizes",
+        "Playing songs",
+        "Posting to Instagram",
+        "Adding video captions"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A website works fully with only a keyboard. That is a win for what?",
+      "options": [
+        "Accessibility",
+        "Encryption",
+        "Compression",
+        "Indexing"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Code splitting means the browser receives what?",
+      "options": [
+        "Only the code a page needs",
+        "Every page in one file",
+        "Two copies of each file",
+        "Only the images"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "JavaScript numbers lose exactness past 2 to the power of what, minus 1?",
+      "options": [
+        "53",
+        "32",
+        "64",
+        "31"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "React's useState gives back an array of two things: the value and what?",
+      "options": [
+        "A function to update it",
+        "The previous value",
+        "An error message",
+        "A copy of the value"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "HTTP is stateless. What does that mean?",
+      "options": [
+        "Requests do not remember each other",
+        "It works in any country",
+        "It has no error codes",
+        "It never uses the internet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chrome's circle logo has red, yellow, green and which centre colour?",
+      "options": [
+        "Blue",
+        "White",
+        "Orange",
+        "Purple"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "PWA lets a website feel like an installed app. What does the P stand for?",
+      "options": [
+        "Progressive",
+        "Portable",
+        "Public",
+        "Private"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In CSS, which unit scales with the root font size?",
+      "options": [
+        "rem",
+        "em",
+        "px",
+        "vh"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which HTML element gives you a native popup with a backdrop when opened as modal?",
+      "options": [
+        "dialog",
+        "popup",
+        "modal",
+        "overlay"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A web page has too much DOM, a table of 50,000 rows. Which trick renders only visible rows?",
+      "options": [
+        "Virtualisation",
+        "Minification",
+        "Hydration",
+        "Normalisation"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The text inside which tag shows up on the browser tab?",
+      "options": [
+        "title",
+        "header",
+        "caption",
+        "label"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Express, Koa and Fastify all run on what?",
+      "options": [
+        "Node.js",
+        "Django",
+        "WordPress",
+        "Ruby on Rails"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "CSS is case-sensitive about colour names, so 'Red' fails but 'red' works.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Functions are objects in JavaScript, yet typeof calls one what?",
+      "options": [
+        "function",
+        "object",
+        "method",
+        "callable"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A junior ran DELETE FROM users and forgot one word. Everything is gone. Which word?",
+      "options": [
+        "WHERE",
+        "WITH",
+        "WHEN",
+        "JOIN"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which popular code hosting mascot is part cat, part octopus?",
+      "options": [
+        "GitHub's",
+        "GitLab's",
+        "Bitbucket's",
+        "npm's"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which key usually closes a well-built popup without a mouse?",
+      "options": [
+        "Escape",
+        "Shift",
+        "Caps Lock",
+        "Delete"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these browsers launched last?",
+      "options": [
+        "Chrome",
+        "Safari",
+        "Firefox",
+        "Opera"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hash routes aside, what does the # in a page link usually jump to?",
+      "options": [
+        "An element's id",
+        "An element's class",
+        "A search query",
+        "A status code"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "HTTP/3 swaps TCP for which protocol?",
+      "options": [
+        "QUIC",
+        "FTP",
+        "SMTP",
+        "WebSocket"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You want live scores of an India match without refreshing. Which tech keeps a two-way line open?",
+      "options": [
+        "WebSocket",
+        "Sitemap",
+        "Local storage",
+        "Web font"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which React tag-like wrapper groups children without adding a div?",
+      "options": [
+        "Fragment",
+        "Portal",
+        "Provider",
+        "Suspense"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "JavaScript's console.log mostly helps developers do what?",
+      "options": [
+        "Debug",
+        "Save files",
+        "Style buttons",
+        "Send emails"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "JSX lets you write what inside JavaScript?",
+      "options": [
+        "HTML-like markup",
+        "SQL queries",
+        "Python code",
+        "Shell commands"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which SQL normal form demands no repeating groups, just single values per cell?",
+      "options": [
+        "First",
+        "Second",
+        "Third",
+        "Fourth"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which CSS position keeps a header scrolling, then glued to the top?",
+      "options": [
+        "sticky",
+        "fixed",
+        "absolute",
+        "relative"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A slow site often blocks on scripts. Which attribute runs them after the HTML is parsed?",
+      "options": [
+        "defer",
+        "hidden",
+        "rel",
+        "lang"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A browser saves files so your second visit is faster. What is this store called?",
+      "options": [
+        "Cache",
+        "Cart",
+        "Cloud",
+        "Cron"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "aria-label gives an element what?",
+      "options": [
+        "A name for assistive tech",
+        "A coloured border",
+        "A hover tooltip",
+        "A shortcut key"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the front end library, not a database: Cassandra, Preact, MariaDB, Neo4j.",
+      "options": [
+        "Preact",
+        "Cassandra",
+        "MariaDB",
+        "Neo4j"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Put these CSS units in size order for a normal desktop page, smallest first",
+      "items": [
+        "1px",
+        "1pt",
+        "1cm",
+        "1in"
+      ],
+      "level": "hard",
+      "labels": [
+        "Smallest",
+        "Largest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "npm downloads your project's packages into which famously heavy folder?",
+      "options": [
+        "node_modules",
+        "public",
+        "dist",
+        "package_cache"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A website asks for location, and you refuse. Who showed you that prompt?",
+      "options": [
+        "The browser",
+        "Your bank",
+        "The website's owner",
+        "The phone company"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The !important flag in CSS is known for doing what?",
+      "options": [
+        "Overriding other styles",
+        "Loading styles first",
+        "Making text bold",
+        "Commenting out code"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In JavaScript, == tries to convert types before comparing. What does === do?",
+      "options": [
+        "Compares without converting",
+        "Assigns a value",
+        "Compares only numbers",
+        "Copies an object"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which code says a resource was here once and is deliberately gone for good?",
+      "options": [
+        "410",
+        "404",
+        "400",
+        "423"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "MariaDB began as a fork of which database?",
+      "options": [
+        "MySQL",
+        "PostgreSQL",
+        "Oracle",
+        "SQLite"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "React Native lets you build what with React skills?",
+      "options": [
+        "Mobile apps",
+        "Databases",
+        "Browser engines",
+        "Printed posters"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Vue logo looks like which letter?",
+      "options": [
+        "V",
+        "U",
+        "E",
+        "W"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does the 'lang' attribute on the html tag help a screen reader do?",
+      "options": [
+        "Pick the right pronunciation",
+        "Read faster",
+        "Skip adverts",
+        "Change font size"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chrome's rendering engine Blink was forked from which engine in 2013?",
+      "options": [
+        "WebKit",
+        "Gecko",
+        "Trident",
+        "Presto"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which browser storage empties when you close the tab?",
+      "options": [
+        "Session storage",
+        "Local storage",
+        "IndexedDB",
+        "Cache storage"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which image format is best for a logo that must stay sharp at any size?",
+      "options": [
+        "SVG",
+        "JPEG",
+        "GIF",
+        "PNG"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which pseudo-class styles a link while the mouse sits over it?",
+      "options": [
+        "hover",
+        "focus",
+        "visited",
+        "checked"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An attacker's script runs in your visitors' browsers through a comment box. Name the attack.",
+      "options": [
+        "Cross-site scripting",
+        "SQL injection",
+        "Brute force",
+        "Man in the middle"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 'this' keyword behaves differently in which kind of JavaScript function?",
+      "options": [
+        "Arrow functions",
+        "Named functions",
+        "Nested functions",
+        "Empty functions"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "SQLite usually lives where?",
+      "options": [
+        "In a single file",
+        "In a browser cookie",
+        "On a separate server",
+        "In a spreadsheet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A foreign key in a table points to what?",
+      "options": [
+        "A row in another table",
+        "A file on the desktop",
+        "A web page",
+        "A server in another country"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Astro, the site builder, is known for shipping how much JavaScript by default?",
+      "options": [
+        "None",
+        "One megabyte",
+        "The full React library",
+        "Only jQuery"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A code starting with 2, such as 201, means what?",
+      "options": [
+        "Success",
+        "Redirect",
+        "Client mistake",
+        "Server crash"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who proposed CSS in 1994, and later worked at Opera?",
+      "options": [
+        "Hakon Wium Lie",
+        "Brendan Eich",
+        "Marc Andreessen",
+        "Jeffrey Zeldman"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which CSS keyword resets a property to its parent's value?",
+      "options": [
+        "inherit",
+        "initial",
+        "auto",
+        "normal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A web page is a house: HTML is the bricks, CSS is the paint. What is JavaScript?",
+      "options": [
+        "The electricity",
+        "The address",
+        "The front gate",
+        "The rent"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Netscape's rival in the 1990s browser wars was which browser?",
+      "options": [
+        "Internet Explorer",
+        "Chrome",
+        "Safari",
+        "Firefox"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "true + true in JavaScript equals what?",
+      "options": [
+        "2",
+        "true",
+        "1",
+        "NaN"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which HTML tag plays a film clip without any plugin?",
+      "options": [
+        "video",
+        "movie",
+        "media",
+        "play"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gateway trouble: the server waited on another server that never replied. Which code?",
+      "options": [
+        "504",
+        "500",
+        "501",
+        "505"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Setting box-sizing to border-box makes width include what?",
+      "options": [
+        "Padding and border",
+        "Margin and outline",
+        "Shadows and gaps",
+        "Scrollbars and menus"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What triggers a React component to render again?",
+      "options": [
+        "Its state changes",
+        "The user blinks",
+        "A comment is edited",
+        "The tab title is read"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which is a relational database: MySQL, Redis, MongoDB or Neo4j?",
+      "options": [
+        "MySQL",
+        "Redis",
+        "MongoDB",
+        "Neo4j"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why do developers write srcset on images?",
+      "options": [
+        "To offer several image sizes",
+        "To add a watermark",
+        "To block downloads",
+        "To set a caption"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Trident was the engine behind which browser?",
+      "options": [
+        "Internet Explorer",
+        "Netscape",
+        "Safari",
+        "Opera"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "ARIA's first rule says to prefer what where possible?",
+      "options": [
+        "Native HTML elements",
+        "More ARIA roles",
+        "Larger fonts",
+        "Custom widgets"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "One equals sign in JavaScript does what?",
+      "options": [
+        "Assigns a value",
+        "Checks loose equality",
+        "Checks strict equality",
+        "Copies a function"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The bullet points on a web page come from which list tag?",
+      "options": [
+        "ul",
+        "ol",
+        "dl",
+        "bl"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which framework has a flame-coloured S for a logo and a compiler at heart?",
+      "options": [
+        "Svelte",
+        "Solid",
+        "Stencil",
+        "Spring"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "HTML by itself can show a collapsible section, with no JavaScript.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An error code in the 400s usually means whose request was wrong?",
+      "options": [
+        "The client's",
+        "The server's",
+        "The database's",
+        "The network's"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In CSS shorthand 'margin: 1px 2px 3px 4px', which side gets the 1px?",
+      "options": [
+        "Top",
+        "Right",
+        "Left",
+        "Bottom"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "With padding: 5px 10px in CSS, where does the 10px go?",
+      "options": [
+        "Left and right",
+        "Top and bottom",
+        "Top and left",
+        "Bottom only"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Array indexes in JavaScript begin at which number?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did Brendan Eich go on to co-found after Mozilla?",
+      "options": [
+        "Brave",
+        "Opera",
+        "Vivaldi",
+        "Chromium"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which device setting does the prefers-color-scheme query check?",
+      "options": [
+        "Dark or light mode",
+        "Screen brightness",
+        "Battery level",
+        "Font language"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rails popularised 'convention over configuration'. Which language powers it?",
+      "options": [
+        "Ruby",
+        "Python",
+        "Perl",
+        "PHP"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the one that is not a JavaScript package manager: npm, Yarn, pnpm, pip.",
+      "options": [
+        "pip",
+        "npm",
+        "Yarn",
+        "pnpm"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "JavaScript's [] == false comparison gives what?",
+      "options": [
+        "true",
+        "false",
+        "undefined",
+        "An error"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A visitor feels sick from motion. Which media query lets you calm animations?",
+      "options": [
+        "prefers-reduced-motion",
+        "prefers-contrast",
+        "hover",
+        "orientation"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which language would you use to ask a database for last month's orders?",
+      "options": [
+        "SQL",
+        "CSS",
+        "HTML",
+        "SVG"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does TTFB, a speed metric, wait for?",
+      "options": [
+        "The first byte from the server",
+        "The first bug in the console",
+        "The first button click",
+        "The first bitmap painted"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Edge moved to the same open source base as Chrome. What is it called?",
+      "options": [
+        "Chromium",
+        "WebKit",
+        "Gecko",
+        "Electron"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "React hooks may be called inside loops and if blocks.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The div tag is short for which word?",
+      "options": [
+        "Division",
+        "Divider",
+        "Dividend",
+        "Diverse"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "CRUD operations map to SQL. Which command is the U?",
+      "options": [
+        "UPDATE",
+        "UPSERT",
+        "UNION",
+        "UNIQUE"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which header tells the server what kind of browser is visiting?",
+      "options": [
+        "User-Agent",
+        "Content-Type",
+        "Accept",
+        "Host"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hydration in frameworks like Next.js does what to server-made HTML?",
+      "options": [
+        "Makes it interactive",
+        "Compresses it",
+        "Translates it",
+        "Deletes it"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tapping the circular arrow in a browser does what?",
+      "options": [
+        "Reloads the page",
+        "Goes to the last page",
+        "Opens history",
+        "Rotates the screen"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Zomato's menu data comes as JSON text. Which JavaScript method turns it into an object?",
+      "options": [
+        "JSON.parse",
+        "JSON.stringify",
+        "JSON.read",
+        "JSON.object"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which position value looks for its nearest positioned ancestor?",
+      "options": [
+        "absolute",
+        "fixed",
+        "static",
+        "relative"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Font files arrive late and text goes invisible. Which font-display value shows a fallback at once?",
+      "options": [
+        "swap",
+        "block",
+        "hidden",
+        "strict"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "For a screen reader user, which link text says the most by itself?",
+      "options": [
+        "Pay exam fee",
+        "Click here",
+        "Read more",
+        "This link"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which web framework name also belongs to a jazz guitarist and a Tarantino film?",
+      "options": [
+        "Django",
+        "Flask",
+        "Laravel",
+        "Rails"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Flask was started by Armin Ronacher as a joke on which day?",
+      "options": [
+        "April Fools' Day",
+        "Halloween",
+        "New Year's Day",
+        "Valentine's Day"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which JavaScript word means 'nothing was assigned yet'?",
+      "options": [
+        "undefined",
+        "null",
+        "NaN",
+        "empty"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these JavaScript arrivals, earliest first",
+      "items": [
+        "jQuery",
+        "Node.js",
+        "React",
+        "Svelte"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "A denial like 'Method Not Allowed' comes with which number?",
+      "options": [
+        "405",
+        "402",
+        "406",
+        "415"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In CSS, which selector character targets an id?",
+      "options": [
+        "Hash",
+        "Dot",
+        "Comma",
+        "Asterisk"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Moving between pages in a React app with Link and Routes needs which library?",
+      "options": [
+        "React Router",
+        "Redux",
+        "React Query",
+        "Formik"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Redux gathers an app's state in one place called what?",
+      "options": [
+        "The store",
+        "The vault",
+        "The shelf",
+        "The bucket"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "402 is a rarely used status code reserved for what?",
+      "options": [
+        "Payment Required",
+        "Login Expired",
+        "Upgrade Needed",
+        "Region Blocked"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Several related SQL steps must all succeed or all fail. What wraps them?",
+      "options": [
+        "A transaction",
+        "A view",
+        "An index",
+        "A schema"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which attribute opens a link in a new tab when set to _blank?",
+      "options": [
+        "target",
+        "rel",
+        "href",
+        "type"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rounded corners once needed images. Which CSS property ended that?",
+      "options": [
+        "border-radius",
+        "corner-shape",
+        "outline-offset",
+        "box-shadow"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Colour alone is enough to mark a required form field.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A closure in JavaScript remembers what?",
+      "options": [
+        "Variables from its outer function",
+        "The last page visited",
+        "Every past error",
+        "The user's clicks"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A website's sitemap.xml mostly helps whom?",
+      "options": [
+        "Search engines",
+        "Hackers",
+        "Printers",
+        "Graphic designers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which tool lets you see any page's HTML in Chrome with a right click?",
+      "options": [
+        "Inspect",
+        "Translate",
+        "Cast",
+        "Bookmark"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lighthouse, built into Chrome, gives a page what?",
+      "options": [
+        "Audit scores",
+        "Extra storage",
+        "A new domain",
+        "Free hosting"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "PostgreSQL and MySQL store rows. What does Neo4j specialise in?",
+      "options": [
+        "Graphs",
+        "Images",
+        "Spreadsheets",
+        "Emails"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "GraphQL was developed inside which company before going public in 2015?",
+      "options": [
+        "Facebook",
+        "Google",
+        "Netflix",
+        "GitHub"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The DOM pictures a web page as which shape?",
+      "options": [
+        "A tree",
+        "A circle",
+        "A stack",
+        "A queue"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The famous test phrase new coders print first is what?",
+      "options": [
+        "Hello, World!",
+        "Good Morning!",
+        "Lorem Ipsum!",
+        "Testing 123!"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lorem ipsum text on a draft website is based on which language?",
+      "options": [
+        "Latin",
+        "Italian",
+        "Greek",
+        "Spanish"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Calling fetch() in JavaScript hands you what straight away?",
+      "options": [
+        "A promise",
+        "The full data",
+        "A string",
+        "A cookie"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "React's useMemo remembers a value. What does useCallback remember?",
+      "options": [
+        "A function",
+        "A colour",
+        "A DOM node",
+        "A route"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which vh value fills the full height of the browser window?",
+      "options": [
+        "100",
+        "50",
+        "1",
+        "10"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vite, a fast build tool, takes its name from a French word meaning what?",
+      "options": [
+        "Quick",
+        "Light",
+        "Small",
+        "Sharp"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does a bundler such as webpack mainly do?",
+      "options": [
+        "Combines many files into fewer",
+        "Hosts your site for free",
+        "Checks passwords",
+        "Draws page mockups"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A gif of a dancing baby, a visitor counter, 'under construction'. Which web era?",
+      "options": [
+        "1990s",
+        "2010s",
+        "1970s",
+        "2020s"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which free hosting service filled the 90s web with neighbourhood-themed fan pages?",
+      "options": [
+        "GeoCities",
+        "Blogger",
+        "Tumblr",
+        "Myspace"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The method most suited to sending a signup form with a password is what?",
+      "options": [
+        "POST",
+        "GET",
+        "HEAD",
+        "OPTIONS"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pop-up blockers stop what?",
+      "options": [
+        "Unwanted new windows",
+        "Slow downloads",
+        "Spelling errors",
+        "Low battery alerts"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a flex container, flex-direction: column does what?",
+      "options": [
+        "Stacks items top to bottom",
+        "Lines items left to right",
+        "Splits text into columns",
+        "Hides extra items"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which duplicate-removing word goes right after SELECT?",
+      "options": [
+        "DISTINCT",
+        "UNIQUE",
+        "SINGLE",
+        "DIFFERENT"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The N+1 problem slows apps by making too many what?",
+      "options": [
+        "Database queries",
+        "CSS files",
+        "Browser tabs",
+        "Image copies"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Set in JavaScript refuses to hold what?",
+      "options": [
+        "Duplicates",
+        "Strings",
+        "Objects",
+        "Numbers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which part of 'www.example.in' hints at India?",
+      "options": [
+        ".in",
+        "www",
+        "example",
+        "The dots"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "VoiceOver reads screens aloud on whose devices?",
+      "options": [
+        "Apple",
+        "Samsung",
+        "Microsoft",
+        "Lenovo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "NVDA, the free screen reader, runs on which system?",
+      "options": [
+        "Windows",
+        "macOS",
+        "iOS",
+        "ChromeOS"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Web people shorten accessibility to a11y. What does the 11 count?",
+      "options": [
+        "The letters left out",
+        "The WCAG rules",
+        "The founding members",
+        "The supported browsers"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which long word do developers squeeze into i18n?",
+      "options": [
+        "Internationalisation",
+        "Initialisation",
+        "Interactivation",
+        "Industrialisation"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which tag should wrap the one main content area of a page?",
+      "options": [
+        "main",
+        "body",
+        "center",
+        "content"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Angular apps are normally written in which language?",
+      "options": [
+        "TypeScript",
+        "PHP",
+        "Kotlin",
+        "Ruby"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "AngularJS and Angular 2 were the same code with a new number.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chaining with ?. in JavaScript saves you from which classic error?",
+      "options": [
+        "Reading a property of undefined",
+        "Running out of memory",
+        "Missing a semicolon",
+        "Dividing by zero"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does '2' + 2 + 2 give when the first 2 is a string?",
+      "options": [
+        "222",
+        "6",
+        "24",
+        "42"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "JavaScript adds from left to right. So 2 + 2 + '2', ending in a string, gives what?",
+      "options": [
+        "42",
+        "222",
+        "6",
+        "24"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which HTML input type hides letters behind dots?",
+      "options": [
+        "password",
+        "hidden",
+        "secret",
+        "text"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A site is served from cache with no internet at all. Which script makes that possible?",
+      "options": [
+        "Service worker",
+        "Cookie banner",
+        "Web beacon",
+        "Sitemap"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which SQL word sorts results from Z to A?",
+      "options": [
+        "DESC",
+        "ASC",
+        "REVERSE",
+        "DOWN"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the CAP theorem, C and A stand for consistency and availability. What is P?",
+      "options": [
+        "Partition tolerance",
+        "Performance",
+        "Persistence",
+        "Parallelism"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'There are 14 competing standards' is a joke from which web comic?",
+      "options": [
+        "xkcd",
+        "Dilbert",
+        "The Oatmeal",
+        "Garfield"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Stack Overflow was started by Jeff Atwood and whom?",
+      "options": [
+        "Joel Spolsky",
+        "Linus Torvalds",
+        "Jimmy Wales",
+        "Kevin Rose"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Comments in HTML are seen by whom?",
+      "options": [
+        "Anyone who views the source",
+        "Only the site owner",
+        "Every visitor on screen",
+        "Only Google staff"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "CSS Zen Garden wowed designers in 2003 by keeping what fixed across every design?",
+      "options": [
+        "The HTML",
+        "The colours",
+        "The fonts",
+        "The images"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A z-index often seems ignored because the element has which position?",
+      "options": [
+        "static",
+        "relative",
+        "absolute",
+        "fixed"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which CSS function picks a size with a minimum, an ideal and a maximum?",
+      "options": [
+        "clamp",
+        "calc",
+        "minmax",
+        "round"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Custom properties in CSS begin with what?",
+      "options": [
+        "Two hyphens",
+        "A dollar sign",
+        "An at sign",
+        "A percent sign"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A dropdown menu in an HTML form uses which tag?",
+      "options": [
+        "select",
+        "dropdown",
+        "choose",
+        "menu"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "setTimeout with a delay of 0 runs your function when?",
+      "options": [
+        "After the running code finishes",
+        "Before anything else",
+        "Never",
+        "Exactly at that instant"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What logs first: a resolved promise's then, or a setTimeout of 0?",
+      "options": [
+        "The promise's then",
+        "The setTimeout",
+        "They run together",
+        "It is random each time"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Internet Explorer 6 came built into which Windows?",
+      "options": [
+        "Windows XP",
+        "Windows 95",
+        "Windows 7",
+        "Windows 10"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "UC Browser, once huge on Indian phones, belonged to which group?",
+      "options": [
+        "Alibaba",
+        "Tencent",
+        "Xiaomi",
+        "Baidu"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Rank these by CSS specificity, strongest first",
+      "items": [
+        "Inline style",
+        "ID",
+        "Class",
+        "Tag"
+      ],
+      "level": "hard",
+      "labels": [
+        "Strongest",
+        "Weakest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cookie setting stops JavaScript from reading it?",
+      "options": [
+        "HttpOnly",
+        "Secure",
+        "SameSite",
+        "Expires"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your website shows fine to you but broken to friends. Which quick fix do devs suggest first?",
+      "options": [
+        "Clear the cache",
+        "Buy a new laptop",
+        "Change your name",
+        "Delete the database"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "MERN stack: MongoDB, Express, React and what?",
+      "options": [
+        "Node.js",
+        "Next.js",
+        "Nuxt",
+        "NestJS"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Swap one letter and MERN becomes MEAN. Which framework joins?",
+      "options": [
+        "Angular",
+        "Astro",
+        "Alpine",
+        "Aurelia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the LAMP stack, which letter stands for the web server?",
+      "options": [
+        "A",
+        "L",
+        "M",
+        "P"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Forget the doctype and a browser may fall into which odd mode?",
+      "options": [
+        "Quirks mode",
+        "Safe mode",
+        "Reader mode",
+        "Kiosk mode"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "HTML attribute 'tabindex' set to -1 does what?",
+      "options": [
+        "Removes it from the Tab order",
+        "Puts it first in order",
+        "Hides it from sight",
+        "Locks the page"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which HTML tag loads or holds JavaScript?",
+      "options": [
+        "script",
+        "code",
+        "js",
+        "link"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vercel, the hosting company, went by which shorter name until 2020?",
+      "options": [
+        "Zeit",
+        "Heroku",
+        "Netlify",
+        "Render"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Arrays count as objects when you ask typeof in JavaScript.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Two HTML elements on one page can share the same class.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Chrome on Android and Samsung Internet share the same rendering engine.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In standard SQL, comparing NULL = NULL does not give true.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A native HTML button can be pressed with the Space bar.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A website can be written with HTML alone, no CSS or JavaScript.",
+      "answer": true,
+      "level": "easy"
+    }
+  ]
+}

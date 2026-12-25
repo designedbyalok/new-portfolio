@@ -1,0 +1,3432 @@
+{
+  "id": "physics",
+  "title": "Physics",
+  "category": "Science",
+  "color": "#8f7bff",
+  "intro": "From pressure cookers to black holes, see how well you know the rules of the universe.",
+  "examples": [
+    [
+      "Which instrument measures air pressure and helps forecast storms?",
+      "Barometer"
+    ],
+    [
+      "Which scientist drew three laws for how planets move around the Sun?",
+      "Johannes Kepler"
+    ],
+    [
+      "Which simple machine is a wheel with a rope, used to draw water from a well?",
+      "Pulley"
+    ]
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Physics",
+    "https://www.nobelprize.org/prizes/physics/",
+    "https://home.cern/science/physics",
+    "https://en.wikipedia.org/wiki/Thought_experiment",
+    "https://www.bipm.org/en/measurement-units"
+  ],
+  "keywords": [
+    "physics",
+    "science",
+    "einstein",
+    "newton",
+    "light",
+    "electricity"
+  ],
+  "cover": "art/physics.webp",
+  "credit": "Atom symbol (Fluent Emoji 3D) by Microsoft Corporation (MIT)",
+  "questions": [
+    {
+      "kind": "choice",
+      "prompt": "A pressure cooker cooks dal faster mainly because it raises what?",
+      "options": [
+        "Water's boiling point",
+        "The dal's density",
+        "Water's freezing point",
+        "The flame's temperature"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your bathroom mirror flips your T-shirt slogan. Which direction does a mirror actually reverse?",
+      "options": [
+        "Front and back",
+        "Left and right",
+        "Up and down",
+        "Clockwise and anticlockwise"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lightning flashes, then the thunder rolls in late. Why?",
+      "options": [
+        "Light travels faster than sound",
+        "Thunder forms after the flash fades",
+        "Clouds hold the sound back",
+        "Our ears react slower than our eyes"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three seconds pass between lightning and thunder. Roughly how far off was the strike?",
+      "options": [
+        "1 km",
+        "3 km",
+        "9 km",
+        "300 m"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The bus brakes and you lurch forward. Whose first law is at work?",
+      "options": [
+        "Newton",
+        "Ohm",
+        "Hooke",
+        "Archimedes"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out: volt, ampere, ohm, pascal.",
+      "options": [
+        "Pascal",
+        "Volt",
+        "Ampere",
+        "Ohm"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A cat is both alive and dead until you peek. Whose thought experiment?",
+      "options": [
+        "Schrodinger",
+        "Heisenberg",
+        "Einstein",
+        "Bohr"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian physicist's work on scattered light won the 1930 Nobel Prize?",
+      "options": [
+        "C. V. Raman",
+        "S. N. Bose",
+        "Homi Bhabha",
+        "Meghnad Saha"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two guitar strings almost in tune make a slow wah-wah throb together. Name it.",
+      "options": [
+        "Beats",
+        "Echoes",
+        "Overtones",
+        "Harmonics"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The boson is named after which Indian scientist?",
+      "options": [
+        "Satyendra Nath Bose",
+        "Jagadish Chandra Bose",
+        "Homi Bhabha",
+        "Vikram Sarabhai"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A spring scale reads 1 kg for a bag of rice on Earth. What would it read on the Moon?",
+      "options": [
+        "170 grams",
+        "1 kilogram",
+        "500 grams",
+        "60 grams"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A hammer and a feather dropped together on the Moon. What happens?",
+      "options": [
+        "They land together",
+        "The hammer lands first",
+        "The feather lands first",
+        "Both float away"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Apollo mission carried the hammer and feather drop on the Moon?",
+      "options": [
+        "Apollo 15",
+        "Apollo 11",
+        "Apollo 13",
+        "Apollo 17"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why does a pencil look bent in a glass of water?",
+      "options": [
+        "Refraction",
+        "Reflection",
+        "Diffraction",
+        "Dispersion"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Refraction, reflection and dispersion inside tiny drops give you which sky sight?",
+      "options": [
+        "A rainbow",
+        "A sunset glow",
+        "A solar corona",
+        "An aurora"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sky blue at noon, orange at dusk. Which effect gets the credit?",
+      "options": [
+        "Scattering",
+        "Refraction",
+        "Interference",
+        "Polarisation"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Violet light scatters even more than blue. So why is the sky not violet?",
+      "options": [
+        "Our eyes are less sensitive to violet",
+        "Clouds absorb all the violet",
+        "Violet light travels too slowly",
+        "The sea reflects only blue"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The sky is blue because it reflects the colour of the sea.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Sound travels faster through steel than through air.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In space, a nearby explosion would make no sound you could hear.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these can travel through a vacuum?",
+      "options": [
+        "Light",
+        "Sound",
+        "Ultrasound",
+        "Thunder"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these by how fast sound moves through them, slowest first",
+      "items": [
+        "Air",
+        "Water",
+        "Steel"
+      ],
+      "level": "medium",
+      "labels": [
+        "Slowest",
+        "Fastest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "The ambulance siren drops in pitch as it passes you. Name the effect.",
+      "options": [
+        "Doppler effect",
+        "Raman effect",
+        "Seebeck effect",
+        "Hall effect"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Traffic police speed guns catch you using which effect?",
+      "options": [
+        "Doppler effect",
+        "Photoelectric effect",
+        "Greenhouse effect",
+        "Coriolis effect"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Archimedes supposedly ran out of his bath shouting which word?",
+      "options": [
+        "Eureka",
+        "Euphoria",
+        "Veni vidi vici",
+        "Alleluia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A steel nail sinks but a steel ship floats. What does the ship have going for it?",
+      "options": [
+        "Lower average density",
+        "Smoother metal",
+        "Stronger engines",
+        "Less surface area"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Floating is effortless in the Dead Sea. What makes it so easy?",
+      "options": [
+        "Very salty water",
+        "Very warm water",
+        "Very shallow water",
+        "Very cold water"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ice floating in a full glass melts completely. What happens to the water level?",
+      "options": [
+        "It stays the same",
+        "It rises and overflows",
+        "It drops noticeably",
+        "It drops, then rises"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why does ice float on water?",
+      "options": [
+        "Water expands when it freezes",
+        "Ice traps salt inside",
+        "Cold things are lighter",
+        "Ice repels liquid water"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At which temperature is ordinary water densest?",
+      "options": [
+        "4 degrees Celsius",
+        "0 degrees Celsius",
+        "25 degrees Celsius",
+        "100 degrees Celsius"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does the c stand for in E = mc squared?",
+      "options": [
+        "Speed of light",
+        "Electric charge",
+        "Heat capacity",
+        "Curvature"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Light from the Sun reaches your chai in about how long?",
+      "options": [
+        "8 minutes",
+        "8 seconds",
+        "80 minutes",
+        "8 hours"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Roughly how fast does light move in a vacuum?",
+      "options": [
+        "300,000 km per second",
+        "300,000 km per hour",
+        "30,000 km per second",
+        "3 million km per second"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these waves from longest wavelength to shortest",
+      "items": [
+        "Radio waves",
+        "Microwaves",
+        "Visible light",
+        "X-rays"
+      ],
+      "level": "medium",
+      "labels": [
+        "Longest",
+        "Shortest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "A phone camera can sometimes show a TV remote's beam that your eyes cannot. The beam is what?",
+      "options": [
+        "Infrared",
+        "Ultraviolet",
+        "Microwave",
+        "Radio"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which rays from the Sun give you a tan and make sunscreen necessary?",
+      "options": [
+        "Ultraviolet",
+        "Infrared",
+        "Microwave",
+        "Radio"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wilhelm Rontgen's early X-ray picture famously showed whose hand, ring included?",
+      "options": [
+        "His wife's",
+        "His own",
+        "His daughter's",
+        "His assistant's"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why the X in X-ray?",
+      "options": [
+        "It marked an unknown",
+        "The rays cross over",
+        "It was Rontgen's initial",
+        "The tube was X-shaped"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A fridge magnet will not stick to which of these?",
+      "options": [
+        "Aluminium foil",
+        "An iron nail",
+        "A steel almirah",
+        "A cast-iron tawa"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out by magnetism: iron, cobalt, nickel, copper.",
+      "options": [
+        "Copper",
+        "Iron",
+        "Cobalt",
+        "Nickel"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cut a bar magnet in half. What do you get?",
+      "options": [
+        "Two complete magnets",
+        "One north, one south piece",
+        "Two dead pieces",
+        "One magnet, one plain bar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "V = IR. Whose law is this?",
+      "options": [
+        "Ohm's",
+        "Faraday's",
+        "Coulomb's",
+        "Lenz's"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Birds sit happily on a power line. What keeps them safe?",
+      "options": [
+        "Little voltage across the body",
+        "Feathers block all current",
+        "Their feet are pure rubber",
+        "The wire only works at night"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Homes in India get mains supply at roughly which voltage and frequency?",
+      "options": [
+        "230 V, 50 Hz",
+        "110 V, 60 Hz",
+        "230 V, 60 Hz",
+        "110 V, 50 Hz"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A 1,000 W geyser runs for 30 minutes. How many units on the bill?",
+      "options": [
+        "0.5",
+        "1",
+        "2",
+        "30"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which device saves your wiring by melting on purpose?",
+      "options": [
+        "A fuse",
+        "A relay",
+        "A transformer",
+        "A capacitor"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a string of old fairy lights, one bulb dies and all go dark. How were they wired?",
+      "options": [
+        "In series",
+        "In parallel",
+        "In a delta",
+        "In a star"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A kilowatt-hour is a unit of energy, not power.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A falling apple is the classic story behind whose idea of gravity?",
+      "options": [
+        "Isaac Newton",
+        "Galileo Galilei",
+        "Johannes Kepler",
+        "Robert Hooke"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Newton sat out a plague at home and did brilliant work. Which university had closed?",
+      "options": [
+        "Cambridge",
+        "Oxford",
+        "Edinburgh",
+        "London"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Newton split sunlight with a prism. What did a second prism show?",
+      "options": [
+        "Colours recombine into white",
+        "White light is a single colour",
+        "Glass stains the light",
+        "Red turns into blue"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which law explains the kick you feel when a cannon or rifle fires?",
+      "options": [
+        "Newton's third",
+        "Newton's first",
+        "Hooke's law",
+        "Boyle's law"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Rockets need air behind them to push against.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chandrayaan's rocket climbs because it throws hot gas downward. Which law is that?",
+      "options": [
+        "Newton's third law",
+        "Newton's first law",
+        "Kepler's second law",
+        "Pascal's law"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Astronauts float on the space station mainly because they are doing what?",
+      "options": [
+        "Falling around Earth",
+        "Beyond Earth's gravity",
+        "Sitting in a vacuum",
+        "Balancing the Moon's pull"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "There is no gravity at all aboard the International Space Station.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A cricket ball is hit straight up. At the very top, what is its speed for an instant?",
+      "options": [
+        "Zero",
+        "Maximum",
+        "Same as the throw",
+        "9.8 metres per second"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A ball thrown straight up pauses at the top. What is its acceleration right then?",
+      "options": [
+        "9.8 m/s squared, downward",
+        "Zero",
+        "9.8 m/s squared, upward",
+        "4.9 m/s squared, downward"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ignoring air, which launch angle sends a ball farthest on flat ground?",
+      "options": [
+        "45 degrees",
+        "30 degrees",
+        "60 degrees",
+        "90 degrees"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Without air resistance, a throw at 30 degrees lands as far as one at which other angle?",
+      "options": [
+        "60 degrees",
+        "45 degrees",
+        "75 degrees",
+        "50 degrees"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shoaib Akhtar clocked 161 km/h. Which quantity is that, strictly speaking?",
+      "options": [
+        "Speed",
+        "Acceleration",
+        "Momentum",
+        "Force"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A fielder pulls the hands back while taking a catch. What does that reduce?",
+      "options": [
+        "Force on the hands",
+        "The ball's mass",
+        "The ball's momentum change",
+        "Gravity on the ball"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shiny side, rough side, a tilted seam. What is a fast bowler using to bend the ball in the air?",
+      "options": [
+        "Uneven airflow",
+        "Magnetism",
+        "Static charge",
+        "Buoyancy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A spinning ball curves and dips through the air. What is this effect called?",
+      "options": [
+        "Magnus effect",
+        "Venturi effect",
+        "Casimir effect",
+        "Leidenfrost effect"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A skater pulls in both arms during a spin. What happens?",
+      "options": [
+        "She spins faster",
+        "She spins slower",
+        "She stops at once",
+        "She tips backwards"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Divers tuck in to somersault faster. Which conserved quantity makes it work?",
+      "options": [
+        "Angular momentum",
+        "Linear momentum",
+        "Electric charge",
+        "Mass"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A light kid sits at the far end of a seesaw to lift a heavier friend. What does distance add?",
+      "options": [
+        "Turning effect",
+        "Mass",
+        "Friction",
+        "Density"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Door handles sit far from the hinge to increase what?",
+      "options": [
+        "Torque",
+        "Pressure",
+        "Inertia",
+        "Friction"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Give me a place to stand and I shall move the Earth.' Which tool did Archimedes mean?",
+      "options": [
+        "A lever",
+        "A pulley",
+        "A ramp",
+        "A wedge"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bottle openers, scissors and seesaws are all examples of what?",
+      "options": [
+        "Levers",
+        "Pulleys",
+        "Wedges",
+        "Screws"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hill roads wind around instead of going straight up. What does the longer route cut down?",
+      "options": [
+        "Force needed",
+        "Total height gained",
+        "Weight of the car",
+        "Gravity"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why do camels cope so well on sand?",
+      "options": [
+        "Wide feet spread their weight",
+        "Their humps lift them slightly",
+        "They weigh less than horses",
+        "Their hooves cut into sand"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A sharp knife cuts better than a blunt one because it raises what?",
+      "options": [
+        "Pressure",
+        "Force",
+        "Friction",
+        "Inertia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A person lies safely on a bed of many nails. What makes it bearable?",
+      "options": [
+        "Weight shared over many points",
+        "Nails made of soft metal",
+        "The skin turning numb",
+        "Lower gravity lying down"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "When you drink through a straw, what pushes the juice up?",
+      "options": [
+        "Outside air pressure",
+        "Suction pulling on it",
+        "Heat from your mouth",
+        "Surface tension alone"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which would fail on the airless Moon even with a full glass and a strong mouth?",
+      "options": [
+        "Drinking through an open straw",
+        "Drinking by tilting the glass",
+        "Pouring from the glass",
+        "Spilling the glass"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At sea level, air pressure can hold up a water column about how tall?",
+      "options": [
+        "10 metres",
+        "1 metre",
+        "76 centimetres",
+        "100 metres"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chai boils at a lower temperature in Leh than in Mumbai. Why?",
+      "options": [
+        "Lower air pressure",
+        "Colder weather",
+        "Drier air",
+        "Purer water"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your ears pop on a flight or a ghat road. What changed?",
+      "options": [
+        "Air pressure",
+        "Air humidity",
+        "Gravity",
+        "Oxygen level"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Water on a blazing tawa skitters around in balls instead of vanishing. Which effect?",
+      "options": [
+        "Leidenfrost effect",
+        "Magnus effect",
+        "Mpemba effect",
+        "Tyndall effect"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hot water sometimes freezing faster than cold is a debated effect named after a student from where?",
+      "options": [
+        "Tanzania",
+        "Kenya",
+        "India",
+        "Norway"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sunbeams show up in a dusty room. Which effect makes the beam visible?",
+      "options": [
+        "Tyndall effect",
+        "Doppler effect",
+        "Zeeman effect",
+        "Seebeck effect"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A matka keeps water cool without power. How?",
+      "options": [
+        "Evaporation through its pores",
+        "Clay blocks all sunlight",
+        "Mud creates cold",
+        "Water reacts with clay"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A fan in a sealed room makes you feel cooler. Does it cool the room's air?",
+      "options": [
+        "No, it speeds up sweat drying",
+        "Yes, by several degrees",
+        "Yes, by pulling heat outside",
+        "No, it only adds oxygen"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You leave the fridge door open in a closed kitchen. After hours, the kitchen gets what?",
+      "options": [
+        "Warmer",
+        "Cooler",
+        "No different",
+        "Colder, then freezing"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Metal feels colder than wood in the same room. Why?",
+      "options": [
+        "It draws heat from you faster",
+        "It is at a lower temperature",
+        "It makes cold inside",
+        "It holds more moisture"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A steel plate and a wooden plate left in one room end up at the same temperature.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Heat reaches Earth from the Sun by which method?",
+      "options": [
+        "Radiation",
+        "Conduction",
+        "Convection",
+        "Evaporation"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Boiling dal rolls in loops as hot parts rise and cool parts sink. Name the process.",
+      "options": [
+        "Convection",
+        "Conduction",
+        "Radiation",
+        "Sublimation"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A thermos has a gap with the air sucked out. What does the vacuum stop?",
+      "options": [
+        "Conduction and convection",
+        "Radiation only",
+        "Evaporation only",
+        "Light and sound only"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The silver lining inside a thermos mainly fights which kind of heat loss?",
+      "options": [
+        "Radiation",
+        "Conduction",
+        "Convection",
+        "Evaporation"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At which temperature do the Celsius and Fahrenheit scales agree?",
+      "options": [
+        "-40",
+        "0",
+        "-273",
+        "100"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The lowest temperature nature allows has which name?",
+      "options": [
+        "Absolute zero",
+        "Triple point",
+        "Dew point",
+        "Critical point"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Absolute zero is closest to which reading?",
+      "options": [
+        "-273 degrees Celsius",
+        "-100 degrees Celsius",
+        "-373 degrees Celsius",
+        "-459 degrees Celsius"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which scale starts at absolute zero and skips the word 'degrees'?",
+      "options": [
+        "Kelvin",
+        "Celsius",
+        "Fahrenheit",
+        "Reaumur"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these temperature readings, coldest first",
+      "items": [
+        "0 kelvin",
+        "0 Fahrenheit",
+        "0 Celsius",
+        "300 kelvin"
+      ],
+      "level": "hard",
+      "labels": [
+        "Coldest",
+        "Hottest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Railway tracks traditionally had small gaps. What were they for?",
+      "options": [
+        "Expansion in summer heat",
+        "Draining rainwater",
+        "Making the clack sound",
+        "Saving on steel"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Eiffel Tower grows by several centimetres in summer. What is behind it?",
+      "options": [
+        "Thermal expansion",
+        "Wind stretching",
+        "Magnetic pull",
+        "Ground swelling"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A metal plate with a round hole is heated evenly. What happens to the hole?",
+      "options": [
+        "It gets bigger",
+        "It gets smaller",
+        "It stays the same",
+        "It closes up"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which scientist used a kite and a key in the famous lightning story?",
+      "options": [
+        "Benjamin Franklin",
+        "Michael Faraday",
+        "Alessandro Volta",
+        "Nikola Tesla"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You rub a balloon on your hair and it sticks to the wall. What is this?",
+      "options": [
+        "Static electricity",
+        "Magnetism",
+        "Air suction",
+        "Gravity"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Caught in a car during lightning? The metal body protects you. Name the idea.",
+      "options": [
+        "Faraday cage",
+        "Leyden jar",
+        "Van de Graaff dome",
+        "Tesla coil"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A phone in a sealed metal box loses signal. Which idea explains it?",
+      "options": [
+        "Metal blocks radio waves",
+        "Metal boxes make a vacuum",
+        "Radio waves need air to travel",
+        "The phone's battery weakens"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Schoolbook unit test: the SI unit of force honours whom?",
+      "options": [
+        "Newton",
+        "Joule",
+        "Pascal",
+        "Watt"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "One of these is an SI base unit. Which?",
+      "options": [
+        "Ampere",
+        "Newton",
+        "Volt",
+        "Joule"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mass or weight: which one changes when you travel to the Moon?",
+      "options": [
+        "Weight",
+        "Mass",
+        "Both change",
+        "Neither changes"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In a vacuum, a bowling ball and a tennis ball fall at the same rate.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which tower features in the famous tale of Galileo dropping two balls?",
+      "options": [
+        "Leaning Tower of Pisa",
+        "Eiffel Tower",
+        "Qutub Minar",
+        "Big Ben"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fill the Sun with Earths by volume. Roughly how many fit?",
+      "options": [
+        "1.3 million",
+        "1,300",
+        "13,000",
+        "1.3 billion"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Rank these forces by strength inside a nucleus, strongest first",
+      "items": [
+        "Strong nuclear",
+        "Electromagnetic",
+        "Weak nuclear",
+        "Gravity"
+      ],
+      "level": "medium",
+      "labels": [
+        "Strongest",
+        "Weakest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which fundamental force is by far the weakest?",
+      "options": [
+        "Gravity",
+        "Weak nuclear",
+        "Electromagnetic",
+        "Strong nuclear"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Protons are positive, electrons negative. What charge does a neutron have?",
+      "options": [
+        "None",
+        "Positive",
+        "Negative",
+        "It keeps switching"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Like charges repel, so what keeps protons packed in a nucleus?",
+      "options": [
+        "The strong force",
+        "Gravity",
+        "Magnetism",
+        "Friction"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three quarks make a proton. Which combination?",
+      "options": [
+        "Two up, one down",
+        "Two down, one up",
+        "Three up",
+        "One up, one down, one strange"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Up, down, strange, charm, top and which other quark?",
+      "options": [
+        "Bottom",
+        "Left",
+        "Heavy",
+        "Spin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Murray Gell-Mann tied the spelling 'quark' to a line by which writer?",
+      "options": [
+        "James Joyce",
+        "Lewis Carroll",
+        "Oscar Wilde",
+        "Franz Kafka"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nicknamed the God particle, found at CERN in 2012. What is it?",
+      "options": [
+        "Higgs boson",
+        "Neutrino",
+        "Graviton",
+        "Positron"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "CERN's giant collider ring runs under France and which other country?",
+      "options": [
+        "Switzerland",
+        "Italy",
+        "Germany",
+        "Belgium"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "CERN has a statue of which Hindu deity on its campus, a gift from India?",
+      "options": [
+        "Nataraja",
+        "Ganesha",
+        "Saraswati",
+        "Hanuman"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Peter Higgs shared the 2013 Nobel Prize with which Belgian physicist?",
+      "options": [
+        "Francois Englert",
+        "Georges Lemaitre",
+        "Ilya Prigogine",
+        "Paul Dirac"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Trillions of these ghostly particles stream through your body every second. Name them.",
+      "options": [
+        "Neutrinos",
+        "Protons",
+        "Neutrons",
+        "Alpha particles"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The electron's antimatter twin is called what?",
+      "options": [
+        "Positron",
+        "Proton",
+        "Muon",
+        "Neutrino"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "When matter meets its antimatter twin, what usually happens?",
+      "options": [
+        "They annihilate into energy",
+        "They bounce apart",
+        "They form a new atom",
+        "They turn into dark matter"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Dark matter has been captured and stored in a laboratory jar.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Physics in 1903, then which subject for Marie Curie's second Nobel?",
+      "options": [
+        "Chemistry",
+        "Medicine",
+        "Peace",
+        "Physics again"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Polonium is named after the homeland of which scientist?",
+      "options": [
+        "Marie Curie",
+        "Lise Meitner",
+        "Enrico Fermi",
+        "Niels Bohr"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Marie Curie's notebooks are still kept in lead-lined boxes. Why?",
+      "options": [
+        "They are radioactive",
+        "The ink is poisonous",
+        "They fade in light",
+        "The paper catches fire"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Einstein's Nobel Prize was for relativity.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which discovery earned Einstein his Nobel Prize?",
+      "options": [
+        "Law of the photoelectric effect",
+        "General relativity",
+        "Brownian motion",
+        "Mass-energy equivalence"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'God does not play dice.' Which theory was Einstein grumbling about?",
+      "options": [
+        "Quantum mechanics",
+        "General relativity",
+        "Thermodynamics",
+        "Electromagnetism"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Einstein famously turned down an offer to become president of which country?",
+      "options": [
+        "Israel",
+        "Germany",
+        "Switzerland",
+        "Austria"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At 26 and working in a patent office, who had a miracle year in 1905?",
+      "options": [
+        "Albert Einstein",
+        "Max Planck",
+        "Niels Bohr",
+        "Erwin Schrodinger"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "As a teen, Einstein imagined chasing what, a daydream that led to relativity?",
+      "options": [
+        "A beam of light",
+        "A falling lift",
+        "A speeding train",
+        "A shooting star"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "One twin rockets off near light speed and returns. How does he compare with the twin at home?",
+      "options": [
+        "He is younger",
+        "He is older",
+        "They are the same age",
+        "He is taller"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a sealed lift, you cannot tell gravity from what? This idea led Einstein to general relativity.",
+      "options": [
+        "Acceleration",
+        "Magnetism",
+        "Constant speed",
+        "Air pressure"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Einstein's general relativity, gravity is really the bending of what?",
+      "options": [
+        "Spacetime",
+        "Light alone",
+        "Magnetic fields",
+        "Atoms"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 2014 film made one hour on a planet equal seven years on Earth?",
+      "options": [
+        "Interstellar",
+        "Gravity",
+        "The Martian",
+        "Arrival"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which physicist and later Nobel winner advised Christopher Nolan on Interstellar?",
+      "options": [
+        "Kip Thorne",
+        "Roger Penrose",
+        "Brian Greene",
+        "Stephen Hawking"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your phone's GPS would drift by kilometres a day without correcting for what?",
+      "options": [
+        "Relativity",
+        "Solar wind",
+        "Ocean tides",
+        "Sound delay"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Clocks on GPS satellites, left uncorrected, would run how compared with ground clocks?",
+      "options": [
+        "Slightly fast",
+        "Slightly slow",
+        "Exactly in step",
+        "Backwards"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "LIGO made headlines in 2016 by announcing the first direct detection of what?",
+      "options": [
+        "Gravitational waves",
+        "The Higgs boson",
+        "Dark matter",
+        "A magnetic monopole"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Those first detected gravitational waves came from which cosmic crash?",
+      "options": [
+        "Two black holes merging",
+        "Two stars grazing",
+        "A comet hitting Jupiter",
+        "Two galaxies colliding"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which state is set to host LIGO-India, near Hingoli?",
+      "options": [
+        "Maharashtra",
+        "Karnataka",
+        "Rajasthan",
+        "Tamil Nadu"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "He is said to have worked out the white dwarf limit while sailing to England. Who?",
+      "options": [
+        "S. Chandrasekhar",
+        "S. N. Bose",
+        "Homi Bhabha",
+        "Vikram Sarabhai"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Chandrasekhar limit is about how many times the Sun's mass?",
+      "options": [
+        "1.4",
+        "2.8",
+        "5",
+        "10"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which X-ray space telescope is named after an Indian-born physicist?",
+      "options": [
+        "Chandra",
+        "Hubble",
+        "Spitzer",
+        "Kepler"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "C. V. Raman was the uncle of which other Nobel-winning physicist?",
+      "options": [
+        "S. Chandrasekhar",
+        "Abdus Salam",
+        "Har Gobind Khorana",
+        "S. N. Bose"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On a sea voyage, Raman began wondering about the colour of what?",
+      "options": [
+        "The Mediterranean Sea",
+        "A desert sky",
+        "The ship's lamps",
+        "The Northern Lights"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who founded India's nuclear programme and TIFR in Mumbai?",
+      "options": [
+        "Homi Bhabha",
+        "Vikram Sarabhai",
+        "A. P. J. Abdul Kalam",
+        "Raja Ramanna"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Kolkata scientist showed millimetre radio waves in the 1890s and later studied plants?",
+      "options": [
+        "Jagadish Chandra Bose",
+        "Satyendra Nath Bose",
+        "Meghnad Saha",
+        "P. C. Ray"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose equation helps read a star's temperature from its light: which Indian astrophysicist?",
+      "options": [
+        "Meghnad Saha",
+        "Homi Bhabha",
+        "C. V. Raman",
+        "Jayant Narlikar"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "S. N. Bose posted his landmark paper to whom, who translated it into German?",
+      "options": [
+        "Albert Einstein",
+        "Max Planck",
+        "Niels Bohr",
+        "Werner Heisenberg"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "S. N. Bose won the Nobel Prize for his work on bosons.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cool certain atoms to near absolute zero and they act as one. What is this state?",
+      "options": [
+        "Bose-Einstein condensate",
+        "Plasma",
+        "Superfluid glass",
+        "Neutron matter"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Solid, liquid, gas and then? Name the fourth state, found in lightning and stars.",
+      "options": [
+        "Plasma",
+        "Vapour",
+        "Gel",
+        "Foam"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Most of the visible matter in the universe is in which state?",
+      "options": [
+        "Plasma",
+        "Solid",
+        "Liquid",
+        "Gas"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Camphor on a puja thali slowly vanishes without ever turning liquid. Which change is that?",
+      "options": [
+        "Sublimation",
+        "Condensation",
+        "Melting",
+        "Evaporation"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A cold bottle of cola gets wet on the outside. Where does the water come from?",
+      "options": [
+        "The air",
+        "The cola",
+        "The glass",
+        "The bottle cap"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why can a glass crack when you pour in boiling water?",
+      "options": [
+        "Inner side expands first",
+        "Steam pushes it apart",
+        "The glass melts slightly",
+        "Boiling water is heavier"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Thick glass cracks more easily than thin glass when hot tea goes in. Why?",
+      "options": [
+        "Heat spreads through it slowly",
+        "Thick glass weighs more",
+        "It holds trapped water",
+        "It conducts heat too well"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Steam at 100 degrees burns worse than water at 100 degrees. Why?",
+      "options": [
+        "It releases extra latent heat",
+        "It is at a higher temperature",
+        "It moves faster",
+        "It is acidic"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Salt on icy roads melts the ice by doing what?",
+      "options": [
+        "Lowering the freezing point",
+        "Raising the freezing point",
+        "Heating the road",
+        "Absorbing sunlight"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kulfi makers pack salt with ice around the mould. What does the salt do?",
+      "options": [
+        "Makes the mix colder than 0 C",
+        "Stops the ice from melting",
+        "Flavours the kulfi through metal",
+        "Keeps the outer pot dry"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "White clothes feel cooler in summer because they do what with sunlight?",
+      "options": [
+        "Reflect more of it",
+        "Absorb more of it",
+        "Store it",
+        "Slow it down"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A red rose is lit only by pure green light. What colour does it seem?",
+      "options": [
+        "Almost black",
+        "Bright red",
+        "Green",
+        "White"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mix red, green and blue light in equal strength. What do you see?",
+      "options": [
+        "White",
+        "Black",
+        "Brown",
+        "Purple"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which colours make up the pixels of your phone screen?",
+      "options": [
+        "Red, green, blue",
+        "Red, yellow, blue",
+        "Cyan, magenta, yellow",
+        "Red, white, blue"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A prism bends which colour of light the most?",
+      "options": [
+        "Violet",
+        "Red",
+        "Green",
+        "Yellow"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why do danger signals use red?",
+      "options": [
+        "Red light scatters least",
+        "Red light travels fastest",
+        "Red light is the brightest",
+        "Red light has the most energy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these colours by wavelength, longest first",
+      "items": [
+        "Red",
+        "Yellow",
+        "Green",
+        "Violet"
+      ],
+      "level": "medium",
+      "labels": [
+        "Longest",
+        "Shortest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Red-hot, white-hot, blue-hot. Which glow means the highest temperature?",
+      "options": [
+        "Blue",
+        "White",
+        "Red",
+        "Orange"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Soap bubbles shimmer in changing colours because of what?",
+      "options": [
+        "Interference",
+        "Refraction alone",
+        "Scattering",
+        "Fluorescence"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A peacock's shimmering blue comes mostly from what?",
+      "options": [
+        "Tiny feather structures",
+        "Blue pigment",
+        "Its diet of berries",
+        "A layer of natural oil"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Optical fibres carry your internet by trapping light with which trick?",
+      "options": [
+        "Total internal reflection",
+        "Total external diffraction",
+        "Polarised absorption",
+        "Double refraction"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A shimmering puddle on a hot highway keeps vanishing as you drive up. What are you seeing?",
+      "options": [
+        "Bent light from the sky",
+        "Melting tar",
+        "Evaporating dew",
+        "Reflections off dust"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why does a swimming pool look shallower than it is?",
+      "options": [
+        "Light bends leaving the water",
+        "Water magnifies the tiles",
+        "The floor reflects blue",
+        "Waves lift the image"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why does a diamond sparkle more than glass cut to the same shape?",
+      "options": [
+        "Higher refractive index",
+        "Lower density",
+        "It makes its own light",
+        "It absorbs all colours"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which mirror do shops hang in corners to watch a wide area?",
+      "options": [
+        "Convex",
+        "Concave",
+        "Plane",
+        "Parabolic"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Objects in mirror are closer than they appear.' What type of mirror is that?",
+      "options": [
+        "Convex",
+        "Concave",
+        "Plane",
+        "Two-way"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A shaving or make-up mirror that enlarges your face is which type?",
+      "options": [
+        "Concave",
+        "Convex",
+        "Plane",
+        "Cylindrical"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Look into the inside of a shiny steel spoon at arm's length. Your face appears how?",
+      "options": [
+        "Upside down",
+        "Upright and huge",
+        "Upright and tiny",
+        "Exactly life-size"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Short-sighted people are given which lenses?",
+      "options": [
+        "Concave",
+        "Convex",
+        "Cylindrical",
+        "Flat"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The image formed on your retina is upside down.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sunglasses that cut glare off wet roads are described as what?",
+      "options": [
+        "Polarised",
+        "Magnetised",
+        "Ionised",
+        "Galvanised"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The coloured fringe around old TV and movie 3D glasses used red and which colour?",
+      "options": [
+        "Cyan",
+        "Yellow",
+        "Violet",
+        "Orange"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which part of a sound wave decides how loud it is?",
+      "options": [
+        "Amplitude",
+        "Frequency",
+        "Wavelength",
+        "Speed"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lata Mangeshkar's high notes versus a deep bass voice: which property differs?",
+      "options": [
+        "Frequency",
+        "Loudness",
+        "Speed",
+        "Amplitude"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Loudness is commonly given in which unit?",
+      "options": [
+        "Decibels",
+        "Hertz",
+        "Lumens",
+        "Pascals"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The healthy human ear hears roughly which range?",
+      "options": [
+        "20 Hz to 20,000 Hz",
+        "2 Hz to 2,000 Hz",
+        "200 Hz to 200,000 Hz",
+        "20,000 Hz to 80,000 Hz"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bats find their way at night by using what?",
+      "options": [
+        "Echoes of ultrasound",
+        "Infrared vision",
+        "Magnetic fields",
+        "Radio pulses"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dogs respond to a whistle you cannot hear. What sort of sound is it?",
+      "options": [
+        "Ultrasound",
+        "Infrasound",
+        "White noise",
+        "Subsonic"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Elephants chat over kilometres with rumbles too low for us. What are these called?",
+      "options": [
+        "Infrasound",
+        "Ultrasound",
+        "Overtones",
+        "Sonar"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whisper at one wall and a friend hears it across the dome. Which Indian monument is famous for this?",
+      "options": [
+        "Gol Gumbaz",
+        "Hawa Mahal",
+        "Charminar",
+        "India Gate"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why does an empty room echo more than a furnished one?",
+      "options": [
+        "Bare walls reflect sound",
+        "Empty air is thinner",
+        "Sound speeds up in it",
+        "Furniture makes noise"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "For a clear echo, how far away should a wall be at least?",
+      "options": [
+        "About 17 metres",
+        "About 2 metres",
+        "About 100 metres",
+        "About 340 metres"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tabla, sitar, flute: which one makes sound from a vibrating column of air?",
+      "options": [
+        "Flute",
+        "Tabla",
+        "Sitar",
+        "Santoor"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Press a sitar string at a fret to shorten it. What happens to the note?",
+      "options": [
+        "It gets higher",
+        "It gets lower",
+        "It only gets louder",
+        "It stays the same"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A filling water bottle rises in pitch. What is getting shorter?",
+      "options": [
+        "The air column",
+        "The bottle's neck",
+        "The water stream",
+        "The sound's speed"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Helium makes your voice squeaky because sound travels how in helium?",
+      "options": [
+        "Faster than in air",
+        "Slower than in air",
+        "Only in straight lines",
+        "In shorter waves only"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Break the sound barrier and people below hear what?",
+      "options": [
+        "A sonic boom",
+        "A steady hum",
+        "A falling whistle",
+        "An echo of the engine"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The crack of a whip is really what?",
+      "options": [
+        "A tiny sonic boom",
+        "Leather hitting leather",
+        "Two threads snapping",
+        "A static spark"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mach 2 means twice the speed of what?",
+      "options": [
+        "Sound",
+        "Light",
+        "A jet at take-off",
+        "Earth's spin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Soldiers break step on a bridge to avoid which effect?",
+      "options": [
+        "Resonance",
+        "Refraction",
+        "Radiation",
+        "Reflection"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A bridge nicknamed Galloping Gertie twisted itself apart in the wind in 1940. Which one?",
+      "options": [
+        "Tacoma Narrows",
+        "Golden Gate",
+        "Brooklyn",
+        "Quebec"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pushing a swing at just the right moment makes it go higher. Name the effect.",
+      "options": [
+        "Resonance",
+        "Refraction",
+        "Inertia",
+        "Convection"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Double the mass on a simple pendulum. What happens to the time of one swing?",
+      "options": [
+        "It stays the same",
+        "It doubles",
+        "It halves",
+        "It becomes four times"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A pendulum clock runs slow. How do you speed it up?",
+      "options": [
+        "Shorten the pendulum",
+        "Lengthen the pendulum",
+        "Use a heavier bob",
+        "Swing it wider"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Watching a lamp sway in Pisa's cathedral is said to have inspired whose pendulum work?",
+      "options": [
+        "Galileo",
+        "Newton",
+        "Huygens",
+        "Foucault"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose giant pendulum proves that the Earth rotates, no telescope needed?",
+      "options": [
+        "Foucault",
+        "Galileo",
+        "Huygens",
+        "Newton"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's new Parliament building displays which physics showpiece?",
+      "options": [
+        "A Foucault pendulum",
+        "A Newton's cradle",
+        "A Tesla coil",
+        "A plasma globe"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Five steel balls hang in a row. Swing one, and one pops off the far end. Name the desk toy.",
+      "options": [
+        "Newton's cradle",
+        "Galileo's ramp",
+        "Hooke's hammer",
+        "Euler's disk"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The watt is named after James Watt, famous for improving which machine?",
+      "options": [
+        "Steam engine",
+        "Electric motor",
+        "Telephone",
+        "Printing press"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Radio stations announce 98.3 MHz. The Hz honours which scientist?",
+      "options": [
+        "Heinrich Hertz",
+        "Guglielmo Marconi",
+        "Michael Faraday",
+        "James Maxwell"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the unit that does not measure energy.",
+      "options": [
+        "Watt",
+        "Joule",
+        "Calorie",
+        "Kilowatt-hour"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Han Solo's famous 'parsecs' boast in Star Wars uses a unit of what?",
+      "options": [
+        "Distance",
+        "Time",
+        "Speed",
+        "Energy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "One horsepower is roughly how many watts?",
+      "options": [
+        "746",
+        "100",
+        "1,000",
+        "2,500"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your car tyre reads 32 at the petrol pump. Which unit is that?",
+      "options": [
+        "PSI",
+        "Bar",
+        "Newton",
+        "Kilopascal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Since 2019 the kilogram has been defined by a constant, not a metal cylinder. Whose constant?",
+      "options": [
+        "Planck's",
+        "Avogadro's",
+        "Boltzmann's",
+        "Newton's"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The old master kilogram, a metal cylinder, was kept near which city?",
+      "options": [
+        "Paris",
+        "London",
+        "Geneva",
+        "Vienna"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these lengths, smallest first",
+      "items": [
+        "Proton",
+        "Atom",
+        "Red blood cell",
+        "Grain of rice"
+      ],
+      "level": "hard",
+      "labels": [
+        "Smallest",
+        "Largest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "The candela measures brightness of light. What everyday object inspired it?",
+      "options": [
+        "A candle",
+        "A torch",
+        "A lantern",
+        "A firefly"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The speed of light in a vacuum is the same for every observer.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Light slows down when it enters glass or water.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Blue glow around fuel in a reactor pool: what causes it?",
+      "options": [
+        "Particles outrunning light in water",
+        "Water boiling under pressure",
+        "Lamps placed underwater",
+        "Copper dissolving in the pool"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Put a ball on a moving train and toss it straight up. Where does it land at steady speed?",
+      "options": [
+        "Back in your hand",
+        "A metre behind you",
+        "A metre ahead of you",
+        "At the back of the coach"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a braking car, which way does a floating helium balloon lean?",
+      "options": [
+        "Backwards",
+        "Forwards",
+        "Sideways",
+        "It does not move"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Same coin, same drop: when does it fall fastest?",
+      "options": [
+        "In a vacuum",
+        "In air",
+        "In water",
+        "In honey"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A raindrop does not hit you like a bullet because it reaches what?",
+      "options": [
+        "Terminal velocity",
+        "Escape velocity",
+        "Critical mass",
+        "Orbital velocity"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A skydiver at terminal velocity has which acceleration?",
+      "options": [
+        "Zero",
+        "9.8 m/s squared",
+        "Growing every second",
+        "Half of gravity"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How fast must a rocket go to break free of Earth without further push?",
+      "options": [
+        "About 11 km per second",
+        "About 11 km per hour",
+        "About 1 km per second",
+        "About 300 km per second"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is Newton's cannonball thought experiment meant to explain?",
+      "options": [
+        "How things stay in orbit",
+        "Why cannons recoil",
+        "Why iron rusts",
+        "How sound travels"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Without friction, which of these would be hardest to do?",
+      "options": [
+        "Walk across a room",
+        "Slide on ice",
+        "Fall off a chair",
+        "Float in a pool"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Engine oil goes into a car mainly to fight what?",
+      "options": [
+        "Friction",
+        "Gravity",
+        "Inertia",
+        "Magnetism"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Carrom players dust powder on the board to reduce what?",
+      "options": [
+        "Friction",
+        "Inertia",
+        "Gravity",
+        "Static charge"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Carrom coins knocking and flying apart: which quantity is always conserved in the hit?",
+      "options": [
+        "Momentum",
+        "Speed of each coin",
+        "Kinetic energy",
+        "Sound"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A tablecloth is whipped away and the plates stay put. Thank which property?",
+      "options": [
+        "Inertia",
+        "Elasticity",
+        "Magnetism",
+        "Buoyancy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dust flies out when you beat a carpet. Why does the dust get left behind?",
+      "options": [
+        "Inertia",
+        "Gravity",
+        "Static charge",
+        "Air pressure"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Seat belts protect you from your own what?",
+      "options": [
+        "Inertia",
+        "Friction",
+        "Buoyancy",
+        "Resistance"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How do airbags lower the force on you in a crash?",
+      "options": [
+        "They stretch out the stopping time",
+        "They push you back harder",
+        "They cut your momentum change",
+        "They make you lighter"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Double your bike's speed. What happens to its kinetic energy?",
+      "options": [
+        "It becomes four times",
+        "It doubles",
+        "It becomes eight times",
+        "It stays the same"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A stretched rubber band on a gulel stores which kind of energy?",
+      "options": [
+        "Elastic potential",
+        "Kinetic",
+        "Chemical",
+        "Thermal"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Water held behind the Bhakra Dam mainly stores which kind of energy?",
+      "options": [
+        "Potential",
+        "Kinetic",
+        "Sound",
+        "Magnetic"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At a dam, falling water spins a turbine. What does the generator turn that motion into?",
+      "options": [
+        "Electricity",
+        "Magnet fuel",
+        "Heat for boilers",
+        "Compressed air"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hold a heavy suitcase still for ten minutes. How much work, in physics terms, on the bag?",
+      "options": [
+        "Zero",
+        "A little",
+        "Ten joules",
+        "It depends on your strength"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Energy can be created in a good enough power station.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The law that rules out perfect engines and says disorder grows is which law of thermodynamics?",
+      "options": [
+        "Second",
+        "First",
+        "Zeroth",
+        "Third"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Milk stirred into chai never unmixes by itself. Which quantity has gone up?",
+      "options": [
+        "Entropy",
+        "Momentum",
+        "Voltage",
+        "Density"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose imaginary demon sorts fast and slow molecules through a tiny door?",
+      "options": [
+        "Maxwell's",
+        "Laplace's",
+        "Descartes's",
+        "Boltzmann's"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An intellect that knows every atom's position could predict the whole future. Whose demon?",
+      "options": [
+        "Laplace's",
+        "Maxwell's",
+        "Newton's",
+        "Planck's"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Machines that run forever with no energy input are given which name?",
+      "options": [
+        "Perpetual motion",
+        "Eternal inertia",
+        "Zero-point motion",
+        "Constant recoil"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A working perpetual motion machine powers a village in Switzerland.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Heisenberg's uncertainty principle: you cannot pin down a particle's position and its what?",
+      "options": [
+        "Momentum",
+        "Mass",
+        "Charge",
+        "Colour"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Schrodinger dreamed up his cat to do what?",
+      "options": [
+        "Show quantum ideas sounded absurd",
+        "Prove cats sense radiation",
+        "Explain radioactive dating",
+        "Test a new poison"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What could kill the cat in Schrodinger's box if an atom decays?",
+      "options": [
+        "Poison",
+        "Electric shock",
+        "Lack of air",
+        "Extreme cold"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Einstein mocked it as 'spooky action at a distance.' What is it called?",
+      "options": [
+        "Quantum entanglement",
+        "Quantum tunnelling",
+        "Wave-particle duality",
+        "Radioactive decay"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Particles slipping through a barrier they should not cross: name this quantum trick.",
+      "options": [
+        "Tunnelling",
+        "Entanglement",
+        "Superposition",
+        "Diffraction"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fire electrons through two slits and stripes appear. What are the electrons acting like?",
+      "options": [
+        "Waves",
+        "Tiny magnets",
+        "Billiard balls",
+        "Droplets"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who first ran the double-slit test with light, backing the wave theory?",
+      "options": [
+        "Thomas Young",
+        "Isaac Newton",
+        "Max Planck",
+        "Albert Michelson"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A particle of light goes by what name?",
+      "options": [
+        "Photon",
+        "Proton",
+        "Phonon",
+        "Positron"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Quanta' of energy began in 1900 with a German physicist who was not aiming for a revolution. Who?",
+      "options": [
+        "Max Planck",
+        "Werner Heisenberg",
+        "Max Born",
+        "Heinrich Hertz"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cheeky bongo-playing physicist wrote 'Surely You're Joking'?",
+      "options": [
+        "Richard Feynman",
+        "Stephen Hawking",
+        "Carl Sagan",
+        "Robert Oppenheimer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Feynman dunked an O-ring in iced water on TV to explain which disaster?",
+      "options": [
+        "Challenger",
+        "Chernobyl",
+        "Columbia",
+        "Apollo 1"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Doodles of lines and squiggles for particle interactions carry whose name?",
+      "options": [
+        "Feynman",
+        "Dirac",
+        "Fermi",
+        "Pauli"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which ancient Indian text did Oppenheimer recall when thinking of the first atomic test?",
+      "options": [
+        "Bhagavad Gita",
+        "Rig Veda",
+        "Arthashastra",
+        "Ramayana"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cillian Murphy played which physicist in a 2023 Nolan film?",
+      "options": [
+        "J. Robert Oppenheimer",
+        "Niels Bohr",
+        "Albert Einstein",
+        "Edward Teller"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first atomic bomb test in 1945 had which code name?",
+      "options": [
+        "Trinity",
+        "Manhattan",
+        "Little Boy",
+        "Enola"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pokhran, 1974. What was India's first nuclear test nicknamed?",
+      "options": [
+        "Smiling Buddha",
+        "Operation Shakti",
+        "Rising Sun",
+        "Silent Lotus"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who wrote 'A Brief History of Time'?",
+      "options": [
+        "Stephen Hawking",
+        "Carl Sagan",
+        "Kip Thorne",
+        "Neil deGrasse Tyson"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hawking radiation predicts that black holes slowly do what?",
+      "options": [
+        "Evaporate",
+        "Freeze solid",
+        "Turn into stars",
+        "Split into pairs"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "For whom did Hawking throw a party, sending invites only after it was over?",
+      "options": [
+        "Time travellers",
+        "Aliens",
+        "Nobel winners",
+        "His old students"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Eddie Redmayne won an Oscar playing which scientist?",
+      "options": [
+        "Stephen Hawking",
+        "Alan Turing",
+        "John Nash",
+        "Isaac Newton"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The invisible border of a black hole, past which light cannot escape, is called what?",
+      "options": [
+        "Event horizon",
+        "Photon belt",
+        "Dark edge",
+        "Roche limit"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Physicists joke about 'spaghettification.' Where would it happen to you?",
+      "options": [
+        "Falling into a black hole",
+        "Flying through a nebula",
+        "Landing on Saturn",
+        "Crossing the asteroid belt"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Splitting heavy nuclei is fission. What powers the Sun?",
+      "options": [
+        "Fusion",
+        "Fission",
+        "Combustion",
+        "Friction"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which element does the Sun mostly fuse in its core?",
+      "options": [
+        "Hydrogen",
+        "Oxygen",
+        "Carbon",
+        "Uranium"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Today's nuclear power plants, such as Tarapur, run on which process?",
+      "options": [
+        "Fission",
+        "Fusion",
+        "Combustion",
+        "Annihilation"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Alpha, beta, gamma: which can a sheet of paper stop?",
+      "options": [
+        "Alpha",
+        "Beta",
+        "Gamma",
+        "All three equally"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A sample has a half-life of 10 years. After 20 years, how much of it remains?",
+      "options": [
+        "A quarter",
+        "None",
+        "Half",
+        "An eighth"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who found that uranium gives off rays, using a photographic plate in a drawer?",
+      "options": [
+        "Henri Becquerel",
+        "Ernest Rutherford",
+        "Pierre Curie",
+        "Wilhelm Rontgen"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shots fired at gold foil bounced back. What did Rutherford conclude atoms have?",
+      "options": [
+        "A tiny dense nucleus",
+        "Fixed electron shells",
+        "A soft pudding centre",
+        "No empty space"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Plum pudding' was whose picture of the atom?",
+      "options": [
+        "J. J. Thomson",
+        "Niels Bohr",
+        "John Dalton",
+        "Ernest Rutherford"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these atomic discoveries, earliest first",
+      "items": [
+        "Electron",
+        "Atomic nucleus",
+        "Neutron",
+        "Higgs boson"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "An atom is mostly empty space.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which self-taught bookbinder's apprentice went on to discover electromagnetic induction?",
+      "options": [
+        "Michael Faraday",
+        "James Maxwell",
+        "Andre Ampere",
+        "Nikola Tesla"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Four famous equations united electricity, magnetism and light. Whose are they?",
+      "options": [
+        "Maxwell's",
+        "Faraday's",
+        "Hertz's",
+        "Lorentz's"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lights flicker 100 times a second on a 50 Hz supply. Why double?",
+      "options": [
+        "Current peaks twice per cycle",
+        "Two wires feed each bulb",
+        "Homes get two phases",
+        "The eye doubles the count"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did Alessandro Volta's stacked pile of metal discs become known as?",
+      "options": [
+        "The first battery",
+        "The first motor",
+        "The first light bulb",
+        "The first transformer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Twitching frog legs led to a famous argument with Volta. Who had the frogs?",
+      "options": [
+        "Luigi Galvani",
+        "Benjamin Franklin",
+        "Hans Oersted",
+        "Charles Coulomb"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A compass needle jumped near a live wire, linking electricity with magnetism. Whose observation?",
+      "options": [
+        "Hans Christian Oersted",
+        "Georg Ohm",
+        "Heinrich Lenz",
+        "William Gilbert"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A compass works because Earth behaves like a giant what?",
+      "options": [
+        "Magnet",
+        "Battery",
+        "Mirror",
+        "Spring"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your induction cooktop heats a steel pan but barely warms glass. What is doing the heating?",
+      "options": [
+        "Currents stirred up in the pan",
+        "A flame under the glass",
+        "Infrared lamps",
+        "Microwaves in the food"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wireless phone chargers work on which principle?",
+      "options": [
+        "Electromagnetic induction",
+        "Static electricity",
+        "Photoelectric effect",
+        "Nuclear decay"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "That round box on the roadside pole steps voltage down for your street. What is it?",
+      "options": [
+        "A transformer",
+        "A generator",
+        "An inverter",
+        "A capacitor"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why is power sent across the country at very high voltage?",
+      "options": [
+        "Less energy lost as heat",
+        "It travels faster",
+        "Thicker wires are cheaper",
+        "It is safer to touch"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "During load-shedding, an inverter at home turns battery DC into what?",
+      "options": [
+        "AC",
+        "Higher DC",
+        "Static charge",
+        "Heat"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these conducts electricity best?",
+      "options": [
+        "Silver",
+        "Rubber",
+        "Glass",
+        "Wood"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Pure distilled water barely conducts electricity.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cool some metals enough and electrical resistance vanishes. What are they then called?",
+      "options": [
+        "Superconductors",
+        "Semiconductors",
+        "Superfluids",
+        "Insulators"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Silicon sits between conductor and insulator. What does that make it?",
+      "options": [
+        "A semiconductor",
+        "A superconductor",
+        "An electrolyte",
+        "A dielectric"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Solar panels on your roof turn light into electricity through which effect?",
+      "options": [
+        "Photovoltaic",
+        "Thermoelectric",
+        "Piezoelectric",
+        "Greenhouse"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Click a gas lighter and squeezing a crystal makes the spark. Which effect?",
+      "options": [
+        "Piezoelectric",
+        "Photoelectric",
+        "Thermoelectric",
+        "Electrolytic"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Microwave ovens heat food mostly by jiggling which molecules?",
+      "options": [
+        "Water",
+        "Starch",
+        "Oxygen",
+        "Salt"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A laser beam stays narrow over long distances. What does the L in LASER stand for?",
+      "options": [
+        "Light",
+        "Linear",
+        "Long-range",
+        "Luminous"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three scientists won the 2014 Nobel Prize for which colour of LED, the key to white LED lamps?",
+      "options": [
+        "Blue",
+        "Red",
+        "Green",
+        "Yellow"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An insect strolls on a pond without sinking. What holds it up?",
+      "options": [
+        "Surface tension",
+        "Buoyancy",
+        "Air trapped in ponds",
+        "Static charge"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why are raindrops and soap bubbles round?",
+      "options": [
+        "Surface tension shrinks their surface",
+        "Gravity squeezes evenly",
+        "Air spins them smooth",
+        "Light shapes them"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Falling raindrops are shaped like the classic teardrop.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A cotton wick keeps a diya burning by pulling up oil. Name the effect.",
+      "options": [
+        "Capillary action",
+        "Convection",
+        "Osmosis",
+        "Sublimation"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ketchup, ghee, honey, water: which one gets runnier when you shake the bottle hard?",
+      "options": [
+        "Ketchup",
+        "Honey",
+        "Water",
+        "Ghee"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Run across a pool of cornflour and water and you stay on top. What does impact do to it?",
+      "options": [
+        "Makes it act solid",
+        "Makes it boil",
+        "Makes it lighter",
+        "Makes it magnetic"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A small push at one end lifts a whole car at the garage. Whose law runs the hydraulic lift?",
+      "options": [
+        "Pascal's",
+        "Boyle's",
+        "Hooke's",
+        "Charles's"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Squeeze a sealed syringe and the air inside shrinks as pressure rises. Whose law?",
+      "options": [
+        "Boyle's",
+        "Charles's",
+        "Pascal's",
+        "Stokes's"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hang more weight on a spring and it stretches in proportion. Whose law?",
+      "options": [
+        "Hooke's",
+        "Newton's",
+        "Kepler's",
+        "Boyle's"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A hot air balloon rises because the air inside is what, compared with the air outside?",
+      "options": [
+        "Less dense",
+        "More dense",
+        "More humid",
+        "Purer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Sun helps the Moon raise tides on Earth.",
+      "answer": true,
+      "level": "hard"
+    }
+  ]
+}

@@ -1,0 +1,2706 @@
+{
+  "id": "cricket-rules",
+  "title": "Cricket terms and rules",
+  "category": "Sports",
+  "color": "#ff765f",
+  "intro": "From silly point to the Super Over, see who really knows how cricket works and talks.",
+  "landscape": true,
+  "examples": [
+    [
+      "How many players does a cricket team have on the field?",
+      "11"
+    ],
+    [
+      "What is a score of zero called?",
+      "Duck"
+    ],
+    [
+      "How many stumps stand at each end?",
+      "Three"
+    ]
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Laws_of_Cricket",
+    "https://en.wikipedia.org/wiki/Glossary_of_cricket_terms",
+    "https://en.wikipedia.org/wiki/Fielding_(cricket)",
+    "https://en.wikipedia.org/wiki/Duckworth%E2%80%93Lewis%E2%80%93Stern_method",
+    "https://www.lords.org/mcc/the-laws-of-cricket"
+  ],
+  "keywords": [
+    "cricket",
+    "rules",
+    "umpire",
+    "fielding",
+    "slang",
+    "dls"
+  ],
+  "cover": "art/cricket-rules.webp",
+  "credit": "Highgate Cricket Club wicket at Crouch End, Haringey, London, England 01.jpg by Acabashi (CC BY-SA 4.0)",
+  "questions": [
+    {
+      "kind": "choice",
+      "prompt": "Both arms go straight up above the umpire's head. What just happened?",
+      "options": [
+        "Six",
+        "Four",
+        "Wide",
+        "Bye"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You are so close to the batter you can smell the gum, on the off side, square of the wicket. Where are you?",
+      "options": [
+        "Silly point",
+        "Gully",
+        "Cover point",
+        "Backward point"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Out first ball, no runs. Which duck is that?",
+      "options": [
+        "Golden duck",
+        "Silver duck",
+        "Royal duck",
+        "Laughing duck"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Run out without facing a single ball. Your friends will call it a what?",
+      "options": [
+        "Diamond duck",
+        "Golden duck",
+        "Silver duck",
+        "Bronze duck"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A leg-spinner's sneaky ball that turns the other way is called what?",
+      "options": [
+        "Googly",
+        "Yorker",
+        "Flipper",
+        "Beamer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The googly was once nicknamed the bosie. After whom?",
+      "options": [
+        "Bernard Bosanquet",
+        "Clarrie Grimmett",
+        "Sydney Barnes",
+        "Wilfred Rhodes"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rain ruins an ODI chase and a new target flashes up. Which three letters are behind it?",
+      "options": [
+        "DLS",
+        "DRS",
+        "LBW",
+        "NRR"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do the DLS resources measure?",
+      "options": [
+        "Overs and wickets left",
+        "Run rate and boundaries",
+        "Pitch and weather",
+        "Bowler and batter form"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which wood is a top-quality cricket bat blade made from?",
+      "options": [
+        "Willow",
+        "Teak",
+        "Ash",
+        "Oak"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's home Tests usually use which brand of ball?",
+      "options": [
+        "SG",
+        "Dukes",
+        "Kookaburra",
+        "Gray-Nicolls"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A batter can be stumped off a wide.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ball flies off the pads and the batters run. What extra is this?",
+      "options": [
+        "Leg bye",
+        "Bye",
+        "Wide",
+        "No-ball"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A full, fast ball landing right at the batter's toes. Name it.",
+      "options": [
+        "Yorker",
+        "Bouncer",
+        "Long hop",
+        "Half-volley"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out by side of the field for any batter.",
+      "options": [
+        "Mid-wicket",
+        "Extra cover",
+        "Gully",
+        "Backward point"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Out first ball in both innings of the same Test. What is this double disaster called?",
+      "options": [
+        "King pair",
+        "Royal pair",
+        "Golden brace",
+        "Double diamond"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do you call an over with no runs scored off the bowler?",
+      "options": [
+        "Maiden",
+        "Dot over",
+        "Clean over",
+        "Zero over"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The umpire taps a raised knee. What is being signalled?",
+      "options": [
+        "Leg bye",
+        "Short run",
+        "No-ball",
+        "Dead ball"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which delivery takes its name from the Urdu and Hindi word for the second or the other one?",
+      "options": [
+        "Doosra",
+        "Teesra",
+        "Googly",
+        "Zooter"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who is widely credited with popularising the doosra in the 1990s?",
+      "options": [
+        "Saqlain Mushtaq",
+        "Muttiah Muralitharan",
+        "Harbhajan Singh",
+        "Mushtaq Ahmed"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How long is a cricket pitch between the two sets of stumps?",
+      "options": [
+        "22 yards",
+        "20 yards",
+        "24 yards",
+        "26 yards"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Batters add runs but the scoreboard puts them under B, not under either name. What was missed?",
+      "options": [
+        "Bat and body both",
+        "Only the bat",
+        "Only the pads",
+        "Only the gloves"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Angelo Mathews walked back without facing a ball at the 2023 World Cup. How was he out?",
+      "options": [
+        "Timed out",
+        "Retired out",
+        "Run out",
+        "Obstructing the field"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A tail-ender is sent in early near stumps to protect a proper batter. What is the job called?",
+      "options": [
+        "Nightwatchman",
+        "Pinch hitter",
+        "Gatekeeper",
+        "Anchor"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A pinch hitter's job is to do what?",
+      "options": [
+        "Bat early and score fast",
+        "Bat last and block",
+        "Run for an injured teammate",
+        "Bowl one surprise over"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the shape of a big TV box, the umpire draws with both hands. Why?",
+      "options": [
+        "To ask the third umpire",
+        "To call for drinks",
+        "To signal a powerplay",
+        "To change the ball"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The umpire touches both shoulders with opposite hands. What does it mean?",
+      "options": [
+        "Last signal is cancelled",
+        "Five penalty runs",
+        "The new ball is due",
+        "Last hour has begun"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which score is nicknamed Nelson and thought to be unlucky?",
+      "options": [
+        "111",
+        "99",
+        "187",
+        "100"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which umpire famously hopped on one leg whenever the score was on Nelson?",
+      "options": [
+        "David Shepherd",
+        "Dickie Bird",
+        "Steve Bucknor",
+        "Billy Bowden"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Crooked finger for out, theatrical dancing for boundaries. Which umpire?",
+      "options": [
+        "Billy Bowden",
+        "Simon Taufel",
+        "Daryl Harper",
+        "Rudi Koertzen"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "His left arm rose so painfully slowly that fans called it the Slow Death. Which umpire?",
+      "options": [
+        "Rudi Koertzen",
+        "Aleem Dar",
+        "Steve Bucknor",
+        "Asad Rauf"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Test match is scheduled to last how many days?",
+      "options": [
+        "Five",
+        "Three",
+        "Four",
+        "Six"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In The Hundred, how many balls does each side face at most?",
+      "options": [
+        "100",
+        "120",
+        "90",
+        "60"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many balls in a row can a bowler deliver in The Hundred?",
+      "options": [
+        "5 or 10",
+        "6 or 12",
+        "10 or 20",
+        "4 or 8"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which piece of kit does a batter slide inside the trousers and never discuss on air?",
+      "options": [
+        "Box",
+        "Thigh pad",
+        "Inner glove",
+        "Arm guard"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The two little pieces of wood sitting on top of the stumps are called what?",
+      "options": [
+        "Bails",
+        "Pegs",
+        "Caps",
+        "Tees"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "On a windy day, umpires may agree to play without bails.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The ball hits a spare helmet lying behind the keeper. What does the batting side get?",
+      "options": [
+        "5 penalty runs",
+        "4 penalty runs",
+        "6 penalty runs",
+        "1 run and a free hit"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The ball is hit, bounces off the umpire, and a fielder catches it before it lands. Verdict?",
+      "options": [
+        "Out, caught",
+        "Dead ball",
+        "Not out, play on",
+        "Umpire's call"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which fielder stands behind the stumps wearing big gloves and pads?",
+      "options": [
+        "Wicketkeeper",
+        "Long stop",
+        "First slip",
+        "Short leg"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mahi's keeper gloves take the ball, bails fly, batter stranded outside the crease with no run attempted. Mode?",
+      "options": [
+        "Stumped",
+        "Run out",
+        "Hit wicket",
+        "Obstructing"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "If a batter knocks off the bails with the bat while pulling the ball, what is the dismissal?",
+      "options": [
+        "Hit wicket",
+        "Bowled",
+        "Played on",
+        "Handled the ball"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do players shout at the umpire to appeal for a wicket?",
+      "options": [
+        "Howzat",
+        "Shabash",
+        "Play on",
+        "No ball"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Without an appeal, an umpire is not supposed to give a batter out.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A batter chops the ball onto their own stumps. What goes in the scorebook?",
+      "options": [
+        "Bowled",
+        "Hit wicket",
+        "Hit the ball twice",
+        "Played on"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Slogs over wide mid-wicket often sail toward which bovine corner of the ground?",
+      "options": [
+        "Cow corner",
+        "Bull corner",
+        "Ox corner",
+        "Calf corner"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fast bowler, right-handed batter, thick edge flying past the slips. Which fielder is sweeping up near the rope?",
+      "options": [
+        "Third man",
+        "Fine leg",
+        "Long on",
+        "Deep square leg"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which close-in fielding spot is jokingly known as Boot Hill?",
+      "options": [
+        "Short leg",
+        "Second slip",
+        "Leg gully",
+        "Silly mid-off"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does a dolly mean on the cricket field?",
+      "options": [
+        "A very easy catch",
+        "A slow full toss",
+        "A lucky boundary",
+        "A fake appeal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A fielder drops a sitter. What happened?",
+      "options": [
+        "Missed an easy catch",
+        "Fell over the rope",
+        "Dropped the helmet",
+        "Sat on the ball"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Verbal digs meant to spoil a batter's concentration go by what name?",
+      "options": [
+        "Sledging",
+        "Chirruping",
+        "Gardening",
+        "Farming"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A batter prods the pitch with the bat between balls, tapping down bumps. This is jokingly called what?",
+      "options": [
+        "Gardening",
+        "Plumbing",
+        "Ploughing",
+        "Mowing"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Refusing easy singles to keep a weak partner away from the bowling is called what?",
+      "options": [
+        "Farming the strike",
+        "Stealing the crease",
+        "Milking the bowling",
+        "Nursing the tail"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In cricket slang, a ferret is someone who does what?",
+      "options": [
+        "Goes in after the rabbits",
+        "Bowls round the wicket",
+        "Chases balls to the rope",
+        "Digs up the pitch"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which shot did MS Dhoni make famous with a whirling, over-the-head follow-through?",
+      "options": [
+        "Helicopter shot",
+        "Dilscoop",
+        "Switch hit",
+        "Upper cut"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Down on one knee, flicking the ball over his own head and the keeper. Which Sri Lankan gave this shot its name?",
+      "options": [
+        "Tillakaratne Dilshan",
+        "Sanath Jayasuriya",
+        "Kumar Sangakkara",
+        "Romesh Kaluwitharana"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lifting the front leg while swivel-pulling, like a dancing god. Which nickname fits this Kapil Dev shot?",
+      "options": [
+        "Nataraja shot",
+        "Garuda shot",
+        "Hanuman shot",
+        "Krishna shot"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "For a switch hit, what does the batter change as the bowler runs in?",
+      "options": [
+        "Grip and stance",
+        "Bat and gloves",
+        "Ends with partner",
+        "Crease and guard"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many legal balls make up a normal over?",
+      "options": [
+        "6",
+        "5",
+        "8",
+        "10"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Until the late 1970s, how many balls did overs in Australian Tests usually have?",
+      "options": [
+        "8",
+        "6",
+        "7",
+        "10"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What makes a bowler's delivery a chuck?",
+      "options": [
+        "Straightening the elbow",
+        "Bending the knee",
+        "Dragging the back foot",
+        "Hiding the ball"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many degrees of elbow extension does the ICC allow a bowler?",
+      "options": [
+        "15",
+        "10",
+        "20",
+        "5"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The red ball hoops the wrong way when it is old and scuffed. What do we call this?",
+      "options": [
+        "Reverse swing",
+        "Late cut",
+        "Leg cutter",
+        "Wobble seam"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sarfraz Nawaz, Imran, Wasim and Waqar made which bowling art famous?",
+      "options": [
+        "Reverse swing",
+        "Leg cutters",
+        "The knuckleball",
+        "Bodyline"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tweaked out with a flick of the middle finger and thumb, like a board game striker. Which delivery?",
+      "options": [
+        "Carrom ball",
+        "Arm ball",
+        "Flipper",
+        "Knuckleball"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who stunned India in the 2008 Asia Cup final with his carrom balls?",
+      "options": [
+        "Ajantha Mendis",
+        "Rangana Herath",
+        "Muttiah Muralitharan",
+        "Saeed Ajmal"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A full toss above waist height at the batter is a no-ball. What is it called?",
+      "options": [
+        "Beamer",
+        "Bouncer",
+        "Yorker",
+        "Floater"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A short ball rising at the batter's head is known as a what?",
+      "options": [
+        "Bouncer",
+        "Yorker",
+        "Googly",
+        "Full toss"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which ball colour was introduced for day-night Tests?",
+      "options": [
+        "Pink",
+        "Orange",
+        "Yellow",
+        "White"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's first pink-ball Test at home was played in which city in 2019?",
+      "options": [
+        "Kolkata",
+        "Ahmedabad",
+        "Mumbai",
+        "Bengaluru"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these stages of a T20 innings, earliest first",
+      "items": [
+        "First ball bowled",
+        "Powerplay ends",
+        "Halfway stage",
+        "Death overs begin",
+        "Final over"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hit outside the line of off stump while genuinely playing a shot. Can the batter be lbw?",
+      "options": [
+        "No",
+        "Yes, if it hits middle",
+        "Yes, if it is full",
+        "Only on review"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A ball pitches outside leg stump and would hit middle. Can the batter be lbw?",
+      "options": [
+        "No, never",
+        "Yes, if no shot played",
+        "Yes, if hit on the toe",
+        "Only against spin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On DRS, only a sliver of the ball clips leg stump. Which phrase decides it?",
+      "options": [
+        "Umpire's call",
+        "Batter's benefit",
+        "Third man's choice",
+        "Captain's call"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Snicko and UltraEdge mainly rely on what to spot a thin nick?",
+      "options": [
+        "Sound",
+        "Heat",
+        "Lasers",
+        "Weight"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hot Spot shows a white mark where ball touched bat. What does its camera detect?",
+      "options": [
+        "Heat",
+        "Sound",
+        "Colour",
+        "Speed"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On an lbw review, which tech draws the ball's predicted path to the stumps?",
+      "options": [
+        "Ball tracking",
+        "Hot Spot",
+        "UltraEdge",
+        "Spidercam"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A free hit lands and the ball smashes middle stump. What happens?",
+      "options": [
+        "Batter stays in",
+        "Batter is bowled",
+        "Ball is re-bowled",
+        "Five runs are docked"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On a free hit, which of these can still get you out?",
+      "options": [
+        "Run out",
+        "Stumped",
+        "Caught",
+        "Hit wicket"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "One arm held out flat to the side by the umpire means what?",
+      "options": [
+        "No-ball",
+        "Wide",
+        "Bye",
+        "Six"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Raised finger making circles in the air after a no-ball. What is coming?",
+      "options": [
+        "Free hit",
+        "Super Over",
+        "Powerplay",
+        "Drinks break"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wrists crossing back and forth below the waist: what has the umpire called?",
+      "options": [
+        "Dead ball",
+        "Short run",
+        "Wide",
+        "New ball"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A bowler can claim a wicket when a batter is run out by a fielder.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three wickets in three balls by one bowler. What is it?",
+      "options": [
+        "Hat-trick",
+        "Triple strike",
+        "Five-for",
+        "Clean sweep"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these men's cricket firsts, earliest first",
+      "items": [
+        "First Test match",
+        "First ODI",
+        "First T20 international",
+        "First day-night Test"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who is the S in DLS?",
+      "options": [
+        "Steven Stern",
+        "Shane Smith",
+        "Simon Stokes",
+        "Stuart Shaw"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Duckworth and Lewis, the rain-rule duo, worked in which field?",
+      "options": [
+        "Statistics",
+        "Meteorology",
+        "Law",
+        "Astronomy"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "V Jayadevan, an engineer from Kerala, is known in cricket for what?",
+      "options": [
+        "A rival rain rule",
+        "A new swing ball",
+        "A bat with two faces",
+        "A bowling machine"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "For a rain-hit ODI to get a result, how many overs must the chasing side normally be set to face at least?",
+      "options": [
+        "20",
+        "10",
+        "15",
+        "25"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A T20 international needs at least how many overs a side to count as a match?",
+      "options": [
+        "5",
+        "6",
+        "8",
+        "10"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The score a chasing side must have at a given moment to be level if rain stops play is called what?",
+      "options": [
+        "Par score",
+        "Net score",
+        "Base score",
+        "Cut score"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Same chase, same overs left. Losing extra wickets does what to your DLS par score?",
+      "options": [
+        "Raises it",
+        "Lowers it",
+        "Leaves it unchanged",
+        "Resets it to zero"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Duckworth Lewis Method is also the name of what?",
+      "options": [
+        "An Irish pop duo's band",
+        "A London pub",
+        "A Bollywood thriller",
+        "A tea brand"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A DLS target can be higher than the first team's actual score plus one.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A bat with more vertical lines in the wood shows off its what?",
+      "options": [
+        "Grains",
+        "Edges",
+        "Spine",
+        "Splice"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before facing a real ball, a new bat gets hammered gently with a mallet. What is this called?",
+      "options": [
+        "Knocking in",
+        "Running in",
+        "Topping off",
+        "Wearing down"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which oil is traditionally rubbed on a natural willow bat?",
+      "options": [
+        "Linseed",
+        "Mustard",
+        "Coconut",
+        "Sesame"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Australian walked out with an aluminium bat in a 1979 Test?",
+      "options": [
+        "Dennis Lillee",
+        "Rod Marsh",
+        "Jeff Thomson",
+        "Allan Border"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Short blade, long handle, big sixes for Chennai in 2010. What was Matthew Hayden's odd bat called?",
+      "options": [
+        "Mongoose",
+        "Cobra",
+        "Kangaroo",
+        "Scorpion"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Affordable bats in many Indian sports shops come from willow grown in which region?",
+      "options": [
+        "Kashmir",
+        "Assam",
+        "Nilgiris",
+        "Sikkim"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A bat's face may be no wider than what?",
+      "options": [
+        "4.25 inches",
+        "3.75 inches",
+        "4.75 inches",
+        "5.25 inches"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these cricket lengths, shortest first",
+      "items": [
+        "Bail",
+        "Stump height",
+        "Batting crease to stumps",
+        "Pitch"
+      ],
+      "level": "hard",
+      "labels": [
+        "Shortest",
+        "Longest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Stumps that light up when the ball hits them are popularly known by which zippy name?",
+      "options": [
+        "Zing",
+        "Flash",
+        "Buzz",
+        "Neon"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "English Tests are known for which darker, hand-stitched swinging ball?",
+      "options": [
+        "Dukes",
+        "SG",
+        "Kookaburra",
+        "Slazenger"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What colour ball is used in the IPL?",
+      "options": [
+        "White",
+        "Red",
+        "Pink",
+        "Orange"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A fast bowler asks for the new cherry. What does he want?",
+      "options": [
+        "The ball",
+        "The bat",
+        "The cap",
+        "The sweater"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A men's cricket ball weighs roughly as much as which of these?",
+      "options": [
+        "A medium apple",
+        "A grape",
+        "A coconut",
+        "A pineapple"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shining one side of the ball mainly helps it to do what?",
+      "options": [
+        "Swing",
+        "Bounce higher",
+        "Roll faster",
+        "Weigh less"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Covid-era ban the ICC made permanent in 2022 stopped players shining the ball with what?",
+      "options": [
+        "Saliva",
+        "Sweat",
+        "Trousers",
+        "Shirt sleeves"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Since the 2017 change to the Laws, a ball that bounces how many times before the batter is a no-ball?",
+      "options": [
+        "Twice or more",
+        "Three or more",
+        "Four or more",
+        "Any number is fine"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A ball gets trapped inside the batter's pads. What does the umpire call?",
+      "options": [
+        "Dead ball",
+        "Out, caught",
+        "Four runs",
+        "Lost ball"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A batter may legally hit the ball a second time to stop it rolling onto the stumps.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Handled the ball no longer exists on its own. Which dismissal swallowed it in 2017?",
+      "options": [
+        "Obstructing the field",
+        "Hit wicket",
+        "Hit the ball twice",
+        "Timed out"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who usually tosses the coin before an international match?",
+      "options": [
+        "Home captain",
+        "Visiting captain",
+        "Match referee",
+        "Senior umpire"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these can an ordinary substitute fielder never do?",
+      "options": [
+        "Bowl",
+        "Take a catch",
+        "Effect a run out",
+        "Field at slip"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Marnus Labuschagne made history at Lord's in 2019 as the first what in Tests?",
+      "options": [
+        "Concussion substitute",
+        "Impact player",
+        "Runner for a captain",
+        "Timed-out batter"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Runners for injured batters are no longer allowed in international cricket.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A fielder chasing the ball deliberately shoves a batter out of the way. How many penalty runs?",
+      "options": [
+        "5",
+        "4",
+        "6",
+        "10"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A keeper standing up collects a legal ball with his gloves in front of the stumps before it reaches bat or wicket. Call?",
+      "options": [
+        "No-ball",
+        "Wide",
+        "Dead ball",
+        "Bye"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A bowler switches from right arm to left arm without telling the umpire. What is it?",
+      "options": [
+        "No-ball",
+        "Wide",
+        "Dead ball",
+        "Perfectly legal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You ground the bat short while turning for a second run. The umpire calls it what?",
+      "options": [
+        "One short",
+        "Half run",
+        "Dead run",
+        "Run back"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The umpire bends an arm and taps the nearer shoulder with the fingertips. What for?",
+      "options": [
+        "Short run",
+        "Leg bye",
+        "New ball",
+        "Free hit"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An open palm raised high above the head. Which extra is this?",
+      "options": [
+        "Bye",
+        "Leg bye",
+        "Wide",
+        "No-ball"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The umpire points to a raised wrist in a Test. What has started?",
+      "options": [
+        "The last hour",
+        "The tea break",
+        "A new over",
+        "The powerplay"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The umpire holds the ball up high for everyone to see. Why?",
+      "options": [
+        "A new ball is taken",
+        "A hat-trick is on",
+        "The ball is lost",
+        "The over is complete"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A finger pointed to the sky by the umpire is bad news for whom?",
+      "options": [
+        "The batter",
+        "The bowler",
+        "The wicketkeeper",
+        "The scorer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A wave of the arm from side to side across the chest tells the scorer what?",
+      "options": [
+        "Four runs",
+        "Six runs",
+        "Leg bye",
+        "Short run"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which on-field habit did the ICC scrap in 2023 for doubtful catches sent upstairs?",
+      "options": [
+        "Soft signal",
+        "Umpire's call",
+        "Bat-pad check",
+        "Zoom replay"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The umpire stretches both arms out like an aeroplane. What was the delivery?",
+      "options": [
+        "Wide",
+        "No-ball",
+        "Bye",
+        "Dead ball"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Where does the square-leg umpire usually stand?",
+      "options": [
+        "Level with the striker's crease",
+        "Right behind the bowler",
+        "Behind the wicketkeeper",
+        "On the boundary rope"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Odd one out: which of these is not a way to get out?",
+      "options": [
+        "Caught short",
+        "Timed out",
+        "Hit wicket",
+        "Obstructing the field"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these dismissals is never credited to the bowler?",
+      "options": [
+        "Obstructing the field",
+        "Hit wicket",
+        "Stumped",
+        "Leg before wicket"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ashwin did it to Jos Buttler in IPL 2019. The dismissal is now officially just a what?",
+      "options": [
+        "Run out",
+        "Stumping",
+        "Hit wicket",
+        "Retired out"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The term Mankading came from Vinoo Mankad running out which Australian in 1947?",
+      "options": [
+        "Bill Brown",
+        "Don Bradman",
+        "Keith Miller",
+        "Lindsay Hassall"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Deepti Sharma ran out which England batter at the non-striker's end at Lord's in 2022?",
+      "options": [
+        "Charlie Dean",
+        "Amy Jones",
+        "Freya Davies",
+        "Sophia Dunkley"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A tactically tired batter walks off in a T20 so a big hitter can come in. How is he listed?",
+      "options": [
+        "Retired out",
+        "Timed out",
+        "Run out",
+        "Absent hurt"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before the 2022 law change, what let the old non-striker face next after a catch?",
+      "options": [
+        "Batters had crossed",
+        "Captain's request",
+        "Catch was in the deep",
+        "Umpire's choice"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A fielder catches the ball, then his foot touches the boundary rope while he holds it. Result?",
+      "options": [
+        "Six",
+        "Four",
+        "Out",
+        "Dead ball"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How does a caught and bowled happen?",
+      "options": [
+        "Bowler takes the catch",
+        "Keeper takes the catch",
+        "Ball hits stumps after a catch",
+        "Slip catches off the pad"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Plumb in front! Which dismissal is the commentator excited about?",
+      "options": [
+        "LBW",
+        "Bowled",
+        "Stumped",
+        "Hit wicket"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does it mean when a batter walks?",
+      "options": [
+        "Leaves before being given out",
+        "Strolls singles",
+        "Steps down to a spinner",
+        "Refuses to run"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Timber! The bowler has castled the batter. What happened?",
+      "options": [
+        "Bowled",
+        "Caught behind",
+        "Run out",
+        "Lbw"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fine leg glance, sharp chance, close catcher behind square on the leg side. Who takes it?",
+      "options": [
+        "Leg slip",
+        "Gully",
+        "Second slip",
+        "Silly point"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Standing in the arc between slips and point, waiting for the thick edge. Where?",
+      "options": [
+        "Gully",
+        "Cover",
+        "Fine leg",
+        "Mid-off"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which fielding position shares its name with a narrow lane where Indian kids play cricket?",
+      "options": [
+        "Gully",
+        "Point",
+        "Slip",
+        "Cover"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jonty Rhodes became legendary in which fielding spot?",
+      "options": [
+        "Backward point",
+        "Short leg",
+        "Long on",
+        "Third man"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What makes a position silly?",
+      "options": [
+        "It is very close to the bat",
+        "It is near the crowd",
+        "It is behind the keeper",
+        "It is on the rope"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Old scorecards mention a fielder placed right behind the keeper near the rope. What was he called?",
+      "options": [
+        "Long stop",
+        "Back stop",
+        "Deep slip",
+        "Sweeper"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A straight six over the bowler's head lands between which two boundary fielders?",
+      "options": [
+        "Long off and long on",
+        "Third man and fine leg",
+        "Point and cover",
+        "Square leg and gully"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many fielders may stand behind square on the leg side at the moment of delivery?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The cap on fielders behind square leg was a reaction to which tactic?",
+      "options": [
+        "Bodyline",
+        "Reverse swing",
+        "Bazball",
+        "Pace like fire"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "During the first six overs of a T20 innings, how many fielders can stand outside the ring?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "After the powerplay in a T20, what is the most fielders allowed outside the circle?",
+      "options": [
+        "5",
+        "4",
+        "6",
+        "7"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "If a T20I side falls behind on over rate, what on-field price do they pay late on?",
+      "options": [
+        "One fewer boundary fielder",
+        "One fewer bowler",
+        "Six extra balls",
+        "A lost review"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a Test, what is the usual minimum age in overs for taking the second new ball?",
+      "options": [
+        "80 overs",
+        "60 overs",
+        "70 overs",
+        "90 overs"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "All the slips, a gully and a short leg are in place. The captain is doing what?",
+      "options": [
+        "Attacking",
+        "Defending runs",
+        "Wasting time",
+        "Protecting the rope"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these off-side spots from the keeper round to the bowler",
+      "items": [
+        "First slip",
+        "Gully",
+        "Point",
+        "Cover",
+        "Mid-off"
+      ],
+      "level": "hard",
+      "labels": [
+        "Nearest keeper",
+        "Nearest bowler"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "A left-hander and right-hander bat together. Why do bowling sides hate it?",
+      "options": [
+        "The field keeps changing",
+        "The pitch wears faster",
+        "Reviews get cancelled",
+        "Overs become longer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Extras do not count toward the batting team's total.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A wide beats the keeper and races to the rope. How many runs in all?",
+      "options": [
+        "5",
+        "4",
+        "6",
+        "1"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A batter hits a six off a no-ball in an ODI. How many runs does the team get from it?",
+      "options": [
+        "7",
+        "6",
+        "8",
+        "5"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Overthrows happen after what?",
+      "options": [
+        "A wild throw by a fielder",
+        "A bowler oversteps",
+        "A keeper's false appeal",
+        "A sixer goes over the roof"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A throw in the 2019 World Cup final ricocheted to the rope off whose bat?",
+      "options": [
+        "Ben Stokes",
+        "Jos Buttler",
+        "Joe Root",
+        "Jofra Archer"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many runs did the umpires give England after that lucky bat deflection in the 2019 final?",
+      "options": [
+        "6",
+        "5",
+        "4",
+        "7"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Five wickets in an innings is nicknamed a Michelle. Which Hollywood star is behind the rhyme?",
+      "options": [
+        "Michelle Pfeiffer",
+        "Michelle Williams",
+        "Michelle Yeoh",
+        "Michelle Rodriguez"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Stuck between 90 and 99, a batter starts sweating. What is this phase called?",
+      "options": [
+        "Nervous nineties",
+        "Ninety blues",
+        "Century jitters",
+        "Ton trouble"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Graham Gooch loved asking batters for a daddy hundred. What is that?",
+      "options": [
+        "A score of 150 or more",
+        "A ton by a new father",
+        "A captain's century",
+        "A hundred before lunch"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is a jaffa?",
+      "options": [
+        "A near unplayable ball",
+        "A dropped catch",
+        "A flat pitch",
+        "A lazy single"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A bowler who keeps breaking stubborn partnerships with part-time stuff is said to have what?",
+      "options": [
+        "A golden arm",
+        "A magic wrist",
+        "A silver finger",
+        "A lucky elbow"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dibbly-dobbly describes what kind of bowling?",
+      "options": [
+        "Gentle medium pace",
+        "Wild express pace",
+        "Big-turning leg spin",
+        "High full tosses"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The perfume ball gets its name because it does what?",
+      "options": [
+        "Whistles past the nose",
+        "Smells of new leather",
+        "Floats up like mist",
+        "Leaves a white mark"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "With the series already lost 3-0, the last match is known as a what?",
+      "options": [
+        "Dead rubber",
+        "Lame duck",
+        "Empty over",
+        "Cold match"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Edge past leg stump, no control, four runs anyway. Which nation lends its name to this lucky cut?",
+      "options": [
+        "France",
+        "Holland",
+        "Germany",
+        "Italy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The corridor of uncertainty lies where?",
+      "options": [
+        "On or just outside off stump",
+        "Wide of leg stump",
+        "Between the two creases",
+        "Between slip and gully"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Commentators praise a batter for playing in the V. Where is the ball going?",
+      "options": [
+        "Straight, past the bowler",
+        "Fine, past the keeper",
+        "Square on both sides",
+        "Behind point"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Agricultural is a cheeky description of what?",
+      "options": [
+        "A crude leg-side slog",
+        "A grassy outfield",
+        "A muddy wicket",
+        "A slow run-up"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Uncovered pitches drying in the sun after rain gave English which phrase for a tricky situation?",
+      "options": [
+        "Sticky wicket",
+        "Hit for six",
+        "Stumped",
+        "Off your own bat"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Someone says the exam bowled them a googly. What do they mean?",
+      "options": [
+        "It surprised them",
+        "It was very easy",
+        "It was cancelled",
+        "It went on too long"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Indian gully cricket, one tip one hand is a rule about what?",
+      "options": [
+        "Catches",
+        "Wides",
+        "Running",
+        "Tossing the bat"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "TV cricket's wagon wheel graphic shows what?",
+      "options": [
+        "Where the runs went",
+        "How fast a ball spun",
+        "The bowler's run-up",
+        "Who will win"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bars for each over rise like skyscrapers on the screen. What is this graphic called?",
+      "options": [
+        "Manhattan",
+        "Wagon wheel",
+        "Worm",
+        "Beehive"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two lines crawl across the screen comparing team totals over by over. Name the graphic.",
+      "options": [
+        "Worm",
+        "Snake chart",
+        "Manhattan",
+        "Pitch map"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The final few overs of a white-ball innings are called what?",
+      "options": [
+        "Death overs",
+        "Danger overs",
+        "Closing overs",
+        "Final frenzy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bazball gets its name from which man?",
+      "options": [
+        "Brendon McCullum",
+        "Ben Stokes",
+        "Barry Richards",
+        "Ian Botham"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A ball turns from leg to off for a right-hander. Which bowler sends down this stock ball?",
+      "options": [
+        "Right-arm leg-spinner",
+        "Right-arm off-spinner",
+        "Left-arm wrist-spinner",
+        "Right-arm inswing bowler"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kuldeep Yadav's style had an old label that Wisden dropped in 2018. What does it now say instead?",
+      "options": [
+        "Left-arm wrist-spin",
+        "Left-arm orthodox",
+        "Slow left-arm seam",
+        "Reverse off-spin"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ravindra Jadeja's regular bowling style is best described as what?",
+      "options": [
+        "Left-arm orthodox spin",
+        "Left-arm wrist-spin",
+        "Right-arm off-spin",
+        "Left-arm medium pace"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which old Australian leg-spinner is credited with inventing the flipper?",
+      "options": [
+        "Clarrie Grimmett",
+        "Richie Benaud",
+        "Shane Warne",
+        "Bill O'Reilly"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which pitch from baseball has become a popular slower ball in T20 cricket?",
+      "options": [
+        "Knuckleball",
+        "Curveball",
+        "Screwball",
+        "Splitter"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A ball lands far too short and sits up begging to be hit. What did the bowler serve?",
+      "options": [
+        "Long hop",
+        "Yorker",
+        "Half-volley",
+        "Arm ball"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which ball lands just in front of the bat, perfect for a flowing drive?",
+      "options": [
+        "Half-volley",
+        "Long hop",
+        "Yorker",
+        "Bouncer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is a delivery that reaches the batter without bouncing at all?",
+      "options": [
+        "Full toss",
+        "Bouncer",
+        "Long hop",
+        "Grubber"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A ball that barely leaves the ground after pitching is called a what?",
+      "options": [
+        "Grubber",
+        "Floater",
+        "Jaffa",
+        "Skier"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A leg cutter from a fast bowler moves which way to a right-hander?",
+      "options": [
+        "Away from the bat",
+        "Into the pads",
+        "Straight up",
+        "Only through the air"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 1981 delivery by Trevor Chappell led to a change in one-day rules?",
+      "options": [
+        "Underarm ball",
+        "Bodyline bouncer",
+        "Double bouncer",
+        "Two-arm throw"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who was the captain who gave Trevor Chappell his infamous last-ball instruction in 1981?",
+      "options": [
+        "Greg Chappell",
+        "Ian Chappell",
+        "Kim Hughes",
+        "Allan Border"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "An off-spinner's stock ball turns away from a right-handed batter.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "An outswinger to a right-hander curves toward the slips.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Bowling with an elbow that is bent but never straightens is automatically illegal.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A batter can be bowled off a no-ball.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A batter can be run out off a no-ball.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A Test match that ends as a draw and one that ends as a tie are the same result.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "If the ball hits the stumps but the bails stay on, the batter is still bowled.",
+      "answer": false,
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A bowler can send down two overs in a row from opposite ends.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The third umpire can be asked to check for a front-foot no-ball.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A catch taken after the ball rebounds off a fielder's helmet has been legal since 2017.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A captain who wins the toss has to bat first in Tests.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Only the wicketkeeper is allowed to wear gloves while fielding.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Scores level, India batted last and are all out in a Test. What is the result?",
+      "options": [
+        "Tie",
+        "Draw",
+        "No result",
+        "Super Over"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many Tests in history have been ties, up to the end of 2025?",
+      "options": [
+        "2",
+        "0",
+        "5",
+        "9"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian city hosted the famous tied Test of 1986?",
+      "options": [
+        "Chennai",
+        "Kolkata",
+        "Mumbai",
+        "Delhi"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Scores tied in an IPL match. What settles it?",
+      "options": [
+        "Super Over",
+        "Bowl-out",
+        "Coin toss",
+        "Boundary count"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India beat Pakistan in the 2007 T20 World Cup group stage by aiming at empty stumps. What was this called?",
+      "options": [
+        "Bowl-out",
+        "Super Over",
+        "Shootout",
+        "Sudden six"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many wickets does a side need to lose for its Super Over to end early?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which team normally bats first in the Super Over?",
+      "options": [
+        "The side that batted second",
+        "The side that won the toss",
+        "The side that batted first",
+        "The higher-ranked side"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lead of 200 or more after the first innings of a Test. What can you make the opponent do?",
+      "options": [
+        "Follow on",
+        "Declare",
+        "Forfeit",
+        "Change the ball"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose side enforced the follow-on at Eden Gardens in 2001 and still lost to India?",
+      "options": [
+        "Steve Waugh",
+        "Mark Taylor",
+        "Ricky Ponting",
+        "Adam Gilchrist"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rahul Dravid called time with Sachin on 194 not out in Multan. What had the captain done?",
+      "options": [
+        "Declared the innings",
+        "Enforced the follow-on",
+        "Conceded the match",
+        "Taken a review"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Timeless Test of 1939 in Durban was finally abandoned as a draw. Why?",
+      "options": [
+        "England had a boat to catch",
+        "The ground was flooded",
+        "They ran out of balls",
+        "The umpires fell ill"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many overs a side did the first three men's World Cups have?",
+      "options": [
+        "60",
+        "50",
+        "55",
+        "40"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these formats by overs a side, fewest first",
+      "items": [
+        "Super Over",
+        "T10",
+        "T20",
+        "ODI"
+      ],
+      "level": "hard",
+      "labels": [
+        "Fewest",
+        "Most"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hong Kong Sixes teams have how many players each?",
+      "options": [
+        "6",
+        "5",
+        "7",
+        "8"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which domestic trophy is India's top state competition in long-format, red-ball cricket?",
+      "options": [
+        "Ranji Trophy",
+        "Vijay Hazare Trophy",
+        "Syed Mushtaq Ali Trophy",
+        "Deodhar Trophy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian domestic trophy is played in the T20 format?",
+      "options": [
+        "Syed Mushtaq Ali Trophy",
+        "Vijay Hazare Trophy",
+        "Duleep Trophy",
+        "Irani Cup"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was new about the IPL's Impact Player rule in 2023?",
+      "options": [
+        "Swap in a player mid-match",
+        "Double runs for one batter",
+        "An extra over for a bowler",
+        "A 12th fielder on the field"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a usual day Test, which break comes first?",
+      "options": [
+        "Lunch",
+        "Tea",
+        "Dinner",
+        "Stumps"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At close of play the umpire removes the bails. What word marks the end of the day?",
+      "options": [
+        "Stumps",
+        "Time out",
+        "Curtains",
+        "Wickets"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many overs can one bowler deliver at most in a full ODI?",
+      "options": [
+        "10",
+        "8",
+        "12",
+        "15"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A T20 bowler's full quota is how many overs?",
+      "options": [
+        "4",
+        "5",
+        "3",
+        "6"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Baggy green is a proud piece of kit for which team?",
+      "options": [
+        "Australia",
+        "South Africa",
+        "Pakistan",
+        "Ireland"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose skull cap, worn under a sun hat, became his answer to fast bowling without a full helmet?",
+      "options": [
+        "Sunil Gavaskar",
+        "Mohinder Amarnath",
+        "Gundappa Viswanath",
+        "Dilip Vengsarkar"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Neck guards on helmets became far more common after whose tragic injury in 2014?",
+      "options": [
+        "Phillip Hughes",
+        "Ben Hollioake",
+        "Raman Lamba",
+        "Nari Contractor"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does a sweatband or inner glove help a batter keep?",
+      "options": [
+        "A dry grip",
+        "A longer reach",
+        "A lower stance",
+        "A faster run"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which part of the bat gives the biggest hits with the least effort?",
+      "options": [
+        "Sweet spot",
+        "Shoulder",
+        "Toe",
+        "Splice"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The V-shaped joint where a bat's handle meets the blade is called what?",
+      "options": [
+        "Splice",
+        "Spine",
+        "Shoulder",
+        "Spring"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The microphone that catches keepers' banter is hidden where?",
+      "options": [
+        "In the stumps",
+        "In the umpire's hat",
+        "In the helmet",
+        "Under the rope"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rishabh Pant falls sideways and laps a fast ball fine over leg. Which family of shot is this?",
+      "options": [
+        "Scoop",
+        "Late cut",
+        "Cover drive",
+        "Square cut"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sachin leaned back and guided Shoaib Akhtar over third man in 2003. Which shot was it?",
+      "options": [
+        "Upper cut",
+        "Hook",
+        "Paddle sweep",
+        "Helicopter"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which shot is played to a short ball around head height, swung round to the leg side?",
+      "options": [
+        "Hook",
+        "Late cut",
+        "Cover drive",
+        "Glance"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these shots for a right-hander, from off side round to leg side",
+      "items": [
+        "Square cut",
+        "Cover drive",
+        "On drive",
+        "Pull"
+      ],
+      "level": "hard",
+      "labels": [
+        "Off side",
+        "Leg side"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "A batter dances down the track. What is he doing?",
+      "options": [
+        "Stepping out to a spinner",
+        "Celebrating a hundred",
+        "Backing away from pace",
+        "Taking a slow single"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A slow, blocking innings is mocked by fans with which phrase?",
+      "options": [
+        "Tuk tuk",
+        "Ping pong",
+        "Dhak dhak",
+        "Chuk chuk"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Economy rate tells you what about a bowler?",
+      "options": [
+        "Runs given per over",
+        "Balls per wicket",
+        "Runs given per wicket",
+        "Overs per match"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "60 runs off 40 balls. What is the strike rate?",
+      "options": [
+        "150",
+        "120",
+        "160",
+        "240"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A bowler's average is worked out how?",
+      "options": [
+        "Runs given per wicket",
+        "Balls bowled per wicket",
+        "Runs given per over",
+        "Wickets per match"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does an asterisk beside a batter's score mean?",
+      "options": [
+        "Not out",
+        "Retired hurt",
+        "Dropped catch",
+        "Highest score"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "6-2-18-3 on a bowling card. What does the 2 stand for?",
+      "options": [
+        "Maidens",
+        "Wickets",
+        "No-balls",
+        "Wides"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Under the MCC Laws, how long does a new batter get before being timed out?",
+      "options": [
+        "3 minutes",
+        "1 minute",
+        "5 minutes",
+        "10 minutes"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which London-based club has long been the guardian of cricket's Laws?",
+      "options": [
+        "MCC",
+        "Surrey",
+        "Middlesex",
+        "BCCI"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 2021, the MCC's Laws swapped the word batsman for what?",
+      "options": [
+        "Batter",
+        "Striker",
+        "Hitter",
+        "Batsperson"
+      ],
+      "level": "hard"
+    }
+  ]
+}

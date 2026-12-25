@@ -1,0 +1,2599 @@
+{
+  "id": "medicine",
+  "title": "Medicine and health",
+  "category": "Science",
+  "color": "#ff6fa3",
+  "intro": "Mould, mosquitoes and Munna Bhai: test your bedside knowledge of medicine.",
+  "examples": [
+    [
+      "What do doctors call high blood pressure?",
+      "Hypertension"
+    ],
+    [
+      "Which instrument lets a doctor look inside your ear?",
+      "Otoscope"
+    ],
+    [
+      "Which specialist treats animals?",
+      "Veterinarian"
+    ]
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/History_of_medicine",
+    "https://en.wikipedia.org/wiki/Vaccine",
+    "https://en.wikipedia.org/wiki/Vitamin",
+    "https://www.who.int/health-topics",
+    "https://www.nobelprize.org/prizes/medicine/"
+  ],
+  "keywords": [
+    "medicine",
+    "health",
+    "doctor",
+    "vaccine",
+    "vitamin",
+    "disease"
+  ],
+  "cover": "art/medicine.webp",
+  "credit": "Stethoscope (Fluent Emoji 3D) by Microsoft Corporation (MIT)",
+  "questions": [
+    {
+      "kind": "choice",
+      "prompt": "A forgotten petri dish, a holiday, a patch of mould. Which medicine was discovered?",
+      "options": [
+        "Penicillin",
+        "Insulin",
+        "Aspirin",
+        "Quinine"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sailors with bleeding gums were saved by lemons. Which vitamin were they missing?",
+      "options": [
+        "Vitamin C",
+        "Vitamin D",
+        "Vitamin A",
+        "Vitamin K"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Doctors once put an ear straight on the chest. Which Frenchman rolled up paper and invented the stethoscope?",
+      "options": [
+        "René Laennec",
+        "Louis Pasteur",
+        "Joseph Lister",
+        "Claude Bernard"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first smallpox vaccine came from a mild disease caught from which animal?",
+      "options": [
+        "Cow",
+        "Horse",
+        "Pig",
+        "Sheep"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your friend's dad is a nephrologist. Which organ does he treat?",
+      "options": [
+        "Kidney",
+        "Liver",
+        "Lungs",
+        "Pancreas"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fill in the famous Pulse Polio line: ___ boond zindagi ki",
+      "options": [
+        "Do",
+        "Teen",
+        "Char",
+        "Paanch"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Cracking your knuckles gives you arthritis.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which ancient Indian surgeon is famous for rebuilding noses with skin flaps?",
+      "options": [
+        "Sushruta",
+        "Charaka",
+        "Vagbhata",
+        "Jivaka"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose hand, ring and all, appears in Röntgen's most famous early X-ray?",
+      "options": [
+        "His wife's",
+        "His own",
+        "His son's",
+        "His assistant's"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these are caused by bacteria. Which one is a virus?",
+      "options": [
+        "Chickenpox",
+        "Cholera",
+        "Tuberculosis",
+        "Typhoid"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Malaria literally means bad what?",
+      "options": [
+        "Air",
+        "Blood",
+        "Water",
+        "Swamp"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A healthy adult's thermometer usually reads close to what in Fahrenheit?",
+      "options": [
+        "98.6",
+        "92.6",
+        "101.6",
+        "104.6"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first human heart transplant in 1967 took place in which city?",
+      "options": [
+        "Cape Town",
+        "London",
+        "Houston",
+        "Boston"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sunlight on your skin helps your body make which vitamin?",
+      "options": [
+        "Vitamin D",
+        "Vitamin C",
+        "Vitamin B12",
+        "Vitamin K"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A sphygmomanometer goes around your arm. What is it measuring?",
+      "options": [
+        "Blood pressure",
+        "Oxygen level",
+        "Blood sugar",
+        "Reflexes"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Antibiotics work on the common cold.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Almora-born and working in Secunderabad in 1897, who found malaria parasites in a mosquito?",
+      "options": [
+        "Ronald Ross",
+        "Patrick Manson",
+        "Waldemar Haffkine",
+        "Robert Koch"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Strict vegetarians are most often warned about running low on which vitamin?",
+      "options": [
+        "B12",
+        "C",
+        "K",
+        "E"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which famous nurse was nicknamed the Lady with the Lamp?",
+      "options": [
+        "Florence Nightingale",
+        "Clara Barton",
+        "Edith Cavell",
+        "Mary Seacole"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A pulse oximeter clips on to your finger. Which number does it show besides pulse?",
+      "options": [
+        "Oxygen saturation",
+        "Blood sugar",
+        "Blood pressure",
+        "Haemoglobin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Soft bones and bowed legs in children point to which condition?",
+      "options": [
+        "Rickets",
+        "Scurvy",
+        "Beriberi",
+        "Pellagra"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which vitamin gets its letter from the Danish or German word for clotting?",
+      "options": [
+        "Vitamin K",
+        "Vitamin C",
+        "Vitamin E",
+        "Vitamin A"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which doctor would you see for a skin rash that will not go away?",
+      "options": [
+        "Dermatologist",
+        "Cardiologist",
+        "Neurologist",
+        "Urologist"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hepatitis is inflammation of which organ?",
+      "options": [
+        "Liver",
+        "Kidney",
+        "Stomach",
+        "Spleen"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Willow bark was an old pain remedy. Which tablet traces its story back to it?",
+      "options": [
+        "Aspirin",
+        "Paracetamol",
+        "Ibuprofen",
+        "Morphine"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Smallpox is the only human disease ever declared eradicated worldwide.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which snack ingredient was fortified across India to fight goitre?",
+      "options": [
+        "Salt",
+        "Sugar",
+        "Atta",
+        "Oil"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who won a Nobel for swallowing bacteria to prove what causes most stomach ulcers?",
+      "options": [
+        "Barry Marshall",
+        "Robert Koch",
+        "Paul Ehrlich",
+        "Max Perutz"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "ECG is a test of which organ's electrical signals?",
+      "options": [
+        "Heart",
+        "Brain",
+        "Muscles",
+        "Lungs"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wires on the scalp and wavy lines on a screen. Which test is recording the brain?",
+      "options": [
+        "EEG",
+        "ECG",
+        "EMG",
+        "ECHO"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The gel on your tummy at a pregnancy scan is there to help which kind of waves travel?",
+      "options": [
+        "Sound",
+        "Light",
+        "Radio",
+        "Micro"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The cinchona tree gave the world which malaria medicine?",
+      "options": [
+        "Quinine",
+        "Artemisinin",
+        "Chloroquine",
+        "Primaquine"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gin and tonic has a medical backstory. Tonic water was once drunk against what?",
+      "options": [
+        "Malaria",
+        "Scurvy",
+        "Cholera",
+        "Plague"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A person with type 1 diabetes cannot make enough of which hormone?",
+      "options": [
+        "Insulin",
+        "Adrenaline",
+        "Thyroxine",
+        "Cortisol"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Frederick Banting is remembered for which life-saving treatment?",
+      "options": [
+        "Insulin",
+        "Penicillin",
+        "Polio vaccine",
+        "Blood transfusion"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You go blurry when reading the menu but see the road fine. Which eye condition is it?",
+      "options": [
+        "Long-sightedness",
+        "Short-sightedness",
+        "Colour blindness",
+        "Glaucoma"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which vaccine did Waldemar Haffkine test on himself before using it in Bombay's 1890s epidemic?",
+      "options": [
+        "Plague",
+        "Smallpox",
+        "Polio",
+        "Typhoid"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which mosquito-borne fever is known for daytime bites and falling platelets?",
+      "options": [
+        "Dengue",
+        "Malaria",
+        "Filariasis",
+        "Japanese encephalitis"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The mosquito that spreads dengue also spreads which other illness?",
+      "options": [
+        "Chikungunya",
+        "Malaria",
+        "Typhoid",
+        "Kala-azar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 1928 Alexander Fleming's lab was at which London hospital?",
+      "options": [
+        "St Mary's",
+        "Guy's",
+        "St Thomas'",
+        "St Bartholomew's"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which white hospital item, wrapped around a broken arm, do school friends love to sign?",
+      "options": [
+        "Plaster cast",
+        "Cotton gauze",
+        "Crepe bandage",
+        "Sling"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who is called the father of medicine, with an oath doctors still talk about?",
+      "options": [
+        "Hippocrates",
+        "Galen",
+        "Avicenna",
+        "Herophilus"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which German doctor founded homeopathy?",
+      "options": [
+        "Samuel Hahnemann",
+        "Robert Koch",
+        "Rudolf Virchow",
+        "Emil von Behring"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An orthodontist mainly works on fixing what?",
+      "options": [
+        "Crooked teeth",
+        "Weak bones",
+        "Flat feet",
+        "Bent spines"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A bone doctor is an orthopaedist. What does ortho mean?",
+      "options": [
+        "Straight",
+        "Bone",
+        "Strong",
+        "Joint"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which children's doctor would treat a toddler's fever?",
+      "options": [
+        "Paediatrician",
+        "Podiatrist",
+        "Psychiatrist",
+        "Pathologist"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which specialist puts you to sleep before an operation?",
+      "options": [
+        "Anaesthetist",
+        "Radiologist",
+        "Pathologist",
+        "Neurologist"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 1846, a famous public surgery in Boston showed off which anaesthetic?",
+      "options": [
+        "Ether",
+        "Chloroform",
+        "Nitrous oxide",
+        "Cocaine"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Laughing gas, still used by some dentists, is which compound?",
+      "options": [
+        "Nitrous oxide",
+        "Nitric oxide",
+        "Carbon dioxide",
+        "Sulphur dioxide"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "ORS saves lives by replacing water, salts and what else?",
+      "options": [
+        "Sugar",
+        "Protein",
+        "Fat",
+        "Fibre"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Bengali doctor used ORS on a huge scale in the 1971 refugee camps at Bongaon?",
+      "options": [
+        "Dilip Mahalanabis",
+        "Subhash Mukhopadhyay",
+        "B. C. Roy",
+        "Kadambini Ganguly"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India marks National Doctors' Day on 1 July in honour of whom?",
+      "options": [
+        "B. C. Roy",
+        "Anandi Joshi",
+        "Upendranath Brahmachari",
+        "Sushruta"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A biopic and a Google Doodle honoured which young Marathi woman who studied medicine in America in the 1880s?",
+      "options": [
+        "Anandi Gopal Joshi",
+        "Rukhmabai Raut",
+        "Savitribai Phule",
+        "Kadambini Ganguly"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which animal's bite makes doctors think of rabies first in India?",
+      "options": [
+        "Dog",
+        "Cow",
+        "Goat",
+        "Parrot"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Louis Pasteur's first rabies vaccine patient was a nine-year-old boy bitten by what?",
+      "options": [
+        "A dog",
+        "A fox",
+        "A bat",
+        "A cat"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Joseph Lister made surgery safer by spraying and soaking with which chemical?",
+      "options": [
+        "Carbolic acid",
+        "Hydrogen peroxide",
+        "Iodine",
+        "Chlorine"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The BCG jab leaves many Indians with a small arm scar. Which disease is it for?",
+      "options": [
+        "Tuberculosis",
+        "Polio",
+        "Measles",
+        "Hepatitis B"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "TB most commonly attacks which part of the body?",
+      "options": [
+        "Lungs",
+        "Liver",
+        "Kidneys",
+        "Skin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The M in the MMR vaccine stands for measles and which other illness?",
+      "options": [
+        "Mumps",
+        "Malaria",
+        "Meningitis",
+        "Monkeypox"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which illness is nicknamed German measles?",
+      "options": [
+        "Rubella",
+        "Mumps",
+        "Chickenpox",
+        "Scarlet fever"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which vaccine developer, asked who owned the patent, compared it to patenting the sun?",
+      "options": [
+        "Jonas Salk",
+        "Albert Sabin",
+        "Maurice Hilleman",
+        "Edward Jenner"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India was declared polio-free by the WHO in which decade?",
+      "options": [
+        "2010s",
+        "1990s",
+        "2000s",
+        "1980s"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A single blood donation can be split into parts. Which part is stored frozen?",
+      "options": [
+        "Plasma",
+        "Red cells",
+        "Platelets",
+        "White cells"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who discovered the ABO blood groups?",
+      "options": [
+        "Karl Landsteiner",
+        "William Harvey",
+        "Charles Drew",
+        "James Blundell"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "William Harvey changed medicine by explaining what about blood?",
+      "options": [
+        "It circulates around the body",
+        "It comes in groups",
+        "It carries sugar",
+        "It is made in bone"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A very rare blood group was reported by Dr Y. M. Bhende in 1952. Which city is it named after?",
+      "options": [
+        "Bombay",
+        "Madras",
+        "Calcutta",
+        "Poona"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Haemoglobin needs which mineral to carry oxygen?",
+      "options": [
+        "Iron",
+        "Calcium",
+        "Iodine",
+        "Zinc"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Drinking tea right with your meal can reduce absorption of which mineral?",
+      "options": [
+        "Iron",
+        "Sodium",
+        "Potassium",
+        "Chloride"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Eating carrots gives healthy people night vision like a superhero's.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Night blindness is a classic sign of which deficiency?",
+      "options": [
+        "Vitamin A",
+        "Vitamin C",
+        "Iodine",
+        "Iron"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which part of the eye turns cloudy in a cataract?",
+      "options": [
+        "Lens",
+        "Cornea",
+        "Retina",
+        "Iris"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A corneal donation helps restore sight. What is unusual about the cornea?",
+      "options": [
+        "It has no blood vessels",
+        "It has no nerves",
+        "It keeps growing",
+        "It makes tears"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Glaucoma is usually linked to high pressure where?",
+      "options": [
+        "Inside the eye",
+        "In the brain",
+        "In the arteries",
+        "Inside the ear"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "LASIK surgery uses a laser to reshape which part of the eye?",
+      "options": [
+        "Cornea",
+        "Retina",
+        "Lens",
+        "Pupil"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Jaipur Foot, made of rubber and wood, was developed with craftsman Ram Chandra Sharma and which surgeon?",
+      "options": [
+        "P. K. Sethi",
+        "Venugopal",
+        "Naresh Trehan",
+        "K. M. Cherian"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Boman Irani's Dr Asthana calms his anger with which exercise in Munna Bhai M.B.B.S.?",
+      "options": [
+        "Laughing",
+        "Skipping",
+        "Chanting",
+        "Boxing"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Munna Bhai M.B.B.S., what is a jaadu ki jhappi?",
+      "options": [
+        "A hug",
+        "An injection",
+        "A pill",
+        "A massage"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Amitabh Bachchan plays a doctor nicknamed Babumoshai in which film?",
+      "options": [
+        "Anand",
+        "Mili",
+        "Abhimaan",
+        "Chupke Chupke"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What links Koch, a rod-shaped germ and World Day on 24 March?",
+      "options": [
+        "Tuberculosis",
+        "Cholera",
+        "Leprosy",
+        "Typhoid"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "John Snow stopped a London outbreak by removing a pump handle. Which disease was it?",
+      "options": [
+        "Cholera",
+        "Typhoid",
+        "Plague",
+        "Smallpox"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which disease is spread mainly through dirty water?",
+      "options": [
+        "Cholera",
+        "Measles",
+        "Malaria",
+        "Tetanus"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Black Death was which disease?",
+      "options": [
+        "Plague",
+        "Smallpox",
+        "Cholera",
+        "Leprosy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Beak-masked plague doctors stuffed their masks with what?",
+      "options": [
+        "Sweet-smelling herbs",
+        "Charcoal",
+        "Salt",
+        "Silver coins"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The 1918 Spanish flu got its name because it began in Spain.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "COVID-19 is the illness. What is the name of the virus?",
+      "options": [
+        "SARS-CoV-2",
+        "MERS-CoV",
+        "H1N1",
+        "SARS-CoV-1"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "During COVID, India-made Covaxin was developed by which Hyderabad company?",
+      "options": [
+        "Bharat Biotech",
+        "Serum Institute",
+        "Biocon",
+        "Cipla"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Covishield was made in which Indian city?",
+      "options": [
+        "Pune",
+        "Hyderabad",
+        "Bengaluru",
+        "Ahmedabad"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pfizer and Moderna's COVID jabs delivered instructions using which molecule?",
+      "options": [
+        "mRNA",
+        "DNA",
+        "Insulin",
+        "Collagen"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which app did Indians use to book COVID vaccine slots?",
+      "options": [
+        "CoWIN",
+        "DigiLocker",
+        "Umang",
+        "BHIM"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Quarantine comes from an Italian word for how many days?",
+      "options": [
+        "40",
+        "14",
+        "30",
+        "21"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hansen's disease is the modern name for what?",
+      "options": [
+        "Leprosy",
+        "Tuberculosis",
+        "Whooping cough",
+        "Epilepsy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian scientist found a treatment for kala-azar called urea stibamine?",
+      "options": [
+        "Upendranath Brahmachari",
+        "Yellapragada Subbarow",
+        "Dilip Mahalanabis",
+        "Shambhu Nath De"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Rubbing alcohol and sanitiser work best at 100 percent alcohol.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hungarian doctor Ignaz Semmelweis begged colleagues to do which simple thing?",
+      "options": [
+        "Wash their hands",
+        "Wear masks",
+        "Boil bandages",
+        "Open windows"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which hospital scan uses powerful magnets, so jewellery must come off?",
+      "options": [
+        "MRI",
+        "X-ray",
+        "Ultrasound",
+        "CT scan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A CT scan is built from many images made using what?",
+      "options": [
+        "X-rays",
+        "Sound waves",
+        "Magnets",
+        "Infrared"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Someone shouts code blue in a hospital drama. What has usually happened?",
+      "options": [
+        "Cardiac arrest",
+        "Fire",
+        "Missing baby",
+        "Power cut"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The hospital symbol of Asclepius shows a staff with how many snakes?",
+      "options": [
+        "One",
+        "Two",
+        "Three",
+        "None"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which machine cleans the blood when kidneys fail?",
+      "options": [
+        "Dialysis machine",
+        "Ventilator",
+        "Pacemaker",
+        "Defibrillator"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does the term iatrogenic describe?",
+      "options": [
+        "Harm caused by treatment",
+        "Illness from travel",
+        "A disease passed by birth",
+        "Pain with no cause"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Botox is made from one of the deadliest toxins known.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A small device under the skin keeps the heartbeat steady. What is it?",
+      "options": [
+        "Pacemaker",
+        "Stent",
+        "Catheter",
+        "Shunt"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Angioplasty often leaves behind a tiny mesh tube. What is it called?",
+      "options": [
+        "Stent",
+        "Graft",
+        "Valve",
+        "Suture"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The world's first test-tube baby was born in England in 1978. Who was she?",
+      "options": [
+        "Louise Brown",
+        "Dolly Kay",
+        "Kanupriya Agarwal",
+        "Elizabeth Carr"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's first IVF baby, nicknamed Durga, was the work of which long-overlooked Kolkata doctor?",
+      "options": [
+        "Subhash Mukhopadhyay",
+        "Dilip Mahalanabis",
+        "B. C. Roy",
+        "R. G. Kar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pankaj Kapur plays a researcher whose leprosy vaccine goes unrecognised. Name the film.",
+      "options": [
+        "Ek Doctor Ki Maut",
+        "Khamosh",
+        "Kharij",
+        "Paar"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which tiny organ, often removed in emergencies, hurts at the lower right of the belly?",
+      "options": [
+        "Appendix",
+        "Spleen",
+        "Gall bladder",
+        "Pancreas"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gallstones form in the organ that stores which fluid?",
+      "options": [
+        "Bile",
+        "Urine",
+        "Lymph",
+        "Saliva"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lithotripsy breaks up kidney stones using what?",
+      "options": [
+        "Shock waves",
+        "Magnets",
+        "Acid",
+        "Freezing"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which scale describes how alert a patient is after a head injury?",
+      "options": [
+        "Glasgow",
+        "Richter",
+        "Bristol",
+        "Beaufort"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apgar scores are given to whom?",
+      "options": [
+        "Newborn babies",
+        "Blood donors",
+        "Marathon runners",
+        "Surgeons"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Ishihara test uses dotted plates to check for what?",
+      "options": [
+        "Colour blindness",
+        "Cataract",
+        "Night blindness",
+        "Squint"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Perfect eyesight is often written as 6/6 in India. What do Americans call it?",
+      "options": [
+        "20/20",
+        "10/10",
+        "100/100",
+        "30/30"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Snellen chart on an optician's wall is topped by which giant letter?",
+      "options": [
+        "E",
+        "A",
+        "F",
+        "O"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A dentist scares every child about cavities. Which mineral in toothpaste fights them?",
+      "options": [
+        "Fluoride",
+        "Iron",
+        "Iodine",
+        "Magnesium"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is a root canal treatment meant to save?",
+      "options": [
+        "A tooth",
+        "A nerve in the hand",
+        "A hearing canal",
+        "A nail"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tetanus is best known by which frightening nickname?",
+      "options": [
+        "Lockjaw",
+        "Consumption",
+        "Quinsy",
+        "Black lung"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Consumption was an old name for which illness?",
+      "options": [
+        "Tuberculosis",
+        "Cancer",
+        "Diabetes",
+        "Anorexia"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "St Vitus' dance and King's evil are old names for what sort of thing?",
+      "options": [
+        "Diseases",
+        "Surgical tools",
+        "Herbal cures",
+        "Hospitals"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "You can pick up tetanus from soil, not just from a rusty nail.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whooping cough is protected against by which childhood jab?",
+      "options": [
+        "DPT",
+        "BCG",
+        "MMR",
+        "Rotavirus"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Diphtheria mainly forms a thick membrane where?",
+      "options": [
+        "Throat",
+        "Eye",
+        "Stomach",
+        "Skin of the feet"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Polio drops you swallow, instead of a jab: whose vaccine was that?",
+      "options": [
+        "Albert Sabin",
+        "Jonas Salk",
+        "Louis Pasteur",
+        "Robert Koch"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Edward Jenner tested his smallpox idea on the son of his what?",
+      "options": [
+        "Gardener",
+        "Butcher",
+        "Cook",
+        "Tailor"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cancer does the HPV vaccine mainly help prevent?",
+      "options": [
+        "Cervical cancer",
+        "Lung cancer",
+        "Blood cancer",
+        "Skin cancer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Leukaemia is a cancer that starts in which tissue?",
+      "options": [
+        "Blood-forming tissue",
+        "Muscle",
+        "Skin",
+        "Cartilage"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An oncologist treats what?",
+      "options": [
+        "Cancer",
+        "Allergies",
+        "Fractures",
+        "Ulcers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Marie Curie drove mobile X-ray units to help soldiers in which war?",
+      "options": [
+        "First World War",
+        "Second World War",
+        "Boer War",
+        "Crimean War"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which chemical weapon led researchers to one of the first chemotherapy drugs?",
+      "options": [
+        "Mustard gas",
+        "Chlorine",
+        "Tear gas",
+        "Sarin"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A mammogram is an X-ray of which part of the body?",
+      "options": [
+        "Breast",
+        "Brain",
+        "Bowel",
+        "Back"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chest pain, stents and bypasses fill whose working day?",
+      "options": [
+        "Cardiologist",
+        "Neurologist",
+        "Oncologist",
+        "Radiologist"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Devi Shetty is known in India for making which kind of surgery affordable?",
+      "options": [
+        "Heart surgery",
+        "Eye surgery",
+        "Knee replacement",
+        "Dental surgery"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dr Govindappa Venkataswamy, inspired by McDonald's, built Aravind to do what cheaply?",
+      "options": [
+        "Cataract surgery",
+        "Heart bypass",
+        "Hip replacement",
+        "Dialysis"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who reads X-rays and scans for a living?",
+      "options": [
+        "Radiologist",
+        "Pathologist",
+        "Cardiologist",
+        "Pharmacist"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pathologists spend much of their day with which tool?",
+      "options": [
+        "Microscope",
+        "Stethoscope",
+        "Drill",
+        "Scalpel"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Geriatrics looks after which group of people?",
+      "options": [
+        "The elderly",
+        "Newborns",
+        "Teenagers",
+        "Athletes"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An otorhinolaryngologist has a much shorter job title. Which one?",
+      "options": [
+        "ENT doctor",
+        "Eye doctor",
+        "Skin doctor",
+        "Bone doctor"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which doctor treats problems with the gut?",
+      "options": [
+        "Gastroenterologist",
+        "Endocrinologist",
+        "Nephrologist",
+        "Haematologist"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An endocrinologist mostly deals with what?",
+      "options": [
+        "Hormones",
+        "Nerves",
+        "Bones",
+        "Allergies"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your thyroid has gone low. Which part of the body is that gland in?",
+      "options": [
+        "Neck",
+        "Brain",
+        "Belly",
+        "Chest"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Goitre is a swelling in the neck, often from lacking which nutrient?",
+      "options": [
+        "Iodine",
+        "Iron",
+        "Zinc",
+        "Calcium"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which vitamin deficiency causes beriberi, once common where polished rice was the main food?",
+      "options": [
+        "Vitamin B1",
+        "Vitamin B12",
+        "Vitamin B3",
+        "Vitamin C"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pellagra comes from too little of which vitamin?",
+      "options": [
+        "Vitamin B3",
+        "Vitamin D",
+        "Vitamin E",
+        "Vitamin A"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pregnant women are often given folic acid to help prevent defects in what?",
+      "options": [
+        "The spine",
+        "The heart",
+        "The lungs",
+        "The eyes"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Taking more and more vitamins is always harmless, since extra just washes out.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these vitamins dissolves in fat, not water?",
+      "options": [
+        "Vitamin E",
+        "Vitamin C",
+        "Vitamin B1",
+        "Vitamin B12"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Calcium in milk is mostly famous for building what?",
+      "options": [
+        "Bones and teeth",
+        "Hair and nails",
+        "Blood and lymph",
+        "Skin and fat"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Osteoporosis makes bones more what?",
+      "options": [
+        "Brittle",
+        "Heavy",
+        "Bendy",
+        "Long"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which spice gets its yellow from curcumin, much studied in labs?",
+      "options": [
+        "Turmeric",
+        "Saffron",
+        "Mustard",
+        "Asafoetida"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Haldi doodh is grandma's cure. In English cafes it became which trendy drink?",
+      "options": [
+        "Turmeric latte",
+        "Matcha latte",
+        "Chai latte",
+        "Dirty chai"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ayurveda speaks of three doshas: vata, pitta and which one?",
+      "options": [
+        "Kapha",
+        "Prana",
+        "Ojas",
+        "Agni"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Charaka Samhita is mainly known for which side of medicine?",
+      "options": [
+        "Internal medicine",
+        "Surgery",
+        "Eye care",
+        "Dentistry"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Unani system of medicine has roots in which ancient country?",
+      "options": [
+        "Greece",
+        "China",
+        "Egypt",
+        "Persia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Siddha medicine is most closely tied to which Indian state?",
+      "options": [
+        "Tamil Nadu",
+        "Punjab",
+        "Gujarat",
+        "Assam"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Acupuncture, with its fine needles, began in which country?",
+      "options": [
+        "China",
+        "India",
+        "Japan",
+        "Greece"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tu Youyou won a Nobel for a malaria drug drawn from which plant?",
+      "options": [
+        "Sweet wormwood",
+        "Cinchona",
+        "Ginseng",
+        "Foxglove"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Foxglove, a pretty garden flower, gave doctors a drug for which organ?",
+      "options": [
+        "Heart",
+        "Lungs",
+        "Liver",
+        "Eyes"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Opium poppies gave medicine which strong painkiller?",
+      "options": [
+        "Morphine",
+        "Aspirin",
+        "Paracetamol",
+        "Ibuprofen"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Morphine is named after the Greek god of what?",
+      "options": [
+        "Dreams",
+        "Death",
+        "Wine",
+        "War"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which over-the-counter fever tablet is called acetaminophen in America?",
+      "options": [
+        "Paracetamol",
+        "Aspirin",
+        "Ibuprofen",
+        "Diclofenac"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Heroin was once sold as a cough medicine by Bayer.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Viagra was first being tested for which kind of problem?",
+      "options": [
+        "Heart and chest pain",
+        "Hair loss",
+        "Migraine",
+        "Diabetes"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Coca-Cola began as a tonic sold by which kind of professional?",
+      "options": [
+        "A pharmacist",
+        "A dentist",
+        "A surgeon",
+        "A nurse"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "7UP once contained which mood-stabilising medicine ingredient?",
+      "options": [
+        "Lithium",
+        "Caffeine",
+        "Quinine",
+        "Codeine"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A tablet you must dissolve under your tongue is marked what?",
+      "options": [
+        "Sublingual",
+        "Subcutaneous",
+        "Topical",
+        "Intravenous"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "IV drips go into which kind of vessel?",
+      "options": [
+        "Vein",
+        "Artery",
+        "Capillary",
+        "Lymph duct"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On prescriptions, what does b.d. or b.i.d. mean?",
+      "options": [
+        "Twice a day",
+        "Before dinner",
+        "At bedtime",
+        "Every other day"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Rx on a prescription comes from a Latin word meaning what?",
+      "options": [
+        "Take",
+        "Heal",
+        "Mix",
+        "Pray"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The green cross outside shops in Europe points you to a what?",
+      "options": [
+        "Pharmacy",
+        "Hospital",
+        "Vet",
+        "Ambulance stand"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dial 108 in many Indian states and what turns up?",
+      "options": [
+        "Ambulance",
+        "Fire engine",
+        "Taxi",
+        "Police van"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "AMBULANCE is often painted backwards on the van. Who is that meant for?",
+      "options": [
+        "Drivers looking in mirrors",
+        "Patients inside the van",
+        "Helicopter pilots above",
+        "Staff at the hospital gate"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Red Cross was founded after Henry Dunant saw the horror of which battle?",
+      "options": [
+        "Solferino",
+        "Waterloo",
+        "Gettysburg",
+        "Verdun"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "World Health Day, 7 April, marks the founding of which body?",
+      "options": [
+        "WHO",
+        "Red Cross",
+        "UNICEF",
+        "Doctors Without Borders"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "World AIDS Day is marked with a ribbon of which colour?",
+      "options": [
+        "Red",
+        "Pink",
+        "Yellow",
+        "Blue"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "October's pink ribbon stands for awareness of which illness?",
+      "options": [
+        "Breast cancer",
+        "Diabetes",
+        "Lung cancer",
+        "Asthma"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "HIV attacks which body system?",
+      "options": [
+        "Immune system",
+        "Nervous system",
+        "Digestive system",
+        "Skeletal system"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "HIV does not spread through hugging or sharing a plate.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Epidemic versus pandemic: what is the main difference?",
+      "options": [
+        "How widely it spreads",
+        "How deadly it is",
+        "Whether a virus causes it",
+        "Whether a vaccine exists"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which word describes a disease regularly found in one region, like malaria?",
+      "options": [
+        "Endemic",
+        "Pandemic",
+        "Epidemic",
+        "Sporadic"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Typhoid Mary, who spread typhoid without feeling ill, worked as a what?",
+      "options": [
+        "Cook",
+        "Nurse",
+        "Maid",
+        "Milk seller"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Weil's disease, or leptospirosis, spikes after Mumbai floods. Which animal's urine spreads it?",
+      "options": [
+        "Rats",
+        "Bats",
+        "Pigeons",
+        "Lizards"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kerala has fought outbreaks of Nipah virus, carried by which animals?",
+      "options": [
+        "Fruit bats",
+        "Mosquitoes",
+        "Monkeys",
+        "Ducks"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Asthma patients often carry which puffing device?",
+      "options": [
+        "Inhaler",
+        "Nebuliser",
+        "Spirometer",
+        "Ventilator"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In asthma, what gets narrow during an attack?",
+      "options": [
+        "Airways",
+        "Arteries",
+        "Food pipe",
+        "Nostrils"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which test asks you to blow hard into a tube to measure your lungs?",
+      "options": [
+        "Spirometry",
+        "Endoscopy",
+        "Biopsy",
+        "Angiography"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An EpiPen contains which hormone?",
+      "options": [
+        "Adrenaline",
+        "Insulin",
+        "Cortisol",
+        "Oxytocin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A runny nose from pollen has which common name?",
+      "options": [
+        "Hay fever",
+        "Yellow fever",
+        "Dengue fever",
+        "Scarlet fever"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Antihistamines block a chemical your own body releases. Name it.",
+      "options": [
+        "Histamine",
+        "Dopamine",
+        "Melatonin",
+        "Serotonin"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Doctor's knee-hammer time! What is it checking?",
+      "options": [
+        "Reflexes",
+        "Bone strength",
+        "Blood pressure",
+        "Joint pain"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "CPR's push-hard rhythm famously matches which Bee Gees song?",
+      "options": [
+        "Stayin' Alive",
+        "Night Fever",
+        "How Deep Is Your Love",
+        "Tragedy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Heimlich manoeuvre is used when someone is doing what?",
+      "options": [
+        "Choking",
+        "Fainting",
+        "Bleeding",
+        "Drowning"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Tilting your head back is the best way to stop a nosebleed.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A normal resting heart rate for an adult lies in which range, in beats per minute?",
+      "options": [
+        "60 to 100",
+        "20 to 40",
+        "120 to 150",
+        "160 to 200"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before a transplant, donor and patient are matched mainly to avoid what?",
+      "options": [
+        "Rejection",
+        "Infection",
+        "Clotting",
+        "Fever"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "For decades, X-ray machines stood in shoe shops so customers could see their feet inside shoes.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which drug is a gene-editing treatment approved for sickle cell disease?",
+      "options": [
+        "Casgevy",
+        "Ozempic",
+        "Humira",
+        "Keytruda"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these painkilling milestones, earliest first",
+      "items": [
+        "Morphine isolated",
+        "Ether shown in Boston",
+        "Bayer launches Aspirin"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Surgeons in operating theatres wear green or blue partly because it rests eyes tired of which colour?",
+      "options": [
+        "Red",
+        "White",
+        "Yellow",
+        "Black"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "PPE kits became a familiar sight in 2020. What does the first P stand for?",
+      "options": [
+        "Personal",
+        "Patient",
+        "Public",
+        "Primary"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Leeches are still used in some modern hospitals after delicate surgery.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do leeches put into a bite that keeps the blood flowing?",
+      "options": [
+        "Hirudin",
+        "Heparin",
+        "Histamine",
+        "Haemoglobin"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A German doctor threaded a catheter into his own heart in 1929. Who was he?",
+      "options": [
+        "Werner Forssmann",
+        "Robert Koch",
+        "Paul Ehrlich",
+        "Emil Fischer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Hippocratic oath contains the exact words First, do no harm.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A placebo pill usually contains which harmless thing?",
+      "options": [
+        "Sugar",
+        "Salt",
+        "Caffeine",
+        "Iron"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a double-blind trial, who does not know which patients got the real drug?",
+      "options": [
+        "Patients and researchers",
+        "Patients only",
+        "Researchers only",
+        "The public only"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Placebos can make some people feel better even though they hold no active drug.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Thalidomide, a 1950s sedative, became a warning about drugs taken when?",
+      "options": [
+        "During pregnancy",
+        "After surgery",
+        "In old age",
+        "With alcohol"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "AIIMS stands for All India Institute of Medical what?",
+      "options": [
+        "Sciences",
+        "Studies",
+        "Surgery",
+        "Services"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which exam do Indian students sit to get into MBBS?",
+      "options": [
+        "NEET",
+        "JEE",
+        "CAT",
+        "CLAT"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An MBBS covers bachelor degrees in medicine and what?",
+      "options": [
+        "Surgery",
+        "Science",
+        "Biology",
+        "Statistics"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vellore's famous Christian Medical College was founded by which American doctor?",
+      "options": [
+        "Ida Scudder",
+        "Clara Swain",
+        "Edith Brown",
+        "Mary Carpenter"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cancer hospital in Mumbai is named after an industrial family?",
+      "options": [
+        "Tata Memorial",
+        "Kokilaben Ambani",
+        "Hinduja",
+        "Breach Candy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Lifeline Express brings free surgery to rural India on what?",
+      "options": [
+        "A train",
+        "A boat",
+        "A bus",
+        "A plane"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Asha workers knock on village doors across India. What do they help with?",
+      "options": [
+        "Health care",
+        "Voter lists",
+        "Bank loans",
+        "Crop insurance"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which nurse was also a pioneer of statistics, famous for her rose-shaped charts?",
+      "options": [
+        "Florence Nightingale",
+        "Mary Seacole",
+        "Clara Barton",
+        "Edith Cavell"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Elizabeth Blackwell is remembered as the first woman to do what in the US?",
+      "options": [
+        "Earn a medical degree",
+        "Win a Nobel Prize",
+        "Run a pharmacy",
+        "Perform a heart transplant"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A trumpet-shaped Pinard horn helps a midwife listen to what?",
+      "options": [
+        "A baby's heartbeat",
+        "The mother's lungs",
+        "A newborn's cry",
+        "The mother's pulse"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Chainsaws trace back to a small hand-cranked tool once used in childbirth.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A surgeon holds out a hand for the small, very sharp knife. What is it called?",
+      "options": [
+        "Scalpel",
+        "Forceps",
+        "Clamp",
+        "Retractor"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Catgut stitches were traditionally made from the intestines of which animal?",
+      "options": [
+        "Sheep",
+        "Cat",
+        "Horse",
+        "Rabbit"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Doctors in some hospitals use maggots to clean wounds.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The iron lung kept people breathing during outbreaks of which disease?",
+      "options": [
+        "Polio",
+        "Tuberculosis",
+        "Plague",
+        "Smallpox"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "US president Franklin D. Roosevelt used a wheelchair after an illness long believed to be what?",
+      "options": [
+        "Polio",
+        "Leprosy",
+        "Stroke",
+        "Rickets"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Stephen Hawking lived for decades with which condition?",
+      "options": [
+        "ALS",
+        "Polio",
+        "Parkinson's",
+        "Multiple sclerosis"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which condition did Michael J. Fox make a foundation to fight?",
+      "options": [
+        "Parkinson's disease",
+        "Alzheimer's disease",
+        "ALS",
+        "Epilepsy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Taare Zameen Par helped India talk about which learning difficulty?",
+      "options": [
+        "Dyslexia",
+        "Autism",
+        "ADHD",
+        "Dyspraxia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Amitabh Bachchan's character in Paa has which rare condition?",
+      "options": [
+        "Progeria",
+        "Autism",
+        "Alzheimer's",
+        "Haemophilia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Ghajini, Sanjay's memory resets every few minutes. What is it called?",
+      "options": [
+        "Anterograde amnesia",
+        "Retrograde amnesia",
+        "Dementia",
+        "Aphasia"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which royal disease stops blood from clotting properly?",
+      "options": [
+        "Haemophilia",
+        "Leukaemia",
+        "Anaemia",
+        "Thalassaemia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Porphyria is one theory for the madness of which British king?",
+      "options": [
+        "George III",
+        "Henry VIII",
+        "Charles I",
+        "Edward VII"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sickle cell disease changes the shape of what?",
+      "options": [
+        "Red blood cells",
+        "White blood cells",
+        "Bone cells",
+        "Nerve cells"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Somnambulism is the medical name for which night-time habit?",
+      "options": [
+        "Sleepwalking",
+        "Snoring",
+        "Teeth grinding",
+        "Sleep talking"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Brain freeze from a kulfi is triggered by nerves in the mouth, not by a cold brain.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Synchronous diaphragmatic flutter is a grand name for which everyday nuisance?",
+      "options": [
+        "Hiccups",
+        "Sneezing",
+        "Burping",
+        "Yawning"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Myopia is on the rise among city children. What gets blurry?",
+      "options": [
+        "Distant things",
+        "Near things",
+        "Side vision",
+        "Colours"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jaundice turns the skin and eyes which colour?",
+      "options": [
+        "Yellow",
+        "Red",
+        "Blue",
+        "Grey"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which yellow pigment in the blood do labs measure when they suspect jaundice?",
+      "options": [
+        "Bilirubin",
+        "Melanin",
+        "Creatinine",
+        "Carotene"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gout, once called the disease of kings, most famously attacks which joint?",
+      "options": [
+        "Big toe",
+        "Shoulder",
+        "Jaw",
+        "Hip"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An HbA1c test looks at average blood sugar over roughly how long?",
+      "options": [
+        "Three months",
+        "One day",
+        "One week",
+        "One year"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Semaglutide, the drug behind Ozempic, copies which gut hormone?",
+      "options": [
+        "GLP-1",
+        "Ghrelin",
+        "Leptin",
+        "Gastrin"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "CRISPR gene editing won the 2020 Chemistry Nobel for Jennifer Doudna and whom?",
+      "options": [
+        "Emmanuelle Charpentier",
+        "Katalin Karikó",
+        "Tu Youyou",
+        "Frances Arnold"
+      ],
+      "level": "hard"
+    }
+  ]
+}

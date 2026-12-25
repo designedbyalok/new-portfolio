@@ -1,8 +1,9 @@
 // Async challenges on the Worker and D1, with no Durable Object involved.
 // Each question costs two Worker requests (next, answer) and two row writes, so the free
 // plan's 100,000 daily writes cover several thousand challenge plays a day.
-import { deck, topics, visible, readPick, isCorrect, roundWinner, CLASSIC, ALL_KINDS, type Dealt, type Pick } from './questions'
+import { visible, readPick, isCorrect, roundWinner, CLASSIC, ALL_KINDS, type Dealt, type Pick } from './questions'
 import { difficultyChoice } from './difficulty'
+import type { Bank } from './question-bank'
 import { AVATARS } from './protocol'
 
 export interface Db {
@@ -40,12 +41,24 @@ export function winner(key: number, a: Pick, b: Pick) {
 }
 
 export class Challenges {
-  constructor(private db: Db, private now = Date.now) {}
+  /** `bank` is only needed to create challenges; each one keeps its own copy of the deck. */
+  constructor(private db: Db, private bank?: Bank, private now = Date.now) {}
+
+  private async fromBank<T>(read: (bank: Bank) => Promise<T>): Promise<T> {
+    try {
+      if (!this.bank) throw new Error('No question bank')
+      return await read(this.bank)
+    } catch (error) {
+      console.error('Could not load questions:', error)
+      throw new ChallengeError(503, 'unavailable', 'Questions are not loading right now. Please try again.')
+    }
+  }
 
   async create(device: string, body: any) {
     const { mode, topic, size } = body ?? {}
     const difficulty = difficultyChoice(body?.difficulty)
-    if (!['friend', 'open'].includes(mode) || !SIZES.includes(size) || !(topic === 'mixed' || topics.includes(topic)))
+    if (!['friend', 'open'].includes(mode) || !SIZES.includes(size) || typeof topic !== 'string' ||
+      !(topic === 'mixed' || await this.fromBank(bank => bank.has(topic))))
       throw new ChallengeError(400, 'invalid', 'Choose a topic and match length.')
     const now = this.now()
     const made = await this.db.first<{ n: number }>(
@@ -70,7 +83,7 @@ export class Challenges {
     const id = newId()
     // Apps on protocol 2 and later get the new formats too.
     const kinds = Number.isInteger(body?.v) && body.v >= 2 ? ALL_KINDS : CLASSIC
-    const questions: Entry[] = deck(topic, size, [], kinds, difficulty)
+    const questions: Entry[] = await this.fromBank(bank => bank.deck(topic, size, [], kinds, difficulty))
     await this.db.run('INSERT INTO challenges (id, topic, size, mode, difficulty, deck, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
       id, topic, size, mode, difficulty, JSON.stringify(questions), now, now + TTL_MS)
     await this.db.run('INSERT INTO attempts (challenge_id, seat, device, name, avatar, started_at) VALUES (?, 0, ?, ?, ?, ?)',

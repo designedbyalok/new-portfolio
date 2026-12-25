@@ -1,0 +1,3393 @@
+{
+  "id": "apple-mac",
+  "title": "Apple and the Mac",
+  "category": "Tech",
+  "color": "#ffb93d",
+  "intro": "From a garage and a pirate flag to M-series chips: how well do you really know Apple?",
+  "landscape": true,
+  "examples": [
+    [
+      "Which fruit is on the back of every MacBook?",
+      "An apple"
+    ],
+    [
+      "Which Apple app do people use for video calls?",
+      "FaceTime"
+    ],
+    [
+      "Which Apple tablet arrived in 2010?",
+      "iPad"
+    ]
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Apple_Inc.",
+    "https://en.wikipedia.org/wiki/Mac_(computer)",
+    "https://en.wikipedia.org/wiki/IPod",
+    "https://en.wikipedia.org/wiki/MacOS_version_history",
+    "https://www.apple.com/newsroom/"
+  ],
+  "keywords": [
+    "apple",
+    "mac",
+    "macbook",
+    "ipod",
+    "steve jobs",
+    "macos"
+  ],
+  "cover": "art/apple-mac.webp",
+  "credit": "IMac G3 Bondi Blue, three-quarters view.png by Alterations by David Fuchs; original by Rama, licensed CC-by-SA (CC BY-SA 4.0)",
+  "questions": [
+    {
+      "kind": "choice",
+      "prompt": "It replaced the function keys with a glowing strip in 2016, and many coders missed their Esc key. What was it?",
+      "options": [
+        "Touch Bar",
+        "Force Touch",
+        "Magic Strip",
+        "Haptic Bar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two Steves started Apple. One was Jobs. The other built the machines. Who?",
+      "options": [
+        "Steve Wozniak",
+        "Steve Ballmer",
+        "Steve Case",
+        "Steve Wilhite"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apple's third co-founder sold his 10 percent share for 800 dollars. Who was he?",
+      "options": [
+        "Ronald Wayne",
+        "Mike Markkula",
+        "Daniel Kottke",
+        "Bill Fernandez"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A runner, a hammer and a giant screen. Which year gave this famous Macintosh ad its name?",
+      "options": [
+        "1984",
+        "1977",
+        "1997",
+        "2001"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who directed the hammer-throwing Macintosh ad shown at the Super Bowl?",
+      "options": [
+        "Ridley Scott",
+        "David Fincher",
+        "James Cameron",
+        "Tony Scott"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Unveiled in 1984, the first Mac wrote one friendly word in cursive for its ads. Which word?",
+      "options": [
+        "hello",
+        "welcome",
+        "smile",
+        "begin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bondi Blue, the colour of the first iMac, is named after a beach in which city?",
+      "options": [
+        "Sydney",
+        "Miami",
+        "Honolulu",
+        "Cape Town"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A laptop slides out of an office envelope in 2008. Which Mac was it?",
+      "options": [
+        "MacBook Air",
+        "MacBook Pro",
+        "iBook",
+        "PowerBook"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cat came first in the Mac OS X line, released as version 10.0?",
+      "options": [
+        "Cheetah",
+        "Jaguar",
+        "Puma",
+        "Tiger"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The last big cat before macOS names moved to California places. Which one?",
+      "options": [
+        "Mountain Lion",
+        "Snow Leopard",
+        "Lion",
+        "Lynx"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Surfers know this giant-wave spot. It was also the first California name for the Mac system. Which?",
+      "options": [
+        "Mavericks",
+        "Big Sur",
+        "Ventura",
+        "Monterey"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these Mac systems, earliest first",
+      "items": [
+        "Mavericks",
+        "Yosemite",
+        "El Capitan",
+        "Sierra"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which chip began the Mac's move away from Intel in November 2020?",
+      "options": [
+        "M1",
+        "A14 Bionic",
+        "T2",
+        "M1 Pro"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before Intel, Macs ran on a chip family made with IBM and Motorola. What was it called?",
+      "options": [
+        "PowerPC",
+        "Pentium",
+        "SPARC",
+        "Alpha"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rosetta lets newer Macs run apps made for older chips. What inspired the name?",
+      "options": [
+        "A stone that helped decode scripts",
+        "A comet visited by a probe",
+        "A desert flower",
+        "A village near Cupertino"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Newton of the 1990s was mocked for one feature it kept getting wrong. Which?",
+      "options": [
+        "Reading handwriting",
+        "Playing music",
+        "Taking photos",
+        "Making calls"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cartoon made fun of the Newton by turning 'Beat up Martin' into 'Eat up Martha'?",
+      "options": [
+        "The Simpsons",
+        "South Park",
+        "Family Guy",
+        "Futurama"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two days after Mumbai, Delhi got its own Apple Store. Which neighbourhood?",
+      "options": [
+        "Saket",
+        "Connaught Place",
+        "Hauz Khas",
+        "Karol Bagh"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Punekars, where did your city's first Apple Store open in 2025?",
+      "options": [
+        "Koregaon Park",
+        "Hinjawadi",
+        "Kothrud",
+        "Shivajinagar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before it opened, the Apple BKC store wore artwork inspired by which Mumbai icon?",
+      "options": [
+        "Kaali Peeli taxis",
+        "Local trains",
+        "Dabbawalas",
+        "Fishing boats"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A glass cube on New York's Fifth Avenue is the door to what?",
+      "options": [
+        "An underground Apple Store",
+        "The first Apple museum",
+        "A Pixar gallery",
+        "A Beats recording studio"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which key do Mac users hold with C to copy?",
+      "options": [
+        "Command",
+        "Control",
+        "Option",
+        "Shift"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The looped square on the Command key is used on road signs in Nordic countries to mark what?",
+      "options": [
+        "A place of interest",
+        "A roundabout",
+        "A petrol pump",
+        "A dead end"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who drew the original Mac icons, including the smiling computer and the bomb?",
+      "options": [
+        "Susan Kare",
+        "Paula Scher",
+        "Carolyn Davidson",
+        "Margaret Hamilton"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A spotted animal, half dog and half cow, lived in old Mac print settings. What is it called?",
+      "options": [
+        "Clarus",
+        "Bosco",
+        "Rover",
+        "Hexley"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Think back to the first desktop Mac. What was it named after?",
+      "options": [
+        "A type of apple",
+        "A scientist",
+        "A raincoat",
+        "A Scottish clan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The real apple variety is spelled McIntosh. Who is linked with changing the spelling for the computer?",
+      "options": [
+        "Jef Raskin",
+        "Andy Hertzfeld",
+        "Bill Atkinson",
+        "Jony Ive"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jobs said it stood for Local Integrated Software Architecture, then admitted it was his daughter's name. Which computer?",
+      "options": [
+        "Lisa",
+        "Eve",
+        "Ada",
+        "Newton"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Apple Lisa went on sale before the Macintosh.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Steve Jobs was once pushed out of Apple, the company he helped start.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Mac was the first product Apple ever sold.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which executive did Jobs win over by asking if he wanted to 'sell sugar water' for life?",
+      "options": [
+        "John Sculley",
+        "Gil Amelio",
+        "Michael Spindler",
+        "Mike Markkula"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 'sugar water' in Steve Jobs's famous hiring pitch meant which drinks company?",
+      "options": [
+        "Pepsi",
+        "Coca-Cola",
+        "Dr Pepper",
+        "Snapple"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "After leaving Apple in 1985, Jobs started which computer company?",
+      "options": [
+        "NeXT",
+        "Be Inc.",
+        "Palm",
+        "Silicon Graphics"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tim Berners-Lee wrote the first web browser on a computer from which company?",
+      "options": [
+        "NeXT",
+        "Apple",
+        "IBM",
+        "Sun"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Woody, Buzz and an Apple founder. Which film studio links them?",
+      "options": [
+        "Pixar",
+        "DreamWorks",
+        "Blue Sky",
+        "Illumination"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jobs bought the group that became Pixar from which film-maker?",
+      "options": [
+        "George Lucas",
+        "Steven Spielberg",
+        "Francis Ford Coppola",
+        "James Cameron"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 1997 a rival put 150 million dollars into Apple while the crowd booed a face on the big screen. Whose face?",
+      "options": [
+        "Bill Gates",
+        "Michael Dell",
+        "Larry Ellison",
+        "Andy Grove"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Asked in 1997 what he would do with Apple, who said he would shut it down and return the money?",
+      "options": [
+        "Michael Dell",
+        "Bill Gates",
+        "Scott McNealy",
+        "Lou Gerstner"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fill the gap in Apple's 1997 slogan: Think ___",
+      "options": [
+        "Different",
+        "Bigger",
+        "Better",
+        "Simple"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gandhi, Einstein, Picasso and Muhammad Ali starred in the same Apple ad. What did it salute?",
+      "options": [
+        "The crazy ones",
+        "The quiet ones",
+        "The young ones",
+        "The lucky ones"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apple's 1997 slogan looked like a cheeky reply to the motto 'Think'. Whose motto was that?",
+      "options": [
+        "IBM",
+        "Intel",
+        "Microsoft",
+        "HP"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Justin Long played a computer in a long run of ads. Which one?",
+      "options": [
+        "The Mac",
+        "The PC",
+        "The iPod",
+        "The iMac"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the 'Get a Mac' ads, who played the stuffy PC in a suit?",
+      "options": [
+        "John Hodgman",
+        "Rob Corddry",
+        "Ed Helms",
+        "Nick Offerman"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dark dancers, bright backgrounds and white wires. What were these ads selling?",
+      "options": [
+        "iPod",
+        "iTunes Radio",
+        "Beats",
+        "iMac G3"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which band's single 'Vertigo' starred in an iPod ad and came with a black and red iPod?",
+      "options": [
+        "U2",
+        "Coldplay",
+        "Green Day",
+        "Gorillaz"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Coldplay's 'Viva la Vida' featured in an ad for which Apple service?",
+      "options": [
+        "iTunes",
+        "Apple TV+",
+        "iCloud",
+        "GarageBand"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The first iPod could sync with Windows PCs on launch day.",
+      "answer": false,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Match the size: which iPod had no screen and could clip to your shirt?",
+      "options": [
+        "iPod shuffle",
+        "iPod nano",
+        "iPod mini",
+        "iPod touch"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these iPods by launch, earliest first",
+      "items": [
+        "iPod (original)",
+        "iPod mini",
+        "iPod shuffle",
+        "iPod nano"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "The final iPod was dropped in 2022. Which model was the last one standing?",
+      "options": [
+        "iPod touch",
+        "iPod classic",
+        "iPod nano",
+        "iPod shuffle"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which part of the classic iPod did your thumb circle to scroll through songs?",
+      "options": [
+        "Click wheel",
+        "Trackball",
+        "Jog dial",
+        "Crown"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Engineer Tony Fadell is often called the father of which Apple product?",
+      "options": [
+        "iPod",
+        "iMac",
+        "MacBook Air",
+        "Apple Watch"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tony Fadell left Apple and co-founded which smart thermostat brand?",
+      "options": [
+        "Nest",
+        "Ring",
+        "Ecobee",
+        "Tado"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The British designer whose soft voice narrated Apple videos over plain white shots. Who?",
+      "options": [
+        "Jony Ive",
+        "James Dyson",
+        "Marc Newson",
+        "Thomas Heatherwick"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jony Ive's work is often compared with which designer from Braun?",
+      "options": [
+        "Dieter Rams",
+        "Hartmut Esslinger",
+        "Ettore Sottsass",
+        "Raymond Loewy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which part of a Magic Mouse 2 makes everyone laugh?",
+      "options": [
+        "Charging port on the bottom",
+        "A single AA battery",
+        "A missing scroll wheel",
+        "A cable that cannot detach"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Because of its round shape, the mouse that came with the first iMac earned which nickname?",
+      "options": [
+        "Hockey puck",
+        "Doorknob",
+        "Cookie",
+        "Pancake"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 2013 Mac Pro was black, shiny and round. Which nickname stuck?",
+      "options": [
+        "Trash can",
+        "Rice cooker",
+        "Pressure cooker",
+        "Water tank"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 2019 Mac Pro's front is full of holes. Which kitchen tool did people compare it to?",
+      "options": [
+        "Cheese grater",
+        "Pizza cutter",
+        "Whisk",
+        "Rolling pin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 2019, how much did the stand for Apple's Pro Display XDR cost, separately?",
+      "options": [
+        "$999",
+        "$199",
+        "$499",
+        "$1,999"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Apple once sold a set of wheels for the Mac Pro for hundreds of dollars.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Trip over the charging wire and your MacBook stays on the table. Which magnetic plug saves it?",
+      "options": [
+        "MagSafe",
+        "Lightning",
+        "Thunderbolt",
+        "FireWire"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "MagSafe vanished from the 2016 MacBook Pro. Which year's MacBook Pro brought it back?",
+      "options": [
+        "2021",
+        "2018",
+        "2019",
+        "2023"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Thin keys, sticky letters, angry owners. Which MacBook keyboard was it?",
+      "options": [
+        "Butterfly",
+        "Scissor",
+        "Chiclet",
+        "Membrane"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apart from a headphone jack, what was the only port on the 12-inch MacBook of 2015?",
+      "options": [
+        "USB-C",
+        "HDMI",
+        "MagSafe",
+        "USB-A"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Apple app shows a big blue smiling face in the Dock?",
+      "options": [
+        "Finder",
+        "Safari",
+        "Preview",
+        "Messages"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Finder's face hides a trick. What does it show at the same time?",
+      "options": [
+        "A front view and a side view",
+        "A man and a dog",
+        "An apple and a leaf",
+        "A mouse and a cat"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You press Command and Space on a Mac. What opens by default?",
+      "options": [
+        "Spotlight",
+        "Siri",
+        "Launchpad",
+        "Mission Control"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Send a photo from one Mac to a friend's iPhone without the internet. Which feature?",
+      "options": [
+        "AirDrop",
+        "AirPlay",
+        "Handoff",
+        "Sidecar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which feature turns an iPad into a second screen for your Mac?",
+      "options": [
+        "Sidecar",
+        "Handoff",
+        "Boot Camp",
+        "Stage Manager"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Back up your Mac and travel back to an older file. Which app?",
+      "options": [
+        "Time Machine",
+        "Disk Utility",
+        "Keychain",
+        "Migration Assistant"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Safari became the Mac's own browser. Which browser was the default before it?",
+      "options": [
+        "Internet Explorer",
+        "Netscape Navigator",
+        "Firefox",
+        "Opera"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Apple once made a version of Safari for Windows.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Making a song on a free Mac app with loops and virtual guitars. Which app?",
+      "options": [
+        "GarageBand",
+        "Logic Pro",
+        "iMovie",
+        "Audacity"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Final Cut Pro is Apple's app for what?",
+      "options": [
+        "Editing video",
+        "Drawing vectors",
+        "Writing code",
+        "Designing magazines"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which app would you open on a Mac to build an iPhone app?",
+      "options": [
+        "Xcode",
+        "Automator",
+        "Terminal",
+        "Numbers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Developers got a new Apple coding language in 2014, named like a fast bird. Which?",
+      "options": [
+        "Swift",
+        "Falcon",
+        "Kestrel",
+        "Robin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before Swift, most Mac and iPhone apps were written in which language?",
+      "options": [
+        "Objective-C",
+        "Visual Basic",
+        "C#",
+        "Pascal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Name the yearly June event where Apple shows new software to developers.",
+      "options": [
+        "WWDC",
+        "Macworld",
+        "CES",
+        "Build"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jobs liked to end a keynote with a surprise. Which three words announced it?",
+      "options": [
+        "One more thing",
+        "Wait for it",
+        "And now this",
+        "Last but best"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Black turtleneck, blue jeans and grey trainers. Which brand of shoes did Jobs wear?",
+      "options": [
+        "New Balance",
+        "Nike",
+        "Adidas",
+        "Puma"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Japanese designer made Steve Jobs's black turtlenecks?",
+      "options": [
+        "Issey Miyake",
+        "Yohji Yamamoto",
+        "Kenzo Takada",
+        "Rei Kawakubo"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "As a young man, Jobs spent months travelling in which country looking for spiritual meaning?",
+      "options": [
+        "India",
+        "Nepal",
+        "Japan",
+        "Thailand"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which ashram near Nainital did young Steve Jobs travel to?",
+      "options": [
+        "Kainchi Dham",
+        "Sabarmati Ashram",
+        "Sivananda Ashram",
+        "Aurobindo Ashram"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Steve Jobs had one book on his iPad 2, and reread it every year. Which?",
+      "options": [
+        "Autobiography of a Yogi",
+        "Zen Mind, Beginner's Mind",
+        "The Alchemist",
+        "Siddhartha"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A college class in this art, says Jobs, gave the Mac its beautiful fonts. Which art?",
+      "options": [
+        "Calligraphy",
+        "Pottery",
+        "Printmaking",
+        "Origami"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Stay hungry, stay foolish.' At which university did Jobs say it to graduates in 2005?",
+      "options": [
+        "Stanford",
+        "Harvard",
+        "MIT",
+        "Berkeley"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Stay hungry, stay foolish' was not Jobs's own line. Which magazine did he credit?",
+      "options": [
+        "Whole Earth Catalog",
+        "Byte",
+        "Popular Science",
+        "Life"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who took over from Steve Jobs as Apple's CEO in August 2011?",
+      "options": [
+        "Tim Cook",
+        "Phil Schiller",
+        "Scott Forstall",
+        "Craig Federighi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which leader became Apple CEO on 1 September 2026?",
+      "options": [
+        "John Ternus",
+        "Craig Federighi",
+        "Eddy Cue",
+        "Greg Joswiak"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apple's software boss jokes about his hair and slides into scenes at keynotes. Who?",
+      "options": [
+        "Craig Federighi",
+        "Phil Schiller",
+        "Jeff Williams",
+        "Eddy Cue"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apple's huge ring-shaped office is called Apple Park. What do people say it looks like?",
+      "options": [
+        "A spaceship",
+        "A stadium",
+        "A clock",
+        "A lotus"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before Apple Park, Apple's headquarters had a coder's joke for an address. Which?",
+      "options": [
+        "1 Infinite Loop",
+        "1 Hacker Way",
+        "404 Error Road",
+        "10 Binary Drive"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The keynote hall at Apple Park carries whose name?",
+      "options": [
+        "Steve Jobs",
+        "Steve Wozniak",
+        "Alan Turing",
+        "Bill Campbell"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first Apple logo showed a man sitting under a tree. Who was he?",
+      "options": [
+        "Isaac Newton",
+        "Alan Turing",
+        "Johnny Appleseed",
+        "William Tell"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why does Apple's logo have a bite, according to its designer Rob Janoff?",
+      "options": [
+        "So it does not look like a cherry",
+        "As a tribute to Alan Turing",
+        "To hide a printing mistake",
+        "To look like the letter C"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "From 1977 to the late 1990s, how did the Apple logo look?",
+      "options": [
+        "Rainbow stripes",
+        "Solid chrome",
+        "Plain blue",
+        "Black and gold"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The bitten apple on the logo has a leaf floating above it.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apple's cheaper 2026 laptop runs on an iPhone chip and comes in Citrus and Blush. Its name?",
+      "options": [
+        "MacBook Neo",
+        "MacBook Mini",
+        "MacBook SE",
+        "MacBook Lite"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which iPhone chip sits inside the MacBook Neo of 2026?",
+      "options": [
+        "A18 Pro",
+        "A17 Pro",
+        "A16 Bionic",
+        "A19"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Mac hides the whole computer behind its screen on a stand?",
+      "options": [
+        "iMac",
+        "Mac mini",
+        "Mac Studio",
+        "Mac Pro"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bring your own screen, keyboard and mouse. Which small square Mac needs all three?",
+      "options": [
+        "Mac mini",
+        "iMac",
+        "MacBook Air",
+        "iPad mini"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A taller cousin of the Mac mini arrived in 2022 for creative pros. What is it called?",
+      "options": [
+        "Mac Studio",
+        "Mac Pro",
+        "Power Mac",
+        "Mac Max"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The iMac G4 had a floating flat screen on a bendy arm and a dome base. Which nickname did it get?",
+      "options": [
+        "Sunflower",
+        "Mushroom",
+        "Umbrella",
+        "Periscope"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The iMac G4 on its swivelling neck was often compared to the lamp of which studio?",
+      "options": [
+        "Pixar",
+        "Disney",
+        "Aardman",
+        "DreamWorks"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Strawberry, Tangerine, Grape and Lime. Which computer came in these fruit colours in 1999?",
+      "options": [
+        "iMac G3",
+        "iBook G4",
+        "Power Mac G5",
+        "eMac"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which iMac G3 pattern looked like a hippie T-shirt or a spotted dog?",
+      "options": [
+        "Flower Power and Blue Dalmatian",
+        "Paisley Pop and Red Setter",
+        "Tie Dye and Green Leopard",
+        "Daisy Chain and Pink Panther"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first iMac shocked buyers in 1998 by leaving out something every PC had. What?",
+      "options": [
+        "Floppy disk drive",
+        "CD drive",
+        "USB ports",
+        "Built-in speakers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does the 'i' in iMac mainly stand for?",
+      "options": [
+        "Internet",
+        "Intelligent",
+        "Integrated",
+        "Infinite"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Adman Ken Segall talked Jobs out of a different name for the iMac. Which name did Jobs like?",
+      "options": [
+        "MacMan",
+        "MacBoy",
+        "NetMac",
+        "MacOne"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A clamshell laptop with a carry handle came in Blueberry and Tangerine. Which one?",
+      "options": [
+        "iBook",
+        "PowerBook",
+        "MacBook",
+        "eMate"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 'Legally Blonde', Elle Woods brings a bright orange Apple laptop to class. Which model?",
+      "options": [
+        "iBook G3",
+        "PowerBook G4",
+        "iMac G3",
+        "MacBook"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Showing off wireless internet in 1999, Phil Schiller jumped from a height holding which laptop?",
+      "options": [
+        "iBook",
+        "PowerBook",
+        "MacBook Air",
+        "Newton"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apple's name for its Wi-Fi products, including a flying saucer shaped base station?",
+      "options": [
+        "AirPort",
+        "AirLink",
+        "SkyNet",
+        "CloudPort"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Power Mac G4 Cube of 2000 sold poorly, but which museum added it to its collection?",
+      "options": [
+        "MoMA in New York",
+        "The Louvre in Paris",
+        "Tate Modern in London",
+        "Uffizi in Florence"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Laptop sleeves were not needed to spot it in cafes. What glowed on old MacBook lids?",
+      "options": [
+        "The Apple logo",
+        "The battery level",
+        "The user's name",
+        "The word MacBook"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The glowing logo on MacBook lids slowly disappeared, starting in which year?",
+      "options": [
+        "2015",
+        "2011",
+        "2008",
+        "2019"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Old PowerBooks showed the logo upside down to people sitting opposite when open.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these Apple portables by launch, earliest first",
+      "items": [
+        "PowerBook 100",
+        "iBook",
+        "MacBook",
+        "MacBook Air"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which word replaced 'PowerBook' in the names of Apple laptops in 2006?",
+      "options": [
+        "MacBook",
+        "iBook",
+        "AirBook",
+        "ProBook"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Unibody MacBooks are carved from a single block of which metal?",
+      "options": [
+        "Aluminium",
+        "Titanium",
+        "Magnesium",
+        "Steel"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The PowerBook G4 of 2001 had a case made from which metal, the reason for its fan nickname?",
+      "options": [
+        "Titanium",
+        "Aluminium",
+        "Copper",
+        "Magnesium"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which MacBook Pro feature arrived in 2012 and made screen pixels too small to see?",
+      "options": [
+        "Retina display",
+        "True Tone",
+        "ProMotion",
+        "OLED panel"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 2016, one sensor on the MacBook Pro let you unlock it with a finger. What is it called?",
+      "options": [
+        "Touch ID",
+        "Face ID",
+        "Optic ID",
+        "Force Touch"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The 2021 MacBook Pro was the first Mac you could unlock with Face ID.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The notch reached the MacBook Pro in 2021. What sits inside it?",
+      "options": [
+        "Webcam",
+        "Face scanner",
+        "Speaker",
+        "Fingerprint reader"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Touch Bar's last stand: which chip was in the final MacBook Pro sold with it?",
+      "options": [
+        "M2",
+        "M1",
+        "M3",
+        "M1 Max"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the chip with the most power from the first Apple silicon family.",
+      "options": [
+        "M1 Ultra",
+        "M1 Max",
+        "M1 Pro",
+        "M1"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How did Apple build the M1 Ultra?",
+      "options": [
+        "By joining two M1 Max chips",
+        "By stacking four M1 chips",
+        "By shrinking an Intel Xeon",
+        "By adding a separate graphics card"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Apple silicon ladder goes base, Pro, then which step before Ultra?",
+      "options": [
+        "Max",
+        "Plus",
+        "Elite",
+        "Extreme"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Without any fan inside, which M1 laptop stays silent all day?",
+      "options": [
+        "MacBook Air",
+        "13-inch MacBook Pro",
+        "14-inch MacBook Pro",
+        "16-inch MacBook Pro"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which company makes Apple's M-series chips in its factories?",
+      "options": [
+        "TSMC",
+        "Samsung",
+        "Intel",
+        "GlobalFoundries"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "One M-series chip showed up in an iPad Pro in 2024 before any Mac had it. Which?",
+      "options": [
+        "M4",
+        "M3",
+        "M2",
+        "M5"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 2008 Apple bought a small chip firm whose people helped shape its own processors. Which?",
+      "options": [
+        "P.A. Semi",
+        "AuthenTec",
+        "Anobit",
+        "Imagination"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 2005 Jobs told a surprised crowd that Macs would switch to chips from which company?",
+      "options": [
+        "Intel",
+        "AMD",
+        "IBM",
+        "Nvidia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order the Mac's main chip families, earliest first",
+      "items": [
+        "Motorola 68000",
+        "PowerPC",
+        "Intel",
+        "Apple silicon"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Name the system from 2026 that ended support for Intel Macs.",
+      "options": [
+        "macOS Golden Gate",
+        "macOS Tahoe",
+        "macOS Sequoia",
+        "macOS Sonoma"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shiny, see-through buttons came to the Mac in 2025. What is this look called?",
+      "options": [
+        "Liquid Glass",
+        "Aqua",
+        "Frosted Glass",
+        "Crystal"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mac OS X buttons in 2000 looked so juicy that Jobs said you wanted to lick them. What was the look called?",
+      "options": [
+        "Aqua",
+        "Platinum",
+        "Liquid Glass",
+        "Lagoon"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "macOS jumped from version 15 straight to which number in 2025?",
+      "options": [
+        "26",
+        "16",
+        "20",
+        "25"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which macOS shares its name with a lake on the California and Nevada border?",
+      "options": [
+        "Tahoe",
+        "Sonoma",
+        "Mojave",
+        "Ventura"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dark Mode came to the Mac with the version named after a desert. Which one?",
+      "options": [
+        "Mojave",
+        "Sonoma",
+        "High Sierra",
+        "Catalina"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "iTunes was split into Music, Podcasts and TV in a macOS named after an island. Which?",
+      "options": [
+        "Catalina",
+        "Big Sur",
+        "Monterey",
+        "Mojave"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wine lovers know this California valley, and so do Mac users of 2023. Which macOS?",
+      "options": [
+        "Sonoma",
+        "Sequoia",
+        "Mojave",
+        "Ventura"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A type of giant tree gives which macOS its name?",
+      "options": [
+        "Sequoia",
+        "Sierra",
+        "Catalina",
+        "Sonoma"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Yosemite was followed by a macOS named after a rock face inside the same park. Which?",
+      "options": [
+        "El Capitan",
+        "High Sierra",
+        "Half Dome",
+        "Big Sur"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Odd one out: which of these was never a Mac system name?",
+      "options": [
+        "Cougar",
+        "Panther",
+        "Puma",
+        "Jaguar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Mac OS X release was famously sold as having 'zero new features'?",
+      "options": [
+        "Snow Leopard",
+        "Leopard",
+        "Panther",
+        "Lion"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these Mac OS X cats, earliest first",
+      "items": [
+        "Jaguar",
+        "Tiger",
+        "Leopard",
+        "Lion"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 2016 'OS X' got a new name to match iOS, watchOS and tvOS. What was it?",
+      "options": [
+        "macOS",
+        "Mac OS",
+        "AppleOS",
+        "OS 11"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The X in Mac OS X was meant to be read as which word?",
+      "options": [
+        "Ten",
+        "Ex",
+        "Cross",
+        "Extreme"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which company's software became the base of Mac OS X after Apple bought it?",
+      "options": [
+        "NeXT",
+        "Be Inc.",
+        "Palm",
+        "Sun"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before choosing Jobs's company, Apple nearly bought which rival system for its future Mac?",
+      "options": [
+        "BeOS",
+        "OS/2",
+        "AmigaOS",
+        "Solaris"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A colourful spinning ball shows up when your Mac is stuck. Which toy is it compared to?",
+      "options": [
+        "Beach ball",
+        "Yo-yo",
+        "Marble",
+        "Frisbee"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Old Macs showed a drawing of this object with a lit fuse when they crashed. What was it?",
+      "options": [
+        "Bomb",
+        "Rocket",
+        "Firecracker",
+        "Candle"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Startup trouble on an old Mac brought up which sad picture?",
+      "options": [
+        "A frowning Mac",
+        "A broken heart",
+        "A crying apple",
+        "A rain cloud"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which row of app icons at the bottom of a Mac puffs up when you glide over it?",
+      "options": [
+        "Dock",
+        "Taskbar",
+        "Tray",
+        "Shelf"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On a Mac, which three coloured dots close, shrink and grow a window?",
+      "options": [
+        "Red, yellow, green",
+        "Red, blue, green",
+        "Orange, white, green",
+        "Red, yellow, blue"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Window dots on a Mac: what does the yellow one do?",
+      "options": [
+        "Minimise the window",
+        "Close the window",
+        "Quit the app",
+        "Go full screen"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Clicking the red dot on a Mac window always quits that app completely.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Mac shortcut quits an app?",
+      "options": [
+        "Command Q",
+        "Command W",
+        "Command X",
+        "Command E"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which shortcut lets you grab a chosen part of the Mac screen?",
+      "options": [
+        "Command Shift 4",
+        "Command Shift 3",
+        "Command Option 4",
+        "Command P"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Command, Option and Escape together open what on a Mac?",
+      "options": [
+        "Force Quit",
+        "Task Scheduler",
+        "System Settings",
+        "Screenshot tool"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hold Option on a Mac while clicking the volume icon and you can choose what?",
+      "options": [
+        "Sound devices",
+        "Ringtones",
+        "Song lyrics",
+        "Siri voices"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tap the space bar on a file in Finder. What happens?",
+      "options": [
+        "You see a quick preview",
+        "The file is deleted",
+        "The file is renamed",
+        "The file is shared"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rows of web tabs, a compass icon and a blue dial. Which Mac app is it?",
+      "options": [
+        "Safari",
+        "Maps",
+        "Finder",
+        "Mail"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Zoom in on the old TextEdit icon and you could read a tribute to which group of people?",
+      "options": [
+        "The crazy ones",
+        "The night owls",
+        "The first coders",
+        "The star gazers"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a Mac terminal, typing which word makes the computer speak aloud?",
+      "options": [
+        "say",
+        "talk",
+        "voice",
+        "speak"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The original 1984 Mac introduced itself to the audience in a computer voice.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which famous insult did the 1984 Mac aim at IBM? 'Never trust a computer you can't ___'",
+      "options": [
+        "lift",
+        "open",
+        "name",
+        "love"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which film's music played as Jobs revealed the first Macintosh to the crowd?",
+      "options": [
+        "Chariots of Fire",
+        "Star Wars",
+        "Rocky",
+        "Superman"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "For the first iPhone, Jobs teased three devices. An iPod with touch, a phone and what else?",
+      "options": [
+        "An internet communicator",
+        "A pocket camera",
+        "A tablet computer",
+        "A digital wallet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apple dropped which word from its company name the day the iPhone was unveiled in 2007?",
+      "options": [
+        "Computer",
+        "Macintosh",
+        "Systems",
+        "Technologies"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Apple co-founder competed on Dancing with the Stars in 2009?",
+      "options": [
+        "Steve Wozniak",
+        "Steve Jobs",
+        "Ronald Wayne",
+        "Mike Markkula"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which older man's money and business sense helped turn Apple into a real company in 1977?",
+      "options": [
+        "Mike Markkula",
+        "John Sculley",
+        "Bill Campbell",
+        "Arthur Rock"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Where did the Apple legend begin, with parts spread across a Los Altos home?",
+      "options": [
+        "The Jobs family garage",
+        "A Stanford lab",
+        "A pizza shop",
+        "Wozniak's dorm room"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Woz sold a prized gadget to help fund the first Apple computers. Which gadget?",
+      "options": [
+        "HP calculator",
+        "Ham radio",
+        "Typewriter",
+        "Film camera"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "And what did Steve Jobs sell to help fund the Apple I?",
+      "options": [
+        "Volkswagen van",
+        "Guitar",
+        "Motorbike",
+        "Record collection"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Apple I had a strange retail price that Woz liked for its repeated digits. How much?",
+      "options": [
+        "$666.66",
+        "$777.77",
+        "$555.55",
+        "$333.33"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Paul Terrell's computer shop ordered the first batch of Apple I machines. What was it called?",
+      "options": [
+        "Byte Shop",
+        "Radio Shack",
+        "Computer Shack",
+        "Homebrew Store"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hobbyists swapped ideas at a club where Woz showed the Apple I. What was it called?",
+      "options": [
+        "Homebrew Computer Club",
+        "Silicon Valley Hackers",
+        "Bay Area Byte Club",
+        "People's Computer League"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before Apple, Jobs and Woz sold 'blue boxes'. What did they do?",
+      "options": [
+        "Made free phone calls",
+        "Copied cassette tapes",
+        "Jammed television sets",
+        "Charged batteries"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Woz built the hardware for which Atari game after Jobs took on the job?",
+      "options": [
+        "Breakout",
+        "Pong",
+        "Asteroids",
+        "Space Invaders"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apple's birthday falls on a day known for pranks. Which day?",
+      "options": [
+        "April Fools' Day",
+        "Halloween",
+        "New Year's Eve",
+        "Friday the 13th"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apple's first big hit came in 1977 with colour graphics and a beige case. Which computer?",
+      "options": [
+        "Apple II",
+        "Apple I",
+        "Apple III",
+        "Apple Lisa"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which spreadsheet program made businesses rush to buy the Apple II?",
+      "options": [
+        "VisiCalc",
+        "Lotus 1-2-3",
+        "Excel",
+        "SuperCalc"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Overheating plagued this 1980 machine. Owners were told to lift it and drop it to reseat chips. Which?",
+      "options": [
+        "Apple III",
+        "Apple IIe",
+        "Lisa",
+        "Macintosh Plus"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jobs's team saw windows, icons and a mouse on a famous visit to whose research lab?",
+      "options": [
+        "Xerox",
+        "IBM",
+        "Kodak",
+        "Bell"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rebels at work: which flag did the original Mac team fly over their building?",
+      "options": [
+        "Pirate flag",
+        "Chequered flag",
+        "White flag",
+        "Rainbow flag"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Mac team's pirate flag used what as its eye patch?",
+      "options": [
+        "Apple logo",
+        "A floppy disk",
+        "A mouse",
+        "The letter M"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did Apple hide inside the case of the original Macintosh?",
+      "options": [
+        "The team's signatures",
+        "A love letter",
+        "A gold coin",
+        "A map of Cupertino"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "People said Jobs could convince anyone of anything. What did his team call this power?",
+      "options": [
+        "Reality distortion field",
+        "Jedi mind trick",
+        "Magic spell zone",
+        "Charm offensive"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jobs's licence plate habit surprised people. What was odd about his silver Mercedes?",
+      "options": [
+        "It had no number plate",
+        "It had no doors",
+        "It had no radio",
+        "It had no mirrors"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was Steve Jobs's famous yearly salary after coming back to Apple?",
+      "options": [
+        "One dollar",
+        "One cent",
+        "A thousand dollars",
+        "One share"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Susan Kare font, made of tiny pictures, came with the first Mac?",
+      "options": [
+        "Cairo",
+        "Athens",
+        "Venice",
+        "Monaco"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which typeface did Apple design itself and roll out across its devices from 2015?",
+      "options": [
+        "San Francisco",
+        "Helvetica Neue",
+        "Myriad",
+        "Cupertino"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which serif typeface gave the 'Think Different' ads their look?",
+      "options": [
+        "Apple Garamond",
+        "Baskerville",
+        "Times New Roman",
+        "Didot"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tim Cook ate vada pav in Mumbai in 2023. Which Bollywood star shared the plate?",
+      "options": [
+        "Madhuri Dixit",
+        "Deepika Padukone",
+        "Sonam Kapoor",
+        "Vidya Balan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Apple Store at Hebbal, opened in 2025, serves which Indian city?",
+      "options": [
+        "Bengaluru",
+        "Hyderabad",
+        "Chennai",
+        "Mysuru"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these Apple Stores by opening day, earliest first",
+      "items": [
+        "Apple BKC, Mumbai",
+        "Apple Saket, Delhi",
+        "Apple Noida",
+        "Apple Borivali, Mumbai"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Apple's own online store for India opened before its first real shop here.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your Mac is acting up, so you book help at the Apple Store. What is the repair desk called?",
+      "options": [
+        "Genius Bar",
+        "Fix Point",
+        "Mac Clinic",
+        "Geek Squad"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country got the very first Apple Stores, back in 2001?",
+      "options": [
+        "United States",
+        "United Kingdom",
+        "Japan",
+        "Canada"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Angela Ahrendts ran Apple's shops after leading which fashion house?",
+      "options": [
+        "Burberry",
+        "Gucci",
+        "Prada",
+        "Chanel"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which actor from 'Dude, Where's My Car?' played Steve Jobs in the 2013 film 'Jobs'?",
+      "options": [
+        "Ashton Kutcher",
+        "Seann William Scott",
+        "Topher Grace",
+        "Josh Hartnett"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Danny Boyle followed 'Slumdog Millionaire' with other films, including one on Steve Jobs. Who played Jobs?",
+      "options": [
+        "Michael Fassbender",
+        "Christian Bale",
+        "Dev Patel",
+        "James McAvoy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Comedian Seth Rogen took a serious role in the 2015 film 'Steve Jobs'. Whom did he play?",
+      "options": [
+        "Steve Wozniak",
+        "John Sculley",
+        "Andy Hertzfeld",
+        "Bill Gates"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose thick white-covered biography of Steve Jobs came out weeks after his death?",
+      "options": [
+        "Walter Isaacson",
+        "Malcolm Gladwell",
+        "Michael Lewis",
+        "Ashlee Vance"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 1999 TV film told the rivalry of young Jobs and young Gates?",
+      "options": [
+        "Pirates of Silicon Valley",
+        "The Social Network",
+        "Hackers",
+        "Triumph of the Nerds"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Forrest Gump got rich from shares in 'some kind of fruit company'. Which company was it?",
+      "options": [
+        "Apple",
+        "BlackBerry",
+        "Orange",
+        "Del Monte"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The robot WALL-E makes a familiar computer sound when his solar charge is full. Which one?",
+      "options": [
+        "Mac startup chime",
+        "iPhone ringtone",
+        "Windows logon tune",
+        "iPod click"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jeff Goldblum helps beat the aliens with an Apple PowerBook in which film?",
+      "options": [
+        "Independence Day",
+        "Jurassic Park",
+        "The Fly",
+        "Men in Black"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Mac alert sound got its name as a joke about lawyers and music. Which sound?",
+      "options": [
+        "Sosumi",
+        "Submarine",
+        "Glass",
+        "Basso"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which band's record label fought Apple in court for years over the company name?",
+      "options": [
+        "The Beatles",
+        "The Rolling Stones",
+        "Queen",
+        "Pink Floyd"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Beatles finally joined the iTunes Store in which year?",
+      "options": [
+        "2010",
+        "2003",
+        "2006",
+        "2015"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "When it opened in 2003, how much did a song cost on the American iTunes Store?",
+      "options": [
+        "99 cents",
+        "49 cents",
+        "$1.99",
+        "$2.99"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apple bought a headphone brand in 2014 that was started by a rapper and a music boss. Which?",
+      "options": [
+        "Beats",
+        "Skullcandy",
+        "Bose",
+        "JBL"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apple tried a social network for music fans inside iTunes in 2010. It flopped. Its name?",
+      "options": [
+        "Ping",
+        "Buzz",
+        "Path",
+        "Wave"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which failed games console did Apple create with Bandai in the 1990s?",
+      "options": [
+        "Pippin",
+        "Jaguar",
+        "Saturn",
+        "Lynx"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apple sold a digital camera years before the iPhone. What was it called?",
+      "options": [
+        "QuickTake",
+        "SnapShot",
+        "iSight",
+        "ClickWheel"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Announced in 2017 and cancelled in 2019, which wireless charging mat never reached shops?",
+      "options": [
+        "AirPower",
+        "AirDock",
+        "MagPad",
+        "AirCharge"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apple's Newton belonged to which group of gadgets?",
+      "options": [
+        "Handheld digital assistants",
+        "Games consoles",
+        "Portable music players",
+        "Digital cameras"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which short name did Apple use for its Newton handhelds?",
+      "options": [
+        "MessagePad",
+        "PalmPilot",
+        "NotePad Pro",
+        "ThinkPad"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Newton was scrapped by which returning boss in the late 1990s?",
+      "options": [
+        "Steve Jobs",
+        "Gil Amelio",
+        "John Sculley",
+        "Michael Spindler"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who as Apple's CEO championed the Newton and helped popularise the term PDA?",
+      "options": [
+        "John Sculley",
+        "Gil Amelio",
+        "Steve Jobs",
+        "Tim Cook"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The eMate 300, a green clamshell for schools, ran which Apple system?",
+      "options": [
+        "Newton OS",
+        "Mac OS 8",
+        "iOS",
+        "ProDOS"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Newton could recognise handwriting, but which input tool did owners need for it?",
+      "options": [
+        "Stylus",
+        "Mouse",
+        "Trackball",
+        "Click wheel"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these Apple bosses, earliest first",
+      "items": [
+        "John Sculley",
+        "Gil Amelio",
+        "Tim Cook",
+        "John Ternus"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Excel, a star of every Indian office, was first released for which computer?",
+      "options": [
+        "Macintosh",
+        "IBM PC",
+        "Commodore 64",
+        "Amiga"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "PowerPoint was first made for Windows and reached the Mac years later.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which app from Apple competes with PowerPoint?",
+      "options": [
+        "Keynote",
+        "Pages",
+        "Numbers",
+        "Freeform"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Numbers on a Mac is Apple's answer to which Microsoft app?",
+      "options": [
+        "Excel",
+        "Word",
+        "Access",
+        "Outlook"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "MacWrite handled text. Which drawing program shipped beside it with the first Mac?",
+      "options": [
+        "MacPaint",
+        "MacDraw",
+        "KidPix",
+        "SuperPaint"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who wrote MacPaint and later created HyperCard?",
+      "options": [
+        "Bill Atkinson",
+        "Andy Hertzfeld",
+        "Bud Tribble",
+        "Burrell Smith"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Linked cards, buttons and simple scripts made this 1987 Mac program a hint of the web. Which?",
+      "options": [
+        "HyperCard",
+        "FileMaker",
+        "MacWrite",
+        "PageMaker"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The hit puzzle game Myst was built with which Apple program?",
+      "options": [
+        "HyperCard",
+        "AppleScript",
+        "QuickTime",
+        "ResEdit"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "With the Mac and the LaserWriter printer, offices could suddenly make their own newsletters. The craze's name?",
+      "options": [
+        "Desktop publishing",
+        "Word processing",
+        "Print on demand",
+        "Cloud printing"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Larry Tesler, who later worked at Apple, is remembered for which everyday computer trick?",
+      "options": [
+        "Cut, copy and paste",
+        "Right click",
+        "Double click",
+        "Undo and redo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many buttons did the mouse of the first Macintosh have?",
+      "options": [
+        "One",
+        "Two",
+        "Three",
+        "Four"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Look closely: which keys were missing from the 1984 Mac keyboard on purpose?",
+      "options": [
+        "Arrow keys",
+        "Number keys",
+        "Shift keys",
+        "Letter keys"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first Macintosh had how much memory?",
+      "options": [
+        "128 KB",
+        "64 KB",
+        "1 MB",
+        "16 MB"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The screen on the first Macintosh was black and white only.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'The computer for the ___ of us.' Which word completes the 1984 Mac slogan?",
+      "options": [
+        "rest",
+        "best",
+        "most",
+        "first"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 1984 hammer ad was inspired by the novel of which writer?",
+      "options": [
+        "George Orwell",
+        "Aldous Huxley",
+        "Ray Bradbury",
+        "H. G. Wells"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apple's 1985 Super Bowl ad showed blindfolded office workers walking off a cliff. What was its name?",
+      "options": [
+        "Lemmings",
+        "Sheep",
+        "Robots",
+        "Zombies"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which ad agency created both '1984' and 'Think Different' for Apple?",
+      "options": [
+        "Chiat/Day",
+        "Ogilvy",
+        "Saatchi & Saatchi",
+        "Leo Burnett"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who read the 'crazy ones' text in the version of the ad that aired on television?",
+      "options": [
+        "Richard Dreyfuss",
+        "Morgan Freeman",
+        "Steve Jobs",
+        "Tom Hanks"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'There's no step three!' Which computer's easy setup did Jeff Goldblum praise in an ad?",
+      "options": [
+        "iMac",
+        "Mac mini",
+        "PowerBook",
+        "Mac Pro"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A 1990s ad campaign asked, 'What's on your ___?' and showed famous owners' laptops. Fill it in.",
+      "options": [
+        "PowerBook",
+        "MacBook",
+        "iBook",
+        "ThinkPad"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Shot on' is an ad line for which Apple product?",
+      "options": [
+        "iPhone",
+        "iPad",
+        "Mac",
+        "Apple Watch"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The first MacBook Air came with a built-in DVD drive.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A very dark blue MacBook Air came with the M2 chip and picked up fingerprints. Which colour?",
+      "options": [
+        "Midnight",
+        "Space Black",
+        "Graphite",
+        "Deep Purple"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A darker MacBook Pro finish arrived with the M3 Pro and M3 Max chips. What is it called?",
+      "options": [
+        "Space Black",
+        "Midnight",
+        "Jet Black",
+        "Graphite"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which colourful Mac came back in 2021 in seven shades, thin as a tablet?",
+      "options": [
+        "24-inch iMac",
+        "27-inch iMac",
+        "Mac mini",
+        "MacBook Air"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The M4 Mac mini drew laughs for an awkwardly placed button. Where was it?",
+      "options": [
+        "Underneath the computer",
+        "Inside the lid",
+        "Behind the fan",
+        "On the power cable"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The M4 Mac mini of 2024 is wider and longer than the one before it.",
+      "answer": false,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Intel technology for fast ports first reached shops on the 2011 MacBook Pro?",
+      "options": [
+        "Thunderbolt",
+        "FireWire",
+        "Lightning",
+        "USB 3"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "FireWire was an Apple favourite for moving video. What was it?",
+      "options": [
+        "A fast cable connection",
+        "A video app",
+        "A graphics chip",
+        "A wireless network"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 2016 MacBook Pro sold plenty of one accessory because it only had USB-C ports. Which?",
+      "options": [
+        "Dongles",
+        "Styluses",
+        "Trackballs",
+        "Webcams"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which wireless earbuds joined Apple's shop in 2016 and look like cut-off EarPods?",
+      "options": [
+        "AirPods",
+        "Beats Pill",
+        "AirTags",
+        "HomePods"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Some HomePod owners found white rings on their furniture. What kind of furniture?",
+      "options": [
+        "Oiled or waxed wood",
+        "Glass tables",
+        "Steel shelves",
+        "Marble counters"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lose your keys often? Which coin-shaped Apple gadget helps you find them?",
+      "options": [
+        "AirTag",
+        "AirPort",
+        "AirDrop",
+        "HomePod"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Apple product did the company introduce as its first 'spatial computer'?",
+      "options": [
+        "Vision Pro",
+        "Apple Watch Ultra",
+        "iPad Pro",
+        "HomePod"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ted Lasso, Severance and Slow Horses all come from which streaming service?",
+      "options": [
+        "Apple TV+",
+        "Netflix",
+        "Prime Video",
+        "Disney+"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jobs once asked a team for a simple DVD app by drawing a rectangle and one button. What did the button say?",
+      "options": [
+        "Burn",
+        "Start",
+        "Copy",
+        "Play"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Watch the clock in old iPhone ads. It showed 9:42, close to when what happened?",
+      "options": [
+        "The product reveal in the keynote",
+        "The first Mac being sold",
+        "The opening of the first store",
+        "The signing of the Pixar deal"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Macintosh Portable sent one of the first emails from which unusual place in 1991?",
+      "options": [
+        "Space",
+        "Mount Everest",
+        "A submarine",
+        "The South Pole"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An astronomer objected to his name as a Power Mac code name. Which astronomer?",
+      "options": [
+        "Carl Sagan",
+        "Neil deGrasse Tyson",
+        "Stephen Hawking",
+        "Edwin Hubble"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "For a short while other companies could sell Mac clones. Who shut that down?",
+      "options": [
+        "Steve Jobs",
+        "Gil Amelio",
+        "Tim Cook",
+        "John Sculley"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do fans call an ordinary PC made to run macOS?",
+      "options": [
+        "Hackintosh",
+        "Fakintosh",
+        "Macindows",
+        "PCintosh"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "When Apple adds a small developer's idea to its own system, fans say the app was what?",
+      "options": [
+        "Sherlocked",
+        "Jobsed",
+        "Cidered",
+        "Watsoned"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before iCloud, Apple had a buggy service Jobs admitted was 'not our finest hour'. Which?",
+      "options": [
+        "MobileMe",
+        "iTools",
+        "eWorld",
+        "iDisk"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order Apple's online services, earliest first",
+      "items": [
+        "eWorld",
+        ".Mac",
+        "MobileMe",
+        "iCloud"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Slide one mouse from a Mac straight on to an iPad beside it. Which feature allows it?",
+      "options": [
+        "Universal Control",
+        "Screen Time",
+        "Night Shift",
+        "Boot Camp"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Mac feature lets you use your locked iPhone from a window on the desktop?",
+      "options": [
+        "iPhone Mirroring",
+        "AirPlay",
+        "Continuity Camera",
+        "FaceTime"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Stage Manager arrived on the Mac with which system?",
+      "options": [
+        "macOS Ventura",
+        "macOS Big Sur",
+        "macOS Sonoma",
+        "macOS Catalina"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hey, Siri! With which macOS did the assistant first reach the Mac?",
+      "options": [
+        "Sierra",
+        "Mojave",
+        "Yosemite",
+        "Big Sur"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Yellowish screens at night are caused by which Mac setting?",
+      "options": [
+        "Night Shift",
+        "Dark Mode",
+        "True Black",
+        "Low Light"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Mac tool stores your passwords and shares its name with something in your pocket?",
+      "options": [
+        "Keychain",
+        "Wallet",
+        "Notebook",
+        "Locker"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Otto is a small robot holding a pipe. Which Mac app's icon is he?",
+      "options": [
+        "Automator",
+        "Terminal",
+        "Console",
+        "Activity Monitor"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Need to see which app is eating your Mac's memory? Which built-in tool shows it?",
+      "options": [
+        "Activity Monitor",
+        "Disk Utility",
+        "System Settings",
+        "Console"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does a new Mac usually call its main storage drive?",
+      "options": [
+        "Macintosh HD",
+        "Local Disk C",
+        "My Mac",
+        "System Drive"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "To delete an app on a Mac, you can drag it into which place?",
+      "options": [
+        "Bin",
+        "Finder",
+        "Launchpad",
+        "Desktop"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On classic Macs, dragging a floppy disk's icon to the Trash did what?",
+      "options": [
+        "Ejected the disk",
+        "Erased the disk",
+        "Copied the disk",
+        "Locked the disk"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Push the mouse into the edge of a Mac screen to lock it or see the desktop. What is this feature?",
+      "options": [
+        "Hot Corners",
+        "Snap Edges",
+        "Magic Edges",
+        "Quick Sides"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Option, Shift and which letter type the Apple logo on a US Mac keyboard?",
+      "options": [
+        "K",
+        "A",
+        "M",
+        "J"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Mac file ending in .dmg is what?",
+      "options": [
+        "A disk image",
+        "A damaged file",
+        "A design map",
+        "A music track"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which part of Apple's name choice did Jobs like about phone books?",
+      "options": [
+        "It came before Atari",
+        "It had five letters",
+        "It rhymed with Xerox",
+        "It was easy to dial"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jobs says he came up with the name Apple after visiting what?",
+      "options": [
+        "An apple farm",
+        "A fruit market",
+        "A cider factory",
+        "A botanical garden"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jobs's biological sister is a well-known novelist. Who is she?",
+      "options": [
+        "Mona Simpson",
+        "Joan Didion",
+        "Anne Tyler",
+        "Donna Tartt"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Great artists steal,' Jobs liked to say. Which painter did he credit?",
+      "options": [
+        "Picasso",
+        "Dali",
+        "Van Gogh",
+        "Matisse"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which company was the first American one to be valued at one trillion dollars, in 2018?",
+      "options": [
+        "Apple",
+        "Amazon",
+        "Microsoft",
+        "Google"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which British architect's firm designed Apple Park?",
+      "options": [
+        "Norman Foster",
+        "Richard Rogers",
+        "David Chipperfield",
+        "Zaha Hadid"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the middle of the ring at Apple Park you will find a pond and what else?",
+      "options": [
+        "Fruit trees",
+        "A race track",
+        "A helipad",
+        "A football stadium"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tim Cook worked for which PC maker just before Apple?",
+      "options": [
+        "Compaq",
+        "Dell",
+        "HP",
+        "Gateway"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Safari's web engine grew out of code from a browser for Linux desktops.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which US president called Apple's CEO 'Tim Apple'?",
+      "options": [
+        "Donald Trump",
+        "Barack Obama",
+        "Joe Biden",
+        "George W. Bush"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "AirPort, AirDrop, AirPlay. Which of Apple's 'Air' names sends video to a TV?",
+      "options": [
+        "AirPlay",
+        "AirDrop",
+        "AirPort",
+        "AirTag"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these Apple launches, earliest first",
+      "items": [
+        "Macintosh",
+        "iMac",
+        "iPod",
+        "MacBook Pro"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apple's first computer mouse came with which machine?",
+      "options": [
+        "Lisa",
+        "Apple II",
+        "Macintosh",
+        "Apple III"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The MacBook Pro was launched in the same year as Apple's first Intel Macs.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Mac was sold in 1997 to celebrate Apple's birthday, and came with a Bose sound system?",
+      "options": [
+        "Twentieth Anniversary Macintosh",
+        "Macintosh Color Classic",
+        "Power Mac G4 Cube",
+        "Macintosh TV"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The iMac G3's see-through plastic look spread to irons, staplers and even consoles.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The eMac looked like an iMac. What did its 'e' stand for?",
+      "options": [
+        "Education",
+        "Economy",
+        "Electronic",
+        "Easy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "iPod's famous white earphones worked only with an iPod.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The iPod classic had a touchscreen.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The iPod's name was partly inspired by '2001: A Space Odyssey'. Which line was the hint?",
+      "options": [
+        "Open the pod bay doors",
+        "My God, it is full of stars",
+        "I am afraid I cannot do that",
+        "Daisy, Daisy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "iPod owners could find a hidden brick-breaking game on early models. Which old game did it copy?",
+      "options": [
+        "Breakout",
+        "Snake",
+        "Tetris",
+        "Pac-Man"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shake to shuffle songs came to which iPod in 2008?",
+      "options": [
+        "iPod nano",
+        "iPod classic",
+        "iPod shuffle",
+        "iPod mini"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which PC giant sold its own version of the iPod in 2004?",
+      "options": [
+        "HP",
+        "Dell",
+        "Compaq",
+        "Sony"
+      ],
+      "level": "hard"
+    }
+  ]
+}

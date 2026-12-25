@@ -21,7 +21,7 @@ A short splash plays once per visit. The page is already usable underneath, and 
 
 ### Covers
 
-TV, movies and books use vertical 2:3 covers. Everything else is a square tile. `node scripts/covers.mjs` crops the vertical covers in `public/art/covers` and the quick match art from our own wide art in `public/art`. Set the crop center in `public/lobby.js` and keep it in step with `ios/Quizdash/Views/Art.swift`. The posters from `scripts/fetch-posters.ts` are for local iOS builds only. Never copy them into `public`.
+TV and movies use vertical 2:3 covers. Everything else is a square tile. `node scripts/covers.mjs` crops the vertical covers in `public/art/covers` and the quick match art from our own wide art in `public/art`. Set the crop center in `public/lobby.js` and keep it in step with `ios/Quizdash/Views/Art.swift`. The posters from `scripts/fetch-posters.ts` are for local iOS builds only. Never copy them into `public`.
 
 The iOS app uses the same mascot and a native mesh gradient. See [iOS design notes](ios/README.md#design) for the appearance controls.
 

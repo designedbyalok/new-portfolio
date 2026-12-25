@@ -28,12 +28,12 @@ struct Tone: Equatable {
 // MARK: Cover format
 
 extension Quiz {
-    enum Format { case poster, book, tile }
+    enum Format { case poster, tile }
 
-    /// TV, movies and books use vertical covers; everything else is a square tile.
+    /// TV and movies use vertical covers; everything else is a square tile. Decided by category
+    /// alone, so a row never mixes shapes.
     var format: Format {
-        if id == "comics" || id == "indian-books" { return .book }
-        return category == "TV shows" || category == "Movies" ? .poster : .tile
+        category == "TV shows" || category == "Movies" ? .poster : .tile
     }
 
     /// The horizontal center of interest in landscape art, so a vertical crop keeps its subject.
@@ -106,7 +106,7 @@ struct Rays: Shape {
     }
 }
 
-/// A topic's cover in its own format: poster, book or tile. Set the width; the shape follows.
+/// A topic's cover in its own format: poster or tile. Set the width; the shape follows.
 struct TopicCover: View {
     let quiz: Quiz
     let width: CGFloat
@@ -115,8 +115,6 @@ struct TopicCover: View {
     private var shape: AnyShape {
         switch quiz.format {
         case .poster: AnyShape(RoundedRectangle(cornerRadius: width * 0.12, style: .continuous))
-        case .book: AnyShape(UnevenRoundedRectangle(topLeadingRadius: width * 0.04, bottomLeadingRadius: width * 0.04,
-                                                   bottomTrailingRadius: width * 0.1, topTrailingRadius: width * 0.1, style: .continuous))
         case .tile: AnyShape(RoundedRectangle(cornerRadius: width * 0.24, style: .continuous))
         }
     }
@@ -127,7 +125,6 @@ struct TopicCover: View {
             if let poster = quiz.poster ?? quiz.coverGrid { Image(uiImage: poster).resizable().scaledToFill().frame(width: width, height: height) }
             else if quiz.hasScene { FocalArt(quiz: quiz) } else { Illustration(quiz: quiz, tone: tone, width: width) }
             if quiz.format != .tile && quiz.poster == nil { PosterTitle(title: quiz.title, width: width, tone: tone) }
-            if quiz.format == .book { Spine(width: width) }
         }
         .frame(width: width, height: height)
         .clipShape(shape)
@@ -179,17 +176,6 @@ private struct PosterTitle: View {
                     LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: tone.night.opacity(0.85), location: 0.65),
                                            .init(color: tone.night, location: 1)], startPoint: .top, endPoint: .bottom)
                 }
-        }
-    }
-}
-
-private struct Spine: View {
-    let width: CGFloat
-    var body: some View {
-        HStack(spacing: 0) {
-            LinearGradient(colors: [.black.opacity(0.35), .white.opacity(0.25), .black.opacity(0.25), .clear], startPoint: .leading, endPoint: .trailing)
-                .frame(width: width * 0.12)
-            Spacer(minLength: 0)
         }
     }
 }

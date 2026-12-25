@@ -971,7 +971,1356 @@
       "Sandy Bridge",
       "Skylake",
       "Broadwell"
-    ]
+    ],
+    {
+      "kind": "choice",
+      "prompt": "Which Indian-American engineer is often called the father of the Pentium chip?",
+      "options": [
+        "Vinod Dham",
+        "Ajay Bhatt",
+        "Sabeer Bhatia",
+        "Vinod Khosla"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hotmail was first styled HoTMaiL. What did its capital letters spell?",
+      "options": [
+        "HTML",
+        "HTTP",
+        "HTM",
+        "HTTM"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two friends are stuck in a doorway, each waiting for the other to go first. Which computer problem is this?",
+      "options": [
+        "Deadlock",
+        "Overflow",
+        "Memory leak",
+        "Buffering"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A plug that famously never goes in the right way the first time. Ajay Bhatt led the team behind which standard?",
+      "options": [
+        "USB",
+        "HDMI",
+        "Ethernet",
+        "VGA"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A file ending in .zip is mainly used to do what?",
+      "options": [
+        "Compress and bundle files",
+        "Encrypt a hard drive",
+        "Speed up a video",
+        "Update an app"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Deep Blue beat Garry Kasparov at chess in 1997. Which company built it?",
+      "options": [
+        "IBM",
+        "Intel",
+        "Microsoft",
+        "Google"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which program beat Go champion Lee Sedol in 2016?",
+      "options": [
+        "AlphaGo",
+        "Deep Blue",
+        "Watson",
+        "Stockfish"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Private browsing in Chrome hides you completely from your internet provider.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Guess the middle page of a dictionary, throw away the wrong half, repeat. Which algorithm is this?",
+      "options": [
+        "Binary search",
+        "Linear search",
+        "Bubble sort",
+        "Depth-first search"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which key do you press with Ctrl to undo your last mistake on Windows?",
+      "options": [
+        "Z",
+        "U",
+        "Y",
+        "X"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's PARAM supercomputers came from which organisation?",
+      "options": [
+        "C-DAC",
+        "ISRO",
+        "DRDO",
+        "NASSCOM"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who invented the World Wide Web while working at CERN?",
+      "options": [
+        "Tim Berners-Lee",
+        "Vint Cerf",
+        "Marc Andreessen",
+        "Robert Kahn"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Spinning platters and a moving arm belong to which kind of storage?",
+      "options": [
+        "Hard disk drive",
+        "Solid state drive",
+        "Pen drive",
+        "SD card"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which wartime code machine did Alan Turing help crack at Bletchley Park?",
+      "options": [
+        "Enigma",
+        "Colossus",
+        "Purple",
+        "Typex"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Squiggly letters, traffic lights and zebra crossings. What are you being asked to solve?",
+      "options": [
+        "CAPTCHA",
+        "OTP",
+        "QR code",
+        "Firewall"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did QR codes originally help track in Japan?",
+      "options": [
+        "Car parts",
+        "Train tickets",
+        "Library books",
+        "Bank notes"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Copy, cut and paste were popularised by Larry Tesler. Which famous research lab was he at?",
+      "options": [
+        "Xerox PARC",
+        "Bell Labs",
+        "MIT Media Lab",
+        "IBM Research"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Doug Engelbart's first mouse had a shell made of what?",
+      "options": [
+        "Wood",
+        "Steel",
+        "Glass",
+        "Rubber"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which file type would you pick to keep the same page layout on every phone and laptop?",
+      "options": [
+        "PDF",
+        "TXT",
+        "CSV",
+        "MP3"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which picture format cannot keep a see-through background?",
+      "options": [
+        "JPEG",
+        "PNG",
+        "WebP",
+        "GIF"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A program that seems useful but hides something nasty is named after which Greek story?",
+      "options": [
+        "The Trojan Horse",
+        "Pandora's box",
+        "The Minotaur",
+        "Achilles' heel"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 2017 ransomware attack was slowed when a researcher registered a strange web address?",
+      "options": [
+        "WannaCry",
+        "ILOVEYOU",
+        "Stuxnet",
+        "Melissa"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The ILOVEYOU worm of 2000 was traced to which country?",
+      "options": [
+        "The Philippines",
+        "Russia",
+        "South Korea",
+        "Brazil"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Stuxnet was built to damage which kind of equipment?",
+      "options": [
+        "Uranium centrifuges",
+        "Cash machines",
+        "Railway signals",
+        "Mobile towers"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which part forgets everything when a computer is switched off?",
+      "options": [
+        "RAM",
+        "SSD",
+        "Hard disk",
+        "Pen drive"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why did people fear computers would fail on 1 January 2000?",
+      "options": [
+        "Years were stored as two digits",
+        "Old batteries would expire",
+        "The internet was full that night",
+        "A virus was set for midnight"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Many 32-bit systems will run out of seconds to count in which year?",
+      "options": [
+        "2038",
+        "2030",
+        "2050",
+        "2100"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What object does the classic save icon show?",
+      "options": [
+        "A floppy disk",
+        "A CD",
+        "A hard drive",
+        "A cassette"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Windows shortcut locks your screen before you leave for chai?",
+      "options": [
+        "Windows + L",
+        "Windows + D",
+        "Windows + E",
+        "Alt + Tab"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Colleague at your desk and too many windows open? Which keys show the Windows desktop at once?",
+      "options": [
+        "Windows + D",
+        "Windows + L",
+        "Windows + P",
+        "Alt + F4"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "COBOL grew out of the work of which US Navy officer and computer pioneer?",
+      "options": [
+        "Grace Hopper",
+        "Margaret Hamilton",
+        "Katherine Johnson",
+        "Hedy Lamarr"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A famous photo shows her beside a stack of Apollo code as tall as she was. Who is she?",
+      "options": [
+        "Margaret Hamilton",
+        "Grace Hopper",
+        "Ada Lovelace",
+        "Radia Perlman"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who designed the Analytical Engine, a mechanical computer he never finished?",
+      "options": [
+        "Charles Babbage",
+        "Blaise Pascal",
+        "Alan Turing",
+        "George Boole"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these machines, earliest first",
+      "items": [
+        "ENIAC",
+        "IBM PC",
+        "Apple Macintosh",
+        "Raspberry Pi"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Valves, about 30 tonnes and a room to itself. Which 1940s American computer was this?",
+      "options": [
+        "ENIAC",
+        "UNIVAC",
+        "Colossus",
+        "EDSAC"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Computers in the 1950s often read instructions from cards. How was the data marked on them?",
+      "options": [
+        "Punched holes",
+        "Magnetic ink",
+        "Raised dots",
+        "Coloured stripes"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did the transistor replace inside early computers?",
+      "options": [
+        "Vacuum tubes",
+        "Punch cards",
+        "Floppy disks",
+        "Cooling fans"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gordon Moore of Moore's law helped start which company?",
+      "options": [
+        "Intel",
+        "AMD",
+        "IBM",
+        "Nvidia"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Eight bits make one what?",
+      "options": [
+        "Byte",
+        "Nibble",
+        "Pixel",
+        "Packet"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Half a byte, or four bits, has which snack-like name?",
+      "options": [
+        "Nibble",
+        "Crumb",
+        "Morsel",
+        "Cookie"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A website remembers your login using a small file. What is it called?",
+      "options": [
+        "Cookie",
+        "Cache",
+        "Plugin",
+        "Bookmark"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A cache makes things faster by doing what?",
+      "options": [
+        "Keeping a copy close by",
+        "Deleting old photos",
+        "Using a bigger screen",
+        "Raising the voltage"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does a website address starting with https add over plain http?",
+      "options": [
+        "Encryption",
+        "Faster downloads",
+        "Free hosting",
+        "Better pictures"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What job does DNS do when you type a website name?",
+      "options": [
+        "Finds its number address",
+        "Checks your spelling",
+        "Blocks pop-up adverts",
+        "Measures your speed"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which address does a computer use to mean itself?",
+      "options": [
+        "127.0.0.1",
+        "192.168.1.1",
+        "8.8.8.8",
+        "255.255.255.0"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does the B stand for in a download speed written as MB/s?",
+      "options": [
+        "Bytes",
+        "Bits",
+        "Bands",
+        "Beats"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A 100 Mbps connection can download, at best, about how many megabytes each second?",
+      "options": [
+        "12.5",
+        "100",
+        "50",
+        "1"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wi-Fi sends data using which of these?",
+      "options": [
+        "Radio waves",
+        "Sound waves",
+        "Laser light",
+        "X-rays"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What carries most internet data between India and other continents?",
+      "options": [
+        "Undersea fibre cables",
+        "Geostationary satellites",
+        "Microwave towers",
+        "Copper phone lines"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was the forerunner of the internet, funded by the US defence department?",
+      "options": [
+        "ARPANET",
+        "Minitel",
+        "Usenet",
+        "Telnet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In an email, what does BCC let you do?",
+      "options": [
+        "Copy someone secretly",
+        "Block a contact",
+        "Book a calendar slot",
+        "Send a bigger file"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Spam email is widely said to take its name from a comedy sketch by which group?",
+      "options": [
+        "Monty Python",
+        "The Goodies",
+        "The Marx Brothers",
+        "The Two Ronnies"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these is an operating system rather than a browser?",
+      "options": [
+        "Ubuntu",
+        "Firefox",
+        "Safari",
+        "Opera"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Google-made language has a gopher as its mascot?",
+      "options": [
+        "Go",
+        "Dart",
+        "Kotlin",
+        "Rust"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A coffee cup is the logo of which programming language?",
+      "options": [
+        "Java",
+        "Ruby",
+        "Perl",
+        "Swift"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "David Bradley gave us a three-key shortcut, but joked that who made it famous?",
+      "options": [
+        "Bill Gates",
+        "Steve Jobs",
+        "Paul Allen",
+        "Steve Ballmer"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Windows shows a full blue screen with a sad face. What has happened?",
+      "options": [
+        "A serious system crash",
+        "A low battery",
+        "A full recycle bin",
+        "A muted microphone"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A faulty 2024 update crashed Windows machines and grounded flights. Which security firm sent it?",
+      "options": [
+        "CrowdStrike",
+        "Norton",
+        "McAfee",
+        "Kaspersky"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ctrl + C copies. Which key joins Ctrl to paste?",
+      "options": [
+        "V",
+        "P",
+        "B",
+        "X"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The small bumps on a keyboard sit on F and which other key?",
+      "options": [
+        "J",
+        "K",
+        "H",
+        "G"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which sorting method lets large values slowly rise to the end, like air in a fizzy drink?",
+      "options": [
+        "Bubble sort",
+        "Merge sort",
+        "Quick sort",
+        "Heap sort"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You sort playing cards by sliding each new card into its place in your hand. Which method is this?",
+      "options": [
+        "Insertion sort",
+        "Merge sort",
+        "Bubble sort",
+        "Radix sort"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A driver wants the quickest route from Pune to Mumbai. What does a map app treat the roads as?",
+      "options": [
+        "A graph",
+        "A stack",
+        "A queue",
+        "A spreadsheet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Dutch scientist gave his name to a famous shortest path algorithm?",
+      "options": [
+        "Edsger Dijkstra",
+        "Donald Knuth",
+        "John von Neumann",
+        "Tony Hoare"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "First person in the ticket line is served first. Which data structure works the same way?",
+      "options": [
+        "Queue",
+        "Stack",
+        "Tree",
+        "Graph"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these sizes, smallest first",
+      "items": [
+        "Megabyte",
+        "Gigabyte",
+        "Terabyte",
+        "Petabyte"
+      ],
+      "level": "hard",
+      "labels": [
+        "Smallest",
+        "Largest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "On or off, yes or no. Which number system do computers use at heart?",
+      "options": [
+        "Binary",
+        "Decimal",
+        "Roman",
+        "Octal"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In binary, what is the number 10 equal to in everyday counting?",
+      "options": [
+        "2",
+        "10",
+        "1",
+        "4"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Google's name is a play on googol. How many zeros follow the 1 in a googol?",
+      "options": [
+        "100",
+        "10",
+        "1,000",
+        "50"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which picture type is famous for short, silent loops?",
+      "options": [
+        "GIF",
+        "BMP",
+        "TIFF",
+        "RAW"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Its creator said GIF should be pronounced like which word?",
+      "options": [
+        "Jif",
+        "Gift",
+        "Give",
+        "Guy"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Attackers use a flaw before its maker has any time to fix it. What is this called?",
+      "options": [
+        "Zero-day",
+        "Blue screen",
+        "Dead pixel",
+        "Cold boot"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A fake bank message asks you to click and enter your PIN. What is this trick called?",
+      "options": [
+        "Phishing",
+        "Streaming",
+        "Pinging",
+        "Caching"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "On UPI, you must enter your PIN to receive money.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A QR code can still be read even when a small part of it is dirty or torn.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Apollo 11 guidance computer had far less memory than a basic smartphone today.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Emoji are stored as numbers, just like letters are.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A solid state drive has no moving parts.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "ENIAC's original programming team was made up of six women.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Deleting a file on Windows usually sends it to the Recycle Bin first.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Turing also gives his name to an award often called the Nobel Prize of computing.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian-born computer scientist shared the Turing Award in 1994?",
+      "options": [
+        "Raj Reddy",
+        "Vijay Bhatkar",
+        "Vinod Dham",
+        "Ajay Bhatt"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A person chats by text and must guess if the other side is human or machine. Which test is this?",
+      "options": [
+        "Turing test",
+        "Rorschach test",
+        "Stress test",
+        "Beta test"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which key usually closes a full-screen YouTube video on a laptop?",
+      "options": [
+        "Esc",
+        "Tab",
+        "Shift",
+        "End"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On Windows, Alt + F4 does what to the app you are using?",
+      "options": [
+        "Closes it",
+        "Prints it",
+        "Refreshes it",
+        "Makes it bigger"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which function key refreshes a web page in most Windows browsers?",
+      "options": [
+        "F5",
+        "F1",
+        "F2",
+        "F12"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which function key lets you rename a selected file in Windows?",
+      "options": [
+        "F2",
+        "F4",
+        "F6",
+        "F9"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On a Mac, which key usually does the job that Ctrl does in Windows shortcuts?",
+      "options": [
+        "Command",
+        "Option",
+        "Fn",
+        "Shift"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rows, columns and a formula starting with an equals sign. Which kind of program is open?",
+      "options": [
+        "Spreadsheet",
+        "Photo editor",
+        "Web browser",
+        "Media player"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which was the first spreadsheet program for personal computers?",
+      "options": [
+        "VisiCalc",
+        "Lotus 1-2-3",
+        "Excel",
+        "Quattro Pro"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A CSV file opens neatly in Excel. What does the C usually stand for?",
+      "options": [
+        "Comma",
+        "Column",
+        "Cell",
+        "Computed"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rename photo.jpg to photo.mp3 and what happens to the picture data inside?",
+      "options": [
+        "Nothing changes",
+        "It becomes a song",
+        "It is deleted",
+        "It is compressed"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A DOCX file is secretly which other kind of file underneath?",
+      "options": [
+        "ZIP",
+        "PDF",
+        "EXE",
+        "GIF"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Friends share an Android app as a file instead of a store link. What is the file ending?",
+      "options": [
+        ".apk",
+        ".exe",
+        ".ipa",
+        ".pdf"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Turning readable data into a scramble that needs a key to open is called what?",
+      "options": [
+        "Encryption",
+        "Compression",
+        "Indexing",
+        "Rendering"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Julius Caesar hid messages by doing what to each letter?",
+      "options": [
+        "Shifting it along the alphabet",
+        "Writing it upside down",
+        "Swapping it for a picture",
+        "Reading it in a mirror"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which free encyclopedia takes its first part from a Hawaiian word for quick?",
+      "options": [
+        "Wikipedia",
+        "Encarta",
+        "Britannica",
+        "Scholarpedia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these web browsers by first release, earliest first",
+      "items": [
+        "Netscape Navigator",
+        "Internet Explorer",
+        "Firefox",
+        "Google Chrome"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which browser did Microsoft retire on most Windows 10 PCs in June 2022?",
+      "options": [
+        "Internet Explorer",
+        "Netscape",
+        "Safari",
+        "Opera"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was the earlier name of the browser that became Firefox?",
+      "options": [
+        "Phoenix",
+        "Griffin",
+        "Falcon",
+        "Red Panda"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An offline Chrome page hides a jumping game. Which animal do you play as?",
+      "options": [
+        "T-Rex",
+        "Kangaroo",
+        "Dodo",
+        "Frog"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which part of a laptop draws the moving pictures in a heavy game like GTA V?",
+      "options": [
+        "Graphics card",
+        "Sound card",
+        "Network card",
+        "SIM card"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A program slowly eats more and more RAM and never gives it back. What is this fault called?",
+      "options": [
+        "Memory leak",
+        "Deadlock",
+        "Bit rot",
+        "Race condition"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two parts of a program rush to change the same data and the winner decides the result. What is this bug?",
+      "options": [
+        "Race condition",
+        "Stack overflow",
+        "Dead code",
+        "Off-by-one error"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A loop runs 11 times instead of 10. What do programmers call this classic slip?",
+      "options": [
+        "Off-by-one error",
+        "Syntax error",
+        "Null pointer",
+        "Hash collision"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A programmer explains broken code aloud to a bath toy. Which toy gives this trick its name?",
+      "options": [
+        "Rubber duck",
+        "Plastic boat",
+        "Toy whale",
+        "Teddy bear"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A mix-up between metric and imperial units doomed which NASA spacecraft in 1999?",
+      "options": [
+        "Mars Climate Orbiter",
+        "Mars Pathfinder",
+        "Voyager 2",
+        "Cassini"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which IBM computer beat two human champions on the quiz show Jeopardy! in 2011?",
+      "options": [
+        "Watson",
+        "Deep Blue",
+        "Summit",
+        "Eliza"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A 1960s program chatted like a therapist by turning your words into questions. Name it.",
+      "options": [
+        "ELIZA",
+        "SHRDLU",
+        "Siri",
+        "PARRY"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian site do travellers use to book train tickets, and dread at 10 am Tatkal time?",
+      "options": [
+        "IRCTC",
+        "DigiLocker",
+        "UMANG",
+        "CoWIN"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which government app keeps digital copies of your driving licence and marksheets?",
+      "options": [
+        "DigiLocker",
+        "BHIM",
+        "CoWIN",
+        "IRCTC"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's own country ending for web addresses is which of these?",
+      "options": [
+        ".in",
+        ".id",
+        ".ind",
+        ".ia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The .ai web ending belongs to which Caribbean island?",
+      "options": [
+        "Anguilla",
+        "Antigua",
+        "Aruba",
+        "Barbados"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Incognito mode in Chrome deletes the files you downloaded when you close the window.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Bluetooth logo is made of which kind of ancient letters?",
+      "options": [
+        "Runes",
+        "Hieroglyphs",
+        "Cuneiform",
+        "Brahmi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A bigger megapixel number always means a better photo.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Adding more RAM gives your laptop more room to store films permanently.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these are web browsers. Which one is not?",
+      "options": [
+        "Excel",
+        "Edge",
+        "Brave",
+        "Opera"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these is a database, not a programming language?",
+      "options": [
+        "MySQL",
+        "Kotlin",
+        "Ruby",
+        "Swift"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which box in your home shares one internet connection with every phone and TV?",
+      "options": [
+        "Router",
+        "Scanner",
+        "Projector",
+        "Set-top box"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do you call the small arrow you move around with a mouse?",
+      "options": [
+        "Cursor",
+        "Pixel",
+        "Icon",
+        "Widget"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tiny coloured dots build up every picture on your screen. What are they called?",
+      "options": [
+        "Pixels",
+        "Bytes",
+        "Cookies",
+        "Packets"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your video pauses while a little circle spins. What is it doing?",
+      "options": [
+        "Buffering",
+        "Formatting",
+        "Rebooting",
+        "Hacking"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A login sends a six-digit code to your phone. What does the O in OTP stand for?",
+      "options": [
+        "One",
+        "Online",
+        "Open",
+        "Official"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which shortcut selects everything on a page in Windows?",
+      "options": [
+        "Ctrl + A",
+        "Ctrl + S",
+        "Ctrl + E",
+        "Ctrl + W"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a Word document, Ctrl + B does what to the chosen text?",
+      "options": [
+        "Makes it bold",
+        "Makes it blue",
+        "Makes it bigger",
+        "Moves it back"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Free software you may read, change and share the code of is described as what?",
+      "options": [
+        "Open source",
+        "Shareware",
+        "Trial version",
+        "Firmware"
+      ],
+      "level": "medium"
+    }
   ],
   "community": true,
   "cover": "art/computer-science.webp",

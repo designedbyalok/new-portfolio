@@ -7,16 +7,20 @@ const topics = catalog.map(p=>p.id)
 // Each content category is a folder. `broad` topics survey the folder; everything else is a specific topic.
 // Keep this list in step with TopicGroup.folders in ios/Quizdash/Game/TopicGroup.swift.
 const folders=[
+  {title:'India',icon:'india-gk',subtitle:'Cities, states, festivals and stories from home',broad:['india-gk','indian-states']},
   {title:'TV shows',icon:'indian-shows',subtitle:'Sitcoms, dramas and the shows you rewatch',broad:['tv-rewind','sitcoms','anime','cartoons']},
   {title:'Movies',icon:'movies',subtitle:'Films, franchises and the people who make them',broad:['movies','hollywood','bollywood','directors','film-cast','oscars']},
   {title:'Music',icon:'music',subtitle:'Artists, albums and the decades',broad:['music']},
   {title:'Gaming',icon:'gaming',subtitle:'Consoles, series and the games you know',broad:['gaming']},
   {title:'Sports',icon:'football',subtitle:'The games, the teams and the records',broad:['sports','us-sports']},
-  {title:'World',icon:'geography',subtitle:'Flags, places, history and myth',broad:['geography','history']},
+  {title:'World',icon:'geography',subtitle:'Flags, places, history and myth',broad:['general-knowledge','geography','history']},
   {title:'Politics',icon:'world-politics',subtitle:'Leaders and how countries are run',broad:['world-politics']},
   {title:'Science',icon:'science',subtitle:'Space, nature and how things work',broad:['science','nature']},
+  {title:'Tech',icon:'gadgets',subtitle:'Phones, gadgets, code and who invented what',broad:['gadgets','inventions']},
+  {title:'Business',icon:'brands',subtitle:'Brands, founders, logos and slogans',broad:['brands','companies-ceos']},
+  {title:'Food',icon:'indian-food',subtitle:'Street food, sweets and world kitchens',broad:['indian-food','world-food']},
   {title:'Comedy',icon:'indian-comedians',subtitle:'Stand-up and the people on stage',broad:[]},
-  {title:'Arts',icon:'comics',subtitle:'Comics and drawn worlds',broad:[]},
+  {title:'Arts',icon:'comics',subtitle:'Books, words, cameras and drawn worlds',broad:[]},
   {title:'Lifestyle',icon:'cars',subtitle:'Cars, fame and the rest of the week',broad:[]}
 ]
 const knownCategories=new Set(folders.map(f=>f.title))
@@ -59,8 +63,9 @@ for(const id of topics) {
   const quiz=info[id]
   quiz.scene=!!quiz.landscape && !cutouts.has(id)
   quiz.tone=shades(quiz.color)
-  // TV, movies and books use vertical covers; everything else is a square tile.
-  quiz.format=['comics','indian-books'].includes(id)?'book':['TV shows','Movies'].includes(quiz.category)?'poster':'tile'
+  // TV and movies use vertical covers; everything else is a square tile. Decided by category
+  // alone, so a row on the home page never mixes shapes.
+  quiz.format=['TV shows','Movies'].includes(quiz.category)?'poster':'tile'
 }
 const tone = id => info[id]?.tone ?? mixedTone
 

@@ -387,7 +387,2152 @@
       "Rectangle",
       "Square",
       "Round"
-    ]
+    ],
+    {
+      "kind": "choice",
+      "prompt": "An NFL team puts the same number of players on the field as which sport?",
+      "options": [
+        "Cricket",
+        "Kabaddi",
+        "Volleyball",
+        "Basketball"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Four downs to move the ball how many yards? Do it and you get four more.",
+      "options": [
+        "10",
+        "15",
+        "20",
+        "25"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does a kicker's field goal add to the score?",
+      "options": [
+        "3 points",
+        "2 points",
+        "1 point",
+        "4 points"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A runner is tackled in his own end zone. What has the defence just scored?",
+      "options": [
+        "Safety",
+        "Touchback",
+        "Field goal",
+        "Conversion"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The quarterback is flattened behind the line while still holding the ball. What is that called?",
+      "options": [
+        "Sack",
+        "Blitz",
+        "Snap",
+        "Punt"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A touchdown only counts if the player presses the ball to the ground.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Meant for a team-mate, caught by a defender. What is it?",
+      "options": [
+        "Interception",
+        "Fumble",
+        "Reception",
+        "Incompletion"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Time is up, you are losing, so you throw it deep and pray. Name the play.",
+      "options": [
+        "Hail Mary",
+        "Flea flicker",
+        "Screen pass",
+        "Quarterback sneak"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why is an American football field nicknamed the gridiron?",
+      "options": [
+        "Its lines looked like a cooking grill",
+        "Its first stands were made of iron",
+        "Its goalposts were iron railings",
+        "Its turf was laid on iron grids"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which player starts most plays by snapping the ball between his legs?",
+      "options": [
+        "Centre",
+        "Tight end",
+        "Safety",
+        "Fullback"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fake the handoff, then throw. What do coaches call this trick?",
+      "options": [
+        "Play action",
+        "Draw play",
+        "Screen pass",
+        "Power sweep"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "It looks like a pass, but the quarterback slips the ball to a runner. Which play is it?",
+      "options": [
+        "Draw",
+        "Slant",
+        "Bootleg",
+        "Hail Mary"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Extra defenders charge straight at the quarterback. What have they called?",
+      "options": [
+        "Blitz",
+        "Audible",
+        "Huddle",
+        "Zone drop"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The runner takes the handoff, then tosses it back to the quarterback for a deep throw. What is this?",
+      "options": [
+        "Flea flicker",
+        "End around",
+        "Play action",
+        "Jet sweep"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before a play, teammates gather in a tight circle to hear the plan. What is that circle?",
+      "options": [
+        "Huddle",
+        "Scrum",
+        "Pocket",
+        "Trench"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At the line, the quarterback spots trouble and shouts a new play. What is that shout?",
+      "options": [
+        "An audible",
+        "A hard count",
+        "A blitz",
+        "A fair catch"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fourth down, far from goal, no points in reach. What does a cautious team usually do?",
+      "options": [
+        "Punt",
+        "Spike",
+        "Kneel",
+        "Blitz"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Coaches call a timeout just before a big kick to rattle the kicker. What is this mind game called?",
+      "options": [
+        "Icing the kicker",
+        "Freezing the ball",
+        "Milking the clock",
+        "Boxing the kicker"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How long is an NFL field from goal line to goal line?",
+      "options": [
+        "100 yards",
+        "80 yards",
+        "120 yards",
+        "90 yards"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A team has entered the red zone. Where is the ball?",
+      "options": [
+        "Inside the opponent's 20",
+        "Inside its own 20",
+        "On the halfway line",
+        "Behind its own goal line"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "That yellow first-down line you see on TV is painted on the grass during breaks.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An official spots a foul. What gets thrown on the field?",
+      "options": [
+        "Yellow flag",
+        "Red card",
+        "White towel",
+        "Orange cone"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does an NFL coach throw to challenge a referee's call?",
+      "options": [
+        "Red flag",
+        "Yellow flag",
+        "White cap",
+        "Blue marker"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Commentators scream 'Pick six!' What just happened?",
+      "options": [
+        "An interception ran back for a score",
+        "A sixth sack in one match",
+        "A kick from sixty yards",
+        "A sixth catch in a row"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why would a quarterback spike the ball straight into the ground after a snap?",
+      "options": [
+        "To stop the clock",
+        "To gain a free down",
+        "To force a penalty",
+        "To claim a safety"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which word is both a defensive position and a way to score two points?",
+      "options": [
+        "Safety",
+        "Corner",
+        "Tackle",
+        "Guard"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fast, great hands, runs routes and catches long passes. Which position?",
+      "options": [
+        "Wide receiver",
+        "Offensive guard",
+        "Linebacker",
+        "Defensive tackle"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Half blocker, half pass catcher: which position did Rob Gronkowski play?",
+      "options": [
+        "Tight end",
+        "Running back",
+        "Cornerback",
+        "Centre"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which defender's main job is to shadow the wide receivers near the sidelines?",
+      "options": [
+        "Cornerback",
+        "Nose tackle",
+        "Defensive end",
+        "Middle linebacker"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The defence goes to a 'nickel' package. What has it added?",
+      "options": [
+        "A fifth defensive back",
+        "A fifth lineman",
+        "A fifth linebacker",
+        "A second safety"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The quarterback stands several yards behind the centre to take the snap. Which formation?",
+      "options": [
+        "Shotgun",
+        "Wishbone",
+        "I formation",
+        "Victory formation"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A short, bouncing kickoff that the kicking team hopes to grab back. What is it?",
+      "options": [
+        "Onside kick",
+        "Squib kick",
+        "Drop kick",
+        "Free kick"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A punt returner waves one arm above his head. What is he asking for?",
+      "options": [
+        "Fair catch",
+        "Timeout",
+        "Touchback",
+        "Video review"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A lineman twitches forward before the snap. Which foul is it?",
+      "options": [
+        "False start",
+        "Holding",
+        "Roughing the passer",
+        "Pass interference"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Despite its nickname 'pigskin', what are NFL footballs made from?",
+      "options": [
+        "Cowhide",
+        "Pig leather",
+        "Goatskin",
+        "Kangaroo hide"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "An NFL regular season match can end in a tie.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "One foot down in bounds is enough for a catch in the NFL.",
+      "answer": false,
+      "level": "hard"
+    },
+    {
+      "kind": "order",
+      "prompt": "Put these in order of points, smallest first",
+      "items": [
+        "Extra point kick",
+        "Safety",
+        "Field goal",
+        "Touchdown"
+      ],
+      "level": "hard",
+      "labels": [
+        "Fewest",
+        "Most"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Foam cheese wedges on their heads: whose fans are these?",
+      "options": [
+        "Green Bay Packers",
+        "Chicago Bears",
+        "Minnesota Vikings",
+        "Detroit Lions"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fans famous for crashing through folding tables before games follow which team?",
+      "options": [
+        "Buffalo Bills",
+        "New York Jets",
+        "Cleveland Browns",
+        "Las Vegas Raiders"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which team's fans wave the Terrible Towel?",
+      "options": [
+        "Pittsburgh Steelers",
+        "Baltimore Ravens",
+        "Denver Broncos",
+        "Chicago Bears"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Seattle retired one jersey number to honour its loud fans. Which number?",
+      "options": [
+        "12",
+        "11",
+        "7",
+        "24"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Skol!' and a slow thunderclap. Which team is at home?",
+      "options": [
+        "Minnesota Vikings",
+        "Seattle Seahawks",
+        "Philadelphia Eagles",
+        "Atlanta Falcons"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Who dat say dey gonna beat dem?' Which city is chanting?",
+      "options": [
+        "New Orleans",
+        "Miami",
+        "Houston",
+        "Atlanta"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A single blue star on the helmet. Which team is it?",
+      "options": [
+        "Dallas Cowboys",
+        "Houston Texans",
+        "New England Patriots",
+        "Tennessee Titans"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which team owes its name to an Edgar Allan Poe poem?",
+      "options": [
+        "Baltimore Ravens",
+        "Atlanta Falcons",
+        "Philadelphia Eagles",
+        "Arizona Cardinals"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A gold rush in 1849 gave which team its name?",
+      "options": [
+        "San Francisco 49ers",
+        "Denver Broncos",
+        "Los Angeles Rams",
+        "Las Vegas Raiders"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which team wears its logo on only one side of the helmet?",
+      "options": [
+        "Pittsburgh Steelers",
+        "Green Bay Packers",
+        "New York Giants",
+        "Chicago Bears"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Every team has a helmet logo except one. Which plays in plain orange?",
+      "options": [
+        "Cleveland Browns",
+        "Cincinnati Bengals",
+        "Denver Broncos",
+        "Chicago Bears"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which NFL team has no rich owner but hundreds of thousands of fan shareholders?",
+      "options": [
+        "Green Bay Packers",
+        "Dallas Cowboys",
+        "Pittsburgh Steelers",
+        "New York Giants"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The New York Giants and New York Jets both play home games in New Jersey.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A full-size pirate ship sits inside whose stadium, firing cannons after scores?",
+      "options": [
+        "Tampa Bay Buccaneers",
+        "Las Vegas Raiders",
+        "Minnesota Vikings",
+        "Miami Dolphins"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who played a whole season, playoffs and Super Bowl included, without losing once?",
+      "options": [
+        "1972 Miami Dolphins",
+        "1985 Chicago Bears",
+        "2007 New England Patriots",
+        "1994 San Francisco 49ers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lost four Super Bowls in a row in the 1990s. Who suffered that?",
+      "options": [
+        "Buffalo Bills",
+        "Minnesota Vikings",
+        "Denver Broncos",
+        "Cincinnati Bengals"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which two teams traditionally host a home game every Thanksgiving?",
+      "options": [
+        "Lions and Cowboys",
+        "Packers and Bears",
+        "Giants and Eagles",
+        "Steelers and Browns"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out: Ravens, Falcons, Panthers, Seahawks.",
+      "options": [
+        "Panthers",
+        "Ravens",
+        "Falcons",
+        "Seahawks"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which NFL team did the Houston Oilers become after moving states?",
+      "options": [
+        "Tennessee Titans",
+        "Houston Texans",
+        "Indianapolis Colts",
+        "Arizona Cardinals"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fulham football club and which NFL team share the same owner, Shahid Khan?",
+      "options": [
+        "Jacksonville Jaguars",
+        "Tampa Bay Buccaneers",
+        "Los Angeles Rams",
+        "Carolina Panthers"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Manchester United's Glazer family also owns which NFL team?",
+      "options": [
+        "Tampa Bay Buccaneers",
+        "Miami Dolphins",
+        "New England Patriots",
+        "Los Angeles Chargers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Arsenal and an NFL team share owner Stan Kroenke. Which team?",
+      "options": [
+        "Los Angeles Rams",
+        "Los Angeles Chargers",
+        "Denver Broncos",
+        "San Francisco 49ers"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many Super Bowls did Tom Brady win as a player?",
+      "options": [
+        "7",
+        "5",
+        "6",
+        "8"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick number 199 in the 2000 draft became a legend. Who?",
+      "options": [
+        "Tom Brady",
+        "Peyton Manning",
+        "Drew Brees",
+        "Aaron Rodgers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "After twenty years in New England, where did Tom Brady go and win again?",
+      "options": [
+        "Tampa Bay",
+        "Miami",
+        "Las Vegas",
+        "San Francisco"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Omaha!' Which quarterback made that shout at the line famous?",
+      "options": [
+        "Peyton Manning",
+        "Tom Brady",
+        "Eli Manning",
+        "Brett Favre"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Skittles on the sideline and a style called Beast Mode. Who is this runner?",
+      "options": [
+        "Marshawn Lynch",
+        "Adrian Peterson",
+        "Emmitt Smith",
+        "Derrick Henry"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bears lineman William Perry was nicknamed after which kitchen appliance?",
+      "options": [
+        "The Refrigerator",
+        "The Microwave",
+        "The Toaster",
+        "The Dishwasher"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Coca-Cola's famous 1979 ad has a tired player tossing his jersey to a boy. Who is he?",
+      "options": [
+        "Mean Joe Greene",
+        "Dick Butkus",
+        "Terry Bradshaw",
+        "Jack Lambert"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Bears running back was known as Sweetness?",
+      "options": [
+        "Walter Payton",
+        "Gale Sayers",
+        "Barry Sanders",
+        "Jim Brown"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Prime Time played in both the World Series and the Super Bowl. Who is he?",
+      "options": [
+        "Deion Sanders",
+        "Bo Jackson",
+        "Jerry Rice",
+        "Michael Irvin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which brothers faced each other as players in the Super Bowl of February 2023?",
+      "options": [
+        "Travis and Jason Kelce",
+        "Peyton and Eli Manning",
+        "J.J. and T.J. Watt",
+        "Trevon and Stefon Diggs"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which coach is remembered for a cut-off hoodie, a grumpy face and six titles?",
+      "options": [
+        "Bill Belichick",
+        "Andy Reid",
+        "Pete Carroll",
+        "Sean Payton"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose name is on the trophy handed to Super Bowl winners?",
+      "options": [
+        "Vince Lombardi",
+        "George Halas",
+        "Don Shula",
+        "Tom Landry"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which jeweller makes the Super Bowl trophy?",
+      "options": [
+        "Tiffany & Co.",
+        "Cartier",
+        "Harry Winston",
+        "Bulgari"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "This wide receiver legally changed his surname to Ochocinco. Which number did he wear?",
+      "options": [
+        "85",
+        "88",
+        "58",
+        "80"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Calvin Johnson of the Lions was nicknamed after which Transformers villain?",
+      "options": [
+        "Megatron",
+        "Starscream",
+        "Shockwave",
+        "Soundwave"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before the video game, what was John Madden famous as?",
+      "options": [
+        "An NFL coach",
+        "A stadium architect",
+        "A star kicker",
+        "A sports doctor"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did John Madden avoid so much that he crossed America by bus?",
+      "options": [
+        "Flying",
+        "Night driving",
+        "Train tunnels",
+        "Hotel lifts"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'I'm just here so I won't get fined.' Who repeated this to reporters in 2015?",
+      "options": [
+        "Marshawn Lynch",
+        "Richard Sherman",
+        "Randy Moss",
+        "Terrell Owens"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Franco Harris scooped a deflected ball off his shoetops in 1972. What is the play called?",
+      "options": [
+        "Immaculate Reception",
+        "Miracle at the Meadowlands",
+        "The Catch",
+        "Music City Miracle"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Giants receiver pinned the ball to his own helmet against the unbeaten Patriots. Who?",
+      "options": [
+        "David Tyree",
+        "Plaxico Burress",
+        "Victor Cruz",
+        "Amani Toomer"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mark Sanchez ran into his own lineman and lost the ball. What is this blooper called?",
+      "options": [
+        "Butt Fumble",
+        "Fail Mary",
+        "Double Doink",
+        "Wide Right"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which team led 28-3 in a Super Bowl and still lost?",
+      "options": [
+        "Atlanta Falcons",
+        "Seattle Seahawks",
+        "Los Angeles Rams",
+        "Philadelphia Eagles"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Philly Special ended with a touchdown catch by which quarterback?",
+      "options": [
+        "Nick Foles",
+        "Carson Wentz",
+        "Jalen Hurts",
+        "Michael Vick"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Deflategate row was about which piece of equipment?",
+      "options": [
+        "Match balls",
+        "Helmets",
+        "Shoulder pads",
+        "Kicking tees"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Seattle was one yard from winning the 2015 Super Bowl. Which Patriot stole the pass?",
+      "options": [
+        "Malcolm Butler",
+        "Darrelle Revis",
+        "Devin McCourty",
+        "Julian Edelman"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bears kicker Cody Parkey hit two parts of the goalpost in a 2019 playoff. What is that miss called?",
+      "options": [
+        "Double Doink",
+        "Wide Right",
+        "Fail Mary",
+        "The Drive"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A one-handed, backwards-falling catch in 2014 made which Giants rookie a star?",
+      "options": [
+        "Odell Beckham Jr.",
+        "Saquon Barkley",
+        "Victor Cruz",
+        "Sterling Shepard"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which film has Sandra Bullock taking in a homeless teen who becomes an NFL lineman?",
+      "options": [
+        "The Blind Side",
+        "Remember the Titans",
+        "Friday Night Lights",
+        "Draft Day"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Show me the money!' Which film about a sports agent is this?",
+      "options": [
+        "Jerry Maguire",
+        "Any Given Sunday",
+        "Draft Day",
+        "Moneyball"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Denzel Washington coaches a newly integrated school team in which film?",
+      "options": [
+        "Remember the Titans",
+        "We Are Marshall",
+        "The Express",
+        "Varsity Blues"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Samwise from The Lord of the Rings plays the tiny Notre Dame dreamer in Rudy. Name the actor.",
+      "options": [
+        "Sean Astin",
+        "Elijah Wood",
+        "Dominic Monaghan",
+        "Billy Boyd"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Adam Sandler plays a water carrier who turns out to be a fearsome tackler. Which film?",
+      "options": [
+        "The Waterboy",
+        "Happy Gilmore",
+        "Billy Madison",
+        "Big Daddy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Clear eyes, full hearts, can't lose.' Which series is this from?",
+      "options": [
+        "Friday Night Lights",
+        "All American",
+        "Ballers",
+        "One Tree Hill"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Concussion, Will Smith plays a man who spots brain damage in players. What is his job?",
+      "options": [
+        "Doctor",
+        "Coach",
+        "Lawyer",
+        "Journalist"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Ted Lasso coaches American football before moving to England for soccer.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Released in what order? Earliest first",
+      "items": [
+        "Rudy",
+        "Jerry Maguire",
+        "Remember the Titans",
+        "The Blind Side"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Which was played first? Earliest first",
+      "items": [
+        "Wild Card round",
+        "Divisional round",
+        "Conference Championships",
+        "Super Bowl"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Friends, the Gellers' Thanksgiving football trophy is topped with which toy?",
+      "options": [
+        "A troll doll",
+        "A rubber duck",
+        "A Barbie",
+        "A teddy bear"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Peanuts, who keeps pulling the football away from Charlie Brown?",
+      "options": [
+        "Lucy",
+        "Sally",
+        "Linus",
+        "Peppermint Patty"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Fans in India usually watch the Super Bowl live on a Monday morning.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which pop star's dancing Left Shark became a meme after the 2015 half-time show?",
+      "options": [
+        "Katy Perry",
+        "Lady Gaga",
+        "Beyoncé",
+        "Shakira"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "It poured during his 2007 half-time show, and he closed with Purple Rain. Who?",
+      "options": [
+        "Prince",
+        "Michael Jackson",
+        "Bruno Mars",
+        "Stevie Wonder"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which half-time star of 1993 stood frozen on stage for over a minute as the crowd screamed?",
+      "options": [
+        "Michael Jackson",
+        "Prince",
+        "James Brown",
+        "Phil Collins"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "All in red on a floating platform, she revealed a pregnancy at half-time in 2023. Who?",
+      "options": [
+        "Rihanna",
+        "Beyoncé",
+        "Jennifer Lopez",
+        "Cardi B"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shakira shared the 2020 half-time stage with which other headliner?",
+      "options": [
+        "Jennifer Lopez",
+        "Beyoncé",
+        "Christina Aguilera",
+        "Madonna"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who appeared to leap off the stadium roof to begin her 2017 half-time show?",
+      "options": [
+        "Lady Gaga",
+        "Katy Perry",
+        "Madonna",
+        "Pink"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Samuel L. Jackson played Uncle Sam at which rapper's half-time show?",
+      "options": [
+        "Kendrick Lamar",
+        "Eminem",
+        "Snoop Dogg",
+        "Travis Scott"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which half-time headliner put on roller skates in Las Vegas in 2024?",
+      "options": [
+        "Usher",
+        "The Weeknd",
+        "Bruno Mars",
+        "Justin Timberlake"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dancers with bandaged faces filled the 2021 half-time show. Who was the singer?",
+      "options": [
+        "The Weeknd",
+        "Usher",
+        "Drake",
+        "Maroon 5"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Diana Ross ended her 1996 half-time show by leaving the stadium in what?",
+      "options": [
+        "A helicopter",
+        "A speedboat",
+        "A hot-air balloon",
+        "A golf cart"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Coldplay headlined Super Bowl 50. Which pair joined them on stage?",
+      "options": [
+        "Beyoncé and Bruno Mars",
+        "Rihanna and Jay-Z",
+        "Shakira and Usher",
+        "Lady Gaga and Sting"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Super Bowl half-time headliners are paid a huge performance fee by the NFL.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Who headlined at half-time first? Earliest first",
+      "items": [
+        "U2",
+        "Prince",
+        "Madonna",
+        "Rihanna"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose 1991 Super Bowl national anthem was so loved that it became a hit single?",
+      "options": [
+        "Whitney Houston",
+        "Mariah Carey",
+        "Diana Ross",
+        "Aretha Franklin"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The name Super Bowl is linked to which bouncy children's toy?",
+      "options": [
+        "Super Ball",
+        "Super Soaker",
+        "Superman kite",
+        "Super Yo-Yo"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Super Bowls use Roman numerals, but one switched to ordinary digits. Which one?",
+      "options": [
+        "50",
+        "40",
+        "25",
+        "10"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why was Super Bowl 50 not written in Roman numerals?",
+      "options": [
+        "A lone L looked poor in a logo",
+        "The league ran out of numerals",
+        "A sponsor owned the letter L",
+        "Fans voted for ordinary digits"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who lost the very first Super Bowl?",
+      "options": [
+        "Kansas City Chiefs",
+        "Oakland Raiders",
+        "Dallas Cowboys",
+        "New York Jets"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "No team had ever played a Super Bowl in its own stadium until which side in 2021?",
+      "options": [
+        "Tampa Bay Buccaneers",
+        "Los Angeles Rams",
+        "Miami Dolphins",
+        "New Orleans Saints"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What stopped the 2013 Super Bowl for about half an hour?",
+      "options": [
+        "A power cut",
+        "A snowstorm",
+        "A pitch invasion",
+        "A bomb scare"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rival coaches in the 2013 Super Bowl shared a surname. What was it?",
+      "options": [
+        "Harbaugh",
+        "Shanahan",
+        "Ryan",
+        "Gruden"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A winning coach often gets a cold surprise from his own players. What is it?",
+      "options": [
+        "A Gatorade shower",
+        "A cake in the face",
+        "A dip in a pool",
+        "A snowball volley"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'I'm going to...' where? Finish the line Super Bowl heroes say on camera.",
+      "options": [
+        "Disney World",
+        "Las Vegas",
+        "The White House",
+        "Hollywood"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apple launched the Macintosh with a famous Super Bowl ad named after which novel?",
+      "options": [
+        "1984",
+        "Brave New World",
+        "Fahrenheit 451",
+        "Animal Farm"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which film director made Apple's hammer-throwing Super Bowl ad?",
+      "options": [
+        "Ridley Scott",
+        "Steven Spielberg",
+        "David Fincher",
+        "James Cameron"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A child dressed as which film villain tries the Force on a car in a 2011 Super Bowl ad?",
+      "options": [
+        "Darth Vader",
+        "Kylo Ren",
+        "Voldemort",
+        "Darth Maul"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Betty White gets tackled in the mud in a 2010 ad for which chocolate bar?",
+      "options": [
+        "Snickers",
+        "Twix",
+        "Mars",
+        "Kit Kat"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Giant Clydesdale horses star in Super Bowl ads for which drink?",
+      "options": [
+        "Budweiser",
+        "Pepsi",
+        "Heineken",
+        "Gatorade"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cute rival show has baby animals playing on a tiny football field?",
+      "options": [
+        "Puppy Bowl",
+        "Kitten Cup",
+        "Bunny Bowl",
+        "Panda League"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which chicken dish is the classic Super Bowl party snack?",
+      "options": [
+        "Buffalo wings",
+        "Chicken Kiev",
+        "Chicken Maryland",
+        "Coq au vin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Grills, drinks and music in the stadium car park before the match. What is this ritual?",
+      "options": [
+        "Tailgating",
+        "Homecoming",
+        "Bootlegging",
+        "Scrimmaging"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is a Monday morning quarterback?",
+      "options": [
+        "Someone who is wise after the event",
+        "A player who skips practice",
+        "A substitute who never plays",
+        "A fan who watches replays at work"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mr. Irrelevant is the cheeky title given to whom?",
+      "options": [
+        "The last player drafted",
+        "The oldest player in the league",
+        "The third-choice kicker",
+        "The first coach fired"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 49ers quarterback went from Mr. Irrelevant to starting a Super Bowl?",
+      "options": [
+        "Brock Purdy",
+        "Jimmy Garoppolo",
+        "Trey Lance",
+        "Colin Kaepernick"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "IPL teams bid at an auction. How do NFL teams mainly pick new college stars?",
+      "options": [
+        "A draft",
+        "A lottery",
+        "A trial match",
+        "A fan vote"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In the NFL draft, the reigning champions normally get the first pick.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At the NFL Combine, sprinters are timed over which distance?",
+      "options": [
+        "40 yards",
+        "100 yards",
+        "60 yards",
+        "20 yards"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A team has a 'bye week'. What does it do?",
+      "options": [
+        "Rests without a match",
+        "Plays two matches",
+        "Travels to London",
+        "Plays a friendly"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Super Bowl is always held at the home ground of the team with the better record.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many downs does a team get in Canadian football?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which form of American football was picked for the 2028 Olympics, alongside cricket?",
+      "options": [
+        "Flag football",
+        "Arena football",
+        "Beach football",
+        "Touch football"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In flag football, how do you stop the ball carrier?",
+      "options": [
+        "Pull a flag from the belt",
+        "Tag both shoulders",
+        "Wrap both arms around",
+        "Knock the ball away"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Referees in American football are nicknamed after which striped animal?",
+      "options": [
+        "Zebras",
+        "Tigers",
+        "Skunks",
+        "Badgers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A green dot on an NFL helmet tells you what about the player?",
+      "options": [
+        "He has a radio in his helmet",
+        "He is in his first season",
+        "He is returning from injury",
+        "He cannot be tackled"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In 2014 the NFL banned dunking the ball over the goalpost as a celebration.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A field goal that hits the post and then goes through still counts.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Once a player passes the ball backwards, nobody can pass it backwards again in that play.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Only one forward pass is allowed on each play.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Win nearly sealed, the quarterback takes the snap and kneels. Which formation is this?",
+      "options": [
+        "Victory formation",
+        "Shotgun formation",
+        "Wildcat formation",
+        "Pistol formation"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A runner, not the quarterback, takes the snap directly. Which animal names this formation?",
+      "options": [
+        "Wildcat",
+        "Bronco",
+        "Falcon",
+        "Bulldog"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the 'pocket' that a quarterback stands in?",
+      "options": [
+        "A shield of blockers",
+        "The end zone corner",
+        "A painted circle",
+        "The team bench area"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A right-handed quarterback cannot see rushers coming from one side. Who guards that blind side?",
+      "options": [
+        "Left tackle",
+        "Right tackle",
+        "Left cornerback",
+        "Strong safety"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who earns their living by kicking the ball away on fourth down?",
+      "options": [
+        "Punter",
+        "Long snapper",
+        "Holder",
+        "Gunner"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fourth down fails and the other team takes over. What is this called?",
+      "options": [
+        "Turnover on downs",
+        "Touchback",
+        "Loss of possession foul",
+        "Delay of game"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A kickoff is downed in the receiving team's end zone. What is the result?",
+      "options": [
+        "Touchback",
+        "Safety",
+        "Touchdown",
+        "Onside kick"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Players lace up their cleats before a match. What are cleats?",
+      "options": [
+        "Studded shoes",
+        "Shoulder pads",
+        "Mouth guards",
+        "Wrist bands"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Steel Curtain was a fearsome defence from which city?",
+      "options": [
+        "Pittsburgh",
+        "Detroit",
+        "Chicago",
+        "Cleveland"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Richard Sherman and Earl Thomas led a defence known by which name?",
+      "options": [
+        "Legion of Boom",
+        "Purple People Eaters",
+        "Fearsome Foursome",
+        "Monsters of the Midway"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Purple People Eaters: which team's old defensive line had this name?",
+      "options": [
+        "Minnesota Vikings",
+        "Baltimore Ravens",
+        "Los Angeles Rams",
+        "New York Giants"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kurt Warner's Rams scored so freely that they were called what?",
+      "options": [
+        "The Greatest Show on Turf",
+        "The Air Raid Express",
+        "The Steel Curtain",
+        "The Hollywood Hurricane"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before lifting the Super Bowl, Kurt Warner famously worked where?",
+      "options": [
+        "A grocery store",
+        "A petrol station",
+        "A car wash",
+        "A post office"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Green Bay players celebrate touchdowns by jumping into the crowd. What is this called?",
+      "options": [
+        "Lambeau Leap",
+        "Packer Plunge",
+        "Frozen Flop",
+        "Cheesehead Dive"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "So cold in 1967 that the referees' whistles froze. What is that Packers and Cowboys game called?",
+      "options": [
+        "Ice Bowl",
+        "Snow Bowl",
+        "Freezer Bowl",
+        "Fog Bowl"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which quarterback beat Tom Brady's Patriots in two Super Bowls?",
+      "options": [
+        "Eli Manning",
+        "Peyton Manning",
+        "Ben Roethlisberger",
+        "Russell Wilson"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose down-on-one-knee prayer pose became a 2011 craze?",
+      "options": [
+        "Tim Tebow",
+        "Cam Newton",
+        "Russell Wilson",
+        "Tony Romo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pretending to rip open his shirt like Superman was whose touchdown celebration?",
+      "options": [
+        "Cam Newton",
+        "Lamar Jackson",
+        "Robert Griffin III",
+        "Dak Prescott"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jerome Bettis was hard to stop once moving. What was his nickname?",
+      "options": [
+        "The Bus",
+        "The Truck",
+        "The Train",
+        "The Tank"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Long flowing hair, insured by a shampoo brand. Which Steelers star was he?",
+      "options": [
+        "Troy Polamalu",
+        "Hines Ward",
+        "James Harrison",
+        "Antonio Brown"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A gap-toothed Giants sack star became a breakfast TV host. Who is he?",
+      "options": [
+        "Michael Strahan",
+        "Lawrence Taylor",
+        "Justin Tuck",
+        "Tiki Barber"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Brooklyn Nine-Nine actor played in the NFL before acting?",
+      "options": [
+        "Terry Crews",
+        "Andre Braugher",
+        "Joe Lo Truglio",
+        "Andy Samberg"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dwayne Johnson won a national college title with which university's team?",
+      "options": [
+        "Miami",
+        "Alabama",
+        "Notre Dame",
+        "Texas"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apollo Creed in Rocky was played by which former Oakland Raiders linebacker?",
+      "options": [
+        "Carl Weathers",
+        "Jim Brown",
+        "Fred Williamson",
+        "Terry Crews"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Actress Hailee Steinfeld married which NFL quarterback in 2025?",
+      "options": [
+        "Josh Allen",
+        "Joe Burrow",
+        "Justin Herbert",
+        "Jared Goff"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Taylor Swift was spotted cheering at which team's games from 2023?",
+      "options": [
+        "Kansas City Chiefs",
+        "Philadelphia Eagles",
+        "New York Giants",
+        "Tennessee Titans"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Patrick Mahomes's father was a professional in which sport?",
+      "options": [
+        "Baseball",
+        "Basketball",
+        "Ice hockey",
+        "Golf"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Doug Williams made history in the 1988 Super Bowl. How?",
+      "options": [
+        "First Black quarterback to win it",
+        "First rookie quarterback to win it",
+        "First left-hander to win it",
+        "First kicker to be named MVP"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sarah Thomas made Super Bowl history in 2021. In which role?",
+      "options": [
+        "On-field official",
+        "Head coach",
+        "Team doctor",
+        "Stadium announcer"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Colin Kaepernick began a protest during the US anthem in 2016. What did he do?",
+      "options": [
+        "Took a knee",
+        "Raised a fist",
+        "Wore black gloves",
+        "Turned his back"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "College football's best player each season wins which trophy?",
+      "options": [
+        "Heisman Trophy",
+        "Lombardi Trophy",
+        "Stanley Cup",
+        "Naismith Trophy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Roll Tide!' Which university's fans are shouting?",
+      "options": [
+        "Alabama",
+        "Georgia",
+        "Florida",
+        "Michigan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bevo, a live longhorn steer, is the mascot of which university?",
+      "options": [
+        "Texas",
+        "Oklahoma",
+        "Colorado",
+        "Nebraska"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Fighting Irish play for which university?",
+      "options": [
+        "Notre Dame",
+        "Boston College",
+        "Michigan",
+        "Stanford"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Keanu Reeves plays Shane Falco, a stand-in quarterback, in which film?",
+      "options": [
+        "The Replacements",
+        "Varsity Blues",
+        "The Program",
+        "Invincible"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A kidnapped dolphin, a football team and Jim Carrey. Which film?",
+      "options": [
+        "Ace Ventura: Pet Detective",
+        "The Cable Guy",
+        "Dumb and Dumber",
+        "Liar Liar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mark Wahlberg goes from barman to Philadelphia Eagles player in which film?",
+      "options": [
+        "Invincible",
+        "The Fighter",
+        "Gridiron Gang",
+        "The Express"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Prisoners take on the guards at football in which Adam Sandler film?",
+      "options": [
+        "The Longest Yard",
+        "Grown Ups",
+        "Mr. Deeds",
+        "The Waterboy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Silver Linings Playbook, Robert De Niro's character is mad about which team?",
+      "options": [
+        "Philadelphia Eagles",
+        "New York Giants",
+        "Dallas Cowboys",
+        "Chicago Bears"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Al Pacino's 'game of inches' speech comes from which film?",
+      "options": [
+        "Any Given Sunday",
+        "Scent of a Woman",
+        "Two for the Money",
+        "Friday Night Lights"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kevin Costner is the harried manager of which team in Draft Day?",
+      "options": [
+        "Cleveland Browns",
+        "Buffalo Bills",
+        "Seattle Seahawks",
+        "Detroit Lions"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Forrest Gump plays college football for which team before joining the army?",
+      "options": [
+        "Alabama",
+        "Georgia",
+        "Auburn",
+        "Florida"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In The Dark Knight Rises, who blows up a football field during a match?",
+      "options": [
+        "Bane",
+        "Joker",
+        "Scarecrow",
+        "Two-Face"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Eyeshield 21 is a Japanese manga about American football.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "order",
+      "prompt": "Which of these quarterbacks came into the NFL first? Earliest first",
+      "items": [
+        "Joe Montana",
+        "Peyton Manning",
+        "Tom Brady",
+        "Patrick Mahomes"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which team was known as the Redskins until 2020?",
+      "options": [
+        "Washington Commanders",
+        "Kansas City Chiefs",
+        "Cleveland Browns",
+        "Atlanta Falcons"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Raiders left Oakland in 2020 for which city?",
+      "options": [
+        "Las Vegas",
+        "San Diego",
+        "Los Angeles",
+        "Phoenix"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which city do the Colts call home after sneaking out of Baltimore at night in 1984?",
+      "options": [
+        "Indianapolis",
+        "Cincinnati",
+        "Charlotte",
+        "Nashville"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "NFL teams are split into two conferences: the AFC and which other?",
+      "options": [
+        "NFC",
+        "AFL",
+        "NCAA",
+        "XFL"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Pro Football Hall of Fame stands in Canton. Which state is that in?",
+      "options": [
+        "Ohio",
+        "Texas",
+        "New York",
+        "Illinois"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lady Gaga and Ricky Martin joined which star's half-time show in February 2026?",
+      "options": [
+        "Bad Bunny",
+        "Kendrick Lamar",
+        "Usher",
+        "Shakira"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Super Bowl-winning brothers both played quarterback?",
+      "options": [
+        "Peyton and Eli",
+        "Travis and Jason",
+        "J.J. and T.J.",
+        "Jim and John"
+      ],
+      "level": "medium"
+    }
   ],
   "community": true,
   "cover": "art/gridiron.webp",

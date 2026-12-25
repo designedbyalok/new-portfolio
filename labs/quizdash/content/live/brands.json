@@ -1,0 +1,4435 @@
+{
+  "id": "brands",
+  "title": "World brands",
+  "category": "Business",
+  "color": "#4aa8f0",
+  "intro": "Who owns what, who came from where, and which famous names are not what they seem.",
+  "examples": [
+    [
+      "Which company makes the iPhone?",
+      "Apple"
+    ],
+    [
+      "Which country does the Ferrari brand come from?",
+      "Italy"
+    ],
+    [
+      "Which fast food chain has golden arches as its sign?",
+      "McDonald's"
+    ]
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Brand",
+    "https://en.wikipedia.org/wiki/List_of_Procter_%26_Gamble_brands",
+    "https://en.wikipedia.org/wiki/List_of_Unilever_brands",
+    "https://en.wikipedia.org/wiki/List_of_Nestl%C3%A9_brands",
+    "https://en.wikipedia.org/wiki/Foreign_branding"
+  ],
+  "keywords": [
+    "brands",
+    "companies",
+    "parent company",
+    "logos",
+    "products",
+    "shopping"
+  ],
+  "cover": "art/brands.webp",
+  "credit": "Shopping bags (Fluent Emoji 3D) by Microsoft Corporation (MIT)",
+  "questions": [
+    {
+      "kind": "choice",
+      "prompt": "Gillette razors, Pampers nappies and Ariel detergent: who is the parent behind all three?",
+      "options": [
+        "Procter & Gamble",
+        "Unilever",
+        "Johnson & Johnson",
+        "Colgate-Palmolive"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Maggi noodles taste like hostel life, but in which country was the Maggi brand born?",
+      "options": [
+        "Switzerland",
+        "Malaysia",
+        "Germany",
+        "Italy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out: which chocolate bar does not belong to Mars?",
+      "options": [
+        "KitKat",
+        "Snickers",
+        "Twix",
+        "Bounty"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Häagen-Dazs sounds Scandinavian, but the ice cream brand was started in New York.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which British luxury car brand has been owned by Tata Motors since 2008?",
+      "options": [
+        "Jaguar",
+        "Bentley",
+        "Aston Martin",
+        "Lotus"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Toyota has Lexus. What is Nissan's luxury car brand called?",
+      "options": [
+        "Infiniti",
+        "Acura",
+        "Genesis",
+        "Scion"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do IKEA, H&M and Spotify have in common?",
+      "options": [
+        "All began in Sweden",
+        "All began in Denmark",
+        "All began in Norway",
+        "All began in Finland"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The world's tallest building, Burj Khalifa, was built with the construction arm of which electronics brand?",
+      "options": [
+        "Samsung",
+        "Hitachi",
+        "Siemens",
+        "Panasonic"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Thums Up, Sprite, Maaza, Mirinda: who is the outsider in this Coca-Cola family photo?",
+      "options": [
+        "Mirinda",
+        "Thums Up",
+        "Sprite",
+        "Maaza"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which steakhouse chain has an Aussie theme but was founded in Florida?",
+      "options": [
+        "Outback Steakhouse",
+        "Texas Roadhouse",
+        "LongHorn Steakhouse",
+        "Sizzler"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Peri-peri chicken, a rooster logo and Portuguese flavours. Where did Nando's open first?",
+      "options": [
+        "South Africa",
+        "Portugal",
+        "Brazil",
+        "Mozambique"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Barbie and Hot Wheels share a toy box. Whose?",
+      "options": [
+        "Mattel",
+        "Hasbro",
+        "LEGO Group",
+        "Bandai"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Dove chocolate and Dove soap come from the same company.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Android, YouTube and Fitbit all ended up with which tech giant?",
+      "options": [
+        "Google",
+        "Microsoft",
+        "Apple",
+        "Amazon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which fashion brand prints Japanese text on its clothes but is actually British?",
+      "options": [
+        "Superdry",
+        "Uniqlo",
+        "Bape",
+        "Muji"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Chinese drone maker took control of the legendary Swedish camera brand Hasselblad?",
+      "options": [
+        "DJI",
+        "Autel",
+        "Insta360",
+        "Yuneec"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The ThinkPad laptop started life at IBM. Who took it over in 2005?",
+      "options": [
+        "Lenovo",
+        "Dell",
+        "HP",
+        "Toshiba"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chuck Taylor sneakers say Converse, but which sports giant owns the brand?",
+      "options": [
+        "Nike",
+        "Adidas",
+        "Puma",
+        "Under Armour"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two rival shoe brands grew up in the same small German town. Which pair?",
+      "options": [
+        "Adidas and Puma",
+        "Nike and Reebok",
+        "Asics and Mizuno",
+        "Fila and Kappa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these by founding, oldest first",
+      "items": [
+        "Hermès",
+        "Louis Vuitton",
+        "Gucci",
+        "Zara"
+      ],
+      "level": "hard",
+      "labels": [
+        "Oldest",
+        "Newest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Lamborghini, a Skoda and a Bentley meet at a family reunion. Which group is hosting?",
+      "options": [
+        "Volkswagen Group",
+        "BMW Group",
+        "Stellantis",
+        "Mercedes-Benz Group"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which soap and nappy maker launched Pringles, long before Kellogg's bought the brand?",
+      "options": [
+        "Procter & Gamble",
+        "Unilever",
+        "Kimberly-Clark",
+        "Henkel"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Rolls-Royce cars and Rolls-Royce jet engines are made by two separate companies.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which tyre maker also hands out stars to restaurants?",
+      "options": [
+        "Michelin",
+        "Pirelli",
+        "Bridgestone",
+        "Goodyear"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these big retail chains is French?",
+      "options": [
+        "Decathlon",
+        "IKEA",
+        "Lidl",
+        "Primark"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "TAG Heuer, Omega, Tissot, Longines: which watch brand is not in the Swatch Group?",
+      "options": [
+        "TAG Heuer",
+        "Omega",
+        "Tissot",
+        "Longines"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kinder Joy and Tic Tac share a parent with which breakfast favourite?",
+      "options": [
+        "Nutella",
+        "Marmite",
+        "Biscoff spread",
+        "Kissan jam"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Walk into a London shop and ask for Lay's. Which name will be on the packet?",
+      "options": [
+        "Walkers",
+        "Smiths",
+        "Golden Wonder",
+        "Tyrrells"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wartime shortages of Coca-Cola syrup led to Fanta. Where did that happen?",
+      "options": [
+        "Germany",
+        "Italy",
+        "Japan",
+        "Brazil"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Snapchat, Instagram, Threads, WhatsApp: which app is not part of Meta?",
+      "options": [
+        "Snapchat",
+        "Instagram",
+        "Threads",
+        "WhatsApp"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Reckitt, Henkel, Beiersdorf or Bayer: who makes the blue tin of Nivea?",
+      "options": [
+        "Beiersdorf",
+        "Henkel",
+        "Reckitt",
+        "Bayer"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Miniso is a Chinese company, despite its Japanese look.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "One name appears on both grand pianos and motorbikes. Which brand?",
+      "options": [
+        "Yamaha",
+        "Kawasaki",
+        "Suzuki",
+        "Honda"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Louis Vuitton, Dior, Sephora and Tiffany all report to which group?",
+      "options": [
+        "LVMH",
+        "Kering",
+        "Richemont",
+        "Estée Lauder"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Philadelphia cream cheese was first made in Philadelphia.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Finland gave the world one unbreakable phone legend. Name the brand.",
+      "options": [
+        "Nokia",
+        "Ericsson",
+        "Siemens",
+        "Alcatel"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "JBL speakers ultimately belong to which phone maker?",
+      "options": [
+        "Samsung",
+        "Sony",
+        "Xiaomi",
+        "Apple"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which oil giant took over Castrol, the engine oil brand, in 2000?",
+      "options": [
+        "BP",
+        "Shell",
+        "ExxonMobil",
+        "TotalEnergies"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which ice cream chain spent decades under the same parent as Dunkin'?",
+      "options": [
+        "Baskin-Robbins",
+        "Ben & Jerry's",
+        "Cold Stone Creamery",
+        "Dairy Queen"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "LinkedIn, GitHub and Minecraft: one shopping spree, which buyer?",
+      "options": [
+        "Microsoft",
+        "Google",
+        "Amazon",
+        "Meta"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bata is so common in India that many think it is Indian. Where was it founded?",
+      "options": [
+        "What is now Czechia",
+        "What is now Croatia",
+        "What is now Austria",
+        "What is now Poland"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pininfarina, designer of many Ferraris, was bought by which Indian group?",
+      "options": [
+        "Mahindra",
+        "Tata",
+        "Bajaj",
+        "Hero"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In America, the KitKat bar is made under licence by which rival of Nestlé?",
+      "options": [
+        "Hershey",
+        "Mars",
+        "Mondelez",
+        "Ferrero"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tough, chunky and nearly impossible to kill: who makes G-Shock watches?",
+      "options": [
+        "Casio",
+        "Seiko",
+        "Citizen",
+        "Timex"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dettol, Harpic and Durex look unrelated, yet all belong to one British firm. Which?",
+      "options": [
+        "Reckitt",
+        "Unilever",
+        "GSK",
+        "Haleon"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Zara is just one label of a bigger fashion company. What is that parent called?",
+      "options": [
+        "Inditex",
+        "Bestseller",
+        "Fast Retailing",
+        "Primark"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Adidas once owned its rival Reebok.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Renault's Duster SUV was sold across Europe under which Romanian badge?",
+      "options": [
+        "Dacia",
+        "Seat",
+        "Lada",
+        "Zastava"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which camera name does not belong with the Japanese ones?",
+      "options": [
+        "Leica",
+        "Canon",
+        "Nikon",
+        "Fujifilm"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Same body spray, different name: what is Axe called in Britain?",
+      "options": [
+        "Lynx",
+        "Impulse",
+        "Brut",
+        "Sure"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Red Bull's flavour was inspired by Krating Daeng, an energy drink from where?",
+      "options": [
+        "Thailand",
+        "Vietnam",
+        "Japan",
+        "Indonesia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which toy brand comes from Denmark?",
+      "options": [
+        "LEGO",
+        "Playmobil",
+        "Nerf",
+        "Meccano"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these companies by founding, oldest first",
+      "items": [
+        "Nokia",
+        "Samsung",
+        "Apple",
+        "Xiaomi"
+      ],
+      "level": "hard",
+      "labels": [
+        "Oldest",
+        "Newest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kingfisher beer's maker, United Breweries, is controlled by which European brewer?",
+      "options": [
+        "Heineken",
+        "Carlsberg",
+        "AB InBev",
+        "Diageo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Rolex, the Swiss watch giant, was founded in Geneva.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Paper cups, a green mermaid, and which Indian partner when it arrived in 2012?",
+      "options": [
+        "Tata",
+        "Reliance",
+        "Aditya Birla",
+        "ITC"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Italian motorbike brand has been owned by Audi since 2012?",
+      "options": [
+        "Ducati",
+        "Aprilia",
+        "MV Agusta",
+        "Moto Guzzi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Huy Fong sriracha, the sauce with a rooster on the bottle, is made where?",
+      "options": [
+        "California",
+        "Bangkok",
+        "Hanoi",
+        "Singapore"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which crystal brand, known for its swan, comes from the Austrian Alps?",
+      "options": [
+        "Swarovski",
+        "Baccarat",
+        "Lalique",
+        "Preciosa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Oreo biscuits and Cadbury chocolates now share a parent. Which one?",
+      "options": [
+        "Mondelez",
+        "Nestlé",
+        "Mars",
+        "Hershey"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "KFC, Pizza Hut and Taco Bell were spun off in 1997 by which drinks giant?",
+      "options": [
+        "PepsiCo",
+        "Coca-Cola",
+        "Dr Pepper",
+        "Diageo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Colgate and Palmolive were once two separate companies.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these tech brands is Taiwanese, not South Korean?",
+      "options": [
+        "ASUS",
+        "LG",
+        "Samsung",
+        "Daewoo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Johnson & Johnson spun off Band-Aid and Listerine in 2023. What is that new company called?",
+      "options": [
+        "Kenvue",
+        "Haleon",
+        "Viatris",
+        "Sandoz"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your office mouse may be more Swiss than you think. Which brand was founded there?",
+      "options": [
+        "Logitech",
+        "Razer",
+        "Corsair",
+        "Zebronics"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which carmaker owns both MINI and Rolls-Royce cars?",
+      "options": [
+        "BMW",
+        "Volkswagen",
+        "Mercedes-Benz",
+        "Ford"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An MG Hector carries a British badge. Which country's company owns the brand?",
+      "options": [
+        "China",
+        "India",
+        "South Korea",
+        "Japan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Oakley and Ray-Ban share an owner. Who is it?",
+      "options": [
+        "EssilorLuxottica",
+        "Safilo",
+        "Kering Eyewear",
+        "Marcolin"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Burger King shares a parent company with which Canadian coffee chain?",
+      "options": [
+        "Tim Hortons",
+        "Second Cup",
+        "Blenz",
+        "Van Houtte"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "MAC, Maybelline, Clinique, Bobbi Brown: which one is a L'Oréal brand?",
+      "options": [
+        "Maybelline",
+        "MAC",
+        "Clinique",
+        "Bobbi Brown"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Tabasco bottle is born in which place?",
+      "options": [
+        "Louisiana, USA",
+        "Tabasco, Mexico",
+        "Havana, Cuba",
+        "Andalusia, Spain"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Arizona Iced Tea was created in Arizona.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bacardi rum was founded on which island?",
+      "options": [
+        "Cuba",
+        "Jamaica",
+        "Puerto Rico",
+        "Bermuda"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kurkure, Quaker Oats and Mountain Dew are all cousins under which parent?",
+      "options": [
+        "PepsiCo",
+        "Coca-Cola",
+        "Nestlé",
+        "Kellogg's"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Think Vespa. Which Italian company makes the scooter?",
+      "options": [
+        "Piaggio",
+        "Lambretta",
+        "Bajaj",
+        "Aprilia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vicks VapoRub, the blue jar every Indian mother trusts, belongs to which company?",
+      "options": [
+        "Procter & Gamble",
+        "Reckitt",
+        "GSK",
+        "Cipla"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Godiva is a Belgian chocolate name, but in 2007 it was bought by a company from where?",
+      "options": [
+        "Turkey",
+        "China",
+        "Qatar",
+        "Italy"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Plain tees, light puffer jackets, HeatTech innerwear. Which Japanese brand?",
+      "options": [
+        "Uniqlo",
+        "H&M",
+        "Zara",
+        "Gap"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which budget supermarket pair comes from Germany?",
+      "options": [
+        "Aldi and Lidl",
+        "Tesco and Asda",
+        "Spar and Carrefour",
+        "Costco and Target"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Danish jewellery brand is famous for its charm bracelets?",
+      "options": [
+        "Pandora",
+        "Swatch",
+        "Tous",
+        "Thomas Sabo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Lindt chocolate is Belgian.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Italian motorcycle name is now owned by a Chinese company?",
+      "options": [
+        "Benelli",
+        "Ducati",
+        "Aprilia",
+        "Moto Guzzi"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Twitch streams, Audible audiobooks and IMDb ratings: who owns the lot?",
+      "options": [
+        "Amazon",
+        "Google",
+        "Netflix",
+        "Microsoft"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Swedish carmaker was bought by China's Geely in 2010?",
+      "options": [
+        "Volvo Cars",
+        "Saab",
+        "Scania",
+        "Koenigsegg"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which appliance brand sounds German but is Chinese?",
+      "options": [
+        "Haier",
+        "Miele",
+        "Bosch",
+        "Liebherr"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The North Face, Vans and Timberland are part of which American group?",
+      "options": [
+        "VF Corporation",
+        "PVH",
+        "Tapestry",
+        "Columbia"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Monopoly, Nerf and My Little Pony come from which toy company?",
+      "options": [
+        "Hasbro",
+        "Mattel",
+        "Spin Master",
+        "Funskool"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these fashion names is British, with a famous beige check?",
+      "options": [
+        "Burberry",
+        "Lacoste",
+        "Hugo Boss",
+        "Prada"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hungry Jack's in Australia is really which burger chain?",
+      "options": [
+        "Burger King",
+        "Wendy's",
+        "McDonald's",
+        "Hardee's"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "7-Eleven started in Texas. Where is its parent company based now?",
+      "options": [
+        "Japan",
+        "South Korea",
+        "Thailand",
+        "Canada"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The maker of Mitsubishi cars and the maker of Mitsubishi pencils are part of the same group.",
+      "answer": false,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "TikTok's parent company goes by what name?",
+      "options": [
+        "ByteDance",
+        "Tencent",
+        "Alibaba",
+        "Baidu"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Montblanc pens are named after an Alpine peak, but the company is German.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rolex has a more affordable sister brand. Which?",
+      "options": [
+        "Tudor",
+        "Tissot",
+        "Rado",
+        "Oris"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which studio is not part of Disney?",
+      "options": [
+        "DreamWorks",
+        "Pixar",
+        "Marvel Studios",
+        "Lucasfilm"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these chocolate names by launch, oldest first",
+      "items": [
+        "Cadbury",
+        "Toblerone",
+        "Nutella",
+        "Kinder Joy"
+      ],
+      "level": "hard",
+      "labels": [
+        "Oldest",
+        "Newest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jack & Jones, Vero Moda and Only belong to one Danish company. Which?",
+      "options": [
+        "Bestseller",
+        "Inditex",
+        "Benetton",
+        "Arvind"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which British tea brand did Tata buy in 2000?",
+      "options": [
+        "Tetley",
+        "Twinings",
+        "PG Tips",
+        "Typhoo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Beats headphones became part of which company in 2014?",
+      "options": [
+        "Apple",
+        "Sony",
+        "Samsung",
+        "Bose"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which coffee chain did Coca-Cola agree to buy in 2018?",
+      "options": [
+        "Costa Coffee",
+        "Caffè Nero",
+        "Gloria Jean's",
+        "Barista"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Budweiser is an American icon. Its parent, AB InBev, has its headquarters where?",
+      "options": [
+        "Belgium",
+        "Netherlands",
+        "Brazil",
+        "Germany"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Peugeot, Jeep and Fiat now share a group. Which?",
+      "options": [
+        "Stellantis",
+        "Renault Group",
+        "General Motors",
+        "Volkswagen Group"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dove, Lifebuoy and Vaseline: which parent keeps this bathroom stocked?",
+      "options": [
+        "Unilever",
+        "Procter & Gamble",
+        "L'Oréal",
+        "Beiersdorf"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Reebok feels American. Where did the shoe company actually begin?",
+      "options": [
+        "England",
+        "Germany",
+        "South Africa",
+        "Canada"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do Canva and Atlassian, maker of Jira, have in common?",
+      "options": [
+        "Both are Australian",
+        "Both are Canadian",
+        "Both are Israeli",
+        "Both are Estonian"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hello Moto! Which company bought Motorola's phone business from Google?",
+      "options": [
+        "Lenovo",
+        "Xiaomi",
+        "Samsung",
+        "Huawei"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Dr Pepper is older than Coca-Cola.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fila was born in Italy. Its parent company is now based in which country?",
+      "options": [
+        "South Korea",
+        "China",
+        "Japan",
+        "United States"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these brands sounds French but is a British sandwich chain?",
+      "options": [
+        "Pret A Manger",
+        "Brioche Dorée",
+        "Paul",
+        "Ladurée"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which rival makes the Galaxy phones, yet has also supplied screens for iPhones?",
+      "options": [
+        "Samsung",
+        "Sony",
+        "Google",
+        "Huawei"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which lollipop brand was invented in Spain?",
+      "options": [
+        "Chupa Chups",
+        "Alpenliebe",
+        "Tootsie Pop",
+        "Dum Dums"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Škoda rolled out of which country?",
+      "options": [
+        "Czechia",
+        "Germany",
+        "Slovakia",
+        "Sweden"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Paris Baguette bakeries are run by a company from where?",
+      "options": [
+        "South Korea",
+        "France",
+        "Vietnam",
+        "Canada"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Snickers was sold in Britain under another name until 1990. Which?",
+      "options": [
+        "Marathon",
+        "Topic",
+        "Opal Fruits",
+        "Picnic"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mario, Zelda and the Game Boy: whose creations?",
+      "options": [
+        "Nintendo",
+        "Sega",
+        "Sony",
+        "Atari"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "American Tourister suitcases belong to which luggage giant?",
+      "options": [
+        "Samsonite",
+        "VIP Industries",
+        "Safari",
+        "Rimowa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gucci, Saint Laurent and Balenciaga answer to which French group?",
+      "options": [
+        "Kering",
+        "LVMH",
+        "Richemont",
+        "Chanel"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bridgestone sounds very English. Which country is the tyre maker from?",
+      "options": [
+        "Japan",
+        "England",
+        "United States",
+        "Australia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which beer brand started a book of world records?",
+      "options": [
+        "Guinness",
+        "Heineken",
+        "Carlsberg",
+        "Budweiser"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Tesla the car company was founded by Elon Musk alone.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which yoga pants giant was founded in Vancouver, Canada?",
+      "options": [
+        "Lululemon",
+        "Alo Yoga",
+        "Gymshark",
+        "Athleta"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bose, Marshall, Sennheiser, Bang & Olufsen: which audio brand is Danish?",
+      "options": [
+        "Bang & Olufsen",
+        "Sennheiser",
+        "Marshall",
+        "Bose"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Purina pet food, Nescafé and Milkybar: which company sells all three?",
+      "options": [
+        "Nestlé",
+        "Mars",
+        "Unilever",
+        "Mondelez"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Honda with a posher suit: which luxury brand does Honda sell in America?",
+      "options": [
+        "Acura",
+        "Lexus",
+        "Infiniti",
+        "Lincoln"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tinder and Hinge are rivals on your phone but share an owner. Who?",
+      "options": [
+        "Match Group",
+        "Bumble",
+        "Meta",
+        "Grindr"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which ordinary home brand does Warren Buffett's Berkshire Hathaway own?",
+      "options": [
+        "Duracell",
+        "Energizer",
+        "Gillette",
+        "Tupperware"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vacuums without bags, fans without blades. Which British brand?",
+      "options": [
+        "Dyson",
+        "Hoover",
+        "Philips",
+        "Electrolux"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Royal Enfield built its very first motorcycles in Chennai.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Alpenliebe, Mentos and Center Fresh: whose candy jar is this?",
+      "options": [
+        "Perfetti Van Melle",
+        "Mondelez",
+        "Ferrero",
+        "Lotte"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which car brand is not part of the Volkswagen Group?",
+      "options": [
+        "Opel",
+        "Audi",
+        "Porsche",
+        "Seat"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A red heart logo sells ice cream as Algida in Italy. What is it called in India?",
+      "options": [
+        "Kwality Wall's",
+        "Vadilal",
+        "Havmor",
+        "Mother Dairy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cartier, Montblanc and IWC sit in which Swiss luxury group?",
+      "options": [
+        "Richemont",
+        "Swatch Group",
+        "Kering",
+        "LVMH"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Milo, the green tin of malted chocolate, was developed in Australia.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Heinz ketchup has a German-sounding name. Where was the company founded?",
+      "options": [
+        "United States",
+        "Germany",
+        "Austria",
+        "Switzerland"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cork soles, two buckles, German roots. Which sandal brand?",
+      "options": [
+        "Birkenstock",
+        "Crocs",
+        "Teva",
+        "Havaianas"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Haribo, the gummy bear maker, takes its bears from which country?",
+      "options": [
+        "Germany",
+        "Netherlands",
+        "Belgium",
+        "Finland"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Scrabble is sold by Hasbro in the USA but by Mattel in most other countries.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Garnier, Lancôme and Kiehl's belong to which beauty giant?",
+      "options": [
+        "L'Oréal",
+        "Estée Lauder",
+        "Shiseido",
+        "Coty"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which phone brand started as a Xiaomi sub-brand before going solo?",
+      "options": [
+        "Poco",
+        "Realme",
+        "iQOO",
+        "Nothing"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Yellow diggers in India get called JCB. Which country is the JCB company from?",
+      "options": [
+        "United Kingdom",
+        "United States",
+        "Germany",
+        "Japan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The giant courier DHL belongs to which country's old postal service?",
+      "options": [
+        "Germany",
+        "United States",
+        "Netherlands",
+        "Switzerland"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which phone brand, loved by bosses for its keyboard, was Canadian?",
+      "options": [
+        "BlackBerry",
+        "Palm",
+        "Nokia",
+        "HTC"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these is an Italian fashion name?",
+      "options": [
+        "Prada",
+        "Hermès",
+        "Burberry",
+        "Hugo Boss"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which caramel biscuit, a favourite on flights, comes from Belgium?",
+      "options": [
+        "Lotus Biscoff",
+        "McVitie's Digestive",
+        "Walkers Shortbread",
+        "Leibniz"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Cadbury chocolate sold in the United States is made by Hershey.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Uno cards share a maker with which famous doll?",
+      "options": [
+        "Barbie",
+        "Bratz",
+        "Baby Alive",
+        "Cabbage Patch Kids"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hello Kitty's boss is which Japanese company?",
+      "options": [
+        "Sanrio",
+        "Bandai",
+        "Toei",
+        "Sega"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shazam names that tune in seconds. Who bought it in 2018?",
+      "options": [
+        "Apple",
+        "Spotify",
+        "Google",
+        "Amazon"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Clothing brand Giordano sounds Italian. Where was it founded?",
+      "options": [
+        "Hong Kong",
+        "Milan",
+        "Istanbul",
+        "Manila"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which company makes both the Walkman and the Bravia TV?",
+      "options": [
+        "Sony",
+        "Panasonic",
+        "Philips",
+        "Sharp"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these electronics brands is Dutch?",
+      "options": [
+        "Philips",
+        "Siemens",
+        "Braun",
+        "Electrolux"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tony the Tiger sells Frosted Flakes in America. What is the cereal called in Britain?",
+      "options": [
+        "Frosties",
+        "Chocos",
+        "Coco Pops",
+        "Crunchy Nut"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Toblerone's home country is Switzerland.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Smirnoff, Johnnie Walker and Baileys share which British parent?",
+      "options": [
+        "Diageo",
+        "Pernod Ricard",
+        "Bacardi",
+        "Heineken"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Toyota, Mazda, Subaru, Renault: which carmaker is not Japanese?",
+      "options": [
+        "Renault",
+        "Mazda",
+        "Subaru",
+        "Toyota"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Diesel, the jeans brand, is American.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Onitsuka Tiger is the retro sibling of which sports brand?",
+      "options": [
+        "ASICS",
+        "Mizuno",
+        "Yonex",
+        "New Balance"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Booking.com began as a small startup in which country?",
+      "options": [
+        "Netherlands",
+        "United States",
+        "Ireland",
+        "Spain"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which clear lemon soda did PepsiCo launch in America in 2023 to take on Sprite?",
+      "options": [
+        "Starry",
+        "Sierra Mist",
+        "Slice",
+        "Squirt"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jo Malone, MAC and Clinique are in whose make-up bag?",
+      "options": [
+        "Estée Lauder",
+        "L'Oréal",
+        "Revlon",
+        "Unilever"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Pepsi sells 7UP in India, but in the United States 7UP belongs to a different company.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which name is a real Swiss brand, not just Swiss-sounding?",
+      "options": [
+        "Victorinox",
+        "Swiss Miss",
+        "Swiss Beauty",
+        "Swisse"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these motorcycle makers is Austrian?",
+      "options": [
+        "KTM",
+        "Ducati",
+        "Triumph",
+        "Kawasaki"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mango, the high street fashion chain, has its home in which city?",
+      "options": [
+        "Barcelona",
+        "Milan",
+        "Lisbon",
+        "Paris"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Realme and OnePlus both have family ties to which phone maker?",
+      "options": [
+        "Oppo",
+        "Xiaomi",
+        "Huawei",
+        "Samsung"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which maker of cheap pens, lighters and razors is French?",
+      "options": [
+        "BIC",
+        "Reynolds",
+        "Pilot",
+        "Zippo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tommy Hilfiger and Calvin Klein share which parent company?",
+      "options": [
+        "PVH",
+        "VF Corporation",
+        "Ralph Lauren",
+        "Tapestry"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "TVs, fridges, washing machines and Life's Good. Which South Korean brand?",
+      "options": [
+        "LG",
+        "Panasonic",
+        "Haier",
+        "Whirlpool"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which chocolate treat is a South Korean classic made by Orion?",
+      "options": [
+        "Choco Pie",
+        "Pocky",
+        "Kinder Bueno",
+        "Milky Bar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which beer, often served with lime in the neck, is Mexican?",
+      "options": [
+        "Corona",
+        "Estrella",
+        "Peroni",
+        "San Miguel"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Pringles and Lay's are made by the same company.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Opera, the web browser with a red O, was first developed in which country?",
+      "options": [
+        "Norway",
+        "Italy",
+        "Finland",
+        "Russia"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Prime Video, Alexa and Kindle: which company?",
+      "options": [
+        "Amazon",
+        "Google",
+        "Apple",
+        "Netflix"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which snack brand did Mars, the Snickers company, add by buying its owner in 2025?",
+      "options": [
+        "Pringles",
+        "Doritos",
+        "Lay's",
+        "Bugles"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before Google Maps, which Dutch brand of satnav guided drivers?",
+      "options": [
+        "TomTom",
+        "Garmin",
+        "Magellan",
+        "MapmyIndia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who does Nespresso, the coffee capsule brand, belong to?",
+      "options": [
+        "Nestlé",
+        "Lavazza",
+        "Starbucks",
+        "De'Longhi"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these belong to Procter & Gamble. Which one is a Unilever detergent in India?",
+      "options": [
+        "Surf Excel",
+        "Ariel",
+        "Tide",
+        "Gain"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hyundai's sister car brand, maker of the Seltos, is called what?",
+      "options": [
+        "Kia",
+        "Daewoo",
+        "SsangYong",
+        "Genesis"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Skype's software was first built by engineers in which small country?",
+      "options": [
+        "Estonia",
+        "Iceland",
+        "Luxembourg",
+        "Malta"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these food chains by first outlet, oldest first",
+      "items": [
+        "McDonald's",
+        "Domino's",
+        "Subway",
+        "Starbucks"
+      ],
+      "level": "hard",
+      "labels": [
+        "Oldest",
+        "Newest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Galaxy chocolate and its silky ads: what is the same bar called in America?",
+      "options": [
+        "Dove",
+        "Hershey's",
+        "Milky Way",
+        "Ghirardelli"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chevrolet, Cadillac and GMC all belong to which American group?",
+      "options": [
+        "General Motors",
+        "Ford",
+        "Chrysler",
+        "Tesla"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lipton tea is named after a grocer from which place?",
+      "options": [
+        "Scotland",
+        "Sri Lanka",
+        "Ireland",
+        "Kenya"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Compaq, once a big PC name in Indian homes, was bought by which rival in 2002?",
+      "options": [
+        "HP",
+        "Dell",
+        "Acer",
+        "IBM"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Laneige and Innisfree are K-beauty siblings. Who is the parent?",
+      "options": [
+        "Amorepacific",
+        "Shiseido",
+        "LG H&H",
+        "Cosmax"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which sportswear brand does the Jordan jumpman belong to?",
+      "options": [
+        "Nike",
+        "Adidas",
+        "Reebok",
+        "Puma"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Porsche cars and Audi cars belong to the same group.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these pen and pencil names is not German?",
+      "options": [
+        "Parker",
+        "Staedtler",
+        "Faber-Castell",
+        "Lamy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "LVMH joins a bag maker with a champagne house and a cognac. Which cognac?",
+      "options": [
+        "Hennessy",
+        "Martell",
+        "Rémy Martin",
+        "Courvoisier"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Doritos and Cheetos share a parent with which snack?",
+      "options": [
+        "Lay's",
+        "Pringles",
+        "Bingo!",
+        "Too Yumm"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ford owned three of these brands at some point. Which one was never Ford's?",
+      "options": [
+        "Bentley",
+        "Jaguar",
+        "Land Rover",
+        "Aston Martin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hisense, Bosch, Whirlpool, Panasonic: which appliance brand is American?",
+      "options": [
+        "Whirlpool",
+        "Bosch",
+        "Hisense",
+        "Panasonic"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pirelli calendars, Pirelli F1 tyres: which country?",
+      "options": [
+        "Italy",
+        "France",
+        "Spain",
+        "Germany"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Burger King is owned by McDonald's.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which chewing gum brand shares its name with a Chicago baseball stadium?",
+      "options": [
+        "Wrigley",
+        "Trident",
+        "Orbit",
+        "Bazooka"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kawasaki, Suzuki, Honda, Bajaj: who sold India its Pulsar?",
+      "options": [
+        "Bajaj",
+        "Honda",
+        "Suzuki",
+        "Kawasaki"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose badge is on the Swift, Baleno and Jimny outside India?",
+      "options": [
+        "Suzuki",
+        "Toyota",
+        "Hyundai",
+        "Nissan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which doughnut and coffee chain is named after an ice hockey player?",
+      "options": [
+        "Tim Hortons",
+        "Krispy Kreme",
+        "Dunkin'",
+        "Mister Donut"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which luxury suitcase brand from Germany did LVMH buy in 2016?",
+      "options": [
+        "Rimowa",
+        "Samsonite",
+        "Tumi",
+        "Delsey"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these are Swiss watch brands. Which one is Japanese?",
+      "options": [
+        "Seiko",
+        "Rado",
+        "Longines",
+        "Tissot"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Schweppes, tonic water's big name, was founded in which city?",
+      "options": [
+        "Geneva",
+        "London",
+        "Vienna",
+        "Berlin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which tech brand makes the Surface laptop?",
+      "options": [
+        "Microsoft",
+        "Google",
+        "Dell",
+        "Lenovo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Its first big product was an electric rice cooker that burnt the rice. Which electronics giant?",
+      "options": [
+        "Sony",
+        "Panasonic",
+        "Toshiba",
+        "Hitachi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before cars, the Toyoda family business was famous for which machines?",
+      "options": [
+        "Automatic looms",
+        "Sewing machines",
+        "Steam trains",
+        "Printing presses"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Handmade playing cards came first, an Italian plumber much later. Who is this?",
+      "options": [
+        "Nintendo",
+        "Sega",
+        "Bandai",
+        "Konami"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lamborghini made which vehicles before it built supercars?",
+      "options": [
+        "Tractors",
+        "Fire engines",
+        "Motorcycles",
+        "City buses"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A wooden duck was an early hit for which toy company?",
+      "options": [
+        "Lego",
+        "Mattel",
+        "Hasbro",
+        "Playmobil"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Yamaha's logo shows three crossed what?",
+      "options": [
+        "Tuning forks",
+        "Piston rods",
+        "Piano keys",
+        "Samurai swords"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which brand is named after the Greek goddess of victory?",
+      "options": [
+        "Nike",
+        "Asics",
+        "Reebok",
+        "Puma"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Its name comes from a Latin phrase for a sound mind in a sound body. Which sports brand?",
+      "options": [
+        "Asics",
+        "Fila",
+        "Umbro",
+        "Kappa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An African antelope gave which sports brand its name?",
+      "options": [
+        "Reebok",
+        "Puma",
+        "New Balance",
+        "Converse"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Adi Dassler's nickname and surname were squeezed together to name which brand?",
+      "options": [
+        "Adidas",
+        "Diadora",
+        "Fila",
+        "Asics"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which two sports brands were started by feuding brothers from one German town?",
+      "options": [
+        "Adidas and Puma",
+        "Nike and Reebok",
+        "Fila and Kappa",
+        "Asics and Mizuno"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Many people think Haagen-Dazs is Scandinavian. Where did it actually start?",
+      "options": [
+        "New York",
+        "Copenhagen",
+        "Zurich",
+        "Vienna"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bata shoes feel completely Indian. Which land did the company come from?",
+      "options": [
+        "Today's Czech Republic",
+        "Italy",
+        "Switzerland",
+        "Today's Serbia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Spotify, Volvo and H&M all come from which country?",
+      "options": [
+        "Sweden",
+        "Denmark",
+        "Finland",
+        "Norway"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out by home country.",
+      "options": [
+        "Philips",
+        "Siemens",
+        "Bosch",
+        "Adidas"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these are Japanese. Which one is not?",
+      "options": [
+        "Hyundai",
+        "Suzuki",
+        "Mazda",
+        "Subaru"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country gave the world both Samsung and LG?",
+      "options": [
+        "South Korea",
+        "Japan",
+        "Taiwan",
+        "China"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Acer, Asus and HTC all share which home?",
+      "options": [
+        "Taiwan",
+        "South Korea",
+        "Japan",
+        "Singapore"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lay's belongs to which soft drink rival's family?",
+      "options": [
+        "PepsiCo",
+        "Coca-Cola",
+        "Keurig Dr Pepper",
+        "Red Bull"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Minute Maid and Sprite sit under the same roof as which brand?",
+      "options": [
+        "Fanta",
+        "Mountain Dew",
+        "7Up",
+        "Mirinda"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Red Bull was inspired by an energy drink from which country?",
+      "options": [
+        "Thailand",
+        "Japan",
+        "Austria",
+        "Brazil"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two charging red beasts stand before a yellow disc on Red Bull cans. What is the disc?",
+      "options": [
+        "The sun",
+        "A coin",
+        "A shield",
+        "The moon"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which tyre company's mascot is a chubby white man made of tyres?",
+      "options": [
+        "Michelin",
+        "Goodyear",
+        "Pirelli",
+        "Bridgestone"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Michelin Man has a proper name. What is it?",
+      "options": [
+        "Bibendum",
+        "Marcello",
+        "Gaston",
+        "Pneumo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Restaurant stars began as a guide from a company that mainly sold what?",
+      "options": [
+        "Tyres",
+        "Cookware",
+        "Wine",
+        "Train tickets"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the KFC founder Colonel Sanders's first name?",
+      "options": [
+        "Harland",
+        "Howard",
+        "Ronald",
+        "Franklin"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "KFC's Colonel Sanders was a colonel in the regular army.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tony the Tiger thinks breakfast is grrreat. Which cereal does he sell?",
+      "options": [
+        "Frosties",
+        "Chocos",
+        "Froot Loops",
+        "Rice Krispies"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A monkey named Coco sells which Kellogg's cereal in Britain?",
+      "options": [
+        "Coco Pops",
+        "Froot Loops",
+        "Frosties",
+        "Crunchy Nut"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In American adverts, a pink bunny keeps going and going. Which battery brand?",
+      "options": [
+        "Energizer",
+        "Eveready",
+        "Panasonic",
+        "Exide"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which battery brand used a drumming pink bunny before Energizer did?",
+      "options": [
+        "Duracell",
+        "Varta",
+        "Rayovac",
+        "Exide"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mr. Pringle is best known for which facial feature?",
+      "options": [
+        "A big moustache",
+        "A long beard",
+        "Thick eyebrows",
+        "A gold tooth"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A purple cow in the Alps sells which chocolate?",
+      "options": [
+        "Milka",
+        "Toblerone",
+        "Lindt",
+        "Ritter Sport"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Laughing Cow sells mostly which food?",
+      "options": [
+        "Cheese",
+        "Butter",
+        "Chocolate",
+        "Ice cream"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A dog listening to a gramophone gave its name to which music retailer?",
+      "options": [
+        "HMV",
+        "EMI",
+        "RCA",
+        "Virgin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The HMV dog listening to a gramophone was called what?",
+      "options": [
+        "Nipper",
+        "Rover",
+        "Patch",
+        "Buddy"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A tennis star nicknamed the Crocodile put one on his shirts. Which brand?",
+      "options": [
+        "Lacoste",
+        "Fred Perry",
+        "Sergio Tacchini",
+        "Ellesse"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lacoste is a sports legend's surname. What was his first name?",
+      "options": [
+        "Rene",
+        "Andre",
+        "Marcel",
+        "Henri"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fred Perry the shirt brand is named after a champion in which sport?",
+      "options": [
+        "Tennis",
+        "Cricket",
+        "Boxing",
+        "Cycling"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The brand name LEGO comes from Danish words meaning what?",
+      "options": [
+        "Play well",
+        "Build high",
+        "Small brick",
+        "Happy child"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Volkswagen translates simply as what?",
+      "options": [
+        "People's car",
+        "Folk song",
+        "Fast wagon",
+        "Family road"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Volvo comes from Latin. What does it mean?",
+      "options": [
+        "I roll",
+        "I protect",
+        "I arrive",
+        "I fly"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Audi is the Latin version of its founder's surname. What does it mean?",
+      "options": [
+        "Listen",
+        "Shine",
+        "Speed",
+        "Four rings"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Subaru is the Japanese name for which group of stars?",
+      "options": [
+        "Pleiades",
+        "Orion",
+        "Great Bear",
+        "Southern Cross"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mercedes was originally whose name?",
+      "options": [
+        "A businessman's daughter",
+        "The inventor's wife",
+        "A racing driver",
+        "A Spanish queen"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which chief god of Persian faith is linked to a Japanese carmaker's name?",
+      "options": [
+        "Ahura Mazda, for Mazda",
+        "Mithra, for Mitsubishi",
+        "Anahita, for Nissan",
+        "Zurvan, for Subaru"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mitsubishi roughly means three what?",
+      "options": [
+        "Diamonds",
+        "Rivers",
+        "Brothers",
+        "Swords"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which electronics brand's name means three stars in Korean?",
+      "options": [
+        "Samsung",
+        "Hyundai",
+        "Daewoo",
+        "Kia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hyundai is a Korean word meaning what?",
+      "options": [
+        "Modern",
+        "Strong",
+        "Journey",
+        "Ocean"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "LG began as a merger of names. What did the letters come from?",
+      "options": [
+        "Lucky and Goldstar",
+        "Life and Good",
+        "Lotus and Ginseng",
+        "Lee and Gwang"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Life's Good is the original meaning of the letters LG.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "IKEA's letters include the founder's initials and what else?",
+      "options": [
+        "His farm and village",
+        "His two children",
+        "His first shop street",
+        "His favourite woods"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did IKEA founder Ingvar Kamprad sell as a small boy?",
+      "options": [
+        "Matches",
+        "Lamps",
+        "Milk stools",
+        "Newspapers"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How does IKEA label its sofas and shelves, partly because its founder was dyslexic?",
+      "options": [
+        "With names",
+        "With barcodes only",
+        "With colour codes",
+        "With numbers only"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pepsi once had which name linked to its inventor?",
+      "options": [
+        "Brad's Drink",
+        "Doc's Tonic",
+        "Caleb's Cola",
+        "Uncle's Fizz"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Both Coca-Cola and Pepsi were created by people working in which trade?",
+      "options": [
+        "Pharmacy",
+        "Brewing",
+        "Farming",
+        "Baking"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What fizzy drink was born in Germany when Coca-Cola syrup ran short during WWII?",
+      "options": [
+        "Fanta",
+        "Sprite",
+        "Mirinda",
+        "Schweppes"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which soft drink name comes from the Esperanto word for wonderful?",
+      "options": [
+        "Mirinda",
+        "Fanta",
+        "Sprite",
+        "Limca"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "7Up's early formula contained which mood-related ingredient?",
+      "options": [
+        "Lithium",
+        "Valerian",
+        "Caffeine",
+        "Opium"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Starbucks is named after a character from which novel?",
+      "options": [
+        "Moby-Dick",
+        "Treasure Island",
+        "Robinson Crusoe",
+        "Gulliver's Travels"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The lady on the Starbucks cup is what kind of creature?",
+      "options": [
+        "A twin-tailed siren",
+        "A river goddess",
+        "A moon fairy",
+        "A sea witch"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which brand's first shop opened in Seattle and sold coffee beans, not cups of coffee?",
+      "options": [
+        "Starbucks",
+        "Costa",
+        "Tim Hortons",
+        "Lavazza"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tim Hortons is named after a player from which sport?",
+      "options": [
+        "Ice hockey",
+        "Baseball",
+        "Basketball",
+        "Lacrosse"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before it was Subway, the sandwich chain carried whose name?",
+      "options": [
+        "Pete's",
+        "Fred's",
+        "Tony's",
+        "Joe's"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The three dots on the Domino's logo stood for what?",
+      "options": [
+        "Its first three stores",
+        "Three founders",
+        "Three toppings",
+        "Three delivery promises"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which burger filling will you never find at McDonald's in India?",
+      "options": [
+        "Beef",
+        "Chicken",
+        "Fish",
+        "Paneer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pizza Hut's name partly came from its first sign. What was the problem?",
+      "options": [
+        "Few letters would fit",
+        "The paint ran out",
+        "The word cafe was banned",
+        "A rival took the name"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these brands by when they began, earliest first",
+      "items": [
+        "Levi Strauss & Co.",
+        "Coca-Cola",
+        "Nintendo",
+        "Lego"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Start with the oldest company",
+      "items": [
+        "Ford",
+        "Sony",
+        "Nike",
+        "Google"
+      ],
+      "level": "medium",
+      "labels": [
+        "Oldest",
+        "Newest"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Put these car brands in order of birth, earliest first",
+      "items": [
+        "Toyota",
+        "Ferrari",
+        "Lamborghini",
+        "Tesla"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which jeans brand began by selling tough trousers to American workers and miners?",
+      "options": [
+        "Levi's",
+        "Wrangler",
+        "Diesel",
+        "Pepe Jeans"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Those tiny metal studs on Levi's jeans are called what?",
+      "options": [
+        "Rivets",
+        "Grommets",
+        "Toggles",
+        "Eyelets"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Levi's leather patch shows two animals trying to tear jeans apart. Which ones?",
+      "options": [
+        "Horses",
+        "Bulls",
+        "Elephants",
+        "Mules"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pepe Jeans was founded by brothers of Indian origin in which city?",
+      "options": [
+        "London",
+        "Madrid",
+        "Milan",
+        "New York"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Zara's parent company Inditex is based in which country?",
+      "options": [
+        "Spain",
+        "Italy",
+        "Portugal",
+        "France"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Massimo Dutti sounds Italian. Which country is it from?",
+      "options": [
+        "Spain",
+        "Portugal",
+        "France",
+        "Argentina"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pull&Bear and Bershka are sister brands of which store?",
+      "options": [
+        "Zara",
+        "H&M",
+        "Mango",
+        "Gap"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first Zara shop was nearly named after which film character?",
+      "options": [
+        "Zorba",
+        "Zorro",
+        "Rocky",
+        "Casablanca"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Japanese label Uniqlo is a squashed version of which two words?",
+      "options": [
+        "Unique clothing",
+        "Universal closet",
+        "Uniform quality",
+        "United clothes"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Muji's full name roughly means quality goods with no what?",
+      "options": [
+        "Brand",
+        "Price",
+        "Waste",
+        "Colour"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Miniso looks Japanese at first glance. Where is the company based?",
+      "options": [
+        "China",
+        "South Korea",
+        "Taiwan",
+        "Singapore"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Superdry covers its clothes in Japanese writing. Which country is it from?",
+      "options": [
+        "England",
+        "Japan",
+        "Australia",
+        "Denmark"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which luxury house began with a workshop for horse harnesses?",
+      "options": [
+        "Hermes",
+        "Prada",
+        "Dior",
+        "Fendi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Louis Vuitton first made his name by making what?",
+      "options": [
+        "Travel trunks",
+        "Riding boots",
+        "Silk scarves",
+        "Pocket watches"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bulgari is an Italian jeweller, but its founder came from where?",
+      "options": [
+        "Greece",
+        "Bulgaria",
+        "Turkey",
+        "Romania"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which writing instrument brand has a white star standing for a snowy mountain?",
+      "options": [
+        "Montblanc",
+        "Parker",
+        "Cross",
+        "Waterman"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rolex is a Swiss icon today. Which city was it founded in?",
+      "options": [
+        "London",
+        "Paris",
+        "Berlin",
+        "Vienna"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The clothing and shoe brand Gucci grew out of a shop selling what?",
+      "options": [
+        "Leather luggage",
+        "Silk ties",
+        "Perfume",
+        "Tennis shoes"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nokia was once best known for rubber boots. Even before that, it made what?",
+      "options": [
+        "Paper",
+        "Radios",
+        "Glass",
+        "Fishing nets"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nokia took its name from what?",
+      "options": [
+        "A town in Finland",
+        "Its founder's daughter",
+        "A Norse sea god",
+        "A Sami folk hero"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Peugeot made which kitchen gadget long before cars, and its name still sells them?",
+      "options": [
+        "Pepper mills",
+        "Toasters",
+        "Pressure cookers",
+        "Bread knives"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two rival sports car badges both feature a rearing horse. Which pair?",
+      "options": [
+        "Ferrari and Porsche",
+        "Lamborghini and Audi",
+        "Maserati and Lotus",
+        "Bugatti and Jaguar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which carmaker names many of its models after fighting bulls?",
+      "options": [
+        "Lamborghini",
+        "Ferrari",
+        "Maserati",
+        "Alfa Romeo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "BMW's early business had nothing to do with cars. What did it build?",
+      "options": [
+        "Aircraft engines",
+        "Railway coaches",
+        "Bicycles",
+        "Farm ploughs"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bikes and small cars made it famous, but it began in 1909 with weaving looms. Who?",
+      "options": [
+        "Suzuki",
+        "Kawasaki",
+        "Honda",
+        "Yamaha"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mazda's earliest business was a material used in bottles. Which one?",
+      "options": [
+        "Cork",
+        "Glass",
+        "Rubber",
+        "Tin"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rolls-Royce cars today are made by which group?",
+      "options": [
+        "BMW",
+        "Volkswagen",
+        "Mercedes-Benz",
+        "Tata Motors"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian company owns Jaguar and Land Rover?",
+      "options": [
+        "Tata Motors",
+        "Mahindra",
+        "Ashok Leyland",
+        "Bajaj Auto"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Volvo Cars is Swedish by birth. Its majority owner is from which country?",
+      "options": [
+        "China",
+        "Germany",
+        "USA",
+        "India"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lexus is the luxury arm of which carmaker?",
+      "options": [
+        "Toyota",
+        "Honda",
+        "Nissan",
+        "Mazda"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Acura is to Honda what Infiniti is to whom?",
+      "options": [
+        "Nissan",
+        "Toyota",
+        "Mazda",
+        "Subaru"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "MG cars now come from a Chinese owner. What did the letters stand for?",
+      "options": [
+        "Morris Garages",
+        "Midland Group",
+        "Motor Guild",
+        "Manchester Gears"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sony teamed up with which Dutch company to create the CD?",
+      "options": [
+        "Philips",
+        "Siemens",
+        "Grundig",
+        "Bang & Olufsen"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "WD-40 is named after what?",
+      "options": [
+        "The 40th formula attempt",
+        "A 40 day trial",
+        "Its 40 ingredients",
+        "A 40 cent price tag"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "WD-40 was first developed to protect what from rust?",
+      "options": [
+        "Missiles",
+        "Ship anchors",
+        "Bicycle chains",
+        "Railway tracks"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bubble Wrap was first imagined as which home product?",
+      "options": [
+        "Textured wallpaper",
+        "Shower curtain",
+        "Pillow filling",
+        "Floor mat"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Play-Doh started life as a product for cleaning what?",
+      "options": [
+        "Wallpaper",
+        "Windows",
+        "Carpets",
+        "Silverware"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Kleenex tissues were first marketed for wiping off cold cream, not for runny noses.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which coffee machine brand sells little aluminium capsules and hired George Clooney?",
+      "options": [
+        "Nespresso",
+        "Lavazza",
+        "Illy",
+        "Keurig"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Maggi noodles, KitKat and Nescafe all come from which Swiss giant?",
+      "options": [
+        "Nestle",
+        "Lindt",
+        "Unilever",
+        "Mondelez"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Maggi was named after a real person. Who was Maggi?",
+      "options": [
+        "A Swiss miller",
+        "A Malaysian chef",
+        "An Indian cook",
+        "A Swiss princess"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "KitKat is made by Nestle in India. Who makes it in the USA?",
+      "options": [
+        "Hershey",
+        "Mars",
+        "Cadbury",
+        "Kraft"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Japan, KitKat is a lucky gift for students facing what?",
+      "options": [
+        "Exams",
+        "Driving tests",
+        "Haircuts",
+        "School plays"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which chocolate brand's triangles are linked with the Matterhorn?",
+      "options": [
+        "Toblerone",
+        "Lindt",
+        "Milka",
+        "Ferrero Rocher"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A bear is hidden in the mountain on older packs of which chocolate?",
+      "options": [
+        "Toblerone",
+        "Milka",
+        "Lindt",
+        "Cote d'Or"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ferrero Rocher and Nutella share a parent. Which tiny mint also belongs to it?",
+      "options": [
+        "Tic Tac",
+        "Mentos",
+        "Polo",
+        "Altoids"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A plastic egg with a toy inside, made for kids by Ferrero. What is it?",
+      "options": [
+        "Kinder Joy",
+        "Gems Surprise",
+        "Chupa Chups",
+        "Smarties"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which artist famous for melting clocks designed the Chupa Chups logo?",
+      "options": [
+        "Salvador Dali",
+        "Pablo Picasso",
+        "Joan Miro",
+        "Andy Warhol"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chupa Chups lollipops come from which country?",
+      "options": [
+        "Spain",
+        "Mexico",
+        "Italy",
+        "Portugal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mentos and Alpenliebe reach Indian shops through one company. Which?",
+      "options": [
+        "Perfetti Van Melle",
+        "Mondelez",
+        "Nestle",
+        "Mars Wrigley"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Haribo is built from the founder's name and which city?",
+      "options": [
+        "Bonn",
+        "Bremen",
+        "Bochum",
+        "Berlin"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did the two Ms in M&M's stand for?",
+      "options": [
+        "Mars and Murrie",
+        "Milk and Mocha",
+        "Mint and Malt",
+        "Mary and Michael"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Snickers bar shared its name with the Mars family's what?",
+      "options": [
+        "Horse",
+        "Dog",
+        "Boat",
+        "Farm"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Twix was sold in much of Europe under which older name?",
+      "options": [
+        "Raider",
+        "Ranger",
+        "Rocket",
+        "Double"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Pedigree dog food and Snickers belong to the same company.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Oreo, Cadbury and Toblerone sit in which snack company's basket?",
+      "options": [
+        "Mondelez",
+        "Nestle",
+        "Ferrero",
+        "Kellogg's"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cookie arrived first and was later overshadowed by its lookalike, Oreo?",
+      "options": [
+        "Hydrox",
+        "Hide & Seek",
+        "Bourbon",
+        "Chips Ahoy!"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pringles were originally made by a company better known for soap. Which one?",
+      "options": [
+        "Procter & Gamble",
+        "Unilever",
+        "Colgate-Palmolive",
+        "Henkel"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which company owns Gillette, Pampers and Ariel?",
+      "options": [
+        "Procter & Gamble",
+        "Unilever",
+        "Johnson & Johnson",
+        "Reckitt"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dove soap and Magnum ice cream were long owned by which company?",
+      "options": [
+        "Unilever",
+        "Nestle",
+        "Procter & Gamble",
+        "Danone"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The heart logo ice cream sold as Kwality Wall's in India has which name in Italy?",
+      "options": [
+        "Algida",
+        "Streets",
+        "Langnese",
+        "Good Humor"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dettol, Durex and Harpic come from which company?",
+      "options": [
+        "Reckitt",
+        "Unilever",
+        "Procter & Gamble",
+        "Bayer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nivea comes from a Latin word meaning what?",
+      "options": [
+        "Snow white",
+        "Soft skin",
+        "New life",
+        "Pure water"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Aspirin and heroin were once both trademarks of which drug company?",
+      "options": [
+        "Bayer",
+        "Pfizer",
+        "Roche",
+        "Novartis"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Vicks VapoRub is sold in Germany as Wick, partly to avoid a rude word.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the brand that is NOT owned by L'Oreal in 2024.",
+      "options": [
+        "Estee Lauder",
+        "Maybelline",
+        "Garnier",
+        "Lancome"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The name Maybelline honours the founder's sister. What was she called?",
+      "options": [
+        "Mabel",
+        "Maybeth",
+        "Belle",
+        "Linda"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "MAC cosmetics began in which city?",
+      "options": [
+        "Toronto",
+        "New York",
+        "Paris",
+        "Milan"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do the letters MAC stand for on a lipstick?",
+      "options": [
+        "Make-up Art Cosmetics",
+        "Milan Art Colours",
+        "Modern And Chic",
+        "Models And Celebrities"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Matt and Elliot blended their names to create which toy company?",
+      "options": [
+        "Mattel",
+        "Hasbro",
+        "Matchbox",
+        "Playmobil"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which toy company makes Barbie and Hot Wheels?",
+      "options": [
+        "Mattel",
+        "Hasbro",
+        "Lego",
+        "Funskool"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which toy car brand is named after the tiny carton its cars came in?",
+      "options": [
+        "Matchbox",
+        "Majorette",
+        "Bburago",
+        "Tonka"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A famous London toy shop has belonged to Reliance since 2019. Which one?",
+      "options": [
+        "Hamleys",
+        "Harrods",
+        "Toys R Us",
+        "FAO Schwarz"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Monopoly, Nerf and Transformers: which company owns all three?",
+      "options": [
+        "Hasbro",
+        "Mattel",
+        "Bandai",
+        "Ravensburger"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Transformers toys came from an American company working with which Japanese one?",
+      "options": [
+        "Takara",
+        "Tamiya",
+        "Tomica",
+        "Sanrio"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hello Kitty comes from which company?",
+      "options": [
+        "Sanrio",
+        "Bandai",
+        "Studio Ghibli",
+        "Nintendo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tamagotchi, the 90s virtual pet, was sold by which company?",
+      "options": [
+        "Bandai",
+        "Sega",
+        "Casio",
+        "Nintendo"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "G-Shock watches are made by which company?",
+      "options": [
+        "Casio",
+        "Seiko",
+        "Citizen",
+        "Timex"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A wristwatch survived a drop from an upper floor window during tests. Which line?",
+      "options": [
+        "G-Shock",
+        "Swatch",
+        "Fossil",
+        "Rado"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Seiko, Citizen and Casio are Japanese. Where is Swatch from?",
+      "options": [
+        "Switzerland",
+        "Germany",
+        "Sweden",
+        "Austria"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Omega, Tissot and Longines belong to one group. Which?",
+      "options": [
+        "Swatch Group",
+        "Richemont",
+        "LVMH",
+        "Titan"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which watch brand went to the Moon with the Apollo astronauts?",
+      "options": [
+        "Omega",
+        "Rolex",
+        "Breitling",
+        "TAG Heuer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ray-Ban sunglasses were first developed for whom?",
+      "options": [
+        "Pilots",
+        "Film stars",
+        "Skiers",
+        "Fishermen"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ray-Ban and Oakley are owned by which eyewear giant?",
+      "options": [
+        "EssilorLuxottica",
+        "Safilo",
+        "Zeiss",
+        "Lenskart"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the luxury group LVMH, what does the H stand for?",
+      "options": [
+        "Hennessy",
+        "Hublot",
+        "Hermes",
+        "Heineken"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Moet, in LVMH, makes which drink?",
+      "options": [
+        "Champagne",
+        "Cognac",
+        "Whisky",
+        "Vodka"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gucci, Balenciaga and Bottega Veneta share which French parent?",
+      "options": [
+        "Kering",
+        "LVMH",
+        "Richemont",
+        "Hermes"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tiffany & Co. is known for a box in which colour?",
+      "options": [
+        "Robin egg blue",
+        "Emerald green",
+        "Blush pink",
+        "Ruby red"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which shoe brand is famous for shiny red soles?",
+      "options": [
+        "Christian Louboutin",
+        "Jimmy Choo",
+        "Manolo Blahnik",
+        "Salvatore Ferragamo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jimmy Choo is a real shoemaker. In which country was he born?",
+      "options": [
+        "Malaysia",
+        "Vietnam",
+        "China",
+        "Thailand"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Converse sneakers are owned by which bigger rival?",
+      "options": [
+        "Nike",
+        "Adidas",
+        "Puma",
+        "Under Armour"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nike's founders began by importing which Japanese running shoes?",
+      "options": [
+        "Onitsuka Tiger",
+        "Mizuno",
+        "Yonex",
+        "Descente"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A kitchen appliance helped inspire Nike's first famous sole. Which one?",
+      "options": [
+        "Waffle iron",
+        "Toaster",
+        "Cheese grater",
+        "Rolling pin"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Nike logo has a name. What is it?",
+      "options": [
+        "Swoosh",
+        "Whoosh",
+        "Tick",
+        "Wing"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vans shoes became a favourite of which group first?",
+      "options": [
+        "Skateboarders",
+        "Basketball players",
+        "Marathon runners",
+        "Mountaineers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Crocs were launched as a shoe for what activity?",
+      "options": [
+        "Boating",
+        "Gardening",
+        "Hospital work",
+        "Hiking"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Birkenstock sandals come from which country?",
+      "options": [
+        "Germany",
+        "Sweden",
+        "Netherlands",
+        "Switzerland"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dr. Martens had German roots. In which country did the famous boot take off?",
+      "options": [
+        "Britain",
+        "USA",
+        "France",
+        "Canada"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Hush Puppies shoe mascot is a fluffy white poodle.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Timberland's name began on which product?",
+      "options": [
+        "Waterproof boots",
+        "Tents",
+        "Axes",
+        "Wool jackets"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rubber boots in the First World War trenches made which brand famous?",
+      "options": [
+        "Hunter",
+        "Crocs",
+        "Timberland",
+        "Clarks"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Burberry's trench coat was made popular by whom before film stars?",
+      "options": [
+        "Army officers",
+        "Sailors",
+        "Farmers",
+        "Policemen"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which fashion house made the perfume called No. 5?",
+      "options": [
+        "Chanel",
+        "Dior",
+        "Guerlain",
+        "Givenchy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Old Spice was first aimed at whom?",
+      "options": [
+        "Women",
+        "Sailors",
+        "Barbers",
+        "Boxers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Axe deodorant is known by which name in Britain?",
+      "options": [
+        "Lynx",
+        "Tiger",
+        "Blade",
+        "Puma"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A nutrient called panthenol gave which shampoo brand its name?",
+      "options": [
+        "Pantene",
+        "Sunsilk",
+        "Head & Shoulders",
+        "Clinic Plus"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out by product.",
+      "options": [
+        "Colgate",
+        "Lux",
+        "Dove",
+        "Pears"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Colgate toothpaste was first sold in which container?",
+      "options": [
+        "Jars",
+        "Tubes",
+        "Tins",
+        "Sachets"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which soap was sold for floating on water?",
+      "options": [
+        "Ivory",
+        "Lux",
+        "Pears",
+        "Camay"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sunlight soap built a model village for its workers near Liverpool. What is it called?",
+      "options": [
+        "Port Sunlight",
+        "Bournville",
+        "Saltaire",
+        "New Lanark"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Start with the brand that came first",
+      "items": [
+        "Colgate",
+        "Nivea",
+        "Dove",
+        "Axe"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Put these chocolate names in order, oldest first",
+      "items": [
+        "Cadbury",
+        "Toblerone",
+        "KitKat",
+        "Kinder Joy"
+      ],
+      "level": "medium",
+      "labels": [
+        "Oldest",
+        "Newest"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these sports brands by founding, earliest first",
+      "items": [
+        "New Balance",
+        "Adidas",
+        "Nike",
+        "Under Armour"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Danish company made its name with headphones and stylish speakers?",
+      "options": [
+        "Bang & Olufsen",
+        "Bose",
+        "JBL",
+        "Marshall"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Marshall amps thunder on rock stages. In which country did Jim Marshall start?",
+      "options": [
+        "England",
+        "USA",
+        "Sweden",
+        "Germany"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "JBL, Harman Kardon and AKG all belong to which phone maker's family?",
+      "options": [
+        "Samsung",
+        "Apple",
+        "Xiaomi",
+        "Sony"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Beats headphones were co-founded by which rapper?",
+      "options": [
+        "Dr. Dre",
+        "Jay-Z",
+        "Eminem",
+        "Snoop Dogg"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which soap brand did Unilever launch in 1895 with a name suggesting health and safety?",
+      "options": [
+        "Lifebuoy",
+        "Lux",
+        "Pears",
+        "Rexona"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which German brand's lamps and radios inspired Apple's look, thanks to Dieter Rams?",
+      "options": [
+        "Braun",
+        "Bosch",
+        "Grundig",
+        "Siemens"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dyson vacuum cleaners lost the bag. How many prototypes did James Dyson say he built?",
+      "options": [
+        "5,127",
+        "127",
+        "1,001",
+        "99"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Roomba robot vacuum came from which company?",
+      "options": [
+        "iRobot",
+        "Dyson",
+        "Hoover",
+        "Electrolux"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Britain, which brand's name became a verb for vacuuming?",
+      "options": [
+        "Hoover",
+        "Dyson",
+        "Electrolux",
+        "Henry"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Photocopying is often called by which brand's name in India?",
+      "options": [
+        "Xerox",
+        "Canon",
+        "Ricoh",
+        "Epson"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these is a brand name, not just a generic word?",
+      "options": [
+        "Jacuzzi",
+        "Toaster",
+        "Umbrella",
+        "Pencil"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these started as trademarks. Which did not?",
+      "options": [
+        "Sandwich",
+        "Escalator",
+        "Thermos",
+        "Trampoline"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Post-it notes come from a company once named Minnesota Mining and Manufacturing. Which?",
+      "options": [
+        "3M",
+        "DuPont",
+        "GE",
+        "Avery"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Post-it notes began when a scientist set out to invent a deliberately weak glue.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Velcro was inspired by burrs stuck to what?",
+      "options": [
+        "A dog's fur",
+        "A coat of wool",
+        "A horse's tail",
+        "A sheep's fleece"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A see-through pen with a hexagonal body is a worldwide bestseller. Which French brand?",
+      "options": [
+        "Bic",
+        "Parker",
+        "Waterman",
+        "Sheaffer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Waterman pens are named after Lewis Waterman, who sold what before pens?",
+      "options": [
+        "Insurance",
+        "Ink",
+        "Watches",
+        "Bibles"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Faber-Castell is best known for making what?",
+      "options": [
+        "Pencils",
+        "Erasers",
+        "Notebooks",
+        "Compasses"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which fast food chain's toy meal made it one of the world's largest toy distributors?",
+      "options": [
+        "McDonald's",
+        "KFC",
+        "Burger King",
+        "Subway"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Burger King is called Hungry Jack's in which country?",
+      "options": [
+        "Australia",
+        "Canada",
+        "South Africa",
+        "New Zealand"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wendy's restaurants were named after the founder's what?",
+      "options": [
+        "Daughter",
+        "Wife",
+        "Mother",
+        "Dog"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "KFC became a Christmas Day tradition in which country?",
+      "options": [
+        "Japan",
+        "South Korea",
+        "Philippines",
+        "Mexico"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A lion stood on its hind legs on the older badges of which French carmaker?",
+      "options": [
+        "Peugeot",
+        "Renault",
+        "Citroen",
+        "Alpine"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 1989, a Soviet deal handed old submarines and warships to which drinks company?",
+      "options": [
+        "PepsiCo",
+        "Coca-Cola",
+        "Heineken",
+        "Schweppes"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Thums Up was bought in the 1990s by which company?",
+      "options": [
+        "Coca-Cola",
+        "PepsiCo",
+        "Parle",
+        "Nestle"
+      ],
+      "level": "easy"
+    }
+  ]
+}

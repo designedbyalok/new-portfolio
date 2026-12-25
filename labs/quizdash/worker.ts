@@ -7,6 +7,7 @@ import { Challenges, d1, route } from './src/challenges'
 import {identity,identityRoute} from './src/identity'
 import { Accounts, routeAccounts } from './src/accounts'
 import { verify } from './src/session'
+import { QuestionBank } from './src/question-bank'
 
 import type {AuthConfig} from './src/auth-email'
 interface Env extends AuthConfig {
@@ -20,6 +21,14 @@ interface Env extends AuthConfig {
 // 24 hours a day, about 10,800 GB-s, so it stays under the 13,000 GB-s daily limit
 // however many matches run. Do not split it into one object per match.
 const DEVICE_HEADER = 'X-Quizdash-Device'
+
+const questionDb = (env: Env) => env.DB ? d1(env.DB) : {
+  all: async () => { throw new Error('No database binding') }
+}
+// For challenges: one per isolate, so topic counts are read once a minute rather than on every
+// request. Requests must not wait on each other's queries, so nothing in flight is shared.
+let shared: QuestionBank | undefined
+const challengeBank = (env: Env) => shared ??= new QuestionBank(questionDb(env), Date.now, undefined, false)
 
 export default {
   async fetch(req: Request, env: Env) {
@@ -46,7 +55,7 @@ export default {
       const access = await authorize(req, env.SESSION_SECRET,false,accounts)
       if (!access.ok || !access.device) return new Response(null, {status: access.ok ? 401 : access.status})
       if (!env.DB) return Response.json({error:'unavailable', message:'Challenges are not configured.'}, {status:503})
-      return route(req, url.pathname, access.device, new Challenges(d1(env.DB)))
+      return route(req, url.pathname, access.device, new Challenges(d1(env.DB), challengeBank(env)))
     }
     if (url.pathname !== '/ws') return env.ASSETS.fetch(req)
     if (req.headers.get('Upgrade') !== 'websocket') return new Response(null, {status:426})
@@ -70,7 +79,7 @@ export default {
 }
 
 export class QuizArena extends DurableObject<Env> {
-  arena = new Arena()
+  arena = new Arena(new QuestionBank(questionDb(this.env)))
   devices = deviceSockets(DEVICE_SOCKETS)
   clock?: ReturnType<typeof setInterval>
   fetch(req: Request) {
@@ -86,10 +95,11 @@ export class QuizArena extends DurableObject<Env> {
     socket.accept()
     socket.addEventListener('message', e => {
       if (typeof e.data === 'string') this.arena.receive(client,e.data)
-      if (!this.clock && this.arena.rooms.size) {
+      // A room can also appear after a create finishes loading topics.
+      if (!this.clock && (this.arena.rooms.size || this.arena.pending.size)) {
         this.clock = setInterval(() => {
           this.arena.tick()
-          if (!this.arena.rooms.size) {
+          if (!this.arena.rooms.size && !this.arena.pending.size) {
             clearInterval(this.clock)
             this.clock = undefined
           }

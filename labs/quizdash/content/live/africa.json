@@ -1,0 +1,2785 @@
+{
+  "id": "africa",
+  "title": "Africa",
+  "category": "World",
+  "color": "#8f7bff",
+  "intro": "Safaris, spicy stews, mighty rivers and big beats: how well do you know Africa?",
+  "landscape": true,
+  "examples": [
+    [
+      "Which continent is the second largest, after Asia?",
+      "Africa"
+    ],
+    [
+      "What is the tallest animal on Earth?",
+      "Giraffe"
+    ],
+    [
+      "Which country is home to the city of Marrakesh?",
+      "Morocco"
+    ]
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Africa",
+    "https://en.wikipedia.org/wiki/Wildlife_of_Africa",
+    "https://en.wikipedia.org/wiki/African_cuisine",
+    "https://en.wikipedia.org/wiki/Music_of_Africa",
+    "https://en.wikipedia.org/wiki/Sahara"
+  ],
+  "keywords": [
+    "africa",
+    "safari",
+    "sahara",
+    "nile",
+    "wildlife",
+    "african countries"
+  ],
+  "cover": "art/africa.webp",
+  "credit": "Kilimanjaro from Amboseli.jpg by Sergey Pesterev (CC BY-SA 4.0)",
+  "questions": [
+    {
+      "kind": "choice",
+      "prompt": "Shaped like a horn and jutting into the Indian Ocean, which country fills the tip of the Horn of Africa?",
+      "options": [
+        "Somalia",
+        "Kenya",
+        "Sudan",
+        "Tanzania"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rafiki, the wise one in The Lion King, takes his name from a Swahili word. What does it mean?",
+      "options": [
+        "Friend",
+        "Teacher",
+        "Monkey",
+        "Grandfather"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out: three are capitals, one is only the biggest city.",
+      "options": [
+        "Lagos",
+        "Nairobi",
+        "Accra",
+        "Cairo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Injera, the sour, spongy flatbread that doubles as your plate, belongs to which cuisine?",
+      "options": [
+        "Ethiopian",
+        "Moroccan",
+        "Nigerian",
+        "Egyptian"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Sahara is mostly covered in sand dunes.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Long before the presidency, Nelson Mandela trained and worked in which profession?",
+      "options": [
+        "Law",
+        "Medicine",
+        "Journalism",
+        "Teaching"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Blue meets White at Khartoum. What are they?",
+      "options": [
+        "Two branches of the Nile",
+        "Two rival football clubs",
+        "Two old palaces",
+        "Two desert highways"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A dish and a clay pot with a cone-shaped lid share one name in Morocco. What is it?",
+      "options": [
+        "Tagine",
+        "Couscous",
+        "Harissa",
+        "Pastilla"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which animal kills its prey mostly by outrunning it in a short burst, then has to rest before eating?",
+      "options": [
+        "Cheetah",
+        "Leopard",
+        "Lion",
+        "Spotted hyena"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shakira's Waka Waka was the official song of a World Cup hosted by which country?",
+      "options": [
+        "South Africa",
+        "Brazil",
+        "Germany",
+        "Qatar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Four countries' borders nearly meet at one point on the Zambezi. Which of these is NOT one of them?",
+      "options": [
+        "Malawi",
+        "Zambia",
+        "Botswana",
+        "Namibia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these countries by area, largest first",
+      "items": [
+        "Algeria",
+        "Nigeria",
+        "Kenya",
+        "Rwanda"
+      ],
+      "level": "hard",
+      "labels": [
+        "Largest",
+        "Smallest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Haile Selassie, honoured by Rastafarians, was the last emperor of which country?",
+      "options": [
+        "Ethiopia",
+        "Ghana",
+        "Jamaica",
+        "Egypt"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Table Mountain has a rival summit beside it, named after which animal's head?",
+      "options": [
+        "Lion",
+        "Elephant",
+        "Leopard",
+        "Buffalo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which bird, unable to fly, lays the largest eggs of any living bird?",
+      "options": [
+        "Ostrich",
+        "Emu",
+        "Flamingo",
+        "Secretary bird"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'The Black Stars' is the nickname of which national football team?",
+      "options": [
+        "Ghana",
+        "Cameroon",
+        "Senegal",
+        "Nigeria"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gold, salt and scholars made Timbuktu famous. Which modern country is it in?",
+      "options": [
+        "Mali",
+        "Niger",
+        "Mauritania",
+        "Chad"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Hakuna Matata' comes from which language?",
+      "options": [
+        "Swahili",
+        "Zulu",
+        "Amharic",
+        "Hausa"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nigerians and Ghanaians argue online over who cooks the best version of which spicy red rice dish?",
+      "options": [
+        "Jollof rice",
+        "Biryani",
+        "Pilau",
+        "Paella"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A country completely surrounded by South Africa: which one?",
+      "options": [
+        "Lesotho",
+        "Eswatini",
+        "Botswana",
+        "Zimbabwe"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Some African mounds taller than a person are built by which insects?",
+      "options": [
+        "Termites",
+        "Ants",
+        "Dung beetles",
+        "Wasps"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Mount Kenya is the highest mountain in Africa.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mansa Musa became a legend on a pilgrimage to Mecca. What did he hand out so freely that its price fell in Cairo?",
+      "options": [
+        "Gold",
+        "Salt",
+        "Ivory",
+        "Silk"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Grammy winner Burna Boy comes from which country?",
+      "options": [
+        "Nigeria",
+        "Ghana",
+        "South Africa",
+        "Kenya"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which African capital is named after a US president?",
+      "options": [
+        "Monrovia",
+        "Freetown",
+        "Libreville",
+        "Brazzaville"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Durban's bunny chow is served inside what?",
+      "options": [
+        "A hollowed loaf of bread",
+        "A banana leaf",
+        "A clay pot",
+        "A steel tiffin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Lions mostly live on grasslands and savannas, not in dense jungle.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Crossing the Mara River, over a million of which animal lead the Great Migration?",
+      "options": [
+        "Wildebeest",
+        "Zebra",
+        "Impala",
+        "Buffalo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Suez Canal links the Red Sea to which other sea?",
+      "options": [
+        "Mediterranean Sea",
+        "Black Sea",
+        "Arabian Sea",
+        "Caspian Sea"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian honour did Nelson Mandela receive in 1990, the year he walked free?",
+      "options": [
+        "Bharat Ratna",
+        "Padma Vibhushan",
+        "Padma Bhushan",
+        "Gandhi Peace Prize"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Four small nations. Which one is a group of islands in the Atlantic, not the Indian Ocean?",
+      "options": [
+        "Cape Verde",
+        "Comoros",
+        "Seychelles",
+        "Mauritius"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kwame Nkrumah led which country, once called the Gold Coast, to independence?",
+      "options": [
+        "Ghana",
+        "Ivory Coast",
+        "Sierra Leone",
+        "Gambia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Named after a British queen, which lake is the largest in Africa and feeds the White Nile?",
+      "options": [
+        "Lake Victoria",
+        "Lake Tanganyika",
+        "Lake Malawi",
+        "Lake Chad"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ring-tailed lemurs live wild on only one big island. Which one?",
+      "options": [
+        "Madagascar",
+        "Zanzibar",
+        "Mauritius",
+        "Sri Lanka"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Trevor Noah's memoir Born a Crime is about growing up in which country?",
+      "options": [
+        "South Africa",
+        "Zimbabwe",
+        "Kenya",
+        "Botswana"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these leaders by when they first became president of their country",
+      "items": [
+        "Kwame Nkrumah",
+        "Anwar Sadat",
+        "Nelson Mandela",
+        "Ellen Johnson Sirleaf"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Atlas Mountains, Casablanca and the blue town of Chefchaouen. Which country?",
+      "options": [
+        "Morocco",
+        "Tunisia",
+        "Egypt",
+        "Algeria"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which desert has roaring Atlantic surf on one side and shipwrecks along its Skeleton Coast?",
+      "options": [
+        "Namib",
+        "Kalahari",
+        "Sahara",
+        "Karoo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Africa's 'Big Five' includes the lion, leopard, elephant, rhino and which other animal?",
+      "options": [
+        "Buffalo",
+        "Hippo",
+        "Giraffe",
+        "Cheetah"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Nigeria has more people than any other African country.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What are Rwandans asked to do on Umuganda, held on the last Saturday of the month?",
+      "options": [
+        "Join community clean-up work",
+        "Fast until sunset",
+        "Wear traditional dress",
+        "Avoid using cars"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out by the language of its former colonial ruler.",
+      "options": [
+        "Mozambique",
+        "Kenya",
+        "Zambia",
+        "Uganda"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Smoke that thunders: this local name describes which waterfall?",
+      "options": [
+        "Victoria Falls",
+        "Blue Nile Falls",
+        "Tugela Falls",
+        "Murchison Falls"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Miriam Makeba, nicknamed Mama Africa, had a worldwide hit with a song named after a dance. Which song?",
+      "options": [
+        "Pata Pata",
+        "Jerusalema",
+        "Malaika",
+        "Sweet Mother"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A cruise from Luxor to Aswan takes you along which river?",
+      "options": [
+        "Nile",
+        "Congo",
+        "Niger",
+        "Zambezi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Sudan has more ancient pyramids than Egypt.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wangari Maathai won the Nobel Peace Prize after her Green Belt Movement did what?",
+      "options": [
+        "Planted millions of trees",
+        "Cleaned up beaches",
+        "Banned plastic bags",
+        "Saved black rhinos"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Friends, a wood fire and sausages called boerewors. What do South Africans call this kind of barbecue?",
+      "options": [
+        "Braai",
+        "Asado",
+        "Churrasco",
+        "Mangal"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kigali, a city praised for its spotless streets, is whose capital?",
+      "options": [
+        "Rwanda",
+        "Burundi",
+        "Uganda",
+        "Malawi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cat drags its kill up a tree to keep it safe from lions and hyenas?",
+      "options": [
+        "Leopard",
+        "Cheetah",
+        "Serval",
+        "Caracal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lake Assal, a super-salty spot 150 metres below sea level, is Africa's lowest point. Which country has it?",
+      "options": [
+        "Djibouti",
+        "Ethiopia",
+        "Eritrea",
+        "Egypt"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chutney, dal puri and Bhojpuri songs feel at home on which African island nation?",
+      "options": [
+        "Mauritius",
+        "Madagascar",
+        "Cape Verde",
+        "Seychelles"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country's flag shows an AK-47 rifle?",
+      "options": [
+        "Mozambique",
+        "Angola",
+        "Zimbabwe",
+        "Libya"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tutankhamun, Khufu and Ramses all held which title?",
+      "options": [
+        "Pharaoh",
+        "Sultan",
+        "Caliph",
+        "Negus"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rugby fans in Pretoria chew biltong during a match. What is it?",
+      "options": [
+        "Dried, spiced meat",
+        "Roasted corn",
+        "Fried plantain",
+        "Sesame candy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these rivers reach an ocean or sea. Which one spreads out and vanishes in Botswana's sands?",
+      "options": [
+        "Okavango",
+        "Zambezi",
+        "Limpopo",
+        "Orange"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Senegal's capital was the famous finish line of a desert rally that began in Paris. Name the city.",
+      "options": [
+        "Dakar",
+        "Bamako",
+        "Rabat",
+        "Tunis"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Eliud Kipchoge ran a marathon distance in under two hours in 2019. Which country is he from?",
+      "options": [
+        "Kenya",
+        "Ethiopia",
+        "Uganda",
+        "Eritrea"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Barefoot through Rome in 1960, who became the first Black African to win Olympic gold?",
+      "options": [
+        "Abebe Bikila",
+        "Haile Gebrselassie",
+        "Kipchoge Keino",
+        "Mo Farah"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A group of lions is called what?",
+      "options": [
+        "A pride",
+        "A herd",
+        "A pack",
+        "A troop"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Addis Ababa hosts the headquarters of which organisation?",
+      "options": [
+        "African Union",
+        "OPEC",
+        "Arab League",
+        "The Commonwealth"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Yamoussoukro has a basilica to rival St Peter's in Rome. Which country is it the capital of?",
+      "options": [
+        "Ivory Coast",
+        "Senegal",
+        "Benin",
+        "Gabon"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ladysmith Black Mambazo, the a cappella group on Paul Simon's Graceland, sings mainly in which language?",
+      "options": [
+        "Zulu",
+        "Swahili",
+        "Yoruba",
+        "Shona"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "After dark, hippos leave the water to feed. What do they mostly eat?",
+      "options": [
+        "Grass",
+        "Fish",
+        "Crocodiles",
+        "Fruit"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "African elephants have bigger ears than Asian elephants.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Only one of these gives birth to live young that can weigh about 100 kg. Which one?",
+      "options": [
+        "Elephant",
+        "Nile crocodile",
+        "Ostrich",
+        "Rock python"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these countries was never ruled as a European colony, apart from a short Italian occupation?",
+      "options": [
+        "Ethiopia",
+        "Egypt",
+        "Libya",
+        "Somalia"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Freddie Mercury, born Farrokh Bulsara, was a child of which spice island off East Africa?",
+      "options": [
+        "Zanzibar",
+        "Mauritius",
+        "Madagascar",
+        "Reunion"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Zanzibar and mainland Tanganyika joined up in 1964. What clue is hidden in the new country's name?",
+      "options": [
+        "It blends both names",
+        "It means 'union'",
+        "It honours a king",
+        "It names a mountain"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Where would you order rooibos, and what would you get?",
+      "options": [
+        "South Africa, a red tea",
+        "Egypt, a sweet pastry",
+        "Kenya, a corn mash",
+        "Ghana, a cold beer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ugali, nsima and pap are all made mainly from which ingredient?",
+      "options": [
+        "Maize flour",
+        "Cassava leaves",
+        "Rice",
+        "Chickpeas"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Flamingos turn which Tanzanian lake pink, even though its caustic water can harm most animals?",
+      "options": [
+        "Lake Natron",
+        "Lake Tanganyika",
+        "Lake Victoria",
+        "Lake Rukwa"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A black mark like a teardrop runs from the eye to the mouth of which big cat?",
+      "options": [
+        "Cheetah",
+        "Leopard",
+        "Lion",
+        "Tiger"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Nairobi has a national park where lions roam with skyscrapers in the background.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these rivers by length, longest first",
+      "items": [
+        "Nile",
+        "Congo",
+        "Niger",
+        "Orange"
+      ],
+      "level": "hard",
+      "labels": [
+        "Longest",
+        "Shortest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "George Weah, a Ballon d'Or winner, later became president of which country?",
+      "options": [
+        "Liberia",
+        "Ivory Coast",
+        "Cameroon",
+        "Togo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Liverpool fans sing about Mohamed Salah as the Egyptian what?",
+      "options": [
+        "King",
+        "Prince",
+        "Magician",
+        "Lion"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fela Kuti mixed jazz, funk and Yoruba rhythms to create which genre?",
+      "options": [
+        "Afrobeat",
+        "Highlife",
+        "Amapiano",
+        "Soukous"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Amapiano, with its log drum bassline, took over dance floors from which country?",
+      "options": [
+        "South Africa",
+        "Nigeria",
+        "Angola",
+        "Tanzania"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dian Fossey, the real person behind Gorillas in the Mist, did her famous work in which country?",
+      "options": [
+        "Rwanda",
+        "Tanzania",
+        "Gabon",
+        "Kenya"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jane Goodall amazed scientists at Gombe by seeing chimpanzees do what?",
+      "options": [
+        "Make and use tools",
+        "Swim across a lake",
+        "Build stone walls",
+        "Hunt at night"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do meerkats post on a high spot while the group feeds?",
+      "options": [
+        "A lookout",
+        "A decoy",
+        "A food pile",
+        "A pup"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Baobab is nicknamed the 'upside-down tree' because its branches look like what?",
+      "options": [
+        "Roots",
+        "Legs",
+        "Antlers",
+        "Umbrellas"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Kenya, M-Pesa became a way of life. What does it let people do?",
+      "options": [
+        "Send money by phone",
+        "Book safari jeeps",
+        "Watch football",
+        "Order groceries"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chapati, samosa and pilau are everyday food in Kenya, brought by traders and workers from where?",
+      "options": [
+        "India",
+        "China",
+        "Portugal",
+        "Turkey"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Indian labourers helped build a railway from Mombasa in the 1890s. What scary nickname did it earn?",
+      "options": [
+        "The Lunatic Express",
+        "The Lion Line",
+        "The Iron Coffin",
+        "The Devil's Track"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two lions halted work on a railway bridge in 1898. Where?",
+      "options": [
+        "Tsavo",
+        "Serengeti",
+        "Kruger",
+        "Etosha"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cleopatra ruled Egypt from which Mediterranean city?",
+      "options": [
+        "Alexandria",
+        "Cairo",
+        "Luxor",
+        "Aswan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country went by the name Upper Volta until Thomas Sankara renamed it?",
+      "options": [
+        "Burkina Faso",
+        "Benin",
+        "Ivory Coast",
+        "Niger"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Match the clue: 'Land of honest people' is the meaning of which country's name?",
+      "options": [
+        "Burkina Faso",
+        "Sierra Leone",
+        "Cameroon",
+        "Togo"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cameroon's name goes back to Portuguese sailors who were struck by a river full of what?",
+      "options": [
+        "Prawns",
+        "Crocodiles",
+        "Gold dust",
+        "Hippos"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sierra Leone's name comes from Portuguese words for what kind of mountains?",
+      "options": [
+        "Lion mountains",
+        "Silver mountains",
+        "Misty mountains",
+        "Red mountains"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which ocean lies on Africa's west coast?",
+      "options": [
+        "Atlantic",
+        "Indian",
+        "Pacific",
+        "Southern"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The equator, the prime meridian and the Tropic of Cancer all pass through Africa.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Great Sphinx has a human head on whose body?",
+      "options": [
+        "A lion's",
+        "A bull's",
+        "A horse's",
+        "A crocodile's"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which is Africa's largest country by area since Sudan split in 2011?",
+      "options": [
+        "Algeria",
+        "DR Congo",
+        "Libya",
+        "Chad"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "South Sudan broke away in 2011. What is its capital?",
+      "options": [
+        "Juba",
+        "Khartoum",
+        "Kampala",
+        "Bangui"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lupita Nyong'o and Daniel Kaluuya starred in a Marvel film set in which made-up African nation?",
+      "options": [
+        "Wakanda",
+        "Zamunda",
+        "Genosha",
+        "Sokovia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Wakanda forever' is a salute, but which real language do its people speak on screen?",
+      "options": [
+        "Xhosa",
+        "Zulu",
+        "Swahili",
+        "Amharic"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A cone of volcanic rock with snow near the equator. In which country would you start climbing Kilimanjaro?",
+      "options": [
+        "Tanzania",
+        "Kenya",
+        "Uganda",
+        "Ethiopia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which black and white animal has a stripe pattern as individual as a fingerprint?",
+      "options": [
+        "Zebra",
+        "Honey badger",
+        "Colobus monkey",
+        "African penguin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ethiopia celebrates New Year in which month?",
+      "options": [
+        "September",
+        "January",
+        "April",
+        "December"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ethiopia's calendar has how many months?",
+      "options": [
+        "13",
+        "10",
+        "12",
+        "14"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Tigers live wild on the African savanna.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Boulders Beach near Cape Town is famous for tourists sharing the sand with which animals?",
+      "options": [
+        "Penguins",
+        "Seals",
+        "Flamingos",
+        "Baboons"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Senegal, Mali and Ivory Coast use which European language officially or widely?",
+      "options": [
+        "French",
+        "Portuguese",
+        "Spanish",
+        "German"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out: which of these African countries has a coastline?",
+      "options": [
+        "Gabon",
+        "Chad",
+        "Uganda",
+        "Zambia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Equatorial Guinea stands alone in Africa for having which official European language?",
+      "options": [
+        "Spanish",
+        "Italian",
+        "German",
+        "Dutch"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Madiba' is the affectionate clan name of which leader?",
+      "options": [
+        "Nelson Mandela",
+        "Desmond Tutu",
+        "Jomo Kenyatta",
+        "Julius Nyerere"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mandela spent 18 of his 27 prison years on which island?",
+      "options": [
+        "Robben Island",
+        "Goree Island",
+        "Lamu Island",
+        "Bird Island"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Mwalimu', or teacher, was the nickname of which founding president?",
+      "options": [
+        "Julius Nyerere",
+        "Jomo Kenyatta",
+        "Kenneth Kaunda",
+        "Milton Obote"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tutu, the archbishop who popularised the phrase Rainbow Nation, had which first name?",
+      "options": [
+        "Desmond",
+        "Nelson",
+        "Walter",
+        "Oliver"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kenya's first president and a later president shared one surname. Which?",
+      "options": [
+        "Kenyatta",
+        "Moi",
+        "Odinga",
+        "Kibaki"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these countries by year of independence, earliest first",
+      "items": [
+        "Ghana",
+        "Nigeria",
+        "Kenya",
+        "Zimbabwe"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "MeerKAT, a giant array of radio dishes with a cute animal in its name, listens to space from which country?",
+      "options": [
+        "South Africa",
+        "Egypt",
+        "Morocco",
+        "Kenya"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which animal's horn, made of keratin like your nails, has made it a target for poachers?",
+      "options": [
+        "Rhino",
+        "Elephant",
+        "Buffalo",
+        "Hippo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "An elephant's tusks are actually overgrown teeth.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The bird that looks like a dinosaur, stands over a metre tall and has a shoe-shaped beak is called what?",
+      "options": [
+        "Shoebill",
+        "Marabou stork",
+        "Hornbill",
+        "Hammerkop"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Timon from The Lion King is which animal?",
+      "options": [
+        "Meerkat",
+        "Mongoose",
+        "Warthog",
+        "Lemur"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pumbaa's real-life family runs with its tail straight up. What is he?",
+      "options": [
+        "Warthog",
+        "Bushpig",
+        "Hippo",
+        "Tapir"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Simba simply means what in Swahili?",
+      "options": [
+        "Lion",
+        "King",
+        "Brave",
+        "Son"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Its long tongue laps up termites at night, and it comes first in many English dictionaries. Name it.",
+      "options": [
+        "Aardvark",
+        "Pangolin",
+        "Aardwolf",
+        "Bat-eared fox"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Black rhinos and white rhinos are both roughly grey.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How do you best tell a white rhino from a black rhino?",
+      "options": [
+        "Its wide, square lip",
+        "Its paler skin",
+        "Its single horn",
+        "Its longer tail"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Painted coats, round ears, and a hunting success rate that beats lions. Name this pack hunter.",
+      "options": [
+        "African wild dog",
+        "Spotted hyena",
+        "Black-backed jackal",
+        "Ethiopian wolf"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a spotted hyena clan, who is in charge?",
+      "options": [
+        "The females",
+        "The oldest male",
+        "The largest male",
+        "A mated pair"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which small animal is one of the elephant's closest living relatives?",
+      "options": [
+        "Rock hyrax",
+        "Aardvark",
+        "Dwarf mongoose",
+        "Pangolin"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dung beetles roll balls of what?",
+      "options": [
+        "Animal droppings",
+        "Wet mud",
+        "Tree sap",
+        "Dry grass"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The hairy, clawed honey badger is famous for being what?",
+      "options": [
+        "Fearless",
+        "Shy",
+        "Vegetarian",
+        "Slow"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Scaly like a pinecone, it rolls into a ball when scared. Which heavily trafficked mammal is this?",
+      "options": [
+        "Pangolin",
+        "Aardvark",
+        "Porcupine",
+        "Armadillo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these animals by usual top speed, fastest first",
+      "items": [
+        "Cheetah",
+        "Ostrich",
+        "Elephant",
+        "Tortoise"
+      ],
+      "level": "hard",
+      "labels": [
+        "Fastest",
+        "Slowest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Victoria Falls sits on the border between Zambia and which country?",
+      "options": [
+        "Zimbabwe",
+        "Botswana",
+        "Namibia",
+        "Mozambique"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rapids, rainforest and a river that crosses the equator twice. Which river?",
+      "options": [
+        "Congo",
+        "Nile",
+        "Niger",
+        "Limpopo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Congo is considered the world's deepest river.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Aswan High Dam created a huge lake named after which Egyptian leader?",
+      "options": [
+        "Nasser",
+        "Sadat",
+        "Mubarak",
+        "Farouk"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Herodotus is linked to calling Egypt the gift of what?",
+      "options": [
+        "The Nile",
+        "The Sun",
+        "The desert",
+        "The gods"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two neighbouring countries take their names from one river, and one name sits inside the other. Which river?",
+      "options": [
+        "Niger",
+        "Senegal",
+        "Volta",
+        "Gambia"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A thin strip of a country hugs both banks of one river, almost surrounded by Senegal. Name it.",
+      "options": [
+        "The Gambia",
+        "Guinea-Bissau",
+        "Togo",
+        "Benin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dhow boats, cloves and a Stone Town. Which holiday spot is this?",
+      "options": [
+        "Zanzibar",
+        "Seychelles",
+        "Djibouti",
+        "Mombasa"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ethiopia's Lake Tana is the starting point of which river?",
+      "options": [
+        "Blue Nile",
+        "White Nile",
+        "Awash",
+        "Omo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Camel rides at sunset over the orange dunes of Merzouga happen in which country?",
+      "options": [
+        "Morocco",
+        "Tunisia",
+        "Egypt",
+        "Libya"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At Sossusvlei, Big Daddy and Dune 45 are popular climbs. What are they?",
+      "options": [
+        "Sand dunes",
+        "Waterfalls",
+        "Granite domes",
+        "Volcanoes"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Fairy circles', bare rings in the grass, puzzle scientists in which country?",
+      "options": [
+        "Namibia",
+        "Mali",
+        "Kenya",
+        "Morocco"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Sahara was once green, with lakes and hippos.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Sahara is closest in size to which of these countries?",
+      "options": [
+        "United States",
+        "India",
+        "Argentina",
+        "Mongolia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A hot, dry, dusty wind blows from the Sahara over West Africa between November and March. What is it called?",
+      "options": [
+        "Harmattan",
+        "Sirocco",
+        "Khamsin",
+        "Monsoon"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Tuareg of the Sahara are nicknamed the 'blue people'. Why?",
+      "options": [
+        "Their dyed veils stain skin",
+        "They live by the sea",
+        "They paint their tents",
+        "They herd blue sheep"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wild camels no longer roam the Sahara. The ones you see there belong to people. How many humps do they have?",
+      "options": [
+        "One",
+        "Two",
+        "Three",
+        "None"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Star Wars borrowed the name Tatooine from a real town, Tataouine, in which country?",
+      "options": [
+        "Tunisia",
+        "Morocco",
+        "Algeria",
+        "Egypt"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which North African food is tiny steamed balls of semolina, served with stew?",
+      "options": [
+        "Couscous",
+        "Quinoa",
+        "Bulgur",
+        "Fufu"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fufu is eaten mainly by which method?",
+      "options": [
+        "Pinched by hand, dipped in soup",
+        "Sliced and grilled",
+        "Sipped from a bowl",
+        "Spread on bread"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Suya, the smoky street favourite with peanut spice, is what?",
+      "options": [
+        "Skewered grilled meat",
+        "Fried bean cake",
+        "Rice pudding",
+        "Palm wine"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nigeria's akara would remind a Mumbaikar of vada. What is it made from?",
+      "options": [
+        "Black-eyed beans",
+        "Cassava",
+        "Plantain",
+        "Millet"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Koshari, Egypt's beloved street dish, piles pasta, lentils and what else together?",
+      "options": [
+        "Rice",
+        "Potatoes",
+        "Couscous",
+        "Bread"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Coffee was first grown in which African country, according to the legend of Kaldi's dancing goats?",
+      "options": [
+        "Ethiopia",
+        "Kenya",
+        "Uganda",
+        "Rwanda"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bobotie, a spiced minced meat bake with egg on top, is from which country's kitchen?",
+      "options": [
+        "South Africa",
+        "Mozambique",
+        "Egypt",
+        "Ghana"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Peri-peri chicken gets its name from an African word for what?",
+      "options": [
+        "Chilli",
+        "Fire",
+        "Lemon",
+        "Charcoal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ivory Coast grows more of which crop than any other country, feeding the world's sweet tooth?",
+      "options": [
+        "Cocoa",
+        "Vanilla",
+        "Sugar cane",
+        "Coffee"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Harissa is a red paste from Tunisia. Its main kick comes from what?",
+      "options": [
+        "Chilli peppers",
+        "Tomatoes",
+        "Beetroot",
+        "Black pepper"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which tiny grain is ground to make Ethiopian injera?",
+      "options": [
+        "Teff",
+        "Millet",
+        "Sorghum",
+        "Barley"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hollywood, Bollywood, Nollywood. Which country does the third one belong to?",
+      "options": [
+        "Nigeria",
+        "Ghana",
+        "Kenya",
+        "South Africa"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Angelique Kidjo, five-time Grammy winner, comes from which small West African country?",
+      "options": [
+        "Benin",
+        "Togo",
+        "Gabon",
+        "Gambia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The kora is a classic instrument of West African storytellers. What kind of instrument is it?",
+      "options": [
+        "Harp-lute",
+        "Drum",
+        "Flute",
+        "Xylophone"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Djembe is a type of what?",
+      "options": [
+        "Drum",
+        "Dance",
+        "Mask",
+        "Harp"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rema's Calm Down became a global hit with a remix featuring whom?",
+      "options": [
+        "Selena Gomez",
+        "Ariana Grande",
+        "Dua Lipa",
+        "Taylor Swift"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A thumb piano known as mbira is closely tied to which country's music?",
+      "options": [
+        "Zimbabwe",
+        "Morocco",
+        "Egypt",
+        "Senegal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Youssou N'Dour sang 7 Seconds with Neneh Cherry. Where is he from?",
+      "options": [
+        "Senegal",
+        "Mali",
+        "Ghana",
+        "Cameroon"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jerusalema, the lockdown dance hit by Master KG, came from which country?",
+      "options": [
+        "South Africa",
+        "Kenya",
+        "Zimbabwe",
+        "Nigeria"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wizkid sang on a 2016 Drake number one. Which song?",
+      "options": [
+        "One Dance",
+        "Hotline Bling",
+        "Passionfruit",
+        "God's Plan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Manu Dibango's Soul Makossa was a landmark from which country's music scene?",
+      "options": [
+        "Cameroon",
+        "Senegal",
+        "Nigeria",
+        "DR Congo"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The vuvuzela became world famous in 2010. How do you use it?",
+      "options": [
+        "Blow it",
+        "Beat it",
+        "Shake it",
+        "Pluck it"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Morocco made history at the 2022 World Cup as the first African team to reach what?",
+      "options": [
+        "The semi-finals",
+        "The final",
+        "The quarter-finals",
+        "The round of 16"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Senegal stunned the holders in the opening match of the 2002 World Cup. Whom did they beat?",
+      "options": [
+        "France",
+        "Brazil",
+        "Germany",
+        "Argentina"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Didier Drogba, a Chelsea legend, played for which country?",
+      "options": [
+        "Ivory Coast",
+        "Senegal",
+        "Ghana",
+        "Cameroon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Samuel Eto'o and Roger Milla played for the Indomitable Lions. Which team is that?",
+      "options": [
+        "Cameroon",
+        "Senegal",
+        "Morocco",
+        "Mali"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Springboks' is the nickname of South Africa's team in which sport?",
+      "options": [
+        "Rugby",
+        "Cricket",
+        "Football",
+        "Hockey"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which leader became Africa's first elected woman president, in Liberia?",
+      "options": [
+        "Ellen Johnson Sirleaf",
+        "Joyce Banda",
+        "Samia Suluhu Hassan",
+        "Sahle-Work Zewde"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Marathon great Haile Gebrselassie and coffee both put which country on the map?",
+      "options": [
+        "Ethiopia",
+        "Kenya",
+        "Uganda",
+        "Eritrea"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these by height, tallest first",
+      "items": [
+        "Mount Everest",
+        "Kilimanjaro",
+        "Mount Kenya",
+        "Table Mountain"
+      ],
+      "level": "hard",
+      "labels": [
+        "Tallest",
+        "Lowest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Africa has more countries than any other continent.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The whole of Africa lies south of the equator.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sao Tome and Principe is a country in which body of water?",
+      "options": [
+        "Gulf of Guinea",
+        "Mozambique Channel",
+        "Red Sea",
+        "Gulf of Aden"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bissau, Conakry and Malabo are capitals of three countries that share which word in their names?",
+      "options": [
+        "Guinea",
+        "Congo",
+        "Republic",
+        "Coast"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two capital cities glare at each other across the Congo River: Kinshasa and which other?",
+      "options": [
+        "Brazzaville",
+        "Libreville",
+        "Luanda",
+        "Bangui"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which capital is known as the Green City in the Sun and serves as a safari gateway?",
+      "options": [
+        "Nairobi",
+        "Kampala",
+        "Harare",
+        "Lusaka"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "South Africa shares its capital duties among how many cities?",
+      "options": [
+        "Three",
+        "Two",
+        "Four",
+        "One"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pretoria turns purple every spring thanks to which tree?",
+      "options": [
+        "Jacaranda",
+        "Gulmohar",
+        "Bougainvillea",
+        "Cherry"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dodoma replaced which city as the official capital of Tanzania?",
+      "options": [
+        "Dar es Salaam",
+        "Arusha",
+        "Zanzibar City",
+        "Mwanza"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Asmara, full of 1930s Italian architecture and cafes, is the capital of which country?",
+      "options": [
+        "Eritrea",
+        "Ethiopia",
+        "Djibouti",
+        "Libya"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Antananarivo' takes some practice to say. Which country is it the capital of?",
+      "options": [
+        "Madagascar",
+        "Mozambique",
+        "Malawi",
+        "Comoros"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Windhoek, with its German bakeries and beer, is in which country?",
+      "options": [
+        "Namibia",
+        "Botswana",
+        "Zambia",
+        "Angola"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which currency would you spend in both Cape Town and Johannesburg?",
+      "options": [
+        "Rand",
+        "Shilling",
+        "Naira",
+        "Dinar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out: which of these countries does NOT use a currency called the shilling?",
+      "options": [
+        "Zambia",
+        "Kenya",
+        "Uganda",
+        "Tanzania"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You're handed a naira note. Which country are you in?",
+      "options": [
+        "Nigeria",
+        "Niger",
+        "Ghana",
+        "Gambia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country has a banknote currency called the pula, which means rain?",
+      "options": [
+        "Botswana",
+        "Lesotho",
+        "Malawi",
+        "Eswatini"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kente, the bright woven cloth, comes from which country's Ashanti people?",
+      "options": [
+        "Ghana",
+        "Kenya",
+        "Mali",
+        "Ethiopia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Red shukas, beaded necklaces and jumping dances: which East African people?",
+      "options": [
+        "Maasai",
+        "Zulu",
+        "Tuareg",
+        "Berber"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lalibela is famous for eleven churches made how?",
+      "options": [
+        "Carved out of solid rock",
+        "Built from mud bricks",
+        "Woven from bamboo",
+        "Moulded in bronze"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Great Mosque of Djenne in Mali is built mainly from what?",
+      "options": [
+        "Mud",
+        "Marble",
+        "Granite",
+        "Wood"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Great Zimbabwe, which gave the country its name, is known for walls of what?",
+      "options": [
+        "Stone, no mortar",
+        "Baked red brick",
+        "Painted mud",
+        "Carved wood"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Male and female African elephants can both grow tusks.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Egypt lies entirely in Africa.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which part of Egypt sits on the Asian side of the Suez Canal?",
+      "options": [
+        "Sinai",
+        "Siwa",
+        "Faiyum",
+        "Nubia"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Zebras are white animals that all share exactly the same stripe pattern.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Swahili is written today mostly in which script?",
+      "options": [
+        "Latin",
+        "Arabic",
+        "Ge'ez",
+        "Devanagari"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Table Mountain's famous 'tablecloth' is made of what?",
+      "options": [
+        "Cloud",
+        "Snow",
+        "White flowers",
+        "Limestone"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cricketer AB de Villiers, adored by RCB fans, played for which country?",
+      "options": [
+        "South Africa",
+        "Zimbabwe",
+        "Namibia",
+        "Kenya"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kapil Dev hit 175 not out in the 1983 World Cup against which African team?",
+      "options": [
+        "Zimbabwe",
+        "South Africa",
+        "Kenya",
+        "Namibia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which African team stunned everyone by reaching the 2003 cricket World Cup semi-final?",
+      "options": [
+        "Kenya",
+        "Zimbabwe",
+        "Namibia",
+        "South Africa"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India won the first men's T20 World Cup final in 2007 in which African city?",
+      "options": [
+        "Johannesburg",
+        "Durban",
+        "Cape Town",
+        "Harare"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At Giza, the largest pyramid was built for which pharaoh?",
+      "options": [
+        "Khufu",
+        "Tutankhamun",
+        "Ramses II",
+        "Akhenaten"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hieroglyphs were finally decoded with help from which slab, now in the British Museum?",
+      "options": [
+        "Rosetta Stone",
+        "Narmer Palette",
+        "Moabite Stone",
+        "Black Obelisk"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these Egyptian figures by when they ruled",
+      "items": [
+        "Khufu",
+        "Tutankhamun",
+        "Cleopatra",
+        "Saladin"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cairo, home of the Khan el-Khalili bazaar, sits closest to which wonder?",
+      "options": [
+        "Pyramids of Giza",
+        "Abu Simbel",
+        "Valley of the Kings",
+        "Karnak Temple"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Kalahari Desert stretches across most of which country?",
+      "options": [
+        "Botswana",
+        "Kenya",
+        "Angola",
+        "Malawi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What oddity makes the Kalahari less of a 'true' desert than the Namib?",
+      "options": [
+        "It gets more rain",
+        "It has no sand",
+        "It is colder",
+        "It lies by the sea"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "It never rains anywhere in the Sahara.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which African river empties into the Mediterranean?",
+      "options": [
+        "Nile",
+        "Congo",
+        "Orange",
+        "Senegal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "David Livingstone's name is on a town near Victoria Falls. Who greeted him with 'I presume'?",
+      "options": [
+        "Henry Stanley",
+        "Richard Burton",
+        "John Speke",
+        "Mungo Park"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Zambezi flows into which ocean?",
+      "options": [
+        "Indian Ocean",
+        "Atlantic Ocean",
+        "Southern Ocean",
+        "Arctic Ocean"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kariba, one of the biggest man-made lakes on Earth, was made by damming which river?",
+      "options": [
+        "Zambezi",
+        "Nile",
+        "Congo",
+        "Limpopo"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shrinking badly since the 1960s, which lake touches Nigeria, Niger, Cameroon and one country of the same name?",
+      "options": [
+        "Lake Chad",
+        "Lake Malawi",
+        "Lake Volta",
+        "Lake Turkana"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kruger, Serengeti and Masai Mara are all what?",
+      "options": [
+        "Wildlife reserves",
+        "Lakes",
+        "Deserts",
+        "Mountain ranges"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Masai Mara and Serengeti are one ecosystem split by a border. Which two countries?",
+      "options": [
+        "Kenya and Tanzania",
+        "Kenya and Uganda",
+        "Tanzania and Zambia",
+        "Uganda and Rwanda"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An extinct volcano's caldera packed with wildlife, called Ngorongoro, lies in which country?",
+      "options": [
+        "Tanzania",
+        "Kenya",
+        "Ethiopia",
+        "Rwanda"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country did cheetahs come from in September 2022, when eight were flown to Kuno in Madhya Pradesh?",
+      "options": [
+        "Namibia",
+        "Kenya",
+        "Tanzania",
+        "Botswana"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "King Kong is a giant version of which African ape?",
+      "options": [
+        "Gorilla",
+        "Chimpanzee",
+        "Bonobo",
+        "Baboon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bonobos live wild in only one country. Which?",
+      "options": [
+        "DR Congo",
+        "Gabon",
+        "Uganda",
+        "Cameroon"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An adult male mountain gorilla is known by what name, from the colour of his fur?",
+      "options": [
+        "Silverback",
+        "Greycoat",
+        "Whitemane",
+        "Blackback"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A gorilla's diet is mostly meat.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The red liquid that oozes from a hippo's skin is blood.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which lizard-like master of disguise has about half its species living in Madagascar?",
+      "options": [
+        "Chameleon",
+        "Gecko",
+        "Iguana",
+        "Monitor lizard"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Baobab Avenue, the photo every traveller takes at sunset, is in which country?",
+      "options": [
+        "Madagascar",
+        "Senegal",
+        "Botswana",
+        "Kenya"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was the extinct dodo, once found only on Mauritius?",
+      "options": [
+        "A flightless bird",
+        "A giant tortoise",
+        "A fruit bat",
+        "A sea cow"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sega, a lively music and dance style, grew up on which island?",
+      "options": [
+        "Mauritius",
+        "Zanzibar",
+        "Cape Verde",
+        "Canary Islands"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Barefoot singer Cesaria Evora made morna famous. Which islands was she from?",
+      "options": [
+        "Cape Verde",
+        "Comoros",
+        "Seychelles",
+        "Sao Tome"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Raï music, with stars like Khaled of Didi fame, comes from which country?",
+      "options": [
+        "Algeria",
+        "Lebanon",
+        "Egypt",
+        "Turkey"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Umm Kulthum, the 'Star of the East', is a singing legend of which country?",
+      "options": [
+        "Egypt",
+        "Tunisia",
+        "Sudan",
+        "Morocco"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Akon, who sang Chammak Challo for Ra.One, has family roots in which country?",
+      "options": [
+        "Senegal",
+        "Nigeria",
+        "Ghana",
+        "Mali"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bob Marley played at the 1980 independence celebrations of which African country?",
+      "options": [
+        "Zimbabwe",
+        "Ghana",
+        "Kenya",
+        "Angola"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Congo's first prime minister, he became an independence icon with a Moscow university named after him. Who?",
+      "options": [
+        "Patrice Lumumba",
+        "Jomo Kenyatta",
+        "Kwame Nkrumah",
+        "Leopold Senghor"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Egypt's Nasser was a founding figure of a movement with Nehru and Tito. Which?",
+      "options": [
+        "Non-Aligned Movement",
+        "The Commonwealth",
+        "OPEC",
+        "SAARC"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Senegal's first president was also a celebrated poet. Who was he?",
+      "options": [
+        "Leopold Senghor",
+        "Sekou Toure",
+        "Modibo Keita",
+        "Felix Houphouet-Boigny"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "F.W. de Klerk shared the 1993 Nobel Peace Prize with whom?",
+      "options": [
+        "Nelson Mandela",
+        "Desmond Tutu",
+        "Kofi Annan",
+        "Yasser Arafat"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kofi Annan, the UN chief, was from which country?",
+      "options": [
+        "Ghana",
+        "Nigeria",
+        "Egypt",
+        "Senegal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Prime minister Abiy Ahmed won the 2019 Nobel Peace Prize for making peace with which neighbour?",
+      "options": [
+        "Eritrea",
+        "Somalia",
+        "Sudan",
+        "Kenya"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Novelist Chinua Achebe's Things Fall Apart is set among which Nigerian people?",
+      "options": [
+        "Igbo",
+        "Yoruba",
+        "Hausa",
+        "Fulani"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chimamanda Ngozi Adichie gave the talk We Should All Be Feminists. Where is she from?",
+      "options": [
+        "Nigeria",
+        "Kenya",
+        "Ghana",
+        "Uganda"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dates, camels and the Berber new year Yennayer belong mostly to which part of Africa?",
+      "options": [
+        "North Africa",
+        "West Africa",
+        "Southern Africa",
+        "Central Africa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Cross Africa from the Atlantic side: order these capitals from west to east",
+      "items": [
+        "Dakar",
+        "Abuja",
+        "Kampala",
+        "Mogadishu"
+      ],
+      "level": "hard",
+      "labels": [
+        "Westernmost",
+        "Easternmost"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Cape Agulhas, not the Cape of Good Hope, is Africa's southernmost point.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Spain and Morocco are separated by which narrow strait?",
+      "options": [
+        "Gibraltar",
+        "Hormuz",
+        "Bab-el-Mandeb",
+        "Bosphorus"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On clear days you can see Yemen across the Bab-el-Mandeb strait from which country?",
+      "options": [
+        "Djibouti",
+        "Sudan",
+        "Kenya",
+        "Egypt"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shaka was the famous warrior king of which people?",
+      "options": [
+        "Zulu",
+        "Maasai",
+        "Ashanti",
+        "Xhosa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Queen Nzinga resisted the Portuguese in what is now which country?",
+      "options": [
+        "Angola",
+        "Mozambique",
+        "Nigeria",
+        "Ghana"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Egusi soup is thickened with ground seeds from what kind of plant?",
+      "options": [
+        "Melon",
+        "Sunflower",
+        "Mustard",
+        "Lotus"
+      ],
+      "level": "medium"
+    }
+  ]
+}

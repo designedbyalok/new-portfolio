@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import { serve } from '../server'
-import { bank, questionId } from '../src/questions'
+import { questionId } from '../src/questions'
+import { questions } from './bank'
 
 // Opt in on machines that permit listening on a loopback port.
 test.skipIf(!process.env.TEST_SOCKETS && !process.env.TEST_LIVE)('two independent WebSocket clients finish a duel', async()=>{
@@ -22,7 +23,7 @@ test.skipIf(!process.env.TEST_SOCKETS && !process.env.TEST_LIVE)('two independen
       if (state.phase==='play' && state.turn!==answered) {
         answered=state.turn
         const {options} = state.question
-        const key = options.indexOf(bank.find(q=>questionId(q)===questionId(state.question))!.options[0])
+        const key = options.indexOf(questions.find(q=>questionId(q)===questionId(state.question))!.options[0])
         ws.send(JSON.stringify({action:'pick',id:state.id,turn:state.turn,choice:state.me ? (key+1)%4 : key}))
       }
       if(state.phase==='end') last.resolve(state)
@@ -40,7 +41,8 @@ test.skipIf(!process.env.TEST_SOCKETS && !process.env.TEST_LIVE)('two independen
     const [a,b] = await Promise.all([host.last,guest.last])
     expect(a.results).toEqual(b.results)
     expect(new Set(a.results.map(questionId)).size).toBe(5)
-    expect(a.results.every(q=>q.image && q.alt)).toBe(true)
+    // A flags match mixes pictures with written questions. Every picture needs its description.
+    expect(a.results.every(q=>!q.image===!q.alt)).toBe(true)
     expect(a.players.map(p=>p.score)).toEqual([5,0])
     expect(b.players).toEqual(a.players)
   } finally {

@@ -1,0 +1,3590 @@
+{
+  "id": "tennis",
+  "title": "Tennis",
+  "category": "Sports",
+  "color": "#8f7bff",
+  "intro": "Aces, epic finals, Indian heroes and love that means nothing. Ready to serve?",
+  "examples": [
+    [
+      "Which country is Roger Federer from?",
+      "Switzerland"
+    ],
+    [
+      "What colour are the clay courts in Paris?",
+      "Red"
+    ],
+    [
+      "Which sport does Sania Mirza play?",
+      "Tennis"
+    ]
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Tennis",
+    "https://en.wikipedia.org/wiki/Grand_Slam_(tennis)",
+    "https://en.wikipedia.org/wiki/Leander_Paes",
+    "https://www.wimbledon.com/",
+    "https://www.itftennis.com/"
+  ],
+  "keywords": [
+    "tennis",
+    "wimbledon",
+    "grand slam",
+    "federer",
+    "nadal",
+    "sania mirza"
+  ],
+  "cover": "art/tennis.webp",
+  "credit": "Tennis (Fluent Emoji 3D) by Microsoft Corporation (MIT)",
+  "questions": [
+    {
+      "kind": "choice",
+      "prompt": "Strawberries, white clothes and grass stains. Which Grand Slam are you at?",
+      "options": [
+        "Wimbledon",
+        "US Open",
+        "French Open",
+        "Australian Open"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who won 14 French Open singles titles and earned the name King of Clay?",
+      "options": [
+        "Rafael Nadal",
+        "Bjorn Borg",
+        "Gustavo Kuerten",
+        "Novak Djokovic"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian duo was nicknamed the Indian Express?",
+      "options": [
+        "Leander Paes and Mahesh Bhupathi",
+        "Rohan Bopanna and Mahesh Bhupathi",
+        "Vijay and Anand Amritraj",
+        "Leander Paes and Rohan Bopanna"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A racket smash, a chalk row and one yell: You cannot be serious! Who is it?",
+      "options": [
+        "John McEnroe",
+        "Jimmy Connors",
+        "Ilie Nastase",
+        "Andre Agassi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You win a set 6-0. What do fans jokingly say you served?",
+      "options": [
+        "A bagel",
+        "A pancake",
+        "A doughnut",
+        "A pretzel"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which sisters met in the 2017 Australian Open women's final?",
+      "options": [
+        "Serena and Venus Williams",
+        "Karolina and Kristyna Pliskova",
+        "Dinara and Marat Safin",
+        "Mirra and Erika Andreeva"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The score reaches 40-40. What does the umpire call?",
+      "options": [
+        "Deuce",
+        "Advantage",
+        "Let",
+        "Forty-all"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Leander Paes won an Olympic bronze in singles at which Games?",
+      "options": [
+        "Atlanta 1996",
+        "Sydney 2000",
+        "Barcelona 1992",
+        "Athens 2004"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "An underarm serve is illegal in professional tennis.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose autobiography is titled Ace Against Odds?",
+      "options": [
+        "Sania Mirza",
+        "Leander Paes",
+        "Serena Williams",
+        "Maria Sharapova"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the one that is not a Grand Slam.",
+      "options": [
+        "Indian Wells",
+        "US Open",
+        "Wimbledon",
+        "French Open"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which champion ate a little grass off Centre Court after winning Wimbledon in 2011?",
+      "options": [
+        "Novak Djokovic",
+        "Rafael Nadal",
+        "Roger Federer",
+        "Andy Murray"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order the Grand Slams as they come in a normal year",
+      "items": [
+        "Australian Open",
+        "French Open",
+        "Wimbledon",
+        "US Open"
+      ],
+      "level": "easy",
+      "labels": [
+        "First",
+        "Last"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why was tennis's 1977 spaghetti racket banned?",
+      "options": [
+        "Its strings gave wild, unpredictable spin",
+        "It was too heavy for ball kids",
+        "It cracked after one hard serve",
+        "Its frame reflected light"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the 2008 Wimbledon final, who beat Federer as darkness closed in?",
+      "options": [
+        "Rafael Nadal",
+        "Andy Roddick",
+        "Novak Djokovic",
+        "Andy Murray"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A serve lands in and the opponent never touches it. What is it?",
+      "options": [
+        "An ace",
+        "A let",
+        "A volley",
+        "A rally"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Emma Raducanu won the 2021 US Open after starting where?",
+      "options": [
+        "The qualifying rounds",
+        "The top seeding",
+        "The junior draw",
+        "The mixed doubles"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which James Bond film gave Indian player Vijay Amritraj a role?",
+      "options": [
+        "Octopussy",
+        "Moonraker",
+        "Goldfinger",
+        "A View to a Kill"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of the hawk famous for keeping pigeons away from Wimbledon?",
+      "options": [
+        "Rufus",
+        "Rocky",
+        "Archie",
+        "Hamish"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is hit with the back of the hand facing the net?",
+      "options": [
+        "A backhand",
+        "A forehand",
+        "A smash",
+        "A drop serve"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pete Sampras never managed to win which Grand Slam singles title?",
+      "options": [
+        "French Open",
+        "Wimbledon",
+        "US Open",
+        "Australian Open"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which actor played Venus and Serena's father in King Richard?",
+      "options": [
+        "Will Smith",
+        "Denzel Washington",
+        "Idris Elba",
+        "Jamie Foxx"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Isner and Mahut's endless 2010 Wimbledon match was spread over how many days?",
+      "options": [
+        "Three",
+        "Two",
+        "Four",
+        "Five"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a normal tie-break, what is the least number of points needed to win it?",
+      "options": [
+        "7",
+        "6",
+        "8",
+        "9"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which part of a cow has long been used to make natural gut strings?",
+      "options": [
+        "The intestine",
+        "The tail hair",
+        "The hide",
+        "The hoof tendon"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At which Grand Slam would you slide on red clay?",
+      "options": [
+        "French Open",
+        "Wimbledon",
+        "US Open",
+        "Australian Open"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A teenager wins Wimbledon in 2004, beating Serena in the final. Who?",
+      "options": [
+        "Maria Sharapova",
+        "Ana Ivanovic",
+        "Justine Henin",
+        "Martina Hingis"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Roger Federer has two sets of twins.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rohan Bopanna and Aisam-ul-Haq Qureshi were lovingly called what?",
+      "options": [
+        "The Indo-Pak Express",
+        "The Wagah Wonders",
+        "The Border Brothers",
+        "The Lahore Express"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which player's 2009 win ended Nadal's perfect record at the French Open?",
+      "options": [
+        "Robin Soderling",
+        "Juan Martin del Potro",
+        "David Ferrer",
+        "Nikolay Davydenko"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country does Carlos Alcaraz play for?",
+      "options": [
+        "Spain",
+        "Argentina",
+        "Portugal",
+        "Mexico"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In tennis commentary, what is a moonball?",
+      "options": [
+        "A very high, looping shot",
+        "A serve hit at night",
+        "A ball that lands on the net",
+        "A shot hit behind the back"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Honey Deuce, served with melon balls, is the signature drink of which event?",
+      "options": [
+        "US Open",
+        "Wimbledon",
+        "Australian Open",
+        "Monte Carlo Masters"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What links Kuerten in 2001 and a giant heart in Paris?",
+      "options": [
+        "He drew it on the court with his racket",
+        "He wore it on his shorts",
+        "He won it as a trophy",
+        "He painted it on his racket case"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which woman won a Golden Slam in 1988, all four majors plus Olympic gold?",
+      "options": [
+        "Steffi Graf",
+        "Martina Navratilova",
+        "Chris Evert",
+        "Gabriela Sabatini"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tennis balls at the pro level are mostly what colour?",
+      "options": [
+        "Yellow",
+        "White",
+        "Orange",
+        "Pink"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mahesh Bhupathi's 1997 French Open title made history for India. Which event was it?",
+      "options": [
+        "Mixed doubles",
+        "Men's doubles",
+        "Boys' singles",
+        "Men's singles"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Novak Djokovic was disqualified from the 2020 US Open for doing what?",
+      "options": [
+        "Hitting a line judge with a ball",
+        "Swearing at the umpire",
+        "Breaking three rackets",
+        "Leaving court without permission"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Madrid shocked players in 2012 by using clay of which colour?",
+      "options": [
+        "Blue",
+        "Green",
+        "Black",
+        "Purple"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do you call losing a point by missing both serves?",
+      "options": [
+        "Double fault",
+        "Foot fault",
+        "Double let",
+        "Dead serve"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Zendaya plays a tennis star turned coach in which 2024 film?",
+      "options": [
+        "Challengers",
+        "Match Point",
+        "Break Point",
+        "Wimbledon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Andy Murray's 2013 Wimbledon win ended Britain's wait since which men's champion?",
+      "options": [
+        "Fred Perry",
+        "Tim Henman",
+        "Bunny Austin",
+        "Greg Rusedski"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rod Laver Arena is the main court of which tournament?",
+      "options": [
+        "Australian Open",
+        "US Open",
+        "Wimbledon",
+        "Miami Open"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who stunned Serena in the 2015 US Open semi-final, ending her calendar Slam hopes?",
+      "options": [
+        "Roberta Vinci",
+        "Flavia Pennetta",
+        "Simona Halep",
+        "Angelique Kerber"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The French Open is named after Roland Garros. What was he?",
+      "options": [
+        "A pilot",
+        "A tennis champion",
+        "A president",
+        "An architect"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Rafael Nadal plays tennis left-handed but writes with his right hand.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India reached the Davis Cup final in 1974 but gave it up. Against whom?",
+      "options": [
+        "South Africa",
+        "Australia",
+        "Pakistan",
+        "Sweden"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these men by Wimbledon singles titles won",
+      "items": [
+        "Andy Murray",
+        "Boris Becker",
+        "Bjorn Borg",
+        "Pete Sampras",
+        "Roger Federer"
+      ],
+      "level": "hard",
+      "labels": [
+        "Fewest",
+        "Most"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sinner and Djokovic both hit their backhands how?",
+      "options": [
+        "With two hands",
+        "With one hand",
+        "Only as slices",
+        "With the left hand only"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which player wore seven face masks honouring victims of injustice at the 2020 US Open?",
+      "options": [
+        "Naomi Osaka",
+        "Coco Gauff",
+        "Serena Williams",
+        "Sloane Stephens"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Billie Jean King beat Bobby Riggs in 1973. What was the match called?",
+      "options": [
+        "Battle of the Sexes",
+        "Match of the Century",
+        "Rumble on the Court",
+        "The Houston Showdown"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The ball clips the net on a serve and lands in the right box. What happens?",
+      "options": [
+        "The serve is replayed",
+        "The server loses the point",
+        "The server wins the point",
+        "It counts as a fault"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sumit Nagal took the opening set off which legend at the 2019 US Open?",
+      "options": [
+        "Roger Federer",
+        "Rafael Nadal",
+        "Novak Djokovic",
+        "Andy Murray"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A little green crocodile on a polo shirt points to which French tennis star?",
+      "options": [
+        "Rene Lacoste",
+        "Yannick Noah",
+        "Jean Borotra",
+        "Henri Cochet"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who sat crying and holding hands with Federer at his 2022 farewell?",
+      "options": [
+        "Rafael Nadal",
+        "Novak Djokovic",
+        "Andy Murray",
+        "Stan Wawrinka"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At what point must players change ends in a set?",
+      "options": [
+        "After every odd game",
+        "After every game",
+        "After every even game",
+        "Only at 3-3"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was unusual about the 2007 Battle of Surfaces between Federer and Nadal?",
+      "options": [
+        "Half the court was grass, half clay",
+        "It was played on ice",
+        "It was on a ship's deck",
+        "They swapped rackets each set"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Grand Slam final did Sania Mirza play in her farewell Slam, in 2023?",
+      "options": [
+        "Australian Open mixed doubles",
+        "Wimbledon women's doubles",
+        "US Open mixed doubles",
+        "French Open women's doubles"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Andre Agassi admitted wearing what during the 1990 French Open final?",
+      "options": [
+        "A wig",
+        "Lucky socks",
+        "A knee brace",
+        "A fake moustache"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many players are on court in a doubles match?",
+      "options": [
+        "Four",
+        "Two",
+        "Three",
+        "Six"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which fruit sits on top of the Wimbledon men's singles trophy?",
+      "options": [
+        "A pineapple",
+        "A strawberry",
+        "An apple",
+        "A pear"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ash Barty took a break from tennis to play which sport professionally?",
+      "options": [
+        "Cricket",
+        "Football",
+        "Basketball",
+        "Golf"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chasing the title as a wild card, who won Wimbledon in 2001?",
+      "options": [
+        "Goran Ivanisevic",
+        "Pat Rafter",
+        "Tim Henman",
+        "Richard Krajicek"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "At the US Open, a men's singles match is best of three sets.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country does Iga Swiatek play for?",
+      "options": [
+        "Poland",
+        "Czech Republic",
+        "Croatia",
+        "Ukraine"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did fans rename Henman Hill when a Scottish player took over their hopes?",
+      "options": [
+        "Murray Mound",
+        "Andy's Attic",
+        "Scotland Slope",
+        "Braveheart Bank"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two-time Wimbledon semi-finalist in 1960 and 1961. Which Indian was he?",
+      "options": [
+        "Ramanathan Krishnan",
+        "Vijay Amritraj",
+        "Jaidip Mukerjea",
+        "Premjit Lall"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which shot is always hit before the ball bounces?",
+      "options": [
+        "Volley",
+        "Half-volley",
+        "Groundstroke",
+        "Drop serve"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which tennis star is married to Steffi Graf?",
+      "options": [
+        "Andre Agassi",
+        "Boris Becker",
+        "Pete Sampras",
+        "Michael Stich"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sania Mirza's hat-trick of women's doubles Slams came with which partner?",
+      "options": [
+        "Martina Hingis",
+        "Cara Black",
+        "Bethanie Mattek-Sands",
+        "Elena Vesnina"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which player had two championship points on serve but lost the 2019 Wimbledon final?",
+      "options": [
+        "Roger Federer",
+        "Novak Djokovic",
+        "Rafael Nadal",
+        "Kevin Anderson"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A shot hit between your own legs is called what?",
+      "options": [
+        "A tweener",
+        "A nutmeg",
+        "A moonball",
+        "A dinker"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which event pits Team Europe in blue against Team World in red?",
+      "options": [
+        "Laver Cup",
+        "Davis Cup",
+        "United Cup",
+        "Hopman Cup"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Players slip a tiny rubber piece between their strings. What does it reduce?",
+      "options": [
+        "Vibration",
+        "Ball speed",
+        "String tension",
+        "Sweat"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Michael Chang famously served underarm to which rival at the 1989 French Open?",
+      "options": [
+        "Ivan Lendl",
+        "Stefan Edberg",
+        "Boris Becker",
+        "Mats Wilander"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these champions by their first Wimbledon singles title",
+      "items": [
+        "Billie Jean King",
+        "Martina Navratilova",
+        "Steffi Graf",
+        "Venus Williams",
+        "Petra Kvitova"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Players and umpires can call one Grand Slam official to court to settle a rules row. Who?",
+      "options": [
+        "The referee or supervisor",
+        "The head ball kid",
+        "The tournament director",
+        "The stringer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Novak Djokovic plays for which country?",
+      "options": [
+        "Serbia",
+        "Croatia",
+        "Slovenia",
+        "Bulgaria"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian became the oldest first-time doubles world No. 1, at 43?",
+      "options": [
+        "Rohan Bopanna",
+        "Leander Paes",
+        "Mahesh Bhupathi",
+        "Divij Sharan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Naomi Osaka beat Serena in the 2018 US Open final. What was Osaka's place in history?",
+      "options": [
+        "First Japanese Grand Slam singles champion",
+        "First teenager to win it",
+        "First qualifier to win it",
+        "First left-hander to win it"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The US Open has been played on grass, clay and hard courts.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Odd one out by the hand they play with",
+      "options": [
+        "Pete Sampras",
+        "Rafael Nadal",
+        "John McEnroe",
+        "Goran Ivanisevic"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which part of the racket do you hold?",
+      "options": [
+        "Grip",
+        "Throat",
+        "Sweet spot",
+        "Head"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did Nadal always line up neatly in front of his chair?",
+      "options": [
+        "Water bottles",
+        "Spare rackets",
+        "Wristbands",
+        "Bananas"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who was 17 and unseeded when he won Wimbledon in 1985?",
+      "options": [
+        "Boris Becker",
+        "Stefan Edberg",
+        "Mats Wilander",
+        "Pat Cash"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Coco Gauff's shock 2019 Wimbledon debut began by beating which idol of hers?",
+      "options": [
+        "Venus Williams",
+        "Serena Williams",
+        "Maria Sharapova",
+        "Simona Halep"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Break Point series on Zee5 tells the story of which partnership?",
+      "options": [
+        "Paes and Bhupathi",
+        "Sania and Hingis",
+        "Bopanna and Qureshi",
+        "The Amritraj brothers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Slam happens in New York?",
+      "options": [
+        "US Open",
+        "Wimbledon",
+        "Australian Open",
+        "French Open"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jannik Sinner was a junior champion in which winter sport?",
+      "options": [
+        "Skiing",
+        "Ice hockey",
+        "Figure skating",
+        "Snowboarding"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At 6-6 in the final set, a Grand Slam tie-break since 2022 is first to how many?",
+      "options": [
+        "10",
+        "7",
+        "12",
+        "15"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is a golden set?",
+      "options": [
+        "Winning a set without losing a point",
+        "Winning a set with only aces",
+        "Winning a set in a final",
+        "Winning a set 7-6"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country's flag did Li Na represent as a two-time Slam champion?",
+      "options": [
+        "China",
+        "Japan",
+        "South Korea",
+        "Taiwan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Czech star Jana Novotna cried on whose shoulder after losing the 1993 final?",
+      "options": [
+        "The Duchess of Kent",
+        "Princess Diana",
+        "Queen Elizabeth II",
+        "Steffi Graf"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the long hit exchange between two players called?",
+      "options": [
+        "A rally",
+        "A set",
+        "A let",
+        "A break"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A left-hander wins two calendar Grand Slams, in 1962 and 1969. Name him.",
+      "options": [
+        "Rod Laver",
+        "Ken Rosewall",
+        "John Newcombe",
+        "Roy Emerson"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hawk-Eye reviews showed fans a cartoon version of what?",
+      "options": [
+        "Where the ball landed",
+        "The serve speed",
+        "The player's footwork",
+        "The net height"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pune hosted India's ATP event from 2018. Which city hosted it before that?",
+      "options": [
+        "Chennai",
+        "Mumbai",
+        "Bengaluru",
+        "Kolkata"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who beat Federer in the final of the 2009 US Open at just 20?",
+      "options": [
+        "Juan Martin del Potro",
+        "Marin Cilic",
+        "Novak Djokovic",
+        "Andy Murray"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which event gave Serena the catsuit controversy of 2018?",
+      "options": [
+        "French Open",
+        "Wimbledon",
+        "US Open",
+        "Australian Open"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Clay courts usually make the ball do what?",
+      "options": [
+        "Slow down and bounce higher",
+        "Speed up and stay low",
+        "Skid without bouncing",
+        "Change colour"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A player who touches the net during a live point loses that point.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Swiss star, one-handed backhand, checked shorts at Paris 2015. Who won the title?",
+      "options": [
+        "Stan Wawrinka",
+        "Roger Federer",
+        "Dominic Thiem",
+        "Richard Gasquet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which former No. 1 launched a sweets brand called Sugarpova?",
+      "options": [
+        "Maria Sharapova",
+        "Anna Kournikova",
+        "Elena Dementieva",
+        "Svetlana Kuznetsova"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Carlos Alcaraz saved how many championship points to beat Sinner in the 2025 French Open final?",
+      "options": [
+        "Three",
+        "One",
+        "Two",
+        "Five"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "New balls, please! Who makes that famous call?",
+      "options": [
+        "The chair umpire",
+        "The server",
+        "A ball kid",
+        "The crowd"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Leander Paes's father Vece won an Olympic medal for India in which sport?",
+      "options": [
+        "Hockey",
+        "Football",
+        "Wrestling",
+        "Athletics"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The point after deuce goes to the server. What is the score called?",
+      "options": [
+        "Advantage",
+        "Game point up",
+        "Extra",
+        "Forty plus"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Uncle Toni coached which champion from childhood?",
+      "options": [
+        "Rafael Nadal",
+        "Carlos Moya",
+        "David Ferrer",
+        "Carlos Alcaraz"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What links Sania Mirza, Bruno Soares and New York in 2014?",
+      "options": [
+        "A US Open mixed doubles title",
+        "A US Open final defeat",
+        "An exhibition for charity",
+        "A shared coach"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Holding all four Slams at once, across 2002 and 2003, was given what name?",
+      "options": [
+        "Serena Slam",
+        "Sister Slam",
+        "Super Slam",
+        "Williams Grand Tour"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A set ends 7-6. How was it decided?",
+      "options": [
+        "By a tie-break",
+        "By a coin toss",
+        "By sudden death at 5-5",
+        "By umpire's vote"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did Wimbledon stop using on court in 2025, after well over a century?",
+      "options": [
+        "Human line judges",
+        "Ball boys and girls",
+        "Wooden chairs",
+        "Grass on outside courts"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Boris Becker once claimed Andre Agassi gave away his serve direction with which habit?",
+      "options": [
+        "Sticking out his tongue",
+        "Blinking",
+        "Bouncing the ball twice",
+        "Tugging his cap"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An unseeded woman had never won Wimbledon until 2023. Who did it?",
+      "options": [
+        "Marketa Vondrousova",
+        "Barbora Krejcikova",
+        "Elena Rybakina",
+        "Ons Jabeur"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Leander Paes won Wimbledon and Australian Open mixed titles in 2003 with which legend?",
+      "options": [
+        "Martina Navratilova",
+        "Martina Hingis",
+        "Lindsay Davenport",
+        "Cara Black"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Slam makes players wear almost all white?",
+      "options": [
+        "Wimbledon",
+        "US Open",
+        "French Open",
+        "Australian Open"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Roger Federer's only Olympic gold medal came in which event?",
+      "options": [
+        "Men's doubles",
+        "Men's singles",
+        "Mixed doubles",
+        "Team event"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Jimmy Connors and Chris Evert were engaged to each other in the 1970s.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Novak Djokovic credited a mid-career leap to cutting out what from his diet?",
+      "options": [
+        "Gluten",
+        "Salt",
+        "Red meat",
+        "Coffee"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What fuzzy material covers a tennis ball?",
+      "options": [
+        "Felt",
+        "Suede",
+        "Velvet",
+        "Fleece"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Arrange these scores in the order a server would reach them",
+      "items": [
+        "15-0",
+        "30-0",
+        "30-15",
+        "40-15"
+      ],
+      "level": "hard",
+      "labels": [
+        "First",
+        "Last"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Billie Jean King is honoured by a women's team event. What was it called earlier?",
+      "options": [
+        "Fed Cup",
+        "Wightman Cup",
+        "Hopman Cup",
+        "Davis Cup"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Swiss star made the number 8 special by winning that many Wimbledon singles titles?",
+      "options": [
+        "Roger Federer",
+        "Stan Wawrinka",
+        "Marc Rosset",
+        "Martina Hingis"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 2012 Australian Open men's final lasted nearly six hours. Who beat Nadal?",
+      "options": [
+        "Novak Djokovic",
+        "Roger Federer",
+        "Andy Murray",
+        "Stan Wawrinka"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India reached the 1987 Davis Cup final and lost to which country?",
+      "options": [
+        "Sweden",
+        "Australia",
+        "West Germany",
+        "United States"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian beat then-seeded Alexander Bublik at the 2024 Australian Open?",
+      "options": [
+        "Sumit Nagal",
+        "Yuki Bhambri",
+        "Ramkumar Ramanathan",
+        "Prajnesh Gunneswaran"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out: three are shots, one is a surface",
+      "options": [
+        "Clay",
+        "Lob",
+        "Slice",
+        "Smash"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kim Clijsters had her toddler on court after winning which 2009 Slam?",
+      "options": [
+        "US Open",
+        "Wimbledon",
+        "French Open",
+        "Australian Open"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why did Rod Laver miss many Slams in the middle of the 1960s?",
+      "options": [
+        "He had turned professional",
+        "He joined the army",
+        "He broke his arm",
+        "He switched to golf"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Yellow balls first appeared at Wimbledon in the 1980s. Why had tennis moved to yellow?",
+      "options": [
+        "Easier to see on television",
+        "Cheaper to dye",
+        "Lasted longer on grass",
+        "Matched the trophy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose 2009 French Open win completed his set of all four majors?",
+      "options": [
+        "Roger Federer",
+        "Rafael Nadal",
+        "Novak Djokovic",
+        "Andre Agassi"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country does Coco Gauff represent?",
+      "options": [
+        "United States",
+        "Canada",
+        "Great Britain",
+        "Jamaica"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before Sania, which Indian woman won a main-draw singles match at a Grand Slam in 1998?",
+      "options": [
+        "Nirupama Vaidyanathan",
+        "Ankita Raina",
+        "Manisha Malhotra",
+        "Rushmi Chakravarthi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Down two sets to love in Melbourne in 2022, Nadal came back to beat whom?",
+      "options": [
+        "Daniil Medvedev",
+        "Stefanos Tsitsipas",
+        "Matteo Berrettini",
+        "Alexander Zverev"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Breaking serve means what?",
+      "options": [
+        "Winning a game the opponent served",
+        "Cracking a racket on serve",
+        "Pausing before serving",
+        "Serving two faults in a row"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A left-handed Spaniard with a sleeveless top and pirate shorts, 2005. Who?",
+      "options": [
+        "Rafael Nadal",
+        "Feliciano Lopez",
+        "Fernando Verdasco",
+        "Albert Costa"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which venue staged Billie Jean King's 1973 match against Bobby Riggs?",
+      "options": [
+        "Houston Astrodome",
+        "Madison Square Garden",
+        "Caesars Palace",
+        "Centre Court"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pete Sampras's 14th and last major came by beating which old rival?",
+      "options": [
+        "Andre Agassi",
+        "Jim Courier",
+        "Michael Chang",
+        "Pat Rafter"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The French Open's Coupe des Mousquetaires honours four of what?",
+      "options": [
+        "French tennis champions",
+        "Characters by Dumas",
+        "War generals",
+        "Parisian architects"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "At Wimbledon, balls are kept in refrigerated containers before use.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these would you stand behind to serve?",
+      "options": [
+        "Baseline",
+        "Service line",
+        "Net post",
+        "Singles sideline"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which player's 2022 retirement came while she was world No. 1, aged 25?",
+      "options": [
+        "Ash Barty",
+        "Naomi Osaka",
+        "Simona Halep",
+        "Garbine Muguruza"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Bollywood actor and former Miss Universe is married to Mahesh Bhupathi?",
+      "options": [
+        "Lara Dutta",
+        "Sushmita Sen",
+        "Dia Mirza",
+        "Celina Jaitly"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Wimbledon tradition of lining up overnight for tickets is known simply as what?",
+      "options": [
+        "The Queue",
+        "The Line",
+        "The Camp",
+        "The Wait"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Australian Open courts are mostly which colour?",
+      "options": [
+        "Blue",
+        "Red",
+        "Green",
+        "Purple"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Marathon rivals Borg and McEnroe played a legendary 34-point tie-break at which event?",
+      "options": [
+        "Wimbledon 1980",
+        "US Open 1981",
+        "French Open 1979",
+        "Wimbledon 1981"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did Jim Courier famously do after winning in Melbourne in 1992?",
+      "options": [
+        "Jumped into the Yarra River",
+        "Climbed the umpire's chair",
+        "Shaved his head",
+        "Drove a tram home"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A player says challenge. What are they asking for?",
+      "options": [
+        "An electronic check of a line call",
+        "A new opponent",
+        "A medical timeout",
+        "A change of umpire"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Belgian with a gorgeous one-handed backhand won four French Opens?",
+      "options": [
+        "Justine Henin",
+        "Kim Clijsters",
+        "Elise Mertens",
+        "Yanina Wickmayer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Naomi Osaka did what at the Tokyo Olympics opening ceremony?",
+      "options": [
+        "Lit the cauldron",
+        "Sang the anthem",
+        "Carried the US flag",
+        "Read the athletes' oath"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A walkover means a player advances how?",
+      "options": [
+        "The opponent withdrew before the match",
+        "By winning in straight sets",
+        "By a coin toss",
+        "By beating a wild card"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these men by when they first won a Grand Slam singles title",
+      "items": [
+        "Pete Sampras",
+        "Roger Federer",
+        "Rafael Nadal",
+        "Novak Djokovic",
+        "Carlos Alcaraz"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many bounces are you allowed on your side before you must return the ball?",
+      "options": [
+        "One",
+        "Two",
+        "Zero",
+        "Three"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Come on! is common, but who made a loud C'mon with a cap turned backwards his trademark?",
+      "options": [
+        "Lleyton Hewitt",
+        "Pat Rafter",
+        "Mark Philippoussis",
+        "Nick Kyrgios"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Leander Paes won his 2012 Australian Open doubles title with which Czech?",
+      "options": [
+        "Radek Stepanek",
+        "Tomas Berdych",
+        "Lukas Dlouhy",
+        "Martin Damm"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Marat Safin and Dinara Safina, both former No. 1s, are related how?",
+      "options": [
+        "Brother and sister",
+        "Cousins",
+        "Father and daughter",
+        "Husband and wife"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The US Open's main stadium honours which 1968 champion?",
+      "options": [
+        "Arthur Ashe",
+        "Jimmy Connors",
+        "Louis Armstrong",
+        "Stan Smith"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Djokovic, Nadal and Federer together are called what?",
+      "options": [
+        "The Big Three",
+        "The Three Kings Tour",
+        "The Trinity Cup",
+        "The Golden Trio"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hitting a ball with a lot of forward rotation is called what?",
+      "options": [
+        "Topspin",
+        "Backspin",
+        "Sidespin",
+        "Slice"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Topspin makes the ball float longer than a flat shot at the same speed.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who beat Serena in the third round of the 2022 US Open, her final match?",
+      "options": [
+        "Ajla Tomljanovic",
+        "Anett Kontaveit",
+        "Danka Kovinic",
+        "Harmony Tan"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 2004 rom-com sees a fading British player fall for an American star?",
+      "options": [
+        "Wimbledon",
+        "Match Point",
+        "Notting Hill",
+        "Challengers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Djokovic beat which rising star to win Olympic gold at Paris 2024?",
+      "options": [
+        "Carlos Alcaraz",
+        "Jannik Sinner",
+        "Lorenzo Musetti",
+        "Holger Rune"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A trophy shaped like a plate, the Venus Rosewater Dish, goes to whom?",
+      "options": [
+        "Wimbledon women's singles champion",
+        "US Open women's champion",
+        "French Open junior champion",
+        "Wimbledon men's runner-up"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which stringing choice generally gives a player more power?",
+      "options": [
+        "Lower tension",
+        "Higher tension",
+        "Double knots",
+        "Wet strings"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Paes and Bhupathi reached all four Grand Slam men's doubles finals in which famous year?",
+      "options": [
+        "1999",
+        "1996",
+        "2003",
+        "2008"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which tennis star's family ran a pizza restaurant at a Serbian ski resort?",
+      "options": [
+        "Novak Djokovic",
+        "Ana Ivanovic",
+        "Jelena Jankovic",
+        "Janko Tipsarevic"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Spanish teenager, US Open champion, world No. 1 at 19. Who made that leap in 2022?",
+      "options": [
+        "Carlos Alcaraz",
+        "Rafael Nadal",
+        "Alejandro Davidovich Fokina",
+        "Juan Carlos Ferrero"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In doubles, the strips on each side of the court are used too. What are they called?",
+      "options": [
+        "Tramlines",
+        "Crease lines",
+        "Gutters",
+        "Touchlines"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Winning Indian Wells and Miami back to back is called what?",
+      "options": [
+        "Sunshine Double",
+        "Desert Double",
+        "American Double",
+        "Spring Slam"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Slam changed surface from grass to hard courts in 1988?",
+      "options": [
+        "Australian Open",
+        "US Open",
+        "French Open",
+        "Wimbledon"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ana Ivanovic trained as a child in Belgrade in what kind of unusual place?",
+      "options": [
+        "A drained swimming pool",
+        "An old bus depot",
+        "A church hall",
+        "A frozen lake"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Yuki Bhambri won which junior Slam singles title in 2009?",
+      "options": [
+        "Australian Open",
+        "Wimbledon",
+        "French Open",
+        "US Open"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wimbledon paid equal prize money to men and women from 2007. Who had pushed for it publicly?",
+      "options": [
+        "Venus Williams",
+        "Anna Kournikova",
+        "Martina Hingis",
+        "Justine Henin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A wild card gets a player what?",
+      "options": [
+        "Direct entry to a draw",
+        "An extra challenge",
+        "A free tie-break point",
+        "A first-round bye"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which superstar's logo RF became a cap seen in stands worldwide?",
+      "options": [
+        "Roger Federer",
+        "Rafael Nadal",
+        "Richard Gasquet",
+        "Robin Soderling"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Asian Games singles gold did Somdev Devvarman win for India?",
+      "options": [
+        "Guangzhou 2010",
+        "Doha 2006",
+        "Incheon 2014",
+        "Busan 2002"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why did Djokovic miss the 2022 Australian Open?",
+      "options": [
+        "His visa was cancelled",
+        "He broke his ankle",
+        "He overslept",
+        "He was serving a doping ban"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Martina Navratilova holds the record of nine singles titles at which Slam?",
+      "options": [
+        "Wimbledon",
+        "US Open",
+        "French Open",
+        "Australian Open"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A love game means the loser failed to score a single point in that game.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Slam is played closest to the Eiffel Tower?",
+      "options": [
+        "French Open",
+        "Wimbledon",
+        "US Open",
+        "Australian Open"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Li Na thanked her agent for making her rich in a hilarious speech after which win?",
+      "options": [
+        "2014 Australian Open",
+        "2011 French Open",
+        "2013 Wimbledon",
+        "2011 Australian Open"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Federer and his wife Mirka got together while both competing at which Olympics?",
+      "options": [
+        "Sydney 2000",
+        "Athens 2004",
+        "Beijing 2008",
+        "Atlanta 1996"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How is a breadstick score written?",
+      "options": [
+        "6-1",
+        "6-0",
+        "6-2",
+        "7-5"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Andre Agassi skipped which Slam for several years, partly over its dress code?",
+      "options": [
+        "Wimbledon",
+        "US Open",
+        "French Open",
+        "Australian Open"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Name the Slam where players and umpires can check a mark left by the ball.",
+      "options": [
+        "French Open",
+        "US Open",
+        "Wimbledon",
+        "Australian Open"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Players love stuffing which Slam's green and purple towels into their bags as souvenirs?",
+      "options": [
+        "Wimbledon",
+        "US Open",
+        "French Open",
+        "Australian Open"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Emma Stone wore big glasses and wooden-racket whites in 2017 to play which tennis pioneer?",
+      "options": [
+        "Billie Jean King",
+        "Margaret Court",
+        "Chris Evert",
+        "Rosie Casals"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Canadian teenager lost the 2021 US Open final to Emma Raducanu?",
+      "options": [
+        "Leylah Fernandez",
+        "Bianca Andreescu",
+        "Eugenie Bouchard",
+        "Rebecca Marino"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is Nadal's academy island home, famous for beaches and clay courts?",
+      "options": [
+        "Mallorca",
+        "Ibiza",
+        "Tenerife",
+        "Sicily"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In men's Slams, how many sets must you win to take the match?",
+      "options": [
+        "Three",
+        "Two",
+        "Four",
+        "Five"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ramesh Krishnan upset which world No. 1 at the 1989 Australian Open?",
+      "options": [
+        "Mats Wilander",
+        "Ivan Lendl",
+        "Stefan Edberg",
+        "Boris Becker"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Roger Federer was given which farm animal after his first Wimbledon win?",
+      "options": [
+        "A cow",
+        "A goat",
+        "A horse",
+        "A sheep"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What links Andy Roddick, Milos Raonic and John Isner?",
+      "options": [
+        "Huge serves",
+        "Left-handed play",
+        "One-handed backhands",
+        "French Open titles"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A serve that lands on the line is out.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Czech star won Wimbledon twice with a big left-handed game and shouts of Pojd?",
+      "options": [
+        "Petra Kvitova",
+        "Karolina Pliskova",
+        "Barbora Krejcikova",
+        "Lucie Safarova"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who beat a worn-out Nadal in the 2008 Chennai Open final, losing just one game?",
+      "options": [
+        "Mikhail Youzhny",
+        "Carlos Moya",
+        "Marin Cilic",
+        "Xavier Malisse"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ons Jabeur carries which cheerful nickname at home in Tunisia?",
+      "options": [
+        "Minister of Happiness",
+        "Queen of Smiles",
+        "Princess of Clay",
+        "Captain Sunshine"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Polyester strings changed modern tennis mainly by helping players add what?",
+      "options": [
+        "Spin",
+        "Colour",
+        "Weight",
+        "Silence"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was the final-set score when Isner finally beat Mahut in 2010?",
+      "options": [
+        "70-68",
+        "59-57",
+        "68-66",
+        "50-48"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Iga Swiatek won the 2025 Wimbledon final by what startling score?",
+      "options": [
+        "6-0, 6-0",
+        "6-0, 6-1",
+        "6-1, 6-0",
+        "6-2, 6-0"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian city is Sania Mirza most closely linked with?",
+      "options": [
+        "Hyderabad",
+        "Bengaluru",
+        "Pune",
+        "Lucknow"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Agassi's memoir shocked fans by saying he felt what about tennis?",
+      "options": [
+        "He hated it",
+        "He found it too easy",
+        "He never understood scoring",
+        "He preferred doubles"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which French showman is famous for leaping, sliding trick shots and married Elina Svitolina?",
+      "options": [
+        "Gael Monfils",
+        "Jo-Wilfried Tsonga",
+        "Richard Gasquet",
+        "Gilles Simon"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tennis returned as a full Olympic medal sport in which Games?",
+      "options": [
+        "Seoul 1988",
+        "Los Angeles 1984",
+        "Barcelona 1992",
+        "Moscow 1980"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tim Henman and Greg Rusedski carried the hopes of which country in the 1990s?",
+      "options": [
+        "Great Britain",
+        "Australia",
+        "South Africa",
+        "Ireland"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these Indians by when they first won a Grand Slam title",
+      "items": [
+        "Mahesh Bhupathi",
+        "Leander Paes",
+        "Sania Mirza",
+        "Rohan Bopanna"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which part of the court is called no man's land?",
+      "options": [
+        "Between the baseline and service line",
+        "Right at the net",
+        "Behind the baseline",
+        "Outside the tramlines"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which identical American twins ruled men's doubles and celebrated with chest bumps?",
+      "options": [
+        "Bob and Mike Bryan",
+        "Luke and Murphy Jensen",
+        "Tim and Tom Gullikson",
+        "John and Patrick McEnroe"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rohan Bopanna won his first Slam, the 2017 French Open mixed title, with a player from where?",
+      "options": [
+        "Canada",
+        "Australia",
+        "Czech Republic",
+        "Hungary"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ice-cool, headband, five straight Wimbledon titles, retired at 26. Who?",
+      "options": [
+        "Bjorn Borg",
+        "Mats Wilander",
+        "Stefan Edberg",
+        "Guillermo Vilas"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which shot do you play when an opponent rushes the net and you send it high over them?",
+      "options": [
+        "Lob",
+        "Drop shot",
+        "Slice serve",
+        "Block"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which German finally won his first Grand Slam at the 2026 French Open?",
+      "options": [
+        "Alexander Zverev",
+        "Jan-Lennard Struff",
+        "Daniel Altmaier",
+        "Tommy Haas"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Aryna Sabalenka has which animal tattooed on her forearm?",
+      "options": [
+        "A tiger",
+        "A wolf",
+        "An eagle",
+        "A snake"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Matthew Ebden won the 2024 Australian Open men's doubles alongside which Indian?",
+      "options": [
+        "Rohan Bopanna",
+        "Yuki Bhambri",
+        "Divij Sharan",
+        "N. Sriram Balaji"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which nation is home to Margaret Court, Pat Cash and Lleyton Hewitt?",
+      "options": [
+        "Australia",
+        "New Zealand",
+        "South Africa",
+        "Great Britain"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A two-handed backhand gives a player less reach than a one-handed one.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sports fans called The Fanatics turn up in loud green and gold to cheer players from where?",
+      "options": [
+        "Australia",
+        "Brazil",
+        "Ireland",
+        "South Africa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these famous comebacks by year",
+      "items": [
+        "Agassi wins the French Open",
+        "Capriati wins in Melbourne",
+        "Clijsters wins as a mother",
+        "Federer wins in Melbourne at 35"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which women's champion of the 1970s and 80s was the great friend and rival of Navratilova?",
+      "options": [
+        "Chris Evert",
+        "Billie Jean King",
+        "Tracy Austin",
+        "Virginia Wade"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A return that rolls over the net tape and drops in is called a what?",
+      "options": [
+        "Net cord",
+        "Net ball foul",
+        "Foot fault",
+        "Dead let"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before each Slam, the draw ceremony decides what?",
+      "options": [
+        "Who plays whom",
+        "Which ball is used",
+        "Who umpires the final",
+        "The colour of kits"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Soft, clever tactics beat favourite Jimmy Connors in the 1975 Wimbledon final. Who used them?",
+      "options": [
+        "Arthur Ashe",
+        "Ken Rosewall",
+        "John Newcombe",
+        "Bjorn Borg"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Kazakhstan star became the 2026 US Open women's champion?",
+      "options": [
+        "Elena Rybakina",
+        "Yulia Putintseva",
+        "Yaroslava Shvedova",
+        "Zarina Diyas"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Serena and Venus never lost a Grand Slam women's doubles final they played together.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nick Kyrgios played his 2022 Wimbledon final against whom?",
+      "options": [
+        "Novak Djokovic",
+        "Rafael Nadal",
+        "Cameron Norrie",
+        "Matteo Berrettini"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How do you win a set from 5-5 without a tie-break?",
+      "options": [
+        "7-5",
+        "6-5",
+        "8-5",
+        "7-6"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why do players on clay whack their shoes with a racket?",
+      "options": [
+        "To knock out the clay",
+        "To warn the server",
+        "To test the strings",
+        "To ask for new shoes"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Russian denied Djokovic a calendar Grand Slam in the 2021 US Open final?",
+      "options": [
+        "Daniil Medvedev",
+        "Andrey Rublev",
+        "Karen Khachanov",
+        "Aslan Karatsev"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 2017 a Slam winner revealed she had been about eight weeks pregnant while playing. Who?",
+      "options": [
+        "Serena Williams",
+        "Victoria Azarenka",
+        "Kim Clijsters",
+        "Elina Svitolina"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a tie-break, what is a mini-break?",
+      "options": [
+        "Winning a point on the rival's serve",
+        "A short toilet break",
+        "A rest at 3-3",
+        "A crack in the frame"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The city hosting the Australian Open is which one?",
+      "options": [
+        "Melbourne",
+        "Sydney",
+        "Brisbane",
+        "Perth"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Djokovic, Federer and Sania in one fast-paced Asian league from 2014. What was it called?",
+      "options": [
+        "International Premier Tennis League",
+        "World Team Tennis",
+        "Champions Tennis League",
+        "Tennis Premier League"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which woman won the 2025 Australian Open for her first Slam at 29?",
+      "options": [
+        "Madison Keys",
+        "Jessica Pegula",
+        "Danielle Collins",
+        "Emma Navarro"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which serve jumps up high after bouncing and is a popular safe second serve?",
+      "options": [
+        "Kick serve",
+        "Flat serve",
+        "Body serve",
+        "Slice serve"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Grand Slam did Andre Agassi win first?",
+      "options": [
+        "Wimbledon",
+        "US Open",
+        "French Open",
+        "Australian Open"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the V-shaped open part of the racket just above the handle called?",
+      "options": [
+        "Throat",
+        "Bumper",
+        "Butt cap",
+        "Beam"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nadal won the French Open on his very first visit. How old was he by the final?",
+      "options": [
+        "19",
+        "17",
+        "21",
+        "23"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In doubles, what is the Australian formation?",
+      "options": [
+        "Server's partner stands on the same side as the server",
+        "All four players stay at the baseline",
+        "Both receivers stand at the net",
+        "The server serves from the tramline"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A former Wimbledon champion coached Djokovic until early 2024. Who?",
+      "options": [
+        "Goran Ivanisevic",
+        "Pat Cash",
+        "Michael Stich",
+        "Richard Krajicek"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which former great rival became Djokovic's coach in November 2024?",
+      "options": [
+        "Andy Murray",
+        "Andy Roddick",
+        "Stan Wawrinka",
+        "Marin Cilic"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which shot barely clears the net and dies on the other side?",
+      "options": [
+        "Drop shot",
+        "Topspin lob",
+        "Passing shot",
+        "Moonball"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Court Suzanne-Lenglen, named after a 1920s star, is a stadium at which venue?",
+      "options": [
+        "Roland Garros",
+        "Flushing Meadows",
+        "Foro Italico",
+        "Melbourne Park"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Swede won the French Open at 17 in 1982 as an unseeded player?",
+      "options": [
+        "Mats Wilander",
+        "Stefan Edberg",
+        "Joakim Nystrom",
+        "Henrik Sundstrom"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A Wimbledon men's final has never been played on a Monday, whatever the rain did.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Aggressive net play straight after your own serve is known as what?",
+      "options": [
+        "Serve and volley",
+        "Chip and charge",
+        "Counterpunching",
+        "Moonballing"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these is a tennis score that cannot happen in a normal game?",
+      "options": [
+        "45-30",
+        "40-30",
+        "15-40",
+        "30-30"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "SABR, the cheeky half-volley return charge of 2015, belonged to whom?",
+      "options": [
+        "Roger Federer",
+        "Novak Djokovic",
+        "Nick Kyrgios",
+        "Gael Monfils"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Croatian won the 2014 US Open by beating Kei Nishikori?",
+      "options": [
+        "Marin Cilic",
+        "Ivo Karlovic",
+        "Borna Coric",
+        "Mario Ancic"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Unseeded, just 20 and hitting winners at everything, who won the 2017 French Open?",
+      "options": [
+        "Jelena Ostapenko",
+        "Sloane Stephens",
+        "Garbine Muguruza",
+        "Bianca Andreescu"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Anand and Vijay Amritraj's brother Ashok made his name in which world?",
+      "options": [
+        "Hollywood film-making",
+        "Formula One",
+        "Cookery shows",
+        "Chess"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Centre Court got what in 2009 to keep play going?",
+      "options": [
+        "A retractable roof",
+        "Artificial grass",
+        "Heated seats",
+        "A second scoreboard"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which body part gives its name to a painful tennis injury even office workers get?",
+      "options": [
+        "Elbow",
+        "Knee",
+        "Ankle",
+        "Wrist"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the player who did NOT win a Grand Slam singles title",
+      "options": [
+        "Tim Henman",
+        "Pat Cash",
+        "Thomas Johansson",
+        "Gaston Gaudio"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 2020 US Open champion came from two sets down in the final?",
+      "options": [
+        "Dominic Thiem",
+        "Daniil Medvedev",
+        "Alexander Zverev",
+        "Marin Cilic"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At Wimbledon 2024, which Czech beat Jasmine Paolini in the final?",
+      "options": [
+        "Barbora Krejcikova",
+        "Marketa Vondrousova",
+        "Karolina Muchova",
+        "Linda Noskova"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Czech winners love Wimbledon. Who took the women's title there in 2026?",
+      "options": [
+        "Linda Noskova",
+        "Karolina Muchova",
+        "Petra Kvitova",
+        "Katerina Siniakova"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ball kids at a match mainly do what?",
+      "options": [
+        "Collect and hand out balls",
+        "Call the lines",
+        "Announce the score",
+        "String rackets"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which tennis star carried India's flag at the Sydney 2000 Olympics opening ceremony?",
+      "options": [
+        "Leander Paes",
+        "Mahesh Bhupathi",
+        "Vishal Uppal",
+        "Vijay Amritraj"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these marathon matches from shortest to longest",
+      "items": [
+        "2008 Wimbledon men's final",
+        "2025 French Open men's final",
+        "2012 Australian Open men's final",
+        "Isner v Mahut, Wimbledon 2010"
+      ],
+      "level": "hard",
+      "labels": [
+        "Shortest",
+        "Longest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who walked onto Centre Court in a cream blazer with a gold crest in the mid-2000s?",
+      "options": [
+        "Roger Federer",
+        "Andy Roddick",
+        "Tommy Haas",
+        "Lleyton Hewitt"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A match ends 6-0, 6-0. What is the slang for it?",
+      "options": [
+        "Double bagel",
+        "Golden pair",
+        "Clean sweep",
+        "Twin eggs"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which player is Scottish?",
+      "options": [
+        "Andy Murray",
+        "Tim Henman",
+        "Jack Draper",
+        "Cameron Norrie"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who did Sania Mirza lose to in the fourth round of the 2005 US Open?",
+      "options": [
+        "Maria Sharapova",
+        "Serena Williams",
+        "Kim Clijsters",
+        "Lindsay Davenport"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Leander Paes completed a career mixed doubles Slam in Paris in 2016 with whom?",
+      "options": [
+        "Martina Hingis",
+        "Cara Black",
+        "Sania Mirza",
+        "Elena Vesnina"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bopanna's coffee-growing home region in Karnataka is which?",
+      "options": [
+        "Kodagu (Coorg)",
+        "Chikkamagaluru",
+        "Mysuru",
+        "Udupi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rackets were once mostly made of wood. What do modern pros' frames mainly use?",
+      "options": [
+        "Graphite",
+        "Bamboo",
+        "Steel",
+        "Titanium plate"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The umpire calls let. What happens to the point or serve?",
+      "options": [
+        "It is played again",
+        "The server loses it",
+        "The receiver loses it",
+        "The match is paused for rain"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Romanian won Wimbledon 2019 by beating Serena in under an hour?",
+      "options": [
+        "Simona Halep",
+        "Sorana Cirstea",
+        "Irina-Camelia Begu",
+        "Monica Niculescu"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Eight majors but never Wimbledon, even after skipping Paris to practise on grass. Who?",
+      "options": [
+        "Ivan Lendl",
+        "Jimmy Connors",
+        "Andre Agassi",
+        "Stefan Edberg"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 2005 Hyderabad Open was special for Sania Mirza. Why?",
+      "options": [
+        "She won her only WTA singles title",
+        "She beat Serena there",
+        "She played her last match",
+        "She won with Paes"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which stadium sits in Flushing Meadows, next to a giant steel globe?",
+      "options": [
+        "Arthur Ashe Stadium",
+        "Rod Laver Arena",
+        "Court Philippe-Chatrier",
+        "Crandon Park"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which event is a men's team competition between countries?",
+      "options": [
+        "Davis Cup",
+        "ATP Finals",
+        "Laver Cup",
+        "Monte Carlo Masters"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "For a doubles match, the court gets wider but not longer.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which city hosted the season-ending ATP Finals from 2021 to 2025?",
+      "options": [
+        "Turin",
+        "London",
+        "Milan",
+        "Shanghai"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the height of the net at its centre?",
+      "options": [
+        "3 feet",
+        "2 feet 6 inches",
+        "3 feet 6 inches",
+        "4 feet"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The net is higher at the posts than at the centre.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which American's 2003 US Open title and 2009 Wimbledon heartbreak sum up his career?",
+      "options": [
+        "Andy Roddick",
+        "James Blake",
+        "Mardy Fish",
+        "Taylor Dent"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An umpire climbed down to tell Kyrgios, I want to help you. Which Slam saw this odd 2018 moment?",
+      "options": [
+        "US Open",
+        "Wimbledon",
+        "Australian Open",
+        "French Open"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Clay courts with a dreamy view of the Mediterranean, every April. Which event?",
+      "options": [
+        "Monte Carlo Masters",
+        "Madrid Open",
+        "Indian Wells",
+        "Halle Open"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which teen was the youngest men's Slam champion, winning Paris at 17 in 1989?",
+      "options": [
+        "Michael Chang",
+        "Boris Becker",
+        "Mats Wilander",
+        "Rafael Nadal"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do the letters WTA stand for?",
+      "options": [
+        "Women's Tennis Association",
+        "World Tennis Alliance",
+        "Women's Tour of America",
+        "World Tour Academy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mirra Andreeva, still a teenager, won her first Slam in 2026. Which one?",
+      "options": [
+        "French Open",
+        "Wimbledon",
+        "US Open",
+        "Australian Open"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A player seeded No. 1 is what?",
+      "options": [
+        "The top-ranked entry in the draw",
+        "The oldest player",
+        "Last year's junior winner",
+        "The home favourite"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which thunderous shot was tall Argentine Juan Martin del Potro most feared for?",
+      "options": [
+        "Forehand",
+        "Backhand slice",
+        "Lob",
+        "Drop shot"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bopanna and Rutuja Bhosale won gold for India in mixed doubles at which Asian Games?",
+      "options": [
+        "Hangzhou",
+        "Jakarta",
+        "Incheon",
+        "Guangzhou"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sania Mirza and Rohan Bopanna narrowly missed a mixed medal at which Olympics?",
+      "options": [
+        "Rio 2016",
+        "London 2012",
+        "Tokyo 2020",
+        "Beijing 2008"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which shot is hit overhead like a serve, usually to punish a short lob?",
+      "options": [
+        "Smash",
+        "Chip",
+        "Dink",
+        "Half-volley"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many points in a row from 0-0 win a game?",
+      "options": [
+        "Four",
+        "Three",
+        "Five",
+        "Six"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Slazenger has supplied which item to Wimbledon since 1902?",
+      "options": [
+        "Balls",
+        "Nets",
+        "Umpire chairs",
+        "Towels"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pistol was the nickname of which 1990s champion?",
+      "options": [
+        "Pete Sampras",
+        "Andre Agassi",
+        "Jim Courier",
+        "Todd Martin"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Serena is the younger of the two famous Williams sisters.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rafael Nadal played his final professional match in 2024 at which event?",
+      "options": [
+        "Davis Cup Finals in Malaga",
+        "French Open in Paris",
+        "Laver Cup in Berlin",
+        "Madrid Open"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which surface did Pete Sampras love most, with seven titles at its biggest event?",
+      "options": [
+        "Grass",
+        "Clay",
+        "Carpet",
+        "Hard court"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wimbledon courts turn brown near which line first as the fortnight goes on?",
+      "options": [
+        "Baseline",
+        "Service line",
+        "Centre line",
+        "Doubles sideline"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these parts of a serve as they happen",
+      "items": [
+        "Bounce the ball",
+        "Toss the ball",
+        "Strike the ball",
+        "Follow through"
+      ],
+      "level": "hard",
+      "labels": [
+        "First",
+        "Last"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which event uses a sudden-death point at deuce, with no advantage played?",
+      "options": [
+        "Most ATP doubles matches",
+        "Wimbledon men's singles",
+        "French Open women's singles",
+        "US Open men's singles"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Naomi Osaka's playing nation is Japan. Where did she mostly grow up?",
+      "options": [
+        "United States",
+        "Haiti",
+        "Australia",
+        "France"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Argentine won an all-Argentine French Open final in 2004?",
+      "options": [
+        "Gaston Gaudio",
+        "Guillermo Coria",
+        "David Nalbandian",
+        "Mariano Puerta"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Coco Gauff won the US Open in 2023. Which Slam did she add in 2025?",
+      "options": [
+        "French Open",
+        "Wimbledon",
+        "Australian Open",
+        "US Open again"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country won the Davis Cup in 2023, 2024 and 2025?",
+      "options": [
+        "Italy",
+        "Spain",
+        "Australia",
+        "Canada"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Match point is what?",
+      "options": [
+        "A point that could end the match",
+        "The first point of a match",
+        "A point given by the referee",
+        "A point replayed after a let"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian doubles star also ran a sports and talent firm called Globosport?",
+      "options": [
+        "Mahesh Bhupathi",
+        "Leander Paes",
+        "Vishal Uppal",
+        "Anand Amritraj"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was the Hopman Cup's unusual team make-up?",
+      "options": [
+        "One man and one woman per country",
+        "Three brothers per team",
+        "Juniors with legends",
+        "Two countries per team"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Holding a career Golden Slam in singles means adding which title to the four majors?",
+      "options": [
+        "Olympic gold",
+        "ATP Finals",
+        "Davis Cup",
+        "Laver Cup"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Serena Williams won more Grand Slam singles titles than Steffi Graf.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The final set of Anderson v Isner at Wimbledon 2018 pushed the event to add a tie-break. Its score?",
+      "options": [
+        "26-24",
+        "16-14",
+        "20-18",
+        "33-31"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Long hair, neon shorts and a camera advert that said Image is everything. Who was the star?",
+      "options": [
+        "Andre Agassi",
+        "Pat Cash",
+        "Boris Becker",
+        "Bjorn Borg"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Swiss watchmaker's clock is a familiar sight on Centre Court?",
+      "options": [
+        "Rolex",
+        "Omega",
+        "Swatch",
+        "Tissot"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Zverev, Kerber, Becker and Graf come from which country?",
+      "options": [
+        "Germany",
+        "Austria",
+        "Switzerland",
+        "Netherlands"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A tennis court is longer than a cricket pitch.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these women by Grand Slam singles titles won",
+      "items": [
+        "Maria Sharapova",
+        "Venus Williams",
+        "Monica Seles",
+        "Steffi Graf",
+        "Serena Williams"
+      ],
+      "level": "hard",
+      "labels": [
+        "Fewest",
+        "Most"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Italian lost both the French Open and Wimbledon finals in 2024?",
+      "options": [
+        "Jasmine Paolini",
+        "Sara Errani",
+        "Camila Giorgi",
+        "Francesca Schiavone"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A tennis match always ends when a fixed time limit runs out.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Roger Federer won the French Open more than once.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Sania Mirza won a Grand Slam singles title.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In singles, a ball landing in the tramlines is in.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Wimbledon is the only Grand Slam still played on grass.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Rafael Nadal never won Wimbledon.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A serve that hits your doubles partner before bouncing counts as a point won.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nadal's most famous fist-pump cry is which Spanish word?",
+      "options": [
+        "Vamos",
+        "Ole",
+        "Gracias",
+        "Bravo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Slam shares its nickname Roland Garros with its venue?",
+      "options": [
+        "French Open",
+        "US Open",
+        "Australian Open",
+        "Wimbledon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Odd one out: three won Wimbledon singles, one never did",
+      "options": [
+        "Monica Seles",
+        "Steffi Graf",
+        "Lindsay Davenport",
+        "Conchita Martinez"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What links Chatrier, Lenglen and Mathieu in Paris?",
+      "options": [
+        "Show courts at Roland Garros",
+        "Winners in 2005",
+        "Racket brands",
+        "Types of clay"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Babolat, Wilson, Head and Yonex are all known for making what in tennis?",
+      "options": [
+        "Rackets",
+        "Umpire chairs",
+        "Court covers",
+        "Trophies"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out: three are one-handed backhand stars",
+      "options": [
+        "Andy Murray",
+        "Roger Federer",
+        "Stan Wawrinka",
+        "Richard Gasquet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A bagel, a breadstick and a tweener. Which one is a shot?",
+      "options": [
+        "Tweener",
+        "Bagel",
+        "Breadstick",
+        "They are all scores"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A racket's string job is described as 16x19. What do the numbers count?",
+      "options": [
+        "Main and cross strings",
+        "Length and width in inches",
+        "Tension and weight",
+        "Grip size and head size"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which is the correct order of Grand Slam surfaces from January to September?",
+      "options": [
+        "Hard, clay, grass, hard",
+        "Hard, grass, clay, hard",
+        "Clay, hard, grass, hard",
+        "Grass, clay, hard, hard"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does a player usually do with a ball just before serving?",
+      "options": [
+        "Bounce it a few times",
+        "Rub it on the net",
+        "Dip it in water",
+        "Show it to the umpire"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A let cord on a serve can be replayed any number of times in a row.",
+      "answer": true,
+      "level": "medium"
+    }
+  ]
+}

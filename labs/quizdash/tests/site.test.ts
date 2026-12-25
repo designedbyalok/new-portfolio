@@ -1,5 +1,5 @@
 import {test, expect} from 'bun:test'
-import {topics} from '../src/questions'
+import {topics} from './bank'
 import {join} from 'node:path'
 
 const domain = 'https://quizdash.designedbyalok.com'

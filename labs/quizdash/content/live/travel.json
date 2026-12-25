@@ -1,0 +1,3600 @@
+{
+  "id": "travel",
+  "title": "Travel and airlines",
+  "category": "Lifestyle",
+  "color": "#7ccf5a",
+  "intro": "Passports out, seat belts on: airports, airlines, visas, landmarks and manners for frequent flyers.",
+  "examples": [
+    [
+      "Which Indian city does the airport code DEL belong to?",
+      "Delhi"
+    ],
+    [
+      "What do you call the person who flies the plane beside the captain?",
+      "First officer"
+    ],
+    [
+      "Which country would you visit to see the Colosseum?",
+      "Italy"
+    ]
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/IATA_airport_code",
+    "https://en.wikipedia.org/wiki/Indian_passport",
+    "https://en.wikipedia.org/wiki/List_of_airlines_of_India",
+    "https://en.wikipedia.org/wiki/Schengen_Area",
+    "https://en.wikipedia.org/wiki/New_Seven_Wonders_of_the_World"
+  ],
+  "keywords": [
+    "travel",
+    "airlines",
+    "airports",
+    "passport",
+    "visa",
+    "tourism"
+  ],
+  "cover": "art/travel.webp",
+  "credit": "Airplane (Fluent Emoji 3D) by Microsoft Corporation (MIT)",
+  "questions": [
+    {
+      "kind": "choice",
+      "prompt": "Boarding pass says BOM. Which city are you in?",
+      "options": [
+        "Mumbai",
+        "Bengaluru",
+        "Bhopal",
+        "Bhubaneswar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian airline paints a tiny dotted plane on a blue tail and calls itself 6E?",
+      "options": [
+        "IndiGo",
+        "Akasa Air",
+        "SpiceJet",
+        "Alliance Air"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Red planes named after spices such as Cumin and Coriander. Which airline?",
+      "options": [
+        "SpiceJet",
+        "Air India Express",
+        "Go First",
+        "Air Deccan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your flight lands at 5 am but your body says midnight. What do you have?",
+      "options": [
+        "Jet lag",
+        "Vertigo",
+        "Cabin fever",
+        "Altitude sickness"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Leonardo da Vinci has an airport named after him near which city?",
+      "options": [
+        "Rome",
+        "Florence",
+        "Milan",
+        "Venice"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An ordinary Indian citizen's passport has a cover of which colour?",
+      "options": [
+        "Dark blue",
+        "Maroon",
+        "Dark green",
+        "Black"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Maroon Indian passports are issued to whom?",
+      "options": [
+        "Diplomats",
+        "Frequent flyers",
+        "Children",
+        "Haj pilgrims"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Japan, leaving a tip at a small restaurant is most likely to cause what?",
+      "options": [
+        "Confusion",
+        "A free dessert",
+        "A discount",
+        "A round of applause"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You land with something taxable to declare. Which customs channel do you walk through?",
+      "options": [
+        "Red",
+        "Green",
+        "Yellow",
+        "Blue"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dubai has a second airport, code DWC. What do those letters stand for?",
+      "options": [
+        "Dubai World Central",
+        "Dubai West Coast",
+        "Dubai Welcome Centre",
+        "Dubai Western City"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Smoking is banned on flights, yet planes still have ashtrays in the toilets.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which airline's old mascot was a moustached Maharajah with folded hands or a deep bow?",
+      "options": [
+        "Air India",
+        "Jet Airways",
+        "Kingfisher Airlines",
+        "Indian Airlines"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Maharajah mascot was dreamed up by Bobby Kooka with which artist?",
+      "options": [
+        "Umesh Rao",
+        "R. K. Laxman",
+        "Mario Miranda",
+        "Eustace Fernandes"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A flight that takes off late at night and lands early next morning is nicknamed what?",
+      "options": [
+        "Red-eye",
+        "Black-eye",
+        "Night owl",
+        "Moonshot"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does a hotel's 'half board' normally include?",
+      "options": [
+        "Breakfast and dinner",
+        "Breakfast only",
+        "All three meals",
+        "Lunch and drinks"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a hotel listing, 'en suite' tells you the room has what?",
+      "options": [
+        "Its own attached bathroom",
+        "A sea view",
+        "A small kitchen",
+        "Two connected beds"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A ticket with one airline out and a different city for the return is called what?",
+      "options": [
+        "Open-jaw",
+        "Code-share",
+        "Stand-by",
+        "Split-tail"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You booked Lufthansa but board an Air India plane. What is this arrangement called?",
+      "options": [
+        "Codeshare",
+        "Charter",
+        "Wet lease",
+        "Stopover"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which wonder would you visit from the town of Aguas Calientes?",
+      "options": [
+        "Machu Picchu",
+        "Chichen Itza",
+        "Petra",
+        "Christ the Redeemer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You walk through a narrow gorge called the Siq to reach which ancient city?",
+      "options": [
+        "Petra",
+        "Palmyra",
+        "Persepolis",
+        "Pompeii"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Marina Bay Sands hotel, with a ship-like deck across three towers, is in which place?",
+      "options": [
+        "Singapore",
+        "Hong Kong",
+        "Dubai",
+        "Macau"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which airport is home to the Rain Vortex, a giant indoor waterfall?",
+      "options": [
+        "Singapore Changi",
+        "Hamad, Doha",
+        "Incheon, Seoul",
+        "Hong Kong"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A giant yellow teddy bear with a lamp on its head sits in which airport?",
+      "options": [
+        "Hamad, Doha",
+        "Dubai International",
+        "Istanbul Airport",
+        "Suvarnabhumi, Bangkok"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Passengers at Bangkok's Suvarnabhumi pass a huge statue of which Hindu story?",
+      "options": [
+        "Churning of the ocean",
+        "Krishna lifting Govardhan",
+        "Building of Ram Setu",
+        "Descent of the Ganga"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The hand mudras jutting from a wall of discs greet flyers at which airport?",
+      "options": [
+        "Delhi Terminal 3",
+        "Mumbai Terminal 2",
+        "Hyderabad",
+        "Kolkata"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Thiruvananthapuram's runway famously closes for a procession of which temple?",
+      "options": [
+        "Padmanabhaswamy",
+        "Guruvayur",
+        "Sabarimala",
+        "Attukal"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these airports from north to south",
+      "items": [
+        "Srinagar",
+        "Jaipur",
+        "Nagpur",
+        "Kochi"
+      ],
+      "level": "hard",
+      "labels": [
+        "Northernmost",
+        "Southernmost"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your suitcase never arrives. The form you fill in at the airport is a PIR. What does the I stand for?",
+      "options": [
+        "Irregularity",
+        "Insurance",
+        "Identity",
+        "Inspection"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "PNR on your ticket is short for what?",
+      "options": [
+        "Passenger Name Record",
+        "Personal Number Reference",
+        "Passenger Net Route",
+        "Priority Name Register"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which document is stamped or stuck into your passport to let you enter a country?",
+      "options": [
+        "Visa",
+        "Boarding pass",
+        "Itinerary",
+        "Travel insurance"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "One Schengen visa takes you to three of these. Which one needs a separate visa?",
+      "options": [
+        "Ireland",
+        "Austria",
+        "Portugal",
+        "Greece"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Switzerland is in the Schengen area even though it is not in the European Union.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Indian citizens can visit Nepal without a visa.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which neighbour lets Indians enter on a voter ID card instead of a passport?",
+      "options": [
+        "Bhutan",
+        "Sri Lanka",
+        "Bangladesh",
+        "Myanmar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bhutan charges most visitors a daily fee known by which three letters?",
+      "options": [
+        "SDF",
+        "ETA",
+        "GST",
+        "ILP"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Going to Arunachal Pradesh from Pune? Which paper does an Indian tourist need?",
+      "options": [
+        "Inner Line Permit",
+        "Protected Area Visa",
+        "Transit Pass",
+        "No Objection Certificate"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these states does NOT ask Indian tourists for an Inner Line Permit?",
+      "options": [
+        "Tripura",
+        "Mizoram",
+        "Nagaland",
+        "Arunachal Pradesh"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Packing word: a small bag for toothbrush, soap and razor is a what?",
+      "options": [
+        "Toiletry bag",
+        "Garment bag",
+        "Bum bag",
+        "Tote bag"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The liquids rule for hand baggage limits each container to how many millilitres?",
+      "options": [
+        "100",
+        "50",
+        "150",
+        "250"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A 20,000 mAh power bank belongs where when you fly?",
+      "options": [
+        "Cabin baggage",
+        "Checked baggage",
+        "Either bag",
+        "The cargo counter"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which pooja item do Indian airlines restrict in bags because its oil makes it catch fire easily?",
+      "options": [
+        "Dry coconut",
+        "Turmeric",
+        "Cloves",
+        "Sindoor"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A shiny TSA lock on your suitcase can be opened by whom without breaking it?",
+      "options": [
+        "US airport security",
+        "Hotel staff",
+        "Cabin crew",
+        "Airport porters"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Carousel 7' on the arrivals screen helps you find what?",
+      "options": [
+        "Your checked bags",
+        "Your taxi",
+        "The immigration desk",
+        "The food court"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Captain Gopinath let Indians fly for the price of a train ticket. What was his airline?",
+      "options": [
+        "Air Deccan",
+        "Air Sahara",
+        "JetLite",
+        "ModiLuft"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The film Soorarai Pottru, remade in Hindi as Sarfira, was inspired by the founder of which airline?",
+      "options": [
+        "Air Deccan",
+        "IndiGo",
+        "Jet Airways",
+        "East-West Airlines"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vistara stopped flying in 2024 after merging into which airline?",
+      "options": [
+        "Air India",
+        "IndiGo",
+        "Akasa Air",
+        "Singapore Airlines"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vistara's name comes from the Sanskrit word 'vistaar'. What does it suggest?",
+      "options": [
+        "Limitless expanse",
+        "Swift bird",
+        "Rising sun",
+        "Safe journey"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "order",
+      "prompt": "Put these Indian airlines in the order they began flying",
+      "items": [
+        "Air Deccan",
+        "SpiceJet",
+        "Vistara",
+        "Akasa Air"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Billionaire investor Rakesh Jhunjhunwala backed which airline that took off in August 2022?",
+      "options": [
+        "Akasa Air",
+        "Star Air",
+        "Fly91",
+        "Zoom Air"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these small Indian airlines gets its name from India's dialling code?",
+      "options": [
+        "Fly91",
+        "Star Air",
+        "IndiaOne Air",
+        "FlyBig"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "UDAN, the scheme for cheap regional flights, stretches out to 'Ude Desh ka Aam ...' what?",
+      "options": [
+        "Nagrik",
+        "Yatri",
+        "Aadmi",
+        "Musafir"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "J. R. D. Tata flew the mail to Bombay on his famous 1932 trip. Where did he take off?",
+      "options": [
+        "Karachi",
+        "Lahore",
+        "Quetta",
+        "Madras"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "JRD Tata was the first person to get a pilot's licence in India.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At Gibraltar's old crossing, cars and planes took turns using what?",
+      "options": [
+        "The runway",
+        "A drawbridge",
+        "A tunnel",
+        "A car ferry"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which hill-top airport in Nepal is the gateway to the Everest trek?",
+      "options": [
+        "Lukla",
+        "Pokhara",
+        "Jomsom",
+        "Simikot"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lukla's airport is named after Edmund Hillary and which climber?",
+      "options": [
+        "Tenzing Norgay",
+        "Apa Sherpa",
+        "Junko Tabei",
+        "Ang Rita"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sunbathers at Maho Beach watch jets skim overhead on which island?",
+      "options": [
+        "Saint Martin",
+        "Barbados",
+        "Phuket",
+        "Mauritius"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On the Scottish island of Barra, scheduled flights land on what?",
+      "options": [
+        "A beach",
+        "A frozen lake",
+        "A golf course",
+        "A motorway"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country's flag carrier shares its name with a Hindu king of birds?",
+      "options": [
+        "Indonesia",
+        "Thailand",
+        "Sri Lanka",
+        "Cambodia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A crane bird inside a circle marks which German airline?",
+      "options": [
+        "Lufthansa",
+        "Condor",
+        "Eurowings",
+        "TUI fly"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these airlines have a bird in the logo. Which one does not?",
+      "options": [
+        "Thai Airways",
+        "Lufthansa",
+        "Japan Airlines",
+        "Singapore Airlines"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A shamrock on the tail and green uniforms. Whose plane is it?",
+      "options": [
+        "Aer Lingus",
+        "Alitalia",
+        "EVA Air",
+        "Transavia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "KLM gives business class flyers tiny blue and white Delft versions of what?",
+      "options": [
+        "Dutch houses",
+        "Windmills",
+        "Clogs",
+        "Tulips"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The name Qantas is really an acronym. What does the Q stand for?",
+      "options": [
+        "Queensland",
+        "Queen's",
+        "Quality",
+        "Quick"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Star Alliance, Oneworld and SkyTeam are all clubs of what?",
+      "options": [
+        "Airlines",
+        "Hotels",
+        "Cruise lines",
+        "Car rental firms"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Air India belongs to which global airline alliance?",
+      "options": [
+        "Star Alliance",
+        "Oneworld",
+        "SkyTeam",
+        "Vanilla Alliance"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Concorde could cross the Atlantic faster than the sun, so you could land 'before' you left by local time.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which two airlines flew Concorde on regular passenger service?",
+      "options": [
+        "British Airways and Air France",
+        "Lufthansa and KLM",
+        "Pan Am and TWA",
+        "Qantas and Iberia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which jumbo jet is known for the hump on its nose and the title Queen of the Skies?",
+      "options": [
+        "Boeing 747",
+        "Airbus A380",
+        "Boeing 777",
+        "Airbus A340"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The world's largest passenger plane has two full decks. What is it?",
+      "options": [
+        "Airbus A380",
+        "Boeing 747",
+        "Antonov An-225",
+        "Boeing 787"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why did the giant Antonov An-225 Mriya originally get built?",
+      "options": [
+        "To carry a space shuttle",
+        "To fight forest fires",
+        "To carry tanks",
+        "To fly presidents"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Boeing's 787 is nicknamed after something you do at night. Which name?",
+      "options": [
+        "Dreamliner",
+        "Starliner",
+        "Moonliner",
+        "Nightliner"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which word do pilots repeat three times in a life-threatening emergency?",
+      "options": [
+        "Mayday",
+        "Help",
+        "Eject",
+        "Danger"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Pan-pan' over the radio tells controllers what?",
+      "options": [
+        "Urgent, but not life-threatening",
+        "Food service delayed",
+        "Runway is clear",
+        "Hijack in progress"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the pilots' alphabet, D-E-L is spoken as Delta, Echo and what?",
+      "options": [
+        "Lima",
+        "London",
+        "Lion",
+        "Lemon"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these is a real word in the aviation alphabet?",
+      "options": [
+        "Quebec",
+        "Queen",
+        "Quarter",
+        "Quartz"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An aisle, a window and the seat nobody wants. What is the third called?",
+      "options": [
+        "Middle",
+        "Bulkhead",
+        "Jump seat",
+        "Exit row"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Many planes skip the letter I in seat rows. What is it easily confused with?",
+      "options": [
+        "The number 1",
+        "The letter J",
+        "The letter T",
+        "The number 7"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Many airlines skip row 17 for superstition in which country?",
+      "options": [
+        "Italy",
+        "China",
+        "Japan",
+        "India"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cabin crew dim the lights for a night landing mainly for what reason?",
+      "options": [
+        "So eyes adjust to the dark",
+        "To save fuel",
+        "To calm babies",
+        "To cut radio noise"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "That tiny hole in an airplane window is a manufacturing defect.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A plane's toilet empties itself into the sky during the flight.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pilot and co-pilot often eat different meals on duty. Why?",
+      "options": [
+        "To avoid shared food poisoning",
+        "Airline rank rules",
+        "They eat at different altitudes",
+        "To save galley space"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Food tastes blander in flight mainly because of low pressure and what?",
+      "options": [
+        "Dry air",
+        "Dim lighting",
+        "Cold trays",
+        "Bright sunlight"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which taste survives best at cruising height, making tomato juice so popular?",
+      "options": [
+        "Umami",
+        "Sweet",
+        "Salty",
+        "Bitter"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Thailand, which part of a stranger's body should you never pat?",
+      "options": [
+        "Head",
+        "Shoulder",
+        "Elbow",
+        "Hand"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "When handed a business card in Japan, what is the polite move?",
+      "options": [
+        "Take it with both hands",
+        "Pocket it at once",
+        "Fold it in half",
+        "Write a note on it"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sticking chopsticks upright in rice is bad manners in Japan because it recalls what?",
+      "options": [
+        "Funeral offerings",
+        "A sword fight",
+        "A beggar's bowl",
+        "A harvest curse"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An Indian-style head wobble to say yes may confuse people where nodding means no. Which country?",
+      "options": [
+        "Bulgaria",
+        "Hungary",
+        "Poland",
+        "Austria"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Slurping noodles loudly in Tokyo is considered rude.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which city-state fines people for selling ordinary chewing gum?",
+      "options": [
+        "Singapore",
+        "Monaco",
+        "Vatican City",
+        "Hong Kong"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Taking off your shoes before entering a home is normal in India and which of these countries too?",
+      "options": [
+        "Japan",
+        "Italy",
+        "Spain",
+        "Argentina"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Angkor Wat appears on the flag of which country?",
+      "options": [
+        "Cambodia",
+        "Laos",
+        "Thailand",
+        "Myanmar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Hollywood Sign looks over which American city?",
+      "options": [
+        "Los Angeles",
+        "Las Vegas",
+        "San Francisco",
+        "San Diego"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which landmark did Paris nearly pull down after its 20-year permit ended?",
+      "options": [
+        "Eiffel Tower",
+        "Arc de Triomphe",
+        "Louvre Pyramid",
+        "Moulin Rouge"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tower Bridge, the one with the drawbridge, is often wrongly called what by tourists?",
+      "options": [
+        "London Bridge",
+        "Westminster Bridge",
+        "Waterloo Bridge",
+        "Millennium Bridge"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Big Ben you hear in London is strictly the name of the what?",
+      "options": [
+        "Bell",
+        "Clock face",
+        "Tower",
+        "Bridge"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these cities by local time, earliest clock first",
+      "items": [
+        "Los Angeles",
+        "London",
+        "New Delhi",
+        "Tokyo"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest clock",
+        "Latest clock"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "India runs on GMT plus how many hours?",
+      "options": [
+        "5.5",
+        "5",
+        "6",
+        "6.5"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which neighbour has a clock just 15 minutes ahead of India's?",
+      "options": [
+        "Nepal",
+        "Bhutan",
+        "Sri Lanka",
+        "Bangladesh"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fly east across the International Date Line and what happens to your calendar?",
+      "options": [
+        "You go back a day",
+        "You skip a day",
+        "Nothing changes",
+        "You lose a week"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "China is about as wide as the USA. How many official time zones does it use?",
+      "options": [
+        "One",
+        "Three",
+        "Four",
+        "Five"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In which New Zealand town does a working railway line cut across the airport runway?",
+      "options": [
+        "Gisborne",
+        "Napier",
+        "Queenstown",
+        "Dunedin"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Fly the Good Times' was the promise of which Indian airline that stopped flying in 2012?",
+      "options": [
+        "Kingfisher Airlines",
+        "Air Sahara",
+        "Paramount Airways",
+        "Jet Airways"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two airports share one state: GOX at Mopa and GOI at Dabolim. Which state?",
+      "options": [
+        "Goa",
+        "Kerala",
+        "Gujarat",
+        "Odisha"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian city's airport code is still MAA, a leftover from its old name?",
+      "options": [
+        "Chennai",
+        "Mangaluru",
+        "Madurai",
+        "Mysuru"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "CCU is the code for which Indian airport?",
+      "options": [
+        "Kolkata",
+        "Kochi",
+        "Coimbatore",
+        "Chandigarh"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fly to IXC and you land closest to which planned city?",
+      "options": [
+        "Chandigarh",
+        "Gandhinagar",
+        "Bhubaneswar",
+        "Naya Raipur"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Guess the city from its code: ATQ",
+      "options": [
+        "Amritsar",
+        "Aurangabad",
+        "Agartala",
+        "Aizawl"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Canadian airports are easy to spot because most codes start with which letter?",
+      "options": [
+        "Y",
+        "C",
+        "K",
+        "N"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sioux City's airport in Iowa turned its unlucky code into T-shirts. What is the code?",
+      "options": [
+        "SUX",
+        "BAD",
+        "POO",
+        "OMG"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "LHR is Heathrow. Which other London airport hides behind LGW?",
+      "options": [
+        "Gatwick",
+        "Luton",
+        "Stansted",
+        "London City"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "JFK, LaGuardia and Newark all serve which city?",
+      "options": [
+        "New York",
+        "Washington DC",
+        "Boston",
+        "Philadelphia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "CDG in Paris honours which French leader?",
+      "options": [
+        "Charles de Gaulle",
+        "Francois Mitterrand",
+        "Georges Pompidou",
+        "Napoleon Bonaparte"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "ORD, the code of Chicago's biggest airport, remembers what the place was once called. What?",
+      "options": [
+        "Orchard Field",
+        "Ordinance Park",
+        "Ordway",
+        "Old Road"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Liverpool's airport carries the name of which Beatle?",
+      "options": [
+        "John Lennon",
+        "Paul McCartney",
+        "George Harrison",
+        "Ringo Starr"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which footballer's name is on the airport of his home island, Madeira?",
+      "options": [
+        "Cristiano Ronaldo",
+        "Luis Figo",
+        "Eusebio",
+        "Pepe"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nagpur's airport is named after which leader?",
+      "options": [
+        "B. R. Ambedkar",
+        "Bal Gangadhar Tilak",
+        "Vinoba Bhave",
+        "Nitin Gadkari"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Subhas Chandra Bose gives his name to which city's airport?",
+      "options": [
+        "Kolkata",
+        "Patna",
+        "Bhubaneswar",
+        "Port Blair"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Birsa Munda Airport welcomes you to which city?",
+      "options": [
+        "Ranchi",
+        "Raipur",
+        "Patna",
+        "Jamshedpur"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lokpriya Gopinath Bordoloi International is the main gateway to which region?",
+      "options": [
+        "North East India",
+        "The Malabar coast",
+        "The Thar desert",
+        "The Andaman Islands"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Landing at Veer Savarkar airport puts you where?",
+      "options": [
+        "Port Blair",
+        "Nashik",
+        "Ratnagiri",
+        "Kolhapur"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Leh's airport is named after which Buddhist leader and statesman?",
+      "options": [
+        "Kushok Bakula Rimpoche",
+        "Sonam Wangchuk",
+        "The 14th Dalai Lama",
+        "Guru Padmasambhava"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hanging gardens, bamboo and an indoor waterfall greet flyers at which Indian terminal?",
+      "options": [
+        "Bengaluru Terminal 2",
+        "Delhi Terminal 1",
+        "Hyderabad",
+        "Chennai Terminal 4"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bengaluru airport is named after which founder of the city?",
+      "options": [
+        "Kempegowda",
+        "Tipu Sultan",
+        "Krishnadevaraya",
+        "Hyder Ali"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mumbai's Terminal 2 has white columns that spread out like the feathers of which bird?",
+      "options": [
+        "Peacock",
+        "Swan",
+        "Kingfisher",
+        "Flamingo"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which flower inspired the design of the new Navi Mumbai airport?",
+      "options": [
+        "Lotus",
+        "Jasmine",
+        "Marigold",
+        "Hibiscus"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Navi Mumbai's new airport takes the name of which local leader?",
+      "options": [
+        "D. B. Patil",
+        "Y. B. Chavan",
+        "S. M. Joshi",
+        "Balasaheb Thackeray"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The big new airport at Jewar mainly serves which city region?",
+      "options": [
+        "Delhi and Noida",
+        "Jaipur and Ajmer",
+        "Lucknow and Kanpur",
+        "Agra and Mathura"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A 'transit visa' is meant for someone who is doing what?",
+      "options": [
+        "Passing through on the way elsewhere",
+        "Working on a ship",
+        "Studying short term",
+        "Moving house"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At the airport you get a visa stamped as soon as you land. What is this called?",
+      "options": [
+        "Visa on arrival",
+        "Visa waiver",
+        "E-visa",
+        "Transit pass"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which is usually filled in online before you travel?",
+      "options": [
+        "E-visa",
+        "Visa on arrival",
+        "Exit stamp",
+        "Landing card on the plane"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An American visa class B1/B2 is mostly for what?",
+      "options": [
+        "Business and tourism",
+        "Study",
+        "Skilled jobs",
+        "Marriage"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Indian techies dream about, and queue for, which US work visa?",
+      "options": [
+        "H-1B",
+        "F-1",
+        "J-1",
+        "B-2"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Heading to America for a master's degree? Which visa will you usually carry?",
+      "options": [
+        "F-1",
+        "H-1B",
+        "L-1",
+        "O-1"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Many countries refuse entry unless your passport stays valid for how much longer?",
+      "options": [
+        "Six months",
+        "Two weeks",
+        "Two years",
+        "Five years"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An adult's ordinary Indian passport is normally valid for how long?",
+      "options": [
+        "10 years",
+        "5 years",
+        "15 years",
+        "20 years"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The gold symbol of a chip in a rectangle on a passport cover means what?",
+      "options": [
+        "It is an e-passport",
+        "It is a duplicate",
+        "It is for diplomats",
+        "It has extra pages"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "India allows its citizens to hold a second country's passport too.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Visas and entry stamps have filled every page of your Indian passport. What do you apply for?",
+      "options": [
+        "A reissue",
+        "Stapled extra pages",
+        "A second passport",
+        "An amnesty stamp"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does the O in the OCI card stand for?",
+      "options": [
+        "Overseas",
+        "Official",
+        "Original",
+        "Ordinary"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Flip the pages of the passport this country launched in 2012 and a moose walks. Which country?",
+      "options": [
+        "Finland",
+        "Canada",
+        "Norway",
+        "Russia"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "New Zealand's ordinary passport stands out because its cover is what colour?",
+      "options": [
+        "Black",
+        "White",
+        "Orange",
+        "Purple"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose passport does Britain never issue, because all the others are issued in his name?",
+      "options": [
+        "The King",
+        "The Prime Minister",
+        "The Archbishop of Canterbury",
+        "The Prince of Wales"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Most cruise ships to Antarctica set out from Ushuaia. Which country is that in?",
+      "options": [
+        "Argentina",
+        "Chile",
+        "South Africa",
+        "New Zealand"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Under its own treaty, which cold place lets people of any nationality live there without a visa?",
+      "options": [
+        "Svalbard",
+        "Greenland",
+        "Iceland",
+        "Lapland"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which tiny state sits entirely inside Rome?",
+      "options": [
+        "Vatican City",
+        "San Marino",
+        "Monaco",
+        "Andorra"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A suitcase that glides upright on four wheels is sold under which name?",
+      "options": [
+        "Spinner",
+        "Duffel",
+        "Rucksack",
+        "Holdall"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Folding is out. Which way of packing T-shirts do backpackers love for saving space?",
+      "options": [
+        "Rolling them",
+        "Ironing them flat",
+        "Hanging them",
+        "Boxing them singly"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Packing cubes are mainly used for what?",
+      "options": [
+        "Keeping clothes sorted in the bag",
+        "Cooling drinks",
+        "Locking valuables",
+        "Weighing the suitcase"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A 'garment bag' is the best choice for carrying what?",
+      "options": [
+        "A suit or lehenga",
+        "Wet swimwear",
+        "Trekking boots",
+        "A laptop"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your bag tag reads 23 kg. What does the airline call a bag above the free limit?",
+      "options": [
+        "Excess baggage",
+        "Heavy cargo",
+        "Oversold baggage",
+        "Premium luggage"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A yellow or orange 'HEAVY' tag on a suitcase is really there to warn whom?",
+      "options": [
+        "Baggage handlers",
+        "Customs officers",
+        "The pilot",
+        "Other passengers"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "That number on a backpack such as 40 or 60 measures what?",
+      "options": [
+        "Volume in litres",
+        "Maximum weight in kilos",
+        "Height in centimetres",
+        "Number of pockets"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Plug won't fit the wall in London. Which gadget do you need?",
+      "options": [
+        "Travel adapter",
+        "Power bank",
+        "Surge meter",
+        "Extension cord"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's round-pin wall sockets are closest to an old plug standard from which country?",
+      "options": [
+        "Britain",
+        "USA",
+        "Australia",
+        "France"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "UK plugs have how many flat, rectangular pins?",
+      "options": [
+        "Three",
+        "Two",
+        "Four",
+        "One"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your hair dryer is rated only 110 volts. In which country will it work straight from the wall?",
+      "options": [
+        "USA",
+        "India",
+        "Germany",
+        "Australia"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A 'babymoon' is a holiday taken when?",
+      "options": [
+        "Before a baby arrives",
+        "Right after a wedding",
+        "On a child's first birthday",
+        "When children leave home"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Laptop open, feet in the Goa sand, boss on a video call. What is this trend called?",
+      "options": [
+        "Workation",
+        "Staycation",
+        "Voluntourism",
+        "Slow travel"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does a 'staycation' mean?",
+      "options": [
+        "Holidaying close to home",
+        "Staying a full month abroad",
+        "Living on a ship",
+        "Extending a work trip"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The German-born word 'wanderlust' describes a strong desire to do what?",
+      "options": [
+        "Travel",
+        "Collect maps",
+        "Sleep late",
+        "Return home"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Glamping' mixes camping with which other idea?",
+      "options": [
+        "Glamour",
+        "Glaciers",
+        "Gliding",
+        "Gambling"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In backpacker slang, what do you do on a 'visa run'?",
+      "options": [
+        "Leave and re-enter a country",
+        "Race to the embassy",
+        "Marry for papers",
+        "Lose your passport"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "When you cancel a hotel and get no money back, your booking was what?",
+      "options": [
+        "Non-refundable",
+        "Half board",
+        "Overbooked",
+        "Complimentary"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The airline sold more tickets than seats. Which word fits?",
+      "options": [
+        "Overbooked",
+        "Overhauled",
+        "Grounded",
+        "Diverted"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your plane lands in Nagpur instead of Mumbai because of rain. What has happened to it?",
+      "options": [
+        "It was diverted",
+        "It was code-shared",
+        "It was chartered",
+        "It was bumped"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A pilot's 'go-around' means what?",
+      "options": [
+        "Abort the landing and try again",
+        "Take a scenic route",
+        "Walk around the plane",
+        "Return the food trolley"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which part of the plane makes that loud noise and pops up from the wings just after landing?",
+      "options": [
+        "Spoilers",
+        "Winglets",
+        "Ailerons",
+        "Slides"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Those upturned wing tips save fuel. What are they called?",
+      "options": [
+        "Winglets",
+        "Flaplets",
+        "Finials",
+        "Rudders"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your seat reclines, but not for take-off. Why does the crew make you straighten it?",
+      "options": [
+        "For quick evacuation",
+        "To balance the wings",
+        "To save power",
+        "To hide the tray"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "About how long does the drop-down oxygen mask supply you with oxygen?",
+      "options": [
+        "Around 12 to 15 minutes",
+        "About 1 minute",
+        "About 2 hours",
+        "The whole flight"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The mask drops down. Whose do you fit first?",
+      "options": [
+        "Your own",
+        "Your child's",
+        "The oldest person's",
+        "The person in the aisle"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a water landing, when should you inflate your life vest?",
+      "options": [
+        "As you leave the plane",
+        "As soon as you put it on",
+        "While seated",
+        "Once a crew member drinks water"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Opening a cabin door at cruising height is something a strong passenger could easily manage.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Lightning strikes airliners fairly often, and they usually keep flying safely.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The white trails that jets leave across the sky are mostly made of what?",
+      "options": [
+        "Ice crystals",
+        "Engine smoke",
+        "Spare fuel",
+        "Dust"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Flying from Delhi to New York, why might your return trip take a different length of time?",
+      "options": [
+        "Jet stream winds",
+        "Earth's gravity shift",
+        "Moon tides",
+        "Airport altitude"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which was the first jet airliner to carry paying passengers?",
+      "options": [
+        "De Havilland Comet",
+        "Boeing 707",
+        "Douglas DC-8",
+        "Concorde"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these planes by first passenger service",
+      "items": [
+        "Boeing 707",
+        "Boeing 747",
+        "Airbus A380",
+        "Boeing 787"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Airbus has its headquarters near which French city?",
+      "options": [
+        "Toulouse",
+        "Lyon",
+        "Nice",
+        "Bordeaux"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The short-hop ATR planes on Indian regional routes are powered by what?",
+      "options": [
+        "Propellers",
+        "Four jet engines",
+        "Rockets",
+        "Electric fans only"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "As of the end of 2025, which airport was the world's busiest by passenger count for most of the past 25 years?",
+      "options": [
+        "Atlanta",
+        "Dubai",
+        "London Heathrow",
+        "Beijing"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 2024 the longest nonstop scheduled flight linked New York with which city?",
+      "options": [
+        "Singapore",
+        "Sydney",
+        "Mumbai",
+        "Auckland"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "World's shortest scheduled flight: about two minutes between two islands. Where?",
+      "options": [
+        "Scotland",
+        "Maldives",
+        "Greece",
+        "Hawaii"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "As of 2025, the tallest building you could visit as a tourist stood in which city?",
+      "options": [
+        "Dubai",
+        "Shanghai",
+        "Kuala Lumpur",
+        "Mecca"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian monument is a white marble tomb by the Yamuna?",
+      "options": [
+        "Taj Mahal",
+        "Humayun's Tomb",
+        "Charminar",
+        "Bibi Ka Maqbara"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Christ the Redeemer spreads his arms over a city from the top of which mountain?",
+      "options": [
+        "Corcovado",
+        "Sugarloaf",
+        "Table Mountain",
+        "Aconcagua"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Table Mountain is the backdrop of which city?",
+      "options": [
+        "Cape Town",
+        "Nairobi",
+        "Durban",
+        "Johannesburg"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tourists in Pisa pose to 'hold up' which building?",
+      "options": [
+        "Leaning Tower",
+        "Colosseum",
+        "Rialto Bridge",
+        "Trevi Fountain"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "People toss a coin over the left shoulder at which Rome sight?",
+      "options": [
+        "Trevi Fountain",
+        "Spanish Steps",
+        "Pantheon",
+        "Colosseum"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A merlion, half lion and half fish, spouts water in which country?",
+      "options": [
+        "Singapore",
+        "Malaysia",
+        "Indonesia",
+        "Sri Lanka"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Uluru is a giant red rock in which country?",
+      "options": [
+        "Australia",
+        "Namibia",
+        "Botswana",
+        "Mexico"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these New Seven Wonders is a whole ancient city, not one structure?",
+      "options": [
+        "Petra",
+        "Colosseum",
+        "Taj Mahal",
+        "Christ the Redeemer"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hagia Sophia and the Blue Mosque face each other in which city?",
+      "options": [
+        "Istanbul",
+        "Ankara",
+        "Cairo",
+        "Tehran"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bagpipes, a castle on a volcanic rock, and a huge August festival. Which city?",
+      "options": [
+        "Edinburgh",
+        "Dublin",
+        "Cardiff",
+        "Glasgow"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "More bicycles than cars, rings of canals and the Anne Frank House. Which city?",
+      "options": [
+        "Amsterdam",
+        "Bruges",
+        "Copenhagen",
+        "Rotterdam"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Burj Al Arab in Dubai is shaped like what?",
+      "options": [
+        "A sail",
+        "A flower",
+        "A falcon",
+        "A palm tree"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Boracay and Palawan are beach dreams in which country?",
+      "options": [
+        "Philippines",
+        "Indonesia",
+        "Thailand",
+        "Vietnam"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Floating islands called phumdis drift on which Indian lake?",
+      "options": [
+        "Loktak Lake",
+        "Dal Lake",
+        "Chilika Lake",
+        "Vembanad Lake"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In many Middle Eastern countries, which hand is considered unclean for eating?",
+      "options": [
+        "Left",
+        "Right",
+        "Either",
+        "The one with a watch"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which gesture is a respectful Thai greeting, similar to a namaste?",
+      "options": [
+        "Wai",
+        "Hongi",
+        "Ojigi",
+        "Salaam"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pressing noses together is a traditional greeting called hongi. Whose?",
+      "options": [
+        "The Maori of New Zealand",
+        "The Inuit of Canada",
+        "The Zulu of South Africa",
+        "The Sami of Norway"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a French shop, skipping which small word on entering seems rude?",
+      "options": [
+        "Bonjour",
+        "Merci",
+        "Pardon",
+        "Voila"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In much of Russia and Ukraine, a bouquet should have an odd number of flowers. Even numbers are for what?",
+      "options": [
+        "Funerals",
+        "Weddings",
+        "Birthdays",
+        "Exams"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A tip of around 15 to 20 percent is expected at sit-down restaurants in which country?",
+      "options": [
+        "USA",
+        "Japan",
+        "South Korea",
+        "New Zealand"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Korea, what do you politely do when an elder pours your drink?",
+      "options": [
+        "Hold the glass with both hands",
+        "Refuse three times",
+        "Close your eyes",
+        "Tap the table twice"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Istanbul, you will be offered tea in a small glass shaped like which flower?",
+      "options": [
+        "Tulip",
+        "Rose",
+        "Lily",
+        "Lotus"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A bow, not a handshake, is the classic hello in which country?",
+      "options": [
+        "Japan",
+        "Mexico",
+        "Russia",
+        "Italy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which hand sign, harmless in India, is an insult in parts of Britain when the palm faces inwards?",
+      "options": [
+        "V sign",
+        "OK sign",
+        "Thumbs up",
+        "Namaste"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three friends, a road trip and the tomato-throwing festival. Which country are they in for Zindagi Na Milegi Dobara?",
+      "options": [
+        "Spain",
+        "Italy",
+        "Portugal",
+        "Greece"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "La Tomatina, the giant tomato fight, takes place in which Spanish town?",
+      "options": [
+        "Bunol",
+        "Pamplona",
+        "Seville",
+        "Toledo"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Queen, Rani goes alone on her honeymoon to Paris and which other city?",
+      "options": [
+        "Amsterdam",
+        "Rome",
+        "London",
+        "Prague"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dil Chahta Hai sent carloads of friends to which ruined-looking Goan fort?",
+      "options": [
+        "Chapora",
+        "Aguada",
+        "Reis Magos",
+        "Tiracol"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which blue Ladakh lake drew crowds after the ending of 3 Idiots?",
+      "options": [
+        "Pangong Tso",
+        "Tso Moriri",
+        "Tso Kar",
+        "Chandratal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Swiss town of Interlaken put up a statue of which Bollywood director?",
+      "options": [
+        "Yash Chopra",
+        "Raj Kapoor",
+        "Karan Johar",
+        "Subhash Ghai"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tom Hanks lives inside a New York airport because his country no longer exists on paper. Name the film.",
+      "options": [
+        "The Terminal",
+        "Cast Away",
+        "Sully",
+        "Up in the Air"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Captain Sully safely landed a stricken Airbus on which river in 2009?",
+      "options": [
+        "Hudson",
+        "Potomac",
+        "Mississippi",
+        "Thames"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The film Neerja tells of a brave flight purser on which airline?",
+      "options": [
+        "Pan Am",
+        "Air India",
+        "TWA",
+        "Indian Airlines"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Only specially trained pilots may land at Paro in Bhutan, a valley airport ringed by mountains.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sonam Kapoor's Neerja Bhanot became the youngest winner of which bravery award at the time?",
+      "options": [
+        "Ashoka Chakra",
+        "Kirti Chakra",
+        "Param Vir Chakra",
+        "Shaurya Chakra"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Air India's 1990 evacuation of Indians from Kuwait inspired which Akshay Kumar film?",
+      "options": [
+        "Airlift",
+        "Baby",
+        "Bell Bottom",
+        "Holiday"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tabu, Kareena Kapoor and Kriti Sanon play airline cabin staff who pull off a gold heist. Which film?",
+      "options": [
+        "Crew",
+        "Veere Di Wedding",
+        "Runway 34",
+        "Airlift"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Operation Vande Bharat, the huge airlift of Indians, began in which year?",
+      "options": [
+        "2020",
+        "2015",
+        "2018",
+        "2022"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which mission brought Indian students home from Ukraine in 2022?",
+      "options": [
+        "Operation Ganga",
+        "Operation Kaveri",
+        "Operation Rahat",
+        "Operation Ajay"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kalamkari, Warli, Bandhani: which airline dresses its tails in Indian textile and folk patterns?",
+      "options": [
+        "Air India Express",
+        "IndiGo",
+        "Akasa Air",
+        "SpiceJet"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Air India's 2023 makeover put a new gold frame shape at the heart of its logo. What inspired it?",
+      "options": [
+        "A palace window",
+        "A temple bell",
+        "A lotus petal",
+        "A peacock feather"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "After decades with the government, Air India returned in January 2022 to which group?",
+      "options": [
+        "Tata",
+        "Adani",
+        "Reliance",
+        "Birla"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'The Joy of Flying' belonged to which airline started by Naresh Goyal?",
+      "options": [
+        "Jet Airways",
+        "Air Sahara",
+        "Paramount Airways",
+        "NEPC Airlines"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "IndiGo sold only one kind of cabin for years. Which class did it finally add in November 2024?",
+      "options": [
+        "Business",
+        "First",
+        "Sleeper",
+        "Suite"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Orange planes and a Sanskrit-flavoured name meaning sky. Which Indian airline?",
+      "options": [
+        "Akasa Air",
+        "Star Air",
+        "IndiaOne Air",
+        "Alliance Air"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Every country in the world has at least one airport.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which airline did Go First begin life as before its 2021 makeover?",
+      "options": [
+        "GoAir",
+        "AirAsia India",
+        "Air Costa",
+        "JetKonnect"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the airline that no longer flies",
+      "options": [
+        "Jet Airways",
+        "SpiceJet",
+        "Akasa Air",
+        "Alliance Air"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian body do passengers curse and thank for airport frisking and security?",
+      "options": [
+        "CISF",
+        "CRPF",
+        "BSF",
+        "ITBP"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's civil aviation safety watchdog goes by which letters?",
+      "options": [
+        "DGCA",
+        "IRCTC",
+        "TRAI",
+        "NHAI"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "DigiYatra lets you walk into an Indian airport using your what?",
+      "options": [
+        "Face",
+        "Fingerprint",
+        "Voice",
+        "Ration card"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Web check-in done, one cabin bag, no queue. Which counter can you skip entirely?",
+      "options": [
+        "Bag drop",
+        "Security check",
+        "Boarding gate",
+        "Immigration on a foreign trip"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'SSSS' printed on a US boarding pass means what is coming?",
+      "options": [
+        "Extra security screening",
+        "A free upgrade",
+        "A special meal",
+        "A silent cabin"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On a booking, VGML and AVML are codes for what?",
+      "options": [
+        "Meals",
+        "Seats",
+        "Baggage types",
+        "Visa classes"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ordering a 'Hindu non-vegetarian meal' on a flight. Which meat will it leave out?",
+      "options": [
+        "Beef",
+        "Chicken",
+        "Fish",
+        "Lamb"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is duty-free shopping free of?",
+      "options": [
+        "Local taxes",
+        "Weight limits",
+        "Quality checks",
+        "Bill receipts"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Duty-free shops began at Shannon Airport. Which country is that in?",
+      "options": [
+        "Ireland",
+        "Scotland",
+        "USA",
+        "Canada"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A UK visa also lets an Indian tourist pop over to Paris for the weekend.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Coming home to India, how much alcohol can an adult normally bring in duty-free?",
+      "options": [
+        "2 litres",
+        "1 litre",
+        "3 litres",
+        "5 litres"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Carrying a lot of cash abroad? What must you do at customs when you cross the declared limit?",
+      "options": [
+        "Fill in a declaration",
+        "Swap it for gold",
+        "Split it between bags",
+        "Post it home"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Biltong in South Africa, kimchi in Korea. Why do airports in Australia fuss over snacks in your bag?",
+      "options": [
+        "To keep out pests and disease",
+        "To protect local cafes",
+        "To cut litter",
+        "To tax foreign brands"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At immigration, the officer mainly checks what?",
+      "options": [
+        "Your passport and visa",
+        "Your suitcase",
+        "Your shoes",
+        "Your seat number"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A few countries' flyers can clear US immigration before even boarding. Which European country offers this?",
+      "options": [
+        "Ireland",
+        "France",
+        "Germany",
+        "Spain"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the usual word for the walkway tube between terminal and plane?",
+      "options": [
+        "Aerobridge",
+        "Skywalk",
+        "Gangplank",
+        "Taxiway"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The paved area where planes park and load is called what?",
+      "options": [
+        "Apron",
+        "Collar",
+        "Pocket",
+        "Sleeve"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Taxiing' is what a plane does when it is where?",
+      "options": [
+        "On the ground",
+        "Climbing",
+        "Cruising",
+        "In a holding pattern"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Runway numbers such as 09 and 27 tell a pilot what?",
+      "options": [
+        "Compass direction",
+        "Runway length",
+        "Year it was built",
+        "Speed limit"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A runway marked 27 points roughly which way?",
+      "options": [
+        "West",
+        "East",
+        "North",
+        "South"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Runway numbers 36 and 18 lie at the two ends of a strip that runs how?",
+      "options": [
+        "North to south",
+        "East to west",
+        "Northeast to southwest",
+        "In a circle"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Istanbul lies partly in Europe and partly in Asia.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do pilots call the moving air bumps that spill your coffee?",
+      "options": [
+        "Turbulence",
+        "Torque",
+        "Thrust",
+        "Stall"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In an airplane, a 'stall' means the engine has switched off.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A big jet can still glide for many kilometres with every engine stopped.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Canadian jet ran out of fuel in 1983 and glided to safety. What nickname did it earn?",
+      "options": [
+        "Gimli Glider",
+        "Maple Miracle",
+        "Silent Goose",
+        "Winnipeg Swan"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The missing-out factor behind that famous 1983 fuel mistake was a mix-up between what?",
+      "options": [
+        "Metric and imperial units",
+        "Two airports",
+        "Two pilots",
+        "Day and night fuel rates"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Left side of a plane, facing forward, takes which word from ships?",
+      "options": [
+        "Port",
+        "Starboard",
+        "Stern",
+        "Galley"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The kitchen on an aircraft is called what?",
+      "options": [
+        "Galley",
+        "Pantry",
+        "Cockpit",
+        "Hold"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Passengers almost always board from which side of the plane?",
+      "options": [
+        "Left",
+        "Right",
+        "Rear only",
+        "Either, by coin toss"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The light on a plane's left wing tip is which colour?",
+      "options": [
+        "Red",
+        "Green",
+        "White",
+        "Blue"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Wright brothers' first powered flight in 1903 was shorter than the wingspan of a jumbo jet.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Sightseeing flights from Australia circle over Antarctica and return without landing.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wearing a sari, she became India's first woman to earn a pilot's licence. Who?",
+      "options": [
+        "Sarla Thakral",
+        "Durba Banerjee",
+        "Prem Mathur",
+        "Harita Kaur Deol"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Jules Verne's tale, Phileas Fogg travels the world in how many days?",
+      "options": [
+        "80",
+        "60",
+        "100",
+        "90"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fogg wins his bet at the last minute because he travelled in which direction?",
+      "options": [
+        "East",
+        "West",
+        "North",
+        "South"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which lady does Fogg rescue in India?",
+      "options": [
+        "Aouda",
+        "Passepartout",
+        "Sita",
+        "Nausicaa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which explorer's crew was the first to sail all the way round the world?",
+      "options": [
+        "Magellan",
+        "Columbus",
+        "Vasco da Gama",
+        "James Cook"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lonely Planet became famous for selling what?",
+      "options": [
+        "Travel guidebooks",
+        "Rucksacks",
+        "Cheap flights",
+        "World globes"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Not all those who wander are lost' is loved by travel bloggers. Which author wrote it?",
+      "options": [
+        "J. R. R. Tolkien",
+        "Jack Kerouac",
+        "Robert Frost",
+        "Rudyard Kipling"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which tyre company also gives restaurants its stars?",
+      "options": [
+        "Michelin",
+        "Bridgestone",
+        "Goodyear",
+        "Pirelli"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the Michelin guide, what are three stars meant to be worth?",
+      "options": [
+        "A special journey",
+        "A detour",
+        "A quick stop",
+        "A second helping"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Japanese capsule hotel gives you what to sleep in?",
+      "options": [
+        "A pod",
+        "A hammock",
+        "A tent",
+        "A boat cabin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is a 'ryokan'?",
+      "options": [
+        "Japanese inn",
+        "Korean bathhouse",
+        "Chinese tea room",
+        "Thai night market"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "One phone left off airplane mode is enough to bring down a modern jet.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A 'riad' is a guesthouse built around a courtyard. In which country would you book one?",
+      "options": [
+        "Morocco",
+        "Mexico",
+        "Turkey",
+        "Italy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Airbnb's name began with what kind of bed?",
+      "options": [
+        "Air mattress",
+        "Bunk bed",
+        "Sofa bed",
+        "Water bed"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A shikara ride and a night on a carved houseboat belong to which city?",
+      "options": [
+        "Srinagar",
+        "Alappuzha",
+        "Udaipur",
+        "Nainital"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A kettuvallam is a traditional boat turned houseboat in which state?",
+      "options": [
+        "Kerala",
+        "Assam",
+        "West Bengal",
+        "Goa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which luxury train is known for touring the forts and palaces of Rajasthan?",
+      "options": [
+        "Palace on Wheels",
+        "Deccan Odyssey",
+        "Golden Chariot",
+        "Deccan Queen"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Golden Triangle for tourists in India links Delhi, Agra and where?",
+      "options": [
+        "Jaipur",
+        "Jodhpur",
+        "Udaipur",
+        "Varanasi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 'golden triangle' in Southeast Asia sits where Thailand, Laos and which country meet?",
+      "options": [
+        "Myanmar",
+        "Cambodia",
+        "Vietnam",
+        "China"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these trips from Mumbai, nearest place first",
+      "items": [
+        "Lonavala",
+        "Goa",
+        "Delhi",
+        "Guwahati"
+      ],
+      "level": "hard",
+      "labels": [
+        "Nearest",
+        "Farthest"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these cities from west to east",
+      "items": [
+        "London",
+        "Istanbul",
+        "Dubai",
+        "Bangkok",
+        "Tokyo"
+      ],
+      "level": "hard",
+      "labels": [
+        "Westernmost",
+        "Easternmost"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Order a trip abroad, first step to last",
+      "items": [
+        "Get a passport",
+        "Get the visa",
+        "Check in",
+        "Clear immigration"
+      ],
+      "level": "medium",
+      "labels": [
+        "First",
+        "Last"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these wonders by age, oldest first",
+      "items": [
+        "Great Pyramid of Giza",
+        "Colosseum",
+        "Angkor Wat",
+        "Taj Mahal"
+      ],
+      "level": "hard",
+      "labels": [
+        "Oldest",
+        "Newest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Airliners carry straps or handcuffs to restrain violent passengers.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which is the only one of the ancient Seven Wonders still standing?",
+      "options": [
+        "Great Pyramid of Giza",
+        "Hanging Gardens",
+        "Colossus of Rhodes",
+        "Lighthouse of Alexandria"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Great Wall of China is easily seen from the Moon with the naked eye.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country gifted the Statue of Liberty to the USA?",
+      "options": [
+        "France",
+        "Britain",
+        "Spain",
+        "Italy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Eiffel Tower grows slightly taller in which season?",
+      "options": [
+        "Summer",
+        "Winter",
+        "Autumn",
+        "It never changes"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Four presidents stare from a mountain in South Dakota. Which mountain?",
+      "options": [
+        "Rushmore",
+        "Rainier",
+        "Whitney",
+        "McKinley"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sagrada Familia, still being built after more than a century, is the pride of which city?",
+      "options": [
+        "Barcelona",
+        "Madrid",
+        "Seville",
+        "Valencia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Santorini's white houses with blue domes look out over which sea?",
+      "options": [
+        "Aegean",
+        "Baltic",
+        "Adriatic",
+        "Black"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A day trip from London to Stonehenge takes you to which county?",
+      "options": [
+        "Wiltshire",
+        "Somerset",
+        "Kent",
+        "Cornwall"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Easter Island, home of the giant moai heads, belongs to which country?",
+      "options": [
+        "Chile",
+        "Peru",
+        "Ecuador",
+        "Australia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Neon signs, casinos and a half-size Eiffel Tower. Which American city?",
+      "options": [
+        "Las Vegas",
+        "Atlantic City",
+        "Miami",
+        "Reno"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Dubai is the capital of the United Arab Emirates.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Victoria Falls thunders on the border of Zimbabwe and where?",
+      "options": [
+        "Zambia",
+        "Botswana",
+        "Kenya",
+        "Mozambique"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Blue Lagoon, a milky hot spa popular with stopover travellers, is in which country?",
+      "options": [
+        "Iceland",
+        "Norway",
+        "Finland",
+        "Denmark"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country's islands does Male airport serve?",
+      "options": [
+        "Maldives",
+        "Seychelles",
+        "Mauritius",
+        "Fiji"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chasing the northern lights in winter, you would fly to Tromso in which country?",
+      "options": [
+        "Norway",
+        "Sweden",
+        "Finland",
+        "Iceland"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tourists in jumpsuits climb the steel arch of which Australian landmark?",
+      "options": [
+        "Sydney Harbour Bridge",
+        "Sydney Opera House",
+        "Sydney Tower",
+        "Luna Park Sydney"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Prambanan and Borobudur are great temples on which Indonesian island?",
+      "options": [
+        "Java",
+        "Bali",
+        "Sumatra",
+        "Lombok"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Batu Caves, with a towering golden Murugan, lie just outside which city?",
+      "options": [
+        "Kuala Lumpur",
+        "Singapore",
+        "Colombo",
+        "Jakarta"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sigiriya, the lion rock fortress, is a must-see in which country?",
+      "options": [
+        "Sri Lanka",
+        "Nepal",
+        "Myanmar",
+        "Indonesia"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Bali, small baskets of flowers and rice on the pavement are what?",
+      "options": [
+        "Daily offerings",
+        "Shop price tags",
+        "Bird feeders",
+        "Wedding invites"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "During Nyepi, Bali's day of silence, the island's airport shuts for how long?",
+      "options": [
+        "24 hours",
+        "1 hour",
+        "3 days",
+        "A week"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At the Golden Temple, visitors of every faith leave their shoes outside and do what?",
+      "options": [
+        "Cover their heads",
+        "Wear only white",
+        "Carry a candle",
+        "Sign a register"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "France covers more time zones than Russia, thanks to its overseas territories.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Germany, the clink before a drink goes with eye contact and which word?",
+      "options": [
+        "Prost",
+        "Salut",
+        "Skol",
+        "Kanpai"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Ethiopia, friends show affection by doing what at mealtimes?",
+      "options": [
+        "Feeding each other by hand",
+        "Trading plates",
+        "Eating in silence",
+        "Singing before each bite"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Finishing every bite can hint to a traditional Chinese host that you are what?",
+      "options": [
+        "Still hungry",
+        "Very rich",
+        "In a hurry",
+        "Ready to pay"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Standing on a Tokyo escalator, on which side do people usually keep still?",
+      "options": [
+        "Left",
+        "Right",
+        "Middle",
+        "Either"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Osaka, unlike Tokyo, people often stand on which side of the escalator?",
+      "options": [
+        "Right",
+        "Left",
+        "Middle",
+        "They never stand"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cars in Japan, like those in India, drive on which side of the road?",
+      "options": [
+        "Left",
+        "Right",
+        "It varies by city",
+        "Middle lane first"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these countries drives on the right, so an Indian driver must adjust?",
+      "options": [
+        "UAE",
+        "Thailand",
+        "Australia",
+        "Sri Lanka"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An International Driving Permit issued in India is valid for how long?",
+      "options": [
+        "One year",
+        "Three months",
+        "Three years",
+        "Ten years"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Indians flying out of the country do not need any stamp or check when leaving.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "FASTag, the sticker that pays tolls on Indian highways, uses which technology?",
+      "options": [
+        "RFID",
+        "Bluetooth",
+        "GPS",
+        "Infrared"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three clues: honey-coloured dunes, camel rides and a fort where people still live. Where in India?",
+      "options": [
+        "Jaisalmer",
+        "Jodhpur",
+        "Bikaner",
+        "Chittorgarh"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Living Root Bridges are grown from trees by which people of Meghalaya?",
+      "options": [
+        "Khasi",
+        "Bodo",
+        "Apatani",
+        "Angami"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sikkim's Nathula Pass sits on the border with which country?",
+      "options": [
+        "China",
+        "Nepal",
+        "Bhutan",
+        "Bangladesh"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which union territory's beaches lie closer to Myanmar and Thailand than to Chennai?",
+      "options": [
+        "Andaman and Nicobar",
+        "Lakshadweep",
+        "Puducherry",
+        "Daman and Diu"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Besides Agatti's little airport, how do most visitors reach Lakshadweep?",
+      "options": [
+        "By ship from Kochi",
+        "By ferry from Goa",
+        "By ship from Chennai",
+        "By bus over a bridge"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which flight class code usually marks full business class on tickets?",
+      "options": [
+        "J",
+        "Y",
+        "W",
+        "E"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Premium economy' sits between economy and what?",
+      "options": [
+        "Business",
+        "First",
+        "Basic",
+        "Cargo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "When the seat belt sign goes off, what may you do?",
+      "options": [
+        "Move around the cabin",
+        "Open the exit",
+        "Enter the cockpit",
+        "Smoke in the aisle"
+      ],
+      "level": "easy"
+    }
+  ]
+}

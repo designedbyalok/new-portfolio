@@ -1,0 +1,5424 @@
+{
+  "id": "indian-food",
+  "title": "Indian food",
+  "category": "Food",
+  "color": "#f08a3c",
+  "intro": "From Srinagar to Kanyakumari, one plate at a time. Come hungry.",
+  "examples": [
+    [
+      "Which South Indian crepe is often folded around spiced potato?",
+      "Dosa"
+    ],
+    [
+      "Gajar ka halwa is made from which vegetable?",
+      "Carrot"
+    ],
+    [
+      "Dhokla is a snack linked with which state?",
+      "Gujarat"
+    ]
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Indian_cuisine",
+    "https://en.wikipedia.org/wiki/List_of_Indian_dishes",
+    "https://en.wikipedia.org/wiki/List_of_Indian_breads",
+    "https://en.wikipedia.org/wiki/List_of_Indian_sweets_and_desserts"
+  ],
+  "keywords": [
+    "biryani",
+    "mithai",
+    "masala",
+    "thali",
+    "roti",
+    "desi khana"
+  ],
+  "cover": "art/indian-food.webp",
+  "credit": "Curry rice (Fluent Emoji 3D) by Microsoft Corporation (MIT)",
+  "questions": [
+    {
+      "kind": "choice",
+      "prompt": "Roasted dough balls stuffed with sattu, dunked in ghee, served with chokha. What's on the plate?",
+      "options": [
+        "Litti",
+        "Baati",
+        "Bafla",
+        "Kachori"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Indore, what usually joins poha on the breakfast plate?",
+      "options": [
+        "Jalebi",
+        "Gulab jamun",
+        "Rasgulla",
+        "Balushahi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Kolkata biryani gives itself away with which extra ingredient?",
+      "options": [
+        "Potato",
+        "Cashew",
+        "Paneer",
+        "Raw mango"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mumbai's vada pav: what is the vada mainly made of?",
+      "options": [
+        "Spiced potato",
+        "Ground urad dal",
+        "Soaked sabudana",
+        "Chana dal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Undhiyu is the winter pride of which state?",
+      "options": [
+        "Gujarat",
+        "Rajasthan",
+        "Maharashtra",
+        "Punjab"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Undhiyu gets its name from the way it was cooked. How?",
+      "options": [
+        "Upside down, in earthen pots",
+        "Overnight, in a tandoor",
+        "Slowly, in banana leaves",
+        "Quickly, on hot stones"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dal, baati and which sweet crumbly partner complete the Rajasthani trio?",
+      "options": [
+        "Churma",
+        "Ghevar",
+        "Malpua",
+        "Mawa kachori"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bafla, baati's softer cousin from Malwa, gets which extra step before baking?",
+      "options": [
+        "It is boiled",
+        "It is deep fried",
+        "It is frozen",
+        "It is sun dried"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tamil Nadu's pongal is cooked with rice and which dal?",
+      "options": [
+        "Moong dal",
+        "Rajma",
+        "Kabuli chana",
+        "Masoor dal"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bisi bele bath is a one-pot hug from which state?",
+      "options": [
+        "Karnataka",
+        "Kerala",
+        "Telangana",
+        "Odisha"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Translate it from Kannada: what does 'bisi bele bath' describe?",
+      "options": [
+        "Hot lentil rice",
+        "Cold curd rice",
+        "Sour lemon rice",
+        "Sweet jaggery rice"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Laal maas is Rajasthan's fiery red curry. Which chilli is its signature?",
+      "options": [
+        "Mathania",
+        "Byadgi",
+        "Bhut jolokia",
+        "Kanthari"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Safed maas, laal maas's pale cousin, comes from the royal kitchens of which region?",
+      "options": [
+        "Rajasthan",
+        "Awadh",
+        "Bengal",
+        "Malabar"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Puttu's favourite partner at a Kerala breakfast is which curry?",
+      "options": [
+        "Kadala",
+        "Sambar",
+        "Rajma",
+        "Dum aloo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Kerala breakfast looks like a little nest of rice noodles?",
+      "options": [
+        "Idiyappam",
+        "Kallappam",
+        "Pathiri",
+        "Unniyappam"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lacy edges, soft fluffy centre, best with stew. Name this Kerala favourite.",
+      "options": [
+        "Appam",
+        "Pesarattu",
+        "Uttapam",
+        "Neer dosa"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pesarattu swaps the usual dosa batter for one made from what?",
+      "options": [
+        "Green gram",
+        "Horse gram",
+        "Ragi",
+        "Rava"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Andhra, an MLA pesarattu comes stuffed with what?",
+      "options": [
+        "Upma",
+        "Masala potato",
+        "Minced mutton",
+        "Curd rice"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Neer dosa is thin, white and needs no fermenting. What does 'neer' mean in Tulu?",
+      "options": [
+        "Water",
+        "Net",
+        "Rice",
+        "Moon"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mysore masala dosa has one thing a plain masala dosa skips. What?",
+      "options": [
+        "Red chutney spread inside",
+        "Grated cheese on top",
+        "A layer of egg",
+        "A coating of sesame"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Goa's vindaloo traces its name to Portuguese words for garlic and what?",
+      "options": [
+        "Wine",
+        "Potato",
+        "Fire",
+        "Coconut"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The 'aloo' in vindaloo originally meant potato.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hyderabad queues up for this slow-cooked wheat and meat dish every Ramzan.",
+      "options": [
+        "Haleem",
+        "Nalli nihari",
+        "Paya",
+        "Rogan josh"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hyderabadi baghara baingan is built around which vegetable?",
+      "options": [
+        "Brinjal",
+        "Bitter gourd",
+        "Bottle gourd",
+        "Okra"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "For Hyderabad's kacchi biryani, how does the meat go into the pot?",
+      "options": [
+        "Raw and marinated",
+        "Fully fried",
+        "Boiled and shredded",
+        "Smoked on charcoal"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Legend says Lucknow's galouti kebab was softened for a nawab who lacked what?",
+      "options": [
+        "Teeth",
+        "Patience",
+        "Money",
+        "Appetite"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kakori kebab is named after a town near which city?",
+      "options": [
+        "Lucknow",
+        "Hyderabad",
+        "Bhopal",
+        "Patna"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rogan josh is a star of which cuisine?",
+      "options": [
+        "Kashmiri",
+        "Goan",
+        "Chettinad",
+        "Bengali"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Wazwan is a grand multi-course feast in which region?",
+      "options": [
+        "Kashmir",
+        "Malabar",
+        "Coorg",
+        "Kutch"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gushtaba and rista from Kashmir are both what?",
+      "options": [
+        "Meatballs",
+        "Flatbreads",
+        "Sweets",
+        "Pickles"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gushtaba and rista look alike. What sets gushtaba apart?",
+      "options": [
+        "Its yoghurt gravy",
+        "Its tomato gravy",
+        "Its spinach gravy",
+        "Its coconut gravy"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kashmir's haakh is a simple dish of what?",
+      "options": [
+        "Leafy greens",
+        "Lotus stem",
+        "Dried fish",
+        "Turnip"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a Kashmiri kitchen, nadru refers to which ingredient?",
+      "options": [
+        "Lotus stem",
+        "Kidney bean",
+        "Quince",
+        "Morel mushroom"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sarson da saag calls for which bread beside it?",
+      "options": [
+        "Makki di roti",
+        "Khameeri roti",
+        "Rumali roti",
+        "Bajra rotla"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Amritsar's stuffed, crisp, butter-topped bread, eaten with chole. What is it?",
+      "options": [
+        "Amritsari kulcha",
+        "Sheermal",
+        "Bhatura",
+        "Baqarkhani"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out by main ingredient.",
+      "options": [
+        "Dhokla",
+        "Medu vada",
+        "Dahi bhalla",
+        "Imarti"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Khaman and dhokla get mixed up. What is khaman made from?",
+      "options": [
+        "Chickpea",
+        "Rice",
+        "Semolina",
+        "Maize"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rolled, silky and yellow, this Gujarati snack is made of besan and buttermilk.",
+      "options": [
+        "Khandvi",
+        "Handvo",
+        "Fafda",
+        "Muthiya"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Gujarati snack is a savoury baked cake of lentils, rice and often bottle gourd?",
+      "options": [
+        "Handvo",
+        "Khandvi",
+        "Gathiya",
+        "Dabeli"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dussehra morning in Ahmedabad means long queues for jalebi and what?",
+      "options": [
+        "Fafda",
+        "Kachori",
+        "Samosa",
+        "Khakhra"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dabeli, the sweet-spicy stuffed bun, comes from which part of Gujarat?",
+      "options": [
+        "Kutch",
+        "Dang",
+        "Surat",
+        "Kheda"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pune loves this spicy sprout curry topped with farsan. What is it?",
+      "options": [
+        "Misal",
+        "Usal pav bhaji",
+        "Zunka",
+        "Pitla"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kolhapur's tambda rassa and pandhra rassa differ in colour. Which colours?",
+      "options": [
+        "Red and white",
+        "Green and yellow",
+        "Black and red",
+        "Brown and orange"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Zunka bhakar is simple Maharashtrian comfort food. What is zunka made from?",
+      "options": [
+        "Besan",
+        "Jowar flour",
+        "Sabudana",
+        "Poha"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vada pav, misal, thalipeeth, handvo: which one isn't Maharashtrian?",
+      "options": [
+        "Handvo",
+        "Vada pav",
+        "Misal",
+        "Thalipeeth"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nagpur's fiery Saoji curry belongs to which part of Maharashtra?",
+      "options": [
+        "Vidarbha",
+        "Konkan",
+        "Khandesh",
+        "Marathwada"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mumbai's pav bhaji first fed which hungry workers, as the popular story goes?",
+      "options": [
+        "Textile mill workers",
+        "Dabbawalas",
+        "Film extras",
+        "Taxi drivers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which fish is the queen of Bengali monsoon menus?",
+      "options": [
+        "Hilsa",
+        "Pomfret",
+        "Surmai",
+        "Bombil"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shorshe ilish: what is shorshe?",
+      "options": [
+        "Mustard",
+        "Poppy seed",
+        "Coconut",
+        "Turmeric"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Aloo posto from Bengal: what is posto?",
+      "options": [
+        "Poppy seed",
+        "Black sesame",
+        "Mustard oil",
+        "Dried mango"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kosha mangsho means what kind of dish?",
+      "options": [
+        "Slow-cooked mutton",
+        "Steamed fish",
+        "Fried prawns",
+        "Smoked chicken"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chingri malai curry: what is the chingri?",
+      "options": [
+        "Prawn",
+        "Crab",
+        "Rohu",
+        "Duck"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bengalis traditionally begin a full meal with shukto. How would you describe its taste?",
+      "options": [
+        "Mildly bitter",
+        "Very sour",
+        "Fiery hot",
+        "Syrupy sweet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Odisha's pakhala bhata cools you down in summer. What is it?",
+      "options": [
+        "Water-soaked rice",
+        "Chilled lassi",
+        "Mango pulp",
+        "Frozen kheer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dalma, the lentil and vegetable dish, is a staple of which state?",
+      "options": [
+        "Odisha",
+        "Assam",
+        "Punjab",
+        "Goa"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Assam's masor tenga is a fish curry known for being what?",
+      "options": [
+        "Tangy",
+        "Sweet",
+        "Bitter",
+        "Smoky"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An Assamese meal often opens with khar. What was it traditionally made with?",
+      "options": [
+        "Banana peel ash",
+        "Bamboo smoke",
+        "Raw papaya milk",
+        "Mustard husk"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bamboo shoot, smoked pork and axone: this combination points to which state?",
+      "options": [
+        "Nagaland",
+        "Haryana",
+        "Goa",
+        "Jharkhand"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Axone, also spelt akhuni, is made by fermenting what?",
+      "options": [
+        "Soybean",
+        "Rice",
+        "Bamboo shoot",
+        "Fish"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Eromba, a mash with fermented fish and chillies, comes from which state?",
+      "options": [
+        "Manipur",
+        "Sikkim",
+        "Tripura",
+        "Goa"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jadoh, rice cooked with meat, is a Khasi speciality. Which state?",
+      "options": [
+        "Meghalaya",
+        "Mizoram",
+        "Sikkim",
+        "Arunachal Pradesh"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gundruk and sinki are fermented foods enjoyed in which state?",
+      "options": [
+        "Sikkim",
+        "Kerala",
+        "Gujarat",
+        "Haryana"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Curry leaves are the leaves of a plant that gives us curry powder.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Thukpa, popular in Sikkim and Ladakh, is what?",
+      "options": [
+        "Noodle soup",
+        "Rice beer",
+        "Steamed bun",
+        "Dried cheese"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Skyu is a hand-shaped pasta stew from which cold region?",
+      "options": [
+        "Ladakh",
+        "Darjeeling",
+        "Kumaon",
+        "Tawang"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dham is a festive meal served on leaf plates in which hill state?",
+      "options": [
+        "Himachal Pradesh",
+        "Nagaland",
+        "Meghalaya",
+        "Mizoram"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Himachal's siddu is best described as what?",
+      "options": [
+        "A steamed stuffed bread",
+        "A fried lentil fritter",
+        "A grilled river fish",
+        "A chilled milk drink"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kafuli, a thick green spinach dish, belongs to which state?",
+      "options": [
+        "Uttarakhand",
+        "Jharkhand",
+        "Telangana",
+        "Chhattisgarh"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Roasted gram, ground fine: Bihar drinks it with onion and lime in summer. What is it?",
+      "options": [
+        "Sattu",
+        "Besan",
+        "Singhara atta",
+        "Rajgira"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Champaran's famous mutton cooks slowly in what kind of vessel?",
+      "options": [
+        "A sealed clay pot",
+        "A copper kettle",
+        "A bamboo tube",
+        "An iron kadhai"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dhuska, a deep-fried rice and lentil snack, is a favourite in which state?",
+      "options": [
+        "Jharkhand",
+        "Punjab",
+        "Kerala",
+        "Goa"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Bastar, chaprah chutney has a surprising sour ingredient. Which one?",
+      "options": [
+        "Red ants",
+        "Tamarind bark",
+        "Wild frogs",
+        "Lotus seeds"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bhopal, Hyderabad and Lucknow share a love of which royal style of cooking?",
+      "options": [
+        "Nawabi",
+        "Chettinad",
+        "Saraswat",
+        "Syrian Christian"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chettinad cuisine comes from which state?",
+      "options": [
+        "Tamil Nadu",
+        "Kerala",
+        "Karnataka",
+        "Andhra Pradesh"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ambur and Dindigul are two Tamil Nadu towns famous for the same dish. Which?",
+      "options": [
+        "Biryani",
+        "Halwa",
+        "Parotta",
+        "Murukku"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Biryani from Thalassery uses which short-grained rice?",
+      "options": [
+        "Kaima",
+        "Sona masoori",
+        "Basmati",
+        "Ponni"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Coorg's pandi curry is made with which meat?",
+      "options": [
+        "Pork",
+        "Mutton",
+        "Duck",
+        "Rabbit"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Coorg's pandi curry gets its dark sourness from which ingredient?",
+      "options": [
+        "Kachampuli",
+        "Amchur",
+        "Kokum sherbet",
+        "Curd"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mangaluru's kori rotti pairs crisp rice wafers with which curry?",
+      "options": [
+        "Chicken",
+        "Prawn",
+        "Jackfruit",
+        "Mutton"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ragi mudde is a daily staple in rural Karnataka. What is it?",
+      "options": [
+        "Steamed millet balls",
+        "Fried millet chips",
+        "Millet porridge drink",
+        "Millet noodles"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gongura gives Andhra curries which taste?",
+      "options": [
+        "Sour",
+        "Bitter",
+        "Sweet",
+        "Smoky"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Awadhi homes cook tehri when they want an easy one-pot lunch. What is it?",
+      "options": [
+        "Spiced rice with vegetables",
+        "Stuffed bread with curd",
+        "Lentil soup with dumplings",
+        "Minced meat with peas"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bedmi puri and aloo sabzi is a classic breakfast in Agra and which nearby city?",
+      "options": [
+        "Mathura",
+        "Kochi",
+        "Shillong",
+        "Panaji"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Agra sweet is made from ash gourd?",
+      "options": [
+        "Petha",
+        "Peda",
+        "Panchhi",
+        "Gajak"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tunday Kababi is a landmark for kebab lovers in which city?",
+      "options": [
+        "Lucknow",
+        "Delhi",
+        "Kolkata",
+        "Bhopal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Old Delhi's Paranthe Wali Gali is a lane famous for what?",
+      "options": [
+        "Stuffed fried breads",
+        "Iced milk desserts",
+        "Smoked kebabs",
+        "Roasted spices"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Daulat ki chaat sounds spicy. What is it really?",
+      "options": [
+        "Airy milk froth",
+        "Stuffed fried puri",
+        "Curd-soaked vada",
+        "Tangy fruit salad"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Travel by plate: order these food stops from north to south",
+      "items": [
+        "Rogan josh in Srinagar",
+        "Paranthas in Delhi",
+        "Poha jalebi in Indore",
+        "Halwa in Tirunelveli"
+      ],
+      "level": "hard",
+      "labels": [
+        "Northernmost",
+        "Southernmost"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Put these breakfast cities in order from west to east",
+      "items": [
+        "Fafda, Ahmedabad",
+        "Kebab, Lucknow",
+        "Litti, Patna",
+        "Luchi, Kolkata"
+      ],
+      "level": "hard",
+      "labels": [
+        "Westernmost",
+        "Easternmost"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Bombay duck is actually a fish.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Butter chicken was created in Mumbai's Irani cafes.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Chicken 65 was popularised by a hotel in Chennai.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Chicken ghee roast, red and buttery, was born in Kundapur, Karnataka.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tikki, chole bhature, nihari, puttu: which would be the outsider in Old Delhi?",
+      "options": [
+        "Puttu",
+        "Tikki",
+        "Chole bhature",
+        "Nihari"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dhansak, patra ni machhi and salli boti all come from which community's kitchens?",
+      "options": [
+        "Parsi",
+        "Bohra",
+        "Sindhi",
+        "Konkani Saraswat"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Patra ni machhi arrives at a Parsi wedding wrapped in what?",
+      "options": [
+        "Banana leaf",
+        "Betel leaf",
+        "Fig leaf",
+        "Rice paper"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Salli boti is topped with 'salli'. What are they?",
+      "options": [
+        "Potato straws",
+        "Fried onions",
+        "Roasted cashews",
+        "Boiled eggs"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sindhi families love dal pakwan. What is pakwan?",
+      "options": [
+        "A crisp fried flatbread",
+        "A steamed dumpling",
+        "A sweet milk cake",
+        "A pickled lotus stem"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "East Indian bottle masala is a treasured blend from around which city?",
+      "options": [
+        "Mumbai",
+        "Kolkata",
+        "Guwahati",
+        "Chennai"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which spice gives biryani and kesar milk their golden glow?",
+      "options": [
+        "Saffron",
+        "Turmeric",
+        "Nutmeg",
+        "Mace"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Saffron threads come from which part of the crocus flower?",
+      "options": [
+        "Stigma",
+        "Petal",
+        "Root",
+        "Seed"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pampore in Kashmir is famous for growing what?",
+      "options": [
+        "Saffron",
+        "Cardamom",
+        "Black pepper",
+        "Cloves"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Javitri and jaiphal come from the same fruit. What are they in English?",
+      "options": [
+        "Mace and nutmeg",
+        "Clove and cinnamon",
+        "Star anise and fennel",
+        "Cumin and caraway"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hing is the kitchen name for which strong-smelling resin?",
+      "options": [
+        "Asafoetida",
+        "Frankincense",
+        "Fenugreek",
+        "Gum arabic"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Raw hing smells terrible, but in hot oil it reminds people of what?",
+      "options": [
+        "Onion and garlic",
+        "Mint and lime",
+        "Roasted coffee",
+        "Ripe mango"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your dal needs a khatta kick from dried raw mango powder. What do you grab?",
+      "options": [
+        "Amchur",
+        "Anardana",
+        "Kokum",
+        "Kasuri methi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Anardana adds tang to chole. Which fruit does it come from?",
+      "options": [
+        "Pomegranate",
+        "Raw mango",
+        "Tamarind",
+        "Indian gooseberry"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which souring fruit colours Konkan's solkadhi pink?",
+      "options": [
+        "Kokum",
+        "Beetroot",
+        "Tamarind",
+        "Pomegranate"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kudampuli, also called Malabar tamarind, is prized in which Kerala dish?",
+      "options": [
+        "Fish curry",
+        "Avial",
+        "Olan",
+        "Palada payasam"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bengal's panch phoron is a mix of how many whole spices?",
+      "options": [
+        "Five",
+        "Three",
+        "Seven",
+        "Nine"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these is NOT usually found in panch phoron?",
+      "options": [
+        "Cardamom",
+        "Fennel",
+        "Nigella",
+        "Fenugreek"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Those black seeds pressed on a naan are called what?",
+      "options": [
+        "Kalonji",
+        "Sabja",
+        "Khus khus",
+        "Ajwain"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ajwain ka paratha feels light on the stomach. What is ajwain in English?",
+      "options": [
+        "Carom seeds",
+        "Caraway seeds",
+        "Fennel seeds",
+        "Mustard seeds"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kasuri methi is the dried leaf of which plant?",
+      "options": [
+        "Fenugreek",
+        "Mint",
+        "Coriander",
+        "Curry leaf"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kasuri methi takes its name from Kasur, a place now in which country?",
+      "options": [
+        "Pakistan",
+        "Iran",
+        "Bangladesh",
+        "Afghanistan"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dagad phool looks like something scraped off a rock. What is it?",
+      "options": [
+        "A lichen",
+        "A seaweed",
+        "A mushroom",
+        "A mineral"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Byadgi chillies are loved more for one quality than for heat. Which?",
+      "options": [
+        "Deep red colour",
+        "Sour taste",
+        "Tiny size",
+        "Sweet smell"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Naga king chilli has another popular name. Which one?",
+      "options": [
+        "Bhut jolokia",
+        "Guntur sannam",
+        "Kanthari",
+        "Jwala"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Guntur is a name every spice trader knows. What is it famous for?",
+      "options": [
+        "Chillies",
+        "Cardamom",
+        "Turmeric",
+        "Cinnamon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before chillies arrived, which home-grown spice gave Indian food its bite?",
+      "options": [
+        "Black pepper",
+        "Paprika",
+        "Allspice",
+        "Star anise"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Chillies are native to India.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these came to India from the Americas. Which was here all along?",
+      "options": [
+        "Brinjal",
+        "Potato",
+        "Tomato",
+        "Papaya"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which nut did the Portuguese bring from Brazil and plant along Goa's coast?",
+      "options": [
+        "Cashew",
+        "Almond",
+        "Walnut",
+        "Pistachio"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Paneer is made by doing what to hot milk?",
+      "options": [
+        "Curdling it with acid",
+        "Churning it for hours",
+        "Freezing it quickly",
+        "Smoking it over coal"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Khoya, the base of many mithais, is simply milk that has been what?",
+      "options": [
+        "Reduced until solid",
+        "Curdled with lemon",
+        "Churned into butter",
+        "Fermented overnight"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sabudana is a fasting favourite. What is it made from?",
+      "options": [
+        "Tapioca root",
+        "Rice",
+        "Water chestnut",
+        "Maize"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kuttu ka atta sounds like a grain flour. Which plant is it?",
+      "options": [
+        "Buckwheat",
+        "Barley",
+        "Amaranth",
+        "Sorghum"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Singhara flour, used during vrat, is made from what?",
+      "options": [
+        "Water chestnut",
+        "Lotus seed",
+        "Sweet potato",
+        "Banana"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Makhana, the crunchy roasted snack, comes from which kind of plant?",
+      "options": [
+        "A water lily",
+        "A corn plant",
+        "A nut tree",
+        "A bean vine"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Most of India's makhana comes from which state?",
+      "options": [
+        "Bihar",
+        "Gujarat",
+        "Kerala",
+        "Rajasthan"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jowar, bajra, ragi, arhar: which one isn't a millet?",
+      "options": [
+        "Arhar",
+        "Jowar",
+        "Bajra",
+        "Ragi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Toor dal has another everyday name. Which one?",
+      "options": [
+        "Arhar dal",
+        "Urad dal",
+        "Masoor dal",
+        "Chana dal"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which dal does the heavy lifting in dal makhani?",
+      "options": [
+        "Whole black urad",
+        "Whole masoor",
+        "Split chana",
+        "Yellow moong"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rice plus which dal makes a classic idli batter?",
+      "options": [
+        "Urad",
+        "Toor",
+        "Masoor",
+        "Chana"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kala namak smells of eggs. Which element is to blame?",
+      "options": [
+        "Sulphur",
+        "Iodine",
+        "Iron",
+        "Zinc"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sirka onions at a dhaba get their pink tang from soaking in what?",
+      "options": [
+        "Vinegar",
+        "Buttermilk",
+        "Mustard oil",
+        "Tamarind water"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cooking fat is a must for a proper Bengali fish curry?",
+      "options": [
+        "Mustard oil",
+        "Coconut oil",
+        "Sesame oil",
+        "Groundnut oil"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gingelly oil, big in Tamil kitchens, is pressed from what?",
+      "options": [
+        "Sesame",
+        "Ginger",
+        "Groundnut",
+        "Coconut"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ker sangri comes from the desert. What are ker and sangri?",
+      "options": [
+        "A berry and a bean pod",
+        "A grain and a root",
+        "Two types of cactus",
+        "A gourd and its seed"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sangri pods grow on which desert tree?",
+      "options": [
+        "Khejri",
+        "Neem",
+        "Babul",
+        "Peepal"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gatte ki sabzi solves a desert problem: no fresh vegetables. What are gatte?",
+      "options": [
+        "Besan dumplings",
+        "Dried gourds",
+        "Wheat noodles",
+        "Potato balls"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gobindobhog rice, fragrant and short, is a favourite for payesh in which state?",
+      "options": [
+        "West Bengal",
+        "Punjab",
+        "Haryana",
+        "Kerala"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chak-hao, the aromatic black rice, comes from which state?",
+      "options": [
+        "Manipur",
+        "Tamil Nadu",
+        "Uttarakhand",
+        "Bihar"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Palakkadan matta rice stands out because of its colour. What is it?",
+      "options": [
+        "Reddish brown",
+        "Jet black",
+        "Pale green",
+        "Deep purple"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What makes missi roti different from a plain wheat roti?",
+      "options": [
+        "Besan in the dough",
+        "Sugar in the dough",
+        "Egg in the dough",
+        "Rice in the dough"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "So thin it is named after a handkerchief. Which roti?",
+      "options": [
+        "Rumali",
+        "Tandoori",
+        "Missi",
+        "Khamiri"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Puffed up, deep fried and made with maida, it never leaves chole's side.",
+      "options": [
+        "Bhatura",
+        "Puri",
+        "Kulcha",
+        "Luchi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Luchi and puri look like twins. Which flour makes a Bengali luchi?",
+      "options": [
+        "Maida",
+        "Atta",
+        "Besan",
+        "Rice flour"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Radhaballavi from Bengal hides a filling of which spiced dal?",
+      "options": [
+        "Urad",
+        "Rajma",
+        "Kabuli chana",
+        "Toor"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sheermal gets its sweetness and richness from which liquid in the dough?",
+      "options": [
+        "Milk",
+        "Coconut water",
+        "Sugarcane juice",
+        "Rose water"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Thalipeeth starts with bhajani. What is bhajani?",
+      "options": [
+        "Roasted multigrain flour",
+        "Soaked sago pearls",
+        "Fermented rice batter",
+        "Mashed sweet potato"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Puran poli is stuffed with chana dal and which sweetener?",
+      "options": [
+        "Jaggery",
+        "Honey",
+        "Condensed milk",
+        "Date syrup"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Holige and obbattu are other names for which sweet flatbread?",
+      "options": [
+        "Puran poli",
+        "Malpua",
+        "Sheermal",
+        "Ghevar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Koki is a thick, crumbly onion flatbread from which community?",
+      "options": [
+        "Sindhi",
+        "Parsi",
+        "Bodo",
+        "Kodava"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pathiri, a thin rice flour bread, belongs to which part of Kerala's kitchen?",
+      "options": [
+        "Malabar",
+        "Kuttanad",
+        "Travancore",
+        "Wayanad"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Parotta in Kerala and paratha in Punjab differ in the flour. Kerala's uses what?",
+      "options": [
+        "Maida",
+        "Atta",
+        "Rice flour",
+        "Ragi flour"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kothu parotta gets its name from what the cook does. What does 'kothu' refer to?",
+      "options": [
+        "Chopping",
+        "Soaking",
+        "Stuffing",
+        "Smoking"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Akki roti: what does akki mean in Kannada?",
+      "options": [
+        "Rice",
+        "Onion",
+        "Coconut",
+        "Banana"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Khakhra could pass for a papad. What is it really?",
+      "options": [
+        "A crisp roasted roti",
+        "A fried lentil wafer",
+        "A dried potato slice",
+        "A baked rice cake"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Goan pao, the soft bread roll, is a legacy of which Europeans?",
+      "options": [
+        "Portuguese",
+        "French",
+        "Dutch",
+        "British"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Girda and lavasa are breads you would buy from which Kashmiri baker?",
+      "options": [
+        "Kandur",
+        "Halwai",
+        "Waza",
+        "Bhisti"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Naan comes from a Persian word that simply means what?",
+      "options": [
+        "Bread",
+        "Oven",
+        "Fire",
+        "Feast"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Taftan, naan and kulcha are all steamed breads.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "White, spongy balls of chhena soaked in syrup. Which sweet?",
+      "options": [
+        "Rasgulla",
+        "Gulab jamun",
+        "Motichoor laddu",
+        "Kala jamun"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "West Bengal and which neighbour both hold GI tags for their own rasgulla?",
+      "options": [
+        "Odisha",
+        "Bihar",
+        "Assam",
+        "Jharkhand"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sandesh is mainly made from which ingredient?",
+      "options": [
+        "Chhena",
+        "Khoya",
+        "Besan",
+        "Suji"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Legend links the sweet ledikeni to the wife of which British official?",
+      "options": [
+        "Lord Canning",
+        "Lord Curzon",
+        "Robert Clive",
+        "Lord Mountbatten"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Winter in Bengal brings nolen gur to sweet shops. What is it?",
+      "options": [
+        "Date palm jaggery",
+        "Sugarcane syrup",
+        "Fresh honey",
+        "Coconut sugar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Joynagar's winter pride, made with popped rice and date palm jaggery, is what?",
+      "options": [
+        "Moa",
+        "Pitha",
+        "Khaja",
+        "Chhena poda"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mihidana and sitabhog are the twin sweets of which Bengal town?",
+      "options": [
+        "Bardhaman",
+        "Siliguri",
+        "Digha",
+        "Kalimpong"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chhena poda is Odisha's famous sweet. What does 'poda' mean?",
+      "options": [
+        "Burnt",
+        "Folded",
+        "Frozen",
+        "Stuffed"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which layered sweet is linked with Silao in Bihar and also with Puri's temple offerings?",
+      "options": [
+        "Khaja",
+        "Ghevar",
+        "Petha",
+        "Shrikhand"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mathura is known for which milk sweet, often offered to Krishna?",
+      "options": [
+        "Peda",
+        "Kalakand",
+        "Soan papdi",
+        "Ghevar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dharwad's peda is from which state?",
+      "options": [
+        "Karnataka",
+        "Gujarat",
+        "Uttar Pradesh",
+        "Rajasthan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mysore pak needs sugar, plenty of ghee and which flour?",
+      "options": [
+        "Besan",
+        "Maida",
+        "Rice flour",
+        "Ragi flour"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Mysore pak story begins with a cook named Madappa working where?",
+      "options": [
+        "The royal palace",
+        "A railway canteen",
+        "A temple kitchen",
+        "An army mess"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tirunelveli halwa owes its glossy, stretchy texture to what?",
+      "options": [
+        "Wheat milk",
+        "Coconut milk",
+        "Rice starch",
+        "Egg white"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kozhikode sells halwa on SM Street. What does SM stand for?",
+      "options": [
+        "Sweet Meat",
+        "Silver Market",
+        "South Mosque",
+        "Sugar Mill"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bebinca, Goa's layered dessert, gets its richness from eggs, ghee and what?",
+      "options": [
+        "Coconut milk",
+        "Condensed milk",
+        "Mango pulp",
+        "Cashew feni"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which honeycomb-like disc sweet rules Rajasthan's Teej season?",
+      "options": [
+        "Ghevar",
+        "Balushahi",
+        "Imarti",
+        "Mawa bati"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Imarti and jalebi look related. What is imarti's batter made from?",
+      "options": [
+        "Urad dal",
+        "Maida",
+        "Rice",
+        "Khoya"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jalebi has a West Asian ancestor. What is it called?",
+      "options": [
+        "Zulbiya",
+        "Baklava",
+        "Kunafa",
+        "Lokum"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Gulab jamun has nothing to do with the jamun fruit except its look.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In gulab jamun, 'gulab' points to which scent in the syrup?",
+      "options": [
+        "Rose water",
+        "Kewra",
+        "Cardamom",
+        "Saffron"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Strained yoghurt, sugar and saffron, eaten with puri. Name it.",
+      "options": [
+        "Shrikhand",
+        "Basundi",
+        "Rabri",
+        "Phirni"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Add mango pulp to shrikhand and Maharashtrians call it what?",
+      "options": [
+        "Amrakhand",
+        "Aamras",
+        "Amba vadi",
+        "Panhe"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Steamed rice flour, coconut and jaggery inside, Ganpati's favourite. What is it?",
+      "options": [
+        "Ukadiche modak",
+        "Karanji",
+        "Puran poli",
+        "Besan laddu"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "North India's Holi gujiya has a crescent-shaped Maharashtrian cousin. Name it.",
+      "options": [
+        "Karanji",
+        "Anarsa",
+        "Shankarpali",
+        "Chirote"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Phirni and kheer are cousins. How is the rice different in phirni?",
+      "options": [
+        "It is ground",
+        "It is puffed",
+        "It is fried whole",
+        "It is fermented"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Double ka meetha is a rich Hyderabadi dessert. What does 'double' refer to?",
+      "options": [
+        "Bread",
+        "Cream",
+        "Sugar",
+        "Milk"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Qubani ka meetha is made from which dried fruit?",
+      "options": [
+        "Apricot",
+        "Fig",
+        "Date",
+        "Plum"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Payasam without milk? Ada pradhaman often uses jaggery and what?",
+      "options": [
+        "Coconut milk",
+        "Curd",
+        "Rose syrup",
+        "Condensed milk"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pootharekulu from Atreyapuram looks like it's wrapped in what?",
+      "options": [
+        "Paper",
+        "Silk thread",
+        "Leaves",
+        "Silver wire"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these sweets by home city, starting furthest north",
+      "items": [
+        "Rewari of Lucknow",
+        "Sandesh of Kolkata",
+        "Dharwad peda",
+        "Kozhikode halwa"
+      ],
+      "level": "hard",
+      "labels": [
+        "Northernmost",
+        "Southernmost"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mahim halwa, in thin flat sheets, is named after an area in which city?",
+      "options": [
+        "Mumbai",
+        "Surat",
+        "Chennai",
+        "Lucknow"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Surat's famous sweet, stuffed with nuts and coated in ghee, is what?",
+      "options": [
+        "Ghari",
+        "Ghevar",
+        "Khaja",
+        "Anarsa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bal mithai from Almora is chocolate brown. What gives it that colour?",
+      "options": [
+        "Roasted khoya",
+        "Cocoa powder",
+        "Burnt jaggery",
+        "Coffee"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The white dots on Almora's bal mithai are little balls of what?",
+      "options": [
+        "Sugar",
+        "Coconut",
+        "Rice",
+        "Paneer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chutney podi, nicknamed gunpowder, usually gets mixed with what before you dip an idli?",
+      "options": [
+        "Oil or ghee",
+        "Cold water",
+        "Honey",
+        "Lime juice"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which spice is the 'queen of spices', grown in Idukki and tossed into chai?",
+      "options": [
+        "Cardamom",
+        "Clove",
+        "Cinnamon",
+        "Fennel"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Black pepper once drew ships to Kerala. What nickname did it earn?",
+      "options": [
+        "Black gold",
+        "Black pearl",
+        "Devil's dust",
+        "Sailor's salt"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which one is a seed, not a bark, bud or resin?",
+      "options": [
+        "Cumin",
+        "Cinnamon",
+        "Clove",
+        "Asafoetida"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cloves are dried what?",
+      "options": [
+        "Flower buds",
+        "Roots",
+        "Berries",
+        "Leaves"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tirphal, used in Konkan fish curries, is a relative of which pepper?",
+      "options": [
+        "Sichuan pepper",
+        "Black pepper",
+        "Cayenne pepper",
+        "Bell pepper"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sour, green and in every nani's murabba jar: what is amla in English?",
+      "options": [
+        "Indian gooseberry",
+        "Wood apple",
+        "Star fruit",
+        "Raw mango"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Imli puts the khatta in khatta meetha chutney. What is it in English?",
+      "options": [
+        "Tamarind",
+        "Gooseberry",
+        "Kokum",
+        "Rhubarb"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vatha kuzhambu gets its sourness from what?",
+      "options": [
+        "Tamarind",
+        "Vinegar",
+        "Curd",
+        "Raw mango"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mor kuzhambu, kadhi and pulissery all share which sour base?",
+      "options": [
+        "Curd or buttermilk",
+        "Tamarind",
+        "Tomato",
+        "Vinegar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Punjabi kadhi floats which fried bites on top?",
+      "options": [
+        "Pakoras",
+        "Medu vadas",
+        "Boondi laddus",
+        "Samosas"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gujarati kadhi usually has a taste that surprises Punjabis. Which?",
+      "options": [
+        "Sweetness",
+        "Smokiness",
+        "Bitterness",
+        "Fishiness"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rasam in Tamil homes, saaru in Karnataka. What do Telugu speakers often call it?",
+      "options": [
+        "Chaaru",
+        "Pulusu",
+        "Vepudu",
+        "Pachadi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Telugu menus list many a 'vepudu'. What has happened to the dish?",
+      "options": [
+        "It is fried",
+        "It is steamed",
+        "It is pickled",
+        "It is raw"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Avial, from Kerala, mixes many vegetables with coconut and which other key ingredient?",
+      "options": [
+        "Curd",
+        "Jaggery",
+        "Tomato",
+        "Mustard paste"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Olan, the mild Onam curry, pairs ash gourd with beans in what?",
+      "options": [
+        "Coconut milk",
+        "Tamarind juice",
+        "Tomato gravy",
+        "Buttermilk"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An Onam sadhya is served on what?",
+      "options": [
+        "A banana leaf",
+        "A copper thali",
+        "A lotus leaf",
+        "A clay plate"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a sadhya, crunchy sarkara varatti is made from which fruit?",
+      "options": [
+        "Raw banana",
+        "Jackfruit",
+        "Pineapple",
+        "Papaya"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Karimeen pollichathu from Kerala's backwaters stars which fish?",
+      "options": [
+        "Pearl spot",
+        "Sardine",
+        "Tuna",
+        "Kingfish"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Meen moilee is a mellow fish stew. What keeps it mild?",
+      "options": [
+        "Coconut milk",
+        "Curd",
+        "Cashew paste",
+        "Fresh cream"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ros omelette is a street snack you'd hunt for in which state?",
+      "options": [
+        "Goa",
+        "Kerala",
+        "Tamil Nadu",
+        "Odisha"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Xacuti and cafreal are both dishes from which state?",
+      "options": [
+        "Goa",
+        "Kerala",
+        "Sikkim",
+        "Karnataka"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chicken cafreal turns up on the plate in which colour?",
+      "options": [
+        "Green",
+        "Red",
+        "White",
+        "Black"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sorpotel tastes better after a few days. Which meat is it usually made with?",
+      "options": [
+        "Pork",
+        "Chicken",
+        "Duck",
+        "Lamb"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Balchao is a fiery Goan preparation that acts almost like a what?",
+      "options": [
+        "Pickle",
+        "Dessert",
+        "Bread",
+        "Soup"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these would you drink, not eat?",
+      "options": [
+        "Kahwa",
+        "Yakhni pulao",
+        "Dum aloo",
+        "Tabak maaz"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Noon chai from Kashmir breaks two chai rules. It's pink and it's what?",
+      "options": [
+        "Salty",
+        "Iced",
+        "Sour",
+        "Spicy hot"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tabak maaz is a Wazwan favourite. Which cut is fried?",
+      "options": [
+        "Lamb ribs",
+        "Chicken wings",
+        "Lamb liver",
+        "Goat trotters"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Awadh, 'dum pukht' cooking means what?",
+      "options": [
+        "Slow cooking in a sealed pot",
+        "Grilling on open flames",
+        "Frying in deep ghee",
+        "Drying in the sun"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Coal, a little ghee, a closed lid. What has the cook just given the dish?",
+      "options": [
+        "Dhungar",
+        "Tadka",
+        "Bhuna",
+        "Baghar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tadka, chhaunk and baghaar all mean the same thing. What?",
+      "options": [
+        "Tempering spices in hot fat",
+        "Marinating in yoghurt",
+        "Kneading soft dough",
+        "Roasting over coal"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bhuna gosht gets its name from which step?",
+      "options": [
+        "Frying down the masala",
+        "Boiling the bones",
+        "Sealing the pot",
+        "Smoking the meat"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A dish marked 'achari' on a menu tastes like what?",
+      "options": [
+        "Pickle",
+        "Smoke",
+        "Coconut",
+        "Rose"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Avakaya, the mighty Andhra pickle, is raw mango with chilli and which powder?",
+      "options": [
+        "Mustard",
+        "Fennel",
+        "Dry ginger",
+        "Cinnamon"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gunda, lasoda and lesua pickles all use the same sticky fruit. What is it called in English?",
+      "options": [
+        "Gum berry",
+        "Jackfruit",
+        "Breadfruit",
+        "Star fruit"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chhundo is a Gujarati pickle made from grated what?",
+      "options": [
+        "Raw mango",
+        "Carrot",
+        "Radish",
+        "Beetroot"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Traditionally, what cooks chhundo without a stove?",
+      "options": [
+        "Sunlight",
+        "Hot sand",
+        "Compost heat",
+        "Warm ash"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Poha' to a Puneri is what to many Bengalis?",
+      "options": [
+        "Chire",
+        "Muri",
+        "Khoi",
+        "Sooji"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kolkata snacks on muri, Mumbai on kurmura. What is it?",
+      "options": [
+        "Puffed rice",
+        "Flattened rice",
+        "Popped corn",
+        "Roasted gram"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Lauki, doodhi and ghiya are all the same vegetable.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tinda, tori and turai: which two names mean the same vegetable?",
+      "options": [
+        "Tori and turai",
+        "Tinda and tori",
+        "Tinda and turai",
+        "Tinda and tendli"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bhindi heads south to Tamil Nadu. What is it called there?",
+      "options": [
+        "Vendakkai",
+        "Kathirikkai",
+        "Murungakkai",
+        "Pavakkai"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Murungakkai floats in your sambar. What does a Hindi speaker call it?",
+      "options": [
+        "Sahjan",
+        "Karela",
+        "Parwal",
+        "Arbi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Patra in Gujarat and alu vadi in Maharashtra are rolled from which leaf?",
+      "options": [
+        "Colocasia",
+        "Spinach",
+        "Banana",
+        "Cabbage"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Sambar podi and rasam powder are the same mix with two names.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Coconut is common in the coastal curries of Goa, Kerala and Mangaluru.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Kadhi patta means fenugreek leaf.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Dosa batter ferments only if you add yeast.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Kashmiri Pandit rogan josh is traditionally cooked without onion and garlic.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Baingan bharta needs its brinjal boiled first, never roasted.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Lay out a jalebi maker's steps",
+      "items": [
+        "Ferment the batter",
+        "Pipe swirls into hot fat",
+        "Fry until crisp",
+        "Dip in warm syrup"
+      ],
+      "level": "medium",
+      "labels": [
+        "First step",
+        "Last step"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Making paneer at home? Put the steps in order",
+      "items": [
+        "Boil the milk",
+        "Add lemon juice",
+        "Strain through muslin",
+        "Press under a weight"
+      ],
+      "level": "medium",
+      "labels": [
+        "First step",
+        "Last step"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "From wet paddy to breakfast plate, order the idli journey",
+      "items": [
+        "Soak rice and dal",
+        "Grind into batter",
+        "Ferment overnight",
+        "Steam in moulds"
+      ],
+      "level": "medium",
+      "labels": [
+        "First step",
+        "Last step"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Samosas had none of this filling until European ships brought it to India. What is it?",
+      "options": [
+        "Potato",
+        "Onion",
+        "Green peas",
+        "Minced meat"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before chillies reached India, which spice did most of the work of making food hot?",
+      "options": [
+        "Black pepper",
+        "Nutmeg",
+        "Cinnamon",
+        "Cardamom"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rajma chawal feels totally Punjabi. Where was the kidney bean first farmed?",
+      "options": [
+        "The Americas",
+        "Persia",
+        "China",
+        "East Africa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Indian cooks were using tomatoes long before Vasco da Gama arrived.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 'aloo' in vindaloo is not potato. It goes back to a Portuguese word for what?",
+      "options": [
+        "Garlic",
+        "Wine",
+        "Pork",
+        "Vinegar"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The samosa's ancestor had a name like 'sanbosag'. Which old food culture did it come from?",
+      "options": [
+        "Persian",
+        "Chinese",
+        "Portuguese",
+        "Greek"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Zalabiya is the Middle Eastern cousin of which Indian sweet?",
+      "options": [
+        "Jalebi",
+        "Ghevar",
+        "Balushahi",
+        "Soan papdi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gulab jamun borrows half its name from the jamun. What is a jamun?",
+      "options": [
+        "A purple fruit",
+        "A rose petal",
+        "A clay cooking pot",
+        "A sugar syrup"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Buhari Hotel in Chennai is credited with creating which numbered starter?",
+      "options": [
+        "Chicken 65",
+        "Chicken 555",
+        "Chicken 90",
+        "Chicken 77"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Leftover tandoori chicken, tomato, butter, and a Delhi restaurant with a new idea. Which restaurant?",
+      "options": [
+        "Moti Mahal",
+        "Karim's",
+        "Bukhara",
+        "Kwality"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chicken Manchurian was created by chef Nelson Wang in which city?",
+      "options": [
+        "Mumbai",
+        "Kolkata",
+        "Hong Kong",
+        "Beijing"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which British city proudly claims chicken tikka masala as its own invention?",
+      "options": [
+        "Glasgow",
+        "Birmingham",
+        "Manchester",
+        "Leicester"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vada pav is pure Mumbai, but the word 'pav' came from which language?",
+      "options": [
+        "Portuguese",
+        "Persian",
+        "Dutch",
+        "Arabic"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pav bhaji caught on as a fast, filling meal for which Mumbai workers?",
+      "options": [
+        "Textile mill workers",
+        "Film studio crews",
+        "Kaali-peeli drivers",
+        "Newspaper sellers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ashok Vaidya's stall, often credited with the first vada pav, stood outside which station?",
+      "options": [
+        "Dadar",
+        "Churchgate",
+        "Andheri",
+        "Borivali"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wartime shortages pushed Bengaluru's MTR to create rava idli. What was in short supply?",
+      "options": [
+        "Rice",
+        "Urad dal",
+        "Cooking oil",
+        "Coconut"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A temple town in coastal Karnataka lent its name to veg restaurants across India. Which town?",
+      "options": [
+        "Udupi",
+        "Gokarna",
+        "Sringeri",
+        "Dharmasthala"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "West Bengal had a famous tug of war over the origin of rasgulla. Who was on the other end?",
+      "options": [
+        "Odisha",
+        "Bihar",
+        "Assam",
+        "Jharkhand"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's chai habit was heavily promoted in the early 1900s by whom?",
+      "options": [
+        "British-run tea companies",
+        "The Mughal court",
+        "Portuguese traders",
+        "Persian merchants"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Legend says Baba Budan smuggled coffee into Karnataka from Yemen. How many beans did he hide?",
+      "options": [
+        "Seven",
+        "Three",
+        "Eleven",
+        "Twenty-one"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kolkata's Nizam's switched cooking tools, and a street food got its name. What does 'kathi' mean here?",
+      "options": [
+        "Stick",
+        "Paper",
+        "Griddle",
+        "Knife"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which exiled nawab is linked to the story of Kolkata's potato-filled biryani?",
+      "options": [
+        "Wajid Ali Shah",
+        "Siraj ud-Daulah",
+        "Asaf-ud-Daulah",
+        "Mir Jafar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dhansak, patra ni machhi and lagan nu custard belong to which community's table?",
+      "options": [
+        "Parsi",
+        "Sindhi",
+        "Bohra",
+        "Goan Catholic"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You order Bombay duck at a seafood place in Mumbai. What lands on your plate?",
+      "options": [
+        "Fish",
+        "Prawns",
+        "Duck",
+        "Squid"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mumbai's Frankie roll took its name from a West Indies cricketer. Who?",
+      "options": [
+        "Frank Worrell",
+        "Clive Lloyd",
+        "Garfield Sobers",
+        "Wes Hall"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which crumbly biscuit is traced to an old Dutch bakery in Surat?",
+      "options": [
+        "Nankhatai",
+        "Khari",
+        "Osmania biscuit",
+        "Shrewsbury biscuit"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An English town's name, a buttery bite, a queue at Pune's Kayani Bakery. Which biscuit?",
+      "options": [
+        "Shrewsbury",
+        "Marie",
+        "Bourbon",
+        "Digestive"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chaat is named after a Hindi verb. What are you meant to be doing?",
+      "options": [
+        "Licking",
+        "Crunching",
+        "Mixing",
+        "Sprinkling"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mulligatawny soup comes from two Tamil words. What do they mean?",
+      "options": [
+        "Pepper water",
+        "Hot milk",
+        "Sour rice",
+        "Lentil stew"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rice, smoked fish and boiled eggs: Britain's kedgeree started out as which Indian dish?",
+      "options": [
+        "Khichdi",
+        "Biryani",
+        "Pulao",
+        "Pongal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The party drink 'punch' is widely linked to a Hindi number. Which one?",
+      "options": [
+        "Five",
+        "Three",
+        "Seven",
+        "Ten"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "English picked up the word 'mango' through Portuguese from which Indian language?",
+      "options": [
+        "Malayalam",
+        "Marathi",
+        "Bengali",
+        "Punjabi"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Trace the Sanskrit word 'khanda' far enough and you reach which English treat?",
+      "options": [
+        "Candy",
+        "Toffee",
+        "Fudge",
+        "Cookie"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which kitchen staple's English name goes back to the Sanskrit 'sharkara'?",
+      "options": [
+        "Sugar",
+        "Salt",
+        "Vinegar",
+        "Butter"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Alphonso mangoes are named after Afonso de Albuquerque. Where was he from?",
+      "options": [
+        "Portugal",
+        "Spain",
+        "Italy",
+        "France"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these fruits came to India from the Americas. Which one was here all along?",
+      "options": [
+        "Mango",
+        "Guava",
+        "Papaya",
+        "Chikoo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which vegetable was in Indian kitchens long before Portuguese ships came?",
+      "options": [
+        "Brinjal",
+        "Capsicum",
+        "Potato",
+        "Tomato"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kaju came to Goa with the Portuguese. Which country is it native to?",
+      "options": [
+        "Brazil",
+        "Mozambique",
+        "Indonesia",
+        "Sri Lanka"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sabudana pearls in your fasting khichdi are made from the root of which plant?",
+      "options": [
+        "Cassava",
+        "Lotus",
+        "Sweet potato",
+        "Turmeric"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Makhana is popped from the seeds of which pond plant?",
+      "options": [
+        "Prickly water lily",
+        "Lotus",
+        "Water chestnut",
+        "Water hyacinth"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "order",
+      "prompt": "Put these in the order they became part of Indian eating",
+      "items": [
+        "Black pepper",
+        "Samosa",
+        "Green chilli",
+        "Maggi noodles"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Line up these inventions by when they first appeared",
+      "items": [
+        "Rava idli at MTR",
+        "Mumbai's vada pav",
+        "Chicken Manchurian",
+        "Maggi noodles in India"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "You ask for puchka from a street stall. Which city are you most likely in?",
+      "options": [
+        "Kolkata",
+        "Mumbai",
+        "Delhi",
+        "Lucknow"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Odisha, a plate of gup chup is what the rest of India knows as what?",
+      "options": [
+        "Pani puri",
+        "Bhel puri",
+        "Dahi vada",
+        "Aloo tikki"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Pani ke batashe' is what Lucknow calls which snack?",
+      "options": [
+        "Golgappa",
+        "Sev puri",
+        "Kachori",
+        "Papdi chaat"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Phodni, chhaunk, thalippu. Which cooking step do these words describe?",
+      "options": [
+        "Tempering spices in hot oil",
+        "Kneading the dough",
+        "Straining the curry",
+        "Fermenting the batter"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vangi, vankaya and kathirikkai are three names for which vegetable?",
+      "options": [
+        "Brinjal",
+        "Okra",
+        "Pumpkin",
+        "Bitter gourd"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Chennai menu offers vendakkai fry. Which vegetable is getting fried?",
+      "options": [
+        "Okra",
+        "Brinjal",
+        "Raw banana",
+        "Potato"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Aval in Kerala, chire in Bengal, atukulu in Andhra. What do Maharashtrians call it?",
+      "options": [
+        "Poha",
+        "Sabudana",
+        "Rava",
+        "Kurmura"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Muri in Kolkata and kurmura in Mumbai are the same thing. What is it?",
+      "options": [
+        "Puffed rice",
+        "Flattened rice",
+        "Roasted chana",
+        "Fried noodles"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Daddojanam in Andhra, thayir sadam in Tamil Nadu. What is this cooling dish?",
+      "options": [
+        "Curd rice",
+        "Lemon rice",
+        "Coconut rice",
+        "Tamarind rice"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Holige in Karnataka and bobbatlu in Andhra are twins of which Maharashtrian sweet?",
+      "options": [
+        "Puran poli",
+        "Shrikhand",
+        "Karanji",
+        "Basundi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tamil homes make kozhukattai for Ganesh Chaturthi. What is Maharashtra's version called?",
+      "options": [
+        "Modak",
+        "Pedha",
+        "Anarsa",
+        "Chirote"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Give a north Indian a karanji and they will probably call it what?",
+      "options": [
+        "Gujiya",
+        "Balushahi",
+        "Shakkarpara",
+        "Mathri"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Payasam in the south, payesh in Bengal. What is it in Delhi?",
+      "options": [
+        "Kheer",
+        "Halwa",
+        "Rabri",
+        "Kulfi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Maharashtra's spiral chakli has a close Tamil relative. Which one?",
+      "options": [
+        "Murukku",
+        "Thattai",
+        "Seedai",
+        "Adhirasam"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Paddu in Karnataka, appe in Maharashtra. What does Tamil Nadu call these little dumplings?",
+      "options": [
+        "Paniyaram",
+        "Idiyappam",
+        "Bonda",
+        "Adai"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mor kuzhambu and majjige huli are southern cousins of which north Indian favourite?",
+      "options": [
+        "Kadhi",
+        "Rajma",
+        "Dal makhani",
+        "Chole"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Dim' on a Kolkata menu has nothing to do with lighting. What are you ordering?",
+      "options": [
+        "Egg",
+        "Fish",
+        "Chicken",
+        "Mutton"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Mumbai, sitaphal is custard apple. Ask for it at a Delhi sabzi shop and you get what?",
+      "options": [
+        "Pumpkin",
+        "Bottle gourd",
+        "Jackfruit",
+        "Papaya"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Davangere is famous for its benne dose. What does 'benne' mean in Kannada?",
+      "options": [
+        "Butter",
+        "Crisp",
+        "Ghee",
+        "Potato"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Saaru in Karnataka and chaaru in Andhra are local names for what?",
+      "options": [
+        "Rasam",
+        "Chutney",
+        "Payasam",
+        "Kootu"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The gunpowder served with idli is really a mix of what?",
+      "options": [
+        "Ground dals and chillies",
+        "Crushed papad and salt",
+        "Dried coconut and sugar",
+        "Roasted rice and tea"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Shimla mirch is called that because capsicum first grew wild near Shimla.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Marathi and Gujarati kitchens, the word 'batata' simply means what?",
+      "options": [
+        "Potato",
+        "Onion",
+        "Garlic",
+        "Tomato"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bengal's aloo posto needs one creamy ingredient besides potato. What is posto?",
+      "options": [
+        "Poppy seeds",
+        "Mustard seeds",
+        "Cashews",
+        "Coconut"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Meen moilee, meen pollichathu, meen kuzhambu. What does 'meen' tell you?",
+      "options": [
+        "It is fish",
+        "It is prawn",
+        "It is spicy",
+        "It is chicken"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which snack is Maharashtra's kothimbir vadi built around?",
+      "options": [
+        "Coriander leaves",
+        "Colocasia leaves",
+        "Fenugreek leaves",
+        "Spinach leaves"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pathrode in Mangaluru and patra in Gujarat both roll up the leaves of which plant?",
+      "options": [
+        "Colocasia",
+        "Banana",
+        "Betel",
+        "Turmeric"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The word 'naan' came into Indian kitchens from Persian.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Hakka noodles on Indian menus are named after a Chinese community that settled in Kolkata.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Kolkata neighbourhood is home to its old Chinese tanneries and restaurants?",
+      "options": [
+        "Tangra",
+        "Gariahat",
+        "Shyambazar",
+        "Behala"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the one that did NOT come to India from the Americas.",
+      "options": [
+        "Black pepper",
+        "Groundnut",
+        "Maize",
+        "Pineapple"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Goa's bebinca is a sweet with a special look. What is it known for?",
+      "options": [
+        "Many thin layers",
+        "A hollow centre",
+        "A spiral shape",
+        "A caramel cage"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Portuguese traders helped bring which method to Goa's bread, using toddy?",
+      "options": [
+        "Yeast-style leavening",
+        "Deep frying",
+        "Steaming in leaves",
+        "Baking under sand"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which street snack from Kutch puts spiced potato, pomegranate and peanuts in a pav?",
+      "options": [
+        "Dabeli",
+        "Vada pav",
+        "Misal pav",
+        "Kheema pav"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The word 'sherbet' in English shares its roots with which Indian summer drink?",
+      "options": [
+        "Sharbat",
+        "Lassi",
+        "Thandai",
+        "Chaas"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Tiffin' is Indian English, but what does it mean on a South Indian menu board?",
+      "options": [
+        "A light meal or snack",
+        "A full rice meal",
+        "A dessert platter",
+        "A packed picnic"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Haleem's older Arab relative, still eaten in the Gulf, goes by which name?",
+      "options": [
+        "Harees",
+        "Mandi",
+        "Kabsa",
+        "Machboos"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "India was making crystallised sugar from cane long before Europe did.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Tamil word meaning sauce or relish is a popular source for which English menu word?",
+      "options": [
+        "Curry",
+        "Pickle",
+        "Toast",
+        "Soup"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Purple crocus flowers, a tiny red harvest, a very high price. Which spice?",
+      "options": [
+        "Saffron",
+        "Cardamom",
+        "Star anise",
+        "Mace"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A clove looks like a tiny nail. Which part of the plant is it?",
+      "options": [
+        "Flower bud",
+        "Seed",
+        "Root",
+        "Bark"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these spices is actually tree bark?",
+      "options": [
+        "Cinnamon",
+        "Clove",
+        "Cumin",
+        "Nutmeg"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hing smells wild in the box and wonderful in dal. What is it made from?",
+      "options": [
+        "Dried plant resin",
+        "Fermented garlic",
+        "Crushed sea salt",
+        "Roasted onion"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Jaiphal and javitri are sold separately, yet both come from the same fruit.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kasuri methi takes its name from Kasur. Which country is that town in today?",
+      "options": [
+        "Pakistan",
+        "Iran",
+        "Afghanistan",
+        "Bangladesh"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Andhra city runs one of Asia's biggest chilli markets?",
+      "options": [
+        "Guntur",
+        "Vijayawada",
+        "Nellore",
+        "Kurnool"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You want a bright red curry that will not burn. Which chilli do you pick?",
+      "options": [
+        "Kashmiri",
+        "Bhut jolokia",
+        "Guntur Sannam",
+        "Bird's eye"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "It once held the world's hottest chilli record and comes from the Northeast. Name it.",
+      "options": [
+        "Bhut jolokia",
+        "Byadgi",
+        "Jwala",
+        "Mathania"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Rank these chillies by heat",
+      "items": [
+        "Capsicum",
+        "Kashmiri chilli",
+        "Guntur chilli",
+        "Bhut jolokia"
+      ],
+      "level": "hard",
+      "labels": [
+        "Mildest",
+        "Hottest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "If black pepper is the king of spices, who is the queen?",
+      "options": [
+        "Cardamom",
+        "Saffron",
+        "Cinnamon",
+        "Turmeric"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your chaat tastes faintly of boiled eggs, but it is veg. Which ingredient did it?",
+      "options": [
+        "Kala namak",
+        "Amchur",
+        "Ajwain",
+        "Anardana"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Amchur gives chaat its tang. What was it before it became powder?",
+      "options": [
+        "Raw mango",
+        "Tamarind",
+        "Pomegranate",
+        "Dried lemon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dark purple, sour, dried on the Konkan coast and used in sol kadhi. What is it?",
+      "options": [
+        "Kokum",
+        "Tamarind",
+        "Jamun",
+        "Amla"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tamarind gets its English name from an Arabic phrase. What did it mean?",
+      "options": [
+        "Indian date",
+        "Sour fruit",
+        "Brown gold",
+        "Monkey's pod"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which root-like extract is a classic way to give rogan josh its red colour?",
+      "options": [
+        "Ratan jot",
+        "Haldi",
+        "Mulethi",
+        "Sonth"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dagad phool, the secret of goda and Chettinad masalas, is actually what?",
+      "options": [
+        "A lichen",
+        "A dried flower",
+        "A tree root",
+        "A mushroom"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Goda masala is the soul of which state's home cooking?",
+      "options": [
+        "Maharashtra",
+        "Punjab",
+        "Kerala",
+        "West Bengal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which spice do restaurants hand you with mishri after the bill?",
+      "options": [
+        "Saunf",
+        "Jeera",
+        "Ajwain",
+        "Methi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Unjha in Gujarat is the big trading town for which kitchen essential?",
+      "options": [
+        "Jeera",
+        "Haldi",
+        "Black pepper",
+        "Red chilli"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lakadong is a prized variety from Meghalaya's hills. Of what?",
+      "options": [
+        "Turmeric",
+        "Black pepper",
+        "Rice",
+        "Honey"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Tej patta and the European bay leaf come from two different trees.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "White pepper comes from a completely different plant to black pepper.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sonth in your winter laddoo is the dried form of what?",
+      "options": [
+        "Ginger",
+        "Garlic",
+        "Turmeric",
+        "Fennel"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The big black elaichi in biryani tastes different from green because it is dried how?",
+      "options": [
+        "Over smoke",
+        "In the sun",
+        "Under salt",
+        "In hot sand"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which salt appears in Navratri fasting food instead of regular table salt?",
+      "options": [
+        "Sendha namak",
+        "Kala namak",
+        "Sea salt",
+        "Iodised salt"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A turbaned dadaji in TV ads for his own masala made which brand famous?",
+      "options": [
+        "MDH",
+        "Everest",
+        "Catch",
+        "Badshah"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A pinch in poori dough, thyme-like taste, famous for settling the stomach. Which seed?",
+      "options": [
+        "Ajwain",
+        "Rai",
+        "Til",
+        "Kalonji"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Those little black seeds on a naan are usually what?",
+      "options": [
+        "Kalonji",
+        "Rai",
+        "Chia",
+        "Black pepper"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pampore, near Srinagar, turns purple every autumn. Which crop is in bloom?",
+      "options": [
+        "Saffron",
+        "Lavender",
+        "Brinjal",
+        "Lotus"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which spice gives Kerala's Idukki hills towns like Vandanmedu their fame?",
+      "options": [
+        "Cardamom",
+        "Saffron",
+        "Cumin",
+        "Asafoetida"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rai is the Hindi name for which seed that pops in hot oil?",
+      "options": [
+        "Mustard",
+        "Sesame",
+        "Poppy",
+        "Fennel"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Triphal, a tongue-tingling Konkani spice for fish, is a relative of which one?",
+      "options": [
+        "Sichuan pepper",
+        "Star anise",
+        "Allspice",
+        "Juniper"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Match the look: a brown, eight-pointed flower floating in your biryani.",
+      "options": [
+        "Star anise",
+        "Mace",
+        "Clove",
+        "Bay leaf"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these gives curry powder its yellow?",
+      "options": [
+        "Turmeric",
+        "Cumin",
+        "Coriander",
+        "Mustard oil"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sambar powder smells the way it does mostly thanks to a lot of which roasted seed?",
+      "options": [
+        "Coriander",
+        "Poppy",
+        "Sesame",
+        "Kalonji"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Avakaya, the fiery Andhra pickle, is made with raw mango and lots of ground what?",
+      "options": [
+        "Mustard",
+        "Coconut",
+        "Poppy seed",
+        "Sesame"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sweet, grated, sun-cooked mango with Gujarati thepla. What is this pickle called?",
+      "options": [
+        "Chhundo",
+        "Avakaya",
+        "Thokku",
+        "Vadu mangai"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tamil Nadu's vadu mangai pickle uses mangoes at what stage?",
+      "options": [
+        "Whole and tiny",
+        "Fully ripe",
+        "Sliced and dried",
+        "Grated and sweet"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sour red-stemmed leaves turned into Andhra's favourite pachadi. Name the leaf.",
+      "options": [
+        "Gongura",
+        "Methi",
+        "Moringa",
+        "Curry leaf"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which oil gives a north Indian aam ka achaar its sharp kick?",
+      "options": [
+        "Mustard oil",
+        "Coconut oil",
+        "Sunflower oil",
+        "Olive oil"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "South Indian pickles traditionally lean on gingelly oil. Which seed is that?",
+      "options": [
+        "Sesame",
+        "Mustard",
+        "Groundnut",
+        "Cottonseed"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Panipat gave its name to battles, and to which many-ingredient achaar?",
+      "options": [
+        "Pachranga",
+        "Chhundo",
+        "Balchao",
+        "Gor keri"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gobhi, shalgam and what else make Punjab's classic sweet-sour winter achaar?",
+      "options": [
+        "Gajar",
+        "Aloo",
+        "Bhindi",
+        "Karela"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Goa's balchao is a spicy, pickle-like dish most often made with what?",
+      "options": [
+        "Prawns",
+        "Raw mango",
+        "Bamboo shoot",
+        "Jackfruit"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Khorisa brings a sour punch to Assamese pork and fish. What is it?",
+      "options": [
+        "Fermented bamboo shoot",
+        "Dried fish paste",
+        "Pickled elephant apple",
+        "Sour rice water"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Axone, a smelly and beloved Naga ingredient, is made by fermenting what?",
+      "options": [
+        "Soybeans",
+        "Rice",
+        "Fish",
+        "Mustard leaves"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Manipur's eromba gets its funk from ngari. What is ngari?",
+      "options": [
+        "Fermented fish",
+        "Smoked pork",
+        "Bamboo shoot",
+        "Black sesame"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Punjab's kanji is a tangy purple winter drink. Which vegetable colours it?",
+      "options": [
+        "Black carrot",
+        "Radish",
+        "Red cabbage",
+        "Sweet potato"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Green chillies, garlic and salt pounded on stone, eaten with bhakri. Which Maharashtrian side?",
+      "options": [
+        "Thecha",
+        "Sol kadhi",
+        "Koshimbir",
+        "Pitla"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Banaras is known for stuffing which vegetable whole to make achaar?",
+      "options": [
+        "Fat red chilli",
+        "Brinjal",
+        "Bitter gourd",
+        "Lemon"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bengal's kasundi is a sharp sauce that belongs beside a fish fry. What is it made from?",
+      "options": [
+        "Mustard",
+        "Tamarind",
+        "Green chilli",
+        "Tomato"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these is Kerala's sweet, sticky ginger pickle, a must on the Onam leaf?",
+      "options": [
+        "Inji curry",
+        "Olan",
+        "Kalan",
+        "Thoran"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which festival calls for a sadya served on a banana leaf?",
+      "options": [
+        "Onam",
+        "Pongal",
+        "Bihu",
+        "Ugadi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At a sadya, olan, kalan and avial are on the leaf. Which of these does not belong?",
+      "options": [
+        "Rogan josh",
+        "Pachadi",
+        "Thoran",
+        "Erissery"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Legend credits which Mahabharata strongman with inventing avial?",
+      "options": [
+        "Bhima",
+        "Arjuna",
+        "Karna",
+        "Duryodhana"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dal, baati and what complete Rajasthan's favourite trio?",
+      "options": [
+        "Churma",
+        "Gatta",
+        "Ker sangri",
+        "Ghevar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kashmir's grand multi-course wedding feast has which name?",
+      "options": [
+        "Wazwan",
+        "Dastarkhwan",
+        "Trami",
+        "Kahwa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Four guests share one big copper platter at a Kashmiri feast. What is the platter called?",
+      "options": [
+        "Trami",
+        "Samovar",
+        "Lagan",
+        "Handi"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "When this yogurt meatball arrives, everyone knows the wazwan is nearly over. Name it.",
+      "options": [
+        "Gushtaba",
+        "Rista",
+        "Tabak maaz",
+        "Yakhni"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Dawoodi Bohra thaal traditionally begins with a taste of what?",
+      "options": [
+        "Salt",
+        "Lemon",
+        "Dates",
+        "Honey"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A traditional Bengali lunch often opens with shukto. Which taste leads the way?",
+      "options": [
+        "Bitter",
+        "Sweet",
+        "Sour",
+        "Smoky"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Put this traditional West Bengal meal in serving order",
+      "items": [
+        "Shukto",
+        "Dal with fries",
+        "Fish curry",
+        "Mishti"
+      ],
+      "level": "hard",
+      "labels": [
+        "First",
+        "Last"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Himachal's festive meal, cooked by botis and served sitting in rows, is called what?",
+      "options": [
+        "Dham",
+        "Langar",
+        "Sadya",
+        "Bhoj"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An Assamese meal may start with khar. What is this alkaline dish traditionally made with?",
+      "options": [
+        "Banana peel ash",
+        "Lemon peel",
+        "Bamboo charcoal",
+        "Mustard paste"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tambda rassa and pandhra rassa come together on which city's thali?",
+      "options": [
+        "Kolhapur",
+        "Nashik",
+        "Nagpur",
+        "Mumbai"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pandhra rassa is the pale partner of a red mutton curry. What does 'pandhra' mean?",
+      "options": [
+        "White",
+        "Yellow",
+        "Mild",
+        "Thin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chhappan bhog is offered to Krishna. How many dishes is that?",
+      "options": [
+        "56",
+        "36",
+        "64",
+        "108"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose temple kitchen in Puri cooks mahaprasad in clay pots stacked one on another?",
+      "options": [
+        "Jagannath",
+        "Tirupati Balaji",
+        "Dwarkadhish",
+        "Shrinathji"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A free meal cooked by volunteers and eaten sitting together in a gurdwara. What is it?",
+      "options": [
+        "Langar",
+        "Bhandara",
+        "Dham",
+        "Prasad"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Satvik cooking leaves out which everyday pair?",
+      "options": [
+        "Onion and garlic",
+        "Milk and ghee",
+        "Rice and dal",
+        "Ginger and lemon"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Undhiyu needs winter vegetables and a clay pot. How was the pot traditionally cooked?",
+      "options": [
+        "Upside down underground",
+        "Floating in hot water",
+        "Hanging over a flame",
+        "Inside a stone oven"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Gujarati dal surprises first-timers from Delhi. What is different about it?",
+      "options": [
+        "It tastes sweet",
+        "It is served frozen",
+        "It has no salt",
+        "It is deep fried"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "One popular story names sambar after a visiting Maratha ruler. Who?",
+      "options": [
+        "Sambhaji",
+        "Shivaji",
+        "Shahaji",
+        "Bajirao"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Zunka and pithla start with the same flour. What sets zunka apart?",
+      "options": [
+        "It is drier",
+        "It is sweeter",
+        "It is baked",
+        "It has rice"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Litti is stuffed with sattu. What is usually mashed up beside it?",
+      "options": [
+        "Chokha",
+        "Raita",
+        "Thecha",
+        "Saag"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Champaran's famous mutton is slow-cooked in what?",
+      "options": [
+        "A sealed clay pot",
+        "A bamboo tube",
+        "A copper kettle",
+        "A banana leaf"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which chutney from Bastar and Mayurbhanj is made with a very unusual, sour ingredient?",
+      "options": [
+        "Red ant chutney",
+        "Flaxseed chutney",
+        "Hemp seed chutney",
+        "Dried prawn chutney"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Curry leaves are just the leaves you get when you grow curry powder spices together.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Turmeric is ground from a root-like stem that grows underground.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Idli batter, step by step",
+      "items": [
+        "Soak rice and dal",
+        "Grind into batter",
+        "Leave to ferment",
+        "Steam in moulds"
+      ],
+      "level": "medium",
+      "labels": [
+        "First",
+        "Last"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Saffron is ground from the petals of a flower.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Most hing sold in India is pure resin with nothing mixed in.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Banganapalle, Dasheri, Totapuri and Kesar are all types of what?",
+      "options": [
+        "Mango",
+        "Rice",
+        "Chilli",
+        "Banana"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Malihabad near Lucknow is mad about one mango above all. Which one?",
+      "options": [
+        "Dasheri",
+        "Alphonso",
+        "Banganapalle",
+        "Himsagar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which mango carries a name that literally means 'lame' and is tied to Banaras?",
+      "options": [
+        "Langda",
+        "Chausa",
+        "Totapuri",
+        "Kesar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ripe, saffron-coloured and grown near the lions of Gir. Which mango?",
+      "options": [
+        "Kesar",
+        "Himsagar",
+        "Neelam",
+        "Alphonso"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which mango's beak-like tip makes it look like a parrot?",
+      "options": [
+        "Totapuri",
+        "Langda",
+        "Safeda",
+        "Dasheri"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which product was the very first in India to get a GI tag?",
+      "options": [
+        "Darjeeling tea",
+        "Tirupati laddu",
+        "Bikaneri bhujia",
+        "Alphonso mango"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A laddu so famous that it has its own GI tag. Which temple gives it out?",
+      "options": [
+        "Tirupati",
+        "Shirdi",
+        "Sabarimala",
+        "Somnath"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kadaknath, the GI-tagged chicken of Jhabua, stands out for which colour?",
+      "options": [
+        "Black",
+        "White",
+        "Golden",
+        "Red"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ratlam, Indore and Bikaner are all famous for crunchy things made from which flour?",
+      "options": [
+        "Besan",
+        "Maida",
+        "Bajra",
+        "Suji"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dharwad in Karnataka is known for a brown, grainy milk sweet. Which one?",
+      "options": [
+        "Pedha",
+        "Barfi",
+        "Kalakand",
+        "Sandesh"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kuttu flour, a Navratri regular, comes from what?",
+      "options": [
+        "Buckwheat",
+        "Barley",
+        "Water chestnut",
+        "Amaranth"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Singhara atta is ground from something that grows in ponds. What?",
+      "options": [
+        "Water chestnut",
+        "Lotus root",
+        "Fox nut",
+        "Rice"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Arhar and toor are two names for the same dal.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Take away one dal and you lose idli, medu vada and dal makhani. Which dal?",
+      "options": [
+        "Urad",
+        "Moong",
+        "Chana",
+        "Masoor"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Besan is made by grinding which dal?",
+      "options": [
+        "Chana",
+        "Moong",
+        "Toor",
+        "Urad"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Soft, dark balls dunked in saaru: Karnataka's mudde is made from which grain?",
+      "options": [
+        "Ragi",
+        "Jowar",
+        "Bajra",
+        "Maize"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The UN marked 2023 as the International Year of which Indian kitchen comeback?",
+      "options": [
+        "Millets",
+        "Pulses",
+        "Spices",
+        "Rice"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Makki di roti goes with sarson da saag. What is makki?",
+      "options": [
+        "Maize",
+        "Millet",
+        "Barley",
+        "Mustard"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shubhanshu Shukla took a homely dessert to the space station in 2025. Which halwa was it?",
+      "options": [
+        "Gajar halwa",
+        "Sooji halwa",
+        "Atta halwa",
+        "Badam halwa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In English Vinglish, Shashi runs a small business selling which sweet?",
+      "options": [
+        "Laddoos",
+        "Jalebis",
+        "Pedhas",
+        "Barfis"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A wrongly delivered dabba starts a friendship through letters. Which Irrfan Khan film?",
+      "options": [
+        "The Lunchbox",
+        "Piku",
+        "Life in a Metro",
+        "Hindi Medium"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "White cap, bicycle, coded lunch boxes, local train. Who is this Mumbai food hero?",
+      "options": [
+        "Dabbawala",
+        "Kulfiwala",
+        "Pavwala",
+        "Chaiwala"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Cheeni Kum, chef Buddhadev meets Nina after she sends back which dish?",
+      "options": [
+        "Hyderabadi zafrani pulao",
+        "Lucknowi biryani",
+        "Butter chicken",
+        "Rogan josh"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Verghese Kurien's Operation Flood was about a flood of what?",
+      "options": [
+        "Milk",
+        "Tea",
+        "Rice",
+        "Cooking oil"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Seven women on a Mumbai terrace rolled their way into a giant business. What did they make?",
+      "options": [
+        "Papad",
+        "Pickle",
+        "Khakhra",
+        "Chakli"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chef Vijay Kumar's Semma won a Michelin star in New York for food from which state?",
+      "options": [
+        "Tamil Nadu",
+        "Punjab",
+        "Goa",
+        "West Bengal"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gaggan Anand, born in Kolkata, built his famous restaurant in which city?",
+      "options": [
+        "Bangkok",
+        "Dubai",
+        "Singapore",
+        "London"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Goa's feni comes from coconut toddy or the fruit of which tree?",
+      "options": [
+        "Cashew",
+        "Mango",
+        "Jackfruit",
+        "Kokum"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jigarthanda, with ice cream and almond gum, is the pride of which Tamil city?",
+      "options": [
+        "Madurai",
+        "Coimbatore",
+        "Salem",
+        "Trichy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mishti doi is usually set in what?",
+      "options": [
+        "Clay pots",
+        "Steel tins",
+        "Banana leaves",
+        "Glass jars"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nolen gur makes Bengal wait for winter. What is it tapped from?",
+      "options": [
+        "Date palm",
+        "Sugarcane",
+        "Coconut palm",
+        "Maple"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Daulat ki chaat, malaiyo and nimish are three city names for which winter treat?",
+      "options": [
+        "Milk foam",
+        "Frozen rabri",
+        "Carrot halwa",
+        "Saffron kulfi"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A honeycomb disc soaked in syrup, sold in Jaipur around Teej. Which sweet?",
+      "options": [
+        "Ghevar",
+        "Malpua",
+        "Imarti",
+        "Balushahi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Festival treats across the calendar year",
+      "items": [
+        "Tilgul",
+        "Gujiya",
+        "Modak",
+        "Christmas plum cake"
+      ],
+      "level": "hard",
+      "labels": [
+        "January",
+        "December"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Travel from north to south through these foods' homes",
+      "items": [
+        "Srinagar's rogan josh",
+        "Agra's petha",
+        "Hyderabad's haleem",
+        "Kerala's banana chips"
+      ],
+      "level": "hard",
+      "labels": [
+        "Northernmost",
+        "Southernmost"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Cross India from west to east through these snacks",
+      "items": [
+        "Jamnagar's dry kachori",
+        "Indore's bhutte ka kees",
+        "Banaras's tamatar chaat",
+        "Kolkata's mishti doi"
+      ],
+      "level": "hard",
+      "labels": [
+        "Westernmost",
+        "Easternmost"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Making paneer at home, in order",
+      "items": [
+        "Boil the milk",
+        "Add lemon juice",
+        "Drain the whey",
+        "Press under a weight"
+      ],
+      "level": "medium",
+      "labels": [
+        "First",
+        "Last"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which breakfast pair do Indoris swear by?",
+      "options": [
+        "Poha and jalebi",
+        "Idli and jalebi",
+        "Puri and shrikhand",
+        "Paratha and rabri"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tilgul ghya, god god bola. Which festival are you celebrating?",
+      "options": [
+        "Makar Sankranti",
+        "Gudi Padwa",
+        "Holi",
+        "Diwali"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kerala's karimeen pollichathu is masala fish cooked inside which leaf?",
+      "options": [
+        "Banana leaf",
+        "Lotus leaf",
+        "Betel leaf",
+        "Teak leaf"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What separates shrikhand from plain sweet yogurt?",
+      "options": [
+        "The curd is strained",
+        "The curd is boiled",
+        "The curd is frozen",
+        "The curd is smoked"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Amrakhand is shrikhand with one addition. Which one?",
+      "options": [
+        "Mango pulp",
+        "Rose syrup",
+        "Dry fruits",
+        "Banana"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tricky twin: sandesh and rasgulla both begin with which ingredient?",
+      "options": [
+        "Chhena",
+        "Khoya",
+        "Condensed milk",
+        "Suji"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these sweets is NOT made from milk?",
+      "options": [
+        "Mysore pak",
+        "Rabri",
+        "Peda",
+        "Kalakand"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hyderabad's qubani ka meetha turns which dried fruit into dessert?",
+      "options": [
+        "Apricot",
+        "Fig",
+        "Date",
+        "Plum"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Double ka meetha has nothing to do with portion size. What is the 'double'?",
+      "options": [
+        "Bread",
+        "Cream",
+        "Sugar",
+        "Almonds"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sheer khurma marks which festival?",
+      "options": [
+        "Eid al-Fitr",
+        "Raksha Bandhan",
+        "Onam",
+        "Lohri"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chhath Puja baskets are not complete without which fried wheat sweet?",
+      "options": [
+        "Thekua",
+        "Khaja",
+        "Anarsa",
+        "Gujiya"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Silao in Bihar earned its fame through which crisp, layered sweet?",
+      "options": [
+        "Khaja",
+        "Tilkut",
+        "Thekua",
+        "Lai"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gaya's winter favourite tilkut is pounded from sugar or jaggery and what?",
+      "options": [
+        "Sesame",
+        "Peanut",
+        "Coconut",
+        "Rice"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which southern state fries its banana chips in coconut oil?",
+      "options": [
+        "Kerala",
+        "Telangana",
+        "Goa",
+        "Karnataka"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Appam's best friend on a Kerala breakfast table is a mild coconut gravy. Which one?",
+      "options": [
+        "Stew",
+        "Sambar",
+        "Rasam",
+        "Kadala"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Puttu gets its shape from being steamed in what?",
+      "options": [
+        "A cylinder",
+        "A flat plate",
+        "A cloth bag",
+        "A leaf cone"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ker sangri is a desert dish. What is sangri?",
+      "options": [
+        "A bean-like tree pod",
+        "A dried cactus stem",
+        "A desert mushroom",
+        "A wild onion"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Laal maas gets its fire from Mathania. What does that village supply?",
+      "options": [
+        "Red chillies",
+        "Garlic",
+        "Goat meat",
+        "Ghee"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cooking style has a name meaning 'breath' and uses a pot sealed with dough?",
+      "options": [
+        "Dum",
+        "Bhuna",
+        "Tandoor",
+        "Tawa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Smoking a dish with a hot coal and ghee in a small bowl is called what?",
+      "options": [
+        "Dhungar",
+        "Bhuna",
+        "Baghar",
+        "Dum"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Galouti kebab is said to have been made for a nawab with which problem?",
+      "options": [
+        "No teeth",
+        "A bad stomach",
+        "No sense of smell",
+        "A spice allergy"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Roomali roti is so thin it is named after what?",
+      "options": [
+        "A handkerchief",
+        "A dupatta",
+        "A sheet of paper",
+        "A curtain"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which bread is baked in Kashmir's morning kandur shops?",
+      "options": [
+        "Girda",
+        "Luchi",
+        "Bhatura",
+        "Thepla"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pink, salty and made with a pinch of soda. Which Kashmiri drink is it?",
+      "options": [
+        "Noon chai",
+        "Kahwa",
+        "Sulaimani",
+        "Irani chai"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sulaimani tea on the Malabar coast skips one usual chai ingredient. Which?",
+      "options": [
+        "Milk",
+        "Sugar",
+        "Tea leaves",
+        "Water"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hyderabad's Irani chai is happiest beside which biscuit?",
+      "options": [
+        "Osmania",
+        "Nankhatai",
+        "Parle-G",
+        "Khari"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Filter coffee's steel cup and saucer set is called davara and what?",
+      "options": [
+        "Tumbler",
+        "Kulhad",
+        "Lota",
+        "Katori"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A 'peaberry' or 'plantation' choice at a Chennai shop is about what?",
+      "options": [
+        "Coffee beans",
+        "Rice grains",
+        "Cashew nuts",
+        "Tea leaves"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Traditional South Indian filter coffee often blends in the root of which plant?",
+      "options": [
+        "Chicory",
+        "Ginger",
+        "Liquorice",
+        "Beetroot"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kolkata's jhalmuri and Mumbai's bhel share a base. Which oil sets jhalmuri apart?",
+      "options": [
+        "Mustard oil",
+        "Groundnut oil",
+        "Sesame oil",
+        "Coconut oil"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Smoked pork with bamboo shoot is a must-try at which festival in December?",
+      "options": [
+        "Hornbill Festival",
+        "Ziro Festival",
+        "Pushkar Fair",
+        "Rann Utsav"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does a Meghalaya cook put in jadoh to make a full meal with meat?",
+      "options": [
+        "Rice",
+        "Noodles",
+        "Potato",
+        "Maize"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Thukpa on a Gangtok menu is what kind of dish?",
+      "options": [
+        "Noodle soup",
+        "Rice pudding",
+        "Fried bread",
+        "Grilled fish"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chakhao, a fragrant rice from Manipur, is known for which look?",
+      "options": [
+        "Black grains",
+        "Bright red grains",
+        "Very long grains",
+        "Green grains"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gobindobhog is a small, sticky-sweet favourite in Bengal. A favourite what?",
+      "options": [
+        "Rice",
+        "Mango",
+        "Fish",
+        "Banana"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ilish has Bengalis on both sides of the border drooling. What is its English name?",
+      "options": [
+        "Hilsa",
+        "Rohu",
+        "Pomfret",
+        "Mackerel"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Surmai on a Mumbai seafood menu is which fish?",
+      "options": [
+        "Kingfish",
+        "Pomfret",
+        "Sardine",
+        "Tuna"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which vegetarian ingredient is nicknamed kathal and passes for mutton in biryani?",
+      "options": [
+        "Jackfruit",
+        "Raw papaya",
+        "Mushroom",
+        "Lotus stem"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nadru yakhni swaps the mutton for a crunchy vegetable. What is nadru?",
+      "options": [
+        "Lotus stem",
+        "Turnip",
+        "Radish",
+        "Bamboo shoot"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Punjab's amritsari kulcha is stuffed, crisp and baked in what?",
+      "options": [
+        "A tandoor",
+        "A pressure cooker",
+        "A sand pit",
+        "An iron kadhai"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Khakhra lasts for weeks, unlike thepla. Why?",
+      "options": [
+        "It is roasted crisp",
+        "It is pickled",
+        "It is sugar coated",
+        "It is steamed"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Handvo and dhokla are cousins. What does handvo have that dhokla usually lacks?",
+      "options": [
+        "A crisp baked crust",
+        "A fermented batter",
+        "A mustard tadka",
+        "A dal base"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Khaman and dhokla are exactly the same dish made from the same batter.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Kadhi pakora and medu vada use the same flour or dal.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Hyderabadi kacchi biryani starts with raw marinated meat, not cooked meat.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Paneer is made by adding rennet and leaving it to age for weeks.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "India is the world's largest producer of milk.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Mawa and khoya are two names for the same milk product.",
+      "answer": true,
+      "level": "medium"
+    }
+  ]
+}

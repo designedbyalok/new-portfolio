@@ -28,13 +28,17 @@
       "Freestyle wrestling",
       "Shooting"
     ],
-    [
-      "In which year was Neeraj Chopra born?",
-      "1997",
-      "1992",
-      "1990",
-      "1996"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "One of these was born after Neeraj Chopra. Who?",
+      "options": [
+        "Yastika Bhatia",
+        "Palak Muchhal",
+        "Ira Dubey",
+        "Nivetha Pethuraj"
+      ],
+      "level": "medium"
+    },
     [
       "In which sport did Saina Nehwal win an Olympic medal?",
       "Badminton",
@@ -42,13 +46,17 @@
       "Weightlifting",
       "Field hockey"
     ],
-    [
-      "In which year was Saina Nehwal born?",
-      "1990",
-      "1983",
-      "1987",
-      "1985"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Who here is older than Saina Nehwal?",
+      "options": [
+        "Shruti Sharma",
+        "Disha Parmar",
+        "Jyoti Amge",
+        "Sarabjot Singh"
+      ],
+      "level": "medium"
+    },
     [
       "In which sport did Mary Kom win an Olympic medal?",
       "Boxing",
@@ -56,13 +64,17 @@
       "Athletics",
       "Weightlifting"
     ],
-    [
-      "In which year was Mary Kom born?",
-      "1982",
-      "1977",
-      "1986",
-      "1975"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Who here is younger than Mary Kom?",
+      "options": [
+        "Divya Prabha",
+        "Sonu Kakkar",
+        "Kalabhavan Mani",
+        "Nina Wadia"
+      ],
+      "level": "medium"
+    },
     [
       "In which sport did Leander Paes win an Olympic medal?",
       "Tennis",
@@ -70,13 +82,17 @@
       "Shot put",
       "Athletics"
     ],
-    [
-      "In which year was Leander Paes born?",
-      "1973",
-      "1966",
-      "1968",
-      "1979"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Who here is older than Leander Paes?",
+      "options": [
+        "Seema Bhargav",
+        "Kanika Kapoor",
+        "Neha Sharma",
+        "Emraan Hashmi"
+      ],
+      "level": "medium"
+    },
     [
       "In which sport did Manu Bhaker win an Olympic medal?",
       "Shooting",
@@ -84,13 +100,17 @@
       "Freestyle wrestling",
       "Field hockey"
     ],
-    [
-      "In which year was Manu Bhaker born?",
-      "2002",
-      "2008",
-      "2006",
-      "2005"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Which of these names is a 2002 baby?",
+      "options": [
+        "Manu Bhaker",
+        "Ira Dubey",
+        "Rhea Chakraborty",
+        "Vijay Shankar"
+      ],
+      "level": "medium"
+    },
     [
       "In which sport did Mirabai Chanu win an Olympic medal?",
       "Weightlifting",
@@ -98,13 +118,17 @@
       "Boxing",
       "Freestyle wrestling"
     ],
-    [
-      "In which year was Mirabai Chanu born?",
-      "1994",
-      "2000",
-      "1996",
-      "1997"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "One of these was born before Mirabai Chanu. Who?",
+      "options": [
+        "Shweta Gulati",
+        "Siddharth Nigam",
+        "Rohit Saraf",
+        "Ulka Gupta"
+      ],
+      "level": "medium"
+    },
     [
       "In which sport did Abhinav Bindra win an Olympic medal?",
       "Shooting",
@@ -112,13 +136,17 @@
       "Shot put",
       "Boxing"
     ],
-    [
-      "In which year was Abhinav Bindra born?",
-      "1982",
-      "1988",
-      "1979",
-      "1975"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Which year was Abhinav Bindra born?",
+      "options": [
+        "1982",
+        "1988",
+        "1979",
+        "1975"
+      ],
+      "level": "hard"
+    },
     [
       "In which sport did Sushil Kumar win an Olympic medal?",
       "Freestyle wrestling",
@@ -126,13 +154,17 @@
       "Boxing",
       "Shooting"
     ],
-    [
-      "In which year was Sushil Kumar born?",
-      "1983",
-      "1976",
-      "1978",
-      "1989"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "One of these was born before Sushil Kumar. Who?",
+      "options": [
+        "Vasundhara Das",
+        "Monica",
+        "Ruturaj Gaikwad",
+        "Shweta Bhardwaj"
+      ],
+      "level": "medium"
+    },
     [
       "In which sport did Vijender Singh win an Olympic medal?",
       "Boxing",
@@ -140,13 +172,17 @@
       "Weightlifting",
       "Wrestling"
     ],
-    [
-      "In which year was Vijender Singh born?",
-      "1985",
-      "1978",
-      "1989",
-      "1988"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "One of these was born before Vijender Singh. Who?",
+      "options": [
+        "Anurag Basu",
+        "Fatima Sana Shaikh",
+        "Shivangi Joshi",
+        "Rohit Sharma"
+      ],
+      "level": "medium"
+    },
     [
       "In which sport did Lovlina Borgohain win an Olympic medal?",
       "Boxing",
@@ -154,20 +190,28 @@
       "Shot put",
       "Freestyle wrestling"
     ],
-    [
-      "In which year was Lovlina Borgohain born?",
-      "1997",
-      "2001",
-      "2000",
-      "2003"
-    ],
-    [
-      "In which year was Bajrang Punia born?",
-      "1994",
-      "2000",
-      "1992",
-      "1993"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Lovlina Borgohain was born first. Who came along later?",
+      "options": [
+        "Yastika Bhatia",
+        "Prachi Tehlan",
+        "Pooja Banerjee",
+        "Richa Gangopadhyay"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bajrang Punia would call which of these a senior by age?",
+      "options": [
+        "Sanchita Shetty",
+        "Chitra Singh",
+        "Simrat Kaur",
+        "Anupama Parameswaran"
+      ],
+      "level": "medium"
+    },
     [
       "In which sport did Ravi Kumar Dahiya win an Olympic medal?",
       "Freestyle wrestling",
@@ -175,13 +219,17 @@
       "Shooting",
       "Field hockey"
     ],
-    [
-      "In which year was Ravi Kumar Dahiya born?",
-      "1997",
-      "2001",
-      "2000",
-      "2003"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Pick the year on Ravi Kumar Dahiya's birth certificate.",
+      "options": [
+        "1997",
+        "2001",
+        "2000",
+        "2003"
+      ],
+      "level": "hard"
+    },
     [
       "In which sport did Gagan Narang win an Olympic medal?",
       "Shooting",
@@ -189,13 +237,17 @@
       "Athletics",
       "Boxing"
     ],
-    [
-      "In which year was Gagan Narang born?",
-      "1983",
-      "1984",
-      "1985",
-      "1986"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Gagan Narang's birth year is which of these?",
+      "options": [
+        "1983",
+        "1984",
+        "1985",
+        "1986"
+      ],
+      "level": "hard"
+    },
     [
       "In which sport did Vijay Kumar win an Olympic medal?",
       "Shooting",
@@ -203,27 +255,39 @@
       "Athletics",
       "Tennis"
     ],
-    [
-      "In which year was Vijay Kumar born?",
-      "1985",
-      "1978",
-      "1984",
-      "1986"
-    ],
-    [
-      "In which year was Yogeshwar Dutt born?",
-      "1982",
-      "1988",
-      "1983",
-      "1981"
-    ],
-    [
-      "In which year was Deepa Malik born?",
-      "1970",
-      "1963",
-      "1974",
-      "1967"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Vijay Kumar was born first. Who came along later?",
+      "options": [
+        "Yuzvendra Chahal",
+        "Abhay Deol",
+        "Swastika Mukherjee",
+        "Ashwini Kalsekar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Yogeshwar Dutt's birth year is which of these?",
+      "options": [
+        "1982",
+        "1988",
+        "1983",
+        "1981"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who among these was born in 1970?",
+      "options": [
+        "Deepa Malik",
+        "Thagubothu Ramesh",
+        "Amit Mishra",
+        "Raashi Khanna"
+      ],
+      "level": "medium"
+    },
     [
       "In which sport did Rajyavardhan Rathore win an Olympic medal?",
       "Shooting",
@@ -231,13 +295,17 @@
       "Wrestling",
       "Badminton"
     ],
-    [
-      "In which year was Rajyavardhan Rathore born?",
-      "1970",
-      "1974",
-      "1976",
-      "1967"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Which year was Rajyavardhan Rathore born?",
+      "options": [
+        "1970",
+        "1974",
+        "1976",
+        "1967"
+      ],
+      "level": "hard"
+    },
     [
       "In which sport did Sarabjot Singh win an Olympic medal?",
       "Shooting",
@@ -245,13 +313,17 @@
       "Tennis",
       "Shot put"
     ],
-    [
-      "In which year was Sarabjot Singh born?",
-      "2001",
-      "1994",
-      "1996",
-      "1999"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Which of these names is a 2001 baby?",
+      "options": [
+        "Sarabjot Singh",
+        "Nazriya Nazim",
+        "Gaurav Khanna",
+        "Aditi Mittal"
+      ],
+      "level": "medium"
+    },
     [
       "In which sport did Abhishek Nain win an Olympic medal?",
       "Field hockey",
@@ -259,12 +331,2397 @@
       "Badminton",
       "Weightlifting"
     ],
-    [
-      "In which year was Abhishek Nain born?",
-      "1999",
-      "2000",
-      "2001",
-      "2002"
-    ]
+    {
+      "kind": "choice",
+      "prompt": "Guess the birth year: Abhishek Nain.",
+      "options": [
+        "1999",
+        "2000",
+        "2001",
+        "2002"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Neeraj Chopra took silver at Paris 2024. Who beat him to the gold?",
+      "options": [
+        "Arshad Nadeem",
+        "Jakub Vadlejch",
+        "Anderson Peters",
+        "Julian Weber"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dubki King is the nickname of which kabaddi raider?",
+      "options": [
+        "Pardeep Narwal",
+        "Rahul Chaudhari",
+        "Ajay Thakur",
+        "Pawan Sehrawat"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A missed medal by one hundredth of a second at Los Angeles 1984. Whose heartbreak was it?",
+      "options": [
+        "PT Usha",
+        "Shiny Abraham",
+        "Anju Bobby George",
+        "MD Valsamma"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Coach Kabir Khan and a team of girls who will not pass the ball. Which film?",
+      "options": [
+        "Chak De! India",
+        "Gold",
+        "Soorma",
+        "Dangal"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Kolkata football club's fans celebrate a derby win with hilsa?",
+      "options": [
+        "East Bengal",
+        "Mohun Bagan",
+        "Mohammedan Sporting",
+        "Aizawl FC"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before 2021, whose name did the Khel Ratna award carry?",
+      "options": [
+        "Rajiv Gandhi",
+        "Jawaharlal Nehru",
+        "Indira Gandhi",
+        "Lal Bahadur Shastri"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these Olympic medallists by the year of their first medal",
+      "items": [
+        "KD Jadhav",
+        "Leander Paes",
+        "Karnam Malleswari",
+        "Rajyavardhan Rathore"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's National Sports Day falls on whose birthday?",
+      "options": [
+        "Major Dhyan Chand",
+        "Milkha Singh",
+        "KD Jadhav",
+        "Balbir Singh Sr"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India lifted badminton's Thomas Cup in 2022. Who did they beat in the final?",
+      "options": [
+        "Indonesia",
+        "Denmark",
+        "Malaysia",
+        "China"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gukesh became world chess champion in 2024 by beating whom?",
+      "options": [
+        "Ding Liren",
+        "Ian Nepomniachtchi",
+        "Magnus Carlsen",
+        "Fabiano Caruana"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out: Pardeep Narwal, Anup Kumar, Sharath Kamal, Fazel Atrachali",
+      "options": [
+        "Sharath Kamal",
+        "Anup Kumar",
+        "Pardeep Narwal",
+        "Fazel Atrachali"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sikkimese Sniper is the nickname of which footballer?",
+      "options": [
+        "Bhaichung Bhutia",
+        "Sunil Chhetri",
+        "IM Vijayan",
+        "Jeje Lalpekhlua"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Abhinav Bindra's 2008 gold came in the 10m air rifle.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mhari chhoriyan chhoron se kam hai ke? Which film gave us this line?",
+      "options": [
+        "Dangal",
+        "Sultan",
+        "Panga",
+        "Mary Kom"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did the volcano ash cloud of 2010 force Viswanathan Anand to do before a title match?",
+      "options": [
+        "Travel to Sofia by road",
+        "Play the match online",
+        "Give up his title",
+        "Move the match to Chennai"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hima Das shares her Dhing Express nickname with a place in which state?",
+      "options": [
+        "Assam",
+        "Manipur",
+        "Tripura",
+        "Meghalaya"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose five goals in one match lit up the 1952 Olympic hockey final?",
+      "options": [
+        "Balbir Singh Sr",
+        "Dhyan Chand",
+        "Leslie Claudius",
+        "KD Singh Babu"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which actor plays football coach Syed Abdul Rahim in Maidaan?",
+      "options": [
+        "Ajay Devgn",
+        "Akshay Kumar",
+        "John Abraham",
+        "Farhan Akhtar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many players does a kabaddi team have on the mat at the start?",
+      "options": [
+        "Seven",
+        "Five",
+        "Six",
+        "Nine"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "SanTina was the fans' name for Sania Mirza and which partner?",
+      "options": [
+        "Martina Hingis",
+        "Martina Navratilova",
+        "Cara Black",
+        "Bethanie Mattek-Sands"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Magnificent Mary comes from which state?",
+      "options": [
+        "Manipur",
+        "Mizoram",
+        "Nagaland",
+        "Assam"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which hockey star scored the winning goal in India's 1975 World Cup final?",
+      "options": [
+        "Ashok Kumar",
+        "Ajit Pal Singh",
+        "Aslam Sher Khan",
+        "Surjit Singh"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gymnast Dipa Karmakar made which risky vault famous in India?",
+      "options": [
+        "Produnova",
+        "Yurchenko",
+        "Tsukahara",
+        "Amanar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sakshi Malik's Rio 2016 bronze came in which sport?",
+      "options": [
+        "Wrestling",
+        "Boxing",
+        "Judo",
+        "Weightlifting"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which circuit hosted the Formula 1 Indian Grand Prix?",
+      "options": [
+        "Buddh International Circuit",
+        "Kari Motor Speedway",
+        "Madras Motor Race Track",
+        "Hyderabad Street Circuit"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Sebastian Vettel won all three Formula 1 Indian Grands Prix from 2011 to 2013.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Diljit Dosanjh plays drag flicker Sandeep Singh in which hockey film?",
+      "options": [
+        "Soorma",
+        "Gold",
+        "Chak De! India",
+        "Maidaan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who carried India's flag with PV Sindhu at the Paris 2024 opening ceremony?",
+      "options": [
+        "Sharath Kamal",
+        "Neeraj Chopra",
+        "PR Sreejesh",
+        "Rohan Bopanna"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Appu the elephant was the mascot of which event?",
+      "options": [
+        "1982 Asian Games",
+        "2010 Commonwealth Games",
+        "1951 Asian Games",
+        "2017 U-17 World Cup"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who was the first Indian to be a world champion in billiards?",
+      "options": [
+        "Wilson Jones",
+        "Geet Sethi",
+        "Michael Ferreira",
+        "Pankaj Advani"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In chess, Praggnanandhaa and Vaishali are related how?",
+      "options": [
+        "Brother and sister",
+        "Husband and wife",
+        "Cousins",
+        "Uncle and niece"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Boxer Lovlina Borgohain put which state on the Olympic medal map at Tokyo 2020?",
+      "options": [
+        "Assam",
+        "Mizoram",
+        "Manipur",
+        "Sikkim"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mohun Bagan's famous 1911 win over a British regiment came in which tournament?",
+      "options": [
+        "IFA Shield",
+        "Durand Cup",
+        "Rovers Cup",
+        "Santosh Trophy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dronacharya Awards are given to which people in sport?",
+      "options": [
+        "Coaches",
+        "Umpires",
+        "Commentators",
+        "Groundskeepers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "India has hosted the Summer Olympics once.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who plays the grown-up Babita in Dangal?",
+      "options": [
+        "Sanya Malhotra",
+        "Fatima Sana Shaikh",
+        "Zaira Wasim",
+        "Suhani Bhatnagar"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did PR Sreejesh do for the Indian hockey team?",
+      "options": [
+        "Keep goal",
+        "Take drag flicks",
+        "Coach the forwards",
+        "Play centre half"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What links Vijay Amritraj and James Bond?",
+      "options": [
+        "He acted in Octopussy",
+        "He trained Roger Moore",
+        "He sang a Bond theme",
+        "He raced in GoldenEye"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "PV Sindhu lost the Rio 2016 final to which left-hander?",
+      "options": [
+        "Carolina Marin",
+        "Tai Tzu-ying",
+        "Nozomi Okuhara",
+        "Ratchanok Intanon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Name the kabaddi team that won three Pro Kabaddi titles in a row.",
+      "options": [
+        "Patna Pirates",
+        "U Mumba",
+        "Jaipur Pink Panthers",
+        "Bengaluru Bulls"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who won India's first individual Olympic medal after independence, a wrestling bronze?",
+      "options": [
+        "KD Jadhav",
+        "Udey Chand",
+        "Gama Pehlwan",
+        "Bishambar Singh"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Farhan Akhtar ran and ran for a 2013 film about whom?",
+      "options": [
+        "Milkha Singh",
+        "Paan Singh Tomar",
+        "Budhia Singh",
+        "Fauja Singh"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Delhi's Karni Singh range is named after a Bikaner royal. What was his Olympic sport?",
+      "options": [
+        "Shooting",
+        "Swimming",
+        "Polo",
+        "Tennis"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kalinga Stadium, a home of Indian hockey, is in which city?",
+      "options": [
+        "Bhubaneswar",
+        "Ranchi",
+        "Rourkela",
+        "Raipur"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rohan Bopanna won the 2024 Australian Open men's doubles with whom?",
+      "options": [
+        "Matthew Ebden",
+        "Aisam-ul-Haq Qureshi",
+        "Leander Paes",
+        "Joe Salisbury"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A raider, a defender and an all-rounder walk in. Which league are we watching?",
+      "options": [
+        "Pro Kabaddi League",
+        "Indian Super League",
+        "Hockey India League",
+        "Prime Volleyball League"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these sports films by release",
+      "items": [
+        "Chak De! India",
+        "Paan Singh Tomar",
+        "Dangal",
+        "Maidaan"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did Mirabai Chanu win at Tokyo 2020?",
+      "options": [
+        "Silver",
+        "Gold",
+        "Bronze",
+        "Nothing"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which archer competes using her feet and won a medal at the Paris 2024 Paralympics?",
+      "options": [
+        "Sheetal Devi",
+        "Deepika Kumari",
+        "Avani Lekhara",
+        "Bhavina Patel"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "India won Olympic hockey gold in 2008.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Neville D'Souza is remembered for a hat-trick at the 1956 Olympics. In which sport?",
+      "options": [
+        "Football",
+        "Hockey",
+        "Water polo",
+        "Basketball"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which badminton great is Deepika's father?",
+      "options": [
+        "Prakash Padukone",
+        "Pullela Gopichand",
+        "Syed Modi",
+        "Nandu Natekar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Thambi, a knight dressed in a veshti, was the mascot of what?",
+      "options": [
+        "2022 Chess Olympiad",
+        "2010 Commonwealth Games",
+        "2023 Hockey World Cup",
+        "1982 Asian Games"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kerala Blasters fans turn the stadium which colour?",
+      "options": [
+        "Yellow",
+        "Blue",
+        "Red",
+        "Orange"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian luger went to six Winter Olympics?",
+      "options": [
+        "Shiva Keshavan",
+        "Arif Khan",
+        "Jagdish Singh",
+        "Himanshu Thakur"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Saina and Sindhu both trained at whose academy in Hyderabad?",
+      "options": [
+        "Pullela Gopichand",
+        "Prakash Padukone",
+        "Vimal Kumar",
+        "Jwala Gutta"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vinesh Phogat was disqualified before her Paris 2024 final for being over the limit by how much?",
+      "options": [
+        "100 grams",
+        "10 grams",
+        "500 grams",
+        "1 kilogram"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who became the first Indian in Formula 1?",
+      "options": [
+        "Narain Karthikeyan",
+        "Karun Chandhok",
+        "Jehan Daruvala",
+        "Armaan Ebrahim"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Indian Express was the nickname of which tennis pair?",
+      "options": [
+        "Paes and Bhupathi",
+        "Bopanna and Paes",
+        "Bhupathi and Mirza",
+        "Vijay and Anand Amritraj"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Milkha Singh got his Flying Sikh title after a race in which country?",
+      "options": [
+        "Pakistan",
+        "Italy",
+        "Japan",
+        "England"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Winning the 2025 Women's World Cup gave Divya Deshmukh which title directly?",
+      "options": [
+        "Grandmaster",
+        "International Master",
+        "Woman Grandmaster",
+        "FIDE Master"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jhund has Amitabh Bachchan coaching slum kids in which sport?",
+      "options": [
+        "Football",
+        "Hockey",
+        "Kabaddi",
+        "Basketball"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the footballer who asked fans, in a 2018 video, to come and fill the stadium.",
+      "options": [
+        "Sunil Chhetri",
+        "Gurpreet Singh Sandhu",
+        "Sandesh Jhingan",
+        "Bhaichung Bhutia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ajay Thakur's trademark leap over kabaddi defenders is named after which animal?",
+      "options": [
+        "Frog",
+        "Kangaroo",
+        "Tiger",
+        "Monkey"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India beat which team to win the 2020 Tokyo men's hockey bronze, 5-4?",
+      "options": [
+        "Germany",
+        "Belgium",
+        "Australia",
+        "Great Britain"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Polo's modern form traces its roots to which Indian state?",
+      "options": [
+        "Manipur",
+        "Rajasthan",
+        "Punjab",
+        "Ladakh"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Olympic fencer from Chennai was the first Indian to compete in the sport at the Games?",
+      "options": [
+        "Bhavani Devi",
+        "Nethra Kumanan",
+        "Tulika Maan",
+        "Pranati Nayak"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these are real nicknames of Indian runners. Which one is made up?",
+      "options": [
+        "Jhansi Jet",
+        "Payyoli Express",
+        "Dhing Express",
+        "Flying Sikh"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Anushka Sharma's character Aarfa in Sultan does which sport?",
+      "options": [
+        "Wrestling",
+        "Boxing",
+        "Athletics",
+        "Judo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many Olympic medals did Manu Bhaker win at Paris 2024?",
+      "options": [
+        "Two",
+        "One",
+        "Three",
+        "Four"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Swapnil Kusale, an Olympic medallist in Paris, found inspiration in which former ticket collector?",
+      "options": [
+        "MS Dhoni",
+        "Rajinikanth",
+        "Dhanraj Pillay",
+        "Milkha Singh"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Durand Cup is a hockey tournament.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which boxer turned down her medal on the podium at the 2014 Asian Games?",
+      "options": [
+        "Sarita Devi",
+        "Mary Kom",
+        "Pooja Rani",
+        "Pinki Jangra"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In which board game did Yuzvendra Chahal represent India as a junior?",
+      "options": [
+        "Chess",
+        "Carrom",
+        "Ludo",
+        "Scrabble"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Aditi Ashok had India awake early in Tokyo as she nearly won a medal. Which sport?",
+      "options": [
+        "Golf",
+        "Archery",
+        "Sailing",
+        "Rowing"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shera, the 2010 Commonwealth Games mascot, is which animal?",
+      "options": [
+        "Tiger",
+        "Lion",
+        "Elephant",
+        "Leopard"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who won the first season of Pro Kabaddi in 2014?",
+      "options": [
+        "Jaipur Pink Panthers",
+        "U Mumba",
+        "Patna Pirates",
+        "Bengal Warriors"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Mohun Bagan great also captained Bengal in Ranji Trophy cricket?",
+      "options": [
+        "Chuni Goswami",
+        "PK Banerjee",
+        "Sailen Manna",
+        "Subrata Bhattacharya"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dara Singh, the wrestler, played which god in Ramanand Sagar's Ramayan?",
+      "options": [
+        "Hanuman",
+        "Ram",
+        "Shiva",
+        "Indra"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Satwik and Chirag win trophies in which badminton event?",
+      "options": [
+        "Men's doubles",
+        "Mixed doubles",
+        "Men's singles",
+        "Team relay"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before he became a football star, IM Vijayan sold what at the stadium as a boy?",
+      "options": [
+        "Soda",
+        "Peanuts",
+        "Newspapers",
+        "Balloons"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which wrestler is 7 feet tall, from Himachal, and won a WWE world title?",
+      "options": [
+        "The Great Khali",
+        "Jinder Mahal",
+        "Dara Singh",
+        "Satnam Singh"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these big events hosted in India",
+      "items": [
+        "First Asian Games, Delhi",
+        "Appu's Asian Games, Delhi",
+        "Commonwealth Games, Delhi",
+        "FIFA U-17 World Cup"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "What stands at each end of a kho kho court?",
+      "options": [
+        "A pole",
+        "A net",
+        "A drum",
+        "A basket"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Nehru Trophy is raced on the water in Alappuzha. What are the star boats called?",
+      "options": [
+        "Snake boats",
+        "Swan boats",
+        "Dragon boats",
+        "Shikaras"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Avani Lekhara made history at the Tokyo Paralympics by winning gold in which sport?",
+      "options": [
+        "Shooting",
+        "Archery",
+        "Table tennis",
+        "Badminton"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Neeraj Chopra crossed the 90 metre mark for the first time in 2025. In which city?",
+      "options": [
+        "Doha",
+        "Paris",
+        "Zurich",
+        "Bengaluru"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kambala races, seen in coastal Karnataka, use which animals?",
+      "options": [
+        "Buffaloes",
+        "Bulls",
+        "Horses",
+        "Camels"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gurjit Kaur's goal knocked which giant out of the Tokyo 2020 women's hockey?",
+      "options": [
+        "Australia",
+        "Netherlands",
+        "Argentina",
+        "Great Britain"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Actor Rahul Bose has represented India in which sport?",
+      "options": [
+        "Rugby",
+        "Squash",
+        "Rowing",
+        "Polo"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who was elected president of the Indian Olympic Association in 2022?",
+      "options": [
+        "PT Usha",
+        "Mary Kom",
+        "Abhinav Bindra",
+        "Leander Paes"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A do-or-die raid comes after how many empty raids in a row?",
+      "options": [
+        "Two",
+        "One",
+        "Three",
+        "Four"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Prakash Padukone and Gopichand are the only Indian men with this singles title up to 2024. Which one?",
+      "options": [
+        "All England Open",
+        "World Championship",
+        "Olympic gold",
+        "China Open"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Saala Khadoos, with Madhavan as a grumpy coach, is about which sport?",
+      "options": [
+        "Boxing",
+        "Wrestling",
+        "Kabaddi",
+        "Athletics"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Srihari Nataraj and Sajan Prakash represent India in which sport?",
+      "options": [
+        "Swimming",
+        "Rowing",
+        "Cycling",
+        "Gymnastics"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Norman Pritchard won two medals for India at Paris 1900, then took up what in the USA?",
+      "options": [
+        "Film acting",
+        "Politics",
+        "Boxing",
+        "Jazz music"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Indian men won Asian Games football gold twice, in 1951 and 1962.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian team became surprise stars with gold at the 2022 Commonwealth Games?",
+      "options": [
+        "Women's lawn bowls four",
+        "Men's lawn bowls pair",
+        "Women's tenpin team",
+        "Men's tenpin team"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "U Mumba play which sport?",
+      "options": [
+        "Kabaddi",
+        "Football",
+        "Kho kho",
+        "Volleyball"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Name the para athlete who won javelin gold at both Tokyo and Paris in class F64.",
+      "options": [
+        "Sumit Antil",
+        "Navdeep Singh",
+        "Devendra Jhajharia",
+        "Yogesh Kathuniya"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which chess star did Anand beat in 2008 to defend his world title in Bonn?",
+      "options": [
+        "Vladimir Kramnik",
+        "Veselin Topalov",
+        "Boris Gelfand",
+        "Garry Kasparov"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Taapsee Pannu and Bhumi Pednekar play sharpshooting grandmothers in which film?",
+      "options": [
+        "Saand Ki Aankh",
+        "Rashmi Rocket",
+        "Shabaash Mithu",
+        "Panga"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vivekananda Yuba Bharati Krirangan is better known as what?",
+      "options": [
+        "Salt Lake Stadium",
+        "Eden Gardens",
+        "Fatorda Stadium",
+        "Barabati Stadium"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Arjuna Award trophy shows a figure doing what?",
+      "options": [
+        "Shooting an arrow",
+        "Throwing a javelin",
+        "Lifting a mace",
+        "Riding a chariot"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which steeplechaser from the Indian Army won 2022 Commonwealth Games silver among Kenyans?",
+      "options": [
+        "Avinash Sable",
+        "Gulveer Singh",
+        "Lakshmanan Govindan",
+        "Nitendra Singh Rawat"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Malleswari, Mirabai and Jeremy Lalrinnunga are all stars of which sport?",
+      "options": [
+        "Weightlifting",
+        "Boxing",
+        "Wrestling",
+        "Judo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Panga stars Kangana Ranaut as a mother returning to which sport?",
+      "options": [
+        "Kabaddi",
+        "Kho kho",
+        "Boxing",
+        "Wrestling"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bengaluru FC's loudest fans take their name from which part of the stadium?",
+      "options": [
+        "West Block",
+        "North Gate",
+        "South End",
+        "East Stand"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Milkha Singh won an Olympic bronze in Rome.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who was the first Indian to win a Grand Slam title, in mixed doubles in Paris in 1997?",
+      "options": [
+        "Mahesh Bhupathi",
+        "Leander Paes",
+        "Ramesh Krishnan",
+        "Vijay Amritraj"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dhyan Chand was given which magical nickname?",
+      "options": [
+        "The Wizard",
+        "The Genie",
+        "The Phantom",
+        "The Sorcerer King"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 1972 Olympic hockey medallist was the father of an Olympic tennis medallist?",
+      "options": [
+        "Vece Paes",
+        "MP Ganesh",
+        "Ajit Pal Singh",
+        "Ashok Kumar"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bachendri Pal was the first Indian woman to do what?",
+      "options": [
+        "Climb Mount Everest",
+        "Swim the English Channel",
+        "Reach the South Pole",
+        "Sail round the world"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which chess great is nicknamed the Tiger of Madras?",
+      "options": [
+        "Viswanathan Anand",
+        "R Praggnanandhaa",
+        "D Gukesh",
+        "Krishnan Sasikiran"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Saina Nehwal is played by which actor in the 2021 film Saina?",
+      "options": [
+        "Parineeti Chopra",
+        "Shraddha Kapoor",
+        "Taapsee Pannu",
+        "Kriti Sanon"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Priyanka Chopra laced up gloves to play which boxer?",
+      "options": [
+        "Mary Kom",
+        "Nikhat Zareen",
+        "Lovlina Borgohain",
+        "Laila Ali"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A super raid in kabaddi needs at least how many points?",
+      "options": [
+        "Three",
+        "Two",
+        "Five",
+        "Seven"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these by players on the field for one side",
+      "items": [
+        "Basketball",
+        "Volleyball",
+        "Kabaddi",
+        "Kho kho",
+        "Hockey"
+      ],
+      "level": "hard",
+      "labels": [
+        "Fewest",
+        "Most"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ranchi girl, stones at mangoes, then world No. 1 in archery. Who?",
+      "options": [
+        "Deepika Kumari",
+        "Dola Banerjee",
+        "Jyothi Surekha Vennam",
+        "Bombayla Devi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Gaurs is the nickname of the ISL club from which state?",
+      "options": [
+        "Goa",
+        "Kerala",
+        "Odisha",
+        "Punjab"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Snooker is said to have been invented by British officers in which Indian city?",
+      "options": [
+        "Jabalpur",
+        "Shimla",
+        "Pune",
+        "Dehradun"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Badminton's early rules were once named after which city?",
+      "options": [
+        "Poona",
+        "Madras",
+        "Calcutta",
+        "Hyderabad"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Olympic hockey captain of 1928 later fought for Jharkhand's tribal people?",
+      "options": [
+        "Jaipal Singh Munda",
+        "Dhyan Chand",
+        "Lal Shah Bokhari",
+        "Kishan Lal"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Neeraj, Sumit Antil and Devendra Jhajharia all throw what?",
+      "options": [
+        "Javelin",
+        "Discus",
+        "Hammer",
+        "Shot put"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India won medals at the Tokyo 2020 Olympics in every one of these except which?",
+      "options": [
+        "Shooting",
+        "Badminton",
+        "Boxing",
+        "Hockey"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Mary Kom has won the world amateur boxing title six times.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which sport do Jwala Gutta and Ashwini Ponnappa share?",
+      "options": [
+        "Badminton",
+        "Table tennis",
+        "Tennis",
+        "Squash"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Jo Jeeta Wohi Sikandar finale is all about which race?",
+      "options": [
+        "Cycling",
+        "Running",
+        "Swimming",
+        "Rowing"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kaalo Harin, or Black Buck, was the nickname of which Kerala footballer?",
+      "options": [
+        "IM Vijayan",
+        "VP Sathyan",
+        "Jo Paul Ancheri",
+        "CV Pappachan"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's kabaddi men lost an Asian Games semi-final in 2018, to national shock. Who beat them?",
+      "options": [
+        "Iran",
+        "Pakistan",
+        "South Korea",
+        "Bangladesh"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Actor R Madhavan's son Vedaant wins medals in which sport?",
+      "options": [
+        "Swimming",
+        "Tennis",
+        "Golf",
+        "Badminton"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Abhishek Bachchan co-owns which kabaddi team?",
+      "options": [
+        "Jaipur Pink Panthers",
+        "U Mumba",
+        "Patna Pirates",
+        "Puneri Paltan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Where did Sindhu win her 2019 World Championship gold?",
+      "options": [
+        "Basel",
+        "Glasgow",
+        "Nanjing",
+        "Jakarta"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nikhat Zareen, two-time world champion boxer, is from which state?",
+      "options": [
+        "Telangana",
+        "Karnataka",
+        "Haryana",
+        "Kerala"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 1936 Olympic host city saw Dhyan Chand's team hammer the home side 8-1 in the final?",
+      "options": [
+        "Berlin",
+        "Amsterdam",
+        "Munich",
+        "Helsinki"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which sport has a raid, a bonus line and an all-out?",
+      "options": [
+        "Kabaddi",
+        "Kho kho",
+        "Mallakhamb",
+        "Atya patya"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "India's first Olympic gold in an individual sport was Neeraj Chopra's.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Leander Paes and Sania Mirza have both won Grand Slams in which kind of tennis?",
+      "options": [
+        "Doubles",
+        "Singles",
+        "Juniors only",
+        "Wheelchair"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which South Korean coach was famous for shouting tips to Sindhu in Tokyo?",
+      "options": [
+        "Park Tae-sang",
+        "Kim Ji-hyun",
+        "Lee Hyun-il",
+        "Son Wan-ho"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lakshya Sen lost the bronze medal match at Paris 2024 to which Malaysian?",
+      "options": [
+        "Lee Zii Jia",
+        "Lee Chong Wei",
+        "Ng Tze Yong",
+        "Liew Daren"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sachin Tendulkar co-owned which ISL club when the league began?",
+      "options": [
+        "Kerala Blasters",
+        "Mumbai City",
+        "FC Goa",
+        "Chennaiyin FC"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ranbir Kapoor is linked with which ISL team as co-owner?",
+      "options": [
+        "Mumbai City",
+        "NorthEast United",
+        "Bengaluru FC",
+        "FC Goa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out: Lakshya Sen, Srikanth, HS Prannoy, Sathiyan",
+      "options": [
+        "Sathiyan",
+        "Srikanth",
+        "Lakshya Sen",
+        "HS Prannoy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which footballer scored India's first goal in a FIFA World Cup of any age group?",
+      "options": [
+        "Jeakson Singh",
+        "Suresh Wangjam",
+        "Komal Thatal",
+        "Aniket Jadhav"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Akshay Kumar's Gold is about free India's first Olympic title. In which sport?",
+      "options": [
+        "Hockey",
+        "Wrestling",
+        "Football",
+        "Shooting"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which stadium hosts football's Kolkata derby?",
+      "options": [
+        "Salt Lake Stadium",
+        "Kanteerava Stadium",
+        "Cooperage Ground",
+        "Kaloor Stadium"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Actor Vineet Kumar Singh plays a boxer in love in which Anurag Kashyap film?",
+      "options": [
+        "Mukkabaaz",
+        "Ugly",
+        "Gulaal",
+        "Toofaan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Swapna Barman, who has six toes on each foot, won 2018 Asian Games gold in what?",
+      "options": [
+        "Heptathlon",
+        "High jump",
+        "Triple jump",
+        "Long jump"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's hockey men won medals at both Tokyo 2020 and Paris 2024. Which colour?",
+      "options": [
+        "Bronze both times",
+        "Silver both times",
+        "Gold, then bronze",
+        "Silver, then bronze"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who stood in goal for India for the last time at Paris 2024 before his No. 16 shirt was retired?",
+      "options": [
+        "PR Sreejesh",
+        "Krishan Pathak",
+        "Suraj Karkera",
+        "Adrian D'Souza"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dhan Dhana Dhan Goal follows a South Asian football club in which country?",
+      "options": [
+        "England",
+        "Scotland",
+        "Canada",
+        "South Africa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A football World Cup place in 1950 went unused by India.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order Anand's world title matches by opponent",
+      "items": [
+        "Vladimir Kramnik",
+        "Veselin Topalov",
+        "Boris Gelfand",
+        "Magnus Carlsen in Chennai"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wrestler Gama Pehlwan was known by which title?",
+      "options": [
+        "The Great Gama",
+        "The Iron Gama",
+        "The Flying Gama",
+        "The Little Gama"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian rider made the equestrian final at Tokyo 2020?",
+      "options": [
+        "Fouaad Mirza",
+        "Anush Agarwalla",
+        "Imtiaz Anees",
+        "Indrajit Lamba"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jallikattu, the bull-taming sport, belongs to which festival?",
+      "options": [
+        "Pongal",
+        "Onam",
+        "Ugadi",
+        "Bihu"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pro Kabaddi's Fazel Atrachali, nicknamed Sultan, comes from which country?",
+      "options": [
+        "Iran",
+        "Iraq",
+        "Turkmenistan",
+        "Bangladesh"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Zaira Wasim and Fatima Sana Shaikh share one role in Dangal. Which wrestler?",
+      "options": [
+        "Geeta Phogat",
+        "Babita Phogat",
+        "Vinesh Phogat",
+        "Sakshi Malik"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Santosh Trophy teams in football represent what?",
+      "options": [
+        "States",
+        "Schools",
+        "Clubs",
+        "Army units"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Subroto Cup is a football tournament for which players?",
+      "options": [
+        "School students",
+        "Railway workers",
+        "Retired players",
+        "Army officers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which goalkeeper played in the Europa League for Norway's Stabaek?",
+      "options": [
+        "Gurpreet Singh Sandhu",
+        "Subrata Pal",
+        "Amrinder Singh",
+        "Karanjit Singh"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Farhan Akhtar swapped running shoes for boxing gloves in which 2021 film?",
+      "options": [
+        "Toofaan",
+        "Brothers",
+        "Sultan",
+        "Ghoomer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At the 2023 Asian Games in Hangzhou, India crossed which medal mark for the first time?",
+      "options": [
+        "100",
+        "50",
+        "75",
+        "200"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hockey's Sandeep Singh, Rupinder Pal Singh and Harmanpreet Singh are all famous for what?",
+      "options": [
+        "Drag flicks",
+        "Goalkeeping",
+        "Dribbling",
+        "Umpiring"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kaur Singh, a boxer from Punjab, faced which legend in a 1980 exhibition in Delhi?",
+      "options": [
+        "Muhammad Ali",
+        "Joe Frazier",
+        "George Foreman",
+        "Mike Tyson"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Geet Sethi and Pankaj Advani need what to play their sport?",
+      "options": [
+        "A cue",
+        "A racquet",
+        "A bow",
+        "A paddle"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vallam kali is a traditional race in which state?",
+      "options": [
+        "Kerala",
+        "Goa",
+        "Assam",
+        "Tamil Nadu"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Yellow shirt, elephant badge, Manjappada in the stands. Which ISL club?",
+      "options": [
+        "Kerala Blasters",
+        "Chennaiyin FC",
+        "Hyderabad FC",
+        "Jamshedpur FC"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rani Rampal captained India's women to which finish in Tokyo 2020 hockey?",
+      "options": [
+        "Fourth",
+        "Third",
+        "Second",
+        "Eighth"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ghilli hero Vijay plays a sportsman who races to save a girl. Which sport does he play?",
+      "options": [
+        "Kabaddi",
+        "Football",
+        "Boxing",
+        "Volleyball"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sarpatta Parambarai is set around boxing clans in which city?",
+      "options": [
+        "Madras",
+        "Bombay",
+        "Calcutta",
+        "Bangalore"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does Manika Batra play?",
+      "options": [
+        "Table tennis",
+        "Squash",
+        "Badminton",
+        "Golf"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Force India Formula 1 team was co-owned by which businessman?",
+      "options": [
+        "Vijay Mallya",
+        "Anand Mahindra",
+        "Gautam Singhania",
+        "Ratan Tata"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which world No. 1 thumped the table after losing to Gukesh at Norway Chess 2025?",
+      "options": [
+        "Magnus Carlsen",
+        "Hikaru Nakamura",
+        "Fabiano Caruana",
+        "Alireza Firouzja"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Swimmer Mihir Sen crossed which water first among Indians, in 1958?",
+      "options": [
+        "English Channel",
+        "Palk Strait",
+        "Strait of Gibraltar",
+        "Bosphorus"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A boy, roller skates and a chai stall. Which Amole Gupte film?",
+      "options": [
+        "Hawaa Hawaai",
+        "Stanley Ka Dabba",
+        "Sniff",
+        "Iqbal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Aman Sehrawat, a Paris 2024 medallist at 21, competes in which sport?",
+      "options": [
+        "Wrestling",
+        "Boxing",
+        "Shooting",
+        "Archery"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Birsa Munda Stadium, built for the 2023 Hockey World Cup, stands in which steel city?",
+      "options": [
+        "Rourkela",
+        "Jamshedpur",
+        "Bokaro",
+        "Bhilai"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these badminton firsts",
+      "items": [
+        "Prakash Padukone wins All England",
+        "Gopichand wins All England",
+        "Saina wins Olympic bronze",
+        "Sindhu wins the World Championship"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Aizawl FC shocked Indian football by winning which league in 2017?",
+      "options": [
+        "I-League",
+        "Indian Super League",
+        "Durand Cup",
+        "Federation Cup"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dhanraj Pillay is a legend of which sport?",
+      "options": [
+        "Hockey",
+        "Football",
+        "Kabaddi",
+        "Volleyball"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Joshna Chinappa, Dipika Pallikal and Saurav Ghosal play in a glass court. Which sport?",
+      "options": [
+        "Squash",
+        "Badminton",
+        "Padel",
+        "Table tennis"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Suhas Yathiraj won Paralympic medals while holding which day job?",
+      "options": [
+        "IAS officer",
+        "Surgeon",
+        "Army pilot",
+        "Schoolteacher"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dutee Chand is known for which race?",
+      "options": [
+        "100 metres",
+        "800 metres",
+        "400 metres hurdles",
+        "Marathon"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these boxing films stars Dharmendra with both his sons?",
+      "options": [
+        "Apne",
+        "Brothers",
+        "Ghulam",
+        "Boxer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Turbaned Tornado, Fauja Singh, ran which race past the age of 100?",
+      "options": [
+        "Marathon",
+        "100 metres hurdles",
+        "Steeplechase",
+        "Triathlon"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "PT Usha's Olympic near miss came in the 100 metres sprint.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Budhia Singh, played on screen with Manoj Bajpayee as his coach, was famous as a child what?",
+      "options": [
+        "Marathon runner",
+        "Swimmer",
+        "Boxer",
+        "Chess player"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Delhi stadium near India Gate carries a hockey legend's name?",
+      "options": [
+        "Major Dhyan Chand Stadium",
+        "Jawaharlal Nehru Stadium",
+        "Chhatrasal Stadium",
+        "Talkatora Stadium"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Delhi's Chhatrasal Stadium is a famous nursery for which athletes?",
+      "options": [
+        "Wrestlers",
+        "Swimmers",
+        "Shooters",
+        "Gymnasts"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "John Abraham owns the ISL team from which region?",
+      "options": [
+        "The Northeast",
+        "Punjab",
+        "Kerala",
+        "Goa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sakshi Malik's autobiography has which one-word title that plays on her name?",
+      "options": [
+        "Witness",
+        "Unbreakable",
+        "Champion",
+        "Repechage"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mary Kom's autobiography is called what?",
+      "options": [
+        "Unbreakable",
+        "Ace Against Odds",
+        "Playing to Win",
+        "A Shot at History"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ace Against Odds is whose life story?",
+      "options": [
+        "Sania Mirza",
+        "Saina Nehwal",
+        "Leander Paes",
+        "Mary Kom"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Shot at History tells the story of which champion?",
+      "options": [
+        "Abhinav Bindra",
+        "Rajyavardhan Rathore",
+        "Gagan Narang",
+        "Jaspal Rana"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Aamir Khan coaches which game in Sitaare Zameen Par?",
+      "options": [
+        "Basketball",
+        "Football",
+        "Volleyball",
+        "Athletics"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these is a real kabaddi team?",
+      "options": [
+        "Telugu Titans",
+        "Kannada Kings",
+        "Marathi Mavericks",
+        "Tamil Tuskers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dabang belongs in front of which Pro Kabaddi city?",
+      "options": [
+        "Delhi",
+        "Lucknow",
+        "Mumbai",
+        "Patna"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian men's relay ran the 2023 World Championship heats in an Asian record, right behind the USA?",
+      "options": [
+        "4x400 metres",
+        "4x100 metres",
+        "4x800 metres",
+        "4x200 metres"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jaspal Rana coached which Paris 2024 medallist?",
+      "options": [
+        "Manu Bhaker",
+        "Swapnil Kusale",
+        "Aman Sehrawat",
+        "Neeraj Chopra"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which team sport has brought India eight Olympic golds?",
+      "options": [
+        "Hockey",
+        "Football",
+        "Polo",
+        "Lacrosse"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vandana Katariya scored a hat-trick for India at Tokyo 2020. In which sport?",
+      "options": [
+        "Hockey",
+        "Football",
+        "Handball",
+        "Water polo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bodybuilder Manohar Aich, a Mr Universe, stood under five feet. What was his nickname?",
+      "options": [
+        "Pocket Hercules",
+        "Little Samson",
+        "Mini Atlas",
+        "Pocket Rocket"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Viswanathan Anand was the first person to receive the Khel Ratna.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian footballer signed for Rangers of Scotland's women's team in 2020?",
+      "options": [
+        "Bala Devi",
+        "Manisha Kalyan",
+        "Aditi Chauhan",
+        "Ashalata Devi"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pele's New York Cosmos played which Indian club at Eden Gardens in 1977?",
+      "options": [
+        "Mohun Bagan",
+        "East Bengal",
+        "Mohammedan Sporting",
+        "Dempo"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Karun Chandhok and Narain Karthikeyan both drove for which small Formula 1 team?",
+      "options": [
+        "HRT",
+        "Jordan",
+        "Force India",
+        "Minardi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Khelo India is best described as what?",
+      "options": [
+        "National youth sports programme",
+        "Fantasy sports app",
+        "Kabaddi league",
+        "Sports TV channel"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Navdeep Singh and Harvinder Singh won gold at which 2024 event?",
+      "options": [
+        "Paris Paralympics",
+        "Paris Olympics",
+        "Chess Olympiad",
+        "World Athletics Indoors"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order India's medal counts at these Olympics",
+      "items": [
+        "Rio 2016",
+        "Beijing 2008",
+        "Paris 2024",
+        "Tokyo 2020"
+      ],
+      "level": "hard",
+      "labels": [
+        "Fewest",
+        "Most"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ahmedabad was picked to host which Games in 2030?",
+      "options": [
+        "Commonwealth Games",
+        "Asian Games",
+        "Youth Olympics",
+        "Winter Asian Games"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gatka is a martial art linked with which state?",
+      "options": [
+        "Punjab",
+        "Kerala",
+        "Manipur",
+        "Tamil Nadu"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kalaripayattu, seen in many action films, comes from which state?",
+      "options": [
+        "Kerala",
+        "Karnataka",
+        "Manipur",
+        "Odisha"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Sudani from Nigeria, a Malappuram manager brings in foreign players for which local game?",
+      "options": [
+        "Sevens football",
+        "Beach volleyball",
+        "Tug of war",
+        "Street hockey"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kila Raipur in Punjab is famous for games known by which name?",
+      "options": [
+        "Rural Olympics",
+        "Desert Olympics",
+        "Winter Olympics of Punjab",
+        "Farmers' World Cup"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rashmi Rocket stars Taapsee Pannu as which kind of athlete?",
+      "options": [
+        "Sprinter",
+        "Boxer",
+        "Javelin thrower",
+        "Swimmer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Kidambi Srikanth has been ranked badminton world No. 1.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Bajrang Punia won gold at the Tokyo Olympics.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The men's 2023 Hockey World Cup was held in India.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Sunil Chhetri has never played for a club outside India.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Sakshi Malik was the first Indian woman to win an Olympic medal.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "India's hockey team once beat the USA 24-1 at the Olympics.",
+      "answer": true,
+      "level": "hard"
+    }
   ]
 }

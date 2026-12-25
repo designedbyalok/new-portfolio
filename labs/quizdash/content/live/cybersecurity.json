@@ -1,0 +1,2717 @@
+{
+  "id": "cybersecurity",
+  "title": "Cybersecurity",
+  "category": "Tech",
+  "color": "#35c9b1",
+  "intro": "Scams, worms, secret codes and strong passwords: can you outsmart the hackers?",
+  "examples": [
+    [
+      "What is unwanted bulk email called?",
+      "Spam"
+    ],
+    [
+      "Which finger-based lock do most phones offer?",
+      "Fingerprint"
+    ],
+    [
+      "What do you call someone who breaks into computers?",
+      "Hacker"
+    ]
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Computer_security",
+    "https://en.wikipedia.org/wiki/Phishing",
+    "https://en.wikipedia.org/wiki/WannaCry_ransomware_attack",
+    "https://cybercrime.gov.in/",
+    "https://www.cert-in.org.in/"
+  ],
+  "keywords": [
+    "cybersecurity",
+    "hacking",
+    "phishing",
+    "password",
+    "upi scam",
+    "encryption"
+  ],
+  "cover": "art/cybersecurity.webp",
+  "credit": "Locked with key (Fluent Emoji 3D) by Microsoft Corporation (MIT)",
+  "questions": [
+    {
+      "kind": "choice",
+      "prompt": "A fake bank email lures you to a fake login page. What is this trick called?",
+      "options": [
+        "Phishing",
+        "Spamming",
+        "Mining",
+        "Caching"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A sofa buyer sends a QR code so you can 'receive' money. You scan and enter your PIN. What happens?",
+      "options": [
+        "Money leaves your account",
+        "Money enters your account",
+        "Your UPI app updates",
+        "The buyer gets your address"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 2017 WannaCry attack spread through a flaw in which operating system?",
+      "options": [
+        "Windows",
+        "macOS",
+        "Android",
+        "Linux"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which hat colour is given to ethical hackers?",
+      "options": [
+        "White",
+        "Black",
+        "Red",
+        "Green"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "You need your UPI PIN to receive money from someone.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In end-to-end encryption, who can read the chat?",
+      "options": [
+        "Only the people chatting",
+        "The app company",
+        "The phone network",
+        "The internet provider"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Greek soldiers hiding in a wooden gift gave their name to which kind of malware?",
+      "options": [
+        "Trojan",
+        "Worm",
+        "Rootkit",
+        "Spyware"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Zero-day flaws are scary because the software maker has had how much time to fix them?",
+      "options": [
+        "None",
+        "One day",
+        "One week",
+        "One month"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these malware outbreaks, earliest first",
+      "items": [
+        "Morris worm",
+        "ILOVEYOU",
+        "Stuxnet",
+        "WannaCry"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's national cybercrime helpline is which short number?",
+      "options": [
+        "1930",
+        "1098",
+        "1091",
+        "1800"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out among these software names",
+      "options": [
+        "WinRAR",
+        "Norton",
+        "McAfee",
+        "Kaspersky"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The attacker phones instead of emailing. What is voice phishing nicknamed?",
+      "options": [
+        "Vishing",
+        "Smishing",
+        "Pharming",
+        "Whaling"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Password plus a code from your phone. What is this double check called?",
+      "options": [
+        "Two-factor authentication",
+        "Double-key encryption",
+        "Dual-boot protection",
+        "Two-way tunnelling"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Julius Caesar trick hid messages by shifting every letter along the alphabet?",
+      "options": [
+        "Substitution cipher",
+        "Transposition cipher",
+        "Book cipher",
+        "One-time pad"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A stranger on a video call wears a police uniform and says you are under 'digital arrest'. What is it?",
+      "options": [
+        "A scam",
+        "A court summons",
+        "A bail hearing",
+        "A KYC check"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A love letter in your inbox, circa 2000, wrecked millions of PCs. Which worm?",
+      "options": [
+        "ILOVEYOU",
+        "Melissa",
+        "Code Red",
+        "Blaster"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Incognito mode hides your browsing from your office network.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "SQL injection mainly targets which part of a website?",
+      "options": [
+        "Its database",
+        "Its logo files",
+        "Its domain name",
+        "Its fonts"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Malware locks your files and asks for payment. Name the type.",
+      "options": [
+        "Ransomware",
+        "Adware",
+        "Spyware",
+        "Scareware"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does the S in HTTPS stand for?",
+      "options": [
+        "Secure",
+        "Server",
+        "Standard",
+        "Socket"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hackers flood a site with junk traffic from thousands of machines until it falls over. What is it?",
+      "options": [
+        "DDoS attack",
+        "Brute force attack",
+        "Replay attack",
+        "Dictionary attack"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Your electricity will be cut tonight, call this number.' What should you do first?",
+      "options": [
+        "Check the official app or site",
+        "Call the number quickly",
+        "Forward it to neighbours",
+        "Reply asking for proof"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 1983 film has a teenager nearly starting a nuclear war by hacking a military computer?",
+      "options": [
+        "WarGames",
+        "Tron",
+        "Sneakers",
+        "Hackers"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is a group of infected machines controlled by one attacker called?",
+      "options": [
+        "Botnet",
+        "Intranet",
+        "Subnet",
+        "Darknet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country's nuclear programme was hit by the Stuxnet worm?",
+      "options": [
+        "Iran",
+        "North Korea",
+        "Pakistan",
+        "Iraq"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does VPN stand for?",
+      "options": [
+        "Virtual Private Network",
+        "Verified Personal Network",
+        "Virtual Protected Node",
+        "Visible Public Network"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A long passphrase of random words can be stronger than a short password full of symbols.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which German cipher machine did Alan Turing's team help break at Bletchley Park?",
+      "options": [
+        "Enigma",
+        "Purple",
+        "Typex",
+        "SIGABA"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Scammers get a duplicate of your SIM to catch your OTPs. What is the con called?",
+      "options": [
+        "SIM swap",
+        "SIM lock",
+        "SIM skimming",
+        "SIM roaming"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bank staff call asking for your OTP. When is it fine to share?",
+      "options": [
+        "Never",
+        "Only on working days",
+        "If they know your name",
+        "If the call is recorded"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A program that records everything you type is known as what?",
+      "options": [
+        "Keylogger",
+        "Packet sniffer",
+        "Cookie",
+        "Rootkit"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "ILOVEYOU was traced to a student in which country?",
+      "options": [
+        "Philippines",
+        "Malaysia",
+        "Indonesia",
+        "Thailand"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Name the thing: tiny puzzle, blurry traffic lights, asks if you are a robot.",
+      "options": [
+        "CAPTCHA",
+        "Cookie banner",
+        "Firewall",
+        "Passkey"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does the padlock in a browser address bar mainly tell you?",
+      "options": [
+        "The connection is encrypted",
+        "The site is honest",
+        "The site is government run",
+        "The page has no ads"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A scam website can have HTTPS too.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who are Alice and Bob?",
+      "options": [
+        "Stock names in cryptography examples",
+        "The first two computer viruses",
+        "Founders of an antivirus company",
+        "Bletchley Park codebreakers"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Creeper, an early self-moving program of the 1970s, roamed which network?",
+      "options": [
+        "ARPANET",
+        "Usenet",
+        "Fidonet",
+        "Minitel"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why do attackers leave infected pen drives lying around in car parks?",
+      "options": [
+        "Curious people plug them in",
+        "The heat activates them",
+        "Cars can read them",
+        "CCTV copies the files"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these is the weakest password?",
+      "options": [
+        "password123",
+        "mango-tractor-violet-9",
+        "T7#qLw2!zR",
+        "chai_Moon_84_kite"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Put these ciphers in order of history, oldest first",
+      "items": [
+        "Caesar cipher",
+        "Enigma",
+        "DES",
+        "AES"
+      ],
+      "level": "hard",
+      "labels": [
+        "Oldest",
+        "Newest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "What makes a worm different from a classic virus?",
+      "options": [
+        "It spreads on its own",
+        "It only hits phones",
+        "It cannot delete files",
+        "It needs a pen drive"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "CERT-In is India's agency for what?",
+      "options": [
+        "Cybersecurity incidents",
+        "Film certificates",
+        "Teacher certificates",
+        "Food safety labels"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your friend's Instagram suddenly asks you for urgent money. Best first move?",
+      "options": [
+        "Call your friend",
+        "Send a small amount",
+        "Ask for a UPI ID",
+        "Share it on your story"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 2013 and 2014, breaches at which web giant eventually covered three billion accounts?",
+      "options": [
+        "Yahoo",
+        "LinkedIn",
+        "eBay",
+        "Dropbox"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Phishing aimed at one specific person, using details about them, has which sporty name?",
+      "options": [
+        "Spear phishing",
+        "Net phishing",
+        "Deep-sea phishing",
+        "Fly phishing"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these is NOT something you are, in login terms?",
+      "options": [
+        "A PIN",
+        "A fingerprint",
+        "A face scan",
+        "An iris scan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which wall guards a network by filtering traffic in and out?",
+      "options": [
+        "Firewall",
+        "Paywall",
+        "Drywall",
+        "Sidewall"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Deleting a banking trojan does not undo payments it already made.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The heroic researcher who found WannaCry's kill switch did it by registering what?",
+      "options": [
+        "A domain name",
+        "A patent",
+        "A Bitcoin wallet",
+        "A phone number"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does a password manager mainly do?",
+      "options": [
+        "Stores your logins in an encrypted vault",
+        "Posts reminders on your lock screen",
+        "Shares one password with all sites",
+        "Removes passwords from old accounts"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Free airport Wi-Fi is on, and you want to do net banking. Safer choice?",
+      "options": [
+        "Your own mobile data",
+        "The open network",
+        "A stranger's hotspot",
+        "The cafe's shared PC"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Salting' is done to what before storage?",
+      "options": [
+        "Passwords",
+        "Emails",
+        "Photos",
+        "Cookies"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cipher standard has the original name Rijndael?",
+      "options": [
+        "AES",
+        "DES",
+        "RSA",
+        "Blowfish"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What links Fancy Bear, Lazarus and Cozy Bear?",
+      "options": [
+        "They are hacker groups",
+        "They are antivirus tools",
+        "They are encryption methods",
+        "They are hacking films"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A pop-up shouts that your PC has 47 viruses, call now! What is this trick called?",
+      "options": [
+        "Scareware",
+        "Freeware",
+        "Shareware",
+        "Firmware"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Someone peeks at your ATM PIN from behind you. The security term?",
+      "options": [
+        "Shoulder surfing",
+        "Tailgating",
+        "Piggybacking",
+        "Eavesdropping"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A gadget fixed over an ATM slot to copy cards is called what?",
+      "options": [
+        "Skimmer",
+        "Dongle",
+        "Sniffer",
+        "Splitter"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first PC virus, Brain, was made in 1986 by two brothers in which city?",
+      "options": [
+        "Lahore",
+        "Karachi",
+        "Delhi",
+        "Dhaka"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What should you do with a software update that fixes a security hole?",
+      "options": [
+        "Install it soon",
+        "Wait a year",
+        "Ignore it if the app works",
+        "Uninstall the app store"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Macs can catch malware too.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The number 3-2-1 in the '3-2-1 rule' is advice about what?",
+      "options": [
+        "Backups",
+        "Passwords",
+        "Firewalls",
+        "Antivirus scans"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the 3-2-1 rule for safe data, what does the 1 mean?",
+      "options": [
+        "One copy kept off-site",
+        "One copy kept online",
+        "One backup each year",
+        "One person with access"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hackers who poke around without permission but claim to mean no harm wear which hat?",
+      "options": [
+        "Grey",
+        "Green",
+        "Black",
+        "White"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which code do UPI apps ask for to approve a payment?",
+      "options": [
+        "UPI PIN",
+        "CVV",
+        "IFSC",
+        "ATM card number"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which security flaw of 2014 had a bleeding red heart as its logo?",
+      "options": [
+        "Heartbleed",
+        "Shellshock",
+        "Meltdown",
+        "POODLE"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do bug bounty programmes pay people for?",
+      "options": [
+        "Reporting security flaws",
+        "Writing antivirus reviews",
+        "Deleting old accounts",
+        "Watching for spam calls"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "RSA encryption leans on how hard it is to do what with a huge number?",
+      "options": [
+        "Find its prime factors",
+        "Find its square root",
+        "Count its digits",
+        "Convert it to binary"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The phrase 'KYC expired, click to update' usually arrives in what kind of message?",
+      "options": [
+        "A scam SMS",
+        "A court notice",
+        "A passport alert",
+        "A weather warning"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A fake mobile tower or rogue Wi-Fi sits between you and a website. Which attack is this?",
+      "options": [
+        "Man in the middle",
+        "Brute force",
+        "Watering hole",
+        "Buffer overflow"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which TV hacker works by day at a security firm called Allsafe?",
+      "options": [
+        "Elliot Alderson",
+        "Richard Hendricks",
+        "Darlene Alderson",
+        "Penelope Garcia"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Mr. Robot hacker group wears a mask of a grinning man with a moustache?",
+      "options": [
+        "fsociety",
+        "Dark Army",
+        "Evil Corp",
+        "Allsafe"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which activist collective is known for Guy Fawkes masks?",
+      "options": [
+        "Anonymous",
+        "WikiLeaks",
+        "LulzSec",
+        "Cult of the Dead Cow"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these logins from least to most secure",
+      "items": [
+        "No password",
+        "4-digit PIN",
+        "Long random password",
+        "Long password plus security key"
+      ],
+      "level": "hard",
+      "labels": [
+        "Least secure",
+        "Most secure"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A hash can be reversed with the right key, just like encryption.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do you call software that secretly watches what you do?",
+      "options": [
+        "Spyware",
+        "Shareware",
+        "Firmware",
+        "Groupware"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pegasus, the phone spyware, shares its name with which mythical creature?",
+      "options": [
+        "A winged horse",
+        "A three-headed dog",
+        "A fire bird",
+        "A sea serpent"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What bait does a 'quishing' attack use?",
+      "options": [
+        "A QR code",
+        "A quiz",
+        "A quick loan",
+        "A quote request"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Password, phone, fingerprint. Which login factor type is the phone?",
+      "options": [
+        "Something you have",
+        "Something you know",
+        "Something you are",
+        "Somewhere you go"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Your Aadhaar biometrics can be locked to stop misuse.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do attackers do in a brute force attack?",
+      "options": [
+        "Try every possible password",
+        "Threaten the victim by phone",
+        "Break the server room door",
+        "Overheat the processor"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A trap system set up to attract and study hackers has which sweet name?",
+      "options": [
+        "Honeypot",
+        "Sugar box",
+        "Candy jar",
+        "Syrup trap"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Morris worm of 1988 was released by a student from which university?",
+      "options": [
+        "Cornell",
+        "Stanford",
+        "Harvard",
+        "Berkeley"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Work from home, just like YouTube videos and earn 5,000 a day.' What usually comes next?",
+      "options": [
+        "A request to deposit money",
+        "A joining letter by post",
+        "A real salary slip",
+        "A PF account number"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hitting big bosses such as CEOs with phishing is named after which animal?",
+      "options": [
+        "Whale",
+        "Shark",
+        "Lion",
+        "Elephant"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 2021 flaw in a Java logging tool sent the whole internet scrambling to patch?",
+      "options": [
+        "Log4Shell",
+        "EternalBlue",
+        "Dirty COW",
+        "Heartbleed"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "An OTP can be used again and again for a week.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does OTP stand for?",
+      "options": [
+        "One-Time Password",
+        "Online Transfer PIN",
+        "Official Test Password",
+        "Open Transaction Process"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The remote-control app AnyDesk is legal. Why do scammers beg you to install it?",
+      "options": [
+        "It lets them see your screen",
+        "It doubles your internet speed",
+        "It hides their phone number",
+        "It turns off your SIM"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these are ciphers. Which one is not?",
+      "options": [
+        "USB",
+        "AES",
+        "RSA",
+        "DES"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Edward Snowden revealed mass surveillance by which American agency in 2013?",
+      "options": [
+        "NSA",
+        "FBI",
+        "CIA",
+        "NASA"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which key opens what a public key has locked?",
+      "options": [
+        "Private key",
+        "Master key",
+        "Shift key",
+        "Primary key"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sorting through someone's rubbish for passwords and bills. The security name for it?",
+      "options": [
+        "Dumpster diving",
+        "Data mining",
+        "Trash phishing",
+        "Bin surfing"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Passkeys are meant to replace what?",
+      "options": [
+        "Passwords",
+        "Usernames",
+        "SIM cards",
+        "Antivirus apps"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which malware hid in home cameras and routers, then knocked Twitter and Netflix offline for many in 2016?",
+      "options": [
+        "Mirai",
+        "Conficker",
+        "Zeus",
+        "Emotet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A courier caller says drugs were found in your parcel. Name this scam's usual next demand.",
+      "options": [
+        "Money to clear your name",
+        "Your parcel's return",
+        "A visit to the post office",
+        "A review of the courier"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A person who walks into a secure office right behind an employee is doing what?",
+      "options": [
+        "Tailgating",
+        "Skimming",
+        "Spoofing",
+        "Sandboxing"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Real police in India can arrest you over a video call.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is hiding a secret message inside an ordinary photo called?",
+      "options": [
+        "Steganography",
+        "Cryptography",
+        "Stenography",
+        "Typography"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which part of the web needs special software like Tor to reach?",
+      "options": [
+        "Dark web",
+        "Deep freeze",
+        "World wide web",
+        "Cloud storage"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tor's name originally came from 'The' what 'Router'?",
+      "options": [
+        "Onion",
+        "Orbit",
+        "Open",
+        "Oval"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why are onions the mascot of Tor?",
+      "options": [
+        "Traffic is wrapped in layers",
+        "It makes hackers cry",
+        "It started on a farm",
+        "Its logo was a mistake"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mail for a.lok@gmail.com and alok@gmail.com lands where?",
+      "options": [
+        "The same inbox",
+        "Two separate inboxes",
+        "The spam folder",
+        "A business account"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Have I Been Pwned lets you check what?",
+      "options": [
+        "If your email was in a breach",
+        "If your phone was stolen",
+        "If your SIM is cloned",
+        "If your bank is licensed"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Same password everywhere. What is the main danger?",
+      "options": [
+        "One leak opens all accounts",
+        "It expires faster",
+        "Typing gets slower",
+        "Sites will block you"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Trying leaked usernames and passwords on many other sites is called what?",
+      "options": [
+        "Credential stuffing",
+        "Password salting",
+        "Session hijacking",
+        "Port scanning"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was the internet's 'Melissa' of 1999?",
+      "options": [
+        "A macro virus",
+        "A chatbot",
+        "A search engine",
+        "A hacker film"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Put these attacks in order, earliest first",
+      "items": [
+        "Melissa",
+        "Stuxnet",
+        "Mirai botnet",
+        "Log4Shell"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Sony Pictures hack of 2014 is linked with which comedy film?",
+      "options": [
+        "The Interview",
+        "The Dictator",
+        "Tropic Thunder",
+        "Team America"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is spoofing?",
+      "options": [
+        "Faking an identity or number",
+        "Guessing a password",
+        "Encrypting a file",
+        "Blocking a website"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Scammers can make a call appear to come from your bank's own number.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 2016 heist on which country's central bank tried to steal nearly a billion dollars?",
+      "options": [
+        "Bangladesh",
+        "Sri Lanka",
+        "Nepal",
+        "Myanmar"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Thieves lost millions in a 2016 bank heist after typing 'fandation' for which word?",
+      "options": [
+        "Foundation",
+        "Federation",
+        "Function",
+        "Fundraising"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is a 'patch' in security?",
+      "options": [
+        "A fix for a software flaw",
+        "A stolen database",
+        "A locked account",
+        "A fake website"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which app store is usually safer for installing Android apps in India?",
+      "options": [
+        "Google Play Store",
+        "A link on WhatsApp",
+        "A Telegram channel file",
+        "A pop-up download"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A wedding invite arrives on WhatsApp as an APK file. What is likely inside?",
+      "options": [
+        "Malware",
+        "A song",
+        "A photo album",
+        "A location pin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "File endings: which of these on Android means an app installer?",
+      "options": [
+        "APK",
+        "PDF",
+        "JPG",
+        "MP4"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which protocol first secured home Wi-Fi, then became famous for being easy to crack?",
+      "options": [
+        "WEP",
+        "WPA2",
+        "WPA3",
+        "TLS"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the strongest Wi-Fi security from this router menu.",
+      "options": [
+        "WPA3",
+        "WPA2",
+        "WPA",
+        "WEP"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your router still uses 'admin' and 'admin'. What should you change?",
+      "options": [
+        "The default login",
+        "The cable colour",
+        "The router's shelf",
+        "The Wi-Fi speed"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Hiding your Wi-Fi name makes it impossible to hack.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kerckhoffs's principle says a cipher should stay safe even if everything is known except what?",
+      "options": [
+        "The key",
+        "The sender",
+        "The message length",
+        "The algorithm"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which unbreakable cipher needs a truly random key as long as the message, used once?",
+      "options": [
+        "One-time pad",
+        "Caesar cipher",
+        "Vigenere cipher",
+        "Playfair cipher"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "ROT13 shifts letters by 13. What happens if you apply it twice?",
+      "options": [
+        "You get the original text",
+        "The text turns to numbers",
+        "It becomes unbreakable",
+        "Vowels disappear"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shift every letter of CAT forward by one. What do you get?",
+      "options": [
+        "DBU",
+        "DCU",
+        "BZS",
+        "DBV"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which WhatsApp setting asks for a six-digit PIN when your number is registered again?",
+      "options": [
+        "Two-step verification",
+        "Disappearing messages",
+        "Chat lock",
+        "Read receipts"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "WhatsApp's end-to-end encryption is built on whose protocol?",
+      "options": [
+        "Signal",
+        "Telegram",
+        "Skype",
+        "Viber"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On Telegram, which chats are end-to-end encrypted?",
+      "options": [
+        "Secret chats only",
+        "All chats",
+        "Group chats only",
+        "Channels only"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A blue-ticked stranger offers to double your crypto. Smartest reply?",
+      "options": [
+        "No reply, just report",
+        "A small test payment",
+        "Your wallet phrase",
+        "Your bank screenshot"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What should you never share if you own a crypto wallet?",
+      "options": [
+        "The seed phrase",
+        "The public address",
+        "The coin's name",
+        "The app version"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your card's CVV is mainly used to do what?",
+      "options": [
+        "Check you hold the card online",
+        "Unlock the card at an ATM",
+        "Show the credit limit",
+        "Identify the bank branch"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three are Linux systems built for security testing. Which is the outsider?",
+      "options": [
+        "Linux Mint",
+        "Kali",
+        "Parrot OS",
+        "BlackArch"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which creature appears in the logo of Kali Linux?",
+      "options": [
+        "Dragon",
+        "Penguin",
+        "Tiger",
+        "Snake"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does a penetration tester do for a living?",
+      "options": [
+        "Breaks in with permission",
+        "Designs door locks",
+        "Sells antivirus software",
+        "Repairs network cables"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Red team attacks in a security drill. Which team defends?",
+      "options": [
+        "Blue",
+        "Green",
+        "White",
+        "Yellow"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these is a safe way to reach your bank's site?",
+      "options": [
+        "Typing its address yourself",
+        "Tapping an SMS link",
+        "Clicking a search ad",
+        "Scanning a poster QR"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Scammers register g00gle-style names with tiny spelling changes. What is this called?",
+      "options": [
+        "Typosquatting",
+        "Geocaching",
+        "Clickjacking",
+        "Doxxing"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Publishing someone's private address and phone online to harass them is known as what?",
+      "options": [
+        "Doxxing",
+        "Trolling",
+        "Phreaking",
+        "Lurking"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before computers, 'phreakers' hacked which system?",
+      "options": [
+        "Telephone networks",
+        "Railway signals",
+        "Radio stations",
+        "Bank vaults"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A 1960s toy whistle blew the exact 2600 hertz tone for free calls. Which cereal gave it away?",
+      "options": [
+        "Cap'n Crunch",
+        "Froot Loops",
+        "Corn Flakes",
+        "Cheerios"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The word 'virus' for computers was borrowed from biology.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does antivirus software mainly look for?",
+      "options": [
+        "Malicious programs",
+        "Slow internet",
+        "Low battery",
+        "Duplicate photos"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Indian antivirus brand Quick Heal is based in which city?",
+      "options": [
+        "Pune",
+        "Hyderabad",
+        "Chennai",
+        "Kolkata"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do scammers mean by a 'mule account'?",
+      "options": [
+        "A bank account used to move stolen money",
+        "A locked account that carries a loan",
+        "An old account with no nominee",
+        "A shared account at a farm bank"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Name India's 2023 law on personal data.",
+      "options": [
+        "Digital Personal Data Protection Act",
+        "Information Technology Act",
+        "Right to Information Act",
+        "National Data Privacy Code"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's main cyber law, the IT Act, carries which year in its name?",
+      "options": [
+        "2000",
+        "1990",
+        "2010",
+        "2016"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 2015, which Section of the IT Act did the Supreme Court strike down over free speech?",
+      "options": [
+        "66A",
+        "69A",
+        "43A",
+        "79"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your phone is stolen. Which act helps protect your bank money fastest?",
+      "options": [
+        "Blocking SIM and bank access",
+        "Buying a new phone cover",
+        "Posting on Facebook",
+        "Waiting for the thief's call"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's Sanchar Saathi portal helps you with what?",
+      "options": [
+        "Blocking a lost phone",
+        "Booking train tickets",
+        "Filing income tax",
+        "Finding lost luggage"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 15-digit number identifies a phone handset?",
+      "options": [
+        "IMEI",
+        "IMSI",
+        "ICCID",
+        "IFSC"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dial *#06# on a phone. What appears?",
+      "options": [
+        "IMEI number",
+        "Phone balance",
+        "SIM number",
+        "Network speed"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these should you never post on Instagram?",
+      "options": [
+        "A boarding pass photo",
+        "A sunset photo",
+        "A dosa photo",
+        "A book cover photo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Juice jacking is a feared attack through what?",
+      "options": [
+        "Public USB charging ports",
+        "Smart juicers",
+        "Wireless earphones",
+        "Bluetooth speakers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An evil twin in security is a fake what?",
+      "options": [
+        "Wi-Fi hotspot",
+        "Fingerprint",
+        "Bank card",
+        "Phone charger"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order the steps of a typical phishing con, first to last",
+      "items": [
+        "Bait message sent",
+        "Victim taps link",
+        "Victim types password",
+        "Account is taken over"
+      ],
+      "level": "hard",
+      "labels": [
+        "First",
+        "Last"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Malware that hides deep in the system with top-level access is called what?",
+      "options": [
+        "Rootkit",
+        "Adware",
+        "Cookie",
+        "Plugin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which villainous software shows endless pop-up ads?",
+      "options": [
+        "Adware",
+        "Ransomware",
+        "Firmware",
+        "Middleware"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these can AI clone from a short clip, helping scammers pose as relatives?",
+      "options": [
+        "A voice",
+        "A fingerprint",
+        "A SIM card",
+        "A UPI PIN"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "AI-made fake videos of real people are called what?",
+      "options": [
+        "Deepfakes",
+        "Clickbait",
+        "Deep links",
+        "Screeners"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A secret family code word can help spot an AI voice scam.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Someone 'accidentally' sends you money and wants it back fast. What is wise?",
+      "options": [
+        "Check your bank balance yourself",
+        "Trust the SMS they forwarded",
+        "Return double to be safe",
+        "Share your PIN to reverse it"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "CIA in cybersecurity: confidentiality, integrity and what?",
+      "options": [
+        "Availability",
+        "Authority",
+        "Anonymity",
+        "Accuracy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "NotPetya posed as ransomware in 2017. Which country was hit first and hardest?",
+      "options": [
+        "Ukraine",
+        "Germany",
+        "Japan",
+        "Brazil"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which shipping giant had its global operations frozen by NotPetya?",
+      "options": [
+        "Maersk",
+        "FedEx",
+        "DHL",
+        "Evergreen"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Paying the ransom guarantees you get your files back.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cybercriminal hat is the opposite of white?",
+      "options": [
+        "Black",
+        "Grey",
+        "Blue",
+        "Purple"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is a cookie on a website?",
+      "options": [
+        "A small file that remembers you",
+        "A virus hidden in an image",
+        "A pop-up advert",
+        "A type of password"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Colonial Pipeline ransomware attack of 2021 caused panic buying of what in the US?",
+      "options": [
+        "Petrol",
+        "Toilet paper",
+        "Bottled water",
+        "Laptops"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Social engineering' hacks which part of a system?",
+      "options": [
+        "The people",
+        "The processor",
+        "The cables",
+        "The power supply"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your mother gets a call: 'Your son is in jail, send money now.' Which emotion is the scammer using?",
+      "options": [
+        "Panic",
+        "Boredom",
+        "Pride",
+        "Nostalgia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kevin Mitnick, once a famous fugitive hacker, later earned a living as what?",
+      "options": [
+        "A security consultant",
+        "A film director",
+        "A chess coach",
+        "A pilot"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did Clifford Stoll chase in The Cuckoo's Egg that began with a 75-cent error?",
+      "options": [
+        "A hacker",
+        "A bank robber",
+        "A lost satellite",
+        "A software bug"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is stored at a site that does password security well?",
+      "options": [
+        "A salted hash",
+        "The plain password",
+        "A photo of it",
+        "Its first four letters"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You click 'Forgot password' and the site emails you your old password. What does this reveal?",
+      "options": [
+        "It stores passwords badly",
+        "It has strong encryption",
+        "It uses two-factor login",
+        "It has been hacked today"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the safest place for your ATM PIN?",
+      "options": [
+        "Your memory",
+        "The back of the card",
+        "A wallet note",
+        "A family WhatsApp group"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which is hardest for a phishing site to steal and reuse?",
+      "options": [
+        "Hardware security key login",
+        "SMS code",
+        "Emailed code",
+        "Mother's maiden name"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "YubiKey is a brand of what?",
+      "options": [
+        "Hardware security key",
+        "Password app",
+        "Smart door lock",
+        "Encrypted phone"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Google Authenticator codes usually change after how long?",
+      "options": [
+        "30 seconds",
+        "5 minutes",
+        "1 hour",
+        "24 hours"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Authenticator app codes can work without an internet connection.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does the word 'malware' join together?",
+      "options": [
+        "Malicious and software",
+        "Mail and software",
+        "Malfunction and hardware",
+        "Male and warfare"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which one is a real type of malware?",
+      "options": [
+        "Logic bomb",
+        "Logic mine",
+        "Syntax bomb",
+        "Boolean grenade"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Malware that sleeps until a set date or event is called what?",
+      "options": [
+        "Logic bomb",
+        "Dropper",
+        "Backdoor",
+        "Honeypot"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A secret way into a system that skips normal login has which homely name?",
+      "options": [
+        "Backdoor",
+        "Side window",
+        "Chimney",
+        "Trapeze"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Michelangelo virus of the early 1990s was set to strike on whose birthday?",
+      "options": [
+        "The artist's",
+        "Bill Gates's",
+        "Its creator's",
+        "Leonardo's"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which worm of 2008 infected millions of Windows PCs and led Microsoft to offer a $250,000 reward?",
+      "options": [
+        "Conficker",
+        "Sasser",
+        "Code Red",
+        "Slammer"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Code Red, the 2001 worm, was named after what?",
+      "options": [
+        "A Mountain Dew drink",
+        "A hospital alarm",
+        "A war film",
+        "A traffic signal"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which drama of 2020 made Jharkhand's phone phishing gangs famous on Netflix?",
+      "options": [
+        "Jamtara",
+        "Mirzapur",
+        "Delhi Crime",
+        "Sacred Games"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Scammers in the Netflix show Jamtara mostly use which tool to rob people?",
+      "options": [
+        "Phone calls",
+        "Fake coins",
+        "Forged paintings",
+        "Card tricks"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which slogan does the Reserve Bank use for its safe banking adverts?",
+      "options": [
+        "RBI Kehta Hai",
+        "Jago Grahak Jago",
+        "Mutual Funds Sahi Hai",
+        "Padhega India"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A customer care number found at random online may be fake. Where is the real one safest to find?",
+      "options": [
+        "The company's official app",
+        "A comment on YouTube",
+        "A forwarded message",
+        "A sponsored search ad"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does a screen lock do for your phone?",
+      "options": [
+        "Keeps strangers out",
+        "Blocks spam calls",
+        "Stops viruses",
+        "Saves mobile data"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "If a UPI collect request appears and you approve it, what happens?",
+      "options": [
+        "You pay the requester",
+        "You receive the money",
+        "The request is reported",
+        "Your limit goes up"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "UPI IDs often end in handles like @okaxis or @ybl. What does @ybl hint at?",
+      "options": [
+        "Yes Bank",
+        "Yono Bank",
+        "Your Bank Limit",
+        "Yahoo Business"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fake payment screenshot at your shop counter. What is the best proof of payment?",
+      "options": [
+        "Your own bank or app alert",
+        "The customer's screenshot",
+        "The customer's green tick",
+        "The customer's SMS"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why do shops love the UPI soundbox that announces each payment?",
+      "options": [
+        "It exposes fake payments",
+        "It gives free music",
+        "It speeds up the internet",
+        "It stores customer PINs"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fraud just happened on your account. When should you report it?",
+      "options": [
+        "Straight away",
+        "After the weekend",
+        "At month end",
+        "After the next salary"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is India's official portal for reporting cybercrime?",
+      "options": [
+        "cybercrime.gov.in",
+        "cyberpolice.in",
+        "reportfraud.com",
+        "safeindia.org"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Indian term I4C refers to a centre that fights what?",
+      "options": [
+        "Cybercrime",
+        "Corruption",
+        "Smuggling",
+        "Counterfeit medicine"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'https://sbi.co.in.kyc-update.xyz' belongs to which domain?",
+      "options": [
+        "kyc-update.xyz",
+        "sbi.co.in",
+        "co.in",
+        "sbi.co"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A long web link shows amazon.in@offers.example. Where does it really lead?",
+      "options": [
+        "offers.example",
+        "amazon.in",
+        "Both sites",
+        "Amazon's offers page"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which RBI-backed ending are Indian banks moving their web addresses to?",
+      "options": [
+        ".bank.in",
+        ".rbi.com",
+        ".safe.in",
+        ".money"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Look closely: which one is spelt like the real site?",
+      "options": [
+        "flipkart.com",
+        "fIipkart-offer.com",
+        "flipkrat.com",
+        "flipkart-sale.xyz"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Shorter passwords are fine if you use a capital letter.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which adds the most strength to a password?",
+      "options": [
+        "Making it longer",
+        "Adding 1 at the end",
+        "Capitalising the first letter",
+        "Swapping a for @"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these passwords from fastest to slowest to crack",
+      "items": [
+        "1234",
+        "sachin10",
+        "Xk9!pQ2z",
+        "A random 20-character string"
+      ],
+      "level": "hard",
+      "labels": [
+        "Fastest",
+        "Slowest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which list of common words do attackers run through in a 'dictionary attack'?",
+      "options": [
+        "Likely passwords",
+        "Legal terms",
+        "Email subjects",
+        "Virus names"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Swapping letters for symbols, like p@ssw0rd, has which nickname from hacker slang?",
+      "options": [
+        "Leetspeak",
+        "Pig Latin",
+        "Morse",
+        "Pidgin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The SolarWinds hack hid malware inside what?",
+      "options": [
+        "A software update",
+        "A phone charger",
+        "A spam email",
+        "A job advert"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Attacking a trusted supplier to reach its customers is called what kind of attack?",
+      "options": [
+        "Supply chain",
+        "Assembly line",
+        "Side channel",
+        "Cold boot"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Learning secrets from a device's power use or timing is what kind of attack?",
+      "options": [
+        "Side channel",
+        "Supply chain",
+        "Brute force",
+        "Watering hole"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a watering hole attack, what gets infected?",
+      "options": [
+        "A site the victims often visit",
+        "The office water cooler",
+        "A smart water meter",
+        "The victim's phone charger"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What should you do before selling your old phone?",
+      "options": [
+        "Back up and factory reset it",
+        "Delete only the photos",
+        "Turn on flight mode",
+        "Remove the back cover"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Files emptied from the Recycle Bin can sometimes still be recovered.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which icon of the internet did Philip Zimmermann create for private email?",
+      "options": [
+        "PGP",
+        "SMTP",
+        "IMAP",
+        "Gmail"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "PGP stands for Pretty Good what?",
+      "options": [
+        "Privacy",
+        "Protection",
+        "Password",
+        "Protocol"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Diffie and Hellman gave the world a way to safely agree on what over an open line?",
+      "options": [
+        "A shared secret key",
+        "A meeting place",
+        "A computer language",
+        "A web address"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the asymmetric one, with a public and a private key.",
+      "options": [
+        "RSA",
+        "AES",
+        "DES",
+        "Blowfish"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "SHA-256, used by Bitcoin, is a what?",
+      "options": [
+        "Hash function",
+        "Antivirus engine",
+        "Wi-Fi standard",
+        "File format"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Change one letter in a file. What happens to its SHA-256 hash?",
+      "options": [
+        "It changes completely",
+        "One digit changes",
+        "It stays the same",
+        "It gets longer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Navajo language was used as a battlefield code by which country in the Second World War?",
+      "options": [
+        "United States",
+        "Britain",
+        "Canada",
+        "Japan"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Codebreakers guessed words like 'weather' in Enigma messages. What were these guesses called?",
+      "options": [
+        "Cribs",
+        "Hooks",
+        "Seeds",
+        "Salts"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 2014 film has Benedict Cumberbatch cracking Nazi codes?",
+      "options": [
+        "The Imitation Game",
+        "The Fifth Estate",
+        "Enigma",
+        "Bridge of Spies"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Trinity from The Matrix, Lisbeth Salander, Elliot Alderson. What links them?",
+      "options": [
+        "They are fictional hackers",
+        "They are fictional spies",
+        "They are fictional robots",
+        "They are fictional cops"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which hacker heroine rides through Stieg Larsson's Millennium books?",
+      "options": [
+        "Lisbeth Salander",
+        "Acid Burn",
+        "Trinity",
+        "Erika Berger"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hollywood hackers do this, real ones rarely do. What?",
+      "options": [
+        "Break in by typing for ten seconds",
+        "Read long log files",
+        "Send a fake email",
+        "Guess a weak password"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ports in a firewall are numbers. Port 443 is normally used for what?",
+      "options": [
+        "HTTPS",
+        "Email sending",
+        "Printing",
+        "File sharing"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these ports from lowest number to highest",
+      "items": [
+        "SSH",
+        "HTTP",
+        "HTTPS"
+      ],
+      "level": "hard",
+      "labels": [
+        "Lowest",
+        "Highest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "An isolated space to safely run suspicious files is named after which playground item?",
+      "options": [
+        "Sandbox",
+        "See-saw",
+        "Slide",
+        "Swing"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A computer kept fully disconnected from other networks is said to be what?",
+      "options": [
+        "Air-gapped",
+        "Sky-locked",
+        "Deep-frozen",
+        "Grounded"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How is Stuxnet believed to have reached a plant that was cut off from the internet?",
+      "options": [
+        "USB drives",
+        "Satellite signal",
+        "Fax machine",
+        "Phone calls"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Least privilege' means giving each user what?",
+      "options": [
+        "Only the access they need",
+        "The oldest computers",
+        "The shortest passwords",
+        "Access for one day only"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Never trust, always verify' is the motto of which security idea?",
+      "options": [
+        "Zero trust",
+        "Zero day",
+        "Zero click",
+        "Zero sum"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A zero-click attack is dangerous because the victim needs to do what?",
+      "options": [
+        "Nothing at all",
+        "Tap one link",
+        "Open one file",
+        "Answer one call"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A torch app wants your contacts, SMS and microphone. What should you think?",
+      "options": [
+        "It asks for too much",
+        "That is normal for torches",
+        "It will be brighter",
+        "It is a paid app"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Android asks 'Allow this app to use Accessibility?' Why do banking trojans want it?",
+      "options": [
+        "To read and control the screen",
+        "To make the text larger",
+        "To save battery",
+        "To change the ringtone"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Email header trick: which field can a sender fake to look like your boss?",
+      "options": [
+        "From",
+        "To",
+        "Date received",
+        "Attachment size"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A photo you post can carry hidden location data. What is this kind of hidden information called?",
+      "options": [
+        "Metadata",
+        "Malware",
+        "Megadata",
+        "Payload"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "CrowdStrike's faulty update in July 2024 greeted Windows users worldwide with what?",
+      "options": [
+        "Blue Screen of Death",
+        "A ransom note",
+        "A skull animation",
+        "A fake login page"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The July 2024 CrowdStrike outage that grounded flights was a cyberattack.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did many Indian airports hand out during the July 2024 Windows outage?",
+      "options": [
+        "Handwritten boarding passes",
+        "Free laptops",
+        "Paper passports",
+        "Cash refunds on the spot"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Delhi hospital was crippled by a cyberattack in late 2022, forcing manual work?",
+      "options": [
+        "AIIMS",
+        "Safdarjung",
+        "Max Saket",
+        "Sir Ganga Ram"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the point of a backup?",
+      "options": [
+        "To restore lost data",
+        "To speed up Wi-Fi",
+        "To hide files",
+        "To block hackers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Safer Internet Day falls in which month each year?",
+      "options": [
+        "February",
+        "June",
+        "August",
+        "December"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A VPN makes you completely anonymous online.",
+      "answer": false,
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Pig butchering' scams fatten victims up with what before the big theft?",
+      "options": [
+        "Friendship and fake profits",
+        "Free food deliveries",
+        "Lottery tickets",
+        "Discount coupons"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Telegram 'expert' promises guaranteed 30% monthly returns. What does this signal?",
+      "options": [
+        "An investment scam",
+        "A government bond",
+        "A fixed deposit",
+        "A tax refund"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An SMS sender name in India ending in '-G' is meant to signal what?",
+      "options": [
+        "A government message",
+        "A Google message",
+        "A gaming offer",
+        "A gold loan offer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of a tiny lookalike-letter trick, such as a Cyrillic 'a' in a web address?",
+      "options": [
+        "Homograph attack",
+        "Hologram attack",
+        "Homophone attack",
+        "Hexagon attack"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Clickjacking works by hiding what?",
+      "options": [
+        "A real button under a decoy",
+        "A camera in a mouse",
+        "A code in a song",
+        "A virus in a keyboard"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A 'prince' emails you about sharing his millions. What does he ask for first?",
+      "options": [
+        "A small advance fee",
+        "A royal title",
+        "Your fingerprint",
+        "A visa stamp"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'419 scam' takes its number from what?",
+      "options": [
+        "A Nigerian criminal code section",
+        "A US area code",
+        "A police radio code",
+        "The first victim's bank balance"
+      ],
+      "level": "hard"
+    }
+  ]
+}

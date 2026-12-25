@@ -1,0 +1,4344 @@
+{
+  "id": "world-food",
+  "title": "World food",
+  "category": "Food",
+  "color": "#4aa8f0",
+  "intro": "From pasta shapes to national dishes, see how well you know what the world eats.",
+  "examples": [
+    [
+      "Which country is famous for shortbread and porridge oats?",
+      "Scotland"
+    ],
+    [
+      "What is the main ingredient of polenta?",
+      "Cornmeal"
+    ],
+    [
+      "Which nut goes into classic marzipan?",
+      "Almond"
+    ]
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/National_dish",
+    "https://en.wikipedia.org/wiki/List_of_pasta",
+    "https://en.wikipedia.org/wiki/List_of_cheeses",
+    "https://en.wikipedia.org/wiki/Columbian_exchange",
+    "https://en.wikipedia.org/wiki/List_of_cuisines"
+  ],
+  "keywords": [
+    "food",
+    "cuisine",
+    "pasta",
+    "cheese",
+    "dishes",
+    "cooking"
+  ],
+  "cover": "art/world-food.webp",
+  "credit": "Spaghetti (Fluent Emoji 3D) by Microsoft Corporation (MIT)",
+  "questions": [
+    {
+      "kind": "choice",
+      "prompt": "Which pasta is named after butterflies?",
+      "options": [
+        "Farfalle",
+        "Fusilli",
+        "Penne",
+        "Orecchiette"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Smoky roasted aubergine, tahini and lemon. Which dip is this?",
+      "options": [
+        "Baba ganoush",
+        "Hummus",
+        "Tzatziki",
+        "Muhammara"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Paella takes its name from what?",
+      "options": [
+        "The pan it is cooked in",
+        "The rice it is made with",
+        "The town that invented it",
+        "The spice that colours it"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cheese squeaks when you bite into a fresh piece?",
+      "options": [
+        "Halloumi",
+        "Brie",
+        "Gorgonzola",
+        "Mascarpone"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Seoul friends insist you try the fermented cabbage first. What are they passing you?",
+      "options": [
+        "Kimchi",
+        "Sauerkraut",
+        "Tteokbokki",
+        "Natto"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the pasta whose name means little ears.",
+      "options": [
+        "Orecchiette",
+        "Conchiglie",
+        "Cavatappi",
+        "Ditalini"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A true Roman carbonara contains no cream.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Raw fish cured in lime juice, with onion, chilli and coriander. Which Peruvian favourite is this?",
+      "options": [
+        "Ceviche",
+        "Lomo saltado",
+        "Anticuchos",
+        "Causa"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Swiss families gather around a pot and lose bread in it. What is in the pot?",
+      "options": [
+        "Melted cheese and wine",
+        "Beef stock and noodles",
+        "Tomato and egg curry",
+        "Onion soup and brandy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country gave the world the croissant's ancestor, the crescent-shaped kipferl?",
+      "options": [
+        "Austria",
+        "France",
+        "Belgium",
+        "Denmark"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Feta belongs to which country, by European law?",
+      "options": [
+        "Greece",
+        "Italy",
+        "Cyprus",
+        "Bulgaria"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these are tubes of pasta. Which one is a flat ribbon?",
+      "options": [
+        "Pappardelle",
+        "Rigatoni",
+        "Penne",
+        "Ziti"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Haggis is Scotland's pride. Which animal traditionally supplies its main ingredients?",
+      "options": [
+        "Sheep",
+        "Pig",
+        "Cow",
+        "Deer"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What links jollof, biryani and paella?",
+      "options": [
+        "All are rice dishes",
+        "All use saffron",
+        "All began in Spain",
+        "All are served cold"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nigeria and Ghana have a famous friendly war over who cooks this rice dish better. Name it.",
+      "options": [
+        "Jollof",
+        "Pilau",
+        "Waakye",
+        "Kabsa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mozzarella di bufala is made from the milk of which animal?",
+      "options": [
+        "Water buffalo",
+        "Goat",
+        "Sheep",
+        "Yak"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chicken tikka masala was once called a true British national dish by which politician?",
+      "options": [
+        "Robin Cook",
+        "Tony Blair",
+        "Boris Johnson",
+        "David Cameron"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which came to Italy from the Americas?",
+      "options": [
+        "Tomatoes",
+        "Olives",
+        "Basil",
+        "Garlic"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pho is eaten all over Vietnam. What is it?",
+      "options": [
+        "Noodle soup in clear broth",
+        "Rice rolls in fresh herbs",
+        "Grilled pork on broken rice",
+        "Crisp pancake with prawns"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these pastas from thinnest to widest",
+      "items": [
+        "Capellini",
+        "Spaghetti",
+        "Fettuccine",
+        "Pappardelle"
+      ],
+      "level": "hard",
+      "labels": [
+        "Thinnest",
+        "Widest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cheese goes into a classic tiramisu?",
+      "options": [
+        "Mascarpone",
+        "Ricotta",
+        "Mozzarella",
+        "Parmesan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hungarian goulash gets its red colour from which spice?",
+      "options": [
+        "Paprika",
+        "Sumac",
+        "Saffron",
+        "Annatto"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Fortune cookies are a traditional dessert from China.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Goulash, or gulyas, originally referred to which workers?",
+      "options": [
+        "Herdsmen",
+        "Miners",
+        "Fishermen",
+        "Blacksmiths"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Paneer does not melt in a hot curry, but mozzarella does. How is paneer set?",
+      "options": [
+        "With acid such as lemon juice",
+        "With rennet from a calf",
+        "With mould added to milk",
+        "With smoke from burning wood"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chips, cheese curds and hot gravy, a snowy-night favourite. Which country?",
+      "options": [
+        "Canada",
+        "Belgium",
+        "Ireland",
+        "Australia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which pasta shape shares its name with the Italian for quills or pens?",
+      "options": [
+        "Penne",
+        "Linguine",
+        "Rotini",
+        "Bucatini"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ordering moussaka in Athens, which vegetable do you expect in the layers?",
+      "options": [
+        "Aubergine",
+        "Cauliflower",
+        "Pumpkin",
+        "Cabbage"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Linguine sounds pretty until you translate it. What does it mean?",
+      "options": [
+        "Little tongues",
+        "Little worms",
+        "Little strings",
+        "Little belts"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Brie and Camembert are both soft French cheeses with a white rind.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cheese is famous for its big round holes?",
+      "options": [
+        "Emmental",
+        "Cheddar",
+        "Feta",
+        "Gouda"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Those holes in Swiss cheese appear because of what?",
+      "options": [
+        "Gas released by bacteria",
+        "Mice kept in the cellar",
+        "Needles pushed in by hand",
+        "Air whisked into the milk"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pad Thai was promoted in the late 1930s and 1940s by which kind of person?",
+      "options": [
+        "A prime minister",
+        "A film star",
+        "A hotel chef",
+        "A Chinese trader"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pierogi are Poland's comfort food. What are they?",
+      "options": [
+        "Filled dumplings",
+        "Smoked sausages",
+        "Potato pancakes",
+        "Beetroot soups"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Beetroot turns this Eastern European soup deep red. Name it.",
+      "options": [
+        "Borscht",
+        "Solyanka",
+        "Gazpacho",
+        "Minestrone"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the soup you would normally be served cold.",
+      "options": [
+        "Gazpacho",
+        "Tom yum",
+        "Minestrone",
+        "Laksa"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Naples made one pizza famous with the colours of the Italian flag. Which topping is the green?",
+      "options": [
+        "Basil",
+        "Olives",
+        "Rocket",
+        "Capers"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whose name does that red, white and green pizza carry?",
+      "options": [
+        "Queen Margherita",
+        "Saint Margaret",
+        "A baker's daughter",
+        "An opera singer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country would you visit for the original Peking duck?",
+      "options": [
+        "China",
+        "Japan",
+        "Mongolia",
+        "South Korea"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The man credited with putting pineapple on pizza ran a restaurant in which country?",
+      "options": [
+        "Canada",
+        "Italy",
+        "Australia",
+        "Germany"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Feijoada is Brazil's big weekend lunch. What are the beans cooked with?",
+      "options": [
+        "Pork",
+        "Prawns",
+        "Coconut and fish",
+        "Goat's cheese"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Roquefort, Stilton and Gorgonzola. What do they share?",
+      "options": [
+        "Blue mould veins",
+        "Goat's milk",
+        "A wax coating",
+        "A smoky flavour"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Roquefort must be ripened where?",
+      "options": [
+        "In caves in southern France",
+        "In salt mines near Paris",
+        "In wine cellars of Bordeaux",
+        "In lofts of Alpine farms"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tacos, guacamole and mole all come from which country?",
+      "options": [
+        "Mexico",
+        "Spain",
+        "Argentina",
+        "Cuba"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Mexico, guacamole starts with which fruit?",
+      "options": [
+        "Avocado",
+        "Tomatillo",
+        "Plantain",
+        "Papaya"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which old language gave us the words chocolate, avocado and tomato?",
+      "options": [
+        "Nahuatl",
+        "Quechua",
+        "Latin",
+        "Arabic"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Potatoes were first farmed in which mountains?",
+      "options": [
+        "The Andes",
+        "The Alps",
+        "The Himalayas",
+        "The Carpathians"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chillies came to India with which traders?",
+      "options": [
+        "The Portuguese",
+        "The Arabs",
+        "The Dutch",
+        "The Chinese"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "When did India meet these foods? Put them in order",
+      "items": [
+        "Rice",
+        "Samosa",
+        "Chilli",
+        "Maggi noodles"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vindaloo grew out of a Portuguese dish built on which two things?",
+      "options": [
+        "Wine and garlic",
+        "Tomato and cream",
+        "Saffron and rice",
+        "Coconut and fish"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nasi goreng is what, in plain English?",
+      "options": [
+        "Fried rice",
+        "Spiced soup",
+        "Grilled chicken",
+        "Rice pudding"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rendang, slow cooked until nearly dry, comes from which country's Minangkabau people?",
+      "options": [
+        "Indonesia",
+        "Thailand",
+        "Philippines",
+        "Vietnam"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bibimbap comes to your table hot and colourful. What should you do first?",
+      "options": [
+        "Mix it all together",
+        "Peel off the leaves",
+        "Dip it in vinegar",
+        "Set it on fire"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pelmeni, manti and jiaozi are all types of what?",
+      "options": [
+        "Dumplings",
+        "Flatbreads",
+        "Kebabs",
+        "Noodle soups"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wiener schnitzel is named after which city?",
+      "options": [
+        "Vienna",
+        "Berlin",
+        "Munich",
+        "Zurich"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "By tradition, a real Wiener schnitzel uses which meat?",
+      "options": [
+        "Veal",
+        "Pork",
+        "Chicken",
+        "Turkey"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Frankfurter and hamburger both owe their names to cities in which country?",
+      "options": [
+        "Germany",
+        "Austria",
+        "United States",
+        "Netherlands"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tempura means food cooked how?",
+      "options": [
+        "Battered and deep fried",
+        "Steamed in bamboo",
+        "Grilled over charcoal",
+        "Pickled in rice vinegar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Europeans are credited with inspiring Japan's tempura?",
+      "options": [
+        "The Portuguese",
+        "The French",
+        "The British",
+        "The Italians"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Couscous looks like a grain, but it is made from what?",
+      "options": [
+        "Wheat semolina",
+        "Broken rice",
+        "Ground maize",
+        "Pearl millet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The clay pot with a cone lid gives its name to which Moroccan stew?",
+      "options": [
+        "Tagine",
+        "Harira",
+        "Pastilla",
+        "Shakshuka"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ethiopian stews are served on a spongy, sour flatbread. What is it called?",
+      "options": [
+        "Injera",
+        "Lavash",
+        "Pita",
+        "Kisra"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Injera is made from teff. What is teff?",
+      "options": [
+        "A tiny grain",
+        "A root vegetable",
+        "A type of bean",
+        "A wild leaf"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Injera and dosa have something in common. What?",
+      "options": [
+        "The batter is fermented",
+        "Both contain teff",
+        "Both are deep fried",
+        "Both need eggs"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A friend serves you spaghetti alle vongole. What is in it?",
+      "options": [
+        "Clams",
+        "Mushrooms",
+        "Meatballs",
+        "Anchovies"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cacio e pepe needs pasta, black pepper and which cheese?",
+      "options": [
+        "Pecorino Romano",
+        "Mozzarella",
+        "Gorgonzola",
+        "Mascarpone"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Al dente tells you pasta should be what?",
+      "options": [
+        "Firm to the bite",
+        "Soft all the way through",
+        "Tossed in olive oil",
+        "Served at once"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do Italian cooks always add to the water before boiling pasta?",
+      "options": [
+        "Salt",
+        "Olive oil",
+        "Lemon juice",
+        "Sugar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bucatini looks like thick spaghetti. What is its secret?",
+      "options": [
+        "A hole runs through it",
+        "It is made with potato",
+        "It is dyed with squid ink",
+        "It is baked, not boiled"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Spirals of pasta that hold sauce like a corkscrew. Which shape?",
+      "options": [
+        "Fusilli",
+        "Orzo",
+        "Lasagne",
+        "Cannelloni"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Orzo is often mistaken for which food?",
+      "options": [
+        "Rice",
+        "Lentils",
+        "Sweetcorn",
+        "Peas"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these Italian dishes is usually made with potato?",
+      "options": [
+        "Gnocchi",
+        "Rigatoni",
+        "Ravioli",
+        "Tagliatelle"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bologna's cooks would serve ragu with tagliatelle, not with which pasta the world prefers?",
+      "options": [
+        "Spaghetti",
+        "Lasagne",
+        "Pappardelle",
+        "Tortellini"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Dried pasta is usually made from durum wheat.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Legend says an innkeeper shaped tortellini after whose navel?",
+      "options": [
+        "Venus",
+        "Cleopatra",
+        "Helen of Troy",
+        "Mona Lisa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cheese is grated over pasta from huge wheels made near Parma?",
+      "options": [
+        "Parmigiano Reggiano",
+        "Pecorino Sardo",
+        "Grana Padano",
+        "Provolone"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cheddar is named after a village in which country?",
+      "options": [
+        "England",
+        "Scotland",
+        "Ireland",
+        "Wales"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wensleydale got a popularity boost from which animated pair?",
+      "options": [
+        "Wallace and Gromit",
+        "Tom and Jerry",
+        "Pinky and the Brain",
+        "Asterix and Obelix"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Edam arrives wrapped in red. What is the wrapping?",
+      "options": [
+        "Wax",
+        "Paprika",
+        "Dyed cloth",
+        "Beetroot rind"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gouda and Edam both come from which country?",
+      "options": [
+        "Netherlands",
+        "Denmark",
+        "Germany",
+        "Switzerland"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Norway's brown cheese, brunost, tastes a little like what?",
+      "options": [
+        "Caramel",
+        "Garlic",
+        "Mustard",
+        "Smoked fish"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kerala's appam has a Sri Lankan cousin. What is it called there?",
+      "options": [
+        "Hopper",
+        "Kottu",
+        "Sambol",
+        "Lamprais"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kottu roti, chopped noisily on a hot griddle, is a street favourite in which country?",
+      "options": [
+        "Sri Lanka",
+        "Nepal",
+        "Bangladesh",
+        "Maldives"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dal bhat is the everyday plate of which neighbour of India?",
+      "options": [
+        "Nepal",
+        "Myanmar",
+        "Afghanistan",
+        "China"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bhutan's favourite dish, ema datshi, is mostly cheese and what?",
+      "options": [
+        "Chillies",
+        "Potatoes",
+        "Mushrooms",
+        "Buckwheat noodles"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Yak's milk, dried until rock hard, is chewed for hours in Nepal and Bhutan. What is it?",
+      "options": [
+        "Chhurpi",
+        "Khoa",
+        "Kalari",
+        "Bandel"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lahore and Old Delhi both love nihari. When was this slow-cooked stew traditionally eaten?",
+      "options": [
+        "At breakfast",
+        "At teatime",
+        "At midnight",
+        "At sunset"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Breakfast in Yangon often means mohinga. What is in the bowl?",
+      "options": [
+        "Rice noodles in fish soup",
+        "Sticky rice with mango",
+        "Fried eggs on flatbread",
+        "Pork dumplings in broth"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which two sweet things top an Afghan Kabuli pulao?",
+      "options": [
+        "Carrots and raisins",
+        "Apples and honey",
+        "Dates and coconut",
+        "Figs and jaggery"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Samosas are thought to have reached India from where?",
+      "options": [
+        "Central Asia and the Middle East",
+        "China and Mongolia",
+        "Portugal and Spain",
+        "Indonesia and Malaysia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ketchup's name probably traces back to a sauce made of what?",
+      "options": [
+        "Fermented fish",
+        "Crushed tomatoes",
+        "Sour plums",
+        "Roasted peppers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pavlova, the meringue dessert, starts a friendly fight between which two countries?",
+      "options": [
+        "Australia and New Zealand",
+        "France and Belgium",
+        "Russia and Ukraine",
+        "England and Scotland"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pavlova is named after a Russian what?",
+      "options": [
+        "Ballerina",
+        "Empress",
+        "Tennis player",
+        "Opera singer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Waffles, chocolate and fries with mayonnaise. Which small country are you eating in?",
+      "options": [
+        "Belgium",
+        "Luxembourg",
+        "Denmark",
+        "Switzerland"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Danish pastry is called Viennese bread in Denmark.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sachertorte is a dense cake of chocolate and which jam?",
+      "options": [
+        "Apricot",
+        "Strawberry",
+        "Raspberry",
+        "Orange"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A cassata, a cannoli and an arancini walk into a bar. Which island are they from?",
+      "options": [
+        "Sicily",
+        "Sardinia",
+        "Corsica",
+        "Malta"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Arancini are golden balls of what?",
+      "options": [
+        "Rice",
+        "Potato",
+        "Chickpea",
+        "Ricotta"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Fresh pasta dough in northern Italy is often made with eggs.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which pasta comes as wide flat sheets, stacked in layers and baked?",
+      "options": [
+        "Lasagne",
+        "Ziti",
+        "Orzo",
+        "Macaroni"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Garfield the cat is obsessed with which Italian dish?",
+      "options": [
+        "Lasagne",
+        "Ravioli",
+        "Pizza",
+        "Risotto"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Little pasta parcels sealed around a filling. What are they?",
+      "options": [
+        "Ravioli",
+        "Tagliatelle",
+        "Farfalle",
+        "Linguine"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Marco Polo brought pasta to Italy from China, according to historians.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pesto from Genoa is green because of which herb?",
+      "options": [
+        "Basil",
+        "Mint",
+        "Parsley",
+        "Coriander"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Creamy fettuccine Alfredo is much more famous in which country than in Italy?",
+      "options": [
+        "United States",
+        "France",
+        "Greece",
+        "Spain"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was Alfredo, the man behind the creamy pasta?",
+      "options": [
+        "A Roman restaurant owner",
+        "An opera composer",
+        "A Milan fashion designer",
+        "A pope's private cook"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Conchiglie pasta copies the shape of what?",
+      "options": [
+        "Seashells",
+        "Snails",
+        "Bells",
+        "Rosebuds"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vermicelli sounds less tasty in translation. What does it mean?",
+      "options": [
+        "Little worms",
+        "Little threads",
+        "Little needles",
+        "Little roots"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Black spaghetti at a seafood restaurant usually gets its colour from what?",
+      "options": [
+        "Squid ink",
+        "Black olives",
+        "Charcoal",
+        "Black sesame"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Spaghetti alla puttanesca without these three would be wrong. Which?",
+      "options": [
+        "Olives, capers, anchovies",
+        "Peas, ham, cream",
+        "Clams, wine, parsley",
+        "Eggs, bacon, cheese"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What kind of meat is guanciale, the carbonara classic?",
+      "options": [
+        "Cured pork cheek",
+        "Smoked beef brisket",
+        "Dried duck breast",
+        "Salted lamb shoulder"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Penne arrabbiata is an angry pasta. What brings the anger?",
+      "options": [
+        "Chilli",
+        "Raw garlic",
+        "Black pepper",
+        "Mustard"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 1957 the BBC showed spaghetti growing on trees. What was the occasion?",
+      "options": [
+        "April Fools' Day",
+        "Halloween",
+        "A cooking contest",
+        "Christmas Eve"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mac and cheese: mac is short for what?",
+      "options": [
+        "Macaroni",
+        "Macaron",
+        "Mackerel",
+        "Macadamia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cheese usually goes on a Margherita pizza?",
+      "options": [
+        "Mozzarella",
+        "Cheddar",
+        "Feta",
+        "Brie"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A proper Greek salad gets which white, salty cheese on top?",
+      "options": [
+        "Feta",
+        "Ricotta",
+        "Halloumi",
+        "Paneer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Paneer, ricotta, cottage cheese and Parmesan. Which one is aged for a year or more?",
+      "options": [
+        "Parmesan",
+        "Ricotta",
+        "Cottage cheese",
+        "Paneer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ricotta is Italian for recooked. What is it traditionally made from?",
+      "options": [
+        "Leftover whey",
+        "Stale bread",
+        "Almond milk",
+        "Melted butter"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Slice open a burrata. What spills out?",
+      "options": [
+        "Cream and soft curds",
+        "Olive oil and herbs",
+        "Egg yolk and butter",
+        "Honey and walnuts"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Raclette is a cheese, and also a meal. How is it served?",
+      "options": [
+        "Melted and scraped onto potatoes",
+        "Fried and dipped in sweet chilli",
+        "Grated and stirred into soup",
+        "Chilled and sliced over fruit"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Manchego comes from Don Quixote's home region. Which animal's milk makes it?",
+      "options": [
+        "Sheep",
+        "Goat",
+        "Cow",
+        "Buffalo"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Many traditional cheeses need rennet. Where does animal rennet come from?",
+      "options": [
+        "A calf's stomach",
+        "A hen's egg",
+        "A fish's skin",
+        "A pig's liver"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bandel cheese, a smoky Bengal speciality, is linked to which European settlers?",
+      "options": [
+        "The Portuguese",
+        "The Dutch",
+        "The French",
+        "The Danes"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kalari, a stretchy cheese fried in its own fat, is a speciality of which region?",
+      "options": [
+        "Jammu",
+        "Goa",
+        "Kutch",
+        "Coorg"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gruyere, the fondue favourite, is named after a town in which country?",
+      "options": [
+        "Switzerland",
+        "France",
+        "Austria",
+        "Belgium"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "New York is known for a rich baked dessert made with cream cheese. Name it.",
+      "options": [
+        "Cheesecake",
+        "Key lime pie",
+        "Brownie",
+        "Pecan pie"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Quesadilla takes its name from queso. What is queso?",
+      "options": [
+        "Cheese",
+        "Corn",
+        "Chilli",
+        "Bread"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "England's most famous takeaway comes with chips, vinegar and mushy peas. What is it?",
+      "options": [
+        "Battered fish",
+        "Roast chicken",
+        "Pork sausage",
+        "Steak pie"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sunday roast beef in England is served with a puffy savoury batter. What is it called?",
+      "options": [
+        "Yorkshire pudding",
+        "Cornish pasty",
+        "Scotch egg",
+        "Welsh rarebit"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Welsh rarebit contains no rabbit. What is it?",
+      "options": [
+        "Cheese sauce on toast",
+        "Lamb stew with leeks",
+        "Potato and onion pie",
+        "Oat cakes with bacon"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shepherd's pie and cottage pie look alike. Which meat makes it shepherd's?",
+      "options": [
+        "Lamb",
+        "Beef",
+        "Pork",
+        "Chicken"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cornish pasties were the packed lunch of which workers?",
+      "options": [
+        "Tin miners",
+        "Lighthouse keepers",
+        "Railway drivers",
+        "Coal porters"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Order a tortilla in Madrid and what usually arrives?",
+      "options": [
+        "A thick potato omelette",
+        "A soft maize flatbread",
+        "A crisp corn chip",
+        "A stuffed wheat wrap"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Small plates shared over drinks in Spain are called what?",
+      "options": [
+        "Tapas",
+        "Mezze",
+        "Antipasti",
+        "Dim sum"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mezze, the spread of small shared dishes, belongs to which part of the world?",
+      "options": [
+        "Eastern Mediterranean",
+        "West Africa",
+        "Scandinavia",
+        "South-East Asia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Portugal's beloved bacalhau is made from which fish, salted and dried?",
+      "options": [
+        "Cod",
+        "Tuna",
+        "Sardine",
+        "Salmon"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pastel de nata is Portugal's most famous sweet. What fills the crisp pastry?",
+      "options": [
+        "Egg custard",
+        "Almond paste",
+        "Lemon curd",
+        "Fig jam"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country gave us sushi, ramen and miso soup?",
+      "options": [
+        "Japan",
+        "South Korea",
+        "Thailand",
+        "China"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ramen developed from the noodle dishes of which country?",
+      "options": [
+        "China",
+        "Korea",
+        "Mongolia",
+        "Vietnam"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Curry is hugely popular in Japan. Which country's navy helped bring it there?",
+      "options": [
+        "Britain",
+        "Portugal",
+        "India",
+        "Netherlands"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian freedom fighter introduced his curry to Tokyo's Nakamuraya restaurant?",
+      "options": [
+        "Rash Behari Bose",
+        "Subhas Chandra Bose",
+        "Lala Har Dayal",
+        "Shyamji Krishna Varma"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Katsu curry is rice, curry sauce and what?",
+      "options": [
+        "A breaded fried cutlet",
+        "A raw salmon fillet",
+        "A steamed pork bun",
+        "A grilled eel skewer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What makes Thai green curry green?",
+      "options": [
+        "Fresh green chillies",
+        "Spinach leaves",
+        "Green peas",
+        "Raw mango"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Som tam is Thailand's crunchy, spicy salad. Which raw fruit is shredded for it?",
+      "options": [
+        "Green papaya",
+        "Green banana",
+        "Unripe jackfruit",
+        "Green apple"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Laksa, the spicy noodle soup, grew from a mix of Malay and which other cooking?",
+      "options": [
+        "Chinese",
+        "Japanese",
+        "Dutch",
+        "Arab"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hainanese chicken rice is a national favourite in which city-state?",
+      "options": [
+        "Singapore",
+        "Monaco",
+        "Vatican City",
+        "San Marino"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Roti canai, flaky and served with dal, is Malaysia's version of which Indian bread?",
+      "options": [
+        "Parotta",
+        "Bhatura",
+        "Puri",
+        "Phulka"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nasi lemak is a Malaysian breakfast classic. What is its rice cooked in?",
+      "options": [
+        "Coconut milk",
+        "Fish stock",
+        "Black tea",
+        "Tomato juice"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Satay comes on sticks with which thick dipping sauce?",
+      "options": [
+        "Peanut",
+        "Plum",
+        "Oyster",
+        "Yoghurt"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gado-gado is an Indonesian dish of what?",
+      "options": [
+        "Vegetables in peanut sauce",
+        "Beef in coconut gravy",
+        "Fish grilled in banana leaf",
+        "Rice steamed with turmeric"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Filipino adobo is meat stewed mainly in soy sauce, garlic and what?",
+      "options": [
+        "Vinegar",
+        "Coconut water",
+        "Tamarind",
+        "Orange juice"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Halo-halo is a Filipino treat for hot days. What is its base?",
+      "options": [
+        "Shaved ice",
+        "Sticky rice",
+        "Fried banana",
+        "Warm custard"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A banh mi sandwich shows off which European country's influence on Vietnam?",
+      "options": [
+        "France",
+        "Portugal",
+        "Spain",
+        "Netherlands"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Korean barbecue is cooked where?",
+      "options": [
+        "At your own table",
+        "In a clay oven",
+        "Under hot sand",
+        "In a bamboo steamer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tteokbokki, seen in countless K-dramas, is chewy cakes of what in red sauce?",
+      "options": [
+        "Rice",
+        "Fish",
+        "Potato",
+        "Tofu"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Korea's army stew, budae jjigae, became known for which surprise ingredient?",
+      "options": [
+        "Tinned ham",
+        "Dried mango",
+        "Peanut butter",
+        "Corned mutton"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mapo tofu's tingling, numbing kick comes from which spice?",
+      "options": [
+        "Sichuan pepper",
+        "Star anise",
+        "White pepper",
+        "Fennel seed"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Small steamed baskets, dumplings and tea on a Sunday morning. Which Chinese tradition?",
+      "options": [
+        "Dim sum",
+        "Hot pot",
+        "Stir fry",
+        "Congee"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Xiaolongbao dumplings hide hot soup. How does it get inside?",
+      "options": [
+        "As jelly that melts",
+        "Through a steam hole",
+        "With a syringe",
+        "From raw vegetables"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Chicken Manchurian was created in Manchuria, in north-east China.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kolkata's Chinese community created Indo-Chinese food. In which old neighbourhood did it begin?",
+      "options": [
+        "Tiretta Bazaar",
+        "Kumartuli",
+        "College Street",
+        "Kalighat"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Momos came to India with communities from which two places?",
+      "options": [
+        "Tibet and Nepal",
+        "Burma and Laos",
+        "Japan and Korea",
+        "Iran and Iraq"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dum pukht, sealed-pot slow cooking, is the pride of which city's kitchens?",
+      "options": [
+        "Lucknow",
+        "Jaipur",
+        "Kochi",
+        "Mysuru"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The word biryani comes from which language?",
+      "options": [
+        "Persian",
+        "Turkish",
+        "Sanskrit",
+        "Portuguese"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gulab jamun has a Middle Eastern cousin, luqmat al-qadi. What do they share?",
+      "options": [
+        "Fried dough in syrup",
+        "Baked nuts in pastry",
+        "Frozen milk on sticks",
+        "Steamed rice in leaves"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "German chocolate cake was named after a man called German, not the country.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jalebi has a close relative across the Middle East. What is it called?",
+      "options": [
+        "Zulbia",
+        "Halva",
+        "Kunafa",
+        "Basbousa"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Iran's crunchy golden rice crust, tahdig, comes from which part of the pot?",
+      "options": [
+        "The bottom",
+        "The lid",
+        "The middle",
+        "The steam vent"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Baklava is layered with nuts and syrup. Which paper-thin dough is used?",
+      "options": [
+        "Filo",
+        "Puff",
+        "Choux",
+        "Shortcrust"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Turkey's doner, Greece's gyros and the Arab world's shawarma share what?",
+      "options": [
+        "Meat cooked on a vertical spit",
+        "Meat wrapped in vine leaves",
+        "Meat buried in hot coals",
+        "Meat minced with bulgur wheat"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Falafel is made from ground chickpeas or which other bean?",
+      "options": [
+        "Broad beans",
+        "Kidney beans",
+        "Black beans",
+        "Soya beans"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tabbouleh is mostly what, by volume?",
+      "options": [
+        "Chopped parsley",
+        "Bulgur wheat",
+        "Diced tomato",
+        "Shredded lettuce"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mansaf, lamb cooked in dried yoghurt sauce, is the national dish of which kingdom?",
+      "options": [
+        "Jordan",
+        "Oman",
+        "Bahrain",
+        "Morocco"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hummus is made mostly from which ingredient?",
+      "options": [
+        "Chickpeas",
+        "Lentils",
+        "Kidney beans",
+        "Green peas"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Koshari fills up Cairo cheaply: rice, lentils, pasta and which fried topping?",
+      "options": [
+        "Onions",
+        "Bananas",
+        "Potatoes",
+        "Fish"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bunny chow was created by Indians in Durban. What holds the curry?",
+      "options": [
+        "A hollowed loaf of bread",
+        "A folded maize pancake",
+        "A clay cup",
+        "A cabbage leaf"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bobotie, spiced mince with an egg topping, is a national favourite in which country?",
+      "options": [
+        "South Africa",
+        "Zimbabwe",
+        "Kenya",
+        "Nigeria"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ugali is an East African staple. It is a stiff porridge of what?",
+      "options": [
+        "Maize flour",
+        "Crushed yam",
+        "Cassava leaves",
+        "Mashed banana"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fufu is eaten across West Africa. How is it usually eaten?",
+      "options": [
+        "Pinched off and dipped in soup",
+        "Sliced and grilled on skewers",
+        "Rolled up with raw salad",
+        "Crumbled over sweet milk"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jerk chicken, smoky with allspice and fiery pepper, is from which island?",
+      "options": [
+        "Jamaica",
+        "Cuba",
+        "Trinidad",
+        "Barbados"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Trinidad's doubles, sold as breakfast, are curried chickpeas between two of what?",
+      "options": [
+        "Fried flatbreads",
+        "Steamed rice cakes",
+        "Plantain slices",
+        "Coconut crackers"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Arepas are maize cakes loved in Colombia and which neighbour?",
+      "options": [
+        "Venezuela",
+        "Brazil",
+        "Peru",
+        "Ecuador"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country is most famous for asado, its long barbecue of beef?",
+      "options": [
+        "Argentina",
+        "Mexico",
+        "Chile",
+        "Peru"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Empanada comes from a Spanish word meaning what?",
+      "options": [
+        "Wrapped in bread",
+        "Folded like a fan",
+        "Baked in ashes",
+        "Filled with meat"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Peru roasts or fries cuy on festive days. Which animal is cuy?",
+      "options": [
+        "Guinea pig",
+        "Rabbit",
+        "Alpaca",
+        "Duck"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mole poblano, the Mexican sauce, surprises people with which ingredient?",
+      "options": [
+        "Chocolate",
+        "Coffee",
+        "Coconut",
+        "Vanilla"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Caesar salad was first tossed in which country?",
+      "options": [
+        "Mexico",
+        "Italy",
+        "United States",
+        "Greece"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Nachos are named after what?",
+      "options": [
+        "A man nicknamed Nacho",
+        "A town called Nacho",
+        "A type of chilli",
+        "An Aztec god"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Turkey, cranberry sauce and pumpkin pie. Which American holiday is it?",
+      "options": [
+        "Thanksgiving",
+        "Independence Day",
+        "Halloween",
+        "Labor Day"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gumbo and jambalaya are signature dishes of which American city?",
+      "options": [
+        "New Orleans",
+        "Chicago",
+        "Boston",
+        "Seattle"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Aged Parmesan contains far more lactose than fresh milk.",
+      "answer": false,
+      "level": "hard"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these foods by when they were first eaten in Europe",
+      "items": [
+        "Bread",
+        "Pepper",
+        "Tomato",
+        "Instant noodles"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "The French fry is claimed by France and which neighbour?",
+      "options": [
+        "Belgium",
+        "Spain",
+        "Italy",
+        "Germany"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Coq au vin is chicken cooked in what?",
+      "options": [
+        "Wine",
+        "Cream",
+        "Butter",
+        "Cider"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Remy the rat wins over a harsh critic with which humble dish?",
+      "options": [
+        "Ratatouille",
+        "Onion soup",
+        "Quiche",
+        "Cassoulet"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bouillabaisse is a fish stew from which French port?",
+      "options": [
+        "Marseille",
+        "Bordeaux",
+        "Calais",
+        "Brest"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these cheeses from softest to hardest",
+      "items": [
+        "Mascarpone",
+        "Brie",
+        "Cheddar",
+        "Parmesan"
+      ],
+      "level": "hard",
+      "labels": [
+        "Softest",
+        "Hardest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Surstromming is notorious for its smell. What is this Swedish tin full of?",
+      "options": [
+        "Fermented herring",
+        "Pickled eggs",
+        "Aged reindeer",
+        "Smoked eel"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "IKEA's cafeteria made which Swedish dish famous worldwide?",
+      "options": [
+        "Meatballs",
+        "Pickled herring",
+        "Crispbread",
+        "Cinnamon buns"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Beef stroganoff comes from which country?",
+      "options": [
+        "Russia",
+        "Poland",
+        "Germany",
+        "Hungary"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sauerkraut is what vegetable, finely cut and fermented?",
+      "options": [
+        "Cabbage",
+        "Turnip",
+        "Beetroot",
+        "Cucumber"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Carrots were orange from the very start of farming.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tofu is made from which bean?",
+      "options": [
+        "Soya bean",
+        "Mung bean",
+        "Broad bean",
+        "Kidney bean"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "That green blob beside your sushi can clear your nose in a second. What is it?",
+      "options": [
+        "Wasabi",
+        "Matcha",
+        "Edamame",
+        "Shiso"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The word sushi refers to raw fish.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Slices of raw fish, no rice at all. What have you ordered?",
+      "options": [
+        "Sashimi",
+        "Nigiri",
+        "Maki",
+        "Temaki"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A sushi chef hands you a cone of seaweed stuffed with rice and fish. Its name?",
+      "options": [
+        "Temaki",
+        "Uramaki",
+        "Nigiri",
+        "Gunkan"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why does pickled ginger come with sushi?",
+      "options": [
+        "To clean the palate between pieces",
+        "To kill the smell of vinegar",
+        "To make the rice less sticky",
+        "To colour the soy sauce pink"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sushi's oldest ancestor packed fish in rice for months. What usually happened to that rice?",
+      "options": [
+        "It was thrown away",
+        "It was brewed into sake",
+        "It was fried as crackers",
+        "It was fed to the emperor"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rice on the outside, seaweed hidden inside. Which roll made this style famous in the West?",
+      "options": [
+        "California roll",
+        "Dragon roll",
+        "Philadelphia roll",
+        "Spider roll"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Unagi on a sushi menu is which creature?",
+      "options": [
+        "Eel",
+        "Octopus",
+        "Squid",
+        "Sea urchin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Friends fans know Ross misuses the word unagi. What does he think it means?",
+      "options": [
+        "Total awareness",
+        "Inner peace",
+        "Secret strength",
+        "Perfect balance"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Order omakase at a sushi counter and what are you telling the chef?",
+      "options": [
+        "I leave it up to you",
+        "I want it extra spicy",
+        "I am in a hurry",
+        "I do not eat raw fish"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Norway helped persuade Japan to eat which fish raw?",
+      "options": [
+        "Salmon",
+        "Tuna",
+        "Mackerel",
+        "Sea bream"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What are the dark sheets wrapped around a sushi roll made from?",
+      "options": [
+        "Seaweed",
+        "Spinach",
+        "Banana leaf",
+        "Rice paper"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which seasoning turns plain boiled rice into sushi rice?",
+      "options": [
+        "Rice vinegar",
+        "Soy sauce",
+        "Sesame oil",
+        "Fish sauce"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sous vide cooking needs food sealed in a bag and what else?",
+      "options": [
+        "A warm water bath",
+        "A pressure cooker",
+        "A charcoal grill",
+        "A tray of hot salt"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "French cooks say flambe. What is about to happen to your dessert?",
+      "options": [
+        "It will be set alight",
+        "It will be frozen",
+        "It will be whipped",
+        "It will be dusted with sugar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Carrots cut into thin matchsticks. What is the French name for this cut?",
+      "options": [
+        "Julienne",
+        "Brunoise",
+        "Chiffonade",
+        "Concasse"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Basil leaves are stacked, rolled and sliced into ribbons. Which cut is this?",
+      "options": [
+        "Chiffonade",
+        "Julienne",
+        "Paysanne",
+        "Batonnet"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A baker checks pizza dough for leopard spotting. What are the spots?",
+      "options": [
+        "Small charred blisters",
+        "Drops of olive oil",
+        "Patches of raw flour",
+        "Dots of tomato sauce"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why do cooks deglaze a pan after searing meat?",
+      "options": [
+        "To lift the tasty browned bits",
+        "To cool the pan before washing",
+        "To remove every trace of fat",
+        "To stop the meat from shrinking"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Toast, seared steak and roasted coffee all owe their flavour to which reaction?",
+      "options": [
+        "Maillard reaction",
+        "Fermentation",
+        "Gelatinisation",
+        "Emulsification"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cooks blanch vegetables in boiling water, then drop them straight into what?",
+      "options": [
+        "Ice water",
+        "Hot oil",
+        "Vinegar",
+        "Cold milk"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Low heat, plenty of its own fat, hours of patience. Which French method makes duck so tender?",
+      "options": [
+        "Confit",
+        "Saute",
+        "Poach",
+        "Gratin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Wok hei is the prized smoky flavour in a good fried rice. What does the phrase mean?",
+      "options": [
+        "Breath of the wok",
+        "Heart of the wok",
+        "Song of the wok",
+        "Smile of the wok"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Egg yolk and oil refuse to separate in mayonnaise. What is this kind of mix called?",
+      "options": [
+        "An emulsion",
+        "A reduction",
+        "A ferment",
+        "A distillate"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Searing a steak locks in its juices.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which cooking fat has the highest smoke point?",
+      "options": [
+        "Ghee",
+        "Butter",
+        "Unrefined flaxseed oil",
+        "Extra virgin olive oil"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hawaii's kalua pig is traditionally cooked where?",
+      "options": [
+        "In a pit in the ground",
+        "In a bamboo steamer",
+        "On a spit over the sea",
+        "Inside a clay jar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "New Zealand's Maori feast, cooked with hot stones under the earth, is called what?",
+      "options": [
+        "Hangi",
+        "Haka",
+        "Lovo",
+        "Asado"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Friends in Buenos Aires invite you to an asado. What should you expect?",
+      "options": [
+        "A long barbecue",
+        "A bowl of cold soup",
+        "A tea ceremony",
+        "A seafood stew"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Yakitori, satay and souvlaki share which feature?",
+      "options": [
+        "Cooked on skewers",
+        "Wrapped in leaves",
+        "Steamed in baskets",
+        "Served over ice"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jerk chicken gets its fire from Scotch bonnet chillies. Which country gave us jerk?",
+      "options": [
+        "Jamaica",
+        "Cuba",
+        "Brazil",
+        "Mexico"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Besides chillies, which spice is essential to Jamaican jerk seasoning?",
+      "options": [
+        "Allspice",
+        "Cardamom",
+        "Star anise",
+        "Saffron"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Mexican cook soaks maize in limewater before grinding it. Which bread needs this step?",
+      "options": [
+        "Corn tortilla",
+        "Naan",
+        "Focaccia",
+        "Brioche"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dim sum baskets arrive stacked and steaming. What are they usually made of?",
+      "options": [
+        "Bamboo",
+        "Clay",
+        "Copper",
+        "Banana leaf"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dough left to prove is doing what?",
+      "options": [
+        "Rising",
+        "Drying",
+        "Browning",
+        "Cooling"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these peppers from mildest to hottest",
+      "items": [
+        "Bell pepper",
+        "Jalapeno",
+        "Bird's eye chilli",
+        "Carolina Reaper"
+      ],
+      "level": "medium",
+      "labels": [
+        "Mildest",
+        "Hottest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pop a blob of meringue in the oven. What is it, apart from egg white?",
+      "options": [
+        "Sugar",
+        "Cream",
+        "Flour",
+        "Butter"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Creme brulee gets its glassy top from what?",
+      "options": [
+        "Burnt sugar",
+        "Melted jelly",
+        "Baked honey",
+        "Frozen syrup"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Peking duck skin turns crisp partly because cooks pump what between skin and flesh?",
+      "options": [
+        "Air",
+        "Honey",
+        "Hot oil",
+        "Rice wine"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dulce de leche needs patience, a pan and which two main ingredients?",
+      "options": [
+        "Milk and sugar",
+        "Butter and honey",
+        "Cream and cocoa",
+        "Eggs and jaggery"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fugu chefs in Japan need special training. Why is this fish risky?",
+      "options": [
+        "It carries a deadly poison",
+        "It has razor sharp bones",
+        "It spoils within minutes",
+        "It gives electric shocks"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fish and chips, shepherd's pie, beef Wellington. Whose cuisine is this?",
+      "options": [
+        "British",
+        "French",
+        "American",
+        "Austrian"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Beef Wellington hides the meat inside what?",
+      "options": [
+        "Puff pastry",
+        "Mashed potato",
+        "Cabbage leaves",
+        "Bread dough"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A full English breakfast includes black pudding. What is it?",
+      "options": [
+        "A blood sausage",
+        "A burnt custard",
+        "A treacle cake",
+        "A mushroom pate"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Phaal, often called the hottest curry on the menu, was created in curry houses of which country?",
+      "options": [
+        "United Kingdom",
+        "South Africa",
+        "Thailand",
+        "Sri Lanka"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Birmingham is proud of a curry cooked and served in a thin steel bowl. Name it.",
+      "options": [
+        "Balti",
+        "Korma",
+        "Rogan josh",
+        "Jalfrezi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bunny chow, curry inside a hollow loaf, came from the Indian community of which city?",
+      "options": [
+        "Durban",
+        "Nairobi",
+        "London",
+        "Port Louis"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bobotie, spiced mince under a baked egg topping, is a classic of which country?",
+      "options": [
+        "South Africa",
+        "Portugal",
+        "Egypt",
+        "Australia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Trinidad's favourite breakfast, doubles, pairs two soft bara with which filling?",
+      "options": [
+        "Curried chickpeas",
+        "Spiced potatoes",
+        "Salt fish",
+        "Fried eggs"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Japanese curry reached Japan through which people?",
+      "options": [
+        "The British",
+        "The Portuguese",
+        "The Indians of Kerala",
+        "The Dutch"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Katsu curry comes with what on top of the rice?",
+      "options": [
+        "A breaded cutlet",
+        "A soft boiled egg",
+        "A grilled fish",
+        "A tofu steak"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ramen is Japan's comfort noodle. Which country did its wheat noodles come from?",
+      "options": [
+        "China",
+        "Korea",
+        "Mongolia",
+        "Thailand"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Instant noodles were invented by Momofuku Ando. How did he dry the noodles?",
+      "options": [
+        "By flash frying them",
+        "By freezing them",
+        "By smoking them",
+        "By sun drying them"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chop suey is far easier to find in which country than in China?",
+      "options": [
+        "United States",
+        "Vietnam",
+        "Japan",
+        "Mongolia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "General Tso's chicken is far better known in America than in the general's home province of Hunan.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Manchurian, that saucy fried favourite with noodles, was created by a cook in which country?",
+      "options": [
+        "India",
+        "China",
+        "Singapore",
+        "Malaysia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Caesar salad is named after whom?",
+      "options": [
+        "A restaurant owner",
+        "A Roman emperor",
+        "A French general",
+        "A Hollywood actor"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vichyssoise sounds French, but it became famous in New York. What is it?",
+      "options": [
+        "Cold leek and potato soup",
+        "Creamy lobster stew",
+        "Baked snails in butter",
+        "Chilled tomato juice"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Early farmed carrots were often purple or yellow, not orange.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kiwi fruit first grew in which country?",
+      "options": [
+        "China",
+        "New Zealand",
+        "Australia",
+        "Chile"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before a clever rebrand, by which name was kiwi fruit sold?",
+      "options": [
+        "Chinese gooseberry",
+        "Green guava",
+        "Mountain plum",
+        "Jade apple"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The pineapple first grew on which continent?",
+      "options": [
+        "South America",
+        "Asia",
+        "Africa",
+        "Australia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Coffee legends star a goatherd called Kaldi and his dancing goats. Which country is he from?",
+      "options": [
+        "Ethiopia",
+        "Yemen",
+        "Brazil",
+        "Turkey"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The chocolate drink of the Aztecs was usually what?",
+      "options": [
+        "Bitter and spiced",
+        "Sweet and milky",
+        "Fizzy and sour",
+        "Thick and salty"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vanilla comes from the pod of which kind of plant?",
+      "options": [
+        "Orchid",
+        "Palm",
+        "Lily",
+        "Fern"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these foods by when they were invented",
+      "items": [
+        "The sandwich",
+        "Instant noodles",
+        "The cronut"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Belgium and France both claim to have invented which snack?",
+      "options": [
+        "French fries",
+        "Pretzels",
+        "Onion rings",
+        "Potato wafers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Scotch bonnet chillies are named after a hat. Which one do they resemble?",
+      "options": [
+        "A tam o' shanter",
+        "A bowler",
+        "A top hat",
+        "A cowboy hat"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Scotch egg is a boiled egg wrapped in what?",
+      "options": [
+        "Sausage meat",
+        "Mashed potato",
+        "Smoked salmon",
+        "Puff pastry"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Baklava layers thin pastry with syrup and chopped what?",
+      "options": [
+        "Nuts",
+        "Dates",
+        "Figs",
+        "Coconut"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Turkey, the bird, first came from Turkey.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Turks call the bird hindi. Which country does that name point to?",
+      "options": [
+        "India",
+        "Iran",
+        "Egypt",
+        "Greece"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Marco Polo bringing pasta to Italy from China is a myth.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gelato, tiramisu, panna cotta. Which country are you happily overeating in?",
+      "options": [
+        "Italy",
+        "Spain",
+        "Portugal",
+        "Greece"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Panna cotta sounds fancy. What do the words mean?",
+      "options": [
+        "Cooked cream",
+        "White cake",
+        "Sweet cloud",
+        "Frozen milk"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tiramisu roughly means what?",
+      "options": [
+        "Pick me up",
+        "Kiss me twice",
+        "Sweet dreams",
+        "Little sponge"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Biscotti got their name from being what?",
+      "options": [
+        "Baked twice",
+        "Dipped in coffee",
+        "Cut by hand",
+        "Sold in pairs"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Mexican sauce mixes chillies, spices and often a little chocolate?",
+      "options": [
+        "Mole",
+        "Salsa verde",
+        "Pico de gallo",
+        "Chimichurri"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Basil, pine nuts, garlic, cheese and olive oil. Blend them and what do you get?",
+      "options": [
+        "Pesto",
+        "Chimichurri",
+        "Tapenade",
+        "Salsa verde"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pesto comes from which Italian port city?",
+      "options": [
+        "Genoa",
+        "Naples",
+        "Venice",
+        "Palermo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pesto gets its name from which action?",
+      "options": [
+        "Pounding",
+        "Stirring",
+        "Pouring",
+        "Tasting"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Parsley, garlic, oregano, vinegar and oil, spooned over steak. Which Argentine sauce?",
+      "options": [
+        "Chimichurri",
+        "Harissa",
+        "Romesco",
+        "Gremolata"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tzatziki and raita could be cousins. Which ingredient is the base of both?",
+      "options": [
+        "Yogurt",
+        "Sesame paste",
+        "Coconut milk",
+        "Sour cream"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tahini is a paste made from which seed?",
+      "options": [
+        "Sesame",
+        "Sunflower",
+        "Poppy",
+        "Mustard"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bechamel, veloute, espagnole and tomate are four French mother sauces. Which is the fifth?",
+      "options": [
+        "Hollandaise",
+        "Bearnaise",
+        "Mornay",
+        "Remoulade"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "White lasagne sauce begins with butter, flour and milk. What is it called?",
+      "options": [
+        "Bechamel",
+        "Hollandaise",
+        "Aioli",
+        "Beurre blanc"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Add cheese to bechamel and which sauce do you have?",
+      "options": [
+        "Mornay",
+        "Veloute",
+        "Bearnaise",
+        "Soubise"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Eggs Benedict would be lost without which buttery yellow sauce?",
+      "options": [
+        "Hollandaise",
+        "Bechamel",
+        "Tartare",
+        "Thousand Island"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sriracha takes its name from a coastal town in which country?",
+      "options": [
+        "Thailand",
+        "Vietnam",
+        "Malaysia",
+        "Indonesia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The famous rooster bottle of sriracha was launched in America by a refugee from where?",
+      "options": [
+        "Vietnam",
+        "Thailand",
+        "Cambodia",
+        "Laos"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which small fish gives Worcestershire sauce its deep savoury taste?",
+      "options": [
+        "Anchovy",
+        "Sardine",
+        "Mackerel",
+        "Herring"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ancient Romans splashed garum on almost everything. What was it?",
+      "options": [
+        "Fermented fish sauce",
+        "Sweet grape syrup",
+        "Pounded garlic paste",
+        "Spiced olive oil"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Harissa is a hot red paste from which part of the world?",
+      "options": [
+        "North Africa",
+        "The Caribbean",
+        "South East Asia",
+        "Scandinavia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gochujang puts the red in tteokbokki. Which country makes it?",
+      "options": [
+        "South Korea",
+        "Japan",
+        "China",
+        "Vietnam"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Miso and soy sauce start from the same bean.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hoisin sauce takes its name from the Chinese for what, though it has none?",
+      "options": [
+        "Seafood",
+        "Honey",
+        "Plum",
+        "Duck"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Peri peri sauce spread through southern Africa. Peri peri is a word for what?",
+      "options": [
+        "Chilli",
+        "Lemon",
+        "Chicken",
+        "Garlic"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A long, thin French loaf with a crackling crust, often carried under the arm. What is it?",
+      "options": [
+        "Baguette",
+        "Brioche",
+        "Ciabatta",
+        "Focaccia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ciabatta gets its name from which everyday Italian object?",
+      "options": [
+        "Slipper",
+        "Pillow",
+        "Brick",
+        "Basket"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ciabatta feels ancient. When was it actually created?",
+      "options": [
+        "The 1980s",
+        "The 1880s",
+        "The 1680s",
+        "The 1480s"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before baking, focaccia dough gets which treatment?",
+      "options": [
+        "Dimples poked in by fingers",
+        "A quick dip in boiling water",
+        "A wrap in banana leaves",
+        "A coat of beaten egg"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which bread is boiled before it is baked?",
+      "options": [
+        "Bagel",
+        "Baguette",
+        "Brioche",
+        "Pita"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bagels came to New York with Jewish immigrants from which part of the world?",
+      "options": [
+        "Eastern Europe",
+        "North Africa",
+        "Southern Spain",
+        "Central America"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Smoked salmon and which spread make the classic New York bagel filling?",
+      "options": [
+        "Cream cheese",
+        "Peanut butter",
+        "Hummus",
+        "Mayonnaise"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The tang in real sourdough comes from added vinegar.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In sourdough baking, what is the levain?",
+      "options": [
+        "The live starter",
+        "The proving basket",
+        "The scoring blade",
+        "The baking stone"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What makes a pita puff up and form a pocket?",
+      "options": [
+        "Steam",
+        "Baking soda",
+        "Beaten egg",
+        "Olive oil"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which bread is baked flat, folded around falafel and dunked in hummus?",
+      "options": [
+        "Pita",
+        "Brioche",
+        "Bagel",
+        "Baguette"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Crusty baguette, pickled carrot, coriander, pate. Which Vietnamese sandwich is this?",
+      "options": [
+        "Banh mi",
+        "Banh xeo",
+        "Bun cha",
+        "Goi cuon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which rulers left Vietnam with the baguette that became banh mi?",
+      "options": [
+        "The French",
+        "The Portuguese",
+        "The Dutch",
+        "The British"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pumpernickel is a dark, dense bread made from which grain?",
+      "options": [
+        "Rye",
+        "Oats",
+        "Buckwheat",
+        "Millet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pumpernickel, pretzel and stollen would all feel at home in which country's bakeries?",
+      "options": [
+        "Germany",
+        "Sweden",
+        "Poland",
+        "Belgium"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pretzels owe their dark, shiny crust to a dip in what before baking?",
+      "options": [
+        "An alkaline solution",
+        "Sugar syrup",
+        "Malt vinegar",
+        "Dark beer"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Irish soda bread skips yeast. What makes it rise?",
+      "options": [
+        "Baking soda and buttermilk",
+        "Beer and sugar",
+        "Whipped egg whites",
+        "Potato starch and honey"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Brioche is richer than normal bread. Which two things make it so?",
+      "options": [
+        "Butter and eggs",
+        "Cheese and olive oil",
+        "Milk and honey",
+        "Lard and sugar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The famous cake quote pinned on Marie Antoinette used which bread in the original French?",
+      "options": [
+        "Brioche",
+        "Baguette",
+        "Croissant",
+        "Madeleine"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "If a loaf is brown, it must be made from whole wheat.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the bread that is not a flatbread.",
+      "options": [
+        "Challah",
+        "Lavash",
+        "Tortilla",
+        "Naan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Challah is easy to spot on a table. What is its classic shape?",
+      "options": [
+        "A braid",
+        "A ring",
+        "A crescent",
+        "A cone"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lavash is baked by slapping it on the wall of a clay oven. Which Indian oven works the same way?",
+      "options": [
+        "Tandoor",
+        "Chulha",
+        "Sigri",
+        "Angeethi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Simit, sold from red carts, is a sesame bread ring from which country?",
+      "options": [
+        "Turkey",
+        "Greece",
+        "Russia",
+        "Iran"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kashmir's girda and Iran's sangak are breads. What is sangak baked on?",
+      "options": [
+        "Hot pebbles",
+        "Wet sand",
+        "Banana leaves",
+        "A steel wire"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Arepas, stuffed maize cakes, are loved in Venezuela and which neighbour?",
+      "options": [
+        "Colombia",
+        "Argentina",
+        "Chile",
+        "Peru"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Garlic, butter and a toasted loaf make garlic bread. Which Italian starter inspired it?",
+      "options": [
+        "Bruschetta",
+        "Carpaccio",
+        "Caprese",
+        "Antipasto"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bruschetta is really the name of what?",
+      "options": [
+        "The toasted bread",
+        "The chopped tomato",
+        "The basil oil",
+        "The serving board"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How do Italians say the ch in bruschetta?",
+      "options": [
+        "As a hard k",
+        "As in cheese",
+        "As in shoe",
+        "It is silent"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hot cross buns appear in bakeries around which festival?",
+      "options": [
+        "Easter",
+        "Christmas",
+        "Halloween",
+        "Diwali"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Panettone, the tall fluffy one with raisins, is a Christmas gift from which Italian city?",
+      "options": [
+        "Milan",
+        "Rome",
+        "Naples",
+        "Turin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Brazil's pao de queijo is chewy because it uses which flour?",
+      "options": [
+        "Tapioca",
+        "Wheat",
+        "Chickpea",
+        "Rice"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pao de queijo, Goan pao and Mumbai pav. What links the names?",
+      "options": [
+        "All use the Portuguese word for bread",
+        "All mean cheese in Spanish",
+        "All are named after a baker",
+        "All mean soft in Konkani"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Japan's shokupan is a very soft what?",
+      "options": [
+        "Milk bread loaf",
+        "Steamed pork bun",
+        "Rice cracker",
+        "Red bean doughnut"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Melon pan, the Japanese bakery favourite, is named melon because of what?",
+      "options": [
+        "Its look",
+        "Its flavour",
+        "Its filling",
+        "Its inventor"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bao buns stay white and fluffy because they are cooked how?",
+      "options": [
+        "Steamed",
+        "Baked",
+        "Fried",
+        "Grilled"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "French toast in Britain once had a chivalrous nickname. Which one?",
+      "options": [
+        "Poor knights of Windsor",
+        "Lords of Lancaster",
+        "Squires of Surrey",
+        "Dukes of Dover"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Crouton, crostini and rusk are all what?",
+      "options": [
+        "Crisped bread",
+        "Soft cheeses",
+        "Cold soups",
+        "Filled pastries"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these breads by thickness, thinnest first",
+      "items": [
+        "Rumali roti",
+        "Pita",
+        "Focaccia",
+        "Panettone"
+      ],
+      "level": "medium",
+      "labels": [
+        "Thinnest",
+        "Tallest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Baker's yeast is a living fungus.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these are Italian breads. Which one is a pasta?",
+      "options": [
+        "Cavatelli",
+        "Ciabatta",
+        "Piadina",
+        "Focaccia"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Teriyaki chicken shines because its sauce contains plenty of what?",
+      "options": [
+        "Sugar",
+        "Butter",
+        "Egg yolk",
+        "Tomato"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ponzu wakes up Japanese food with soy sauce and what?",
+      "options": [
+        "Citrus juice",
+        "Sesame paste",
+        "Chilli oil",
+        "Coconut milk"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Real balsamic vinegar starts with the juice of what?",
+      "options": [
+        "Grapes",
+        "Plums",
+        "Figs",
+        "Apples"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Traditional balsamic vinegar belongs to Reggio Emilia and which other Italian city?",
+      "options": [
+        "Modena",
+        "Florence",
+        "Verona",
+        "Siena"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tartare sauce usually turns up next to which food?",
+      "options": [
+        "Fried fish",
+        "Roast lamb",
+        "Boiled rice",
+        "Pancakes"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mint sauce is the British partner for which roast?",
+      "options": [
+        "Lamb",
+        "Beef",
+        "Turkey",
+        "Pork"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tabasco is named after a state in which country?",
+      "options": [
+        "Mexico",
+        "Spain",
+        "Brazil",
+        "United States"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Peanuts, coconut milk and spices. Which skewers does this Indonesian sauce go with?",
+      "options": [
+        "Satay",
+        "Souvlaki",
+        "Yakitori",
+        "Kofta"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Peanuts are nuts, in the strict botanical sense.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dijon mustard is named after a city in which country?",
+      "options": [
+        "France",
+        "Switzerland",
+        "Belgium",
+        "Germany"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cumberland, Worcestershire and HP all sound English. What are they?",
+      "options": [
+        "Sauces",
+        "Sausages",
+        "Cheeses",
+        "Pies"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The HP in HP Sauce stands for what?",
+      "options": [
+        "Houses of Parliament",
+        "Hot Pepper",
+        "Hyde Park",
+        "Home Pickle"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Aioli translates as which two ingredients?",
+      "options": [
+        "Garlic and oil",
+        "Egg and lemon",
+        "Salt and butter",
+        "Herbs and vinegar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vietnamese spring rolls would feel lonely without nuoc cham. What is its key ingredient?",
+      "options": [
+        "Fish sauce",
+        "Peanut butter",
+        "Black vinegar",
+        "Tomato puree"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ajvar, the red spread of the Balkans, is mostly what?",
+      "options": [
+        "Roasted red peppers",
+        "Sun dried tomatoes",
+        "Beetroot and dill",
+        "Pomegranate molasses"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these sauces contains no tomato?",
+      "options": [
+        "Alfredo",
+        "Marinara",
+        "Arrabbiata",
+        "Puttanesca"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Arrabbiata means angry in Italian. What makes the sauce angry?",
+      "options": [
+        "Chilli",
+        "Garlic",
+        "Vinegar",
+        "Black olives"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vodka sauce for pasta is usually which colour?",
+      "options": [
+        "Orange pink",
+        "Bright green",
+        "Pure white",
+        "Deep brown"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cranberry sauce lands beside the turkey at which American feast?",
+      "options": [
+        "Thanksgiving",
+        "Independence Day",
+        "Halloween",
+        "Labor Day"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Soy sauce, fish sauce, parmesan and mushrooms share which taste?",
+      "options": [
+        "Umami",
+        "Sourness",
+        "Bitterness",
+        "Sweetness"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Japanese chemist identified umami while studying which broth ingredient?",
+      "options": [
+        "Kelp",
+        "Dried shrimp",
+        "Soybean",
+        "Ginger"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dashi, the backbone of miso soup, is usually made from kelp and what?",
+      "options": [
+        "Dried bonito flakes",
+        "Chicken bones",
+        "Pickled plums",
+        "Roasted barley"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tofu is made by curdling which liquid?",
+      "options": [
+        "Soy milk",
+        "Coconut milk",
+        "Rice water",
+        "Almond milk"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tofu and paneer look like twins. How are they made alike?",
+      "options": [
+        "Both are curdled and pressed",
+        "Both are aged in caves",
+        "Both are fermented in jars",
+        "Both are baked in trays"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tempeh, the firm soybean cake, was first made on which island?",
+      "options": [
+        "Java",
+        "Okinawa",
+        "Taiwan",
+        "Luzon"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Natto divides Japan. Sticky, stringy and smelly, it is made of what?",
+      "options": [
+        "Fermented soybeans",
+        "Pickled radish",
+        "Dried squid",
+        "Aged rice"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the one that is not a fermented food.",
+      "options": [
+        "Guacamole",
+        "Kimchi",
+        "Miso",
+        "Sauerkraut"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sauerkraut is which vegetable, sliced and fermented?",
+      "options": [
+        "Cabbage",
+        "Turnip",
+        "Onion",
+        "Cucumber"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kombucha is a fizzy drink that starts life as what?",
+      "options": [
+        "Sweet tea",
+        "Apple juice",
+        "Rice milk",
+        "Black coffee"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Surstromming is so smelly that people open the tin outdoors. What is inside?",
+      "options": [
+        "Fermented herring",
+        "Aged goat cheese",
+        "Pickled eggs",
+        "Cured shark"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Surstromming is a proud, pungent speciality of which country?",
+      "options": [
+        "Sweden",
+        "Iceland",
+        "Finland",
+        "Russia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Durian is banned in many hotels and trains across South East Asia because of its what?",
+      "options": [
+        "Smell",
+        "Thorns",
+        "Sticky juice",
+        "Loud crack"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "China's century eggs are actually how old when eaten?",
+      "options": [
+        "Weeks or months",
+        "About a year",
+        "Around ten years",
+        "Close to a hundred"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bird's nest soup is made with the nests of swiftlets. What are they built from?",
+      "options": [
+        "Saliva",
+        "Seaweed",
+        "Bamboo fibre",
+        "Silk threads"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Escargots a la Bourguignonne come in garlic butter. What are they?",
+      "options": [
+        "Snails",
+        "Mussels",
+        "Frogs' legs",
+        "Oysters"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Caviar comes from which fish?",
+      "options": [
+        "Sturgeon",
+        "Salmon",
+        "Tuna",
+        "Cod"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Saffron, the world's priciest spice, is which part of a flower?",
+      "options": [
+        "The stigma",
+        "The petal",
+        "The root",
+        "The seed"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Foods cooked with squid ink turn what colour?",
+      "options": [
+        "Black",
+        "Red",
+        "Green",
+        "Yellow"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sweetbreads on a menu are what?",
+      "options": [
+        "Organ meat",
+        "Sugary buns",
+        "Candied fruit",
+        "Honey biscuits"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Glass noodles turn see-through once cooked. What are they often made from?",
+      "options": [
+        "Mung bean starch",
+        "Durum wheat",
+        "Egg and flour",
+        "Oat bran"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Singapore noodles, yellow with curry powder, are most closely tied to which city's cooks?",
+      "options": [
+        "Hong Kong",
+        "Singapore",
+        "Kuala Lumpur",
+        "Jakarta"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "German chocolate cake is named after what?",
+      "options": [
+        "A man called German",
+        "The country Germany",
+        "A German bakery",
+        "A German chocolate town"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Black Forest cake traditionally gets a splash of kirsch. Which fruit is kirsch made from?",
+      "options": [
+        "Cherry",
+        "Raspberry",
+        "Blackcurrant",
+        "Plum"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Yorkshire pudding is normally eaten with what?",
+      "options": [
+        "Roast beef and gravy",
+        "Custard and jam",
+        "Ice cream and syrup",
+        "Cheese and crackers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tapioca pearls and sabudana both come mainly from which plant?",
+      "options": [
+        "Cassava",
+        "Lotus",
+        "Sweet potato",
+        "Yam"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cassava feeds millions in Africa and Kerala, but where was it first farmed?",
+      "options": [
+        "South America",
+        "West Africa",
+        "South India",
+        "Indonesia"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Baked Alaska pulls off a neat trick. What stays frozen inside the hot meringue?",
+      "options": [
+        "Ice cream",
+        "Custard",
+        "Fruit jelly",
+        "Whipped butter"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kulfi and gelato differ from soft serve in one way. What do both have less of?",
+      "options": [
+        "Air",
+        "Milk",
+        "Sugar",
+        "Flavour"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tea, chai and te trace back to words from which country?",
+      "options": [
+        "China",
+        "India",
+        "Japan",
+        "Sri Lanka"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Masala chai took off after which group pushed tea drinking across India?",
+      "options": [
+        "The British tea trade",
+        "The Mughal court",
+        "Portuguese sailors",
+        "Chinese merchants"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these by when they reached the Indian kitchen",
+      "items": [
+        "Black pepper",
+        "Potato",
+        "Instant noodles"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rajma is a North Indian Sunday ritual. Which part of the world did kidney beans come from?",
+      "options": [
+        "The Americas",
+        "Central Asia",
+        "East Africa",
+        "The Middle East"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the one that did not come from the Americas.",
+      "options": [
+        "Aubergine",
+        "Potato",
+        "Chilli",
+        "Maize"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sugar crystals from cane were first made on a large scale in which country?",
+      "options": [
+        "India",
+        "Brazil",
+        "Egypt",
+        "Cuba"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The English words candy and khand share a root.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sandwich, praline and Earl Grey tea. What links their names?",
+      "options": [
+        "All are named after people",
+        "All are named after towns",
+        "All are named after ships",
+        "All are named after kings"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A French chef says mise en place. What should be ready?",
+      "options": [
+        "Every ingredient, prepped",
+        "The guest list",
+        "The dining table flowers",
+        "The final bill"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Umeboshi can sit in a Japanese lunchbox like a red sun. What is it?",
+      "options": [
+        "A pickled plum",
+        "A cherry tomato",
+        "A dried chilli",
+        "A beetroot ball"
+      ],
+      "level": "medium"
+    }
+  ]
+}

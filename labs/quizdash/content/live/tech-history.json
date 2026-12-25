@@ -1,0 +1,4204 @@
+{
+  "id": "tech-history",
+  "title": "Computers and the internet",
+  "category": "Tech",
+  "color": "#8f7bff",
+  "intro": "From screeching dial-up to the first website, relive how computers took over our lives.",
+  "examples": [
+    [
+      "What does PC stand for?",
+      "Personal computer"
+    ],
+    [
+      "Which key makes the longest gap on a keyboard?",
+      "Space bar"
+    ],
+    [
+      "Which company makes the Excel spreadsheet?",
+      "Microsoft"
+    ]
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/History_of_the_Internet",
+    "https://en.wikipedia.org/wiki/Microsoft_Windows_version_history",
+    "https://home.cern/science/computing/birth-web",
+    "https://en.wikipedia.org/wiki/History_of_personal_computers"
+  ],
+  "keywords": [
+    "computer",
+    "internet",
+    "windows",
+    "browser",
+    "email",
+    "retro tech"
+  ],
+  "cover": "art/tech-history.webp",
+  "credit": "Desktop computer (Fluent Emoji 3D) by Microsoft Corporation (MIT)",
+  "questions": [
+    {
+      "kind": "choice",
+      "prompt": "Rolling green hills under a blue sky. Which Windows made this wallpaper famous?",
+      "options": [
+        "Windows XP",
+        "Windows 98",
+        "Windows 7",
+        "Windows Me"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Save icon in most apps is a drawing of which real object?",
+      "options": [
+        "Floppy disk",
+        "Memory card",
+        "Printer cartridge",
+        "Zip drive"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tim Berners-Lee built the World Wide Web while working where?",
+      "options": [
+        "CERN",
+        "NASA",
+        "MIT",
+        "Bell Labs"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first web browser shared its name with the web itself. What was it called?",
+      "options": [
+        "WorldWideWeb",
+        "Mosaic",
+        "Netscape",
+        "Gopher"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the one that was never a Windows version.",
+      "options": [
+        "Ubuntu",
+        "Vista",
+        "Me",
+        "XP"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The @ sign entered email addresses thanks to which engineer?",
+      "options": [
+        "Ray Tomlinson",
+        "Vint Cerf",
+        "Jon Postel",
+        "Marc Andreessen"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A blue 'e' with a ring around it opened the internet for millions. Name the browser.",
+      "options": [
+        "Internet Explorer",
+        "Netscape Navigator",
+        "Opera",
+        "Safari"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these Windows versions, oldest first",
+      "items": [
+        "Windows 3.1",
+        "Windows 95",
+        "Windows XP",
+        "Windows Vista"
+      ],
+      "level": "hard",
+      "labels": [
+        "Oldest",
+        "Newest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Start button first appeared in Windows 3.1.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On old Windows PCs, which drive letter usually meant the floppy disk?",
+      "options": [
+        "A:",
+        "C:",
+        "D:",
+        "E:"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which song did Microsoft license for the Windows 95 launch campaign?",
+      "options": [
+        "Start Me Up",
+        "Satisfaction",
+        "Beautiful Day",
+        "We Will Rock You"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Brian Eno composed the startup sound for which Windows?",
+      "options": [
+        "Windows 95",
+        "Windows XP",
+        "Windows 3.1",
+        "Windows 2000"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "PARAM, India's homegrown supercomputer series, was built in which city?",
+      "options": [
+        "Pune",
+        "Hyderabad",
+        "Bengaluru",
+        "Chennai"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Beeps, screeches, then a hiss. What was your home PC doing?",
+      "options": [
+        "Connecting by dial-up",
+        "Defragmenting the disk",
+        "Scanning a photo",
+        "Formatting a floppy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What were the first two letters ever sent over ARPANET?",
+      "options": [
+        "LO",
+        "HI",
+        "OK",
+        "IT"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Firefox is made by which organisation?",
+      "options": [
+        "Mozilla",
+        "Google",
+        "Opera",
+        "Apple"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before it was called Firefox, the browser was named after which mythical bird?",
+      "options": [
+        "Phoenix",
+        "Griffin",
+        "Pegasus",
+        "Garuda"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In email, what does CC stand for?",
+      "options": [
+        "Carbon copy",
+        "Common contact",
+        "Client copy",
+        "Combined chain"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The world's first website lived on a computer made by which company?",
+      "options": [
+        "NeXT",
+        "IBM",
+        "Sun",
+        "Compaq"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first website was mainly about what?",
+      "options": [
+        "The Web project itself",
+        "Weather reports",
+        "University admissions",
+        "Stock prices"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Clippy, the over-eager Office assistant, was shaped like what?",
+      "options": [
+        "A paperclip",
+        "A stapler",
+        "A pushpin",
+        "A pencil"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Besides Clippy, Microsoft Office offered a helper dog. What was his name?",
+      "options": [
+        "Rocky",
+        "Buddy",
+        "Max",
+        "Spot"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rover the dog helped you search files in which Windows?",
+      "options": [
+        "Windows XP",
+        "Windows 98",
+        "Windows 7",
+        "Windows 3.1"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before Google took over, which search engine had a butler as its mascot?",
+      "options": [
+        "Ask Jeeves",
+        "AltaVista",
+        "Lycos",
+        "Excite"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 1.44 MB floppy most Indian school labs used measured how many inches across?",
+      "options": [
+        "3.5",
+        "5.25",
+        "8",
+        "2.5"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The earliest IBM floppy disks were bigger than the later ones. How wide were they?",
+      "options": [
+        "8 inches",
+        "5.25 inches",
+        "10 inches",
+        "3.5 inches"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Six women were the first programmers of which 1940s American computing giant?",
+      "options": [
+        "ENIAC",
+        "Colossus",
+        "UNIVAC",
+        "EDSAC"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "She helped create COBOL and served in the US Navy. Who is she?",
+      "options": [
+        "Grace Hopper",
+        "Ada Lovelace",
+        "Margaret Hamilton",
+        "Radia Perlman"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ada Lovelace wrote notes on a machine designed by whom?",
+      "options": [
+        "Charles Babbage",
+        "Alan Turing",
+        "Blaise Pascal",
+        "George Boole"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 1947, engineers taped a real insect into a computer logbook. What was it?",
+      "options": [
+        "A moth",
+        "A cockroach",
+        "A spider",
+        "A beetle"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cracking Enigma, a 1936 paper on computability, and a famous test. Who links them?",
+      "options": [
+        "Alan Turing",
+        "John von Neumann",
+        "Claude Shannon",
+        "Konrad Zuse"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Microsoft's two founders were childhood friends. Bill Gates and who else?",
+      "options": [
+        "Paul Allen",
+        "Steve Ballmer",
+        "Steve Wozniak",
+        "Larry Ellison"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Macintosh computer borrowed its name from a type of what?",
+      "options": [
+        "Apple",
+        "Raincoat",
+        "Pasta",
+        "Whale"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which computer before the Macintosh was Apple's first with a graphical interface?",
+      "options": [
+        "Lisa",
+        "Apple II",
+        "Newton",
+        "Apple I"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apple's famous '1984' ad, aired at the Super Bowl, was directed by whom?",
+      "options": [
+        "Ridley Scott",
+        "Steven Spielberg",
+        "James Cameron",
+        "David Fincher"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "That black screen with a blinking cursor ran DOS. What is DOS short for?",
+      "options": [
+        "Disk Operating System",
+        "Data Output Service",
+        "Digital Office Suite",
+        "Direct Online System"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What appeared when you clicked Start on the first release of Windows 8?",
+      "options": [
+        "A full screen of tiles",
+        "A small round menu",
+        "A blank desktop",
+        "A search dog"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which number did Microsoft skip between two Windows versions?",
+      "options": [
+        "9",
+        "6",
+        "8",
+        "5"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Glassy window borders arrived in Vista under what name?",
+      "options": [
+        "Aero",
+        "Luna",
+        "Metro",
+        "Fluent"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Luna was the default blue-and-green look of which Windows?",
+      "options": [
+        "Windows XP",
+        "Windows Vista",
+        "Windows 7",
+        "Windows Me"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Windows 1.0 ran on top of MS-DOS.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The dreaded crash screen of older Windows is nicknamed the 'Screen of Death' in which colour?",
+      "options": [
+        "Blue",
+        "Red",
+        "Black",
+        "Green"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which browser did Netscape fight in the famous 1990s 'browser war'?",
+      "options": [
+        "Internet Explorer",
+        "Google Chrome",
+        "Firefox",
+        "Safari"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Marc Andreessen co-created which early browser before starting Netscape?",
+      "options": [
+        "Mosaic",
+        "Lynx",
+        "Opera",
+        "Konqueror"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Netscape's page-loading logo showed a big letter N and what streaking past?",
+      "options": [
+        "Meteors",
+        "Aeroplanes",
+        "Fish",
+        "Birds"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these browsers by first release",
+      "items": [
+        "Mosaic",
+        "Internet Explorer",
+        "Firefox",
+        "Chrome"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which browser comes built into every Mac and iPhone?",
+      "options": [
+        "Safari",
+        "Chrome",
+        "Edge",
+        "Opera"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Opera, the browser, comes from which country?",
+      "options": [
+        "Norway",
+        "Sweden",
+        "Finland",
+        "Italy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "JavaScript is simply a lighter version of Java.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Brendan Eich famously made the first version of JavaScript in about how long?",
+      "options": [
+        "10 days",
+        "10 weeks",
+        "10 months",
+        "10 hours"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these mainly decides how a page looks?",
+      "options": [
+        "CSS",
+        "HTTP",
+        "HTML",
+        "FTP"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does the first H in HTML stand for?",
+      "options": [
+        "Hyper",
+        "Host",
+        "Header",
+        "High"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "WWW at the start of an address stands for World Wide what?",
+      "options": [
+        "Web",
+        "Wire",
+        "Way",
+        "Work"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first dot-com domain ever registered belonged to a computer maker. Which?",
+      "options": [
+        "Symbolics",
+        "IBM",
+        "Xerox",
+        "Intel"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Web addresses ending .in belong to India. Which place owns .ai?",
+      "options": [
+        "Anguilla",
+        "Aruba",
+        "Albania",
+        "Antigua and Barbuda"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Twitch.tv uses .tv, a country code. Whose?",
+      "options": [
+        "Tuvalu",
+        "Tonga",
+        "Vanuatu",
+        "Turkey"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's public internet arrived on 15 August of which year?",
+      "options": [
+        "1995",
+        "1985",
+        "1991",
+        "2001"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which state-owned company sold India's first public internet connections?",
+      "options": [
+        "VSNL",
+        "MTNL",
+        "BHEL",
+        "Doordarshan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rediffmail grew out of a news portal based in which Indian city?",
+      "options": [
+        "Mumbai",
+        "Delhi",
+        "Pune",
+        "Kolkata"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The capitals in the original spelling HoTMaiL spelled out what?",
+      "options": [
+        "HTML",
+        "HTTP",
+        "MAIL",
+        "HTM"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Paying by the hour to check email in a tiny wooden cabin. Where were you?",
+      "options": [
+        "Cyber cafe",
+        "PCO booth",
+        "Post office",
+        "Video parlour"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gmail opened on 1 April 2004, so many people assumed it was what?",
+      "options": [
+        "A prank",
+        "A virus",
+        "A game",
+        "A chain letter"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How much free storage did Gmail famously offer at launch?",
+      "options": [
+        "1 GB",
+        "100 MB",
+        "10 GB",
+        "25 MB"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "When Gmail was new, how did most people get an account?",
+      "options": [
+        "By invitation",
+        "By paying a fee",
+        "With a college ID",
+        "Through a mobile SIM"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Unwanted email is called spam thanks to a comedy sketch by which group?",
+      "options": [
+        "Monty Python",
+        "The Three Stooges",
+        "The Goons",
+        "Laurel and Hardy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The very first computer mouse, built in the 1960s, had a body made of what?",
+      "options": [
+        "Wood",
+        "Rubber",
+        "Glass",
+        "Brass"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Douglas Engelbart's 1968 show of the mouse, video calls and hypertext got what nickname?",
+      "options": [
+        "Mother of All Demos",
+        "The Big Bang",
+        "The First Click",
+        "Demo Day Zero"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Linux is named after its creator. What is his first name?",
+      "options": [
+        "Linus",
+        "Lionel",
+        "Lucas",
+        "Leonard"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Linus Torvalds began Linux as a student in which city?",
+      "options": [
+        "Helsinki",
+        "Stockholm",
+        "Oslo",
+        "Copenhagen"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Unix was born at which research lab?",
+      "options": [
+        "Bell Labs",
+        "Xerox PARC",
+        "CERN",
+        "IBM Research"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which lab inspired Steve Jobs with its windows, icons and mouse in 1979?",
+      "options": [
+        "Xerox PARC",
+        "Bell Labs",
+        "IBM Watson",
+        "HP Labs"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What kind of flag did Apple's rebellious Mac team fly over its building?",
+      "options": [
+        "Pirate",
+        "Rainbow",
+        "Rocket",
+        "Lion"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which IBM computer beat Garry Kasparov in their 1997 match?",
+      "options": [
+        "Deep Blue",
+        "Watson",
+        "Big Blue",
+        "AlphaGo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "IBM's 1981 PC used a processor from which company?",
+      "options": [
+        "Intel",
+        "Motorola",
+        "AMD",
+        "Texas Instruments"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Moore's Law is about the number of what on a chip?",
+      "options": [
+        "Transistors",
+        "Pins",
+        "Fans",
+        "Batteries"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vacuum tubes in early computers were replaced by which tiny switch?",
+      "options": [
+        "Transistor",
+        "Capacitor",
+        "Resistor",
+        "Diode"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Computers like ENIAC filled a whole room.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Punched cards ran weaving looms before computers. Which loom made them famous?",
+      "options": [
+        "Jacquard loom",
+        "Spinning jenny",
+        "Power loom",
+        "Charkha"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many bits make one byte?",
+      "options": [
+        "8",
+        "4",
+        "10",
+        "16"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Half a byte, four bits, has a cute name. What is it?",
+      "options": [
+        "Nibble",
+        "Crumb",
+        "Morsel",
+        "Snack"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these by size, smallest first",
+      "items": [
+        "Bit",
+        "Byte",
+        "Kilobyte",
+        "Megabyte",
+        "Gigabyte"
+      ],
+      "level": "easy",
+      "labels": [
+        "Smallest",
+        "Largest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Solitaire was included in Windows partly to teach people which skill?",
+      "options": [
+        "Drag and drop",
+        "Touch typing",
+        "Right-clicking",
+        "Copy and paste"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Click a grey square, see a number, fear the next click. Which Windows game?",
+      "options": [
+        "Minesweeper",
+        "FreeCell",
+        "Hearts",
+        "Solitaire"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which pre-installed Windows game hurled a silver ball around a space-themed table?",
+      "options": [
+        "3D Pinball",
+        "Chip's Challenge",
+        "Purble Place",
+        "InkBall"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which simple Windows app launched a thousand wobbly childhood drawings?",
+      "options": [
+        "Paint",
+        "Notepad",
+        "WordPad",
+        "Publisher"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The email virus ILOVEYOU spread around the world in which year?",
+      "options": [
+        "2000",
+        "1995",
+        "2004",
+        "2008"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The ILOVEYOU email virus came from which country?",
+      "options": [
+        "Philippines",
+        "Russia",
+        "Indonesia",
+        "Romania"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Creeper program of the early 1970s teased: I'm the creeper, catch me if you ___",
+      "options": [
+        "can",
+        "dare",
+        "will",
+        "wish"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Redmond, home of Microsoft, sits just outside which big city?",
+      "options": [
+        "Seattle",
+        "San Francisco",
+        "New York",
+        "Austin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A scanner was plugged into Windows 98 live on stage beside Bill Gates. Then what?",
+      "options": [
+        "It crashed",
+        "It caught fire",
+        "The lights went out",
+        "The mouse died"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Windows arrived in 2009 and won back users annoyed by Vista?",
+      "options": [
+        "Windows 7",
+        "Windows 8",
+        "Windows 10",
+        "Windows XP"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Marc Andreessen's Netscape also gave websites which small files that remember you?",
+      "options": [
+        "Cookies",
+        "Crumbs",
+        "Tokens",
+        "Stamps"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Office helper Clippy often popped up when you began typing what?",
+      "options": [
+        "A letter",
+        "A sum",
+        "A password",
+        "A web address"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which came to PCs first?",
+      "options": [
+        "Floppy disk",
+        "CD-ROM",
+        "DVD",
+        "USB pen drive"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A 3.5-inch floppy had a small sliding tab in one corner. What did it do?",
+      "options": [
+        "Blocked writing",
+        "Ejected the disk",
+        "Doubled the storage",
+        "Showed free space"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 3.5-inch floppy was developed by which company?",
+      "options": [
+        "Sony",
+        "IBM",
+        "Philips",
+        "Toshiba"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which computer shocked buyers in 1998 by dropping the floppy drive?",
+      "options": [
+        "iMac G3",
+        "Power Mac G4",
+        "ThinkPad",
+        "Compaq Presario"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bondi Blue, see-through and shaped like an egg. Which computer?",
+      "options": [
+        "iMac G3",
+        "iBook G4",
+        "Macintosh Plus",
+        "Apple III"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Internet Explorer was replaced in Windows 10 by which browser?",
+      "options": [
+        "Edge",
+        "Chrome",
+        "Brave",
+        "Safari"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Microsoft retired the Internet Explorer 11 desktop app for most users in which year?",
+      "options": [
+        "2022",
+        "2012",
+        "2015",
+        "2018"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which browser did Google launch in 2008, explained with a comic book?",
+      "options": [
+        "Chrome",
+        "Firefox",
+        "Maxthon",
+        "Flock"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before Chrome's own engine Blink, which engine did it share with Safari?",
+      "options": [
+        "WebKit",
+        "Gecko",
+        "Trident",
+        "Presto"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "BCC in an email hides what from the others?",
+      "options": [
+        "That person's address",
+        "The subject line",
+        "The attachment",
+        "The time it was sent"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The @ symbol was picked for email largely because it was what?",
+      "options": [
+        "Rarely used in names",
+        "The newest key",
+        "A lucky sign",
+        "Shaped like a mailbox"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "ARPANET grew out of an agency of which US department?",
+      "options": [
+        "Defense",
+        "Education",
+        "Energy",
+        "Commerce"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "ARPANET's first message in 1969 went from UCLA to where?",
+      "options": [
+        "Stanford",
+        "MIT",
+        "Harvard",
+        "Berkeley"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vint Cerf and Bob Kahn are celebrated for designing which internet basics?",
+      "options": [
+        "TCP/IP",
+        "HTML",
+        "SMTP",
+        "Bluetooth"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which system turns a name like irctc.co.in into a numeric address?",
+      "options": [
+        "DNS",
+        "USB",
+        "GPS",
+        "RAM"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Error 404 tells you what?",
+      "options": [
+        "Page not found",
+        "Wrong password",
+        "Server on fire",
+        "No internet"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The HTTP status code 418 is a joke. What does it say the server is?",
+      "options": [
+        "A teapot",
+        "A toaster",
+        "A potato",
+        "A typewriter"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A camera at Cambridge University became the first webcam by watching what?",
+      "options": [
+        "A coffee pot",
+        "A fish tank",
+        "A car park",
+        "A printer"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A parody pop group from CERN starred in an early Web photo. Les Horribles what?",
+      "options": [
+        "Cernettes",
+        "Protons",
+        "Atomettes",
+        "Browsers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "CERN put the Web's software in the public domain, letting anyone use it free.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tim Berners-Lee's boss wrote what on his 1989 web proposal?",
+      "options": [
+        "Vague but exciting",
+        "Great, build it now",
+        "Too expensive",
+        "Ask me next year"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which bit did Tim Berners-Lee later admit was unnecessary in web addresses?",
+      "options": [
+        "The double slash",
+        "The dot",
+        "The letter h",
+        "The colon"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which older menu-based internet system, named after a burrowing animal, lost to the Web?",
+      "options": [
+        "Gopher",
+        "Badger",
+        "Mole",
+        "Ferret"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Archie, often called the first internet search engine, looked for what?",
+      "options": [
+        "FTP files",
+        "Photos",
+        "Songs",
+        "Phone numbers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "David Filo and Jerry Yang started which web directory at Stanford?",
+      "options": [
+        "Yahoo!",
+        "Google",
+        "Excite",
+        "Infoseek"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Google began life with which back-scratching name?",
+      "options": [
+        "BackRub",
+        "PageTurn",
+        "LinkUp",
+        "WebCrawler"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "ICQ, MSN and Yahoo were all loved for which kind of app?",
+      "options": [
+        "Instant messengers",
+        "Photo editors",
+        "Music players",
+        "Antivirus tools"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Orkut, once India's favourite social network, was run by which company?",
+      "options": [
+        "Google",
+        "Yahoo",
+        "Microsoft",
+        "Rediff"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did friends write on your Orkut page?",
+      "options": [
+        "Scraps",
+        "Pokes",
+        "Tweets",
+        "Nudges"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which free service gave 1990s fans homepages in themed 'neighbourhoods'?",
+      "options": [
+        "GeoCities",
+        "MySpace",
+        "Tripod",
+        "Blogger"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these websites by launch",
+      "items": [
+        "Yahoo!",
+        "Google",
+        "Wikipedia",
+        "YouTube"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first YouTube video, Me at the zoo, shows which animals?",
+      "options": [
+        "Elephants",
+        "Tigers",
+        "Pandas",
+        "Giraffes"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A tiny turtle draws lines when you type FD and RT. Which school language?",
+      "options": [
+        "LOGO",
+        "BASIC",
+        "Pascal",
+        "COBOL"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "10 PRINT HELLO, 20 GOTO 10. Which beginner language is this?",
+      "options": [
+        "BASIC",
+        "C",
+        "Python",
+        "Java"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The B in BASIC stands for which word?",
+      "options": [
+        "Beginner's",
+        "Binary",
+        "Business",
+        "Bell"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The C language was created mainly by whom?",
+      "options": [
+        "Dennis Ritchie",
+        "Bjarne Stroustrup",
+        "James Gosling",
+        "Guido van Rossum"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Python the language is named after the snake.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Java was originally given which tree-inspired name?",
+      "options": [
+        "Oak",
+        "Pine",
+        "Banyan",
+        "Maple"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who led the building of India's first PARAM supercomputer?",
+      "options": [
+        "Vijay Bhatkar",
+        "Sam Pitroda",
+        "F. C. Kohli",
+        "Raj Reddy"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "India's first digital computer, a HEC-2M, was installed in the 1950s at an institute in which city?",
+      "options": [
+        "Kolkata",
+        "Mumbai",
+        "Bengaluru",
+        "Kanpur"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "TIFRAC, an early computer designed in India, was built in which city?",
+      "options": [
+        "Mumbai",
+        "New Delhi",
+        "Hyderabad",
+        "Chennai"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Low-cost, handheld and from Bengaluru: which early 2000s Indian computer?",
+      "options": [
+        "Simputer",
+        "Aakash",
+        "PARAM",
+        "Amiga"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ajay Bhatt, an Indian-American engineer, is best known for work on which connector?",
+      "options": [
+        "USB",
+        "HDMI",
+        "VGA",
+        "Ethernet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pentium chip pioneer Vinod Dham worked at which company when it launched?",
+      "options": [
+        "Intel",
+        "AMD",
+        "IBM",
+        "Cyrix"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Intel's catchy sticker on PCs said Intel what?",
+      "options": [
+        "Inside",
+        "Powered",
+        "Ready",
+        "Core"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vinod Khosla co-founded which Silicon Valley computer company?",
+      "options": [
+        "Sun Microsystems",
+        "Silicon Graphics",
+        "Oracle",
+        "Cisco"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Sun Microsystems, the word SUN came from which university's network?",
+      "options": [
+        "Stanford",
+        "Sussex",
+        "Syracuse",
+        "Seoul"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two Steves started Apple. Jobs was one; who was the other?",
+      "options": [
+        "Wozniak",
+        "Ballmer",
+        "Case",
+        "Chen"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Apple I came without which part, so owners often built their own from wood?",
+      "options": [
+        "A case",
+        "A processor",
+        "Memory chips",
+        "A circuit board"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 1975 kit computer inspired Gates and Allen to start Microsoft?",
+      "options": [
+        "Altair 8800",
+        "Apple II",
+        "Commodore 64",
+        "ZX Spectrum"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before Windows or Word, Microsoft's first product was a version of what?",
+      "options": [
+        "BASIC",
+        "Windows",
+        "Word",
+        "MS-DOS"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In which city was Microsoft founded in 1975?",
+      "options": [
+        "Albuquerque",
+        "Seattle",
+        "Redmond",
+        "Palo Alto"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 1980s British home computer had rubbery keys and loaded games from cassettes?",
+      "options": [
+        "ZX Spectrum",
+        "Commodore 64",
+        "Amiga 500",
+        "Atari ST"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Commodore 64's 64 refers to what?",
+      "options": [
+        "Kilobytes of memory",
+        "Number of keys",
+        "Launch year",
+        "Screen colours"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these machines, oldest first",
+      "items": [
+        "ENIAC",
+        "Apple II",
+        "IBM PC",
+        "Macintosh"
+      ],
+      "level": "hard",
+      "labels": [
+        "Oldest",
+        "Newest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did the Macintosh say about itself at its 1984 unveiling?",
+      "options": [
+        "Hello, I'm Macintosh",
+        "Hello, world",
+        "Think different",
+        "Good morning, Steve"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What are the first words most new programmers print?",
+      "options": [
+        "Hello, World",
+        "Good Morning",
+        "Test 123",
+        "I Am Alive"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Susan Kare drew which well-loved parts of the early Mac?",
+      "options": [
+        "Its icons",
+        "Its adverts",
+        "Its keyboard",
+        "Its case"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A smiling computer greeted early Mac users at startup. What was shown when it failed?",
+      "options": [
+        "A sad Mac",
+        "A blue screen",
+        "A broken apple",
+        "A red cross"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mac OS X versions were first named after big cats. Which of these was one?",
+      "options": [
+        "Panther",
+        "Cobra",
+        "Falcon",
+        "Wolf"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Windows XP's XP comes from which word?",
+      "options": [
+        "Experience",
+        "Expert",
+        "Explorer",
+        "Express"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The hills in the famous Bliss wallpaper were photographed in which US state?",
+      "options": [
+        "California",
+        "Oregon",
+        "Texas",
+        "Montana"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The famous Bliss wallpaper of green hills was entirely computer-generated.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Windows first moved home users from the DOS line to the NT line?",
+      "options": [
+        "Windows XP",
+        "Windows 98",
+        "Windows Me",
+        "Windows 95"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which voice assistant came built into Windows 10?",
+      "options": [
+        "Cortana",
+        "Alexa",
+        "Siri",
+        "Bixby"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cortana is named after an AI character in which game series?",
+      "options": [
+        "Halo",
+        "Mass Effect",
+        "Portal",
+        "Half-Life"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 2015, the Start menu made its comeback in which Windows?",
+      "options": [
+        "Windows 10",
+        "Windows 8",
+        "Windows 11",
+        "Windows 7"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many coloured panes did the waving Windows flag of the 1990s have?",
+      "options": [
+        "Four",
+        "Two",
+        "Three",
+        "Six"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Windows 95 originally came with Google as its home page.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ctrl, Alt and which third key rescued a frozen PC?",
+      "options": [
+        "Delete",
+        "Shift",
+        "Tab",
+        "Enter"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "David Bradley, who created Ctrl+Alt+Del, worked for which company?",
+      "options": [
+        "IBM",
+        "Microsoft",
+        "Apple",
+        "Intel"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "No keyboard found! What did old PCs then absurdly tell you to do?",
+      "options": [
+        "Press F1 to continue",
+        "Plug it in",
+        "Say hello",
+        "Click here"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "My Computer, Recycle Bin, Briefcase: where did you see these icons?",
+      "options": [
+        "Windows desktop",
+        "Mac dock",
+        "Palm Pilot",
+        "Nokia menu"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On a classic Mac, deleted files went into the Trash. What was the Windows 95 name?",
+      "options": [
+        "Recycle Bin",
+        "Dustbin",
+        "Shredder",
+        "Junk Drawer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A brick maze, flying toasters and 3D pipes. What kind of software are these?",
+      "options": [
+        "Screensavers",
+        "Cursors",
+        "Ringtones",
+        "Wallpapers"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Flying Toasters came from which screensaver pack?",
+      "options": [
+        "After Dark",
+        "Night Owl",
+        "Dream Screen",
+        "Moonlight"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What problem were screensavers first made to prevent?",
+      "options": [
+        "Screen burn-in",
+        "Eye strain",
+        "Overheating",
+        "Data theft"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which operator mailed out so many free internet CDs that people made art from them?",
+      "options": [
+        "AOL",
+        "MSN",
+        "VSNL",
+        "CompuServe"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tom Hanks and Meg Ryan fell in love over email in which film?",
+      "options": [
+        "You've Got Mail",
+        "Sleepless in Seattle",
+        "Notting Hill",
+        "Jerry Maguire"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which came first in India?",
+      "options": [
+        "Public internet",
+        "3G mobile",
+        "UPI",
+        "JioFi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which emoticon did Scott Fahlman propose in 1982 to mark jokes online?",
+      "options": [
+        "Smiley face",
+        "Crying face",
+        "Red heart",
+        "Thumbs up"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these web moments, earliest first",
+      "items": [
+        "ARPANET's first message",
+        "First @ email",
+        "First website",
+        "Google founded"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Queen Elizabeth II sent an email in the 1970s, before the Web existed.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "WYSIWYG describes editors where what you see is what you what?",
+      "options": [
+        "Get",
+        "Give",
+        "Guess",
+        "Gain"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bob Metcalfe helped invent which cable network standard at Xerox PARC?",
+      "options": [
+        "Ethernet",
+        "Bluetooth",
+        "FireWire",
+        "Token Ring"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bluetooth's name honours a king from which region?",
+      "options": [
+        "Scandinavia",
+        "Central Asia",
+        "The Balkans",
+        "West Africa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In CD-ROM, what does the OM stand for?",
+      "options": [
+        "Only Memory",
+        "Open Media",
+        "On Machine",
+        "Output Mode"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "MS Encarta brought pictures and videos to school projects. What was it?",
+      "options": [
+        "An encyclopedia",
+        "A typing tutor",
+        "A drawing app",
+        "A language course"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before optical sensors, what did you take out of a mouse to clean?",
+      "options": [
+        "A rubbery ball",
+        "A tiny wheel",
+        "A flat magnet",
+        "A felt pad"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Early hard disks, such as IBM's 1956 RAMAC, could weigh about a tonne.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Guess the pioneer: father of the computer, Englishman, designed the Difference Engine.",
+      "options": [
+        "Charles Babbage",
+        "Alan Turing",
+        "Isaac Newton",
+        "Michael Faraday"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Colossus was built in wartime Britain to help do what?",
+      "options": [
+        "Break codes",
+        "Predict weather",
+        "Aim rockets",
+        "Count votes"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "UNIVAC amazed American TV viewers in 1952 by correctly predicting what?",
+      "options": [
+        "The election winner",
+        "The World Series",
+        "A hurricane",
+        "An earthquake"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The computers on Apollo moon missions were far weaker than today's phones.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before machines took over, the word 'computer' meant what?",
+      "options": [
+        "A person who calculates",
+        "A type of clock",
+        "A wooden abacus",
+        "A bank ledger"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out among these Mac OS X names.",
+      "options": [
+        "Yosemite",
+        "Cheetah",
+        "Tiger",
+        "Leopard"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who appeared in a video inside the game Doom to promote Windows 95 gaming?",
+      "options": [
+        "Bill Gates",
+        "Steve Jobs",
+        "Paul Allen",
+        "John Carmack"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Peter Norton's name was on boxes of what kind of software?",
+      "options": [
+        "PC utilities",
+        "Flight games",
+        "Typing tutors",
+        "Maps"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which word processor did many offices use before Microsoft Word won?",
+      "options": [
+        "WordStar",
+        "Photoshop",
+        "Lotus 1-2-3",
+        "dBase"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "VisiCalc, a hit on the Apple II, was the first famous program of which type?",
+      "options": [
+        "Spreadsheet",
+        "Web browser",
+        "Paint tool",
+        "Email client"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A butler in a suit once answered your web searches. Whose mascot was he?",
+      "options": [
+        "Ask Jeeves",
+        "AltaVista",
+        "Lycos",
+        "Dogpile"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before it was Google, Larry Page and Sergey Brin's search project had which cheeky name?",
+      "options": [
+        "BackRub",
+        "WebCrawler",
+        "PageTurner",
+        "Scooter"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The name Google plays on googol. How many zeros does a googol have?",
+      "options": [
+        "100",
+        "10",
+        "1,000",
+        "64"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which search engine's crawler was nicknamed Scooter?",
+      "options": [
+        "AltaVista",
+        "Excite",
+        "Infoseek",
+        "Ask Jeeves"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which button on Google's homepage skips the results page and takes you straight to a site?",
+      "options": [
+        "I'm Feeling Lucky",
+        "Surprise Me",
+        "Take Me There",
+        "Quick Search"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Yahoo started life as a hand-sorted list of websites, not a true search engine.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Yahoo is officially short for 'Yet Another Hierarchical Officious ...' what?",
+      "options": [
+        "Oracle",
+        "Organiser",
+        "Operator",
+        "Online"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Microsoft search engine replaced Live Search in 2009?",
+      "options": [
+        "Bing",
+        "Cortana",
+        "Encarta",
+        "MSN Explorer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A duck in a bow tie is the face of which privacy-minded search engine?",
+      "options": [
+        "DuckDuckGo",
+        "Ecosia",
+        "Startpage",
+        "Brave Search"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You search, they plant trees. Name the search engine.",
+      "options": [
+        "Ecosia",
+        "Qwant",
+        "DuckDuckGo",
+        "Startpage"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "If you were searching the web in Beijing, which homegrown engine would most people name first?",
+      "options": [
+        "Baidu",
+        "Naver",
+        "Yandex",
+        "Seznam"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "South Koreans grew up with a green search bar that isn't Google's. Whose is it?",
+      "options": [
+        "Naver",
+        "Baidu",
+        "Rakuten",
+        "Yandex"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these search engines by launch, earliest first",
+      "items": [
+        "AltaVista",
+        "Google",
+        "Bing"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Type 'do a barrel roll' into Google and what happens?",
+      "options": [
+        "The results page spins around",
+        "A plane flies past",
+        "The letters fall down",
+        "The screen turns upside down"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The very first Google Doodle, in 1998, told visitors the founders were away at what?",
+      "options": [
+        "Burning Man",
+        "Woodstock",
+        "A Star Wars premiere",
+        "A ski trip"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Google's PageRank is named after web pages, and also after whom?",
+      "options": [
+        "Co-founder Larry Page",
+        "The page boys of a palace",
+        "Its first engineer, Ruth Page",
+        "The Page Mill hill road"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 1998, Google's founders ran the company from a garage they rented from which future YouTube boss?",
+      "options": [
+        "Susan Wojcicki",
+        "Marissa Mayer",
+        "Sheryl Sandberg",
+        "Meg Whitman"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which two digits did old software store for the year, causing the Y2K scare?",
+      "options": [
+        "The last two",
+        "The first two",
+        "The middle two",
+        "The first and last"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does the K stand for in Y2K?",
+      "options": [
+        "Thousand",
+        "Kilobyte",
+        "Killer",
+        "Keyboard"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "People feared that 1 January 2000 would be read by computers as which year?",
+      "options": [
+        "1900",
+        "1000",
+        "1970",
+        "1999"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country's IT services firms got a famous boost from fixing Y2K code for the world?",
+      "options": [
+        "India",
+        "Ireland",
+        "Israel",
+        "Philippines"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Much of the Y2K repair work meant digging into which old business programming language?",
+      "options": [
+        "COBOL",
+        "Pascal",
+        "BASIC",
+        "Prolog"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Planes fell from the sky and banks collapsed when the clock struck midnight for Y2K.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "After Y2K comes the next clock scare for many 32-bit Unix systems. In which year?",
+      "options": [
+        "2038",
+        "2026",
+        "2050",
+        "2100"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Unix computers count time in seconds from the first day of which year?",
+      "options": [
+        "1970",
+        "1900",
+        "1980",
+        "2000"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why did some programs also worry about 29 February 2000?",
+      "options": [
+        "2000 was a leap year, unlike 1900",
+        "2000 had two leap days",
+        "Leap years ended in 1999",
+        "The century began that day"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your phone has 128 GB. Which of these is the next unit up from a gigabyte?",
+      "options": [
+        "Terabyte",
+        "Megabyte",
+        "Petabyte",
+        "Exabyte"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these storage units, smallest first",
+      "items": [
+        "Megabyte",
+        "Gigabyte",
+        "Terabyte",
+        "Petabyte"
+      ],
+      "level": "medium",
+      "labels": [
+        "Smallest",
+        "Largest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "That stack of blank CD-Rs in the cupboard: about how much did each disc hold?",
+      "options": [
+        "700 MB",
+        "70 MB",
+        "1.4 GB",
+        "4.7 GB"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A plain single-layer DVD, the kind you burned movies on, holds about how much?",
+      "options": [
+        "4.7 GB",
+        "700 MB",
+        "25 GB",
+        "1.2 GB"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which disc packs the most onto a single layer?",
+      "options": [
+        "Blu-ray",
+        "DVD",
+        "CD",
+        "Video CD"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "About how many 3.5-inch floppies would it take to match one 700 MB CD?",
+      "options": [
+        "Nearly 500",
+        "About 50",
+        "About 100",
+        "Nearly 5,000"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "IBM's 1956 RAMAC, the first hard disk computer, stored about how much?",
+      "options": [
+        "5 MB",
+        "5 KB",
+        "500 MB",
+        "5 GB"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first commercial hard disk drive weighed about as much as what?",
+      "options": [
+        "A small car",
+        "A bicycle",
+        "A washing machine",
+        "A grown man"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Blu-ray gets its name from the colour of what?",
+      "options": [
+        "The laser that reads it",
+        "The case it came in",
+        "The disc's shiny side",
+        "The company logo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your new 1 TB drive shows about 931 GB in Windows. Why?",
+      "options": [
+        "Makers count in 1000s, Windows in 1024s",
+        "Windows hides a secret backup",
+        "The drive is partly broken",
+        "The antivirus reserves it"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which removable disk, launched by Iomega in the 1990s, held 100 MB and haunted users with a 'click of death'?",
+      "options": [
+        "Zip disk",
+        "MiniDisc",
+        "Jaz cassette",
+        "SuperDisk"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a hard drive the disks spin. What moves inside a solid state drive?",
+      "options": [
+        "Nothing at all",
+        "A tiny laser",
+        "A magnetic tape",
+        "A small fan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A USB plug you can flip either way round is called what type?",
+      "options": [
+        "Type C",
+        "Type A",
+        "Type B",
+        "Type D"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pen drive, thumb drive, flash drive: they all plug into which port?",
+      "options": [
+        "USB",
+        "VGA",
+        "Ethernet",
+        "PS/2"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Gmail opened on 1 April 2004 with 1 GB of free space. What did many people assume?",
+      "options": [
+        "It was an April Fools' joke",
+        "It was a virus",
+        "It was a Yahoo product",
+        "It was only for offices"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the early days, how did most people get a Gmail account?",
+      "options": [
+        "An invite from an existing user",
+        "By paying a yearly fee",
+        "By posting a form to Google",
+        "With a code on a CD"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Doug Engelbart showed the mouse, video calls and hyperlinks in one 1968 talk. Its nickname?",
+      "options": [
+        "The Mother of All Demos",
+        "The Big Reveal",
+        "The Silicon Sermon",
+        "The Greatest Show"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why was the computer mouse called a mouse?",
+      "options": [
+        "Its cable looked like a tail",
+        "It squeaked when clicked",
+        "Its inventor was called Mouse",
+        "It was painted grey"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did you have to pop out and clean when an old mouse went jerky?",
+      "options": [
+        "A rubbery ball",
+        "A tiny battery",
+        "A glass lens",
+        "A paper filter"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Doug Engelbart became a billionaire from royalties on the mouse.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How did Engelbart's first mouse track movement underneath?",
+      "options": [
+        "Two wheels set at right angles",
+        "A rolling ball",
+        "A red light",
+        "A magnetic strip"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At which famous lab did Steve Jobs see a mouse and windows on screen in 1979?",
+      "options": [
+        "Xerox PARC",
+        "Bell Labs",
+        "IBM Watson",
+        "MIT Media Lab"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Magic Mouse 2 became a meme because of where its charging port sits. Where?",
+      "options": [
+        "On the bottom",
+        "On the left button",
+        "Inside the scroll wheel",
+        "On a separate dongle"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 1983 Apple computer put a mouse in the box, a year before the Macintosh?",
+      "options": [
+        "Lisa",
+        "Apple IIe",
+        "Newton",
+        "Apple III"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Mouse sensitivity is often measured in DPI. What does the I stand for?",
+      "options": [
+        "Inch",
+        "Input",
+        "Index",
+        "Image"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The red nub in the middle of a ThinkPad keyboard does whose job?",
+      "options": [
+        "The mouse",
+        "The power button",
+        "The microphone",
+        "The volume dial"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "QWERTY gets its name from what?",
+      "options": [
+        "The first six letters on the top row",
+        "The initials of its inventors",
+        "A typewriter company",
+        "A Latin word for keys"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which rival keyboard layout is named after the professor who designed it, not its letters?",
+      "options": [
+        "Dvorak",
+        "Colemak",
+        "AZERTY",
+        "QWERTZ"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A laptop bought in Paris may confuse you. What does its top letter row start with?",
+      "options": [
+        "AZERTY",
+        "QWERTZ",
+        "DVORAK",
+        "QWERTY"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Swap Y and Z on QWERTY and you get the standard layout of which country?",
+      "options": [
+        "Germany",
+        "France",
+        "Italy",
+        "Portugal"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which two keys have small bumps so typists can find home without looking?",
+      "options": [
+        "F and J",
+        "A and L",
+        "G and H",
+        "D and K"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ctrl + Z has saved many a school project. What does it do?",
+      "options": [
+        "Undo",
+        "Save",
+        "Zoom",
+        "Close"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ctrl + Alt + Delete: what was it first built to do on IBM PCs?",
+      "options": [
+        "Restart the computer",
+        "Lock the screen",
+        "Open a task list",
+        "Delete a locked file"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which IBM engineer created Ctrl+Alt+Del and joked that Bill Gates made it famous?",
+      "options": [
+        "David Bradley",
+        "Ray Tomlinson",
+        "Dan Bricklin",
+        "Alan Shugart"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Bill Gates once said he would have preferred a single button instead of which login ritual?",
+      "options": [
+        "Ctrl + Alt + Delete",
+        "Alt + F4",
+        "Pressing F1",
+        "Clicking Start"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A gamer tells you to press Alt + F4 for a secret weapon. What really happens?",
+      "options": [
+        "The game closes",
+        "You get a cheat menu",
+        "The screen goes full size",
+        "A screenshot is saved"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which key usually refreshes a web page on Windows, as anyone waiting for exam results knows?",
+      "options": [
+        "F5",
+        "F1",
+        "F7",
+        "F10"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Copy is Ctrl+C. Cut is Ctrl+X. Why does paste use V, going by the keyboard?",
+      "options": [
+        "It sits right next to C",
+        "It stands for View",
+        "It stands for Verify",
+        "It was the only key left"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cut, copy and paste is credited to Larry Tesler. At which company was he when he worked on it?",
+      "options": [
+        "Xerox",
+        "Microsoft",
+        "IBM",
+        "Commodore"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Windows key arrived on keyboards around the time of which Windows?",
+      "options": [
+        "Windows 95",
+        "Windows 3.1",
+        "Windows XP",
+        "Windows 7"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Caps Lock key is descended from a typewriter key that did what?",
+      "options": [
+        "Held the shift down",
+        "Changed the ink to red",
+        "Rang the margin bell",
+        "Fed in fresh paper"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which key did Microsoft add to PC keyboards in 2024, its first big change in decades?",
+      "options": [
+        "Copilot",
+        "Bing",
+        "Teams",
+        "Cortana"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which keyboard key is named after the act of pushing a typewriter's carriage back?",
+      "options": [
+        "Return",
+        "Shift",
+        "Tab",
+        "Escape"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tab, on your keyboard, is short for what?",
+      "options": [
+        "Tabulator",
+        "Table",
+        "Tablet",
+        "Taboo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "PC keyboards of the 1990s often had a purple plug and a green one. Purple was for what?",
+      "options": [
+        "The keyboard",
+        "The mouse",
+        "The monitor",
+        "The speakers"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How do you pronounce GIF? Its creator, Steve Wilhite, insisted it sounded like which brand of peanut butter?",
+      "options": [
+        "Jif",
+        "Skippy",
+        "Peter Pan",
+        "Planters"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which file type gave the internet its silent, looping reaction clips?",
+      "options": [
+        "GIF",
+        "JPEG",
+        "BMP",
+        "TIFF"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does the P in JPEG stand for?",
+      "options": [
+        "Photographic",
+        "Picture",
+        "Pixel",
+        "Portable"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "PDF: what does the P stand for?",
+      "options": [
+        "Portable",
+        "Printed",
+        "Public",
+        "Page"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The PDF was born at the same company as which software?",
+      "options": [
+        "Photoshop",
+        "CorelDRAW",
+        "PowerPoint",
+        "QuarkXPress"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You need a logo with a see-through background. Which file type is the usual pick?",
+      "options": [
+        "PNG",
+        "JPEG",
+        "MP3",
+        "BMP"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out by what the file holds.",
+      "options": [
+        "WAV",
+        "PNG",
+        "BMP",
+        "JPEG"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "MP3 is a member of which family of standards?",
+      "options": [
+        "MPEG",
+        "JPEG",
+        "ASCII",
+        "HTML"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Suzanne Vega song was used to fine-tune MP3 compression?",
+      "options": [
+        "Tom's Diner",
+        "Luka",
+        "Marlene on the Wall",
+        "Caramel"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The MP3 was developed largely at a Fraunhofer institute in which country?",
+      "options": [
+        "Germany",
+        "Sweden",
+        "Japan",
+        "Netherlands"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Someone sends you a file ending in .xlsx. Which program is it made for?",
+      "options": [
+        "Excel",
+        "Word",
+        "PowerPoint",
+        "Outlook"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The x at the end of .docx and .xlsx nods to which technology?",
+      "options": [
+        "XML",
+        "Xbox",
+        "Windows XP",
+        "Unix"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which file ending tells you a Windows file is a program that will run?",
+      "options": [
+        ".exe",
+        ".txt",
+        ".csv",
+        ".ini"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An Android app arrives as an APK. Which ending does an iPhone app file use?",
+      "options": [
+        ".ipa",
+        ".ios",
+        ".pkg",
+        ".dmg"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "CSV files are plain tables. What separates the values, going by the name?",
+      "options": [
+        "Commas",
+        "Colons",
+        "Columns",
+        "Characters"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The ZIP format was created by a programmer whose initials live on in PKZIP. Who?",
+      "options": [
+        "Phil Katz",
+        "Paul Allen",
+        "Peter Norton",
+        "Philippe Kahn"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which trialware never actually stopped working after 40 days, and became a meme for it?",
+      "options": [
+        "WinRAR",
+        "Nero",
+        "Norton Antivirus",
+        "Adobe Photoshop"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Rename a .docx file to .zip and it will open as a folder of smaller files.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Converting an MP3 into a WAV file brings back the sound quality that was lost.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Saving the same JPEG over and over can slowly make the picture worse.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "iPhones save photos in a space-saving format that annoys Windows users. Which one?",
+      "options": [
+        "HEIC",
+        "WebM",
+        "TIFF",
+        "RAW"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which image format did Google introduce in 2010 to make web pages load faster?",
+      "options": [
+        "WebP",
+        "SVG",
+        "PNG",
+        "HEIC"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Zoom into an SVG logo and it never goes blurry. What is it made of?",
+      "options": [
+        "Lines and curves described by maths",
+        "Extra tiny pixels",
+        "Several photos stacked together",
+        "Hidden high resolution copies"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "MIDI files made old ringtones possible. What do they actually store?",
+      "options": [
+        "Notes to play, not recorded sound",
+        "Squeezed studio recordings",
+        "Only the drum track",
+        "A phone number for each tune"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Scraps, testimonials and 'fans'. Which social network did Indians live on before Facebook?",
+      "options": [
+        "Orkut",
+        "MySpace",
+        "Hi5",
+        "Friendster"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Orkut was named after whom?",
+      "options": [
+        "The Google engineer who built it",
+        "A Turkish city",
+        "The founder's pet dog",
+        "A Norse god"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before Facebook took over, Orkut was a giant in India and which other country?",
+      "options": [
+        "Brazil",
+        "Japan",
+        "Germany",
+        "South Africa"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Public internet reached Indian homes on 15 August 1995. Which state-run company switched it on?",
+      "options": [
+        "VSNL",
+        "BSNL",
+        "MTNL",
+        "ITI"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'ASL?' was the standard opening line in Yahoo chat rooms. What did the A ask for?",
+      "options": [
+        "Age",
+        "Address",
+        "Avatar",
+        "Account"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a chat room, what did a 'BUZZ!!!' do on Yahoo Messenger?",
+      "options": [
+        "Shook the other person's window",
+        "Rang their landline",
+        "Blocked them for a day",
+        "Sent them a virtual bee"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "That screech and beep before the internet loaded came from which gadget?",
+      "options": [
+        "A dial-up modem",
+        "A dot matrix printer",
+        "A fax roll",
+        "A cable set-top box"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the dial-up days, what usually killed your internet connection at home?",
+      "options": [
+        "Someone picking up the phone",
+        "Someone turning on the TV",
+        "Someone ringing the doorbell",
+        "Someone using the mixer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Home dial-up modems topped out at about which speed?",
+      "options": [
+        "56 kbps",
+        "56 Mbps",
+        "512 kbps",
+        "5.6 kbps"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian portal, founded by Ajit Balakrishnan, gave many people their first email ID?",
+      "options": [
+        "Rediff",
+        "Sify",
+        "Indiatimes",
+        "Khoj"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sabeer Bhatia, raised in Bangalore, sold his web email service to Microsoft. Which one?",
+      "options": [
+        "Hotmail",
+        "Rocketmail",
+        "Lycos Mail",
+        "Rediffmail"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The odd capital letters in the early name HoTMaiL were a nod to what?",
+      "options": [
+        "HTML",
+        "HTTP",
+        "MTNL",
+        "The founders' initials"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hotmail was launched on 4 July 1996. What was the date meant to suggest?",
+      "options": [
+        "Freedom from your internet provider",
+        "The founder's birthday",
+        "An alien invasion film",
+        "A half-yearly sale"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian supercomputer series was built after the US would not sell India a Cray?",
+      "options": [
+        "PARAM",
+        "Aryabhata",
+        "Vikram",
+        "Rudraksh"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "C-DAC, which builds supercomputers for India, has its headquarters in which city?",
+      "options": [
+        "Pune",
+        "Hyderabad",
+        "Bengaluru",
+        "Chennai"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Vijay Bhatkar led the team behind which Indian machine?",
+      "options": [
+        "The first PARAM supercomputer",
+        "The electronic voting machine",
+        "The Simputer handheld",
+        "The Aakash tablet"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country code sits at the end of official Indian web addresses?",
+      "options": [
+        ".in",
+        ".id",
+        ".ind",
+        ".io"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": ".tv web addresses are loved by streamers, but the code belongs to which country?",
+      "options": [
+        "Tuvalu",
+        "Tanzania",
+        "Vietnam",
+        "Taiwan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "AI startups love .ai addresses. Which island earns money from them?",
+      "options": [
+        "Anguilla",
+        "Antigua",
+        "Aruba",
+        "Andorra"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Coders love .io addresses. The letters stand for which ocean's British territory?",
+      "options": [
+        "Indian Ocean",
+        "Atlantic Ocean",
+        "Pacific Ocean",
+        "Arctic Ocean"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A web page has vanished. Which error number greets you?",
+      "options": [
+        "404",
+        "007",
+        "420",
+        "911"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Error 418 on the web began as an April Fools' joke. What does the server say it is?",
+      "options": [
+        "A teapot",
+        "A toaster",
+        "A potato",
+        "A unicorn"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Error 404 is named after a room number at CERN.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "No internet in Chrome? Which creature shows up to keep you busy?",
+      "options": [
+        "A dinosaur",
+        "A penguin",
+        "A fox",
+        "A snail"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What makes Chrome's offline dinosaur start running?",
+      "options": [
+        "Pressing the space bar",
+        "Waiting ten seconds",
+        "Typing DINO",
+        "Reloading three times"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first webcam was set up at Cambridge to keep an eye on what?",
+      "options": [
+        "A coffee pot",
+        "A car park",
+        "A fish tank",
+        "A sleeping cat"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before it was a video site for all, YouTube was first pitched as what?",
+      "options": [
+        "A dating site",
+        "A cooking show archive",
+        "A news channel",
+        "A school lecture site"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these was online first?",
+      "options": [
+        "Google",
+        "Wikipedia",
+        "Facebook",
+        "YouTube"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these launches, earliest first",
+      "items": [
+        "Wikipedia",
+        "Facebook",
+        "YouTube",
+        "Instagram"
+      ],
+      "level": "medium",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these Indian internet moments, earliest first",
+      "items": [
+        "Public internet arrives via VSNL",
+        "IRCTC starts online tickets",
+        "Flipkart opens as a bookstore",
+        "Jio launches 4G for all"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Wiki' in Wikipedia comes from a Hawaiian word meaning what?",
+      "options": [
+        "Quick",
+        "Shared",
+        "Wise",
+        "Open"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Wikipedia logo is a globe made of what?",
+      "options": [
+        "Jigsaw pieces",
+        "Open books",
+        "Speech bubbles",
+        "Tiny flags"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The @ sign in email addresses was picked by which engineer?",
+      "options": [
+        "Ray Tomlinson",
+        "Tim Berners-Lee",
+        "Vint Cerf",
+        "Douglas Engelbart"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A tinned meat, a Monty Python sketch and your junk folder. What is the word?",
+      "options": [
+        "Spam",
+        "Bacon",
+        "Trash",
+        "Phish"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 2000 virus that spread by email pretended to be what?",
+      "options": [
+        "A love letter",
+        "A lottery win",
+        "A job offer",
+        "A wedding card"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The ILOVEYOU virus was created in which country?",
+      "options": [
+        "Philippines",
+        "Russia",
+        "Brazil",
+        "Romania"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Creeper program crept across ARPANET saying 'Catch me if you can!' What was built to delete it?",
+      "options": [
+        "Reaper",
+        "Sweeper",
+        "Sleeper",
+        "Keeper"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The WannaCry attack of 2017 locked files and demanded payment in what?",
+      "options": [
+        "Bitcoin",
+        "Gift cards",
+        "Gold",
+        "PayPal credit"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Malware that hides inside something harmless is named after which wooden animal?",
+      "options": [
+        "The Trojan horse",
+        "The Spartan bull",
+        "The Roman wolf",
+        "The Greek owl"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The word 'bug' for a technical fault was already used in Edison's time, before computers.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The logbook with the famous computer bug is linked to the team of which navy officer?",
+      "options": [
+        "Grace Hopper",
+        "Ada Lovelace",
+        "Margaret Hamilton",
+        "Katherine Johnson"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Those squiggly letters you type to prove you are human are called what?",
+      "options": [
+        "CAPTCHA",
+        "Cookie",
+        "Cipher",
+        "Cache"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Typing reCAPTCHA words helped to do what useful job?",
+      "options": [
+        "Turn old books into digital text",
+        "Train spam filters",
+        "Name new stars",
+        "Translate web pages"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The man behind reCAPTCHA went on to start which app with a pushy green owl?",
+      "options": [
+        "Duolingo",
+        "Evernote",
+        "TripAdvisor",
+        "Hootsuite"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Websites keep asking you to accept them, and they are not edible. What are they?",
+      "options": [
+        "Cookies",
+        "Crackers",
+        "Chips",
+        "Wafers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The web cookie was invented at which browser company?",
+      "options": [
+        "Netscape",
+        "Opera",
+        "Mozilla",
+        "Microsoft"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The Wi-Fi name was picked by a branding firm. It does not officially stand for 'wireless fidelity'.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Bluetooth logo joins the runes for which two initials?",
+      "options": [
+        "H and B",
+        "B and T",
+        "K and B",
+        "H and T"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A llama features in the slogan of which old MP3 player?",
+      "options": [
+        "Winamp",
+        "RealPlayer",
+        "Napster",
+        "iTunes"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Music labels, and Metallica, went to court over which file sharing service?",
+      "options": [
+        "Napster",
+        "Spotify",
+        "Last.fm",
+        "Winamp"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shawn Fanning's file sharing service Napster took its name from what?",
+      "options": [
+        "His nickname",
+        "His cat",
+        "His college hostel",
+        "A sleepy town"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Pirate Bay, home of torrents, was started in which country?",
+      "options": [
+        "Sweden",
+        "Russia",
+        "Netherlands",
+        "Iceland"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In torrent talk, someone who has the full file and keeps sharing it is a what?",
+      "options": [
+        "Seeder",
+        "Leecher",
+        "Tracker",
+        "Pinger"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which old player's orange traffic cone sits on millions of desktops?",
+      "options": [
+        "VLC",
+        "Winamp",
+        "QuickTime",
+        "DivX"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The VLC player began as a student project in which country?",
+      "options": [
+        "France",
+        "Finland",
+        "Canada",
+        "Israel"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Beating a world chess champion in 1997 made which IBM computer famous?",
+      "options": [
+        "Deep Blue",
+        "Watson",
+        "HAL",
+        "Big Blue"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which chess champion lost to Deep Blue in 1997?",
+      "options": [
+        "Garry Kasparov",
+        "Viswanathan Anand",
+        "Anatoly Karpov",
+        "Bobby Fischer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "IBM's Watson beat human champions in 2011 at which TV quiz?",
+      "options": [
+        "Jeopardy!",
+        "Who Wants to Be a Millionaire",
+        "The Weakest Link",
+        "Mastermind"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "HAL, the computer in 2001: A Space Odyssey, is one letter off from which company?",
+      "options": [
+        "IBM",
+        "CBS",
+        "GTE",
+        "ICL"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which two words does every beginner make a computer print first?",
+      "options": [
+        "Hello, World",
+        "Good Morning",
+        "Test Program",
+        "Hi, Computer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Python, the programming language, is named after what?",
+      "options": [
+        "A British comedy group",
+        "A giant snake at a zoo",
+        "A Greek oracle",
+        "A maths theorem"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Java is named after coffee. What was the language called before that?",
+      "options": [
+        "Oak",
+        "Pine",
+        "Mocha",
+        "Latte"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "JavaScript was famously put together in about how long?",
+      "options": [
+        "10 days",
+        "10 hours",
+        "10 months",
+        "10 weeks"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "JavaScript is just a lighter version of the Java language.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A penguin called Tux is the mascot of what?",
+      "options": [
+        "Linux",
+        "Firefox",
+        "Python",
+        "Android"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Android versions were long named after what?",
+      "options": [
+        "Sweets and desserts",
+        "Big cats",
+        "Mountains",
+        "Robots in films"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Android version was named after a chocolate bar in 2013?",
+      "options": [
+        "KitKat",
+        "Oreo",
+        "Snickers",
+        "Lollipop"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out: which was never an official Mac OS X name?",
+      "options": [
+        "Lynx",
+        "Panther",
+        "Tiger",
+        "Leopard"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Firefox's logo shows a fox. The name is also a nickname for which animal?",
+      "options": [
+        "Red panda",
+        "Raccoon",
+        "Mongoose",
+        "Jackal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Firefox had to drop two earlier names. One was Firebird. The other?",
+      "options": [
+        "Phoenix",
+        "Dragon",
+        "Falcon",
+        "Comet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which old Windows browser did people joke was only good for downloading another browser?",
+      "options": [
+        "Internet Explorer",
+        "Opera",
+        "Safari",
+        "Firefox"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Netscape's browser battles in the 1990s were mainly against which rival?",
+      "options": [
+        "Internet Explorer",
+        "Google Chrome",
+        "Firefox",
+        "Safari"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which card game quietly taught Windows users to drag and drop?",
+      "options": [
+        "Solitaire",
+        "Rummy",
+        "Poker",
+        "Bridge"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Minesweeper: what does a number on a tile tell you?",
+      "options": [
+        "Mines touching that tile",
+        "Mines left in the game",
+        "Seconds left to click",
+        "Points for that tile"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ski too far in the old Windows game SkiFree and what gets you?",
+      "options": [
+        "A hungry yeti",
+        "An avalanche",
+        "A wolf pack",
+        "A snowplough"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Windows XP's green hill wallpaper, Bliss, is a real photo from which place?",
+      "options": [
+        "California",
+        "Ireland",
+        "New Zealand",
+        "Switzerland"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which paperclip kept popping up in old Microsoft Office to offer help?",
+      "options": [
+        "Clippy",
+        "Pinny",
+        "Bendy",
+        "Staply"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Windows 95 start-up sound was made by which musician?",
+      "options": [
+        "Brian Eno",
+        "Hans Zimmer",
+        "Vangelis",
+        "Moby"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Microsoft launched Windows 95 with help from which Rolling Stones song?",
+      "options": [
+        "Start Me Up",
+        "Paint It Black",
+        "Satisfaction",
+        "Brown Sugar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Windows number did Microsoft skip altogether?",
+      "options": [
+        "9",
+        "7",
+        "8",
+        "10"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why do Windows PCs usually start at drive C?",
+      "options": [
+        "A and B were for floppies",
+        "C stood for Computer",
+        "A and B are secret drives",
+        "C was the maker's initial"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The save icon in many apps shows an object teens may never have used. Which?",
+      "options": [
+        "A floppy disk",
+        "A cassette",
+        "A pager",
+        "A film roll"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A 1982 message at which university first proposed :-) as a joke marker?",
+      "options": [
+        "Carnegie Mellon",
+        "Stanford",
+        "MIT",
+        "Harvard"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Twitter once showed a whale held up by birds. What did it mean?",
+      "options": [
+        "The site was overloaded",
+        "You had been blocked",
+        "You had hit your limit",
+        "A new version was ready"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why were tweets first limited to 140 characters?",
+      "options": [
+        "To fit inside an SMS",
+        "To save server space",
+        "To copy newspaper headlines",
+        "To suit small screens"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The hashtag was proposed for Twitter in 2007 by which user?",
+      "options": [
+        "Chris Messina",
+        "Jack Dorsey",
+        "Biz Stone",
+        "Kevin Systrom"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "MySpace gave every new member the same first friend. What was he called?",
+      "options": [
+        "Tom",
+        "Mark",
+        "Dave",
+        "Steve"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Zuckerberg's site was first called TheFacebook. Where did it begin?",
+      "options": [
+        "Harvard",
+        "Stanford",
+        "Yale",
+        "Princeton"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Facebook is mostly blue partly because Mark Zuckerberg has what?",
+      "options": [
+        "Red-green colour blindness",
+        "A blue-only monitor",
+        "A love of the ocean",
+        "A lucky blue hoodie"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Amazon opened on the web in the 1990s selling only what?",
+      "options": [
+        "Books",
+        "CDs",
+        "Toys",
+        "Shoes"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 2016 Indian telecom launch had people queueing for SIMs with free 4G data?",
+      "options": [
+        "Jio",
+        "Airtel",
+        "Uninor",
+        "Aircel"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first message sent on ARPANET was meant to be LOGIN. What got through before it crashed?",
+      "options": [
+        "LO",
+        "LOG",
+        "L",
+        "LOGI"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first computer programmer is often said to be Ada Lovelace. Who was her famous father?",
+      "options": [
+        "The poet Lord Byron",
+        "The poet John Keats",
+        "The writer Charles Dickens",
+        "The scientist Isaac Newton"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The World Wide Web and the internet are two names for exactly the same thing.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tim Berners-Lee built the web on a computer from a company Steve Jobs had founded. Which?",
+      "options": [
+        "NeXT",
+        "Pixar",
+        "Apple",
+        "Be Inc"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do the initials in 'IP address' stand for?",
+      "options": [
+        "Internet Protocol",
+        "Internal Port",
+        "Internet Provider",
+        "Input Point"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Morris worm of 1988 was the first big internet worm. Its author later co-founded what?",
+      "options": [
+        "Y Combinator",
+        "Reddit",
+        "Mozilla",
+        "Dropbox"
+      ],
+      "level": "hard"
+    }
+  ]
+}

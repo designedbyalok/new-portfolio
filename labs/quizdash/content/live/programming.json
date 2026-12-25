@@ -1,0 +1,4349 @@
+{
+  "id": "programming",
+  "title": "Programming",
+  "category": "Tech",
+  "color": "#f08a3c",
+  "intro": "Languages, bugs, tiny snippets and the jokes only coders laugh at. Mind the semicolon.",
+  "examples": [
+    [
+      "Which language shares its name with an Indonesian island?",
+      "Java"
+    ],
+    [
+      "What do you call a named box that stores a value?",
+      "A variable"
+    ],
+    [
+      "Which HTML tag starts a new paragraph?",
+      "The p tag"
+    ]
+  ],
+  "sources": [
+    "https://en.wikipedia.org/wiki/History_of_programming_languages",
+    "https://docs.python.org/3/faq/general.html",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+    "https://en.wikipedia.org/wiki/Esoteric_programming_language"
+  ],
+  "keywords": [
+    "programming",
+    "coding",
+    "python",
+    "java",
+    "javascript",
+    "developer"
+  ],
+  "cover": "art/programming.webp",
+  "credit": "Technologist (Fluent Emoji 3D) by Microsoft Corporation (MIT)",
+  "questions": [
+    {
+      "kind": "choice",
+      "prompt": "A British comedy troupe, not a snake, inspired this language's name. Which one?",
+      "options": [
+        "Python",
+        "Cobra",
+        "Ruby",
+        "Perl"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In JavaScript, what does typeof null give you?",
+      "options": [
+        "object",
+        "null",
+        "undefined",
+        "string"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which punctuation mark ends most statements in C, C++ and Java?",
+      "options": [
+        "Semicolon",
+        "Colon",
+        "Full stop",
+        "Comma"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Brendan Eich famously built the first version of which language in about ten days?",
+      "options": [
+        "JavaScript",
+        "PHP",
+        "Lua",
+        "TypeScript"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your website says 404. What is the server telling you?",
+      "options": [
+        "Page not found",
+        "Login needed",
+        "Server crashed",
+        "Too many requests"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does Python print for 7 // 2?",
+      "options": [
+        "3",
+        "3.5",
+        "4",
+        "1"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Java and JavaScript are two versions of the same language.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Oak, named after a tree outside an office, was the early name of which language?",
+      "options": [
+        "Java",
+        "Scala",
+        "Groovy",
+        "Ruby"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A coffee cup with steam rising is the logo of which language?",
+      "options": [
+        "Java",
+        "CoffeeScript",
+        "Kotlin",
+        "Swift"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out by how you mark a code block.",
+      "options": [
+        "Python",
+        "Java",
+        "C++",
+        "JavaScript"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What are the two traditional words a beginner's first program prints?",
+      "options": [
+        "Hello, World",
+        "Hi, Computer",
+        "Test, Test",
+        "Welcome, User"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does [] + [] produce in JavaScript?",
+      "options": [
+        "An empty string",
+        "An empty array",
+        "0",
+        "NaN"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dennis Ritchie created which language while working at Bell Labs?",
+      "options": [
+        "C",
+        "Pascal",
+        "BASIC",
+        "Fortran"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Python, which word do you use to define a function?",
+      "options": [
+        "def",
+        "func",
+        "function",
+        "fn"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "NullPointerException is a classic heartbreak in which language?",
+      "options": [
+        "Java",
+        "C",
+        "Python",
+        "Haskell"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these languages, oldest first",
+      "items": [
+        "Fortran",
+        "C",
+        "Java",
+        "Swift"
+      ],
+      "level": "hard",
+      "labels": [
+        "Oldest",
+        "Newest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which symbol starts a single-line comment in Python?",
+      "options": [
+        "#",
+        "//",
+        "--",
+        "%"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A blue gopher is the lovable mascot of which language?",
+      "options": [
+        "Go",
+        "Rust",
+        "Dart",
+        "Kotlin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does a double equals sign, ==, normally do?",
+      "options": [
+        "Compares two values",
+        "Assigns a value",
+        "Adds twice",
+        "Starts a comment"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ferris the crab is the unofficial mascot of which language?",
+      "options": [
+        "Rust",
+        "Swift",
+        "Go",
+        "Julia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In C, what is the value of 5 / 2 when both are ints?",
+      "options": [
+        "2",
+        "2.5",
+        "3",
+        "1"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "First index of a normal array in C, Java or JavaScript?",
+      "options": [
+        "0",
+        "1",
+        "-1",
+        "2"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "PHP fans collect plush toys of which blue animal?",
+      "options": [
+        "Elephant",
+        "Whale",
+        "Penguin",
+        "Rhino"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "HTTP status 418 started as an April Fools' joke. What does it claim to be?",
+      "options": [
+        "A teapot",
+        "A toaster",
+        "A coffee mug",
+        "A sandwich"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these is a markup language rather than a programming language?",
+      "options": [
+        "HTML",
+        "Ruby",
+        "Perl",
+        "Swift"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Creator Graydon Hoare has linked the name Rust to what?",
+      "options": [
+        "A fungus",
+        "A colour",
+        "A car part",
+        "A Neil Young album"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Forget the closing brace in your code. Which kind of error is that?",
+      "options": [
+        "Syntax error",
+        "Logic error",
+        "Runtime error",
+        "Rounding error"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "True or false can be stored in which data type?",
+      "options": [
+        "Boolean",
+        "Float",
+        "String",
+        "Character"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does Python print for 'ha' * 3?",
+      "options": [
+        "hahaha",
+        "ha3",
+        "ha ha ha",
+        "A type error"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Python lets you store 10 in x and later store 'chai' in the same x.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "COBOL's design drew heavily on FLOW-MATIC, created by which US Navy officer?",
+      "options": [
+        "Grace Hopper",
+        "Ada Lovelace",
+        "Jean Sammet",
+        "Margaret Hamilton"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A loop whose condition never becomes false is called what?",
+      "options": [
+        "An infinite loop",
+        "A nested loop",
+        "A recursive loop",
+        "A dead loop"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Danish programmer Rasmus Lerdorf is linked to which web language?",
+      "options": [
+        "PHP",
+        "Perl",
+        "ASP",
+        "ColdFusion"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "SQL is mainly used to talk to what?",
+      "options": [
+        "Databases",
+        "Printers",
+        "Game consoles",
+        "Web browsers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Dutchman nicknamed Benevolent Dictator For Life led which language?",
+      "options": [
+        "Python",
+        "Ruby",
+        "Scala",
+        "Erlang"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does 0.1 + 0.2 === 0.3 return in JavaScript?",
+      "options": [
+        "false",
+        "true",
+        "undefined",
+        "NaN"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which language did Apple unveil in 2014 as a modern choice for iPhone apps?",
+      "options": [
+        "Swift",
+        "Dart",
+        "Kotlin",
+        "Objective-C"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kotlin takes its name from what kind of place?",
+      "options": [
+        "An island",
+        "A volcano",
+        "A river",
+        "A desert"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Java programs traditionally begin running from which method?",
+      "options": [
+        "main",
+        "start",
+        "init",
+        "run"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lua means what in Portuguese?",
+      "options": [
+        "Moon",
+        "Wolf",
+        "Light",
+        "Star"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Yukihiro Matsumoto, known as Matz, gave the world which language?",
+      "options": [
+        "Ruby",
+        "Perl",
+        "Erlang",
+        "Haskell"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In C, a string's end is marked by a special null character.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In C or Java, what does ! mean before a condition?",
+      "options": [
+        "Not",
+        "And",
+        "Or",
+        "Equal"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "printf(\"%d\", 'A') in C, on an ASCII system, shows which number?",
+      "options": [
+        "65",
+        "97",
+        "1",
+        "0"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Python programmers follow PEP 8. What is it?",
+      "options": [
+        "A style guide",
+        "A package manager",
+        "A test tool",
+        "A web framework"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Joining words with underscores, like total_marks, is called what?",
+      "options": [
+        "Snake case",
+        "Camel case",
+        "Kebab case",
+        "Pascal case"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What did Bjarne Stroustrup originally call C++?",
+      "options": [
+        "C with Classes",
+        "C Plus",
+        "Super C",
+        "Objective C"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which error does Python raise when you mix tabs and spaces badly?",
+      "options": [
+        "TabError",
+        "SpaceError",
+        "KeyError",
+        "ValueError"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many bits make a standard byte today?",
+      "options": [
+        "8",
+        "4",
+        "10",
+        "16"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Python, what does bool('False') return?",
+      "options": [
+        "True",
+        "False",
+        "None",
+        "An error"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The sharp in C# comes from which world?",
+      "options": [
+        "Music",
+        "Knives",
+        "Chess",
+        "Cheese"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Java and JavaScript, try is usually paired with which word?",
+      "options": [
+        "catch",
+        "except",
+        "rescue",
+        "handle"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which language is named after the woman often called the first programmer?",
+      "options": [
+        "Ada",
+        "Julia",
+        "Ruby",
+        "Eiffel"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "\"5\" - 3 is 2, yet \"5\" + 3 is \"53\". Which language does this?",
+      "options": [
+        "JavaScript",
+        "Python",
+        "Java",
+        "Go"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A bug's opposite in developer jokes: it's not a bug, it's a ___",
+      "options": [
+        "feature",
+        "virus",
+        "shortcut",
+        "patch"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dividing an integer by zero in Python raises which error?",
+      "options": [
+        "ZeroDivisionError",
+        "MathError",
+        "OverflowError",
+        "DivideError"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "firstName and totalMarks follow which naming style?",
+      "options": [
+        "Camel case",
+        "Snake case",
+        "Kebab case",
+        "Upper case"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The O'Reilly book on which language made a camel its symbol?",
+      "options": [
+        "Perl",
+        "Python",
+        "Java",
+        "PHP"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these C types by usual size, smallest first",
+      "items": [
+        "char",
+        "short",
+        "int",
+        "double"
+      ],
+      "level": "hard",
+      "labels": [
+        "Smallest",
+        "Largest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which loop checks its condition only after running once?",
+      "options": [
+        "do while",
+        "while",
+        "for",
+        "for each"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does the % operator give you in 17 % 5?",
+      "options": [
+        "2",
+        "3",
+        "3.4",
+        "0"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Piet programs look like abstract paintings. What carries the instructions?",
+      "options": [
+        "Colour changes",
+        "Brush strokes",
+        "Picture size",
+        "Hidden text"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "HAI starts a program and KTHXBYE ends it. Which joke language?",
+      "options": [
+        "LOLCODE",
+        "Chef",
+        "Shakespeare",
+        "ArnoldC"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "R is a favourite language for which kind of work?",
+      "options": [
+        "Statistics",
+        "Phone apps",
+        "Device drivers",
+        "Browser games"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Python's import antigravity opens a comic from which site?",
+      "options": [
+        "xkcd",
+        "Dilbert",
+        "The Oatmeal",
+        "Garfield"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "CSS can change a web page's colours and fonts.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the joke language Whitespace, which of these actually matters?",
+      "options": [
+        "Tabs",
+        "Letters",
+        "Brackets",
+        "Numbers"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which brackets wrap a list in Python?",
+      "options": [
+        "Square",
+        "Curly",
+        "Round",
+        "Angle"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rajini++ is a joke language built on whose film dialogues?",
+      "options": [
+        "Rajinikanth",
+        "Kamal Haasan",
+        "Chiranjeevi",
+        "Mohanlal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A list of functions called before a crash is known as a ___",
+      "options": [
+        "stack trace",
+        "heap dump",
+        "call centre",
+        "code path"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Guido van Rossum had worked on which teaching language before he made Python?",
+      "options": [
+        "ABC",
+        "Logo",
+        "Pascal",
+        "BASIC"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Scratch is best known for teaching coding to whom?",
+      "options": [
+        "Children",
+        "Bankers",
+        "Astronauts",
+        "Hackers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which animal is the main mascot of Scratch?",
+      "options": [
+        "A cat",
+        "A dog",
+        "An owl",
+        "A monkey"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does a segmentation fault usually mean in C?",
+      "options": [
+        "Bad memory access",
+        "Missing semicolon",
+        "Wrong password",
+        "Slow internet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "typeof NaN in JavaScript returns what?",
+      "options": [
+        "number",
+        "NaN",
+        "undefined",
+        "object"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which keyword sends a value back from a function in Python or Java?",
+      "options": [
+        "return",
+        "send",
+        "output",
+        "give"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "BASIC was created in 1964 mainly for which users?",
+      "options": [
+        "Students",
+        "Soldiers",
+        "Bankers",
+        "Rocket engineers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Java was created by a team led by which Canadian?",
+      "options": [
+        "James Gosling",
+        "Ken Thompson",
+        "Larry Wall",
+        "Anders Hejlsberg"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In HTML, the strong tag usually makes text look how?",
+      "options": [
+        "Bold",
+        "Italic",
+        "Underlined",
+        "Bigger"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these languages counts arrays from 1 by default?",
+      "options": [
+        "Lua",
+        "C",
+        "Java",
+        "Python"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In Python, a tuple can be changed after it is created.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which data type fits the text 'Mumbai' best?",
+      "options": [
+        "String",
+        "Integer",
+        "Boolean",
+        "Float"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "TypeScript is best described as JavaScript plus what?",
+      "options": [
+        "Static types",
+        "Pointers",
+        "Multiple browsers",
+        "Built-in databases"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Haskell and Curry are both named after a man from which field?",
+      "options": [
+        "Logic",
+        "Cooking",
+        "Chess",
+        "Physics"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which symbol multiplies two numbers in most languages?",
+      "options": [
+        "*",
+        "x",
+        "^",
+        "&"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pascal, the language, is a tribute to a thinker from which country?",
+      "options": [
+        "France",
+        "Switzerland",
+        "Germany",
+        "Italy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does len('Delhi') return in Python?",
+      "options": [
+        "5",
+        "4",
+        "6",
+        "An error"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Zen of Python appears when you import which module?",
+      "options": [
+        "this",
+        "zen",
+        "guido",
+        "antigravity"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A function that calls itself is using what?",
+      "options": [
+        "Recursion",
+        "Iteration",
+        "Inheritance",
+        "Compilation"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which one turns your whole source code into machine code before you run it?",
+      "options": [
+        "Compiler",
+        "Interpreter",
+        "Debugger",
+        "Linter"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which key do Python programmers rely on to indent a line quickly?",
+      "options": [
+        "Tab",
+        "Shift",
+        "Escape",
+        "Home"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In JavaScript, [10, 9, 1].sort() gives which order?",
+      "options": [
+        "1, 10, 9",
+        "1, 9, 10",
+        "10, 9, 1",
+        "9, 10, 1"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Android developers were told in 2017 that Google now backed which language?",
+      "options": [
+        "Kotlin",
+        "Swift",
+        "Scala",
+        "Go"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The a tag in HTML is mainly used for what?",
+      "options": [
+        "Links",
+        "Images",
+        "Audio",
+        "Animations"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does NaN stand for?",
+      "options": [
+        "Not a Number",
+        "No actual Name",
+        "Null and None",
+        "New array Node"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these by how many times a Python for loop over them runs",
+      "items": [
+        "range(1)",
+        "range(2, 5)",
+        "range(5)",
+        "range(0, 9)"
+      ],
+      "level": "hard",
+      "labels": [
+        "Fewest",
+        "Most"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Python has a built-in ++ operator to increase a number by one.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fortran was mainly built for which job?",
+      "options": [
+        "Scientific maths",
+        "Web pages",
+        "Word processing",
+        "Video editing"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sun Microsystems promised Java code could be written once and then what?",
+      "options": [
+        "Run anywhere",
+        "Sold forever",
+        "Read by anyone",
+        "Fixed later"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What links Scala, Kotlin, Groovy and Clojure?",
+      "options": [
+        "They run on the JVM",
+        "They were made by Google",
+        "They lack classes",
+        "They predate Java"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A famous 1968 letter by Edsger Dijkstra attacked which statement?",
+      "options": [
+        "goto",
+        "if",
+        "print",
+        "while"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your Python code says IndentationError. What should you check?",
+      "options": [
+        "Spaces at line starts",
+        "Spelling of names",
+        "Missing files",
+        "Internet speed"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before it was C, there was a Bell Labs language named what?",
+      "options": [
+        "B",
+        "A",
+        "D",
+        "Z"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does [1, 2, 3][-1] give in Python?",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "An error"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which HTML heading tag shows the biggest text by default?",
+      "options": [
+        "h1",
+        "h2",
+        "h4",
+        "h6"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Shakespeare Programming Language makes your code look like what?",
+      "options": [
+        "A stage play",
+        "A love sonnet",
+        "A royal letter",
+        "A dictionary"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Developers joke their job is copying answers from which site?",
+      "options": [
+        "Stack Overflow",
+        "Quora",
+        "Wikipedia",
+        "Reddit"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "JavaScript's === checks both value and type.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "ArnoldC borrows one-liners from which star's films?",
+      "options": [
+        "Arnold Schwarzenegger",
+        "Jean-Claude Van Damme",
+        "Sylvester Stallone",
+        "Bruce Willis"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do coders call a mistake in a program?",
+      "options": [
+        "Bug",
+        "Worm",
+        "Trojan",
+        "Moth"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "print(2 ** 3) in Python shows what?",
+      "options": [
+        "8",
+        "6",
+        "9",
+        "23"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which symbol starts a variable name in PHP?",
+      "options": [
+        "$",
+        "@",
+        "#",
+        "&"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 1960s language brought us classes and objects first?",
+      "options": [
+        "Simula",
+        "Smalltalk",
+        "Lisp",
+        "ALGOL"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Lisp code is teased for being stuffed with what?",
+      "options": [
+        "Parentheses",
+        "Semicolons",
+        "Dollar signs",
+        "Commas"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You typed pritn instead of print in Python. Which error greets you?",
+      "options": [
+        "NameError",
+        "TypeError",
+        "IndexError",
+        "ValueError"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Compiled Java files carry which extension?",
+      "options": [
+        ".class",
+        ".java",
+        ".jar",
+        ".exe"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Java, comparing two String objects with == checks what?",
+      "options": [
+        "If they are one object",
+        "If their text matches",
+        "If lengths match",
+        "If both are lowercase"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Open curly brace, close curly brace. What do they usually wrap in C?",
+      "options": [
+        "A block of code",
+        "A comment",
+        "A string",
+        "A file name"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "NASA's Apollo software lead posed beside a stack of code as tall as she was. Who?",
+      "options": [
+        "Margaret Hamilton",
+        "Katherine Johnson",
+        "Grace Hopper",
+        "Mary Jackson"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Many old bank systems still depend on which veteran language?",
+      "options": [
+        "COBOL",
+        "Logo",
+        "Prolog",
+        "Smalltalk"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Logo, the kids' language, had you steer which creature on screen?",
+      "options": [
+        "A turtle",
+        "A rabbit",
+        "A snail",
+        "A robot dog"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does '10' + 1 do in Python?",
+      "options": [
+        "Raises TypeError",
+        "Gives '101'",
+        "Gives 11",
+        "Raises ValueError"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Odd one out: which of these is a code editor, not a language?",
+      "options": [
+        "Sublime Text",
+        "Swift",
+        "Dart",
+        "Julia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Java keyword lets one class inherit from another?",
+      "options": [
+        "extends",
+        "inherits",
+        "imports",
+        "super"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Fixing one small mistake makes 50 compiler errors vanish. The usual culprit?",
+      "options": [
+        "A missing bracket",
+        "A slow processor",
+        "A full disk",
+        "A weak password"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these web languages by debut, earliest first",
+      "items": [
+        "HTML",
+        "JavaScript",
+        "C#",
+        "TypeScript"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which value does Python use for nothing at all?",
+      "options": [
+        "None",
+        "null",
+        "nil",
+        "void"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ruby greets the empty value with which short word?",
+      "options": [
+        "nil",
+        "null",
+        "None",
+        "void"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Python dictionary stores data as what?",
+      "options": [
+        "Key and value pairs",
+        "Alphabetical words",
+        "Numbered pages",
+        "Sorted numbers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "JSON data can only be read by JavaScript programs.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Inside Netscape, JavaScript first went by which coffee-flavoured name?",
+      "options": [
+        "Mocha",
+        "Espresso",
+        "Latte",
+        "Arabica"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "ECMAScript is the official standard behind which language?",
+      "options": [
+        "JavaScript",
+        "Java",
+        "Python",
+        "C#"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In if and else, when does the else part run?",
+      "options": [
+        "When the if is false",
+        "When the if is true",
+        "Every time",
+        "Only after an error"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does && mean in Java or C?",
+      "options": [
+        "And",
+        "Or",
+        "Not",
+        "Add"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does !!'0' give in JavaScript?",
+      "options": [
+        "true",
+        "false",
+        "0",
+        "undefined"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pointers are the topic that scares most beginners in which language?",
+      "options": [
+        "C",
+        "Python",
+        "Scratch",
+        "JavaScript"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Computers at the lowest level run on which two digits?",
+      "options": [
+        "0 and 1",
+        "1 and 2",
+        "1 and 10",
+        "0 and 9"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Assembly language hides more of the hardware than Python does.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "XAMPP on a college PC mostly meant you were learning which language?",
+      "options": [
+        "PHP",
+        "C++",
+        "Prolog",
+        "Fortran"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which old MS-DOS blue-screen IDE did generations of Indian students use for C?",
+      "options": [
+        "Turbo C++",
+        "Visual Studio Code",
+        "Eclipse",
+        "NetBeans"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which header file do beginners include to use printf?",
+      "options": [
+        "stdio.h",
+        "math.h",
+        "string.h",
+        "conio.h"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Turbo C lessons, clrscr() did what?",
+      "options": [
+        "Cleared the screen",
+        "Closed the program",
+        "Cleared memory",
+        "Compiled the screen"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In C, using getch() at the end of main was a trick to do what?",
+      "options": [
+        "Keep output on screen",
+        "Save the file",
+        "Speed up the code",
+        "Restart the PC"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "cout and cin belong to which language?",
+      "options": [
+        "C++",
+        "C",
+        "Java",
+        "Python"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "System.out.println puts text on screen in which language?",
+      "options": [
+        "Java",
+        "C#",
+        "Swift",
+        "Kotlin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Console.WriteLine is a daily companion in which language?",
+      "options": [
+        "C#",
+        "Java",
+        "PHP",
+        "Go"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Spot the language: puts 'Namaste'",
+      "options": [
+        "Ruby",
+        "Java",
+        "Python",
+        "JavaScript"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "fmt.Println(\"Namaste\") is written in which language?",
+      "options": [
+        "Go",
+        "Rust",
+        "Swift",
+        "Dart"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "SELECT name FROM students. What is this written in?",
+      "options": [
+        "SQL",
+        "HTML",
+        "Bash",
+        "Java"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "console.log is the go-to debugging move in which language?",
+      "options": [
+        "JavaScript",
+        "C",
+        "PHP",
+        "Ruby"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "fn main() { println!(\"Chai\"); } belongs to which language?",
+      "options": [
+        "Rust",
+        "Go",
+        "Kotlin",
+        "Swift"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the odd one out: which is not a loop keyword?",
+      "options": [
+        "switch",
+        "for",
+        "while",
+        "do"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does a break statement do inside a loop?",
+      "options": [
+        "Exits the loop",
+        "Pauses for a second",
+        "Skips one round",
+        "Restarts the loop"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "continue in a loop does what?",
+      "options": [
+        "Skips to the next round",
+        "Ends the loop",
+        "Repeats the same round",
+        "Pauses the program"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "print(0 == False) in Python shows what?",
+      "options": [
+        "True",
+        "False",
+        "0",
+        "An error"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In JavaScript, a const array's items can still be changed.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which HTML tag puts a picture on the page?",
+      "options": [
+        "img",
+        "pic",
+        "image",
+        "photo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Reading item 10 of a 5-item Python list raises which error?",
+      "options": [
+        "IndexError",
+        "KeyError",
+        "NameError",
+        "SyntaxError"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Asking a Python dictionary for a missing key, as in d['x'], raises what?",
+      "options": [
+        "KeyError",
+        "IndexError",
+        "NameError",
+        "ValueError"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Endless recursion usually ends in which famous crash?",
+      "options": [
+        "Stack overflow",
+        "Heap sort",
+        "Deadlock",
+        "Memory leak"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Error 500 points the finger at whom?",
+      "options": [
+        "The server",
+        "The visitor",
+        "The browser",
+        "The keyboard"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these binary numbers, smallest first",
+      "items": [
+        "10",
+        "101",
+        "1001",
+        "1110"
+      ],
+      "level": "hard",
+      "labels": [
+        "Smallest",
+        "Largest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "HTTP 403 means what?",
+      "options": [
+        "Forbidden",
+        "Not found",
+        "Moved",
+        "Timed out"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A program runs fine but gives the wrong total. What kind of bug?",
+      "options": [
+        "Logic error",
+        "Syntax error",
+        "Compile error",
+        "Spelling error"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A loop meant to run 10 times runs 11. What is this bug called?",
+      "options": [
+        "Off by one error",
+        "Overflow error",
+        "Race condition",
+        "Memory leak"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tony Hoare called which idea his billion-dollar mistake?",
+      "options": [
+        "The null reference",
+        "The goto statement",
+        "The global variable",
+        "The semicolon"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A real moth taped into a 1947 logbook is linked to which computer?",
+      "options": [
+        "Harvard Mark II",
+        "ENIAC",
+        "UNIVAC I",
+        "Colossus"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rubber duck debugging means doing what?",
+      "options": [
+        "Explaining code to a toy",
+        "Testing code in water",
+        "Deleting noisy code",
+        "Copying another's code"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A bug that vanishes when you try to study it is called what?",
+      "options": [
+        "Heisenbug",
+        "Ghostbug",
+        "Einbug",
+        "Moonbug"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "FizzBuzz players say FizzBuzz at which of these numbers?",
+      "options": [
+        "45",
+        "25",
+        "36",
+        "50"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In FizzBuzz, what replaces the number 9?",
+      "options": [
+        "Fizz",
+        "Buzz",
+        "FizzBuzz",
+        "Nothing"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why do coders joke that Halloween is Christmas?",
+      "options": [
+        "Oct 31 equals Dec 25",
+        "Santa writes code",
+        "Both use pumpkins",
+        "Leap years break both"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "There are 10 kinds of people. In this joke, 10 is in which system?",
+      "options": [
+        "Binary",
+        "Decimal",
+        "Hexadecimal",
+        "Roman"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which hex colour code gives pure red on a web page?",
+      "options": [
+        "#FF0000",
+        "#00FF00",
+        "#0000FF",
+        "#FFFF00"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "#FFFFFF on a web page is which colour?",
+      "options": [
+        "White",
+        "Black",
+        "Grey",
+        "Yellow"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hexadecimal uses digits 0 to 9 and letters up to which one?",
+      "options": [
+        "F",
+        "E",
+        "G",
+        "H"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Binary 101 equals which everyday number?",
+      "options": [
+        "5",
+        "3",
+        "4",
+        "6"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Binary 11111111 equals which decimal number?",
+      "options": [
+        "255",
+        "256",
+        "128",
+        "127"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "An int in Java can hold the value 3.14 exactly.",
+      "answer": false,
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Objective-C was the main iPhone app language before Swift arrived.",
+      "answer": true,
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kotlin came from JetBrains, a company known for what?",
+      "options": [
+        "Coding tools",
+        "Web browsers",
+        "Phone chips",
+        "Jet engines"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Flutter apps are written in which language?",
+      "options": [
+        "Dart",
+        "Kotlin",
+        "Swift",
+        "JavaScript"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Larry Wall listed three virtues of a programmer. Which one is real?",
+      "options": [
+        "Laziness",
+        "Punctuality",
+        "Modesty",
+        "Silence"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Anders Hejlsberg helped shape both C# and which JavaScript relative?",
+      "options": [
+        "TypeScript",
+        "CoffeeScript",
+        "Elm",
+        "Dart"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ruby shares its name with which kind of thing?",
+      "options": [
+        "A gemstone",
+        "A planet",
+        "A flower",
+        "A bird"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Erlang came out of a company known for what?",
+      "options": [
+        "Phones and telecom",
+        "Cars",
+        "Search engines",
+        "Video games"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Art of Computer Programming is whose life's work?",
+      "options": [
+        "Donald Knuth",
+        "Alan Kay",
+        "Niklaus Wirth",
+        "John McCarthy"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The classic C book by Kernighan and Ritchie is nicknamed what?",
+      "options": [
+        "K&R",
+        "The Dragon Book",
+        "The Camel Book",
+        "The Wizard Book"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Dragon Book that haunts CS students covers which subject?",
+      "options": [
+        "Compilers",
+        "Networks",
+        "Databases",
+        "Graphics"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "MATLAB's name is short for what?",
+      "options": [
+        "Matrix Laboratory",
+        "Maths Label",
+        "Material Lab",
+        "Matching Labels"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Unity games are mostly scripted in which language?",
+      "options": [
+        "C#",
+        "Python",
+        "PHP",
+        "Swift"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Roblox creators write scripts in a flavour of which language?",
+      "options": [
+        "Lua",
+        "Python",
+        "JavaScript",
+        "Java"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these creations, earliest first",
+      "items": [
+        "Lisp",
+        "Pascal",
+        "Python",
+        "Go"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "PHP originally stood for what?",
+      "options": [
+        "Personal Home Page",
+        "Public Hosting Page",
+        "Private HTML Parser",
+        "Page Help Program"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "GNU stands for GNU's Not Unix. What is this kind of name?",
+      "options": [
+        "A recursive acronym",
+        "A palindrome",
+        "A backronym",
+        "An anagram"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which number system do programmers call base 10?",
+      "options": [
+        "Decimal",
+        "Binary",
+        "Octal",
+        "Hexadecimal"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "LeetCode and HackerRank are places to do what?",
+      "options": [
+        "Practise coding problems",
+        "Host websites",
+        "Buy app designs",
+        "Store backup files"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these coding contest sites was born in India?",
+      "options": [
+        "CodeChef",
+        "Codeforces",
+        "TopCoder",
+        "AtCoder"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does the L in HTML stand for?",
+      "options": [
+        "Language",
+        "Link",
+        "Layout",
+        "Library"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "SQL keywords such as SELECT must always be typed in capitals.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In Python, a default list argument is created fresh on every call.",
+      "answer": false,
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In C, comments are removed before the code becomes machine code.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In C, sizeof(char) is always 1.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A Python function can return two values at once, like return a, b.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "CSS stands for Cascading what Sheets?",
+      "options": [
+        "Style",
+        "Script",
+        "Screen",
+        "Server"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You typed git commit, but teammates still can't see your code. What did you forget?",
+      "options": [
+        "git push",
+        "git pull",
+        "git clone",
+        "git fetch"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Turbo C++, a blue screen and clrscr() in the college lab. Which header file made clrscr() work?",
+      "options": [
+        "conio.h",
+        "math.h",
+        "string.h",
+        "stdlib.h"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A pile of plates: last one placed, first one lifted. Which data structure is that?",
+      "options": [
+        "Stack",
+        "Queue",
+        "Heap",
+        "Graph"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Finding which commit broke the app by halving the history each time is a job for which command?",
+      "options": [
+        "git bisect",
+        "git blame",
+        "git stash",
+        "git rebase"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Linus Torvalds nearly released his kernel under which name before a friend called it Linux?",
+      "options": [
+        "Freax",
+        "Minux",
+        "Unisoft",
+        "Torvix"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Everyone on the project fears this flag, which can wipe out a teammate's pushed commits.",
+      "options": [
+        "--force",
+        "--amend",
+        "--verbose",
+        "--dry-run"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Yellow elephant toy belonging to a creator's son. Which big data tool took its name?",
+      "options": [
+        "Hadoop",
+        "Kafka",
+        "Hive",
+        "Spark"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'It works on my machine' became the unofficial sales pitch for which container tool?",
+      "options": [
+        "Docker",
+        "Jenkins",
+        "Postman",
+        "Webpack"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why do programmers mix up Halloween and Christmas?",
+      "options": [
+        "Oct 31 equals Dec 25",
+        "Both dates crash Excel",
+        "Both are leap days in Unix",
+        "Hex 31 equals binary 25"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "HTTP 418 says the server refuses to brew coffee because it is what?",
+      "options": [
+        "A teapot",
+        "A toaster",
+        "A kettle",
+        "A mug"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "This Linux distribution's name fuses the names of its founder and his then girlfriend.",
+      "options": [
+        "Debian",
+        "Fedora",
+        "Gentoo",
+        "Slackware"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hit Back in a browser and the page you just left is popped first. What principle is at work?",
+      "options": [
+        "LIFO",
+        "FIFO",
+        "Round robin",
+        "Divide and conquer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Stuck in this text editor, thousands have asked Stack Overflow how to exit it.",
+      "options": [
+        "Vim",
+        "Nano",
+        "Notepad++",
+        "Sublime Text"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A 2012 video hit so many views that YouTube moved its counter beyond 32 bits. Which song?",
+      "options": [
+        "Gangnam Style",
+        "Despacito",
+        "Why This Kolaveri Di",
+        "Baby"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "One developer unpublished 11 lines of code in 2016 and builds broke worldwide. Name the npm package.",
+      "options": [
+        "left-pad",
+        "is-odd",
+        "moment",
+        "lodash"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which command shows the folder you are standing in right now?",
+      "options": [
+        "pwd",
+        "cd",
+        "ls",
+        "who"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Let Us C sits on lakhs of Indian engineering shelves. Who wrote it?",
+      "options": [
+        "Yashavant Kanetkar",
+        "E. Balagurusamy",
+        "Dennis Ritchie",
+        "Sumita Arora"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An error that vanishes the moment you try to study it is nicknamed what?",
+      "options": [
+        "Heisenbug",
+        "Ghostbug",
+        "Schrodinbug",
+        "Mandelbug"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "List index out of range. What did your Python code probably do?",
+      "options": [
+        "Asked for an item that isn't there",
+        "Divided a number by zero",
+        "Mixed tabs with spaces",
+        "Forgot to import a module"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An xkcd comic names a schoolboy 'Robert'); DROP TABLE Students;--'. What is his nickname?",
+      "options": [
+        "Little Bobby Tables",
+        "Robbie Null",
+        "Bobby Droptail",
+        "Little Robert Query"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "MySQL's 'My' has nothing to do with ownership. What is it?",
+      "options": [
+        "The co-founder's daughter's name",
+        "Short for 'mythical'",
+        "The initials of two founders",
+        "A Finnish word for 'data'"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two branches changed the same line and Git gives up. What do you have?",
+      "options": [
+        "Merge conflict",
+        "Detached HEAD",
+        "Memory leak",
+        "Stack overflow"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Autocomplete on a phone keyboard is a classic use for which tree?",
+      "options": [
+        "Trie",
+        "Red-black tree",
+        "Min heap",
+        "Segment tree"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "This penguin has been the face of Linux since the 1990s.",
+      "options": [
+        "Tux",
+        "Pingu",
+        "Skipper",
+        "Pengu"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ariane 5 exploded in 1996 after a 64-bit float was squeezed into what?",
+      "options": [
+        "A 16-bit integer",
+        "An 8-bit character",
+        "A 32-bit integer",
+        "A 24-bit colour value"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Debian releases such as Buster, Woody and Bullseye borrow names from which film series?",
+      "options": [
+        "Toy Story",
+        "Shrek",
+        "Ice Age",
+        "Madagascar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which magic number has permissions so open that sysadmins wince at chmod?",
+      "options": [
+        "777",
+        "404",
+        "127",
+        "644"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kubernetes comes from a Greek word. Meaning?",
+      "options": [
+        "Helmsman",
+        "Whale",
+        "Container",
+        "Harbour"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these Big O speeds, fastest first",
+      "items": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n²)"
+      ],
+      "level": "hard",
+      "labels": [
+        "Fastest",
+        "Slowest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Git was written by the same person who created the Linux kernel.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A programmer explains a bug aloud to a bath toy and solves it. Which toy lends the method its name?",
+      "options": [
+        "Rubber duck",
+        "Rubber boat",
+        "Plastic frog",
+        "Toy whale"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "WhatsApp shows messages in the order they were sent. Which structure would hold those waiting to go out?",
+      "options": [
+        "Queue",
+        "Stack",
+        "Binary tree",
+        "Hash set"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Server is fine, page is missing. Which status code greets you?",
+      "options": [
+        "404",
+        "500",
+        "403",
+        "301"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You have half-finished work but must switch branches now. Which command tucks it away?",
+      "options": [
+        "git stash",
+        "git reset",
+        "git tag",
+        "git merge"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The word 'algorithm' traces back to a scholar who also wrote about Indian numerals. Who?",
+      "options": [
+        "Al-Khwarizmi",
+        "Brahmagupta",
+        "Al-Biruni",
+        "Omar Khayyam"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "grep got its name from a command in which old Unix text editor?",
+      "options": [
+        "ed",
+        "vi",
+        "Emacs",
+        "pico"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'btw, I use ____.' Which distribution completes the meme?",
+      "options": [
+        "Arch",
+        "Ubuntu",
+        "Mint",
+        "Fedora"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Every function calls itself and nobody says stop. Which crash follows?",
+      "options": [
+        "Stack overflow",
+        "Deadlock",
+        "Null pointer error",
+        "Integer underflow"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At which time does a signed 32-bit Unix clock run out of room?",
+      "options": [
+        "January 2038",
+        "December 2049",
+        "February 2100",
+        "January 2030"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "NASA lost the Mars Climate Orbiter in 1999 over what kind of mix-up?",
+      "options": [
+        "Metric and imperial units",
+        "Leap year dates",
+        "Time zones",
+        "Upper and lower case"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "GitHub was bought by which tech giant in 2018?",
+      "options": [
+        "Microsoft",
+        "Google",
+        "Amazon",
+        "IBM"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Binary search will work on any list, even an unsorted one.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which part of a Git message like 'fixed typo' lives on after -m?",
+      "options": [
+        "The commit message",
+        "The branch name",
+        "The author email",
+        "The merge strategy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does the 'sl' command, a joke for people who mistype ls, send across the terminal?",
+      "options": [
+        "A steam locomotive",
+        "A sleeping cat",
+        "A flying toaster",
+        "A snail race"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Cron, the Linux job scheduler, is widely linked to a Greek word for what?",
+      "options": [
+        "Time",
+        "Order",
+        "Work",
+        "Clock tower"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The black hole of Linux: whatever you send there disappears.",
+      "options": [
+        "/dev/null",
+        "/tmp",
+        "/etc/passwd",
+        "/home"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What links Debian, Fedora and Mint?",
+      "options": [
+        "They are Linux distributions",
+        "They are Python frameworks",
+        "They are code editors",
+        "They are Git hosting sites"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "GeeksforGeeks, saviour of placement season, began in which country?",
+      "options": [
+        "India",
+        "USA",
+        "Singapore",
+        "Canada"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A dictionary lookup in Python is quick because it is built on which structure?",
+      "options": [
+        "Hash table",
+        "Linked list",
+        "Binary heap",
+        "Sorted array"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The first computer 'bug' taped into a logbook in 1947 was which creature?",
+      "options": [
+        "A moth",
+        "A beetle",
+        "A cockroach",
+        "A spider"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Grace Hopper personally invented the word 'bug' for engineering faults.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many times will this run? while(true) with no break inside",
+      "options": [
+        "Forever",
+        "Once",
+        "Never",
+        "Until i is 100"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "There are two hard things in computer science. One is naming things. The other?",
+      "options": [
+        "Cache invalidation",
+        "Reading documentation",
+        "Closing brackets",
+        "Matching colours"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 2014 bug in OpenSSL had its own bleeding logo?",
+      "options": [
+        "Heartbleed",
+        "Shellshock",
+        "Meltdown",
+        "Spectre"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You want your own copy of someone's GitHub repo under your account. Which button?",
+      "options": [
+        "Fork",
+        "Star",
+        "Watch",
+        "Release"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A tree is walked level by level, like floors of a building. Which search is this?",
+      "options": [
+        "Breadth-first",
+        "Depth-first",
+        "Binary",
+        "Best-first"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "SQL's original name had to change because of a trademark. What was it?",
+      "options": [
+        "SEQUEL",
+        "SQUARE",
+        "QUEL",
+        "QUERYL"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pick the command that names and shames whoever last edited each line.",
+      "options": [
+        "git blame",
+        "git log",
+        "git show",
+        "git status"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Python script crashes over spacing at the start of a line. Which error?",
+      "options": [
+        "IndentationError",
+        "KeyError",
+        "TypeError",
+        "NameError"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two processes each hold what the other needs and both wait forever. What is this standoff?",
+      "options": [
+        "Deadlock",
+        "Race condition",
+        "Buffer overflow",
+        "Memory leak"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Linux command borrows its name from concatenate, not from a pet?",
+      "options": [
+        "cat",
+        "dog",
+        "tail",
+        "mouse"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Zen of Python appears when you run which import?",
+      "options": [
+        "import this",
+        "import zen",
+        "import antigravity",
+        "import wisdom"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "MongoDB takes its name from which English word?",
+      "options": [
+        "Humongous",
+        "Mongoose",
+        "Monogram",
+        "Mango"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Undo in a text editor: which structure quietly remembers your last steps?",
+      "options": [
+        "Stack",
+        "Queue",
+        "Graph",
+        "Matrix"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "JavaScript famously contradicts itself on typeof NaN. What does it return?",
+      "options": [
+        "number",
+        "undefined",
+        "object",
+        "string"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which file tells Git to look away from node_modules and secret keys?",
+      "options": [
+        ".gitignore",
+        ".gitconfig",
+        "README.md",
+        "package.json"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Linus Torvalds joked that he names projects after himself. What is 'git' in British slang?",
+      "options": [
+        "An unpleasant person",
+        "A clever trick",
+        "A lazy worker",
+        "A tight hug"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 1991 Linus told a newsgroup his new system was just a hobby. It would never be big, like what?",
+      "options": [
+        "GNU",
+        "Windows",
+        "Macintosh",
+        "MINIX"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "SQL query walks into a bar and asks two tables, 'May I ____ you?'",
+      "options": [
+        "Join",
+        "Drop",
+        "Select",
+        "Update"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Pac-Man falls apart into garbled symbols at which level?",
+      "options": [
+        "256",
+        "100",
+        "404",
+        "512"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these Git steps for sharing a new file, first to last",
+      "items": [
+        "git init",
+        "git add",
+        "git commit",
+        "git push"
+      ],
+      "level": "hard",
+      "labels": [
+        "First",
+        "Last"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which sorting method splits the list in half again and again, then zips the halves back together?",
+      "options": [
+        "Merge sort",
+        "Bubble sort",
+        "Insertion sort",
+        "Selection sort"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Android phones run on top of the Linux kernel.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Yoda conditions flip a comparison. Which line would Yoda write?",
+      "options": [
+        "if (5 == x)",
+        "if (x == 5)",
+        "if (x = 5)",
+        "if (!x == !5)"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ubuntu's name comes from African languages and roughly means what?",
+      "options": [
+        "Humanity towards others",
+        "Freedom of the mind",
+        "Strength in the storm",
+        "The path that is open"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which command do you need before a Linux machine lets you act as the administrator?",
+      "options": [
+        "sudo",
+        "echo",
+        "touch",
+        "ping"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "CrowdStrike's faulty update in July 2024 left airport screens showing what?",
+      "options": [
+        "Blue Screen of Death",
+        "A ransom note",
+        "A spinning beach ball",
+        "An endless captcha"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a family tree of nodes, what is the topmost node called?",
+      "options": [
+        "Root",
+        "Leaf",
+        "Branch",
+        "Trunk"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dijkstra's algorithm can give wrong answers when a graph has what?",
+      "options": [
+        "Negative edge weights",
+        "More than one path",
+        "Cycles",
+        "Equal edge weights"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The database Redis has a name that squashes together which words?",
+      "options": [
+        "Remote dictionary server",
+        "Real-time disk storage",
+        "Redundant distributed system",
+        "Ready data in sync"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tabs versus spaces ended a romance for Richard in which TV comedy?",
+      "options": [
+        "Silicon Valley",
+        "The IT Crowd",
+        "The Big Bang Theory",
+        "Mr. Robot"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Emacs fans have a famous long-running rivalry with fans of which editor?",
+      "options": [
+        "vi",
+        "Nano",
+        "Notepad",
+        "Atom"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which signal does kill -9 send, the one a process cannot ignore?",
+      "options": [
+        "SIGKILL",
+        "SIGTERM",
+        "SIGINT",
+        "SIGSTOP"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A finished Linux process whose parent hasn't collected its exit status is called what?",
+      "options": [
+        "A zombie",
+        "A daemon",
+        "A vampire",
+        "A ghost"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Coders worldwide panic if you ship to production on this day of the week.",
+      "options": [
+        "Friday",
+        "Monday",
+        "Wednesday",
+        "Tuesday"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Raspberry Pi: the fruit follows a computer naming tradition. The Pi nods to which language?",
+      "options": [
+        "Python",
+        "Pascal",
+        "Perl",
+        "PHP"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which structure lets an LRU cache do fast lookups when paired with a hash map?",
+      "options": [
+        "Doubly linked list",
+        "Min heap",
+        "Circular array",
+        "Binary search tree"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Git command brings a remote repository to your laptop for the first time?",
+      "options": [
+        "git clone",
+        "git add",
+        "git commit",
+        "git branch"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The recursive acronym GNU expands to what?",
+      "options": [
+        "GNU's Not Unix",
+        "GNU Needs Users",
+        "GNU's New Unix",
+        "General Network Utility"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Checking brackets like {[()]} for a match is a standard interview puzzle. What do you reach for?",
+      "options": [
+        "Stack",
+        "Queue",
+        "Heap",
+        "Trie"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A single = and a double == look alike. In C, what does the single one do?",
+      "options": [
+        "Assigns a value",
+        "Compares two values",
+        "Ends the statement",
+        "Declares a constant"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "FizzBuzz: what do you print for 45?",
+      "options": [
+        "FizzBuzz",
+        "Fizz",
+        "Buzz",
+        "45"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Deleting a file in a new Git commit also removes it from the project's history.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chronologically, which came first?",
+      "options": [
+        "Linux",
+        "Git",
+        "Ubuntu",
+        "GitHub"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Indian operating system, made by C-DAC, is based on Debian?",
+      "options": [
+        "BOSS Linux",
+        "Indus OS",
+        "Kali Linux",
+        "SUTRA Linux"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Code so tangled that nobody can follow its flow gets which Italian food's name?",
+      "options": [
+        "Spaghetti",
+        "Lasagne",
+        "Ravioli",
+        "Macaroni"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Log4Shell had engineers patching through December 2021. The flaw sat in a library for which language?",
+      "options": [
+        "Java",
+        "Python",
+        "PHP",
+        "Ruby"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Marked as duplicate, closed, downvoted. Which site do developers love and fear?",
+      "options": [
+        "Stack Overflow",
+        "LinkedIn",
+        "Behance",
+        "Medium"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Git command can rescue commits you thought a hard reset had destroyed?",
+      "options": [
+        "git reflog",
+        "git revert",
+        "git fetch",
+        "git restore"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Andrej Karpathy popularised this 2025 phrase for coding by prompting AI and barely reading the output.",
+      "options": [
+        "Vibe coding",
+        "Ghost coding",
+        "Zen coding",
+        "Lazy coding"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "sudo rm -rf / is a dreaded command. What does rm do?",
+      "options": [
+        "Removes files",
+        "Renames files",
+        "Restarts the machine",
+        "Reads memory"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An untidy heap at home, but in code its smallest item always waits at the top. Name it.",
+      "options": [
+        "Min heap",
+        "Max heap",
+        "Linked list",
+        "Stack"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "An Italian bar named after a medieval king lent its name to which hobby electronics board?",
+      "options": [
+        "Arduino",
+        "Raspberry Pi",
+        "BeagleBone",
+        "Micro:bit"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In xkcd, one command prefix turns 'make me a sandwich' into instant obedience. Which?",
+      "options": [
+        "sudo",
+        "please",
+        "chmod",
+        "exec"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "429 Too Many Requests. What is the server telling you?",
+      "options": [
+        "Slow down",
+        "Log in",
+        "Pay up",
+        "Wrong address"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jazz guitarist Reinhardt inspired the name of which Python web framework?",
+      "options": [
+        "Django",
+        "Flask",
+        "Bottle",
+        "Tornado"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which command lists the files in a Linux folder?",
+      "options": [
+        "ls",
+        "cd",
+        "rm",
+        "mv"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "When a hash table sends two keys to the same slot, what has happened?",
+      "options": [
+        "Collision",
+        "Conflict",
+        "Overflow",
+        "Deadlock"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Creator Michael Widenius named MariaDB, like MySQL, after what?",
+      "options": [
+        "His daughter",
+        "His hometown",
+        "His boat",
+        "His first computer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "CodeWithHarry built a huge YouTube audience by teaching coding mainly in which language?",
+      "options": [
+        "Hindi",
+        "Tamil",
+        "Bengali",
+        "Marathi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "502 Bad Gateway usually means who let you down?",
+      "options": [
+        "A server behind the server",
+        "Your Wi-Fi password",
+        "Your browser cache",
+        "The page's author"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these Linux names, earliest release first",
+      "items": [
+        "Linux kernel",
+        "Red Hat Linux",
+        "Ubuntu",
+        "Android on sale"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these is NOT a Linux distribution?",
+      "options": [
+        "FreeBSD",
+        "openSUSE",
+        "Manjaro",
+        "CentOS"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your code compiles, runs and gives the wrong total. What kind of error is it?",
+      "options": [
+        "Logical",
+        "Syntax",
+        "Linker",
+        "Compile-time"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The placeholder 'foo' has a constant companion in code examples. Who?",
+      "options": [
+        "bar",
+        "fee",
+        "boo",
+        "fum"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The tiny language Lua carries a Portuguese name. What does it mean?",
+      "options": [
+        "Moon",
+        "Light",
+        "Star",
+        "River"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Facebook, Instagram and WhatsApp all went dark for hours in October of which year?",
+      "options": [
+        "2021",
+        "2016",
+        "2018",
+        "2024"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At which job does a linked list usually beat an array?",
+      "options": [
+        "Inserting at the front",
+        "Jumping to the 500th item",
+        "Using less memory per item",
+        "Binary searching"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Stack Overflow's April Fools joke became a real keyboard with a few keys. What was it for?",
+      "options": [
+        "Copy and paste",
+        "Undo and redo",
+        "Closing tabs",
+        "Muting calls"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In 2020, every one of the world's 500 fastest supercomputers ran Linux.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Git branch is, at heart, nothing more than what?",
+      "options": [
+        "A movable pointer to a commit",
+        "A full copy of the project",
+        "A zipped folder of changes",
+        "A list of edited lines"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Postman, the API tool on every backend developer's laptop, grew out of which Indian city?",
+      "options": [
+        "Bengaluru",
+        "Hyderabad",
+        "Pune",
+        "Chennai"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Red, yellow, green: developers can't sleep until tests turn which colour?",
+      "options": [
+        "Green",
+        "Yellow",
+        "Red",
+        "Blue"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a long Java stack trace, which words usually lead you to the real culprit?",
+      "options": [
+        "Caused by",
+        "Compiled by",
+        "Signed by",
+        "Started by"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Yacc's name jokes that it is 'yet another' what?",
+      "options": [
+        "Compiler compiler",
+        "Code checker",
+        "C converter",
+        "Command console"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Spending an hour debating a button colour while ignoring the big design is called what?",
+      "options": [
+        "Bikeshedding",
+        "Yak shaving",
+        "Dogfooding",
+        "Gold plating"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Google staff using Gmail before the public did were eating their own what?",
+      "options": [
+        "Dog food",
+        "Cookies",
+        "Spaghetti",
+        "Breadcrumbs"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You need to remove duplicates from a list in one step. Which structure refuses repeats?",
+      "options": [
+        "Set",
+        "Array",
+        "Queue",
+        "Stack"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "GitHub stored a snapshot of public code in 2020 for a thousand years. Where?",
+      "options": [
+        "An Arctic mine",
+        "A Swiss bank",
+        "An Icelandic volcano",
+        "A Nevada bunker"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Segmentation fault. Which language's learners meet this one most?",
+      "options": [
+        "C",
+        "Python",
+        "JavaScript",
+        "SQL"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rust, the language, was named partly after what living thing?",
+      "options": [
+        "A fungus",
+        "A crab",
+        "A fox",
+        "A beetle"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Rebasing rewrites commit history, so doing it on a shared branch can upset teammates.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A developer says the project has 'technical debt'. What piled up?",
+      "options": [
+        "Shortcuts to fix later",
+        "Unpaid cloud bills",
+        "Unread emails",
+        "Expired licences"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Python's 'import antigravity' does what?",
+      "options": [
+        "Opens an xkcd comic",
+        "Prints a flying snake",
+        "Turns the screen upside down",
+        "Speeds up loops"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Nuclear Gandhi' in the first Civilization was long blamed on which bug, later denied by Sid Meier?",
+      "options": [
+        "Integer underflow",
+        "Memory leak",
+        "Race condition",
+        "Off-by-one"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which shortcut stops a runaway program in a terminal?",
+      "options": [
+        "Ctrl + C",
+        "Ctrl + S",
+        "Ctrl + P",
+        "Ctrl + A"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "PostgreSQL's logo is which animal, famous for never forgetting?",
+      "options": [
+        "Elephant",
+        "Dolphin",
+        "Parrot",
+        "Whale"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "You want just one commit from a colleague's branch, not the whole thing. Which command?",
+      "options": [
+        "git cherry-pick",
+        "git merge",
+        "git bisect",
+        "git submodule"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does the D in the CRUD that every backend intern builds stand for?",
+      "options": [
+        "Delete",
+        "Deploy",
+        "Debug",
+        "Data"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "MacBooks run Linux underneath.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "BFS explores a maze level by level. Which structure keeps its to-do list?",
+      "options": [
+        "Queue",
+        "Stack",
+        "Hash map",
+        "Trie"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which sort has an average of O(n log n) but can sink to O(n²) with bad pivots?",
+      "options": [
+        "Quicksort",
+        "Merge sort",
+        "Heapsort",
+        "Insertion sort"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "AbCdEf vs abcdef: your password works in one case only. What is such a system called?",
+      "options": [
+        "Case-sensitive",
+        "Strongly typed",
+        "Encrypted",
+        "Open source"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A script's first line begins with #! before the interpreter's path. What is that pair called?",
+      "options": [
+        "Shebang",
+        "Hashtag",
+        "Ampersand",
+        "Backtick"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The classic first line every beginner prints comes with a comma. Complete it: Hello, ____!",
+      "options": [
+        "World",
+        "Computer",
+        "Friend",
+        "Coder"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two users book the last Tatkal seat at the same instant and both succeed. Which bug fits?",
+      "options": [
+        "Race condition",
+        "Deadlock",
+        "Memory leak",
+        "Stack overflow"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "GitLab's logo is an orange face of which animal?",
+      "options": [
+        "Tanuki",
+        "Red panda",
+        "Tiger",
+        "Cat"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which command prints the built-in manual page for other Linux commands?",
+      "options": [
+        "man",
+        "doc",
+        "help me",
+        "read"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your laptop slows all day because one app keeps grabbing RAM and never returns it. Diagnosis?",
+      "options": [
+        "Memory leak",
+        "Deadlock",
+        "Cache miss",
+        "Race condition"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A Bloom filter may sometimes give you which kind of wrong answer?",
+      "options": [
+        "False positive",
+        "False negative",
+        "Both kinds",
+        "A null result"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do Mozilla's Firefox and the Linux kernel have in common?",
+      "options": [
+        "Their code is open source",
+        "Linus Torvalds began both",
+        "Both began as games",
+        "Both are owned by Red Hat"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Placement prep: 'DSA' on every senior's lips is short for what?",
+      "options": [
+        "Data structures and algorithms",
+        "Database systems architecture",
+        "Digital signal analysis",
+        "Design, scale and automate"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A daemon on Linux is what?",
+      "options": [
+        "A background process",
+        "A virus scanner",
+        "A locked file",
+        "A crashed app"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Patriot missile failure of 1991 was traced to a tiny rounding error in measuring what?",
+      "options": [
+        "Time",
+        "Altitude",
+        "Wind speed",
+        "Fuel"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Error: 'Cannot divide by ____'. Which number breaks the calculator?",
+      "options": [
+        "Zero",
+        "One",
+        "A negative number",
+        "Infinity"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Babel converts new JavaScript to old. Whose fictional translating fish shares the name?",
+      "options": [
+        "Douglas Adams",
+        "J.K. Rowling",
+        "Isaac Asimov",
+        "Terry Pratchett"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A commit with the message 'final_final_v2' defeats the whole point of which kind of tool?",
+      "options": [
+        "Version control",
+        "Load balancing",
+        "Unit testing",
+        "Encryption"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these data units, smallest first",
+      "items": [
+        "Bit",
+        "Nibble",
+        "Byte",
+        "Kilobyte"
+      ],
+      "level": "hard",
+      "labels": [
+        "Smallest",
+        "Largest"
+      ]
+    },
+    {
+      "kind": "choice",
+      "prompt": "On GitHub, what do you open to ask a project to accept your changes?",
+      "options": [
+        "Pull request",
+        "Issue",
+        "Wiki page",
+        "Gist"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Detached HEAD' in Git sounds fatal. What does it really mean?",
+      "options": [
+        "You're on a commit, not a branch",
+        "Your files are corrupted",
+        "The remote was deleted",
+        "Your last merge failed"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which famous programming textbook is lovingly known as K&R?",
+      "options": [
+        "The C Programming Language",
+        "The Art of Computer Programming",
+        "Design Patterns",
+        "Introduction to Algorithms"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Why did the developer go broke? He used up all his what?",
+      "options": [
+        "Cache",
+        "Bytes",
+        "Cookies",
+        "Tokens"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Your train search returns 500 Internal Server Error. Whose fault is it?",
+      "options": [
+        "The website's server",
+        "Your phone",
+        "Your internet provider",
+        "The station master"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Halve a 1,000-page dictionary again and again. Roughly how many steps to reach one page?",
+      "options": [
+        "10",
+        "50",
+        "100",
+        "500"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Linux directory traditionally holds system-wide configuration files?",
+      "options": [
+        "/etc",
+        "/bin",
+        "/var",
+        "/opt"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In a tree data structure, nodes with no children are called what?",
+      "options": [
+        "Leaves",
+        "Roots",
+        "Seeds",
+        "Twigs"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A web page blocked for legal reasons can send a code that nods to Ray Bradbury. Which?",
+      "options": [
+        "451",
+        "402",
+        "404",
+        "503"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A UDP joke is risky because the listener may not what?",
+      "options": [
+        "Get it",
+        "Laugh at it",
+        "Repeat it",
+        "Hear the end twice"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which kind of tree keeps itself balanced and is named after two Soviet inventors?",
+      "options": [
+        "AVL tree",
+        "B-tree",
+        "Red-black tree",
+        "Splay tree"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kali Linux is the favourite of which crowd?",
+      "options": [
+        "Security testers",
+        "Video editors",
+        "Accountants",
+        "Architects"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "NASA's Ingenuity helicopter flew on Mars with Linux on board.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "HackerRank, where many Indians face their first coding test, was started by two graduates of which institute?",
+      "options": [
+        "NIT Trichy",
+        "IIT Bombay",
+        "BITS Pilani",
+        "IIIT Hyderabad"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "To feed one Linux command's output straight into another, you use a what?",
+      "options": [
+        "Pipe",
+        "Tunnel",
+        "Bridge",
+        "Socket"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Kafka, the streaming platform, was named by Jay Kreps after an author. Why him?",
+      "options": [
+        "It is a system built for writing",
+        "Its bugs felt like nightmares",
+        "He grew up in Prague",
+        "Its logo was an insect"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In JavaScript, 0.1 + 0.2 === 0.3 gives which result?",
+      "options": [
+        "false",
+        "true",
+        "undefined",
+        "NaN"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "A meme shows the whole internet resting on one tiny block kept up by a volunteer in which US state?",
+      "options": [
+        "Nebraska",
+        "Alaska",
+        "Ohio",
+        "Texas"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Undoing a public commit safely by adding a new opposite commit needs which command?",
+      "options": [
+        "git revert",
+        "git reset",
+        "git clean",
+        "git stash"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Y2K problem existed because older programs stored what?",
+      "options": [
+        "Years as two digits",
+        "Dates in American order",
+        "Months from zero",
+        "Time in seconds"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Ubuntu's release nicknames pair an adjective with what?",
+      "options": [
+        "An animal",
+        "A planet",
+        "A city",
+        "A dessert"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "'Have you tried turning it off and on again?' is the motto of which sitcom's tech support?",
+      "options": [
+        "The IT Crowd",
+        "Silicon Valley",
+        "Community",
+        "The Office"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A stack is best when the first item in must be the first item out.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which path-finding algorithm did its creator say he worked out over coffee in Amsterdam?",
+      "options": [
+        "Dijkstra's",
+        "Kruskal's",
+        "Prim's",
+        "Bellman-Ford"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Three of these host Git repositories. Which one is a task tracker?",
+      "options": [
+        "Jira",
+        "GitHub",
+        "Bitbucket",
+        "GitLab"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Search for *.pdf and every PDF appears. What is that star called?",
+      "options": [
+        "Wildcard",
+        "Multiplier",
+        "Bookmark",
+        "Comment"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hotmail's odd capital letters, HoTMaiL, hid the name of which web technology?",
+      "options": [
+        "HTML",
+        "HTTP",
+        "SMTP",
+        "IMAP"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Quine, in programming, is a program that prints what?",
+      "options": [
+        "Its own source code",
+        "Every prime number",
+        "Random poetry",
+        "The current time"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "order",
+      "prompt": "Order these Git milestones, earliest first",
+      "items": [
+        "Git",
+        "GitHub",
+        "GitLab",
+        "GitHub Copilot"
+      ],
+      "level": "hard",
+      "labels": [
+        "Earliest",
+        "Latest"
+      ]
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Every array in every programming language starts counting from 0.",
+      "answer": false,
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Apache web server has a popular but disputed name story, a pun on what?",
+      "options": [
+        "A patchy server",
+        "A patch of land",
+        "An Apache helicopter",
+        "A pack of Perl scripts"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Meltdown and Spectre, revealed in 2018, were flaws in what?",
+      "options": [
+        "Processors",
+        "Web browsers",
+        "Wi-Fi routers",
+        "Databases"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Someone hands you a map of Delhi Metro. Stations are nodes, tracks are edges. Which structure is it?",
+      "options": [
+        "Graph",
+        "Stack",
+        "Queue",
+        "Trie"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "TODO, FIXME and HACK usually live in which part of a program?",
+      "options": [
+        "Comments",
+        "Class names",
+        "Import lines",
+        "Return values"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Changing your last commit's typo-filled message is easiest with git commit plus which flag?",
+      "options": [
+        "--amend",
+        "--force",
+        "--undo",
+        "--retry"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Linux kernel is written mostly in which language?",
+      "options": [
+        "C",
+        "C++",
+        "Assembly",
+        "Java"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tilt your head at Python's := operator. Which nickname does it carry?",
+      "options": [
+        "Walrus",
+        "Elvis",
+        "Spaceship",
+        "Rocket"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A null value and an empty string mean exactly the same thing in most databases.",
+      "answer": false,
+      "level": "medium"
+    }
+  ]
+}
