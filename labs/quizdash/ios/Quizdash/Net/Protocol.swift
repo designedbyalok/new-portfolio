@@ -2,8 +2,8 @@ import Foundation
 
 // Mirrors PROTOCOL.md and src/protocol.ts in the server. Bump with the server.
 enum Wire {
-    /// 2: slider, order and true/false questions.
-    static let version = 2
+    /// 3: points for speed with a double last question, and reactions.
+    static let version = 3
 }
 
 enum Config {
@@ -167,12 +167,14 @@ struct Round: Codable, Hashable {
     let key: AnswerKey
     let picks: [Pick?]
     let winner: Int
+    /// What each player scored. Missing in matches with an older app, which count questions won.
+    var points: [Int]?
     var kind: QuestionKind = .choice
     var unit: String?
     var tolerance: Double?
     var labels: [String]?
 
-    enum CodingKeys: String, CodingKey { case topic, prompt, options, image, alt, key, picks, winner, kind, unit, tolerance, labels }
+    enum CodingKeys: String, CodingKey { case topic, prompt, options, image, alt, key, picks, winner, points, kind, unit, tolerance, labels }
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         topic = try c.decode(String.self, forKey: .topic)
@@ -183,6 +185,7 @@ struct Round: Codable, Hashable {
         key = try c.decode(AnswerKey.self, forKey: .key)
         picks = try c.decode([Pick?].self, forKey: .picks)
         winner = try c.decode(Int.self, forKey: .winner)
+        points = try c.decodeIfPresent([Int].self, forKey: .points)
         kind = try c.decodeIfPresent(QuestionKind.self, forKey: .kind) ?? .choice
         unit = try c.decodeIfPresent(String.self, forKey: .unit)
         tolerance = try c.decodeIfPresent(Double.self, forKey: .tolerance)
@@ -240,8 +243,13 @@ struct MatchState: Codable {
     let question: Question?
     let results: [Round]
     let closed: Bool?
+    /// The most a player can score, or the number of questions in matches with an older app.
+    let max: Int?
 
     var opponent: Int { 1 - me }
+    var best: Int { Swift.max(1, max ?? size) }
+    /// Points for speed, rather than one per question won.
+    var scored: Bool { best > size }
 
     /// Avatar to draw for a player. Identical picks get a contrasting color for the
     /// opponent, as on the web.
@@ -254,15 +262,20 @@ struct MatchState: Codable {
 enum ServerMessage: Decodable {
     case state(MatchState)
     case exit(kind: String, reason: String)
+    case react(id: String, from: Int, reaction: String)
 
-    private enum Keys: String, CodingKey { case type, kind, reason }
+    private enum Keys: String, CodingKey { case type, kind, reason, id, from, reaction }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: Keys.self)
-        if try c.decode(String.self, forKey: .type) == "exit" {
+        switch try c.decode(String.self, forKey: .type) {
+        case "exit":
             self = .exit(kind: try c.decodeIfPresent(String.self, forKey: .kind) ?? "unknown",
                          reason: try c.decodeIfPresent(String.self, forKey: .reason) ?? "The match ended.")
-        } else {
+        case "react":
+            self = .react(id: try c.decode(String.self, forKey: .id), from: try c.decode(Int.self, forKey: .from),
+                          reaction: try c.decode(String.self, forKey: .reaction))
+        default:
             self = .state(try MatchState(from: decoder))
         }
     }
@@ -286,6 +299,7 @@ struct ClientMessage: Encodable {
     var choice: Int?
     var value: Double?
     var order: [Int]?
+    var reaction: String?
     /// Hashes of questions already played, so the server deals new ones.
     var seen: [String]?
 }

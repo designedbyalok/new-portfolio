@@ -51,6 +51,10 @@ test('sign in creates one account, moves guest challenges, syncs profile, delete
 
   const updated = await accounts.update(session.device, { name: 'Alok K', avatar: 3, profile: { stats: { flags: { xp: 40 } } } })
   expect(updated).toMatchObject({ name: 'Alok K', avatar: 3, profile: { stats: { flags: { xp: 40 } } } })
+  // The daily run survives an older app that does not send it, and ignores a day in the far future.
+  await accounts.update(session.device, { profile: { daily: { day: '2026-01-02', count: 2 } } })
+  await accounts.update(session.device, { profile: { daily: { day: '2999-01-01', count: 9 } } })
+  expect((await accounts.update(session.device, { profile: { stats: {} } })).profile.daily).toEqual({ day: '2026-01-02', count: 2 })
   await expect(accounts.me(guest.device)).rejects.toThrow('Sign in first')
 
   await accounts.remove(session.device)

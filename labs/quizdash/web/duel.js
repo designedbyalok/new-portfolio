@@ -73,7 +73,7 @@ export function createDuel(launch,{name,avatar,seen,sound,award,change}) {
   const begin=guard(async()=>{
     if(!id) {
       const {mode,topic,size,difficulty}=launch
-      id=(await call('POST','',{mode,topic,size,difficulty,name,avatar,seen,v:2})).id
+      id=(await call('POST','',{mode,topic,size,difficulty,name,avatar,seen,v:3})).id
       set({summary:await call('GET','/'+id)})
       return countdown()
     }

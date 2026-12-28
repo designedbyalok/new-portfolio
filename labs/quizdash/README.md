@@ -9,9 +9,13 @@ Run `bun start` from this directory and visit [localhost:3220](http://localhost:
 - **Quick match** queues two live players for seven mixed questions. Only players using the same server, topic and match length can meet. A waiting player can switch to the clearly identified bot.
 - **Friend** creates a private room. Share the link, or enter the five-character code from the ticket button. The countdown starts on join. A local server only works on a reachable local network. If multiple network interfaces exist, open the correct LAN URL from the server output before sharing.
 - **Open a topic** for a match of 5, 7 or 10 questions against a live opponent, a friend or Dash.
-- **Challenge** plays the questions now and sends them to a friend for later. See [the protocol](PROTOCOL.md). A finished challenge earns 10 XP for each correct answer.
-- Tap to answer or use keys 1–4 or A–D. Arrow keys answer true or false. The server accepts one answer per player in ten seconds. First correct arrival earns one point. The other player can still answer for XP. Scores tied after the last question stay tied.
-- Every correct answer earns 10 XP for its topic, plus 5 XP for winning the point. Each 100 XP adds a level. Finish the game to record progress. Guests keep progress on the device. Sign in with Google or verified email to sync XP, saved quizzes and awards between the browser and iOS. The last 50 match reviews stay on the device.
+- **Challenge** plays the questions now and sends them to a friend for later. See [the protocol](PROTOCOL.md). A finished challenge earns 10 XP for each correct answer, times the daily run.
+- Tap to answer or use keys 1–4 or A–D. Arrow keys answer true or false. The server accepts one answer per player in ten seconds. Both players score for a correct answer: 20 points in the first second, one less each second after, down to 11. The last question counts double. Scores tied after the last question stay tied.
+- Every correct answer earns 10 XP for its topic, plus 5 XP for being faster. Finishing a game on days in a row multiplies XP, from 1.2× on day two up to 2× from day six. Each 100 XP adds a level. Finish the game to record progress. Guests keep progress on the device. Sign in with Google or verified email to sync XP, saved quizzes and awards between the browser and iOS. The last 50 match reviews stay on the device.
+
+## Reactions
+
+Once you have answered, the smiley button sends the other player a ready-made message or face. The same row sits under the final score. **Mute theirs** hides what they send. Reactions are never stored.
 
 ## Appearance
 

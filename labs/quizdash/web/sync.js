@@ -1,3 +1,4 @@
+import {mergeDaily} from '../public/daily.js'
 import {read,save,scope} from '../public/progress.js'
 export let user=null
 let timer,revision=0
@@ -27,6 +28,7 @@ export async function restore(guest){
       if(!profile.stats[id]||stats.xp>=profile.stats[id].xp)profile.stats[id]=stats
     profile.saved=[...new Set([...profile.saved,...(source.saved??[])])]
     profile.earned={...profile.earned,...source.earned}
+    profile.daily=mergeDaily(profile.daily,source.daily)
   }
   save(profile)
   return profile
@@ -58,8 +60,8 @@ export function push(profile,toast) {
   const id=++revision
   clearTimeout(timer)
   timer=setTimeout(async()=>{
-    const {name,avatar,stats,earned,saved}=profile
-    try{await call('sync','PUT',{name,avatar,profile:{stats,earned,saved}})}
+    const {name,avatar,stats,earned,saved,daily}=profile
+    try{await call('sync','PUT',{name,avatar,profile:{stats,earned,saved,daily}})}
     catch {if(id===revision)toast('Saved locally. Sign in again to resume sync.')}
   },180)
 }

@@ -20,6 +20,8 @@ struct MatchRecord: Codable, Identifiable, Hashable {
     var streak = 0
     var upgrades: [String] = []
     var awards: [String]? = []
+    /// Days in a row, counting this match.
+    var days: Int?
 }
 
 struct Level: Hashable {
@@ -30,7 +32,8 @@ struct Level: Hashable {
 
 /// Name, avatar, topic XP and the last 50 matches. Saved on the device; with an
 /// account, XP and saved topics also sync through AccountStore.
-/// Same rules as public/progress.js: 10 XP per correct answer, 5 more for winning the point.
+/// Same rules as public/progress.js: 10 XP per correct answer, 5 more for being faster,
+/// times the daily run (see Daily).
 @Observable
 final class ProfileStore {
     var name: String { didSet { save() } }
@@ -39,6 +42,7 @@ final class ProfileStore {
     private(set) var earned: [String:Double]
     private(set) var stats: [String: TopicStats]
     private(set) var history: [MatchRecord]
+    private(set) var daily: Daily?
     @ObservationIgnored private var awarded: Set<String>
     /// Questions played per topic as hashes, newest first, so the server can deal new ones.
     @ObservationIgnored private var asked: [String: [String]]
@@ -54,6 +58,7 @@ final class ProfileStore {
         var awarded: Set<String>? = []
         var earned: [String:Double]?
         var asked: [String: [String]]?
+        var daily: Daily?
     }
     @ObservationIgnored private var file = URL.applicationSupportDirectory.appending(path: "profile.json")
     @ObservationIgnored private var switching = false
@@ -74,6 +79,7 @@ final class ProfileStore {
         history = record.history
         earned = record.earned ?? [:]
         awarded = record.awarded ?? []
+        daily = record.daily
         asked = record.asked ?? Self.asked(in: record.history)
     }
 
@@ -86,6 +92,7 @@ final class ProfileStore {
         stats = stored.stats
         history = stored.history
         awarded = stored.awarded ?? []
+        daily = stored.daily
         asked = stored.asked ?? Self.asked(in: stored.history)
     }
 
@@ -137,6 +144,9 @@ final class ProfileStore {
         if let existing = history.first(where: { $0.id == game.id }) { return existing }
         var match = MatchRecord(id: game.id, topic: game.topic, mode: game.mode, me: game.me,
                                 players: game.players, results: game.results, date: .now)
+        let played = Daily.played(daily)
+        daily = played
+        match.days = played.count
         var run = 0
         for q in game.results {
             var s = stats[q.topic] ?? TopicStats()
@@ -144,7 +154,7 @@ final class ProfileStore {
             let correct = q.isCorrect(mine)
             run = correct ? run + 1 : 0
             match.streak = max(match.streak, run)
-            let points = correct ? (q.winner == game.me ? 15 : 10) : 0
+            let points = correct ? (q.winner == game.me ? 15 : 10) * Daily.tenths(played.count) / 10 : 0
             let before = Level(xp: s.xp).number
             s.total += 1
             s.correct += correct ? 1 : 0
@@ -164,26 +174,29 @@ final class ProfileStore {
         return match
     }
 
-    /// XP for a finished challenge, once per challenge: 10 per correct answer.
+    /// XP for a finished challenge, once per challenge: 10 per correct answer, times the daily run.
     func award(challenge id: String, results: [(topic: String, correct: Bool)], asked rounds: [Round] = []) {
         guard !awarded.contains(id) else { return }
         awarded.insert(id)
         Self.add(rounds, to: &asked)
+        let played = Daily.played(daily), xp = Daily.tenths(played.count)
+        daily = played
         for (topic, correct) in results {
             var s = stats[topic] ?? TopicStats()
             s.total += 1
             s.correct += correct ? 1 : 0
-            for tier in AwardTier.all where correct && s.xp < tier.xp && s.xp + 10 >= tier.xp {
+            for tier in AwardTier.all where correct && s.xp < tier.xp && s.xp + xp >= tier.xp {
                 earned[tier.key(topic)] = Date.now.timeIntervalSince1970 * 1000
             }
-            s.xp += correct ? 10 : 0
+            s.xp += correct ? xp : 0
             stats[topic] = s
         }
         save()
     }
 
     /// Combines progress from an account: the higher XP per topic, and all saved topics.
-    func merge(stats remote: [String: TopicStats], saved remoteSaved: Set<String>, earned dates: [String:Double] = [:]) {
+    func merge(stats remote: [String: TopicStats], saved remoteSaved: Set<String>, earned dates: [String:Double] = [:], daily remoteDaily: Daily? = nil) {
+        daily = Daily.merge(daily, remoteDaily)
         earned.merge(dates, uniquingKeysWith: min)
         for (topic, theirs) in remote {
             let mine = stats[topic] ?? TopicStats()
@@ -195,7 +208,7 @@ final class ProfileStore {
 
     private func save() {
         guard !switching else { return }
-        let stored = Stored(name: name, avatar: avatar, saved: saved, stats: stats, history: history, awarded: awarded, earned: earned, asked: asked)
+        let stored = Stored(name: name, avatar: avatar, saved: saved, stats: stats, history: history, awarded: awarded, earned: earned, asked: asked, daily: daily)
         guard let data = try? JSONEncoder().encode(stored) else { return }
         try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
         try? data.write(to: file, options: .atomic)

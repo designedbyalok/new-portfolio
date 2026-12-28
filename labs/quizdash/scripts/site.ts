@@ -87,8 +87,8 @@ for (const pack of packs as Pack[]) {
     <h2>Warm-up questions</h2>
     ${examples.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
     <h2>How to play</h2>
-    <p>Choose 5, 7 or 10 questions. Find a live opponent, share a private room or practice with a bot. Both players have ten seconds per question. The first correct answer wins the point.</p>
-    <p>Each correct answer earns 10 ${pack.title} XP, plus 5 if you win the point. Finish the game to save your progress in this browser.</p>
+    <p>Choose 5, 7 or 10 questions. Find a live opponent, share a private room or practice with a bot. Both players have ten seconds per question. Quicker correct answers score more, and the last question counts double.</p>
+    <p>Each correct answer earns 10 ${pack.title} XP, plus 5 if you were faster. Finish the game to save your progress in this browser.</p>
     ${sources(pack)}
     <h2>Explore more quizzes</h2><div class="guides">${links.replace(`<a href="${path(k)}">${name(k)} quiz</a>`,'')}</div>
   </main>

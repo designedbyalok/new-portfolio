@@ -7,6 +7,7 @@ import {tiers} from './awards.js'
 import {user,restore,authenticate,logout,push} from '../web/sync.js'
 import {asset,info,topics,groups,title,icon,esc,btn,control,tone,fur,hue,AVATARS} from './lobby.js'
 import {unlock,chime} from './audio.js'
+import {reactions} from './reactions.js'
 import {read,save,record,award,seenFor} from './progress.js'
 import {sunrise} from '../web/sunrise.js'
 import {createDuel,listChallenges,hasDevice} from '../web/duel.js'
@@ -167,6 +168,7 @@ function customize() {
     <label>Name<input name="name" maxlength="18" value="${esc(profile.name)}" placeholder="Player" autocomplete="nickname"></label>
     <p>Opponents see your name and mascot.</p>
     <div class="setting"><span>Appearance</span>${modes()}</div>
+    <label class="setting switchRow">Reactions from opponents<input type="checkbox" role="switch" name="reactions" ${profile.reactions?'checked':''}></label>
     <label class="setting switchRow">Sound<input type="checkbox" role="switch" name="sound" ${profile.sound?'checked':''}></label>
     <button class="pill primary">Save</button></form>`)
 }
@@ -185,15 +187,16 @@ function review(index) {
   const {results,me} = match
   modal('Your answers',results.map((q,i)=>{
     const right = correct(q,me)
-    return `<article><small>${i+1} · ${esc(title(q.topic))} · ${q.winner===me?'You won the point':q.winner===-1?'No point':'Their point'}</small>
+    return `<article><small>${i+1} · ${esc(title(q.topic))} · ${q.points?q.points[me]+(q.points[me]===1?' point':' points'):q.winner===me?'You won the point':q.winner===-1?'No point':'Their point'}</small>
     <h3>${esc(q.prompt)}</h3>${q.image?`<img class="clue" src="${esc(asset(q.image))}" alt="${esc(q.alt)}">`:''}<div class="win">${icon('Check',17)} ${esc(solution(q))}</div>
     ${right?'':`<div class="loss">${icon('X',17)} ${esc(responseText(q,q.picks[me]))}</div>`}</article>`
   }).join(''),'review')
 }
 function rules() {
   modal('How to play',`<article><h3>Pick a match</h3>Quick match mixes seven topics. Open a topic to play 5, 7 or 10 questions on it. Meet a live opponent, send a friend a room code or practice with Dash, a bot.</article>
-  <article><h3>Be first and be right</h3>You get ten seconds and one try per question. The first correct answer wins the point. On a keyboard, use 1–4 or A–D. In estimates, the closest guess wins. In ordering rounds, tap the items in order.</article>
-  <article><h3>Level up</h3>Every correct answer earns 10 XP for its topic, plus 5 if you win the point. Every 100 XP is a new level. Finish the match to keep your XP.</article>
+  <article><h3>Be right, and be quick</h3>You get ten seconds and one try per question. A correct answer scores 20 points in the first second, then one less each second, down to 11. The last question counts double. On a keyboard, use 1–4 or A–D. In estimates, a guess close to the answer is correct. In ordering rounds, tap the items in order.</article>
+  <article><h3>Level up</h3>Every correct answer earns 10 XP for its topic, plus 5 if you were faster. Every 100 XP is a new level. Finish the match to keep your XP.</article>
+  <article><h3>Play every day</h3>Finish a game on days in a row to multiply your XP: 1.2× on day two, up to 2× from day six.</article>
   <article><h3>Challenges</h3>No one around? Send a challenge. You both answer the same questions at different times.</article>${btn('close','Got it','pill primary')}`,'review')
 }
 function askToLeave() {
@@ -206,7 +209,7 @@ function askToLeave() {
 const busy = () => ['play','reveal'].includes(S.game?.phase)
 const send = data => {
   if(socket?.readyState !== WebSocket.OPEN) return false
-  socket.send(JSON.stringify({v:2,id:S.game?.id,...data}))
+  socket.send(JSON.stringify({v:3,id:S.game?.id,...data}))
   return true
 }
 const clearCues = () => { for(const t of cues) clearTimeout(t); cues=[] }
@@ -230,6 +233,8 @@ function endMatch() {
   const old = socket
   socket = reconnecting = null
   S.game = S.pending = S.connecting = null
+  S.flashes = {}
+  S.tray = false
   old?.close()
   if(duel) { duel.stop(); duel = S.duel = null; loadChallenges() }
   sheet.close()
@@ -270,6 +275,11 @@ function connect(request) {
       }
       return
     }
+    if(next.type === 'react') {
+      if(next.id===old?.id && S.profile.reactions) { flash('them',next.reaction); sound('react') }
+      return
+    }
+    if(next.type !== 'state') return
     reconnecting = null
     // Give identical avatars contrasting colors in the local player's view.
     if(next.players.length===2 && next.players[0].avatar===next.players[1].avatar) next.players[1-next.me].avatar ^= 1
@@ -280,6 +290,7 @@ function connect(request) {
     S.deadline = performance.now()+Math.max(0,next.left)
     if(change) {
       S.pending = null
+      if(next.phase!=='reveal') S.tray = false
       clearCues()
       if(next.phase==='ready') {
         sheet.close()
@@ -291,7 +302,7 @@ function connect(request) {
       if(next.phase==='play') { sound('go'); cue(next.left,[3,2,1]) }
       if(next.phase==='reveal') {
         const q = next.results.at(-1)
-        sound(q.winner===next.me?'right':correct(q,next.me)?'close':'wrong')
+        sound((q.points?q.points[next.me]>0:q.winner===next.me)?'right':correct(q,next.me)?'close':'wrong')
       }
       if(next.phase==='end') {
         sheet.close()
@@ -334,6 +345,16 @@ function submit(pick) {
   sound('lock')
   navigator.vibrate?.(15)
   draw()
+}
+
+/** Shows a reaction beside whoever sent it for a moment. */
+let flashed = 0
+function flash(who,reaction) {
+  if(!Object.hasOwn(reactions,reaction)) return
+  const key = ++flashed
+  S.flashes = {...S.flashes,[who]:{reaction,key}}
+  draw()
+  setTimeout(()=>{ if(S.flashes[who]?.key===key) { S.flashes = {...S.flashes,[who]:null}; draw() } },2600)
 }
 
 // ---------- Challenges ----------
@@ -398,6 +419,7 @@ function press(group,button) {
   group.style.setProperty('--at',all.indexOf(button))
   for(const item of all) item.setAttribute('aria-pressed',String(item===button))
 }
+let reactedAt = -Infinity
 const actions = {
   drawer:openDrawer,
   closeDrawer,
@@ -429,6 +451,19 @@ const actions = {
     draw()
   },
 
+  tray() { S.tray=!S.tray; draw() },
+  react(reaction) {
+    if(performance.now()-reactedAt<1300 || !send({action:'react',reaction})) return
+    reactedAt = performance.now()
+    S.tray = false
+    flash('me',reaction)
+  },
+  muteReactions() {
+    S.profile = {...S.profile,reactions:!S.profile.reactions}
+    if(!S.profile.reactions) S.flashes = {...S.flashes,them:null}
+    persist()
+    draw()
+  },
   practice:()=>send({action:'practice'}),
   again:()=>send({action:'again'}),
   cancelAgain:()=>send({action:'cancelAgain'}),
@@ -545,7 +580,7 @@ sheet.addEventListener('submit',e=>{
   if(e.target.id==='email') return
   const form = new FormData(e.target)
   S.profile = {...S.profile,name:form.get('name').trim().slice(0,18)}
-  if(e.target.id==='settings') Object.assign(S.profile,{avatar:Number(form.get('avatar')),sound:form.has('sound')})
+  if(e.target.id==='settings') Object.assign(S.profile,{avatar:Number(form.get('avatar')),sound:form.has('sound'),reactions:form.has('reactions')})
   persist()
   sheet.close()
   if(e.target.id==='join') {

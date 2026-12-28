@@ -41,6 +41,8 @@ test.skipIf(!process.env.TEST_SOCKETS && !process.env.TEST_LIVE)('two independen
     const [a,b] = await Promise.all([host.last,guest.last])
     expect(a.results).toEqual(b.results)
     expect(new Set(a.results.map(questionId)).size).toBe(5)
+    // An older app is in the room, so both sides keep one point per question.
+    expect(a.max).toBe(5)
     // A flags match mixes pictures with written questions. Every picture needs its description.
     expect(a.results.every(q=>!q.image===!q.alt)).toBe(true)
     expect(a.players.map(p=>p.score)).toEqual([5,0])

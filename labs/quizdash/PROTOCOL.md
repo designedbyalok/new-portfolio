@@ -1,4 +1,4 @@
-# Quizdash protocol, version 2
+# Quizdash protocol, version 3
 
 This is the contract between the Quizdash server and its clients: the web page in `public/`, and the iOS and Android apps. The constants live in `src/protocol.ts`. The server is the only judge of time, answers and scores. A client renders the latest state it receives.
 
@@ -19,7 +19,7 @@ The backend must fit Cloudflare's Workers Free plan. Keep these properties when 
 {
   "schema": 1,
   "version": "b883112e149871fd",
-  "protocol": 2,
+  "protocol": 3,
   "minProtocol": 1,
   "categories": ["TV shows", "World"],
   "quizzes": [{
@@ -51,7 +51,7 @@ Browsers connect from the same origin. Apps use a device session instead.
 
 ## 3. Match socket
 
-Open `wss://quizdash.designedbyalok.com/ws` with the header `Authorization: Bearer <token>`. Every message is one JSON object, at most 1024 bytes. Apps must include `"v": 2` in every message they send. A client that sends `"v": 1`, or no `v`, is a version 1 client: rooms with one only deal multiple-choice questions.
+Open `wss://quizdash.designedbyalok.com/ws` with the header `Authorization: Bearer <token>`. Every message is one JSON object, at most 1024 bytes. Apps must include `"v": 3` in every message they send. A client that sends `"v": 1`, or no `v`, is a version 1 client: rooms with one only deal multiple-choice questions.
 
 ### Client messages
 
@@ -64,6 +64,7 @@ The first message on a socket must be `create`, `join` or `resume`.
 | `resume` | `code`, `token` (the room token from the last state, not the session token) | Reclaim a seat within 15 seconds of a dropped socket |
 | `practice` | `id` | While waiting in the random queue, play Dash instead |
 | `pick` | `id`, `turn`, and the field for the question's `kind` (see [Question kinds](#question-kinds)) | Answer the current question. Only the first pick counts |
+| `react` | `id`, `reaction` | Flash a ready-made message on the other player's screen. See [Reactions](#reactions) |
 | `again` | `id` | Request or accept a rematch. Both human players must agree. |
 | `cancelAgain` | `id` | Withdraw your pending request while viewing the result. |
 | `leave` | | Leave the room. A live match ends for the opponent |
@@ -94,7 +95,8 @@ The first message on a socket must be `create`, `join` or `resume`.
 | `locked` | In `play` and `reveal`: which players have answered |
 | `choice` | This client's pick for the current question, if it was a multiple-choice or true/false one |
 | `answered` | Whether this client has answered the current question, of any kind. Sliders and order questions have no `choice`, so use this to show the locked-in state |
-| `results` | Finished questions: the question fields plus `key`, `tolerance` for sliders, `picks` (`choice`, `value` or `order`, and `time` in ms, for each player, or null) and `winner` (player index, or -1) |
+| `results` | Finished questions: the question fields plus `key`, `tolerance` for sliders, `picks` (`choice`, `value` or `order`, and `time` in ms, for each player, or null), `points` for each player and `winner` (player index, or -1) |
+| `max` | The most a player can score in this match |
 | `closed` | On `end`: the opponent left, so no rematch is possible |
 
 `exit` ends the session's part in a room:
@@ -119,7 +121,7 @@ Branch on `kind`. `reason` is English text for the web page.
 
 ### Question kinds
 
-Version 2 clients get a few questions in each match that are not multiple choice: at least two when the match has 7 or more questions, otherwise one. Unknown kinds should be treated as `choice`.
+Clients on version 2 and later get a few questions in each match that are not multiple choice: at least two when the match has 7 or more questions, otherwise one. Unknown kinds should be treated as `choice`.
 
 | kind | shown with | pick field | `key` in results | correct when |
 |---|---|---|---|---|
@@ -130,7 +132,19 @@ Version 2 clients get a few questions in each match that are not multiple choice
 
 ### Scoring
 
-For `estimate` questions the closer guess wins the point, if it is within 25% of the slider's range. Equal guesses go to the faster one. For every other kind the first correct pick to reach the server wins the point. A correct pick that is not first still earns XP. Each correct answer is worth 10 XP for its topic, plus 5 for winning the point. Every 100 XP is a level. Progress is stored on the device until accounts exist.
+A correct answer scores 20 points in its first second, then one less for each second after, down to 11. A slider guess is correct within `tolerance`. A wrong or missing answer scores 0. The last question counts double, so a match of `size` questions is worth at most `20 × (size + 1)`, sent as `max`. Each finished question in `results` has `points` for both players, and `winner` is the correct player, the faster one if both are.
+
+A match with an app older than version 3 keeps the earlier scoring for both players: one point per question, to the first correct answer or the closer slider guess within 25% of the range. `max` is then the number of questions and `results` have no `points`.
+
+XP is separate from the score. Each correct answer is worth 10 XP for its topic, plus 5 for being faster. Every 100 XP is a level. A daily run multiplies XP: 1.2× on the second day in a row with a finished game, up to 2× from the sixth. The client counts days in the player's own calendar (`public/daily.js`, `Game/Daily.swift`). XP and the run must not affect rankings, because the client reports them.
+
+### Reactions
+
+`react` sends one of the ids in `public/reactions.js`: `played`, `close`, `nice`, `rematch`, `laugh`, `wow`, `cool`, `cry` or `think`. It works during `play`, `reveal` and `end`. The server passes it to the other player if their app is version 3 or later, and stores nothing. A second reaction within 1.2 seconds is dropped. Clients must let the player mute the other player's reactions, and ignore ids they don't know.
+
+```json
+{ "type": "react", "v": 3, "id": "match id", "from": 0, "reaction": "played" }
+```
 
 ## 4. Challenges
 
@@ -143,7 +157,7 @@ Async matches. Both players answer the same questions, at different times, withi
 | `GET /api/challenges/:id` | | Summary. `rounds` is included only after you have played |
 | `POST /api/challenges/:id/join` | `name`, `avatar` | `{id, seat}`. Takes the free seat |
 | `POST /api/challenges/:id/next` | | `{done, turn, size, left, question}`. Asking again for an open question resends it with the time left. After 10 seconds it is recorded as unanswered |
-| `POST /api/challenges/:id/answer` | `turn`, and `choice`, `value` or `order` for the question's kind | `{turn, key, correct, time, done}`. The server measures `time` from when it sent the question. Picks up to 1.5 seconds late still count |
+| `POST /api/challenges/:id/answer` | `turn`, and `choice`, `value` or `order` for the question's kind | `{turn, key, correct, points, time, done}`. The server measures `time` from when it sent the question. Picks up to 1.5 seconds late still count |
 
 A summary has `id`, `topic`, `size`, `mode`, `createdAt`, `expiresAt`, `you` (your seat or null), `status` and `players` (`seat`, `name`, `avatar`, `finished`, `progress`, `score`, `correct`). `status` is one of:
 
@@ -154,10 +168,10 @@ A summary has `id`, `topic`, `size`, `mode`, `createdAt`, `expiresAt`, `you` (yo
 | `play` | Your turn. Continue with `next` |
 | `open` | You played and nobody has accepted yet |
 | `waiting` | Your opponent has accepted but not finished |
-| `done` | Both played. `score` is the questions each won |
+| `done` | Both played. `score` is each player's points |
 | `expired` | Older than a week |
 
-Rounds are won as in a live match: the correct player, the faster one if both are, and the closer guess for sliders. `rounds` carry the question, `key`, `tolerance` for sliders, both `picks` (`choice`, `value` or `order`, and `time`, or null) and `winner`. A challenge keeps the kinds it was created with, so a version 1 app can still answer one made by a version 2 app only if it has no new kinds; the server answers `400 invalid` otherwise. The opponent's pick appears only after they finish.
+Rounds are scored as in a live match, whatever version either app has. `rounds` carry the question, `key`, `tolerance` for sliders, both `picks` (`choice`, `value` or `order`, and `time`, or null), `points` and `winner`. A challenge keeps the kinds it was created with, so a version 1 app can still answer one made by a version 2 app only if it has no new kinds; the server answers `400 invalid` otherwise. The opponent's pick appears only after they finish.
 
 Errors are JSON `{error, message}`. The `error` kinds are `invalid`, `missing`, `not-joined`, `finished`, `out-of-turn`, `taken`, `expired` and `limit` (50 new challenges a device a day).
 
@@ -174,7 +188,7 @@ Sign in with Apple, optional. Guests keep using device sessions.
 | `POST /api/auth/apple` | `identityToken` (from Apple), optional `name` and `avatar` for a new account | `{token, exp, user}`. Send the guest's session as `Authorization`, and that guest's challenges move to the account |
 | `POST /api/auth/refresh` | | A fresh account session, with the old one as `Authorization` |
 | `GET /api/me` | | `{id, name, avatar, profile}` |
-| `PUT /api/me` | any of `name`, `avatar`, `profile` (`{stats, saved}`, up to 32 KB) | The updated user |
+| `PUT /api/me` | any of `name`, `avatar`, `profile` (`{stats, saved, earned, daily}`, up to 32 KB) | The updated user |
 | `DELETE /api/me` | | 204. Deletes the account and its challenges |
 
 The Worker checks the identity token's RS256 signature against Apple's published keys, which it caches for an hour. It also checks that the issuer is `https://appleid.apple.com`, that the audience is the app's or the App Clip's bundle ID, and that the token hasn't expired. An account session's `device` is `u_<user id>`, so challenges and socket limits follow the account to every device. Apps keep the higher XP per topic when merging, and never upload match history.

@@ -1,6 +1,8 @@
 import React from 'react'
 import {asset,info,title,tone} from '../public/lobby.js'
 import {level} from '../public/progress.js'
+import {running,doneToday} from '../public/daily.js'
+import {DailyRun} from './match'
 import {tiers} from '../public/awards.js'
 import {Symbol,Action,Avatar,LevelRing,Bar,Cover,TopBar} from './ui'
 import {overall,Empty} from './home'
@@ -10,7 +12,7 @@ const score = m => [m.players[m.me].score,m.players[1-m.me].score]
 
 /** Who you are, how you are doing, and the way to everything that is not a quiz. */
 export function Drawer({profile,user,turns}) {
-  const lv=overall(profile),best=played(profile).slice(0,4)
+  const lv=overall(profile),days=running(profile.daily),best=played(profile).slice(0,4)
   const wins=profile.history.filter(m=>score(m)[0]>score(m)[1]).length
   const run=Math.max(0,...profile.history.map(m=>m.streak??0))
   const row=(action,glyph,name,color,badge)=><Action action={action} className="drawerRow"><i style={{background:color}}><Symbol name={glyph} size={18}/></i>{name}{badge?<b>{badge}</b>:null}</Action>
@@ -19,6 +21,7 @@ export function Drawer({profile,user,turns}) {
     <h2 id="drawerName">{profile.name||'Player'}</h2>
     <p>Level {lv.number} · {100-lv.progress} XP to level {lv.number+1}</p>
     <dl className="stats glass">{[[profile.history.length,'Matches'],[wins,'Wins'],[run,'Best run']].map(([n,name])=><div key={name}><dd>{n}</dd><dt>{name}</dt></div>)}</dl>
+    {days>0&&<DailyRun days={days} played={doneToday(profile.daily)}/>}
     {!user&&<Action action="account" className="saveCard glass" glyph="CloudUpload" size={24}><span><strong>Save your progress</strong><small>Sign in to keep your XP everywhere</small></span></Action>}
     <div className="drawerRows">
       {row('view:challenges','Send','Challenges','linear-gradient(#35a8ff,#0a78e8)',turns)}

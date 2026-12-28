@@ -148,6 +148,8 @@ private struct DrawerHeader: View {
             }
             .padding(.vertical, 14)
             .glassCard(radius: 22)
+            let days = Daily.running(profile.daily)
+            if days > 0 { DailyRun(days: days, played: Daily.doneToday(profile.daily)) }
         }
     }
 

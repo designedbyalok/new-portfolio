@@ -350,7 +350,8 @@ struct AdaptiveStack<Content: View>: View {
 /// A mascot's score, rising up the side of the screen toward a perfect game.
 struct ScoreRail: View {
     let score: Int
-    let size: Int
+    /// The most a player can score.
+    let best: Int
     let avatar: Int
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -360,7 +361,7 @@ struct ScoreRail: View {
             .overlay(alignment: .bottom) {
                 GeometryReader { g in
                     Capsule().fill(color.gradient)
-                        .frame(height: score == 0 ? 8 : max(8, g.size.height * CGFloat(score) / CGFloat(max(1, size))))
+                        .frame(height: score == 0 ? 8 : max(8, g.size.height * CGFloat(score) / CGFloat(max(1, best))))
                         .shadow(color: color.opacity(0.9), radius: score == 0 ? 0 : 7)
                         .frame(maxHeight: .infinity, alignment: .bottom)
                 }

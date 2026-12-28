@@ -1,8 +1,9 @@
-import { questionId, questionHash, seenHashes, visible as shown, readPick, isCorrect, roundWinner, CLASSIC, ALL_KINDS, type Topic, type Pick, type Dealt } from './questions'
+import { questionId, questionHash, seenHashes, visible as shown, readPick, isCorrect, points, maxPoints, faster, roundWinner, CLASSIC, ALL_KINDS, type Topic, type Pick, type Dealt } from './questions'
 import { difficultyChoice, type DifficultyChoice } from './difficulty'
 import type { Bank } from './question-bank'
 import { Recall } from './recall'
-import { PROTOCOL, MIN_PROTOCOL, AVATARS, type ExitKind } from './protocol'
+import { reactions } from '../public/reactions.js'
+import { PROTOCOL, MIN_PROTOCOL, AVATARS, REACT_MS, type ExitKind } from './protocol'
 import { limiter } from './session'
 
 type Send = (msg: unknown) => void
@@ -22,8 +23,10 @@ type Player = {
   away?: number, bot?: boolean, again?: boolean, score: number,
   /** Protocol the player's client speaks; 2 and up can answer the new question formats. */
   v: number
+  /** When this player last sent a reaction. */
+  reacted?: number
 }
-type Round = Dealt & { picks: (Pick | null)[], winner: number }
+type Round = Dealt & { picks: (Pick | null)[], winner: number, points?: number[] }
 interface Room {
   id: string
   code: string
@@ -68,6 +71,11 @@ export class Arena {
     const player: Player = { name, avatar, token: crypto.randomUUID(), client, room, score: 0, bot: !client, v }
     room.players.push(player)
     if (client) client.player = player
+  }
+
+  /** Apps before protocol 3 draw the score as questions won, so a match with one keeps that scoring for both players. */
+  private scored(room: Room) {
+    return room.players.every(p => p.bot || p.v >= 3)
   }
 
   private start(room: Room) {
@@ -117,6 +125,7 @@ export class Arena {
       answered: visible ? Boolean(q.picks[me]) : undefined,
       question: visible ? shown(q) : undefined,
       results: room.rounds.slice(0, turn + Number(phase === 'reveal' || phase === 'end')),
+      max: this.scored(room) ? maxPoints(size) : size,
       closed: room.closed
     }))
   }
@@ -251,11 +260,22 @@ export class Arena {
       if (room.players.every(p => p.again || p.bot)) return this.start(room)
       return this.update(room)
     }
+    if (msg.action === 'react' && ['play', 'reveal', 'end'].includes(room.phase) && Object.hasOwn(reactions, msg.reaction)) {
+      if (this.now() - (player.reacted ?? -Infinity) < REACT_MS) return
+      player.reacted = this.now()
+      return this.react(room, room.players.indexOf(player), msg.reaction)
+    }
     if (msg.action === 'pick' && room.phase === 'play' && msg.turn === room.turn && this.now() < room.until) {
       const q = room.rounds[room.turn]
       const pick = readPick(q, msg, duration - (room.until - this.now()))
       if (pick) this.pick(room, room.players.indexOf(player), pick)
     }
+  }
+
+  /** Flashes on the other player's screen. Nothing is stored. */
+  private react(room: Room, from: number, reaction: keyof typeof reactions) {
+    const other = room.players[1 - from]
+    if (other?.client && other.v >= 3) other.client.send({ type: 'react', v: PROTOCOL, id: room.id, from, reaction })
   }
 
   private practice(room: Room) {
@@ -276,11 +296,21 @@ export class Arena {
 
   private reveal(room: Room) {
     const q = room.rounds[room.turn]
-    if (q.kind === 'estimate') q.winner = roundWinner(q, q.picks[0], q.picks[1])
-    if (q.winner >= 0) room.players[q.winner].score++
+    if (this.scored(room)) {
+      q.points = q.picks.map(p => points(q, p, room.turn === room.size - 1))
+      q.winner = faster(q, q.picks[0], q.picks[1])
+      room.players.forEach((p, i) => { p.score += q.points![i] })
+    } else {
+      if (q.kind === 'estimate') q.winner = roundWinner(q, q.picks[0], q.picks[1])
+      if (q.winner >= 0) room.players[q.winner].score++
+    }
     room.phase = 'reveal'
     room.until = this.now() + 2200
     this.update(room)
+    if (room.mode === 'bot' && Math.random() < 0.3 && q.picks[0]) {
+      const [me, dash] = q.picks.map(p => isCorrect(q, p))
+      this.react(room, 1, me && !dash ? 'nice' : !me && dash ? 'cool' : me ? 'wow' : 'think')
+    }
   }
 
   tick() {
@@ -303,6 +333,7 @@ export class Arena {
         room.phase = 'end'
         room.until = now + 300000
         this.update(room)
+        if (room.mode === 'bot') this.react(room, 1, 'played')
       } else {
         if (room.phase === 'reveal') room.turn++
         room.phase = 'play'

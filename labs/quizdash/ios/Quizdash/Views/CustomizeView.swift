@@ -13,6 +13,7 @@ struct CustomizeView: View {
     @AppStorage(SoundBoard.packKey) private var pack = SoundBoard.Pack.classic.rawValue
     @AppStorage(SoundBoard.settingKey) private var sound = true
     @AppStorage(Haptics.settingKey) private var haptics = true
+    @AppStorage(Reaction.settingKey) private var reactions = true
     @State private var section = Section.look
     @State private var hop = 0
 
@@ -180,6 +181,9 @@ struct CustomizeView: View {
                 Toggle(isOn: $haptics) { Label("Haptics", systemImage: "iphone.radiowaves.left.and.right").font(.headline) }
                     .padding(Theme.m)
                     .onChange(of: haptics) { _, on in if on { Haptics.shared.play(.right) } }
+                Divider().padding(.leading, Theme.m)
+                Toggle(isOn: $reactions) { Label("Reactions from opponents", systemImage: "face.smiling").font(.headline) }
+                    .padding(Theme.m)
             }
             .background(Theme.panel, in: .card(18))
             Text("Sound pack").font(.headline).padding(.top, Theme.s)

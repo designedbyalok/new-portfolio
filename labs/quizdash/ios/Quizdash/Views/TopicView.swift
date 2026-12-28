@@ -203,7 +203,7 @@ private struct WarmUp: View {
                 if pair.count > 1 { FlipCard(question: pair[0], answer: pair[1], tone: Tone(quiz.color)) }
             }
             Text(quiz.intro).font(.body).foregroundStyle(.white.opacity(0.85)).padding(.top, 6)
-            Text("Ten seconds a question. The first correct answer wins the point." + (quiz.spoilers ? " This topic contains spoilers and never appears in mixed matches." : ""))
+            Text("Ten seconds a question. Quicker correct answers score more, and the last question counts double." + (quiz.spoilers ? " This topic contains spoilers and never appears in mixed matches." : ""))
                 .font(.footnote).foregroundStyle(.white.opacity(0.75))
         }
         .frame(maxWidth: .infinity, alignment: .leading)

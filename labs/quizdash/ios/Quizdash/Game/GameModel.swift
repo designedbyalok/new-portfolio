@@ -13,6 +13,8 @@ final class GameModel {
     /// Choice tapped but not yet confirmed by the server, so the button reacts instantly.
     private(set) var pending: Answer?
     private(set) var lastRecord: MatchRecord?
+    /// Reactions on screen, by player.
+    private(set) var flashes: [Int: Flash] = [:]
     /// Shown on the lobby after a match ends unexpectedly.
     var notice: String?
     /// Difficulty of the match this player started. Climb when they did not pick.
@@ -26,6 +28,7 @@ final class GameModel {
     @ObservationIgnored private var retriedAuth = false
     @ObservationIgnored private var heartbeat: Task<Void, Never>?
     @ObservationIgnored private var ticks: Task<Void, Never>?
+    @ObservationIgnored private var reactedAt = Date.distantPast
 
     init(profile: ProfileStore) {
         self.profile = profile
@@ -49,6 +52,20 @@ final class GameModel {
     func cancelRematch() { send(ClientMessage(action: "cancelAgain")) }
     func again() { send(ClientMessage(action: "again")) }
 
+    func react(_ reaction: Reaction) {
+        guard let state, !reconnecting, Date.now.timeIntervalSince(reactedAt) > 1.3 else { return }
+        reactedAt = .now
+        send(ClientMessage(action: "react", reaction: reaction.rawValue))
+        FX.play(.select)
+        flash(reaction, from: state.me)
+    }
+
+    private func flash(_ reaction: Reaction, from player: Int) {
+        let flash = Flash(reaction: reaction)
+        flashes[player] = flash
+        after(2.6) { if self.flashes[player] == flash { self.flashes[player] = nil } }
+    }
+
     func submit(_ answer: Answer) {
         guard let state, state.phase == .play, state.answered != true, state.choice == nil, pending == nil else { return }
         pending = answer
@@ -67,6 +84,7 @@ final class GameModel {
         socket.close()
         heartbeat?.cancel()
         state = nil
+        flashes = [:]
         request = nil
         pending = nil
         connecting = false
@@ -85,6 +103,7 @@ final class GameModel {
         message.avatar = profile.avatar
         request = message
         state = nil
+        flashes = [:]
         lastRecord = nil
         connecting = true
         isPresented = true
@@ -164,6 +183,10 @@ final class GameModel {
             } else {
                 leave(notice: reason)
             }
+        case .react(let id, let from, let name):
+            guard id == state?.id, from == state?.opponent, Reaction.shown, let reaction = Reaction(rawValue: name) else { return }
+            FX.play(.opponentLocked)
+            flash(reaction, from: from)
         case .state(let next):
             connecting = false
             reconnecting = false
@@ -214,7 +237,7 @@ final class GameModel {
         case .reveal:
             guard let q = state.results.last else { return }
             let mine = q.picks.indices.contains(state.me) ? q.picks[state.me] : nil
-            if q.winner == state.me {
+            if q.points.map({ $0[state.me] > 0 }) ?? (q.winner == state.me) {
                 FX.play(.right)
                 after(0.35) { FX.play(.point) }
             } else {

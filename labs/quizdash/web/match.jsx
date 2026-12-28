@@ -2,6 +2,8 @@ import React,{useEffect,useRef,useState} from 'react'
 import {asset,info,title,topics,tone,fur,AVATARS} from '../public/lobby.js'
 import {correct,solution} from '../public/answers.js'
 import {level} from '../public/progress.js'
+import {tenths,times} from '../public/daily.js'
+import {reactions} from '../public/reactions.js'
 import {tiers} from '../public/awards.js'
 import {Symbol,Action,IconButton,Avatar,Bar,Cover,TopBar,topicLine} from './ui'
 import {QuestionInput} from './inputs'
@@ -40,6 +42,9 @@ export function Countdown({deadline}) {
   return <strong className="count" role="status"><span key={n}>{n||'Go'}</span></strong>
 }
 
+/** Green when you scored, red when only they did. Older apps score one point to whoever was first. */
+const mark=({points,winner},me)=>(points?points[me]>0:winner===me)?'win':winner===-1?'none':'loss'
+
 export function Segments({count,color}) {
   return <span className="segments" aria-hidden="true">{Array.from({length:count},(_,i)=><i key={i} className={color(i)}/>)}</span>
 }
@@ -49,28 +54,43 @@ export function GameBar({children,sound}) {
   return <TopBar back="exit" glyph="X" label="Leave">{children??<span className="end"><IconButton action="sound" glyph={sound?'Volume2':'VolumeX'} label={sound?'Mute sounds':'Turn on sounds'}/></span>}</TopBar>
 }
 
-function PlayerChip({p,name,detail,end}) {
+/** A reaction beside the player who sent it. */
+function Flash({flash}) {
+  const [emoji,text]=flash?reactions[flash.reaction]:[]
+  return <span className="flash" role="status">{flash&&<span key={flash.key} className={text?'':'big'}>{emoji}{text&&' '+text}</span>}</span>
+}
+
+/** Ready-made messages for the other player, and a way to stop seeing theirs. */
+function Reactions({on}) {
+  return <div className="reactions glass" role="group" aria-label="Send a reaction">
+    {Object.entries(reactions).map(([id,[emoji,text]])=><Action key={id} action={'react:'+id} className={'react'+(text?'':' big')} aria-label={text||({laugh:'Laughing',wow:'Surprised',cool:'Cool',cry:'Crying',think:'Thinking'})[id]}>{emoji}{text&&<span>{text}</span>}</Action>)}
+    <Action action="muteReactions" className="react mute" glyph={on?'VolumeX':'Volume2'} size={16}>{on?'Mute theirs':'Show theirs'}</Action>
+  </div>
+}
+
+function PlayerChip({p,name,detail,end,flash}) {
   return <div className={'chip'+(end?' end':'')}>
     <span className="who"><Avatar n={p.avatar}/>{detail==='Locked in'&&<i className="locked"><Symbol name="Check" size={12}/></i>}</span>
     <span className="grow"><strong>{name}</strong><small>{detail}</small></span>
     <b key={p.score} className="points" aria-label={p.score+' points'}>{p.score}</b>
+    <Flash flash={flash}/>
   </div>
 }
 
 /** A mascot's score, rising up the side of the screen toward a perfect game. */
-function ScoreRail({p,size}) {
-  return <span className="scoreRail" aria-hidden="true" style={{'--fur':fur(p.avatar),'--full':p.score/size}}><i/></span>
+function ScoreRail({p,max}) {
+  return <span className="scoreRail" aria-hidden="true" style={{'--fur':fur(p.avatar),'--full':p.score/max}}><i/></span>
 }
 
 /** One question from prompt to answers. Live matches and challenges both use it. */
-export function QuestionStage({q,caption,turn,enabled,mine,result,theirs,faces,submit}) {
+export function QuestionStage({q,caption,turn,double,enabled,mine,result,theirs,faces,submit}) {
   const quiz=info[q.topic],kind=q.kind??'choice'
   const heading=useRef(null)
   // The last question's buttons are gone, so keyboard and screen reader users start from the new prompt.
   useEffect(()=>{ if(document.activeElement===document.body)heading.current?.focus({preventScroll:true}) },[])
-  const hint={truefalse:['Swipe it',''],estimate:['Closest wins',''],order:['Tap in order','']}[kind]
+  const hint={truefalse:['Swipe it',''],estimate:['Get close',''],order:['Tap in order','']}[kind]
   return <div className={'questionStage '+kind+(q.image?' visual':'')}>
-    <p className="caption">{quiz&&<img alt="" className={quiz.scene?'scene':''} src={asset(quiz.cover)}/>}<span>{title(q.topic)} · {caption}</span>{hint&&<em>{hint[0]}</em>}</p>
+    <p className="caption">{quiz&&<img alt="" className={quiz.scene?'scene':''} src={asset(quiz.cover)}/>}<span>{title(q.topic)} · {caption}</span>{hint&&<em>{hint[0]}</em>}{double&&<em className="double"><Symbol name="Zap" size={14} fill/>Double points</em>}</p>
     {kind!=='truefalse'&&<h1 ref={heading} tabIndex="-1">{q.prompt}</h1>}
     {q.image?<div className="room"><img className="clue" src={asset(q.image)} alt={q.alt}/></div>
       :kind==='choice'&&quiz?<div className="room" aria-hidden="true"><img className={quiz.scene?'badge scene':'badge floating'} alt="" src={asset(quiz.cover)}/></div>:null}
@@ -84,29 +104,36 @@ function feedback(game,answered) {
   const q=results.at(-1),right=correct(q,me)
   let streak=0
   for(const round of results.slice().reverse()){ if(!correct(round,me))break; streak++ }
-  if(q.winner===me)return ['You won the point','win',streak]
+  if(q.points) {
+    const them=q.points[1-me]
+    if(right)return [`+${q.points[me]} ${q.points[me]===them||q.winner===me&&!them?'points':q.winner===me?'and faster':'but they were faster'}`,q.winner===1-me?'near':'win',streak]
+  } else if(q.winner===me)return ['You won the point','win',streak]
   if(right)return [q.kind==='estimate'?'Close, but they were closer':'Correct, but they were faster','near',streak]
   if(!q.picks[me])return ['Out of time','loss',0]
   return ['Not quite','loss',0]
 }
 
-function Playing({game,pending,deadline,submit}) {
+function Playing({game,pending,deadline,submit,tray,flashes={},profile}) {
   const {turn,size,me,question:q,results,phase,players}=game,them=1-me
   const result=phase==='reveal'?results.at(-1):null
   const mine=result?result.picks[me]:game.choice!=null?{choice:game.choice}:pending
   const answered=mine!=null||game.answered
   const detail=i=>players[i].away?'Reconnecting':result?(result.picks[i]?(result.picks[i].time/1000).toFixed(1)+' s':'Out of time'):game.locked[i]?'Locked in':'Thinking'
-  const [text,mood,streak]=feedback(game,answered)
+  const [text,mood,streak]=feedback(game,answered),max=game.max??size
   return <>
-    <GameBar><Segments count={size} color={i=>results[i]?(results[i].winner===me?'win':results[i].winner===-1?'none':'loss'):i===turn?'on':''}/><Timer deadline={deadline} active={phase==='play'}/></GameBar>
+    <GameBar><Segments count={size} color={i=>results[i]?mark(results[i],me):i===turn?'on':''}/><Timer deadline={deadline} active={phase==='play'}/></GameBar>
     <main className="battle" tabIndex="-1">
-      <div className="scoreboard"><PlayerChip p={players[me]} name="You" detail={detail(me)}/><PlayerChip p={players[them]} name={rival(players[them])} detail={detail(them)} end/></div>
-      <ScoreRail p={players[me]} size={size}/>
+      <div className="scoreboard"><PlayerChip p={players[me]} name="You" detail={detail(me)} flash={flashes.me}/><PlayerChip p={players[them]} name={rival(players[them])} detail={detail(them)} flash={flashes.them} end/></div>
+      <ScoreRail p={players[me]} max={max}/>
       <div className="battleMiddle">
-        <QuestionStage key={turn} q={q} turn={turn} caption={`Question ${turn+1} of ${size}`} enabled={!answered&&phase==='play'} mine={mine} result={result} theirs={result?.picks[them]} faces={[players[me].avatar,players[them].avatar]} submit={submit}/>
-        <Feedback text={text} mood={mood} streak={streak}/>
+        <QuestionStage key={turn} q={q} turn={turn} caption={`Question ${turn+1} of ${size}`} double={max>size&&turn===size-1} enabled={!answered&&phase==='play'} mine={mine} result={result} theirs={result?.picks[them]} faces={[players[me].avatar,players[them].avatar]} submit={submit}/>
+        <div className="foot">
+          <Feedback text={text} mood={mood} streak={streak}/>
+          {(answered||result)&&<IconButton action="tray" glyph={tray?'X':'Smile'} size={24} aria-expanded={!!tray} label="Reactions"/>}
+          {tray&&<Reactions on={profile.reactions}/>}
+        </div>
       </div>
-      <ScoreRail p={players[them]} size={size}/>
+      <ScoreRail p={players[them]} max={max}/>
     </main>
   </>
 }
@@ -198,19 +225,29 @@ export function Recap({rounds,me,name='Your answers'}) {
   })}</ol></section>
 }
 
-function Result({game,profile,sound}) {
+/** The run of days, and what it does to XP. */
+export function DailyRun({days,played=true}) {
+  const now=tenths(days),next=tenths(days+1)
+  const text=!played?`Play today for ${next/10}× XP`:[now>10&&times(days)+'× XP',next>now&&`${next/10}× tomorrow`].filter(Boolean).join(' · ')
+  return <p className="dailyRun"><Symbol name="Flame" size={18} fill/><strong>{days===1?'Day 1':days+' days in a row'}</strong><span>{text}</span></p>
+}
+
+function Result({game,profile,sound,flashes={}}) {
   const {players,me,topic,size,closed}=game,them=players[1-me],mine=players[me],diff=mine.score-them.score
   const match=profile.history.find(m=>m.id===game.id)
-  const fighter=(p,name,cls)=><div className={'fighter '+cls+(p.score>players[p===mine?1-me:me].score?' winner':'')}><span><Symbol name="Crown" size={30} fill/><Avatar n={p.avatar}/></span><strong>{name}</strong></div>
+  const fighter=(p,name,cls)=><div className={'fighter '+cls+(p.score>players[p===mine?1-me:me].score?' winner':'')}><span><Symbol name="Crown" size={30} fill/><Avatar n={p.avatar}/><Flash flash={flashes[cls]}/></span><strong>{name}</strong></div>
+  const close=(game.max??size)>size?10:1
   const lv=level(profile.stats[topic]?.xp),up=match?.upgrades.includes(topic)
   return <>
     <GameBar sound={sound}/>
     <main className="result" tabIndex="-1">
       <section className="outcome">
-        <h1 className={diff>0?'won':''}>{diff>0?'You win!':diff===0?'It’s a draw':diff===-1?'So close!':'You lost'}</h1>
+        <h1 className={diff>0?'won':''}>{diff>0?'You win!':diff===0?'It’s a draw':diff>=-close?'So close!':'You lost'}</h1>
         <p>{topicLine(topic,size)}</p>
         <div className="final">{fighter(mine,'You','me')}<b role="img" aria-label={`${mine.score} to ${them.score}`}><Count to={mine.score}/>–<Count to={them.score}/></b>{fighter(them,rival(them),'them')}</div>
+        {!closed&&<Reactions on={profile.reactions}/>}
         {match&&<div className="tiles"><StatTile glyph="Zap" color="#ffd32e" label="XP" value={<>+<Count to={match.xp}/></>}/><StatTile glyph="Target" color="#5ee6a4" label="Correct" value={match.correct+'/'+size}/><StatTile glyph="Flame" color="#ff9b57" label="Best run" value={match.streak}/></div>}
+        {match?.days&&<DailyRun days={match.days}/>}
         {match&&info[topic]&&<div className="levelCard glass"><Cover id={topic}/><span className="grow"><strong>{up?`Level up! You reached level ${lv.number}`:`Level ${lv.number} · ${100-lv.progress} XP to go`}</strong><Bar value={lv.progress}/></span></div>}
         {match&&!info[topic]&&match.upgrades.map(k=><p key={k} className="win">{title(k)} reached level {level(profile.stats[k].xp).number}</p>)}
         {match?.awards.map(key=>{const [id,n]=key.split('.');return <Medal key={key} id={id} tier={tiers.find(t=>t.xp===+n)} profile={profile}/>})}

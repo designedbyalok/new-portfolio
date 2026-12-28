@@ -52,10 +52,10 @@ Playful on top, native underneath.
   - The right answer pops and a wrong one shakes. Scores bump when they change, and streaks show a flame.
   - Winners get a crown and confetti.
 - Sunshine is the default theme. In Profile, open Customize and select Color to choose System, Light or Dark and any of six accent palettes. The mesh gradients in `Views/Style.swift` and `Views/Sunrise.swift` respect Reduce Motion. Cards, pills and secondary buttons use Liquid Glass on iOS 26 and material on iOS 18.
-- **Question formats** (`Views/Inputs.swift`, protocol 2):
+- **Question formats** (`Views/Inputs.swift`, protocol 3):
   - Multiple choice, four glass rows.
   - True or false: swipe the statement card right or left, or tap the buttons. It tilts and gets a TRUE or FALSE stamp.
-  - Slider: drag to guess a number, with − and + for fine tuning. The reveal puts your guess, theirs and the answer on one scale. Closest wins.
+  - Slider: drag to guess a number, with − and + for fine tuning. The reveal puts your guess, theirs and the answer on one scale. A guess close enough to the answer is correct.
   - Tap in order: tap 3 to 5 items in order, tap again to take one back. The reveal shows the right order and where you placed each.
   - Each new question gets a fresh input, so nothing carries over between questions.
   - To try them locally, start the `quizdash-specials` preview (`QD_SPECIALS=10`), which makes every question a new format.

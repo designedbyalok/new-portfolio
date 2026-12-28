@@ -41,7 +41,7 @@ export function Topic({id,profile,size,difficulty,details,notice}) {
         <h2 id="warm">Warm up</h2>
         <div className="flips">{(details?.examples??[]).map(([q,a])=><Flip key={q} q={q} a={a}/>)}</div>
         {details&&<p>{details.intro}</p>}
-        <p className="fine">Ten seconds a question. The first correct answer wins the point.{quiz.spoilers?' This topic contains spoilers and never appears in mixed matches.':''}</p>
+        <p className="fine">Ten seconds a question. Quicker correct answers score more, and the last question counts double.{quiz.spoilers?' This topic contains spoilers and never appears in mixed matches.':''}</p>
       </section>
     </main>
   </div>
