@@ -151,6 +151,24 @@ export function isCorrect(q: Dealt, p: Pick): boolean {
 }
 
 /**
+ * Points for one answer: 20 within the first second, one less for each second after, 11 at the least.
+ * The last question counts double. A wrong or missing answer is 0.
+ */
+export function points(q: Dealt, p: Pick, last: boolean): number {
+  return isCorrect(q, p) ? Math.max(11, 20 - Math.floor(p!.time / 1000)) * (last ? 2 : 1) : 0
+}
+/** The most a match of this length can score. */
+export const maxPoints = (size: number) => 20 * (size + 1)
+
+/** The correct player, the faster one if both are. -1 for nobody. */
+export function faster(q: Dealt, a: Pick, b: Pick): number {
+  const ca = isCorrect(q, a), cb = isCorrect(q, b)
+  if (ca && cb) return a!.time < b!.time ? 0 : b!.time < a!.time ? 1 : -1
+  return ca ? 0 : cb ? 1 : -1
+}
+
+/**
+ * Matches with an app older than protocol 3 score one point per question instead.
  * Who wins the point. Estimates go to the closer guess (if it's within a quarter of the range);
  * everything else to the correct answer, the faster one if both are correct. -1 for nobody.
  */
@@ -164,7 +182,5 @@ export function roundWinner(q: Dealt, a: Pick, b: Pick): number {
     if (!a || !b) return -1
     return a.time < b.time ? 0 : b.time < a.time ? 1 : -1
   }
-  const ca = isCorrect(q, a), cb = isCorrect(q, b)
-  if (ca && cb) return a!.time < b!.time ? 0 : b!.time < a!.time ? 1 : -1
-  return ca ? 0 : cb ? 1 : -1
+  return faster(q, a, b)
 }

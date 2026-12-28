@@ -9,7 +9,7 @@ import {Challenge} from './challenge'
 /** What a new visitor sees. The home page is prerendered from exactly this. */
 export const blank = () => ({
   view:{name:'home'}, size:7, difficulty:'climb', turns:0, details:null,
-  profile:{name:'',avatar:0,sound:true,saved:[],earned:{},stats:{},history:[],seen:{}}
+  profile:{name:'',avatar:0,sound:true,reactions:true,saved:[],earned:{},stats:{},history:[],seen:{}}
 })
 export const inScene = s => !!(s.duel||s.game||s.connecting||s.view.name==='topic')
 export const inMatch = s => !!(s.duel||s.game||s.connecting)

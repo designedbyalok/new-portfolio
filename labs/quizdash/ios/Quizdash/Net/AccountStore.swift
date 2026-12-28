@@ -9,6 +9,7 @@ struct Account: Codable, Equatable {
         var stats: [String: TopicStats]?
         var saved: [String]?
         var earned: [String:Double]?
+        var daily: Daily?
     }
     let id: String
     let name: String
@@ -225,7 +226,7 @@ final class AccountStore {
         profile.select(remote.id)
         account = remote
         if let data = try? JSONEncoder().encode(remote) { UserDefaults.standard.set(data, forKey: cacheKey) }
-        profile.merge(stats: remote.profile.stats ?? [:], saved: Set(remote.profile.saved ?? []), earned: remote.profile.earned ?? [:])
+        profile.merge(stats: remote.profile.stats ?? [:], saved: Set(remote.profile.saved ?? []), earned: remote.profile.earned ?? [:], daily: remote.profile.daily)
         if profile.name.isEmpty { profile.name = remote.name }
     }
 
@@ -242,8 +243,9 @@ final class AccountStore {
     private func push() async {
         guard signedIn else { return }
         let stats = (try? JSONSerialization.jsonObject(with: JSONEncoder().encode(profile.stats))) ?? [:]
-        let body: [String: Any] = ["name": profile.displayName, "avatar": profile.avatar,
-                                   "profile": ["stats": stats, "saved": Array(profile.saved), "earned": profile.earned]]
+        var progress: [String: Any] = ["stats": stats, "saved": Array(profile.saved), "earned": profile.earned]
+        if let daily = profile.daily { progress["daily"] = ["day": daily.day, "count": daily.count] }
+        let body: [String: Any] = ["name": profile.displayName, "avatar": profile.avatar, "profile": progress]
         if let updated: Account = try? await call("PUT", "api/me", body), account?.id == updated.id, !Task.isCancelled {
             account = updated
             if let data = try? JSONEncoder().encode(updated) { UserDefaults.standard.set(data, forKey: cacheKey) }

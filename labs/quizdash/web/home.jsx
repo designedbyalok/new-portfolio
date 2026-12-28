@@ -1,16 +1,17 @@
 import React,{useEffect,useRef,useState} from 'react'
 import {asset,groups,grouped,info,ranked,title,topics,tone,difficulties} from '../public/lobby.js'
 import {level} from '../public/progress.js'
+import {running} from '../public/daily.js'
 import {Symbol,Action,IconButton,LevelRing,Bar,Cover,TopBar,topicURL} from './ui'
 
 export const overall = profile => level(Object.values(profile.stats).reduce((n,s)=>n+s.xp,0))
 const categoryURL = name => '/?category='+encodeURIComponent(name)
 
 function HomeBar({profile,turns}) {
-  const lv=overall(profile)
+  const lv=overall(profile),days=running(profile.daily)
   return <header className="topbar homebar">
-    <Action action="drawer" className="me" aria-haspopup="dialog" aria-label={`Profile, ${profile.name||'Player'}, level ${lv.number}`}>
-      <LevelRing n={profile.avatar} progress={lv.progress}/>
+    <Action action="drawer" className="me" aria-haspopup="dialog" aria-label={`Profile, ${profile.name||'Player'}, level ${lv.number}${days?`, ${days}-day streak`:''}`}>
+      <LevelRing n={profile.avatar} progress={lv.progress}/>{days>0&&<span className="days" aria-hidden="true"><Symbol name="Flame" size={11} fill/>{days}</span>}
     </Action>
     <h1 className="wordmark">Quizdash</h1>
     <span className="end">
@@ -102,7 +103,7 @@ export function Footer() {
     <Action action="rules" className="link" glyph="CircleHelp" size={17}>How to play</Action>
     <a className="link" href="/privacy/">Privacy policy</a>
     <details><summary>Topic guides</summary>
-      <p>Play 1v1 trivia with friends, meet a live opponent or practice with a bot. The first correct answer wins the point. Earn XP for every correct answer.</p>
+      <p>Play 1v1 trivia with friends, meet a live opponent or practice with a bot. Quicker correct answers score more, and the last question counts double. Earn XP for every correct answer.</p>
       <div className="guides">{topics.map(k=><a key={k} href={topicURL(k)}>{title(k)+' quiz'}</a>)}</div>
     </details>
   </footer>

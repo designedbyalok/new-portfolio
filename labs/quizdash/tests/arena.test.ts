@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { Arena, type Client } from '../src/arena'
-import { questionId, questionHash, readPick, isCorrect, roundWinner, visible, ALL_KINDS } from '../src/questions'
+import { questionId, questionHash, readPick, isCorrect, roundWinner, points, visible, ALL_KINDS } from '../src/questions'
 import { bank, questions, topics } from './bank'
 import { record, level, questionHash as browserHash, seenFor } from '../public/progress.js'
 
@@ -320,5 +320,78 @@ describe('new question formats', () => {
     const all = [...await play(), ...await play(), ...await play()]
     expect(all).toHaveLength(30)
     expect(new Set(all).size).toBe(30)
+  })
+})
+
+describe('protocol 3', () => {
+  function match(versions = [3, 3]) {
+    let now = 0
+    const arena = new Arena(bank, () => now)
+    const step = (ms: number) => { now += ms; arena.tick() }
+    const peers = versions.map(v => {
+      const got: any[] = []
+      const client: Client = { send: m => got.push(structuredClone(m)) }
+      return { client, got,
+        get state() { return got.findLast(m => m.type === 'state') },
+        get reactions() { return got.filter(m => m.type === 'react') },
+        act(action: string, extra = {}) { arena.receive(client, JSON.stringify({ v, action, id: this.state?.id, turn: this.state?.turn, ...extra })) } }
+    })
+    const start = async () => {
+      peers[0].act('create', { mode: 'private', topic: 'sports', size: 5 })
+      peers[1].act('join', { code: peers[0].state.code })
+      await arena.settled()
+      step(3200)
+      return peers[0].client.player!.room
+    }
+    return { arena, step, peers, start }
+  }
+  const answer = (q: any, right = true) => q.kind === 'estimate' ? { value: right ? q.key : Math.abs(q.key - q.min) > Math.abs(q.key - q.max) ? q.min : q.max }
+    : q.kind === 'order' ? { order: right ? q.key : [...q.key].reverse() } : { choice: right ? q.key : (q.key + 1) % q.options.length }
+
+  test('both players score for speed, and the last question counts double', async () => {
+    const { step, peers: [a, b], start } = match()
+    const room = await start()
+    expect(a.state.max).toBe(120)
+    for (const [i, q] of room.rounds.entries()) {
+      step(500); a.act('pick', answer(q))
+      step(3000); b.act('pick', answer(q, i !== 1))
+      expect(a.state.results.at(-1).points).toEqual([i === 4 ? 40 : 20, i === 1 ? 0 : i === 4 ? 34 : 17])
+      expect(a.state.results.at(-1).winner).toBe(0)
+      step(2200)
+    }
+    expect(a.state.phase).toBe('end')
+    expect(b.state.players.map((p: any) => p.score)).toEqual([120, 85])
+  })
+
+  test('points run from 20 down to 11, and a wrong answer gets none', () => {
+    const q: any = { kind: 'choice', key: 2 }
+    expect([0, 999, 1000, 5400, 9000, 9999].map(time => points(q, { choice: 2, time }, false))).toEqual([20, 20, 19, 15, 11, 11])
+    expect(points(q, { choice: 2, time: 9999 }, true)).toBe(22)
+    expect([points(q, { choice: 1, time: 0 }, true), points(q, null, true)]).toEqual([0, 0])
+  })
+
+  test('a match with an older app keeps one point per question for both players', async () => {
+    const { step, peers: [a, b], start } = match([3, 2])
+    const room = await start()
+    step(100); b.act('pick', answer(room.rounds[0]))
+    step(100); a.act('pick', answer(room.rounds[0]))
+    expect([a.state.max, b.state.max]).toEqual([5, 5])
+    expect(a.state.players.map((p: any) => p.score)).toEqual([0, 1])
+    expect(a.state.results[0].points).toBeUndefined()
+    a.act('react', { reaction: 'nice' })
+    expect(b.reactions).toHaveLength(0)
+  })
+
+  test('reactions reach only the other player, one at a time, and only known ones', async () => {
+    const { step, peers: [a, b], start } = match()
+    await start()
+    a.act('react', { reaction: 'played' })
+    a.act('react', { reaction: 'laugh' })
+    for (const reaction of ['toString', '<b>', 7, undefined]) { step(1300); a.act('react', { reaction }) }
+    expect(b.reactions).toEqual([{ type: 'react', v: 3, id: a.state.id, from: 0, reaction: 'played' }])
+    expect(a.reactions).toHaveLength(0)
+    a.act('react', { reaction: 'laugh' })
+    a.act('react', { reaction: 'laugh', id: 'old-match' })
+    expect(b.reactions).toHaveLength(2)
   })
 })

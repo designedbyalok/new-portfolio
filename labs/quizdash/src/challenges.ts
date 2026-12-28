@@ -1,7 +1,7 @@
 // Async challenges on the Worker and D1, with no Durable Object involved.
 // Each question costs two Worker requests (next, answer) and two row writes, so the free
 // plan's 100,000 daily writes cover several thousand challenge plays a day.
-import { questionHash, seenHashes, visible, readPick, isCorrect, roundWinner, CLASSIC, ALL_KINDS, type Dealt, type Pick } from './questions'
+import { questionHash, seenHashes, visible, readPick, isCorrect, points, faster, CLASSIC, ALL_KINDS, type Dealt, type Pick } from './questions'
 import { difficultyChoice } from './difficulty'
 import type { Bank } from './question-bank'
 import { AVATARS } from './protocol'
@@ -37,7 +37,7 @@ const clean = (p: any) => ({
 
 /** Round winner, kept for older callers: plain choice questions. */
 export function winner(key: number, a: Pick, b: Pick) {
-  return roundWinner({ kind: 'choice', key } as Dealt, a, b)
+  return faster({ kind: 'choice', key } as Dealt, a, b)
 }
 
 export class Challenges {
@@ -155,7 +155,7 @@ export class Challenges {
     const done = turn + 1 >= challenge.size
     await this.db.run('UPDATE attempts SET turn = ?, picks = ?, sent_at = NULL, finished_at = ? WHERE challenge_id = ? AND seat = ?',
       turn + 1, JSON.stringify(picks), done ? now : null, id, attempt.seat)
-    return { turn, key: q.key, correct: isCorrect(q, pick), time: pick?.time ?? null, done }
+    return { turn, key: q.key, correct: isCorrect(q, pick), points: points(q, pick, done), time: pick?.time ?? null, done }
   }
 
   async summary(device: string, id: string) {
@@ -209,7 +209,8 @@ export class Challenges {
     const questions: Entry[] = JSON.parse(c.deck)
     // Indexed by seat, whatever order the rows arrived in.
     const picks: Pick[][] = [0, 1].map(seat => JSON.parse(attempts.find(a => a.seat === seat)?.picks ?? '[]'))
-    const winners = both ? questions.map((q, i) => roundWinner(q, picks[0][i] ?? null, picks[1][i] ?? null)) : []
+    const winners = both ? questions.map((q, i) => faster(q, picks[0][i] ?? null, picks[1][i] ?? null)) : []
+    const scores = [0, 1].map(seat => questions.map((q, i) => points(q, picks[seat][i] ?? null, i === c.size - 1)))
     const status = c.expires_at <= now ? 'expired'
       : !me ? (attempts.some(a => a.seat === 1) ? 'closed' : 'join')
       : !finished(me) ? 'play'
@@ -219,7 +220,7 @@ export class Challenges {
       id: c.id, topic: c.topic, size: c.size, mode: c.mode, createdAt: c.created_at, expiresAt: c.expires_at, you, status,
       players: [...attempts].sort((a, b) => a.seat - b.seat).map(a => ({
         seat: a.seat, name: a.name, avatar: a.avatar, finished: finished(a), progress: a.turn,
-        score: both ? winners.filter(w => w === a.seat).length : null,
+        score: both ? scores[a.seat].reduce((n, p) => n + p, 0) : null,
         correct: finished(me) && finished(a) ? questions.filter((q, i) => isCorrect(q, picks[a.seat]?.[i] ?? null)).length : null
       }))
     }
@@ -230,6 +231,10 @@ export class Challenges {
         picks: [0, 1].map(seat => {
           const a = attempts.find(x => x.seat === seat)
           return a && (a === me || finished(a)) ? picks[seat]?.[i] ?? null : null
+        }),
+        points: [0, 1].map(seat => {
+          const a = attempts.find(x => x.seat === seat)
+          return a && (a === me || finished(a)) ? scores[seat][i] : 0
         }),
         winner: both ? winners[i] : -1
       }))

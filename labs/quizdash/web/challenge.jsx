@@ -10,7 +10,7 @@ function Intro({s}) {
     <div className="waitArt"><span className="pulsing"><Avatar n={who?.avatar??0}/></span></div>
     <h1>{invited?`${who?.name??'A friend'} challenged you`:'Your challenge'}</h1>
     <p>{topicLine(s.topic,s.size)} · 10 seconds each</p>
-    <p>You get the same questions. Answer correctly, and faster, to win each one.</p>
+    <p>You get the same questions. Quicker correct answers score more, and the last one counts double.</p>
     <div className="stack">{['join','play'].includes(summary.status)?<Action action="playChallenge" glyph="Play" fill className="pill primary" disabled={s.busy}>{summary.status==='play'?'Continue':'Play'}</Action>
       :<><p role="status">{summary.status==='closed'?'Someone else already accepted this challenge.':'This challenge has expired.'}</p><Action action="leave" className="pill glass">Done</Action></>}</div>
   </main>
@@ -18,15 +18,15 @@ function Intro({s}) {
 
 function Play({s,submit}) {
   const {turn,answer,mine,stage}=s,q=turn.question,reveal=stage==='reveal'
-  const [text,mood]=!reveal?[mine?'Checking…':'','']:!answer?['Out of time','loss']:answer.time==null?['Too late','loss']:answer.correct?[`Correct in ${(answer.time/1000).toFixed(1)} s`,'win']:['Not quite','loss']
+  const [text,mood]=!reveal?[mine?'Checking…':'','']:!answer?['Out of time','loss']:answer.time==null?['Too late','loss']:answer.correct?[`+${answer.points} in ${(answer.time/1000).toFixed(1)} s`,'win']:['Not quite','loss']
   return <main className="battle solo" tabIndex="-1"><div className="battleMiddle">
-    <QuestionStage key={turn.turn} q={q} turn={turn.turn} caption={`Question ${turn.turn+1} of ${turn.size}`} enabled={stage==='question'&&!mine} mine={mine} result={answer} submit={submit}/>
+    <QuestionStage key={turn.turn} q={q} turn={turn.turn} caption={`Question ${turn.turn+1} of ${turn.size}`} double={turn.turn===turn.size-1} enabled={stage==='question'&&!mine} mine={mine} result={answer} submit={submit}/>
     <Feedback text={text} mood={mood}/>
   </div></main>
 }
 
-function Mark({pick,right,won}) {
-  return <span className={'mark'+(won?' won':'')}><Symbol name={!pick?'Minus':right?'Check':'X'} size={17}/><small>{pick?(pick.time/1000).toFixed(1)+' s':'–'}</small></span>
+function Mark({pick,right,won,points}) {
+  return <span className={'mark'+(won?' won':'')}><Symbol name={!pick?'Minus':right?'Check':'X'} size={17}/><small>{!pick?'–':right&&points?'+'+points:(pick.time/1000).toFixed(1)+' s'}</small></span>
 }
 
 function Finished({s}) {
@@ -42,7 +42,7 @@ function Finished({s}) {
     {c.rounds&&<section className="recap versusTable"><h2>Question by question</h2>
       <div className="tableHead" aria-hidden="true"><span className="grow"/><span>You</span><span>{them?.name??'Them'}</span></div>
       <ol>{c.rounds.map((q,i)=><li key={i}><span className="grow"><span>{q.prompt}</span><strong>{solution(q)}</strong></span>
-        <Mark pick={q.picks[c.you]} right={correct(q,c.you)} won={q.winner===c.you}/><Mark pick={q.picks[1-c.you]} right={correct(q,1-c.you)} won={q.winner===1-c.you}/></li>)}</ol></section>}
+        <Mark pick={q.picks[c.you]} right={correct(q,c.you)} won={q.winner===c.you} points={q.points?.[c.you]}/><Mark pick={q.picks[1-c.you]} right={correct(q,1-c.you)} won={q.winner===1-c.you} points={q.points?.[1-c.you]}/></li>)}</ol></section>}
     <div className="dock">
       {c.status==='open'&&c.mode==='friend'&&<Action action="shareChallenge" glyph="Send" className="pill primary">Send challenge</Action>}
       <Action action="leave" className={'pill '+(c.status==='open'&&c.mode==='friend'?'glass':'primary')}>Done</Action>

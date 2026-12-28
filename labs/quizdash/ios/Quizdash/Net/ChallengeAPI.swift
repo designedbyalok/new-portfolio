@@ -53,6 +53,7 @@ struct ChallengeAnswer: Codable {
     let turn: Int
     let key: AnswerKey
     let correct: Bool
+    let points: Int?
     let time: Double?
     let done: Bool
 }

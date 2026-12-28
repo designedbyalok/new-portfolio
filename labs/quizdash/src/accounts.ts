@@ -1,6 +1,7 @@
 // Sign in with Apple and account profiles, on the Worker and D1.
 // The identity token is verified with Apple's public keys (RS256), so the server never
 // sees a password. Accounts store only a name, an avatar and synced progress.
+import { mergeDaily } from '../public/daily.js'
 import { issue, SESSION_DAYS, type Session } from './session'
 import { AVATARS } from './protocol'
 import type { Db } from './challenges'
@@ -197,5 +198,8 @@ function mergeProgress(old:any,next:any) {
     if (/^[a-z][a-z0-9-]*\.[0-9]+$/.test(key) && Number.isSafeInteger(date) && date>0 && date<=Date.now()+86400000)
       earned[key]=Math.min(earned[key]??date,date)
   const saved=Array.isArray(next?.saved)?next.saved.filter((s:unknown)=>typeof s==='string'&&/^[a-z][a-z0-9-]*$/.test(s)):old.saved??[]
-  return {stats,earned,saved}
+  // Older apps send no daily run, so theirs keeps the one on the account.
+  const tomorrow=new Date(Date.now()+86400000).toISOString().slice(0,10)
+  const daily=mergeDaily(old.daily,next?.daily?.day<=tomorrow?next.daily:undefined)
+  return {stats,earned,saved,...(daily&&{daily})}
 }

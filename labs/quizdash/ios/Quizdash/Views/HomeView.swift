@@ -89,10 +89,24 @@ private struct DrawerButton: View {
     var body: some View {
         Button { FX.play(.drawer); router.drawer = true } label: {
             LevelRing(avatar: profile.avatar, progress: Double(profile.overall.progress) / 100, size: 38)
+                .overlay(alignment: .bottomTrailing) {
+                    let days = Daily.running(profile.daily)
+                    if days > 0 {
+                        Label("\(days)", systemImage: "flame.fill").labelStyle(TightLabel())
+                            .font(.system(size: 10, weight: .heavy, design: .rounded)).foregroundStyle(.white)
+                            .padding(.horizontal, 5).padding(.vertical, 2)
+                            .background(Color(hex: "#C2410C"), in: .capsule)
+                            .fixedSize().offset(x: 8, y: 3)
+                    }
+                }
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Profile, \(profile.displayName), level \(profile.overall.number)")
+        .accessibilityLabel("Profile, \(profile.displayName), level \(profile.overall.number)\(Daily.running(profile.daily) > 0 ? ", \(Daily.running(profile.daily))-day streak" : "")")
     }
+}
+
+private struct TightLabel: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View { HStack(spacing: 1) { configuration.icon; configuration.title } }
 }
 
 struct Wordmark: View {

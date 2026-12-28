@@ -25,7 +25,7 @@ struct OnboardingView: View {
                         Text("Think fast.\nBeat your rival.")
                             .font(.system(size: min(54, g.size.width * 0.11), weight: .heavy, design: .rounded))
                             .tracking(-1.5).lineSpacing(-2)
-                        Text("Pick a topic and challenge a friend.\nFirst correct answer wins the point.")
+                        Text("Pick a topic and challenge a friend.\nQuick, correct answers score the most.")
                             .font(.body).foregroundStyle(.primary.opacity(0.7))
                     }
                     .multilineTextAlignment(.center)

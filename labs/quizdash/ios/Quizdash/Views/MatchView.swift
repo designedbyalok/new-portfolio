@@ -162,8 +162,9 @@ private struct MatchProgress: View {
     var body: some View {
         ProgressSegments(count: state.size) { i in
             if i < state.results.count {
-                let w = state.results[i].winner
-                return w == state.me ? Theme.win : w == -1 ? Color.white.opacity(0.4) : Theme.loss
+                let q = state.results[i], w = q.winner
+                // Older players' matches carry no points: only the first correct answer scores.
+                return q.points.map { $0[state.me] > 0 } ?? (w == state.me) ? Theme.win : w == -1 ? Color.white.opacity(0.4) : Theme.loss
             }
             return .white.opacity(i == state.turn ? 1 : 0.18)
         }
@@ -382,29 +383,55 @@ private struct QuestionView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let state: MatchState
     var scoresInIsland = false
+    @State private var tray = false
+    private var answered: Bool { state.phase == .reveal || state.answered == true || game.pending != nil }
 
     var body: some View {
         if let q = state.question {
             VStack(spacing: 12) {
                 if !scoresInIsland { Scoreboard(state: state) }
                 HStack(spacing: 14) {
-                    ScoreRail(score: state.players[state.me].score, size: state.size, avatar: state.avatar(state.me))
+                    ScoreRail(score: state.players[state.me].score, best: state.best, avatar: state.avatar(state.me))
                     VStack(spacing: 12) {
                         QuestionStage(question: q, caption: "Question \(state.turn + 1) of \(state.size)", quiz: catalog.quiz(q.topic),
+                                      double: state.scored && state.turn == state.size - 1,
                                       enabled: state.phase == .play, chosen: chosen,
                                       reveal: state.phase == .reveal ? state.results.last?.key : nil,
                                       theirs: state.phase == .reveal ? state.results.last?.pick(state.opponent) : nil,
                                       mascots: (state.avatar(state.me), state.avatar(state.opponent))) { game.submit($0) }
                             .id(state.turn)
                             .transition(.question(reduceMotion))
-                        Feedback(state: state).frame(maxWidth: .infinity, minHeight: 36)
+                        HStack(spacing: 0) {
+                            Color.clear.frame(width: 44, height: 44)
+                            Feedback(state: state).frame(maxWidth: .infinity, minHeight: 36)
+                            Button { FX.play(.tap); tray.toggle() } label: {
+                                Image(systemName: tray ? "xmark" : "face.smiling").font(.title3.weight(.semibold)).foregroundStyle(.white)
+                                    .frame(width: 44, height: 44).background(.white.opacity(0.16), in: .circle).contentShape(.circle)
+                            }
+                            .buttonStyle(PressScale())
+                            .accessibilityLabel(tray ? "Close reactions" : "Reactions")
+                            .opacity(answered ? 1 : 0).disabled(!answered)
+                        }
+                        .overlay(alignment: .bottomTrailing) {
+                            if tray && answered {
+                                ReactionTray { tray = false }
+                                    .offset(y: -52)
+                                    .transition(.scale(scale: 0.8, anchor: .bottomTrailing).combined(with: .opacity))
+                            }
+                        }
+                        .zIndex(1)
+                        .animation(.app(reduceMotion), value: tray)
+                        .animation(.app(reduceMotion), value: answered)
                     }
-                    ScoreRail(score: state.players[state.opponent].score, size: state.size, avatar: state.avatar(state.opponent))
+                    ScoreRail(score: state.players[state.opponent].score, best: state.best, avatar: state.avatar(state.opponent))
                 }
                 .padding(.horizontal, -8)
             }
             .padding(.bottom, Theme.xs)
             .animation(.app(reduceMotion), value: state.turn)
+            .onChange(of: state.turn) { tray = false }
+            .overlay(alignment: .topLeading) { FlashBubble(flash: game.flashes[state.me]).offset(y: scoresInIsland ? -4 : 44) }
+            .overlay(alignment: .topTrailing) { FlashBubble(flash: game.flashes[state.opponent], trailing: true).offset(y: scoresInIsland ? -4 : 44) }
         }
     }
 
@@ -432,6 +459,8 @@ struct QuestionStage: View {
     let question: Question
     let caption: String
     let quiz: Quiz?
+    /// The last question, which counts twice.
+    var double = false
     let enabled: Bool
     let chosen: Answer?
     let reveal: AnswerKey?
@@ -449,6 +478,12 @@ struct QuestionStage: View {
                 }
             }
             .font(.footnote.weight(.semibold)).foregroundStyle(.white.opacity(0.85))
+            if double {
+                Label("Double points", systemImage: "bolt.fill")
+                    .font(.footnote.weight(.bold)).fontDesign(.rounded).foregroundStyle(Color(hex: "#2B1A00"))
+                    .padding(.horizontal, 12).padding(.vertical, 4)
+                    .background(Color(hex: "#FFC83A"), in: .capsule)
+            }
             if question.kind != .truefalse {
                 Text(question.prompt)
                     .font((question.image == nil && question.kind == .choice ? Font.title : .title2).weight(.heavy)).fontDesign(.rounded)
@@ -475,7 +510,7 @@ struct QuestionStage: View {
         switch question.kind {
         case .choice: return nil
         case .truefalse: return ("Swipe it", "hand.draw.fill", .yellow)
-        case .estimate: return ("Closest wins", "slider.horizontal.3", .cyan)
+        case .estimate: return ("Get close", "slider.horizontal.3", .cyan)
         case .order: return ("Tap in order", "list.number", .orange)
         }
     }
@@ -508,6 +543,11 @@ private struct Feedback: View {
             return (state.choice != nil ? "Answer locked in" : "", .secondary, nil)
         }
         let mine = q.picks.indices.contains(state.me) ? q.picks[state.me] : nil
+        if let points = q.points, points.indices.contains(state.me), points[state.me] > 0 {
+            let got = points[state.me], them = points.indices.contains(state.opponent) ? points[state.opponent] : 0
+            if q.winner == state.opponent { return ("+\(got) but they were faster", Theme.accent, true) }
+            return (q.winner == state.me && them > 0 && them != got ? "+\(got) and faster" : "+\(got) points", Theme.win, true)
+        }
         if q.winner == state.me { return ("You won the point", Theme.win, true) }
         if q.isCorrect(mine) { return (q.kind == .estimate ? "Close, but they were closer" : "Correct, but they were faster", Theme.accent, true) }
         if mine == nil { return ("Out of time", Theme.loss, false) }
@@ -557,7 +597,7 @@ private struct ResultView: View {
         ScrollView {
             VStack(spacing: 22) {
                 VStack(spacing: 2) {
-                    Text(mine > theirs ? "You win!" : mine < theirs ? (theirs - mine == 1 ? "So close!" : "You lost") : "It’s a draw")
+                    Text(mine > theirs ? "You win!" : mine < theirs ? (theirs - mine <= (state.scored ? 10 : 1) ? "So close!" : "You lost") : "It’s a draw")
                         .font(.system(size: 54, weight: .black, design: .rounded))
                         .minimumScaleFactor(0.6).lineLimit(1)
                         .foregroundStyle(mine > theirs ? AnyShapeStyle(Color(hex: "#FFD32E").gradient) : AnyShapeStyle(.white))
@@ -567,13 +607,17 @@ private struct ResultView: View {
                 }
                 HStack(spacing: Theme.s) {
                     Fighter(avatar: state.avatar(state.me), name: "You", enterFrom: -1, crowned: mine > theirs)
+                        .overlay(alignment: .topLeading) { FlashBubble(flash: game.flashes[state.me]).offset(y: -22) }
                     Text("\(landed ? mine : 0)–\(landed ? theirs : 0)")
-                        .font(.system(size: 50, weight: .black, design: .rounded).monospacedDigit())
+                        .font(.system(size: state.scored ? 38 : 50, weight: .black, design: .rounded).monospacedDigit())
                         .contentTransition(.numericText()).fixedSize()
                         .accessibilityLabel("\(mine) to \(theirs)")
                     Fighter(avatar: state.avatar(state.opponent), name: rival(state.players[state.opponent]), enterFrom: 1, crowned: theirs > mine)
+                        .overlay(alignment: .topTrailing) { FlashBubble(flash: game.flashes[state.opponent], trailing: true).offset(y: -22) }
                 }
                 .padding(.top, 26)
+                .zIndex(1)
+                if state.closed != true { ReactionRow() }
                 if let record = game.lastRecord { Earnings(record: record, size: state.size, landed: landed) }
                 Recap(rounds: state.results, me: state.me)
             }
@@ -602,6 +646,7 @@ private struct Earnings: View {
                 StatTile(value: "\(landed ? record.correct : 0)/\(size)", label: "Correct", symbol: "target", tint: Color(hex: "#5EE6A4"))
                 StatTile(value: "\(landed ? record.streak : 0)", label: "Best run", symbol: "flame.fill", tint: Color(hex: "#FF9B57"))
             }
+            if let days = record.days { DailyRun(days: days) }
             if let quiz = catalog.quiz(record.topic) {
                 let now = profile.level(quiz.id)
                 let leveled = record.upgrades.contains(quiz.id)

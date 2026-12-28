@@ -62,7 +62,9 @@ test('friend challenge: both play the same questions later, then see a scored co
   const done = await ch.summary('lin', id)
   expect(done.status).toBe('done')
   const lin = done.players.find((p: any) => p.seat === 1)
-  expect(lin.score).toBe(5)
+  // 1.2 s is 19 points, and the last question counts double.
+  expect(lin.score).toBe(19 * 6)
+  expect(done.rounds.map((r: any) => r.points[1])).toEqual([19, 19, 19, 19, 38])
   expect(lin.correct).toBe(5)
   expect(done.rounds.every((r: any) => r.winner === 1 && r.picks[0] && r.picks[1])).toBe(true)
 })

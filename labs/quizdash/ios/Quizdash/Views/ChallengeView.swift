@@ -135,7 +135,7 @@ private struct Intro: View {
                 Text("\(catalog.title(model.topic)) · \(model.size) questions · 10 seconds each")
                     .font(.subheadline).foregroundStyle(.secondary)
             }
-            Text("You get the same questions. Answer correctly, and faster, to win each one.")
+            Text("You get the same questions. Quicker correct answers score more, and the last one counts double.")
                 .font(.body).foregroundStyle(.secondary)
             Spacer()
             switch summary?.state {
@@ -162,7 +162,7 @@ private struct Play: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.m) {
-            QuestionStage(question: question, caption: "Question \(turn.turn + 1) of \(turn.size)", quiz: catalog.quiz(question.topic),
+            QuestionStage(question: question, caption: "Question \(turn.turn + 1) of \(turn.size)", quiz: catalog.quiz(question.topic), double: turn.turn == turn.size - 1,
                           enabled: model.stage == .question, chosen: model.picked,
                           reveal: model.stage == .reveal ? model.answer?.key : nil) { model.submit($0) }
             Text(feedback.text)
@@ -179,7 +179,7 @@ private struct Play: View {
         guard let answer = model.answer else { return ("Out of time", Theme.loss) }
         guard let time = answer.time else { return ("Too late", Theme.loss) }
         let seconds = (time / 1000).formatted(.number.precision(.fractionLength(1)))
-        return answer.correct ? ("Correct in \(seconds) s", Theme.win) : ("Not quite", Theme.loss)
+        return answer.correct ? (answer.points.map { "+\($0) in \(seconds) s" } ?? "Correct in \(seconds) s", Theme.win) : ("Not quite", Theme.loss)
     }
 }
 
@@ -267,8 +267,8 @@ private struct RoundRow: View {
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            PickMark(pick: mine, correct: round.isCorrect(mine), won: round.winner == you).frame(width: 52)
-            PickMark(pick: theirs, correct: round.isCorrect(theirs), won: round.winner == 1 - you).frame(width: 60)
+            PickMark(pick: mine, correct: round.isCorrect(mine), won: round.winner == you, points: round.points?[you]).frame(width: 52)
+            PickMark(pick: theirs, correct: round.isCorrect(theirs), won: round.winner == 1 - you, points: round.points?[1 - you]).frame(width: 60)
         }
         .padding(.horizontal, Theme.m)
         .padding(.vertical, 12)
@@ -279,13 +279,20 @@ private struct PickMark: View {
     let pick: Pick?
     let correct: Bool
     let won: Bool
+    var points: Int?
+
+    private var detail: String {
+        guard let pick else { return "–" }
+        if correct, let points { return "+\(points)" }
+        return (pick.time / 1000).formatted(.number.precision(.fractionLength(1))) + " s"
+    }
 
     var body: some View {
         VStack(spacing: 2) {
             Image(systemName: pick == nil ? "minus" : correct ? "checkmark" : "xmark")
                 .font(.subheadline.weight(.bold))
                 .foregroundStyle(pick == nil ? Color.secondary : correct ? Theme.win : Theme.loss)
-            Text(pick.map { ($0.time / 1000).formatted(.number.precision(.fractionLength(1))) + " s" } ?? "–")
+            Text(detail)
                 .font(.caption2.monospacedDigit()).foregroundStyle(.secondary)
         }
         .padding(.vertical, Theme.xs)

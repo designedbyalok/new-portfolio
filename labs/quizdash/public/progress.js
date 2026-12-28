@@ -1,6 +1,7 @@
 import {correct as isCorrect} from './answers.js'
+import {playedToday,tenths} from './daily.js'
 import {tiers} from "./awards.js"
-const initial = () => ({name:'',avatar:0,sound:true,saved:[],earned:{},stats:{},history:[],seen:{}})
+const initial = () => ({name:'',avatar:0,sound:true,reactions:true,saved:[],earned:{},stats:{},history:[],seen:{}})
 let storageKey = 'quizdash.v1'
 export const scope=id=>{storageKey='quizdash.v1'+(id?'.'+id:'')}
 
@@ -52,6 +53,8 @@ export function record(profile, game) {
   const {id, topic, results, players, me, mode} = game
   if (profile.history.some(m=>m.id === id)) return
   const match = {id, topic, mode, me, results, players, date: Date.now(), xp:0, awards:[], upgrades:[], correct:0, streak:0}
+  profile.daily = playedToday(profile.daily)
+  match.days = profile.daily.count
   let streak=0
   for (const q of results) {
     see(profile, q.topic, questionHash(q))
@@ -59,7 +62,7 @@ export function record(profile, game) {
     const correct = isCorrect(q,me)
     streak = correct ? streak+1 : 0
     match.streak = Math.max(match.streak,streak)
-    const points = correct ? (q.winner === me ? 15 : 10) : 0
+    const points = correct ? (q.winner === me ? 15 : 10)*tenths(match.days)/10 : 0
     const before = level(stats.xp)
     stats.total++
     stats.correct += Number(correct)
@@ -77,18 +80,20 @@ export function record(profile, game) {
   profile.history = [match,...profile.history].slice(0,50)
   return match
 }
-/** XP for a finished challenge: 10 for each correct answer, once per challenge. */
+/** XP for a finished challenge: 10 for each correct answer, times the daily run, once per challenge. */
 export function award(profile, id, results) {
   profile.awarded ??= []
   if (profile.awarded.includes(id)) return
   profile.awarded = [id,...profile.awarded].slice(0,100)
+  profile.daily = playedToday(profile.daily)
+  const xp = tenths(profile.daily.count)
   for (const {topic, hash, correct} of results) {
     see(profile, topic, hash)
     const stats = profile.stats[topic] ??= {xp:0,total:0,correct:0}
     stats.total++
     if (!correct) continue
     stats.correct++
-    for (const tier of tiers) if (stats.xp<tier.xp && stats.xp+10>=tier.xp) (profile.earned ??= {})[topic+'.'+tier.xp] = Date.now()
-    stats.xp += 10
+    for (const tier of tiers) if (stats.xp<tier.xp && stats.xp+xp>=tier.xp) (profile.earned ??= {})[topic+'.'+tier.xp] = Date.now()
+    stats.xp += xp
   }
 }
