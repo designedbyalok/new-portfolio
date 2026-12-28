@@ -15,9 +15,10 @@ export async function GET(context: APIContext) {
     items: posts.map((post) => ({
       title: post.title,
       description: post.description,
-      link: `/blog/${post.slug}/`,
+      link: `/blog/${post.slug}`,
       pubDate: post.date ? new Date(post.date) : undefined,
     })),
+    trailingSlash: false,
     customData: "<language>en</language>",
   });
 }

@@ -48,11 +48,29 @@ export async function getAllPosts(): Promise<CMSPost[]> {
 async function getPostsFromSource(): Promise<CMSPost[]> {
   const { fetchMantel } = await import("./mantel");
   const mantel = await fetchMantel("blog");
-  if (mantel) return mantel;
+  if (mantel) return withRepositoryPosts(mantel);
   const { fetchSanity } = await import("./sanity");
   const sanity = await fetchSanity("post");
-  if (sanity.length > 0) return sanity;
+  if (sanity.length > 0) return withRepositoryPosts(sanity);
   return (await getLocalPosts()).sort(byDateDesc);
+}
+
+/**
+ * The CMS copy of a post wins, but a post that only exists in src/content/blog
+ * is still published. The CMS blog has only ever held the JobStax post, so
+ * treating it as the whole blog dropped the four essays kept in the repo and
+ * turned their URLs (one linked from the Roots case study) into 404s.
+ * Posts marked draft in the repo stay unpublished.
+ */
+async function withRepositoryPosts(published: CMSPost[]): Promise<CMSPost[]> {
+  const seen = new Set(published.map((post) => post.slug));
+  let local: CMSPost[] = [];
+  try {
+    local = await getLocalPosts();
+  } catch {
+    /* the CMS list is still a valid blog if the repo copy can't be read */
+  }
+  return [...published, ...local.filter((post) => !seen.has(post.slug))].sort(byDateDesc);
 }
 
 /** First image in a Markdown/MDX body: ![alt](src) or <img src="…">. */
