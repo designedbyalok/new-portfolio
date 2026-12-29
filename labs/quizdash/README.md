@@ -33,6 +33,12 @@ The iOS app uses the same mascot and a native mesh gradient. See [iOS design not
 
 `src/rankings.ts` keeps points per player for each topic, week and all time. `src/daily-quiz.ts` deals the same seven questions to everyone each day. Both use D1 and need `migrations/0008_rankings.sql`, which must be applied before the Worker is deployed. Sections 6 and 7 of `PROTOCOL.md` describe the endpoints. Locally, `QD_PLACE=IN/Maharashtra/Pune` sets where the connection appears to be.
 
+## Friends, blocks and reports
+
+`src/friends.ts` keeps usernames, friends, blocks and reports in D1. It needs `migrations/0009_friends.sql`, which must be applied before the Worker is deployed. Section 8 of `PROTOCOL.md` describes the endpoints. Other players are named by an encrypted id from `src/ids.ts`, never by the id their data is stored under.
+
+Read the reports players send with `bun scripts/reports.ts`, or `bun scripts/reports.ts --days 7`. It needs a signed-in wrangler, and the output contains private player ids. Reports are deleted after a year.
+
 ## Implementation and tests
 
 `src/arena.ts` runs the match clock, matchmaking, private room codes, answer visibility, scoring and rematches. `src/questions.ts` builds decks from validated files in [the library](content/README.md). The server shuffles choices before sending them. Direct rematches avoid the previous set.

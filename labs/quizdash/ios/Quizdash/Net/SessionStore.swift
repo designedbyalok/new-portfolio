@@ -8,20 +8,39 @@ final class SessionStore {
 
     private struct Saved: Codable { let token: String; let exp: Double; var user: Bool? }
     private let service = "com.designedbyalok.quizdash.session"
-    private let renewBefore: TimeInterval = 3 * 86400
+    private let renewBefore: TimeInterval = 15 * 86400
+    private var working: Task<String, Error>?
 
     /// True while the stored session belongs to an account.
     var signedIn: Bool { load()?.user == true }
 
     func token() async throws -> String {
+        // Several screens ask at once on the first launch, and must all be the same guest.
+        if let working { return try await working.value }
+        let task = Task { try await current() }
+        working = task
+        defer { working = nil }
+        return try await task.value
+    }
+
+    private func current() async throws -> String {
         let now = Date().timeIntervalSince1970
         if let saved = load() {
             if saved.exp / 1000 - renewBefore > now { return saved.token }
             // Account sessions renew themselves; an expired one falls back to a guest session.
-            if saved.user == true, saved.exp / 1000 > now, let fresh = try? await refresh(saved.token) { return fresh }
+            if saved.exp / 1000 > now {
+                let fresh = saved.user == true ? try? await refresh(saved.token) : try? await guest(renewing: saved.token)
+                return fresh ?? saved.token
+            }
         }
+        return try await guest()
+    }
+
+    /// Guests stay the same player, with the same friends, for as long as they keep coming back.
+    private func guest(renewing token: String? = nil) async throws -> String {
         var request = URLRequest(url: Config.server.appending(path: "api/session"))
         request.httpMethod = "POST"
+        if let token { request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization") }
         let (data, response) = try await URLSession.shared.data(for: request)
         guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.userAuthenticationRequired) }
         var saved = try JSONDecoder().decode(Saved.self, from: data)
@@ -33,6 +52,12 @@ final class SessionStore {
     /// Stores the account session returned by sign-in.
     func adopt(token: String, exp: Double) {
         store(Saved(token: token, exp: exp, user: true))
+    }
+
+    /// A connection was refused, which may only be the network. A guest whose token still works stays who they are.
+    func recheck() async {
+        guard let saved = load() else { return }
+        if saved.user == true { invalidate() } else { _ = try? await guest(renewing: saved.token) }
     }
 
     /// Call when the server refuses the token, or on sign-out.

@@ -8,6 +8,7 @@ import {tiers} from '../public/awards.js'
 import {Symbol,Action,IconButton,Avatar,Bar,Cover,TopBar,topicLine} from './ui'
 import {QuestionInput} from './inputs'
 import {Medal} from './profile'
+import {MetRow} from './friends'
 
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 export const rival = p => p.name+(p.bot?' (bot)':'')
@@ -232,7 +233,7 @@ export function DailyRun({days,played=true}) {
   return <p className="dailyRun"><Symbol name="Flame" size={18} fill/><strong>{days===1?'Day 1':days+' days in a row'}</strong><span>{text}</span></p>
 }
 
-function Result({game,profile,sound,flashes={}}) {
+function Result({game,profile,sound,met,flashes={}}) {
   const {players,me,topic,size,closed}=game,them=players[1-me],mine=players[me],diff=mine.score-them.score
   const match=profile.history.find(m=>m.id===game.id)
   const fighter=(p,name,cls)=><div className={'fighter '+cls+(p.score>players[p===mine?1-me:me].score?' winner':'')}><span><Symbol name="Crown" size={30} fill/><Avatar n={p.avatar}/><Flash flash={flashes[cls]}/></span><strong>{name}</strong></div>
@@ -246,6 +247,7 @@ function Result({game,profile,sound,flashes={}}) {
         <p>{topicLine(topic,size)}</p>
         <div className="final">{fighter(mine,'You','me')}<b role="img" aria-label={`${mine.score} to ${them.score}`}><Count to={mine.score}/>–<Count to={them.score}/></b>{fighter(them,rival(them),'them')}</div>
         {!closed&&<Reactions on={profile.reactions}/>}
+        {met?.id===game.id&&<MetRow met={met}/>}
         {match&&<div className="tiles"><StatTile glyph="Zap" color="#ffd32e" label="XP" value={<>+<Count to={match.xp}/></>}/><StatTile glyph="Target" color="#5ee6a4" label="Correct" value={match.correct+'/'+size}/><StatTile glyph="Flame" color="#ff9b57" label="Best run" value={match.streak}/></div>}
         {match?.days&&<DailyRun days={match.days}/>}
         {match&&info[topic]&&<div className="levelCard glass"><Cover id={topic}/><span className="grow"><strong>{up?`Level up! You reached level ${lv.number}`:`Level ${lv.number} · ${100-lv.progress} XP to go`}</strong><Bar value={lv.progress}/></span></div>}

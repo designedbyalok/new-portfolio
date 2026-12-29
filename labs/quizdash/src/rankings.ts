@@ -3,6 +3,7 @@
 // A match writes one row per player for each of: this week and all time, overall and on the topic.
 import { countries, states, tidyPlace } from '../public/places.js'
 import type { Db, Statement } from './challenges'
+import type { Seal } from './ids'
 import { boardName } from './names'
 import { AVATARS } from './protocol'
 
@@ -31,14 +32,15 @@ export class RankingError extends Error {
 type PlayerRow = Place & { player: string, name: string, avatar: number, confirmed: number, hidden: number }
 
 export class Rankings {
-  constructor(private db: Db, private now = Date.now) {}
+  /** `seal` names the other players on a board, so they can be added, blocked or reported. */
+  constructor(private db: Db, private now = Date.now, private seal?: Seal) {}
 
   /**
    * Adds the points of one finished game. `topic` is a quiz id, 'mixed' or 'daily'.
    * `day` is the Daily Quiz's day, which may have ended a moment ago.
    */
   async record(topic: string, results: Scored[], day = dayOf(this.now())) {
-    const players = await this.known(results.filter(r => r.player && (r.points > 0 || topic === 'daily')) as (Scored & { player: string })[])
+    const players = await this.known(results.filter(r => r.player) as (Scored & { player: string })[])
     if (!players.length) return
     const boards = topic === 'daily' ? ['daily', 'all'] : topic === 'mixed' ? ['all'] : ['all', topic]
     const rows: unknown[][] = []
@@ -48,14 +50,15 @@ export class Rankings {
       else if (p.points > 0) rows.push(['w:' + weekOf(day), board, p.player, p.points], ['all', board, p.player, p.points])
     }
     await this.db.batch([
+      // Everyone, even with nothing scored, so a friend request can show who it is from.
       // The row is only written when something changed.
       [`INSERT INTO players (player, name, avatar, country) VALUES ${players.map(() => '(?, ?, ?, ?)').join(', ')}
         ON CONFLICT (player) DO UPDATE SET name = excluded.name, avatar = excluded.avatar,
           country = CASE WHEN confirmed THEN country ELSE COALESCE(excluded.country, country) END
         WHERE name != excluded.name OR avatar != excluded.avatar OR (NOT confirmed AND excluded.country IS NOT NULL AND country IS NOT excluded.country)`,
         ...players.flatMap(p => [p.player, boardName(p.name), p.avatar, tidyPlace({ country: p.country }).country])],
-      [`INSERT INTO scores (period, topic, player, points) VALUES ${rows.map(() => '(?, ?, ?, ?)').join(', ')}
-        ON CONFLICT (period, topic, player) DO UPDATE SET points = points + excluded.points`, ...rows.flat()]
+      ...(rows.length ? [[`INSERT INTO scores (period, topic, player, points) VALUES ${rows.map(() => '(?, ?, ?, ?)').join(', ')}
+        ON CONFLICT (period, topic, player) DO UPDATE SET points = points + excluded.points`, ...rows.flat()] as Statement] : [])
     ])
   }
 
@@ -132,11 +135,14 @@ export class Rankings {
     const top = await this.db.all<PlayerRow & { points: number }>(
       `SELECT p.player, p.name, p.avatar, p.country, p.region, p.city, s.points FROM ${from} WHERE ${where} ORDER BY s.points DESC LIMIT ${BOARD_SIZE}`,
       period, topic, ...args)
-    // Equal points share a rank.
-    const rows = top.map(r => ({
+    const blocked = new Set((await this.db.all<{ blocked: string }>('SELECT blocked FROM blocks WHERE player = ?', player)).map(b => b.blocked))
+    // Equal points share a rank. Someone you blocked keeps theirs, without a name.
+    const rows = await Promise.all(top.map(async r => ({
       rank: top.findIndex(x => x.points === r.points) + 1,
-      name: r.name, avatar: r.avatar, points: r.points, country: r.country, region: r.region, city: r.city, you: r.player === player
-    }))
+      ...(blocked.has(r.player) ? { name: 'Blocked player', avatar: 0, country: null, region: null, city: null }
+        : { name: r.name, avatar: r.avatar, country: r.country, region: r.region, city: r.city }),
+      points: r.points, you: r.player === player, pid: r.player === player ? undefined : await this.seal?.(r.player)
+    })))
     let you = null
     if (mine !== undefined && !place.hidden) {
       const listed = rows.find(r => r.you)
@@ -154,8 +160,8 @@ export class Rankings {
       case 'state': return [' AND p.country = ? AND p.region = ?', [place.country, place.region]]
       // Some countries have cities without a region.
       case 'city': return [' AND p.country = ? AND p.region IS ? AND p.city = ?', [place.country, place.region, place.city]]
-      // Friends arrive later. Until then this board holds only the player.
-      case 'friends': return [' AND p.player = ?', [player]]
+      case 'friends': return [` AND (p.player = ? OR p.player IN (SELECT a.friend FROM friends a
+        JOIN friends b ON b.player = a.friend AND b.friend = a.player WHERE a.player = ?))`, [player, player]]
     }
   }
 

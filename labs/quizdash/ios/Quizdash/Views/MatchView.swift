@@ -618,6 +618,9 @@ private struct ResultView: View {
                 .padding(.top, 26)
                 .zIndex(1)
                 if state.closed != true { ReactionRow() }
+                #if !APPCLIP
+                MetRow(state: state)
+                #endif
                 if let record = game.lastRecord { Earnings(record: record, size: state.size, landed: landed) }
                 Recap(rounds: state.results, me: state.me)
             }

@@ -17,11 +17,13 @@ function resets(ends) {
 }
 
 function Row({r}) {
-  return <li className={'rankRow'+(r.you?' you':'')+(r.rank<4?' top'+r.rank:'')}>
+  const cls='rankRow'+(r.you?' you':'')+(r.rank<4?' top'+r.rank:'')
+  const inside=<>
     <span className="rank">{r.rank}</span><Avatar n={r.avatar}/>
     <span className="grow"><strong>{r.name}{r.you&&<em>You</em>}</strong>{r.country&&<small><span aria-hidden="true">{flag(r.country)} </span>{near(r)}</small>}</span>
     <b>{r.points.toLocaleString()}</b>
-  </li>
+  </>
+  return <li>{r.pid?<Action action={'player:'+r.pid} className={cls}>{inside}</Action>:<div className={cls}>{inside}</div>}</li>
 }
 
 /** Asks before a city is stored or shown. */
@@ -36,7 +38,7 @@ function PlaceCard({suggested,scope}) {
   </div>
 }
 
-export function Rankings({board}) {
+export function Rankings({board,social}) {
   const {scope,period,topic,data,failed,place}=board,daily=topic==='daily'
   const country=countryName(place?.country)
   const tabs=[['friends','Friends'],['city','City'],['state','State'],['country',country.length>12?'Country':country||'Country'],['world','World']]
@@ -55,11 +57,11 @@ export function Rankings({board}) {
     {failed?<Empty glyph="Trophy" title="Rankings didn’t load" action={<Action action="reloadBoard" className="pill glass">Try again</Action>}>{failed}</Empty>
     :!place?<p role="status">Loading…</p>
     :place.hidden?<Empty glyph="EyeOff" title="You’re hidden from rankings" action={<Action action="showMe" className="pill primary">Show me again</Action>}>Nobody can see your name or points. You still earn them.</Empty>
-    :scope==='friends'?<Empty glyph="Users" title="Friends are coming soon" action={<Action action="quick:private" className="pill primary">Invite someone to a match</Action>}>You’ll be able to add the people you play and see them here.</Empty>
+    :scope==='friends'&&social&&!social.friends.length?<Empty glyph="Users" title="Add friends to compare" action={<Action action="view:friends" className="pill primary">Add friends</Action>}>See who’s ahead this week, on any topic.</Empty>
     :waiting?<PlaceCard suggested={place.suggested} scope={scope}/>
     :!data?<p role="status">Loading…</p>
     :data.rows.length?<>
-      <h2 className="boardName">{`Top in ${{city:place.city,state:place.region,country,world:'the world'}[scope]} ${daily?'today':period==='week'?'this week':'of all time'}`}</h2>
+      <h2 className="boardName">{`${scope==='friends'?'You and your friends':'Top in '+{city:place.city,state:place.region,country,world:'the world'}[scope]} ${daily?'today':period==='week'?'this week':'of all time'}`}</h2>
       <ol className={'ranks glass'}>{data.rows.map((r,i)=><Row key={i} r={r}/>)}</ol>
       {data.you&&!data.rows.some(r=>r.you)&&<p className="yourRank glass" role="status">You’re <strong>{ordinal(data.you.rank)}</strong> with {data.you.points.toLocaleString()} points</p>}
       {!data.you&&<p className="fine">You’re not on this board yet. Play a match to join it.</p>}

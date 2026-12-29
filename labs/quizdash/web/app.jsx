@@ -6,6 +6,7 @@ import {Challenges,History,AwardsPage} from './profile'
 import {Match,VersusBackdrop} from './match'
 import {Challenge} from './challenge'
 import {Rankings} from './rankings'
+import {Friends} from './friends'
 
 /** What a new visitor sees. The home page is prerendered from exactly this. */
 export const blank = () => ({
@@ -25,6 +26,7 @@ export function App({s,submit}) {
     case 'search': return <Search q={q} {...s}/>
     case 'challenges': return <Challenges {...s}/>
     case 'rankings': return <Rankings {...s}/>
+    case 'friends': return <Friends {...s}/>
     case 'history': return <History {...s}/>
     case 'awards': return <AwardsPage {...s}/>
     default: return <Home {...s}/>

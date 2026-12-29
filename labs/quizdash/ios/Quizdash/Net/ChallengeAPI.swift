@@ -11,10 +11,14 @@ struct ChallengePlayer: Codable, Hashable {
     let progress: Int
     let score: Int?
     let correct: Int?
+    var pid: String?
 }
 
 struct ChallengeSummary: Codable, Identifiable, Hashable {
     enum Status: String { case join, closed, play, open, waiting, done, expired }
+
+    /// The friend this was sent to.
+    struct Target: Codable, Hashable { let name: String; let avatar: Int; let you: Bool; let declined: Bool }
 
     let id: String
     let topic: String
@@ -26,7 +30,10 @@ struct ChallengeSummary: Codable, Identifiable, Hashable {
     let status: String
     let players: [ChallengePlayer]
     let rounds: [Round]?
+    var to: Target?
 
+    /// Waiting for this player to answer.
+    var yourTurn: Bool { state == .play || state == .join }
     var state: Status { Status(rawValue: status) ?? .closed }
     var me: ChallengePlayer? { players.first { $0.seat == you } }
     var rival: ChallengePlayer? { players.first { $0.seat != you } }
@@ -72,11 +79,17 @@ struct ChallengeError: Error, Codable, LocalizedError {
 }
 
 enum ChallengeAPI {
-    static func create(mode: String, topic: String, size: Int, name: String, avatar: Int, difficulty: String = "climb", seen: [String] = []) async throws -> ChallengeSeat {
-        try await call("POST", "", ["mode": mode, "topic": topic, "size": size, "difficulty": difficulty, "name": name, "avatar": avatar, "seen": seen, "v": Wire.version])
+    static func create(mode: String, topic: String, size: Int, name: String, avatar: Int, difficulty: String = "climb", seen: [String] = [], to: String? = nil) async throws -> ChallengeSeat {
+        var body: [String: Any] = ["mode": mode, "topic": topic, "size": size, "difficulty": difficulty, "name": name, "avatar": avatar, "seen": seen, "v": Wire.version]
+        body["to"] = to
+        return try await call("POST", "", body)
     }
     static func join(_ id: String, name: String, avatar: Int) async throws -> ChallengeSeat {
         try await call("POST", "/\(id)/join", ["name": name, "avatar": avatar])
+    }
+    static func decline(_ id: String) async throws {
+        struct Reply: Decodable {}
+        let _: Reply = try await call("POST", "/\(id)/decline", [:])
     }
     /// `id` is nil for the Daily Quiz, which plays the same way at its own address.
     static func next(_ id: String?, name: String = "", avatar: Int = 0) async throws -> ChallengeTurn {

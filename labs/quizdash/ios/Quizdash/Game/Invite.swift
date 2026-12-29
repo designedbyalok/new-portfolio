@@ -7,12 +7,14 @@ import Observation
 ///   /quiz/flags/?play=1&n=7        "can you beat that?" link: play this topic
 ///   /quiz/flags/                   topic page
 ///   /quiz/flags/?challenge=ab12cd34ef  async challenge (also /?challenge=…)
+///   /?friend=ab12cd34ef            be friends with whoever shared it
 /// Also accepts quizdash://quiz/flags?room=ABCDE for testing and other apps.
 enum Invite: Equatable {
     case join(code: String, topic: String?, size: Int?)
     case challenge(String)
     case play(topic: String, size: Int)
     case topic(String)
+    case friend(String)
 
     init?(url: URL) {
         guard let parts = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return nil }
@@ -24,6 +26,8 @@ enum Invite: Equatable {
 
         if let id = query["challenge"]?.lowercased(), id.range(of: "^[a-z0-9]{10}$", options: .regularExpression) != nil {
             self = .challenge(id)
+        } else if let code = query["friend"]?.lowercased(), code.range(of: "^[a-z0-9]{10}$", options: .regularExpression) != nil {
+            self = .friend(code)
         } else if let room = query["room"]?.uppercased(), room.range(of: "^[A-HJ-NP-Z2-9]{5}$", options: .regularExpression) != nil {
             self = .join(code: room, topic: topic, size: size)
         } else if query["play"] != nil {
@@ -44,7 +48,7 @@ enum Route: Hashable {
     case group(TopicGroup)
     /// A quiz id, "all" or "daily".
     case rankings(String)
-    case search, challenges, awards, history, customize, account
+    case search, friends, challenges, awards, history, customize, account
 }
 
 /// Holds an invite until the screen that handles it is ready.
@@ -60,6 +64,9 @@ final class Router {
     var invite: Invite?
     /// Challenge screen to show, from a link, the lobby list or a button.
     var challenge: ChallengeLaunch?
+    #if !APPCLIP
+    var friendLink: FriendLink?
+    #endif
 
     /// Opens a challenge after any sheet or match cover has finished closing.
     func show(_ launch: ChallengeLaunch) {
@@ -106,6 +113,11 @@ final class Router {
             openTopic(topic, size: size, in: catalog)
         case .topic(let topic):
             openTopic(topic, size: 7, in: catalog)
+        case .friend(let code):
+            Task {
+                try? await Task.sleep(for: .milliseconds(450))
+                friendLink = FriendLink(id: code)
+            }
         }
         #endif
     }

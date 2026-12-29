@@ -147,6 +147,10 @@ private struct OptionRow<Value: Hashable, Label: View>: View {
 }
 
 private struct PlayActions: View {
+    #if !APPCLIP
+    @Environment(FriendStore.self) private var friends
+    @State private var choosing = false
+    #endif
     @Environment(GameModel.self) private var game
     @Environment(Router.self) private var router
     let quiz: Quiz
@@ -164,7 +168,11 @@ private struct PlayActions: View {
                         game.start(.private, topic: quiz.id, size: size, difficulty: difficulty.rawValue)
                     }
                     way("Challenge", "paperplane.fill", hint: "They play the same questions later") {
-                        router.show(.create(mode: "friend", topic: quiz.id, size: size, difficulty: difficulty.rawValue))
+                        #if APPCLIP
+                        challenge(nil)
+                        #else
+                        if friends.list?.friends.isEmpty == false { choosing = true } else { challenge(nil) }
+                        #endif
                     }
                     way("Practice", "sparkles", hint: "Play Dash, a bot") {
                         game.start(.bot, topic: quiz.id, size: size, difficulty: difficulty.rawValue)
@@ -172,6 +180,13 @@ private struct PlayActions: View {
                 }
             }
         }
+        #if !APPCLIP
+        .sheet(isPresented: $choosing) { ChallengeWhoSheet { challenge($0?.pid) } }
+        #endif
+    }
+
+    private func challenge(_ pid: String?) {
+        router.show(.create(mode: "friend", topic: quiz.id, size: size, difficulty: difficulty.rawValue, to: pid))
     }
 
     private func way(_ title: LocalizedStringKey, _ symbol: String, hint: LocalizedStringKey, action: @escaping () -> Void) -> some View {

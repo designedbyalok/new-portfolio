@@ -15,6 +15,8 @@ final class GameModel {
     private(set) var lastRecord: MatchRecord?
     /// Reactions on screen, by player.
     private(set) var flashes: [Int: Flash] = [:]
+    /// The match in which the other player asked to be friends.
+    private(set) var friendHint: String?
     /// Shown on the lobby after a match ends unexpectedly.
     var notice: String?
     /// Difficulty of the match this player started. Climb when they did not pick.
@@ -59,6 +61,14 @@ final class GameModel {
         FX.play(.select)
         flash(reaction, from: state.me)
     }
+
+    #if !APPCLIP
+    /// Tells the person you just played that you added them.
+    func friended(_ person: Person) {
+        guard let state, state.phase == .end, state.players[state.opponent].pid == person.pid, [.asked, .friend].contains(person.relation) else { return }
+        send(ClientMessage(action: "friend"))
+    }
+    #endif
 
     private func flash(_ reaction: Reaction, from player: Int) {
         let flash = Flash(reaction: reaction)
@@ -105,6 +115,7 @@ final class GameModel {
         state = nil
         flashes = [:]
         lastRecord = nil
+        friendHint = nil
         connecting = true
         isPresented = true
         retriedAuth = false
@@ -147,8 +158,11 @@ final class GameModel {
         // Refused before any message: the session may be stale. Get a new one once.
         if !receivedAny && state == nil && !retriedAuth {
             retriedAuth = true
-            SessionStore.shared.invalidate()
-            return connect()
+            Task {
+                await SessionStore.shared.recheck()
+                if request != nil { connect() }
+            }
+            return
         }
         guard let state, state.phase != .end else {
             if self.state != nil { markClosed() } else { leave(notice: "Connection lost. Please try again.") }
@@ -187,6 +201,10 @@ final class GameModel {
             guard id == state?.id, from == state?.opponent, Reaction.shown, let reaction = Reaction(rawValue: name) else { return }
             FX.play(.opponentLocked)
             flash(reaction, from: from)
+        case .friend(let id):
+            // Cleared first, so a second message still counts as a change.
+            friendHint = nil
+            after(0.05) { if id == self.state?.id { self.friendHint = id } }
         case .state(let next):
             connecting = false
             reconnecting = false

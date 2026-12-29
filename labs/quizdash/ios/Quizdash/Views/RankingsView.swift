@@ -6,6 +6,7 @@ struct RankingsView: View {
     @Environment(ProfileStore.self) private var profile
     @Environment(Router.self) private var router
     @Environment(GameModel.self) private var game
+    @Environment(FriendStore.self) private var friends
     @AppStorage("rankingScope") private var scope = Scope.country
     @State private var period = Period.week
     @State private var topic: String
@@ -14,6 +15,9 @@ struct RankingsView: View {
     @State private var failure: String?
     @State private var editing = false
     @State private var saving = false
+    #if !APPCLIP
+    @State private var shown: Person?
+    #endif
 
     init(topic: String) { _topic = State(initialValue: topic) }
 
@@ -67,6 +71,9 @@ struct RankingsView: View {
         .onChange(of: scope) { board = nil; FX.play(.select) }
         .onChange(of: period) { board = nil; FX.play(.select) }
         .onChange(of: topic) { board = nil }
+        #if !APPCLIP
+        .sheet(item: $shown, onDismiss: { Task { await load() } }) { PlayerSheet(person: $0) }
+        #endif
         .sheet(isPresented: $editing) {
             if let place { PlaceSheet(current: place) { self.place = $0; board = nil } }
         }
@@ -79,9 +86,9 @@ struct RankingsView: View {
             notice("You're hidden from rankings", "eye.slash", "Nobody can see your name or points. You still earn them.") {
                 PrimaryButton(title: "Show me again") { save(nil) }
             }
-        } else if scope == .friends {
-            notice("Friends are coming soon", "person.2", "You'll be able to add the people you play and see them here.") {
-                PrimaryButton(title: "Invite someone to a match", systemImage: "person.badge.plus") { game.start(.private, topic: "mixed", size: 7) }
+        } else if scope == .friends, friends.list?.friends.isEmpty == true {
+            notice("Add friends to compare", "person.2", "See who's ahead this week, on any topic.") {
+                PrimaryButton(title: "Add friends", systemImage: "person.badge.plus") { router.go(.friends) }
             }
         } else if let place, needsPlace(place) {
             placeCard(place.suggested)
@@ -92,13 +99,20 @@ struct RankingsView: View {
                     else { PrimaryButton(title: "Play", systemImage: "play.fill") { game.start(.random, topic: topic == "all" ? "mixed" : topic, size: 7) } }
                 }
             } else {
-                Text("Top in \(where_) \(daily ? "today" : period == .week ? "this week" : "of all time")")
+                Text("\(scope == .friends ? "You and your friends" : "Top in \(where_)") \(daily ? "today" : period == .week ? "this week" : "of all time")")
                     .font(.headline).fontDesign(.rounded).frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityAddTraits(.isHeader)
                 VStack(spacing: 0) {
                     ForEach(Array(board.rows.enumerated()), id: \.offset) { i, row in
                         if i > 0 { Divider().padding(.leading, 60) }
+                        #if APPCLIP
                         RankingRowView(row: row)
+                        #else
+                        if let pid = row.pid {
+                            Button { FX.play(.tap); shown = Person(pid: pid, name: row.name, avatar: row.avatar) } label: { RankingRowView(row: row).contentShape(.rect) }
+                                .buttonStyle(.plain)
+                        } else { RankingRowView(row: row) }
+                        #endif
                     }
                 }
                 .clipShape(.card(24))
@@ -224,16 +238,18 @@ private struct RankingRowView: View {
     }
 }
 
-private struct TopicMenu: View {
+struct TopicMenu: View {
     @Environment(CatalogStore.self) private var catalog
     @Binding var topic: String
+    var any = "All topics"
+    var daily = true
 
-    private var title: String { topic == "all" ? "All topics" : topic == "daily" ? "Daily Quiz" : catalog.title(topic) }
+    private var title: String { topic == "all" ? any : topic == "daily" ? "Daily Quiz" : catalog.title(topic) }
 
     var body: some View {
         Menu {
-            Button("All topics") { topic = "all" }
-            Button("Daily Quiz") { topic = "daily" }
+            Button(any) { topic = "all" }
+            if daily { Button("Daily Quiz") { topic = "daily" } }
             Divider()
             ForEach(TopicGroup.all(catalog.quizzes)) { group in
                 Menu(group.title) { ForEach(group.quizzes) { quiz in Button(quiz.title) { topic = quiz.id } } }

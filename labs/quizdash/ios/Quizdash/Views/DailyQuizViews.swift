@@ -9,7 +9,7 @@ struct TodayCards: View {
         AdaptiveStack(spacing: 12) {
             TodayCard(title: "Daily Quiz", detail: DailyQuiz.score(result).map { "Done · \($0) points" } ?? "One try a day",
                       symbol: "calendar", tint: Color(hex: "#E8750C")) { router.challenge = .daily }
-            TodayCard(title: "Rankings", detail: "City to world", symbol: "trophy.fill", tint: Color(hex: "#6B4DE8")) { router.go(.rankings("all")) }
+            TodayCard(title: "Rankings", detail: "Friends to world", symbol: "trophy.fill", tint: Color(hex: "#6B4DE8")) { router.go(.rankings("all")) }
         }
     }
 }

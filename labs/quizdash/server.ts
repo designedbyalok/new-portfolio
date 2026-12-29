@@ -1,7 +1,9 @@
 import { Arena, type Client } from './src/arena'
-import { authorize, issue, limiter, deviceSockets, subprotocol } from './src/session'
+import { authorize, guestSession, limiter, deviceSockets, subprotocol } from './src/session'
 import { Rankings, routeRankings, placesResponse, type Place } from './src/rankings'
 import { DailyQuiz, routeDaily } from './src/daily-quiz'
+import { Friends, routeFriends } from './src/friends'
+import { seal, unseal } from './src/ids'
 import { tidyPlace } from './public/places.js'
 import { DEVICE_SOCKETS } from './src/protocol'
 import { AASA_PATH, aasaResponse } from './src/applinks'
@@ -33,11 +35,13 @@ export function serve(port = Number(process.env.PORT || 3220), secret = process.
   // Cloudflare tells the live server where a connection is. Locally QD_PLACE stands in for it.
   const [country, region, city] = (process.env.QD_PLACE ?? 'IN/Maharashtra/Pune').split('/')
   const near = tidyPlace({ country, region, city }) as Place
-  const rankings = new Rankings(db)
+  const ids = { seal: (player: string) => seal(secret, player), unseal: (pid: unknown) => unseal(secret, pid) }
+  const rankings = new Rankings(db, Date.now, ids.seal)
+  const friends = new Friends(db, ids.seal, ids.unseal)
   const arena = new Arena(bank, Date.now, recall, (topic, results) => {
     rankings.record(topic, results).catch(error => console.error('Match ranking:', error))
   })
-  const challenges = new Challenges(db, bank, Date.now, rankings)
+  const challenges = new Challenges(db, bank, Date.now, rankings, ids)
   const daily = new DailyQuiz(db, bank, rankings)
   const accounts = new Accounts(db, secret, undefined, undefined, device => recall.forget(device))
   const clock = setInterval(() => arena.tick(), 50)
@@ -55,7 +59,7 @@ export function serve(port = Number(process.env.PORT || 3220), secret = process.
       }
       if (url.pathname === '/api/session') {
         if (req.method !== 'POST') return new Response(null, {status:405, headers:{Allow:'POST'}})
-        return Response.json(await issue(secret), {headers:{'Cache-Control':'no-store'}})
+        return Response.json(await guestSession(req, secret, device => Friends.seen(db, device)), {headers:{'Cache-Control':'no-store'}})
       }
       if (url.pathname === '/api/auth/apple' || url.pathname === '/api/auth/refresh' || url.pathname === '/api/me') {
         const token = req.headers.get('Authorization')?.match(/^Bearer (\S+)$/)?.[1]
@@ -67,16 +71,18 @@ export function serve(port = Number(process.env.PORT || 3220), secret = process.
         return route(req, url.pathname, access.device, challenges, near.country)
       }
       if (url.pathname === '/api/places') return placesResponse()
-      if (/^\/api\/(rankings|daily)(\/|$)/.test(url.pathname)) {
+      if (/^\/api\/(rankings|daily|friends)(\/|$)/.test(url.pathname)) {
         const access = await authorize(req, secret,false,accounts)
         if (!access.ok || !access.device) return new Response(null, {status: access.ok ? 401 : access.status})
+        if (url.pathname.startsWith('/api/friends')) return routeFriends(req, access.device, friends)
         return url.pathname.startsWith('/api/daily') ? routeDaily(req, access.device, near.country, daily) : routeRankings(req, access.device, near, rankings)
       }
       if (url.pathname === '/ws') {
         const access = await authorize(req, secret,true,accounts)
         if (!access.ok) return new Response(null, {status:access.status})
         if (!devices.open(access.device)) return new Response(null, {status:429})
-        if (srv.upgrade(req, {data:{send: () => {}, device:access.device, country:near.country ?? undefined, limit:limiter()}, headers:subprotocol(req)})) return
+        const social = access.device ? { pid: await ids.seal(access.device), barred: await Friends.barred(db, access.device) } : {}
+        if (srv.upgrade(req, {data:{send: () => {}, device:access.device, country:near.country ?? undefined, limit:limiter(), ...social}, headers:subprotocol(req)})) return
         devices.close(access.device)
         return new Response('WebSocket required',{status:426})
       }

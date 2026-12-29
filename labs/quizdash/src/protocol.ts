@@ -4,7 +4,8 @@
 // older apps can no longer play, so the server can ask them to update.
 // 2: slider, order and true/false questions (kind), pick.value and pick.order.
 // 3: points for speed with a double last question (points, max), and reactions.
-export const PROTOCOL = 3
+// 4: friend messages after a match, and pid for each player.
+export const PROTOCOL = 4
 export const MIN_PROTOCOL = 1
 
 // Stable reasons for an exit message. Clients branch on these, not on the text.

@@ -6,6 +6,8 @@ import { difficultyChoice } from './difficulty'
 import type { Bank } from './question-bank'
 import { AVATARS } from './protocol'
 import type { Rankings } from './rankings'
+import { Friends, blockedSQL } from './friends'
+import type { Seal, Unseal } from './ids'
 
 export type Statement = [sql: string, ...args: unknown[]]
 export interface Db {
@@ -25,6 +27,7 @@ const SIZES = [5, 7, 10]
 
 type Entry = Dealt
 type ChallengeRow = { id: string, topic: string, size: number, mode: 'friend' | 'open', deck: string, created_at: number, expires_at: number }
+type InviteRow = { challenge_id: string, player: string, declined: number, name?: string | null, avatar?: number | null }
 type AttemptRow = { challenge_id: string, seat: number, device: string, name: string, avatar: number,
   turn: number, sent_at: number | null, picks: string, started_at: number, finished_at: number | null }
 
@@ -46,7 +49,9 @@ export function winner(key: number, a: Pick, b: Pick) {
 
 export class Challenges {
   /** `bank` is only needed to create challenges; each one keeps its own copy of the deck. */
-  constructor(private db: Db, private bank?: Bank, private now = Date.now, private rankings?: Rankings) {}
+  constructor(private db: Db, private bank?: Bank, private now = Date.now, private rankings?: Rankings,
+    /** Names other players to clients, for challenges between friends. */
+    private ids?: { seal: Seal, unseal: Unseal }) {}
 
   private async fromBank<T>(read: (bank: Bank) => Promise<T>): Promise<T> {
     try {
@@ -69,6 +74,9 @@ export class Challenges {
       'SELECT COUNT(*) AS n FROM attempts WHERE device = ? AND seat = 0 AND started_at > ?', device, now - 86400000)
     if ((made?.n ?? 0) >= DAILY_CREATES) throw new ChallengeError(429, 'limit', 'You have started a lot of challenges today. Try again tomorrow.')
     const player = clean(body)
+    const friend = body?.to === undefined ? null : await this.ids?.unseal(body.to) ?? ''
+    if (friend !== null && (mode !== 'friend' || !await Friends.areFriends(this.db, device, friend)))
+      throw new ChallengeError(403, 'not-friends', 'You can only challenge someone on your friends list.')
     // An open challenge first looks for someone who already played this topic and length.
     if (mode === 'open') {
       const candidates = await this.db.all<{ id: string }>(
@@ -76,7 +84,8 @@ export class Challenges {
          WHERE c.mode = 'open' AND c.topic = ? AND c.size = ? AND c.difficulty = ? AND c.expires_at > ?
            AND a.device != ? AND a.finished_at IS NOT NULL
            AND NOT EXISTS (SELECT 1 FROM attempts b WHERE b.challenge_id = c.id AND b.seat = 1)
-         ORDER BY c.created_at LIMIT 3`, topic, size, difficulty, now, device)
+           AND NOT ${blockedSQL('a.device')}
+         ORDER BY c.created_at LIMIT 3`, topic, size, difficulty, now, device, device, device)
       for (const { id } of candidates) {
         const { changes } = await this.db.run(
           'INSERT OR IGNORE INTO attempts (challenge_id, seat, device, name, avatar, started_at) VALUES (?, 1, ?, ?, ?, ?)',
@@ -93,6 +102,7 @@ export class Challenges {
       id, topic, size, mode, difficulty, JSON.stringify(questions), now, now + TTL_MS)
     await this.db.run('INSERT INTO attempts (challenge_id, seat, device, name, avatar, started_at) VALUES (?, 0, ?, ?, ?, ?)',
       id, device, player.name, player.avatar, now)
+    if (friend) await this.db.run('INSERT INTO challenge_invites (challenge_id, player) VALUES (?, ?)', id, friend)
     return { id, seat: 0 }
   }
 
@@ -105,16 +115,26 @@ export class Challenges {
   }
 
   async join(device: string, id: string, body: any) {
-    const { challenge, attempts } = await this.load(id)
+    const { challenge, attempts, invite } = await this.load(id)
     const mine = attempts.find(a => a.device === device)
     if (mine) return { id, seat: mine.seat }
     if (challenge.expires_at <= this.now()) throw new ChallengeError(410, 'expired', 'This challenge has expired.')
+    if (invite && (invite.player !== device || invite.declined)) throw new ChallengeError(409, 'taken', 'This challenge was sent to someone else.')
+    if (!attempts[0] || (await Friends.barred(this.db, device)).includes(attempts[0].device)) throw new ChallengeError(404, 'missing', 'Challenge not found.')
     const player = clean(body)
     const { changes } = await this.db.run(
       'INSERT OR IGNORE INTO attempts (challenge_id, seat, device, name, avatar, started_at) VALUES (?, 1, ?, ?, ?, ?)',
       id, device, player.name, player.avatar, this.now())
     if (!changes) throw new ChallengeError(409, 'taken', 'Someone else already accepted this challenge.')
     return { id, seat: 1 }
+  }
+
+  /** Says no to a friend's challenge. It leaves their list, and the sender sees it was declined. */
+  async decline(device: string, id: string) {
+    const { changes } = await this.db.run(`UPDATE challenge_invites SET declined = 1 WHERE challenge_id = ? AND player = ?
+      AND NOT EXISTS (SELECT 1 FROM attempts WHERE challenge_id = ? AND device = ?)`, id, device, id, device)
+    if (!changes) throw new ChallengeError(404, 'missing', 'Challenge not found.')
+    return { id }
   }
 
   /** The current question, or the next one. A question whose time ran out is recorded as unanswered. */
@@ -182,19 +202,32 @@ export class Challenges {
   }
 
   async summary(device: string, id: string) {
-    const { challenge, attempts } = await this.load(id)
-    return this.describe(device, challenge, attempts, true)
+    const { challenge, attempts, invite } = await this.load(id)
+    const summary = this.describe(device, challenge, attempts, true, invite)
+    if (this.ids) for (const p of summary.players)
+      if (p.seat !== summary.you) p.pid = await this.ids.seal(attempts.find(a => a.seat === p.seat)!.device)
+    return summary
   }
 
   /** The caller's challenges from the last week, newest first, without question details. */
   async list(device: string) {
     const rows = await this.db.all<ChallengeRow & { seat: number }>(
-      `SELECT c.* FROM attempts a JOIN challenges c ON c.id = a.challenge_id
-       WHERE a.device = ? AND c.expires_at > ? ORDER BY c.created_at DESC LIMIT 30`, device, this.now())
+      `SELECT c.* FROM challenges c WHERE c.expires_at > ? AND c.id IN (
+         SELECT challenge_id FROM attempts WHERE device = ?
+         -- A friend's challenge arrives once they have played it.
+         UNION SELECT i.challenge_id FROM challenge_invites i JOIN attempts a ON a.challenge_id = i.challenge_id AND a.seat = 0
+           WHERE i.player = ? AND NOT i.declined AND a.finished_at IS NOT NULL)
+       ORDER BY c.created_at DESC LIMIT 30`, this.now(), device, device)
     if (!rows.length) return []
     const all = await this.db.all<AttemptRow>(
       `SELECT * FROM attempts WHERE challenge_id IN (${rows.map(() => '?').join(',')})`, ...rows.map(r => r.id))
-    return rows.map(c => this.describe(device, c, all.filter(a => a.challenge_id === c.id), false))
+    const invites = await this.invites(rows.map(r => r.id))
+    return rows.map(c => this.describe(device, c, all.filter(a => a.challenge_id === c.id), false, invites.find(i => i.challenge_id === c.id)))
+  }
+
+  private invites(ids: string[]) {
+    return this.db.all<InviteRow>(`SELECT i.*, p.name, p.avatar FROM challenge_invites i LEFT JOIN players p ON p.player = i.player
+      WHERE i.challenge_id IN (${ids.map(() => '?').join(',')})`, ...ids)
   }
 
   /** Deletes expired challenges. Runs from the Worker's daily cron trigger. */
@@ -210,7 +243,7 @@ export class Challenges {
     const challenge = await this.db.first<ChallengeRow>('SELECT * FROM challenges WHERE id = ?', id)
     if (!challenge) throw new ChallengeError(404, 'missing', 'Challenge not found.')
     const attempts = await this.db.all<AttemptRow>('SELECT * FROM attempts WHERE challenge_id = ? ORDER BY seat', id)
-    return { challenge, attempts }
+    return { challenge, attempts, invite: (await this.invites([id]))[0] }
   }
 
   private async mine(device: string, id: string) {
@@ -222,7 +255,7 @@ export class Challenges {
     return { challenge, attempt }
   }
 
-  private describe(device: string, c: ChallengeRow, attempts: AttemptRow[], details: boolean) {
+  private describe(device: string, c: ChallengeRow, attempts: AttemptRow[], details: boolean, invite?: InviteRow) {
     const now = this.now()
     const me = attempts.find(a => a.device === device)
     const you = me?.seat ?? null
@@ -235,12 +268,14 @@ export class Challenges {
     const winners = both ? questions.map((q, i) => faster(q, picks[0][i] ?? null, picks[1][i] ?? null)) : []
     const scores = [0, 1].map(seat => questions.map((q, i) => points(q, picks[seat][i] ?? null, i === c.size - 1)))
     const status = c.expires_at <= now ? 'expired'
-      : !me ? (attempts.some(a => a.seat === 1) ? 'closed' : 'join')
+      : !me ? (attempts.some(a => a.seat === 1) || invite && (invite.player !== device || invite.declined) ? 'closed' : 'join')
       : !finished(me) ? 'play'
       : !other ? 'open'
       : !finished(other) ? 'waiting' : 'done'
     const summary: any = {
       id: c.id, topic: c.topic, size: c.size, mode: c.mode, createdAt: c.created_at, expiresAt: c.expires_at, you, status,
+      // Sent to one friend. Only the two of them are told who.
+      to: invite && (you === 0 || invite.player === device) ? { name: invite.name ?? 'Your friend', avatar: invite.avatar ?? 0, you: invite.player === device, declined: !!invite.declined } : undefined,
       players: [...attempts].sort((a, b) => a.seat - b.seat).map(a => ({
         seat: a.seat, name: a.name, avatar: a.avatar, finished: finished(a), progress: a.turn,
         score: both ? scores[a.seat].reduce((n, p) => n + p, 0) : null,
@@ -280,6 +315,8 @@ export async function route(req: Request, path: string, device: string, challeng
       return json(await challenges.summary(device, id))
     } else if (req.method === 'POST' && action === 'join') {
       return json(await challenges.join(device, id, body))
+    } else if (req.method === 'POST' && action === 'decline') {
+      return json(await challenges.decline(device, id))
     } else if (req.method === 'POST' && action === 'next') {
       return json(await challenges.next(device, id, country))
     } else if (req.method === 'POST' && action === 'answer') {

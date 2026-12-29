@@ -122,6 +122,8 @@ private struct Stage: View {
 
 private struct Intro: View {
     @Environment(CatalogStore.self) private var catalog
+    @Environment(\.dismiss) private var dismiss
+    @State private var problem: String?
     let model: ChallengeModel
 
     var body: some View {
@@ -144,8 +146,13 @@ private struct Intro: View {
                 PrimaryButton(title: summary?.state == .play ? "Continue" : "Play", systemImage: "play.fill") {
                     Task { await model.play() }
                 }
+                if summary?.state == .join, summary?.to != nil {
+                    Button("No thanks") { Task { do { try await model.decline(); dismiss() } catch { problem = error.localizedDescription } } }
+                        .font(.headline).foregroundStyle(.secondary).buttonStyle(.plain).frame(minHeight: 44)
+                }
+                if let problem { Text(problem).font(.subheadline).foregroundStyle(Theme.loss) }
             case .closed:
-                Text("Someone else already accepted this challenge.").foregroundStyle(.secondary)
+                Text(summary?.to?.declined == true ? "You declined this challenge." : "Someone else already accepted this challenge.").foregroundStyle(.secondary)
             default:
                 Text("This challenge has expired.").foregroundStyle(.secondary)
             }
@@ -188,6 +195,9 @@ private struct Finished: View {
     @Environment(CatalogStore.self) private var catalog
     @Environment(\.dismiss) private var dismiss
     let summary: ChallengeSummary
+    #if !APPCLIP
+    @State private var shown: Person?
+    #endif
 
     private var headline: String {
         guard summary.state == .done, let me = summary.me?.score, let them = summary.rival?.score else {
@@ -200,6 +210,7 @@ private struct Finished: View {
         switch summary.state {
         case .done: "\(summary.me?.score ?? 0) – \(summary.rival?.score ?? 0) against \(summary.rival?.name ?? "them")"
         case .waiting: "Waiting for \(summary.rival?.name ?? "your opponent") to play. The result appears in Challenges."
+        case .open where summary.to != nil: summary.to!.declined ? "\(summary.to!.name) declined this one." : "Sent to \(summary.to!.name). The result appears in Challenges."
         case .open where summary.mode == "open": "The next player on this topic gets your questions. The result appears in Challenges."
         default: "Send the link. Your friend gets the same questions and ten seconds each."
         }
@@ -212,9 +223,18 @@ private struct Finished: View {
                     Text(catalog.title(summary.topic)).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.ink)
                     Text(headline).font(.largeTitle.weight(.heavy)).fontDesign(.rounded)
                     Text(detail).font(.body).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                    #if !APPCLIP
+                    if let rival = summary.rival, let pid = rival.pid {
+                        Button { shown = Person(pid: pid, name: rival.name, avatar: rival.avatar) } label: {
+                            Label(rival.name, systemImage: "person.fill").font(.subheadline.weight(.bold)).padding(.horizontal, 18).frame(minHeight: 44).contentShape(.capsule)
+                        }
+                        .buttonStyle(PressScale()).glassCapsule(interactive: true).padding(.top, Theme.s)
+                        .sheet(item: $shown) { PlayerSheet(person: $0) }
+                    }
+                    #endif
                 }
                 .padding(.top, Theme.l)
-                if summary.state == .open && summary.mode == "friend" {
+                if summary.state == .open && summary.mode == "friend" && summary.to == nil {
                     ShareLink(item: summary.shareURL,
                               message: Text("I challenge you to \(summary.size) \(catalog.title(summary.topic)) questions on Quizdash. Can you beat me?")) {
                         Label("Send challenge", systemImage: "paperplane.fill").font(.headline).frame(maxWidth: .infinity, minHeight: 34)

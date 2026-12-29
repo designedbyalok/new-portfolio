@@ -57,7 +57,7 @@ struct ChallengesView: View {
     @Environment(CatalogStore.self) private var catalog
     @Environment(Router.self) private var router
 
-    private var yourTurn: [ChallengeSummary] { challenges.items.filter { $0.state == .play } }
+    private var yourTurn: [ChallengeSummary] { challenges.items.filter(\.yourTurn) }
     private var waiting: [ChallengeSummary] { challenges.items.filter { [.open, .waiting].contains($0.state) } }
     private var finished: [ChallengeSummary] { challenges.items.filter { $0.state == .done } }
 
@@ -106,7 +106,7 @@ private struct ChallengeRow: View {
                        color: catalog.quiz(item.topic)?.color ?? "#ffb530", ratio: 1, radius: 10)
                 .frame(width: 48)
             VStack(alignment: .leading, spacing: 2) {
-                Text(item.rival.map { "vs \($0.name)" } ?? catalog.title(item.topic))
+                Text((item.rival?.name ?? item.to?.name).map { "vs \($0)" } ?? catalog.title(item.topic))
                     .font(.headline).foregroundStyle(Color(uiColor: .label))
                 Text("\(catalog.title(item.topic)) · \(item.size) questions")
                     .font(.subheadline).foregroundStyle(Color(uiColor: .secondaryLabel))
@@ -122,9 +122,9 @@ private struct ChallengeRow: View {
 
     private var status: (text: String, color: Color) {
         switch item.state {
-        case .play: return ("Play", Theme.ink)
+        case .play, .join: return ("Play", Theme.ink)
         case .waiting: return ("Waiting", .secondary)
-        case .open: return (item.mode == "open" ? "Matching" : "Not sent", .secondary)
+        case .open: return (item.to?.declined == true ? "Declined" : item.to != nil ? "Sent" : item.mode == "open" ? "Matching" : "Not sent", .secondary)
         case .done:
             let me = item.me?.score ?? 0, them = item.rival?.score ?? 0
             return me > them ? ("Won \(me)–\(them)", Theme.win) : me < them ? ("Lost \(me)–\(them)", Theme.loss) : ("Draw", .secondary)
@@ -158,7 +158,7 @@ struct AccountSection: View {
         .confirmationDialog("Delete your account?", isPresented: $confirmDelete, titleVisibility: .visible) {
             Button("Delete Account", role: .destructive) { Task { await account.deleteAccount() } }
         } message: {
-            Text("This removes your account and its challenges from Quizdash. Your guest profile stays on this device.")
+            Text("This removes your account, friends, username and challenges from Quizdash. Your guest profile stays on this device.")
         }
         .alert("Account", isPresented: Binding(get: { account.error != nil }, set: { if !$0 { account.error = nil } })) {
             Button("OK", role: .cancel) {}

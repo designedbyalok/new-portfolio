@@ -11,6 +11,7 @@ struct QuizdashApp: App {
     @State private var router = Router()
     @State private var challenges = ChallengeList()
     @State private var account: AccountStore
+    @State private var friends: FriendStore
 
     init() {
         // Topic art and question pictures are cached on disk across launches (server sends max-age).
@@ -18,6 +19,7 @@ struct QuizdashApp: App {
         let profile = ProfileStore()
         _profile = State(initialValue: profile)
         _game = State(initialValue: GameModel(profile: profile))
+        _friends = State(initialValue: FriendStore(profile: profile))
         _account = State(initialValue: AccountStore(profile: profile))
     }
 
@@ -30,6 +32,7 @@ struct QuizdashApp: App {
                 .environment(router)
                 .environment(challenges)
                 .environment(account)
+                .environment(friends)
                 .tint(Theme.ink)
                 .preferredColorScheme(appearance.scheme)
                 // Rebuild with a new accent only after leaving Customize, so you stay where you are.
@@ -61,6 +64,8 @@ private struct RootView: View {
     @AppStorage(OnboardingView.key) private var onboarded = false
     @Environment(Router.self) private var router
     @Environment(ChallengeList.self) private var challenges
+    @Environment(FriendStore.self) private var friends
+    @Environment(AccountStore.self) private var account
     @State private var homeReady = false
 
     var body: some View {
@@ -82,6 +87,9 @@ private struct RootView: View {
                 Text(game.notice ?? "")
             }
             .task { await challenges.refresh() }
+            .task { await friends.refresh() }
+            .onChange(of: account.account?.id) { Task { await friends.reset(); await challenges.refresh() } }
+            .sheet(item: $router.friendLink) { FriendLinkSheet(link: $0) }
             // Changing the theme rebuilds this view after the splash is long gone.
             .onAppear { if !router.splash { homeReady = true } }
             .fullScreenCover(isPresented: Binding(get: { !onboarded && !router.splash && !game.isPresented && router.path.isEmpty && router.challenge == nil }, set: { _ in })) { OnboardingView() }

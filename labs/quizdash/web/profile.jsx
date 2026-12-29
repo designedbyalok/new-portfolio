@@ -11,7 +11,7 @@ const played = profile => Object.keys(profile.stats).filter(k=>info[k]&&profile.
 const score = m => [m.players[m.me].score,m.players[1-m.me].score]
 
 /** Who you are, how you are doing, and the way to everything that is not a quiz. */
-export function Drawer({profile,user,turns}) {
+export function Drawer({profile,user,turns,requests}) {
   const lv=overall(profile),days=running(profile.daily),best=played(profile).slice(0,4)
   const wins=profile.history.filter(m=>score(m)[0]>score(m)[1]).length
   const run=Math.max(0,...profile.history.map(m=>m.streak??0))
@@ -24,6 +24,7 @@ export function Drawer({profile,user,turns}) {
     {days>0&&<DailyRun days={days} played={doneToday(profile.daily)}/>}
     {!user&&<Action action="account" className="saveCard glass" glyph="CloudUpload" size={24}><span><strong>Save your progress</strong><small>Sign in to keep your XP everywhere</small></span></Action>}
     <div className="drawerRows">
+      {row('view:friends','Users','Friends','linear-gradient(#3ccf7c,#12934f)',requests)}
       {row('view:challenges','Send','Challenges','linear-gradient(#35a8ff,#0a78e8)',turns)}
       {row('ranks:all','Trophy','Rankings','linear-gradient(#8f7bff,#5b3fe0)')}
       {row('view:awards','Medal','Awards','linear-gradient(#ffab4b,#e8750c)')}
@@ -60,7 +61,8 @@ const status = c => {
   const me=c.players.find(p=>p.seat===c.you),them=c.players.find(p=>p.seat!==c.you)
   switch(c.status) {
     case 'play': return ['Your turn','turn']
-    case 'open': return [c.mode==='open'?'Waiting for a player':'Not accepted yet','']
+    case 'join': return ['Your turn','turn']
+    case 'open': return [c.to?.declined?'Declined':c.mode==='open'?'Waiting for a player':'Not accepted yet','']
     case 'waiting': return [`Waiting for ${them?.name??'them'}`,'']
     case 'done': return [`${me.score}–${them.score}`,me.score>them.score?'win':me.score<them.score?'loss':'']
     default: return ['Expired','']
@@ -72,8 +74,8 @@ export function Challenges({challenges}) {
     {challenges===undefined?<p role="status">Loading…</p>:challenges===null?<Empty glyph="Send" title="Challenges didn’t load" action={<Action action="reloadChallenges" className="pill glass">Try again</Action>}>Check your connection.</Empty>:
     challenges.length?<div className="list glass">{challenges.map(c=>{
       const [text,kind]=status(c),them=c.players.find(p=>p.seat!==c.you)
-      return <Action key={c.id} action={'openChallenge:'+c.id} className="row"><Cover id={c.topic}/><span className="grow"><strong>{title(c.topic)}</strong><small>{them?.name??(c.mode==='open'?'Next player on this topic':'Invite sent')} · {when(c.createdAt)}</small></span><b className={kind}>{text}</b></Action>
-    })}</div>:<Empty glyph="Send" title="No challenges yet" action={<Action action="back" className="pill primary">Pick a topic</Action>}>Open a topic and choose Challenge. You play first, then send the link.</Empty>}
+      return <Action key={c.id} action={'openChallenge:'+c.id} className="row"><Cover id={c.topic}/><span className="grow"><strong>{title(c.topic)}</strong><small>{them?.name??c.to?.name??(c.mode==='open'?'Next player on this topic':'Invite sent')} · {when(c.createdAt)}</small></span><b className={kind}>{text}</b></Action>
+    })}</div>:<Empty glyph="Send" title="No challenges yet" action={<Action action="back" className="pill primary">Pick a topic</Action>}>Open a topic and choose Challenge. You play first, then a friend gets the same questions.</Empty>}
   </Page>
 }
 

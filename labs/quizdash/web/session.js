@@ -9,11 +9,21 @@ export function setAccount(session) { account=session??null }
 /** A browser that never played has nothing to ask the server for. */
 export const hasDevice = () => valid(account)||!!stored()
 
+/** Guests stay the same player for as long as they keep coming back. */
+let renewed
+function renew(known) {
+  if(renewed||known.exp-Date.now()>15*86400000)return
+  renewed=true
+  fetch('/api/session',{method:'POST',headers:{Authorization:'Bearer '+known.token}}).then(res=>res.ok?res.json():null).then(fresh=>{
+    // Not if someone signed in, or the session changed, meanwhile.
+    if(fresh?.device===known.device&&stored()?.token===known.token)localStorage.setItem(KEY,JSON.stringify(fresh))
+  }).catch(()=>{})
+}
 let making
 export async function token() {
   if(valid(account))return account.token
   const known=stored()
-  if(known)return known.token
+  if(known) { renew(known); return known.token }
   making??=fetch('/api/session',{method:'POST'}).then(async res=>{
     if(!res.ok)throw Error('Quizdash is unavailable right now. Try again shortly.')
     const made=await res.json()

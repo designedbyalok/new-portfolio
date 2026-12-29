@@ -58,6 +58,10 @@ private struct RouteView: View {
         case .group(let group): GroupView(group: group, zoom: zoom)
         case .search: SearchView(zoom: zoom)
         case .challenges: ChallengesView()
+        case .friends:
+            #if !APPCLIP
+            FriendsView()
+            #endif
         case .rankings(let topic): RankingsView(topic: topic)
         case .awards: AwardsView()
         case .history: HistoryView()
@@ -87,6 +91,7 @@ extension TopicGroup {
 private struct DrawerButton: View {
     @Environment(ProfileStore.self) private var profile
     @Environment(Router.self) private var router
+    @Environment(FriendStore.self) private var friends
 
     var body: some View {
         Button { FX.play(.drawer); router.drawer = true } label: {
@@ -102,7 +107,9 @@ private struct DrawerButton: View {
                     }
                 }
         }
+        .overlay(alignment: .topTrailing) { if friends.requests > 0 { Circle().fill(.red).frame(width: 11, height: 11).allowsHitTesting(false) } }
         .buttonStyle(.plain)
+        .accessibilityValue(friends.requests > 0 ? "\(friends.requests) friend requests" : "")
         .accessibilityLabel("Profile, \(profile.displayName), level \(profile.overall.number)\(Daily.running(profile.daily) > 0 ? ", \(Daily.running(profile.daily))-day streak" : "")")
     }
 }
@@ -123,7 +130,7 @@ private struct ChallengesButton: View {
     @Environment(Router.self) private var router
 
     var body: some View {
-        let turns = challenges.items.count { $0.state == .play }
+        let turns = challenges.items.count(where: \.yourTurn)
         Button { FX.play(.tap); router.go(.challenges) } label: {
             Label("Challenges", systemImage: turns > 0 ? "paperplane.fill" : "paperplane")
                 .overlay(alignment: .topTrailing) {

@@ -6,7 +6,7 @@ import {api} from './session.js'
 
 export const listChallenges = () => api('GET','challenges')
 
-/** Plays one challenge alone against the clock. `launch` is {id} to open one, {mode,topic,size,difficulty} to start one, or {daily:true} for the Daily Quiz. */
+/** Plays one challenge alone against the clock. `launch` is {id} to open one, {mode,topic,size,difficulty,to} to start one, where `to` is a friend's pid, or {daily:true} for the Daily Quiz. */
 export function createDuel(launch,{name,avatar,seen,sound,award,change}) {
   const {daily}=launch
   const at=path=>daily?'daily'+path:'challenges/'+id+path
@@ -64,8 +64,8 @@ export function createDuel(launch,{name,avatar,seen,sound,award,change}) {
       return summary.status==='done'?finish():set({stage:'intro'})
     }
     if(!id) {
-      const {mode,topic,size,difficulty}=launch
-      id=(await api('POST','challenges',{mode,topic,size,difficulty,name,avatar,seen,v:3})).id
+      const {mode,topic,size,difficulty,to}=launch
+      id=(await api('POST','challenges',{mode,topic,size,difficulty,name,avatar,seen,to,v:4})).id
       set({summary:await api('GET',at(''))})
       return countdown()
     }

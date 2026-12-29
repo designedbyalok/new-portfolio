@@ -1,4 +1,4 @@
-# Quizdash protocol, version 3
+# Quizdash protocol, version 4
 
 This is the contract between the Quizdash server and its clients: the web page in `public/`, and the iOS and Android apps. The constants live in `src/protocol.ts`. The server is the only judge of time, answers and scores. A client renders the latest state it receives.
 
@@ -45,14 +45,14 @@ Browsers connect from the same origin. Apps use a device session instead.
 { "token": "…", "device": "uuid", "exp": 1799999999999 }
 ```
 
-- Store the token in the Keychain. Request a new one when it is within a few days of `exp`, or when a connection is refused with 401.
+- Store the token in the Keychain. Renew it when it is within 15 days of `exp` by sending it as `Authorization` to the same endpoint, which answers with a new token for the same guest. Without a valid token the endpoint makes a new guest. Request a new one when the API refuses the token with 401.
 - Browsers use the same endpoint and keep the token in local storage, so guests can be ranked. A browser cannot set headers on a socket, so it sends the token as the second subprotocol: `new WebSocket(url, ['quizdash', token])`. Without a valid token a browser can still play, but earns no ranking points.
-- The token identifies an install, not a person. Accounts come later.
+- The token identifies an install, not a person. `device` is private: other players only ever see a `pid` (see [Friends](#8-friends)).
 - One device may hold up to three arena sockets at once. A fourth is refused with 429.
 
 ## 3. Match socket
 
-Open `wss://quizdash.designedbyalok.com/ws` with the header `Authorization: Bearer <token>`. Every message is one JSON object, at most 1024 bytes. Apps must include `"v": 3` in every message they send. A client that sends `"v": 1`, or no `v`, is a version 1 client: rooms with one only deal multiple-choice questions.
+Open `wss://quizdash.designedbyalok.com/ws` with the header `Authorization: Bearer <token>`. Every message is one JSON object, at most 1024 bytes. Apps must include `"v": 4` in every message they send. A client that sends `"v": 1`, or no `v`, is a version 1 client: rooms with one only deal multiple-choice questions.
 
 ### Client messages
 
@@ -66,6 +66,7 @@ The first message on a socket must be `create`, `join` or `resume`.
 | `practice` | `id` | While waiting in the random queue, play Dash instead |
 | `pick` | `id`, `turn`, and the field for the question's `kind` (see [Question kinds](#question-kinds)) | Answer the current question. Only the first pick counts |
 | `react` | `id`, `reaction` | Flash a ready-made message on the other player's screen. See [Reactions](#reactions) |
+| `friend` | `id` | In `end` only, after a successful `POST /api/friends` about the other player: tells their app to look again |
 | `again` | `id` | Request or accept a rematch. Both human players must agree. |
 | `cancelAgain` | `id` | Withdraw your pending request while viewing the result. |
 | `leave` | | Leave the room. A live match ends for the opponent |
@@ -88,7 +89,7 @@ The first message on a socket must be `create`, `join` or `resume`.
 | `code` | Room code, for invites and `resume` |
 | `token` | Room token for `resume` |
 | `me` | This client's index in `players` |
-| `players` | `name`, `avatar`, `score`, `bot`, `again` (wants a rematch), `away` (disconnected) |
+| `players` | `name`, `avatar`, `score`, `bot`, `again` (wants a rematch), `away` (disconnected), `pid` (names them to the [friends](#8-friends) API; missing for Dash and for browsers without a session) |
 | `turn` | Current question, from 0 |
 | `left` | Milliseconds until the phase ends. Count down locally from the time the message arrives |
 | `preload` | In `ready` only: image paths used in this match. Download them during the countdown |
@@ -99,6 +100,8 @@ The first message on a socket must be `create`, `join` or `resume`.
 | `results` | Finished questions: the question fields plus `key`, `tolerance` for sliders, `picks` (`choice`, `value` or `order`, and `time` in ms, for each player, or null), `points` for each player and `winner` (player index, or -1) |
 | `max` | The most a player can score in this match |
 | `closed` | On `end`: the opponent left, so no rematch is possible |
+
+`friend` (`{type, v, id}`) means the other player asked to be friends, or accepted. It is only a hint, so read `GET /api/friends/player` before showing anything.
 
 `exit` ends the session's part in a room:
 
@@ -153,19 +156,20 @@ Async matches. Both players answer the same questions, at different times, withi
 
 | request | body | returns |
 |---|---|---|
-| `POST /api/challenges` | `mode` (`friend` or `open`), `topic`, `size`, `name`, `avatar`, optional `seen`, `v` (2 to include the new question kinds) | `{id, seat}`. An `open` challenge first takes over one that another player has finished on the same topic and length (`seat` 1). Otherwise it creates a new one (`seat` 0) |
+| `POST /api/challenges` | `mode` (`friend` or `open`), `topic`, `size`, `name`, `avatar`, optional `seen`, optional `to` (with `friend`: the `pid` of a friend, the only one who can then accept), `v` (2 to include the new question kinds) | `{id, seat}`. An `open` challenge first takes over one that another player has finished on the same topic and length (`seat` 1). Otherwise it creates a new one (`seat` 0) |
 | `GET /api/challenges` | | Your challenges from the last week, newest first, without questions |
 | `GET /api/challenges/:id` | | Summary. `rounds` is included only after you have played |
 | `POST /api/challenges/:id/join` | `name`, `avatar` | `{id, seat}`. Takes the free seat |
+| `POST /api/challenges/:id/decline` | | `{}`. For a challenge sent to you that you have not accepted |
 | `POST /api/challenges/:id/next` | | `{done, turn, size, left, question}`. Asking again for an open question resends it with the time left. After 10 seconds it is recorded as unanswered |
 | `POST /api/challenges/:id/answer` | `turn`, and `choice`, `value` or `order` for the question's kind | `{turn, key, correct, points, time, done}`. The server measures `time` from when it sent the question. Picks up to 1.5 seconds late still count |
 
-A summary has `id`, `topic`, `size`, `mode`, `createdAt`, `expiresAt`, `you` (your seat or null), `status` and `players` (`seat`, `name`, `avatar`, `finished`, `progress`, `score`, `correct`). `status` is one of:
+A summary has `id`, `topic`, `size`, `mode`, `createdAt`, `expiresAt`, `you` (your seat or null), `status` and `players` (`seat`, `name`, `avatar`, `finished`, `progress`, `score`, `correct`, and `pid` for the other player). A challenge sent to a friend also has `to`: `{name, avatar, you, declined}`. It appears in the friend's list, as `join`, once the sender has finished. `status` is one of:
 
 | status | meaning |
 |---|---|
 | `join` | You can accept it |
-| `closed` | Someone else accepted it |
+| `closed` | Someone else accepted it, or it was sent to someone else, or you declined it |
 | `play` | Your turn. Continue with `next` |
 | `open` | You played and nobody has accepted yet |
 | `waiting` | Your opponent has accepted but not finished |
@@ -204,8 +208,8 @@ Every request needs `Authorization: Bearer <token>`, for a guest or an account.
 | `PUT /api/rankings/me` | any of `place` (`{country, region, city}`), `hidden`, `name`, `avatar` | The player's `place` |
 | `GET /api/places` | | `{states, countries}`: Indian states with their cities, and country codes |
 
-- `scope` is `friends`, `city`, `state`, `country` or `world`. `friends` holds only the player until friends exist. `period` is `week` or `all`. `topic` is a quiz id, `all` or `daily`, which is always today's board.
-- `rows` have `rank`, `name`, `avatar`, `points`, `country`, `region`, `city` and `you`. Equal points share a rank. The top level `you` is `{rank, points}`, or null.
+- `scope` is `friends`, `city`, `state`, `country` or `world`. `friends` holds the player and their friends. `period` is `week` or `all`. `topic` is a quiz id, `all` or `daily`, which is always today's board.
+- `rows` have `rank`, `name`, `avatar`, `points`, `country`, `region`, `city`, `you` and, for other players, `pid`. Someone the player blocked is shown as "Blocked player", without a place. Equal points share a rank. The top level `you` is `{rank, points}`, or null.
 - `place` is `{country, region, city, confirmed, hidden, suggested}`. `suggested` comes from the connection. Only the country is stored without the player confirming it.
 - Points come from live matches between two people on different devices that use current scoring, from challenges once both have played, and from the Daily Quiz. The server counts them, never the client. Matches against Dash earn none.
 - Days and weeks turn over at midnight in India. Weeks start on Monday.
@@ -221,6 +225,30 @@ The same seven questions for everyone, once a day. The endpoints work like a cha
 | `POST /api/daily/answer` | `turn`, and `choice`, `value` or `order` | The result, as for a challenge |
 
 The clock keeps running once a question is sent, so leaving does not restart it. A quiz finished after midnight counts for the day it started.
+
+## 8. Friends
+
+Every request needs `Authorization: Bearer <token>`. Guests can have friends too. Signing in moves a guest's friends, blocks and username to the account.
+
+A `pid` is another player's id, encrypted by the server (`src/ids.ts`). It stays the same for that player, and changes only if `SESSION_SECRET` does, so don't store it.
+
+| request | body or query | returns |
+|---|---|---|
+| `GET /api/friends` | | `{username, code, friends, asking, asked, blocked}`. Each entry has `pid`, `name`, `avatar` and `username`. Friends also have `points` for this week, or null while they are hidden from rankings |
+| `GET /api/friends/player` | one of `pid`, `username`, `code` | A player: `{pid, name, avatar, username, relation}` |
+| `POST /api/friends` | one of `pid`, `username`, `code` | The player. Asks them, or accepts if they asked first. A `code` makes friends at once |
+| `POST /api/friends/remove` | `pid` | The player. Unfriends, declines or cancels a request |
+| `POST /api/friends/block`, `/unblock` | `pid` | The player |
+| `POST /api/friends/report` | `pid`, `reason` (`name`, `cheating` or `harassment`), optional `block: false` | The player. Also blocks them unless told not to |
+| `POST /api/friends/me` | `username` | `{username}`. 3 to 15 lowercase letters, digits or underscores, starting with a letter. Empty removes it |
+| `POST /api/friends/link` | | `{code}`. Makes the friend link, or replaces it so the old one stops working |
+
+- Send `name` and `avatar` with every `POST`, so the other player sees who asked.
+- `relation` is `you`, `none`, `asked` (you asked), `asking` (they asked), `friend` or `blocked`.
+- Friend links are `https://quizdash.designedbyalok.com/?friend=<code>`. Clients must ask before adding anyone.
+- Blocked players are never matched, live or in open challenges, and cannot join each other's rooms. The blocked player is not told: they can't find the other by username or link, and a request looks unanswered.
+- Limits: 200 friends, 50 waiting requests and 20 reports a day.
+- `bun scripts/reports.ts` lists reports from the live database.
 
 ## Changing the protocol
 
