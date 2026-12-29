@@ -69,10 +69,12 @@ private struct AnswerRow: View {
                     .font(.body.weight(.semibold))
                     .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                ForEach(faces, id: \.self) { face in
-                    AvatarView(index: face, size: 30)
-                        .overlay(Circle().strokeBorder(.white, lineWidth: 2))
-                        .transition(.scale.combined(with: .opacity))
+                HStack(spacing: faces.count > 2 ? -14 : 4) {
+                    ForEach(faces, id: \.self) { face in
+                        AvatarView(index: face, size: 30)
+                            .overlay(Circle().strokeBorder(.white, lineWidth: 2))
+                            .transition(.scale.combined(with: .opacity))
+                    }
                 }
                 if let icon {
                     Image(systemName: icon)

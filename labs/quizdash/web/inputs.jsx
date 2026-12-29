@@ -12,14 +12,15 @@ export function QuestionInput(props) {
   }
 }
 
-function Answers({q,enabled,mine,result,theirs,faces,submit}) {
+function Answers({q,enabled,mine,result,theirs,faces,crowd,submit}) {
+  crowd??=faces&&[mine,theirs].map((pick,who)=>({pick,avatar:faces[who]}))
   return <div className="answers">{q.options.map((text,i)=>{
     const chosen=mine?.choice===i
     const state=result?(i===result.key?'right':chosen?'wrong':'dim'):chosen?'locked':mine?'dim':''
     const said={right:'correct answer',wrong:'your answer, wrong',locked:'your answer'}[state]
     return <button key={i} type="button" className={'answer '+state} disabled={!enabled} onClick={()=>submit({choice:i})}>
       <span className="letter" aria-hidden="true">{'ABCD'[i]}</span><strong>{text}</strong>{said&&<span className="hush">, {said}</span>}
-      {result&&faces&&[mine,theirs].map((pick,who)=>pick?.choice===i&&<Avatar key={who} n={faces[who]}/>)}
+      {result&&crowd&&<span className="pickers">{crowd.map(({pick,avatar},who)=>pick?.choice===i&&<Avatar key={who} n={avatar}/>)}</span>}
       {state&&state!=='dim'&&<Symbol name={{right:'CircleCheck',wrong:'X',locked:'Lock'}[state]} size={22}/>}
     </button>
   })}</div>

@@ -276,7 +276,7 @@ struct HistoryView: View {
                 }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(catalog.title(match.topic)).font(.headline)
-                    Text("\(match.players[1 - match.me].name) · \(match.date.formatted(.relative(presentation: .named)))")
+                    Text("\(rival(match)) · \(match.date.formatted(.relative(presentation: .named)))")
                         .font(.subheadline).foregroundStyle(.secondary)
                 }
                 Spacer()
@@ -294,6 +294,11 @@ struct HistoryView: View {
         }
         .navigationTitle("Match history")
     }
+}
+
+private func rival(_ match: MatchRecord) -> String {
+    if let party = match.party, !party.teams { return "Party · \(DailyQuiz.ordinal(party.place)) of \(party.of)" }
+    return match.players[1 - match.me].name
 }
 
 struct AccountView: View {

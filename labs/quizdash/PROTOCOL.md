@@ -1,4 +1,4 @@
-# Quizdash protocol, version 4
+# Quizdash protocol, version 5
 
 This is the contract between the Quizdash server and its clients: the web page in `public/`, and the iOS and Android apps. The constants live in `src/protocol.ts`. The server is the only judge of time, answers and scores. A client renders the latest state it receives.
 
@@ -52,7 +52,7 @@ Browsers connect from the same origin. Apps use a device session instead.
 
 ## 3. Match socket
 
-Open `wss://quizdash.designedbyalok.com/ws` with the header `Authorization: Bearer <token>`. Every message is one JSON object, at most 1024 bytes. Apps must include `"v": 4` in every message they send. A client that sends `"v": 1`, or no `v`, is a version 1 client: rooms with one only deal multiple-choice questions.
+Open `wss://quizdash.designedbyalok.com/ws` with the header `Authorization: Bearer <token>`. Every message is one JSON object, at most 1024 bytes. Apps must include `"v": 5` in every message they send. A client that sends `"v": 1`, or no `v`, is a version 1 client: rooms with one only deal multiple-choice questions.
 
 ### Client messages
 
@@ -60,7 +60,7 @@ The first message on a socket must be `create`, `join` or `resume`.
 
 | action | fields | meaning |
 |---|---|---|
-| `create` | `mode` (`random`, `private`, `bot`), `topic` (a quiz id or `mixed`), `size` (5, 7 or 10), `name` (18 characters), `avatar` (0 to 11: mascot `avatar % 2`, hue rotation `[0, 115, 230, 55, 170, 290][avatar / 2]` degrees), optional `seen` | Queue for a live player, open a private room or play Dash |
+| `create` | `mode` (`random`, `private`, `bot`, or `party`, see [Parties](#parties)), `topic` (a quiz id or `mixed`), `size` (5, 7 or 10), `name` (18 characters), `avatar` (0 to 11: mascot `avatar % 2`, hue rotation `[0, 115, 230, 55, 170, 290][avatar / 2]` degrees), optional `seen` | Queue for a live player, open a private room or play Dash |
 | `join` | `code`, optional `topic`, `name`, `avatar`, optional `seen` | Join a private room. The match starts immediately |
 | `resume` | `code`, `token` (the room token from the last state, not the session token) | Reclaim a seat within 15 seconds of a dropped socket |
 | `practice` | `id` | While waiting in the random queue, play Dash instead |
@@ -120,7 +120,9 @@ Branch on `kind`. `reason` is English text for the web page.
 | `opponent-left` | The other player left |
 | `disconnected` | A player was away for more than 15 seconds |
 | `expired` | A waiting room (10 minutes) or results screen (5 minutes) timed out |
-| `update` | The app's protocol is too old |
+| `update` | The app's protocol is too old, including for a party |
+| `playing` | The party is in the middle of a game. Try again when it ends |
+| `removed` | The host removed this player from the party |
 | `rate` | Too many messages. The socket is closed |
 
 ### Question kinds
@@ -149,6 +151,28 @@ XP is separate from the score. Each correct answer is worth 10 XP for its topic,
 ```json
 { "type": "react", "v": 3, "id": "match id", "from": 0, "reaction": "played" }
 ```
+
+### Parties
+
+A party (`mode: "party"`, protocol 5) holds 2 to 8 people under one room code, and can play 2 against 2. It uses the same phases, questions and points as a match, with these differences.
+
+| action | fields | who and when |
+|---|---|---|
+| `create` | `mode: "party"`, optional `teams` | Opens the lobby (`waiting`) |
+| `join` | `code` | Anyone, while the party is in its lobby. The game does not start by itself |
+| `begin` | `id` | Host, in the lobby, with at least 2 connected players. Teams need exactly 2 on each side |
+| `teams` | `id`, `teams` | Host, in the lobby, with at most 4 players |
+| `side` | `id`, `team` (0 or 1) | Anyone, in the lobby of a team party |
+| `remove` | `id`, `seat` | Host. That player can't come back to this party |
+| `again` | `id` | Host, in `end`. Everyone returns to the lobby with the same code |
+
+- State adds `host` (an index in `players`: the first connected player, so it moves when the host goes away) and `teams`. Each player adds `seat`, which stays the same while others come and go, `team` (0 or 1) in a team party, and `left` once they are out of the game.
+- `locked`, `picks` and `points` have one entry per player. `winner` is the index of the fastest correct player, or -1.
+- `react` reaches everyone else. `from` is the sender's index.
+- A dropped player has 15 seconds to resume during a game, then counts as left and the game goes on. In the lobby and at `end` they have two minutes.
+- The party ends when fewer than two players remain in a game, or a whole team has gone.
+- Two players with the same name or avatar are shown with different ones inside the party.
+- Clients keep a party in match history as a two-player match (you and the best of the others, or your team and theirs) plus `party: { place, of, teams }`, so older clients can read synced history. See `headToHead` in `public/progress.js`.
 
 ## 4. Challenges
 

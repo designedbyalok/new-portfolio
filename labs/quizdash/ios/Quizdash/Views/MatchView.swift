@@ -24,9 +24,9 @@ struct MatchView: View {
                                deadline: inQuestion ? game.deadline : nil,
                                timerActive: game.state?.phase == .play,
                                ripples: game.state?.phase == .waiting || game.state == nil) {
-                        if inQuestion, let s = game.state { ScorePip(state: s, index: s.me) }
+                        if inQuestion, let s = game.state, !s.isParty { ScorePip(state: s, index: s.me) }
                     } trailing: {
-                        if inQuestion, let s = game.state { ScorePip(state: s, index: s.opponent, trailing: true) }
+                        if inQuestion, let s = game.state, !s.isParty { ScorePip(state: s, index: s.opponent, trailing: true) }
                     }
                 }
                 GameBar(close: { if inQuestion { leaving = true } else { game.leave() } }) {
@@ -39,12 +39,12 @@ struct MatchView: View {
                 }
                 Group {
                     if let state = game.state {
-                        switch state.phase {
+                        if state.isParty { PartyMatchView(state: state) } else { switch state.phase {
                         case .waiting: WaitingView(state: state)
                         case .ready: ReadyView(state: state)
                         case .play, .reveal: QuestionView(state: state, scoresInIsland: island != nil)
                         case .end: ResultView(state: state)
-                        }
+                        } }
                     } else {
                         VStack(spacing: Theme.m) {
                             ProgressView().controlSize(.large)
@@ -59,10 +59,10 @@ struct MatchView: View {
             .ignoresSafeArea(.container, edges: island == nil ? [] : .top)
         }
         .background {
-            if let state = game.state, state.phase == .ready {
+            if let state = game.state, state.phase == .ready, !state.isParty {
                 VersusBackdrop(top: state.avatar(state.opponent), bottom: state.avatar(state.me))
             } else {
-                TopicBackdrop(quiz: quiz, vivid: !inQuestion && game.state?.phase != .end && game.state?.mode != .private)
+                TopicBackdrop(quiz: quiz, vivid: !inQuestion && game.state?.phase != .end && game.state?.mode != .private && game.state?.isParty != true)
                     .id(quiz?.id).transition(.opacity)
             }
         }
@@ -72,7 +72,7 @@ struct MatchView: View {
             Button("Leave", role: .destructive) { game.leave() }
             Button("Keep playing", role: .cancel) {}
         } message: {
-            Text("The match ends for both of you.")
+            Text(game.state?.isParty == true ? "The others can keep playing, but you won't earn XP for this game." : "The match ends for both of you.")
         }
         // The match can finish while the question is on screen.
         .onChange(of: inQuestion) { _, playing in if !playing { leaving = false } }
@@ -456,6 +456,8 @@ extension Answer {
 /// One question from prompt to answers. Live matches and challenges both use it.
 /// True or false questions put the statement on the swipe card instead of up top.
 struct QuestionStage: View {
+    /// A party member's mascot and answer.
+    struct Picker { let avatar: Int; let pick: Pick? }
     let question: Question
     let caption: String
     let quiz: Quiz?
@@ -466,6 +468,8 @@ struct QuestionStage: View {
     let reveal: AnswerKey?
     var theirs: Pick? = nil
     var mascots: (mine: Int, theirs: Int)? = nil
+    /// Everyone in a party, for showing who picked what after the reveal.
+    var crowd: [Picker] = []
     let submit: (Answer) -> Void
 
     var body: some View {
@@ -500,7 +504,7 @@ struct QuestionStage: View {
             } else {
                 Spacer(minLength: 0)
             }
-            QuestionInput(question: question, enabled: enabled, chosen: chosen, reveal: reveal, theirs: theirs, mascots: mascots, submit: submit)
+            QuestionInput(question: question, enabled: enabled, chosen: chosen, reveal: reveal, theirs: theirs, mascots: mascots, crowd: crowd, submit: submit)
         }
         .frame(maxWidth: .infinity)
         .padding(.top, 6)
@@ -635,7 +639,7 @@ private struct ResultView: View {
     }
 }
 
-private struct Earnings: View {
+struct Earnings: View {
     @Environment(CatalogStore.self) private var catalog
     @Environment(ProfileStore.self) private var profile
     let record: MatchRecord
@@ -683,7 +687,7 @@ private struct Earnings: View {
 }
 
 /// Every question with its answer, so a miss teaches you something.
-private struct Recap: View {
+struct Recap: View {
     let rounds: [Round]
     let me: Int
 

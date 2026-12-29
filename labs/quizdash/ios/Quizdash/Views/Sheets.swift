@@ -14,7 +14,7 @@ struct JoinSheet: View {
     var body: some View {
         NavigationStack {
             ScrollView { VStack(spacing: Theme.l) {
-                Text("Enter the five-character code your friend shared. The match starts as soon as you join.")
+                Text("Enter the five-character code your friend shared. A match starts as soon as you join. A party waits for its host.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -29,7 +29,7 @@ struct JoinSheet: View {
                     .glassCard(radius: 18)
                     .submitLabel(.join)
                     .onSubmit(join)
-                PrimaryButton(title: "Join match", action: join)
+                PrimaryButton(title: "Join", action: join)
                     .disabled(!valid)
                 Spacer()
             }

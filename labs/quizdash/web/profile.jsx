@@ -6,6 +6,7 @@ import {DailyRun} from './match'
 import {tiers} from '../public/awards.js'
 import {Symbol,Action,Avatar,LevelRing,Bar,Cover,TopBar} from './ui'
 import {overall,Empty} from './home'
+import {ordinal} from './rankings'
 
 const played = profile => Object.keys(profile.stats).filter(k=>info[k]&&profile.stats[k].xp>0).sort((a,b)=>profile.stats[b].xp-profile.stats[a].xp)
 const score = m => [m.players[m.me].score,m.players[1-m.me].score]
@@ -52,7 +53,7 @@ const when = date => {
 export function History({profile}) {
   return <Page name="Match history">{profile.history.length?<div className="list glass">{profile.history.map((m,i)=>{
     const [mine,theirs]=score(m),them=m.players[1-m.me]
-    return <Action key={m.id} action={'review:'+i} className="row"><Cover id={m.topic}/><span className="grow"><strong>{title(m.topic)}</strong><small>{them.name}{them.bot?' (bot)':''} · {when(m.date)}</small></span>
+    return <Action key={m.id} action={'review:'+i} className="row"><Cover id={m.topic}/><span className="grow"><strong>{title(m.topic)}</strong><small>{m.party&&!m.party.teams?`Party · ${ordinal(m.party.place)} of ${m.party.of}`:them.name+(them.bot?' (bot)':'')} · {when(m.date)}</small></span>
       <b className={mine>theirs?'win':mine<theirs?'loss':''} aria-label={`${mine>theirs?'Won':mine<theirs?'Lost':'Draw'}, ${mine} to ${theirs}`}>{mine}–{theirs}</b></Action>
   })}</div>:<Empty glyph="Zap" title="No matches yet" action={<Action action="quick:random" glyph="Play" fill className="pill primary">Play a quick match</Action>}>Your last 50 matches on this device appear here.</Empty>}</Page>
 }

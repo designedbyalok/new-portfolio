@@ -47,6 +47,8 @@ function Today({quiz}) {
       <small>{quiz?`Done · ${quiz.score} points`:'One try a day'}</small></span></Action>
     <Action action="ranks:all" className="todayCard rankCard"><i><Symbol name="Trophy" size={24}/></i><span className="grow"><strong>Rankings</strong>
       <small>Friends to world</small></span></Action>
+    <Action action="quick:party" className="todayCard partyCard"><i><Symbol name="Users" size={24}/></i><span className="grow"><strong>Party</strong>
+      <small>2 to 8 friends, or 2 against 2</small></span></Action>
   </section>
 }
 

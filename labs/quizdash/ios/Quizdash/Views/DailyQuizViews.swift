@@ -1,15 +1,21 @@
 import SwiftUI
 
-/// The Daily Quiz and the rankings, side by side under Quick match.
+/// The Daily Quiz, the rankings and parties, under Quick match.
 struct TodayCards: View {
     @Environment(Router.self) private var router
+    @Environment(GameModel.self) private var game
     @AppStorage(DailyQuiz.key) private var result = ""
 
     var body: some View {
+        VStack(spacing: 12) {
         AdaptiveStack(spacing: 12) {
             TodayCard(title: "Daily Quiz", detail: DailyQuiz.score(result).map { "Done · \($0) points" } ?? "One try a day",
                       symbol: "calendar", tint: Color(hex: "#E8750C")) { router.challenge = .daily }
             TodayCard(title: "Rankings", detail: "Friends to world", symbol: "trophy.fill", tint: Color(hex: "#6B4DE8")) { router.go(.rankings("all")) }
+        }
+        TodayCard(title: "Party", detail: "2 to 8 friends, or 2 against 2", symbol: "person.3.fill", tint: Color(hex: "#12934F")) {
+            game.start(.party, topic: "mixed", size: 7)
+        }
         }
     }
 }

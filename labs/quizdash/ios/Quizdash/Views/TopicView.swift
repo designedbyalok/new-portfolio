@@ -167,6 +167,9 @@ private struct PlayActions: View {
                     way("Friend", "person.badge.plus", hint: "Play live with a room code") {
                         game.start(.private, topic: quiz.id, size: size, difficulty: difficulty.rawValue)
                     }
+                    way("Party", "person.3.fill", hint: "2 to 8 friends, or 2 against 2") {
+                        game.start(.party, topic: quiz.id, size: size, difficulty: difficulty.rawValue)
+                    }
                     way("Challenge", "paperplane.fill", hint: "They play the same questions later") {
                         #if APPCLIP
                         challenge(nil)
@@ -206,7 +209,10 @@ private struct PlayActions: View {
 
 private struct CompactLabel: LabelStyle {
     func makeBody(configuration: Configuration) -> some View {
-        HStack(spacing: 6) { configuration.icon; configuration.title }
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 6) { configuration.icon; configuration.title }
+            configuration.title
+        }
     }
 }
 

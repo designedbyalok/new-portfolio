@@ -32,6 +32,7 @@ export function Topic({id,profile,size,difficulty,details,notice}) {
           <Action action="start:random" glyph="Play" fill className="pill primary">Play</Action>
           <div className="ways">
             <Action action="start:private" glyph="UserRoundPlus" className="pill glass" title="Play live with a room code">Friend</Action>
+            <Action action="start:party" glyph="Users" className="pill glass" title="2 to 8 friends, or 2 against 2">Party</Action>
             <Action action="challenge:friend" glyph="Send" className="pill glass" title="They play the same questions later">Challenge</Action>
             <Action action="start:bot" glyph="Sparkles" className="pill glass" title="Play Dash, a bot">Practice</Action>
           </div>

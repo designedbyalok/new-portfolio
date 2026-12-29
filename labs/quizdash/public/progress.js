@@ -49,10 +49,40 @@ export function save(profile) {
 export function level(xp=0) {
   return {number: Math.floor(xp/100)+1, progress: xp%100}
 }
-export function record(profile, game) {
+const listed = names => names.length<2 ? names[0] : names.slice(0,-1).join(', ')+' and '+names.at(-1)
+
+/** Players still in the party from first to last, with those level sharing a place. */
+export function standings(players) {
+  return players.map((p,i)=>({...p,i})).sort((a,b)=>!!a.left-!!b.left||b.score-a.score)
+    .map(p=>({...p,place:1+players.filter(o=>!o.left&&o.score>p.score).length}))
+}
+/** The two sides of a team match: yours first. */
+export function sides({players,me}) {
+  return [players[me].team,1-players[me].team].map(team=>{
+    const list = players.map((p,i)=>({...p,i})).filter(p=>p.team===team)
+    return {team,players:list,score:list.reduce((n,p)=>n+p.score,0)}
+  })
+}
+/**
+ * A party as a match between two, which is how history has always been kept: you against the best of
+ * the others, or your team against theirs. Every version of the apps can read it.
+ */
+export function headToHead(game) {
+  const {players,me,teams} = game
+  if (game.mode!=='party') return game
+  const table = standings(players), rival = table.find(p=>p.i!==me)
+  const two = [me,rival.i], side = teams && sides(game)
+  const slim = ({name,avatar,score}) => ({name,avatar,score,away:false})
+  return {...game, me:0,
+    players: teams ? side.map((s,i)=>({...slim(s.players[0]),name:i?listed(s.players.map(p=>p.name)):players[me].name,score:s.score})) : two.map(i=>slim(players[i])),
+    results: game.results.map(q=>({...q,picks:two.map(i=>q.picks[i]),points:two.map(i=>q.points[i]),winner:two.indexOf(q.winner)})),
+    party: teams ? {place:side[0].score<side[1].score?2:1,of:2,teams:true} : {place:table.find(p=>p.i===me).place,of:players.length,teams:false}}
+}
+export function record(profile, played) {
+  const game = headToHead(played)
   const {id, topic, results, players, me, mode} = game
   if (profile.history.some(m=>m.id === id)) return
-  const match = {id, topic, mode, me, results, players, date: Date.now(), xp:0, awards:[], upgrades:[], correct:0, streak:0}
+  const match = {...(game.party && {party:game.party}), id, topic, mode, me, results, players, date: Date.now(), xp:0, awards:[], upgrades:[], correct:0, streak:0}
   profile.daily = playedToday(profile.daily)
   match.days = profile.daily.count
   let streak=0
