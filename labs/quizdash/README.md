@@ -29,6 +29,10 @@ TV and movies use vertical 2:3 covers. Everything else is a square tile. `node s
 
 The iOS app uses the same mascot and a native mesh gradient. See [iOS design notes](ios/README.md#design) for the appearance controls.
 
+## Rankings and the Daily Quiz
+
+`src/rankings.ts` keeps points per player for each topic, week and all time. `src/daily-quiz.ts` deals the same seven questions to everyone each day. Both use D1 and need `migrations/0008_rankings.sql`, which must be applied before the Worker is deployed. Sections 6 and 7 of `PROTOCOL.md` describe the endpoints. Locally, `QD_PLACE=IN/Maharashtra/Pune` sets where the connection appears to be.
+
 ## Implementation and tests
 
 `src/arena.ts` runs the match clock, matchmaking, private room codes, answer visibility, scoring and rematches. `src/questions.ts` builds decks from validated files in [the library](content/README.md). The server shuffles choices before sending them. Direct rematches avoid the previous set.

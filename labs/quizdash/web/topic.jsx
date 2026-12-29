@@ -15,7 +15,7 @@ export function Options({name,label,options,value}) {
 export function Topic({id,profile,size,difficulty,details,notice}) {
   const quiz=info[id],lv=level(profile.stats[id]?.xp),saved=profile.saved?.includes(id)
   return <div className={'page topic-page'+(quiz.scene?' scene':'')} style={quiz.tone}>
-    <TopBar back="back" end={<IconButton action={'save:'+id} glyph="Bookmark" size={22} fill={saved} aria-pressed={!!saved} label={saved?'Remove from Saved':'Save'}/>}/>
+    <TopBar back="back" end={<><IconButton action={'ranks:'+id} glyph="Trophy" size={22} label={quiz.title+' rankings'}/><IconButton action={'save:'+id} glyph="Bookmark" size={22} fill={saved} aria-pressed={!!saved} label={saved?'Remove from Saved':'Save'}/></>}/>
     <main tabIndex="-1">
       <section className="stage">
         <div className="topicArt" aria-hidden="true">{!quiz.scene&&<img className="floating" alt="" src={asset(quiz.cover)} width="256" height="256"/>}</div>

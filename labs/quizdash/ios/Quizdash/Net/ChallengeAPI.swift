@@ -78,23 +78,29 @@ enum ChallengeAPI {
     static func join(_ id: String, name: String, avatar: Int) async throws -> ChallengeSeat {
         try await call("POST", "/\(id)/join", ["name": name, "avatar": avatar])
     }
-    static func next(_ id: String) async throws -> ChallengeTurn { try await call("POST", "/\(id)/next") }
-    static func answer(_ id: String, turn: Int, answer: Answer) async throws -> ChallengeAnswer {
+    /// `id` is nil for the Daily Quiz, which plays the same way at its own address.
+    static func next(_ id: String?, name: String = "", avatar: Int = 0) async throws -> ChallengeTurn {
+        guard let id else { return try await call("POST", "/next", ["name": name, "avatar": avatar], base: "daily") }
+        return try await call("POST", "/\(id)/next")
+    }
+    static func daily() async throws -> DailySummary { try await call("GET", "", base: "daily") }
+    static func answer(_ id: String?, turn: Int, answer: Answer) async throws -> ChallengeAnswer {
         var body: [String: Any] = ["turn": turn]
         switch answer {
         case .choice(let i): body["choice"] = i
         case .value(let v): body["value"] = v
         case .order(let o): body["order"] = o
         }
+        guard let id else { return try await call("POST", "/answer", body, base: "daily") }
         return try await call("POST", "/\(id)/answer", body)
     }
     static func summary(_ id: String) async throws -> ChallengeSummary { try await call("GET", "/\(id)") }
     static func list() async throws -> [ChallengeSummary] { try await call("GET", "") }
 
-    private static func call<T: Decodable>(_ method: String, _ path: String, _ body: [String: Any]? = nil) async throws -> T {
+    static func call<T: Decodable>(_ method: String, _ path: String, _ body: [String: Any]? = nil, base: String = "challenges") async throws -> T {
         for attempt in 0..<2 {
             let token = try await SessionStore.shared.token()
-            var request = URLRequest(url: URL(string: Config.server.absoluteString + "/api/challenges" + path)!)
+            var request = URLRequest(url: URL(string: Config.server.absoluteString + "/api/\(base)" + path)!)
             request.httpMethod = method
             request.timeoutInterval = 8
             request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")

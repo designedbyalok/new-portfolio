@@ -100,6 +100,7 @@ private struct ProfileDrawer: View {
                 VStack(spacing: 2) {
                     let turns = challenges.items.count { $0.state == .play }
                     DrawerRow(title: "Challenges", symbol: "paperplane.fill", tint: .blue, badge: turns) { router.go(.challenges) }
+                    DrawerRow(title: "Rankings", symbol: "trophy.fill", tint: .indigo) { router.go(.rankings("all")) }
                     DrawerRow(title: "Awards", symbol: "medal.fill", tint: .orange) { router.go(.awards) }
                     DrawerRow(title: "Match history", symbol: "clock.fill", tint: .purple) { router.go(.history) }
                     DrawerRow(title: "Customize", symbol: "paintbrush.fill", tint: .pink) { router.go(.customize) }

@@ -51,7 +51,8 @@ export async function verify(secret: string, token: string, now = Date.now()): P
 }
 
 // Decide whether a WebSocket upgrade may reach the arena.
-// Browsers: same origin only. Apps: a valid Bearer token. Local tools with neither
+// Browsers: same origin only, with an optional token as a second subprotocol, since a page cannot
+// set headers on a WebSocket. Apps: a valid Bearer token. Local tools with neither
 // header are allowed only when allowAnonymous is set (the local Bun server).
 export async function authorize(req: Request, secret: string | undefined, allowAnonymous = false, accounts?: {active(s:Session|null):Promise<Session|null>}):
   Promise<{ ok: true, device?: string } | { ok: false, status: number }> {
@@ -63,7 +64,14 @@ export async function authorize(req: Request, secret: string | undefined, allowA
     return session ? { ok: true, device: session.device } : { ok: false, status: 401 }
   }
   const origin = req.headers.get('Origin')
-  if (origin) return origin === new URL(req.url).origin ? { ok: true } : { ok: false, status: 403 }
+  if (origin) {
+    if (origin !== new URL(req.url).origin) return { ok: false, status: 403 }
+    const token = req.headers.get('Sec-WebSocket-Protocol')?.split(',')[1]?.trim()
+    const raw = token && secret ? await verify(secret, token) : null
+    // An old token only means the match is not ranked. The game still opens.
+    const session = accounts && raw ? await accounts.active(raw) : raw
+    return session ? { ok: true, device: session.device } : { ok: true }
+  }
   return allowAnonymous ? { ok: true } : { ok: false, status: 403 }
 }
 
@@ -101,4 +109,11 @@ export function deviceSockets(max: number) {
       else open.delete(device)
     }
   }
+}
+
+/** The subprotocol to accept, when the browser offered one. */
+export const SUBPROTOCOL = 'quizdash'
+export function subprotocol(req: Request) {
+  const offered = req.headers.get('Sec-WebSocket-Protocol')?.split(',')[0].trim()
+  return new Headers(offered === SUBPROTOCOL ? [['Sec-WebSocket-Protocol', SUBPROTOCOL]] : [])
 }

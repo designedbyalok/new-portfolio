@@ -46,6 +46,7 @@ Browsers connect from the same origin. Apps use a device session instead.
 ```
 
 - Store the token in the Keychain. Request a new one when it is within a few days of `exp`, or when a connection is refused with 401.
+- Browsers use the same endpoint and keep the token in local storage, so guests can be ranked. A browser cannot set headers on a socket, so it sends the token as the second subprotocol: `new WebSocket(url, ['quizdash', token])`. Without a valid token a browser can still play, but earns no ranking points.
 - The token identifies an install, not a person. Accounts come later.
 - One device may hold up to three arena sockets at once. A fourth is refused with 429.
 
@@ -189,9 +190,37 @@ Sign in with Apple, optional. Guests keep using device sessions.
 | `POST /api/auth/refresh` | | A fresh account session, with the old one as `Authorization` |
 | `GET /api/me` | | `{id, name, avatar, profile}` |
 | `PUT /api/me` | any of `name`, `avatar`, `profile` (`{stats, saved, earned, daily}`, up to 32 KB) | The updated user |
-| `DELETE /api/me` | | 204. Deletes the account and its challenges |
+| `DELETE /api/me` | | 204. Deletes the account, its challenges, ranking points and Daily Quiz results |
 
 The Worker checks the identity token's RS256 signature against Apple's published keys, which it caches for an hour. It also checks that the issuer is `https://appleid.apple.com`, that the audience is the app's or the App Clip's bundle ID, and that the token hasn't expired. An account session's `device` is `u_<user id>`, so challenges and socket limits follow the account to every device. Apps keep the higher XP per topic when merging, and never upload match history.
+
+## 6. Rankings
+
+Every request needs `Authorization: Bearer <token>`, for a guest or an account.
+
+| request | body | returns |
+|---|---|---|
+| `GET /api/rankings?scope=&period=&topic=` | | `{scope, period, topic, ends, place, rows, you}` |
+| `PUT /api/rankings/me` | any of `place` (`{country, region, city}`), `hidden`, `name`, `avatar` | The player's `place` |
+| `GET /api/places` | | `{states, countries}`: Indian states with their cities, and country codes |
+
+- `scope` is `friends`, `city`, `state`, `country` or `world`. `friends` holds only the player until friends exist. `period` is `week` or `all`. `topic` is a quiz id, `all` or `daily`, which is always today's board.
+- `rows` have `rank`, `name`, `avatar`, `points`, `country`, `region`, `city` and `you`. Equal points share a rank. The top level `you` is `{rank, points}`, or null.
+- `place` is `{country, region, city, confirmed, hidden, suggested}`. `suggested` comes from the connection. Only the country is stored without the player confirming it.
+- Points come from live matches between two people on different devices that use current scoring, from challenges once both have played, and from the Daily Quiz. The server counts them, never the client. Matches against Dash earn none.
+- Days and weeks turn over at midnight in India. Weeks start on Monday.
+
+## 7. Daily Quiz
+
+The same seven questions for everyone, once a day. The endpoints work like a challenge's.
+
+| request | body | returns |
+|---|---|---|
+| `GET /api/daily` | | `{day, size, max, ends, status}`. `status` is `new`, `play` or `done`. When done, also `score`, `correct`, `rank`, `players` and `rounds`, where seat 0 is the player |
+| `POST /api/daily/next` | `name`, `avatar` | The next question, as for a challenge |
+| `POST /api/daily/answer` | `turn`, and `choice`, `value` or `order` | The result, as for a challenge |
+
+The clock keeps running once a question is sent, so leaving does not restart it. A quiz finished after midnight counts for the day it started.
 
 ## Changing the protocol
 

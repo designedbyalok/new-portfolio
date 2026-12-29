@@ -3,6 +3,7 @@ import SwiftUI
 /// One topic, filling the screen: its art, how you are doing, and Play in thumb reach.
 struct TopicView: View {
     @Environment(ProfileStore.self) private var profile
+    @Environment(Router.self) private var router
     let quiz: Quiz
     @State private var size: Int
     @State private var difficulty = Difficulty.climb
@@ -46,6 +47,9 @@ struct TopicView: View {
         .toolbarBackground(.hidden, for: .navigationBar)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("\(quiz.title) rankings", systemImage: "trophy") { FX.play(.tap); router.go(.rankings(quiz.id)) }.tint(.white)
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 Button(saved ? "Remove from Saved" : "Save", systemImage: saved ? "bookmark.fill" : "bookmark") {
                     FX.play(.select)

@@ -5,6 +5,7 @@ import { mergeDaily } from '../public/daily.js'
 import { issue, SESSION_DAYS, type Session } from './session'
 import { AVATARS } from './protocol'
 import type { Db } from './challenges'
+import { Rankings } from './rankings'
 
 export const APPLE_ISSUER = 'https://appleid.apple.com'
 export const APPLE_AUDIENCES = ['com.designedbyalok.quizdash', 'com.designedbyalok.quizdash.Clip']
@@ -88,7 +89,7 @@ export class Accounts {
     return user ? this.identify('email:'+user.id,user,guest) : null
   }
 
-  /** Signs in or creates the account. A guest's challenges move to the account. */
+  /** Signs in or creates the account. A guest's challenges and ranking points move to the account. */
   async signInWithApple(body: any, guest?: Session) {
     const { sub } = await verifyApple(String(body?.identityToken ?? ''), this.keys, this.now())
     return this.identify(sub,body,guest)
@@ -106,8 +107,10 @@ export class Accounts {
         id, sub, name, avatar, '{}', now, now)
       user = (await this.db.first<UserRow>('SELECT * FROM users WHERE apple_sub = ?', sub))!
     }
-    if (guest && !guest.device.startsWith('u_'))
+    if (guest && !guest.device.startsWith('u_')) {
       await this.db.run('UPDATE attempts SET device = ? WHERE device = ?', userDevice(user.id), guest.device)
+      await new Rankings(this.db, this.now).merge(guest.device, userDevice(user.id))
+    }
     const session = await issue(this.secret, now, userDevice(user.id))
     return { token: session.token, exp: session.exp, user: publicUser(user) }
   }
@@ -133,7 +136,7 @@ export class Accounts {
     return this.me(device)
   }
 
-  /** Deletes the account, its challenge history and its recent questions. */
+  /** Deletes the account, its challenge history, its rankings and its recent questions. */
   async remove(device: string) {
     const user = await this.user(device)
     // First, so a failure leaves the account in place and the player can try again.
@@ -142,6 +145,7 @@ export class Accounts {
       throw new AccountError(503, 'unavailable', 'Could not delete your account. Try again.')
     }
     await this.db.run('DELETE FROM attempts WHERE device = ?', userDevice(user.id))
+    await this.db.batch(Rankings.remove(userDevice(user.id)))
     if (user.apple_sub.startsWith('email:')) {
       const identity=user.apple_sub.slice(6)
       for(const table of ['account','session']) await this.db.run('DELETE FROM "'+table+'" WHERE userId = ?',identity)

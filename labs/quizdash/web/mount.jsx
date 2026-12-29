@@ -4,6 +4,7 @@ import {flushSync} from 'react-dom'
 import {App,Scenery,blank} from './app'
 import {Drawer} from './profile'
 import {AwardDetail,AccountPanel} from './account'
+import {PlacePicker} from './rankings'
 
 /** Takes over the prerendered home page, then calls ready with a function that draws any later state. */
 export function start(root,scenery,submit,ready) {
@@ -17,7 +18,7 @@ export function start(root,scenery,submit,ready) {
 }
 
 // Small views inside dialogs.
-const views={Drawer,AwardDetail,AccountPanel}
+const views={Drawer,AwardDetail,AccountPanel,PlacePicker}
 const mounted=new Map()
 export function mount(selector,name,props){
   const node=document.querySelector(selector)

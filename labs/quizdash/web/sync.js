@@ -1,9 +1,10 @@
 import {mergeDaily} from '../public/daily.js'
 import {read,save,scope} from '../public/progress.js'
+import {setAccount,stored,forgetDevice} from './session.js'
 export let user=null
 let timer,revision=0
-async function call(path,method='GET',body){
-  const response=await fetch('/api/'+path,{method,headers:{'Content-Type':'application/json',...(user?{'X-Player':user.id}:{})},
+async function call(path,method='GET',body,headers={}){
+  const response=await fetch('/api/'+path,{method,headers:{'Content-Type':'application/json',...(user?{'X-Player':user.id}:{}),...headers},
     body:body&&JSON.stringify(body),cache:'no-store'})
   if(!response.ok){
     const {code}=await response.json().catch(()=>({}))
@@ -17,7 +18,11 @@ async function call(path,method='GET',body){
   return response.status===204?null:response.json()
 }
 export async function restore(guest){
-  const account=await call('sync')
+  // This browser's guest challenges and ranking points move to the account.
+  const guestSession=stored()
+  const account=await call('sync','GET',undefined,guestSession?{Authorization:'Bearer '+guestSession.token}:{})
+  setAccount(account.session)
+  if(guestSession)forgetDevice()
   user=account
   scope(account.id)
   const local=read()
@@ -52,6 +57,7 @@ export async function logout(remove=false){
   else await call('auth/sign-out','POST',{})
   if(remove) localStorage.removeItem('quizdash.v1.'+user.id)
   scope('')
+  setAccount(null)
   user=null
   return read()
 }

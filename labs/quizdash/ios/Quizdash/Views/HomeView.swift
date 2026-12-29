@@ -15,6 +15,7 @@ struct HomeView: View {
                 LazyVStack(alignment: .leading, spacing: 22) {
                     if catalog.needsUpdate { UpdateBanner() }
                     QuickMatchCard()
+                    TodayCards()
                     let groups = TopicGroup.all(catalog.quizzes)
                     CategoryStrip(groups: groups)
                     ForEach(TopicGroup.personal(catalog: catalog, profile: profile)) { Shelf(group: $0, zoom: zoom) }
@@ -57,6 +58,7 @@ private struct RouteView: View {
         case .group(let group): GroupView(group: group, zoom: zoom)
         case .search: SearchView(zoom: zoom)
         case .challenges: ChallengesView()
+        case .rankings(let topic): RankingsView(topic: topic)
         case .awards: AwardsView()
         case .history: HistoryView()
         case .customize: CustomizeView()

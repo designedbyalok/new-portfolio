@@ -10,7 +10,9 @@ import {unlock,chime} from './audio.js'
 import {reactions} from './reactions.js'
 import {read,save,record,award,seenFor} from './progress.js'
 import {sunrise} from '../web/sunrise.js'
-import {createDuel,listChallenges,hasDevice} from '../web/duel.js'
+import {createDuel,listChallenges} from '../web/duel.js'
+import {api,hasDevice,tokenSoon} from '../web/session.js'
+import {quizDay} from './daily.js'
 
 const $ = selector => document.querySelector(selector)
 const root = $('#root'), sheet = $('#sheet'), drawer = $('#drawer')
@@ -20,7 +22,9 @@ sunrise($('.sky canvas'))
 
 // ---------- State ----------
 
-const S = {...blank(), profile:read()}
+/** Today's Daily Quiz result on this browser, so the home page can show it without asking. */
+function quizToday() { try { const q=JSON.parse(localStorage.getItem('quizdash.quiz')); return q?.day===quizDay()?q:null } catch { return null } }
+const S = {...blank(), profile:read(), quiz:quizToday()}
 let render, duel, socket, reconnecting, retry, toastTimer, cues=[]
 const sound = id => { if(S.profile.sound) chime(id) }
 const displayName = () => S.profile.name || 'Player'
@@ -32,7 +36,7 @@ function toast(message) {
   toastTimer = setTimeout(()=>$('#toast').classList.remove('on'),3200)
 }
 
-const names = {topic:v=>title(v.id), category:v=>v.id, search:()=>'Search', history:()=>'Match history', awards:()=>'Awards', challenges:()=>'Challenges'}
+const names = {topic:v=>title(v.id), category:v=>v.id, search:()=>'Search', history:()=>'Match history', awards:()=>'Awards', challenges:()=>'Challenges', rankings:()=>'Rankings'}
 const homeTitle = document.title
 function draw() {
   if(!render) return
@@ -68,7 +72,7 @@ function viewFrom(params) {
   const topic=params.get('topic'), category=params.get('category'), view=params.get('view')
   if(topics.includes(topic)) return {name:'topic',id:topic}
   if(category==='Saved'||groups.some(g=>g.title===category)) return {name:'category',id:category}
-  return {name:['history','awards','challenges','search'].includes(view)?view:'home'}
+  return {name:['history','awards','challenges','rankings','search'].includes(view)?view:'home'}
 }
 const depth = () => history.state?.depth ?? 0
 function remember() { history.replaceState({...history.state,view:S.view,scroll:scrollTop()},'') }
@@ -82,6 +86,8 @@ function show(view,scroll=0) {
   }
   if(view.name==='topic') loadDetails()
   if(view.name==='challenges') loadChallenges()
+  if(view.name==='rankings') loadBoard()
+  if(view.name==='home') S.quiz = quizToday()
   const topic = view.name==='topic'?view.id:from.name==='topic'?from.id:null
   if(topic && from.name!==view.name) morph(topic,()=>{ change(); land(from) })
   else { change(); land(from) }
@@ -135,6 +141,31 @@ async function loadChallenges() {
     S.turns = S.challenges.filter(c=>c.status==='play').length
   } catch { S.challenges = null }
   draw()
+}
+
+/** Fetches the board on screen. An answer that arrives after another board was picked is dropped. */
+async function loadBoard() {
+  const {scope,period,topic} = S.board, asked = S.board.asked = {}
+  S.board = {...S.board,loading:true,failed:null}
+  draw()
+  try {
+    const data = await api('GET','rankings?'+new URLSearchParams({scope,period,topic}))
+    if(S.board.asked!==asked) return
+    S.board = {...S.board,data,place:data.place,loading:false}
+  } catch(e) {
+    if(S.board.asked!==asked) return
+    S.board = {...S.board,loading:false,failed:e.message}
+  }
+  draw()
+}
+function pickBoard(change) {
+  S.board = {...S.board,...change,data:null}
+  loadBoard()
+}
+async function setPlace(body) {
+  const place = await api('PUT','rankings/me',{...body,name:displayName(),avatar:S.profile.avatar})
+  S.board = {...S.board,data:null,place}
+  loadBoard()
 }
 
 // ---------- Sheets ----------
@@ -197,6 +228,7 @@ function rules() {
   <article><h3>Be right, and be quick</h3>You get ten seconds and one try per question. A correct answer scores 20 points in the first second, then one less each second, down to 11. The last question counts double. On a keyboard, use 1–4 or A–D. In estimates, a guess close to the answer is correct. In ordering rounds, tap the items in order.</article>
   <article><h3>Level up</h3>Every correct answer earns 10 XP for its topic, plus 5 if you were faster. Every 100 XP is a new level. Finish the match to keep your XP.</article>
   <article><h3>Play every day</h3>Finish a game on days in a row to multiply your XP: 1.2× on day two, up to 2× from day six.</article>
+  <article><h3>Climb the rankings</h3>Points from live matches, finished challenges and the Daily Quiz count in your city, state, country and the world. A new week starts every Monday.</article>
   <article><h3>Challenges</h3>No one around? Send a challenge. You both answer the same questions at different times.</article>${btn('close','Got it','pill primary')}`,'review')
 }
 function askToLeave() {
@@ -254,7 +286,12 @@ function connect(request) {
     draw()
     scrollTo(0)
   }
-  const ws = new WebSocket(location.origin.replace(/^http/,'ws')+'/ws')
+  // Stands in for the socket until we know who is playing, so leaving meanwhile still works.
+  const opening = socket = {readyState:-1,close(){}}
+  tokenSoon().then(token=>{ if(socket===opening) open(request,token) })
+}
+function open(request,token) {
+  const ws = new WebSocket(location.origin.replace(/^http/,'ws')+'/ws',token?['quizdash',token]:[])
   socket = ws
   const timeout = setTimeout(()=>{ if(socket===ws) ws.close() },6000)
   ws.onopen = () => { if(socket===ws) send({...request,name:displayName(),avatar:S.profile.avatar}) }
@@ -361,6 +398,10 @@ function flash(who,reaction) {
 
 function startDuel(launch) {
   enterMatch()
+  if(launch.daily) launch = {...launch,played({day,score}) {
+    S.quiz = {day,score}
+    try { localStorage.setItem('quizdash.quiz',JSON.stringify(S.quiz)) } catch {}
+  }}
   duel = createDuel(launch,{
     name:displayName(), avatar:S.profile.avatar, sound,
     seen:launch.topic ? seenFor(S.profile,launch.topic) : undefined,
@@ -426,6 +467,29 @@ const actions = {
   back,
   search:()=>go({name:'search'}),
   view:name=>go({name}),
+  ranks(topic) { S.board = {...S.board,topic,data:null}; go({name:'rankings'}) },
+  scope:scope=>pickBoard({scope}),
+  period:period=>pickBoard({period}),
+  reloadBoard:()=>loadBoard(),
+  confirmPlace() { setPlace({place:S.board.place.suggested,hidden:false}).catch(e=>toast(e.message)) },
+  showMe() { setPlace({hidden:false}).catch(e=>toast(e.message)) },
+  place() {
+    const {place} = S.board
+    if(!place) return
+    modal('Your place','<div id="placeBox"></div>')
+    mount('#placeBox','PlacePicker',{place,async save(at,hidden) {
+      await setPlace({place:at,hidden})
+      sheet.close()
+      toast(hidden?'You’re hidden from rankings':'Place saved')
+    }})
+  },
+  daily:()=>startDuel({daily:true}),
+  dailyRanks() {
+    // Leaving steps back in history first.
+    addEventListener('popstate',()=>setTimeout(()=>actions.ranks('daily')),{once:true})
+    leave()
+  },
+  shareDaily() { share(`I scored ${S.duel.summary.score} in today’s Quizdash Daily Quiz. Can you beat that?`,new URL('/?daily=1',inviteOrigin).href,'Quizdash Daily Quiz') },
   category:id=>go({name:'category',id}),
   topic:id=>go({name:'topic',id}),
   quick:mode=>start(mode,'mixed',7),
@@ -552,6 +616,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('pointerdown',unlock,{once:true})
 document.addEventListener('change',e=>{
   if(e.target.id==='quickDifficulty') actions.difficulty(e.target.value)
+  if(e.target.id==='rankTopic') pickBoard({topic:e.target.value})
 })
 document.addEventListener('input',e=>{
   if(e.target.id!=='q') return
@@ -577,7 +642,7 @@ document.addEventListener('keydown',e=>{
 sheet.addEventListener('submit',e=>{
   e.preventDefault()
   unlock()
-  if(e.target.id==='email') return
+  if(e.target.id==='email' || e.target.id==='place') return
   const form = new FormData(e.target)
   S.profile = {...S.profile,name:form.get('name').trim().slice(0,18)}
   if(e.target.id==='settings') Object.assign(S.profile,{avatar:Number(form.get('avatar')),sound:form.has('sound'),reactions:form.has('reactions')})
@@ -617,8 +682,10 @@ startViews(root,$('#backdrop'),submit,set=>{
     if(scroll) scrollTo(scroll)
     if(S.view.name==='topic') loadDetails()
     if(S.view.name==='challenges' || hasDevice()) loadChallenges()
+    if(S.view.name==='rankings') loadBoard()
     if(room) join(room,S.view.name==='topic'?S.view.id:params.has('n')?'mixed':'',S.size)
     else if(/^[\w-]{4,64}$/.test(invited??'')) startDuel({id:invited})
+    else if(params.has('daily')) startDuel({daily:true})
     if(authResult==='failed') toast('Google sign-in didn’t finish. Try again or verify your email.')
   })
 })

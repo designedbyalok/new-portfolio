@@ -40,6 +40,16 @@ function QuickMatch({difficulty}) {
   </section>
 }
 
+/** One quiz a day for everyone, and where you stand. */
+function Today({quiz}) {
+  return <section className="today" aria-label="Today">
+    <Action action="daily" className="todayCard dailyCard"><i><Symbol name="CalendarDays" size={24}/></i><span className="grow"><strong>Daily Quiz</strong>
+      <small>{quiz?`Done · ${quiz.score} points`:'One try a day'}</small></span></Action>
+    <Action action="ranks:all" className="todayCard rankCard"><i><Symbol name="Trophy" size={24}/></i><span className="grow"><strong>Rankings</strong>
+      <small>City to world</small></span></Action>
+  </section>
+}
+
 function Categories({list}) {
   return <nav className="categories" aria-label="Categories">{list.map(g=>{
     const face=g.icon?'art/'+g.icon+'-small.webp':info[g.ids[0]].cover
@@ -109,7 +119,7 @@ export function Footer() {
   </footer>
 }
 
-export function Home({profile,difficulty,turns}) {
+export function Home({profile,difficulty,turns,quiz}) {
   const list=grouped(topics)
   const recent=[...new Set(profile.history.map(h=>h.topic))].filter(k=>info[k]).slice(0,10)
   const saved=topics.filter(k=>profile.saved?.includes(k))
@@ -117,6 +127,7 @@ export function Home({profile,difficulty,turns}) {
     <HomeBar profile={profile} turns={turns}/>
     <main tabIndex="-1">
       <QuickMatch difficulty={difficulty}/>
+      <Today quiz={quiz}/>
       <Categories list={list}/>
       {recent.length>0&&<Shelf name="Jump back in" ids={recent} profile={profile} recent/>}
       {saved.length>0&&<Shelf name="Saved" ids={saved} profile={profile}/>}

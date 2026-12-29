@@ -5,10 +5,11 @@ import {Topic,Backdrop} from './topic'
 import {Challenges,History,AwardsPage} from './profile'
 import {Match,VersusBackdrop} from './match'
 import {Challenge} from './challenge'
+import {Rankings} from './rankings'
 
 /** What a new visitor sees. The home page is prerendered from exactly this. */
 export const blank = () => ({
-  view:{name:'home'}, size:7, difficulty:'climb', turns:0, details:null,
+  view:{name:'home'}, size:7, difficulty:'climb', turns:0, details:null, quiz:null, board:{scope:'country',period:'week',topic:'all'},
   profile:{name:'',avatar:0,sound:true,reactions:true,saved:[],earned:{},stats:{},history:[],seen:{}}
 })
 export const inScene = s => !!(s.duel||s.game||s.connecting||s.view.name==='topic')
@@ -23,6 +24,7 @@ export function App({s,submit}) {
     case 'category': return <Category key={id} name={id} {...s}/>
     case 'search': return <Search q={q} {...s}/>
     case 'challenges': return <Challenges {...s}/>
+    case 'rankings': return <Rankings {...s}/>
     case 'history': return <History {...s}/>
     case 'awards': return <AwardsPage {...s}/>
     default: return <Home {...s}/>

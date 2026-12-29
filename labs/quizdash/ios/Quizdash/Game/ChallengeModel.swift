@@ -7,11 +7,14 @@ enum ChallengeLaunch: Identifiable, Hashable {
     case create(mode: String, topic: String, size: Int, difficulty: String)
     /// Open an existing challenge from a link or the lobby list.
     case open(String)
+    /// Today's Daily Quiz.
+    case daily
 
     var id: String {
         switch self {
         case .create(let mode, let topic, let size, let difficulty): "new-\(mode)-\(topic)-\(size)-\(difficulty)"
         case .open(let id): id
+        case .daily: "daily"
         }
     }
 }
@@ -24,6 +27,8 @@ final class ChallengeModel {
 
     private(set) var stage: Stage = .loading
     private(set) var summary: ChallengeSummary?
+    private(set) var daily: DailySummary?
+    var isDaily: Bool { launch == .daily }
     private(set) var turn: ChallengeTurn?
     private(set) var answer: ChallengeAnswer?
     private(set) var picked: Answer?
@@ -45,6 +50,11 @@ final class ChallengeModel {
     func begin() async {
         do {
             switch launch {
+            case .daily:
+                let daily = try await ChallengeAPI.daily()
+                self.daily = daily
+                size = daily.size
+                if daily.status == "done" { await finish() } else { stage = .intro }
             case .create(let mode, let topic, let size, let difficulty):
                 self.topic = topic
                 self.size = size
@@ -72,6 +82,7 @@ final class ChallengeModel {
 
     /// Accept (if needed) and start playing.
     func play() async {
+        if isDaily { return await countdown() }
         guard let id, let summary else { return }
         do {
             if summary.you == nil {
@@ -84,7 +95,7 @@ final class ChallengeModel {
     }
 
     func submit(_ answer: Answer) {
-        guard stage == .question, picked == nil, let id, let turn else { return }
+        guard stage == .question, picked == nil, id != nil || isDaily, let turn else { return }
         picked = answer
         FX.play(.lock)
         Task {
@@ -122,9 +133,9 @@ final class ChallengeModel {
     }
 
     private func advance() async {
-        guard let id else { return }
+        guard id != nil || isDaily else { return }
         do {
-            let next = try await ChallengeAPI.next(id)
+            let next = try await ChallengeAPI.next(id, name: profile.displayName, avatar: profile.avatar)
             if next.done { return await finish() }
             // A resumed challenge may have timed-out questions in between.
             while marks.count < next.turn { marks.append(nil) }
@@ -164,6 +175,7 @@ final class ChallengeModel {
     }
 
     private func finish() async {
+        if isDaily { return await finishDaily() }
         guard let id else { return }
         do {
             let summary = try await ChallengeAPI.summary(id)
@@ -177,6 +189,24 @@ final class ChallengeModel {
             } else {
                 FX.play(.draw)
             }
+        } catch {
+            stage = .failed(error.localizedDescription)
+        }
+    }
+
+    private func finishDaily() async {
+        do {
+            let daily = try await ChallengeAPI.daily()
+            guard let rounds = daily.rounds else {
+                // Finished after midnight: that quiz is gone, so there is no result to show.
+                stage = .failed("That quiz has ended, and your points were saved. Today's is ready to play.")
+                return
+            }
+            self.daily = daily
+            profile.award(challenge: "daily-" + daily.day, results: rounds.map { ($0.topic, $0.isCorrect($0.pick(0))) }, asked: rounds)
+            UserDefaults.standard.set("\(daily.day) \(daily.score ?? 0)", forKey: DailyQuiz.key)
+            stage = .finished
+            FX.play(.draw)
         } catch {
             stage = .failed(error.localizedDescription)
         }
