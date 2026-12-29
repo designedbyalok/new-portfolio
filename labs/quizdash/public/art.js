@@ -31,6 +31,7 @@ export const art = {
  "big-cats": "e175eb0b",
  "bihar-jharkhand": "6606ae64",
  "biology": "5a65bb4a",
+ "bird-portrait": "2366022f",
  "birds": "14ae8cd9",
  "blizzard-games": "450179f8",
  "board-games": "1de06931",

@@ -2,7 +2,9 @@
 // Views live in web/ and are drawn from S by draw().
 import {solution,responseText,correct} from './answers.js'
 import {start as startViews,mount,clear} from '../web/mount.jsx'
-import {blank,inScene,inMatch} from '../web/app.jsx'
+import {blank,inScene,inMatch,tint} from '../web/app.jsx'
+import {picks} from '../web/home.jsx'
+import {paint,palette} from '../web/shapes.js'
 import {tiers} from './awards.js'
 import {user,restore,authenticate,logout,push} from '../web/sync.js'
 import {asset,info,topics,groups,title,icon,esc,btn,control,tone,AVATARS} from './lobby.js'
@@ -11,7 +13,6 @@ import {categoryOf} from '../web/dress.jsx'
 import {unlock,chime} from './audio.js'
 import {reactions} from './reactions.js'
 import {read,save,record,award,seenFor,headToHead} from './progress.js'
-import {sunrise} from '../web/sunrise.js'
 import {createDuel,listChallenges} from '../web/duel.js'
 import {api,hasDevice,tokenSoon} from '../web/session.js'
 import {quizDay} from './daily.js'
@@ -20,13 +21,12 @@ const $ = selector => document.querySelector(selector)
 const root = $('#root'), sheet = $('#sheet'), drawer = $('#drawer')
 const edge = window.edgeToEdge, page = document.documentElement
 const still = matchMedia('(prefers-reduced-motion: reduce)')
-sunrise($('.sky canvas'))
 
 // ---------- State ----------
 
 /** Today's Daily Quiz result on this browser, so the home page can show it without asking. */
 function quizToday() { try { const q=JSON.parse(localStorage.getItem('quizdash.quiz')); return q?.day===quizDay()?q:null } catch { return null } }
-const S = {...blank(), profile:read(), quiz:quizToday()}
+const S = {...blank(), profile:read(), quiz:quizToday(), today:quizDay()}
 let render, duel, socket, reconnecting, retry, toastTimer, cues=[]
 const sound = id => { if(S.profile.sound) chime(id) }
 const displayName = () => S.profile.name || 'Player'
@@ -38,28 +38,44 @@ function toast(message) {
   toastTimer = setTimeout(()=>$('#toast').classList.remove('on'),3200)
 }
 
-const names = {topic:v=>title(v.id), category:v=>v.id, search:()=>'Search', history:()=>'Match history', awards:()=>'Awards', challenges:()=>'Challenges', rankings:()=>'Rankings', friends:()=>'Friends'}
+const names = {topic:v=>title(v.id), category:v=>v.id, topics:()=>'Topics', history:()=>'Match history', awards:()=>'Awards', challenges:()=>'Challenges', rankings:()=>'Rankings', friends:()=>'Friends'}
 const homeTitle = document.title
+const tabs = ['home','topics','friends']
+/** Fills the page with a category's colour, or clears it for the plain pages. */
+function paintPage() {
+  const name = tint(S), colours = name?paint(name).split(';').map(p=>p.split(':')):[]
+  page.toggleAttribute('data-tint',!!name)
+  for(const key of ['--bg1','--ink','--sa','--sb','--sc']) page.style.removeProperty(key)
+  for(const [key,value] of colours) page.style.setProperty(key,value)
+  window.setQuizdashTint(name?palette[name][0]:'')
+  const dock = $('#dock'), at = tabs.indexOf(S.view.name)
+  if(at>=0) dock.style.setProperty('--at',at)
+  ;[...dock.children].forEach((b,i)=>i===at?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))
+}
 function draw() {
   if(!render) return
+  // Hold on to the suggestion on screen, so it doesn't change under you when others arrive.
+  if(!picks(S).some(p=>p.key===S.pick)) S.pick = picks(S)[0].key
   const scene = inScene(S)
   page.dataset.view = inMatch(S)?'match':S.view.name
   const topic = S.duel?.topic ?? S.game?.topic ?? (S.connecting?S.topic:S.view.id)
   window.setQuizdashScene(scene?tone(topic)['--night']:'')
+  paintPage()
   document.title = S.view.name==='home' ? homeTitle : names[S.view.name](S.view)+' | Quizdash'
   render(S)
 }
-/** Lets the topic's cover travel between screens. The parked page on iPhone is clipped differently, so it just switches. */
-function morph(id,change) {
-  if(!document.startViewTransition || still.matches || edge.active()) return change()
-  const cover = () => [...document.querySelectorAll(`#root [data-do="topic:${id}"] .cover img`)].find(el=>{
-    const r=el.getBoundingClientRect()
-    return r.bottom>0 && r.top<innerHeight && r.right>0 && r.left<innerWidth
-  })
-  const name = () => { const el=cover(); if(el) el.style.viewTransitionName='cover' }
-  name()
-  const moving = document.startViewTransition(()=>{ change(); name() })
-  moving.finished.finally(()=>{ for(const el of document.querySelectorAll('.cover img')) el.style.viewTransitionName='' })
+/** Lets the picture you press grow into the next screen, and shrink back when you return. The parked page on iPhone is clipped differently, so it just switches. */
+function morph(key,change) {
+  if(!key || !document.startViewTransition || still.matches || edge.active()) return change()
+  const name = () => {
+    const el = [...document.querySelectorAll(`#root [data-hero="${CSS.escape(key)}"]`)].find(el=>{ const r=el.getBoundingClientRect(); return r.bottom>0 && r.top<innerHeight })
+    const picture = el && (el.matches('a')&&el.querySelector('.cover')||el)
+    if(picture) picture.style.viewTransitionName='hero'
+    return picture
+  }
+  const before = name()
+  const moving = document.startViewTransition(()=>{ if(before) before.style.viewTransitionName=''; change(); name() })
+  moving.finished.catch(()=>{}).finally(()=>{ for(const el of document.querySelectorAll('[style*=view-transition]')) el.style.viewTransitionName='' })
 }
 
 // ---------- Navigation ----------
@@ -74,7 +90,7 @@ function viewFrom(params) {
   const topic=params.get('topic'), category=params.get('category'), view=params.get('view')
   if(topics.includes(topic)) return {name:'topic',id:topic}
   if(category==='Saved'||groups.some(g=>g.title===category)) return {name:'category',id:category}
-  return {name:['history','awards','challenges','rankings','friends','search'].includes(view)?view:'home'}
+  return {name:['history','awards','challenges','rankings','friends','topics'].includes(view)?view:view==='search'?'topics':'home'}
 }
 const depth = () => history.state?.depth ?? 0
 function remember() { history.replaceState({...history.state,view:S.view,scroll:scrollTop()},'') }
@@ -86,23 +102,22 @@ function show(view,scroll=0) {
     draw()
     scrollTo(scroll)
   }
-  if(view.name==='topic') loadDetails()
   if(view.name==='challenges') loadChallenges()
   if(view.name==='rankings') loadBoard()
   if(view.name==='friends') loadFriends()
-  if(view.name==='home') S.quiz = quizToday()
-  const topic = view.name==='topic'?view.id:from.name==='topic'?from.id:null
-  if(topic && from.name!==view.name) morph(topic,()=>{ change(); land(from) })
-  else { change(); land(from) }
+  if(view.name==='home') { S.quiz = quizToday(); S.today = quizDay(); S.way = 0 }
+  // Going in, the new screen's picture travels. Coming back out, the old one's does.
+  const deep = v => ['home','topics','friends'].includes(v.name)?0:v.name==='category'?1:2, inner = deep(view)>=deep(from)?view:from
+  morph(from.name!==view.name && ['topic','category'].includes(inner.name) && inner.name+':'+inner.id,()=>{ change(); land(from) })
 }
 /** Moves focus with the screen: into the new one, or back to the link that opened the last one. */
 function land(from) {
-  if(S.view.name==='search') return $('#q').focus({preventScroll:true})
   const opener = from.id && $(`#root [data-do="${from.name}:${CSS.escape(from.id)}"]`)
   ;(opener||root.querySelector('main'))?.focus({preventScroll:true})
 }
 function go(view) {
   closeDrawer()
+  sheet.close()
   remember()
   history.pushState({depth:depth()+1,view},'',urlFor(view))
   show(view)
@@ -132,7 +147,7 @@ async function loadDetails() {
   try {
     const {quizzes} = await (await fetch('/content/v1/catalog.json')).json()
     S.details = Object.fromEntries(quizzes.map(q=>[q.id,q]))
-    draw()
+    drawSetup()
   } catch {} // The page works without its warm-up.
 }
 async function loadChallenges() {
@@ -231,6 +246,7 @@ function modal(label,body,cls='') {
   sheet.focus({preventScroll:true})
   sheet.scrollTop = 0
 }
+const drawSetup = () => { if($('#setupBox')) mount('#setupBox','Setup',{id:S.view.id,size:S.size,difficulty:S.difficulty,profile:S.profile,details:S.details?.[S.view.id]}) }
 const drawDrawer = () => mount('#drawer .drawerBody','Drawer',{profile:S.profile,user,turns:S.turns,requests:requests()})
 function openDrawer() {
   drawDrawer()
@@ -296,6 +312,9 @@ function askToLeave() {
   modal('Leave match?',`<p>${S.game?.mode==='party'?'The others can keep playing, but you won’t earn XP for this game.':'The match ends for both of you, and this game won’t earn XP.'}</p><div class="stack">${btn('close','Keep playing','pill primary')}${btn('leave','Leave match','pill glass')}</div>`,'ask')
 }
 
+// The colour at the top of a category gives way to the page once you scroll past it.
+document.addEventListener('scroll',()=>page.toggleAttribute('data-past',scrollTop()>($('.catHead')?.offsetHeight??1e9)-60),{capture:true,passive:true})
+
 // ---------- Live matches ----------
 
 /** A question is on screen, so leaving would cost something. */
@@ -343,6 +362,8 @@ function connect(request) {
   if(!S.game) {
     enterMatch()
     S.connecting = true
+    S.mode = request.mode
+    S.wanted = request.size
     S.topic = request.topic || 'mixed'
     draw()
     scrollTo(0)
@@ -557,7 +578,13 @@ const actions = {
   drawer:openDrawer,
   closeDrawer,
   back,
-  search:()=>go({name:'search'}),
+  tap(){},
+  tab(name) { if(name!==S.view.name) go({name}); else if(name==='topics') { S.view={name}; if($('#q')) $('#q').value=''; draw(); scrollTo(0) } },
+  pick(key) { const list=picks(S), n=list.length, step=list.findIndex(p=>p.key===key)-list.findIndex(p=>p.key===S.pick); S.way=((step+n)%n)<=n/2?1:-1; S.pick=key; draw() },
+  play:topic=>start('random',topic),
+  setup() { modal(esc(title(S.view.id)),'<div id="setupBox"></div>'); drawSetup(); loadDetails() },
+  together() { modal('Play with friends','<div id="togetherBox"></div>'); mount('#togetherBox','Together',{}) },
+  search() { if(S.view.name!=='topics') go({name:'topics'}); $('#q').focus() },
   view:name=>go({name}),
   ranks(topic) { S.board = {...S.board,topic,data:null}; go({name:'rankings'}) },
   scope:scope=>pickBoard({scope}),
@@ -607,14 +634,14 @@ const actions = {
   topic:id=>go({name:'topic',id}),
   quick:mode=>start(mode,'mixed',7),
   start:mode=>start(mode),
-  size(n) { S.size=+n; draw() },
-  difficulty(id) { S.difficulty=id; draw() },
+  size(n) { S.size=+n; drawSetup() },
+  difficulty(id) { S.difficulty=id; drawSetup() },
   save(id) {
     const {profile} = S, saved = profile.saved.includes(id)
     S.profile = {...profile,saved:saved?profile.saved.filter(k=>k!==id):[id,...profile.saved]}
     persist()
     draw()
-    toast(saved?'Removed from Saved':'Saved')
+    drawSetup()
   },
   join:()=>join(),
   rules, close:()=>sheet.close(),
@@ -740,7 +767,6 @@ document.addEventListener('click',e=>{
 // Answers aren't data-do buttons, but the first press anywhere should still unlock sound.
 document.addEventListener('pointerdown',unlock,{once:true})
 document.addEventListener('change',e=>{
-  if(e.target.id==='quickDifficulty') actions.difficulty(e.target.value)
   if(e.target.id==='rankTopic') pickBoard({topic:e.target.value})
 })
 document.addEventListener('submit',e=>{
@@ -767,8 +793,9 @@ document.addEventListener('keydown',e=>{
     if(side) $('.verdicts '+side)?.click()
   } else if(e.key==='/' && !typing) {
     e.preventDefault()
-    S.view.name==='search' ? $('#q').focus() : actions.search()
+    actions.search()
   } else if(e.key==='Escape' && S.view.name!=='home') back()
+  else if(S.view.name==='home' && ['ArrowRight','ArrowLeft'].includes(e.key)) { const list=picks(S), n=list.length; actions.pick(list[(list.findIndex(p=>p.key===S.pick)+(e.key==='ArrowRight'?1:n-1))%n].key) }
 })
 sheet.addEventListener('submit',e=>{
   e.preventDefault()
@@ -798,7 +825,7 @@ const params = new URLSearchParams(location.search)
 const authResult = params.get('auth'), room = params.get('room'), invited = params.get('challenge'), friendCode = params.get('friend'), number = Number(params.get('n'))
 if([5,7,10].includes(number)) S.size = number
 S.view = viewFrom(params)
-if(S.view.name==='search') S.view.q = history.state?.view?.q
+if(S.view.name==='topics') S.view.q = history.state?.view?.q
 // Browsers restore scroll before the page is drawn, so the game does it.
 history.scrollRestoration = 'manual'
 const scroll = history.state?.scroll
@@ -811,7 +838,6 @@ startViews(root,$('#backdrop'),submit,set=>{
     draw()
     delete page.dataset.deep
     if(scroll) scrollTo(scroll)
-    if(S.view.name==='topic') loadDetails()
     if(S.view.name==='challenges' || hasDevice()) loadChallenges()
     if(S.view.name==='rankings') loadBoard()
     loadFriends()

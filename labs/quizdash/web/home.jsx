@@ -1,174 +1,183 @@
-import React,{useEffect,useRef,useState} from 'react'
-import {asset,groups,grouped,info,ranked,title,topics,tone,difficulties} from '../public/lobby.js'
+import React,{useEffect,useLayoutEffect,useRef,useState} from 'react'
+import {asset,grouped,info,ranked,title,topics} from '../public/lobby.js'
 import {level} from '../public/progress.js'
-import {running} from '../public/daily.js'
-import {Symbol,Action,IconButton,LevelRing,Bar,Cover,TopBar,topicURL} from './ui'
+import {running,doneToday} from '../public/daily.js'
+import {Symbol,Action,IconButton,Bar,Cover,Drawing,topicURL,familyOf,painted} from './ui'
+import {scene,shape} from './shapes'
+import {LiveBird} from './live-bird.jsx'
 
 export const overall = profile => level(Object.values(profile.stats).reduce((n,s)=>n+s.xp,0))
 const categoryURL = name => '/?category='+encodeURIComponent(name)
+const groups = grouped(topics)
+// The order on the Topics page, so neighbours never share a colour. A new category goes to the end.
+const order = ['World','Movies','Sports','Music','India','Science','TV shows','Gaming','Food','Tech','Arts','Politics','Comedy','Business','Lifestyle']
+const families = [...order.filter(n=>groups.some(g=>g.title===n)),...groups.map(g=>g.title).filter(n=>!order.includes(n))]
+const xpOf = (profile,id) => profile.stats[id]?.xp??0
 
-function HomeBar({profile,turns,requests}) {
-  const lv=overall(profile),days=running(profile.daily)
-  return <header className="topbar homebar">
-    <Action action="drawer" className="me" aria-haspopup="dialog" aria-label={`Profile, ${profile.name||'Player'}, level ${lv.number}${days?`, ${days}-day streak`:''}${requests?`, ${requests} friend request${requests===1?'':'s'}`:''}`} data-badge={requests||undefined}>
-      <LevelRing n={profile.avatar} progress={lv.progress}/>{days>0&&<span className="days" aria-hidden="true"><Symbol name="Flame" size={11} fill/>{days}</span>}
-    </Action>
-    <h1 className="wordmark">Quizdash</h1>
-    <span className="end">
-      <Action action="search" className="field" glyph="Search">Search {topics.length} topics<kbd>/</kbd></Action>
-      <span className="pair">
-        <IconButton action="view:challenges" glyph="Send" label={turns?`Challenges, ${turns} waiting for you`:'Challenges'} data-badge={turns||undefined}/>
-        <IconButton action="join" glyph="Ticket" size={22} label="Join with a code"/>
-      </span>
-    </span>
-  </header>
+// ---------- Home ----------
+
+// Good first games, one a day until you have played them all.
+const starters = ['flags','space','harry-potter','football','capitals','music','indian-food','movies','history','gaming','cars','nature'].filter(id=>info[id])
+/** What home suggests, best first: never more than five, each with one thing to press. */
+export function picks({profile,quiz,turns,today}) {
+  const recent=[...new Set(profile.history.map(m=>m.topic))].filter(id=>info[id]).slice(0,2)
+  const fresh=starters.filter(id=>!xpOf(profile,id)&&!recent.includes(id)),day=today?Date.parse(today)/86400000:0
+  const next=fresh[day%fresh.length]
+  const topic=(id,why)=>({key:id,why,name:title(id),press:'Play',action:'play:'+id,family:familyOf(id),art:scene(id,familyOf(id))})
+  const own=(key,family,why,name,press,action)=>({key,why,name,press,action,family,art:shape(family)})
+  return [
+    !quiz&&own('daily','Daily','Same questions for everyone','Daily Quiz','Play','daily'),
+    turns>0&&own('turn','Challenges',turns===1?'A friend is waiting':turns+' friends are waiting','Your turn',turns===1?'See challenge':'See challenges','view:challenges'),
+    ...recent.map(id=>topic(id,'Carry on')),
+    next&&topic(next,'Something new'),
+    own('mixed','Mixed','A bit of everything','Quick match','Play','quick:random')
+  ].filter(Boolean)
 }
+export const picked = s => { const list=picks(s); return list.find(p=>p.key===s.pick)??list[0] }
 
-/** The rivals, and one big Play button. Always dark, like a match. */
-function QuickMatch({difficulty}) {
-  const now=difficulties.find(d=>d.id===difficulty)
-  return <section className="quick" aria-labelledby="quick">
-    <img className="rivals" alt="" src={asset('art/rivals.webp')} width="1200" height="400" fetchPriority="high"/>
-    <div className="quickText"><h2 id="quick">Quick match</h2><p>7 questions on anything</p></div>
-    <label className="pick glass"><Symbol name={now.icon} size={18}/><span>{now.title}</span>
-      <select id="quickDifficulty" aria-label="Difficulty" value={difficulty} onChange={()=>{}}>{difficulties.map(d=><option key={d.id} value={d.id}>{d.title}</option>)}</select>
-    </label>
-    <div className="quickActions">
-      <Action action="quick:random" glyph="Play" fill className="pill primary">Play</Action>
-      <IconButton action="quick:private" glyph="UserRoundPlus" size={24} className="round glass big" label="Invite a friend to a quick match"/>
-    </div>
-  </section>
-}
-
-/** One quiz a day for everyone, and where you stand. */
-function Today({quiz}) {
-  return <section className="today" aria-label="Today">
-    <Action action="daily" className="todayCard dailyCard"><i><Symbol name="CalendarDays" size={24}/></i><span className="grow"><strong>Daily Quiz</strong>
-      <small>{quiz?`Done · ${quiz.score} points`:'One try a day'}</small></span></Action>
-    <Action action="ranks:all" className="todayCard rankCard"><i><Symbol name="Trophy" size={24}/></i><span className="grow"><strong>Rankings</strong>
-      <small>Friends to world</small></span></Action>
-    <Action action="quick:party" className="todayCard partyCard"><i><Symbol name="Users" size={24}/></i><span className="grow"><strong>Party</strong>
-      <small>2 to 8 friends, or 2 against 2</small></span></Action>
-  </section>
-}
-
-function Categories({list}) {
-  return <nav className="categories" aria-label="Categories">{list.map(g=>{
-    const face=g.icon?'art/'+g.icon+'-small.webp':info[g.ids[0]].cover
-    return <Action key={g.title} action={'category:'+g.title} href={categoryURL(g.title)} className="category" style={{'--tone':iconTone(g)}} aria-label={`${g.title}, ${g.ids.length} topics`}>
-      <span className="disc"><img alt="" src={asset(face)} width="64" height="64"/></span>{g.title}
-    </Action>
-  })}</nav>
-}
-const iconTone = g => (info[g.tone]??info[g.ids[0]]).color
-
-/** A row of covers that scrolls sideways. Mouse users get arrows when there is more to see. */
-function Rail({label,children}) {
-  const ref=useRef(null),[more,setMore]=useState([false,false])
-  useEffect(()=>{
-    const el=ref.current
-    const measure=()=>setMore(old=>{
-      const now=[el.scrollLeft>4,el.scrollLeft+el.clientWidth<el.scrollWidth-4]
-      return old[0]===now[0]&&old[1]===now[1]?old:now
-    })
-    measure()
-    const watch=new ResizeObserver(measure)
-    watch.observe(el)
-    el.addEventListener('scroll',measure,{passive:true})
-    return ()=>{watch.disconnect();el.removeEventListener('scroll',measure)}
-  },[])
-  const move=way=>ref.current.scrollBy({left:way*ref.current.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})
-  return <div className="railBox">
-    <div className="rail" ref={ref}>{children}</div>
-    {/* Scrolling and Tab already reach every cover, so these stay out of the tab order. */}
-    {[-1,1].map((way,i)=><button key={way} type="button" tabIndex="-1" aria-hidden="true" title={(i?'More ':'Back in ')+label} className={'arrow '+(i?'next':'prev')} hidden={!more[i]} onClick={()=>move(way)}><Symbol name={i?'ChevronRight':'ChevronLeft'} size={24}/></button>)}
+function Week({profile}) {
+  const days=running(profile.daily),done=doneToday(profile.daily)
+  const today=(new Date().getDay()+6)%7,last=done?today:today-1
+  return <div className="weekCard" role="status">
+    <b>{days?days+(days===1?' day':' days')+' in a row':'Start a streak'}</b>
+    <div aria-hidden="true">{['M','T','W','T','F','S','S'].map((d,i)=><span key={i} className={i<=last&&i>last-days?'done':''}><Symbol name="Flame" size={20} fill/><small>{d}</small></span>)}</div>
+    <p>{done?`Play tomorrow to make it ${days+1}.`:days?`Play today to make it ${days+1}.`:'Finish a game today, then come back tomorrow.'}</p>
   </div>
 }
 
-function TopicLink({id,profile}) {
-  const quiz=info[id],lv=level(profile.stats[id]?.xp).number
-  return <Action action={'topic:'+id} href={topicURL(id)} className={'topic '+quiz.format} aria-label={quiz.title+(lv>1?', level '+lv:'')}>
-    <span className="coverBox"><Cover id={id}/>{lv>1&&<span className="lv">Lv {lv}</span>}</span>
-    {quiz.format==='tile'&&<span className="name">{quiz.title}</span>}
-  </Action>
+const greetings=[['happy','clap'],['wink','wave'],['laugh'],['happy','dance'],['wow','jump']]
+/** One suggestion at a time, with your bird standing in it. Swipe for the next. */
+export function Home(s) {
+  const {profile,turns,social}=s,list=picks(s),at=Math.max(0,list.findIndex(p=>p.key===s.pick)),now=list[at]
+  const [week,setWeek]=useState(false),[act,setAct]=useState({n:0,mood:'happy',move:'wave'})
+  const box=useRef(null),before=useRef(now),back=useRef(null),words=useRef(null),hellos=useRef(0)
+  const days=running(profile.daily),lv=overall(profile),news=(social?.asking.length??0)+turns
+  const feel=(mood,move)=>setAct(a=>({n:a.n+1,mood,move}))
+  useEffect(()=>{
+    if(act.mood==='cool')return
+    const timer=setTimeout(()=>setAct(a=>({n:a.n+1,mood:'cool'})),2600)
+    return ()=>clearTimeout(timer)
+  },[act.n])
+  // The picture and words change around the bird, which hops. Only when you asked for it, not when suggestions load.
+  useLayoutEffect(()=>{
+    const old=before.current,way=s.way
+    before.current=now
+    if(old.key===now.key||!way||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+    const gone=back.current.cloneNode()
+    gone.innerHTML=old.art
+    back.current.before(gone)
+    gone.animate({opacity:[1,0],scale:[1,.8]},{duration:260,easing:'ease-in',fill:'forwards'}).onfinish=()=>gone.remove()
+    back.current.animate({opacity:[0,1],scale:[.7,1],rotate:[way*14+'deg','0deg']},{duration:620,easing:'cubic-bezier(.2,1.3,.4,1)'})
+    words.current.animate({opacity:[0,1],translate:[way*46+'px 0','0 0']},{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'})
+    feel('happy','jump')
+  },[now.key])
+  const swipe=useRef(null)
+  const swiped=e=>{
+    const from=swipe.current,d=from==null?0:e.clientX-from
+    swipe.current=null
+    if(Math.abs(d)<46)return
+    box.current.dataset.swiped=''
+    setTimeout(()=>delete box.current?.dataset.swiped)
+    box.current.querySelectorAll('.dots button')[(at+(d<0?1:-1)+list.length)%list.length].click()
+  }
+  return <main className="start" tabIndex="-1" ref={box} onPointerDown={e=>{swipe.current=e.clientX}} onPointerUp={swiped} onPointerCancel={()=>{swipe.current=null}}
+    onClickCapture={e=>{ if('swiped' in box.current.dataset&&!e.target.closest('.dots'))e.stopPropagation(),e.preventDefault(); else if(week&&!e.target.closest('.weekCard,.flameKey'))setWeek(false) }}>
+    <header className="startBar">
+      <Action action="drawer" className="key faceKey" aria-haspopup="dialog" data-badge={news||undefined} aria-label={`Profile, ${profile.name||'Player'}, level ${lv.number}${news?`, ${news} waiting for you`:''}`}><img alt="" src={asset('art/bird-portrait.webp')} width="44" height="44"/></Action>
+      <Action action="tap" className="key flameKey" aria-expanded={week} aria-label={days?days+'-day streak':'No streak yet'} onClick={()=>{setWeek(!week);feel(week?'cool':'happy')}}><Symbol name="Flame" size={24} fill/>{days}</Action>
+    </header>
+    {week&&<Week profile={profile}/>}
+    <div className="vista" ref={back} aria-hidden="true" dangerouslySetInnerHTML={{__html:now.art}}/>
+    <button type="button" className="nest" data-do="tap" aria-label="Say hi to your bird" onClick={()=>feel(...greetings[hellos.current++%greetings.length])}><LiveBird mood={act.mood} move={act.move} turn={act.n} whole="tall"/></button>
+    <div className="ground">
+      <div ref={words}><p>{now.why}</p><h1 className={now.name.length>15?'long':undefined}>{now.name}</h1></div>
+      <Action action={now.action} className="go">{now.press}</Action>
+      <div className="dots" role="group" aria-label="Suggestions">{list.map((p,i)=><button type="button" key={p.key} data-do={'pick:'+p.key} aria-label={p.name} aria-current={i===at||undefined}/>)}</div>
+    </div>
+  </main>
 }
 
-function ContinueCard({id,profile}) {
-  const lv=level(profile.stats[id]?.xp)
-  return <Action action={'topic:'+id} href={topicURL(id)} className="continue" style={tone(id)}>
-    <Cover id={id}/>
-    <span className="grow"><strong>{title(id)}</strong><Bar value={lv.progress}/><small>Level {lv.number} · {100-lv.progress} XP to go</small></span>
-  </Action>
+/** The same scene while a match is being found. */
+export function Meet({topic,size,searching}) {
+  const family=familyOf(topic)
+  return <main className="start meet" tabIndex="-1">
+    <IconButton action="exit" glyph="ChevronLeft" size={24} className="round back" label="Stop looking"/>
+    <div className="vista"><Drawing html={info[topic]?scene(topic,family):shape('Mixed')}/></div>
+    <div className="nest"><LiveBird mood="think" whole="tall"/></div>
+    <div className="ground">
+      <p>{topic==='mixed'?'Quick match':title(topic)} · {size} questions</p>
+      <h1 role="status">Finding a player</h1>
+      <div className="bobs" aria-hidden="true"><i/><i/><i/></div>
+      <div className="instead" data-on={searching||undefined}>
+        <Action action="practice" className="quietly" disabled={!searching}>Play Dash instead</Action>
+        <Action action="challenge:open" className="quietly" disabled={!searching}>Match me later</Action>
+      </div>
+    </div>
+  </main>
 }
 
-function Shelf({name,ids,profile,recent}) {
-  const head=<><h2>{name}</h2><Symbol name="ChevronRight" size={20}/></>
-  return <section className="shelf">
-    {recent?<div className="shelfHead"><h2>{name}</h2></div>
-      :<Action action={'category:'+name} href={categoryURL(name)} className="shelfHead" aria-label={name+', see all'}>{head}</Action>}
-    <Rail label={name}>{ids.map(id=>recent?<ContinueCard key={id} id={id} profile={profile}/>:<TopicLink key={id} id={id} profile={profile}/>)}</Rail>
-  </section>
+// ---------- Topics ----------
+
+function TopicRow({id,profile}) {
+  const lv=level(xpOf(profile,id)),played=xpOf(profile,id)>0
+  return <Action action={'topic:'+id} href={topicURL(id)} className="topicRow" style={painted(familyOf(id))} data-hero={'topic:'+id}>
+    <Cover id={id}/><span className="about"><b>{title(id)}</b>{played?<Bar value={lv.progress}/>:<small>{info[id].count.toLocaleString('en')} questions</small>}</span>{played&&<span className="lvl">Level {lv.number}</span>}
+  </Action>
+}
+function Film({id,profile}) {
+  const xp=xpOf(profile,id)
+  return <Action action={'topic:'+id} href={topicURL(id)} className="film" style={painted(familyOf(id))} data-hero={'topic:'+id}>
+    <Cover id={id}/><b>{title(id)}</b><small>{xp?'Level '+level(xp).number:info[id].count.toLocaleString('en')+' questions'}</small>
+  </Action>
+}
+/** Posters side by side when most topics have one, rows otherwise. */
+function TopicList({ids,profile}) {
+  const films=ids.filter(id=>info[id].format==='poster').length>ids.length/2
+  return <div className={films?'films':'topicRows'}>{ids.map(id=>films?<Film key={id} id={id} profile={profile}/>:<TopicRow key={id} id={id} profile={profile}/>)}</div>
 }
 
 export function Footer() {
   return <footer>
     <Action action="rules" className="link" glyph="CircleHelp" size={17}>How to play</Action>
     <a className="link" href="/privacy/">Privacy policy</a>
-    <details><summary>Topic guides</summary>
-      <p>Play 1v1 trivia with friends, meet a live opponent or practice with a bot. Quicker correct answers score more, and the last question counts double. Earn XP for every correct answer.</p>
-      <div className="guides">{topics.map(k=><a key={k} href={topicURL(k)}>{title(k)+' quiz'}</a>)}</div>
-    </details>
   </footer>
 }
 
-export function Home({profile,difficulty,turns,quiz,social}) {
-  const list=grouped(topics)
-  const recent=[...new Set(profile.history.map(h=>h.topic))].filter(k=>info[k]).slice(0,10)
-  const saved=topics.filter(k=>profile.saved?.includes(k))
-  return <div className="page home">
-    <HomeBar profile={profile} turns={turns} requests={social?.asking.length}/>
-    <main tabIndex="-1">
-      <QuickMatch difficulty={difficulty}/>
-      <Today quiz={quiz}/>
-      <Categories list={list}/>
-      {recent.length>0&&<Shelf name="Jump back in" ids={recent} profile={profile} recent/>}
-      {saved.length>0&&<Shelf name="Saved" ids={saved} profile={profile}/>}
-      {list.map(g=><Shelf key={g.title} name={g.title} ids={g.ids} profile={profile}/>)}
-    </main>
-    <Footer/>
-  </div>
+const Tile=({name,note})=><Action action={'category:'+name} href={categoryURL(name)} className="catTile" style={painted(name)} data-hero={'category:'+name} aria-label={name+', '+note+(note===1?' topic':' topics')}><b>{name}</b><Drawing html={shape(name)}/></Action>
+export function Topics({profile,q=''}) {
+  const hits=q.trim()?ranked(profile,'',q):null,saved=topics.filter(id=>profile.saved?.includes(id))
+  return <main className="plain" tabIndex="-1">
+    <h1>Topics</h1>
+    <label className="find"><Symbol name="Search"/><input id="q" type="search" defaultValue={q} placeholder={`Search ${topics.length} topics`} aria-label="Search topics" autoComplete="off" enterKeyHint="search"/></label>
+    <p className="hush" role="status">{hits&&(hits.length===1?'1 topic':hits.length+' topics')}</p>
+    {hits?hits.length?<TopicList ids={hits} profile={profile}/>:<p className="none">No topics match that. Try a shorter word.</p>
+      :<><div className="catTiles">{families.map(n=><Tile key={n} name={n} note={groups.find(g=>g.title===n).ids.length}/>)}{saved.length>0&&<Tile name="Saved" note={saved.length}/>}</div><Footer/></>}
+  </main>
 }
 
-/** Covers in columns that fit the width, posters and tiles in their own blocks. */
-function CoverGrid({ids,profile}) {
-  return [true,false].map(tall=>{
-    const list=ids.filter(id=>(info[id].format!=='tile')===tall)
-    return list.length>0&&<div key={tall} className={'covers '+(tall?'tall':'square')}>{list.map(id=><TopicLink key={id} id={id} profile={profile}/>)}</div>
-  })
+// Long categories get a few plain headings.
+const parts={
+  India:[['Places',/^(ahmedabad|amritsar|andhra|bengaluru|bihar|chennai|delhi|goa|gujarat|himachal|hyderabad|jaipur|kashmir|karnataka|kerala|kochi|kolkata|ladakh|lucknow|madhya|maharashtra|mumbai|north-east|odisha|pune|punjab|rajasthan|tamil|uttar|varanasi|west-b)/],['History',/^(ancient|freedom|indian-monuments|mughal|maratha|ramayana)/]],
+  Sports:[['Cricket',/cricket|^ipl/],['Football',/football|premier/]],
+  World:[['History',/history|ancient|greece|wars|explorers|myth/],['Places',/^(geography|flags|capitals|africa|asia|europe|japan|usa|landmarks|waterways|indian-geo)/]]
 }
-
+/** The topics under each heading: what you play first, then the rest. */
+function sections(name,profile) {
+  const ids=name==='Saved'?topics.filter(id=>profile.saved?.includes(id)):groups.find(g=>g.title===name)?.ids??[]
+  if(name==='Saved')return ids.length?[['',ids]]:[]
+  const mine=ids.filter(id=>xpOf(profile,id)).sort((a,b)=>xpOf(profile,b)-xpOf(profile,a)).slice(0,6),used=new Set(mine)
+  const sets=(parts[name]??[]).map(([head,re])=>{ const some=ids.filter(id=>!used.has(id)&&re.test(id)); some.forEach(id=>used.add(id)); return [head,some] })
+  const rest=ids.filter(id=>!used.has(id))
+  return [['Carry on',mine],[sets.length?mine.length?'More topics':'General':mine.length?'All topics':'',rest],...sets].filter(([,list])=>list.length)
+}
 export function Category({profile,name}) {
-  const g=grouped(topics).find(g=>g.title===name)
-  const ids=name==='Saved'?topics.filter(k=>profile.saved?.includes(k)):g?.ids??[]
-  return <div className="page category-page" style={g&&{'--tone':iconTone(g)}}>
-    <TopBar back="back"/>
+  const list=sections(name,profile)
+  return <div className="cat">
+    <div className="backRow"><IconButton action="back" glyph="ChevronLeft" size={24} className="round back" label="Back"/></div>
     <main tabIndex="-1">
-      <div className="pageHead"><div><h1>{name}</h1><p>{name==='Saved'?'Topics you saved':g?.subtitle??''}</p></div>
-        {g?.icon&&<img className="floating" alt="" src={asset('art/'+g.icon+'.webp')} width="128" height="128"/>}</div>
-      {ids.length?<CoverGrid ids={ids} profile={profile}/>:<Empty glyph="Bookmark" title={name==='Saved'?'No saved quizzes yet':'Nothing here yet'}>Open a topic and tap the bookmark to keep it here.</Empty>}
-    </main>
-  </div>
-}
-
-export function Search({profile,q=''}) {
-  const ids=ranked(profile,'',q)
-  return <div className="page search-page">
-    <TopBar back="back">
-      <label className="field live"><Symbol name="Search"/><input id="q" type="search" defaultValue={q} placeholder="Topics and categories" aria-label="Search topics" autoComplete="off" enterKeyHint="search"/></label>
-    </TopBar>
-    <main tabIndex="-1">
-      <h1 className="hush" role="status">{q.trim()?(ids.length===1?'1 topic':ids.length+' topics'):'All topics'}</h1>
-      {ids.length?<CoverGrid ids={ids} profile={profile}/>:<Empty glyph="Search" title="No quizzes found">Try another title or category.</Empty>}
+      <header className="catHead" data-hero={'category:'+name}><div className="column"><h1>{name}</h1><Drawing html={shape(name)}/></div></header>
+      <div className="column catBody">{list.map(([head,ids])=><section key={head}>{head&&<h2>{head}</h2>}<TopicList ids={ids} profile={profile}/></section>)}
+        {!list.length&&<Empty glyph="Bookmark" title="No saved topics yet">Open a topic, tap the options button and save it.</Empty>}</div>
     </main>
   </div>
 }
@@ -176,4 +185,3 @@ export function Search({profile,q=''}) {
 export function Empty({glyph,title,children,action}) {
   return <div className="empty"><Symbol name={glyph} size={36}/><h2>{title}</h2><p>{children}</p>{action}</div>
 }
-export {groups}

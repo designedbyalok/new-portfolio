@@ -1,6 +1,6 @@
 import React,{useState} from 'react'
 import {grouped,title,topics} from '../public/lobby.js'
-import {Symbol,Action,IconButton,Avatar,Title,TopBar} from './ui'
+import {Symbol,Action,IconButton,Avatar,Title} from './ui'
 import {Empty} from './home'
 
 const handle = p => p.username?'@'+p.username:''
@@ -13,10 +13,16 @@ function Person({p,note,children}) {
 }
 function Group({name,children}) { return <section className="friendGroup"><h2>{name}</h2><ul className="people glass">{children}</ul></section> }
 
-export function Friends({social,profile,user}) {
+export function Friends({social,profile,user,turns}) {
   const s=social
-  return <div className="page list-page friends"><TopBar back="back"/><main tabIndex="-1">
+  return <div className="page list-page friends"><main tabIndex="-1">
     <h1>Friends</h1>
+    <div className="playWith">
+      <Action action="quick:party" className="playCard"><Symbol name="Users" size={26}/><strong>Party</strong><small>2 to 8 friends</small></Action>
+      <Action action="join" className="playCard"><Symbol name="Ticket" size={26}/><strong>Join</strong><small>With a room code</small></Action>
+      <Action action="view:challenges" className="playCard" data-badge={turns||undefined}><Symbol name="Send" size={26}/><strong>Challenges</strong><small>{turns?turns+' waiting for you':'Sent and received'}</small></Action>
+      <Action action="ranks:all" className="playCard"><Symbol name="Trophy" size={26}/><strong>Rankings</strong><small>Friends to world</small></Action>
+    </div>
     {s===undefined?<p role="status">Loading…</p>:s===null?<Empty glyph="Users" title="Friends didn’t load" action={<Action action="reloadFriends" className="pill glass">Try again</Action>}>Check your connection.</Empty>:<>
       {s.asking.length>0&&<Group name="Friend requests">{s.asking.map(p=><Person key={p.pid} p={p} note={handle(p)||'Wants to be friends'}>
         <IconButton action={'decline:'+p.pid} glyph="X" label={'Decline '+p.name}/><IconButton action={'accept:'+p.pid} glyph="Check" className="round yesButton" label={'Accept '+p.name}/>

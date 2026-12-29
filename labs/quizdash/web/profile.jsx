@@ -5,7 +5,7 @@ import {running,doneToday} from '../public/daily.js'
 import {DailyRun} from './match'
 import {tiers} from '../public/awards.js'
 import {Symbol,Action,Avatar,Title,LevelRing,Bar,Cover,TopBar} from './ui'
-import {overall,Empty} from './home'
+import {overall,Empty,Footer} from './home'
 import {ordinal} from './rankings'
 
 const played = profile => Object.keys(profile.stats).filter(k=>info[k]&&profile.stats[k].xp>0).sort((a,b)=>profile.stats[b].xp-profile.stats[a].xp)
@@ -35,6 +35,7 @@ export function Drawer({profile,user,turns,requests}) {
       {user&&row('account','UserRound','Account','linear-gradient(#35b9b5,#0f8481)')}
     </div>
     {best.length>0&&<div className="best"><h3>Your best topics</h3>{best.map(id=><TopicProgress key={id} id={id} xp={profile.stats[id].xp}/>)}</div>}
+    <Footer/>
   </>
 }
 

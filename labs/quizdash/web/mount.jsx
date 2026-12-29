@@ -7,6 +7,7 @@ import {AwardDetail,AccountPanel} from './account'
 import {Dress} from './dress'
 import {glass} from './glass'
 import {PlacePicker} from './rankings'
+import {Setup,Together} from './topic'
 import {PlayerCard,ChallengeTopic,ChallengeWho,Username} from './friends'
 
 /** Takes over the prerendered home page, then calls ready with a function that draws any later state. */
@@ -22,7 +23,7 @@ export function start(root,scenery,submit,ready) {
 }
 
 // Small views inside dialogs.
-const views={Drawer,AwardDetail,AccountPanel,Dress,PlacePicker,PlayerCard,ChallengeTopic,ChallengeWho,Username}
+const views={Drawer,AwardDetail,AccountPanel,Dress,PlacePicker,PlayerCard,ChallengeTopic,ChallengeWho,Username,Setup,Together}
 const mounted=new Map()
 export function mount(selector,name,props){
   const node=document.querySelector(selector)

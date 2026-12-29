@@ -1,5 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react'
-import {asset,info,title,topics,tone,fur,AVATARS} from '../public/lobby.js'
+import {asset,info,title,topics,tone,fur} from '../public/lobby.js'
 import {correct,solution} from '../public/answers.js'
 import {level} from '../public/progress.js'
 import {tenths,times} from '../public/daily.js'
@@ -94,10 +94,10 @@ export function QuestionStage({q,caption,turn,double,enabled,mine,result,theirs,
   useEffect(()=>{ if(document.activeElement===document.body)heading.current?.focus({preventScroll:true}) },[])
   const hint={truefalse:['Swipe it',''],estimate:['Get close',''],order:['Tap in order','']}[kind]
   return <div className={'questionStage '+kind+(q.image?' visual':'')}>
-    <p className="caption">{quiz&&<img alt="" className={quiz.scene?'scene':''} src={asset(quiz.cover)}/>}<span>{title(q.topic)} · {caption}</span>{hint&&<em>{hint[0]}</em>}{double&&<em className="double"><Symbol name="Zap" size={14} fill/>Double points</em>}</p>
+    <p className="caption">{quiz&&(quiz.scene?<img alt="" className="scene" src={asset(quiz.cover)}/>:<Cover id={q.topic}/>)}<span>{title(q.topic)} · {caption}</span>{hint&&<em>{hint[0]}</em>}{double&&<em className="double"><Symbol name="Zap" size={14} fill/>Double points</em>}</p>
     {kind!=='truefalse'&&<h1 ref={heading} tabIndex="-1">{q.prompt}</h1>}
     {q.image?<div className="room"><img className="clue" src={asset(q.image)} alt={q.alt}/></div>
-      :kind==='choice'&&quiz?<div className="room" aria-hidden="true"><img className={quiz.scene?'badge scene':'badge floating'} alt="" src={asset(quiz.cover)}/></div>:null}
+      :kind==='choice'&&quiz?<div className="room" aria-hidden="true">{quiz.scene?<img className="badge scene" alt="" src={asset(quiz.cover)}/>:<span className="badge floating"><Cover id={q.topic}/></span>}</div>:null}
     <QuestionInput key={turn} {...{q,enabled,mine,result,theirs,faces,crowd,submit,heading}}/>
   </div>
 }
@@ -147,37 +147,22 @@ export function Feedback({text,mood,streak=0}) {
   return <p className={'feedback '+mood} role="status">{text&&<span key={text}>{mood&&<Symbol name={mood==='loss'?'X':'Check'} size={18}/>}{text}</span>}{streak>=2&&<em><Symbol name="Flame" size={17} fill/>{streak} in a row</em>}</p>
 }
 
-/** You, and a slot that spins through mascots until someone takes it. */
-function OpponentSearch({me}) {
-  const [step,setStep]=useState(0)
-  useEffect(()=>{
-    if(still())return
-    const timer=setInterval(()=>setStep(n=>n+1),240)
-    return ()=>clearInterval(timer)
-  },[])
-  return <div className="searching" aria-hidden="true"><Avatar n={me}/><Symbol name="Zap" size={44} fill/>
-    <span className="slot">{step?<Avatar key={step} n={step*5%AVATARS}/>:<b>?</b>}</span></div>
-}
-
+/** A private room, until your friend is in it. Looking for a stranger is Meet, in home.jsx. */
 function Waiting({game,local,inviteURL,sound}) {
-  const friend=game.mode==='private',me=game.players[game.me]
+  const me=game.players[game.me]
   return <>
     <GameBar sound={sound}/>
     <main className="waiting" tabIndex="-1">
-      <div className="waitArt">{friend?<span className="pulsing"><Avatar n={me.avatar}/></span>:<OpponentSearch me={me.avatar}/>}</div>
-      <h1>{friend?'Invite a friend':'Finding an opponent'}</h1>
+      <div className="waitArt"><span className="pulsing"><Avatar n={me.avatar}/></span></div>
+      <h1>Invite a friend</h1>
       <p>{topicLine(game.topic,game.size)}</p>
-      {friend?<div className="code glass"><small>Room code</small><strong aria-label={game.code.split('').join(' ')}>{game.code}</strong></div>:null}
-      <div className="stack">{friend?<>
+      <div className="code glass"><small>Room code</small><strong aria-label={game.code.split('').join(' ')}>{game.code}</strong></div>
+      <div className="stack">
         <Action action="share" glyph="Share2" className="pill primary">Share invite</Action>
         <Action action="copy" glyph="Copy" className="pill glass">Copy link</Action>
         <input readOnly id="invite" hidden value={inviteURL} aria-label="Invite link"/>
         <small>The match starts when your friend joins.{local?' On a local server, use the same Wi-Fi.':''}</small>
-      </>:<>
-        <Action action="practice" glyph="Sparkles" className="pill glass">Play Dash instead</Action>
-        <Action action="challenge:open" glyph="Clock3" className="pill glass">Play now, match later</Action>
-        <small>Looking for someone on the same topic, length and difficulty.</small>
-      </>}</div>
+      </div>
     </main>
   </>
 }

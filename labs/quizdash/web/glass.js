@@ -2,10 +2,10 @@
 // 1. Light: small bars and buttons bend what is behind them. Only Chromium can bend a live page today,
 //    so Safari and Firefox keep the clear, bright-rimmed glass from styles.css.
 // 2. Touch, in every browser: glass swells, lights up under the finger, stretches after it and springs back.
-//    A selector's thumb lifts off and can be slid. The search bar shrinks out of the way while you scroll down.
+//    A selector's thumb lifts off and can be slid.
 // The optics and the way controls press follow amazing-glass by Ivan Tomac (MIT, github.com/tomacco/amazing-glass).
-let bent='#dock .field,#dock .round,.topbar>.round,.topbar .end>.round,.pair,.pick.glass,.quickActions .round,.gamebar .round'
-const soft='.round:not(.primary),.field,.pair,.pill.glass,.pick.glass'
+let bent='#dock,.back,.topbar>.round,.topbar .end>.round,.pick.glass,.gamebar .round'
+const soft='.round:not(.primary),.field,.pill.glass,.pick.glass'
 const quiet=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
 
@@ -131,19 +131,8 @@ function touch() {
     if(e.button||!e.isPrimary||quiet())return
     const box=e.target.closest?.('.options,.tabs')
     if(box)return slide(e,box)
-    const el=e.target.closest?.('.pair')||e.target.closest?.(soft)
+    const el=e.target.closest?.(soft)
     if(el&&!el.disabled&&!el.classList.contains('live'))press(e,el)
   })
-  const dock=document.querySelector('#dock')
-  let last=0,turn=0,was
-  document.addEventListener('scroll',e=>{
-    const el=e.target===document?document.scrollingElement:e.target
-    if(!dock||el!==document.scrollingElement&&el.id!=='root')return
-    const y=el.scrollTop
-    if(was!==el){was=el;last=turn=y}
-    if((y-last)*(last-turn)<0)turn=last
-    last=y
-    if(y<60)dock.classList.remove('small');else if(y-turn>24)dock.classList.add('small');else if(turn-y>70)dock.classList.remove('small')
-  },{capture:true,passive:true})
 }
 export function glass(also){if(also)bent+=','+also;light();touch()}

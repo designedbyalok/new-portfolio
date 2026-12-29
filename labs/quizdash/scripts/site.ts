@@ -1,4 +1,5 @@
-import {App,blank} from '../web/app'
+import {App,blank,tint} from '../web/app'
+import {paint} from '../web/shapes'
 import {Action} from '../web/ui'
 import {createElement as el} from 'react'
 import {renderToStaticMarkup,renderToString} from 'react-dom/server'
@@ -98,11 +99,10 @@ for (const pack of packs as Pack[]) {
   await writeFile(dir+path(k)+'index.html',html)
 }
 
-// Search and quick match in thumb reach on phones.
-const dock=[
-  el(Action,{key:1,action:'search',glyph:'Search',className:'field glass'},`Search ${topics.length} topics`),
-  el(Action,{key:2,action:'quick:random',glyph:'Zap',fill:true,size:26,className:'round primary','aria-label':'Play a quick match'} as any)
-].map(renderToStaticMarkup).join('')
+// The three places in the game. A match or a topic has no tabs.
+const dock=[['home','Play','Play'],['topics','Search','Topics'],['friends','Users','Friends']]
+  .map(([to,glyph,label])=>renderToStaticMarkup(el(Action,{action:'tab:'+to,glyph,size:23,className:''} as any,el('span',null,label)))).join('')
+const first=blank(),colours=paint(tint(first)!)
 
 // The live bird is its own file, fetched when a match is about to start.
 const bird=await Bun.build({entrypoints:[dir+'/../web/live-bird.js'],target:'browser',format:'esm',minify:true})
@@ -113,9 +113,9 @@ const result=await Bun.build({entrypoints:[dir+'/app.js'],target:'browser',minif
 if(!result.success)throw new AggregateError(result.logs)
 const bundle=result.outputs[0]
 await Bun.write(dir+'/client.js',bundle)
-await writeFile(dir+'/index.html',`${documentHead(gameTitle,description,origin+'/')}
-  <link rel="preload" as="image" href="${asset('art/rivals.webp')}">
+await writeFile(dir+'/index.html',`${documentHead(gameTitle,description,origin+'/').replace('<html lang="en">',`<html lang="en" data-view="home" data-tint style="${colours}">`)}
   <link rel="stylesheet" href="/game.css">
+  <link rel="stylesheet" href="/home.css">
   <link rel="stylesheet" href="/edge-to-edge.css">
   <link rel="stylesheet" href="/parked.css">
   <script src="/edge-to-edge.js"></script>
@@ -123,11 +123,10 @@ await writeFile(dir+'/index.html',`${documentHead(gameTitle,description,origin+'
 </head>
 <body>
   <script src="/edge-start.js"></script>
-  <div class="sky e2e-bleed" aria-hidden="true"><canvas width="480" height="400"></canvas></div>
   <div id="backdrop" class="e2e-bleed" aria-hidden="true"></div>
-  <div id="root" class="e2e-scroll">${renderToString(el(App,{s:blank()}))}</div>
-  <noscript>Enable JavaScript to start a live game. You can still read the topic guides and try their warm-up questions.</noscript>
-  <div id="dock" class="e2e-fixed">${dock}</div>
+  <div id="root" class="e2e-scroll">${renderToString(el(App,{s:first}))}</div>
+  <noscript>Enable JavaScript to start a live game. You can still read the topic guides and try their warm-up questions.<br>${links.replaceAll('\n',' ')}</noscript>
+  <nav id="dock" class="tabs glass e2e-fixed" aria-label="Main" style="--at:0">${dock}</nav>
   <dialog id="drawer" class="e2e-scroll" tabindex="-1" aria-labelledby="drawerName"><div class="drawerBody"></div></dialog>
   <dialog id="sheet" tabindex="-1" aria-labelledby="heading"></dialog>
   <div id="toast" class="e2e-fixed" role="status"></div>

@@ -2,6 +2,7 @@ import React from 'react'
 import {icons} from '../public/icons.js'
 import {asset,info,title,tone,fur,hue} from '../public/lobby.js'
 import {layers,titleOf} from '../public/looks.js'
+import {paint,palette,shape,topicArt} from './shapes'
 
 export function Symbol({name,size=20,fill}) {
   return <svg width={size} height={size} aria-hidden="true" viewBox="0 0 24 24" fill={fill?'currentColor':'none'} stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{__html:icons[name]}}/>
@@ -39,14 +40,17 @@ export function Bar({value}) {
 }
 export const topicURL = id => '/quiz/'+id+'/'
 
-/** A topic's cover in its own format: a vertical poster or a square tile. */
+/** Which category a topic is painted in. */
+export const familyOf = id => palette[info[id]?.category]?info[id].category:'Mixed'
+/** The page's colours for a category, as a style. */
+export const painted = name => Object.fromEntries(paint(name).split(';').map(p=>p.split(':')))
+export const Drawing = ({html,...props}) => <span {...props} aria-hidden="true" dangerouslySetInnerHTML={{__html:html}}/>
+
+/** A topic's picture: its photo or poster, or a flat drawing on its category's colour. */
 export function Cover({id,eager}) {
-  const quiz=info[id]
-  if(!quiz) return <span className="cover tile mixed" style={tone(id)}><img alt="" src={asset('art/sunny.webp')} loading="lazy" decoding="async"/></span>
-  return <span className={'cover '+quiz.format+(quiz.scene?' scene':'')} style={quiz.tone}>
-    <img alt="" src={asset(quiz.scene?quiz.cover.replace('art/','art/covers/'):quiz.cover)} loading={eager?undefined:'lazy'} decoding="async"/>
-    {quiz.format!=='tile'&&<span className="coverTitle" aria-hidden="true">{quiz.title}</span>}
-  </span>
+  const quiz=info[id],family=familyOf(id)
+  if(!quiz?.scene) return <Drawing className="cover drawn" style={painted(family)} html={quiz?topicArt(id,family):shape('Mixed')}/>
+  return <span className={'cover photo'+(quiz.format==='poster'?' poster':'')}><img alt="" src={asset(quiz.cover.replace('art/','art/covers/'))} loading={eager?undefined:'lazy'} decoding="async"/></span>
 }
 
 /** Close or back at the leading edge, in the same place on every screen. */

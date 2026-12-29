@@ -1,7 +1,7 @@
 import React,{useState} from 'react'
 import {asset,info,difficulties,focus,tone} from '../public/lobby.js'
 import {level} from '../public/progress.js'
-import {Symbol,Action,IconButton,Bar,Cover,TopBar} from './ui'
+import {Symbol,Action,IconButton,Bar,Cover} from './ui'
 
 /** Choices side by side, with a pill that slides to the one you pick. */
 export function Options({name,label,options,value}) {
@@ -11,40 +11,46 @@ export function Options({name,label,options,value}) {
   </div>
 }
 
-/** One topic, filling the screen: its art, how you are doing, and Play in thumb reach. */
-export function Topic({id,profile,size,difficulty,details,notice}) {
-  const quiz=info[id],lv=level(profile.stats[id]?.xp),saved=profile.saved?.includes(id)
-  return <div className={'page topic-page'+(quiz.scene?' scene':'')} style={quiz.tone}>
-    <TopBar back="back" end={<><IconButton action={'ranks:'+id} glyph="Trophy" size={22} label={quiz.title+' rankings'}/><IconButton action={'save:'+id} glyph="Bookmark" size={22} fill={saved} aria-pressed={!!saved} label={saved?'Remove from Saved':'Save'}/></>}/>
-    <main tabIndex="-1">
-      <section className="stage">
-        <div className="topicArt" aria-hidden="true">{!quiz.scene&&<img className="floating" alt="" src={asset(quiz.cover)} width="256" height="256"/>}</div>
-        <div className="topicCopy">
-          {notice&&<p className="notice" role="status">{notice}</p>}
-          <h1>{quiz.title}</h1>
-          <p className="facts"><span>{quiz.count} questions</span>{quiz.visual&&<span>Picture quiz</span>}{quiz.spoilers&&<span><Symbol name="EyeOff" size={17}/> Spoilers</span>}</p>
-          <div className="levelLine" role="img" aria-label={`Level ${lv.number}, ${lv.progress} of 100 XP`}><span>Lv {lv.number}</span><Bar value={Math.max(3,lv.progress)}/><span>Lv {lv.number+1}</span></div>
-          <div className="matchOptions glass">
-            <Options name="size" label="Questions" value={size} options={[5,7,10].map(n=>({id:n,title:<>{n}<span> questions</span></>}))}/>
-            <Options name="difficulty" label="Difficulty" value={difficulty} options={difficulties}/>
-            <p id="difficultyNote" aria-live="polite">{difficulties.find(d=>d.id===difficulty).note}</p>
-          </div>
-          <Action action="start:random" glyph="Play" fill className="pill primary">Play</Action>
-          <div className="ways">
-            <Action action="start:private" glyph="UserRoundPlus" className="pill glass" title="Play live with a room code">Friend</Action>
-            <Action action="start:party" glyph="Users" className="pill glass" title="2 to 8 friends, or 2 against 2">Party</Action>
-            <Action action="challenge:friend" glyph="Send" className="pill glass" title="They play the same questions later">Challenge</Action>
-            <Action action="start:bot" glyph="Sparkles" className="pill glass" title="Play Dash, a bot">Practice</Action>
-          </div>
-        </div>
-      </section>
-      <section className="warmup" aria-labelledby="warm">
-        <h2 id="warm">Warm up</h2>
-        <div className="flips">{(details?.examples??[]).map(([q,a])=><Flip key={q} q={q} a={a}/>)}</div>
-        {details&&<p>{details.intro}</p>}
-        <p className="fine">Ten seconds a question. Quicker correct answers score more, and the last question counts double.{quiz.spoilers?' This topic contains spoilers and never appears in mixed matches.':''}</p>
-      </section>
-    </main>
+/** One topic: its picture, how you are doing, and Play. Everything else is one press away. */
+export function Topic({id,profile,notice}) {
+  const quiz=info[id],lv=level(profile.stats[id]?.xp)
+  return <main className="topicFull" tabIndex="-1">
+    <IconButton action="back" glyph="ChevronLeft" size={24} className="round back" label="Back"/>
+    <IconButton action="setup" glyph="Settings2" size={22} className="round back options-key" label="Match options" aria-haspopup="dialog"/>
+    <div className="heroArt" data-hero={'topic:'+id}><Cover id={id} eager/></div>
+    <div className="deed">
+      {notice&&<p className="notice" role="status">{notice}</p>}
+      <h1>{quiz.title}</h1>
+      {quiz.spoilers&&<p className="spoils"><Symbol name="EyeOff" size={17}/> Contains spoilers</p>}
+      <div className="levelBar" role="img" aria-label={`Level ${lv.number}, ${lv.progress} of 100 XP`}><span>Level {lv.number}</span><Bar value={lv.progress}/><span>{lv.number+1}</span></div>
+      <Action action="start:random" className="go">Play</Action>
+      <Action action="together" className="quietly" aria-haspopup="dialog">Play with friends</Action>
+    </div>
+  </main>
+}
+
+const Way=({action,glyph,name,note})=><Action action={action} className="way"><i><Symbol name={glyph} size={22}/></i><span className="grow"><strong>{name}</strong><small>{note}</small></span><Symbol name="ChevronRight" size={20}/></Action>
+/** In a sheet: every way to play this topic with people you know. */
+export function Together() {
+  return <div className="waysList">
+    <Way action="start:private" glyph="UserRoundPlus" name="Play a friend now" note="Send a link or a room code"/>
+    <Way action="challenge:friend" glyph="Send" name="Send a challenge" note="They play the same questions later"/>
+    <Way action="start:party" glyph="Users" name="Start a party" note="2 to 8 friends, or 2 against 2"/>
+  </div>
+}
+/** In a sheet: how long, how hard, and the rest of what this topic offers. */
+export function Setup({id,size,difficulty,profile,details}) {
+  const quiz=info[id],saved=!!profile.saved?.includes(id)
+  return <div className="setup" style={quiz.tone}>
+    <Options name="size" label="Questions" value={size} options={[5,7,10].map(n=>({id:n,title:n+' questions'}))}/>
+    <Options name="difficulty" label="Difficulty" value={difficulty} options={difficulties}/>
+    <p aria-live="polite">{difficulties.find(d=>d.id===difficulty).note}</p>
+    <div className="waysList">
+      <Way action="start:bot" glyph="Bot" name="Practice" note="Play against Dash"/>
+      <Way action={'ranks:'+id} glyph="Trophy" name="Rankings" note={'Who leads in '+quiz.title}/>
+      <Action action={'save:'+id} className="way" aria-pressed={saved}><i><Symbol name="Bookmark" size={22} fill={saved}/></i><span className="grow"><strong>{saved?'Saved':'Save this topic'}</strong><small>{saved?'Tap to remove it':'Find it again under Topics'}</small></span></Action>
+    </div>
+    {details&&<section aria-labelledby="warm"><h3 id="warm">Warm up</h3><p>{details.intro}</p><div className="flips">{details.examples.map(([q,a])=><Flip key={q} q={q} a={a}/>)}</div></section>}
   </div>
 }
 

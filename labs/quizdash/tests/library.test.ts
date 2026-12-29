@@ -3,6 +3,7 @@ import {library,validateEntry} from '../scripts/library'
 import {folders,grouped,info,topics} from '../public/lobby.js'
 import {existsSync,readFileSync} from 'node:fs'
 import {App,blank} from '../web/app'
+import {picks} from '../web/home'
 import {createElement} from 'react'
 import {renderToStaticMarkup} from 'react-dom/server'
 const screen=(view:any,profile={})=>renderToStaticMarkup(createElement(App,{s:{...blank(),view,profile:{...blank().profile,...profile}}} as any))
@@ -36,16 +37,26 @@ test('ios category folders match the web lobby',()=>{
   const names=new Set(folders.map(f=>f.title))
   for(const id of topics) expect(names.has(info[id].category)).toBe(true)
 })
-test('home has a shelf for every category and links to every topic',()=>{
-  const home=screen({name:'home'})
-  for(const g of grouped(topics)) expect(home).toContain(`href="/?category=${encodeURIComponent(g.title)}"`)
-  for(const id of topics) expect(home).toContain(`data-do="topic:${id}"`)
-  expect(home).not.toContain('Jump back in')
-  const mine=screen({name:'home'},{saved:['flags'],history:[{topic:'comics'},{topic:'mixed'},{topic:'comics'}]})
-  expect(mine).toContain('Jump back in')
-  expect(mine).toContain('class="continue"')
-  expect(mine.match(/class="continue"/g)).toHaveLength(1)
-  expect(mine).toContain('data-do="category:Saved"')
+test('Topics has every category, and each category every topic in it',()=>{
+  const all=screen({name:'topics'})
+  for(const g of grouped(topics)) {
+    expect(all).toContain(`href="/?category=${encodeURIComponent(g.title)}"`)
+    const inside=screen({name:'category',id:g.title})
+    for(const id of g.ids) expect(inside.split(`data-do="topic:${id}"`)).toHaveLength(2)
+  }
+  expect(all).not.toContain('data-do="category:Saved"')
+  expect(screen({name:'topics'},{saved:['flags']})).toContain('data-do="category:Saved"')
+})
+test('home suggests what is new, then what you play, and never repeats a topic',()=>{
+  const keys=(s:any)=>picks({...blank(),...s}).map(p=>p.key)
+  expect(keys({})).toEqual(['daily','flags','mixed'])
+  expect(keys({quiz:{day:'2026-12-30',score:90}})).not.toContain('daily')
+  const profile={...blank().profile,stats:{flags:{xp:20},comics:{xp:10}},history:['comics','mixed','comics','flags','space'].map(topic=>({topic}))}
+  expect(keys({profile,turns:2})).toEqual(['daily','turn','comics','flags','space','mixed'])
+  for(let day=1;day<29;day++) {
+    const list=keys({profile,turns:1,today:`2026-12-${String(day).padStart(2,'0')}`})
+    expect(new Set(list).size).toBe(list.length)
+  }
 })
 test('TV and movies use vertical covers and the rest are tiles',()=>{
   for(const id of topics) {
@@ -54,8 +65,9 @@ test('TV and movies use vertical covers and the rest are tiles',()=>{
   }
 })
 test('every cover on the web is our own art',()=>{
-  const home=screen({name:'home'})
-  for(const [,src] of home.matchAll(/ src="([^"]+)"/g)) {
+  const pages=screen({name:'home'})+grouped(topics).map(g=>screen({name:'category',id:g.title})).join('')
+  expect(pages).toContain('/art/covers/')
+  for(const [,src] of pages.matchAll(/ src="([^"]+)"/g)) {
     expect(src).toStartWith('/art/')
     expect(existsSync(new URL('../public'+src,import.meta.url))).toBe(true)
   }
@@ -64,16 +76,16 @@ test('categories, saved topics and search',()=>{
   const saved=screen({name:'category',id:'Saved'},{saved:['flags']})
   expect(saved).toContain('World flags')
   expect(saved).not.toContain('Breaking Bad')
-  expect(screen({name:'category',id:'Saved'})).toContain('No saved quizzes yet')
+  expect(screen({name:'category',id:'Saved'})).toContain('No saved topics yet')
   // Wide surveys come before single topics.
   const shows=screen({name:'category',id:'TV shows'})
   expect(shows.indexOf('TV rewind')).toBeLessThan(shows.indexOf('Breaking Bad'))
   expect(shows).not.toContain('World flags')
-  const search=(q:string)=>screen({name:'search',q})
+  const search=(q:string)=>screen({name:'topics',q})
   expect(search('ted lasso')).toContain('1 topic')
   expect(search('friends')).toContain('Sitcom classics')
   expect(search('basketball')).toContain('US sports')
-  expect(search('zxqw')).toContain('No quizzes found')
+  expect(search('zxqw')).toContain('No topics match that')
 })
 test('a finished challenge earns XP and awards once',()=>{
   const profile:any={stats:{science:{xp:90,total:10,correct:9}}}
