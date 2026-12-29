@@ -226,7 +226,7 @@ export function Earned({match,profile,topic,rounds,me}) {
   return <>
     <Action action={'review:'+profile.history.indexOf(match)} className="spoils" aria-haspopup="dialog" aria-label={`You earned ${match.xp} XP and got ${match.correct} of ${rounds.length} right. See your answers`}>
       <span className="gain">{known?<Cover id={topic}/>:<Drawing className="cover drawn" style={painted('Mixed')} html={shape('Mixed')}/>}
-        <span className="grow"><b>{known?up?'Level '+lv.number+'!':'Level '+lv.number:'Mixed topics'}</b>{known?<Bar value={lv.progress}/>:others.length>0&&<small>{others.map(k=>`${title(k)} is now level ${level(profile.stats[k].xp).number}`).join(', ')}</small>}</span>
+        <span className="grow"><b>{known?up?'Level '+lv.number+'!':'Level '+lv.number:'Mixed Topics'}</b>{known?<Bar value={lv.progress}/>:others.length>0&&<small>{others.map(k=>`${title(k)} is now level ${level(profile.stats[k].xp).number}`).join(', ')}</small>}</span>
         <strong>+<Count to={match.xp}/> XP</strong></span>
       <span className="tallyRow"><Pips marks={rounds.map(q=>correct(q,me))}/><em>{match.correct} of {rounds.length}</em><Symbol name="ChevronRight" size={18}/></span>
     </Action>

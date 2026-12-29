@@ -8,7 +8,7 @@ import {paint,palette} from '../web/shapes.js'
 import {backdrop} from '../web/bird-art.js'
 import {tiers} from './awards.js'
 import {user,restore,authenticate,logout,push} from '../web/sync.js'
-import {asset,info,topics,groups,title,icon,esc,btn,control,tone,AVATARS} from './lobby.js'
+import {asset,info,topics,groups,title,titled,icon,esc,btn,control,tone,AVATARS} from './lobby.js'
 import {looks,MASCOTS,pack,progressTo,recolor,unlocked,unpack} from './looks.js'
 import {categoryOf} from '../web/dress.jsx'
 import {unlock,chime} from './audio.js'
@@ -18,6 +18,7 @@ import {track,openGift} from './goals.js'
 import {createDuel,listChallenges} from '../web/duel.js'
 import {api,hasDevice,tokenSoon} from '../web/session.js'
 import {quizDay,shieldNews} from './daily.js'
+import {zoom,settle} from './zoom.js'
 
 const $ = selector => document.querySelector(selector)
 const root = $('#root'), sheet = $('#sheet')
@@ -41,7 +42,7 @@ function toast(message) {
   toastTimer = setTimeout(()=>$('#toast').classList.remove('on'),3200)
 }
 
-const names = {topic:v=>title(v.id), category:v=>v.id, topics:()=>'Topics', history:()=>'Match history', awards:()=>'Awards', challenges:()=>'Challenges', rankings:()=>'Rankings', friends:()=>'Friends', profile:()=>'Profile', bird:()=>'Your bird', settings:()=>'Settings', welcome:()=>'Welcome'}
+const names = {topic:v=>title(v.id), category:v=>titled(v.id), topics:()=>'Topics', history:()=>'Match history', awards:()=>'Awards', challenges:()=>'Challenges', rankings:()=>'Rankings', friends:()=>'Friends', profile:()=>'Profile', bird:()=>'Your bird', settings:()=>'Settings', welcome:()=>'Welcome'}
 const homeTitle = document.title
 const tabs = ['home','topics','friends']
 /** Fills the page with a category's colour, or clears it for the plain pages. */
@@ -66,19 +67,6 @@ function draw() {
   document.title = S.view.name==='home' ? homeTitle : names[S.view.name](S.view)+' | Quizdash'
   render(S)
 }
-/** Lets the picture you press grow into the next screen, and shrink back when you return. The parked page on iPhone is clipped differently, so it just switches. */
-function morph(key,change) {
-  if(!key || !document.startViewTransition || still.matches || edge.active()) return change()
-  const name = () => {
-    const el = [...document.querySelectorAll(`#root [data-hero="${CSS.escape(key)}"]`)].find(el=>{ const r=el.getBoundingClientRect(); return r.bottom>0 && r.top<innerHeight })
-    const picture = el && (el.matches('a')&&el.querySelector('.cover')||el)
-    if(picture) picture.style.viewTransitionName='hero'
-    return picture
-  }
-  const before = name()
-  const moving = document.startViewTransition(()=>{ if(before) before.style.viewTransitionName=''; change(); name() })
-  moving.finished.catch(()=>{}).finally(()=>{ for(const el of document.querySelectorAll('[style*=view-transition]')) el.style.viewTransitionName='' })
-}
 
 // ---------- Navigation ----------
 // The page is parked from first paint on iPhone (see edge-to-edge.css), so there #root scrolls. Elsewhere the window does.
@@ -95,22 +83,26 @@ function viewFrom(params) {
   return {name:['history','awards','challenges','rankings','friends','topics','profile','bird','settings'].includes(view)?view:view==='search'?'topics':'home'}
 }
 const depth = () => history.state?.depth ?? 0
-function remember() { history.replaceState({...history.state,view:S.view,scroll:scrollTop()},'') }
-function show(view,scroll=0) {
+// Rows that scroll sideways come back where you left them, too.
+const rows = () => [...root.querySelectorAll('.squares,.overviews')]
+function remember() { history.replaceState({...history.state,view:S.view,scroll:scrollTop(),rows:rows().map(r=>r.scrollLeft)},'') }
+function show(view,{scroll=0,rows:along=[],swiped}={}) {
   const from = S.view
   const change = () => {
     S.view = view
     if(view.name!=='topic') S.notice = ''
     draw()
     scrollTo(scroll)
+    rows().forEach((r,i)=>{ if(along[i]) r.scrollLeft=along[i] })
   }
   if(view.name==='challenges') loadChallenges()
   if(view.name==='rankings') loadBoard()
   if(['friends','profile','settings'].includes(view.name)) loadFriends(view.name==='friends')
+  if(view.name==='friends') loadLeaders()
   if(view.name==='home') { S.quiz = quizToday(); S.today = quizDay(); S.way = 0 }
   // Going in, the new screen's picture travels. Coming back out, the old one's does.
-  const deep = v => ['home','topics','friends'].includes(v.name)?0:v.name==='category'?1:2, inner = deep(view)>=deep(from)?view:from
-  morph(from.name!==view.name && ['topic','category'].includes(inner.name) && inner.name+':'+inner.id,()=>{ change(); land(from) })
+  const deep = v => ['home','topics','friends'].includes(v.name)?0:v.name==='category'?1:2, inward = deep(view)>=deep(from), inner = inward?view:from
+  zoom(!swiped && from.name!==view.name && ['topic','category'].includes(inner.name) && inner.name+':'+inner.id,inward,()=>{ change(); land(from) })
 }
 /** Moves focus with the screen: into the new one, or back to the link that opened the last one. */
 function land(from) {
@@ -118,6 +110,7 @@ function land(from) {
   ;(opener||root.querySelector('main'))?.focus({preventScroll:true})
 }
 function go(view) {
+  settle()
   sheet.close()
   remember()
   history.pushState({depth:depth()+1,view},'',urlFor(view))
@@ -125,10 +118,14 @@ function go(view) {
 }
 function back() {
   if(depth()) return history.back()
-  history.replaceState({depth:0,view:{name:'home'}},'','/')
-  show({name:'home'})
+  // Opened from a link, so there is nothing behind it: go one level up.
+  settle()
+  const up = S.view.name==='topic'?{name:'category',id:info[S.view.id].category}:{name:S.view.name==='category'?'topics':'home'}
+  history.replaceState({depth:0,view:up},'',urlFor(up))
+  show(up)
 }
 window.addEventListener('popstate',event=>{
+  settle()
   const live = inMatch(S)
   if(live && !event.state?.match) {
     if(busy()) {
@@ -139,7 +136,7 @@ window.addEventListener('popstate',event=>{
   }
   sheet.close()
   const view = event.state?.view ?? viewFrom(new URLSearchParams(location.search))
-  if(live || JSON.stringify(view)!==JSON.stringify(S.view)) show(view,event.state?.scroll)
+  if(live || JSON.stringify(view)!==JSON.stringify(S.view)) show(view,{...event.state,swiped:event.hasUAVisualTransition})
 })
 
 /** Ends the welcome, for good on this browser. */
@@ -154,8 +151,8 @@ async function loadDetails() {
   try {
     const {quizzes} = await (await fetch('/content/v1/catalog.json')).json()
     S.details = Object.fromEntries(quizzes.map(q=>[q.id,q]))
-    drawSetup()
-  } catch {} // The page works without its warm-up.
+  } catch { S.details = false } // The page works without its warm-up.
+  drawWarmUp()
 }
 async function loadChallenges() {
   // A browser that never made or accepted a challenge has nothing to ask for.
@@ -171,17 +168,22 @@ async function loadChallenges() {
 /** Fetches the board on screen. An answer that arrives after another board was picked is dropped. */
 async function loadBoard() {
   if(S.board.scope==='friends' && !S.social) loadFriends()
-  const {scope,period,topic} = S.board, asked = S.board.asked = {}
+  const {scope,period,topic,by} = S.board, asked = S.board.asked = {}
   S.board = {...S.board,loading:true,failed:null}
   draw()
   try {
-    const data = await api('GET','rankings?'+new URLSearchParams({scope,period,topic}))
+    const data = await api('GET',by==='topics'?'rankings/topics?'+new URLSearchParams({scope,period}):'rankings?'+new URLSearchParams({scope,period,topic}))
     if(S.board.asked!==asked) return
     S.board = {...S.board,data,place:data.place,loading:false}
   } catch(e) {
     if(S.board.asked!==asked) return
     S.board = {...S.board,loading:false,failed:e.message}
   }
+  draw()
+}
+/** The top three on the Friends page. An older answer stays while a new one loads. */
+async function loadLeaders() {
+  try { S.leaders = await api('GET','rankings?scope=world&period=all&topic=all&limit=3') } catch { S.leaders ||= false }
   draw()
 }
 function pickBoard(change) {
@@ -198,6 +200,7 @@ async function setPlace(body) {
 
 /** Friends and requests. On the Friends page this also makes the player's link the first time. */
 async function loadFriends(open=S.view.name==='friends') {
+  if(S.view.name==='friends') loadLeaders()
   if(!hasDevice() && !open) return
   try {
     const social = await api('GET','friends')
@@ -251,7 +254,8 @@ function modal(label,body,cls='') {
   sheet.focus({preventScroll:true})
   sheet.scrollTop = 0
 }
-const drawSetup = () => { if($('#setupBox')) mount('#setupBox','Setup',{id:S.view.id,size:S.size,difficulty:S.difficulty,profile:S.profile,details:S.details?.[S.view.id]}) }
+const drawSetup = () => { if($('#setupBox')) mount('#setupBox','Setup',{id:S.view.id,size:S.size,difficulty:S.difficulty,profile:S.profile}) }
+const drawWarmUp = () => { if($('#warmBox')) mount('#warmBox','WarmUp',{details:S.details?.[S.view.id],failed:S.details===false}) }
 /** Notes what a finished game added to the wardrobe, and which of today's goals it finished. */
 function earning(play,game) {
   const run = S.profile.daily
@@ -337,7 +341,7 @@ function endMatch() {
 function leave(reason='') {
   const back = history.state?.scroll
   endMatch()
-  show(S.view,back)
+  show(S.view,{scroll:back})
   if(history.state?.match) history.back()
   if(reason) toast(reason)
 }
@@ -563,11 +567,14 @@ const actions = {
   tab(name) { if(name!==S.view.name) go({name}); else if(name==='topics') { S.view={name}; if($('#q')) $('#q').value=''; draw(); scrollTo(0) } },
   pick(key) { const list=picks(S), n=list.length, step=list.findIndex(p=>p.key===key)-list.findIndex(p=>p.key===S.pick); S.way=((step+n)%n)<=n/2?1:-1; S.pick=key; draw() },
   play:topic=>start('random',topic),
-  setup() { modal(esc(title(S.view.id)),'<div id="setupBox"></div>'); drawSetup(); loadDetails() },
-  together() { modal('Play with friends','<div id="togetherBox"></div>'); mount('#togetherBox','Together',{}) },
+  setup() { modal('Match Options','<div id="setupBox"></div>','painted'); drawSetup() },
+  warmup() { S.details ||= null; modal('Warm Up','<div id="warmBox"></div>','painted'); drawWarmUp(); loadDetails() },
+  together() { modal('Play with Friends','<div id="togetherBox"></div>','painted'); mount('#togetherBox','Together',{}) },
   search() { if(S.view.name!=='topics') go({name:'topics'}); $('#q').focus() },
   view:name=>go({name}),
-  ranks(topic) { S.board = {...S.board,topic,data:null}; go({name:'rankings'}) },
+  ranks(topic) { S.board = {...S.board,by:'players',topic,data:null}; go({name:'rankings'}) },
+  boardBy(by) { if(by!==S.board.by) pickBoard({by,...(by==='topics'&&{topic:'all'})}) },
+  topicBoard(topic) { pickBoard({by:'players',topic}); scrollTo(0) },
   reloadBoard:()=>loadBoard(),
   confirmPlace() { setPlace({place:S.board.place.suggested,hidden:false}).catch(e=>toast(e.message)) },
   showMe() { setPlace({hidden:false}).catch(e=>toast(e.message)) },
@@ -588,8 +595,8 @@ const actions = {
   unblock(pid) { quietly(befriend('/unblock',{pid}).then(p=>toast(p.name+' is unblocked'))) },
   reloadFriends() { S.social=undefined; draw(); loadFriends() },
   /** The best players anywhere, ever. */
-  leaders() { S.board = {...S.board,scope:'world',period:'all',topic:'all',data:null}; go({name:'rankings'}) },
-  ranksFriends() { S.board = {...S.board,scope:'friends',topic:'all',data:null}; go({name:'rankings'}) },
+  leaders() { S.board = {...S.board,by:'players',scope:'world',period:'all',topic:'all',data:null}; go({name:'rankings'}) },
+  ranksFriends() { S.board = {...S.board,by:'players',scope:'friends',period:'all',topic:'all',data:null}; go({name:'rankings'}) },
   shareFriend() { share('Be my friend on Quizdash, then play me.',new URL('/?friend='+S.social.code,inviteOrigin).href,'Quizdash') },
   newFriendLink:()=>modal('Replace your friend link?',`<p>The link you shared before stops working. Your friends stay.</p><div class="stack">${btn('close','Cancel','pill primary')}${btn('friendLinkConfirmed','Replace link','pill glass')}</div>`,'ask'),
   friendLinkConfirmed() { quietly(api('POST','friends/link',me()).then(({code})=>{ S.social={...S.social,code}; sheet.close(); draw(); toast('Your new link is ready to share') })) },
@@ -672,8 +679,8 @@ const actions = {
   topic:id=>go({name:'topic',id}),
   quick:mode=>start(mode,'mixed',7),
   start:mode=>start(mode),
-  size(n) { S.size=+n; drawSetup() },
-  difficulty(id) { S.difficulty=id; drawSetup() },
+  size(n) { S.size=+n; draw(); drawSetup() },
+  difficulty(id) { S.difficulty=id; draw(); drawSetup() },
   save(id) {
     const {profile} = S, saved = profile.saved.includes(id)
     S.profile = {...profile,saved:saved?profile.saved.filter(k=>k!==id):[id,...profile.saved]}

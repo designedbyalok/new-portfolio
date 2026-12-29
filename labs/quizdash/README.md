@@ -25,7 +25,9 @@ A short splash plays once per visit. The page is already usable underneath, and 
 
 ### Covers
 
-TV and movies use vertical 2:3 covers. Everything else is a square tile. `node scripts/covers.mjs` crops the vertical covers in `public/art/covers` and the quick match art from our own wide art in `public/art`. Set the crop center in `public/lobby.js` and keep it in step with `ios/Quizdash/Views/Art.swift`. The posters from `scripts/fetch-posters.ts` are for local iOS builds only. Never copy them into `public`.
+TV and movies use vertical 2:3 covers. Everything else is a square tile. `node scripts/covers.mjs` crops the vertical covers in `public/art/covers` and the quick match art from our own wide art in `public/art`. Set the crop center in `public/lobby.js` and keep it in step with `ios/Quizdash/Views/Art.swift`.
+
+A topic about one film or show has its real cover from TMDB, and one about a person their portrait. Topics about many titles are listed in `collections` in `public/lobby.js` and use our own drawings from `web/topic-art.js`. `web/shelves.js` sets how the long categories are grouped, and whether each group is cards, squares or a list. `bun --env-file=<your .env> scripts/fetch-posters.ts` needs `TMDB_API_KEY` and saves originals for the iOS app and lighter copies to `public/art/posters` for the web. Both folders stay out of git, because the repo is public and the studios own the art. Where a poster is missing, the web shows our own art. `wrangler deploy` uploads the folder if it is there, so a deploy from a fresh checkout has no posters until the script has run. TMDB's free API is for non-commercial use, and its credit in Settings must stay.
 
 The iOS app uses the same mascot and a native mesh gradient. See [iOS design notes](ios/README.md#design) for the appearance controls.
 

@@ -32,7 +32,11 @@ const groups=[
   ...extraCategories.map(title=>({title,subtitle:'',icon:'',tone:'',categories:[title],broad:[]}))
 ]
 
-const title = k => k === 'mixed' ? 'Mixed topics' : info[k]?.title ?? k
+const small=new Set(['a','an','and','at','by','for','from','in','of','on','or','the','to','vs','with'])
+/** Title Case for names of topics and categories. Words with a capital inside, such as iPhone, stay as they are. */
+const titled = text => text.split(' ').map((w,i,all)=>/\w[A-Z]/.test(w)||i&&i<all.length-1&&small.has(w)?w:w.replace(/(^|-)([a-z])/g,(_,d,c)=>d+c.toUpperCase())).join(' ')
+for(const quiz of catalog) quiz.title=titled(quiz.title)
+const title = k => k === 'mixed' ? 'Mixed Topics' : info[k]?.title ?? k
 const icon = (name,size=18) => `<svg width="${size}" height="${size}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`
 const esc = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const btn = (action,label,cls='pill',extra='') => `<button type="button" data-do="${action}" class="${cls}" ${extra}>${label}</button>`
@@ -48,6 +52,12 @@ const asset = path => { const v=art[path.replace(/^art\/|\.webp$/g,'')]; return 
 const focus = file => centers[file.replace(/^art\/|\.webp$/g,'')] ?? .5
 // Marked landscape in the library, but the art is a cut-out icon.
 const cutouts=new Set(['anime','cartoons'])
+// Topics about one person show their portrait.
+const people=new Set(['christopher-nolan','shah-rukh-khan','ar-rahman'])
+// Film and TV topics about many titles. They have our own drawing, never one title's poster.
+const collections=new Set(['tv-rewind','sitcoms','anime','cartoons','kids-cartoons-india','sherlock-crime-tv','indian-shows','k-dramas',
+  'movies','hollywood','bollywood','directors','film-cast','oscars','bollywood-90s','bollywood-dialogues','bollywood-golden','movie-sagas',
+  'dc','disney-pixar','indian-cinema','james-bond','marvel','south-cinema'])
 
 /** HSB to hex, the way the app shades its topic colors. */
 function hsb(h,s,b) {
@@ -67,9 +77,8 @@ for(const id of topics) {
   const quiz=info[id]
   quiz.scene=!!quiz.landscape && !cutouts.has(id)
   quiz.tone=shades(quiz.color)
-  // TV and movies use vertical covers; everything else is a square tile. Decided by category
-  // alone, so a row on the home page never mixes shapes.
-  quiz.format=['TV shows','Movies'].includes(quiz.category)?'poster':'tile'
+  // A topic about one show, film or person has a vertical poster or portrait; everything else is a square tile.
+  quiz.format=people.has(id)||['TV shows','Movies'].includes(quiz.category)&&!collections.has(id)?'poster':'tile'
 }
 const tone = id => info[id]?.tone ?? mixedTone
 
@@ -109,4 +118,4 @@ const difficulties=[
   {id:'hard',title:'Hard',icon:'Zap',note:'Years, counts and fine detail'}
 ]
 
-export {info,ranked,folders,groups,grouped,topics,title,icon,esc,btn,control,focus,asset,shades,tone,hsb,fur,hue,AVATARS,difficulties}
+export {info,ranked,folders,groups,grouped,topics,title,titled,icon,esc,btn,control,focus,asset,shades,tone,hsb,fur,hue,AVATARS,difficulties}

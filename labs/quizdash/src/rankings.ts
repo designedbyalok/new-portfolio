@@ -116,9 +116,10 @@ export class Rankings {
     throw bad
   }
 
-  async board(player: string, near: Place, query: { scope?: string | null, period?: string | null, topic?: string | null }) {
+  async board(player: string, near: Place, query: { scope?: string | null, period?: string | null, topic?: string | null, limit?: string | null }) {
     const scope = query.scope as Scope, topic = query.topic || 'all'
     if (!SCOPES.includes(scope) || !/^[a-z0-9][a-z0-9-]{0,63}$/.test(topic)) throw new RankingError(400, 'invalid', 'Choose a leaderboard.')
+    const size = Math.min(BOARD_SIZE, Math.max(1, Math.floor(Number(query.limit)) || BOARD_SIZE))
     const now = this.now(), today = dayOf(now)
     const kind = topic === 'daily' ? 'day' : query.period === 'all' ? 'all' : 'week'
     const period = kind === 'day' ? 'd:' + today : kind === 'all' ? 'all' : 'w:' + weekOf(today)
@@ -134,9 +135,9 @@ export class Rankings {
     const from = scope === 'city' || scope === 'state' || scope === 'friends' ? 'players p CROSS JOIN scores s ON s.player = p.player' : 'scores s CROSS JOIN players p ON p.player = s.player'
     const where = `s.period = ? AND s.topic = ? AND NOT p.hidden${filter}`
     const top = await this.db.all<PlayerRow & { points: number }>(
-      `SELECT p.player, p.name, p.avatar, p.country, p.region, p.city, s.points FROM ${from} WHERE ${where} ORDER BY s.points DESC LIMIT ${BOARD_SIZE}`,
+      `SELECT p.player, p.name, p.avatar, p.country, p.region, p.city, s.points FROM ${from} WHERE ${where} ORDER BY s.points DESC LIMIT ${size}`,
       period, topic, ...args)
-    const blocked = new Set((await this.db.all<{ blocked: string }>('SELECT blocked FROM blocks WHERE player = ?', player)).map(b => b.blocked))
+    const blocked = await this.blockedBy(player)
     // Equal points share a rank. Someone you blocked keeps theirs, without a name.
     const rows = await Promise.all(top.map(async r => ({
       rank: top.findIndex(x => x.points === r.points) + 1,
@@ -152,6 +153,47 @@ export class Rankings {
       you = { rank: above + 1, points: mine }
     }
     return { ...base, rows, you }
+  }
+
+  private async blockedBy(player: string) {
+    return new Set((await this.db.all<{ blocked: string }>('SELECT blocked FROM blocks WHERE player = ?', player)).map(b => b.blocked))
+  }
+
+  /** The best player on every topic that has points, and the player's own points on each. */
+  async leaders(player: string, near: Place, query: { scope?: string | null, period?: string | null }) {
+    const scope = query.scope as Scope
+    if (!SCOPES.includes(scope)) throw new RankingError(400, 'invalid', 'Choose a leaderboard.')
+    const now = this.now(), kind = query.period === 'all' ? 'all' : 'week', period = kind === 'all' ? 'all' : 'w:' + weekOf(dayOf(now))
+    const place = await this.place(player, near)
+    const base = { scope, period: kind, ends: kind === 'week' ? weekEnds(now) : null, place }
+    if (scope === 'city' ? !place.city : scope === 'state' ? !place.region : scope === 'country' && !place.country) return { ...base, topics: [] }
+
+    const [filter, args] = this.filter(scope, place, player)
+    type Best = { topic: string, player: string, name: string, avatar: number, points: number }
+    let best: Best[]
+    if (scope === 'world' || scope === 'country') {
+      // Steps from topic to topic in the index and reads only the top of each, however many people have played.
+      best = await this.db.all<Best>(`WITH RECURSIVE t(topic) AS (
+          SELECT MIN(topic) FROM scores WHERE period = ?1
+          UNION ALL SELECT (SELECT MIN(topic) FROM scores WHERE period = ?1 AND topic > t.topic) FROM t WHERE t.topic IS NOT NULL)
+        SELECT t.topic, p.player, p.name, p.avatar, s.points FROM t
+        JOIN players p ON p.player = (SELECT s.player FROM scores s CROSS JOIN players p ON p.player = s.player
+          WHERE s.period = ?1 AND s.topic = t.topic AND NOT p.hidden${filter.replace('?', '?2')} ORDER BY s.points DESC LIMIT 1)
+        JOIN scores s ON s.period = ?1 AND s.topic = t.topic AND s.player = p.player
+        WHERE t.topic IS NOT NULL AND t.topic != 'all'`, period, ...args)
+    } else {
+      // Few people: start from them.
+      const seen = new Set<string>()
+      best = (await this.db.all<Best>(`SELECT s.topic, p.player, p.name, p.avatar, s.points FROM players p CROSS JOIN scores s ON s.player = p.player
+        WHERE s.period = ? AND s.topic != 'all' AND NOT p.hidden${filter} ORDER BY s.points DESC`, period, ...args))
+        .filter(r => !seen.has(r.topic) && seen.add(r.topic))
+    }
+    const mine = new Map((await this.db.all<{ topic: string, points: number }>('SELECT topic, points FROM scores WHERE player = ? AND period = ?', player, period)).map(r => [r.topic, r.points]))
+    const blocked = await this.blockedBy(player)
+    return { ...base, topics: best.map(r => ({
+      topic: r.topic, ...(blocked.has(r.player) ? { name: 'Blocked player', avatar: 0 } : { name: r.name, avatar: r.avatar }),
+      points: r.points, you: r.player === player, mine: mine.get(r.topic) ?? 0
+    })) }
   }
 
   private filter(scope: Scope, place: Place, player: string): [string, unknown[]] {
@@ -213,7 +255,9 @@ export async function routeRankings(req: Request, player: string, near: Place, r
   const url = new URL(req.url)
   try {
     if (url.pathname === '/api/rankings' && req.method === 'GET')
-      return json(await rankings.board(player, near, { scope: url.searchParams.get('scope'), period: url.searchParams.get('period'), topic: url.searchParams.get('topic') }))
+      return json(await rankings.board(player, near, { scope: url.searchParams.get('scope'), period: url.searchParams.get('period'), topic: url.searchParams.get('topic'), limit: url.searchParams.get('limit') }))
+    if (url.pathname === '/api/rankings/topics' && req.method === 'GET')
+      return json(await rankings.leaders(player, near, { scope: url.searchParams.get('scope'), period: url.searchParams.get('period') }))
     if (url.pathname === '/api/rankings/me' && req.method === 'PUT') {
       const text = await req.text()
       if (text.length > 1024) throw new RankingError(413, 'invalid', 'Request too large.')

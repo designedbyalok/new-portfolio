@@ -1,8 +1,8 @@
 import React,{useState} from 'react'
 import {titleOf} from '../public/looks.js'
-import {grouped,title,topics} from '../public/lobby.js'
+import {grouped,title,topics,titled} from '../public/lobby.js'
 import {states,countries} from '../public/places.js'
-import {Symbol,Action,IconButton,Avatar,Reach,Close} from './ui'
+import {Symbol,Action,IconButton,Avatar,Cover,Reach,Close,painted,familyOf} from './ui'
 import {Empty} from './home'
 
 const names = new Intl.DisplayNames('en',{type:'region'})
@@ -53,23 +53,47 @@ function Podium({rows}) {
   })}</ol>
 }
 
+/** On Friends: the best three players anywhere, and where you are. */
+export function TopPlayers({leaders:l}) {
+  const you=l?.you,hidden=l?.place?.hidden
+  return <Action action="leaders" className="topCard" style={painted('Rankings')}>
+    <span className="topHead"><span><b>Top players</b><small>{hidden?'You’re hidden from rankings':you?<>You’re <strong>{ordinal(you.rank)}</strong> with {you.points.toLocaleString()} points</>:l?.rows?'Win points to join them':l===false?'Rankings didn’t load':'\u00a0'}</small></span><Symbol name="ChevronRight" size={22}/></span>
+    <span className="trio">{[1,0,2].map(i=>{
+      const r=l?.rows?.[i]
+      return <span key={i} className={'place'+(i+1)}>{r?<Avatar n={r.avatar}/>:<i/>}<em>{r?.rank??i+1}</em><strong>{r?r.you?'You':r.name:l?.rows?'Open':''}</strong><small>{r?r.points.toLocaleString():''}</small></span>
+    })}</span>
+  </Action>
+}
+
+/** Every topic that has points, and who is best at it. */
+function TopicLeaders({list}) {
+  if(!list.length)return <p className="fine">Nobody has scored on a topic here yet. Win a match and you lead it.</p>
+  const by=Object.fromEntries(list.map(t=>[t.topic,t]))
+  return grouped(topics).map(g=>[g.title,g.ids.filter(id=>by[id])]).filter(([,ids])=>ids.length).map(([name,ids])=><section key={name} className="leadGroup"><h2>{titled(name)}</h2><ul>{ids.map(id=>{
+    const t=by[id]
+    return <li key={id}><Action action={'topicBoard:'+id} className="leadRow" style={painted(familyOf(id))}><Cover id={id}/><span className="grow"><strong>{title(id)}</strong><small><Avatar n={t.avatar}/><span>{t.you?'You lead':t.name}</span></small></span>
+      <span className="tallyOf"><b>{t.points.toLocaleString()}</b>{!t.you&&t.mine>0&&<small>You {t.mine.toLocaleString()}</small>}</span></Action></li>
+  })}</ul></section>)
+}
+
 export function Rankings({board,social}) {
-  const {scope,period,topic,data,failed,place}=board,daily=topic==='daily'
+  const {scope,period,topic,data,failed,place}=board,daily=topic==='daily',split=board.by==='topics'
   const scopes=[['world','World'],['country',countryName(place?.country)||'My country'],['state',place?.region||'My state'],['city',place?.city||'My city'],['friends','Friends']]
   const waiting=place&&(scope==='city'&&!place.city||scope==='state'&&!place.region||scope==='country'&&!place.country)
   const alone=scope==='friends'&&social&&!social.friends.length
-  const blocked=failed||place?.hidden||alone||waiting,rows=data?.rows,you=data?.you
-  return <div className="cat rankPage"><Close/><main tabIndex="-1">
+  const blocked=failed||place?.hidden||alone||waiting,rows=split?data?.topics:data?.rows,you=data?.you
+  return <div className={"cat rankPage"+(split?" split":"")}><Close/><main tabIndex="-1">
     <header className="catHead rankHead"><div className="column">
       <h1>Rankings</h1>
+      <div className="boards" role="group" aria-label="Show">{[['players','Players'],['topics','By topic']].map(([id,name])=><Action key={id} action={'boardBy:'+id} aria-pressed={split===(id==='topics')}>{name}</Action>)}</div>
       <div className="picks">
         <Pick id="rankScope" label="Who to compare with" value={scope} shown={scopes.find(([id])=>id===scope)[1]}>{scopes.map(([id,name])=><option key={id} value={id}>{name}</option>)}</Pick>
-        {daily?<span className="pick still">Today</span>:<Pick id="rankPeriod" label="Period" value={period} shown={period==='week'?'This week':'All time'}><option value="week">This week</option><option value="all">All time</option></Pick>}
-        <Pick id="rankTopic" label="Topic" value={topic} shown={daily?'Daily Quiz':topic==='all'?'All topics':title(topic)}>
-          <option value="all">All topics</option><option value="daily">Daily Quiz</option>
-          {grouped(topics).map(g=><optgroup key={g.title} label={g.title}>{g.ids.map(id=><option key={id} value={id}>{title(id)}</option>)}</optgroup>)}</Pick>
+        {daily&&!split?<span className="pick still">Today</span>:<Pick id="rankPeriod" label="Period" value={period} shown={period==='week'?'This week':'All time'}><option value="week">This week</option><option value="all">All time</option></Pick>}
+        {!split&&<Pick id="rankTopic" label="Topic" value={topic} shown={daily?'Daily Quiz':topic==='all'?'All Topics':title(topic)}>
+          <option value="all">All Topics</option><option value="daily">Daily Quiz</option>
+          {grouped(topics).map(g=><optgroup key={g.title} label={titled(g.title)}>{g.ids.map(id=><option key={id} value={id}>{title(id)}</option>)}</optgroup>)}</Pick>}
       </div>
-      {!blocked&&<Podium rows={rows}/>}
+      {!blocked&&!split&&<Podium rows={rows}/>}
     </div></header>
     <div className="column catBody">
       {failed?<Empty glyph="Trophy" title="Rankings didn’t load" action={<Action action="reloadBoard" className="pill primary">Try again</Action>}>{failed}</Empty>
@@ -77,11 +101,12 @@ export function Rankings({board,social}) {
       :alone?<Empty glyph="Users" title="Add friends to compare" action={<Action action="view:friends" className="pill primary">Add friends</Action>}>See who’s ahead, on any topic.</Empty>
       :waiting?<PlaceCard suggested={place.suggested} scope={scope}/>
       :!rows?<p className="fine" role="status">Loading…</p>
+      :split?<><TopicLeaders list={rows}/>{rows.length>0&&<p className="fine">{data.ends?`Starts again in ${resets(data.ends)}. `:''}Topics nobody has scored on yet aren’t listed.</p>}</>
       :<>{rows.length>3&&<ol className="ranks" start="4">{rows.slice(3).map((r,i)=><Row key={i} r={r}/>)}</ol>}
         <p className="fine">{data.ends?`Starts again in ${resets(data.ends)}. `:''}Points come from live matches, finished challenges and the Daily Quiz. Practice doesn’t count.</p></>}
     </div>
   </main>
-  {!blocked&&rows&&<Reach end={<IconButton action="place" glyph="MapPin" size={22} label="Set your place" aria-haspopup="dialog"/>}>
+  {!blocked&&!split&&rows&&<Reach end={<IconButton action="place" glyph="MapPin" size={22} label="Set your place" aria-haspopup="dialog"/>}>
     {you?<p className="standing" role="status"><span>You’re <strong>{ordinal(you.rank)}</strong></span><b>{you.points.toLocaleString()} points</b></p>
       :<Action action={daily?'daily':topic==='all'?'quick:random':'topic:'+topic} className="pill primary">{daily?'Play the Daily Quiz':'Play to join'}</Action>}
   </Reach>}</div>

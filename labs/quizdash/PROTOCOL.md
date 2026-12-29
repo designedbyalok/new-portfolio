@@ -239,12 +239,15 @@ Every request needs `Authorization: Bearer <token>`, for a guest or an account.
 
 | request | body | returns |
 |---|---|---|
-| `GET /api/rankings?scope=&period=&topic=` | | `{scope, period, topic, ends, place, rows, you}` |
+| `GET /api/rankings?scope=&period=&topic=&limit=` | | `{scope, period, topic, ends, place, rows, you}` |
+| `GET /api/rankings/topics?scope=&period=` | | `{scope, period, ends, place, topics}`: the best player on each topic that has points |
 | `PUT /api/rankings/me` | any of `place` (`{country, region, city}`), `hidden`, `name`, `avatar` | The player's `place` |
 | `GET /api/places` | | `{states, countries}`: Indian states with their cities, and country codes |
 
 - `scope` is `friends`, `city`, `state`, `country` or `world`. `friends` holds the player and their friends. `period` is `week` or `all`. `topic` is a quiz id, `all` or `daily`, which is always today's board.
 - `rows` have `rank`, `name`, `avatar`, `points`, `country`, `region`, `city`, `you` and, for other players, `pid`. Someone the player blocked is shown as "Blocked player", without a place. Equal points share a rank. The top level `you` is `{rank, points}`, or null.
+- `limit` is the most rows to return, up to 50, which is also the default.
+- `topics` have `topic`, `name`, `avatar`, `points`, `you` and `mine`, the player's own points on it. Topics nobody has scored on are left out.
 - `place` is `{country, region, city, confirmed, hidden, suggested}`. `suggested` comes from the connection. Only the country is stored without the player confirming it.
 - Points come from live matches between two people on different devices that use current scoring, from challenges once both have played, and from the Daily Quiz. The server counts them, never the client. Matches against Dash earn none.
 - Days and weeks turn over at midnight in India. Weeks start on Monday.

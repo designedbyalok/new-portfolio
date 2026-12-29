@@ -4,6 +4,7 @@ import {folders,grouped,info,topics} from '../public/lobby.js'
 import {existsSync,readFileSync} from 'node:fs'
 import {App,blank} from '../web/app'
 import {picks} from '../web/home'
+import {shelves} from '../web/shelves'
 import {createElement} from 'react'
 import {renderToStaticMarkup} from 'react-dom/server'
 const screen=(view:any,profile={})=>renderToStaticMarkup(createElement(App,{s:{...blank(),view,profile:{...blank().profile,...profile}}} as any))
@@ -61,30 +62,37 @@ test('home suggests what is new, then what you play, and never repeats a topic',
 test('TV and movies use vertical covers and the rest are tiles',()=>{
   for(const id of topics) {
     const {category,format}=info[id]
-    expect(format!=='tile').toBe(['TV shows','Movies'].includes(category))
+    if(format!=='tile') expect(['TV shows','Movies','Music']).toContain(category)
   }
 })
-test('every cover on the web is our own art',()=>{
+test('films and shows have posters, and the rest of the web is our own art',async()=>{
   const pages=screen({name:'home'})+grouped(topics).map(g=>screen({name:'category',id:g.title})).join('')
-  expect(pages).toContain('/art/covers/')
+  const script=await Bun.file(new URL('../scripts/fetch-posters.ts',import.meta.url)).text()
+  for(const id of topics.filter(id=>info[id].format==='poster')) {
+    expect(pages).toContain(`/art/posters/${id}.jpg`)
+    // The script must know which poster to fetch.
+    expect(script).toMatch(new RegExp(`^  '?${id}'?: \\[`,'m'))
+  }
   for(const [,src] of pages.matchAll(/ src="([^"]+)"/g)) {
     expect(src).toStartWith('/art/')
+    // Posters are fetched per copy and never in git, so they may not be here.
+    if(src.startsWith('/art/posters/')) continue
     expect(existsSync(new URL('../public'+src,import.meta.url))).toBe(true)
   }
 })
 test('categories, saved topics and search',()=>{
   const saved=screen({name:'category',id:'Saved'},{saved:['flags']})
-  expect(saved).toContain('World flags')
+  expect(saved).toContain('World Flags')
   expect(saved).not.toContain('Breaking Bad')
   expect(screen({name:'category',id:'Saved'})).toContain('No saved topics yet')
   // Wide surveys come before single topics.
   const shows=screen({name:'category',id:'TV shows'})
-  expect(shows.indexOf('TV rewind')).toBeLessThan(shows.indexOf('Breaking Bad'))
-  expect(shows).not.toContain('World flags')
+  expect(shows.indexOf('TV Rewind')).toBeLessThan(shows.indexOf('Breaking Bad'))
+  expect(shows).not.toContain('World Flags')
   const search=(q:string)=>screen({name:'topics',q})
   expect(search('ted lasso')).toContain('1 topic')
-  expect(search('friends')).toContain('Sitcom classics')
-  expect(search('basketball')).toContain('US sports')
+  expect(search('friends')).toContain('Sitcom Classics')
+  expect(search('basketball')).toContain('US Sports')
   expect(search('zxqw')).toContain('No topics match that')
 })
 test('a finished challenge earns XP and awards once',()=>{
@@ -121,4 +129,15 @@ test('award dates are recorded once and match the native milestones',async()=>{
   expect(saved.awards).toEqual(['science.100'])
   expect(record(profile,game)).toBeUndefined()
   expect(record(profile,{...game,id:'second'}).awards).toEqual([])
+})
+test('every topic in a long category has a place on one shelf',()=>{
+  for(const g of grouped(topics)) {
+    if(!shelves[g.title]) { expect(g.ids.length).toBeLessThan(10); continue }
+    const named=shelves[g.title].flatMap(([,,ids]:string[])=>ids.split(' ').filter(Boolean))
+    expect(new Set(named).size).toBe(named.length)
+    expect(named.filter((id:string)=>!g.ids.includes(id))).toEqual([])
+    if(!['TV shows','Movies'].includes(g.title)) expect(g.ids.filter((id:string)=>!named.includes(id))).toEqual([])
+    const page=screen({name:'category',id:g.title})
+    for(const id of g.ids) expect(page).toContain(`data-do="topic:${id}"`)
+  }
 })

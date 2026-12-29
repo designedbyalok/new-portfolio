@@ -31,7 +31,7 @@ Join:p('M26 44h148a12 12 0 0 1 12 12v24a20 20 0 0 0 0 40v24a12 12 0 0 1-12 12H26
 Saved:p('M44 12h112a12 12 0 0 1 12 12v164l-68-46l-68 46V24a12 12 0 0 1 12-12z','a')})
 /** A topic's own picture. A few topics are their whole category, and a new topic borrows it until it is drawn. */
 export const topicArt=(id,name)=>art[id]?svg(art[id]):shape(name)
-const svg=inside=>`<svg class="shape" viewBox="0 0 200 200" aria-hidden="true">${inside}</svg>`
+export const svg=inside=>`<svg class="shape" viewBox="0 0 200 200" aria-hidden="true">${inside}</svg>`
 export const shape=name=>svg(shapes[name])
 // bg, ink on it, then the picture's light, accent and dark
 export const palette={

@@ -60,6 +60,28 @@ test('boards by topic, week and place, with shared ranks and no player ids', asy
   await expect(rankings.board('ada', pune, { scope: 'moon' })).rejects.toThrow('Choose a leaderboard')
 })
 
+test('the best player on every topic, for every kind of board', async () => {
+  const { db, rankings, step } = setup()
+  await rankings.record('flags', [player('ada', 100), player('lin', 60)])
+  await rankings.record('cricket', [player('lin', 80), player('kai', 90, 'DE')])
+  await rankings.record('mixed', [player('kai', 500, 'DE')])
+  const best = async (who: string, query: any) => (await rankings.leaders(who, pune, { period: 'all', ...query })).topics.map(t => `${t.topic} ${t.name} ${t.points} ${t.mine}`).sort()
+  expect(await best('lin', { scope: 'world' })).toEqual(['cricket kai 90 80', 'flags ada 100 60'])
+  expect(await best('lin', { scope: 'country' })).toEqual(['cricket lin 80 80', 'flags ada 100 60'])
+  expect(await best('lin', { scope: 'friends' })).toEqual(['cricket lin 80 80', 'flags lin 60 60'])
+  expect(await best('lin', { scope: 'city' })).toEqual([])
+  await rankings.setPlace('lin', pune, { place: pune, name: 'lin' })
+  expect(await best('lin', { scope: 'city' })).toEqual(['cricket lin 80 80', 'flags lin 60 60'])
+  // Someone hidden or blocked is never named.
+  await rankings.setPlace('ada', pune, { hidden: true })
+  await db.run("INSERT INTO blocks (player, blocked, created_at) VALUES ('lin', 'kai', 1)")
+  expect(await best('lin', { scope: 'world' })).toEqual(['cricket Blocked player 90 80', 'flags lin 60 60'])
+  step(7 * 86400000)
+  expect(await best('lin', { scope: 'world', period: 'week' })).toEqual([])
+  await expect(rankings.leaders('lin', pune, { scope: 'moon' })).rejects.toThrow('Choose a leaderboard')
+  expect((await rankings.board('kai', pune, { scope: 'world', period: 'all', limit: '1' })).rows).toHaveLength(1)
+})
+
 test('a rank beyond the first fifty is still counted', async () => {
   const { rankings } = setup()
   for (let i = 0; i < 60; i++) await rankings.record('mixed', [player('p' + i, 100 + i)])

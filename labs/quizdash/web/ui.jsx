@@ -1,4 +1,4 @@
-import React from 'react'
+import React,{useState} from 'react'
 import {icons} from '../public/icons.js'
 import {asset,info,title} from '../public/lobby.js'
 import {titleOf} from '../public/looks.js'
@@ -37,10 +37,16 @@ export const familyOf = id => palette[info[id]?.category]?info[id].category:'Mix
 export const painted = name => Object.fromEntries(paint(name).split(';').map(p=>p.split(':')))
 export const Drawing = ({html,...props}) => <span {...props} aria-hidden="true" dangerouslySetInnerHTML={{__html:html}}/>
 
+/** Posters this copy of the game doesn't have. They are fetched by scripts/fetch-posters.ts and never in git. */
+const missing=new Set()
 /** A topic's picture: its poster if it is a film or show, otherwise its own drawing on its category's colour. */
 export function Cover({id,eager}) {
-  const quiz=info[id],family=familyOf(id)
-  if(quiz?.format!=='poster'||!quiz.scene) return <Drawing className="cover drawn" style={painted(family)} html={quiz?topicArt(id,family):shape('Mixed')}/>
+  const [,lost]=useState(0)
+  const quiz=info[id],family=familyOf(id),poster=quiz?.format==='poster'
+  const gone=()=>{ missing.add(id); lost(n=>n+1) }
+  // In a page drawn by the server, the picture can fail before React is listening.
+  if(poster&&!missing.has(id)) return <span className="cover photo poster"><img key={id} alt="" src={asset(`art/posters/${id}.jpg`)} loading={eager?undefined:'lazy'} decoding="async" onError={gone} ref={img=>{ if(img?.complete&&img.src&&!img.naturalWidth&&!(img.loading==='lazy'&&!img.currentSrc)) gone() }}/></span>
+  if(!poster||!quiz.scene) return <Drawing className="cover drawn" style={painted(family)} html={quiz?topicArt(id,family):shape('Mixed')}/>
   return <span className="cover photo poster"><img alt="" src={asset(quiz.cover.replace('art/','art/covers/'))} loading={eager?undefined:'lazy'} decoding="async"/></span>
 }
 
@@ -53,6 +59,6 @@ export function Clue({image,alt,className='clue',...props}) {
 export function Reach({back,label,glyph='X',children,end}) {
   return <div className="reach">{back?<IconButton action={back} glyph={glyph} size={24} className="round back" label={label}/>:<i/>}<span className="mid">{children}</span>{end??<i/>}</div>
 }
-/** Leaves a screen you opened: always at the top right, across from the title, well away from the browser's own Back. `back` is a step back instead, at the top left. */
-export const Close=({action='back',back,label=back?'Back':'Close'})=><div className={'corner'+(back?' before':'')}><IconButton action={back??action} glyph={back?'ChevronLeft':'X'} size={24} className="round back" label={label}/></div>
+/** Leaves a screen you opened. A cross at the top right closes a page that stands alone. `back` is an arrow at the top left, above the title, for a page inside another: a category, a topic or a step. `end` sits across from it. */
+export const Close=({action='back',back,label=back?'Back':'Close',end})=><div className={'corner'+(back?' before':'')}><IconButton action={back??action} glyph={back?'ChevronLeft':'X'} size={24} className="round back" label={label}/>{end}</div>
 export const topicLine = (topic,size) => title(topic)+' · '+size+' questions'

@@ -12,7 +12,7 @@ import {Profile,BirdEditor,Settings,Welcome} from './me'
 
 /** What a new visitor sees. The home page is prerendered from exactly this. */
 export const blank = () => ({
-  view:{name:'home'}, size:7, difficulty:'climb', turns:0, details:null, quiz:null, board:{scope:'world',period:'week',topic:'all'},
+  view:{name:'home'}, size:7, difficulty:'climb', turns:0, details:null, quiz:null, leaders:null, board:{scope:'world',period:'week',topic:'all',by:'players'},
   profile:{name:'',avatar:0,sound:true,reactions:true,saved:[],earned:{},stats:{},history:[],seen:{}}
 })
 /** The screens in your own bird's colours, and which bird that is. */

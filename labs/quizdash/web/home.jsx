@@ -1,9 +1,10 @@
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react'
-import {grouped,info,ranked,title,topics} from '../public/lobby.js'
+import {grouped,info,ranked,title,topics,titled} from '../public/lobby.js'
 import {level} from '../public/progress.js'
 import {status,doneToday,dayKey,MAX_SHIELDS,SHIELD_EVERY} from '../public/daily.js'
 import {Symbol,Action,Avatar,Bar,Cover,Drawing,topicURL,familyOf,painted,Reach,Close} from './ui'
 import {topicArt,shape} from './shapes'
+import {shelves,arrange} from './shelves'
 import {LiveBird} from './live-bird.jsx'
 import {Goals} from './gift'
 import {Pals} from './friends'
@@ -95,8 +96,7 @@ export function Home(s) {
     onClickCapture={e=>{ if('swiped' in box.current.dataset&&!e.target.closest('.dots'))e.stopPropagation(),e.preventDefault(); else if(week&&(!e.target.closest('.weekCard,.flameKey')||e.target.closest('[data-do=gift]')))setWeek(false) }}>
     <header className="startBar">
       <Action action="view:profile" className="key faceKey" data-badge={news||undefined} aria-label={`Profile, ${profile.name||'Player'}, level ${lv.number}${news?`, ${news} waiting for you`:''}`}><Avatar n={profile.avatar}/></Action>
-      <span className="keys"><Action action="leaders" className="key prizeKey" aria-label="Rankings"><Symbol name="Trophy" size={23}/></Action>
-      <Action action="tap" className={'key flameKey'+(shielded?' shielded':'')} data-badge={profile.ready||undefined} aria-expanded={week} aria-label={(days?days+'-day streak'+(shielded?', held by a shield':''):'No streak yet')+'. Today’s goals'+(profile.ready?'. A gift is waiting':'')} onClick={()=>{setWeek(!week);feel(week?'cool':'happy')}}><Symbol name={shielded?'Shield':'Flame'} size={24} fill/>{days}</Action></span>
+      <Action action="tap" className={'key flameKey'+(shielded?' shielded':'')} data-badge={profile.ready||undefined} aria-expanded={week} aria-label={(days?days+'-day streak'+(shielded?', held by a shield':''):'No streak yet')+'. Today’s goals'+(profile.ready?'. A gift is waiting':'')} onClick={()=>{setWeek(!week);feel(week?'cool':'happy')}}><Symbol name={shielded?'Shield':'Flame'} size={24} fill/>{days}</Action>
     </header>
     {week&&<Week profile={profile} social={social}/>}
     <div className="vista" ref={back} aria-hidden="true" dangerouslySetInnerHTML={{__html:now.art}}/>
@@ -132,13 +132,13 @@ export function Meet({topic,size,searching}) {
 function TopicRow({id,profile}) {
   const lv=level(xpOf(profile,id)),played=xpOf(profile,id)>0
   return <Action action={'topic:'+id} href={topicURL(id)} className="topicRow" style={painted(familyOf(id))} data-hero={'topic:'+id}>
-    <Cover id={id}/><span className="about"><b>{title(id)}</b>{played?<Bar value={lv.progress}/>:<small>{info[id].count.toLocaleString('en')} questions</small>}</span>{played&&<span className="lvl">Level {lv.number}</span>}
+    <Cover id={id}/><span className="about"><b>{title(id)}</b>{played&&<Bar value={lv.progress}/>}</span>{played&&<span className="lvl">Level {lv.number}</span>}
   </Action>
 }
 function Film({id,profile}) {
   const xp=xpOf(profile,id)
   return <Action action={'topic:'+id} href={topicURL(id)} className="film" style={painted(familyOf(id))} data-hero={'topic:'+id}>
-    <Cover id={id}/><b>{title(id)}</b><small>{xp?'Level '+level(xp).number:info[id].count.toLocaleString('en')+' questions'}</small>
+    <Cover id={id}/><b>{title(id)}</b>{xp>0&&<small>Level {level(xp).number}</small>}
   </Action>
 }
 /** Posters side by side when most topics have one, rows otherwise. */
@@ -147,7 +147,21 @@ function TopicList({ids,profile}) {
   return <div className={films?'films':'topicRows'}>{ids.map(id=>films?<Film key={id} id={id} profile={profile}/>:<TopicRow key={id} id={id} profile={profile}/>)}</div>
 }
 
-export const Tile=({name,note})=><Action action={'category:'+name} href={categoryURL(name)} className="catTile" style={painted(name)} data-hero={'category:'+name} aria-label={name+', '+note+(note===1?' topic':' topics')}><b>{name}</b><Drawing html={shape(name)}/></Action>
+/** A topic about many titles, on its category's colour like the tiles on Topics. */
+function Collection({id,profile}) {
+  const xp=xpOf(profile,id),family=familyOf(id)
+  return <Action action={'topic:'+id} href={topicURL(id)} className="catTile" style={painted(family)} data-hero={'topic:'+id}><b>{title(id)}</b><Drawing html={topicArt(id,family)}/>{xp>0&&<small>Level {level(xp).number}</small>}</Action>
+}
+/** Pictures with the name underneath, in two rows that scroll sideways. */
+const Squares=({ids,profile})=><div className={'squares'+(ids.length<5?' one':'')}>{ids.map(id=><Film key={id} id={id} profile={profile}/>)}</div>
+/** One shelf of a long category. The style changes from shelf to shelf so a page never reads as one long list. */
+function Shelf({head,look,ids,profile}) {
+  return <section><h2>{head}</h2>{look==='squares'?<Squares ids={ids} profile={profile}/>
+    :look==='cards'?<div className="overviews">{ids.map(id=><Collection key={id} id={id} profile={profile}/>)}</div>:<TopicList ids={ids} profile={profile}/>}</section>
+}
+/** Every shelf with topics on it. What you play most comes first. */
+const shelved=(name,ids,profile)=>arrange(name,ids).map(s=>({...s,ids:mostPlayed(s.ids,profile)}))
+export const Tile=({name,note})=><Action action={'category:'+name} href={categoryURL(name)} className="catTile" style={painted(name)} data-hero={'category:'+name} aria-label={titled(name)+', '+note+(note===1?' topic':' topics')}><b>{titled(name)}</b><Drawing html={shape(name)}/></Action>
 export function Topics({profile,q=''}) {
   const hits=q.trim()?ranked(profile,'',q):null,saved=topics.filter(id=>profile.saved?.includes(id))
   return <main className="plain" tabIndex="-1">
@@ -159,28 +173,20 @@ export function Topics({profile,q=''}) {
   </main>
 }
 
-// Long categories get a few plain headings.
-const parts={
-  India:[['Places',/^(ahmedabad|amritsar|andhra|bengaluru|bihar|chennai|delhi|goa|gujarat|himachal|hyderabad|jaipur|kashmir|karnataka|kerala|kochi|kolkata|ladakh|lucknow|madhya|maharashtra|mumbai|north-east|odisha|pune|punjab|rajasthan|tamil|uttar|varanasi|west-b)/],['History',/^(ancient|freedom|indian-monuments|mughal|maratha|ramayana)/]],
-  Sports:[['Cricket',/cricket|^ipl/],['Football',/football|premier/]],
-  World:[['History',/history|ancient|greece|wars|explorers|myth/],['Places',/^(geography|flags|capitals|africa|asia|europe|japan|usa|landmarks|waterways|indian-geo)/]]
-}
-/** The topics under each heading: what you play first, then the rest. */
+const mostPlayed=(ids,profile)=>ids.toSorted((a,b)=>xpOf(profile,b)-xpOf(profile,a))
+/** What you have played, then the rest. For Saved and the short categories. */
 function sections(name,profile) {
-  const ids=name==='Saved'?topics.filter(id=>profile.saved?.includes(id)):groups.find(g=>g.title===name)?.ids??[]
-  if(name==='Saved')return ids.length?[['',ids]]:[]
-  const mine=ids.filter(id=>xpOf(profile,id)).sort((a,b)=>xpOf(profile,b)-xpOf(profile,a)).slice(0,6),used=new Set(mine)
-  const sets=(parts[name]??[]).map(([head,re])=>{ const some=ids.filter(id=>!used.has(id)&&re.test(id)); some.forEach(id=>used.add(id)); return [head,some] })
-  const rest=ids.filter(id=>!used.has(id))
-  return [['Carry on',mine],[sets.length?mine.length?'More topics':'General':mine.length?'All topics':'',rest],...sets].filter(([,list])=>list.length)
+  if(name==='Saved'){ const saved=topics.filter(id=>profile.saved?.includes(id)); return saved.length?[['',saved]]:[] }
+  const ids=groups.find(g=>g.title===name)?.ids??[],mine=mostPlayed(ids.filter(id=>xpOf(profile,id)),profile).slice(0,6)
+  return [['Carry On',mine],[mine.length?'All Topics':'',ids.filter(id=>!mine.includes(id))]].filter(([,list])=>list.length)
 }
 export function Category({profile,name}) {
-  const list=sections(name,profile)
+  const list=shelves[name]?shelved(name,groups.find(g=>g.title===name).ids,profile):sections(name,profile).map(([head,ids])=>({head,ids}))
   return <div className="cat">
-    <Close/>
+    <Close back="back"/>
     <main tabIndex="-1">
-      <header className="catHead" data-hero={'category:'+name}><div className="column"><h1>{name}</h1><Drawing html={shape(name)}/></div></header>
-      <div className="column catBody">{list.map(([head,ids])=><section key={head}>{head&&<h2>{head}</h2>}<TopicList ids={ids} profile={profile}/></section>)}
+      <header className="catHead" data-hero={'category:'+name}><div className="column"><h1>{titled(name)}</h1><Drawing html={shape(name)}/></div></header>
+      <div className="column catBody">{list.map(({head,look,ids})=>shelves[name]?<Shelf key={head} head={head} look={look} ids={ids} profile={profile}/>:<section key={head}>{head&&<h2>{head}</h2>}<TopicList ids={ids} profile={profile}/></section>)}
         {!list.length&&<Empty glyph="Bookmark" title="No saved topics yet">Open a topic, tap the options button and save it.</Empty>}</div>
     </main>
   </div>

@@ -1,5 +1,5 @@
 import React,{useState} from 'react'
-import {info,title,topics} from '../public/lobby.js'
+import {info,title,topics,titled} from '../public/lobby.js'
 import {level} from '../public/progress.js'
 import {looks,pack,unpack,progressTo,titleOf,MASCOTS} from '../public/looks.js'
 import {running} from '../public/daily.js'
@@ -105,6 +105,8 @@ export function Settings({profile,user,social,look}) {
       <Row action="rules" glyph="CircleHelp" name="How to play" aria-haspopup="dialog"/>
       <Row href="/privacy/" glyph="Lock" name="Privacy policy"/>
     </div>
+    {/* Wording required by TMDB's terms. */}
+    <p className="credit">Film and show posters from <a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
   </main></div>
 }
 
@@ -146,6 +148,6 @@ export function Welcome({profile,step=0,likes=[]}) {
   </main>
   return <div className="page list-page likes"><Close back="step:1"/><main tabIndex="-1">
     <h1>What do you like?</h1><p className="lead">Pick a few. We’ll suggest these first.</p>
-    <div className="catTiles">{families.map(n=><Action key={n} action={'like:'+n} className="catTile" style={painted(n)} aria-pressed={likes.includes(n)}><b>{n}</b><Drawing html={shape(n)}/><i><Symbol name="Check" size={18}/></i></Action>)}</div>
+    <div className="catTiles">{families.map(n=><Action key={n} action={'like:'+n} className="catTile" style={painted(n)} aria-pressed={likes.includes(n)}><b>{titled(n)}</b><Drawing html={shape(n)}/><i><Symbol name="Check" size={18}/></i></Action>)}</div>
   </main><Reach><Action action="step:3" className="pill primary">{likes.length?'Start playing':'Skip'}</Action></Reach></div>
 }
