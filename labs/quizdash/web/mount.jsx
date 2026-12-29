@@ -3,6 +3,7 @@ import {createRoot,hydrateRoot} from 'react-dom/client'
 import {flushSync} from 'react-dom'
 import {App,Scenery,blank} from './app'
 import {EditName} from './me'
+import {Gift} from './gift'
 import {AwardDetail,AccountPanel} from './account'
 import {glass} from './glass'
 import {PlacePicker} from './rankings'
@@ -22,7 +23,7 @@ export function start(root,scenery,submit,ready) {
 }
 
 // Small views inside dialogs.
-const views={EditName,AddFriend,AwardDetail,AccountPanel,PlacePicker,PlayerCard,ChallengeTopic,ChallengeWho,Setup,Together}
+const views={EditName,AddFriend,AwardDetail,AccountPanel,PlacePicker,PlayerCard,ChallengeTopic,ChallengeWho,Setup,Together,Gift}
 const mounted=new Map()
 export function mount(selector,name,props){
   const node=document.querySelector(selector)

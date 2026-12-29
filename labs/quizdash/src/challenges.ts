@@ -184,8 +184,9 @@ export class Challenges {
     return { turn, key: q.key, correct: isCorrect(q, pick), points: points(q, pick, done), time: pick?.time ?? null, done }
   }
 
-  /** Adds both players' points to the rankings, once, when the second one finishes. */
+  /** Counts the day for this player's streaks. Then adds both players' points to the rankings, once, when the second one finishes. */
   private async score(id: string, device: string, country?: string | null) {
+    try { await Friends.played(this.db, [device], this.now()) } catch (error) { console.error('Friend streaks:', error) }
     if (!this.rankings) return
     try {
       const { challenge, attempts } = await this.load(id)

@@ -34,6 +34,7 @@ export function Profile({profile,user,social}) {
         {about&&<p className="myAbout">{about}</p>}
         <div className="levelBar" role="img" aria-label={`Level ${lv.number}, ${lv.progress} of 100 XP`}><span>Level {lv.number}</span><Bar value={lv.progress}/><span>{lv.number+1}</span></div>
         <dl className="tally">{[[profile.history.length,'Matches'],[wins,'Wins'],[days,days===1?'Day in a row':'Days in a row'],[awards.length,awards.length===1?'Award':'Awards']].map(([n,name])=><div key={name}><dt>{name}</dt><dd>{n}</dd></div>)}</dl>
+        <Action action="ranks:all" className="keep plainly"><Symbol name="Trophy" size={26}/><span className="grow"><strong>Rankings</strong><small>Your city, country and the world</small></span><Symbol name="ChevronRight"/></Action>
         {!user&&<Action action="account" className="keep" aria-haspopup="dialog"><Symbol name="CloudUpload" size={26}/><span className="grow"><strong>Save your progress</strong><small>Sign in to keep it on every device</small></span><Symbol name="ChevronRight"/></Action>}
         <Section name="Awards" action="view:awards">{awards.length?<div className="shelf">{awards.slice(0,4).map(a=><Badge key={a.id+a.tier.xp} {...a}/>)}</div>:<p className="hint">Earn 15 XP in any topic for your first one.</p>}</Section>
         {best.length>0&&<Section name="Best topics">{best.slice(0,3).map(id=><TopicProgress key={id} id={id} xp={profile.stats[id].xp}/>)}</Section>}

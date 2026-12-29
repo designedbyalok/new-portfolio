@@ -25,6 +25,7 @@ Daily:turn(12,a=>`<rect x="92" y="2" width="16" height="40" rx="8" class="b" tra
 Mixed:p('M118 6L32 112h50l-14 82l100-118h-56z','b'),
 Challenges:p('M10 92L190 14l-42 172l-52-50z','a')+p('M190 14L96 136l-6 48l-22-62z','c'),
 Party:p('M12 188L64 62l76 76z','a')+p('M38 125l37 37l-24 10l-23-23zM56 82l62 62l-21 9L47 103z','c')+l('M104 92c-6-34 10-60 44-72M120 104c22-26 44-26 66-14','b',11)+o(96,34,13,'d')+o(168,54,11,'c')+o(176,132,13,'d')+star(142,66,18,'b'),
+Gift:r(34,98,132,86,'a',12)+r(86,98,28,86,'b')+'<g class="lid">'+p('M100 62C78 14 34 16 40 44C44 62 78 64 100 62zM100 62C122 14 166 16 160 44C156 62 122 64 100 62z','b')+p('M88 56C76 36 58 34 60 44C62 52 76 56 88 56zM112 56C124 36 142 34 140 44C138 52 124 56 112 56z','c')+r(22,62,156,42,'a',12)+r(86,62,28,42,'b')+r(34,102,132,7,'c')+'</g>',
 Rankings:p('M52 16h96v48c0 38-20 60-48 60s-48-22-48-60z','a')+l('M54 34H22c0 38 12 54 38 56M146 34h32c0 38-12 54-38 56','a',13)+r(88,116,24,38,'a')+r(54,152,92,34,'c',9)+star(100,66,28,'b'),
 Join:p('M26 44h148a12 12 0 0 1 12 12v24a20 20 0 0 0 0 40v24a12 12 0 0 1-12 12H26a12 12 0 0 1-12-12v-24a20 20 0 0 0 0-40V56a12 12 0 0 1 12-12z','a')+l('M126 62v14M126 93v14M126 124v14','c',9)+star(72,102,32,'b'),
 Saved:p('M44 12h112a12 12 0 0 1 12 12v164l-68-46l-68 46V24a12 12 0 0 1 12-12z','a')})
@@ -34,7 +35,7 @@ const svg=inside=>`<svg class="shape" viewBox="0 0 200 200" aria-hidden="true">$
 export const shape=name=>svg(shapes[name])
 // bg, ink on it, then the picture's light, accent and dark
 export const palette={
-Party:['#ff5c8a','#3d0018','#ffd7e3','#ffd23f','#7a0f3a'],Rankings:['#ffc928','#3b2600','#fff6dc','#ff6b3d','#7a4300'],Join:['#2fc27d','#00301b','#d9fbe8','#ffd23f','#0b5c38'],
+Gift:['#ff5a64','#3b0009','#fff','#ffd23f','#b81f3a'],Party:['#ff5c8a','#3d0018','#ffd7e3','#ffd23f','#7a0f3a'],Rankings:['#ffc928','#3b2600','#fff6dc','#ff6b3d','#7a4300'],Join:['#2fc27d','#00301b','#d9fbe8','#ffd23f','#0b5c38'],
 World:['#1f6bff','#fff','#9cc4ff','#ffd23f','#0b2f8a'],India:['#ff8f1f','#3a1700','#fff0d6','#ffc94d','#0e7a4c'],
 'TV shows':['#8f2b74','#fff','#ffb3dc','#ffd23f','#3d0a31'],Movies:['#d9232e','#fff','#ffd9c9','#ffd23f','#5a0610'],
 Music:['#ff7fb0','#4a0024','#ffd3e4','#ffd23f','#4a0024'],Gaming:['#4b3fe0','#fff','#c9c4ff','#ff7a59','#1c1470'],

@@ -31,6 +31,11 @@ const heads={
   'top-hat':()=>f('M62 50L56-14C80-22 120-22 144-14L138 50z','#23232e')+f('M60 28C84 36 116 36 140 28L138 50H62z','#e8432f')+e(100,52,66,11,'#15141a'),
   'graduation-cap':()=>f('M58 34h84v28c-24-12-60-12-84 0z','#15141a')+f('M100-8L186 24L100 54L14 24z','#2b2b3a')+s('M100 24L160 34V66','#ffd23f',5)+r(153,62,14,20,5,'#ffd23f'),
   crown:()=>f('M52 58L42 6L74 28L100-8L126 28L158 6L148 58C120 48 80 48 52 58z','#ffc21a')+o(100,34,7,'#e8432f')+o(70,40,5,'#1f6bff')+o(130,40,5,'#1f6bff')+o(42,5,6,'#ffe58a')+o(100,-9,6,'#ffe58a')+o(158,5,6,'#ffe58a')}
+Object.assign(heads,{
+  'party-hat':()=>f('M100-20L142 54C114 44 86 44 58 54z','#7a3be8')+f('M88 2L112 1L120 16L78 24zM70 34L125 26L134 42L62 48z','#ffd23f')+f('M58 54C86 44 114 44 142 54L140 62C114 54 86 54 60 62z','#ff5d8f')+ring(8,100,-16,s('M100-16V-27','#ff5d8f',7)),
+  beanie:()=>f('M42 62C42 20 66 4 100 4S158 20 158 62z','#1fbf90')+s('M72 18C64 30 62 42 62 56M100 10V54M128 18C136 30 138 42 138 56','#148a67',6)+r(34,48,132,24,12,'#f3f5fa')+o(100,0,15,'#f3f5fa'),
+  'chef-hat':()=>o(66,14,26,'#fff')+o(134,14,26,'#fff')+o(100,2,32,'#fff')+f('M58 18h84l-4 40C114 50 86 50 62 58z','#fff')+f('M62 42C86 34 114 34 138 42L137 60C114 52 86 52 63 60z','#d9dce8'),
+  propeller:()=>f('M46 62C46 26 68 10 100 10S154 26 154 62C120 50 80 50 46 62z','#e8432f')+f('M80 54C78 32 86 16 100 10C114 16 122 32 120 54C106 51 94 51 80 54z','#ffd23f')+s('M100 10V-6','#23232e',6)+e(76,-8,26,8,'#1d4fd8',8)+e(124,-8,26,8,'#1fbf90',-8)+o(100,-8,6,'#23232e')})
 const lens=(c,w=9)=>`<rect x="40" y="70" width="55" height="52" rx="19" fill="none" stroke="${c}" stroke-width="${w}"/><rect x="105" y="70" width="55" height="52" rx="19" fill="none" stroke="${c}" stroke-width="${w}"/>`+s('M95 90h10',c,w)+s('M38 88L30 84M162 88L170 84',c,w)
 const eyes={
   plain:()=>lens(ink),
@@ -38,6 +43,10 @@ const eyes={
   sunglasses:()=>f('M32 74H168V84C168 112 158 126 134 126C114 126 108 108 104 92H96C92 108 86 126 66 126C42 126 32 112 32 84z',ink)+s('M52 88L64 86M124 88L136 86','#ffffff90',7),
   goggles:()=>s('M34 96H22M166 96H178','#174a6c',16)+r(34,64,132,66,30,'#ffb400')+r(44,74,112,46,21,'#c4fff3')+[70,130].map(x=>o(x,98,13,ink)+o(x+4,93,4,'#fff')).join(''),
   'dive-mask':()=>s('M30 92H18M170 92H182',ink,14)+f('M34 78C34 66 44 60 56 60H144C156 60 166 66 166 78V104C166 124 152 132 138 132C122 132 116 112 100 112S78 132 62 132C48 132 34 124 34 104z','#e8432f')+f('M46 80C46 74 50 71 58 71H142C150 71 154 74 154 80V102C154 114 146 120 137 120C126 120 118 101 100 101S74 120 63 120C54 120 46 114 46 102z','#9fe4ff')+[70,130].map(x=>o(x,94,12,ink)+o(x+4,89,4,'#fff')).join('')}
+const both=g=>[68,132].map(g).join('')
+Object.assign(eyes,{
+  'star-glasses':()=>both(x=>`<path d="M${x} 58l11 23 26 3-19 18 5 25-23-12-23 12 5-25-19-18 26-3z" fill="#ffd23f" stroke="#ffd23f" stroke-width="9" stroke-linejoin="round"/>`+o(x,97,15,'#fff')+o(x,98,9,ink)+o(x+3,94,3,'#fff'))+s('M95 90h10','#ffd23f',9),
+  'heart-glasses':()=>both(x=>`<path d="M${x} 126C${x-46} 98 ${x-34} 66 ${x-14} 68C${x-6} 69 ${x} 78 ${x} 78S${x+6} 69 ${x+14} 68C${x+34} 66 ${x+46} 98 ${x} 126z" fill="#ff3d6e" stroke="#ff3d6e" stroke-width="7" stroke-linejoin="round"/>`+s(`M${x-18} 82l-3 7`,'#ffc2d2',6))+s('M94 84h12','#ff3d6e',8)})
 const sky=(c,...x)=>r(-20,-20,240,240,0,c)+x.join('')
 const town=(c,w)=>f('M-4 200V96h34V62h34v52h20V44h38v64h24V74h32v40h26v86z',c)+[[40,76],[40,96],[96,60],[96,80],[116,60],[116,80],[156,90],[156,108],[10,114],[180,128]].map(([x,y])=>r(x,y,9,11,2,w)).join('')
 const backs={
@@ -52,9 +61,14 @@ const backs={
   diwali:()=>sky('#7a1f5c',ring(12,40,46,s('M40 34V16','#ffd23f',5)),o(40,46,7,'#fff'),ring(12,162,40,s('M162 30V16','#ff8f1f',5)),o(162,40,6,'#fff')),
   fireworks:()=>sky('#15324f',ring(10,38,50,s('M38 38V18','#ff5d8f',6)),ring(10,164,44,s('M164 32V12','#1fc8b4',6)),ring(8,100,12,s('M100 4V-8','#ffd23f',5)))}
 
+Object.assign(backs,{
+  confetti:()=>sky('#ff8fb8',...[[16,26,20,'#ffd23f'],[52,10,60,'#7a3be8'],[96,22,10,'#fff'],[150,14,40,'#1fbf90'],[184,40,75,'#ffd23f'],[20,78,50,'#1fbf90'],[178,90,15,'#7a3be8'],[10,128,30,'#fff'],[190,136,60,'#fff'],[40,48,80,'#fff'],[164,58,5,'#fff']].map(([x,y,t,c])=>`<rect x="${x-9}" y="${y-5}" width="18" height="10" rx="3" fill="${c}" transform="rotate(${t} ${x} ${y})"/>`)),
+  candy:()=>sky('#c9f5ec',...[0,1,2,3,4,5,6].map(i=>s(`M${-60+i*52} 220L${60+i*52} -20`,'#7fe0cd',22))),
+  rainbow:()=>sky('#bfe6ff',...['#ff5d5d','#ff9a3d','#ffd23f','#3fcf86','#4d8dff','#8a55f0'].map((c,i)=>`<circle cx="100" cy="150" r="${138-i*12}" fill="${c}"/>`),o(100,150,66,'#bfe6ff'))})
+
 const dress=n=>{ const w=unpack(n),id=part=>looks[part][w[part]]?.id; return {bird:birds[w.mascot],crest:crests[w.mascot%2],head:id('head'),hat:looks.head[w.head]?.hat,eyes:id('eyes')??'plain',back:id('back')} }
 /** The colour around a bird: its backdrop's, or its own. */
-const around={spotlight:'#ffc93d',lagoon:'#6fe0d6',sunset:'#ff8a5c',skyline:'#9ccdf0','night-city':'#1c1470',sunrise:'#ffd9a0',galaxy:'#2a1467','shooting-star':'#23417f',diwali:'#7a1f5c',fireworks:'#15324f'}
+const around={spotlight:'#ffc93d',lagoon:'#6fe0d6',sunset:'#ff8a5c',skyline:'#9ccdf0','night-city':'#1c1470',sunrise:'#ffd9a0',galaxy:'#2a1467','shooting-star':'#23417f',diwali:'#7a1f5c',fireworks:'#15324f',confetti:'#ff8fb8',candy:'#c9f5ec',rainbow:'#bfe6ff'}
 const dark=['night-city','galaxy','shooting-star','diwali','fireworks']
 export const backdrop=n=>{ const {bird,back}=dress(n); return {'--bg1':around[back]??bird[3],'--ink':dark.includes(back)?'#ffffff':'#15141a'} }
 /** Head and shoulders. */
@@ -62,7 +76,7 @@ function bust({bird:[,fur,hood],crest,head,hat,eyes:worn}) {
   return f('M8 236C8 176 44 150 100 150S192 176 192 236z',hood)+s('M78 176V204M122 176V204','#ffffffb0',6)
     +(hat?'':crest(fur))+f('M100 38C144 38 172 70 172 108C172 148 142 172 100 172S28 148 28 108C28 70 56 38 100 38z',fur)
     +f('M34 118l-14 12l20 2zM166 118l14 12l-20 2z',fur)
-    +(['goggles','dive-mask','sunglasses'].includes(worn)?'':[68,132].map(x=>o(x,96,25,'#fff')+o(x+(x<100?5:-5),98,13,ink)+o(x+(x<100?10:0),92,4.5,'#fff')).join(''))
+    +(['goggles','dive-mask','sunglasses','star-glasses','heart-glasses'].includes(worn)?'':[68,132].map(x=>o(x,96,25,'#fff')+o(x+(x<100?5:-5),98,13,ink)+o(x+(x<100?10:0),92,4.5,'#fff')).join(''))
     +eyes[worn]()
     +f('M100 108C116 108 126 116 126 126C126 140 112 150 100 158C88 150 74 140 74 126C74 116 84 108 100 108z','#ff9a1f')+f('M80 132C92 138 108 138 120 132C114 144 106 152 100 158C94 152 86 144 80 132z','#d9660b')
     +(head?heads[head]():'')

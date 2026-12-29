@@ -37,7 +37,10 @@ test('every item has its picture, room to be numbered and a reachable goal', () 
       if (item.need?.category) expect(categories).toContain(item.need.category)
     }
   }
-  expect(Object.fromEntries(parts.map(p => [p, app[p]])) as any).toEqual(JSON.parse(JSON.stringify(looks)))
+  expect(Object.fromEntries(parts.map(p => [p, app[p]])) as any).toEqual(
+    // Gift items come after everything the app knows, so its numbers keep their meaning.
+    JSON.parse(JSON.stringify(Object.fromEntries(parts.map(p => [p, (looks[p] as any[]).filter(i => !i?.need?.gifts)])))))
+  for (const part of parts) expect((looks[part] as any[]).findLastIndex(i => !i?.need?.gifts)).toBe(app[part].length - 1)
 })
 
 test('items are earned by topic, category, all XP and days in a row', () => {

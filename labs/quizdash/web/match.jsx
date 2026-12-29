@@ -8,6 +8,7 @@ import {tiers} from '../public/awards.js'
 import {Symbol,Action,IconButton,Avatar,Title,Bar,Cover,Clue,Reach,Drawing,painted,topicLine} from './ui'
 import {shape} from './shapes'
 import {NewItems} from './dress'
+import {GoalsDone,ShieldNote} from './gift'
 import {QuestionInput} from './inputs'
 import {Badge} from './profile'
 import {MetRow} from './friends'
@@ -230,6 +231,8 @@ export function Earned({match,profile,topic,rounds,me}) {
       <span className="tallyRow"><Pips marks={rounds.map(q=>correct(q,me))}/><em>{match.correct} of {rounds.length}</em><Symbol name="ChevronRight" size={18}/></span>
     </Action>
     {match.days>1&&<DailyRun days={match.days}/>}
+    <ShieldNote news={match.shield}/>
+    <GoalsDone profile={profile} goals={match.goals}/>
     <NewItems items={match.items}/>
     {match.awards.length>0&&<div className="shelf">{match.awards.map(key=>{const [id,n]=key.split('.');return <Badge key={key} id={id} tier={tiers.find(t=>t.xp===+n)}/>})}</div>}
   </>
@@ -243,7 +246,7 @@ export function Scoreline({mine,them,name=them.name,flashes={}}) {
 /** One dot for each question. */
 export const Pips=({marks})=><span className="pips">{marks.map((right,i)=><i key={i} className={right?'yes':''} style={{animationDelay:.5+i*.07+'s'}}><Symbol name={right?'Check':'X'} size={13}/></i>)}</span>
 
-function Result({game,profile,met,flashes={}}) {
+function Result({game,profile,met,social,flashes={}}) {
   const {players,me,topic,size,closed,results}=game,them=players[1-me],mine=players[me],diff=mine.score-them.score
   const match=profile.history.find(m=>m.id===game.id)
   const close=(game.max??size)>size?10:1,[feeling,move]=birdEnding(diff)
@@ -252,7 +255,7 @@ function Result({game,profile,met,flashes={}}) {
       <LiveBird mood={feeling} move={move} whole/>
       <h1 className={diff>0?'won':''}>{diff>0?'You win!':diff===0?'It’s a draw':diff>=-close?'So close!':'You lost'}</h1>
       <Scoreline mine={mine} them={them} name={rival(them)} flashes={flashes}/>
-      {met?.id===game.id&&<MetRow met={met}/>}
+      {met?.id===game.id&&<MetRow met={met} social={social}/>}
       <Earned {...{match,profile,topic,me}} rounds={results}/>
       {!closed&&<Reactions on={profile.reactions}/>}
     </section>

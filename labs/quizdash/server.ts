@@ -40,6 +40,8 @@ export function serve(port = Number(process.env.PORT || 3220), secret = process.
   const friends = new Friends(db, ids.seal, ids.unseal)
   const arena = new Arena(bank, Date.now, recall, (topic, results) => {
     rankings.record(topic, results).catch(error => console.error('Match ranking:', error))
+  }, players => {
+    Friends.played(db, players).catch(error => console.error('Friend streaks:', error))
   })
   const challenges = new Challenges(db, bank, Date.now, rankings, ids)
   const daily = new DailyQuiz(db, bank, rankings)

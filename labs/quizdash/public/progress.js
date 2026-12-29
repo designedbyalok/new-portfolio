@@ -116,6 +116,12 @@ export function record(profile, played) {
   profile.history = [match,...profile.history].slice(0,50)
   return match
 }
+/** XP that didn't come from an answer. */
+export function bonus(profile, topic, xp) {
+  const stats = profile.stats[topic] ??= {xp:0,total:0,correct:0}
+  for (const tier of tiers) if (stats.xp<tier.xp && stats.xp+xp>=tier.xp) (profile.earned ??= {})[topic+'.'+tier.xp] = Date.now()
+  stats.xp += xp
+}
 /** XP for a finished challenge: 10 for each correct answer, times the daily run, once per challenge. */
 export function award(profile, id, results) {
   profile.awarded ??= []
@@ -133,4 +139,5 @@ export function award(profile, id, results) {
     for (const tier of tiers) if (stats.xp<tier.xp && stats.xp+xp>=tier.xp) (profile.earned ??= {})[topic+'.'+tier.xp] = Date.now()
     stats.xp += xp
   }
+  return true
 }

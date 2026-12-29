@@ -39,7 +39,7 @@ A party is a room for 2 to 8 people with one code. The host starts each game and
 
 ## Friends, blocks and reports
 
-`src/friends.ts` keeps usernames, friends, blocks and reports in D1. It needs `migrations/0009_friends.sql`, which must be applied before the Worker is deployed. Section 8 of `PROTOCOL.md` describes the endpoints. Other players are named by an encrypted id from `src/ids.ts`, never by the id their data is stored under.
+`src/friends.ts` keeps usernames, friends, blocks and reports in D1. It needs `migrations/0009_friends.sql` and, for friend streaks, `0010` to `0012`, which must be applied before the Worker is deployed. Section 8 of `PROTOCOL.md` describes the endpoints. Other players are named by an encrypted id from `src/ids.ts`, never by the id their data is stored under.
 
 Read the reports players send with `bun scripts/reports.ts`, or `bun scripts/reports.ts --days 7`. It needs a signed-in wrangler, and the output contains private player ids. Reports are deleted after a year.
 

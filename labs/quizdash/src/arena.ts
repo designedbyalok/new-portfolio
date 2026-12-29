@@ -50,6 +50,8 @@ type Player = {
 const barred = (a: Client, b?: { device?: string, barred?: string[] }) => !!(a.device && b?.device && (a.barred?.includes(b.device) || b.barred?.includes(a.device)))
 /** Told about every finished match between two people that used the current scoring. */
 export type Finished = (topic: string, results: { player?: string, country?: string, name: string, avatar: number, points: number }[]) => void
+/** Told who finished any game, practice included. */
+export type Played = (players: string[]) => void
 type Round = Dealt & { picks: (Pick | null)[], winner: number, points?: number[] }
 interface Room {
   id: string
@@ -84,7 +86,7 @@ export class Arena {
   rooms = new Map<string, Room>()
   /** Question fetches in flight. */
   pending = new Set<Promise<void>>()
-  constructor(private bank: Bank, private now = Date.now, private recall = new Recall(), private finished?: Finished) {}
+  constructor(private bank: Bank, private now = Date.now, private recall = new Recall(), private finished?: Finished, private played?: Played) {}
 
   /** Resolves once no fetch is in flight. */
   async settled() {
@@ -446,6 +448,7 @@ export class Arena {
 
   private report(room: Room) {
     const players = room.players.filter(p => !p.left), devices = players.flatMap(p => p.device ?? [])
+    if (devices.length) this.played?.(devices)
     // Practice is not ranked, and neither is playing yourself in two windows.
     if (players.some(p => p.bot) || !this.scored(room) || new Set(devices).size < devices.length) return
     this.finished?.(room.topic, players.map(p => ({ player: p.device, country: p.country, name: p.name, avatar: p.avatar, points: p.score })))

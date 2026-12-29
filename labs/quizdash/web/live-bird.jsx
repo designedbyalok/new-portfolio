@@ -14,8 +14,8 @@ export function birdMood({phase,answered,right,timedOut,streak,first}) {
 }
 /** How it takes the final score. */
 export const birdEnding=diff=>diff>0?['happy','dance']:diff<0?['sad']:['cool','wave']
-/** Your bird, reacting to the match. Shows nothing until it is ready, and nothing at all if it can't load. `whole` shows it from head to shoes at any size. 'tall' leaves room to jump, and stands still instead of staying away when motion is reduced. */
-export function LiveBird({mood,move,turn,whole}) {
+/** Your bird, reacting to the match. Shows nothing until it is ready, and nothing at all if it can't load. `whole` shows it from head to shoes at any size. `walk` strolls on the spot. 'tall' leaves room to jump, and stands still instead of staying away when motion is reduced. */
+export function LiveBird({mood,move,turn,whole,walk}) {
   const box=useRef(null),[bird,setBird]=useState(null)
   useEffect(()=>{
     let gone=false,mine,watch
@@ -33,12 +33,13 @@ export function LiveBird({mood,move,turn,whole}) {
       b.start()
       setBird(b)
     }).catch(()=>{})
-    return ()=>{ gone=true; watch?.disconnect(); mine?.stop(); mine?.canvas.remove() }
+    return ()=>{ gone=true; watch?.disconnect(); mine?.stop(); mine?.walk(false); mine?.canvas.remove() }
   },[])
   useEffect(()=>{
     if(!bird)return
     bird.feel(mood)
     if(move&&!still())bird.play(move)
   },[bird,mood,move,turn])
+  useEffect(()=>{ bird?.walk(!!walk&&!still()) },[bird,walk])
   return <div ref={box} className={'liveBird'+(bird?' ready':'')} aria-hidden="true"/>
 }

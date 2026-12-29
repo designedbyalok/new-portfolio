@@ -13,7 +13,8 @@ export const parts = ['head','eyes','back','title']
 
 // `at` places a picture on the round avatar: center x, center y and width in percent, then degrees of tilt.
 // A `hat` sits on the hair, so Dash is drawn without the part that would stick out above it.
-// `need` is what earns an item: XP in all topics, in one category or in one topic, or days in a row.
+// `need` is what earns an item: XP in all topics, in one category or in one topic, days in a row, or gifts opened.
+// Gifts come from the daily goals (public/goals.js). Their items are only on the web so far, so they stay out of the app's copy.
 // Without `need` everyone has it.
 export const looks = {
   head:[
@@ -26,14 +27,20 @@ export const looks = {
     {id:'helmet', name:'Player helmet', code:'1fa96', at:[51,20,60,0], hat:true, need:{xp:300,category:'Gaming'}},
     {id:'top-hat', name:'Top hat', code:'1f3a9', at:[50,17,47,-5], hat:true, need:{xp:400,category:'Movies'}},
     {id:'graduation-cap', name:'Graduation cap', code:'1f393', at:[50,20,54,0], hat:true, need:{xp:600,category:'Science'}},
-    {id:'crown', name:'Crown', code:'1f451', at:[50,18,43,0], hat:true, need:{xp:3000}}
+    {id:'crown', name:'Crown', code:'1f451', at:[50,18,43,0], hat:true, need:{xp:3000}},
+    {id:'party-hat', name:'Party hat', hat:true, need:{gifts:1}},
+    {id:'beanie', name:'Bobble hat', hat:true, need:{gifts:7}},
+    {id:'chef-hat', name:'Chef’s hat', hat:true, need:{gifts:18}},
+    {id:'propeller', name:'Propeller cap', hat:true, need:{gifts:34}}
   ],
   eyes:[
     null,
     {id:'glasses', name:'Glasses', code:'1f453', at:[50,54,66,0]},
     {id:'sunglasses', name:'Sunglasses', code:'1f576', at:[50,54,70,0], need:{days:3}},
     {id:'goggles', name:'Lab goggles', code:'1f97d', at:[50,54,74,0], need:{xp:200,category:'Science'}},
-    {id:'dive-mask', name:'Dive mask', code:'1f93f', at:[52,52,72,0], need:{xp:300,category:'World'}}
+    {id:'dive-mask', name:'Dive mask', code:'1f93f', at:[52,52,72,0], need:{xp:300,category:'World'}},
+    {id:'star-glasses', name:'Star glasses', need:{gifts:3}},
+    {id:'heart-glasses', name:'Heart glasses', need:{gifts:14}}
   ],
   // A background is two colors, or a picture that fills the circle.
   back:[
@@ -47,7 +54,10 @@ export const looks = {
     {id:'galaxy', name:'Galaxy', code:'1f30c', need:{xp:200,topic:'space'}},
     {id:'shooting-star', name:'Shooting star', code:'1f320', need:{xp:1000}},
     {id:'diwali', name:'Diwali sparkler', code:'1f387', need:{xp:600,category:'India'}},
-    {id:'fireworks', name:'Fireworks', code:'1f386', need:{days:7}}
+    {id:'fireworks', name:'Fireworks', code:'1f386', need:{days:7}},
+    {id:'confetti', name:'Confetti', need:{gifts:2}},
+    {id:'candy', name:'Candy stripes', need:{gifts:10}},
+    {id:'rainbow', name:'Rainbow', need:{gifts:28}}
   ],
   title:[
     null,
@@ -74,7 +84,10 @@ export const looks = {
     {id:'trendsetter', name:'Trendsetter', need:{xp:400,category:'Lifestyle'}},
     {id:'the-boss', name:'The boss', need:{xp:400,category:'Business'}},
     {id:'poll-expert', name:'Poll expert', need:{xp:400,category:'Politics'}},
-    {id:'class-clown', name:'Class clown', need:{xp:300,category:'Comedy'}}
+    {id:'class-clown', name:'Class clown', need:{xp:300,category:'Comedy'}},
+    {id:'early-bird', name:'Early bird', need:{gifts:5}},
+    {id:'regular', name:'The regular', need:{gifts:23}},
+    {id:'goal-getter', name:'Goal getter', need:{gifts:40}}
   ]
 }
 /** Where the mascots' eyes sit, as a shift in percent for whatever covers them. */
@@ -115,10 +128,13 @@ export function layers(avatar) {
   return {colors:back?.colors, back:back?.code&&`art/look-${back.id}.webp`, body:`art/dash${side}${head?.hat?'-hat':''}.webp`,
     worn:[eyes&&{src:`art/look-${eyes.id}.webp`,at:[x,y+eyeLevel[side],w,tilt]}, head&&{src:`art/look-${head.id}.webp`,at:head.at}].filter(Boolean)}
 }
+/** How many gifts a player has opened, up to the last one that holds an item. */
+export const gifts = ({earned}={}) => Object.keys(earned??{}).filter(key=>key.startsWith('gift.')).length
 /** How far a player is toward an item, as {have, need, done}. `categoryOf` gives a topic's category. */
 export function progressTo(item,{stats={},earned={},daily}={},categoryOf) {
   const {need} = item??{}
   if(!need) return {have:0,need:0,done:true}
+  if(need.gifts) { const have=Math.min(need.gifts,gifts({earned})); return {have,need:need.gifts,done:have===need.gifts} }
   if(need.days) {
     const done = !!earned['days.'+need.days]
     return {have:done?need.days:Math.min(need.days,daily?.count??0),need:need.days,done:done||(daily?.count??0)>=need.days}

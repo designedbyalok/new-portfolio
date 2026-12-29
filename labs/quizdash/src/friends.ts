@@ -17,7 +17,10 @@ const GUEST_DAYS = 45
 
 /** What someone is to the player who is looking. `asked`: you asked them. `asking`: they asked you. */
 export type Relation = 'you' | 'none' | 'asked' | 'asking' | 'friend' | 'blocked'
-type Profile = { player: string, username: string | null, code: string, seen: number }
+type Profile = { player: string, username: string | null, code: string, seen: number, played: string | null }
+/** Days in a row both played, and who has played today. */
+export type Streak = { days: number, you: boolean, them: boolean }
+type Kept = { streak: number | null, streak_day: string | null, played: string | null }
 type Card = { player: string, name: string | null, avatar: number | null, username: string | null }
 
 export class FriendError extends Error {
@@ -56,17 +59,43 @@ export class Friends {
     return { pid: await this.seal(c.player), name: c.name ?? 'Player', avatar: c.avatar ?? 0, username: c.username }
   }
 
+  /** A run stands until a whole day passes without both of them. */
+  private kept(row: Kept | null, mine: string | null | undefined): Streak | null {
+    const now = this.now(), today = dayOf(now)
+    if (!row?.streak || !row.streak_day || row.streak_day < dayOf(now - DAY)) return null
+    return { days: row.streak, you: mine === today, them: row.played === today }
+  }
+
+  /**
+   * Notes that these players finished a game today, and adds a day with every friend who also has.
+   * Any number of games in a day counts once.
+   */
+  static async played(db: Db, players: string[], now = Date.now()) {
+    const day = dayOf(now)
+    await db.batch([...new Set(players)].flatMap((player): Statement[] => [
+      ['UPDATE profiles SET played = ?2 WHERE player = ?1 AND (played IS NULL OR played < ?2)', player, day],
+      Friends.together(player, now)
+    ]))
+  }
+  private static together(player: string, now: number): Statement {
+    const friends = `SELECT a.friend FROM friends a JOIN friends b ON b.player = a.friend AND b.friend = a.player
+      JOIN profiles p ON p.player = a.friend WHERE a.player = ?1 AND p.played = ?2`
+    return [`UPDATE friends SET streak = CASE WHEN streak_day = ?3 THEN streak + 1 ELSE 1 END, streak_day = ?2
+      WHERE (streak_day IS NULL OR streak_day < ?2) AND EXISTS (SELECT 1 FROM profiles WHERE player = ?1 AND played = ?2)
+        AND ((player = ?1 AND friend IN (${friends})) OR (friend = ?1 AND player IN (${friends})))`, player, dayOf(now), dayOf(now - DAY)]
+  }
+
   async list(player: string) {
     // Only read here, so looking for requests costs no write. POST /link makes the first link.
     const me = await this.db.first<Profile>('SELECT * FROM profiles WHERE player = ?', player)
     const card = 'f.other AS player, p.name, p.avatar, u.username'
     const join = 'LEFT JOIN players p ON p.player = f.other LEFT JOIN profiles u ON u.player = f.other'
     const [rows, blocked] = await Promise.all([
-      this.db.all<Card & { mine: number, theirs: number, points: number | null }>(
-        `SELECT ${card}, MAX(f.mine) AS mine, MAX(f.theirs) AS theirs,
+      this.db.all<Card & Kept & { mine: number, theirs: number, points: number | null }>(
+        `SELECT ${card}, MAX(f.mine) AS mine, MAX(f.theirs) AS theirs, MAX(f.streak) AS streak, MAX(f.streak_day) AS streak_day, u.played,
            CASE WHEN p.hidden THEN NULL ELSE COALESCE(s.points, 0) END AS points
-         FROM (SELECT friend AS other, 1 AS mine, 0 AS theirs FROM friends WHERE player = ?1
-           UNION ALL SELECT player, 0, 1 FROM friends WHERE friend = ?1) f
+         FROM (SELECT friend AS other, 1 AS mine, 0 AS theirs, streak, streak_day FROM friends WHERE player = ?1
+           UNION ALL SELECT player, 0, 1, streak, streak_day FROM friends WHERE friend = ?1) f
          ${join} LEFT JOIN scores s ON s.player = f.other AND s.topic = 'all' AND s.period = ?2
          GROUP BY f.other ORDER BY p.name COLLATE NOCASE`, player, 'w:' + weekOf(dayOf(this.now()))),
       this.db.all<Card>(`SELECT ${card} FROM (SELECT blocked AS other FROM blocks WHERE player = ?) f ${join} ORDER BY p.name COLLATE NOCASE`, player)
@@ -75,7 +104,7 @@ export class Friends {
     const friends = rows.filter(r => r.mine && r.theirs)
     return {
       username: me?.username ?? null, code: me?.code ?? null,
-      friends: (await cards(friends)).map((c, i) => ({ ...c, points: friends[i].points })),
+      friends: (await cards(friends)).map((c, i) => ({ ...c, points: friends[i].points, streak: this.kept(friends[i], me?.played) })),
       asking: await cards(rows.filter(r => !r.mine)),
       asked: await cards(rows.filter(r => !r.theirs)),
       blocked: await cards(blocked)
@@ -121,7 +150,11 @@ export class Friends {
     const row = await this.db.first<Card>(
       `SELECT ?1 AS player, (SELECT name FROM players WHERE player = ?1) AS name, (SELECT avatar FROM players WHERE player = ?1) AS avatar,
         (SELECT username FROM profiles WHERE player = ?1) AS username`, other)
-    return { ...await this.card(row!), relation: await this.relation(player, other) }
+    const relation = await this.relation(player, other), card = { ...await this.card(row!), relation }
+    if (relation !== 'friend') return card
+    const both = await this.db.first<Kept & { mine: string | null }>(`SELECT streak, streak_day, (SELECT played FROM profiles WHERE player = ?2) AS played,
+      (SELECT played FROM profiles WHERE player = ?1) AS mine FROM friends WHERE player = ?1 AND friend = ?2`, player, other)
+    return { ...card, streak: this.kept(both, both?.mine) }
   }
 
   /** Finds a player by sealed id, username or friend link. */
@@ -168,7 +201,8 @@ export class Friends {
       if ((await count(other)).friends >= MAX_FRIENDS) throw new FriendError(409, 'limit', 'Their friends list is full.')
       await this.db.batch([
         ['INSERT OR IGNORE INTO friends (player, friend, created_at) VALUES (?, ?, ?)', player, other, now],
-        ['INSERT OR IGNORE INTO friends (player, friend, created_at) VALUES (?, ?, ?)', other, player, now]
+        ['INSERT OR IGNORE INTO friends (player, friend, created_at) VALUES (?, ?, ?)', other, player, now],
+        Friends.together(player, now)
       ])
     } else {
       if (before === 'none' && mine.asked >= MAX_ASKED) throw new FriendError(429, 'limit', 'You have a lot of requests waiting. Cancel some first.')
@@ -253,6 +287,7 @@ export class Friends {
     const [from, to] = await Promise.all([guest, account].map(p => db.first<Profile>('SELECT * FROM profiles WHERE player = ?', p)))
     const move = (table: string, column: string): Statement => [`UPDATE OR IGNORE ${table} SET ${column} = ? WHERE ${column} = ?`, account, guest]
     await db.batch([
+      ["UPDATE profiles SET played = ?2 WHERE player = ?1 AND ?2 > COALESCE(played, '')", account, from?.played ?? ''],
       // An account that already has a profile keeps its own link, and its username if it has one.
       move('profiles', 'player'),
       ['DELETE FROM profiles WHERE player = ?', guest],

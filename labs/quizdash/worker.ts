@@ -115,6 +115,8 @@ export class QuizArena extends DurableObject<Env> {
     if (!this.env.DB) return
     // A ranking that cannot be saved, such as after a spent daily limit, never affects the match.
     this.ctx.waitUntil(new Rankings(d1(this.env.DB)).record(topic, results).catch(error => console.error('Match ranking:', error)))
+  }, players => {
+    if (this.env.DB) this.ctx.waitUntil(Friends.played(d1(this.env.DB), players).catch(error => console.error('Friend streaks:', error)))
   })
   devices = deviceSockets(DEVICE_SOCKETS)
   clock?: ReturnType<typeof setInterval>

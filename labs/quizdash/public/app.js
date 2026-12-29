@@ -9,14 +9,15 @@ import {backdrop} from '../web/bird-art.js'
 import {tiers} from './awards.js'
 import {user,restore,authenticate,logout,push} from '../web/sync.js'
 import {asset,info,topics,groups,title,icon,esc,btn,control,tone,AVATARS} from './lobby.js'
-import {looks,MASCOTS,pack,progressTo,recolor,unlocked} from './looks.js'
+import {looks,MASCOTS,pack,progressTo,recolor,unlocked,unpack} from './looks.js'
 import {categoryOf} from '../web/dress.jsx'
 import {unlock,chime} from './audio.js'
 import {reactions} from './reactions.js'
 import {read,save,record,award,seenFor,headToHead} from './progress.js'
+import {track,openGift} from './goals.js'
 import {createDuel,listChallenges} from '../web/duel.js'
 import {api,hasDevice,tokenSoon} from '../web/session.js'
-import {quizDay} from './daily.js'
+import {quizDay,shieldNews} from './daily.js'
 
 const $ = selector => document.querySelector(selector)
 const root = $('#root'), sheet = $('#sheet')
@@ -105,7 +106,7 @@ function show(view,scroll=0) {
   }
   if(view.name==='challenges') loadChallenges()
   if(view.name==='rankings') loadBoard()
-  if(['friends','profile','settings'].includes(view.name)) loadFriends()
+  if(['friends','profile','settings'].includes(view.name)) loadFriends(view.name==='friends')
   if(view.name==='home') { S.quiz = quizToday(); S.today = quizDay(); S.way = 0 }
   // Going in, the new screen's picture travels. Coming back out, the old one's does.
   const deep = v => ['home','topics','friends'].includes(v.name)?0:v.name==='category'?1:2, inner = deep(view)>=deep(from)?view:from
@@ -196,11 +197,11 @@ async function setPlace(body) {
 // ---------- Friends ----------
 
 /** Friends and requests. On the Friends page this also makes the player's link the first time. */
-async function loadFriends() {
-  if(!hasDevice() && S.view.name!=='friends') return
+async function loadFriends(open=S.view.name==='friends') {
+  if(!hasDevice() && !open) return
   try {
     const social = await api('GET','friends')
-    if(!social.code && S.view.name==='friends') Object.assign(social,await api('POST','friends/link',me()))
+    if(!social.code && open) Object.assign(social,await api('POST','friends/link',me()))
     S.social = social
   } catch { S.social ??= null }
   draw()
@@ -251,11 +252,15 @@ function modal(label,body,cls='') {
   sheet.scrollTop = 0
 }
 const drawSetup = () => { if($('#setupBox')) mount('#setupBox','Setup',{id:S.view.id,size:S.size,difficulty:S.difficulty,profile:S.profile,details:S.details?.[S.view.id]}) }
-/** Notes what a finished game added to the wardrobe. */
-function earning(play) {
-  const had = new Set(unlocked(S.profile,categoryOf))
-  const result = play()
-  return {result, items:unlocked(S.profile,categoryOf).filter(key=>!had.has(key))}
+/** Notes what a finished game added to the wardrobe, and which of today's goals it finished. */
+function earning(play,game) {
+  const run = S.profile.daily
+  const had = new Set(unlocked(S.profile,categoryOf)), fresh = game?.topic && !S.profile.stats[game.topic]?.total
+  const result = play(), goals = game && result ? track(S.profile,{...game,fresh,...(result.players&&{won:result.players[result.me].score>result.players[1-result.me].score})},categoryOf) : []
+  if(goals.length && S.profile.ready) S.pick = 'gift'
+  // The server counts the day for streaks with friends as the game ends, so ask just after.
+  if(game && result) setTimeout(()=>loadFriends(false),1200)
+  return {result, goals, shield:game&&result?shieldNews(run,S.profile.daily):undefined, items:unlocked(S.profile,categoryOf).filter(key=>!had.has(key))}
 }
 function join(code='',key='mixed',count=7,party) {
   modal(party?'Join the party':'Join a friend',`<form id="join" data-topic="${code && key!=='mixed'?esc(key):''}">
@@ -282,7 +287,7 @@ function rules() {
   <article><h3>Bring a party</h3>Two to eight people can share a room and play the same questions together. With four, you can also play 2 against 2: a team’s score is both players’ points added up.</article>
   <article><h3>Be right, and be quick</h3>You get ten seconds and one try per question. A correct answer scores 20 points in the first second, then one less each second, down to 11. The last question counts double. On a keyboard, use 1–4 or A–D. In estimates, a guess close to the answer is correct. In ordering rounds, tap the items in order.</article>
   <article><h3>Level up</h3>Every correct answer earns 10 XP for its topic, plus 5 if you were faster. Every 100 XP is a new level. Finish the match to keep your XP.</article>
-  <article><h3>Play every day</h3>Finish a game on days in a row to multiply your XP: 1.2× on day two, up to 2× from day six.</article>
+  <article><h3>Play every day</h3>Finish a game on days in a row to multiply your XP: 1.2× on day two, up to 2× from day six. A shield covers a day you miss. Everyone starts with one, and every 7 days in a row earns another, up to 2.</article>
   <article><h3>Dress up Dash</h3>Your XP and days in a row unlock hats, glasses, backgrounds and titles. Find them under Your Dash in your profile.</article>
   <article><h3>Climb the rankings</h3>Points from live matches, finished challenges and the Daily Quiz count in your city, state, country and the world. A new week starts every Monday.</article>
   <article><h3>Challenges</h3>No one around? Send a challenge. You both answer the same questions at different times.</article>${btn('close','Got it','pill primary')}`,'review')
@@ -414,8 +419,8 @@ function open(request,token) {
         sheet.close()
         if(party) S.met = null; else meet(next)
         S.profile = read()
-        const {result,items} = earning(()=>record(S.profile,next))
-        if(result) result.items = items
+        const {result,items,goals,shield} = earning(()=>record(S.profile,next),{marks:next.results.map(q=>correct(q,next.me)),topic:info[next.topic]?next.topic:null,last:next.results.at(-1)?.topic})
+        if(result) Object.assign(result,{items,goals,shield})
         persist()
         const two = headToHead(next), mine = two.players[two.me].score, theirs = two.players[1-two.me].score
         sound(items.length||result?.awards.length||result?.upgrades.length?'level':mine>theirs?'win':'end')
@@ -488,12 +493,17 @@ function startDuel(launch) {
     S.quiz = {day,score}
     try { localStorage.setItem('quizdash.quiz',JSON.stringify(S.quiz)) } catch {}
   }}
+  S.goals = []
+  S.shield = null
   duel = createDuel(launch,{
     name:displayName(), avatar:S.profile.avatar, sound,
     seen:launch.topic ? seenFor(S.profile,launch.topic) : undefined,
     award(id,results) {
       S.profile = read()
-      const {items} = earning(()=>award(S.profile,id,results))
+      const topic = results.every(q=>q.topic===results[0].topic) ? results[0]?.topic : null
+      const {items,goals,shield} = earning(()=>award(S.profile,id,results),{marks:results.map(q=>q.correct),topic,last:results.at(-1)?.topic})
+      S.goals = goals
+      S.shield = shield
       persist()
       if(items.length) toast('New for Dash: '+items.map(key=>{const [part,i]=key.split('.');return looks[part][i].name}).join(', '))
     },
@@ -558,8 +568,6 @@ const actions = {
   search() { if(S.view.name!=='topics') go({name:'topics'}); $('#q').focus() },
   view:name=>go({name}),
   ranks(topic) { S.board = {...S.board,topic,data:null}; go({name:'rankings'}) },
-  scope:scope=>pickBoard({scope}),
-  period:period=>pickBoard({period}),
   reloadBoard:()=>loadBoard(),
   confirmPlace() { setPlace({place:S.board.place.suggested,hidden:false}).catch(e=>toast(e.message)) },
   showMe() { setPlace({hidden:false}).catch(e=>toast(e.message)) },
@@ -568,7 +576,7 @@ const actions = {
     const {place} = S.board
     if(!place) return toast('Rankings didn’t load. Try again.')
     modal('Your place','<div id="placeBox"></div>')
-    mount('#placeBox','PlacePicker',{place,async save(at,hidden) {
+    mount('#placeBox','PlacePicker',{place,me:{name:displayName(),avatar:S.profile.avatar},async save(at,hidden) {
       await setPlace({place:at,hidden})
       sheet.close()
       toast(hidden?'You’re hidden from rankings':'Place saved')
@@ -579,6 +587,8 @@ const actions = {
   decline(pid) { quietly(befriend('/remove',{pid})) },
   unblock(pid) { quietly(befriend('/unblock',{pid}).then(p=>toast(p.name+' is unblocked'))) },
   reloadFriends() { S.social=undefined; draw(); loadFriends() },
+  /** The best players anywhere, ever. */
+  leaders() { S.board = {...S.board,scope:'world',period:'all',topic:'all',data:null}; go({name:'rankings'}) },
   ranksFriends() { S.board = {...S.board,scope:'friends',topic:'all',data:null}; go({name:'rankings'}) },
   shareFriend() { share('Be my friend on Quizdash, then play me.',new URL('/?friend='+S.social.code,inviteOrigin).href,'Quizdash') },
   newFriendLink:()=>modal('Replace your friend link?',`<p>The link you shared before stops working. Your friends stay.</p><div class="stack">${btn('close','Cancel','pill primary')}${btn('friendLinkConfirmed','Replace link','pill glass')}</div>`,'ask'),
@@ -604,6 +614,27 @@ const actions = {
     leave()
   },
   dress:part=>actions.bird(part),
+  gift() {
+    modal('','<div id="giftBox"></div>','giftSheet')
+    mount('#giftBox','Gift',{avatar:S.profile.avatar,open() {
+      S.profile = read()
+      const {result,items} = earning(()=>openGift(S.profile))
+      if(!result) return null
+      persist()
+      sound('level')
+      draw()
+      return {...result,item:items[0],profile:S.profile}
+    }})
+  },
+  /** Puts on one item, like 'head.10', wherever you are. */
+  putOn(key) {
+    const [part,i] = key.split('.')
+    S.profile = {...S.profile,avatar:pack({...unpack(S.profile.avatar),[part]:+i})}
+    persist()
+    sheet.close()
+    sound('ready')
+    draw()
+  },
   part(part) { S.part=part; draw() },
   try(n) { S.trying=+n; draw(); $('.rail [aria-checked=true]')?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'}) },
   shuffleBird() {
@@ -770,9 +801,12 @@ document.addEventListener('click',e=>{
 })
 // Answers aren't data-do buttons, but the first press anywhere should still unlock sound.
 document.addEventListener('pointerdown',unlock,{once:true})
+// Read on the way down: React puts a controlled menu back to its old value before the event comes up.
 document.addEventListener('change',e=>{
   if(e.target.id==='rankTopic') pickBoard({topic:e.target.value})
-})
+  if(e.target.id==='rankScope') pickBoard({scope:e.target.value})
+  if(e.target.id==='rankPeriod') pickBoard({period:e.target.value})
+},true)
 document.addEventListener('submit',e=>{
   if(e.target.id!=='findFriend') return
   e.preventDefault()

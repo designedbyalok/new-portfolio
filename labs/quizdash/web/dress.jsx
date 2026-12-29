@@ -8,6 +8,7 @@ export const categoryOf = id => info[id]?.category
 /** What earns an item, in a few words. */
 export function rule({need}) {
   if(!need) return 'Yours from the start'
+  if(need.gifts) return `Open ${need.gifts} ${need.gifts===1?'gift':'gifts'} from daily goals`
   if(need.days) return `Play ${need.days} days in a row`
   return `Earn ${need.xp.toLocaleString()} XP ${need.topic?'in '+title(need.topic):need.category?'in '+need.category:'across all topics'}`
 }

@@ -4,6 +4,7 @@ import { tidy } from '../public/looks.js'
 import { ChallengeError, GRACE_MS, QUESTION_MS, readBody, type Db } from './challenges'
 import type { Bank } from './question-bank'
 import { ALL_KINDS, isCorrect, maxPoints, points, questionHash, readPick, visible, type Dealt, type Pick } from './questions'
+import { Friends } from './friends'
 import { dayEnds, dayOf, type Rankings } from './rankings'
 
 export const DAILY_SIZE = 7
@@ -114,6 +115,8 @@ export class DailyQuiz {
       // The quiz is finished either way, so a ranking failure must not lose the player's result.
       try { await this.rankings.record('daily', [{ player: play.player, name: play.name, avatar: play.avatar, points: total!, country }], play.day) }
       catch (error) { console.error('Daily Quiz ranking:', error) }
+      try { await Friends.played(this.db, [play.player], this.now()) }
+      catch (error) { console.error('Friend streaks:', error) }
     }
     return changes > 0
   }

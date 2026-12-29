@@ -12,7 +12,7 @@ import {Profile,BirdEditor,Settings,Welcome} from './me'
 
 /** What a new visitor sees. The home page is prerendered from exactly this. */
 export const blank = () => ({
-  view:{name:'home'}, size:7, difficulty:'climb', turns:0, details:null, quiz:null, board:{scope:'country',period:'week',topic:'all'},
+  view:{name:'home'}, size:7, difficulty:'climb', turns:0, details:null, quiz:null, board:{scope:'world',period:'week',topic:'all'},
   profile:{name:'',avatar:0,sound:true,reactions:true,saved:[],earned:{},stats:{},history:[],seen:{}}
 })
 /** The screens in your own bird's colours, and which bird that is. */
@@ -29,7 +29,7 @@ export function tint(s) {
   // A mixed match takes the colour of each question.
   if(inMatch(s))return familyOf(s.game?.question?.topic??s.game?.topic??s.topic)
   const {name,id}=s.view
-  return name==='home'?picked(s).family:name==='topic'?familyOf(id):name==='category'?id:name==='welcome'&&!s.step?'Mixed':null
+  return name==='home'?picked(s).family:name==='topic'?familyOf(id):name==='category'?id:name==='rankings'?'Rankings':name==='welcome'&&!s.step?'Mixed':null
 }
 export const inMatch = s => !!(s.duel||s.game||s.connecting)
 

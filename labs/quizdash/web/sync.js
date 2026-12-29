@@ -35,6 +35,8 @@ export async function restore(guest){
     profile.earned={...profile.earned,...source.earned}
     profile.daily=mergeDaily(profile.daily,source.daily)
   }
+  if(guest?.goals?.day>(profile.goals?.day??''))profile.goals=guest.goals
+  if(guest?.ready>(profile.ready??0))profile.ready=guest.ready
   save(profile)
   return profile
 }

@@ -153,7 +153,7 @@ A correct answer scores 20 points in its first second, then one less for each se
 
 A match with an app older than version 3 keeps the earlier scoring for both players: one point per question, to the first correct answer or the closer slider guess within 25% of the range. `max` is then the number of questions and `results` have no `points`.
 
-XP is separate from the score. Each correct answer is worth 10 XP for its topic, plus 5 for being faster. Every 100 XP is a level. A daily run multiplies XP: 1.2× on the second day in a row with a finished game, up to 2× from the sixth. The client counts days in the player's own calendar (`public/daily.js`, `Game/Daily.swift`). XP and the run must not affect rankings, because the client reports them.
+XP is separate from the score. Each correct answer is worth 10 XP for its topic, plus 5 for being faster. Every 100 XP is a level. A daily run multiplies XP: 1.2× on the second day in a row with a finished game, up to 2× from the sixth. The client counts days in the player's own calendar (`public/daily.js`, `Game/Daily.swift`). `daily` is `{day, count}`, with optional `shields` (0 to 2, one if missing) and `saved`, the recent days a shield covered. Clients that don't know shields can leave both out: the server keeps them, and uses one to close a gap. XP and the run must not affect rankings, because the client reports them.
 
 ### Reactions
 
@@ -269,8 +269,8 @@ A `pid` is another player's id, encrypted by the server (`src/ids.ts`). It stays
 
 | request | body or query | returns |
 |---|---|---|
-| `GET /api/friends` | | `{username, code, friends, asking, asked, blocked}`. Each entry has `pid`, `name`, `avatar` and `username`. Friends also have `points` for this week, or null while they are hidden from rankings |
-| `GET /api/friends/player` | one of `pid`, `username`, `code` | A player: `{pid, name, avatar, username, relation}` |
+| `GET /api/friends` | | `{username, code, friends, asking, asked, blocked}`. Each entry has `pid`, `name`, `avatar` and `username`. Friends also have `points` for this week, or null while they are hidden from rankings, and `streak`: `{days, you, them}` or null. `days` counts days in a row, on India time, that both finished any game. `you` and `them` say who has played today |
+| `GET /api/friends/player` | one of `pid`, `username`, `code` | A player: `{pid, name, avatar, username, relation}`, and `streak` for a friend |
 | `POST /api/friends` | one of `pid`, `username`, `code` | The player. Asks them, or accepts if they asked first. A `code` makes friends at once |
 | `POST /api/friends/remove` | `pid` | The player. Unfriends, declines or cancels a request |
 | `POST /api/friends/block`, `/unblock` | `pid` | The player |

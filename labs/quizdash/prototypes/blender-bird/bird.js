@@ -241,6 +241,10 @@ async function pack(file) { const g = await new GLTFLoader().loadAsync(file), sk
 function see(i) { look = i; looks.forEach((p, k) => p.parts.forEach(o => o.visible = k === i)) }
 const ease = x => x * x * (3 - 2 * x), rot = (b, x, y, z) => B[b].quaternion.copy(B[b].homeQ).multiply(Q.setFromEuler(E.set(x, y, z)))
 let clock = 0, outAt = -9, wasOut = false
+// Walking on the spot, for a scene that slides past: STRIDE is how far each foot swings, STEPS how long two steps take. The ground must move at 2 * STRIDE / (.6 * STEPS) units a second.
+const STRIDE = .30, STEPS = 1.06; let walking = false, pace = 0, stepAt = 0, facing = 0
+const footfall = p => { p -= Math.floor(p); if (p < .6) { const u = p / .6; return {z: STRIDE * (1 - 2 * u), y: 0, r: -.34 * smooth(.16, 0, u) + .42 * smooth(.72, 1, u)} }   // on the ground: heel first, then up on the toes
+  const u = (p - .6) / .4; return {z: STRIDE * (2 * ease(u) - 1), y: .15 * Math.sin(u * Math.PI), r: .42 * smooth(.45, 0, u) - .34 * smooth(.55, 1, u)} }
 const CLAP = [['w', .138], ['d', -.09]]   // where the feathers of both hands touch
 const GRIP = 2.02   // where on the rim the hands hold it
 function grip(k) {  // the hand follows the real edge of the hood
@@ -274,12 +278,16 @@ function pose(t, dt) {
   hy += face.turned.x * (a ? .15 : .42); hx -= face.turned.y * (a ? .10 : .32); head_.set(hy + tw * .5, -hx - pitch)
   face.step(t, dt, !a ? mood : mood === 'cool' ? WITH[a] ?? 'cool' : mood, !a && act?.face ? act.face(mu) : null, want, head_)
   arms.forEach(x => x.stop = a === 'clap' ? CLAP : null); hood.s = goal; coat.u.uHood.value = smooth(.2, .8, goal)
+  // walking: the body dips as a heel lands, rides over the standing foot, and the chest turns against the hips
+  pace += ((walking ? 1 : 0) - pace) * Math.min(1, dt * 5); if (pace < .001) pace = 0; facing += ((walking ? .74 : 0) - facing) * Math.min(1, dt * 4); stepAt += dt / STEPS * (pace > 0)
+  const air = a === 'jump' ? smooth(.05, .26, u) * smooth(1.2, .95, u) : 0, go = pace * (1 - air), w = stepAt * Math.PI * 2, FL = footfall(stepAt), FR = footfall(stepAt + .5)
+  if (go) { y += go * (.022 * Math.cos(w * 2 - .9) + .006); sway += go * .035 * Math.cos(w - 1.9); lean -= go * .045 * Math.cos(w - 1.9); tw += go * .13 * Math.cos(w); pitch += go * .045; hx += go * (.02 * Math.cos(w * 2 - .3) - .03); hy -= go * (.10 * Math.cos(w) + .16); hz += go * .03 * Math.cos(w - 1.9) }
   // a body has bones: it sinks by bending its legs, and only breathes a little
-  const drop = Math.min(.10, Math.max(0, -sq - .008) * 1.1); sq = THREE.MathUtils.clamp(sq, -.010, .014); root.position.y = y - drop; root.rotation.y = spin
+  const drop = Math.min(.10, Math.max(0, -sq - .008) * 1.1); sq = THREE.MathUtils.clamp(sq, -.010, .014); root.position.y = y - drop; root.rotation.y = spin + facing
   B.spine.position.copy(B.spine.home); B.spine.position.x += sway; B.spine.scale.set(1 - sq * .5, 1 + sq, 1 - sq * .5); rot('spine', pitch, tw, -lean)
   B.head.scale.set(1 / (1 - sq * .5), 1 / (1 + sq), 1 / (1 - sq * .5)); rot('head', hx, hy - tw * .5, hz + lean * .5)
-  for (const [n, v] of [['footL', fl], ['footR', fr]]) { B[n].position.copy(B[n].home); B[n].position.y += v + drop; rot(n, v * 2.2 + toe, 0, 0) }
-  turn.set(hx, hy + spin, hz - lean); root.updateMatrixWorld(true); mats()
+  for (const [n, v] of [['footL', fl], ['footR', fr]]) { B[n].position.copy(B[n].home); B[n].position.y += v + drop; const f = n === 'footL' ? FL : FR; B[n].position.z += f.z * go + air * pace * (n === 'footL' ? .26 : -.24); B[n].position.y += f.y * go; rot(n, v * 2.2 + toe + f.r * go, 0, 0) }
+  turn.set(hx, hy + spin + facing, hz - lean); root.updateMatrixWorld(true); mats()
   const n = Math.max(1, Math.ceil(dt / STEP)); for (let i = 0; i < n; i++) { arms[0].go(L, dt / n, L === POSE.pocket || L === POSE.exit ? 1.5 : speed); arms[1].go(R, dt / n, R === POSE.pocket || R === POSE.exit ? 1.5 : speed) } arms.forEach((x, i) => x.solve(root, WORN.multiplyMatrices(I_, S_), torso.drift[i]))
 }
 const local = v => v.applyQuaternion(QI), wpos = (b, o) => B[b].getWorldPosition(o)
@@ -314,6 +322,6 @@ function loop(now) { on = requestAnimationFrame(loop); if (!canvas.clientWidth |
     if (o.clear && (slow = fps < 42 ? slow + 1 : 0) === 2) { slow = 0; if (renderer.getPixelRatio() > 1) { renderer.setPixelRatio(Math.max(1, renderer.getPixelRatio() - .5)); canvas.dataset.s = '' } else coat.geometry.instanceCount = Math.min(coat.geometry.instanceCount, 6000) } } }   // a slower phone gets a softer picture, not a jerky one
 const start = () => { if (!on) { before = since = performance.now(); frames = slow = 0; on = requestAnimationFrame(loop) } }, stop = () => { cancelAnimationFrame(on); on = 0 }
 // `run` and `view` are for checks: jump ahead in time, look from anywhere.
-return {canvas, start, stop, feel, play, wear, pairs, addShoes, dyeShoe, paintJob, see, looks, addGlasses: pack, meshes, face, hood, arms, camera, orbit, renderer, scene, coat, size,
+return {canvas, start, stop, feel, play, walk(on) { walking = on }, wear, pairs, addShoes, dyeShoe, paintJob, see, looks, addGlasses: pack, meshes, face, hood, arms, camera, orbit, renderer, scene, coat, size,
   run(s) { size(); for (let i = 0; i < s * 60; i++) step(1 / 60); renderer.render(scene, camera) }, view(x, y, z, ty, d) { orbit.minDistance = .5; camera.position.set(x, y, z); orbit.target.set(0, ty, 0); orbit.update() }}
 }

@@ -7,6 +7,25 @@ import {Empty} from './home'
 
 const handle = p => p.username?'@'+p.username:''
 
+/** The days you and a friend have both played. Bright once today is safe. */
+const Flames=({streak:s})=>s&&<span className={'flames'+(s.you&&s.them?' lit':'')} role="img" aria-label={`${s.days}-day streak together`}><Symbol name="Flame" size={18} fill/>{s.days}</span>
+const due=s=>!s||s.you&&s.them?'':s.you?'Hasn’t played today':'Play today to keep it'
+/** On the results of a game with a friend. */
+export function Together({social,pid}) {
+  const friend=social?.friends.find(p=>p.pid===pid),s=friend?.streak
+  return s?<span className={'pill glass still together'+(s.you&&s.them?' lit':'')} role="status"><Symbol name="Flame" size={20} fill/>{s.days===1?'Day 1':s.days+' days'} with {friend.name}</span>:null
+}
+/** In the flame card: everyone you have a run with. */
+export function Pals({social}) {
+  const all=(social?.friends??[]).filter(p=>p.streak).sort((a,b)=>b.streak.days-a.streak.days)
+  if(!all.length)return null
+  const waiting=all.filter(p=>!p.streak.them)
+  return <Action action="tab:friends" className="pals"><b>With friends</b>
+    <span className="faces">{all.slice(0,4).map(p=><span key={p.pid} className="pal"><Avatar n={p.avatar}/><Flames streak={p.streak}/></span>)}</span>
+    <small>{!all[0].streak.you?`Play today to keep ${all.length===1?'it':'them'} going.`:waiting.length===1?`Waiting for ${waiting[0].name} to play today.`:waiting.length?`Waiting for ${waiting.length} friends to play today.`:'Safe for today.'}</small>
+  </Action>
+}
+
 function Person({p,note,children}) {
   return <li className="person">
     <Action action={'player:'+p.pid} className="personMain"><Avatar n={p.avatar}/><span className="grow"><strong>{p.name}</strong>{note?<small>{note}</small>:<Title n={p.avatar}/>}</span></Action>
@@ -16,26 +35,39 @@ function Person({p,note,children}) {
 const Group=({name,children})=><section className="friendGroup"><h2>{name}</h2><ul className="people">{children}</ul></section>
 const Way=({action,name,art,badge,...props})=><Action action={action} className="catTile" style={painted(art)} data-badge={badge||undefined} {...props}><b>{name}</b><Drawing html={shape(art)}/></Action>
 
+/** The people first, best week on top. Then the ways to play with them. */
 export function Friends({social:s,user,turns}) {
+  const [all,setAll]=useState(false)
+  const friends=[...(s?.friends??[])].sort((a,b)=>(b.points??-1)-(a.points??-1)),few=all?friends:friends.slice(0,5)
+  const waiting=turns===1?'A friend is waiting for you':turns+' friends are waiting for you'
   return <div className="page list-page friends"><main tabIndex="-1">
     <h1>Friends</h1>
-    <div className="catTiles">
-      <Way action="quick:party" name="Party" art="Party"/><Way action="view:challenges" name="Challenges" art="Challenges" badge={turns} aria-label={'Challenges'+(turns?`, ${turns} waiting for you`:'')}/>
-      <Way action="ranks:all" name="Rankings" art="Rankings"/><Way action="join" name="Join a room" art="Join" aria-haspopup="dialog"/>
-    </div>
-    {s===undefined?<p role="status">Loading…</p>:s===null?<Empty glyph="Users" title="Friends didn’t load" action={<Action action="reloadFriends" className="pill primary">Try again</Action>}>Check your connection.</Empty>:<>
+    {turns>0&&<Action action="view:challenges" className="keep"><Symbol name="Send" size={26}/><span className="grow"><strong>Your turn</strong><small>{waiting}</small></span><Symbol name="ChevronRight"/></Action>}
+    {s===undefined?<div className="soon" role="status" aria-label="Loading your friends"><i/><i/><i/></div>:s===null?<Empty glyph="Users" title="Friends didn’t load" action={<Action action="reloadFriends" className="pill primary">Try again</Action>}>Check your connection.</Empty>:<>
       {s.asking.length>0&&<Group name="Friend requests">{s.asking.map(p=><Person key={p.pid} p={p} note={handle(p)||'Wants to be friends'}>
         <IconButton action={'decline:'+p.pid} glyph="X" label={'Decline '+p.name}/><IconButton action={'accept:'+p.pid} glyph="Check" className="round yesButton" label={'Accept '+p.name}/>
       </Person>)}</Group>}
-      <Group name="Your friends">
-        <li className="person"><Action action="addFriend" className="personMain" aria-haspopup="dialog"><i className="plus"><Symbol name="Plus" size={24}/></i><span className="grow"><strong>Add a friend</strong><small>Share your link or find a username</small></span></Action></li>
-        {s.friends.map(p=><Person key={p.pid} p={p} note={[handle(p),p.points!=null&&p.points.toLocaleString()+' points this week'].filter(Boolean).join(' · ')}>
-          <IconButton action={'challengeFriend:'+p.pid} glyph="Send" label={'Challenge '+p.name}/>
-        </Person>)}
-        {s.asked.map(p=><Person key={p.pid} p={p} note="Request sent"/>)}
-      </Group>
+      {friends.length||s.asked.length?<section className="friendGroup">
+        <div className="between"><h2>{friends.length?'This week':'Your friends'}</h2>{friends.length>0&&<Action action="ranksFriends" className="more">Rankings</Action>}</div>
+        <ul className="people">
+          {few.map(p=><Person key={p.pid} p={p} note={due(p.streak)||(p.points!=null?p.points.toLocaleString()+(p.points===1?' point':' points'):handle(p))}>
+            <Flames streak={p.streak}/>
+            <IconButton action={'challengeFriend:'+p.pid} glyph="Send" label={'Challenge '+p.name}/>
+          </Person>)}
+          {friends.length>few.length&&<li><button type="button" className="more" onClick={()=>setAll(true)}>Show all {friends.length}</button></li>}
+          {s.asked.map(p=><Person key={p.pid} p={p} note="Request sent"/>)}
+          <li className="person"><Action action="addFriend" className="personMain" aria-haspopup="dialog"><i className="plus"><Symbol name="Plus" size={24}/></i><span className="grow"><strong>Add a friend</strong><small>Share your link or find a username</small></span></Action></li>
+        </ul>
+      </section>
+      :<div className="noFriends"><div className="flock" aria-hidden="true">{[1,0,3].map(n=><Avatar key={n} n={n}/>)}</div><h2>Better with friends</h2><p>Add someone to challenge them and see who has the better week.</p><Action action="addFriend" className="pill primary" aria-haspopup="dialog">Add a friend</Action></div>}
+    </>}
+    <section className="friendGroup"><h2>Play together</h2>
+      <div className="catTiles"><Way action="quick:party" name="Start a party" art="Party"/><Way action="view:challenges" name="Challenges" art="Challenges"/></div>
+      <Action action="join" className="codeRow" aria-haspopup="dialog">Have a room code? <b>Join</b></Action>
+    </section>
+    {s&&<>
       {s.blocked.length>0&&<Group name="Blocked">{s.blocked.map(p=><Person key={p.pid} p={p} note={handle(p)}><Action action={'unblock:'+p.pid} className="pill glass small">Unblock</Action></Person>)}</Group>}
-      {!user&&s.friends.length>0&&<Action action="account" className="link center">Sign in to keep your friends on every device</Action>}
+      {!user&&friends.length>0&&<Action action="account" className="link center">Sign in to keep your friends on every device</Action>}
     </>}
   </main></div>
 }
@@ -71,7 +103,7 @@ export function PlayerCard({player,act,challenge,code}) {
     :step==='remove'?<><h2>Remove {p.name}?</h2><p>You’ll leave each other’s friends lists. We won’t tell them.</p><div className="stack"><Button cls="primary" onClick={run('/remove')}>Remove friend</Button><Button onClick={()=>go('')}>Cancel</Button></div></>
     :<><div className="stack">
       {r==='you'?<p>{code?'This is your own friend link. Send it to a friend.':'This is you.'}</p>
-      :r==='friend'?<><p className="win"><Symbol name="UserRoundCheck" size={18}/> You’re friends</p><Button cls="primary" glyph="Send" onClick={()=>challenge(p)}>Challenge</Button><Button onClick={()=>go('remove')}>Remove friend</Button></>
+      :r==='friend'?<>{p.streak?<p className="runWith"><Flames streak={p.streak}/>{p.streak.you&&p.streak.them?(p.streak.days===1?'You both played today':'days in a row together'):due(p.streak)}</p>:<p className="win"><Symbol name="UserRoundCheck" size={18}/> You’re friends</p>}{!p.streak&&<p>Play on the same day to start a streak.</p>}<Button cls="primary" glyph="Send" onClick={()=>challenge(p)}>Challenge</Button><Button onClick={()=>go('remove')}>Remove friend</Button></>
       :r==='asking'?<><p>Wants to be friends</p><Button cls="primary" glyph="Check" onClick={run('')}>Accept</Button><Button onClick={run('/remove')}>Decline</Button></>
       :r==='asked'?<><p>Friend request sent</p><Button onClick={run('/remove')}>Cancel request</Button></>
       :r==='blocked'?<><p>You blocked this player</p><Button onClick={run('/unblock')}>Unblock</Button></>
@@ -98,11 +130,11 @@ export function ChallengeWho({friends,start}) {
     <button type="button" className="pill glass wide" onClick={()=>start()}><Symbol name="Link"/>Someone else, with a link</button></>
 }
 /** After a match: add the person you just played, or see more about them. */
-export function MetRow({met}) {
+export function MetRow({met,social}) {
   if(!met)return null
   const {name,pid,relation}=met
   return <div className="metRow">
-    {relation==='friend'?<span className="pill glass still"><Symbol name="UserRoundCheck"/>You’re friends</span>
+    {relation==='friend'&&social?.friends.find(p=>p.pid===pid)?.streak?<Together social={social} pid={pid}/>:relation==='friend'?<span className="pill glass still"><Symbol name="UserRoundCheck"/>You’re friends</span>
     :relation==='asked'?<span className="pill glass still" role="status"><Symbol name="Check"/>Friend request sent</span>
     :<Action action={'accept:'+pid} glyph="UserRoundPlus" className="pill glass">{relation==='asking'?'Accept friend request':'Add '+name}</Action>}
     <IconButton action={'player:'+pid} glyph="Ellipsis" size={22} className="round glass" label={'More about '+name}/>

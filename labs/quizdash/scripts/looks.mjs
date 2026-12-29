@@ -75,5 +75,5 @@ for(const [i,{from,circle:[cx,cy,d]}] of fronts.entries()) {
 const app=file('ios/Quizdash/Resources/Art')
 await mkdir(app,{recursive:true})
 await Promise.all(names.map(name=>copyFile(file('public/art/'+name),app+'/'+name)))
-await writeFile(file('ios/Quizdash/Resources/looks.json'),JSON.stringify({mascots:MASCOTS,room,eyeLevel,...looks},null,1)+'\n')
+await writeFile(file('ios/Quizdash/Resources/looks.json'),JSON.stringify({mascots:MASCOTS,room,eyeLevel,...Object.fromEntries(parts.map(p=>[p,looks[p].filter(item=>!item?.need?.gifts)]))},null,1)+'\n')
 console.log(names.length,'pictures ready')

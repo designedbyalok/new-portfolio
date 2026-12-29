@@ -1,10 +1,12 @@
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react'
 import {grouped,info,ranked,title,topics} from '../public/lobby.js'
 import {level} from '../public/progress.js'
-import {running,doneToday} from '../public/daily.js'
+import {status,doneToday,dayKey,MAX_SHIELDS,SHIELD_EVERY} from '../public/daily.js'
 import {Symbol,Action,Avatar,Bar,Cover,Drawing,topicURL,familyOf,painted,Reach,Close} from './ui'
 import {topicArt,shape} from './shapes'
 import {LiveBird} from './live-bird.jsx'
+import {Goals} from './gift'
+import {Pals} from './friends'
 
 export const overall = profile => level(Object.values(profile.stats).reduce((n,s)=>n+s.xp,0))
 const categoryURL = name => '/?category='+encodeURIComponent(name)
@@ -27,6 +29,7 @@ export function picks({profile,quiz,turns,today,likes=[]}) {
   const topic=(id,why)=>({key:id,why,name:title(id),press:'Play',action:'play:'+id,family:familyOf(id),art:topicArt(id,familyOf(id))})
   const own=(key,family,why,name,press,action)=>({key,why,name,press,action,family,art:shape(family)})
   return [
+    profile.ready>0&&own('gift','Gift','You finished today’s goals','Your gift','Open','gift'),
     !quiz&&own('daily','Daily','Same questions for everyone','Daily Quiz','Play','daily'),
     turns>0&&own('turn','Challenges',turns===1?'A friend is waiting':turns+' friends are waiting','Your turn',turns===1?'See challenge':'See challenges','view:challenges'),
     ...recent.map(id=>topic(id,'Carry on')),
@@ -36,13 +39,20 @@ export function picks({profile,quiz,turns,today,likes=[]}) {
 }
 export const picked = s => { const list=picks(s); return list.find(p=>p.key===s.pick)??list[0] }
 
-function Week({profile}) {
-  const days=running(profile.daily),done=doneToday(profile.daily)
-  const today=(new Date().getDay()+6)%7,last=done?today:today-1
-  return <div className="weekCard" role="status">
-    <b>{days?days+(days===1?' day':' days')+' in a row':'Start a streak'}</b>
-    <div aria-hidden="true">{['M','T','W','T','F','S','S'].map((d,i)=><span key={i} className={i<=last&&i>last-days?'done':''}><Symbol name="Flame" size={20} fill/><small>{d}</small></span>)}</div>
-    <p>{done?`Play tomorrow to make it ${days+1}.`:days?`Play today to make it ${days+1}.`:'Finish a game today, then come back tomorrow.'}</p>
+function Week({profile,social}) {
+  const [tip,setTip]=useState(false)
+  const {days,shields,saved}=status(profile.daily),done=doneToday(profile.daily)
+  const now=new Date(),today=(now.getDay()+6)%7,last=done?today:today-1
+  const on=i=>dayKey(new Date(now.getFullYear(),now.getMonth(),now.getDate()-today+i))
+  // Days a shield is holding right now, before today's game.
+  const held=done?0:days-(days?profile.daily.count:0)
+  return <div className="weekCard" role="region" aria-label="Today">
+    <Goals profile={profile}/>
+    <section className="runHead"><b>{days?days+(days===1?' day':' days')+' in a row':'Start a streak'}</b>
+      <button type="button" className="shields" data-do="tap" aria-expanded={tip} aria-label={`${shields} of ${MAX_SHIELDS} shields. What are they?`} onClick={()=>setTip(!tip)}>{Array.from({length:MAX_SHIELDS},(_,i)=><Symbol key={i} name="Shield" size={20} fill={i<shields}/>)}</button></section>
+    <div aria-hidden="true">{['M','T','W','T','F','S','S'].map((d,i)=>{const run=i<=last&&i>last-days,safe=run&&saved.includes(on(i));return <span key={i} className={safe?'covered':run?'done':''}><Symbol name={safe?'Shield':'Flame'} size={20} fill/><small>{d}</small></span>})}</div>
+    <p>{tip?`A shield covers a day you miss. Every ${SHIELD_EVERY} days in a row earns one, up to ${MAX_SHIELDS}.`:done?`Play tomorrow to make it ${days+1}.`:held?`${held>1?'Shields':'A shield'} covered ${held>1?`the last ${held} days`:'yesterday'}. Play today to make it ${days+1}.`:days?`Play today to make it ${days+1}.`:'Finish a game today to begin.'}</p>
+    <Pals social={social}/>
   </div>
 }
 
@@ -52,7 +62,7 @@ export function Home(s) {
   const {profile,turns,social}=s,list=picks(s),at=Math.max(0,list.findIndex(p=>p.key===s.pick)),now=list[at]
   const [week,setWeek]=useState(false),[act,setAct]=useState({n:0,mood:'happy',move:'wave'})
   const box=useRef(null),before=useRef(now),back=useRef(null),words=useRef(null),hellos=useRef(0)
-  const days=running(profile.daily),lv=overall(profile),news=(social?.asking.length??0)+turns
+  const {days}=status(profile.daily),shielded=days>0&&!doneToday(profile.daily)&&days>profile.daily.count,lv=overall(profile),news=(social?.asking.length??0)+turns
   const feel=(mood,move)=>setAct(a=>({n:a.n+1,mood,move}))
   useEffect(()=>{
     if(act.mood==='cool')return
@@ -82,12 +92,13 @@ export function Home(s) {
     box.current.querySelectorAll('.dots button')[(at+(d<0?1:-1)+list.length)%list.length].click()
   }
   return <main className="start" tabIndex="-1" ref={box} onPointerDown={e=>{swipe.current=e.clientX}} onPointerUp={swiped} onPointerCancel={()=>{swipe.current=null}}
-    onClickCapture={e=>{ if('swiped' in box.current.dataset&&!e.target.closest('.dots'))e.stopPropagation(),e.preventDefault(); else if(week&&!e.target.closest('.weekCard,.flameKey'))setWeek(false) }}>
+    onClickCapture={e=>{ if('swiped' in box.current.dataset&&!e.target.closest('.dots'))e.stopPropagation(),e.preventDefault(); else if(week&&(!e.target.closest('.weekCard,.flameKey')||e.target.closest('[data-do=gift]')))setWeek(false) }}>
     <header className="startBar">
       <Action action="view:profile" className="key faceKey" data-badge={news||undefined} aria-label={`Profile, ${profile.name||'Player'}, level ${lv.number}${news?`, ${news} waiting for you`:''}`}><Avatar n={profile.avatar}/></Action>
-      <Action action="tap" className="key flameKey" aria-expanded={week} aria-label={days?days+'-day streak':'No streak yet'} onClick={()=>{setWeek(!week);feel(week?'cool':'happy')}}><Symbol name="Flame" size={24} fill/>{days}</Action>
+      <span className="keys"><Action action="leaders" className="key prizeKey" aria-label="Rankings"><Symbol name="Trophy" size={23}/></Action>
+      <Action action="tap" className={'key flameKey'+(shielded?' shielded':'')} data-badge={profile.ready||undefined} aria-expanded={week} aria-label={(days?days+'-day streak'+(shielded?', held by a shield':''):'No streak yet')+'. Today’s goals'+(profile.ready?'. A gift is waiting':'')} onClick={()=>{setWeek(!week);feel(week?'cool':'happy')}}><Symbol name={shielded?'Shield':'Flame'} size={24} fill/>{days}</Action></span>
     </header>
-    {week&&<Week profile={profile}/>}
+    {week&&<Week profile={profile} social={social}/>}
     <div className="vista" ref={back} aria-hidden="true" dangerouslySetInnerHTML={{__html:now.art}}/>
     <button type="button" className="nest" data-do="tap" aria-label="Say hi to your bird" onClick={()=>feel(...greetings[hellos.current++%greetings.length])}><LiveBird mood={act.mood} move={act.move} turn={act.n} whole="tall"/></button>
     <div className="ground">
@@ -136,13 +147,6 @@ function TopicList({ids,profile}) {
   return <div className={films?'films':'topicRows'}>{ids.map(id=>films?<Film key={id} id={id} profile={profile}/>:<TopicRow key={id} id={id} profile={profile}/>)}</div>
 }
 
-export function Footer() {
-  return <footer>
-    <Action action="rules" className="link" glyph="CircleHelp" size={17}>How to play</Action>
-    <a className="link" href="/privacy/">Privacy policy</a>
-  </footer>
-}
-
 export const Tile=({name,note})=><Action action={'category:'+name} href={categoryURL(name)} className="catTile" style={painted(name)} data-hero={'category:'+name} aria-label={name+', '+note+(note===1?' topic':' topics')}><b>{name}</b><Drawing html={shape(name)}/></Action>
 export function Topics({profile,q=''}) {
   const hits=q.trim()?ranked(profile,'',q):null,saved=topics.filter(id=>profile.saved?.includes(id))
@@ -151,7 +155,7 @@ export function Topics({profile,q=''}) {
     <label className="find"><Symbol name="Search"/><input id="q" type="search" defaultValue={q} placeholder={`Search ${topics.length} topics`} aria-label="Search topics" autoComplete="off" enterKeyHint="search"/></label>
     <p className="hush" role="status">{hits&&(hits.length===1?'1 topic':hits.length+' topics')}</p>
     {hits?hits.length?<TopicList ids={hits} profile={profile}/>:<p className="none">No topics match that. Try a shorter word.</p>
-      :<><div className="catTiles">{families.map(n=><Tile key={n} name={n} note={groups.find(g=>g.title===n).ids.length}/>)}{saved.length>0&&<Tile name="Saved" note={saved.length}/>}</div><Footer/></>}
+      :<><div className="catTiles">{families.map(n=><Tile key={n} name={n} note={groups.find(g=>g.title===n).ids.length}/>)}{saved.length>0&&<Tile name="Saved" note={saved.length}/>}</div></>}
   </main>
 }
 
