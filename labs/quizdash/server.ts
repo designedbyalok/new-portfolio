@@ -88,7 +88,8 @@ export function serve(port = Number(process.env.PORT || 3220), secret = process.
       }
       const path = url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname
       if (!/^\/[\w.\/-]+$/.test(path) || path.includes('..')) return new Response(null,{status:404})
-      const file = Bun.file(import.meta.dir + '/public' + path)
+      // Scanned shoes for local testing. They live outside public/ so a deploy can't include them.
+      const file = Bun.file(import.meta.dir + (path === '/local/shoes.glb' ? '/prototypes/blender-bird/site/shoes-test2.glb' : '/public' + path))
       if (!await file.exists()) return new Response(null,{status:404})
       return new Response(file,{headers:{'Cache-Control':path.startsWith('/art/') || path.startsWith('/sounds/')?'public, max-age=604800':path==='/client.js'&&url.searchParams.has('v')?'public, max-age=31536000, immutable':'no-cache','X-Content-Type-Options':'nosniff'}})
     },

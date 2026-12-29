@@ -10,6 +10,7 @@ import {NewItems} from './dress'
 import {QuestionInput} from './inputs'
 import {Medal} from './profile'
 import {MetRow} from './friends'
+import {LiveBird,birdMood,birdEnding,loadBird} from './live-bird.jsx'
 import {PartyLobby,PartyReady,PartyPlaying,PartyResult} from './party'
 
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -123,12 +124,14 @@ function Playing({game,pending,deadline,submit,tray,flashes={},profile}) {
   const answered=mine!=null||game.answered
   const detail=i=>players[i].away?'Reconnecting':result?(result.picks[i]?(result.picks[i].time/1000).toFixed(1)+' s':'Out of time'):game.locked[i]?'Locked in':'Thinking'
   const [text,mood,streak]=feedback(game,answered),max=game.max??size
+  const [feeling,move]=birdMood({phase,answered,right:result&&correct(result,me),timedOut:result&&!result.picks[me],streak,first:turn===0})
   return <>
     <GameBar><Segments count={size} color={i=>results[i]?mark(results[i],me):i===turn?'on':''}/><Timer deadline={deadline} active={phase==='play'}/></GameBar>
     <main className="battle" tabIndex="-1">
       <div className="scoreboard"><PlayerChip p={players[me]} name="You" detail={detail(me)} flash={flashes.me}/><PlayerChip p={players[them]} name={rival(players[them])} detail={detail(them)} flash={flashes.them} end/></div>
       <ScoreRail p={players[me]} max={max}/>
       <div className="battleMiddle">
+        <LiveBird mood={feeling} move={move} turn={turn}/>
         <QuestionStage key={turn} q={q} turn={turn} caption={`Question ${turn+1} of ${size}`} double={max>size&&turn===size-1} enabled={!answered&&phase==='play'} mine={mine} result={result} theirs={result?.picks[them]} faces={[players[me].avatar,players[them].avatar]} submit={submit}/>
         <div className="foot">
           <Feedback text={text} mood={mood} streak={streak}/>
@@ -181,6 +184,7 @@ function Waiting({game,local,inviteURL,sound}) {
 
 /** The screen cut in two: your rival on one side, you on the other, the countdown on the seam. */
 function Versus({game,deadline,sound}) {
+  useEffect(()=>{ loadBird().catch(()=>{}) },[])
   const {players,me}=game,them=1-me
   const side=(i,name,cls)=><div className={'contender '+cls} style={{'--fur':fur(players[i].avatar)}}><Avatar n={players[i].avatar}/><strong>{name}</strong><Title n={players[i].avatar}/></div>
   return <>
@@ -253,11 +257,12 @@ function Result({game,profile,sound,met,flashes={}}) {
   const {players,me,topic,size,closed}=game,them=players[1-me],mine=players[me],diff=mine.score-them.score
   const match=profile.history.find(m=>m.id===game.id)
   const fighter=(p,name,cls)=><div className={'fighter '+cls+(p.score>players[p===mine?1-me:me].score?' winner':'')}><span><Symbol name="Crown" size={30} fill/><Avatar n={p.avatar}/><Flash flash={flashes[cls]}/></span><strong>{name}</strong><Title n={p.avatar}/></div>
-  const close=(game.max??size)>size?10:1
+  const close=(game.max??size)>size?10:1,[feeling,move]=birdEnding(diff)
   return <>
     <GameBar sound={sound}/>
     <main className="result" tabIndex="-1">
       <section className="outcome">
+        <LiveBird mood={feeling} move={move} whole/>
         <h1 className={diff>0?'won':''}>{diff>0?'You win!':diff===0?'It’s a draw':diff>=-close?'So close!':'You lost'}</h1>
         <p>{topicLine(topic,size)}</p>
         <div className="final">{fighter(mine,'You','me')}<b role="img" aria-label={`${mine.score} to ${them.score}`}><Count to={mine.score}/>–<Count to={them.score}/></b>{fighter(them,rival(them),'them')}</div>

@@ -1,3 +1,4 @@
+@property --lit{syntax:'<number>';inherits:false;initial-value:0}
 /* Shared by the game and the topic pages: palette, type, controls. The game's screens are in game.css. */
 @font-face{font-family:Geist;src:url(/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
 
@@ -5,8 +6,10 @@
 :root{
   color-scheme:dark;
   --bg:#100f0e; --fg:#fffcf7; --muted:#c1bcb6; --accent:#ffcb56;
-  --panel:#25221f; --glass:#38332d99; --wash:#ffffff12; --line:#fff2e124; --rim:#ffffff2b; --shadow:#00000059;
+  --panel:#25221f; --glass:#4a443d4d; --frost:5px; --wash:#ffffff12; --line:#fff2e124; --rim:#ffffff80; --rim2:#ffffff40; --shadow:#00000059;
   --good:#78ebbb; --bad:#ff9ea6; --sky:.26;
+  /* Glass: a hairline, light caught on two opposite edges, a soft glow inside, and a shadow below. */
+  --lens:inset 0 0 0 .5px var(--line),inset 1.5px 2px 1.5px -1.5px var(--rim),inset -1.5px -2px 1.5px -1.5px var(--rim2),inset 0 0 10px -3px var(--rim2);
   --sun:linear-gradient(115deg,#ffdf57 5%,#ffb325 54%,#ff9021);
   --out:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.26,1.55,.45,1);
   --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
@@ -19,12 +22,13 @@
 :root[data-scheme=light]:not([data-scene]){
   color-scheme:light;
   --bg:#fff6e8; --fg:#271910; --muted:#69594c; --accent:#934000;
-  --panel:#fffcf7; --glass:#fffdf8b8; --wash:#ffffffa6; --line:#5f360e24; --rim:#ffffffd9; --shadow:#6a411326;
+  --panel:#fffcf7; --glass:#ffffff70; --wash:#ffffffa6; --line:#5f360e24; --rim:#fff; --rim2:#ffffffb3; --shadow:#6a411326;
   --good:#05613c; --bad:#ac2232; --sky:.42;
 }
-:root[data-scene]{--glass:#ffffff1f;--wash:#ffffff1a;--muted:#ffffffc7;--panel:#26211f}
+:root[data-scene]{--glass:#ffffff1a;--wash:#ffffff1a;--muted:#ffffffc7;--panel:#26211f}
 
-*{box-sizing:border-box}
+*{box-sizing:border-box;scrollbar-width:none}
+*::-webkit-scrollbar{display:none}
 body,h1,h2,h3,p,dl,dd,ol,fieldset{margin:0;padding:0}
 ol{list-style:none}
 fieldset{border:0;min-width:0}
@@ -50,14 +54,14 @@ strong{font-weight:680}
 .pill,.round,.field{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;flex:none;border-radius:99px;
   user-select:none;-webkit-user-select:none;text-decoration:none;
-  transition:transform .18s var(--out),background-color .18s,filter .18s,opacity .18s;
+  transition:transform .32s var(--spring),background-color .18s,filter .18s,opacity .18s;
 }
 .pill{min-height:52px;padding:0 24px;font-weight:700;font-size:17px}
-.round{width:46px;height:46px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line),inset 0 1px var(--rim)}
+.round{width:46px;height:46px}
 .round.big{width:56px;height:56px}
-.glass{
-  background:var(--glass);box-shadow:inset 0 0 0 1px var(--line),inset 0 1px var(--rim),0 6px 22px -8px var(--shadow);
-  -webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);
+.glass,.round,.field,.pair{
+  background:var(--glass);box-shadow:var(--lens),0 6px 22px -8px var(--shadow);
+  -webkit-backdrop-filter:blur(14px) saturate(1.8);backdrop-filter:blur(14px) saturate(1.8);
 }
 .primary{
   background:var(--sun);color:#301a04;
@@ -65,7 +69,12 @@ strong{font-weight:680}
 }
 .link{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:var(--muted);font-size:15px;font-weight:550;text-decoration:none}
 .link.loss{color:var(--bad)}
-:is(.pill,.round,.field):active:not(:disabled){transform:scale(.955)}
+/* Solid buttons press in. Glass swells, stretches after the finger and lights up under it: web/glass.js moves it. */
+:is(.pill,.round,.field):not(.glass):active:not(:disabled){transform:scale(.955)}
+:is(.round,.field,.pair):active:not(:disabled){transform:none}
+.glass,.round,.field,.pair{background-image:radial-gradient(circle 90px at var(--px,50%) var(--py,50%),color-mix(in srgb,#fff calc(var(--lit)*100%),transparent),transparent);transition:transform .18s var(--out),background-color .18s,opacity .18s,--lit .45s var(--out)}
+.primary{background-image:var(--sun)}
+[data-held]{--lit:.42!important;transition-duration:.12s}
 .pill:disabled{opacity:.62}
 @media(hover:hover) and (pointer:fine){
   .primary:hover:not(:disabled){filter:brightness(1.06)}
@@ -80,7 +89,7 @@ strong{font-weight:680}
 .guide main{margin:0 22px;padding-block:28px 68px}
 .guide .brand{margin-bottom:36px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-weight:850;font-size:24px;letter-spacing:-.06em;transform:skew(-8deg)}
 .guide .art{width:106px;height:auto;margin-bottom:14px}
-.guide .wide-shot{width:100%;height:auto;aspect-ratio:2;object-fit:cover;border-radius:24px;margin-bottom:22px}
+.guide .wide-shot{width:100%;height:auto;aspect-ratio:2;object-fit:cover;border-radius:calc(24px*var(--smooth,1));corner-shape:var(--corner,round);margin-bottom:22px}
 .guide p{color:var(--muted);font-size:17px;line-height:1.6;margin:16px 0 24px}
 .guide h2{margin:38px 0 16px}
 .guide details{border-top:1px solid var(--line);padding:10px 0}

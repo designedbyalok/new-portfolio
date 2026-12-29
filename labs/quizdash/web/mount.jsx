@@ -5,6 +5,7 @@ import {App,Scenery,blank} from './app'
 import {Drawer} from './profile'
 import {AwardDetail,AccountPanel} from './account'
 import {Dress} from './dress'
+import {glass} from './glass'
 import {PlacePicker} from './rankings'
 import {PlayerCard,ChallengeTopic,ChallengeWho,Username} from './friends'
 
@@ -17,6 +18,7 @@ export function start(root,scenery,submit,ready) {
     return <App s={s} submit={submit}/>
   }
   hydrateRoot(root,<Root/>)
+  glass()
 }
 
 // Small views inside dialogs.

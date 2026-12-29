@@ -104,7 +104,12 @@ const dock=[
   el(Action,{key:2,action:'quick:random',glyph:'Zap',fill:true,size:26,className:'round primary','aria-label':'Play a quick match'} as any)
 ].map(renderToStaticMarkup).join('')
 
-const result=await Bun.build({entrypoints:[dir+'/app.js'],target:'browser',minify:true,define:{'process.env.NODE_ENV':'"production"'}})
+// The live bird is its own file, fetched when a match is about to start.
+const bird=await Bun.build({entrypoints:[dir+'/../web/live-bird.js'],target:'browser',format:'esm',minify:true})
+if(!bird.success)throw new AggregateError(bird.logs)
+await Bun.write(dir+'/live-bird.js',bird.outputs[0])
+const pack=Bun.hash(await Bun.file(dir+'/live-bird.qdb').arrayBuffer()).toString(36)
+const result=await Bun.build({entrypoints:[dir+'/app.js'],target:'browser',minify:true,external:['/live-bird.js*'],define:{'process.env.NODE_ENV':'"production"','process.env.LIVE_BIRD':JSON.stringify('/live-bird.js?v='+bird.outputs[0].hash),'process.env.LIVE_BIRD_PACK':JSON.stringify('/live-bird.qdb?v='+pack)}})
 if(!result.success)throw new AggregateError(result.logs)
 const bundle=result.outputs[0]
 await Bun.write(dir+'/client.js',bundle)

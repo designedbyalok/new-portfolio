@@ -1,0 +1,1 @@
+{"name":"quizdash-blender-bird","private":true,"type":"module","scripts":{"build":"bun build main.js --outfile site/app.js --minify","dev":"bun run build && bun serve.ts"},"devDependencies":{"three":"0.188.0"}}
