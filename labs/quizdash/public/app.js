@@ -36,7 +36,7 @@ function toast(message) {
   toastTimer = setTimeout(()=>$('#toast').classList.remove('on'),3200)
 }
 
-const names = {topic:v=>title(v.id), category:v=>v.id, search:()=>'Search', history:()=>'Match history', awards:()=>'Awards', challenges:()=>'Challenges', rankings:()=>'Rankings'}
+const names = {topic:v=>title(v.id), category:v=>v.id, search:()=>'Search', history:()=>'Match history', awards:()=>'Awards', challenges:()=>'Challenges', rankings:()=>'Rankings', friends:()=>'Friends'}
 const homeTitle = document.title
 function draw() {
   if(!render) return
@@ -72,7 +72,7 @@ function viewFrom(params) {
   const topic=params.get('topic'), category=params.get('category'), view=params.get('view')
   if(topics.includes(topic)) return {name:'topic',id:topic}
   if(category==='Saved'||groups.some(g=>g.title===category)) return {name:'category',id:category}
-  return {name:['history','awards','challenges','rankings','search'].includes(view)?view:'home'}
+  return {name:['history','awards','challenges','rankings','friends','search'].includes(view)?view:'home'}
 }
 const depth = () => history.state?.depth ?? 0
 function remember() { history.replaceState({...history.state,view:S.view,scroll:scrollTop()},'') }
@@ -87,6 +87,7 @@ function show(view,scroll=0) {
   if(view.name==='topic') loadDetails()
   if(view.name==='challenges') loadChallenges()
   if(view.name==='rankings') loadBoard()
+  if(view.name==='friends') loadFriends()
   if(view.name==='home') S.quiz = quizToday()
   const topic = view.name==='topic'?view.id:from.name==='topic'?from.id:null
   if(topic && from.name!==view.name) morph(topic,()=>{ change(); land(from) })
@@ -138,13 +139,14 @@ async function loadChallenges() {
   try {
     const list = await listChallenges()
     S.challenges = Array.isArray(list) ? list : list.challenges
-    S.turns = S.challenges.filter(c=>c.status==='play').length
+    S.turns = S.challenges.filter(c=>c.status==='play'||c.status==='join').length
   } catch { S.challenges = null }
   draw()
 }
 
 /** Fetches the board on screen. An answer that arrives after another board was picked is dropped. */
 async function loadBoard() {
+  if(S.board.scope==='friends' && !S.social) loadFriends()
   const {scope,period,topic} = S.board, asked = S.board.asked = {}
   S.board = {...S.board,loading:true,failed:null}
   draw()
@@ -168,6 +170,54 @@ async function setPlace(body) {
   loadBoard()
 }
 
+// ---------- Friends ----------
+
+const requests = () => S.social?.asking.length
+/** Friends and requests. On the Friends page this also makes the player's link the first time. */
+async function loadFriends() {
+  if(!hasDevice() && S.view.name!=='friends') return
+  try {
+    const social = await api('GET','friends')
+    if(!social.code && S.view.name==='friends') Object.assign(social,await api('POST','friends/link',me()))
+    S.social = social
+  } catch { S.social ??= null }
+  draw()
+  if(drawer.open) drawDrawer()
+}
+const me = () => ({name:displayName(),avatar:S.profile.avatar})
+/** One change to a friend. Everything on screen that shows them follows. */
+async function befriend(path,body) {
+  const player = await api('POST','friends'+path,{...body,...me()})
+  if(S.met && (S.met.pid===player.pid)) {
+    S.met = {...S.met,relation:player.relation}
+    if(['asked','friend'].includes(player.relation)) send({action:'friend'})
+  }
+  loadFriends()
+  if(S.view.name==='rankings' && !inMatch(S)) loadBoard()
+  return player
+}
+function playerSheet(player,code) {
+  modal('','<div id="playerBox"></div>','ask')
+  mount('#playerBox','PlayerCard',{player,code,async act(path,body) {
+    const next = await befriend(path,body)
+    if(next.relation==='blocked') {
+      const inRoom = S.met?.pid===next.pid && S.game
+      sheet.close()
+      if(inRoom) leave()
+      toast(path==='/report'?'Reported and blocked. Thank you.':next.name+' is blocked')
+    } else if(code) toast('You and '+next.name+' are friends')
+    return next
+  },challenge:challengeTopic})
+}
+function challengeTopic(friend) {
+  modal('Challenge '+esc(friend.name),'<div id="challengeBox"></div>')
+  mount('#challengeBox','ChallengeTopic',{friend,start(topic) {
+    sheet.close()
+    restart(()=>startDuel({mode:'friend',topic,size:7,difficulty:S.difficulty,to:friend.pid}))
+  }})
+}
+const quietly = job => job.catch(e=>toast(e.message))
+
 // ---------- Sheets ----------
 
 function modal(label,body,cls='') {
@@ -179,8 +229,9 @@ function modal(label,body,cls='') {
   sheet.focus({preventScroll:true})
   sheet.scrollTop = 0
 }
+const drawDrawer = () => mount('#drawer .drawerBody','Drawer',{profile:S.profile,user,turns:S.turns,requests:requests()})
 function openDrawer() {
-  mount('#drawer .drawerBody','Drawer',{profile:S.profile,user,turns:S.turns})
+  drawDrawer()
   page.dataset.drawer = ''
   drawer.showModal()
   drawer.focus({preventScroll:true})
@@ -241,7 +292,7 @@ function askToLeave() {
 const busy = () => ['play','reveal'].includes(S.game?.phase)
 const send = data => {
   if(socket?.readyState !== WebSocket.OPEN) return false
-  socket.send(JSON.stringify({v:3,id:S.game?.id,...data}))
+  socket.send(JSON.stringify({v:4,id:S.game?.id,...data}))
   return true
 }
 const clearCues = () => { for(const t of cues) clearTimeout(t); cues=[] }
@@ -316,6 +367,10 @@ function open(request,token) {
       if(next.id===old?.id && S.profile.reactions) { flash('them',next.reaction); sound('react') }
       return
     }
+    if(next.type === 'friend') {
+      if(next.id===old?.id) meet(old).then(()=>{ if(S.met?.relation==='asking') sound('react') })
+      return
+    }
     if(next.type !== 'state') return
     reconnecting = null
     // Give identical avatars contrasting colors in the local player's view.
@@ -343,6 +398,7 @@ function open(request,token) {
       }
       if(next.phase==='end') {
         sheet.close()
+        meet(next)
         S.profile = read()
         const result = record(S.profile,next)
         persist()
@@ -392,6 +448,19 @@ function flash(who,reaction) {
   S.flashes = {...S.flashes,[who]:{reaction,key}}
   draw()
   setTimeout(()=>{ if(S.flashes[who]?.key===key) { S.flashes = {...S.flashes,[who]:null}; draw() } },2600)
+}
+
+/** Finds out who you just played, for the buttons under the score. */
+async function meet({id,players,me}) {
+  const {pid} = players[1-me]
+  if(!pid || pid===players[me].pid) return S.met = null
+  if(S.met?.pid===pid && S.met.relation==='friend') return S.met = {...S.met,id}
+  try {
+    const player = await api('GET','friends/player?pid='+pid)
+    if(S.game?.id!==id) return
+    S.met = {...player,name:players[1-me].name,id}
+    draw()
+  } catch {} // The result is complete without it.
 }
 
 // ---------- Challenges ----------
@@ -483,6 +552,27 @@ const actions = {
       toast(hidden?'You’re hidden from rankings':'Place saved')
     }})
   },
+  player(pid) { quietly(api('GET','friends/player?pid='+pid).then(p=>playerSheet(p))) },
+  accept(pid) { quietly(befriend('',{pid}).then(p=>{ if(p.relation==='friend') toast('You and '+p.name+' are friends') })) },
+  decline(pid) { quietly(befriend('/remove',{pid})) },
+  unblock(pid) { quietly(befriend('/unblock',{pid}).then(p=>toast(p.name+' is unblocked'))) },
+  reloadFriends() { S.social=undefined; draw(); loadFriends() },
+  ranksFriends() { S.board = {...S.board,scope:'friends',topic:'all',data:null}; go({name:'rankings'}) },
+  shareFriend() { share('Be my friend on Quizdash, then play me.',new URL('/?friend='+S.social.code,inviteOrigin).href,'Quizdash') },
+  newFriendLink:()=>modal('Replace your friend link?',`<p>The link you shared before stops working. Your friends stay.</p><div class="stack">${btn('close','Cancel','pill primary')}${btn('friendLinkConfirmed','Replace link','pill glass')}</div>`,'ask'),
+  friendLinkConfirmed() { quietly(api('POST','friends/link',me()).then(({code})=>{ S.social={...S.social,code}; sheet.close(); draw(); toast('Your new link is ready to share') })) },
+  username() {
+    modal('Your username','<div id="usernameBox"></div>')
+    mount('#usernameBox','Username',{now:S.social?.username,async save(username) {
+      const saved = await api('POST','friends/me',{...me(),username})
+      S.social = {...S.social,...saved}
+      sheet.close()
+      draw()
+      toast(saved.username?'You’re @'+saved.username:'Username removed')
+    }})
+  },
+  challengeFriend(pid) { challengeTopic(S.social.friends.find(p=>p.pid===pid)) },
+  declineChallenge() { const {id}=duel; quietly(api('POST','challenges/'+id+'/decline',{}).then(()=>leave('Challenge declined'))) },
   daily:()=>startDuel({daily:true}),
   dailyRanks() {
     // Leaving steps back in history first.
@@ -545,7 +635,10 @@ const actions = {
   challenge(mode) {
     // From the waiting room this gives up the live search and plays the same settings alone.
     const topic = S.game?.topic ?? S.view.id, size = S.game?.size ?? S.size
-    restart(()=>startDuel({mode,topic,size,difficulty:S.difficulty}))
+    const start = friend => restart(()=>startDuel({mode,topic,size,difficulty:S.difficulty,to:friend?.pid}))
+    if(mode!=='friend' || !S.social?.friends.length) return start()
+    modal('Who do you want to challenge?','<div id="challengeBox"></div>')
+    mount('#challengeBox','ChallengeWho',{friends:S.social.friends,start(friend) { sheet.close(); start(friend) }})
   },
   openChallenge:id=>startDuel({id}),
   playChallenge:()=>duel.play(),
@@ -565,11 +658,12 @@ const actions = {
         sheet.close()
         closeDrawer()
         draw()
+        loadFriends()
         toast('Progress synced')
       }
     }})
   },
-  removeAccount:()=>modal('Delete account?',`<p>Your synced progress and challenges will be removed permanently.</p><div class="stack">${btn('close','Cancel','pill primary')}${btn('deleteConfirmed','Delete account','pill glass loss')}</div>`,'ask'),
+  removeAccount:()=>modal('Delete account?',`<p>Your synced progress, friends and challenges will be removed permanently.</p><div class="stack">${btn('close','Cancel','pill primary')}${btn('deleteConfirmed','Delete account','pill glass loss')}</div>`,'ask'),
   deleteConfirmed:()=>signOut(true),
   logout:()=>signOut(false),
   award(id) {
@@ -587,6 +681,7 @@ function restart(next) { if(inMatch(S)) endMatch(); next() }
 function signOut(remove) {
   logout(remove).then(guest=>{
     S.profile = guest
+    S.social = undefined
     sheet.close()
     closeDrawer()
     draw()
@@ -617,6 +712,12 @@ document.addEventListener('pointerdown',unlock,{once:true})
 document.addEventListener('change',e=>{
   if(e.target.id==='quickDifficulty') actions.difficulty(e.target.value)
   if(e.target.id==='rankTopic') pickBoard({topic:e.target.value})
+})
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='findFriend') return
+  e.preventDefault()
+  const username = new FormData(e.target).get('username')
+  quietly(api('GET','friends/player?username='+encodeURIComponent(username)).then(p=>{ e.target.reset(); playerSheet(p) }))
 })
 document.addEventListener('input',e=>{
   if(e.target.id!=='q') return
@@ -653,7 +754,7 @@ sheet.addEventListener('submit',e=>{
     connect({action:'join',code:form.get('code').toUpperCase(),topic,seen:seenFor(S.profile,topic||'mixed')})
   } else {
     draw()
-    if(drawer.open) mount('#drawer .drawerBody','Drawer',{profile:S.profile,user,turns:S.turns})
+    if(drawer.open) drawDrawer()
     sound('close')
   }
 })
@@ -664,7 +765,7 @@ window.addEventListener('storage',event=>{
 // ---------- Start ----------
 
 const params = new URLSearchParams(location.search)
-const authResult = params.get('auth'), room = params.get('room'), invited = params.get('challenge'), number = Number(params.get('n'))
+const authResult = params.get('auth'), room = params.get('room'), invited = params.get('challenge'), friendCode = params.get('friend'), number = Number(params.get('n'))
 if([5,7,10].includes(number)) S.size = number
 S.view = viewFrom(params)
 if(S.view.name==='search') S.view.q = history.state?.view?.q
@@ -683,9 +784,11 @@ startViews(root,$('#backdrop'),submit,set=>{
     if(S.view.name==='topic') loadDetails()
     if(S.view.name==='challenges' || hasDevice()) loadChallenges()
     if(S.view.name==='rankings') loadBoard()
+    loadFriends()
     if(room) join(room,S.view.name==='topic'?S.view.id:params.has('n')?'mixed':'',S.size)
     else if(/^[\w-]{4,64}$/.test(invited??'')) startDuel({id:invited})
     else if(params.has('daily')) startDuel({daily:true})
+    else if(/^[a-z0-9]{10}$/i.test(friendCode??'')) quietly(api('GET','friends/player?code='+friendCode).then(p=>playerSheet(p,friendCode)))
     if(authResult==='failed') toast('Google sign-in didn’t finish. Try again or verify your email.')
   })
 })
@@ -693,4 +796,7 @@ restore(authResult==='success'?S.profile:null).then(profile=>{
   S.profile = profile
   if(authResult==='success') { persist(); toast('Progress synced') }
   draw()
+  // The page may have asked as a guest first.
+  loadFriends()
+  loadChallenges()
 }).catch(()=>{ if(authResult==='success') toast('Unable to sync. Please sign in again.') })

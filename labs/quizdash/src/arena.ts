@@ -13,6 +13,10 @@ export interface Client {
   device?: string
   /** Two letters, from the connection. */
   country?: string
+  /** How other clients refer to this player, see src/ids.ts. */
+  pid?: string
+  /** Players they should not meet: blocked by either side. */
+  barred?: string[]
   player?: Player
   close?: () => void
   limit?: ReturnType<typeof limiter>
@@ -30,7 +34,10 @@ type Player = {
   /** Kept from the client, which is gone after a disconnect. */
   device?: string
   country?: string
+  pid?: string
 }
+/** True when either has blocked the other. */
+const barred = (a: Client, b?: Client) => !!(a.device && b?.device && (a.barred?.includes(b.device) || b.barred?.includes(a.device)))
 /** Told about every finished match between two people that used the current scoring. */
 export type Finished = (topic: string, results: { player?: string, country?: string, name: string, avatar: number, points: number }[]) => void
 type Round = Dealt & { picks: (Pick | null)[], winner: number, points?: number[] }
@@ -76,7 +83,7 @@ export class Arena {
 
   private add(room: Room, client: Client | undefined, name: string, avatar: number, v = PROTOCOL) {
     const player: Player = { name, avatar, token: crypto.randomUUID(), client, room, score: 0, bot: !client, v,
-      device: client?.device, country: client?.country }
+      device: client?.device, country: client?.country, pid: client?.pid }
     room.players.push(player)
     if (client) client.player = player
   }
@@ -122,8 +129,8 @@ export class Arena {
     const { phase, size, topic, turn, players, id, mode, until } = room
     const q = room.rounds[turn]
     const visible = phase === 'play' || phase === 'reveal'
-    const summary = players.map(({name, avatar, score, bot, again, away}) =>
-      ({ name, avatar, score, bot, again, away: away != null }))
+    const summary = players.map(({name, avatar, score, bot, again, away, pid}) =>
+      ({ name, avatar, score, bot, again, away: away != null, pid }))
     players.forEach((p, me) => p.client?.send({
       type: 'state', v: PROTOCOL, id, phase, mode, size, topic, turn, players: summary, me,
       code: room.code, token: p.token, left: until - this.now(),
@@ -208,7 +215,7 @@ export class Arena {
       }
       if (msg.action === 'join') {
         const room = this.rooms.get(msg.code)
-        if (!room || room.mode !== 'private' || room.phase !== 'waiting' || room.players.length > 1 || !room.players[0].client)
+        if (!room || room.mode !== 'private' || room.phase !== 'waiting' || room.players.length > 1 || !room.players[0].client || barred(client, room.players[0].client))
           return fail('unavailable', 'Room unavailable. Check the code or ask for a new link.')
         if (msg.topic && msg.topic!==room.topic) return fail('mismatch', 'This link no longer matches the room.')
         for (const h of seenHashes(msg.seen)) room.seen.add(h)
@@ -235,7 +242,7 @@ export class Arena {
       if (!['random','private','bot'].includes(mode) || ![5,7,10].includes(size) || !known) return fail('invalid', 'Choose a topic and match length.')
       if (mode === 'random') {
         const matches = [...this.rooms.values()].filter(r => r.phase === 'waiting' &&
-          r.mode === mode && r.topic === topic && r.size === size && r.difficulty === difficulty && r.players.length === 1 && r.players[0].client)
+          r.mode === mode && r.topic === topic && r.size === size && r.difficulty === difficulty && r.players.length === 1 && r.players[0].client && !barred(client, r.players[0].client))
         if (matches.length) {
           const room = matches[Math.floor(Math.random() * matches.length)]
           this.add(room,client,name,avatar,version)
@@ -272,6 +279,14 @@ export class Arena {
       if (this.now() - (player.reacted ?? -Infinity) < REACT_MS) return
       player.reacted = this.now()
       return this.react(room, room.players.indexOf(player), msg.reaction)
+    }
+    // Only tells the other screen there is a request to look at. The request itself goes through /api/friends.
+    if (msg.action === 'friend' && room.phase === 'end') {
+      const other = room.players[1 - room.players.indexOf(player)]
+      if (this.now() - (player.reacted ?? -Infinity) < REACT_MS) return
+      player.reacted = this.now()
+      if (other?.client && other.v >= 4 && player.pid && !barred(client, other.client)) other.client.send({ type: 'friend', v: PROTOCOL, id: room.id })
+      return
     }
     if (msg.action === 'pick' && room.phase === 'play' && msg.turn === room.turn && this.now() < room.until) {
       const q = room.rounds[room.turn]

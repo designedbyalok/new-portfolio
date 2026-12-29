@@ -44,6 +44,10 @@ Topic sheets have **Challenge a friend**: you play now, then share a link. Your 
 
 `Net/RankingAPI.swift` is the client and `Views/RankingsView.swift` draws the boards and the place sheet. The Daily Quiz is a `ChallengeLaunch.daily`: it plays through `ChallengeModel` and `ChallengeView`, with its own first and last screens in `Views/DailyQuizViews.swift`.
 
+## Friends
+
+`Net/FriendsAPI.swift` holds the client and `FriendStore`, which every screen shares. `Views/FriendsView.swift` draws the Friends screen, the player sheet (add, challenge, remove, report, block) and the row under a finished match. Friend links open as `/?friend=<code>`, or `quizdash://home?friend=<code>` for testing. The App Clip leaves friends out.
+
 ## Design
 
 Playful on top, native underneath.
@@ -110,4 +114,4 @@ Topic covers and the two mascot portraits are bundled in `Resources/Art`. `bun r
 
 ## Not built yet
 
-Push notifications (a friend finished your challenge, your turn), Live Activities for matches in the background, a full match history screen, and offline practice.
+Push notifications (a friend request, a challenge, your turn), Live Activities for matches in the background, a full match history screen, and offline practice.

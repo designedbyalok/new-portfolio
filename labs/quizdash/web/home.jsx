@@ -7,10 +7,10 @@ import {Symbol,Action,IconButton,LevelRing,Bar,Cover,TopBar,topicURL} from './ui
 export const overall = profile => level(Object.values(profile.stats).reduce((n,s)=>n+s.xp,0))
 const categoryURL = name => '/?category='+encodeURIComponent(name)
 
-function HomeBar({profile,turns}) {
+function HomeBar({profile,turns,requests}) {
   const lv=overall(profile),days=running(profile.daily)
   return <header className="topbar homebar">
-    <Action action="drawer" className="me" aria-haspopup="dialog" aria-label={`Profile, ${profile.name||'Player'}, level ${lv.number}${days?`, ${days}-day streak`:''}`}>
+    <Action action="drawer" className="me" aria-haspopup="dialog" aria-label={`Profile, ${profile.name||'Player'}, level ${lv.number}${days?`, ${days}-day streak`:''}${requests?`, ${requests} friend request${requests===1?'':'s'}`:''}`} data-badge={requests||undefined}>
       <LevelRing n={profile.avatar} progress={lv.progress}/>{days>0&&<span className="days" aria-hidden="true"><Symbol name="Flame" size={11} fill/>{days}</span>}
     </Action>
     <h1 className="wordmark">Quizdash</h1>
@@ -46,7 +46,7 @@ function Today({quiz}) {
     <Action action="daily" className="todayCard dailyCard"><i><Symbol name="CalendarDays" size={24}/></i><span className="grow"><strong>Daily Quiz</strong>
       <small>{quiz?`Done · ${quiz.score} points`:'One try a day'}</small></span></Action>
     <Action action="ranks:all" className="todayCard rankCard"><i><Symbol name="Trophy" size={24}/></i><span className="grow"><strong>Rankings</strong>
-      <small>City to world</small></span></Action>
+      <small>Friends to world</small></span></Action>
   </section>
 }
 
@@ -119,12 +119,12 @@ export function Footer() {
   </footer>
 }
 
-export function Home({profile,difficulty,turns,quiz}) {
+export function Home({profile,difficulty,turns,quiz,social}) {
   const list=grouped(topics)
   const recent=[...new Set(profile.history.map(h=>h.topic))].filter(k=>info[k]).slice(0,10)
   const saved=topics.filter(k=>profile.saved?.includes(k))
   return <div className="page home">
-    <HomeBar profile={profile} turns={turns}/>
+    <HomeBar profile={profile} turns={turns} requests={social?.asking.length}/>
     <main tabIndex="-1">
       <QuickMatch difficulty={difficulty}/>
       <Today quiz={quiz}/>

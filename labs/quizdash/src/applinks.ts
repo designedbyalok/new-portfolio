@@ -17,7 +17,8 @@ export function appSiteAssociation() {
           { '/': '/quiz/*', '?': { room: '?*' }, comment: 'Private room on a topic' },
           { '/': '/quiz/*', '?': { play: '?*' }, comment: 'Shared result: play this topic' },
           { '/': '/', '?': { challenge: '?*' }, comment: 'Async challenge, mixed topics' },
-          { '/': '/quiz/*', '?': { challenge: '?*' }, comment: 'Async challenge on a topic' }
+          { '/': '/quiz/*', '?': { challenge: '?*' }, comment: 'Async challenge on a topic' },
+          { '/': '/', '?': { friend: '?*' }, comment: 'Friend link' }
         ]
       }]
     },

@@ -1,6 +1,6 @@
 import { DurableObject } from 'cloudflare:workers'
 import { Arena, type Client } from './src/arena'
-import { authorize, issue, limiter, deviceSockets, subprotocol } from './src/session'
+import { authorize, guestSession, limiter, deviceSockets, subprotocol } from './src/session'
 import { DEVICE_SOCKETS } from './src/protocol'
 import { AASA_PATH, aasaResponse } from './src/applinks'
 import { Challenges, d1, route } from './src/challenges'
@@ -11,6 +11,8 @@ import { QuestionBank } from './src/question-bank'
 import { Recall } from './src/recall'
 import { Rankings, routeRankings, placesResponse, type Place } from './src/rankings'
 import { DailyQuiz, routeDaily } from './src/daily-quiz'
+import { Friends, routeFriends } from './src/friends'
+import { seal, unseal } from './src/ids'
 import { tidyPlace } from './public/places.js'
 
 import type {AuthConfig} from './src/auth-email'
@@ -24,7 +26,8 @@ interface Env extends AuthConfig {
 // Free plan: one arena object for every match. A single object can be awake at most
 // 24 hours a day, about 10,800 GB-s, so it stays under the 13,000 GB-s daily limit
 // however many matches run. Do not split it into one object per match.
-const DEVICE_HEADER = 'X-Quizdash-Device', COUNTRY_HEADER = 'X-Quizdash-Country'
+const DEVICE_HEADER = 'X-Quizdash-Device', COUNTRY_HEADER = 'X-Quizdash-Country',
+  PID_HEADER = 'X-Quizdash-Pid', BARRED_HEADER = 'X-Quizdash-Barred'
 /** Where the connection appears to be. Only the country is stored without asking. */
 const near = (req: Request) => tidyPlace((req as any).cf ?? {}) as Place
 
@@ -39,6 +42,7 @@ const challengeBank = (env: Env) => shared ??= new QuestionBank(questionDb(env),
 export default {
   async fetch(req: Request, env: Env) {
     const url = new URL(req.url)
+    const ids = { seal: (player: string) => seal(env.SESSION_SECRET!, player), unseal: (pid: unknown) => unseal(env.SESSION_SECRET!, pid) }
     const accounts=env.DB && env.SESSION_SECRET ? new Accounts(d1(env.DB),env.SESSION_SECRET,undefined,undefined,
       device => env.ARENA.get(env.ARENA.idFromName('quizdash')).forget(device)) : undefined
     if (identityRoute(url.pathname)) {
@@ -49,7 +53,7 @@ export default {
     if (url.pathname === '/api/session') {
       if (req.method !== 'POST') return new Response(null, {status:405, headers:{Allow:'POST'}})
       if (!env.SESSION_SECRET) return Response.json({error:'Sessions are not configured.'}, {status:503})
-      return Response.json(await issue(env.SESSION_SECRET), {headers:{'Cache-Control':'no-store'}})
+      return Response.json(await guestSession(req, env.SESSION_SECRET, async device => env.DB && Friends.seen(d1(env.DB), device)), {headers:{'Cache-Control':'no-store'}})
     }
     if (url.pathname === '/api/auth/apple' || url.pathname === '/api/auth/refresh' || url.pathname === '/api/me') {
       if (!env.SESSION_SECRET || !env.DB) return Response.json({error:'unavailable', message:'Accounts are not configured.'}, {status:503})
@@ -62,14 +66,15 @@ export default {
       const access = await authorize(req, env.SESSION_SECRET,false,accounts)
       if (!access.ok || !access.device) return new Response(null, {status: access.ok ? 401 : access.status})
       if (!env.DB) return Response.json({error:'unavailable', message:'Challenges are not configured.'}, {status:503})
-      return route(req, url.pathname, access.device, new Challenges(d1(env.DB), challengeBank(env), undefined, new Rankings(d1(env.DB))), near(req).country)
+      return route(req, url.pathname, access.device, new Challenges(d1(env.DB), challengeBank(env), undefined, new Rankings(d1(env.DB)), ids), near(req).country)
     }
     if (url.pathname === '/api/places') return placesResponse()
-    if (/^\/api\/(rankings|daily)(\/|$)/.test(url.pathname)) {
+    if (/^\/api\/(rankings|daily|friends)(\/|$)/.test(url.pathname)) {
       const access = await authorize(req, env.SESSION_SECRET,false,accounts)
       if (!access.ok || !access.device) return new Response(null, {status: access.ok ? 401 : access.status})
       if (!env.DB) return Response.json({error:'unavailable', message:'Rankings are not configured.'}, {status:503})
-      const rankings = new Rankings(d1(env.DB))
+      if (url.pathname.startsWith('/api/friends')) return routeFriends(req, access.device, new Friends(d1(env.DB), ids.seal, ids.unseal))
+      const rankings = new Rankings(d1(env.DB), undefined, ids.seal)
       return url.pathname.startsWith('/api/daily')
         ? routeDaily(req, access.device, near(req).country, new DailyQuiz(d1(env.DB), challengeBank(env), rankings))
         : routeRankings(req, access.device, near(req), rankings)
@@ -80,8 +85,14 @@ export default {
     const access = await authorize(req, env.SESSION_SECRET,false,accounts)
     if (!access.ok) return new Response(null, {status:access.status})
     const forward = new Request(req)
-    forward.headers.delete(DEVICE_HEADER)
-    if (access.device) forward.headers.set(DEVICE_HEADER, access.device)
+    for (const name of [DEVICE_HEADER, PID_HEADER, BARRED_HEADER]) forward.headers.delete(name)
+    if (access.device) {
+      forward.headers.set(DEVICE_HEADER, access.device)
+      forward.headers.set(PID_HEADER, await ids.seal(access.device))
+      // Read here so the arena never waits on the database. A failure only means blocks are not applied to this match.
+      const barred = env.DB ? await Friends.barred(d1(env.DB), access.device).catch(error => { console.error('Blocks:', error); return [] }) : []
+      if (barred.length) forward.headers.set(BARRED_HEADER, barred.join(','))
+    }
     forward.headers.set(COUNTRY_HEADER, near(req).country ?? '')
     return env.ARENA.get(env.ARENA.idFromName('quizdash')).fetch(forward)
   },
@@ -91,6 +102,7 @@ export default {
       const db=d1(env.DB)
       await new Challenges(db).cleanup()
       await new Rankings(db).cleanup()
+      await Friends.cleanup(db)
       await db.run('DELETE FROM auth_handoffs WHERE expires_at<?',Date.now())
       await db.run('DELETE FROM rateLimit WHERE lastRequest<?',Date.now()-86400000)
     }
@@ -116,6 +128,8 @@ export class QuizArena extends DurableObject<Env> {
     const client: Client = {
       device,
       country: req.headers.get(COUNTRY_HEADER) || undefined,
+      pid: req.headers.get(PID_HEADER) ?? undefined,
+      barred: req.headers.get(BARRED_HEADER)?.split(','),
       send: msg => { if (socket.readyState === 1) socket.send(JSON.stringify(msg)) },
       close: () => socket.close(1008, 'rate'),
       limit: limiter()

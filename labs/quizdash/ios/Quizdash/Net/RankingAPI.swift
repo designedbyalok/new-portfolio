@@ -37,6 +37,7 @@ struct RankingRow: Codable, Hashable {
     let region: String?
     let city: String?
     let you: Bool
+    var pid: String?
 
     var place: Place { Place(country: country, region: region, city: city) }
 }

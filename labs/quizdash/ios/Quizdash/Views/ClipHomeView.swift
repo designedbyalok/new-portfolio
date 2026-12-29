@@ -65,7 +65,7 @@ struct ClipHomeView: View {
         switch router.invite {
         case .join(_, let topic, _): topic
         case .play(let topic, _), .topic(let topic): topic
-        case .challenge, nil: nil
+        case .challenge, .friend, nil: nil
         }
     }
 
@@ -90,7 +90,7 @@ struct ClipHomeView: View {
         case .topic(let topic):
             Text(catalog.title(topic)).font(.title.weight(.bold))
             Text(catalog.quiz(topic)?.intro ?? "").font(.subheadline).foregroundStyle(.secondary)
-        case nil:
+        case .friend, nil:
             Text("Quizdash").font(.largeTitle.weight(.bold))
             Text("1v1 trivia. Open an invite link from a friend to join their match.").font(.subheadline).foregroundStyle(.secondary)
         }
@@ -109,7 +109,7 @@ struct ClipHomeView: View {
             case .topic(let topic):
                 PrimaryButton(title: "Play", systemImage: "play.fill") { game.start(.random, topic: topic, size: 7) }
                 SecondaryButton(title: "Practice with Dash", systemImage: "sparkles") { game.start(.bot, topic: topic, size: 7) }
-            case nil:
+            case .friend, nil:
                 PrimaryButton(title: "Practice with Dash", systemImage: "sparkles") { game.start(.bot, topic: "mixed", size: 5) }
             }
         }

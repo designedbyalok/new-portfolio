@@ -50,6 +50,15 @@ export async function verify(secret: string, token: string, now = Date.now()): P
   } catch { return null }
 }
 
+/** POST /api/session: a new guest, or more time for the guest whose token comes with it. */
+export async function guestSession(req: Request, secret: string, seen: (device: string) => Promise<unknown>) {
+  const token = req.headers.get('Authorization')?.match(/^Bearer (\S+)$/)?.[1]
+  const known = token ? await verify(secret, token) : null
+  if (!known || known.device.startsWith('u_')) return issue(secret)
+  await seen(known.device).catch(error => console.error('Guest renewal:', error))
+  return issue(secret, Date.now(), known.device)
+}
+
 // Decide whether a WebSocket upgrade may reach the arena.
 // Browsers: same origin only, with an optional token as a second subprotocol, since a page cannot
 // set headers on a WebSocket. Apps: a valid Bearer token. Local tools with neither

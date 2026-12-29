@@ -3,8 +3,8 @@ import Observation
 
 /// How a challenge screen was opened.
 enum ChallengeLaunch: Identifiable, Hashable {
-    /// Start a new one. "friend" makes a link to share; "open" plays against the next person on the topic.
-    case create(mode: String, topic: String, size: Int, difficulty: String)
+    /// Start a new one. "friend" goes to the friend in `to`, or makes a link to share; "open" plays against the next person on the topic.
+    case create(mode: String, topic: String, size: Int, difficulty: String, to: String? = nil)
     /// Open an existing challenge from a link or the lobby list.
     case open(String)
     /// Today's Daily Quiz.
@@ -12,7 +12,7 @@ enum ChallengeLaunch: Identifiable, Hashable {
 
     var id: String {
         switch self {
-        case .create(let mode, let topic, let size, let difficulty): "new-\(mode)-\(topic)-\(size)-\(difficulty)"
+        case .create(let mode, let topic, let size, let difficulty, let to): "new-\(mode)-\(topic)-\(size)-\(difficulty)-\(to ?? "")"
         case .open(let id): id
         case .daily: "daily"
         }
@@ -55,12 +55,12 @@ final class ChallengeModel {
                 self.daily = daily
                 size = daily.size
                 if daily.status == "done" { await finish() } else { stage = .intro }
-            case .create(let mode, let topic, let size, let difficulty):
+            case .create(let mode, let topic, let size, let difficulty, let to):
                 self.topic = topic
                 self.size = size
                 let seat = try await ChallengeAPI.create(mode: mode, topic: topic, size: size,
                                                          name: profile.displayName, avatar: profile.avatar, difficulty: difficulty,
-                                                         seen: profile.seen(topic))
+                                                         seen: profile.seen(topic), to: to)
                 id = seat.id
                 summary = try await ChallengeAPI.summary(seat.id)
                 await countdown()
@@ -93,6 +93,8 @@ final class ChallengeModel {
             stage = .failed(error.localizedDescription)
         }
     }
+
+    func decline() async throws { if let id { try await ChallengeAPI.decline(id) } }
 
     func submit(_ answer: Answer) {
         guard stage == .question, picked == nil, id != nil || isDaily, let turn else { return }

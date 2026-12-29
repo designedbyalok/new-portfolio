@@ -75,6 +75,7 @@ private struct ProfileDrawer: View {
     @Environment(Router.self) private var router
     @Environment(AccountStore.self) private var account
     @Environment(ChallengeList.self) private var challenges
+    @Environment(FriendStore.self) private var friends
     @Environment(ProfileStore.self) private var profile
     @State private var signIn = false
 
@@ -98,7 +99,8 @@ private struct ProfileDrawer: View {
                     .buttonStyle(PressScale()).glassCard(radius: 20)
                 }
                 VStack(spacing: 2) {
-                    let turns = challenges.items.count { $0.state == .play }
+                    let turns = challenges.items.count(where: \.yourTurn)
+                    DrawerRow(title: "Friends", symbol: "person.2.fill", tint: .green, badge: friends.requests) { router.go(.friends) }
                     DrawerRow(title: "Challenges", symbol: "paperplane.fill", tint: .blue, badge: turns) { router.go(.challenges) }
                     DrawerRow(title: "Rankings", symbol: "trophy.fill", tint: .indigo) { router.go(.rankings("all")) }
                     DrawerRow(title: "Awards", symbol: "medal.fill", tint: .orange) { router.go(.awards) }

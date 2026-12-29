@@ -2,8 +2,8 @@ import Foundation
 
 // Mirrors PROTOCOL.md and src/protocol.ts in the server. Bump with the server.
 enum Wire {
-    /// 3: points for speed with a double last question, and reactions.
-    static let version = 3
+    /// 3: points for speed with a double last question, and reactions. 4: friends.
+    static let version = 4
 }
 
 enum Config {
@@ -66,6 +66,8 @@ struct Player: Codable, Hashable {
     let bot: Bool?
     let again: Bool?
     let away: Bool
+    /// Names this player to the friends API. None for bots.
+    var pid: String?
 }
 
 /// Question formats. Unknown kinds from a newer server are treated as plain choice.
@@ -263,6 +265,8 @@ enum ServerMessage: Decodable {
     case state(MatchState)
     case exit(kind: String, reason: String)
     case react(id: String, from: Int, reaction: String)
+    /// The other player asked to be friends, or accepted.
+    case friend(id: String)
 
     private enum Keys: String, CodingKey { case type, kind, reason, id, from, reaction }
 
@@ -275,6 +279,7 @@ enum ServerMessage: Decodable {
         case "react":
             self = .react(id: try c.decode(String.self, forKey: .id), from: try c.decode(Int.self, forKey: .from),
                           reaction: try c.decode(String.self, forKey: .reaction))
+        case "friend": self = .friend(id: try c.decode(String.self, forKey: .id))
         default:
             self = .state(try MatchState(from: decoder))
         }
