@@ -2,6 +2,7 @@ import { questionId, questionHash, seenHashes, visible as shown, readPick, isCor
 import { difficultyChoice, type DifficultyChoice } from './difficulty'
 import type { Bank } from './question-bank'
 import { Recall } from './recall'
+import { recolor, tidy } from '../public/looks.js'
 import { reactions } from '../public/reactions.js'
 import { PROTOCOL, MIN_PROTOCOL, AVATARS, REACT_MS, PARTY, TEAM, PARTY_AWAY_MS, type ExitKind } from './protocol'
 import { limiter } from './session'
@@ -231,7 +232,7 @@ export class Arena {
     if (!player) {
       const name = String(msg.name || '').trim().slice(0,18) || 'Player'
       const version = Number.isInteger(msg.v) ? msg.v : 1
-      const avatar = Number.isInteger(msg.avatar) && msg.avatar >= 0 && msg.avatar < AVATARS ? msg.avatar : 0
+      const avatar = tidy(msg.avatar)
       if (msg.action === 'resume') {
         const room = this.rooms.get(msg.code)
         const p = room?.players.find(p => !p.bot && !p.left && p.token === msg.token)
@@ -352,11 +353,11 @@ export class Arena {
     const looks = room.players.map(p => p.look!)
     let shown = name
     for (let n = 2; looks.some(l => l.name === shown); n++) shown = `${name.slice(0, 16)} ${n}`
-    let face = avatar
-    for (let n = 1; n < AVATARS && looks.some(l => l.avatar === face); n++) face = (avatar + n) % AVATARS
+    let mascot = avatar % AVATARS
+    for (let n = 1; n < AVATARS && looks.some(l => l.avatar % AVATARS === mascot); n++) mascot = (avatar + n) % AVATARS
     this.add(room, client, name, avatar, v)
     const player = room.players.at(-1)!
-    player.look = { name: shown, avatar: face }
+    player.look = { name: shown, avatar: recolor(avatar, mascot) }
     player.seat = room.seats = (room.seats ?? 0) + 1
     if (room.teams) this.balance(room)
   }
@@ -457,7 +458,7 @@ export class Arena {
 
   private practice(room: Room) {
     room.mode = 'bot'
-    this.add(room,undefined,'Dash',room.players[0].avatar === 1 ? 0 : 1)
+    this.add(room,undefined,'Dash',room.players[0].avatar % AVATARS === 1 ? 0 : 1)
     this.start(room)
   }
 

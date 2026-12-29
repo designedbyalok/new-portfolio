@@ -60,7 +60,7 @@ The first message on a socket must be `create`, `join` or `resume`.
 
 | action | fields | meaning |
 |---|---|---|
-| `create` | `mode` (`random`, `private`, `bot`, or `party`, see [Parties](#parties)), `topic` (a quiz id or `mixed`), `size` (5, 7 or 10), `name` (18 characters), `avatar` (0 to 11: mascot `avatar % 2`, hue rotation `[0, 115, 230, 55, 170, 290][avatar / 2]` degrees), optional `seen` | Queue for a live player, open a private room or play Dash |
+| `create` | `mode` (`random`, `private`, `bot`, or `party`, see [Parties](#parties)), `topic` (a quiz id or `mixed`), `size` (5, 7 or 10), `name` (18 characters), `avatar` (see [Avatars](#avatars)), optional `seen` | Queue for a live player, open a private room or play Dash |
 | `join` | `code`, optional `topic`, `name`, `avatar`, optional `seen` | Join a private room. The match starts immediately |
 | `resume` | `code`, `token` (the room token from the last state, not the session token) | Reclaim a seat within 15 seconds of a dropped socket |
 | `practice` | `id` | While waiting in the random queue, play Dash instead |
@@ -71,6 +71,17 @@ The first message on a socket must be `create`, `join` or `resume`.
 | `cancelAgain` | `id` | Withdraw your pending request while viewing the result. |
 | `leave` | | Leave the room. A live match ends for the opponent |
 | `ping` | | Keep the socket open. At most every 25 seconds |
+
+### Avatars
+
+One number holds a player's Dash, everything it wears and the player's title:
+
+`avatar = mascot + 12 × (head + 32 × (eyes + 16 × (back + 32 × title)))`
+
+- `mascot` is 0 to 11: character `mascot % 2`, hue rotation `[0, 115, 230, 55, 170, 290][mascot / 2]` degrees.
+- The other parts are positions in the lists in `public/looks.js`, where 0 means nothing. The app has a copy in `looks.json`. Only add to the end of a list.
+- An app that doesn't know about clothes can use `avatar % 12`. Its own arithmetic, `avatar % 2` and `(avatar / 2) % 6`, already gives the right mascot.
+- The server drops items it doesn't know and turns anything invalid into 0. It doesn't check that an item was earned, because XP is counted on the player's device.
 
 `seen` lists up to 120 hashes (`questionHash` in `src/questions.ts`) of questions the player has already had, newest first, so new ones are dealt. The server also remembers the last 200 questions each device was asked in live matches, for 30 days.
 
@@ -171,7 +182,7 @@ A party (`mode: "party"`, protocol 5) holds 2 to 8 people under one room code, a
 - `react` reaches everyone else. `from` is the sender's index.
 - A dropped player has 15 seconds to resume during a game, then counts as left and the game goes on. In the lobby and at `end` they have two minutes.
 - The party ends when fewer than two players remain in a game, or a whole team has gone.
-- Two players with the same name or avatar are shown with different ones inside the party.
+- Two players with the same name or mascot are shown with different ones inside the party.
 - Clients keep a party in match history as a two-player match (you and the best of the others, or your team and theirs) plus `party: { place, of, teams }`, so older clients can read synced history. See `headToHead` in `public/progress.js`.
 
 ## 4. Challenges

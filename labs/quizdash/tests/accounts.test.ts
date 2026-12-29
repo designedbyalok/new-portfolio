@@ -1,3 +1,4 @@
+import { pack } from '../public/looks.js'
 import { expect, test } from 'bun:test'
 import { Accounts, verifyApple, APPLE_ISSUER, routeAccounts } from '../src/accounts'
 import { Challenges } from '../src/challenges'
@@ -51,6 +52,10 @@ test('sign in creates one account, moves guest challenges, syncs profile, delete
 
   const updated = await accounts.update(session.device, { name: 'Alok K', avatar: 3, profile: { stats: { flags: { xp: 40 } } } })
   expect(updated).toMatchObject({ name: 'Alok K', avatar: 3, profile: { stats: { flags: { xp: 40 } } } })
+  // A dressed Dash is kept, and an invalid one changes nothing.
+  const dressed = pack({ mascot: 7, head: 9, back: 9, title: 4 })
+  expect(await accounts.update(session.device, { avatar: dressed })).toMatchObject({ avatar: dressed })
+  expect(await accounts.update(session.device, { avatar: -5 })).toMatchObject({ avatar: dressed })
   // The daily run survives an older app that does not send it, and ignores a day in the far future.
   await accounts.update(session.device, { profile: { daily: { day: '2026-01-02', count: 2 } } })
   await accounts.update(session.device, { profile: { daily: { day: '2999-01-01', count: 9 } } })

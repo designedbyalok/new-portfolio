@@ -38,6 +38,6 @@ export const PARTY_AWAY_MS = 120000
 // Per device: sockets one device may hold open on the arena at once.
 export const DEVICE_SOCKETS = 3
 
-// Avatars: two mascots in six hues each. Older clients use the first six.
+// Mascots: two of them in six hues each. An avatar number also carries what the mascot wears: see public/looks.js.
 export const AVATARS = 12
 export const AVATAR_HUES = [0, 115, 230, 55, 170, 290]

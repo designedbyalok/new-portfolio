@@ -279,7 +279,7 @@ final class GameModel {
             let two = state.headToHead
             let mine = two.players[two.me].score, theirs = two.players[1 - two.me].score
             FX.play(mine > theirs ? .win : mine < theirs ? .lose : .draw)
-            if lastRecord?.awards?.isEmpty == false || lastRecord?.upgrades.isEmpty == false { after(1.1) { FX.play(.level) } }
+            if lastRecord?.awards?.isEmpty == false || lastRecord?.items?.isEmpty == false || lastRecord?.upgrades.isEmpty == false { after(1.1) { FX.play(.level) } }
         }
     }
 

@@ -109,8 +109,8 @@ private struct Stage: View {
                         .transition(.question(reduceMotion))
                 }
             case .finished:
-                if let daily = model.daily, model.isDaily { DailyFinished(summary: daily) }
-                else if let summary = model.summary { Finished(summary: summary) }
+                if let daily = model.daily, model.isDaily { DailyFinished(summary: daily, items: model.items) }
+                else if let summary = model.summary { Finished(summary: summary, items: model.items) }
             case .failed(let message):
                 ContentUnavailableView(model.isDaily ? "Daily Quiz unavailable" : "Challenge unavailable", systemImage: "exclamationmark.triangle", description: Text(message))
             }
@@ -195,6 +195,7 @@ private struct Finished: View {
     @Environment(CatalogStore.self) private var catalog
     @Environment(\.dismiss) private var dismiss
     let summary: ChallengeSummary
+    let items: [String]
     #if !APPCLIP
     @State private var shown: Person?
     #endif
@@ -234,6 +235,7 @@ private struct Finished: View {
                     #endif
                 }
                 .padding(.top, Theme.l)
+                NewItems(items: items)
                 if summary.state == .open && summary.mode == "friend" && summary.to == nil {
                     ShareLink(item: summary.shareURL,
                               message: Text("I challenge you to \(summary.size) \(catalog.title(summary.topic)) questions on Quizdash. Can you beat me?")) {

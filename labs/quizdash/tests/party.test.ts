@@ -1,3 +1,4 @@
+import { pack, recolor } from '../public/looks.js'
 import { describe, expect, test } from 'bun:test'
 import { Arena, type Client } from '../src/arena'
 import { Rankings } from '../src/rankings'
@@ -69,6 +70,15 @@ describe('party rooms', () => {
     await a.act('begin')
     expect(a.state.phase).toBe('waiting')
     expect(await peer('Old').act('join', { v: 4, code: a.state.code })).toMatchObject({ type: 'exit', kind: 'update' })
+  })
+
+  test('two dressed players with the same mascot get different ones and keep their clothes', async () => {
+    const { peer } = setup()
+    const a = peer('a'), b = peer('b')
+    const crown = pack({ mascot: 4, head: 9, title: 1 }), shades = pack({ mascot: 4, eyes: 2 })
+    await a.act('create', { mode: 'party', topic: 'sports', size: 5, avatar: crown })
+    await b.act('join', { code: a.state.code, avatar: shades })
+    expect(a.state.players.map(p => p.avatar)).toEqual([crown, recolor(shades, 5)])
   })
 
   test('same names and mascots are told apart, but rankings keep the real ones', async () => {

@@ -1,10 +1,10 @@
 // Async challenges on the Worker and D1, with no Durable Object involved.
 // Each question costs two Worker requests (next, answer) and two row writes, so the free
 // plan's 100,000 daily writes cover several thousand challenge plays a day.
+import { tidy } from '../public/looks.js'
 import { questionHash, seenHashes, visible, readPick, isCorrect, points, faster, CLASSIC, ALL_KINDS, type Dealt, type Pick } from './questions'
 import { difficultyChoice } from './difficulty'
 import type { Bank } from './question-bank'
-import { AVATARS } from './protocol'
 import type { Rankings } from './rankings'
 import { Friends, blockedSQL } from './friends'
 import type { Seal, Unseal } from './ids'
@@ -39,7 +39,7 @@ const alphabet = 'abcdefghjkmnpqrstuvwxyz23456789'
 const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(10)), v => alphabet[v % alphabet.length]).join('')
 const clean = (p: any) => ({
   name: String(p?.name ?? '').trim().slice(0, 18) || 'Player',
-  avatar: Number.isInteger(p?.avatar) && p.avatar >= 0 && p.avatar < AVATARS ? p.avatar : 0
+  avatar: tidy(p?.avatar)
 })
 
 /** Round winner, kept for older callers: plain choice questions. */

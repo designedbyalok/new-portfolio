@@ -269,7 +269,7 @@ struct MatchState: Codable {
     /// opponent, as on the web.
     func avatar(_ index: Int) -> Int {
         let a = players[index].avatar
-        return index != me && players.count == 2 && a == players[1 - index].avatar ? a ^ 1 : a
+        return index != me && players.count == 2 && a % Look.mascots == players[1 - index].avatar % Look.mascots ? a ^ 1 : a
     }
 }
 

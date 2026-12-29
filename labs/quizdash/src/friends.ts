@@ -1,6 +1,6 @@
 // Friends, usernames, blocks and reports, on the Worker and D1.
 // Guests can use all of it. Everything moves to the account when they sign in, and goes when it is deleted.
-import { AVATARS } from './protocol'
+import { tidy } from '../public/looks.js'
 import type { Db, Statement } from './challenges'
 import type { Seal, Unseal } from './ids'
 import { boardName, tidyUsername } from './names'
@@ -46,7 +46,7 @@ export class Friends {
   /** Keeps the name other people see up to date. Only written when it changed. */
   private async introduce(player: string, body: any) {
     if (body?.name === undefined) return
-    const avatar = Number.isInteger(body.avatar) && body.avatar >= 0 && body.avatar < AVATARS ? body.avatar : 0
+    const avatar = tidy(body.avatar)
     await this.db.run(`INSERT INTO players (player, name, avatar) VALUES (?, ?, ?)
       ON CONFLICT (player) DO UPDATE SET name = excluded.name, avatar = excluded.avatar
       WHERE name != excluded.name OR avatar != excluded.avatar`, player, boardName(body.name), avatar)

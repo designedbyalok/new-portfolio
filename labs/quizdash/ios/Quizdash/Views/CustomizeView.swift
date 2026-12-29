@@ -14,7 +14,12 @@ struct CustomizeView: View {
     @AppStorage(SoundBoard.settingKey) private var sound = true
     @AppStorage(Haptics.settingKey) private var haptics = true
     @AppStorage(Reaction.settingKey) private var reactions = true
+    @Environment(CatalogStore.self) private var catalog
     @State private var section = Section.look
+    /// The part of Dash being changed. Nil for the mascot itself.
+    @State var part: Look.Part?
+    /// Dash wearing something that isn't earned yet.
+    @State private var trying: Look?
     @State private var hop = 0
 
     enum Section: String, CaseIterable { case look = "Look", color = "Color", icon = "Icon", sound = "Sound" }
@@ -44,14 +49,19 @@ struct CustomizeView: View {
             }
         }
         .background(Theme.background)
-        .navigationTitle("Customize")
+        .navigationTitle("Your Dash")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(.hidden, for: .navigationBar)
         .toolbarColorScheme(.dark, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button("Randomize", systemImage: "dice.fill") {
-                    profile.avatar = Int.random(in: 0..<AvatarView.count)
+                    var look = Look(Int.random(in: 0..<Look.mascots))
+                    for part in Look.Part.allCases {
+                        look[part] = Look.items(part).indices.filter { !locked(part, $0) }.randomElement() ?? 0
+                    }
+                    trying = nil
+                    profile.avatar = look.avatar
                     accent = AccentTheme.allCases.randomElement()!.rawValue
                     bump()
                 }
@@ -67,7 +77,7 @@ struct CustomizeView: View {
         @Bindable var profile = profile
         let ring = (AccentTheme(rawValue: accent) ?? .sunshine).palette[0]
         return VStack(spacing: Theme.m) {
-            AvatarView(index: profile.avatar, size: 150)
+            AvatarView(index: shown.avatar, size: 150)
                 .overlay(Circle().inset(by: -8).stroke(ring, lineWidth: 6))
                 .padding(8)
                 .shadow(color: .black.opacity(0.3), radius: 18, y: 12)
@@ -88,7 +98,7 @@ struct CustomizeView: View {
         .padding(.vertical, Theme.m)
         .background(alignment: .bottom) {
             ZStack {
-                AvatarView.color(profile.avatar)
+                AvatarView.color(shown.avatar)
                 Rays().fill(.white.opacity(0.1))
             }
             .mask(LinearGradient(stops: [.init(color: .white.opacity(0.85), location: 0.35), .init(color: .clear, location: 1)], startPoint: .top, endPoint: .bottom))
@@ -100,27 +110,151 @@ struct CustomizeView: View {
 
     private var looks: some View {
         VStack(alignment: .leading, spacing: Theme.m) {
-            Text("Your mascot").font(.headline)
-            Text("Opponents see this in every match.").font(.footnote).foregroundStyle(.secondary)
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Theme.m), count: 4), spacing: Theme.m) {
-                ForEach(0..<AvatarView.count, id: \.self) { i in
-                    let selected = profile.avatar == i
-                    Button {
-                        profile.avatar = i
-                        bump()
-                    } label: {
-                        AvatarView(index: i, size: 64)
-                            .padding(5)
-                            .background(selected ? Theme.accent.opacity(0.18) : Theme.panel, in: .circle)
-                            .overlay(Circle().strokeBorder(Theme.accent, lineWidth: selected ? 3 : 0))
-                            .scaleEffect(selected ? 1.06 : 1)
-                    }
-                    .buttonStyle(PressScale())
-                    .accessibilityLabel("Mascot \(i + 1)")
-                    .accessibilityAddTraits(selected ? .isSelected : [])
+            ScrollView(.horizontal) {
+                HStack(spacing: Theme.s) {
+                    chip("Dash", nil)
+                    ForEach(Look.Part.allCases) { chip($0.name, $0) }
                 }
             }
+            .scrollIndicators(.hidden).scrollClipDisabled()
+            hint.font(.subheadline).frame(maxWidth: .infinity, minHeight: 40, alignment: .topLeading)
+            if let part, part == .title {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 2), spacing: 10) {
+                    ForEach(Look.items(part).indices, id: \.self) { titleTile($0) }
+                }
+            } else if let part {
+                grid { ForEach(Look.items(part).indices, id: \.self) { itemTile(part, $0) } }
+            } else {
+                grid { ForEach(0..<Look.mascots, id: \.self) { mascotTile($0) } }
+            }
         }
+    }
+
+    private func grid<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Theme.m, alignment: .top), count: 4), spacing: Theme.m, content: content)
+    }
+
+    private func chip(_ name: String, _ value: Look.Part?) -> some View {
+        Button { part = value; trying = nil; FX.play(.tap) } label: {
+            Text(name).font(.subheadline.weight(.semibold)).padding(.horizontal, 14).frame(minHeight: 44)
+                .foregroundStyle(part == value ? Theme.background : Color.primary)
+                .background(part == value ? Color.primary : Theme.panel, in: .capsule)
+        }
+        .buttonStyle(PressScale())
+        .accessibilityAddTraits(part == value ? .isSelected : [])
+    }
+
+    /// What Dash shows now, including a locked item being tried on. Only earned items are saved.
+    private var shown: Look { trying ?? Look(profile.avatar) }
+
+    private func locked(_ part: Look.Part, _ i: Int) -> Bool {
+        // Anything already worn stays yours, even if this device hasn't caught up with your XP.
+        Look(profile.avatar)[part] != i && !profile.goal(Look.item(part, i)).done
+    }
+
+    private func choose(_ part: Look.Part, _ i: Int) {
+        var look = Look(profile.avatar)
+        look[part] = i
+        if locked(part, i) { trying = look } else { trying = nil; profile.avatar = look.avatar }
+        bump()
+    }
+
+    @ViewBuilder private var hint: some View {
+        if let part {
+            if let item = shown.item(part) {
+                if locked(part, shown[part]) {
+                    let goal = profile.goal(item)
+                    Text("**\(item.name)** is locked. \(rule(item)). \(goal.have.formatted()) of \(goal.need.formatted()) so far")
+                } else {
+                    Text("**\(item.name)** is yours.")
+                }
+            } else {
+                Text(part == .title ? "A title shows under your name." : "Nothing on.").foregroundStyle(.secondary)
+            }
+        } else {
+            Text("Other players see your name, your Dash and your title.").foregroundStyle(.secondary)
+        }
+    }
+
+    private func rule(_ item: Look.Item) -> String {
+        guard let need = item.need else { return "Yours from the start" }
+        if let days = need.days { return "Play \(days) days in a row" }
+        return "Earn \((need.xp ?? 0).formatted()) XP " + (need.topic.map { "in " + catalog.title($0) } ?? need.category.map { "in " + $0 } ?? "across all topics")
+    }
+
+    private func mascotTile(_ i: Int) -> some View {
+        var look = shown
+        look.mascot = i
+        let selected = shown.mascot == i
+        return Button {
+            trying = nil
+            var mine = Look(profile.avatar)
+            mine.mascot = i
+            profile.avatar = mine.avatar
+            bump()
+        } label: { ringed(AvatarView(index: look.avatar, size: 64), selected) }
+            .buttonStyle(PressScale())
+            .accessibilityLabel("Dash \(i + 1)")
+            .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+
+    private func itemTile(_ part: Look.Part, _ i: Int) -> some View {
+        var look = Look(shown.mascot)
+        look[part] = i
+        let item = Look.item(part, i), closed = locked(part, i), selected = shown[part] == i
+        return Button { choose(part, i) } label: {
+            VStack(spacing: 5) {
+                Group {
+                    if item == nil {
+                        ringed(Image(systemName: "xmark").font(.title3.weight(.semibold)).foregroundStyle(Color.secondary).frame(width: 64, height: 64), selected)
+                    } else {
+                        ringed(AvatarView(index: look.avatar, size: 64).opacity(closed ? 0.45 : 1), selected)
+                    }
+                }
+                .overlay(alignment: .bottomTrailing) {
+                    if closed {
+                        Image(systemName: "lock.fill").font(.caption2.weight(.bold)).foregroundStyle(Theme.background)
+                            .frame(width: 24, height: 24).background(Color.primary, in: .circle)
+                    }
+                }
+                Text(item?.name ?? "None").font(.caption.weight(.semibold)).multilineTextAlignment(.center)
+                    .foregroundStyle(closed ? Color(uiColor: .secondaryLabel) : Color(uiColor: .label))
+            }
+        }
+        .buttonStyle(PressScale())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(label(item, closed))
+        .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
+    }
+
+    private func titleTile(_ i: Int) -> some View {
+        let item = Look.item(.title, i), closed = locked(.title, i), selected = shown[.title] == i
+        return Button { choose(.title, i) } label: {
+            HStack(spacing: 6) {
+                if closed { Image(systemName: "lock.fill").font(.caption) }
+                Text(item?.name ?? "None").lineLimit(1).minimumScaleFactor(0.8)
+            }
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(closed ? Color(uiColor: .secondaryLabel) : Color(uiColor: .label))
+            .padding(.horizontal, 10).frame(maxWidth: .infinity, minHeight: 48)
+            .background(Theme.panel, in: .capsule)
+            .overlay(Capsule().strokeBorder(Theme.accent, lineWidth: selected ? 3 : 0))
+        }
+        .buttonStyle(PressScale())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(label(item, closed))
+        .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
+    }
+
+    private func label(_ item: Look.Item?, _ closed: Bool) -> String {
+        guard let item else { return "None" }
+        return closed ? "\(item.name). Locked. \(rule(item))" : item.name
+    }
+
+    private func ringed(_ content: some View, _ selected: Bool) -> some View {
+        content.padding(5)
+            .background(selected ? Theme.accent.opacity(0.18) : Theme.panel, in: .circle)
+            .overlay(Circle().strokeBorder(Theme.accent, lineWidth: selected ? 3 : 0))
     }
 
     private var colors: some View {
@@ -287,5 +421,49 @@ private struct AppIconPicker: View {
             }
             .animation(.spring(duration: 0.35, bounce: 0.4), value: current)
         }
+    }
+}
+
+/// Items a finished quiz added to Dash's wardrobe, as "head.3". Tap one to put it on.
+struct NewItems: View {
+    let items: [String]
+    @State private var dressing: Look.Part?
+
+    var body: some View {
+        ForEach(items, id: \.self) { key in
+            let bits = key.split(separator: ".")
+            if let part = Look.Part(rawValue: String(bits[0])), let i = Int(bits[1]), let item = Look.item(part, i) {
+                Button { FX.play(.tap); dressing = part } label: {
+                    HStack(spacing: 14) {
+                        if part == .title {
+                            Image(systemName: "sparkles").font(.title3.weight(.bold)).foregroundStyle(Theme.onAccent)
+                                .frame(width: 52, height: 52).background(Theme.accent, in: .circle)
+                        } else {
+                            AvatarView(index: preview(part, i), size: 52)
+                        }
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(part == .title ? "New title: \(item.name)" : "New for Dash: \(item.name)").font(.subheadline.weight(.bold)).fontDesign(.rounded)
+                            Text(part == .title ? "Tap to use it" : "Tap to try it").font(.caption).opacity(0.8)
+                        }
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.right").font(.footnote.weight(.bold)).accessibilityHidden(true)
+                    }
+                    .padding(14).glassCard(radius: 24).contentShape(.rect)
+                }
+                .buttonStyle(PressScale())
+            }
+        }
+        .sheet(item: $dressing) { part in
+            NavigationStack {
+                CustomizeView(part: part)
+                    .toolbar { ToolbarItem(placement: .topBarLeading) { Button("Done") { dressing = nil } } }
+            }
+        }
+    }
+
+    private func preview(_ part: Look.Part, _ i: Int) -> Int {
+        var look = Look(0)
+        look[part] = i
+        return look.avatar
     }
 }

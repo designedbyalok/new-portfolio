@@ -75,6 +75,7 @@ struct DailyFinished: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(Router.self) private var router
     let summary: DailySummary
+    let items: [String]
 
     var body: some View {
         ScrollView {
@@ -87,6 +88,7 @@ struct DailyFinished: View {
                 }
                 .multilineTextAlignment(.center)
                 .padding(.top, Theme.l)
+                NewItems(items: items)
                 VStack(spacing: 10) {
                     #if !APPCLIP
                     PrimaryButton(title: "See today's rankings", systemImage: "trophy.fill") {

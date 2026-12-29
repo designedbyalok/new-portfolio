@@ -42,5 +42,6 @@ final class CatalogStore {
 
     private func index() {
         byID = Dictionary(catalog.quizzes.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+        Look.categories = byID.mapValues(\.category)
     }
 }

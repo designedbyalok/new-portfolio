@@ -4,6 +4,7 @@ import {flushSync} from 'react-dom'
 import {App,Scenery,blank} from './app'
 import {Drawer} from './profile'
 import {AwardDetail,AccountPanel} from './account'
+import {Dress} from './dress'
 import {PlacePicker} from './rankings'
 import {PlayerCard,ChallengeTopic,ChallengeWho,Username} from './friends'
 
@@ -19,7 +20,7 @@ export function start(root,scenery,submit,ready) {
 }
 
 // Small views inside dialogs.
-const views={Drawer,AwardDetail,AccountPanel,PlacePicker,PlayerCard,ChallengeTopic,ChallengeWho,Username}
+const views={Drawer,AwardDetail,AccountPanel,Dress,PlacePicker,PlayerCard,ChallengeTopic,ChallengeWho,Username}
 const mounted=new Map()
 export function mount(selector,name,props){
   const node=document.querySelector(selector)

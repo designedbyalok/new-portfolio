@@ -2,7 +2,7 @@ import React from 'react'
 import {info} from '../public/lobby.js'
 import {level,standings,sides} from '../public/progress.js'
 import {correct} from '../public/answers.js'
-import {Symbol,Action,IconButton,Avatar,topicLine} from './ui'
+import {Symbol,Action,IconButton,Avatar,Title,topicLine} from './ui'
 import {ordinal} from './rankings'
 import {Options} from './topic'
 import {GameBar,Timer,Countdown,Segments,mark,Flash,Reactions,QuestionStage,Feedback,Earned,Recap,Confetti} from './match'
@@ -17,7 +17,7 @@ export function PartyLobby({game,local,inviteURL,sound}) {
   const even=!teams||[0,1].every(t=>players.filter(p=>p.team===t&&!p.away).length===2)
   const wait=teams?(even?'':here<4?`Waiting for ${4-here} more`:'You need two players on each team'):here<2?'Waiting for your friends':''
   const person=(p,i)=><li key={p.seat} className={p.away?'away':''}>
-    <Avatar n={p.avatar}/><span className="grow"><strong>{nameOf(game,i)}</strong>{(i===host||p.away)&&<small>{p.away?'Away':'Host'}</small>}</span>
+    <Avatar n={p.avatar}/><span className="grow"><strong>{nameOf(game,i)}</strong>{i===host||p.away?<small>{p.away?'Away':'Host'}</small>:<Title n={p.avatar}/>}</span>
     {hosting&&i!==me&&<IconButton action={'kick:'+p.seat} glyph="X" size={16} label={'Remove '+p.name}/>}
   </li>
   const empty=n=>Array.from({length:n},(_,i)=><li key={'empty'+i} className="open"><span className="avatar"><Symbol name="Plus"/></span><span className="grow">Open seat</span></li>)
@@ -47,7 +47,7 @@ export function PartyLobby({game,local,inviteURL,sound}) {
 
 /** Everyone's faces around the countdown. */
 export function PartyReady({game,deadline,sound}) {
-  const face=(p,i)=><li key={p.seat}><Avatar n={p.avatar}/><strong>{nameOf(game,i)}</strong></li>
+  const face=(p,i)=><li key={p.seat}><Avatar n={p.avatar}/><strong>{nameOf(game,i)}</strong><Title n={p.avatar}/></li>
   const all=game.players.map((p,i)=>[p,i]),mine=game.players[game.me].team
   const half=Math.ceil(all.length/2)
   const [top,bottom]=game.teams?[1-mine,mine].map(t=>all.filter(([p])=>p.team===t)):[all.slice(0,half),all.slice(half)]

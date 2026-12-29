@@ -1,6 +1,7 @@
 import {correct as isCorrect} from './answers.js'
 import {playedToday,tenths} from './daily.js'
 import {tiers} from "./awards.js"
+import {runs} from "./looks.js"
 const initial = () => ({name:'',avatar:0,sound:true,reactions:true,saved:[],earned:{},stats:{},history:[],seen:{}})
 let storageKey = 'quizdash.v1'
 export const scope=id=>{storageKey='quizdash.v1'+(id?'.'+id:'')}
@@ -78,12 +79,17 @@ export function headToHead(game) {
     results: game.results.map(q=>({...q,picks:two.map(i=>q.picks[i]),points:two.map(i=>q.points[i]),winner:two.indexOf(q.winner)})),
     party: teams ? {place:side[0].score<side[1].score?2:1,of:2,teams:true} : {place:table.find(p=>p.i===me).place,of:players.length,teams:false}}
 }
+/** Remembers the longest runs reached, so what they earned stays after the run ends. */
+function keepRun(profile) {
+  for (const days of runs) if (profile.daily.count>=days) (profile.earned ??= {})['days.'+days] ??= Date.now()
+}
 export function record(profile, played) {
   const game = headToHead(played)
   const {id, topic, results, players, me, mode} = game
   if (profile.history.some(m=>m.id === id)) return
   const match = {...(game.party && {party:game.party}), id, topic, mode, me, results, players, date: Date.now(), xp:0, awards:[], upgrades:[], correct:0, streak:0}
   profile.daily = playedToday(profile.daily)
+  keepRun(profile)
   match.days = profile.daily.count
   let streak=0
   for (const q of results) {
@@ -116,6 +122,7 @@ export function award(profile, id, results) {
   if (profile.awarded.includes(id)) return
   profile.awarded = [id,...profile.awarded].slice(0,100)
   profile.daily = playedToday(profile.daily)
+  keepRun(profile)
   const xp = tenths(profile.daily.count)
   for (const {topic, hash, correct} of results) {
     see(profile, topic, hash)

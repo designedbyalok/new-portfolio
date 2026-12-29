@@ -4,7 +4,7 @@ import {level} from '../public/progress.js'
 import {running,doneToday} from '../public/daily.js'
 import {DailyRun} from './match'
 import {tiers} from '../public/awards.js'
-import {Symbol,Action,Avatar,LevelRing,Bar,Cover,TopBar} from './ui'
+import {Symbol,Action,Avatar,Title,LevelRing,Bar,Cover,TopBar} from './ui'
 import {overall,Empty} from './home'
 import {ordinal} from './rankings'
 
@@ -18,8 +18,9 @@ export function Drawer({profile,user,turns,requests}) {
   const run=Math.max(0,...profile.history.map(m=>m.streak??0))
   const row=(action,glyph,name,color,badge)=><Action action={action} className="drawerRow"><i style={{background:color}}><Symbol name={glyph} size={18}/></i>{name}{badge?<b>{badge}</b>:null}</Action>
   return <>
-    <Action action="profile" className="bigRing" aria-label="Change your mascot and name"><LevelRing n={profile.avatar} progress={lv.progress}/><i><Symbol name="Pencil" size={16}/></i></Action>
+    <Action action="profile" className="bigRing" aria-label="Dress up Dash and change your name"><LevelRing n={profile.avatar} progress={lv.progress}/><i><Symbol name="Pencil" size={16}/></i></Action>
     <h2 id="drawerName">{profile.name||'Player'}</h2>
+    <Title n={profile.avatar}/>
     <p>Level {lv.number} · {100-lv.progress} XP to level {lv.number+1}</p>
     <dl className="stats glass">{[[profile.history.length,'Matches'],[wins,'Wins'],[run,'Best run']].map(([n,name])=><div key={name}><dd>{n}</dd><dt>{name}</dt></div>)}</dl>
     {days>0&&<DailyRun days={days} played={doneToday(profile.daily)}/>}
@@ -30,7 +31,7 @@ export function Drawer({profile,user,turns,requests}) {
       {row('ranks:all','Trophy','Rankings','linear-gradient(#8f7bff,#5b3fe0)')}
       {row('view:awards','Medal','Awards','linear-gradient(#ffab4b,#e8750c)')}
       {row('view:history','Clock3','Match history','linear-gradient(#cf62f2,#9d2fc8)')}
-      {row('profile','Paintbrush','Customize','linear-gradient(#ff5c81,#dc2352)')}
+      {row('profile','Paintbrush','Your Dash','linear-gradient(#ff5c81,#dc2352)')}
       {user&&row('account','UserRound','Account','linear-gradient(#35b9b5,#0f8481)')}
     </div>
     {best.length>0&&<div className="best"><h3>Your best topics</h3>{best.map(id=><TopicProgress key={id} id={id} xp={profile.stats[id].xp}/>)}</div>}

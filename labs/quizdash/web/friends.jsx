@@ -1,13 +1,13 @@
 import React,{useState} from 'react'
 import {grouped,title,topics} from '../public/lobby.js'
-import {Symbol,Action,IconButton,Avatar,TopBar} from './ui'
+import {Symbol,Action,IconButton,Avatar,Title,TopBar} from './ui'
 import {Empty} from './home'
 
 const handle = p => p.username?'@'+p.username:''
 
 function Person({p,note,children}) {
   return <li className="person">
-    <Action action={'player:'+p.pid} className="personMain"><Avatar n={p.avatar}/><span className="grow"><strong>{p.name}</strong>{note&&<small>{note}</small>}</span></Action>
+    <Action action={'player:'+p.pid} className="personMain"><Avatar n={p.avatar}/><span className="grow"><strong>{p.name}</strong>{note?<small>{note}</small>:<Title n={p.avatar}/>}</span></Action>
     {children}
   </li>
 }
@@ -55,7 +55,7 @@ export function PlayerCard({player,act,challenge,code}) {
   const Button=({cls='glass',glyph,children,...props})=><button type="button" className={'pill '+cls} disabled={busy} {...props}>{glyph&&<Symbol name={glyph}/>}{children}</button>
   const r=p.relation
   return <div className="playerCard">
-    {!step&&<><Avatar n={p.avatar}/><h2>{p.name}</h2>{p.username&&<p>@{p.username}</p>}</>}
+    {!step&&<><Avatar n={p.avatar}/><h2>{p.name}</h2><Title n={p.avatar}/>{p.username&&<p>@{p.username}</p>}</>}
     {step==='report'?<><h2>Report {p.name}</h2><p>We’ll review it. You won’t meet or hear from them again.</p><div className="stack">
         {[['name','Offensive name'],['harassment','Harassment'],['cheating','Cheating']].map(([id,name])=><Button key={id} onClick={run('/report',{reason:id})}>{name}</Button>)}<Button cls="" onClick={()=>go('')}>Cancel</Button></div></>
     :step==='block'?<><h2>Block {p.name}?</h2><p>You won’t be matched again, and they can’t add or challenge you. We won’t tell them.</p><div className="stack"><Button cls="primary" onClick={run('/block')}>Block</Button><Button onClick={()=>go('')}>Cancel</Button></div></>

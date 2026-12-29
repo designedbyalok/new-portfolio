@@ -19,7 +19,7 @@ Once you have answered, the smiley button sends the other player a ready-made me
 
 ## Appearance
 
-The web game follows the iOS app: one home screen, a profile drawer behind the mascot, and full-screen topics and matches that stay dark in both modes. Phones, tablets (700px) and desktops (1000px) each have their own layout. Open the drawer and choose Customize for the mascot, name, sound and System, Light or Dark. Appearance stays on the device. Sunshine is the default palette. The background uses a low-resolution WebGL shader with a static gradient fallback when WebGL is unavailable or Reduce Motion is enabled.
+The web game follows the iOS app: one home screen, a profile drawer behind the mascot, and full-screen topics and matches that stay dark in both modes. Phones, tablets (700px) and desktops (1000px) each have their own layout. Open the drawer and choose Your Dash for the mascot, headwear, glasses, background, title, name, sound and System, Light or Dark. Appearance stays on the device. Sunshine is the default palette. The background uses a low-resolution WebGL shader with a static gradient fallback when WebGL is unavailable or Reduce Motion is enabled.
 
 A short splash plays once per visit. The page is already usable underneath, and any press clears it. With Reduce Motion it is shorter and only fades.
 
@@ -59,6 +59,8 @@ Read the reports players send with `bun scripts/reports.ts`, or `bun scripts/rep
 - `bun install --frozen-lockfile` installs Wrangler. Run `bun run cf:dev` to use the Cloudflare emulator, or `bun run cf:deploy --dry-run` to check the bundle without publishing. The configuration uses a separate quizdash Worker. The Worker serves `quizdash.designedbyalok.com`. Running `bun run cf:deploy` regenerates HTML and publishes the Worker and public files to that domain.
 
 Art and awards are packaged locally. Geist and Lucide licenses are in `public/`. ElevenLabs clips for match start, victory and award unlocks play alongside synthetic cues. Regenerate the app icon with `node brand/icon.mjs`. The game does not require an ElevenLabs account or API key. Reduced motion follows the device setting.
+
+Players earn things for Dash to wear with XP in a topic, a category or overall, and with days in a row. `public/looks.js` lists every item, where it sits and what earns it. After changing it, run `node scripts/looks.mjs` to fetch the pictures and update the app's copy, then `bun scripts/art.ts` and `bun scripts/site.ts`. The items are from Google's Noto Emoji 3D set under the SIL Open Font License 1.1 (`public/noto-emoji-license.txt`). `scripts/looks.mjs` widens the headphones and removes the helmet's strap. The front-facing Dashes are our own art.
 
 ## Publishing and regression checks
 

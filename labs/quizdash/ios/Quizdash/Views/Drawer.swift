@@ -105,7 +105,7 @@ private struct ProfileDrawer: View {
                     DrawerRow(title: "Rankings", symbol: "trophy.fill", tint: .indigo) { router.go(.rankings("all")) }
                     DrawerRow(title: "Awards", symbol: "medal.fill", tint: .orange) { router.go(.awards) }
                     DrawerRow(title: "Match history", symbol: "clock.fill", tint: .purple) { router.go(.history) }
-                    DrawerRow(title: "Customize", symbol: "paintbrush.fill", tint: .pink) { router.go(.customize) }
+                    DrawerRow(title: "Your Dash", symbol: "paintbrush.fill", tint: .pink) { router.go(.customize) }
                     if account.signedIn { DrawerRow(title: "Account", symbol: "person.fill", tint: .teal) { router.go(.account) } }
                 }
                 BestTopics()
@@ -138,9 +138,10 @@ private struct DrawerHeader: View {
                     }
             }
             .buttonStyle(PressScale())
-            .accessibilityLabel("Change your mascot and name")
+            .accessibilityLabel("Dress up Dash and change your name")
             VStack(alignment: .leading, spacing: 2) {
                 Text(profile.displayName).font(.system(.title, design: .rounded, weight: .black)).lineLimit(1).minimumScaleFactor(0.7)
+                TitleText(avatar: profile.avatar).font(.subheadline.weight(.bold))
                 Text("Level \(level.number) · \(100 - level.progress) XP to level \(level.number + 1)")
                     .font(.subheadline.weight(.medium)).foregroundStyle(.primary.opacity(0.7))
             }

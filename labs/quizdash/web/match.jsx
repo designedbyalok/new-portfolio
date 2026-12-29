@@ -5,7 +5,8 @@ import {level} from '../public/progress.js'
 import {tenths,times} from '../public/daily.js'
 import {reactions} from '../public/reactions.js'
 import {tiers} from '../public/awards.js'
-import {Symbol,Action,IconButton,Avatar,Bar,Cover,TopBar,topicLine} from './ui'
+import {Symbol,Action,IconButton,Avatar,Title,Bar,Cover,TopBar,topicLine} from './ui'
+import {NewItems} from './dress'
 import {QuestionInput} from './inputs'
 import {Medal} from './profile'
 import {MetRow} from './friends'
@@ -181,7 +182,7 @@ function Waiting({game,local,inviteURL,sound}) {
 /** The screen cut in two: your rival on one side, you on the other, the countdown on the seam. */
 function Versus({game,deadline,sound}) {
   const {players,me}=game,them=1-me
-  const side=(i,name,cls)=><div className={'contender '+cls} style={{'--fur':fur(players[i].avatar)}}><Avatar n={players[i].avatar}/><strong>{name}</strong></div>
+  const side=(i,name,cls)=><div className={'contender '+cls} style={{'--fur':fur(players[i].avatar)}}><Avatar n={players[i].avatar}/><strong>{name}</strong><Title n={players[i].avatar}/></div>
   return <>
     <GameBar sound={sound}/>
     <main className="versus" tabIndex="-1">
@@ -243,6 +244,7 @@ export function Earned({match,profile,topic,size}) {
     {match.days&&<DailyRun days={match.days}/>}
     {info[topic]?<div className="levelCard glass"><Cover id={topic}/><span className="grow"><strong>{up?`Level up! You reached level ${lv.number}`:`Level ${lv.number} · ${100-lv.progress} XP to go`}</strong><Bar value={lv.progress}/></span></div>
       :match.upgrades.map(k=><p key={k} className="win">{title(k)} reached level {level(profile.stats[k].xp).number}</p>)}
+    <NewItems items={match.items}/>
     {match.awards.map(key=>{const [id,n]=key.split('.');return <Medal key={key} id={id} tier={tiers.find(t=>t.xp===+n)} profile={profile}/>})}
   </>
 }
@@ -250,7 +252,7 @@ export function Earned({match,profile,topic,size}) {
 function Result({game,profile,sound,met,flashes={}}) {
   const {players,me,topic,size,closed}=game,them=players[1-me],mine=players[me],diff=mine.score-them.score
   const match=profile.history.find(m=>m.id===game.id)
-  const fighter=(p,name,cls)=><div className={'fighter '+cls+(p.score>players[p===mine?1-me:me].score?' winner':'')}><span><Symbol name="Crown" size={30} fill/><Avatar n={p.avatar}/><Flash flash={flashes[cls]}/></span><strong>{name}</strong></div>
+  const fighter=(p,name,cls)=><div className={'fighter '+cls+(p.score>players[p===mine?1-me:me].score?' winner':'')}><span><Symbol name="Crown" size={30} fill/><Avatar n={p.avatar}/><Flash flash={flashes[cls]}/></span><strong>{name}</strong><Title n={p.avatar}/></div>
   const close=(game.max??size)>size?10:1
   return <>
     <GameBar sound={sound}/>

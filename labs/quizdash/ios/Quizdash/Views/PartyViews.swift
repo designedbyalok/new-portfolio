@@ -120,7 +120,7 @@ private struct PartyLobby: View {
             AvatarView(index: p.avatar, size: 40)
             VStack(alignment: .leading, spacing: 0) {
                 Text(state.shownName(i)).font(teams ? .subheadline.weight(.bold) : .headline).lineLimit(1)
-                if p.away || i == state.host { Text(p.away ? "Away" : "Host").font(.caption.weight(.medium)) }
+                if p.away || i == state.host { Text(p.away ? "Away" : "Host").font(.caption.weight(.medium)) } else { TitleText(avatar: p.avatar).font(.caption.weight(.medium)) }
             }
             Spacer(minLength: 0)
             if state.isHost && i != state.me {
@@ -176,6 +176,7 @@ private struct PartyReady: View {
                 VStack(spacing: 7) {
                     AvatarView(index: state.players[i].avatar, size: row.count > 2 ? 70 : 104).overlay(Circle().strokeBorder(.white, lineWidth: 4))
                     Text(state.shownName(i)).font(.subheadline.weight(.bold)).fontDesign(.rounded).lineLimit(1).minimumScaleFactor(0.7)
+                    TitleText(avatar: state.players[i].avatar).font(.caption.weight(.semibold))
                 }
                 .frame(maxWidth: 130)
             }
