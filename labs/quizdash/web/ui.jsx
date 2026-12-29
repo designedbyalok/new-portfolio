@@ -1,7 +1,8 @@
 import React from 'react'
 import {icons} from '../public/icons.js'
-import {asset,info,title,tone,fur,hue} from '../public/lobby.js'
-import {layers,titleOf} from '../public/looks.js'
+import {asset,info,title} from '../public/lobby.js'
+import {titleOf} from '../public/looks.js'
+import {portrait,colour} from './bird-art.js'
 import {paint,palette,shape,topicArt} from './shapes'
 
 export function Symbol({name,size=20,fill}) {
@@ -16,24 +17,14 @@ export function Action({action,glyph,fill,size,children,className='pill',href,..
 export function IconButton({label,...props}) {
   return <Action className="round" aria-label={label} title={label} {...props}/>
 }
-const place = ([x,y,w,tilt]) => ({left:x+'%',top:y+'%',width:w+'%',transform:`translate(-50%,-50%) rotate(${tilt}deg)`})
+/** A player's bird. */
 export function Avatar({n,className=''}) {
-  const look=layers(n)
-  if(look) return <span className={'avatar worn '+className} style={{'--fur':fur(n),...(look.colors&&{background:`radial-gradient(circle at 50% 35%,${look.colors.join()})`})}}>
-    {look.back&&<img alt="" src={asset(look.back)}/>}
-    <img alt="" src={asset(look.body)} style={{filter:hue(n)?`hue-rotate(${hue(n)}deg)`:undefined}}/>
-    {look.worn.map(({src,at})=><img key={src} alt="" className="item" src={asset(src)} style={place(at)}/>)}
-  </span>
-  return <img className={'avatar '+className} alt="" src={asset('art/player'+n%2+'.webp')} width="224" height="224" style={{filter:hue(n)?`hue-rotate(${hue(n)}deg)`:undefined,'--fur':fur(n)}}/>
+  return <span className={'avatar '+className} style={{'--fur':colour(n)}} aria-hidden="true" dangerouslySetInnerHTML={{__html:portrait(n)}}/>
 }
 /** The title a player has chosen, under their name. */
 export function Title({n}) {
   const name=titleOf(n)
   return name?<small className="playerTitle">{name}</small>:null
-}
-/** A mascot inside a ring that fills toward the next level. */
-export function LevelRing({n,progress}) {
-  return <span className="ring" style={{'--at':Math.max(3,progress)+'%'}}><Avatar n={n}/></span>
 }
 export function Bar({value}) {
   return <span className="bar"><i style={{width:value+'%'}}/></span>
@@ -46,20 +37,22 @@ export const familyOf = id => palette[info[id]?.category]?info[id].category:'Mix
 export const painted = name => Object.fromEntries(paint(name).split(';').map(p=>p.split(':')))
 export const Drawing = ({html,...props}) => <span {...props} aria-hidden="true" dangerouslySetInnerHTML={{__html:html}}/>
 
-/** A topic's picture: its photo or poster, or a flat drawing on its category's colour. */
+/** A topic's picture: its poster if it is a film or show, otherwise its own drawing on its category's colour. */
 export function Cover({id,eager}) {
   const quiz=info[id],family=familyOf(id)
-  if(!quiz?.scene) return <Drawing className="cover drawn" style={painted(family)} html={quiz?topicArt(id,family):shape('Mixed')}/>
-  return <span className={'cover photo'+(quiz.format==='poster'?' poster':'')}><img alt="" src={asset(quiz.cover.replace('art/','art/covers/'))} loading={eager?undefined:'lazy'} decoding="async"/></span>
+  if(quiz?.format!=='poster'||!quiz.scene) return <Drawing className="cover drawn" style={painted(family)} html={quiz?topicArt(id,family):shape('Mixed')}/>
+  return <span className="cover photo poster"><img alt="" src={asset(quiz.cover.replace('art/','art/covers/'))} loading={eager?undefined:'lazy'} decoding="async"/></span>
 }
 
-/** Close or back at the leading edge, in the same place on every screen. */
-export function TopBar({back,label='Back',glyph='ChevronLeft',children,heading,end}) {
-  return <header className="topbar">
-    {back&&<IconButton action={back} glyph={glyph} size={24} label={label}/>}
-    {heading&&<strong className="barTitle">{heading}</strong>}
-    {children}
-    {end&&<span className="end">{end}</span>}
-  </header>
+/** A question's picture in a white frame. The frame takes the picture's own shape, so its edge is the same width all round. */
+export function Clue({image,alt,className='clue',...props}) {
+  const fit=el=>el?.naturalWidth&&el.parentNode.style.setProperty('--r',el.naturalWidth/el.naturalHeight)
+  return <span className={className}><img ref={fit} onLoad={e=>fit(e.currentTarget)} src={asset(image)} alt={alt} {...props}/></span>
 }
+/** The bottom row, where a thumb rests: the main thing to do in the middle. Matches and results also leave from here, on the left. */
+export function Reach({back,label,glyph='X',children,end}) {
+  return <div className="reach">{back?<IconButton action={back} glyph={glyph} size={24} className="round back" label={label}/>:<i/>}<span className="mid">{children}</span>{end??<i/>}</div>
+}
+/** Leaves a screen you opened: always at the top right, across from the title, well away from the browser's own Back. `back` is a step back instead, at the top left. */
+export const Close=({action='back',back,label=back?'Back':'Close'})=><div className={'corner'+(back?' before':'')}><IconButton action={back??action} glyph={back?'ChevronLeft':'X'} size={24} className="round back" label={label}/></div>
 export const topicLine = (topic,size) => title(topic)+' · '+size+' questions'

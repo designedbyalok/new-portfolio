@@ -1,9 +1,7 @@
+import {r,o,p,l,g,star,turn as spin} from './draw.js'
+import {art} from './topic-art.js'
 // One picture per category, all drawn from the same few plain shapes on a 200 grid.
 // Colours come from the page: a = light, b = accent, c = dark, d = white.
-const r=(x,y,w,h,f,q=0,more='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" class="${f}" ${more}/>`
-const o=(x,y,s,f,more='')=>`<circle cx="${x}" cy="${y}" r="${s}" class="${f}" ${more}/>`
-const p=(d,f,more='')=>`<path d="${d}" class="${f}" ${more}/>`
-const l=(d,f,w)=>`<path d="${d}" class="l${f}" stroke-width="${w}"/>`
 const turn=(n,f)=>Array.from({length:n},(_,i)=>f(i*360/n)).join('')
 const shapes={
 World:o(100,100,88,'a')+l('M100 17v166M17 100h166','c',9)+l('M100 17c-58 46-58 120 0 166c58-46 58-120 0-166','c',9)+l('M31 58h138M31 142h138','c',9)+o(156,44,24,'b moon'),
@@ -26,31 +24,17 @@ Object.assign(shapes,{
 Daily:turn(12,a=>`<rect x="92" y="2" width="16" height="40" rx="8" class="b" transform="rotate(${a} 100 100)"/>`)+o(100,100,52,'a'),
 Mixed:p('M118 6L32 112h50l-14 82l100-118h-56z','b'),
 Challenges:p('M10 92L190 14l-42 172l-52-50z','a')+p('M190 14L96 136l-6 48l-22-62z','c'),
+Party:p('M12 188L64 62l76 76z','a')+p('M38 125l37 37l-24 10l-23-23zM56 82l62 62l-21 9L47 103z','c')+l('M104 92c-6-34 10-60 44-72M120 104c22-26 44-26 66-14','b',11)+o(96,34,13,'d')+o(168,54,11,'c')+o(176,132,13,'d')+star(142,66,18,'b'),
+Rankings:p('M52 16h96v48c0 38-20 60-48 60s-48-22-48-60z','a')+l('M54 34H22c0 38 12 54 38 56M146 34h32c0 38-12 54-38 56','a',13)+r(88,116,24,38,'a')+r(54,152,92,34,'c',9)+star(100,66,28,'b'),
+Join:p('M26 44h148a12 12 0 0 1 12 12v24a20 20 0 0 0 0 40v24a12 12 0 0 1-12 12H26a12 12 0 0 1-12-12v-24a20 20 0 0 0 0-40V56a12 12 0 0 1 12-12z','a')+l('M126 62v14M126 93v14M126 124v14','c',9)+star(72,102,32,'b'),
 Saved:p('M44 12h112a12 12 0 0 1 12 12v164l-68-46l-68 46V24a12 12 0 0 1 12-12z','a')})
-// Topics with a picture of their own
-const own={
-flags:r(26,10,14,184,'c',7)+p('M40 22h138l-30 38l30 38H40z','b')+p('M40 22h46v76H40z','a')+o(33,14,13,'d'),
-geography:p('M4 176L78 46l74 130z','c')+p('M78 46l24 42l-24 14l-24-14z','d')+p('M86 176l52-86l54 86z','a')+o(152,44,24,'b'),
-history:p('M34 14h132v26H34z','b')+p('M50 48h100v106H50z','a')+l('M75 56v90M100 56v90M125 56v90','c',8)+r(34,160,132,28,'b'),
-capitals:p('M100 192C48 128 34 108 34 78a66 66 0 0 1 132 0c0 30-14 50-66 114z','b')+o(100,78,30,'d'),
-space:o(100,100,58,'b')+p('M46 80a58 58 0 0 1 108 0z','a')+'<ellipse cx="100" cy="104" rx="94" ry="24" class="ld" stroke-width="11" transform="rotate(-18 100 104)"/>'+p('M46 122a58 58 0 0 0 108-42z','b')+o(30,34,9,'d')+o(168,172,7,'d'),
-nature:p('M100 190C30 160 20 80 34 20c70 6 132 50 128 118c-2 28-26 52-62 52z','a')+l('M58 52c30 40 44 78 46 136M78 88l4-34M92 122l44-10','c',9),
-elements:r(14,14,80,80,'a',14)+r(106,14,80,80,'b',14)+r(14,106,80,80,'c',14)+r(106,106,80,80,'d',14),
-football:o(100,100,88,'d')+p('M100 66l33 24l-13 39H80L67 90z','c')+l('M100 66V22M133 90l42-16M120 129l27 36M80 129l-27 36M67 90L25 74','c',8),
-cricket:`<g transform="rotate(40 100 100)">${r(74,58,52,136,'a',16)}${r(88,2,24,62,'c',10)}</g>`+o(152,150,30,'b')+l('M134 134c14 6 26 18 32 34','d',5),
-albums:r(14,28,130,144,'a',12)+`<circle cx="140" cy="100" r="50" class="c"/>`+o(140,100,16,'b')+r(14,28,112,144,'a',12)+o(70,100,28,'b'),
-cars:p('M12 128c0-22 10-30 32-32l22-38c4-8 10-10 18-10h40c10 0 16 4 22 12l22 36c18 4 24 14 24 32v16H12z','b')+p('M74 66h22v28H58zM106 66h18l20 28h-38z','a')+o(56,146,24,'c')+o(148,146,24,'c')+o(56,146,9,'d')+o(148,146,9,'d'),
-lego:r(20,70,160,110,'b',10)+r(42,44,44,30,'b',6)+r(114,44,44,30,'b',6)+r(20,150,160,30,'c',10)}
-/** A topic's picture: its own if it has one, otherwise its own close-up of the category's, so no two neighbours look alike. */
-export const topicArt=(id,name)=>{if(own[id])return `<svg class="shape" viewBox="0 0 200 200" aria-hidden="true">${own[id]}</svg>`
-  let h=7;for(const c of id)h=(h*31+c.charCodeAt())>>>0
-  const w=84+h%28,x=50-w/2+(h>>>4)%40+30,y=50-w/2+(h>>>9)%40+30
-  return `<svg class="shape crop ${["","dark"][(h>>>17)&1]}" viewBox="${x} ${y} ${w} ${w}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="rotate(${[0,-20,24,-38,45][(h>>>13)%5]} 100 100)">${shapes[name]}</g></svg>`}
-/** Behind the bird: the topic's own picture, or the category's. */
-export const scene=(id,name)=>['space','football'].includes(id)?topicArt(id,name):shape(name)
-export const shape=name=>`<svg class="shape" viewBox="0 0 200 200" aria-hidden="true">${shapes[name]}</svg>`
+/** A topic's own picture. A few topics are their whole category, and a new topic borrows it until it is drawn. */
+export const topicArt=(id,name)=>art[id]?svg(art[id]):shape(name)
+const svg=inside=>`<svg class="shape" viewBox="0 0 200 200" aria-hidden="true">${inside}</svg>`
+export const shape=name=>svg(shapes[name])
 // bg, ink on it, then the picture's light, accent and dark
 export const palette={
+Party:['#ff5c8a','#3d0018','#ffd7e3','#ffd23f','#7a0f3a'],Rankings:['#ffc928','#3b2600','#fff6dc','#ff6b3d','#7a4300'],Join:['#2fc27d','#00301b','#d9fbe8','#ffd23f','#0b5c38'],
 World:['#1f6bff','#fff','#9cc4ff','#ffd23f','#0b2f8a'],India:['#ff8f1f','#3a1700','#fff0d6','#ffc94d','#0e7a4c'],
 'TV shows':['#8f2b74','#fff','#ffb3dc','#ffd23f','#3d0a31'],Movies:['#d9232e','#fff','#ffd9c9','#ffd23f','#5a0610'],
 Music:['#ff7fb0','#4a0024','#ffd3e4','#ffd23f','#4a0024'],Gaming:['#4b3fe0','#fff','#c9c4ff','#ff7a59','#1c1470'],
@@ -62,3 +46,6 @@ Lifestyle:['#45b8f5','#00263d','#d8f2ff','#ffd23f','#003e63'],
 // Not categories, but they fill the screen in the same way
 Daily:['#ffb81f','#3b2200','#fff3cf','#ffdf7a','#7a4300'],Mixed:['#7a3be8','#fff','#d8c4ff','#ffd23f','#33107a'],Challenges:['#0f8f9c','#fff','#c9f5f7','#ffd23f','#04474f'],Saved:['#3a3a46','#fff','#ffd23f','#ffd23f','#17171d']}
 export const paint=n=>{const [bg,ink,a,b,c]=palette[n];return `--bg1:${bg};--ink:${ink};--sa:${a};--sb:${b};--sc:${c}`}
+/** An award: the topic's own picture inside a rim. Each step adds petals and a star. */
+export const badge=(id,step,rim)=>`<svg class="shape badge" viewBox="0 0 200 200" aria-hidden="true"><g style="--sb:${rim}">${spin([8,10,12,16][step],o(100,[26,24,22,19][step],[30,26,23,18][step],'b'))}${o(100,96,74,'b')}</g><circle cx="100" cy="96" r="62" fill="var(--bg1)"/>${g('translate(62 58) scale(.38)',art[id]??shapes[info(id)])}${Array.from({length:step+1},(_,i)=>star(100+(i-step/2)*30,176,17,'d')).join('')}</svg>`
+const info=id=>({movies:'Movies',sports:'Sports',science:'Science',music:'Music',gaming:'Gaming'})[id]??'Mixed'

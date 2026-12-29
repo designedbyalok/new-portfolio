@@ -1,12 +1,13 @@
 import React from 'react'
-import {asset,title} from '../public/lobby.js'
+import {title} from '../public/lobby.js'
 import {tiers} from '../public/awards.js'
-import {Action} from './ui'
+import {Action,Drawing,familyOf,painted} from './ui'
+import {badge} from './shapes'
 
 export function AwardDetail({profile,id}){
   const [topic,n]=id.split('.'),tier=tiers.find(t=>t.xp===+n),xp=profile.stats[topic].xp,earned=profile.earned?.[id]
   return <div className="awardDetail" style={{'--tone':tier.color}}>
-    <img src={asset('art/award-'+n+'.webp')} alt=""/>
+    <Drawing className={xp>=+n?'':'future'} style={painted(familyOf(topic))} html={badge(topic,tiers.indexOf(tier),tier.color)}/>
     <h2>{tier.name}</h2>
     <p>{xp>=+n?'You earned '+n+' XP in '+title(topic)+'.':'Earn '+(n-xp)+' more XP in '+title(topic)+' to unlock this award.'}</p>
     {earned&&<small>{new Date(earned).toLocaleDateString(undefined,{dateStyle:'long'})}</small>}

@@ -61,7 +61,9 @@ test('every picture address carries the fingerprint of the current file',async()
   expect(asset('art/flags/001.webp')).toBe('/art/flags/001.webp?v='+art['flags/001'])
   for(const path of ['/','/quiz/pune/','/quiz/flags/']) {
     const used=[...(await get(path)).matchAll(/(?:src|href)="\/(art\/[^"?]+)(\?v=[0-9a-f]{8})?"/g)]
-    expect(used.length).toBeGreaterThan(1)
+    // Topic pictures are drawn in the page now. Only the front page still loads a file.
+    if(path==='/') expect(used.length).toBeGreaterThan(0)
+    else expect(await get(path)).toContain('class="shape"')
     for(const [,file,v] of used) expect('/'+file+v).toBe(asset(file))
   }
 })

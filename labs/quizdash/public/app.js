@@ -2,13 +2,14 @@
 // Views live in web/ and are drawn from S by draw().
 import {solution,responseText,correct} from './answers.js'
 import {start as startViews,mount,clear} from '../web/mount.jsx'
-import {blank,inScene,inMatch,tint} from '../web/app.jsx'
+import {blank,birdOn,inMatch,tint} from '../web/app.jsx'
 import {picks} from '../web/home.jsx'
 import {paint,palette} from '../web/shapes.js'
+import {backdrop} from '../web/bird-art.js'
 import {tiers} from './awards.js'
 import {user,restore,authenticate,logout,push} from '../web/sync.js'
 import {asset,info,topics,groups,title,icon,esc,btn,control,tone,AVATARS} from './lobby.js'
-import {looks,recolor,unlocked} from './looks.js'
+import {looks,MASCOTS,pack,progressTo,recolor,unlocked} from './looks.js'
 import {categoryOf} from '../web/dress.jsx'
 import {unlock,chime} from './audio.js'
 import {reactions} from './reactions.js'
@@ -18,7 +19,7 @@ import {api,hasDevice,tokenSoon} from '../web/session.js'
 import {quizDay} from './daily.js'
 
 const $ = selector => document.querySelector(selector)
-const root = $('#root'), sheet = $('#sheet'), drawer = $('#drawer')
+const root = $('#root'), sheet = $('#sheet')
 const edge = window.edgeToEdge, page = document.documentElement
 const still = matchMedia('(prefers-reduced-motion: reduce)')
 
@@ -26,7 +27,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)')
 
 /** Today's Daily Quiz result on this browser, so the home page can show it without asking. */
 function quizToday() { try { const q=JSON.parse(localStorage.getItem('quizdash.quiz')); return q?.day===quizDay()?q:null } catch { return null } }
-const S = {...blank(), profile:read(), quiz:quizToday(), today:quizDay()}
+const stored = key => { try { return JSON.parse(localStorage.getItem(key)) } catch { return null } }
+const S = {...blank(), profile:read(), quiz:quizToday(), today:quizDay(), likes:stored('quizdash.likes')??[]}
 let render, duel, socket, reconnecting, retry, toastTimer, cues=[]
 const sound = id => { if(S.profile.sound) chime(id) }
 const displayName = () => S.profile.name || 'Player'
@@ -38,16 +40,16 @@ function toast(message) {
   toastTimer = setTimeout(()=>$('#toast').classList.remove('on'),3200)
 }
 
-const names = {topic:v=>title(v.id), category:v=>v.id, topics:()=>'Topics', history:()=>'Match history', awards:()=>'Awards', challenges:()=>'Challenges', rankings:()=>'Rankings', friends:()=>'Friends'}
+const names = {topic:v=>title(v.id), category:v=>v.id, topics:()=>'Topics', history:()=>'Match history', awards:()=>'Awards', challenges:()=>'Challenges', rankings:()=>'Rankings', friends:()=>'Friends', profile:()=>'Profile', bird:()=>'Your bird', settings:()=>'Settings', welcome:()=>'Welcome'}
 const homeTitle = document.title
 const tabs = ['home','topics','friends']
 /** Fills the page with a category's colour, or clears it for the plain pages. */
 function paintPage() {
-  const name = tint(S), colours = name?paint(name).split(';').map(p=>p.split(':')):[]
-  page.toggleAttribute('data-tint',!!name)
+  const name = tint(S), bird = birdOn(S), colours = bird!=null?Object.entries(backdrop(bird)):name?paint(name).split(';').map(p=>p.split(':')):[]
+  page.toggleAttribute('data-tint',colours.length>0)
   for(const key of ['--bg1','--ink','--sa','--sb','--sc']) page.style.removeProperty(key)
   for(const [key,value] of colours) page.style.setProperty(key,value)
-  window.setQuizdashTint(name?palette[name][0]:'')
+  window.setQuizdashTint(colours[0]?.[1]??'')
   const dock = $('#dock'), at = tabs.indexOf(S.view.name)
   if(at>=0) dock.style.setProperty('--at',at)
   ;[...dock.children].forEach((b,i)=>i===at?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))
@@ -56,10 +58,9 @@ function draw() {
   if(!render) return
   // Hold on to the suggestion on screen, so it doesn't change under you when others arrive.
   if(!picks(S).some(p=>p.key===S.pick)) S.pick = picks(S)[0].key
-  const scene = inScene(S)
+  S.user = user
+  S.look = page.dataset.mode
   page.dataset.view = inMatch(S)?'match':S.view.name
-  const topic = S.duel?.topic ?? S.game?.topic ?? (S.connecting?S.topic:S.view.id)
-  window.setQuizdashScene(scene?tone(topic)['--night']:'')
   paintPage()
   document.title = S.view.name==='home' ? homeTitle : names[S.view.name](S.view)+' | Quizdash'
   render(S)
@@ -84,13 +85,13 @@ function morph(key,change) {
 const scrollTop = () => edge.active() ? root.scrollTop : window.scrollY
 function scrollTo(y) { root.scrollTop=y; if(!edge.active()) window.scrollTo(0,y) }
 function urlFor({name,id}) {
-  return name==='home'?'/':name==='topic'?'/?topic='+id:name==='category'?'/?category='+encodeURIComponent(id):'/?view='+name
+  return ['home','welcome'].includes(name)?'/':name==='topic'?'/?topic='+id:name==='category'?'/?category='+encodeURIComponent(id):'/?view='+name
 }
 function viewFrom(params) {
   const topic=params.get('topic'), category=params.get('category'), view=params.get('view')
   if(topics.includes(topic)) return {name:'topic',id:topic}
   if(category==='Saved'||groups.some(g=>g.title===category)) return {name:'category',id:category}
-  return {name:['history','awards','challenges','rankings','friends','topics'].includes(view)?view:view==='search'?'topics':'home'}
+  return {name:['history','awards','challenges','rankings','friends','topics','profile','bird','settings'].includes(view)?view:view==='search'?'topics':'home'}
 }
 const depth = () => history.state?.depth ?? 0
 function remember() { history.replaceState({...history.state,view:S.view,scroll:scrollTop()},'') }
@@ -104,7 +105,7 @@ function show(view,scroll=0) {
   }
   if(view.name==='challenges') loadChallenges()
   if(view.name==='rankings') loadBoard()
-  if(view.name==='friends') loadFriends()
+  if(['friends','profile','settings'].includes(view.name)) loadFriends()
   if(view.name==='home') { S.quiz = quizToday(); S.today = quizDay(); S.way = 0 }
   // Going in, the new screen's picture travels. Coming back out, the old one's does.
   const deep = v => ['home','topics','friends'].includes(v.name)?0:v.name==='category'?1:2, inner = deep(view)>=deep(from)?view:from
@@ -116,7 +117,6 @@ function land(from) {
   ;(opener||root.querySelector('main'))?.focus({preventScroll:true})
 }
 function go(view) {
-  closeDrawer()
   sheet.close()
   remember()
   history.pushState({depth:depth()+1,view},'',urlFor(view))
@@ -137,11 +137,17 @@ window.addEventListener('popstate',event=>{
     endMatch()
   }
   sheet.close()
-  closeDrawer()
   const view = event.state?.view ?? viewFrom(new URLSearchParams(location.search))
   if(live || JSON.stringify(view)!==JSON.stringify(S.view)) show(view,event.state?.scroll)
 })
 
+/** Ends the welcome, for good on this browser. */
+function begun() {
+  try { localStorage.setItem('quizdash.met','true'); localStorage.setItem('quizdash.likes',JSON.stringify(S.likes)) } catch {}
+  history.replaceState({depth:0,view:{name:'home'}},'','/')
+  S.pick = null
+  show({name:'home'})
+}
 async function loadDetails() {
   if(S.details) return
   try {
@@ -189,7 +195,6 @@ async function setPlace(body) {
 
 // ---------- Friends ----------
 
-const requests = () => S.social?.asking.length
 /** Friends and requests. On the Friends page this also makes the player's link the first time. */
 async function loadFriends() {
   if(!hasDevice() && S.view.name!=='friends') return
@@ -199,7 +204,6 @@ async function loadFriends() {
     S.social = social
   } catch { S.social ??= null }
   draw()
-  if(drawer.open) drawDrawer()
 }
 const me = () => ({name:displayName(),avatar:S.profile.avatar})
 /** One change to a friend. Everything on screen that shows them follows. */
@@ -247,31 +251,6 @@ function modal(label,body,cls='') {
   sheet.scrollTop = 0
 }
 const drawSetup = () => { if($('#setupBox')) mount('#setupBox','Setup',{id:S.view.id,size:S.size,difficulty:S.difficulty,profile:S.profile,details:S.details?.[S.view.id]}) }
-const drawDrawer = () => mount('#drawer .drawerBody','Drawer',{profile:S.profile,user,turns:S.turns,requests:requests()})
-function openDrawer() {
-  drawDrawer()
-  page.dataset.drawer = ''
-  drawer.showModal()
-  drawer.focus({preventScroll:true})
-  drawer.scrollTop = 0
-}
-function closeDrawer() { if(drawer.open) drawer.close() }
-drawer.addEventListener('close',()=>{ delete page.dataset.drawer })
-
-const modes = () => `<div class="options" role="group" aria-label="Appearance" style="--n:3;--at:${['system','light','dark'].indexOf(page.dataset.mode)}">${['System','Light','Dark'].map(name=>
-  btn('mode:'+name.toLowerCase(),name,'',`aria-pressed="${page.dataset.mode===name.toLowerCase()}"`)).join('')}</div>`
-function customize(part) {
-  const {profile} = S
-  modal('Your Dash',`<form id="settings">
-    <div id="dress"></div>
-    <label>Name<input name="name" maxlength="18" value="${esc(profile.name)}" placeholder="Player" autocomplete="nickname"></label>
-    <p>Other players see your name, your Dash and your title.</p>
-    <div class="setting"><span>Appearance</span>${modes()}</div>
-    <label class="setting switchRow">Reactions from opponents<input type="checkbox" role="switch" name="reactions" ${profile.reactions?'checked':''}></label>
-    <label class="setting switchRow">Sound<input type="checkbox" role="switch" name="sound" ${profile.sound?'checked':''}></label>
-    <button class="pill primary">Save</button></form>`)
-  mount('#dress','Dress',{profile,start:part})
-}
 /** Notes what a finished game added to the wardrobe. */
 function earning(play) {
   const had = new Set(unlocked(S.profile,categoryOf))
@@ -313,7 +292,7 @@ function askToLeave() {
 }
 
 // The colour at the top of a category gives way to the page once you scroll past it.
-document.addEventListener('scroll',()=>page.toggleAttribute('data-past',scrollTop()>($('.catHead')?.offsetHeight??1e9)-60),{capture:true,passive:true})
+document.addEventListener('scroll',()=>page.toggleAttribute('data-past',scrollTop()>($('.catHead,.me .stage')?.offsetHeight??1e9)-60),{capture:true,passive:true})
 
 // ---------- Live matches ----------
 
@@ -331,7 +310,6 @@ function cue(left,when) {
   for(const n of when) if(left>n*1000) cues.push(setTimeout(()=>{ if(!S.pending && !S.game?.answered) sound('tick') },left-n*1000))
 }
 function enterMatch() {
-  closeDrawer()
   sheet.close()
   if(history.state?.match) return
   remember()
@@ -568,15 +546,8 @@ async function copy(text) {
 
 // ---------- Everything you can press ----------
 
-function press(group,button) {
-  const all = [...group.children]
-  group.style.setProperty('--at',all.indexOf(button))
-  for(const item of all) item.setAttribute('aria-pressed',String(item===button))
-}
 let reactedAt = -Infinity
 const actions = {
-  drawer:openDrawer,
-  closeDrawer,
   back,
   tap(){},
   tab(name) { if(name!==S.view.name) go({name}); else if(name==='topics') { S.view={name}; if($('#q')) $('#q').value=''; draw(); scrollTo(0) } },
@@ -592,9 +563,10 @@ const actions = {
   reloadBoard:()=>loadBoard(),
   confirmPlace() { setPlace({place:S.board.place.suggested,hidden:false}).catch(e=>toast(e.message)) },
   showMe() { setPlace({hidden:false}).catch(e=>toast(e.message)) },
-  place() {
+  async place() {
+    if(!S.board.place) await loadBoard()
     const {place} = S.board
-    if(!place) return
+    if(!place) return toast('Rankings didn’t load. Try again.')
     modal('Your place','<div id="placeBox"></div>')
     mount('#placeBox','PlacePicker',{place,async save(at,hidden) {
       await setPlace({place:at,hidden})
@@ -611,16 +583,51 @@ const actions = {
   shareFriend() { share('Be my friend on Quizdash, then play me.',new URL('/?friend='+S.social.code,inviteOrigin).href,'Quizdash') },
   newFriendLink:()=>modal('Replace your friend link?',`<p>The link you shared before stops working. Your friends stay.</p><div class="stack">${btn('close','Cancel','pill primary')}${btn('friendLinkConfirmed','Replace link','pill glass')}</div>`,'ask'),
   friendLinkConfirmed() { quietly(api('POST','friends/link',me()).then(({code})=>{ S.social={...S.social,code}; sheet.close(); draw(); toast('Your new link is ready to share') })) },
-  username() {
-    modal('Your username','<div id="usernameBox"></div>')
-    mount('#usernameBox','Username',{now:S.social?.username,async save(username) {
-      const saved = await api('POST','friends/me',{...me(),username})
-      S.social = {...S.social,...saved}
+  addFriend() { modal('Add a friend','<div id="addBox"></div>'); mount('#addBox','AddFriend',{social:S.social}) },
+  name() {
+    modal('Name and username','<div id="nameBox"></div>')
+    const was = S.social?.username ?? ''
+    mount('#nameBox','EditName',{name:S.profile.name,username:was,async save(name,username) {
+      S.profile = {...S.profile,name}
+      if(username!==was) S.social = {...S.social,...await api('POST','friends/me',{...me(),username})}
+      persist()
       sheet.close()
       draw()
-      toast(saved.username?'You’re @'+saved.username:'Username removed')
+      toast('Saved')
     }})
   },
+  bird(part='mascot') {
+    const open = () => { S.trying=S.profile.avatar; S.part=part; go({name:'bird'}) }
+    if(!inMatch(S)) return open()
+    // Leaving the match steps back in history first.
+    addEventListener('popstate',()=>setTimeout(open),{once:true})
+    leave()
+  },
+  dress:part=>actions.bird(part),
+  part(part) { S.part=part; draw() },
+  try(n) { S.trying=+n; draw(); $('.rail [aria-checked=true]')?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'}) },
+  shuffleBird() {
+    const any = part => { const own=looks[part].flatMap((item,i)=>progressTo(item,S.profile,categoryOf).done?[i]:[]); return own[Math.floor(Math.random()*own.length)] }
+    S.trying = pack({mascot:Math.floor(Math.random()*MASCOTS),head:any('head'),eyes:any('eyes'),back:any('back'),title:any('title')})
+    draw()
+  },
+  wear() {
+    S.profile = {...S.profile,avatar:S.trying??S.profile.avatar}
+    persist()
+    sound('ready')
+    back()
+  },
+  flip(id) { S.profile={...S.profile,[id]:!S.profile[id]}; persist(); draw() },
+  step(n) {
+    const field = $('#hello')
+    if(field) { S.profile={...S.profile,name:field.value.trim().slice(0,18)}; persist() }
+    if(+n===3) return begun()
+    S.step = +n
+    draw()
+    scrollTo(0)
+  },
+  hatch(i) { S.profile={...S.profile,name:$('#hello').value.trim().slice(0,18),avatar:recolor(S.profile.avatar,+i)}; draw() },
+  like(name) { S.likes = S.likes.includes(name)?S.likes.filter(n=>n!==name):[...S.likes,name]; draw() },
   challengeFriend(pid) { challengeTopic(S.social.friends.find(p=>p.pid===pid)) },
   declineChallenge() { const {id}=duel; quietly(api('POST','challenges/'+id+'/decline',{}).then(()=>leave('Challenge declined'))) },
   daily:()=>startDuel({daily:true}),
@@ -646,9 +653,7 @@ const actions = {
   join:()=>join(),
   rules, close:()=>sheet.close(),
   review:i=>review(+i),
-  profile:()=>customize(),
-  dress:part=>customize(part),
-  mode(value,button) { window.setQuizdashMode(value); press(button.parentElement,button) },
+  mode(value) { window.setQuizdashMode(value); draw() },
   sound() {
     S.profile = {...S.profile,sound:!S.profile.sound}
     persist()
@@ -713,7 +718,7 @@ const actions = {
         S.profile = await restore(S.profile)
         persist()
         sheet.close()
-        closeDrawer()
+        if(S.view.name==='welcome') begun()
         draw()
         loadFriends()
         toast('Progress synced')
@@ -740,14 +745,13 @@ function signOut(remove) {
     S.profile = guest
     S.social = undefined
     sheet.close()
-    closeDrawer()
     draw()
     toast('Back to guest mode')
   }).catch(e=>toast(e.message))
 }
 
 document.addEventListener('click',e=>{
-  if((e.target===sheet || e.target===drawer) && e.detail) {
+  if(e.target===sheet && e.detail) {
     const r = e.target.getBoundingClientRect()
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) e.target.close()
   }
@@ -782,7 +786,7 @@ document.addEventListener('input',e=>{
   draw()
 })
 document.addEventListener('keydown',e=>{
-  if(sheet.open || drawer.open || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return
+  if(sheet.open || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return
   const typing = e.target.matches('input:not([type=range]),select,textarea')
   if(inMatch(S)) {
     if(e.key==='Escape') return $('[data-do="exit"]')?.click()
@@ -800,10 +804,9 @@ document.addEventListener('keydown',e=>{
 sheet.addEventListener('submit',e=>{
   e.preventDefault()
   unlock()
-  if(e.target.id==='email' || e.target.id==='place') return
+  if(['email','place','findFriend'].includes(e.target.id)) return
   const form = new FormData(e.target)
   S.profile = {...S.profile,name:form.get('name').trim().slice(0,18)}
-  if(e.target.id==='settings') Object.assign(S.profile,{avatar:Number(form.get('avatar')),sound:form.has('sound'),reactions:form.has('reactions')})
   persist()
   sheet.close()
   if(e.target.id==='join') {
@@ -811,7 +814,6 @@ sheet.addEventListener('submit',e=>{
     connect({action:'join',code:form.get('code').toUpperCase(),topic,seen:seenFor(S.profile,topic||'mixed')})
   } else {
     draw()
-    if(drawer.open) drawDrawer()
     sound('close')
   }
 })
@@ -825,6 +827,8 @@ const params = new URLSearchParams(location.search)
 const authResult = params.get('auth'), room = params.get('room'), invited = params.get('challenge'), friendCode = params.get('friend'), number = Number(params.get('n'))
 if([5,7,10].includes(number)) S.size = number
 S.view = viewFrom(params)
+// Someone new who came to the front door. A link to a game or a topic goes straight there.
+if(!location.search && S.view.name==='home' && !stored('quizdash.met') && !S.profile.name && !S.profile.history.length && !Object.keys(S.profile.stats).length) S.view = {name:'welcome'}
 if(S.view.name==='topics') S.view.q = history.state?.view?.q
 // Browsers restore scroll before the page is drawn, so the game does it.
 history.scrollRestoration = 'manual'

@@ -1,5 +1,6 @@
 import {App,blank,tint} from '../web/app'
-import {paint} from '../web/shapes'
+import {paint,topicArt} from '../web/shapes'
+import {familyOf} from '../web/ui'
 import {Action} from '../web/ui'
 import {createElement as el} from 'react'
 import {renderToStaticMarkup,renderToString} from 'react-dom/server'
@@ -71,20 +72,21 @@ function documentHead(title:string,desc:string,url:string) {
   <link rel="stylesheet" href="/styles.css">
   <script type="application/ld+json">${JSON.stringify(data)}</script>`
 }
-const brand=`<a class="brand" href="/"><img src="${asset('art/sunny.webp')}" width="28" height="28" alt="">Quizdash</a>`
+const brand=`<a class="brand" href="/"><img src="${asset('art/sunny.webp')}" width="34" height="34" alt="">Quizdash</a>`
 for (const pack of packs as Pack[]) {
-  const {id:k,intro,examples,cover}=pack
+  const {id:k,intro,examples}=pack,family=familyOf(k)
   const title=pack.title+' trivia quiz'
   const html=`${documentHead(title+' | Quizdash',intro,origin+path(k))}
 </head>
-<body class="guide" data-topic="${k}">
+<body class="guide topicGuide" data-topic="${k}" style="${paint(family)}">
   <script src="/guide.js"></script>
-  <main>
+  <header>
     ${brand}
-    <img class="${pack.landscape?'wide-shot':'art'}" alt="" src="${asset(cover)}">
+    <div class="guideArt" aria-hidden="true">${topicArt(k,family)}</div>
     <h1>${title}</h1>
     <p>${esc(intro)}${pack.spoilers?' Includes spoilers.':''}</p>
-    <a class="pill primary" href="/?topic=${k}">Play ${pack.title} trivia</a>
+  </header>
+  <main>
     <h2>Warm-up questions</h2>
     ${examples.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
     <h2>How to play</h2>
@@ -93,6 +95,7 @@ for (const pack of packs as Pack[]) {
     ${sources(pack)}
     <h2>Explore more quizzes</h2><div class="guides">${links.replace(`<a href="${path(k)}">${name(k)} quiz</a>`,'')}</div>
   </main>
+  <a class="guidePlay" href="/?topic=${k}">Play ${pack.title} trivia</a>
 </body>
 </html>`
   await mkdir(dir+path(k),{recursive:true})
@@ -127,10 +130,9 @@ await writeFile(dir+'/index.html',`${documentHead(gameTitle,description,origin+'
   <div id="root" class="e2e-scroll">${renderToString(el(App,{s:first}))}</div>
   <noscript>Enable JavaScript to start a live game. You can still read the topic guides and try their warm-up questions.<br>${links.replaceAll('\n',' ')}</noscript>
   <nav id="dock" class="tabs glass e2e-fixed" aria-label="Main" style="--at:0">${dock}</nav>
-  <dialog id="drawer" class="e2e-scroll" tabindex="-1" aria-labelledby="drawerName"><div class="drawerBody"></div></dialog>
   <dialog id="sheet" tabindex="-1" aria-labelledby="heading"></dialog>
   <div id="toast" class="e2e-fixed" role="status"></div>
-  <div id="splash" class="e2e-bleed" aria-hidden="true" hidden><img src="${asset('art/player0.webp')}" width="224" height="224" alt=""><span class="wordmark">Quizdash</span></div>
+  <div id="splash" class="e2e-bleed" aria-hidden="true" hidden><img src="${asset('art/bird-portrait.webp')}" width="224" height="224" alt=""><span class="wordmark">Quizdash</span></div>
   <script src="/splash.js"></script>
 </body>
 </html>`)

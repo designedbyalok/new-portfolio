@@ -1,0 +1,76 @@
+// The bird that stands for a player, drawn flat to match the topic pictures. It reads the same avatar number everywhere (see public/looks.js).
+import {looks,unpack} from '../public/looks.js'
+
+const f=(d,c)=>`<path d="${d}" fill="${c}"/>`
+const s=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`
+const o=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
+const e=(x,y,a,b,c,t=0)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}"${t?` transform="rotate(${t} ${x} ${y})"`:''}/>`
+const r=(x,y,w,h,q,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${c}"/>`
+const ring=(n,x,y,g)=>Array.from({length:n},(_,i)=>`<g transform="rotate(${i*360/n} ${x} ${y})">${g}</g>`).join('')
+const star=(x,y,k,c)=>f(`M${x} ${y-k}l${k*.28} ${k*.72}l${k*.72} ${k*.28}l${-k*.72} ${k*.28}l${-k*.28} ${k*.72}l${-k*.28} ${-k*.72}l${-k*.72} ${-k*.28}l${k*.72} ${-k*.28}z`,c)
+const ink='#15141a'
+
+// name, feathers, hoodie, what stands behind. Neighbours contrast: two players who look the same are told apart by swapping a pair.
+export const birds=[
+  ['Sky','#2ea7f2','#b5e61d','#ffd23f'],['Coral','#ff6a55','#1f3b73','#ffd9c9'],
+  ['Mint','#1fbf90','#ff8f1f','#d2fbe9'],['Grape','#8a55f0','#ffd23f','#e2d5ff'],
+  ['Sunny','#ffc21a','#e8432f','#fff0b0'],['Berry','#ec4b93','#0f8f9c','#ffd3e4'],
+  ['Ocean','#2353d8','#ff7a59','#c9dcff'],['Tangerine','#ff8c1a','#7a3be8','#ffe3bf'],
+  ['Forest','#2f8f4a','#ffd23f','#d9f3c0'],['Lilac','#bd93fb','#33107a','#f0e6ff'],
+  ['Night','#3f3f5c','#ff5d8f','#d3d3e8'],['Snow','#f3f5fa','#e8432f','#8fd0ff']]
+const crests=[
+  c=>f('M98 48C76 36 72 16 82 4C94 12 102 26 104 46z',c)+f('M98 46C92 22 100 2 114-8C124 8 120 30 108 48z',c)+f('M102 48C108 30 122 18 140 18C140 34 128 48 108 54z',c),
+  c=>f('M84 50C64 10 104-14 138 4C120 6 114 14 116 26C124 20 134 22 140 30C128 32 122 42 116 52z',c)]
+const heads={
+  'straw-hat':()=>f('M58 52C58 14 74 2 100 2S142 14 142 52z','#ffd97a')+f('M57 38C80 48 120 48 143 38V54C120 62 80 62 57 54z','#e8432f')+e(100,56,78,13,'#ffc83d'),
+  bow:()=>`<g transform="rotate(16 140 48)">${f('M140 48L112 28C104 24 100 32 100 48S104 72 112 68zM140 48L168 28C176 24 180 32 180 48S176 72 168 68z','#ff5d8f')}${r(130,38,20,20,8,'#c92762')}</g>`,
+  'cricket-cap':()=>f('M46 64C44 24 70 6 102 6S156 26 154 64C122 52 78 52 46 64z','#1d4fd8')+f('M40 66C70 48 126 46 176 62C186 68 180 78 168 76C130 66 80 66 44 74z','#12348f')+o(101,7,6,'#ffd23f')+star(100,34,13,'#ffd23f'),
+  headphones:()=>s('M34 104C26 14 174 14 166 104','#23232e',13)+r(18,84,28,52,13,'#ff5d49')+r(154,84,28,52,13,'#ff5d49'),
+  hibiscus:()=>ring(5,144,50,e(144,30,14,20,'#ff3d6e'))+o(144,50,9,'#a80f3c')+s('M146 48L162 34','#ffd23f',5),
+  helmet:()=>f('M30 92C28 34 58 10 100 10S172 34 170 92L152 78C130 62 70 62 48 78z','#5b4be8')+f('M88 11h24l4 52c-10-2-22-2-32 0z','#ffd23f')+s('M42 70C74 52 126 52 158 70','#33248f',7),
+  'top-hat':()=>f('M62 50L56-14C80-22 120-22 144-14L138 50z','#23232e')+f('M60 28C84 36 116 36 140 28L138 50H62z','#e8432f')+e(100,52,66,11,'#15141a'),
+  'graduation-cap':()=>f('M58 34h84v28c-24-12-60-12-84 0z','#15141a')+f('M100-8L186 24L100 54L14 24z','#2b2b3a')+s('M100 24L160 34V66','#ffd23f',5)+r(153,62,14,20,5,'#ffd23f'),
+  crown:()=>f('M52 58L42 6L74 28L100-8L126 28L158 6L148 58C120 48 80 48 52 58z','#ffc21a')+o(100,34,7,'#e8432f')+o(70,40,5,'#1f6bff')+o(130,40,5,'#1f6bff')+o(42,5,6,'#ffe58a')+o(100,-9,6,'#ffe58a')+o(158,5,6,'#ffe58a')}
+const lens=(c,w=9)=>`<rect x="40" y="70" width="55" height="52" rx="19" fill="none" stroke="${c}" stroke-width="${w}"/><rect x="105" y="70" width="55" height="52" rx="19" fill="none" stroke="${c}" stroke-width="${w}"/>`+s('M95 90h10',c,w)+s('M38 88L30 84M162 88L170 84',c,w)
+const eyes={
+  plain:()=>lens(ink),
+  glasses:()=>[68,132].map(x=>`<circle cx="${x}" cy="96" r="29" fill="none" stroke="#e8432f" stroke-width="8"/>`).join('')+s('M97 92h6','#e8432f',8)+s('M38 90L30 86M162 90L170 86','#e8432f',8),
+  sunglasses:()=>f('M32 74H168V84C168 112 158 126 134 126C114 126 108 108 104 92H96C92 108 86 126 66 126C42 126 32 112 32 84z',ink)+s('M52 88L64 86M124 88L136 86','#ffffff90',7),
+  goggles:()=>s('M34 96H22M166 96H178','#174a6c',16)+r(34,64,132,66,30,'#ffb400')+r(44,74,112,46,21,'#c4fff3')+[70,130].map(x=>o(x,98,13,ink)+o(x+4,93,4,'#fff')).join(''),
+  'dive-mask':()=>s('M30 92H18M170 92H182',ink,14)+f('M34 78C34 66 44 60 56 60H144C156 60 166 66 166 78V104C166 124 152 132 138 132C122 132 116 112 100 112S78 132 62 132C48 132 34 124 34 104z','#e8432f')+f('M46 80C46 74 50 71 58 71H142C150 71 154 74 154 80V102C154 114 146 120 137 120C126 120 118 101 100 101S74 120 63 120C54 120 46 114 46 102z','#9fe4ff')+[70,130].map(x=>o(x,94,12,ink)+o(x+4,89,4,'#fff')).join('')}
+const sky=(c,...x)=>r(-20,-20,240,240,0,c)+x.join('')
+const town=(c,w)=>f('M-4 200V96h34V62h34v52h20V44h38v64h24V74h32v40h26v86z',c)+[[40,76],[40,96],[96,60],[96,80],[116,60],[116,80],[156,90],[156,108],[10,114],[180,128]].map(([x,y])=>r(x,y,9,11,2,w)).join('')
+const backs={
+  spotlight:()=>sky('#ffc93d',ring(12,100,110,f('M100 110L84-60H116z','#ffe08a'))),
+  lagoon:()=>sky('#6fe0d6',f('M-4 96c26-16 52-16 78 0s52 16 78 0s30-10 52-4v120H-4z','#34b6d3'),f('M-4 134c26-16 52-16 78 0s52 16 78 0s30-10 52-4v80H-4z','#1a8fd1')),
+  sunset:()=>sky('#ff8a5c',o(100,96,72,'#ffd23f'),r(-4,120,208,90,0,'#7a3be8'),r(40,132,120,8,4,'#ffd23f')),
+  skyline:()=>sky('#9ccdf0',town('#23417f','#ffd23f')),
+  'night-city':()=>sky('#1c1470',o(158,40,20,'#ffe58a'),star(34,34,10,'#fff'),star(90,20,7,'#fff'),town('#4b3fe0','#ffd23f')),
+  sunrise:()=>sky('#ffd9a0',o(100,84,52,'#ff8f1f'),f('M-4 200V130L52 60l46 60l40-40l66 70v60z','#0e7a4c')),
+  galaxy:()=>sky('#2a1467',o(36,56,24,'#ff6b57'),`<ellipse cx="36" cy="58" rx="40" ry="9" fill="none" stroke="#ffd23f" stroke-width="6" transform="rotate(-18 36 58)"/>`,o(170,46,14,'#1fc8b4'),star(104,22,9,'#fff'),star(182,96,8,'#fff'),star(12,112,8,'#fff')),
+  'shooting-star':()=>sky('#23417f',s('M172 18L196-6M150 26L186-10','#8fb2ff',8),star(152,36,26,'#ffd23f'),star(30,40,9,'#fff'),star(14,96,7,'#fff'),star(78,16,7,'#fff')),
+  diwali:()=>sky('#7a1f5c',ring(12,40,46,s('M40 34V16','#ffd23f',5)),o(40,46,7,'#fff'),ring(12,162,40,s('M162 30V16','#ff8f1f',5)),o(162,40,6,'#fff')),
+  fireworks:()=>sky('#15324f',ring(10,38,50,s('M38 38V18','#ff5d8f',6)),ring(10,164,44,s('M164 32V12','#1fc8b4',6)),ring(8,100,12,s('M100 4V-8','#ffd23f',5)))}
+
+const dress=n=>{ const w=unpack(n),id=part=>looks[part][w[part]]?.id; return {bird:birds[w.mascot],crest:crests[w.mascot%2],head:id('head'),hat:looks.head[w.head]?.hat,eyes:id('eyes')??'plain',back:id('back')} }
+/** The colour around a bird: its backdrop's, or its own. */
+const around={spotlight:'#ffc93d',lagoon:'#6fe0d6',sunset:'#ff8a5c',skyline:'#9ccdf0','night-city':'#1c1470',sunrise:'#ffd9a0',galaxy:'#2a1467','shooting-star':'#23417f',diwali:'#7a1f5c',fireworks:'#15324f'}
+const dark=['night-city','galaxy','shooting-star','diwali','fireworks']
+export const backdrop=n=>{ const {bird,back}=dress(n); return {'--bg1':around[back]??bird[3],'--ink':dark.includes(back)?'#ffffff':'#15141a'} }
+/** Head and shoulders. */
+function bust({bird:[,fur,hood],crest,head,hat,eyes:worn}) {
+  return f('M8 236C8 176 44 150 100 150S192 176 192 236z',hood)+s('M78 176V204M122 176V204','#ffffffb0',6)
+    +(hat?'':crest(fur))+f('M100 38C144 38 172 70 172 108C172 148 142 172 100 172S28 148 28 108C28 70 56 38 100 38z',fur)
+    +f('M34 118l-14 12l20 2zM166 118l14 12l-20 2z',fur)
+    +(['goggles','dive-mask','sunglasses'].includes(worn)?'':[68,132].map(x=>o(x,96,25,'#fff')+o(x+(x<100?5:-5),98,13,ink)+o(x+(x<100?10:0),92,4.5,'#fff')).join(''))
+    +eyes[worn]()
+    +f('M100 108C116 108 126 116 126 126C126 140 112 150 100 158C88 150 74 140 74 126C74 116 84 108 100 108z','#ff9a1f')+f('M80 132C92 138 108 138 120 132C114 144 106 152 100 158C94 152 86 144 80 132z','#d9660b')
+    +(head?heads[head]():'')
+}
+/** A round or square portrait. */
+export const portrait=n=>{ const d=dress(n); return `<svg viewBox="0 0 200 200" aria-hidden="true">${d.back?backs[d.back]():r(0,0,200,200,0,d.bird[3])}<g transform="translate(19 34) scale(.81)">${bust(d)}</g></svg>` }
+/** The bird alone, for standing at the bottom of a coloured panel. */
+export const standing=n=>`<svg viewBox="-6 -24 212 224" aria-hidden="true">${bust(dress(n))}</svg>`
+/** What is behind it, for filling that panel. */
+export const scenery=n=>{ const {back}=dress(n); return back?`<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${backs[back]()}</svg>`:'' }
+export const colour=n=>birds[unpack(n).mascot][1]

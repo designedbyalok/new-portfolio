@@ -2,10 +2,10 @@ import React from 'react'
 import {info} from '../public/lobby.js'
 import {level,standings,sides} from '../public/progress.js'
 import {correct} from '../public/answers.js'
-import {Symbol,Action,IconButton,Avatar,Title,topicLine} from './ui'
+import {Symbol,Action,IconButton,Avatar,Title,topicLine,Reach} from './ui'
 import {ordinal} from './rankings'
 import {Options} from './topic'
-import {GameBar,Timer,Countdown,Segments,mark,Flash,Reactions,QuestionStage,Feedback,Earned,Recap,Confetti} from './match'
+import {GameBar,Timer,Countdown,Segments,mark,Flash,Reactions,QuestionStage,Foot,Progress,Earned,Confetti} from './match'
 
 const teamNames = ['Orange team','Blue team']
 const nameOf = (game,i) => i===game.me?'You':game.players[i].name
@@ -22,7 +22,6 @@ export function PartyLobby({game,local,inviteURL,sound}) {
   </li>
   const empty=n=>Array.from({length:n},(_,i)=><li key={'empty'+i} className="open"><span className="avatar"><Symbol name="Plus"/></span><span className="grow">Open seat</span></li>)
   return <>
-    <GameBar sound={sound}/>
     <main className="lobby" tabIndex="-1">
       <header><h1>{teams?'2 against 2':'Party'}</h1><p>{topicLine(game.topic,game.size)}</p></header>
       <section className="code glass"><small>Room code</small><strong aria-label={game.code.split('').join(' ')}>{game.code}</strong>
@@ -36,12 +35,13 @@ export function PartyLobby({game,local,inviteURL,sound}) {
           {players[me].team!==t&&<Action action={'side:'+t} className="pill glass small" >Join this team</Action>}</section>
       })}</div>
       :<section><h2 className="hush">Players</h2><ul className="people glass">{players.map(person)}{players.length<8&&empty(1)}</ul><small className="fine">{players.length} of 8 players</small></section>}
-      <div className="dock" role="status">
-        {hosting?<>{wait&&<small>{wait}</small>}<Action action="begin" glyph="Play" fill className="pill primary" disabled={here<2||!even}>Start</Action></>
+      <div className="note" role="status">
+        {hosting?<>{wait&&<small>{wait}</small>}</>
         :<small>{wait||`Waiting for ${players[host].name} to start`}</small>}
         {local&&<small>On a local server, use the same Wi-Fi.</small>}
       </div>
     </main>
+    <GameBar sound={sound}>{hosting&&<Action action="begin" glyph="Play" fill className="pill primary" disabled={here<2||!even}>Start</Action>}</GameBar>
   </>
 }
 
@@ -52,12 +52,11 @@ export function PartyReady({game,deadline,sound}) {
   const half=Math.ceil(all.length/2)
   const [top,bottom]=game.teams?[1-mine,mine].map(t=>all.filter(([p])=>p.team===t)):[all.slice(0,half),all.slice(half)]
   return <>
-    <GameBar sound={sound}/>
     <main className={'gather'+(game.teams?' split2':'')} tabIndex="-1">
       <h1 className="hush">{game.teams?`${teamNames[mine]} against ${teamNames[1-mine]}`:`${all.length} players`}</h1>
       <ul>{top.map(([p,i])=>face(p,i))}</ul><Countdown deadline={deadline}/><ul>{bottom.map(([p,i])=>face(p,i))}</ul>
-      <p className="glass">{topicLine(game.topic,game.size)}</p>
     </main>
+    <GameBar sound={sound}><p className="line">{topicLine(game.topic,game.size)}</p></GameBar>
   </>
 }
 
@@ -93,17 +92,13 @@ export function PartyPlaying({game,pending,deadline,submit,tray,flashes,profile}
   const answered=mine!=null||game.answered
   const [text,mood,streak]=feedback(game,answered)
   return <>
-    <GameBar><Segments count={size} color={i=>results[i]?mark(results[i],me):i===turn?'on':''}/><Timer deadline={deadline} active={phase==='play'}/></GameBar>
+    <Progress><Segments count={size} color={i=>results[i]?mark(results[i],me):i===turn?'on':''}/><Timer deadline={deadline} active={phase==='play'}/></Progress>
     <main className="battle solo crowd" tabIndex="-1">
       <Strip {...{game,result,flashes}}/>
       <div className="battleMiddle">
         <QuestionStage key={turn} q={q} turn={turn} caption={`Question ${turn+1} of ${size}`} double={turn===size-1} enabled={!answered&&phase==='play'} mine={mine} result={result}
           crowd={result&&players.map((p,i)=>({avatar:p.avatar,pick:result.picks[i]}))} submit={submit}/>
-        <div className="foot">
-          <Feedback text={text} mood={mood} streak={streak}/>
-          {(answered||result)&&<IconButton action="tray" glyph={tray?'X':'Smile'} size={24} aria-expanded={!!tray} label="Reactions"/>}
-          {tray&&<Reactions on={profile.reactions}/>}
-        </div>
+        <Foot {...{text,mood,streak,tray,profile}} open={answered||result}/>
       </div>
     </main>
   </>
@@ -121,22 +116,20 @@ export function PartyResult({game,profile,sound,flashes}) {
     <span className="grow"><strong>{p.name}{p.i===me&&<em>You</em>}</strong>{(p.left||p.away)&&<small>{p.left?'Left the game':'Away'}</small>}</span>
     {p.i!==me&&p.pid&&p.pid!==players[me].pid&&<IconButton action={'player:'+p.pid} glyph="UserRoundPlus" size={18} label={'About '+p.name}/>}<b>{p.score}</b></li>
   return <>
-    <GameBar sound={sound}/>
-    <main className="result" tabIndex="-1">
+    <main className="result duelEnd" tabIndex="-1">
       <section className="outcome">
         <h1 className={won?'won':''}>{heading}</h1>
         <p>{topicLine(topic,size)}</p>
         {teams?<div className="teams final2">{two.map(s=><section key={s.team} className={'team t'+s.team}><h2>{teamNames[s.team]}<b>{s.score}</b></h2><ul>{s.players.slice().sort((a,b)=>b.score-a.score).map(row)}</ul></section>)}</div>
         :<ol className="ranks glass">{table.map(row)}</ol>}
         {!closed&&<Reactions on={profile.reactions}/>}
-        <Earned {...{match,profile,topic,size}}/>
+        <Earned {...{match,profile,topic,me}} rounds={game.results}/>
       </section>
-      <Recap rounds={game.results} me={me}/>
       <div className="dock">
-        {closed?<><small role="status">The party has ended</small><Action action="newParty" glyph="Users" className="pill primary">Start a new party</Action></>
-        :me===host?<Action action="again" glyph="RotateCcw" className="pill primary">Play again</Action>
-        :<small role="status">{players[host].name} can start the next game</small>}
-        <div className="dockRow"><Action action="leave" className="pill glass">{closed?'Done':'Leave party'}</Action><IconButton action="resultShare" glyph="Share2" size={22} className="round glass big" label="Share score"/></div>
+        {closed?<small role="status">The party has ended</small>:me!==host&&<small role="status">{players[host].name} can start the next game</small>}
+        <Reach back="leave" glyph="X" label={closed?'Done':'Leave party'} end={<IconButton action="resultShare" glyph="Share2" size={22} label="Share score"/>}>
+          {closed?<Action action="newParty" className="pill primary">Start a new party</Action>:me===host&&<Action action="again" className="pill primary">Play again</Action>}
+        </Reach>
         <input id="invite" readOnly hidden aria-label="Share your score"/>
       </div>
       {won&&<Confetti/>}

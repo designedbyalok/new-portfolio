@@ -4,7 +4,7 @@
 // 2. Touch, in every browser: glass swells, lights up under the finger, stretches after it and springs back.
 //    A selector's thumb lifts off and can be slid.
 // The optics and the way controls press follow amazing-glass by Ivan Tomac (MIT, github.com/tomacco/amazing-glass).
-let bent='#dock,.back,.topbar>.round,.topbar .end>.round,.pick.glass,.gamebar .round'
+let bent='#dock,.back,.reach .round,.pick.glass,.gamebar .round'
 const soft='.round:not(.primary),.field,.pill.glass,.pick.glass'
 const quiet=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v))

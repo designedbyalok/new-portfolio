@@ -2,7 +2,6 @@
    Every screen scrolls inside #root, which runs on behind the status bar and toolbar. */
 html.e2e body{display:flow-root;overflow-x:clip}
 html.e2e #dock{transition:transform .38s var(--out)}
-html.e2e[data-drawer] :is(#root,#dock){transform:translateX(min(330px,84vw))}
 html.e2e #root{
   height:calc(var(--e2e-height) + var(--e2e-top) + var(--e2e-bottom));
   margin-top:calc(-1 * var(--e2e-top));
@@ -14,8 +13,11 @@ html.e2e[data-tint]:not([data-past]) #root{-webkit-mask-image:none;mask-image:no
 html.e2e[data-view=home] #root{overflow:hidden}
 html.e2e .start{overflow:visible}
 /* The mask stops backdrop blur inside #root, so glass there is a little more solid. */
-html.e2e .dock{bottom:0}
-html.e2e .dock::after{content:'';position:absolute;inset:100% 0 auto;height:var(--e2e-bottom);background:var(--night)}
+/* Safari hides whatever is behind its toolbar with a flat colour, sampled once, when a pinned bar touches it.
+   So the bar and its colour stop just short, and an ordinary, unpinned panel carries it on behind the glass. */
+html.e2e .dock{bottom:var(--pb);margin-inline:0;margin-bottom:0;padding-inline:0;padding-bottom:0;background:none}
+html.e2e .dock::before{content:'';position:absolute;z-index:-1;inset:0 calc(-1*var(--side));background:linear-gradient(transparent,var(--night) 26px);pointer-events:none}
+html.e2e:has(.arena .dock) body::after{content:'';position:absolute;z-index:1;left:0;right:0;top:calc(var(--e2e-height) - 13px);height:calc(var(--e2e-bottom) + 13px);background:var(--bg1);pointer-events:none}
 /* A modal is in the top layer, so it is placed from the top of the document:
    100px is PARK in edge-to-edge.js. */
 html.e2e #sheet{
@@ -23,11 +25,6 @@ html.e2e #sheet{
   inset:calc(100px + var(--e2e-slid,0px) + var(--e2e-height) + var(--e2e-bottom)) auto auto 0;
   max-height:calc(var(--e2e-height) - 24px + var(--e2e-bottom));
   padding-bottom:calc(24px + var(--e2e-bottom));
-}
-html.e2e #drawer{
-  position:absolute;inset:calc(100px - var(--e2e-top)) auto auto 0;
-  height:calc(var(--e2e-height) + var(--e2e-top) + var(--e2e-bottom));
-  padding-top:calc(var(--e2e-top) + 16px);padding-bottom:calc(var(--e2e-bottom) + 20px);
 }
 html.e2e dialog::backdrop{
   position:absolute;inset:calc(100px - var(--e2e-top)) 0 auto;

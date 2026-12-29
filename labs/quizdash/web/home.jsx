@@ -1,9 +1,9 @@
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react'
-import {asset,grouped,info,ranked,title,topics} from '../public/lobby.js'
+import {grouped,info,ranked,title,topics} from '../public/lobby.js'
 import {level} from '../public/progress.js'
 import {running,doneToday} from '../public/daily.js'
-import {Symbol,Action,IconButton,Bar,Cover,Drawing,topicURL,familyOf,painted} from './ui'
-import {scene,shape} from './shapes'
+import {Symbol,Action,Avatar,Bar,Cover,Drawing,topicURL,familyOf,painted,Reach,Close} from './ui'
+import {topicArt,shape} from './shapes'
 import {LiveBird} from './live-bird.jsx'
 
 export const overall = profile => level(Object.values(profile.stats).reduce((n,s)=>n+s.xp,0))
@@ -11,7 +11,7 @@ const categoryURL = name => '/?category='+encodeURIComponent(name)
 const groups = grouped(topics)
 // The order on the Topics page, so neighbours never share a colour. A new category goes to the end.
 const order = ['World','Movies','Sports','Music','India','Science','TV shows','Gaming','Food','Tech','Arts','Politics','Comedy','Business','Lifestyle']
-const families = [...order.filter(n=>groups.some(g=>g.title===n)),...groups.map(g=>g.title).filter(n=>!order.includes(n))]
+export const families = [...order.filter(n=>groups.some(g=>g.title===n)),...groups.map(g=>g.title).filter(n=>!order.includes(n))]
 const xpOf = (profile,id) => profile.stats[id]?.xp??0
 
 // ---------- Home ----------
@@ -19,11 +19,12 @@ const xpOf = (profile,id) => profile.stats[id]?.xp??0
 // Good first games, one a day until you have played them all.
 const starters = ['flags','space','harry-potter','football','capitals','music','indian-food','movies','history','gaming','cars','nature'].filter(id=>info[id])
 /** What home suggests, best first: never more than five, each with one thing to press. */
-export function picks({profile,quiz,turns,today}) {
+export function picks({profile,quiz,turns,today,likes=[]}) {
   const recent=[...new Set(profile.history.map(m=>m.topic))].filter(id=>info[id]).slice(0,2)
-  const fresh=starters.filter(id=>!xpOf(profile,id)&&!recent.includes(id)),day=today?Date.parse(today)/86400000:0
+  const liked=likes.flatMap(n=>groups.find(g=>g.title===n)?.ids.slice(0,3)??[]).filter((id,i,all)=>all.indexOf(id)===i)
+  const fresh=(liked.length?liked:starters).filter(id=>!xpOf(profile,id)&&!recent.includes(id)),day=today?Date.parse(today)/86400000:0
   const next=fresh[day%fresh.length]
-  const topic=(id,why)=>({key:id,why,name:title(id),press:'Play',action:'play:'+id,family:familyOf(id),art:scene(id,familyOf(id))})
+  const topic=(id,why)=>({key:id,why,name:title(id),press:'Play',action:'play:'+id,family:familyOf(id),art:topicArt(id,familyOf(id))})
   const own=(key,family,why,name,press,action)=>({key,why,name,press,action,family,art:shape(family)})
   return [
     !quiz&&own('daily','Daily','Same questions for everyone','Daily Quiz','Play','daily'),
@@ -83,7 +84,7 @@ export function Home(s) {
   return <main className="start" tabIndex="-1" ref={box} onPointerDown={e=>{swipe.current=e.clientX}} onPointerUp={swiped} onPointerCancel={()=>{swipe.current=null}}
     onClickCapture={e=>{ if('swiped' in box.current.dataset&&!e.target.closest('.dots'))e.stopPropagation(),e.preventDefault(); else if(week&&!e.target.closest('.weekCard,.flameKey'))setWeek(false) }}>
     <header className="startBar">
-      <Action action="drawer" className="key faceKey" aria-haspopup="dialog" data-badge={news||undefined} aria-label={`Profile, ${profile.name||'Player'}, level ${lv.number}${news?`, ${news} waiting for you`:''}`}><img alt="" src={asset('art/bird-portrait.webp')} width="44" height="44"/></Action>
+      <Action action="view:profile" className="key faceKey" data-badge={news||undefined} aria-label={`Profile, ${profile.name||'Player'}, level ${lv.number}${news?`, ${news} waiting for you`:''}`}><Avatar n={profile.avatar}/></Action>
       <Action action="tap" className="key flameKey" aria-expanded={week} aria-label={days?days+'-day streak':'No streak yet'} onClick={()=>{setWeek(!week);feel(week?'cool':'happy')}}><Symbol name="Flame" size={24} fill/>{days}</Action>
     </header>
     {week&&<Week profile={profile}/>}
@@ -101,8 +102,7 @@ export function Home(s) {
 export function Meet({topic,size,searching}) {
   const family=familyOf(topic)
   return <main className="start meet" tabIndex="-1">
-    <IconButton action="exit" glyph="ChevronLeft" size={24} className="round back" label="Stop looking"/>
-    <div className="vista"><Drawing html={info[topic]?scene(topic,family):shape('Mixed')}/></div>
+    <div className="vista"><Drawing html={info[topic]?topicArt(topic,family):shape('Mixed')}/></div>
     <div className="nest"><LiveBird mood="think" whole="tall"/></div>
     <div className="ground">
       <p>{topic==='mixed'?'Quick match':title(topic)} · {size} questions</p>
@@ -110,8 +110,8 @@ export function Meet({topic,size,searching}) {
       <div className="bobs" aria-hidden="true"><i/><i/><i/></div>
       <div className="instead" data-on={searching||undefined}>
         <Action action="practice" className="quietly" disabled={!searching}>Play Dash instead</Action>
-        <Action action="challenge:open" className="quietly" disabled={!searching}>Match me later</Action>
       </div>
+      <Reach back="exit" label="Stop looking"><Action action="challenge:open" className="quietly instead" data-on={searching||undefined} disabled={!searching}>Match me later</Action></Reach>
     </div>
   </main>
 }
@@ -143,7 +143,7 @@ export function Footer() {
   </footer>
 }
 
-const Tile=({name,note})=><Action action={'category:'+name} href={categoryURL(name)} className="catTile" style={painted(name)} data-hero={'category:'+name} aria-label={name+', '+note+(note===1?' topic':' topics')}><b>{name}</b><Drawing html={shape(name)}/></Action>
+export const Tile=({name,note})=><Action action={'category:'+name} href={categoryURL(name)} className="catTile" style={painted(name)} data-hero={'category:'+name} aria-label={name+', '+note+(note===1?' topic':' topics')}><b>{name}</b><Drawing html={shape(name)}/></Action>
 export function Topics({profile,q=''}) {
   const hits=q.trim()?ranked(profile,'',q):null,saved=topics.filter(id=>profile.saved?.includes(id))
   return <main className="plain" tabIndex="-1">
@@ -173,7 +173,7 @@ function sections(name,profile) {
 export function Category({profile,name}) {
   const list=sections(name,profile)
   return <div className="cat">
-    <div className="backRow"><IconButton action="back" glyph="ChevronLeft" size={24} className="round back" label="Back"/></div>
+    <Close/>
     <main tabIndex="-1">
       <header className="catHead" data-hero={'category:'+name}><div className="column"><h1>{name}</h1><Drawing html={shape(name)}/></div></header>
       <div className="column catBody">{list.map(([head,ids])=><section key={head}>{head&&<h2>{head}</h2>}<TopicList ids={ids} profile={profile}/></section>)}
@@ -182,6 +182,6 @@ export function Category({profile,name}) {
   </div>
 }
 
-export function Empty({glyph,title,children,action}) {
-  return <div className="empty"><Symbol name={glyph} size={36}/><h2>{title}</h2><p>{children}</p>{action}</div>
+export function Empty({glyph,art,title,children,action}) {
+  return <div className="empty">{art?<Drawing className="cover drawn" style={painted(art)} html={shape(art)}/>:<Symbol name={glyph} size={36}/>}<h2>{title}</h2><p>{children}</p>{action}</div>
 }

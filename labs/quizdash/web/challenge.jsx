@@ -1,9 +1,9 @@
 import React from 'react'
-import {title,tone} from '../public/lobby.js'
 import {correct,solution} from '../public/answers.js'
-import {Symbol,Action,Avatar,topicLine} from './ui'
+import {Symbol,Action,IconButton,Avatar,Reach,topicLine} from './ui'
+import {LiveBird,birdEnding} from './live-bird.jsx'
 import {ordinal} from './rankings'
-import {GameBar,Segments,Timer,Countdown,QuestionStage,Feedback,Confetti} from './match'
+import {GameBar,Segments,Timer,Countdown,QuestionStage,Foot,Progress,Confetti,Pips,Scoreline} from './match'
 
 function Intro({s}) {
   const {summary}=s,invited=summary.you!==0,who=summary.players.find(p=>p.seat===0)
@@ -29,21 +29,20 @@ function DailyIntro({s}) {
     <div className="stack"><Action action="playChallenge" glyph="Play" fill className="pill primary" disabled={s.busy}>{resume?'Continue':'Start'}</Action></div>
   </main>
 }
+/** Every question, folded away under a dot for each. */
+const Answers=({marks,children})=><details className="spoils folded"><summary className="tallyRow"><Pips marks={marks}/><em>{marks.filter(Boolean).length} of {marks.length}</em><Symbol name="ChevronDown" size={18}/></summary>{children}</details>
 function DailyFinished({s}) {
-  const c=s.summary
-  return <main className="result" tabIndex="-1">
+  const c=s.summary,good=c.correct>=c.size/2
+  return <main className="result duelEnd" tabIndex="-1">
     <section className="outcome">
-      <p>Daily Quiz</p>
+      <LiveBird mood={good?'happy':'neutral'} move={good?'wave':undefined} whole/>
       <h1>{c.score} points</h1>
-      <p>{c.correct} of {c.size} correct · {ordinal(c.rank)} of {c.players} so far today</p>
-      <p>Next quiz in {until(c.ends)}</p>
+      <p>{ordinal(c.rank)} of {c.players} today · Next quiz in {until(c.ends)}</p>
+      <Answers marks={c.rounds.map(q=>correct(q,0))}><ol>{c.rounds.map((q,i)=><li key={i}><span className="grow"><span>{q.prompt}</span><strong>{solution(q)}</strong></span>
+        <Mark pick={q.picks[0]} right={correct(q,0)} won={q.points[0]>0} points={q.points[0]}/></li>)}</ol></Answers>
     </section>
-    <section className="recap versusTable"><h2>Question by question</h2>
-      <ol>{c.rounds.map((q,i)=><li key={i}><span className="grow"><span>{q.prompt}</span><strong>{solution(q)}</strong></span>
-        <Mark pick={q.picks[0]} right={correct(q,0)} won={q.points[0]>0} points={q.points[0]}/></li>)}</ol></section>
     <div className="dock">
-      <Action action="dailyRanks" glyph="Trophy" className="pill primary">See today’s rankings</Action>
-      <Action action="shareDaily" glyph="Share2" className="pill glass">Share</Action>
+      <Reach back="leave" glyph="X" label="Done" end={<IconButton action="shareDaily" glyph="Share2" size={22} label="Share"/>}><Action action="dailyRanks" className="pill primary">See rankings</Action></Reach>
       <input id="invite" readOnly hidden aria-label="Daily Quiz link"/>
     </div>
   </main>
@@ -54,7 +53,7 @@ function Play({s,submit}) {
   const [text,mood]=!reveal?[mine?'Checking…':'','']:!answer?['Out of time','loss']:answer.time==null?['Too late','loss']:answer.correct?[`+${answer.points} in ${(answer.time/1000).toFixed(1)} s`,'win']:['Not quite','loss']
   return <main className="battle solo" tabIndex="-1"><div className="battleMiddle">
     <QuestionStage key={turn.turn} q={q} turn={turn.turn} caption={`Question ${turn.turn+1} of ${turn.size}`} double={turn.turn===turn.size-1} enabled={stage==='question'&&!mine} mine={mine} result={answer} submit={submit}/>
-    <Feedback text={text} mood={mood}/>
+    <Foot text={text} mood={mood}/>
   </div></main>
 }
 
@@ -65,22 +64,23 @@ function Mark({pick,right,won,points}) {
 function Finished({s}) {
   const c=s.summary,link=c.status==='open'&&c.mode==='friend'&&!c.to,me=c.players.find(p=>p.seat===c.you),them=c.players.find(p=>p.seat!==c.you)
   const done=c.status==='done',won=done&&me.score>them.score
-  const detail=done?`${me.score} – ${them.score} against ${them.name}`:c.status==='waiting'?`Waiting for ${them?.name??'your opponent'} to play. The result appears in Challenges.`
+  const detail=c.status==='waiting'?`Waiting for ${them?.name??'your opponent'} to play. The result appears in Challenges.`
     :c.to?(c.to.declined?`${c.to.name} declined this one.`:`Sent to ${c.to.name}. The result appears in Challenges.`)
     :c.mode==='open'?'The next player on this topic gets your questions. The result appears in Challenges.':'Send the link. Your friend gets the same questions and ten seconds each.'
-  return <main className="result" tabIndex="-1">
+  const [feeling,move]=done?birdEnding(me.score-them.score):['happy','wave']
+  return <main className="result duelEnd" tabIndex="-1">
     <section className="outcome">
-      <h1 className={won?'won':''}>{!done?`${me?.correct??0} of ${c.size} correct`:won?'You win!':me.score<them.score?'You lost':'It’s a draw'}</h1>
-      <p>{title(c.topic)}</p><p>{detail}</p>
-      {them?.pid&&<Action action={'player:'+them.pid} glyph="UserRound" className="pill glass small">{them.name}</Action>}
+      <LiveBird mood={feeling} move={move} whole/>
+      <h1 className={won?'won':''}>{!done?`${me?.correct??0} of ${c.size} right`:won?'You win!':me.score<them.score?'You lost':'It’s a draw'}</h1>
+      {done?<Scoreline mine={me} them={them}/>:<p>{detail}</p>}
+      {c.rounds&&<Answers marks={c.rounds.map(q=>correct(q,c.you))}>
+        <div className="tableHead" aria-hidden="true"><span className="grow"/><span>You</span><span>{them?.name??'Them'}</span></div>
+        <ol>{c.rounds.map((q,i)=><li key={i}><span className="grow"><span>{q.prompt}</span><strong>{solution(q)}</strong></span>
+          <Mark pick={q.picks[c.you]} right={correct(q,c.you)} won={q.winner===c.you} points={q.points?.[c.you]}/><Mark pick={q.picks[1-c.you]} right={correct(q,1-c.you)} won={q.winner===1-c.you} points={q.points?.[1-c.you]}/></li>)}</ol></Answers>}
     </section>
-    {c.rounds&&<section className="recap versusTable"><h2>Question by question</h2>
-      <div className="tableHead" aria-hidden="true"><span className="grow"/><span>You</span><span>{them?.name??'Them'}</span></div>
-      <ol>{c.rounds.map((q,i)=><li key={i}><span className="grow"><span>{q.prompt}</span><strong>{solution(q)}</strong></span>
-        <Mark pick={q.picks[c.you]} right={correct(q,c.you)} won={q.winner===c.you} points={q.points?.[c.you]}/><Mark pick={q.picks[1-c.you]} right={correct(q,1-c.you)} won={q.winner===1-c.you} points={q.points?.[1-c.you]}/></li>)}</ol></section>}
     <div className="dock">
-      {link&&<Action action="shareChallenge" glyph="Send" className="pill primary">Send challenge</Action>}
-      <Action action="leave" className={'pill '+(link?'glass':'primary')}>Done</Action>
+      <Reach back="leave" glyph="X" label="Done" end={them?.pid&&<IconButton action={'player:'+them.pid} glyph="UserRound" size={22} label={'About '+them.name}/>}>
+        {link?<Action action="shareChallenge" className="pill primary">Send challenge</Action>:<Action action="leave" className="pill primary">Done</Action>}</Reach>
       <input id="invite" readOnly hidden aria-label="Challenge link"/>
     </div>
     {won&&<Confetti/>}
@@ -89,12 +89,13 @@ function Finished({s}) {
 
 export function Challenge({duel,profile,submit}) {
   const s=duel,playing=s.turn&&['question','reveal'].includes(s.stage)
-  return <div className={'arena '+(playing?'play':s.stage==='finished'?'end':'waiting')} style={tone(playing?s.turn.question.topic:s.topic)}>
-    {playing?<GameBar><Segments count={s.turn.size} color={i=>i<s.marks.length?(s.marks[i]===null?'none':s.marks[i]?'win':'loss'):i===s.turn.turn?'on':''}/><Timer deadline={s.deadline} active={s.stage==='question'}/></GameBar>:<GameBar sound={profile.sound}/>}
+  return <div className={'arena '+(playing?'play':s.stage==='finished'?'end':'waiting')}>
+    {playing&&<Progress><Segments count={s.turn.size} color={i=>i<s.marks.length?(s.marks[i]===null?'none':s.marks[i]?'win':'loss'):i===s.turn.turn?'on':''}/><Timer deadline={s.deadline} active={s.stage==='question'}/></Progress>}
     {s.stage==='loading'?<main className="waiting" tabIndex="-1"><span className="spinner"/><h1>Getting your questions…</h1></main>
     :s.stage==='intro'?(s.daily?<DailyIntro s={s}/>:<Intro s={s}/>)
     :s.stage==='countdown'?<main className="waiting" tabIndex="-1"><Countdown deadline={s.deadline}/><p>{s.daily?`Daily Quiz · ${s.size} questions`:topicLine(s.topic,s.size)}</p></main>
     :s.stage==='failed'?<main className="waiting" tabIndex="-1"><Symbol name="Send" size={40}/><h1>{s.daily?'Daily Quiz unavailable':'Challenge unavailable'}</h1><p role="alert">{s.message}</p><div className="stack"><Action action="leave" className="pill glass">Done</Action></div></main>
     :s.stage==='finished'?(s.daily?<DailyFinished s={s}/>:<Finished s={s}/>):<Play s={s} submit={submit}/>}
+    {!playing&&s.stage!=='finished'&&<GameBar sound={profile.sound}/>}
   </div>
 }
