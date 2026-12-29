@@ -1,5 +1,8 @@
 import { Arena, type Client } from './src/arena'
-import { authorize, issue, limiter, deviceSockets } from './src/session'
+import { authorize, issue, limiter, deviceSockets, subprotocol } from './src/session'
+import { Rankings, routeRankings, placesResponse, type Place } from './src/rankings'
+import { DailyQuiz, routeDaily } from './src/daily-quiz'
+import { tidyPlace } from './public/places.js'
 import { DEVICE_SOCKETS } from './src/protocol'
 import { AASA_PATH, aasaResponse } from './src/applinks'
 import { Challenges, route } from './src/challenges'
@@ -27,8 +30,15 @@ export function serve(port = Number(process.env.PORT || 3220), secret = process.
   seeded.catch(error => console.error('Could not load questions:', error))
   const bank = new QuestionBank({ all: async (sql, ...args) => { await seeded; return db.all(sql, ...args) } }, Date.now, 60000)
   const recall = new Recall()
-  const arena = new Arena(bank, Date.now, recall)
-  const challenges = new Challenges(db, bank)
+  // Cloudflare tells the live server where a connection is. Locally QD_PLACE stands in for it.
+  const [country, region, city] = (process.env.QD_PLACE ?? 'IN/Maharashtra/Pune').split('/')
+  const near = tidyPlace({ country, region, city }) as Place
+  const rankings = new Rankings(db)
+  const arena = new Arena(bank, Date.now, recall, (topic, results) => {
+    rankings.record(topic, results).catch(error => console.error('Match ranking:', error))
+  })
+  const challenges = new Challenges(db, bank, Date.now, rankings)
+  const daily = new DailyQuiz(db, bank, rankings)
   const accounts = new Accounts(db, secret, undefined, undefined, device => recall.forget(device))
   const clock = setInterval(() => arena.tick(), 50)
   clock.unref()
@@ -54,13 +64,19 @@ export function serve(port = Number(process.env.PORT || 3220), secret = process.
       if (url.pathname === '/api/challenges' || url.pathname.startsWith('/api/challenges/')) {
         const access = await authorize(req, secret,false,accounts)
         if (!access.ok || !access.device) return new Response(null, {status: access.ok ? 401 : access.status})
-        return route(req, url.pathname, access.device, challenges)
+        return route(req, url.pathname, access.device, challenges, near.country)
+      }
+      if (url.pathname === '/api/places') return placesResponse()
+      if (/^\/api\/(rankings|daily)(\/|$)/.test(url.pathname)) {
+        const access = await authorize(req, secret,false,accounts)
+        if (!access.ok || !access.device) return new Response(null, {status: access.ok ? 401 : access.status})
+        return url.pathname.startsWith('/api/daily') ? routeDaily(req, access.device, near.country, daily) : routeRankings(req, access.device, near, rankings)
       }
       if (url.pathname === '/ws') {
         const access = await authorize(req, secret,true,accounts)
         if (!access.ok) return new Response(null, {status:access.status})
         if (!devices.open(access.device)) return new Response(null, {status:429})
-        if (srv.upgrade(req, {data:{send: () => {}, device:access.device, limit:limiter()}})) return
+        if (srv.upgrade(req, {data:{send: () => {}, device:access.device, country:near.country ?? undefined, limit:limiter()}, headers:subprotocol(req)})) return
         devices.close(access.device)
         return new Response('WebSocket required',{status:426})
       }

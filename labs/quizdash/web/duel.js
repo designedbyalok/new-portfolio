@@ -2,36 +2,15 @@
 // See "4. Challenges" in PROTOCOL.md. The server times every answer.
 import {correct} from '../public/answers.js'
 import {questionHash} from '../public/progress.js'
+import {api} from './session.js'
 
-const KEY='quizdash.device'
-function session() { try { return JSON.parse(localStorage.getItem(KEY)) } catch { return null } }
-/** Browsers without challenges never ask the server for a list. */
-export const hasDevice = () => session()?.exp>Date.now()
-async function token() {
-  if(hasDevice())return session().token
-  const res=await fetch('/api/session',{method:'POST'})
-  if(!res.ok)throw Error('Challenges are unavailable right now.')
-  const made=await res.json()
-  try { localStorage.setItem(KEY,JSON.stringify(made)) } catch {}
-  return made.token
-}
-async function call(method,path='',body) {
-  for(let again=false;;again=true) {
-    let res
-    try {
-      res=await fetch('/api/challenges'+path,{method,headers:{Authorization:'Bearer '+await token(),...(body&&{'Content-Type':'application/json'})},body:body&&JSON.stringify(body)})
-    } catch(e) { throw e instanceof TypeError?Error('Couldn’t reach Quizdash. Check your connection and try again.'):e }
-    if(res.status===401&&!again){ try { localStorage.removeItem(KEY) } catch {} continue }
-    if(res.ok)return res.json()
-    const {error,message}=await res.json().catch(()=>({}))
-    throw Object.assign(Error(message||'Something went wrong. Try again shortly.'),{kind:error})
-  }
-}
-export const listChallenges = () => call('GET')
+export const listChallenges = () => api('GET','challenges')
 
-/** Plays one challenge alone against the clock. `launch` is {id} to open one, or {mode,topic,size,difficulty} to start one. */
+/** Plays one challenge alone against the clock. `launch` is {id} to open one, {mode,topic,size,difficulty} to start one, or {daily:true} for the Daily Quiz. */
 export function createDuel(launch,{name,avatar,seen,sound,award,change}) {
-  const s={stage:'loading',topic:launch.topic??'mixed',size:launch.size??7,marks:[],deadline:0}
+  const {daily}=launch
+  const at=path=>daily?'daily'+path:'challenges/'+id+path
+  const s={daily,stage:'loading',topic:launch.topic??'mixed',size:launch.size??7,marks:[],deadline:0}
   let id=launch.id,gone=false
   const timers=new Set()
   const later=(fn,ms)=>{const t=setTimeout(()=>{timers.delete(t);if(!gone)fn()},ms);timers.add(t)}
@@ -44,7 +23,7 @@ export function createDuel(launch,{name,avatar,seen,sound,award,change}) {
     later(advance,3000)
   }
   const advance=guard(async()=>{
-    const next=await call('POST',`/${id}/next`,{})
+    const next=await api('POST',at('/next'),daily?{name,avatar}:{})
     if(gone)return
     if(next.done)return finish()
     // A resumed challenge may have timed-out questions in between.
@@ -63,21 +42,34 @@ export function createDuel(launch,{name,avatar,seen,sound,award,change}) {
   })
   const waiting=turn=>s.stage==='question'&&s.turn.turn===turn&&!s.mine
   const finish=guard(async()=>{
-    const summary=await call('GET','/'+id)
+    const summary=await api('GET',at(''))
     if(gone)return
+    if(daily) {
+      // Finished after midnight: that quiz is gone, so there is no result to show.
+      if(!summary.rounds)return set({stage:'failed',message:'That quiz has ended, and your points were saved. Today’s is ready to play.'})
+      award('daily-'+summary.day,summary.rounds.map(q=>({topic:q.topic,hash:questionHash(q),correct:correct(q,0)})))
+      launch.played?.(summary)
+      set({stage:'finished',summary})
+      return sound('end')
+    }
     if(summary.rounds&&summary.you!=null)award(id,summary.rounds.map(q=>({topic:q.topic,hash:questionHash(q),correct:correct(q,summary.you)})))
     set({stage:'finished',summary})
     const [mine,theirs]=[summary.you,1-summary.you].map(seat=>summary.players.find(p=>p.seat===seat)?.score)
     sound(summary.status==='done'&&mine>theirs?'win':'end')
   })
   const begin=guard(async()=>{
+    if(daily) {
+      const summary=await api('GET','daily')
+      set({summary,size:summary.size})
+      return summary.status==='done'?finish():set({stage:'intro'})
+    }
     if(!id) {
       const {mode,topic,size,difficulty}=launch
-      id=(await call('POST','',{mode,topic,size,difficulty,name,avatar,seen,v:3})).id
-      set({summary:await call('GET','/'+id)})
+      id=(await api('POST','challenges',{mode,topic,size,difficulty,name,avatar,seen,v:3})).id
+      set({summary:await api('GET',at(''))})
       return countdown()
     }
-    const summary=await call('GET','/'+id)
+    const summary=await api('GET',at(''))
     set({summary,topic:summary.topic,size:summary.size})
     if(['join','play','closed','expired'].includes(summary.status))set({stage:'intro'})
     else await finish()
@@ -89,7 +81,7 @@ export function createDuel(launch,{name,avatar,seen,sound,award,change}) {
     play:guard(async()=>{
       if(s.busy)return
       set({busy:true})
-      if(s.summary.you==null)await call('POST',`/${id}/join`,{name,avatar})
+      if(!daily&&s.summary.you==null)await api('POST',at('/join'),{name,avatar})
       countdown()
     }),
     async submit(pick) {
@@ -98,7 +90,7 @@ export function createDuel(launch,{name,avatar,seen,sound,award,change}) {
       set({mine:pick})
       sound('lock')
       try {
-        const answer=await call('POST',`/${id}/answer`,{turn,...pick})
+        const answer=await api('POST',at('/answer'),{turn,...pick})
         if(gone)return
         set({stage:'reveal',answer,marks:[...s.marks,answer.time==null?null:answer.correct]})
         sound(answer.correct?'right':'wrong')

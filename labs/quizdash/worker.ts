@@ -1,6 +1,6 @@
 import { DurableObject } from 'cloudflare:workers'
 import { Arena, type Client } from './src/arena'
-import { authorize, issue, limiter, deviceSockets } from './src/session'
+import { authorize, issue, limiter, deviceSockets, subprotocol } from './src/session'
 import { DEVICE_SOCKETS } from './src/protocol'
 import { AASA_PATH, aasaResponse } from './src/applinks'
 import { Challenges, d1, route } from './src/challenges'
@@ -9,6 +9,9 @@ import { Accounts, routeAccounts } from './src/accounts'
 import { verify } from './src/session'
 import { QuestionBank } from './src/question-bank'
 import { Recall } from './src/recall'
+import { Rankings, routeRankings, placesResponse, type Place } from './src/rankings'
+import { DailyQuiz, routeDaily } from './src/daily-quiz'
+import { tidyPlace } from './public/places.js'
 
 import type {AuthConfig} from './src/auth-email'
 interface Env extends AuthConfig {
@@ -21,7 +24,9 @@ interface Env extends AuthConfig {
 // Free plan: one arena object for every match. A single object can be awake at most
 // 24 hours a day, about 10,800 GB-s, so it stays under the 13,000 GB-s daily limit
 // however many matches run. Do not split it into one object per match.
-const DEVICE_HEADER = 'X-Quizdash-Device'
+const DEVICE_HEADER = 'X-Quizdash-Device', COUNTRY_HEADER = 'X-Quizdash-Country'
+/** Where the connection appears to be. Only the country is stored without asking. */
+const near = (req: Request) => tidyPlace((req as any).cf ?? {}) as Place
 
 const questionDb = (env: Env) => env.DB ? d1(env.DB) : {
   all: async () => { throw new Error('No database binding') }
@@ -57,7 +62,17 @@ export default {
       const access = await authorize(req, env.SESSION_SECRET,false,accounts)
       if (!access.ok || !access.device) return new Response(null, {status: access.ok ? 401 : access.status})
       if (!env.DB) return Response.json({error:'unavailable', message:'Challenges are not configured.'}, {status:503})
-      return route(req, url.pathname, access.device, new Challenges(d1(env.DB), challengeBank(env)))
+      return route(req, url.pathname, access.device, new Challenges(d1(env.DB), challengeBank(env), undefined, new Rankings(d1(env.DB))), near(req).country)
+    }
+    if (url.pathname === '/api/places') return placesResponse()
+    if (/^\/api\/(rankings|daily)(\/|$)/.test(url.pathname)) {
+      const access = await authorize(req, env.SESSION_SECRET,false,accounts)
+      if (!access.ok || !access.device) return new Response(null, {status: access.ok ? 401 : access.status})
+      if (!env.DB) return Response.json({error:'unavailable', message:'Rankings are not configured.'}, {status:503})
+      const rankings = new Rankings(d1(env.DB))
+      return url.pathname.startsWith('/api/daily')
+        ? routeDaily(req, access.device, near(req).country, new DailyQuiz(d1(env.DB), challengeBank(env), rankings))
+        : routeRankings(req, access.device, near(req), rankings)
     }
     if (url.pathname !== '/ws') return env.ASSETS.fetch(req)
     if (req.headers.get('Upgrade') !== 'websocket') return new Response(null, {status:426})
@@ -67,6 +82,7 @@ export default {
     const forward = new Request(req)
     forward.headers.delete(DEVICE_HEADER)
     if (access.device) forward.headers.set(DEVICE_HEADER, access.device)
+    forward.headers.set(COUNTRY_HEADER, near(req).country ?? '')
     return env.ARENA.get(env.ARENA.idFromName('quizdash')).fetch(forward)
   },
   // Daily cron: delete challenges older than a week so D1 stays small.
@@ -74,6 +90,7 @@ export default {
     if(env.DB) {
       const db=d1(env.DB)
       await new Challenges(db).cleanup()
+      await new Rankings(db).cleanup()
       await db.run('DELETE FROM auth_handoffs WHERE expires_at<?',Date.now())
       await db.run('DELETE FROM rateLimit WHERE lastRequest<?',Date.now()-86400000)
     }
@@ -82,7 +99,11 @@ export default {
 
 export class QuizArena extends DurableObject<Env> {
   recall = new Recall(this.ctx.storage.sql)
-  arena = new Arena(new QuestionBank(questionDb(this.env)), Date.now, this.recall)
+  arena = new Arena(new QuestionBank(questionDb(this.env)), Date.now, this.recall, (topic, results) => {
+    if (!this.env.DB) return
+    // A ranking that cannot be saved, such as after a spent daily limit, never affects the match.
+    this.ctx.waitUntil(new Rankings(d1(this.env.DB)).record(topic, results).catch(error => console.error('Match ranking:', error)))
+  })
   devices = deviceSockets(DEVICE_SOCKETS)
   clock?: ReturnType<typeof setInterval>
   /** Called by the Worker when an account is deleted. */
@@ -94,6 +115,7 @@ export class QuizArena extends DurableObject<Env> {
     const [browser, socket] = Object.values(new WebSocketPair())
     const client: Client = {
       device,
+      country: req.headers.get(COUNTRY_HEADER) || undefined,
       send: msg => { if (socket.readyState === 1) socket.send(JSON.stringify(msg)) },
       close: () => socket.close(1008, 'rate'),
       limit: limiter()
@@ -121,6 +143,6 @@ export class QuizArena extends DurableObject<Env> {
     }
     socket.addEventListener('close', close)
     socket.addEventListener('error', close)
-    return new Response(null, {status:101,webSocket:browser})
+    return new Response(null, {status:101,webSocket:browser,headers:subprotocol(req)})
   }
 }

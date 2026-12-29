@@ -11,6 +11,8 @@ export interface Client {
   send: Send
   /** From the session. Lets the server recall what this player was already asked. */
   device?: string
+  /** Two letters, from the connection. */
+  country?: string
   player?: Player
   close?: () => void
   limit?: ReturnType<typeof limiter>
@@ -25,7 +27,12 @@ type Player = {
   v: number
   /** When this player last sent a reaction. */
   reacted?: number
+  /** Kept from the client, which is gone after a disconnect. */
+  device?: string
+  country?: string
 }
+/** Told about every finished match between two people that used the current scoring. */
+export type Finished = (topic: string, results: { player?: string, country?: string, name: string, avatar: number, points: number }[]) => void
 type Round = Dealt & { picks: (Pick | null)[], winner: number, points?: number[] }
 interface Room {
   id: string
@@ -55,7 +62,7 @@ export class Arena {
   rooms = new Map<string, Room>()
   /** Question fetches in flight. */
   pending = new Set<Promise<void>>()
-  constructor(private bank: Bank, private now = Date.now, private recall = new Recall()) {}
+  constructor(private bank: Bank, private now = Date.now, private recall = new Recall(), private finished?: Finished) {}
 
   /** Resolves once no fetch is in flight. */
   async settled() {
@@ -68,7 +75,8 @@ export class Arena {
   }
 
   private add(room: Room, client: Client | undefined, name: string, avatar: number, v = PROTOCOL) {
-    const player: Player = { name, avatar, token: crypto.randomUUID(), client, room, score: 0, bot: !client, v }
+    const player: Player = { name, avatar, token: crypto.randomUUID(), client, room, score: 0, bot: !client, v,
+      device: client?.device, country: client?.country }
     room.players.push(player)
     if (client) client.player = player
   }
@@ -272,6 +280,13 @@ export class Arena {
     }
   }
 
+  private report(room: Room) {
+    const [a, b] = room.players
+    // Practice is not ranked, and neither is playing yourself in two windows.
+    if (room.players.some(p => p.bot) || !this.scored(room) || a.device && a.device === b.device) return
+    this.finished?.(room.topic, room.players.map(p => ({ player: p.device, country: p.country, name: p.name, avatar: p.avatar, points: p.score })))
+  }
+
   /** Flashes on the other player's screen. Nothing is stored. */
   private react(room: Room, from: number, reaction: keyof typeof reactions) {
     const other = room.players[1 - from]
@@ -333,6 +348,7 @@ export class Arena {
         room.phase = 'end'
         room.until = now + 300000
         this.update(room)
+        this.report(room)
         if (room.mode === 'bot') this.react(room, 1, 'played')
       } else {
         if (room.phase === 'reveal') room.turn++

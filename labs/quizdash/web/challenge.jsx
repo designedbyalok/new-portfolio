@@ -2,6 +2,7 @@ import React from 'react'
 import {title,tone} from '../public/lobby.js'
 import {correct,solution} from '../public/answers.js'
 import {Symbol,Action,Avatar,topicLine} from './ui'
+import {ordinal} from './rankings'
 import {GameBar,Segments,Timer,Countdown,QuestionStage,Feedback,Confetti} from './match'
 
 function Intro({s}) {
@@ -13,6 +14,37 @@ function Intro({s}) {
     <p>You get the same questions. Quicker correct answers score more, and the last one counts double.</p>
     <div className="stack">{['join','play'].includes(summary.status)?<Action action="playChallenge" glyph="Play" fill className="pill primary" disabled={s.busy}>{summary.status==='play'?'Continue':'Play'}</Action>
       :<><p role="status">{summary.status==='closed'?'Someone else already accepted this challenge.':'This challenge has expired.'}</p><Action action="leave" className="pill glass">Done</Action></>}</div>
+  </main>
+}
+
+const until = ends => { const h=Math.max(0,ends-Date.now())/3600000; return h<1?'less than an hour':Math.floor(h)===1?'1 hour':Math.floor(h)+' hours' }
+function DailyIntro({s}) {
+  const {summary}=s,resume=summary.status==='play'
+  return <main className="waiting" tabIndex="-1">
+    <Symbol name="CalendarDays" size={64}/>
+    <h1>Daily Quiz</h1>
+    <p>{summary.size} questions · 10 seconds each</p>
+    <p>{resume?'Your quiz is still going, and the clock kept running.':'Everyone gets the same questions, and you get one try. The next quiz starts in '+until(summary.ends)+'.'}</p>
+    <div className="stack"><Action action="playChallenge" glyph="Play" fill className="pill primary" disabled={s.busy}>{resume?'Continue':'Start'}</Action></div>
+  </main>
+}
+function DailyFinished({s}) {
+  const c=s.summary
+  return <main className="result" tabIndex="-1">
+    <section className="outcome">
+      <p>Daily Quiz</p>
+      <h1>{c.score} points</h1>
+      <p>{c.correct} of {c.size} correct · {ordinal(c.rank)} of {c.players} so far today</p>
+      <p>Next quiz in {until(c.ends)}</p>
+    </section>
+    <section className="recap versusTable"><h2>Question by question</h2>
+      <ol>{c.rounds.map((q,i)=><li key={i}><span className="grow"><span>{q.prompt}</span><strong>{solution(q)}</strong></span>
+        <Mark pick={q.picks[0]} right={correct(q,0)} won={q.points[0]>0} points={q.points[0]}/></li>)}</ol></section>
+    <div className="dock">
+      <Action action="dailyRanks" glyph="Trophy" className="pill primary">See today’s rankings</Action>
+      <Action action="shareDaily" glyph="Share2" className="pill glass">Share</Action>
+      <input id="invite" readOnly hidden aria-label="Daily Quiz link"/>
+    </div>
   </main>
 }
 
@@ -57,9 +89,9 @@ export function Challenge({duel,profile,submit}) {
   return <div className={'arena '+(playing?'play':s.stage==='finished'?'end':'waiting')} style={tone(playing?s.turn.question.topic:s.topic)}>
     {playing?<GameBar><Segments count={s.turn.size} color={i=>i<s.marks.length?(s.marks[i]===null?'none':s.marks[i]?'win':'loss'):i===s.turn.turn?'on':''}/><Timer deadline={s.deadline} active={s.stage==='question'}/></GameBar>:<GameBar sound={profile.sound}/>}
     {s.stage==='loading'?<main className="waiting" tabIndex="-1"><span className="spinner"/><h1>Getting your questions…</h1></main>
-    :s.stage==='intro'?<Intro s={s}/>
-    :s.stage==='countdown'?<main className="waiting" tabIndex="-1"><Countdown deadline={s.deadline}/><p>{topicLine(s.topic,s.size)}</p></main>
-    :s.stage==='failed'?<main className="waiting" tabIndex="-1"><Symbol name="Send" size={40}/><h1>Challenge unavailable</h1><p role="alert">{s.message}</p><div className="stack"><Action action="leave" className="pill glass">Done</Action></div></main>
-    :s.stage==='finished'?<Finished s={s}/>:<Play s={s} submit={submit}/>}
+    :s.stage==='intro'?(s.daily?<DailyIntro s={s}/>:<Intro s={s}/>)
+    :s.stage==='countdown'?<main className="waiting" tabIndex="-1"><Countdown deadline={s.deadline}/><p>{s.daily?`Daily Quiz · ${s.size} questions`:topicLine(s.topic,s.size)}</p></main>
+    :s.stage==='failed'?<main className="waiting" tabIndex="-1"><Symbol name="Send" size={40}/><h1>{s.daily?'Daily Quiz unavailable':'Challenge unavailable'}</h1><p role="alert">{s.message}</p><div className="stack"><Action action="leave" className="pill glass">Done</Action></div></main>
+    :s.stage==='finished'?(s.daily?<DailyFinished s={s}/>:<Finished s={s}/>):<Play s={s} submit={submit}/>}
   </div>
 }

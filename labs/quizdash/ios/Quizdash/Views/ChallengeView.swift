@@ -92,11 +92,11 @@ private struct Stage: View {
             case .loading:
                 ProgressView().controlSize(.large).frame(maxHeight: .infinity)
             case .intro:
-                Intro(model: model)
+                if model.isDaily { DailyIntro(model: model) } else { Intro(model: model) }
             case .countdown:
                 VStack(spacing: Theme.l) {
                     Spacer()
-                    Text("\(catalog.title(model.topic)) · \(model.size) questions")
+                    Text("\(model.isDaily ? "Daily Quiz" : catalog.title(model.topic)) · \(model.size) questions")
                         .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.ink)
                     CountdownNumber(deadline: model.deadline)
                     Spacer()
@@ -109,9 +109,10 @@ private struct Stage: View {
                         .transition(.question(reduceMotion))
                 }
             case .finished:
-                if let summary = model.summary { Finished(summary: summary) }
+                if let daily = model.daily, model.isDaily { DailyFinished(summary: daily) }
+                else if let summary = model.summary { Finished(summary: summary) }
             case .failed(let message):
-                ContentUnavailableView("Challenge unavailable", systemImage: "exclamationmark.triangle", description: Text(message))
+                ContentUnavailableView(model.isDaily ? "Daily Quiz unavailable" : "Challenge unavailable", systemImage: "exclamationmark.triangle", description: Text(message))
             }
         }
         .animation(.app(reduceMotion), value: model.stage)
@@ -248,9 +249,11 @@ private struct Finished: View {
     }
 }
 
-private struct RoundRow: View {
+struct RoundRow: View {
     let round: Round
     let you: Int
+    /// The Daily Quiz has no second player.
+    var alone = false
 
     var body: some View {
         let mine = round.picks.indices.contains(you) ? round.picks[you] : nil
@@ -267,8 +270,10 @@ private struct RoundRow: View {
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            PickMark(pick: mine, correct: round.isCorrect(mine), won: round.winner == you, points: round.points?[you]).frame(width: 52)
-            PickMark(pick: theirs, correct: round.isCorrect(theirs), won: round.winner == 1 - you, points: round.points?[1 - you]).frame(width: 60)
+            PickMark(pick: mine, correct: round.isCorrect(mine), won: alone ? (round.points?[you] ?? 0) > 0 : round.winner == you, points: round.points?[you]).frame(width: 52)
+            if !alone {
+                PickMark(pick: theirs, correct: round.isCorrect(theirs), won: round.winner == 1 - you, points: round.points?[1 - you]).frame(width: 60)
+            }
         }
         .padding(.horizontal, Theme.m)
         .padding(.vertical, 12)

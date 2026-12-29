@@ -25,6 +25,7 @@ export function Drawer({profile,user,turns}) {
     {!user&&<Action action="account" className="saveCard glass" glyph="CloudUpload" size={24}><span><strong>Save your progress</strong><small>Sign in to keep your XP everywhere</small></span></Action>}
     <div className="drawerRows">
       {row('view:challenges','Send','Challenges','linear-gradient(#35a8ff,#0a78e8)',turns)}
+      {row('ranks:all','Trophy','Rankings','linear-gradient(#8f7bff,#5b3fe0)')}
       {row('view:awards','Medal','Awards','linear-gradient(#ffab4b,#e8750c)')}
       {row('view:history','Clock3','Match history','linear-gradient(#cf62f2,#9d2fc8)')}
       {row('profile','Paintbrush','Customize','linear-gradient(#ff5c81,#dc2352)')}

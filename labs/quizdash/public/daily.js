@@ -2,6 +2,8 @@
 // The day is the player's own calendar day, as YYYY-MM-DD.
 export const dayKey = (date=new Date()) =>
   [date.getFullYear(),date.getMonth()+1,date.getDate()].map(n=>String(n).padStart(2,'0')).join('-')
+/** The Daily Quiz turns over at midnight in India for everyone. */
+export const quizDay = (now=Date.now()) => new Date(now+5.5*3600000).toISOString().slice(0,10)
 const number = day => Date.parse(day+'T00:00:00Z')/86400000
 export const validDaily = d => !!d && typeof d.day==='string' && /^\d{4}-\d\d-\d\d$/.test(d.day) && Number.isFinite(number(d.day)) &&
   Number.isSafeInteger(d.count) && d.count>0 && d.count<100000

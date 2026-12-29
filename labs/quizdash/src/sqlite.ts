@@ -19,7 +19,8 @@ export function sqlite(path = ':memory:'): Db & { raw: Database } {
     raw: db,
     first: async (sql, ...args) => (db.query(sql).get(...(args as any[])) as any) ?? null,
     all: async (sql, ...args) => db.query(sql).all(...(args as any[])) as any[],
-    run: async (sql, ...args) => ({ changes: db.query(sql).run(...(args as any[])).changes })
+    run: async (sql, ...args) => ({ changes: db.query(sql).run(...(args as any[])).changes }),
+    batch: async statements => { db.transaction(() => { for (const [sql, ...args] of statements) db.query(sql).run(...(args as any[])) })() }
   }
 }
 

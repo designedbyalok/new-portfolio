@@ -42,6 +42,8 @@ enum Invite: Equatable {
 enum Route: Hashable {
     case topic(Quiz, size: Int, source: String)
     case group(TopicGroup)
+    /// A quiz id, "all" or "daily".
+    case rankings(String)
     case search, challenges, awards, history, customize, account
 }
 

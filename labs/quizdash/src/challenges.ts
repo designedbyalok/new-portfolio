@@ -5,11 +5,15 @@ import { questionHash, seenHashes, visible, readPick, isCorrect, points, faster,
 import { difficultyChoice } from './difficulty'
 import type { Bank } from './question-bank'
 import { AVATARS } from './protocol'
+import type { Rankings } from './rankings'
 
+export type Statement = [sql: string, ...args: unknown[]]
 export interface Db {
   first<T = any>(sql: string, ...args: unknown[]): Promise<T | null>
   all<T = any>(sql: string, ...args: unknown[]): Promise<T[]>
   run(sql: string, ...args: unknown[]): Promise<{ changes: number }>
+  /** All of them or none. */
+  batch(statements: Statement[]): Promise<void>
 }
 
 export const QUESTION_MS = 10000
@@ -42,7 +46,7 @@ export function winner(key: number, a: Pick, b: Pick) {
 
 export class Challenges {
   /** `bank` is only needed to create challenges; each one keeps its own copy of the deck. */
-  constructor(private db: Db, private bank?: Bank, private now = Date.now) {}
+  constructor(private db: Db, private bank?: Bank, private now = Date.now, private rankings?: Rankings) {}
 
   private async fromBank<T>(read: (bank: Bank) => Promise<T>): Promise<T> {
     try {
@@ -114,7 +118,7 @@ export class Challenges {
   }
 
   /** The current question, or the next one. A question whose time ran out is recorded as unanswered. */
-  async next(device: string, id: string) {
+  async next(device: string, id: string, country?: string | null) {
     const { challenge, attempt } = await this.mine(device, id)
     const questions: Entry[] = JSON.parse(challenge.deck)
     const picks: Pick[] = JSON.parse(attempt.picks)
@@ -131,6 +135,7 @@ export class Challenges {
     if (turn >= challenge.size) {
       await this.db.run('UPDATE attempts SET turn = ?, picks = ?, sent_at = NULL, finished_at = ? WHERE challenge_id = ? AND seat = ?',
         turn, JSON.stringify(picks), now, id, attempt.seat)
+      await this.score(id, device, country)
       return { done: true, turn, size: challenge.size }
     }
     await this.db.run('UPDATE attempts SET turn = ?, picks = ?, sent_at = ? WHERE challenge_id = ? AND seat = ?',
@@ -138,7 +143,7 @@ export class Challenges {
     return { done: false, turn, size: challenge.size, left: QUESTION_MS, question: visible(questions[turn]) }
   }
 
-  async answer(device: string, id: string, body: any) {
+  async answer(device: string, id: string, body: any, country?: string | null) {
     const { challenge, attempt } = await this.mine(device, id)
     const { turn } = body ?? {}
     if (attempt.sent_at == null || turn !== attempt.turn)
@@ -155,7 +160,25 @@ export class Challenges {
     const done = turn + 1 >= challenge.size
     await this.db.run('UPDATE attempts SET turn = ?, picks = ?, sent_at = NULL, finished_at = ? WHERE challenge_id = ? AND seat = ?',
       turn + 1, JSON.stringify(picks), done ? now : null, id, attempt.seat)
+    if (done) await this.score(id, device, country)
     return { turn, key: q.key, correct: isCorrect(q, pick), points: points(q, pick, done), time: pick?.time ?? null, done }
+  }
+
+  /** Adds both players' points to the rankings, once, when the second one finishes. */
+  private async score(id: string, device: string, country?: string | null) {
+    if (!this.rankings) return
+    try {
+      const { challenge, attempts } = await this.load(id)
+      if (attempts.length < 2 || attempts.some(a => a.finished_at == null)) return
+      const { changes } = await this.db.run('UPDATE challenges SET scored = 1 WHERE id = ? AND scored = 0', id)
+      if (!changes) return
+      const deck: Entry[] = JSON.parse(challenge.deck)
+      await this.rankings.record(challenge.topic, attempts.map(a => {
+        const picks: Pick[] = JSON.parse(a.picks)
+        return { player: a.device, name: a.name, avatar: a.avatar, country: a.device === device ? country : null,
+          points: deck.reduce((n, q, i) => n + points(q, picks[i] ?? null, i === challenge.size - 1), 0) }
+      }))
+    } catch (error) { console.error('Challenge ranking:', error) }
   }
 
   async summary(device: string, id: string) {
@@ -244,7 +267,7 @@ export class Challenges {
 }
 
 /** Routes /api/challenges requests for an authenticated device. */
-export async function route(req: Request, path: string, device: string, challenges: Challenges): Promise<Response> {
+export async function route(req: Request, path: string, device: string, challenges: Challenges, country?: string | null): Promise<Response> {
   const json = (data: unknown, status = 200) =>
     Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } })
   try {
@@ -258,9 +281,9 @@ export async function route(req: Request, path: string, device: string, challeng
     } else if (req.method === 'POST' && action === 'join') {
       return json(await challenges.join(device, id, body))
     } else if (req.method === 'POST' && action === 'next') {
-      return json(await challenges.next(device, id))
+      return json(await challenges.next(device, id, country))
     } else if (req.method === 'POST' && action === 'answer') {
-      return json(await challenges.answer(device, id, body))
+      return json(await challenges.answer(device, id, body, country))
     }
     return json({ error: 'missing', message: 'Not found.' }, 404)
   } catch (e) {
@@ -269,7 +292,7 @@ export async function route(req: Request, path: string, device: string, challeng
   }
 }
 
-async function readBody(req: Request) {
+export async function readBody(req: Request) {
   const text = await req.text()
   if (text.length > 2048) throw new ChallengeError(413, 'invalid', 'Request too large.')
   if (!text) return {}
@@ -281,6 +304,7 @@ export function d1(db: any): Db {
   return {
     first: (sql, ...args) => db.prepare(sql).bind(...args).first(),
     all: async (sql, ...args) => (await db.prepare(sql).bind(...args).all()).results,
-    run: async (sql, ...args) => ({ changes: (await db.prepare(sql).bind(...args).run()).meta.changes })
+    run: async (sql, ...args) => ({ changes: (await db.prepare(sql).bind(...args).run()).meta.changes }),
+    batch: async statements => { await db.batch(statements.map(([sql, ...args]) => db.prepare(sql).bind(...args))) }
   }
 }

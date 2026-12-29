@@ -51,8 +51,12 @@ export async function identity(req:Request, database:any, secret:string, account
   if(pathname==='/api/sync') {
     const info=await auth.api.getSession({headers:req.headers})
     if(!info?.user.emailVerified) return reject()
-    const {user}=await accounts.identify('email:'+info.user.id,{name:info.user.name})
-    if(req.method==='GET')return Response.json(user,{headers})
+    // The page sends its guest session once after signing in, so the guest's challenges and points move over.
+    const claim=req.method==='GET'?req.headers.get('Authorization')?.match(/^Bearer (\S+)$/)?.[1]:undefined
+    const guest=claim?await verify(secret,claim):null
+    const {user,token,exp}=await accounts.identify('email:'+info.user.id,{name:info.user.name},guest??undefined)
+    // The session is for the page's memory only. It identifies the player in matches, challenges and rankings.
+    if(req.method==='GET')return Response.json({...user,session:{token,exp}},{headers})
     if(req.method!=='PUT'&&req.method!=='DELETE')return reject(405)
     if(req.headers.get('X-Player')!==user.id) return reject(409)
     return routeAccounts(req,'/api/me',{device:'u_'+user.id,exp:info.session.expiresAt.getTime()},accounts)
