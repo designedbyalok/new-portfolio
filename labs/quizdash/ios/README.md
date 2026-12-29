@@ -93,7 +93,7 @@ References from Mobbin: Apple Games (browse, category cards, game pages), Liven 
   - Shown on the iPhone 18 Pro simulator. Other models use Apple's published 126 × 37 point island size.
 - **Sign in with Apple:** in Profile. Topic XP and saved topics sync to the account, and challenges move with it. Sign Out and Delete Account are included, as the App Store requires. The App ID needs the Sign in with Apple capability, which automatic signing adds. Signing in doesn't work in a simulator without an Apple Account.
 - **Customize:** in Profile.
-  - 12 mascots: two characters in six hues, which opponents see.
+  - 12 mascots: two characters in six hues, with headwear, glasses, a background and a title earned by playing. Opponents see all of it. `Game/Looks.swift` reads `Resources/looks.json`, a copy of `public/looks.js` written by `scripts/looks.mjs`.
   - Six app colors.
   - Three sound packs (Classic, Arcade, Soft) with previews.
   - A Randomize button.

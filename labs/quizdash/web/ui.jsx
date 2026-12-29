@@ -1,6 +1,7 @@
 import React from 'react'
 import {icons} from '../public/icons.js'
 import {asset,info,title,tone,fur,hue} from '../public/lobby.js'
+import {layers,titleOf} from '../public/looks.js'
 
 export function Symbol({name,size=20,fill}) {
   return <svg width={size} height={size} aria-hidden="true" viewBox="0 0 24 24" fill={fill?'currentColor':'none'} stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{__html:icons[name]}}/>
@@ -14,8 +15,20 @@ export function Action({action,glyph,fill,size,children,className='pill',href,..
 export function IconButton({label,...props}) {
   return <Action className="round" aria-label={label} title={label} {...props}/>
 }
+const place = ([x,y,w,tilt]) => ({left:x+'%',top:y+'%',width:w+'%',transform:`translate(-50%,-50%) rotate(${tilt}deg)`})
 export function Avatar({n,className=''}) {
+  const look=layers(n)
+  if(look) return <span className={'avatar worn '+className} style={{'--fur':fur(n),...(look.colors&&{background:`radial-gradient(circle at 50% 35%,${look.colors.join()})`})}}>
+    {look.back&&<img alt="" src={asset(look.back)}/>}
+    <img alt="" src={asset(look.body)} style={{filter:hue(n)?`hue-rotate(${hue(n)}deg)`:undefined}}/>
+    {look.worn.map(({src,at})=><img key={src} alt="" className="item" src={asset(src)} style={place(at)}/>)}
+  </span>
   return <img className={'avatar '+className} alt="" src={asset('art/player'+n%2+'.webp')} width="224" height="224" style={{filter:hue(n)?`hue-rotate(${hue(n)}deg)`:undefined,'--fur':fur(n)}}/>
+}
+/** The title a player has chosen, under their name. */
+export function Title({n}) {
+  const name=titleOf(n)
+  return name?<small className="playerTitle">{name}</small>:null
 }
 /** A mascot inside a ring that fills toward the next level. */
 export function LevelRing({n,progress}) {

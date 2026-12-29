@@ -1,8 +1,8 @@
 // The Daily Quiz: the same seven questions for everyone, one try each, new at midnight in India.
 // It plays like one side of a challenge, so clients share the code: see src/challenges.ts.
+import { tidy } from '../public/looks.js'
 import { ChallengeError, GRACE_MS, QUESTION_MS, readBody, type Db } from './challenges'
 import type { Bank } from './question-bank'
-import { AVATARS } from './protocol'
 import { ALL_KINDS, isCorrect, maxPoints, points, questionHash, readPick, visible, type Dealt, type Pick } from './questions'
 import { dayEnds, dayOf, type Rankings } from './rankings'
 
@@ -64,7 +64,7 @@ export class DailyQuiz {
     const turnOf = (turn: number, left = QUESTION_MS) => ({ done: false, turn, size: DAILY_SIZE, left, question: visible(deck[turn]) })
     if (!play) {
       const name = String(body?.name ?? '').trim().slice(0, 18) || 'Player'
-      const avatar = Number.isInteger(body?.avatar) && body.avatar >= 0 && body.avatar < AVATARS ? body.avatar : 0
+      const avatar = tidy(body?.avatar)
       const { changes } = await this.db.run('INSERT OR IGNORE INTO daily_plays (day, player, name, avatar, turn, sent_at) VALUES (?, ?, ?, ?, 0, ?)', day, player, name, avatar, now)
       if (changes) return turnOf(0)
       play = (await this.play(day, player))!

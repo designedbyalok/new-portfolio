@@ -22,6 +22,8 @@ struct MatchRecord: Codable, Identifiable, Hashable {
     var awards: [String]? = []
     /// Days in a row, counting this match.
     var days: Int?
+    /// What this match added to Dash's wardrobe, as "head.3".
+    var items: [String]?
     /// Set for parties, where `players` holds you and the best of the others, or the two teams.
     var party: PartyResult?
 }
@@ -103,6 +105,22 @@ final class ProfileStore {
         return trimmed.isEmpty ? "Player" : String(trimmed.prefix(18))
     }
 
+    func goal(_ item: Look.Item?) -> Look.Goal { Look.goal(item, stats: stats, earned: earned, daily: daily) }
+
+    /// Every item earned by playing, as "head.3".
+    private var unlocked: Set<String> {
+        Set(Look.Part.allCases.flatMap { part in
+            Look.items(part).enumerated().compactMap { i, item in item?.need != nil && goal(item).done ? "\(part.rawValue).\(i)" : nil }
+        })
+    }
+
+    /// Remembers the longest runs reached, so what they earned stays after the run ends.
+    private func keepRun() {
+        for days in Look.runs where (daily?.count ?? 0) >= days && earned["days.\(days)"] == nil {
+            earned["days.\(days)"] = Date.now.timeIntervalSince1970 * 1000
+        }
+    }
+
     func level(_ topic: String) -> Level { Level(xp: stats[topic]?.xp ?? 0) }
 
     /// One level across every topic, for the mascot's ring.
@@ -144,12 +162,13 @@ final class ProfileStore {
     func record(_ game: MatchState) -> MatchRecord? {
         guard game.phase == .end else { return nil }
         if let existing = history.first(where: { $0.id == game.id }) { return existing }
-        let two = game.headToHead
+        let two = game.headToHead, had = unlocked
         var match = MatchRecord(id: game.id, topic: game.topic, mode: game.mode, me: two.me,
                                 players: two.players, results: two.results, date: .now)
         match.party = two.party
         let played = Daily.played(daily)
         daily = played
+        keepRun()
         match.days = played.count
         var run = 0
         for q in game.results {
@@ -172,6 +191,7 @@ final class ProfileStore {
             if Level(xp: s.xp).number != before { match.upgrades.append(q.topic) }
             stats[q.topic] = s
         }
+        match.items = unlocked.subtracting(had).sorted()
         Self.add(game.results, to: &asked)
         history = Array(([match] + history).prefix(50))
         save()
@@ -179,12 +199,16 @@ final class ProfileStore {
     }
 
     /// XP for a finished challenge, once per challenge: 10 per correct answer, times the daily run.
-    func award(challenge id: String, results: [(topic: String, correct: Bool)], asked rounds: [Round] = []) {
-        guard !awarded.contains(id) else { return }
+    /// Returns what it added to Dash's wardrobe.
+    @discardableResult
+    func award(challenge id: String, results: [(topic: String, correct: Bool)], asked rounds: [Round] = []) -> [String] {
+        guard !awarded.contains(id) else { return [] }
+        let had = unlocked
         awarded.insert(id)
         Self.add(rounds, to: &asked)
         let played = Daily.played(daily), xp = Daily.tenths(played.count)
         daily = played
+        keepRun()
         for (topic, correct) in results {
             var s = stats[topic] ?? TopicStats()
             s.total += 1
@@ -196,6 +220,7 @@ final class ProfileStore {
             stats[topic] = s
         }
         save()
+        return unlocked.subtracting(had).sorted()
     }
 
     /// Combines progress from an account: the higher XP per topic, and all saved topics.

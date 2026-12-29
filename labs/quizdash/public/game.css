@@ -41,6 +41,11 @@ noscript{display:block;padding:20px;text-align:center}
 .topbar{display:flex;align-items:center;gap:12px;min-height:62px;padding-block:8px}
 .topbar .end{margin-left:auto;display:flex;align-items:center;gap:10px}
 .avatar{width:var(--size,46px);height:var(--size,46px);border-radius:50%;object-fit:cover}
+.avatar.worn{position:relative;display:inline-block;flex:none;overflow:hidden;isolation:isolate;vertical-align:middle;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--fur) 18%,#fff),color-mix(in srgb,var(--fur) 55%,#fff))}
+.avatar.worn img{position:absolute;inset:0;width:100%;height:100%} .avatar.worn .item{inset:auto;height:auto;max-width:none}
+.contender .playerTitle,.fighter .playerTitle{margin-top:-7px}
+.gather .playerTitle{margin-top:-4px;text-align:center;line-height:1.2}
+.playerTitle{font-size:13px;font-weight:650;opacity:.85}
 .ring{display:grid;place-items:center;width:var(--ring,50px);aspect-ratio:1;border-radius:50%;
   background:radial-gradient(closest-side,var(--bg) 88%,transparent 90%),conic-gradient(#ff9d25,#ffce3d var(--at),var(--line) 0)}
 .ring .avatar{width:82%;height:82%}
@@ -501,10 +506,19 @@ dialog{transition:transform .36s var(--out),opacity .25s,display .36s allow-disc
 #sheet .stack{width:100%} .ask .stack{margin-top:20px}
 #sheet .codeField{text-transform:uppercase;text-align:center;font-size:30px!important;font-weight:800!important;letter-spacing:.2em;min-height:64px!important}
 .codeField::placeholder{opacity:.3}
-.faces{display:grid;grid-template-columns:repeat(6,1fr);gap:9px} .faces legend{font-weight:620;font-size:15px;margin-bottom:8px}
-.faces input{position:absolute;opacity:0} .faces .avatar{width:100%;height:auto;aspect-ratio:1;cursor:pointer;transition:transform .2s var(--spring)}
-.faces label{position:relative;border-radius:50%} /* On the label: the mascot's hue filter would tint its own ring. */ .faces label:has(:checked){box-shadow:0 0 0 3px var(--panel),0 0 0 6px #ff9d25}
-.faces label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:7px}
+#settings>.primary{position:sticky;bottom:0;z-index:1;box-shadow:0 30px 0 10px var(--panel)}
+.dress{display:grid;gap:12px;min-width:0} .dressed{display:grid;justify-items:center;gap:6px;--size:148px} #sheet .dressed p{min-height:1.4em;font-weight:700;color:var(--fg)}
+.dressTabs{display:flex;gap:6px;overflow-x:auto;margin-inline:-4px;padding:4px;scrollbar-width:none}
+.dressTabs button{flex:none;min-height:44px;padding:0 14px;border-radius:99px;background:var(--wash);font-size:15px;font-weight:650;color:var(--muted)} .dressTabs [aria-pressed=true]{background:var(--fg);color:var(--panel)}
+.wardrobe{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px;height:236px;align-content:start;overflow-y:auto;overscroll-behavior:contain;padding:6px;margin-inline:-6px}
+.wardrobe button{position:relative;display:grid;justify-items:center;align-content:start;gap:6px;font-size:12px;font-weight:620;line-height:1.2;text-align:center;border-radius:18px;color:var(--fg)}
+.wardrobe .avatar,.nothing{width:64px;height:64px} .nothing{display:grid;place-items:center;border-radius:50%;background:var(--wash);color:var(--muted)}
+.wardrobe [aria-checked=true] :is(.avatar,.nothing){outline:3px solid #ff9d25;outline-offset:2px}
+.wardrobe .locked .avatar{opacity:.45} .wardrobe .locked>span:not(.avatar){color:var(--muted)}
+.wardrobe .locked>i{position:absolute;top:44px;left:calc(50% + 12px);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--fg);color:var(--panel)}
+.wardrobe.words{grid-template-columns:1fr 1fr;gap:8px} .words button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:4px 10px;background:var(--wash);font-size:14px} .words button[aria-checked=true]{outline:3px solid #ff9d25;outline-offset:1px} .words .locked>i{position:static;background:none;color:var(--muted);width:auto;height:auto;order:-1}
+#sheet .earn{min-height:2.8em;margin:0} .earn span{white-space:nowrap}
+.newItems{display:grid;gap:8px;width:100%} .newItem{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px 10px 10px;border-radius:24px;text-align:left;min-height:64px} .newItem small{display:block;opacity:.8} .titleMark{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--sun);color:#301a04}
 .setting>span{display:block;font-weight:620;font-size:15px;margin-bottom:7px}
 #sheet .options{background:color-mix(in srgb,var(--fg) 8%,transparent)}
 .switchRow{display:flex;align-items:center;justify-content:space-between;min-height:44px}

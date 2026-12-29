@@ -1,4 +1,5 @@
 import React,{useState} from 'react'
+import {titleOf} from '../public/looks.js'
 import {grouped,title,topics} from '../public/lobby.js'
 import {states,countries,flag} from '../public/places.js'
 import {Symbol,Action,IconButton,Avatar,TopBar} from './ui'
@@ -20,7 +21,7 @@ function Row({r}) {
   const cls='rankRow'+(r.you?' you':'')+(r.rank<4?' top'+r.rank:'')
   const inside=<>
     <span className="rank">{r.rank}</span><Avatar n={r.avatar}/>
-    <span className="grow"><strong>{r.name}{r.you&&<em>You</em>}</strong>{r.country&&<small><span aria-hidden="true">{flag(r.country)} </span>{near(r)}</small>}</span>
+    <span className="grow"><strong>{r.name}{r.you&&<em>You</em>}</strong>{(r.country||titleOf(r.avatar))&&<small>{r.country&&<><span aria-hidden="true">{flag(r.country)} </span>{near(r)}</>}{r.country&&titleOf(r.avatar)&&' · '}{titleOf(r.avatar)}</small>}</span>
     <b>{r.points.toLocaleString()}</b>
   </>
   return <li>{r.pid?<Action action={'player:'+r.pid} className={cls}>{inside}</Action>:<div className={cls}>{inside}</div>}</li>

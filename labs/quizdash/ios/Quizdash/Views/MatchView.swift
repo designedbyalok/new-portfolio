@@ -327,8 +327,11 @@ private struct Contender: View {
             AvatarView(index: avatar, size: 136)
                 .overlay(Circle().strokeBorder(.white, lineWidth: 5))
                 .shadow(color: .black.opacity(0.3), radius: 18, y: 10)
-            Text(name).font(.system(.title, design: .rounded, weight: .black)).lineLimit(1).minimumScaleFactor(0.6)
-                .foregroundStyle(.white).shadow(color: .black.opacity(0.6), radius: 4, y: 1)
+            VStack(spacing: 2) {
+                Text(name).font(.system(.title, design: .rounded, weight: .black)).lineLimit(1).minimumScaleFactor(0.6)
+                TitleText(avatar: avatar).font(.subheadline.weight(.bold)).fontDesign(.rounded)
+            }
+            .foregroundStyle(.white).shadow(color: .black.opacity(0.6), radius: 4, y: 1)
         }
         .offset(x: shown || reduceMotion ? 0 : from * 420)
         .opacity(shown || !reduceMotion ? 1 : 0)
@@ -676,6 +679,7 @@ struct Earnings: View {
                         .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.win)
                 }
             }
+            NewItems(items: record.items ?? [])
             ForEach(record.awards ?? [], id: \.self) { key in
                 let parts = key.components(separatedBy: ".")
                 if let tier = AwardTier.all.first(where: { String($0.xp) == parts.last }) {

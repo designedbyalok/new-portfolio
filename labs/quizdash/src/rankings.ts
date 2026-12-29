@@ -1,11 +1,11 @@
 // Leaderboards. The server adds up the points it awarded itself, so a client cannot claim a score.
 // Points come from finished matches and challenges against people, and from the Daily Quiz.
 // A match writes one row per player for each of: this week and all time, overall and on the topic.
+import { tidy } from '../public/looks.js'
 import { countries, states, tidyPlace } from '../public/places.js'
 import type { Db, Statement } from './challenges'
 import type { Seal } from './ids'
 import { boardName } from './names'
-import { AVATARS } from './protocol'
 
 export interface Place { country: string | null, region: string | null, city: string | null }
 export interface Scored { player?: string, name: string, avatar: number, points: number, country?: string | null }
@@ -96,7 +96,7 @@ export class Rankings {
     if (body?.place !== undefined) next = { ...this.check(body.place, near), confirmed: 1 }
     const hidden = typeof body?.hidden === 'boolean' ? Number(body.hidden) : row?.hidden ?? 0
     const name = boardName(body?.name ?? row?.name)
-    const avatar = Number.isInteger(body?.avatar) && body.avatar >= 0 && body.avatar < AVATARS ? body.avatar : row?.avatar ?? 0
+    const avatar = tidy(body?.avatar, row?.avatar ?? 0)
     await this.db.run(`INSERT INTO players (player, name, avatar, country, region, city, confirmed, hidden) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT (player) DO UPDATE SET name = excluded.name, avatar = excluded.avatar, country = excluded.country, region = excluded.region,
         city = excluded.city, confirmed = excluded.confirmed, hidden = excluded.hidden`,

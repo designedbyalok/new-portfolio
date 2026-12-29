@@ -1,9 +1,9 @@
 // Sign in with Apple and account profiles, on the Worker and D1.
 // The identity token is verified with Apple's public keys (RS256), so the server never
 // sees a password. Accounts store only a name, an avatar and synced progress.
+import { tidy } from '../public/looks.js'
 import { mergeDaily } from '../public/daily.js'
 import { issue, SESSION_DAYS, type Session } from './session'
-import { AVATARS } from './protocol'
 import type { Db } from './challenges'
 import { Rankings } from './rankings'
 import { Friends } from './friends'
@@ -102,7 +102,7 @@ export class Accounts {
     let user = await this.db.first<UserRow>('SELECT * FROM users WHERE apple_sub = ?', sub)
     if (!user) {
       const name = String(body?.name ?? '').trim().slice(0, 18) || 'Player'
-      const avatar = Number.isInteger(body?.avatar) && body.avatar >= 0 && body.avatar < AVATARS ? body.avatar : 0
+      const avatar = tidy(body?.avatar)
       const id = crypto.randomUUID()
       await this.db.run('INSERT OR IGNORE INTO users (id, apple_sub, name, avatar, profile, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
         id, sub, name, avatar, '{}', now, now)
@@ -131,7 +131,7 @@ export class Accounts {
   async update(device: string, body: any) {
     const user = await this.user(device)
     const name = body?.name === undefined ? user.name : String(body.name).trim().slice(0, 18) || 'Player'
-    const avatar = Number.isInteger(body?.avatar) && body.avatar >= 0 && body.avatar < AVATARS ? body.avatar : user.avatar
+    const avatar = tidy(body?.avatar, user.avatar)
     const profile = body?.profile === undefined ? user.profile : JSON.stringify(mergeProgress(JSON.parse(user.profile),body.profile))
     if (profile.length > 32_000) throw new AccountError(413, 'invalid', 'Profile too large.')
     await this.db.run('UPDATE users SET name = ?, avatar = ?, profile = ?, updated_at = ? WHERE id = ?', name, avatar, profile, this.now(), user.id)

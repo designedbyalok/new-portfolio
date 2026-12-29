@@ -141,13 +141,14 @@ struct PersonRow: View {
     let name: String
     var note = ""
     var symbol: String?
+    private var detail: String { note.isEmpty ? Look.title(avatar) ?? "" : note }
 
     var body: some View {
         HStack(spacing: 12) {
             AvatarView(index: avatar, size: 42)
             VStack(alignment: .leading, spacing: 1) {
                 Text(name).font(.headline).foregroundStyle(Color(uiColor: .label))
-                if !note.isEmpty { Text(note).font(.subheadline).foregroundStyle(Color(uiColor: .secondaryLabel)) }
+                if !detail.isEmpty { Text(detail).font(.subheadline).foregroundStyle(Color(uiColor: .secondaryLabel)) }
             }
             .lineLimit(1)
             Spacer(minLength: 0)
@@ -201,6 +202,7 @@ struct PlayerSheet: View {
                 AvatarView(index: person.avatar, size: 104).padding(.top, Theme.l)
                 VStack(spacing: 2) {
                     Text(person.name).font(.title2.weight(.heavy)).fontDesign(.rounded).accessibilityAddTraits(.isHeader)
+                    TitleText(avatar: person.avatar).font(.subheadline.weight(.semibold))
                     if let handle = person.handle { Text(handle).foregroundStyle(.secondary) }
                 }
                 actions.disabled(busy)

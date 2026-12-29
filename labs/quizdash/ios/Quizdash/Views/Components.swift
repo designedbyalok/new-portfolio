@@ -272,7 +272,10 @@ struct Fighter: View {
                             .accessibilityLabel("Winner")
                     }
                 }
-            Text(name).font(.headline).fontDesign(.rounded).lineLimit(1).minimumScaleFactor(0.8)
+            VStack(spacing: 1) {
+                Text(name).font(.headline).fontDesign(.rounded).lineLimit(1).minimumScaleFactor(0.8)
+                TitleText(avatar: avatar).font(.caption.weight(.semibold)).opacity(0.85)
+            }
         }
         .frame(maxWidth: .infinity)
         .offset(x: shown || reduceMotion || enterFrom == 0 ? 0 : enterFrom * 160)

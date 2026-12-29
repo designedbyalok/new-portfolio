@@ -215,8 +215,8 @@ private struct RankingRowView: View {
                             .padding(.horizontal, 7).padding(.vertical, 2).background(Color.primary, in: .capsule).fixedSize()
                     }
                 }
-                if row.country != nil {
-                    Text("\(row.place.flag) \(row.place.short)").font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+                if !detail.isEmpty {
+                    Text(detail).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
                 }
             }
             Spacer(minLength: 4)
@@ -225,9 +225,12 @@ private struct RankingRowView: View {
         .padding(.leading, 10).padding(.trailing, 18).padding(.vertical, 11)
         .background(row.you ? Theme.accent.opacity(0.18) : .clear)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(DailyQuiz.ordinal(row.rank)), \(row.you ? "you, " : "")\(row.name), \(row.place.short), \(row.points) points")
+        .accessibilityLabel("\(DailyQuiz.ordinal(row.rank)), \(row.you ? "you, " : "")\(row.name), \([Look.title(row.avatar), row.place.short].compactMap(\.self).joined(separator: ", ")), \(row.points) points")
     }
 
+    private var detail: String {
+        [row.country == nil ? nil : "\(row.place.flag) \(row.place.short)", Look.title(row.avatar)].compactMap(\.self).joined(separator: " · ")
+    }
     private var medal: Color? {
         switch row.rank {
         case 1: Color(hex: "#FFC93C")

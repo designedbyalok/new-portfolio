@@ -5,7 +5,9 @@ import {start as startViews,mount,clear} from '../web/mount.jsx'
 import {blank,inScene,inMatch} from '../web/app.jsx'
 import {tiers} from './awards.js'
 import {user,restore,authenticate,logout,push} from '../web/sync.js'
-import {asset,info,topics,groups,title,icon,esc,btn,control,tone,fur,hue,AVATARS} from './lobby.js'
+import {asset,info,topics,groups,title,icon,esc,btn,control,tone,AVATARS} from './lobby.js'
+import {looks,recolor,unlocked} from './looks.js'
+import {categoryOf} from '../web/dress.jsx'
 import {unlock,chime} from './audio.js'
 import {reactions} from './reactions.js'
 import {read,save,record,award,seenFor,headToHead} from './progress.js'
@@ -240,19 +242,25 @@ function openDrawer() {
 function closeDrawer() { if(drawer.open) drawer.close() }
 drawer.addEventListener('close',()=>{ delete page.dataset.drawer })
 
-const face = n => `<img alt="" class="avatar" src="${asset(`art/player${n%2}.webp`)}" width="224" height="224" style="--fur:${fur(n)};filter:hue-rotate(${hue(n)}deg)">`
 const modes = () => `<div class="options" role="group" aria-label="Appearance" style="--n:3;--at:${['system','light','dark'].indexOf(page.dataset.mode)}">${['System','Light','Dark'].map(name=>
   btn('mode:'+name.toLowerCase(),name,'',`aria-pressed="${page.dataset.mode===name.toLowerCase()}"`)).join('')}</div>`
-function customize() {
+function customize(part) {
   const {profile} = S
-  modal('Customize',`<form id="settings">
-    <fieldset class="faces"><legend>Mascot</legend>${Array.from({length:AVATARS},(_,i)=>`<label><input type="radio" name="avatar" value="${i}" ${profile.avatar===i?'checked':''} aria-label="Mascot ${i+1}">${face(i)}</label>`).join('')}</fieldset>
+  modal('Your Dash',`<form id="settings">
+    <div id="dress"></div>
     <label>Name<input name="name" maxlength="18" value="${esc(profile.name)}" placeholder="Player" autocomplete="nickname"></label>
-    <p>Opponents see your name and mascot.</p>
+    <p>Other players see your name, your Dash and your title.</p>
     <div class="setting"><span>Appearance</span>${modes()}</div>
     <label class="setting switchRow">Reactions from opponents<input type="checkbox" role="switch" name="reactions" ${profile.reactions?'checked':''}></label>
     <label class="setting switchRow">Sound<input type="checkbox" role="switch" name="sound" ${profile.sound?'checked':''}></label>
     <button class="pill primary">Save</button></form>`)
+  mount('#dress','Dress',{profile,start:part})
+}
+/** Notes what a finished game added to the wardrobe. */
+function earning(play) {
+  const had = new Set(unlocked(S.profile,categoryOf))
+  const result = play()
+  return {result, items:unlocked(S.profile,categoryOf).filter(key=>!had.has(key))}
 }
 function join(code='',key='mixed',count=7,party) {
   modal(party?'Join the party':'Join a friend',`<form id="join" data-topic="${code && key!=='mixed'?esc(key):''}">
@@ -280,6 +288,7 @@ function rules() {
   <article><h3>Be right, and be quick</h3>You get ten seconds and one try per question. A correct answer scores 20 points in the first second, then one less each second, down to 11. The last question counts double. On a keyboard, use 1–4 or A–D. In estimates, a guess close to the answer is correct. In ordering rounds, tap the items in order.</article>
   <article><h3>Level up</h3>Every correct answer earns 10 XP for its topic, plus 5 if you were faster. Every 100 XP is a new level. Finish the match to keep your XP.</article>
   <article><h3>Play every day</h3>Finish a game on days in a row to multiply your XP: 1.2× on day two, up to 2× from day six.</article>
+  <article><h3>Dress up Dash</h3>Your XP and days in a row unlock hats, glasses, backgrounds and titles. Find them under Your Dash in your profile.</article>
   <article><h3>Climb the rankings</h3>Points from live matches, finished challenges and the Daily Quiz count in your city, state, country and the world. A new week starts every Monday.</article>
   <article><h3>Challenges</h3>No one around? Send a challenge. You both answer the same questions at different times.</article>${btn('close','Got it','pill primary')}`,'review')
 }
@@ -375,7 +384,10 @@ function open(request,token) {
     if(next.type !== 'state') return
     reconnecting = null
     // Give identical avatars contrasting colors in the local player's view.
-    if(next.players.length===2 && next.players[0].avatar===next.players[1].avatar) next.players[1-next.me].avatar ^= 1
+    if(next.players.length===2 && next.players[0].avatar%AVATARS===next.players[1].avatar%AVATARS) {
+      const them = next.players[1-next.me]
+      them.avatar = recolor(them.avatar,them.avatar%AVATARS^1)
+    }
     const change = !old || old.id!==next.id || next.phase!==old.phase || next.turn!==old.turn
     const party = next.mode==='party'
     if(party && next.phase==='waiting' && next.players.length>old?.players.length) sound('ready')
@@ -403,10 +415,11 @@ function open(request,token) {
         sheet.close()
         if(party) S.met = null; else meet(next)
         S.profile = read()
-        const result = record(S.profile,next)
+        const {result,items} = earning(()=>record(S.profile,next))
+        if(result) result.items = items
         persist()
         const two = headToHead(next), mine = two.players[two.me].score, theirs = two.players[1-two.me].score
-        sound(result?.awards.length||result?.upgrades.length?'level':mine>theirs?'win':'end')
+        sound(items.length||result?.awards.length||result?.upgrades.length?'level':mine>theirs?'win':'end')
       }
     }
     draw()
@@ -479,7 +492,12 @@ function startDuel(launch) {
   duel = createDuel(launch,{
     name:displayName(), avatar:S.profile.avatar, sound,
     seen:launch.topic ? seenFor(S.profile,launch.topic) : undefined,
-    award(id,results) { S.profile=read(); award(S.profile,id,results); persist() },
+    award(id,results) {
+      S.profile = read()
+      const {items} = earning(()=>award(S.profile,id,results))
+      persist()
+      if(items.length) toast('New for Dash: '+items.map(key=>{const [part,i]=key.split('.');return looks[part][i].name}).join(', '))
+    },
     change() { S.duel={...duel.state}; draw() }
   })
   S.duel = {...duel.state}
@@ -601,7 +619,8 @@ const actions = {
   join:()=>join(),
   rules, close:()=>sheet.close(),
   review:i=>review(+i),
-  profile:customize,
+  profile:()=>customize(),
+  dress:part=>customize(part),
   mode(value,button) { window.setQuizdashMode(value); press(button.parentElement,button) },
   sound() {
     S.profile = {...S.profile,sound:!S.profile.sound}
