@@ -8,7 +8,7 @@ import {user,restore,authenticate,logout,push} from '../web/sync.js'
 import {asset,info,topics,groups,title,icon,esc,btn,control,tone,fur,hue,AVATARS} from './lobby.js'
 import {unlock,chime} from './audio.js'
 import {reactions} from './reactions.js'
-import {read,save,record,award,seenFor} from './progress.js'
+import {read,save,record,award,seenFor,headToHead} from './progress.js'
 import {sunrise} from '../web/sunrise.js'
 import {createDuel,listChallenges} from '../web/duel.js'
 import {api,hasDevice,tokenSoon} from '../web/session.js'
@@ -201,7 +201,7 @@ function playerSheet(player,code) {
   mount('#playerBox','PlayerCard',{player,code,async act(path,body) {
     const next = await befriend(path,body)
     if(next.relation==='blocked') {
-      const inRoom = S.met?.pid===next.pid && S.game
+      const inRoom = S.game?.mode==='party' ? S.game.players.some(p=>p.pid===next.pid) : S.met?.pid===next.pid && S.game
       sheet.close()
       if(inRoom) leave()
       toast(path==='/report'?'Reported and blocked. Thank you.':next.name+' is blocked')
@@ -254,13 +254,13 @@ function customize() {
     <label class="setting switchRow">Sound<input type="checkbox" role="switch" name="sound" ${profile.sound?'checked':''}></label>
     <button class="pill primary">Save</button></form>`)
 }
-function join(code='',key='mixed',count=7) {
-  modal('Join a friend',`<form id="join" data-topic="${code && key!=='mixed'?esc(key):''}">
+function join(code='',key='mixed',count=7,party) {
+  modal(party?'Join the party':'Join a friend',`<form id="join" data-topic="${code && key!=='mixed'?esc(key):''}">
     ${code && key?`<p><strong>${esc(title(key))}</strong> · ${count} questions${info[key]?.spoilers?' · Spoilers':''}</p>`:''}
     <label>Room code<input class="codeField" name="code" required pattern="[a-zA-Z2-9]{5}" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE" maxlength="5" value="${esc(code.slice(0,5))}"></label>
     <label>Your name<input name="name" maxlength="18" placeholder="Player" autocomplete="nickname" value="${esc(S.profile.name)}"></label>
-    <p>The countdown starts as soon as you join.</p>
-    <button class="pill primary">Join match</button></form>`)
+    <p>${party?'The host starts when everyone is in.':code?'The countdown starts as soon as you join.':'A match starts as soon as you join. A party waits for its host.'}</p>
+    <button class="pill primary">Join</button></form>`)
   if(!code) $('#join input').focus({preventScroll:true})
 }
 function review(index) {
@@ -276,6 +276,7 @@ function review(index) {
 }
 function rules() {
   modal('How to play',`<article><h3>Pick a match</h3>Quick match mixes seven topics. Open a topic to play 5, 7 or 10 questions on it. Meet a live opponent, send a friend a room code or practice with Dash, a bot.</article>
+  <article><h3>Bring a party</h3>Two to eight people can share a room and play the same questions together. With four, you can also play 2 against 2: a team’s score is both players’ points added up.</article>
   <article><h3>Be right, and be quick</h3>You get ten seconds and one try per question. A correct answer scores 20 points in the first second, then one less each second, down to 11. The last question counts double. On a keyboard, use 1–4 or A–D. In estimates, a guess close to the answer is correct. In ordering rounds, tap the items in order.</article>
   <article><h3>Level up</h3>Every correct answer earns 10 XP for its topic, plus 5 if you were faster. Every 100 XP is a new level. Finish the match to keep your XP.</article>
   <article><h3>Play every day</h3>Finish a game on days in a row to multiply your XP: 1.2× on day two, up to 2× from day six.</article>
@@ -283,7 +284,7 @@ function rules() {
   <article><h3>Challenges</h3>No one around? Send a challenge. You both answer the same questions at different times.</article>${btn('close','Got it','pill primary')}`,'review')
 }
 function askToLeave() {
-  modal('Leave match?',`<p>The match ends for both of you, and this game won’t earn XP.</p><div class="stack">${btn('close','Keep playing','pill primary')}${btn('leave','Leave match','pill glass')}</div>`,'ask')
+  modal('Leave match?',`<p>${S.game?.mode==='party'?'The others can keep playing, but you won’t earn XP for this game.':'The match ends for both of you, and this game won’t earn XP.'}</p><div class="stack">${btn('close','Keep playing','pill primary')}${btn('leave','Leave match','pill glass')}</div>`,'ask')
 }
 
 // ---------- Live matches ----------
@@ -292,7 +293,7 @@ function askToLeave() {
 const busy = () => ['play','reveal'].includes(S.game?.phase)
 const send = data => {
   if(socket?.readyState !== WebSocket.OPEN) return false
-  socket.send(JSON.stringify({v:4,id:S.game?.id,...data}))
+  socket.send(JSON.stringify({v:5,id:S.game?.id,...data}))
   return true
 }
 const clearCues = () => { for(const t of cues) clearTimeout(t); cues=[] }
@@ -358,13 +359,13 @@ function open(request,token) {
         draw()
       } else {
         // A closed room still leaves you on its topic, ready to start another.
-        if(request.action==='join' && topics.includes(request.topic)) S.notice='That room has closed. You can start a fresh match here.'
+        if(request.action==='join' && topics.includes(request.topic)) S.notice=['playing','removed','update'].includes(next.kind)?next.reason:'That room has closed. You can start a fresh match here.'
         leave(S.notice && S.view.name==='topic'?'':next.reason)
       }
       return
     }
     if(next.type === 'react') {
-      if(next.id===old?.id && S.profile.reactions) { flash('them',next.reaction); sound('react') }
+      if(next.id===old?.id && S.profile.reactions) { flash(old.mode==='party'?'seat'+old.players[next.from]?.seat:'them',next.reaction); sound('react') }
       return
     }
     if(next.type === 'friend') {
@@ -376,6 +377,8 @@ function open(request,token) {
     // Give identical avatars contrasting colors in the local player's view.
     if(next.players.length===2 && next.players[0].avatar===next.players[1].avatar) next.players[1-next.me].avatar ^= 1
     const change = !old || old.id!==next.id || next.phase!==old.phase || next.turn!==old.turn
+    const party = next.mode==='party'
+    if(party && next.phase==='waiting' && next.players.length>old?.players.length) sound('ready')
     if(next.phase==='end' && next.players[1-next.me]?.again && !old?.players[1-next.me]?.again) sound('ready')
     S.game = next
     S.connecting = false
@@ -398,11 +401,11 @@ function open(request,token) {
       }
       if(next.phase==='end') {
         sheet.close()
-        meet(next)
+        if(party) S.met = null; else meet(next)
         S.profile = read()
         const result = record(S.profile,next)
         persist()
-        const [mine,theirs]=[next.players[next.me].score,next.players[1-next.me].score]
+        const two = headToHead(next), mine = two.players[two.me].score, theirs = two.players[1-two.me].score
         sound(result?.awards.length||result?.upgrades.length?'level':mine>theirs?'win':'end')
       }
     }
@@ -412,11 +415,13 @@ function open(request,token) {
   ws.onclose = () => {
     clearTimeout(timeout)
     if(ws!==socket) return
-    if(S.game?.phase==='end') {
+    // A party keeps your seat for its next game.
+    if(S.game?.phase==='end' && (S.game.closed || S.game.mode!=='party')) {
       S.game = {...S.game,closed:true}
       return draw()
     }
     reconnecting ??= Date.now()
+    if(S.game?.phase==='end' && Date.now()-reconnecting>12000) { S.game={...S.game,closed:true}; return draw() }
     if(!S.game || Date.now()-reconnecting>12000) return leave('Connection lost. Please try again.')
     toast('Connection lost. Rejoining…')
     retry = setTimeout(()=>{
@@ -500,7 +505,7 @@ function gameURL(topic,params) {
   for(const [key,value] of Object.entries(params)) link.searchParams.set(key,value)
   return link.href
 }
-Object.defineProperty(S,'inviteURL',{enumerable:true,get:()=>S.game?gameURL(S.game.topic,{room:S.game.code,n:S.game.size}):''})
+Object.defineProperty(S,'inviteURL',{enumerable:true,get:()=>S.game?gameURL(S.game.topic,{room:S.game.code,n:S.game.size,...(S.game.mode==='party'&&{party:1})}):''})
 async function share(text,url,name='Quizdash') {
   try {
     if(navigator.share) await navigator.share({title:name,text,url})
@@ -610,7 +615,8 @@ const actions = {
     if(performance.now()-reactedAt<1300 || !send({action:'react',reaction})) return
     reactedAt = performance.now()
     S.tray = false
-    flash('me',reaction)
+    const {mode,players,me} = S.game
+    flash(mode==='party'?'seat'+players[me].seat:'me',reaction)
   },
   muteReactions() {
     S.profile = {...S.profile,reactions:!S.profile.reactions}
@@ -620,10 +626,15 @@ const actions = {
   },
   practice:()=>send({action:'practice'}),
   again:()=>send({action:'again'}),
+  begin:()=>send({action:'begin'}),
+  teams:value=>send({action:'teams',teams:value==='on'}),
+  side:team=>send({action:'side',team:+team}),
+  kick:seat=>send({action:'remove',seat:+seat}),
+  newParty() { const {topic,size}=S.game; restart(()=>start('party',topic,size)) },
   cancelAgain:()=>send({action:'cancelAgain'}),
   another() { const {topic,size}=S.game; restart(()=>start('random',topic,size)) },
   newInvite() { const {topic,size}=S.game; restart(()=>start('private',topic,size)) },
-  share() { const {topic,size,code}=S.game; share(`Join my ${size}-question ${title(topic)} match on Quizdash. Room ${code}.`,S.inviteURL,title(topic)+' · Quizdash') },
+  share() { const {topic,size,code,mode}=S.game; share(mode==='party'?`Join my ${title(topic)} party on Quizdash. Room ${code}.`:`Join my ${size}-question ${title(topic)} match on Quizdash. Room ${code}.`,S.inviteURL,title(topic)+' · Quizdash') },
   copy:()=>copy(S.inviteURL),
   resultShare() {
     const {topic,size,id} = S.game, match = S.profile.history.find(m=>m.id===id)
@@ -785,7 +796,7 @@ startViews(root,$('#backdrop'),submit,set=>{
     if(S.view.name==='challenges' || hasDevice()) loadChallenges()
     if(S.view.name==='rankings') loadBoard()
     loadFriends()
-    if(room) join(room,S.view.name==='topic'?S.view.id:params.has('n')?'mixed':'',S.size)
+    if(room) join(room,S.view.name==='topic'?S.view.id:params.has('n')?'mixed':'',S.size,params.has('party'))
     else if(/^[\w-]{4,64}$/.test(invited??'')) startDuel({id:invited})
     else if(params.has('daily')) startDuel({daily:true})
     else if(/^[a-z0-9]{10}$/i.test(friendCode??'')) quietly(api('GET','friends/player?code='+friendCode).then(p=>playerSheet(p,friendCode)))

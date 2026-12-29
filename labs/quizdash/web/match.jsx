@@ -9,6 +9,7 @@ import {Symbol,Action,IconButton,Avatar,Bar,Cover,TopBar,topicLine} from './ui'
 import {QuestionInput} from './inputs'
 import {Medal} from './profile'
 import {MetRow} from './friends'
+import {PartyLobby,PartyReady,PartyPlaying,PartyResult} from './party'
 
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 export const rival = p => p.name+(p.bot?' (bot)':'')
@@ -44,7 +45,7 @@ export function Countdown({deadline}) {
 }
 
 /** Green when you scored, red when only they did. Older apps score one point to whoever was first. */
-const mark=({points,winner},me)=>(points?points[me]>0:winner===me)?'win':winner===-1?'none':'loss'
+export const mark=({points,winner},me)=>(points?points[me]>0:winner===me)?'win':winner===-1?'none':'loss'
 
 export function Segments({count,color}) {
   return <span className="segments" aria-hidden="true">{Array.from({length:count},(_,i)=><i key={i} className={color(i)}/>)}</span>
@@ -56,13 +57,13 @@ export function GameBar({children,sound}) {
 }
 
 /** A reaction beside the player who sent it. */
-function Flash({flash}) {
+export function Flash({flash}) {
   const [emoji,text]=flash?reactions[flash.reaction]:[]
   return <span className="flash" role="status">{flash&&<span key={flash.key} className={text?'':'big'}>{emoji}{text&&' '+text}</span>}</span>
 }
 
 /** Ready-made messages for the other player, and a way to stop seeing theirs. */
-function Reactions({on}) {
+export function Reactions({on}) {
   return <div className="reactions glass" role="group" aria-label="Send a reaction">
     {Object.entries(reactions).map(([id,[emoji,text]])=><Action key={id} action={'react:'+id} className={'react'+(text?'':' big')} aria-label={text||({laugh:'Laughing',wow:'Surprised',cool:'Cool',cry:'Crying',think:'Thinking'})[id]}>{emoji}{text&&<span>{text}</span>}</Action>)}
     <Action action="muteReactions" className="react mute" glyph={on?'VolumeX':'Volume2'} size={16}>{on?'Mute theirs':'Show theirs'}</Action>
@@ -84,7 +85,7 @@ function ScoreRail({p,max}) {
 }
 
 /** One question from prompt to answers. Live matches and challenges both use it. */
-export function QuestionStage({q,caption,turn,double,enabled,mine,result,theirs,faces,submit}) {
+export function QuestionStage({q,caption,turn,double,enabled,mine,result,theirs,faces,crowd,submit}) {
   const quiz=info[q.topic],kind=q.kind??'choice'
   const heading=useRef(null)
   // The last question's buttons are gone, so keyboard and screen reader users start from the new prompt.
@@ -95,7 +96,7 @@ export function QuestionStage({q,caption,turn,double,enabled,mine,result,theirs,
     {kind!=='truefalse'&&<h1 ref={heading} tabIndex="-1">{q.prompt}</h1>}
     {q.image?<div className="room"><img className="clue" src={asset(q.image)} alt={q.alt}/></div>
       :kind==='choice'&&quiz?<div className="room" aria-hidden="true"><img className={quiz.scene?'badge scene':'badge floating'} alt="" src={asset(quiz.cover)}/></div>:null}
-    <QuestionInput key={turn} {...{q,enabled,mine,result,theirs,faces,submit,heading}}/>
+    <QuestionInput key={turn} {...{q,enabled,mine,result,theirs,faces,crowd,submit,heading}}/>
   </div>
 }
 
@@ -233,12 +234,24 @@ export function DailyRun({days,played=true}) {
   return <p className="dailyRun"><Symbol name="Flame" size={18} fill/><strong>{days===1?'Day 1':days+' days in a row'}</strong><span>{text}</span></p>
 }
 
+/** XP, level and awards from a finished match. */
+export function Earned({match,profile,topic,size}) {
+  if(!match)return null
+  const lv=level(profile.stats[topic]?.xp),up=match.upgrades.includes(topic)
+  return <>
+    <div className="tiles"><StatTile glyph="Zap" color="#ffd32e" label="XP" value={<>+<Count to={match.xp}/></>}/><StatTile glyph="Target" color="#5ee6a4" label="Correct" value={match.correct+'/'+size}/><StatTile glyph="Flame" color="#ff9b57" label="Best run" value={match.streak}/></div>
+    {match.days&&<DailyRun days={match.days}/>}
+    {info[topic]?<div className="levelCard glass"><Cover id={topic}/><span className="grow"><strong>{up?`Level up! You reached level ${lv.number}`:`Level ${lv.number} · ${100-lv.progress} XP to go`}</strong><Bar value={lv.progress}/></span></div>
+      :match.upgrades.map(k=><p key={k} className="win">{title(k)} reached level {level(profile.stats[k].xp).number}</p>)}
+    {match.awards.map(key=>{const [id,n]=key.split('.');return <Medal key={key} id={id} tier={tiers.find(t=>t.xp===+n)} profile={profile}/>})}
+  </>
+}
+
 function Result({game,profile,sound,met,flashes={}}) {
   const {players,me,topic,size,closed}=game,them=players[1-me],mine=players[me],diff=mine.score-them.score
   const match=profile.history.find(m=>m.id===game.id)
   const fighter=(p,name,cls)=><div className={'fighter '+cls+(p.score>players[p===mine?1-me:me].score?' winner':'')}><span><Symbol name="Crown" size={30} fill/><Avatar n={p.avatar}/><Flash flash={flashes[cls]}/></span><strong>{name}</strong></div>
   const close=(game.max??size)>size?10:1
-  const lv=level(profile.stats[topic]?.xp),up=match?.upgrades.includes(topic)
   return <>
     <GameBar sound={sound}/>
     <main className="result" tabIndex="-1">
@@ -248,11 +261,7 @@ function Result({game,profile,sound,met,flashes={}}) {
         <div className="final">{fighter(mine,'You','me')}<b role="img" aria-label={`${mine.score} to ${them.score}`}><Count to={mine.score}/>–<Count to={them.score}/></b>{fighter(them,rival(them),'them')}</div>
         {!closed&&<Reactions on={profile.reactions}/>}
         {met?.id===game.id&&<MetRow met={met}/>}
-        {match&&<div className="tiles"><StatTile glyph="Zap" color="#ffd32e" label="XP" value={<>+<Count to={match.xp}/></>}/><StatTile glyph="Target" color="#5ee6a4" label="Correct" value={match.correct+'/'+size}/><StatTile glyph="Flame" color="#ff9b57" label="Best run" value={match.streak}/></div>}
-        {match?.days&&<DailyRun days={match.days}/>}
-        {match&&info[topic]&&<div className="levelCard glass"><Cover id={topic}/><span className="grow"><strong>{up?`Level up! You reached level ${lv.number}`:`Level ${lv.number} · ${100-lv.progress} XP to go`}</strong><Bar value={lv.progress}/></span></div>}
-        {match&&!info[topic]&&match.upgrades.map(k=><p key={k} className="win">{title(k)} reached level {level(profile.stats[k].xp).number}</p>)}
-        {match?.awards.map(key=>{const [id,n]=key.split('.');return <Medal key={key} id={id} tier={tiers.find(t=>t.xp===+n)} profile={profile}/>})}
+        <Earned {...{match,profile,topic,size}}/>
       </section>
       <Recap rounds={game.results} me={me}/>
       <div className="dock">
@@ -273,6 +282,10 @@ export function Match(props) {
   const {game,profile}=props,sound=profile.sound
   if(!game)return <div className="arena" style={tone(props.topic)}><GameBar sound={sound}/><main className="waiting" tabIndex="-1"><span className="spinner"/><h1>Connecting…</h1></main></div>
   const topic=game.question?.topic??game.topic
+  if(game.mode==='party') {
+    const View={waiting:PartyLobby,ready:PartyReady,end:PartyResult}[game.phase]??PartyPlaying
+    return <div className={'arena party '+game.phase} style={tone(topic)}><View {...props} flashes={props.flashes??{}} sound={sound}/></div>
+  }
   return <div className={'arena '+game.phase} style={tone(topic)}>
     {game.phase==='waiting'?<Waiting {...props} sound={sound}/>:game.phase==='ready'?<Versus {...props} sound={sound}/>:game.phase==='end'?<Result {...props} sound={sound}/>:<Playing {...props}/>}
   </div>

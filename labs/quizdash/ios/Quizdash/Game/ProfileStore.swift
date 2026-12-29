@@ -22,6 +22,8 @@ struct MatchRecord: Codable, Identifiable, Hashable {
     var awards: [String]? = []
     /// Days in a row, counting this match.
     var days: Int?
+    /// Set for parties, where `players` holds you and the best of the others, or the two teams.
+    var party: PartyResult?
 }
 
 struct Level: Hashable {
@@ -142,8 +144,10 @@ final class ProfileStore {
     func record(_ game: MatchState) -> MatchRecord? {
         guard game.phase == .end else { return nil }
         if let existing = history.first(where: { $0.id == game.id }) { return existing }
-        var match = MatchRecord(id: game.id, topic: game.topic, mode: game.mode, me: game.me,
-                                players: game.players, results: game.results, date: .now)
+        let two = game.headToHead
+        var match = MatchRecord(id: game.id, topic: game.topic, mode: game.mode, me: two.me,
+                                players: two.players, results: two.results, date: .now)
+        match.party = two.party
         let played = Daily.played(daily)
         daily = played
         match.days = played.count

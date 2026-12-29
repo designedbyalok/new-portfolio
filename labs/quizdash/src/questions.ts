@@ -160,11 +160,10 @@ export function points(q: Dealt, p: Pick, last: boolean): number {
 /** The most a match of this length can score. */
 export const maxPoints = (size: number) => 20 * (size + 1)
 
-/** The correct player, the faster one if both are. -1 for nobody. */
-export function faster(q: Dealt, a: Pick, b: Pick): number {
-  const ca = isCorrect(q, a), cb = isCorrect(q, b)
-  if (ca && cb) return a!.time < b!.time ? 0 : b!.time < a!.time ? 1 : -1
-  return ca ? 0 : cb ? 1 : -1
+/** The fastest correct player. -1 when nobody was right, or the fastest two tied. */
+export function faster(q: Dealt, ...picks: Pick[]): number {
+  const right = picks.map((p, i) => ({ i, time: isCorrect(q, p) ? p!.time : Infinity })).sort((a, b) => a.time - b.time)
+  return right[0].time === Infinity || right[0].time === right[1]?.time ? -1 : right[0].i
 }
 
 /**

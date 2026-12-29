@@ -283,7 +283,7 @@ struct PlayerSheet: View {
                 // Blocking the person you are with ends the match too.
                 if person.relation == .blocked {
                     dismiss()
-                    if game.state.map({ $0.players[$0.opponent].pid == person.pid }) == true { game.leave() }
+                    if game.state?.players.contains(where: { $0.pid == person.pid }) == true { game.leave() }
                 }
             } catch { problem = error.localizedDescription }
         }

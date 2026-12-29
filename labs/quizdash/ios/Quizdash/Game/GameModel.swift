@@ -49,6 +49,12 @@ final class GameModel {
         open(ClientMessage(action: "join", topic: topic, code: code.uppercased(), seen: profile.seen(topic ?? "mixed")))
     }
 
+    // Parties. The server ignores these from anyone but the host, except choosing a side.
+    func begin() { send(ClientMessage(action: "begin")) }
+    func setTeams(_ on: Bool) { send(ClientMessage(action: "teams", teams: on)) }
+    func join(team: Int) { send(ClientMessage(action: "side", team: team)) }
+    func remove(_ player: Player) { send(ClientMessage(action: "remove", seat: player.seat)) }
+
     func practice() { send(ClientMessage(action: "practice")) }
 
     func cancelRematch() { send(ClientMessage(action: "cancelAgain")) }
@@ -65,7 +71,7 @@ final class GameModel {
     #if !APPCLIP
     /// Tells the person you just played that you added them.
     func friended(_ person: Person) {
-        guard let state, state.phase == .end, state.players[state.opponent].pid == person.pid, [.asked, .friend].contains(person.relation) else { return }
+        guard let state, !state.isParty, state.phase == .end, state.players[state.opponent].pid == person.pid, [.asked, .friend].contains(person.relation) else { return }
         send(ClientMessage(action: "friend"))
     }
     #endif
@@ -164,7 +170,8 @@ final class GameModel {
             }
             return
         }
-        guard let state, state.phase != .end else {
+        // A party keeps your seat for its next game.
+        guard let state, state.phase != .end || state.isParty && state.closed != true else {
             if self.state != nil { markClosed() } else { leave(notice: "Connection lost. Please try again.") }
             return
         }
@@ -185,6 +192,7 @@ final class GameModel {
     private func markClosed() {
         heartbeat?.cancel()
         request = nil
+        state?.closed = true
     }
 
     // MARK: Server messages
@@ -198,7 +206,7 @@ final class GameModel {
                 leave(notice: reason)
             }
         case .react(let id, let from, let name):
-            guard id == state?.id, from == state?.opponent, Reaction.shown, let reaction = Reaction(rawValue: name) else { return }
+            guard let state, id == state.id, from != state.me, state.players.indices.contains(from), Reaction.shown, let reaction = Reaction(rawValue: name) else { return }
             FX.play(.opponentLocked)
             flash(reaction, from: from)
         case .friend(let id):
@@ -212,12 +220,16 @@ final class GameModel {
             let changed = state == nil || state?.id != next.id || state?.phase != next.phase || state?.turn != next.turn
             if changed { pending = nil }
             // A soft tap when the opponent locks in, so you feel the pressure.
-            if !changed, next.phase == .play, let before = state,
+            if !changed, next.phase == .play, next.isParty, let before = state {
+                let others = { (s: MatchState) in s.locked.enumerated().count { $0.offset != s.me && $0.element } }
+                if others(next) > others(before) { FX.play(.opponentLocked) }
+            } else if !changed, next.phase == .play, let before = state,
                next.locked.indices.contains(next.opponent), next.locked[next.opponent],
                !(before.locked.indices.contains(next.opponent) && before.locked[next.opponent]) {
                 FX.play(.opponentLocked)
             }
-            if next.phase == .end, next.players[next.opponent].again == true, state?.players[next.opponent].again != true { FX.play(.found) }
+            if next.isParty, next.phase == .waiting, let before = state, next.players.count > before.players.count { FX.play(.found) }
+            if !next.isParty, next.phase == .end, next.players[next.opponent].again == true, state?.players[next.opponent].again != true { FX.play(.found) }
             state = next
             deadline = Date.now.addingTimeInterval(max(0, next.left) / 1000)
             if changed && next.phase == .ready { warm(next.preload ?? []) }
@@ -264,7 +276,8 @@ final class GameModel {
             let streak = Self.streak(state)
             if streak >= 2 { after(0.6) { FX.play(.streak(streak)) } }
         case .end:
-            let mine = state.players[state.me].score, theirs = state.players[state.opponent].score
+            let two = state.headToHead
+            let mine = two.players[two.me].score, theirs = two.players[1 - two.me].score
             FX.play(mine > theirs ? .win : mine < theirs ? .lose : .draw)
             if lastRecord?.awards?.isEmpty == false || lastRecord?.upgrades.isEmpty == false { after(1.1) { FX.play(.level) } }
         }

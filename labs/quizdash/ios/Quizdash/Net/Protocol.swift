@@ -3,7 +3,8 @@ import Foundation
 // Mirrors PROTOCOL.md and src/protocol.ts in the server. Bump with the server.
 enum Wire {
     /// 3: points for speed with a double last question, and reactions. 4: friends.
-    static let version = 4
+    /// 5: parties and 2 against 2.
+    static let version = 5
 }
 
 enum Config {
@@ -56,7 +57,7 @@ enum Phase: String, Codable {
 }
 
 enum MatchMode: String, Codable {
-    case random, `private`, bot
+    case random, `private`, bot, party
 }
 
 struct Player: Codable, Hashable {
@@ -68,6 +69,12 @@ struct Player: Codable, Hashable {
     let away: Bool
     /// Names this player to the friends API. None for bots.
     var pid: String?
+    /// Parties only. Stays the same while others come and go.
+    var seat: Int?
+    /// 0 or 1 when the party plays in teams.
+    var team: Int?
+    /// Gone for good during a game.
+    var left: Bool?
 }
 
 /// Question formats. Unknown kinds from a newer server are treated as plain choice.
@@ -167,8 +174,8 @@ struct Round: Codable, Hashable {
     let image: String?
     let alt: String?
     let key: AnswerKey
-    let picks: [Pick?]
-    let winner: Int
+    var picks: [Pick?]
+    var winner: Int
     /// What each player scored. Missing in matches with an older app, which count questions won.
     var points: [Int]?
     var kind: QuestionKind = .choice
@@ -244,11 +251,16 @@ struct MatchState: Codable {
     let answered: Bool?
     let question: Question?
     let results: [Round]
-    let closed: Bool?
+    var closed: Bool?
+    /// Parties only: who can start, by index, and whether they play 2 against 2.
+    var host: Int?
+    var teams: Bool?
     /// The most a player can score, or the number of questions in matches with an older app.
     let max: Int?
 
-    var opponent: Int { 1 - me }
+    var isParty: Bool { mode == .party }
+    /// The other player, or in a party the best of the others.
+    var opponent: Int { isParty ? standings.first { $0.index != me }?.index ?? me : 1 - me }
     var best: Int { Swift.max(1, max ?? size) }
     /// Points for speed, rather than one per question won.
     var scored: Bool { best > size }
@@ -258,6 +270,69 @@ struct MatchState: Codable {
     func avatar(_ index: Int) -> Int {
         let a = players[index].avatar
         return index != me && players.count == 2 && a == players[1 - index].avatar ? a ^ 1 : a
+    }
+}
+
+// MARK: Parties
+
+/// How a party went for this player, kept with the match in history.
+struct PartyResult: Codable, Hashable {
+    let place: Int
+    let of: Int
+    let teams: Bool
+}
+
+extension MatchState {
+    struct Standing: Identifiable {
+        let index: Int
+        let player: Player
+        let place: Int
+        var id: Int { index }
+    }
+    struct Side: Identifiable {
+        let team: Int
+        let members: [Standing]
+        var score: Int { members.reduce(0) { $0 + $1.player.score } }
+        var id: Int { team }
+    }
+
+    /// First to last. Players who are level share a place, and those who left come after everyone.
+    var standings: [Standing] {
+        players.enumerated().map { i, p in
+            Standing(index: i, player: p, place: 1 + players.count { $0.left != true && $0.score > p.score })
+        }
+        .sorted { ($0.player.left == true ? 1 : 0, -$0.player.score, $0.index) < ($1.player.left == true ? 1 : 0, -$1.player.score, $1.index) }
+    }
+    /// The two teams, yours first, members in seat order.
+    var sides: [Side] {
+        let mine = players[me].team ?? 0
+        return [mine, 1 - mine].map { team in
+            Side(team: team, members: standings.filter { $0.player.team == team }.sorted { $0.index < $1.index })
+        }
+    }
+
+    /// The match as two sides, which is how history is kept: you and the best of the others, or
+    /// your team and theirs. The same as headToHead in public/progress.js.
+    var headToHead: (me: Int, players: [Player], results: [Round], party: PartyResult?) {
+        guard isParty else { return (me, players, results, nil) }
+        func slim(_ p: Player, name: String? = nil, score: Int? = nil) -> Player {
+            Player(name: name ?? p.name, avatar: p.avatar, score: score ?? p.score, bot: nil, again: nil, away: false)
+        }
+        let rival = opponent, two = [me, rival]
+        let rounds = results.map { round in
+            var r = round
+            r.picks = two.map { round.pick($0) }
+            r.points = round.points.map { points in two.map { points.indices.contains($0) ? points[$0] : 0 } }
+            r.winner = round.winner == me ? 0 : round.winner == rival ? 1 : -1
+            return r
+        }
+        if teams == true {
+            let s = sides, names = s[1].members.map(\.player.name).formatted(.list(type: .and))
+            return (0, [slim(players[me], score: s[0].score), slim(players[rival], name: names, score: s[1].score)], rounds,
+                    PartyResult(place: s[0].score < s[1].score ? 2 : 1, of: 2, teams: true))
+        }
+        return (0, two.map { slim(players[$0]) }, rounds,
+                PartyResult(place: standings.first { $0.index == me }?.place ?? 1, of: players.count, teams: false))
     }
 }
 
@@ -305,6 +380,9 @@ struct ClientMessage: Encodable {
     var value: Double?
     var order: [Int]?
     var reaction: String?
+    var teams: Bool?
+    var team: Int?
+    var seat: Int?
     /// Hashes of questions already played, so the server deals new ones.
     var seen: [String]?
 }

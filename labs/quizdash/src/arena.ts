@@ -3,7 +3,7 @@ import { difficultyChoice, type DifficultyChoice } from './difficulty'
 import type { Bank } from './question-bank'
 import { Recall } from './recall'
 import { reactions } from '../public/reactions.js'
-import { PROTOCOL, MIN_PROTOCOL, AVATARS, REACT_MS, type ExitKind } from './protocol'
+import { PROTOCOL, MIN_PROTOCOL, AVATARS, REACT_MS, PARTY, TEAM, PARTY_AWAY_MS, type ExitKind } from './protocol'
 import { limiter } from './session'
 
 type Send = (msg: unknown) => void
@@ -35,9 +35,18 @@ type Player = {
   device?: string
   country?: string
   pid?: string
+  barred?: string[]
+  /** Parties only: a number that stays the same while others come and go. */
+  seat?: number
+  /** Parties only: how they appear, so two people never look the same. */
+  look?: { name: string, avatar: number }
+  /** 0 or 1 when the party plays in teams. */
+  team?: number
+  /** Left during a game. Their place in the picks stays. */
+  left?: boolean
 }
 /** True when either has blocked the other. */
-const barred = (a: Client, b?: Client) => !!(a.device && b?.device && (a.barred?.includes(b.device) || b.barred?.includes(a.device)))
+const barred = (a: Client, b?: { device?: string, barred?: string[] }) => !!(a.device && b?.device && (a.barred?.includes(b.device) || b.barred?.includes(a.device)))
 /** Told about every finished match between two people that used the current scoring. */
 export type Finished = (topic: string, results: { player?: string, country?: string, name: string, avatar: number, points: number }[]) => void
 type Round = Dealt & { picks: (Pick | null)[], winner: number, points?: number[] }
@@ -48,7 +57,12 @@ interface Room {
   size: number
   /** easy, medium, hard, or climb. People only meet others who picked the same one. */
   difficulty: DifficultyChoice
-  mode: 'random' | 'private' | 'bot'
+  mode: 'random' | 'private' | 'bot' | 'party'
+  /** Parties only. */
+  teams?: boolean
+  seats?: number
+  /** Devices the host removed. */
+  removed?: Set<string>
   phase: 'waiting' | 'ready' | 'play' | 'reveal' | 'end'
   players: Player[]
   until: number
@@ -83,7 +97,7 @@ export class Arena {
 
   private add(room: Room, client: Client | undefined, name: string, avatar: number, v = PROTOCOL) {
     const player: Player = { name, avatar, token: crypto.randomUUID(), client, room, score: 0, bot: !client, v,
-      device: client?.device, country: client?.country, pid: client?.pid }
+      device: client?.device, country: client?.country, pid: client?.pid, barred: client?.barred }
     room.players.push(player)
     if (client) client.player = player
   }
@@ -105,7 +119,10 @@ export class Arena {
     const current = () => this.rooms.get(room.code) === room
     this.track(this.bank.deck(room.topic, room.size, [...room.seen], kinds, room.difficulty).then(questions => {
       room.loading = false
-      if (current() && !room.closed) this.play(room, questions)
+      if (!current() || room.closed) return
+      // Someone may have left the party meanwhile.
+      if (room.mode === 'party' && !this.canBegin(room)) return this.lobby(room)
+      this.play(room, questions)
     }).catch(error => {
       console.error('Could not load questions:', error)
       room.loading = false
@@ -115,13 +132,18 @@ export class Arena {
 
   private play(room: Room, questions: Dealt[]) {
     room.id = crypto.randomUUID()
-    room.rounds = questions.map(q => ({ ...q, picks: [null,null], winner: -1 }))
+    room.rounds = questions.map(q => ({ ...q, picks: room.players.map(() => null), winner: -1 }))
     for (const q of room.rounds) { room.seen.add(questionId(q)); room.seen.add(questionHash(q)) }
     for (const { client } of room.players) this.recall.add(client?.device, room.rounds.map(questionHash))
     room.turn = 0
     room.phase = 'ready'
     room.until = this.now() + 3200
-    for (const p of room.players) { p.again = false; p.score = 0 }
+    for (const p of room.players) {
+      p.again = false
+      p.score = 0
+      // A phone that was away in the lobby gets the usual time to come back.
+      if (p.away != null) p.away = this.now()
+    }
     this.update(room)
   }
 
@@ -129,8 +151,9 @@ export class Arena {
     const { phase, size, topic, turn, players, id, mode, until } = room
     const q = room.rounds[turn]
     const visible = phase === 'play' || phase === 'reveal'
-    const summary = players.map(({name, avatar, score, bot, again, away, pid}) =>
-      ({ name, avatar, score, bot, again, away: away != null, pid }))
+    const party = mode === 'party'
+    const summary = players.map(({name, avatar, score, bot, again, away, pid, look, seat, team, left}) =>
+      ({ name, avatar, score, bot, again, away: away != null, pid, ...(party && { ...look, seat, team, left }) }))
     players.forEach((p, me) => p.client?.send({
       type: 'state', v: PROTOCOL, id, phase, mode, size, topic, turn, players: summary, me,
       code: room.code, token: p.token, left: until - this.now(),
@@ -141,7 +164,8 @@ export class Arena {
       question: visible ? shown(q) : undefined,
       results: room.rounds.slice(0, turn + Number(phase === 'reveal' || phase === 'end')),
       max: this.scored(room) ? maxPoints(size) : size,
-      closed: room.closed
+      closed: room.closed,
+      ...(party && { host: this.host(room), teams: !!room.teams })
     }))
   }
 
@@ -163,6 +187,11 @@ export class Arena {
     client.player = undefined
     p.client = undefined
     const room = p.room
+    if (room.mode === 'party') {
+      if (quit) return this.depart(room, p)
+      p.away = this.now()
+      return this.update(room)
+    }
     if (room.phase === 'end') {
       room.closed = true
       if (room.players.every(other => !other.client)) this.rooms.delete(room.code)
@@ -205,7 +234,7 @@ export class Arena {
       const avatar = Number.isInteger(msg.avatar) && msg.avatar >= 0 && msg.avatar < AVATARS ? msg.avatar : 0
       if (msg.action === 'resume') {
         const room = this.rooms.get(msg.code)
-        const p = room?.players.find(p => !p.bot && p.token === msg.token)
+        const p = room?.players.find(p => !p.bot && !p.left && p.token === msg.token)
         if (!p || !room) return fail('unavailable', 'This match is no longer available.')
         if (p.client) p.client.player = undefined
         client.player = p
@@ -215,6 +244,17 @@ export class Arena {
       }
       if (msg.action === 'join') {
         const room = this.rooms.get(msg.code)
+        if (room?.mode === 'party') {
+          if (version < 5) return fail('update', 'This is a party. Update Quizdash to join it.')
+          if (client.device && room.removed?.has(client.device)) return fail('removed', 'The host removed you from this party.')
+          if (room.players.some(p => barred(client, p))) return fail('unavailable', 'Room unavailable. Check the code or ask for a new link.')
+          if (room.phase !== 'waiting' || room.loading) return fail('playing', 'This party is in the middle of a game. Try again when it ends.')
+          if (room.players.length >= this.capacity(room)) return fail('unavailable', 'This party is full.')
+          for (const h of seenHashes(msg.seen)) room.seen.add(h)
+          this.enter(room, client, name, avatar, version)
+          room.until = this.now() + 600000
+          return this.update(room)
+        }
         if (!room || room.mode !== 'private' || room.phase !== 'waiting' || room.players.length > 1 || !room.players[0].client || barred(client, room.players[0].client))
           return fail('unavailable', 'Room unavailable. Check the code or ask for a new link.')
         if (msg.topic && msg.topic!==room.topic) return fail('mismatch', 'This link no longer matches the room.')
@@ -239,7 +279,7 @@ export class Arena {
         }))
       }
       const difficulty = difficultyChoice(msg.difficulty)
-      if (!['random','private','bot'].includes(mode) || ![5,7,10].includes(size) || !known) return fail('invalid', 'Choose a topic and match length.')
+      if (!['random','private','bot','party'].includes(mode) || ![5,7,10].includes(size) || !known) return fail('invalid', 'Choose a topic and match length.')
       if (mode === 'random') {
         const matches = [...this.rooms.values()].filter(r => r.phase === 'waiting' &&
           r.mode === mode && r.topic === topic && r.size === size && r.difficulty === difficulty && r.players.length === 1 && r.players[0].client && !barred(client, r.players[0].client))
@@ -256,6 +296,11 @@ export class Arena {
         turn:0, players:[], rounds:[], seen: new Set(), until:this.now()+600000, botAt:Infinity }
       for (const h of seenHashes(msg.seen)) room.seen.add(h)
       this.rooms.set(key,room)
+      if (mode === 'party') {
+        room.teams = msg.teams === true
+        this.enter(room, client, name, avatar, version)
+        return this.update(room)
+      }
       this.add(room,client,name,avatar,version)
       if (mode === 'bot') return this.practice(room)
       return this.update(room)
@@ -264,13 +309,14 @@ export class Arena {
     const {room} = player
     if (msg.action === 'leave') return this.disconnect(client,true)
     if (msg.id !== room.id) return
+    if (room.mode === 'party' && this.party(room, player, msg)) return
     if (msg.action === 'practice' && room.phase === 'waiting' && room.mode === 'random' && !room.loading)
       return this.practice(room)
-    if (msg.action === 'cancelAgain' && room.phase === 'end' && !room.closed && !room.loading) {
+    if (msg.action === 'cancelAgain' && room.mode !== 'party' && room.phase === 'end' && !room.closed && !room.loading) {
       player.again = false
       return this.update(room)
     }
-    if (msg.action === 'again' && room.phase === 'end' && !room.closed && !room.loading) {
+    if (msg.action === 'again' && room.mode !== 'party' && room.phase === 'end' && !room.closed && !room.loading) {
       player.again = true
       if (room.players.every(p => p.again || p.bot)) return this.start(room)
       return this.update(room)
@@ -281,7 +327,7 @@ export class Arena {
       return this.react(room, room.players.indexOf(player), msg.reaction)
     }
     // Only tells the other screen there is a request to look at. The request itself goes through /api/friends.
-    if (msg.action === 'friend' && room.phase === 'end') {
+    if (msg.action === 'friend' && room.mode !== 'party' && room.phase === 'end') {
       const other = room.players[1 - room.players.indexOf(player)]
       if (this.now() - (player.reacted ?? -Infinity) < REACT_MS) return
       player.reacted = this.now()
@@ -295,17 +341,118 @@ export class Arena {
     }
   }
 
-  private report(room: Room) {
-    const [a, b] = room.players
-    // Practice is not ranked, and neither is playing yourself in two windows.
-    if (room.players.some(p => p.bot) || !this.scored(room) || a.device && a.device === b.device) return
-    this.finished?.(room.topic, room.players.map(p => ({ player: p.device, country: p.country, name: p.name, avatar: p.avatar, points: p.score })))
+  // ---------- Parties ----------
+
+  private capacity(room: Room) { return room.teams ? TEAM * 2 : PARTY }
+
+  /** The first player who is connected, so a party never waits for someone who has gone. */
+  private host(room: Room) { return Math.max(0, room.players.findIndex(p => p.client)) }
+
+  private enter(room: Room, client: Client, name: string, avatar: number, v: number) {
+    const looks = room.players.map(p => p.look!)
+    let shown = name
+    for (let n = 2; looks.some(l => l.name === shown); n++) shown = `${name.slice(0, 16)} ${n}`
+    let face = avatar
+    for (let n = 1; n < AVATARS && looks.some(l => l.avatar === face); n++) face = (avatar + n) % AVATARS
+    this.add(room, client, name, avatar, v)
+    const player = room.players.at(-1)!
+    player.look = { name: shown, avatar: face }
+    player.seat = room.seats = (room.seats ?? 0) + 1
+    if (room.teams) this.balance(room)
   }
 
-  /** Flashes on the other player's screen. Nothing is stored. */
+  /** Gives everyone without a team a place on the smaller one. */
+  private balance(room: Room) {
+    const size = (team: number) => room.players.filter(p => p.team === team).length
+    for (const p of room.players) p.team ??= size(1) < size(0) ? 1 : 0
+  }
+
+  private canBegin(room: Room) {
+    if (!room.teams) return room.players.filter(p => p.client).length > 1
+    return [0, 1].every(team => room.players.filter(p => p.team === team && p.client).length === TEAM) && room.players.length === TEAM * 2
+  }
+
+  private lobby(room: Room) {
+    room.phase = 'waiting'
+    room.until = this.now() + 600000
+    room.players = room.players.filter(p => !p.left)
+    for (const p of room.players) p.score = 0
+    this.update(room)
+  }
+
+  /** What players of a party can do between games. True when the message was one of these. */
+  private party(room: Room, player: Player, msg: any): boolean {
+    const hosting = room.players[this.host(room)] === player
+    const between = room.phase === 'waiting' && !room.loading
+    switch (msg.action) {
+      case 'begin':
+        if (hosting && between && this.canBegin(room)) this.start(room)
+        return true
+      case 'teams':
+        if (!hosting || !between || typeof msg.teams !== 'boolean' || msg.teams && room.players.length > TEAM * 2) return true
+        room.teams = msg.teams
+        for (const p of room.players) p.team = undefined
+        if (room.teams) this.balance(room)
+        this.update(room)
+        return true
+      case 'side':
+        if (!between || !room.teams || ![0, 1].includes(msg.team)) return true
+        player.team = msg.team
+        this.update(room)
+        return true
+      case 'remove': {
+        const other = room.players.find(p => p.seat === msg.seat)
+        if (!hosting || !between || !other || other === player) return true
+        if (other.device) (room.removed ??= new Set()).add(other.device)
+        if (other.client) {
+          other.client.player = undefined
+          other.client.send({ type: 'exit', kind: 'removed', reason: 'The host removed you from this party.', v: PROTOCOL })
+          other.client = undefined
+        }
+        this.depart(room, other)
+        return true
+      }
+      case 'again':
+        if (hosting && room.phase === 'end') this.lobby(room)
+        return true
+    }
+    return false
+  }
+
+  /** Someone is gone for good. The others play on while there is still a contest. */
+  private depart(room: Room, player: Player) {
+    if (room.phase === 'waiting') {
+      room.players = room.players.filter(p => p !== player)
+      if (!room.players.length) this.rooms.delete(room.code)
+      else this.update(room)
+      return
+    }
+    player.left = true
+    player.client = undefined
+    player.away = undefined
+    const here = room.players.filter(p => !p.left)
+    if (!here.length) { this.rooms.delete(room.code); return }
+    if (room.phase === 'end') return this.update(room)
+    if (here.length < 2 || room.teams && new Set(here.map(p => p.team)).size < 2)
+      return this.drop(room, 'opponent-left', room.teams ? 'The other team left the match.' : 'Everyone else left the party.')
+    if (room.phase === 'play' && this.answered(room)) this.reveal(room)
+    else this.update(room)
+  }
+
+  private answered(room: Room) {
+    return room.rounds[room.turn].picks.every((p, i) => p || room.players[i].left)
+  }
+
+  private report(room: Room) {
+    const players = room.players.filter(p => !p.left), devices = players.flatMap(p => p.device ?? [])
+    // Practice is not ranked, and neither is playing yourself in two windows.
+    if (players.some(p => p.bot) || !this.scored(room) || new Set(devices).size < devices.length) return
+    this.finished?.(room.topic, players.map(p => ({ player: p.device, country: p.country, name: p.name, avatar: p.avatar, points: p.score })))
+  }
+
+  /** Flashes on everyone else's screen. Nothing is stored. */
   private react(room: Room, from: number, reaction: keyof typeof reactions) {
-    const other = room.players[1 - from]
-    if (other?.client && other.v >= 3) other.client.send({ type: 'react', v: PROTOCOL, id: room.id, from, reaction })
+    for (const [i, other] of room.players.entries()) if (i !== from && other.client && other.v >= 3) other.client.send({ type: 'react', v: PROTOCOL, id: room.id, from, reaction })
   }
 
   private practice(room: Room) {
@@ -320,7 +467,7 @@ export class Arena {
     q.picks[index] = pick
     // First correct arrival wins, except estimates, which go to the closest guess at reveal.
     if (q.kind !== 'estimate' && q.winner === -1 && isCorrect(q, pick)) q.winner = index
-    if (q.picks.every(Boolean)) this.reveal(room)
+    if (this.answered(room)) this.reveal(room)
     else this.update(room)
   }
 
@@ -328,7 +475,7 @@ export class Arena {
     const q = room.rounds[room.turn]
     if (this.scored(room)) {
       q.points = q.picks.map(p => points(q, p, room.turn === room.size - 1))
-      q.winner = faster(q, q.picks[0], q.picks[1])
+      q.winner = faster(q, ...q.picks)
       room.players.forEach((p, i) => { p.score += q.points![i] })
     } else {
       if (q.kind === 'estimate') q.winner = roundWinner(q, q.picks[0], q.picks[1])
@@ -346,7 +493,11 @@ export class Arena {
   tick() {
     const now = this.now()
     for (const room of this.rooms.values()) {
-      if (room.phase !== 'end' && room.players.some(p => p.away != null && now - p.away > 15000)) {
+      if (room.mode === 'party') {
+        const limit = room.phase === 'waiting' || room.phase === 'end' ? PARTY_AWAY_MS : 15000
+        for (const p of [...room.players]) if (p.away != null && now - p.away > limit && this.rooms.get(room.code) === room) this.depart(room, p)
+        if (this.rooms.get(room.code) !== room) continue
+      } else if (room.phase !== 'end' && room.players.some(p => p.away != null && now - p.away > 15000)) {
         this.drop(room,'disconnected','A player disconnected. Match cancelled.')
         continue
       }

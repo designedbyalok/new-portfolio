@@ -40,6 +40,10 @@ The team ID `XLXN7ZG58J` is set in the project and in `src/applinks.ts`. Change 
 
 Topic sheets have **Challenge a friend**: you play now, then share a link. Your friend gets the same questions, ten seconds each, whenever they open it. While you wait in the live queue, **Play an async match** plays against the next person who picks that topic. The lobby lists your challenges with "Your turn", "Waiting" or the result. `Net/ChallengeAPI.swift` is the client, `Game/ChallengeModel.swift` runs a play-through and `Views/ChallengeView.swift` draws it. A challenge you leave partway can be continued from the lobby. Questions you missed while away count as unanswered.
 
+## Parties and 2 against 2
+
+`Views/PartyViews.swift` draws every phase of a party. `MatchView` hands over to it when `state.isParty`. Places, teams and the two-sided copy kept in history are in `Net/Protocol.swift`.
+
 ## Rankings and the Daily Quiz
 
 `Net/RankingAPI.swift` is the client and `Views/RankingsView.swift` draws the boards and the place sheet. The Daily Quiz is a `ChallengeLaunch.daily`: it plays through `ChallengeModel` and `ChallengeView`, with its own first and last screens in `Views/DailyQuizViews.swift`.

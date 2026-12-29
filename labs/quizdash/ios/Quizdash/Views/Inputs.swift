@@ -13,6 +13,7 @@ struct QuestionInput: View {
     var theirs: Pick? = nil
     /// Both mascots, to show who picked what after the reveal.
     var mascots: (mine: Int, theirs: Int)? = nil
+    var crowd: [QuestionStage.Picker] = []
     let submit: (Answer) -> Void
 
     var body: some View {
@@ -42,7 +43,9 @@ struct QuestionInput: View {
     }
 
     private func faces(_ i: Int) -> [Int] {
-        guard reveal != nil, let mascots else { return [] }
+        guard reveal != nil else { return [] }
+        if !crowd.isEmpty { return crowd.filter { $0.pick?.choice == i }.map(\.avatar) }
+        guard let mascots else { return [] }
         return (chosen?.choice == i ? [mascots.mine] : []) + (theirs?.choice == i ? [mascots.theirs] : [])
     }
 

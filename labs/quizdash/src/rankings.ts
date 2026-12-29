@@ -57,8 +57,9 @@ export class Rankings {
           country = CASE WHEN confirmed THEN country ELSE COALESCE(excluded.country, country) END
         WHERE name != excluded.name OR avatar != excluded.avatar OR (NOT confirmed AND excluded.country IS NOT NULL AND country IS NOT excluded.country)`,
         ...players.flatMap(p => [p.player, boardName(p.name), p.avatar, tidyPlace({ country: p.country }).country])],
-      ...(rows.length ? [[`INSERT INTO scores (period, topic, player, points) VALUES ${rows.map(() => '(?, ?, ?, ?)').join(', ')}
-        ON CONFLICT (period, topic, player) DO UPDATE SET points = points + excluded.points`, ...rows.flat()] as Statement] : [])
+      // Eight players need more values than D1 allows in one statement.
+      ...Array.from({ length: Math.ceil(rows.length / 20) }, (_, i) => rows.slice(i * 20, i * 20 + 20)).map(rows => [`INSERT INTO scores (period, topic, player, points) VALUES ${rows.map(() => '(?, ?, ?, ?)').join(', ')}
+        ON CONFLICT (period, topic, player) DO UPDATE SET points = points + excluded.points`, ...rows.flat()] as Statement)
     ])
   }
 

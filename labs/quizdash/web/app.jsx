@@ -36,9 +36,9 @@ export function App({s,submit}) {
 /** Behind the page, so it can run on under the browser's bars. */
 export function Scenery({s}) {
   if(!inScene(s))return null
-  if(s.game?.phase==='ready')return <VersusBackdrop game={s.game}/>
+  if(s.game?.phase==='ready'&&s.game.mode!=='party')return <VersusBackdrop game={s.game}/>
   const duelling=s.duel&&['question','reveal','finished'].includes(s.duel.stage)
   const id=s.duel?(duelling&&s.duel.turn?.question.topic||s.duel.topic):s.game?(s.game.question?.topic??s.game.topic):s.connecting?s.topic:s.view.id
-  const quiet=duelling||s.game&&['play','reveal','end'].includes(s.game.phase)
+  const quiet=duelling||s.game&&(s.game.mode==='party'||['play','reveal','end'].includes(s.game.phase))
   return <Backdrop key={id+!!quiet} id={info[id]?id:null} quiet={quiet}/>
 }

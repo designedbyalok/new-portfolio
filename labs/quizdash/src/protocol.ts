@@ -5,7 +5,8 @@
 // 2: slider, order and true/false questions (kind), pick.value and pick.order.
 // 3: points for speed with a double last question (points, max), and reactions.
 // 4: friend messages after a match, and pid for each player.
-export const PROTOCOL = 4
+// 5: parties of 2 to 8 players, and 2v2 teams.
+export const PROTOCOL = 5
 export const MIN_PROTOCOL = 1
 
 // Stable reasons for an exit message. Clients branch on these, not on the text.
@@ -17,6 +18,8 @@ export type ExitKind =
   | 'opponent-left' // the other player left before the match ended
   | 'disconnected'  // a player stayed away too long and the match was cancelled
   | 'expired'       // a waiting or finished room timed out
+  | 'playing'       // the party is in the middle of a game
+  | 'removed'       // the host took the player out of the party
   | 'update'        // the client protocol is too old
   | 'rate'          // the client sent too many messages
 
@@ -26,6 +29,11 @@ export const RATE = { burst: 12, perSecond: 4, strikes: 40 }
 
 // Per player: the shortest gap between two reactions. Faster ones are dropped.
 export const REACT_MS = 1200
+
+// A party holds up to this many players. With teams it is two against two.
+export const PARTY = 8, TEAM = 2
+// In a party's lobby and after its games, a phone may be away this long, such as while sharing the code.
+export const PARTY_AWAY_MS = 120000
 
 // Per device: sockets one device may hold open on the arena at once.
 export const DEVICE_SOCKETS = 3
