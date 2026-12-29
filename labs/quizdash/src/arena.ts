@@ -2,7 +2,7 @@ import { questionId, questionHash, seenHashes, visible as shown, readPick, isCor
 import { difficultyChoice, type DifficultyChoice } from './difficulty'
 import type { Bank } from './question-bank'
 import { Recall } from './recall'
-import { recolor, tidy } from '../public/looks.js'
+import { characters, pack, recolor, tidy, unpack } from '../public/looks.js'
 import { reactions } from '../public/reactions.js'
 import { PROTOCOL, MIN_PROTOCOL, AVATARS, REACT_MS, PARTY, TEAM, PARTY_AWAY_MS, type ExitKind } from './protocol'
 import { limiter } from './session'
@@ -461,7 +461,9 @@ export class Arena {
 
   private practice(room: Room) {
     room.mode = 'bot'
-    this.add(room,undefined,'Dash',room.players[0].avatar % AVATARS === 1 ? 0 : 1)
+    // You meet the character you didn't pick, in its own colour.
+    const kind = unpack(room.players[0].avatar).kind ? 0 : 1
+    this.add(room, undefined, characters[kind].name, pack({ kind }))
     this.start(room)
   }
 

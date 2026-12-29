@@ -25,7 +25,7 @@ export function Badge({id,tier,xp=tier.xp}) {
 }
 
 function Page({name,children}) {
-  return <div className="page list-page"><Close/><main tabIndex="-1"><h1>{name}</h1>{children}</main></div>
+  return <div className="page list-page"><Close back="back"/><main tabIndex="-1"><h1>{name}</h1>{children}</main></div>
 }
 
 const when = date => {

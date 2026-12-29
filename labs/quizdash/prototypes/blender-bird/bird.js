@@ -6,6 +6,7 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
 import {fur} from './fur.js'
 import {Torso, Hood, String_, Plume, STEP, smooth} from './garment.js'
 import {Arm, POSE, at, mix} from './arms.js'
+import {cycle, duration as LEN, clapStops as CLAP, stride, soleProfile, dance, reveal, applause} from './choreography.js'
 import {Face, MOODS, ACT} from './face.js'
 import {bytes, unpack} from './assets.js'
 /** The live bird. `o.pack` is the small game file; without it the full-size files beside the page are used. `o.controls` lets you turn it, `o.clear` leaves the background see-through, `o.eyes` is where to follow the pointer, `o.changed` is called when a movement starts or ends. */
@@ -180,9 +181,12 @@ class Lag { constructor(k, c, max) { Object.assign(this, {k, c, max, x: null, v:
 const hairL = new Lag(300, 20, .12), hairR = new Lag(280, 18, .6), sagL = arms.map(() => new Lag(260, 20, .06)), flop = new Lag(240, 19, .2)
 const clampUp = x => Math.min(1, Math.max(0, x))
 // What the body does in each mood. arms: left pose, right pose, how far the wings open. move(u): head, body and feet, u seconds in.
-let mood = 'cool', felt = 0; const osc = (u, f, p = 0) => Math.sin(u * f + p)
+let mood = 'cool', currentFace = 'cool', felt = 0; const osc = (u, f, p = 0) => Math.sin(u * f + p)
 const shift = (p, x, y, z) => ({...p, w: [p.w[0] + x, p.w[1] + y, p.w[2] + z]})
 const BODY = {
+  proud: {arms:[()=>POSE.hips,()=>POSE.hips,.18],move:u=>({pitch:-.055,hx:-.11,hz:.08,lean:-.037,sq:.015})},
+  oops: {arms:[()=>POSE.belly,()=>POSE.cheeks,.19],move:u=>({hx:.11,hz:-.16,lean:.05,sq:-.044,pitch:.056+.05*Math.exp(-u*3)*osc(u,12)})},
+  wry: {arms:[1,-1].map(k=>u=>({...POSE.dance,w:[1.19,1.72+.17*k+.15*Math.exp(-((u-.78)**2)/.09),.57],d:[.72,.34,.54],p:[-.18,1,-.04],c:.09})).concat(.68),move:u=>({hz:.15,hx:-.04,lean:.036,sq:.017*osc(u,4)})},
   happy: {arms: [u => shift(POSE.cheer, .05 * osc(u, 9), .10 * Math.abs(osc(u, 6)), 0), u => shift(POSE.cheer, .05 * osc(u, 9), .10 * Math.abs(osc(u, 6)), 0), 1], move: u => ({sq: .035 * Math.abs(osc(u, 6)) - .02, y: .06 * Math.max(0, osc(u, 12, -1.57)) * smooth(3, 2.2, u % 5), hz: .09 * osc(u, 3), hx: -.05, lean: .03 * osc(u, 3)})},
   laugh: {arms: [u => shift(POSE.belly, 0, .012 * osc(u, 15), 0), u => shift(POSE.belly, .02, -.10 + .012 * osc(u, 15), .02), .12], move: u => { const w = .55 + .45 * osc(u, 1.7); return {sq: .013 * osc(u, 15) * w, pitch: -.05 + .10 * osc(u, 1.7), hx: -.10 + .16 * osc(u, 1.7) + .03 * osc(u, 15) * w, hz: .06 * osc(u, 2.3)} }, face: u => ({jaw: .62 + .20 * osc(u, 15)})},
   wow: {arms: [() => POSE.cheeks, () => POSE.cheeks, .35], move: u => ({y: u < .42 ? .7 * (u / .42) * (1 - u / .42) : 0, sq: -.07 * Math.exp(-Math.max(0, u - .42) * 7) * smooth(.40, .46, u), pitch: -.07, hx: -.06, hz: .02 * osc(u, 2)}), face: u => ({jaw: .60 + .04 * osc(u, 2.5)})},
@@ -193,15 +197,15 @@ const BODY = {
   sleepy: {move: u => { const c = u % 5, nod = smooth(.3, 3.6, c) * smooth(4.05, 3.85, c); return {hx: .05 + .36 * nod, hz: .12 * nod, pitch: .05 * nod, sq: -.02 * nod + .02 * osc(u, 1.6)} }, face: u => { const c = u % 5, wake = smooth(3.8, 3.95, c) * smooth(5, 4.4, c); return {up: -.10 - .26 * smooth(.3, 2.2, c) + .95 * wake, low: -.44 - .1 * wake, raise: -.1 + .9 * wake} }},
 }
 const WITH = {dance: 'grin', clap: 'happy', wave: 'grin', jump: 'wow', spin: 'grin'}   // the face that goes with a movement when no mood is set
-function feel(m) { mood = m; felt = clock; face.blinkAt = clock + (m === 'wow' ? 3 : 1.6); face.next = 0; action = null; label() }
+function feel(m) { mood = MOODS[m] ? m : 'cool'; felt = clock; face.blinkAt = clock + (m === 'wow' ? 3 : 1.6); face.next = 0; action = null; label() }
 const EYES = new THREE.Vector3(0, 2.86, .5), want = {you: [0, 0], at: [0, 0], close: false}, head_ = new THREE.Vector2(); let pointed = -9
 function lookAt(o, p) { p.applyMatrix4(I_).sub(EYES); p.applyAxisAngle(new THREE.Vector3(0, 1, 0), 0); o[0] = Math.atan2(p.x, p.z); o[1] = Math.atan2(p.y, Math.hypot(p.x, p.z)) }
 let action = null, began = 0, spin = 0, out = false, up = false; const W = new THREE.Vector3(), turn = new THREE.Vector3(), Q = new THREE.Quaternion(), QI = new THREE.Quaternion(), E = new THREE.Euler()
-const LEN = {dance: 5.2, jump: 1.5, spin: 1.4, wave: 2.9, clap: 3.1, hoodUp: 3.1, hoodDown: 2.6}
 const play = a => { if (action === 'hoodUp') { up = true } if (action === 'hoodDown') up = false; if (a === 'hands') { out = !out; action = null } else { action = a === 'hood' ? (up ? 'hoodDown' : 'hoodUp') : a; began = clock } label() }
-const label = () => o.changed?.({mood, out, up: action === 'hoodUp' || (up && action !== 'hoodDown')})
+const label = () => o.changed?.({mood, action, out, up: action === 'hoodUp' || (up && action !== 'hoodDown')})
 // Downloaded pairs to compare with, on this computer only: the files are not in Git and carry other brands' designs.
 const pairs = [{name: 'Ours', parts: ['white', 'lace', 'sole'].map(n => meshes[n]).filter(Boolean)}]; let worn = 0
+pairs[0].floor = measurePair(pairs[0])
 const TINT = {part_blade_blinn31SG: '#1f8fe6', part_blinn7SG: '#1f8fe6', part_blinn1SG: '#f4f4f1', part_blinn6SG: '#d5dbe2'}
 // Shoe colours, by part. The cleaned low-top stores its parts in the vertex colours: sole, straps, laces; the rest is the upper.
 const paintJob = {upper: '#f7f7f4', straps: '#2aa9f5', laces: '#ffffff', sole: '#f1f1ee'}, dye = Object.fromEntries(Object.entries(paintJob).map(([k, v]) => [k, {value: new THREE.Color(v)}]))
@@ -216,7 +220,7 @@ async function pair(name, file) { const g = await new GLTFLoader().loadAsync(fil
     o.material = o.material.name === 'clean' ? dyed(map) : new THREE.MeshPhysicalMaterial({map, vertexColors: !!o.geometry.attributes.color, color: map ? '#ffffff' : TINT[o.material.name] || '#fafaf7', roughness: map ? .7 : .5, clearcoat: map ? 0 : .15, side: THREE.DoubleSide}); o.castShadow = o.receiveShadow = true; o.frustumCulled = false
     new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld).decompose(o.position, o.quaternion, o.scale); B[foot].add(o); parts.push(o) }
   return {name, parts} }
-function wear(i) { worn = i; pairs.forEach((p, k) => p.parts.forEach(o => o.visible = k === i)) }
+function wear(i) { worn = i; pairs[i].floor ??= measurePair(pairs[i]); pairs.forEach((p, k) => p.parts.forEach(o => o.visible = k === i)) }
 /** Adds a pair and puts it on. */
 async function addShoes(name, file) { pairs.push(await pair(name, file)); wear(pairs.length - 1) }
 function dyeShoe(p, c) { paintJob[p] = c; dye[p].value.set(c); const own = {upper: 'white', laces: 'lace', sole: 'sole'}[p]; if (own) meshes[own].material.color.set(c) }
@@ -239,13 +243,23 @@ async function pack(file) { const g = await new GLTFLoader().loadAsync(file), sk
     B.head.add(o); out.push(o) }
   for (const k in SHAPES) if (by[k]) looks.push({name: SHAPES[k], parts: by[k]}) }
 function see(i) { look = i; looks.forEach((p, k) => p.parts.forEach(o => o.visible = k === i)) }
-const ease = x => x * x * (3 - 2 * x), rot = (b, x, y, z) => B[b].quaternion.copy(B[b].homeQ).multiply(Q.setFromEuler(E.set(x, y, z)))
+const rot = (b, x, y, z) => B[b].quaternion.copy(B[b].homeQ).multiply(Q.setFromEuler(E.set(x, y, z)))
 let clock = 0, outAt = -9, wasOut = false
-// Walking on the spot, for a scene that slides past: STRIDE is how far each foot swings, STEPS how long two steps take. The ground must move at 2 * STRIDE / (.6 * STEPS) units a second.
-const STRIDE = .30, STEPS = 1.06; let walking = false, pace = 0, stepAt = 0, facing = 0
-const footfall = p => { p -= Math.floor(p); if (p < .6) { const u = p / .6; return {z: STRIDE * (1 - 2 * u), y: 0, r: -.34 * smooth(.16, 0, u) + .42 * smooth(.72, 1, u)} }   // on the ground: heel first, then up on the toes
-  const u = (p - .6) / .4; return {z: STRIDE * (2 * ease(u) - 1), y: .15 * Math.sin(u * Math.PI), r: .42 * smooth(.45, 0, u) - .34 * smooth(.55, 1, u)} }
-const CLAP = [['w', .138], ['d', -.09]]   // where the feathers of both hands touch
+let walking = false, pace = 0, stepAt = 0, facing = 0, walkAt = 0
+// Scanned shoes can have a different outsole and heel height.
+function measurePair(pair) {
+  const points = [], v = new THREE.Vector3()
+  for (const part of pair.parts) {
+    const p = part.geometry.attributes.position
+    part.updateMatrix()
+    for(let i=0;i<p.count;i++) {
+      v.fromBufferAttribute(p,i)
+      if (!part.isSkinnedMesh) { v.applyMatrix4(part.matrix); v.y += .42 }
+      if(v.y < .21) points.push([v.y,v.z])
+    }
+  }
+  return soleProfile(points.length ? points : [[0,-.36],[.035,.68]])
+}
 const GRIP = 2.02   // where on the rim the hands hold it
 function grip(k) {  // the hand follows the real edge of the hood
   hood.rim(GRIP * k, S_, H_, W).applyMatrix4(I_); W.x *= k; const s = hood.s, d = [-.42 + .30 * s, .80 - .22 * s, -.25 + .85 * s], n = Math.hypot(...d), back = .30 + .10 * s
@@ -256,37 +270,85 @@ for (const n of ['spine', 'head']) { const sk = meshes.hoodie.skeleton; IR[n] = 
 function pose(t, dt) {
   let y = 0, sq = Math.sin(t * 1.9) * .008, lean = Math.sin(t * .8) * .012, pitch = 0, hy = Math.sin(t * .55) * .10, hx = Math.sin(t * .9) * .015, hz = Math.sin(t * .7) * .02, sway = 0, tw = 0, fl = 0, fr = 0, toe = 0; spin = 0
   if (action && t - began > LEN[action]) { if (action === 'hoodUp') up = true; if (action === 'hoodDown') up = false; action = null; label() }
-  const a = action, u = t - began; const act = !a && BODY[mood], mu = t - felt, free = out || !!(act && act.arms); if (free !== wasOut) { wasOut = free; outAt = t }
+  const a = action, u = t - began, moving = walking && (!a || a === 'wave' || a === 'jump')
+  pace += (+moving - pace) * (1 - Math.exp(-dt*7))
+  if (pace < .001) pace = 0
+  if (a === 'spin') pace = 0
+  facing = pace*.74
+  if (pace) stepAt += dt/cycle
+  const gait = stride(stepAt), air = a === 'jump' ? smooth(.05,.26,u)*smooth(1.2,.95,u) : 0
+  const go = pace*(1-air)
+  let feet = null, bob = 0
+  const act = !a && !moving && BODY[mood], mu = t - felt, free = out || moving || !!(act && act.arms); if (free !== wasOut) { wasOut = free; outAt = t }
   const idle = out ? POSE.hang : POSE.pocket, via = t - outAt < .40 ? POSE.exit : idle; let L = via, R = via, speed = 1, goal = up ? 1 : 0
-  if (a) { const f = u / LEN[a], env = smooth(0, .3, u) * smooth(LEN[a], LEN[a] - .4, u), b = u * Math.PI * 2 * 1.05, leave = p => [[.30, out ? p : POSE.exit], [LEN[a] - (out ? .3 : .74), p], [LEN[a] - .38, out ? idle : POSE.exit], [99, idle]]
-    if (a === 'dance') { lean = env * Math.sin(b) * .17; sway = env * Math.sin(b) * .10; tw = env * Math.sin(b * .5) * .30; sq += env * (Math.abs(Math.cos(b)) * .05 - .035); hz -= env * Math.sin(b) * .20; hx += env * Math.abs(Math.sin(b)) * .10; hy += env * Math.sin(b * .5) * .3; fl = env * Math.max(0, Math.sin(b)) * .11; fr = env * Math.max(0, -Math.sin(b)) * .11
-      const beat = k => { const s = Math.sin(b) * k; return {...POSE.dance, w: [1.08 + .04 * s, 1.66 + .34 * s, .62 - .10 * s], d: [.25, .45 + .5 * s, .8 - .2 * s], c: .35 - .25 * s} }; L = at(leave(beat(1)), u); R = at(leave(beat(-1)), u) }
+  if (a) { const env = smooth(0, .3, u) * smooth(LEN[a], LEN[a] - .4, u), leave = p => [[.30, out ? p : POSE.exit], [LEN[a] - (out ? .3 : .74), p], [LEN[a] - .38, out ? idle : POSE.exit], [99, idle]]
+    if (a === 'dance') {
+      const p = dance(u)
+      lean += p.lean; sway = p.sway; tw = p.twist; sq -= p.crouch
+      hz += p.tilt; hx += p.nod; hy += p.yaw; feet = p.feet
+      L = at(leave(p.left),u); R = at(leave(p.right),u); speed = 1.76
+    }
     if (a === 'jump') { const j = (u - .26) / .60, d = u - .86   // bend the legs, push off, fly in a clean arc, absorb the landing once
       if (j < 0) sq -= .095 * Math.sin(u / .26 * Math.PI / 2); else if (j < 1) { y = 4 * .66 * j * (1 - j); sq -= .095 * smooth(.16, 0, j); toe = .45 * Math.sin(j * Math.PI) } else sq -= .100 * Math.sin(Math.min(1, d / .08) * Math.PI / 2) * Math.exp(-Math.max(0, d - .08) * 7.5)
       pitch += .9 * Math.max(0, -sq - .01)
-      if (out) { const j = smooth(.2, .45, u) * smooth(1.0, .75, u); L = R = mix(POSE.hang, {...POSE.up, w: [1.42, 2.05, .2], d: [.75, .65, .1]}, j) } }
-    if (a === 'spin') { spin = ease(f) * Math.PI * 2; if (out) L = R = mix(POSE.hang, {...POSE.hang, w: [1.36, 1.55, .1], d: [.9, -.3, .1]}, env) }
+      const push = smooth(.14,.44,u)*smooth(1.09,.79,u)
+      const reach = {...POSE.up,w:[1.34,2.26,.22],d:[.65,.81,.10]}
+      const low = out || walking ? POSE.hang : POSE.exit
+      L = R = mix(u>1.12 ? idle : low,reach,push); speed = 1.55
+      hz += .09*push; hx -= .12*push
+    }
+    if (a === 'spin') {
+      const p = reveal(u)
+      spin = p.yaw; hy += p.head; tw = p.twist; lean += p.lean; hz += p.tilt
+      sq -= p.crouch; feet = p.feet
+      L = at(leave(p.left),u); R = at(leave(p.right),u); speed = 1.54
+    }
     if (a === 'wave') { const w = Math.sin(u * 13) * smooth(.45, .7, u); L = at(leave({...POSE.up, w: [1.20 + .07 * w, 2.42, .42], d: [.12 + .55 * w, 1, .08], c: .04 + .06 * w}), u); hz += env * .10; hy += env * .12; lean -= env * .05; speed = 1.15 }
-    if (a === 'clap') { const w = .5 + .5 * Math.cos((u - .45) * 17) * smooth(.4, .55, u), p = {...POSE.clap, w: [.10 + .34 * w, 1.66 + .02 * w, 1.04], d: [-.26 + .48 * w, .62, .72], c: .02, s: .10}; L = R = at(leave(p), u); speed = u > .45 ? 2.8 : 1.4; hx += env * .05; sq += env * .012 * Math.sin(u * 17) }
+    if (a === 'clap') {
+      const p = applause(u)
+      L = at(leave(p.left),u); R = at(leave(p.right),u)
+      speed = u>.46 && u<2.42 ? 3.55 : 1.5
+      hx += env*(.045+.054*p.impact); sq -= env*.031*p.impact
+      hz += p.tilt*env; pitch += env*.025*p.impact
+    }
     if (a === 'hoodUp' || a === 'hoodDown') { const rise = a === 'hoodUp', G0 = .95, G1 = rise ? 1.95 : 1.65; goal = rise ? smooth(G0, G1, u) : 1 - smooth(G0, G1, u)
       const hands = k => at([[.28, out ? POSE.reach : POSE.exit], [.50, POSE.reach], [G1 + (rise ? .28 : .08), grip(k)], [LEN[a] - (out ? .45 : .74), POSE.reach], [LEN[a] - .38, out ? idle : POSE.exit], [99, idle]], u); L = hands(1); R = hands(-1); speed = u > .5 && u < G1 + .3 ? 1.9 : 1.15
       const work = smooth(.5, G0, u) * smooth(G1 + .3, G1, u); hx += work * (rise ? .20 : .10) - (rise ? .12 * smooth(G1 - .1, G1 + .1, u) * smooth(G1 + .5, G1 + .2, u) : 0); sq -= work * .02
       const tug = rise ? smooth(G1, G1 + .1, u) * smooth(G1 + .3, G1 + .16, u) : 0; sq -= tug * .035; hy *= 1 - work; hz *= 1 - work } }
   if (act) { const m = act.move?.(mu) ?? {}, k = smooth(0, .3, mu); y += m.y ?? 0; sq += (m.sq ?? 0) * k; pitch += (m.pitch ?? 0) * k; lean += (m.lean ?? 0) * k; hx += (m.hx ?? 0) * k; hy *= 1 - .6 * k; hz += (m.hz ?? 0) * k; fl += m.fl ?? 0; fr += m.fr ?? 0; if (act.arms && t - outAt >= .40) { L = act.arms[0](mu); R = act.arms[1](mu) } }
+  if (go) {
+    bob = go*gait.bob; sway += go*gait.sway; lean += go*gait.lean
+    tw += go*gait.twist; pitch += go*.052; hx += go*(gait.nod-.036)
+    hy += go*(gait.yaw-.16); hz += go*gait.tilt
+  }
+  if (moving && a !== 'jump') {
+    // Ease hands out through the pocket openings. A greeting occupies only the waving arm.
+    const freed = out ? 1 : smooth(.20,.44,t-walkAt)
+    if (!a) L = mix(POSE.exit,gait.left,freed)
+    R = mix(POSE.exit,gait.right,freed)
+    speed = 1.94
+  }
   // look: at you, at the pointer, or around the room; eyes go first and the head follows
   lookAt(want.you, W.copy(camera.position)); want.close = t - pointed < 2.5 && a !== 'spin'; if (want.close) lookAt(want.at, W.set(mouse.x, mouse.y, .5).unproject(camera).sub(camera.position).normalize().multiplyScalar(camera.position.distanceTo(orbit.target) * .62).add(camera.position))
   hy += face.turned.x * (a ? .15 : .42); hx -= face.turned.y * (a ? .10 : .32); head_.set(hy + tw * .5, -hx - pitch)
-  face.step(t, dt, !a ? mood : mood === 'cool' ? WITH[a] ?? 'cool' : mood, !a && act?.face ? act.face(mu) : null, want, head_)
+  const expression = a==='spin' ? (u>1.08 && u<1.71 ? 'wink' : 'grin')
+    : (mood==='cool'||mood==='neutral') ? WITH[a] ?? mood : mood
+  face.step(t,dt,expression,!a && act?.face ? act.face(mu) : null,want,head_)
+  currentFace = expression
   arms.forEach(x => x.stop = a === 'clap' ? CLAP : null); hood.s = goal; coat.u.uHood.value = smooth(.2, .8, goal)
-  // walking: the body dips as a heel lands, rides over the standing foot, and the chest turns against the hips
-  pace += ((walking ? 1 : 0) - pace) * Math.min(1, dt * 5); if (pace < .001) pace = 0; facing += ((walking ? .74 : 0) - facing) * Math.min(1, dt * 4); stepAt += dt / STEPS * (pace > 0)
-  const air = a === 'jump' ? smooth(.05, .26, u) * smooth(1.2, .95, u) : 0, go = pace * (1 - air), w = stepAt * Math.PI * 2, FL = footfall(stepAt), FR = footfall(stepAt + .5)
-  if (go) { y += go * (.022 * Math.cos(w * 2 - .9) + .006); sway += go * .035 * Math.cos(w - 1.9); lean -= go * .045 * Math.cos(w - 1.9); tw += go * .13 * Math.cos(w); pitch += go * .045; hx += go * (.02 * Math.cos(w * 2 - .3) - .03); hy -= go * (.10 * Math.cos(w) + .16); hz += go * .03 * Math.cos(w - 1.9) }
   // a body has bones: it sinks by bending its legs, and only breathes a little
-  const drop = Math.min(.10, Math.max(0, -sq - .008) * 1.1); sq = THREE.MathUtils.clamp(sq, -.010, .014); root.position.y = y - drop; root.rotation.y = spin + facing
+  const drop = Math.min(.10, Math.max(0, -sq - .008) * 1.1); sq = THREE.MathUtils.clamp(sq, -.010, .014); root.position.y = y - drop + bob; root.rotation.y = spin + facing
   B.spine.position.copy(B.spine.home); B.spine.position.x += sway; B.spine.scale.set(1 - sq * .5, 1 + sq, 1 - sq * .5); rot('spine', pitch, tw, -lean)
   B.head.scale.set(1 / (1 - sq * .5), 1 / (1 + sq), 1 / (1 - sq * .5)); rot('head', hx, hy - tw * .5, hz + lean * .5)
-  for (const [n, v] of [['footL', fl], ['footR', fr]]) { B[n].position.copy(B[n].home); B[n].position.y += v + drop; const f = n === 'footL' ? FL : FR; B[n].position.z += f.z * go + air * pace * (n === 'footL' ? .26 : -.24); B[n].position.y += f.y * go; rot(n, v * 2.2 + toe + f.r * go, 0, 0) }
+  for (const [i,n] of ['footL','footR'].entries()) {
+    const foot = B[n], f = gait.feet[i], v = i ? fr : fl, extra = feet?.[i]
+    const roll = v*.86 + toe + f.r*go + (extra?.r ?? 0)
+    foot.position.copy(foot.home)
+    foot.position.x += extra?.x ?? 0
+    foot.position.z += f.z*go + air*pace*(i ? -.24 : .26) + (extra?.z ?? 0)
+    foot.position.y += drop - bob + v + f.y*go + (extra?.y ?? 0) + pairs[worn].floor(roll)
+    foot.quaternion.copy(foot.homeQ).multiply(Q.setFromEuler(E.set(roll, extra?.yaw ?? 0,0,'YXZ')))
+  }
   turn.set(hx, hy + spin + facing, hz - lean); root.updateMatrixWorld(true); mats()
   const n = Math.max(1, Math.ceil(dt / STEP)); for (let i = 0; i < n; i++) { arms[0].go(L, dt / n, L === POSE.pocket || L === POSE.exit ? 1.5 : speed); arms[1].go(R, dt / n, R === POSE.pocket || R === POSE.exit ? 1.5 : speed) } arms.forEach((x, i) => x.solve(root, WORN.multiplyMatrices(I_, S_), torso.drift[i]))
 }
@@ -294,7 +356,13 @@ const local = v => v.applyQuaternion(QI), wpos = (b, o) => B[b].getWorldPosition
 let owed = 0; const X_ = new THREE.Matrix4(), raise = [0, 0], G_ = new THREE.Vector3()
 function physics(dt) {
   root.updateMatrixWorld(true); mats(); root.getWorldQuaternion(QI).invert()
-  if (action !== 'spin' && hairR.wasSpin) hairR.x.y -= Math.PI * 2; hairR.wasSpin = action === 'spin'
+  // A cut to the rear view is a new starting pose, not an impulse to the cloth.
+  if (Math.abs(turn.y-(hairR.lastYaw ?? turn.y))>2) {
+    for (const lag of [hairL,hairR,flop,...sagL]) {lag.x=null; lag.v.set(0,0,0)}
+    for (const sim of [torso,hood,...strings,...plumes.map(([p])=>p)]) sim.fresh=true
+    owed=STEP
+  }
+  hairR.lastYaw=turn.y
   coat.u.uLin.value.copy(local(hairL.step(wpos('head', W), dt))).multiplyScalar(1.5); coat.u.uAng.value.copy(hairR.step(turn, dt)).multiplyScalar(.42)
   arms.forEach((x, i) => { raise[i] = cloth.uRaise.value[i] = smooth(1.5, 2.5, x.now.w[1]); cloth.uBend.value[i] = x.bend;  wpos(i ? 'elR' : 'elL', W); const lag = sagL[i].step(W, dt)
     for (const [bone, u, k] of [['sh', cloth.uSagU, .055], ['el', cloth.uSagF, .075]]) { B[bone + (i ? 'R' : 'L')].getWorldQuaternion(Q).invert(); G_.set(0, -k, 0).addScaledVector(lag, .9).applyQuaternion(Q); G_.addScaledVector(x.d0, -G_.dot(x.d0)); u.value[i].copy(G_).clampLength(0, .095) } })   // loose sleeves hang from the arm
@@ -310,18 +378,21 @@ function physics(dt) {
 const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(9, 9), hit = new THREE.Vector3(), last = new THREE.Vector3(); let over = 0, moved = false
 const eyes = o.eyes ?? canvas; eyes.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); if (!r.width || !r.height) return; mouse.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); moved = true; pointed = clock }); eyes.addEventListener('pointerleave', () => { over = 0; mouse.set(9, 9) })
 function stroke(dt) {
-  if (moved) { moved = false; ray.setFromCamera(mouse, camera); const h = ray.intersectObject(meshes.skin)[0]; if (h) { root.worldToLocal(hit.copy(h.point)); if (!over) last.copy(hit); coat.u.uDrag.value.lerp(W.copy(hit).sub(last).multiplyScalar(2.5).clampLength(0, .16), .5); last.copy(hit); over = 1 } else over = 0 }
+  if (moved) { moved = false; ray.setFromCamera(mouse, camera); const h = ray.intersectObject(variant?.surface ?? meshes.skin, false)[0]; if (h) { root.worldToLocal(hit.copy(h.point)); if (!over) last.copy(hit); coat.u.uDrag.value.lerp(W.copy(hit).sub(last).multiplyScalar(2.5).clampLength(0, .16), .5); last.copy(hit); over = 1 } else over = 0 }
   const T = coat.u.uTouch.value; T.x = hit.x; T.y = hit.y; T.z = hit.z; T.w += (over - T.w) * Math.min(1, dt * 9); coat.u.uDrag.value.multiplyScalar(Math.exp(-dt * 3))
 }
 function size() { const w = canvas.clientWidth, h = canvas.clientHeight; if (canvas.dataset.s === w + 'x' + h) return; if (!w || !h) return; canvas.dataset.s = w + 'x' + h; if (o.frame) { const f = o.frame(w, h, canvas.dataset.whole); camera.position.set(...f.from); orbit.target.set(0, f.look, 0) } renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < .62 ? 24 * .62 / (w / h) : 24; camera.updateProjectionMatrix() }
-function step(dt) { clock += dt; pose(clock, dt); physics(dt); stroke(dt); orbit.update(); coat.updateMatrixWorld(); coat.sync(camera, clock); coat.u.uKey.value.copy(key.position).sub(key.target.position).normalize().transformDirection(camera.matrixWorldInverse) }
+// Optional second sculpt. The body, IK, clothing and all gestures stay on the same rig.
+const variant = await o.variant?.({root, meshes, face, coat, plumage, hood, strings, quills, crest, looks, see, camera, phone})
+function step(dt) { clock += dt; pose(clock, dt); physics(dt); variant?.update(dt, currentFace, action, clock - felt, want.close); stroke(dt); orbit.update(); coat.updateMatrixWorld(); coat.sync(camera, clock); coat.u.uKey.value.copy(key.position).sub(key.target.position).normalize().transformDirection(camera.matrixWorldInverse) }
 let before = 0, frames = 0, since = 0, slow = 0, on = 0
 function loop(now) { on = requestAnimationFrame(loop); if (!canvas.clientWidth || !canvas.clientHeight) { before = since = now; frames = 0; return }   // hidden: rest
-  size(); step(Math.min(.05, (now - before) / 1000)); before = now; renderer.render(scene, camera)
+  // The first frame timestamp can predate start() while shaders compile.
+  size(); step(THREE.MathUtils.clamp((now - before) / 1000, 0, .05)); before = now; renderer.render(scene, camera)
   if (++frames && now - since > 1000) { const fps = Math.round(frames * 1000 / (now - since)); o.fps?.(fps, coat.geometry.instanceCount); frames = 0; since = now
     if (o.clear && (slow = fps < 42 ? slow + 1 : 0) === 2) { slow = 0; if (renderer.getPixelRatio() > 1) { renderer.setPixelRatio(Math.max(1, renderer.getPixelRatio() - .5)); canvas.dataset.s = '' } else coat.geometry.instanceCount = Math.min(coat.geometry.instanceCount, 6000) } } }   // a slower phone gets a softer picture, not a jerky one
 const start = () => { if (!on) { before = since = performance.now(); frames = slow = 0; on = requestAnimationFrame(loop) } }, stop = () => { cancelAnimationFrame(on); on = 0 }
 // `run` and `view` are for checks: jump ahead in time, look from anywhere.
-return {canvas, start, stop, feel, play, walk(on) { walking = on }, wear, pairs, addShoes, dyeShoe, paintJob, see, looks, addGlasses: pack, meshes, face, hood, arms, camera, orbit, renderer, scene, coat, size,
+return {canvas, variant, start, stop, feel, play, walk(on) { if (on && !walking) walkAt=clock; walking = on }, wear, pairs, addShoes, dyeShoe, paintJob, see, looks, addGlasses: pack, meshes, face, hood, arms, camera, orbit, renderer, scene, coat, size,
   run(s) { size(); for (let i = 0; i < s * 60; i++) step(1 / 60); renderer.render(scene, camera) }, view(x, y, z, ty, d) { orbit.minDistance = .5; camera.position.set(x, y, z); orbit.target.set(0, ty, 0); orbit.update() }}
 }

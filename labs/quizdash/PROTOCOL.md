@@ -273,7 +273,7 @@ A `pid` is another player's id, encrypted by the server (`src/ids.ts`). It stays
 | request | body or query | returns |
 |---|---|---|
 | `GET /api/friends` | | `{username, code, friends, asking, asked, blocked}`. Each entry has `pid`, `name`, `avatar` and `username`. Friends also have `points` for this week, or null while they are hidden from rankings, and `streak`: `{days, you, them}` or null. `days` counts days in a row, on India time, that both finished any game. `you` and `them` say who has played today |
-| `GET /api/friends/player` | one of `pid`, `username`, `code` | A player: `{pid, name, avatar, username, relation}`, and `streak` for a friend |
+| `GET /api/friends/player` | one of `pid`, `username`, `code` | A player: `{pid, name, avatar, username, relation}`, and `streak` for a friend. With `full=1` also `points` (all time), `week`, `yours` (your own week), `rank` in the world, `place`, `played` (how many topics) and `topics`: up to six `{topic, points}`, best first. For someone hidden from rankings, or who blocked you, `points` is null |
 | `POST /api/friends` | one of `pid`, `username`, `code` | The player. Asks them, or accepts if they asked first. A `code` makes friends at once |
 | `POST /api/friends/remove` | `pid` | The player. Unfriends, declines or cancels a request |
 | `POST /api/friends/block`, `/unblock` | `pid` | The player |

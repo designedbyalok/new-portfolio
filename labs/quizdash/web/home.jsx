@@ -40,7 +40,7 @@ export function picks({profile,quiz,turns,today,likes=[]}) {
 }
 export const picked = s => { const list=picks(s); return list.find(p=>p.key===s.pick)??list[0] }
 
-function Week({profile,social}) {
+export function Week({profile,social}) {
   const [tip,setTip]=useState(false)
   const {days,shields,saved}=status(profile.daily),done=doneToday(profile.daily)
   const now=new Date(),today=(now.getDay()+6)%7,last=done?today:today-1
@@ -109,24 +109,6 @@ export function Home(s) {
   </main>
 }
 
-/** The same scene while a match is being found. */
-export function Meet({topic,size,searching}) {
-  const family=familyOf(topic)
-  return <main className="start meet" tabIndex="-1">
-    <div className="vista"><Drawing html={info[topic]?topicArt(topic,family):shape('Mixed')}/></div>
-    <div className="nest"><LiveBird mood="think" whole="tall"/></div>
-    <div className="ground">
-      <p>{topic==='mixed'?'Quick match':title(topic)} · {size} questions</p>
-      <h1 role="status">Finding a player</h1>
-      <div className="bobs" aria-hidden="true"><i/><i/><i/></div>
-      <div className="instead" data-on={searching||undefined}>
-        <Action action="practice" className="quietly" disabled={!searching}>Play Dash instead</Action>
-      </div>
-      <Reach back="exit" label="Stop looking"><Action action="challenge:open" className="quietly instead" data-on={searching||undefined} disabled={!searching}>Match me later</Action></Reach>
-    </div>
-  </main>
-}
-
 // ---------- Topics ----------
 
 function TopicRow({id,profile}) {
@@ -165,7 +147,7 @@ export const Tile=({name,note})=><Action action={'category:'+name} href={categor
 export function Topics({profile,q=''}) {
   const hits=q.trim()?ranked(profile,'',q):null,saved=topics.filter(id=>profile.saved?.includes(id))
   return <main className="plain" tabIndex="-1">
-    <h1>Topics</h1>
+    <h1 className="tabTitle">Topics</h1>
     <label className="find"><Symbol name="Search"/><input id="q" type="search" defaultValue={q} placeholder={`Search ${topics.length} topics`} aria-label="Search topics" autoComplete="off" enterKeyHint="search"/></label>
     <p className="hush" role="status">{hits&&(hits.length===1?'1 topic':hits.length+' topics')}</p>
     {hits?hits.length?<TopicList ids={hits} profile={profile}/>:<p className="none">No topics match that. Try a shorter word.</p>

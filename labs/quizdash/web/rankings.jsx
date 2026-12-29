@@ -2,8 +2,9 @@ import React,{useState} from 'react'
 import {titleOf} from '../public/looks.js'
 import {grouped,title,topics,titled} from '../public/lobby.js'
 import {states,countries} from '../public/places.js'
-import {Symbol,Action,IconButton,Avatar,Cover,Reach,Close,painted,familyOf} from './ui'
+import {Symbol,Action,IconButton,Points,Avatar,Cover,Reach,Close,painted,familyOf} from './ui'
 import {Empty} from './home'
+import {scopes} from './choose'
 
 const names = new Intl.DisplayNames('en',{type:'region'})
 export const countryName = code => code?names.of(code):''
@@ -16,14 +17,14 @@ function resets(ends) {
   return hours<1?'less than an hour':hours<24?Math.floor(hours)+(Math.floor(hours)===1?' hour':' hours'):Math.floor(hours/24)+(Math.floor(hours/24)===1?' day':' days')
 }
 
-function Row({r}) {
+function Row({r,i}) {
   const cls='rankRow'+(r.you?' you':'')+(r.rank<4?' top'+r.rank:'')
   const inside=<>
-    <span className="rank">{r.rank}</span><Avatar n={r.avatar}/>
+    <span className="rank">{r.rank}</span><Avatar n={r.avatar} data-from={r.pid&&'player:'+r.pid}/>
     <span className="grow"><strong>{r.name}{r.you&&<em>You</em>}</strong>{(r.country||titleOf(r.avatar))&&<small>{r.country&&near(r)}{r.country&&titleOf(r.avatar)&&' · '}{titleOf(r.avatar)}</small>}</span>
     <b>{r.points.toLocaleString()}</b>
   </>
-  return <li>{r.pid?<Action action={'player:'+r.pid} className={cls}>{inside}</Action>:<div className={cls}>{inside}</div>}</li>
+  return <li style={{'--i':Math.min(i,9)}}>{r.pid||r.you?<Action action={r.pid?'player:'+r.pid:'view:profile'} className={cls}>{inside}</Action>:<div className={cls}>{inside}</div>}</li>
 }
 
 /** Asks before a city is stored or shown. */
@@ -38,17 +39,15 @@ function PlaceCard({suggested,scope}) {
   </div>
 }
 
-/** A native menu that reads as a small button. */
-function Pick({id,label,value,children,shown}) {
-  return <label className="pick"><span>{shown}</span><Symbol name="ChevronDown" size={17}/><select id={id} aria-label={label} value={value} onChange={()=>{}}>{children}</select></label>
-}
+/** A small button that says what is chosen and opens the sheet to change it. */
+const Pick=({what,label,shown,off})=><Action action={'choose:'+what} className={'pick'+(off?' off':'')} inert={off} aria-haspopup="dialog" aria-label={label+': '+shown}><span>{shown}</span><Symbol name="ChevronDown" size={17}/></Action>
 
 /** The best three on their steps. Places nobody holds yet stay open. */
-function Podium({rows}) {
-  return <ol className="podium">{[0,1,2].map(i=>{
-    const r=rows?.[i],inside=r&&<><Avatar n={r.avatar}/><strong>{r.you?'You':r.name}</strong><small>{r.points.toLocaleString()}</small></>
+function Podium({rows,flat}) {
+  return <ol className={'podium'+(rows?' ready':'')}>{[0,1,2].map(i=>{
+    const r=rows?.[i],inside=r&&<><Avatar n={r.avatar} data-fly={flat?undefined:i+1} data-from={r.pid&&'player:'+r.pid}/><strong>{r.you?'You':r.name}</strong><small>{r.points.toLocaleString()}</small></>
     return <li key={i} className={'step'+(i+1)}>
-      {r?r.pid?<Action action={'player:'+r.pid} className="who" aria-label={`${ordinal(r.rank)}, ${r.name}, ${r.points} points`}>{inside}</Action>:<div className="who">{inside}</div>:<div className="who open"><i/><small>{rows?'Open':''}</small></div>}
+      {r?r.pid||r.you?<Action action={r.pid?'player:'+r.pid:'view:profile'} className="who" aria-label={`${ordinal(r.rank)}, ${r.name}, ${r.points} points`}>{inside}</Action>:<div className="who">{inside}</div>:<div className="who open"><i/><small>{rows?'Open':''}</small></div>}
       <b aria-hidden="true">{r?.rank??i+1}</b></li>
   })}</ol>
 }
@@ -56,11 +55,11 @@ function Podium({rows}) {
 /** On Friends: the best three players anywhere, and where you are. */
 export function TopPlayers({leaders:l}) {
   const you=l?.you,hidden=l?.place?.hidden
-  return <Action action="leaders" className="topCard" style={painted('Rankings')}>
+  return <Action action="leaders" className="topCard" style={painted('Rankings')} data-from="rankings">
     <span className="topHead"><span><b>Top players</b><small>{hidden?'You’re hidden from rankings':you?<>You’re <strong>{ordinal(you.rank)}</strong> with {you.points.toLocaleString()} points</>:l?.rows?'Win points to join them':l===false?'Rankings didn’t load':'\u00a0'}</small></span><Symbol name="ChevronRight" size={22}/></span>
     <span className="trio">{[1,0,2].map(i=>{
       const r=l?.rows?.[i]
-      return <span key={i} className={'place'+(i+1)}>{r?<Avatar n={r.avatar}/>:<i/>}<em>{r?.rank??i+1}</em><strong>{r?r.you?'You':r.name:l?.rows?'Open':''}</strong><small>{r?r.points.toLocaleString():''}</small></span>
+      return <span key={i} className={'place'+(i+1)}>{r?<Avatar n={r.avatar} data-fly={i+1}/>:<i/>}<em>{r?.rank??i+1}</em><strong>{r?r.you?'You':r.name:l?.rows?'Open':''}</strong><small>{r?r.points.toLocaleString():''}</small></span>
     })}</span>
   </Action>
 }
@@ -72,28 +71,27 @@ function TopicLeaders({list}) {
   return grouped(topics).map(g=>[g.title,g.ids.filter(id=>by[id])]).filter(([,ids])=>ids.length).map(([name,ids])=><section key={name} className="leadGroup"><h2>{titled(name)}</h2><ul>{ids.map(id=>{
     const t=by[id]
     return <li key={id}><Action action={'topicBoard:'+id} className="leadRow" style={painted(familyOf(id))}><Cover id={id}/><span className="grow"><strong>{title(id)}</strong><small><Avatar n={t.avatar}/><span>{t.you?'You lead':t.name}</span></small></span>
-      <span className="tallyOf"><b>{t.points.toLocaleString()}</b>{!t.you&&t.mine>0&&<small>You {t.mine.toLocaleString()}</small>}</span></Action></li>
+      <span className="tallyOf"><Points n={t.points}/>{!t.you&&t.mine>0&&<small>You {t.mine.toLocaleString()}</small>}</span></Action></li>
   })}</ul></section>)
 }
 
 export function Rankings({board,social}) {
   const {scope,period,topic,data,failed,place}=board,daily=topic==='daily',split=board.by==='topics'
-  const scopes=[['world','World'],['country',countryName(place?.country)||'My country'],['state',place?.region||'My state'],['city',place?.city||'My city'],['friends','Friends']]
   const waiting=place&&(scope==='city'&&!place.city||scope==='state'&&!place.region||scope==='country'&&!place.country)
   const alone=scope==='friends'&&social&&!social.friends.length
-  const blocked=failed||place?.hidden||alone||waiting,rows=split?data?.topics:data?.rows,you=data?.you
-  return <div className={"cat rankPage"+(split?" split":"")}><Close/><main tabIndex="-1">
-    <header className="catHead rankHead"><div className="column">
+  const blocked=failed||place?.hidden||alone||waiting,rows=split?data?.topics:data?.rows
+  // By topic folds the podium away but keeps it, so it can open again.
+  const players=split?board.kept:data,you=players?.you,tab=board.tab??board.by,busy=board.loading&&(split?data?.topics:data?.rows)&&!data.brief
+  return <div className={"cat rankPage"+(split?" byTopic":"")+(busy?" busy":"")+(board.turned?" turned":"")}><Close/><main tabIndex="-1">
+    <header className="catHead rankHead" data-hero="rankings"><div className="column">
       <h1>Rankings</h1>
-      <div className="boards" role="group" aria-label="Show">{[['players','Players'],['topics','By topic']].map(([id,name])=><Action key={id} action={'boardBy:'+id} aria-pressed={split===(id==='topics')}>{name}</Action>)}</div>
+      <div className="boards" role="group" aria-label="Show">{[['players','Players'],['topics','By topic']].map(([id,name])=><Action key={id} action={'boardBy:'+id} aria-pressed={tab===id}>{name}</Action>)}</div>
       <div className="picks">
-        <Pick id="rankScope" label="Who to compare with" value={scope} shown={scopes.find(([id])=>id===scope)[1]}>{scopes.map(([id,name])=><option key={id} value={id}>{name}</option>)}</Pick>
-        {daily&&!split?<span className="pick still">Today</span>:<Pick id="rankPeriod" label="Period" value={period} shown={period==='week'?'This week':'All time'}><option value="week">This week</option><option value="all">All time</option></Pick>}
-        {!split&&<Pick id="rankTopic" label="Topic" value={topic} shown={daily?'Daily Quiz':topic==='all'?'All Topics':title(topic)}>
-          <option value="all">All Topics</option><option value="daily">Daily Quiz</option>
-          {grouped(topics).map(g=><optgroup key={g.title} label={titled(g.title)}>{g.ids.map(id=><option key={id} value={id}>{title(id)}</option>)}</optgroup>)}</Pick>}
+        <Pick what="scope" label="Ranked against" shown={scopes(place).find(x=>x.id===scope).name}/>
+        {daily&&!split?<span className="pick still">Today</span>:<Pick what="period" label="Time" shown={period==='week'?'This week':'All time'}/>}
+        <Pick what="topic" off={split} label="Topic" shown={daily?'Daily Quiz':topic==='all'?'All Topics':title(topic)}/>
       </div>
-      {!blocked&&!split&&<Podium rows={rows}/>}
+      {!blocked&&<div className="fold" inert={split}><div><Podium key={players?.rows?'in'+(board.seq??0):'wait'} rows={players?.rows} flat={split}/></div></div>}
     </div></header>
     <div className="column catBody">
       {failed?<Empty glyph="Trophy" title="Rankings didn’t load" action={<Action action="reloadBoard" className="pill primary">Try again</Action>}>{failed}</Empty>
@@ -102,11 +100,11 @@ export function Rankings({board,social}) {
       :waiting?<PlaceCard suggested={place.suggested} scope={scope}/>
       :!rows?<p className="fine" role="status">Loading…</p>
       :split?<><TopicLeaders list={rows}/>{rows.length>0&&<p className="fine">{data.ends?`Starts again in ${resets(data.ends)}. `:''}Topics nobody has scored on yet aren’t listed.</p>}</>
-      :<>{rows.length>3&&<ol className="ranks" start="4">{rows.slice(3).map((r,i)=><Row key={i} r={r}/>)}</ol>}
+      :data.brief?null:<>{rows.length>3&&<ol key={board.seq??0} className="ranks" start="4">{rows.slice(3).map((r,i)=><Row key={i} r={r} i={i}/>)}</ol>}
         <p className="fine">{data.ends?`Starts again in ${resets(data.ends)}. `:''}Points come from live matches, finished challenges and the Daily Quiz. Practice doesn’t count.</p></>}
     </div>
   </main>
-  {!blocked&&!split&&rows&&<Reach end={<IconButton action="place" glyph="MapPin" size={22} label="Set your place" aria-haspopup="dialog"/>}>
+  {!blocked&&players?.rows&&!players.brief&&<Reach end={<IconButton action="place" glyph="MapPin" size={22} label="Set your place" aria-haspopup="dialog"/>}>
     {you?<p className="standing" role="status"><span>You’re <strong>{ordinal(you.rank)}</strong></span><b>{you.points.toLocaleString()} points</b></p>
       :<Action action={daily?'daily':topic==='all'?'quick:random':'topic:'+topic} className="pill primary">{daily?'Play the Daily Quiz':'Play to join'}</Action>}
   </Reach>}</div>
@@ -117,9 +115,9 @@ const placeKey = p => [p.country,p.region,p.city].map(x=>x??'').join('/')
 const inside = p => [p.city&&p.region,(p.city||p.region)&&countryName(p.country)].filter(Boolean).join(', ')
 /** The place itself and everything around it, from the most exact out. */
 const levels = p => [p.city&&p,p.region&&{country:p.country,region:p.region,city:null},p.country&&{country:p.country,region:null,city:null}].filter(Boolean)
-const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+export const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 /** Names people still type. */
-const also = {Bengaluru:'bangalore',Mumbai:'bombay',Kolkata:'calcutta',Chennai:'madras',Gurugram:'gurgaon',Thiruvananthapuram:'trivandrum',Kochi:'cochin',Vadodara:'baroda',Mysuru:'mysore',Puducherry:'pondicherry',Varanasi:'banaras',Prayagraj:'allahabad',US:'usa america',GB:'uk britain england',AE:'uae dubai'}
+export const also = {Bengaluru:'bangalore',Mumbai:'bombay',Kolkata:'calcutta',Chennai:'madras',Gurugram:'gurgaon',Thiruvananthapuram:'trivandrum',Kochi:'cochin',Vadodara:'baroda',Mysuru:'mysore',Puducherry:'pondicherry',Varanasi:'banaras',Prayagraj:'allahabad',US:'usa america',GB:'uk britain england',AE:'uae dubai'}
 let everywhere
 function findPlaces(query,extra) {
   everywhere ??= [...states.flatMap(s=>s.cities.map(city=>({country:'IN',region:s.name,city}))),...states.map(s=>({country:'IN',region:s.name,city:null})),...countries.map(country=>({country,region:null,city:null}))]

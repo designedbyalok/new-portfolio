@@ -107,6 +107,9 @@ const dock=[['home','Play','Play'],['topics','Search','Topics'],['friends','User
   .map(([to,glyph,label])=>renderToStaticMarkup(el(Action,{action:'tab:'+to,glyph,size:23,className:''} as any,el('span',null,label)))).join('')
 const first=blank(),colours=paint(tint(first)!)
 
+// Dash's head and fur come straight from where he is made.
+await mkdir(dir+'/dash',{recursive:true})
+for(const part of ['face.glb','down.bin'])await Bun.write(dir+'/dash/'+part,Bun.file(dir+'/../prototypes/dash-orange/'+part))
 // The live bird is its own file, fetched when a match is about to start.
 const bird=await Bun.build({entrypoints:[dir+'/../web/live-bird.js'],target:'browser',format:'esm',minify:true})
 if(!bird.success)throw new AggregateError(bird.logs)

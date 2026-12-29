@@ -1,21 +1,22 @@
 import React,{useLayoutEffect,useState} from 'react'
 import {createRoot,hydrateRoot} from 'react-dom/client'
 import {flushSync} from 'react-dom'
-import {App,Scenery,blank} from './app'
+import {App,blank} from './app'
 import {EditName} from './me'
+import {Week} from './home'
 import {Gift} from './gift'
 import {AwardDetail,AccountPanel} from './account'
 import {glass} from './glass'
 import {PlacePicker} from './rankings'
+import {Choose} from './choose'
 import {Setup,Together,WarmUp} from './topic'
 import {PlayerCard,ChallengeTopic,ChallengeWho,AddFriend} from './friends'
 
 /** Takes over the prerendered home page, then calls ready with a function that draws any later state. */
-export function start(root,scenery,submit,ready) {
-  const behind=createRoot(scenery)
+export function start(root,submit,ready) {
   function Root() {
     const [s,set]=useState(blank)
-    useLayoutEffect(()=>ready(next=>flushSync(()=>{set({...next});behind.render(<Scenery s={next}/>)})),[])
+    useLayoutEffect(()=>ready(next=>flushSync(()=>set({...next}))),[])
     return <App s={s} submit={submit}/>
   }
   hydrateRoot(root,<Root/>)
@@ -23,7 +24,7 @@ export function start(root,scenery,submit,ready) {
 }
 
 // Small views inside dialogs.
-const views={EditName,AddFriend,AwardDetail,AccountPanel,PlacePicker,PlayerCard,ChallengeTopic,ChallengeWho,Setup,Together,WarmUp,Gift}
+const views={EditName,Week,AddFriend,AwardDetail,AccountPanel,PlacePicker,Choose,PlayerCard,ChallengeTopic,ChallengeWho,Setup,Together,WarmUp,Gift}
 const mounted=new Map()
 export function mount(selector,name,props){
   const node=document.querySelector(selector)

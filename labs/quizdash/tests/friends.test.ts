@@ -268,3 +268,31 @@ test('routes answer in JSON and refuse what they do not know', async () => {
   expect((await call('POST', '/remove', {}))[0]).toBe(404)
   expect((await call('PUT', ''))[0]).toBe(404)
 })
+
+test('a profile shows points and best topics, unless that player is hidden or blocked you', async () => {
+  const s = setup(), pid = await ids.seal('lin')
+  const score = (topic: string, player: string, points: number) => s.rankings.record(topic, [{ player, name: player, avatar: 2, points, country: 'IN' }])
+  await score('space', 'lin', 300)
+  await score('cricket', 'lin', 500)
+  await score('daily', 'lin', 200)
+  await score('mixed', 'lin', 50)
+  await score('space', 'ada', 2000)
+  await score('space', 'me', 120)
+  const look = () => s.friends.look('me', { pid, full: '1' }) as Promise<any>
+  expect(await look()).toMatchObject({ name: 'lin', relation: 'none', points: 1050, week: 1050, yours: 120, rank: 2, played: 2,
+    topics: [{ topic: 'cricket', points: 500 }, { topic: 'space', points: 300 }], place: { country: 'IN' } })
+  // Only when asked for: a match looks its opponent up without it.
+  expect(await s.friends.look('me', { pid })).not.toHaveProperty('points')
+
+  // Last week's points leave the week and stay in the total.
+  s.step(8 * DAY)
+  expect(await look()).toMatchObject({ points: 1050, week: 0, yours: 0 })
+
+  await s.rankings.setPlace('lin', pune, { hidden: true })
+  const hidden = await look()
+  expect(hidden).toMatchObject({ name: 'lin', points: null, rank: null, place: null, topics: [] })
+  await s.rankings.setPlace('lin', pune, { hidden: false })
+  expect((await look()).points).toBe(1050)
+  await s.friends.block('lin', { pid: await ids.seal('me') })
+  expect(await look()).toEqual({ ...hidden, name: 'lin' })
+})

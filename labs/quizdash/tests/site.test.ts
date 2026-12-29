@@ -67,3 +67,14 @@ test('every picture address carries the fingerprint of the current file',async()
     for(const [,file,v] of used) expect('/'+file+v).toBe(asset(file))
   }
 })
+
+test('the page has every fixed part its scripts look for',async()=>{
+  const page = await get('/')
+  // These are read once, when the file loads. A missing one breaks opening a topic or category.
+  for (const file of ['app.js','zoom.js']) {
+    const source = await Bun.file(join(files,file)).text()
+    const ids = [...source.matchAll(/^const .*$/gm)].filter(([line])=>!line.includes('=>')).flatMap(([line])=>[...line.matchAll(/(?:querySelector|\$)\('#([\w-]+)'\)/g)].map(m=>m[1]))
+    expect(ids.length).toBeGreaterThan(0)
+    for (const id of ids) expect(page,file+' needs #'+id).toContain(`id="${id}"`)
+  }
+})

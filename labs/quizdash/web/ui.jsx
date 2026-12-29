@@ -8,6 +8,10 @@ import {paint,palette,shape,topicArt} from './shapes'
 export function Symbol({name,size=20,fill}) {
   return <svg width={size} height={size} aria-hidden="true" viewBox="0 0 24 24" fill={fill?'currentColor':'none'} stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{__html:icons[name]}}/>
 }
+/** Points always look like this: a coin and the number. */
+export function Points({n,size=18,className=''}) {
+  return <span className={'pts '+className}><svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="11" fill="#d98a00"/><circle cx="12" cy="11" r="11" fill="#ffc526"/><circle cx="12" cy="11" r="8.4" fill="#ffd95c"/><path d="M12 5.2l1.75 3.6 3.95.55-2.87 2.77.7 3.93L12 14.2l-3.53 1.85.7-3.93L6.3 9.35l3.95-.55z" fill="#b86b00" stroke="#b86b00" strokeWidth="1" strokeLinejoin="round"/></svg><b>{n.toLocaleString()}</b><span className="sr">{n===1?' point':' points'}</span></span>
+}
 /** Everything the player can press. The controller in public/app.js reads data-do. With href it is a real link. */
 export function Action({action,glyph,fill,size,children,className='pill',href,...props}){
   const inside=<>{glyph&&<Symbol name={glyph} fill={fill} size={size}/>}{children}</>
@@ -18,8 +22,8 @@ export function IconButton({label,...props}) {
   return <Action className="round" aria-label={label} title={label} {...props}/>
 }
 /** A player's bird. */
-export function Avatar({n,className=''}) {
-  return <span className={'avatar '+className} style={{'--fur':colour(n)}} aria-hidden="true" dangerouslySetInnerHTML={{__html:portrait(n)}}/>
+export function Avatar({n,className='',...props}) {
+  return <span {...props} className={'avatar '+className} style={{'--fur':colour(n)}} aria-hidden="true" dangerouslySetInnerHTML={{__html:portrait(n)}}/>
 }
 /** The title a player has chosen, under their name. */
 export function Title({n}) {

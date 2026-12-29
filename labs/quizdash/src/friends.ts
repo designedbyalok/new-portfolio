@@ -4,7 +4,7 @@ import { tidy } from '../public/looks.js'
 import type { Db, Statement } from './challenges'
 import type { Seal, Unseal } from './ids'
 import { boardName, tidyUsername } from './names'
-import { dayOf, weekOf } from './rankings'
+import { dayOf, weekOf, type Place } from './rankings'
 
 export const MAX_FRIENDS = 200
 /** Requests a player may have waiting for an answer. */
@@ -177,7 +177,32 @@ export class Friends {
     // Someone who blocked you cannot be found by name or link. From a match or a board you already see them.
     if (by.pid === undefined && player !== other && await this.blockedEitherWay(player, other) && await this.relation(player, other) !== 'blocked')
       throw new FriendError(404, 'missing', by.code !== undefined ? 'This friend link no longer works. Ask for a new one.' : 'No one has that username. Check the spelling.')
-    return this.view(player, other)
+    const seen = await this.view(player, other)
+    return by.full === undefined ? seen : { ...seen, ...await this.facts(player, other) }
+  }
+
+  /**
+   * What a profile page shows: points, place and best topics, as on the rankings.
+   * Someone hidden from rankings and someone who blocked you look the same: no points.
+   */
+  private async facts(player: string, other: string) {
+    const none = { points: null, week: null, yours: null, rank: null, place: null, played: 0, topics: [] }
+    const them = await this.db.first<Place & { hidden: number }>('SELECT country, region, city, hidden FROM players WHERE player = ?', other)
+    if (player !== other && (them?.hidden || await this.blockedEitherWay(player, other))) return none
+    const week = 'w:' + weekOf(dayOf(this.now()))
+    const [theirs, mine] = await Promise.all([
+      this.db.all<{ period: string, topic: string, points: number }>(`SELECT period, topic, points FROM scores
+        WHERE player = ?1 AND (period = 'all' OR (period = ?2 AND topic = 'all')) ORDER BY points DESC`, other, week),
+      this.db.first<{ points: number }>("SELECT points FROM scores WHERE period = ? AND topic = 'all' AND player = ?", week, player)])
+    const ever = theirs.filter(r => r.period === 'all'), points = ever.find(r => r.topic === 'all')?.points ?? 0
+    const topics = ever.filter(r => r.topic !== 'all' && r.topic !== 'daily')
+    const above = points && !them?.hidden ? await this.db.first<{ n: number }>(`SELECT COUNT(*) AS n FROM scores s CROSS JOIN players p ON p.player = s.player
+      WHERE s.period = 'all' AND s.topic = 'all' AND NOT p.hidden AND s.points > ?`, points) : null
+    return {
+      points, week: theirs.find(r => r.period === week)?.points ?? 0, yours: mine?.points ?? 0, rank: above && above.n + 1,
+      place: them && { country: them.country, region: them.region, city: them.city },
+      played: topics.length, topics: topics.slice(0, 6).map(({ topic, points }) => ({ topic, points }))
+    }
   }
 
   /** Asks, or accepts when they asked first. Sharing a friend link is its owner's yes, so using one makes friends at once. */

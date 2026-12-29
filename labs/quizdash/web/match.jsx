@@ -4,8 +4,9 @@ import {correct,solution} from '../public/answers.js'
 import {level} from '../public/progress.js'
 import {tenths,times} from '../public/daily.js'
 import {reactions} from '../public/reactions.js'
+import {unpack} from '../public/looks.js'
 import {tiers} from '../public/awards.js'
-import {Symbol,Action,IconButton,Avatar,Title,Bar,Cover,Clue,Reach,Drawing,painted,topicLine} from './ui'
+import {Symbol,Action,IconButton,Avatar,Bar,Cover,Clue,Reach,Drawing,painted,topicLine} from './ui'
 import {shape} from './shapes'
 import {NewItems} from './dress'
 import {GoalsDone,ShieldNote} from './gift'
@@ -59,39 +60,37 @@ export function Segments({count,color}) {
 export function GameBar({children,sound}) {
   return <Reach back="exit" glyph="X" label="Leave" end={<IconButton action="sound" glyph={sound?'Volume2':'VolumeX'} label={sound?'Mute sounds':'Turn on sounds'}/>}>{children}</Reach>
 }
-/** Above a question: how far you are, and the clock. */
-export const Progress=({children})=><header className="topbar">{children}</header>
-/** Under the answers: leave, how you did, and reactions. */
-export function Foot({text,mood,streak,open,tray,profile}) {
-  return <div className="foot">
-    <IconButton action="exit" glyph="X" size={24} label="Leave"/>
-    <Feedback text={text} mood={mood} streak={streak}/>
-    {open&&<IconButton action="tray" glyph={tray?'ChevronDown':'Smile'} size={24} aria-expanded={!!tray} label="Reactions"/>}
-    {tray&&<Reactions on={profile.reactions}/>}
-  </div>
-}
+/** Above a question: the way out, how far you are, and the clock. Leaving sits up here so no thumb finds it while answering. */
+export const Progress=({children})=><header className="topbar"><IconButton action="exit" glyph="X" size={22} label="Leave"/>{children}</header>
+/** The mark on a bird you can tap to send a reaction. */
+export const Say=()=><i className="say" role="img" aria-label="Send a reaction"><Symbol name="Smile" size={15}/></i>
+/** Under the answers: how you did. Nothing to press, so a missed tap does nothing. */
+export const Foot=({text,mood,streak})=><div className="foot"><Feedback text={text} mood={mood} streak={streak}/></div>
 
-/** A reaction beside the player who sent it. */
-export function Flash({flash}) {
+/** The face for a reaction, as the bird of whoever sends it. */
+const reactFace=(id,n)=>asset(`art/react-${unpack(n).kind?'':'dash-'}${id}.webp`)
+/** A reaction beside the player who sent it. `n` is their bird. */
+export function Flash({flash,n}) {
   const {text,face}=flash?reactions[flash.reaction]:{}
-  return <span className="flash" role="status">{flash&&<span key={flash.key} className={text?'':'big'}>{text??<img src={asset(`art/react-${flash.reaction}.webp`)} alt={face}/>}</span>}</span>
+  return <span className="flash" role="status">{flash&&<span key={flash.key} className={text?'':'big'}>{text??<img src={reactFace(flash.reaction,n)} alt={face}/>}</span>}</span>
 }
 
 /** Ready-made messages for the other player, and a way to stop seeing theirs. */
-export function Reactions({on}) {
+export function Reactions({on,n}) {
   return <div className="reactions glass" role="group" aria-label="Send a reaction">
-    {Object.entries(reactions).map(([id,{text,face}])=><Action key={id} action={'react:'+id} className={'react'+(text?'':' big')} aria-label={text??face}>{text??<img alt="" src={asset(`art/react-${id}.webp`)} width="44" height="44"/>}</Action>)}
+    {Object.entries(reactions).map(([id,{text,face}])=><Action key={id} action={'react:'+id} className={'react'+(text?'':' big')} aria-label={text??face}>{text??<img alt="" src={reactFace(id,n)} width="44" height="44"/>}</Action>)}
     <Action action="muteReactions" className="react mute" glyph={on?'VolumeX':'Volume2'} size={16}>{on?'Mute theirs':'Show theirs'}</Action>
   </div>
 }
 
-function PlayerChip({p,name,detail,end,flash}) {
-  return <div className={'chip'+(end?' end':'')}>
-    <span className="who"><Avatar n={p.avatar}/>{detail==='Locked in'&&<i className="locked"><Symbol name="Check" size={12}/></i>}</span>
+function PlayerChip({p,name,detail,end,flash,open,tray}) {
+  const Box=end?Action:'div'
+  return <Box className={'chip'+(end?' end':'')} {...end&&{action:'tray',disabled:!open,'aria-expanded':!!tray}}>
+    <span className="who"><Avatar n={p.avatar}/>{open&&<Say/>}{detail==='Locked in'&&<i className="locked"><Symbol name="Check" size={12}/></i>}</span>
     <span className="grow"><strong>{name}</strong><small>{detail}</small></span>
     <b key={p.score} className="points" aria-label={p.score+' points'}>{p.score}</b>
-    <Flash flash={flash}/>
-  </div>
+    <Flash flash={flash} n={p.avatar}/>
+  </Box>
 }
 
 /** One question from prompt to answers. Live matches and challenges both use it. */
@@ -125,7 +124,7 @@ function feedback(game,answered) {
   return ['Not quite','loss',0]
 }
 
-function Playing({game,pending,deadline,submit,tray,flashes={},profile}) {
+function Playing({game,pending,deadline,submit,tray,reacted,flashes={},profile}) {
   const {turn,size,me,question:q,results,phase,players}=game,them=1-me
   const result=phase==='reveal'?results.at(-1):null
   const mine=result?result.picks[me]:game.choice!=null?{choice:game.choice}:pending
@@ -136,11 +135,11 @@ function Playing({game,pending,deadline,submit,tray,flashes={},profile}) {
   return <>
     <Progress><Segments count={size} color={i=>results[i]?mark(results[i],me):i===turn?'on':''}/><Timer deadline={deadline} active={phase==='play'}/></Progress>
     <main className="battle" tabIndex="-1">
-      <div className="scoreboard"><PlayerChip p={players[me]} name="You" detail={detail(me)} flash={flashes.me}/><PlayerChip p={players[them]} name={rival(players[them])} detail={detail(them)} flash={flashes.them} end/></div>
+      <div className="scoreboard"><PlayerChip p={players[me]} name="You" detail={detail(me)} flash={flashes.me}/><PlayerChip p={players[them]} name={rival(players[them])} detail={detail(them)} flash={flashes.them} open={!!(answered||result)} tray={tray} end/>{tray&&<Reactions on={profile.reactions} n={profile.avatar}/>}</div>
       <div className="battleMiddle">
         <LiveBird mood={feeling} move={move} turn={turn}/>
         <QuestionStage key={turn} q={q} turn={turn} caption={`Question ${turn+1} of ${size}`} double={max>size&&turn===size-1} enabled={!answered&&phase==='play'} mine={mine} result={result} theirs={result?.picks[them]} faces={[players[me].avatar,players[them].avatar]} submit={submit}/>
-        <Foot {...{text,mood,streak,tray,profile}} open={answered||result}/>
+        <Foot text={answered&&!result&&!reacted?`Locked in. Tap ${players[them].name} to react`:text} mood={mood} streak={streak}/>
       </div>
     </main>
   </>
@@ -149,7 +148,7 @@ export function Feedback({text,mood,streak=0}) {
   return <p className={'feedback '+mood} role="status">{text&&<span key={text}>{mood&&<Symbol name={mood==='loss'?'X':'Check'} size={18}/>}{text}</span>}{streak>=2&&<em><Symbol name="Flame" size={17} fill/>{streak} in a row</em>}</p>
 }
 
-/** A private room, until your friend is in it. Looking for a stranger is Meet, in home.jsx. */
+/** A private room, until your friend is in it. Looking for a stranger is Bout, in bout.jsx. */
 function Waiting({game,local,inviteURL,sound}) {
   const me=game.players[game.me]
   return <>
@@ -170,22 +169,6 @@ function Waiting({game,local,inviteURL,sound}) {
 }
 
 /** The screen cut in two: your rival on one side, you on the other, the countdown on the seam. */
-function Versus({game,deadline,sound}) {
-  useEffect(()=>{ loadBird().catch(()=>{}) },[])
-  const {players,me}=game,them=1-me
-  const side=(i,name,cls)=><div className={'contender '+cls}><Avatar n={players[i].avatar}/><strong>{name}</strong><Title n={players[i].avatar}/></div>
-  return <>
-    <main className="versus" tabIndex="-1">
-      <h1 className="hush">You against {rival(players[them])}</h1>
-      {side(them,rival(players[them]),'them')}
-      <Countdown deadline={deadline}/>
-      {side(me,'You','me')}
-    </main>
-    <GameBar sound={sound}><p className="line">{topicLine(game.topic,game.size)}</p></GameBar>
-  </>
-}
-export const VersusBackdrop=()=><div className="split"><i/></div>
-
 export function Confetti() {
   const [pieces]=useState(()=>still()?[]:Array.from({length:60},(_,i)=>({left:Math.random()*100+'%',background:['#b06bff','#ff9b2f','#ffd32e','#2bc5b4','#ff5e99','#5ed675'][i%6],width:6+Math.random()*6,animationDelay:Math.random()*.5+'s',animationDuration:1.9+Math.random()*1.5+'s','--spin':(Math.random()*1400-700)+'deg','--drift':(Math.random()*160-80)+'px'})))
   return pieces.length>0&&<div className="confetti e2e-bleed" aria-hidden="true">{pieces.map((style,i)=><i key={i} style={style}/>)}</div>
@@ -240,7 +223,7 @@ export function Earned({match,profile,topic,rounds,me}) {
 
 /** Both players and the score between them. The lower one steps back. */
 export function Scoreline({mine,them,name=them.name,flashes={}}) {
-  const side=(p,label,cls,other)=><div className={'end '+cls+(p.score<other.score?' less':'')}><span><Avatar n={p.avatar}/><Flash flash={flashes[cls]}/></span><strong>{label}</strong></div>
+  const side=(p,label,cls,other)=><div className={'end '+cls+(p.score<other.score?' less':'')}><span><Avatar n={p.avatar}/><Flash flash={flashes[cls]} n={p.avatar}/></span><strong>{label}</strong></div>
   return <div className="scoreline">{side(mine,'You','me',them)}<b role="img" aria-label={`${mine.score} to ${them.score}`}><span className={mine.score<them.score?'less':''}><Count to={mine.score}/></span><i>–</i><span className={mine.score>them.score?'less':''}><Count to={them.score}/></span></b>{side(them,name,'them',mine)}</div>
 }
 /** One dot for each question. */
@@ -257,7 +240,7 @@ function Result({game,profile,met,social,flashes={}}) {
       <Scoreline mine={mine} them={them} name={rival(them)} flashes={flashes}/>
       {met?.id===game.id&&<MetRow met={met} social={social}/>}
       <Earned {...{match,profile,topic,me}} rounds={results}/>
-      {!closed&&<Reactions on={profile.reactions}/>}
+      {!closed&&<Reactions on={profile.reactions} n={profile.avatar}/>}
     </section>
     <div className="dock">
       {closed?<small role="status">Your opponent left</small>:mine.again?<small role="status">Waiting for {them.name}…</small>:them.again&&<small role="status">{them.name} wants a rematch!</small>}
@@ -280,7 +263,7 @@ export function Match(props) {
     return <div className={'arena party '+game.phase}><View {...props} flashes={props.flashes??{}} sound={sound}/></div>
   }
   return <div className={'arena '+game.phase}>
-    {game.phase==='waiting'?<Waiting {...props} sound={sound}/>:game.phase==='ready'?<Versus {...props} sound={sound}/>:game.phase==='end'?<Result {...props} sound={sound}/>:<Playing {...props}/>}
+    {game.phase==='waiting'?<Waiting {...props} sound={sound}/>:game.phase==='end'?<Result {...props} sound={sound}/>:<Playing {...props}/>}
   </div>
 }
 export {topics}

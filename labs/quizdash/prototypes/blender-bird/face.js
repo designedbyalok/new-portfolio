@@ -17,7 +17,10 @@ export const faceUniforms = () => ({uFace: {value: [new THREE.Vector3(), new THR
 // up/low: lid edges (angle above the eye's middle), tilt: outer corner up, raise/slant: brow, then beak, pupil and feathers.
 const REST = {up: .17, low: -.52, tilt: 0, raise: 0, slant: 0, cheek: 0, jaw: 0, smile: 0, pupil: 1, puff: 0, crest: 0}
 export const MOODS = {
-  cool: {},
+  cool: {}, neutral: {up:.32,low:-.54,raise:.08},
+  proud: {up:.37,low:-.14,raise:.24,slant:.44,cheek:.85,smile:1,jaw:.18,pupil:.95,crest:.83,look:[.12,.19]},
+  oops: {L:{up:.08,low:-.19},R:{up:.78,low:-.63},raise:.54,slant:-.65,jaw:.25,smile:-.61,crest:-.38,look:[-.31,-.16]},
+  wry: {L:{up:.69,raise:1.12},R:{up:.22,raise:-.11},low:-.38,cheek:.38,smile:.53,jaw:.05,look:[.25,.08]},
   grin: {up: .58, low: -.30, raise: .45, cheek: .8, smile: 1, jaw: .34, pupil: 1.1, crest: .2},
   happy: {up: .66, low: -.22, raise: .6, cheek: 1, smile: 1, jaw: .48, pupil: 1.15, crest: .4},
   laugh: {up: .40, low: .40, raise: .6, cheek: 1.1, smile: 1, jaw: .5, crest: .3},

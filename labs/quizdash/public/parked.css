@@ -35,5 +35,3 @@ html:not(.e2e).e2e-typing #sheet{position:fixed;inset:auto 0 var(--e2e-keyboard)
 .e2e-typing #sheet{padding-top:14px}
 .e2e-typing #sheet form{gap:10px}
 .e2e-typing :is(#join p,#settings p,.faces,.setting){display:none}
-/* The backdrop reaches further below the screen than above it. This puts the versus seam back behind the countdown. */
-html.e2e .split{inset:calc(var(--e2e-top) - var(--e2e-bottom)) 0 0}

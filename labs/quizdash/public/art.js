@@ -196,6 +196,7 @@ export const art = {
  "cricket": "eda60551",
  "currencies": "337fea5d",
  "cybersecurity": "52594ccd",
+ "dash-3d": "6ea86be5",
  "dash0-hat": "e4a7fcff",
  "dash0": "c6848fca",
  "dash1-hat": "fdece2d6",
@@ -410,6 +411,11 @@ export const art = {
  "ramayana-mahabharata": "548c8aa4",
  "react-cool": "b6e6e98f",
  "react-cry": "3b82304d",
+ "react-dash-cool": "ea81c295",
+ "react-dash-cry": "1f3068c1",
+ "react-dash-laugh": "44cf40f2",
+ "react-dash-think": "daabb8ee",
+ "react-dash-wow": "569d8455",
  "react-laugh": "ba149067",
  "react-think": "f1535780",
  "react-wow": "d3c6bdc6",
@@ -468,5 +474,6 @@ export const art = {
  "world-politics": "ffd797d9",
  "world-wars": "174ca4d1",
  "wwe": "0dcae981",
- "yoga-fitness": "9fe6e39b"
+ "yoga-fitness": "9fe6e39b",
+ "zip-3d": "99611b2e"
 }

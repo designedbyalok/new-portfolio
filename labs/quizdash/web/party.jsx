@@ -5,7 +5,7 @@ import {correct} from '../public/answers.js'
 import {Symbol,Action,IconButton,Avatar,Title,topicLine,Reach} from './ui'
 import {ordinal} from './rankings'
 import {Options} from './topic'
-import {GameBar,Timer,Countdown,Segments,mark,Flash,Reactions,QuestionStage,Foot,Progress,Earned,Confetti} from './match'
+import {GameBar,Timer,Countdown,Segments,mark,Flash,Reactions,Say,QuestionStage,Foot,Progress,Earned,Confetti} from './match'
 
 const teamNames = ['Orange team','Blue team']
 const nameOf = (game,i) => i===game.me?'You':game.players[i].name
@@ -61,12 +61,12 @@ export function PartyReady({game,deadline,sound}) {
 }
 
 /** Everyone's score in a strip that keeps its order, so nobody jumps about. */
-function Strip({game,result,flashes}) {
+function Strip({game,result,flashes,open,tray}) {
   const {players,me,teams,locked}=game,best=Math.max(1,...players.filter(p=>!p.left).map(p=>p.score))
   const cell=(p,i)=><li key={p.seat} className={(i===me?'you':'')+(p.left?' gone':'')} aria-label={`${nameOf(game,i)}, ${p.score} points${p.left?', left':p.away?', reconnecting':locked[i]?', locked in':''}`}>
-    <span className="who"><Avatar n={p.avatar}/>{!result&&locked[i]&&<i className="locked"><Symbol name="Check" size={12}/></i>}{!teams&&!p.left&&p.score===best&&<Symbol name="Crown" size={17} fill/>}</span>
+    <Action action="tray" className="who" disabled={!open} aria-expanded={!!tray} aria-label="Send everyone a reaction"><Avatar n={p.avatar}/>{open&&i===me&&<Say/>}{!result&&locked[i]&&<i className="locked"><Symbol name="Check" size={12}/></i>}{!teams&&!p.left&&p.score===best&&<Symbol name="Crown" size={17} fill/>}</Action>
     <b key={p.score}>{p.score}</b><small>{result?.points?.[i]?'+'+result.points[i]:p.left?'Left':p.away?'Away':nameOf(game,i)}</small>
-    <Flash flash={flashOf(flashes,p)}/></li>
+    <Flash flash={flashOf(flashes,p)} n={p.avatar}/></li>
   if(!teams)return <ul className={'strip n'+players.length}>{players.map(cell)}</ul>
   return <div className="strip2">{sides(game).map(s=><section key={s.team} className={'team t'+s.team} aria-label={teamNames[s.team]}>
     <ul className="strip">{s.players.map(p=>cell(p,p.i))}</ul><b key={s.score} className="points">{s.score}</b></section>)}</div>
@@ -94,11 +94,11 @@ export function PartyPlaying({game,pending,deadline,submit,tray,flashes,profile}
   return <>
     <Progress><Segments count={size} color={i=>results[i]?mark(results[i],me):i===turn?'on':''}/><Timer deadline={deadline} active={phase==='play'}/></Progress>
     <main className="battle solo crowd" tabIndex="-1">
-      <Strip {...{game,result,flashes}}/>
+      <div className="crowdTop"><Strip {...{game,result,flashes}} open={!!(answered||result)} tray={tray}/>{tray&&<Reactions on={profile.reactions} n={profile.avatar}/>}</div>
       <div className="battleMiddle">
         <QuestionStage key={turn} q={q} turn={turn} caption={`Question ${turn+1} of ${size}`} double={turn===size-1} enabled={!answered&&phase==='play'} mine={mine} result={result}
           crowd={result&&players.map((p,i)=>({avatar:p.avatar,pick:result.picks[i]}))} submit={submit}/>
-        <Foot {...{text,mood,streak,tray,profile}} open={answered||result}/>
+        <Foot {...{text,mood,streak}}/>
       </div>
     </main>
   </>
@@ -112,7 +112,7 @@ export function PartyResult({game,profile,sound,flashes}) {
   const won=teams?diff>0:mine.place===1&&mine.score>0
   const heading=teams?(diff>0?'Your team wins!':diff<0?'Your team lost':'It’s a draw'):won?(shared?'Joint first!':'You win!'):`You came ${ordinal(mine.place)}`
   const row=p=><li key={p.seat} className={'rankRow'+(p.i===me?' you':'')+(p.left?' gone':'')}>
-    {!teams&&<span className={'rank p'+(p.left?0:p.place)}>{p.left?'–':p.place}</span>}<span className="who"><Avatar n={p.avatar}/><Flash flash={flashOf(flashes,p)}/></span>
+    {!teams&&<span className={'rank p'+(p.left?0:p.place)}>{p.left?'–':p.place}</span>}<span className="who"><Avatar n={p.avatar}/><Flash flash={flashOf(flashes,p)} n={p.avatar}/></span>
     <span className="grow"><strong>{p.name}{p.i===me&&<em>You</em>}</strong>{(p.left||p.away)&&<small>{p.left?'Left the game':'Away'}</small>}</span>
     {p.i!==me&&p.pid&&p.pid!==players[me].pid&&<IconButton action={'player:'+p.pid} glyph="UserRoundPlus" size={18} label={'About '+p.name}/>}<b>{p.score}</b></li>
   return <>
@@ -122,7 +122,7 @@ export function PartyResult({game,profile,sound,flashes}) {
         <p>{topicLine(topic,size)}</p>
         {teams?<div className="teams final2">{two.map(s=><section key={s.team} className={'team t'+s.team}><h2>{teamNames[s.team]}<b>{s.score}</b></h2><ul>{s.players.slice().sort((a,b)=>b.score-a.score).map(row)}</ul></section>)}</div>
         :<ol className="ranks glass">{table.map(row)}</ol>}
-        {!closed&&<Reactions on={profile.reactions}/>}
+        {!closed&&<Reactions on={profile.reactions} n={profile.avatar}/>}
         <Earned {...{match,profile,topic,me}} rounds={game.results}/>
       </section>
       <div className="dock">

@@ -1,16 +1,17 @@
 import React,{useState} from 'react'
-import {grouped,title,topics} from '../public/lobby.js'
-import {Symbol,Action,IconButton,Avatar,Title,Drawing,painted} from './ui'
+import {title} from '../public/lobby.js'
+import {Symbol,Action,IconButton,Avatar,Cover,Title,Drawing,painted} from './ui'
 import {backdrop,scenery,standing} from './bird-art.js'
 import {shape} from './shapes'
 import {Empty} from './home'
 import {TopPlayers} from './rankings'
+import {TopicList} from './choose'
 
 const handle = p => p.username?'@'+p.username:''
 
 /** The days you and a friend have both played. Bright once today is safe. */
-const Flames=({streak:s})=>s&&<span className={'flames'+(s.you&&s.them?' lit':'')} role="img" aria-label={`${s.days}-day streak together`}><Symbol name="Flame" size={18} fill/>{s.days}</span>
-const due=s=>!s||s.you&&s.them?'':s.you?'Hasn’t played today':'Play today to keep it'
+export const Flames=({streak:s})=>s&&<span className={'flames'+(s.you&&s.them?' lit':'')} role="img" aria-label={`${s.days}-day streak together`}><Symbol name="Flame" size={18} fill/>{s.days}</span>
+export const due=s=>!s||s.you&&s.them?'':s.you?'Hasn’t played today':'Play today to keep it'
 /** On the results of a game with a friend. */
 export function Together({social,pid}) {
   const friend=social?.friends.find(p=>p.pid===pid),s=friend?.streak
@@ -29,7 +30,7 @@ export function Pals({social}) {
 
 function Person({p,note,children}) {
   return <li className="person">
-    <Action action={'player:'+p.pid} className="personMain"><Avatar n={p.avatar}/><span className="grow"><strong>{p.name}</strong>{note?<small>{note}</small>:<Title n={p.avatar}/>}</span></Action>
+    <Action action={'player:'+p.pid} className="personMain"><Avatar n={p.avatar} data-from={'player:'+p.pid}/><span className="grow"><strong>{p.name}</strong>{note?<small>{note}</small>:<Title n={p.avatar}/>}</span></Action>
     {children}
   </li>
 }
@@ -82,7 +83,7 @@ export function AddFriend({social:s}) {
 }
 
 /** In a sheet: one player, and what you can do about them. `act` returns the player as they are afterwards. */
-export function PlayerCard({player,act,challenge,code}) {
+export function PlayerCard({player,act,challenge,code,menu}) {
   const [p,set]=useState(player),[step,go]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('')
   const run=(path,body)=>async()=>{
     if(busy)return
@@ -93,6 +94,10 @@ export function PlayerCard({player,act,challenge,code}) {
   }
   const Button=({cls='glass',glyph,children,...props})=><button type="button" className={'pill '+cls} disabled={busy} {...props}>{glyph&&<Symbol name={glyph}/>}{children}</button>
   const r=p.relation
+  // From a player's own page, only what that page leaves out.
+  if(menu&&!step)return <div className="playerCard"><div className="stack">
+    {r==='friend'&&<Button onClick={()=>go('remove')}>Remove friend</Button>}{r==='asked'&&<Button onClick={run('/remove')}>Cancel request</Button>}{r==='asking'&&<Button onClick={run('/remove')}>Decline request</Button>}
+    <Button onClick={()=>go('block')}>Block</Button><Button onClick={()=>go('report')}>Report</Button></div>{error&&<p role="alert" className="loss">{error}</p>}</div>
   return <div className="playerCard">
     {!step&&<><div className="stage" style={backdrop(p.avatar)}><Drawing className="behindBird" html={scenery(p.avatar)}/><Drawing className="bust" html={standing(p.avatar)}/></div><h2>{p.name}</h2><Title n={p.avatar}/>{p.username&&<p>@{p.username}</p>}</>}
     {step==='report'?<><h2>Report {p.name}</h2><p>We’ll review it. You won’t meet or hear from them again.</p><div className="stack">
@@ -114,10 +119,11 @@ export function PlayerCard({player,act,challenge,code}) {
 
 /** In a sheet: what to challenge a friend to. */
 export function ChallengeTopic({friend,start}) {
-  const [topic,set]=useState('mixed')
+  const [topic,set]=useState('mixed'),[choosing,setChoosing]=useState(false),any=<span className="tile"><Symbol name="Sparkles" size={24}/></span>
+  if(choosing) return <TopicList value={topic} pick={id=>{set(id);setChoosing(false)}} extra={[{id:'mixed',name:'Anything',note:'A mix of every topic',picture:any}]}/>
   return <form id="challengeTopic" className="challengeForm" onSubmit={e=>{e.preventDefault();e.stopPropagation();start(topic)}}>
     <p>You play first. {friend.name} then gets the same questions.</p>
-    <label>Topic<select value={topic} onChange={e=>set(e.target.value)}><option value="mixed">Anything</option>{grouped(topics).map(g=><optgroup key={g.title} label={g.title}>{g.ids.map(id=><option key={id} value={id}>{title(id)}</option>)}</optgroup>)}</select></label>
+    <button type="button" data-do="tap" className="topicPick" onClick={()=>setChoosing(true)}>{topic==='mixed'?any:<Cover id={topic}/>}<span className="grow"><small>Topic</small><strong>{topic==='mixed'?'Anything':title(topic)}</strong></span><Symbol name="ChevronDown" size={20}/></button>
     <button className="pill primary"><Symbol name="Play" fill/>Play your turn</button>
   </form>
 }

@@ -2,11 +2,20 @@
 // scripts/looks.mjs fetches the pictures and writes a copy for the app. After an edit, run it again.
 //
 // A look travels inside the player's avatar number, so it shows everywhere an avatar does:
-//   avatar = mascot + 12 × (head + 32 × (eyes + 16 × (back + 32 × title)))
+//   avatar = mascot + 12 × (head + 32 × (eyes + 16 × (back + 32 × (title + 128 × (kind + 8 × (hoodie + 16 × (shorts + 16 × shoes)))))))
+// The last three are colours from `dyes`. Everyone has them all.
+// `mascot` is the colour and `kind` the character: Dash, who everyone starts with, or Zip. Apps that don't know `kind` or the clothes ignore them.
 // The numbers are positions in these lists. Only ever add to the end, never reorder or remove.
 // Older apps take the number modulo 12, so they still show the right mascot.
 
 export const MASCOTS = 12
+/** Who you play as, in the order of `kind`. Only ever add to the end. */
+export const characters = [{id:'dash',name:'Dash',about:'Quick off the mark'},{id:'zip',name:'Zip',about:'Cool under pressure'}]
+/** Colours for the clothes, in the order they are stored. The first is how each piece comes. Only ever add to the end, up to 16. */
+export const dyes = [null,['Cherry','#e8432f'],['Tangerine','#ff8a1f'],['Sunny','#ffd23f'],['Lime','#8fd11f'],['Forest','#2f8f4a'],['Teal','#12a39a'],
+  ['Sky','#2ea7f2'],['Navy','#1f3b73'],['Grape','#7a3be8'],['Pink','#ff5e99'],['Cream','#f3ead8'],['Charcoal','#2b2b33']]
+export const cloth = ['hoodie','shorts','shoes']
+const KINDS = 8, DYES = 16
 /** How many positions each part has room for. */
 export const room = {head:32, eyes:16, back:32, title:128}
 export const parts = ['head','eyes','back','title']
@@ -105,16 +114,24 @@ export function unpack(avatar) {
     out[part] = looks[part][at] ? at : 0
     rest = Math.floor(rest/room[part])
   }
+  out.kind = characters[rest%KINDS] ? rest%KINDS : 0
+  rest = Math.floor(rest/KINDS)
+  for(const part of cloth) {
+    out[part] = dyes[rest%DYES] ? rest%DYES : 0
+    rest = Math.floor(rest/DYES)
+  }
   return out
 }
 export function pack(look) {
   let n = 0
+  for(const part of [...cloth].reverse()) n = n*DYES+(look[part]??0)
+  n = n*KINDS+(look.kind??0)
   for(const part of [...parts].reverse()) n = n*room[part]+(look[part]??0)
   return n*MASCOTS+(look.mascot??0)
 }
 /** A valid avatar number, or `fallback` for anything else. Unknown items are dropped. */
 export const tidy = (avatar,fallback=0) =>
-  Number.isSafeInteger(avatar)&&avatar>=0&&avatar<MASCOTS*parts.reduce((n,p)=>n*room[p],1) ? pack(unpack(avatar)) : fallback
+  Number.isSafeInteger(avatar)&&avatar>=0&&avatar<DYES**cloth.length*KINDS*MASCOTS*parts.reduce((n,p)=>n*room[p],1) ? pack(unpack(avatar)) : fallback
 /** The same clothes on another mascot. */
 export const recolor = (avatar,mascot) => avatar-avatar%MASCOTS+mascot
 export const titleOf = avatar => looks.title[unpack(avatar).title]?.name ?? ''

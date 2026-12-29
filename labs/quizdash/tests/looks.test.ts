@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { existsSync } from 'node:fs'
-import { MASCOTS, layers, looks, pack, parts, progressTo, recolor, room, tidy, titleOf, unlocked, unpack } from '../public/looks.js'
+import { MASCOTS, cloth, dyes, layers, looks, pack, parts, progressTo, recolor, room, tidy, titleOf, unlocked, unpack } from '../public/looks.js'
 import app from '../ios/Quizdash/Resources/looks.json'
 import { packs } from '../src/packs'
 
@@ -9,7 +9,7 @@ const category = (topic: string) => packs.find(p => p.id === topic)?.category
 
 test('a look survives the trip through one number, and old apps still see the mascot', () => {
   for (let i = 0; i < 500; i++) {
-    const look = { mascot: i % 12, ...Object.fromEntries(parts.map((p, n) => [p, (i * (n + 3)) % looks[p].length])) }
+    const look = { kind: i % 2, mascot: i % 12, ...Object.fromEntries(cloth.map((p, n) => [p, (i * (n + 1)) % dyes.length])), ...Object.fromEntries(parts.map((p, n) => [p, (i * (n + 3)) % looks[p].length])) }
     const avatar = pack(look)
     expect(unpack(avatar)).toEqual(look as any)
     expect(tidy(avatar)).toBe(avatar)
