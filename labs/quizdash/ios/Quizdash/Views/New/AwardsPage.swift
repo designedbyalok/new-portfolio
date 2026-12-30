@@ -29,6 +29,30 @@ struct Feat: Identifiable, Hashable {
     }
 }
 
+/// A Learn course's medal, given when all its unit checks are passed and kept in `earned` as course-<id>.1.
+/// Keep in step with `courseProgress` in public/awards.js. The list is written by scripts/ios-learn.ts.
+struct CourseAward: Decodable, Identifiable {
+    let id: String
+    let title: String
+    let color: String
+    let units: [String]
+    var key: String { "course-\(id).1" }
+
+    static let all: [Self] = {
+        guard let url = Bundle.main.url(forResource: "learn-courses", withExtension: "json"), let data = try? Data(contentsOf: url) else { return [] }
+        return (try? JSONDecoder().decode([Self].self, from: data)) ?? []
+    }()
+
+    func progress(_ profile: ProfileStore) -> (have: Int, done: Bool) {
+        var passed = 0
+        #if !APPCLIP
+        passed = units.count { profile.learn?.checks[$0]?.passed != nil }
+        #endif
+        let done = profile.earned[key] != nil || passed == units.count
+        return (done ? units.count : passed, done)
+    }
+}
+
 /// What an award's key stands for, and how far the player is toward it.
 struct AwardInfo: Identifiable {
     let key: String
@@ -37,6 +61,7 @@ struct AwardInfo: Identifiable {
     let look: String
     let color: Color
     var topic: String?
+    var course: String?
     let have: Int
     let need: Int
     let done: Bool
@@ -58,6 +83,13 @@ struct AwardInfo: Identifiable {
             have = state.have; need = state.need; done = state.done; counted = feat.need != nil
             note = state.done ? feat.won : feat.how + "."
             left = feat.need != nil && !state.done ? "\(state.have) of \(state.need)" : feat.how
+        } else if parts[0].hasPrefix("course-") {
+            guard let medal = CourseAward.all.first(where: { $0.key == key }) else { return nil }
+            let state = medal.progress(profile)
+            name = medal.title; look = parts[0]; color = Color(hex: medal.color); course = medal.id
+            have = state.have; need = medal.units.count; done = state.done; counted = true
+            note = state.done ? "You finished the course and passed every unit check." : "Pass every unit check in this course."
+            left = "\(state.have) of \(medal.units.count)"
         } else {
             guard let tier = AwardTier.all.first(where: { String($0.xp) == parts[1] }) else { return nil }
             let xp = profile.stats[parts[0]]?.xp ?? 0, title = catalog.title(parts[0]).titleCased
@@ -123,11 +155,30 @@ struct MedalView: View {
     let tone: Color
 
     var body: some View {
+        // A course's medal is one whole drawing, ribbon and all.
+        if look.hasPrefix("course-") { whole } else { struck }
+    }
+
+    private var whole: some View {
+        ZStack {
+            if let image = Bundled.image(named: "medal-\(look).webp") {
+                let picture = Image(uiImage: image).resizable().scaledToFit()
+                picture.saturation(share < 1 ? 0 : 1).contrast(share < 1 ? 0.5 : 1).opacity(share < 1 ? 0.6 : 1)
+                if share > 0 && share < 1 {
+                    picture.mask { GeometryReader { g in Rectangle().frame(height: g.size.height * share).frame(maxHeight: .infinity, alignment: .bottom) } }
+                }
+            }
+        }
+        .aspectRatio(1, contentMode: .fit)
+        .accessibilityHidden(true)
+    }
+
+    private var struck: some View {
         let clay = share < 1, dark = scheme == .dark
         let face = clay ? Color(hex: dark ? "#45454d" : "#dadae0") : tone.mix(with: .white, by: 0.42)
         let edge = clay ? Color(hex: dark ? "#2b2b32" : "#b4b4be") : tone.mix(with: .black, by: 0.26)
         let well = clay ? Color(hex: dark ? "#53535c" : "#ebebef") : tone.mix(with: .white, by: 0.82)
-        GeometryReader { g in
+        return GeometryReader { g in
             let side = g.size.width, outline = MedalOutline(look: look), join = StrokeStyle(lineWidth: side * 0.08, lineJoin: .round)
             ZStack {
                 outline.fill(edge).overlay(outline.stroke(edge, style: join)).offset(y: side * 0.06)
@@ -157,6 +208,27 @@ struct MedalView: View {
     }
 }
 
+/// A medal hangs from its bar, so it swings from there and comes to rest.
+struct Swinging: ViewModifier {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    var on = true
+    /// Where it hangs from, as a share of its height: 0 is its own top edge.
+    var from = 0.04
+    @State private var released = false
+    func body(content: Content) -> some View {
+        content
+            .keyframeAnimator(initialValue: 0.0, trigger: released) { view, angle in
+                view.rotationEffect(.degrees(angle), anchor: UnitPoint(x: 0.5, y: from))
+            } keyframes: { _ in
+                KeyframeTrack {
+                    LinearKeyframe(0, duration: 0.45)
+                    for angle in [11.0, -8, 5, -3, 1, 0] { CubicKeyframe(angle, duration: 0.44) }
+                }
+            }
+            .onAppear { if on && !reduceMotion { released = true } }
+    }
+}
+
 // MARK: Page
 
 /// Every award: the one you are closest to, the ones for how you play, then four for each topic you have played.
@@ -170,7 +242,8 @@ struct AwardsPage: View {
 
     var body: some View {
         let played = profile.played(catalog), feats = Feat.all.compactMap { info($0.key) }
-        let got = feats.count(where: \.done) + played.reduce(0) { sum, p in sum + AwardTier.all.count { p.stats.xp >= $0.xp } }
+        let courses = CourseAward.all.compactMap { info($0.key) }
+        let got = feats.count(where: \.done) + courses.count(where: \.done) + played.reduce(0) { sum, p in sum + AwardTier.all.count { p.stats.xp >= $0.xp } }
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 Text("Awards").font(.system(size: 44, weight: .black)).tracking(-1.5).accessibilityAddTraits(.isHeader)
@@ -180,6 +253,11 @@ struct AwardsPage: View {
                 section("How You Play", count: "\(feats.count(where: \.done)) of \(feats.count)", columns: 3) {
                     ForEach(feats) { tile($0) }
                 }
+                #if !APPCLIP
+                section("Courses", count: "\(courses.count(where: \.done)) of \(courses.count)", columns: 3) {
+                    ForEach(courses) { tile($0) }
+                }
+                #endif
                 if played.isEmpty {
                     section("In Every Topic", count: nil, columns: 4) {
                         ForEach(AwardTier.all) { tier in
@@ -219,7 +297,8 @@ struct AwardsPage: View {
     /// The award the player is closest to.
     private func nextAward(_ played: [(quiz: Quiz, stats: TopicStats)]) -> AwardInfo? {
         let tiers = played.compactMap { p in AwardTier.all.first { $0.xp > p.stats.xp }.flatMap { info($0.key(p.quiz.id)) } }
-        let ahead = (tiers + Feat.all.filter { $0.need != nil }.compactMap { info($0.key) }).filter { !$0.done && $0.have > 0 }
+        let counted = Feat.all.filter { $0.need != nil }.compactMap { info($0.key) } + CourseAward.all.compactMap { info($0.key) }
+        let ahead = (tiers + counted).filter { !$0.done && $0.have > 0 }
         return ahead.max { $0.share < $1.share } ?? info("feat-win.1").flatMap { $0.done ? nil : $0 }
     }
 
@@ -229,7 +308,7 @@ struct AwardsPage: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Next award").font(.system(size: 14, weight: .semibold)).foregroundStyle(.secondary)
                     Text(a.name).font(.system(size: 25, weight: .heavy)).tracking(-1)
-                    Text(a.topic.map { "\(a.left) in \(catalog.title($0).titleCased)" } ?? (a.counted ? "\(a.note.dropLast()), \(a.left) so far" : a.note))
+                    Text(a.topic.map { "\(a.left) in \(catalog.title($0).titleCased)" } ?? (a.course != nil ? "\(a.left) unit checks passed" : a.counted ? "\(a.note.dropLast()), \(a.left) so far" : a.note))
                         .font(.system(size: 15)).multilineTextAlignment(.leading)
                     if a.counted {
                         Capsule().fill(Color.primary.opacity(0.1)).frame(height: 10)
@@ -266,7 +345,7 @@ struct AwardsPage: View {
             VStack(spacing: 2) {
                 MedalView(look: a.look, share: a.share, tone: a.color).frame(maxWidth: 88)
                     .shadow(color: .black.opacity(0.13), radius: 4, y: 5).padding(.bottom, 12)
-                Text(a.name).font(.system(size: 14, weight: .bold)).tracking(-0.2).multilineTextAlignment(.center).lineLimit(2)
+                Text(a.name).font(.system(size: 14, weight: .bold)).tracking(-0.2).multilineTextAlignment(.center).lineLimit(a.course == nil ? 2 : 3)
                 Text(a.done ? "Earned" : a.topic != nil ? "\(a.need - a.have) to go" : a.counted ? a.left : "Not yet")
                     .font(.system(size: 12.5, weight: a.done ? .semibold : .regular))
                     .foregroundStyle(a.done ? AnyShapeStyle(a.color.mix(with: .primary, by: 0.38)) : AnyShapeStyle(.secondary))
@@ -300,7 +379,8 @@ struct AwardSheet: View {
                         .rotationEffect(.degrees(turning ? 360 : 0))
                         .animation(reduceMotion ? nil : .linear(duration: 26).repeatForever(autoreverses: false), value: turning)
                 }
-                MedalView(look: a.look, share: a.share, tone: a.color).frame(width: 196)
+                MedalView(look: a.look, share: a.share, tone: a.color).frame(width: a.course == nil ? 196 : 226)
+                    .modifier(Swinging(on: a.course != nil && a.done))
                     .shadow(color: .black.opacity(0.2), radius: 14, y: 14)
                     .rotation3DEffect(.degrees(reduceMotion ? 0 : lean.width), axis: (x: 0, y: 1, z: 0), perspective: 0.6)
                     .rotation3DEffect(.degrees(reduceMotion ? 0 : -lean.height), axis: (x: 1, y: 0, z: 0), perspective: 0.6)
@@ -319,18 +399,21 @@ struct AwardSheet: View {
                 Capsule().fill(Color.primary.opacity(0.1)).frame(height: 10)
                     .overlay(alignment: .leading) { GeometryReader { g in Capsule().fill(a.color).frame(width: max(10, g.size.width * a.share)) } }
                     .frame(maxWidth: 240).padding(.top, 6)
-                Text("\(a.have) of \(a.need)\(a.topic == nil ? "" : " XP")").font(.subheadline).foregroundStyle(.secondary)
+                Text("\(a.have) of \(a.need)\(a.topic != nil ? " XP" : a.course != nil ? " unit checks passed" : "")").font(.subheadline).foregroundStyle(.secondary)
             }
             Spacer(minLength: 8)
             if a.done {
                 ShareLink(item: a.topic.map { Config.publicSite.appending(path: "quiz/\($0)/") } ?? Config.publicSite,
-                          message: Text("I earned \(a.name) on Quizdash. Can you match it?")) { button("Share award", "square.and.arrow.up") }
+                          message: Text(a.course == nil ? "I earned \(a.name) on Quizdash. Can you match it?" : "I finished the \(a.name) course on Quizdash. Can you?")) { button("Share award", "square.and.arrow.up") }
             } else {
                 Button {
                     FX.play(.tap)
                     dismiss()
+                    #if !APPCLIP
+                    if let course = a.course { return router.go(.course(course)) }
+                    #endif
                     if let topic = a.topic, let quiz = catalog.quiz(topic) { router.go(.topic(quiz, size: 7, source: "award")) } else if ["friend", "party"].contains(a.look) { router.path = []; router.tab = .friends } else { router.pickTopic() }
-                } label: { button(a.topic.map { "Play \(catalog.title($0).titleCased)" } ?? (["friend", "party"].contains(a.look) ? "Play with friends" : "Pick a topic"), nil) }
+                } label: { button(a.course != nil ? (a.have > 0 ? "Carry on" : "Open the course") : a.topic.map { "Play \(catalog.title($0).titleCased)" } ?? (["friend", "party"].contains(a.look) ? "Play with friends" : "Pick a topic"), nil) }
                 .buttonStyle(PressScale())
             }
         }

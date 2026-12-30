@@ -67,6 +67,25 @@ export function nextInPath(path,progress) {
   const begun = ({unit}) => progress.checks[unit.id]||unit.steps.some(s=>progress.ideas[s.id]?.done)
   return open.find(begun)??open[0]??null
 }
+/**
+ * Where to go once a unit is finished: the next unit in order whose check isn't passed, going round to the start
+ * of the path after the last one. Nothing when every check is passed.
+ */
+export function nextUnit(path,unitId,progress) {
+  const from = path.units.findIndex(u=>u.id===unitId)+1
+  const unit = [...path.units.slice(from),...path.units.slice(0,from)].find(u=>u.id!==unitId&&!progress.checks[u.id]?.passed)
+  return unit?{unit,next:nextIn(unit,progress,wayInto(progress,path.id))}:null
+}
+/** The day a path's last unit check was passed, once every one has been. */
+export function finishedOn(units,progress) {
+  const days = units.map(id=>progress?.checks?.[id]?.passed)
+  return days.length&&days.every(Boolean)?days.sort().at(-1):null
+}
+/** What a finished course adds up to. Checks can be passed without doing the steps, so `steps` may be anything from 0. `back` is how many ideas still have a review to come. */
+export function courseTotals(path,progress) {
+  const ideas = path.units.flatMap(u=>u.steps).map(s=>progress.ideas[s.id]).filter(Boolean)
+  return {checks:path.units.length,steps:ideas.filter(i=>i.done).length,learned:ideas.filter(i=>i.learned).length,back:ideas.filter(i=>i.due&&!i.learned).length}
+}
 /** The one thing to put first on Learn: the path played last, or the first one with something left. */
 export function carryOn(index,progress) {
   const last = path => path.units.flatMap(u=>u.steps.map(s=>progress.ideas[s.id]?.at??'')).sort().at(-1)??''
@@ -78,20 +97,33 @@ export function carryOn(index,progress) {
   return null
 }
 
+/** How many days Home still suggests Learn after the last lesson, check or review. */
+export const HOME = 14
+/** Whether Home may suggest Learn at all. It needs no list of paths, so Home loads that only when this is true. */
+export const lately = ({ideas},day) => { const last = Object.values(ideas).map(i=>i.at).sort().at(-1); return !!last&&day<=later(last,HOME) }
+/** Learn's one suggestion on Home: ideas due first, then the next step of a path already begun. `path` is an id. */
+export function onHome(index,progress,day) {
+  if(!lately(progress,day)) return null
+  const due = dueOn(index,progress,day)
+  if(due.length) return {path:due[0].path,due:due.length}
+  const on = carryOn(index,progress)
+  return on?.begun?{path:on.path.id,unit:on.unit.id,next:on.next}:null
+}
+
 const run = (kind,id,queue) => ({kind,id,queue,at:0,marks:[]})
 /** The six questions of a step, in order. `step` is from its unit's file. */
 export const startStep = step => run('step',step.id,step.play.map(q=>({idea:step.id,q:q.id})))
 
 /** A question for a check or review: from the reserve if one is unused, then one only seen in the step, then the one asked longest ago. */
-function ask(step,used,random) {
+function ask(step,used,random,fits) {
   const rank = q => used.includes(q.id)?2+used.indexOf(q.id):step.reserve.includes(q)?0:1
-  return shuffled([...step.reserve,...step.play],random).sort((a,b)=>rank(a)-rank(b))[0].id
+  return shuffled([...step.reserve,...step.play].filter(fits),random).sort((a,b)=>rank(a)-rank(b))[0].id
 }
 /** `steps`: every step named in `ids`, by id. The same idea can be asked twice, never the same question. */
-function questions(ids,steps,progress,random) {
+function questions(ids,steps,progress,random,fits=()=>true) {
   const used = {}
   return ids.map(idea=>{
-    const list = used[idea] ??= [...progress.ideas[idea]?.used??[]], q = ask(steps[idea],list,random)
+    const list = used[idea] ??= [...progress.ideas[idea]?.used??[]], q = ask(steps[idea],list,random,fits)
     list.push(q)
     return {idea,q}
   })
@@ -112,8 +144,9 @@ export function planCheck(path,unitId,progress,random=Math.random) {
   for(let i=0;plan.length<CHECK-older.length;i++) plan.push(i<own.length?mixed[i]:again[i%own.length])
   return [...plan,...older]
 }
+/** A check never asks true or false: a guess is right half the time. Every step has plenty of other questions. */
 export const startCheck = (unitId,plan,steps,progress,random=Math.random) =>
-  run('check',unitId,shuffled(questions(plan,steps,progress,random),random))
+  run('check',unitId,shuffled(questions(plan,steps,progress,random,q=>q.kind!=='truefalse'),random))
 
 /** Ideas to review today, longest waiting first. Paths missing from the index, such as hidden ones, wait. */
 export const dueOn = (index,{ideas},day) => index.paths.flatMap(p=>p.units.flatMap(u=>u.steps.map(s=>({path:p.id,unit:u.id,idea:s.id}))))

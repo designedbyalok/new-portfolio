@@ -8,7 +8,7 @@ import {range,r,o,st,p,g,sh,hi,INK,BR,Y,WH} from './kit.js'
 export const pose=n=>poses[n].stages.at(-1)
 const SHIRT={red:null,green:['#2f9a55','#0b6a35','#8fd9a8'],yellow:['#f5c234','#c98f12','#ffe79a'],purple:['#9a4fd6','#5b2491','#d3a6f2'],blue:['#4aa8f0','#2270b3','#b5dcfb'],cream:['#fff1d6','#d9c096','#ffffff'],pink:['#ff8fb3','#c9507a','#ffd0de']}
 const PANTS={navy:null,grey:['#77727f','#4a4653','#aaa5b3','#5a5566','#3d3946'],green:['#2f9a55','#0b5c30','#8fd9a8','#1f7a40','#0a4a27'],brown:['#96602f','#6b3a22','#c98f5a','#7d4c28','#532c18'],white:['#f4ecdc','#c9b998','#ffffff','#d9ccb0','#b3a27e'],purple:['#7a3fb0','#4a1d78','#b98be0','#5b2491','#3a1560']}
-const HAIR={dark:null,brown:['#6b3f26','#4a2a18','#a8714a'],white:['#f1eee8','#bdb8c0','#ffffff'],black:['#2a2833','#1c1a1f','#5a5566']}
+const HAIR={dark:null,brown:['#6b3f26','#4a2a18','#a8714a'],grey:['#a7a2ae','#7a7583','#dcd8e2'],white:['#f1eee8','#bdb8c0','#ffffff'],black:['#2a2833','#1c1a1f','#5a5566']}
 const SKIN={mid:null,light:['#d99a68','#a8683d','#f5c79c','#b5784a','#8d5530'],deep:['#8a4f2e','#5f321b','#b8764c','#6f3d22','#4a2614']}
 const swap=(s,from,to)=>to?from.reduce((v,c,i)=>v.replaceAll(c,`~${i}~`),s).replace(/~(\d)~/g,(_,i)=>to[i]):s
 /** One person with their feet on `y`. `floor` is where the ground is in the pose's own units, and `extra` is drawn over them in those units. */

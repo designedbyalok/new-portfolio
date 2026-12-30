@@ -1,4 +1,5 @@
 import {test,expect} from 'bun:test'
+import {dayKey} from '../public/daily.js'
 import {library,validateEntry} from '../scripts/library'
 import {folders,grouped,info,topics} from '../public/lobby.js'
 import {existsSync,readFileSync} from 'node:fs'
@@ -58,6 +59,43 @@ test('home suggests what is new, then what you play, and never repeats a topic',
     const list=keys({profile,turns:1,today:`2026-12-${String(day).padStart(2,'0')}`})
     expect(new Set(list).size).toBe(list.length)
   }
+})
+test('home suggests Learn once a course is begun, and lets other suggestions go',async()=>{
+  const index=await Bun.file(new URL('../public/content/learn/v1/index.json',import.meta.url)).json(),ago=(n:number)=>dayKey(new Date(Date.now()-n*86400000))
+  const idea=(n:number,due:number)=>({at:ago(n),ok:ago(n),done:ago(n),missed:false,n:0,due:ago(-due)}),learnt=(ideas:any)=>({...blank().profile,learn:{ideas}})
+  const list=(profile:any,s:any={})=>picks({...blank(),learn:{index},profile,...s}),find=(profile:any)=>list(profile).find(p=>p.key==='learn')
+  // Nobody else sees a difference.
+  expect(list(blank().profile).map(p=>p.key)).toEqual(['daily','flags','mixed'])
+  expect(picks({...blank(),profile:learnt({'ai1.1':idea(1,6)})}).map(p=>p.key)).not.toContain('learn')
+  const next=find(learnt({'ai1.1':idea(1,6)}))!
+  expect(next).toMatchObject({why:'Carry on learning',name:index.paths.find((p:any)=>p.id==='ai').units[0].steps[1].title,press:'Carry on',action:'lesson:ai1.2',family:'Tech'})
+  expect(find(learnt({'ai1.1':idea(8,-1)}))).toMatchObject({why:'From what you learned',name:'1 idea to review',press:'Review',action:'recall'})
+  expect(find(learnt({'ai1.1':idea(8,-1),'ai1.2':idea(8,0)}))!.name).toBe('2 ideas to review')
+  expect(find(learnt({'ai1.1':idea(14,6)}))).toBeDefined()
+  expect(find(learnt({'ai1.1':idea(15,6)}))).toBeUndefined()
+  // A course drawn as a figure gets the yoga drawing: her head would show above the bird's.
+  expect(find(learnt({'hatha1.1':idea(1,6)}))!.art).toContain('tiles/yoga-fitness.webp')
+  const busy={...learnt({'ai1.1':idea(1,6)}),history:[{topic:'comics'},{topic:'space'}]}
+  expect(list(busy).map(p=>p.key)).toEqual(['daily','learn','comics','flags','mixed'])
+  expect(list(busy,{quiz:{score:9}}).map(p=>p.key)).toEqual(['learn','comics','space','flags','mixed'])
+  expect(list({...busy,ready:1},{turns:1}).map(p=>p.key)).toEqual(['gift','daily','turn','learn','mixed'])
+})
+test('a topic with a course leads to it, and no other topic mentions Learn',async()=>{
+  const index=await Bun.file(new URL('../public/content/learn/v1/index.json',import.meta.url)).json(),map=await Bun.file(new URL('../content/learn/topics.json',import.meta.url)).json()
+  const page=(id:string,learn:any={index},ideas:any={})=>renderToStaticMarkup(createElement(App,{s:{...blank(),view:{name:'topic',id},learn,profile:{...blank().profile,learn:{ideas}}}} as any))
+  for(const id of topics) expect([id,page(id).includes('<strong>Learn</strong>')]).toEqual([id,id in map])
+  for(const [id,to] of Object.entries<string>(map)) {
+    expect(topics).toContain(id)
+    const [kind,target]=to.split(':')
+    expect(page(id)).toContain(`href="/?${kind}=${target}"`)
+    expect((kind==='subject'?index.subjects:index.paths).some((x:any)=>x.id===target)).toBe(true)
+  }
+  expect(page('artificial-intelligence')).toContain('<small>8 units</small>')
+  expect(page('artificial-intelligence',{index},{'ai1.1':{done:'2026-12-31'}})).toContain('<small>1 of 48 steps</small>')
+  expect(page('yoga-fitness')).toContain('<small>6 courses</small>')
+  // It holds its place while loading, and goes if the course is not visible.
+  expect(page('money',{loading:true})).toContain('<strong>Learn</strong>')
+  expect(page('money',{index:{...index,paths:index.paths.filter((p:any)=>p.id!=='money')}})).not.toContain('<strong>Learn</strong>')
 })
 test('TV and movies use vertical covers and the rest are tiles',()=>{
   for(const id of topics) {

@@ -106,9 +106,11 @@ struct Question: Codable, Hashable {
     var labels: [String]?
     /// How long the question stays open, in milliseconds. Ten seconds from a server that doesn't say.
     var clock: Double?
+    /// The picture has a film, shown after the answer. Only in Learn.
+    var film: Bool?
     var seconds: Double { (clock ?? 10000) / 1000 }
 
-    enum CodingKeys: String, CodingKey { case topic, prompt, options, image, alt, kind, min, max, step, unit, labels, clock }
+    enum CodingKeys: String, CodingKey { case topic, prompt, options, image, alt, kind, min, max, step, unit, labels, clock, film }
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         topic = try c.decode(String.self, forKey: .topic)
@@ -123,6 +125,7 @@ struct Question: Codable, Hashable {
         unit = try c.decodeIfPresent(String.self, forKey: .unit)
         labels = try c.decodeIfPresent([String].self, forKey: .labels)
         clock = try c.decodeIfPresent(Double.self, forKey: .clock)
+        film = try c.decodeIfPresent(Bool.self, forKey: .film)
     }
 }
 

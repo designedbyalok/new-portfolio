@@ -64,7 +64,15 @@ test('a step plays from scene to end, asks missed questions again and moves on',
   expect(p.shown.find((s:any)=>s.stage==='scene').scene).toBeTruthy()
   expect(end).toMatchObject({stage:'end',kind:'step',count:7,end:{score:5,of:6,next:'poses1.2'}})
   expect(p.finished).toBe(1)
-  expect(p.overview()).toMatchObject({due:0,first:{path:'poses',unit:'poses1',next:'poses1.2',begun:true}})
+  expect(p.overview()).toMatchObject({due:0,first:{path:'poses',unit:'poses1',next:'poses1.2',begun:true},home:{path:'poses',unit:'poses1',next:'poses1.2'}})
+  expect(phone().overview().home).toBeUndefined()
+  expect(phone().overview().topics).toEqual(await Bun.file(join(root,'content/learn/topics.json')).json())
+})
+test('a moving drawing reaches the phone with its film, and a still one without',async()=>{
+  const pictures=async(step:string)=>{ const p=phone(); await p.play({step}); return [...new Set(p.shown.filter((s:any)=>s.question?.image).map((s:any)=>s.question.image+' '+!!s.question.film))] }
+  expect(await pictures('body2.1')).toEqual(['art/learn/body2.1.5.webp true'])
+  const still=await pictures('maths1.2')
+  expect(still.length).toBeGreaterThan(0); expect(still.filter(x=>x.endsWith('true'))).toEqual([])
 })
 test('nothing is given away before the answer, and leaving saves nothing',async()=>{
   const p=phone(); p.learn.open('{"step":"maths1.1"}'); await p.until('scene'); p.learn.next()
@@ -72,10 +80,15 @@ test('nothing is given away before the answer, and leaving saves nothing',async(
   p.learn.stop(); expect(p.finished).toBe(0); expect(p.progress).toEqual(blankLearn())
 })
 test('every visible unit has a check that plays to the end',async()=>{
-  for(const path of JSON.parse(index).paths)for(const unit of path.units) {
-    const end=await phone().play({check:unit.id})
-    expect(end).toMatchObject({stage:'end',end:{score:10,of:10,passed:true}})
+  for(const path of JSON.parse(index).paths)for(const [i,unit] of path.units.entries()) {
+    const end=await phone().play({check:unit.id}),to=path.units[(i+1)%path.units.length]
+    expect(end).toMatchObject({stage:'end',end:{score:10,of:10,passed:true,onward:{unit:to.id,title:to.title,next:to.steps[0].id}}})
   }
+})
+test('the check that finishes a course says so, once',async()=>{
+  const path=JSON.parse(index).paths.find((p:any)=>p.id==='ai'),p=phone({progress:{...blankLearn(),checks:Object.fromEntries(path.units.slice(1).map((u:any)=>[u.id,{best:9,tries:1,passed:'2026-12-01'}]))}})
+  expect((await p.play({check:'ai1'})).end.course).toEqual({id:'ai',title:'Artificial Intelligence',checks:8,steps:0,learned:0,back:expect.any(Number)})
+  expect((await p.play({check:'ai1'})).end.course).toBeUndefined()
 })
 test('without a connection: an opened unit plays, others say so, and checks and reviews use what is kept',async()=>{
   const p=phone(); await p.play({step:'poses1.1'}); await p.play({step:'poses2.1'})

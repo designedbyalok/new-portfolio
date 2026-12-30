@@ -3,6 +3,9 @@ import Observation
 
 // Async challenges: see "4. Challenges" in PROTOCOL.md.
 
+/// A unit of a Learn course, or a whole course, that a challenge is about.
+struct LessonRef: Codable, Hashable { let id: String; let path: String; let title: String }
+
 struct ChallengePlayer: Codable, Hashable {
     let seat: Int
     let name: String
@@ -21,7 +24,9 @@ struct ChallengeSummary: Codable, Identifiable, Hashable {
     struct Target: Codable, Hashable { let name: String; let avatar: Int; let you: Bool; let declined: Bool }
 
     let id: String
+    /// "mixed" when `learn` says what it is about.
     let topic: String
+    var learn: LessonRef?
     let size: Int
     let mode: String
     let createdAt: Double
@@ -32,6 +37,7 @@ struct ChallengeSummary: Codable, Identifiable, Hashable {
     let rounds: [Round]?
     var to: Target?
 
+    func title(in catalog: CatalogStore) -> String { learn?.title ?? catalog.title(topic).titleCased }
     /// Waiting for this player to answer.
     var yourTurn: Bool { state == .play || state == .join }
     var state: Status { Status(rawValue: status) ?? .closed }
@@ -81,6 +87,12 @@ struct ChallengeError: Error, Codable, LocalizedError {
 enum ChallengeAPI {
     static func create(mode: String, topic: String, size: Int, name: String, avatar: Int, difficulty: String = "climb", seen: [String] = [], to: String? = nil) async throws -> ChallengeSeat {
         var body: [String: Any] = ["mode": mode, "topic": topic, "size": size, "difficulty": difficulty, "name": name, "avatar": avatar, "seen": seen, "v": Wire.version]
+        body["to"] = to
+        return try await call("POST", "", body)
+    }
+    /// Seven questions from Learn, for the friend in `to` or for a link.
+    static func create(learn id: String, name: String, avatar: Int, seen: [String], to: String?) async throws -> ChallengeSeat {
+        var body: [String: Any] = ["mode": "friend", "learn": id, "size": 7, "name": name, "avatar": avatar, "seen": seen, "v": Wire.version]
         body["to"] = to
         return try await call("POST", "", body)
     }

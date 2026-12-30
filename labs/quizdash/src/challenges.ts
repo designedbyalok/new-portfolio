@@ -9,6 +9,7 @@ import type { Bank } from './question-bank'
 import type { Rankings } from './rankings'
 import { Friends, blockedSQL } from './friends'
 import type { Seal, Unseal } from './ids'
+import { findLesson, isLesson, lessonDeck, lessonOf, topicOf, LEARN_SIZE, type ReadUnit } from './learn-deck'
 
 export type Statement = [sql: string, ...args: unknown[]]
 export interface Db {
@@ -51,12 +52,16 @@ export class Challenges {
   /** `bank` is only needed to create challenges; each one keeps its own copy of the deck. */
   constructor(private db: Db, private bank?: Bank, private now = Date.now, private rankings?: Rankings,
     /** Names other players to clients, for challenges between friends. */
-    private ids?: { seal: Seal, unseal: Unseal }) {}
+    private ids?: { seal: Seal, unseal: Unseal },
+    /** Reads a Learn unit's file, for challenges on a unit or a course. */
+    private readUnit?: ReadUnit) {}
 
-  private async fromBank<T>(read: (bank: Bank) => Promise<T>): Promise<T> {
+  private fromBank<T>(read: (bank: Bank) => Promise<T>) { return this.from(this.bank, read) }
+  private fromLearn<T>(read: (unit: ReadUnit) => Promise<T>) { return this.from(this.readUnit, read) }
+  private async from<S, T>(source: S | undefined, read: (source: S) => Promise<T>): Promise<T> {
     try {
-      if (!this.bank) throw new Error('No question bank')
-      return await read(this.bank)
+      if (!source) throw new Error('No questions to read')
+      return await read(source)
     } catch (error) {
       console.error('Could not load questions:', error)
       throw new ChallengeError(503, 'unavailable', 'Questions are not loading right now. Please try again.')
@@ -64,9 +69,12 @@ export class Challenges {
   }
 
   async create(device: string, body: any) {
-    const { mode, topic, size } = body ?? {}
+    const { mode, size } = body ?? {}
+    // A unit or course from Learn, instead of a match topic. Only for friends: nobody is waiting on one.
+    const lesson = findLesson(body?.learn), topic = lesson ? topicOf(lesson.id) : body?.topic
     const difficulty = difficultyChoice(body?.difficulty)
-    if (!['friend', 'open'].includes(mode) || !SIZES.includes(size) || typeof topic !== 'string' ||
+    if (lesson ? mode !== 'friend' || size !== LEARN_SIZE :
+      body?.learn !== undefined || !['friend', 'open'].includes(mode) || !SIZES.includes(size) || typeof topic !== 'string' ||
       !(topic === 'mixed' || await this.fromBank(bank => bank.has(topic))))
       throw new ChallengeError(400, 'invalid', 'Choose a topic and match length.')
     const now = this.now()
@@ -97,7 +105,8 @@ export class Challenges {
     // Apps on protocol 2 and later get the new formats too.
     const kinds = Number.isInteger(body?.v) && body.v >= 2 ? ALL_KINDS : CLASSIC
     const seen = [...seenHashes(body?.seen), ...await this.asked(device)]
-    const questions: Entry[] = await this.fromBank(bank => bank.deck(topic, size, seen, kinds, difficulty))
+    const questions: Entry[] = lesson ? await this.fromLearn(read => lessonDeck(lesson, read, seen))
+      : await this.fromBank(bank => bank.deck(topic, size, seen, kinds, difficulty))
     await this.db.run('INSERT INTO challenges (id, topic, size, mode, difficulty, deck, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
       id, topic, size, mode, difficulty, JSON.stringify(questions), now, now + TTL_MS)
     await this.db.run('INSERT INTO attempts (challenge_id, seat, device, name, avatar, started_at) VALUES (?, 0, ?, ?, ?, ?)',
@@ -156,7 +165,7 @@ export class Challenges {
     if (turn >= challenge.size) {
       await this.db.run('UPDATE attempts SET turn = ?, picks = ?, sent_at = NULL, finished_at = ? WHERE challenge_id = ? AND seat = ?',
         turn, JSON.stringify(picks), now, id, attempt.seat)
-      await this.measure(questions.slice(0, challenge.size), picks)
+      await this.measure(challenge.topic, questions.slice(0, challenge.size), picks)
       await this.score(id, device, country)
       return { done: true, turn, size: challenge.size }
     }
@@ -183,12 +192,13 @@ export class Challenges {
     const done = turn + 1 >= challenge.size
     await this.db.run('UPDATE attempts SET turn = ?, picks = ?, sent_at = NULL, finished_at = ? WHERE challenge_id = ? AND seat = ?',
       turn + 1, JSON.stringify(picks), done ? now : null, id, attempt.seat)
-    if (done) { await this.measure(questions.slice(0, challenge.size), picks); await this.score(id, device, country) }
+    if (done) { await this.measure(challenge.topic, questions.slice(0, challenge.size), picks); await this.score(id, device, country) }
     return { turn, key: q.key, correct: isCorrect(q, pick), points: points(q, pick, done), time: pick?.time ?? null, done }
   }
 
-  /** Adds a finished attempt to the totals of how each question is answered. Never fails the attempt. */
-  private async measure(questions: Entry[], picks: Pick[]) {
+  /** Adds a finished attempt to the totals of how each question is answered, which are about match questions only. Never fails the attempt. */
+  private async measure(topic: string, questions: Entry[], picks: Pick[]) {
+    if (isLesson(topic)) return
     try { await recordAnswers(this.db, answersOf(questions, picks)) } catch (error) { console.error('Question stats:', error) }
   }
 
@@ -198,7 +208,8 @@ export class Challenges {
     if (!this.rankings) return
     try {
       const { challenge, attempts } = await this.load(id)
-      if (attempts.length < 2 || attempts.some(a => a.finished_at == null)) return
+      // Learn's answers are public, so it never counts for rankings.
+      if (isLesson(challenge.topic) || attempts.length < 2 || attempts.some(a => a.finished_at == null)) return
       const { changes } = await this.db.run('UPDATE challenges SET scored = 1 WHERE id = ? AND scored = 0', id)
       if (!changes) return
       const deck: Entry[] = JSON.parse(challenge.deck)
@@ -282,7 +293,8 @@ export class Challenges {
       : !other ? 'open'
       : !finished(other) ? 'waiting' : 'done'
     const summary: any = {
-      id: c.id, topic: c.topic, size: c.size, mode: c.mode, createdAt: c.created_at, expiresAt: c.expires_at, you, status,
+      // An app from before Learn challenges shows one as mixed topics. Newer ones read `learn`.
+      id: c.id, topic: isLesson(c.topic) ? 'mixed' : c.topic, learn: lessonOf(c.topic), size: c.size, mode: c.mode, createdAt: c.created_at, expiresAt: c.expires_at, you, status,
       // Sent to one friend. Only the two of them are told who.
       to: invite && (you === 0 || invite.player === device) ? { name: invite.name ?? 'Your friend', avatar: invite.avatar ?? 0, you: invite.player === device, declined: !!invite.declined } : undefined,
       players: [...attempts].sort((a, b) => a.seat - b.seat).map(a => ({

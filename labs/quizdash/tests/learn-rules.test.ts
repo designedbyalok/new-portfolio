@@ -1,5 +1,5 @@
 import {test,expect} from 'bun:test'
-import {answer,blankLearn,current,dueOn,finish,mark,nextIn,planCheck,startCheck,startReview,startStep,wayInto,CHECK} from '../public/learn.js'
+import {answer,blankLearn,current,dueOn,finish,mark,nextIn,nextUnit,onHome,planCheck,startCheck,startReview,startStep,wayInto,CHECK} from '../public/learn.js'
 import {build,drawings,source,type LearnStep,type LearnUnit} from '../scripts/learn'
 
 const {paths}=await source(),files=build(paths,paths.map(p=>p.id),await drawings())
@@ -112,6 +112,44 @@ test('a second try asks questions the first one did not, while there are any',()
   const first=startCheck('ai1',planCheck(ai,'ai1',blankLearn()),steps,blankLearn()),{progress}=after(blankLearn(),first,D,()=>false)
   const second=startCheck('ai1',planCheck(ai,'ai1',progress),steps,progress),seen=first.queue.map((q:any)=>q.q)
   expect(second.queue.some((q:any)=>seen.includes(q.q))).toBe(false)
+})
+
+test('five checks in a row on any unit, every answer missed, never ask true or false',()=>{
+  for(const path of index.paths) {
+    const all:Record<string,LearnStep>=Object.fromEntries(path.units.flatMap((u:any)=>unit(u.id).steps.map(s=>[s.id,s])))
+    const kind=Object.fromEntries(Object.values(all).flatMap(s=>[...s.play,...s.reserve].map(q=>[q.id,q.kind])))
+    let progress:any=blankLearn()
+    // One progress for the whole path, so the questions from earlier units are covered too.
+    for(const u of path.units) for(let n=1;n<=5;n++) {
+      const run=startCheck(u.id,planCheck(path,u.id,progress,seeded(n)),all,progress,seeded(n)),ids=run.queue.map((q:any)=>q.q)
+      expect([u.id,n,ids.filter((q:string)=>kind[q]==='truefalse')]).toEqual([u.id,n,[]])
+      expect(new Set(ids).size).toBe(CHECK)
+      progress=after(progress,run,D,()=>false).progress
+    }
+  }
+})
+test('a finished unit leads to the next one not passed, then round to the start, then nowhere',()=>{
+  const passed=(...n:number[])=>({...blankLearn(),checks:Object.fromEntries(n.map(i=>['ai'+i,{best:9,tries:1,passed:D}]))}) as any
+  const to=(from:number,progress:any)=>nextUnit(ai,'ai'+from,progress)
+  expect(to(1,passed(1))).toMatchObject({unit:{id:'ai2'},next:'ai2.1'})
+  // A unit begun elsewhere doesn't jump the queue, and a passed one is skipped.
+  expect(to(1,{...passed(1,2),ideas:{'ai6.1':{done:D}}})!.unit.id).toBe('ai3')
+  expect(to(8,passed(1,3,8))!.unit.id).toBe('ai2')
+  expect(to(2,{...passed(2),ideas:Object.fromEntries(ai.units[2].steps.map((s:any)=>[s.id,{done:D}]))})).toMatchObject({unit:{id:'ai3'},next:'check'})
+  expect(to(2,{...passed(2),ways:{ai:{id:'test',at:1}}})!.next).toBe('check')
+  expect(to(4,passed(1,2,3,4,5,6,7,8))).toBeNull()
+})
+
+test('Home suggests a review, then the next step, and stops after 14 days',()=>{
+  const idea=(at:string,due='2027-06-01')=>({at,ok:at,done:at,missed:false,n:0,due}),on=(ideas:any,day:string,checks:any={})=>onHome(index,{...blankLearn(),ideas,checks} as any,day)
+  expect(onHome(index,blankLearn() as any,D)).toBeNull()
+  expect(on({'ai1.1':idea('2026-12-01')},'2026-12-02')).toEqual({path:'ai',unit:'ai1',next:'ai1.2'})
+  expect(on({'ai1.1':idea('2026-12-01','2026-12-08'),'logic1.1':idea('2026-12-02','2026-12-09')},'2026-12-10')).toEqual({path:'ai',due:2})
+  expect(on({'ai1.1':idea('2026-12-01')},'2026-12-15')).not.toBeNull()
+  expect(on({'ai1.1':idea('2026-12-01','2026-12-08')},'2026-12-16')).toBeNull()
+  // With every step and check of the only course begun finished, there is nothing to carry on with.
+  const all=Object.fromEntries(ai.units.flatMap((u:any)=>u.steps.map((s:any)=>[s.id,idea('2026-12-01')]))),checks=Object.fromEntries(ai.units.map((u:any)=>[u.id,{best:9,tries:1,passed:'2026-12-01'}]))
+  expect(on(all,'2026-12-02',checks)).toBeNull()
 })
 
 test('reviews list what is due, longest waiting first, and skip hidden paths',()=>{

@@ -14,7 +14,12 @@ struct ChallengeView: View {
 
     private var inQuestion: Bool { model.map { [.question, .reveal].contains($0.stage) } ?? false }
 
-    private var paint: Paint { model?.isDaily == true ? .of("Daily") : (model?.topic).flatMap(catalog.quiz).map { Paint.of($0) } ?? .of("Mixed") }
+    private var paint: Paint {
+        #if !APPCLIP
+        if let learn = model?.learn { return LearnLook.of(learn.path).paint }
+        #endif
+        return model?.isDaily == true ? .of("Daily") : (model?.topic).flatMap(catalog.quiz).map { Paint.of($0) } ?? .of("Mixed")
+    }
 
     var body: some View {
         GeometryReader { proxy in
@@ -59,7 +64,7 @@ struct ChallengeView: View {
         .background {
             // The Daily Quiz opens on a walk outdoors, until the first question.
             if let model, model.isDaily, [.loading, .intro, .countdown].contains(model.stage) { DailyWalk(stage: model.stage).transition(.opacity) }
-            else { GameScene(colour: paint.bg, hills: model?.stage != .finished) }
+            else { GameScene(colour: paint.bg, hills: model?.stage != .finished, place: model?.stage == .intro ? .letter : model?.stage == .countdown ? .start : nil) }
         }
         .arena(paint)
         .gameStatusBarHidden()
@@ -105,8 +110,8 @@ private struct Stage: View {
             case .countdown where !model.isDaily:
                 VStack(spacing: Theme.l) {
                     Spacer()
-                    TopicSquare(topic: model.topic, size: 96)
-                    Text("\(catalog.title(model.topic).titleCased) · \(model.size) questions").font(.headline)
+                    ChallengeSquare(topic: model.topic, learn: model.learn, size: 96)
+                    Text("\(model.learn?.title ?? catalog.title(model.topic).titleCased) · \(model.size) questions").font(.headline)
                     CountdownNumber(deadline: model.deadline)
                         .foregroundStyle(Color(hex: "#15141a")).frame(width: 104, height: 104).background(.white, in: .card(34))
                     Spacer()
@@ -143,16 +148,17 @@ private struct Intro: View {
         let invited = summary?.you != 0
         VStack(spacing: Theme.l) {
             Spacer()
+            Spacer()
             AvatarView(index: (invited ? summary?.creator?.avatar : summary?.me?.avatar) ?? 0, size: 116).overlay(Circle().strokeBorder(.white, lineWidth: 5))
             VStack(spacing: Theme.s) {
                 Text(invited ? "\(summary?.creator?.name ?? "A friend") challenged you" : "Your challenge")
                     .font(.system(size: 34, weight: .black)).tracking(-1.2)
-                Text("\(catalog.title(model.topic).titleCased) · \(model.size) questions")
+                Text("\(model.learn?.title ?? catalog.title(model.topic).titleCased) · \(model.size) questions")
                     .font(.headline)
             }
             Text("You get the same questions. Quicker correct answers score more, and the last one counts double.")
                 .font(.body).opacity(0.85)
-            Spacer()
+            Spacer().frame(maxHeight: Theme.m)
             switch summary?.state {
             case .join, .play:
                 PrimaryButton(title: summary?.state == .play ? "Continue" : "Play", systemImage: "play.fill") {
@@ -181,7 +187,7 @@ private struct Play: View {
     let question: Question
 
     var body: some View {
-        QuestionStage(question: question, caption: "Question \(turn.turn + 1) of \(turn.size)", quiz: catalog.quiz(question.topic), double: turn.turn == turn.size - 1,
+        QuestionStage(question: question, caption: (model.learn.map { "\($0.title) · " } ?? "") + "Question \(turn.turn + 1) of \(turn.size)", quiz: catalog.quiz(question.topic), double: turn.turn == turn.size - 1,
                       enabled: model.stage == .question, chosen: model.picked,
                       reveal: model.stage == .reveal ? model.answer?.key : nil,
                       note: AnyView(verdict)) { model.submit($0) }
@@ -227,6 +233,10 @@ private struct Finished: View {
         guard let you = summary.you else { return 0 }
         return (summary.rounds ?? []).reduce(0) { $0 + ($1.points?[you] ?? 0) }
     }
+    private var allRight: Bool {
+        guard let you = summary.you, let rounds = summary.rounds, !rounds.isEmpty else { return false }
+        return rounds.allSatisfy { $0.isCorrect($0.pick(you)) }
+    }
     private var headline: String {
         guard let over else { return "\(mine) points" }
         return over.mine > over.theirs ? "You win!" : over.mine < over.theirs ? "You lost" : "It’s a draw"
@@ -271,7 +281,7 @@ private struct Finished: View {
             Group {
                 if unsent {
                     ShareLink(item: summary.shareURL,
-                              message: Text("I challenge you to \(summary.size) \(catalog.title(summary.topic)) questions on Quizdash. Can you beat me?")) {
+                              message: Text("I challenge you to \(summary.size) \(summary.learn?.title ?? catalog.title(summary.topic)) questions on Quizdash. Can you beat me?")) {
                         Label("Send challenge", systemImage: "paperplane.fill")
                     }
                     .prominentCapsule()
@@ -279,7 +289,7 @@ private struct Finished: View {
             }
             .padding(.bottom, Theme.xs)
         }
-        .onHill(birdHeight: 220)
+        .onHill(birdHeight: 220, place: .after(over.map { $0.mine - $0.theirs } ?? (allRight ? 1 : 0)))
         .overlay { if let over, over.mine > over.theirs { Confetti().ignoresSafeArea() } }
         .onAppear {
             act = over.map { $0.mine > $0.theirs ? BirdAct(turn: 1, mood: "happy", move: "dance") : $0.mine < $0.theirs ? BirdAct(turn: 1, mood: "sad", move: nil) : BirdAct(turn: 1, mood: "wry", move: nil) }

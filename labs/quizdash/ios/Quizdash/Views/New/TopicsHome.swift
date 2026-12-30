@@ -80,8 +80,10 @@ extension TopicGroup {
     private static func rank(_ title: String) -> Int { categoryOrder.firstIndex(of: title) ?? categoryOrder.count }
 }
 
-/// Every category as a card. Search is the round button beside the tabs.
+/// Search, then every category as a card.
 struct TopicsHome: View {
+    /// Opens search, whose own field sits above the keyboard.
+    let search: () -> Void
     @Environment(CatalogStore.self) private var catalog
     @Environment(ProfileStore.self) private var profile
     @Environment(Router.self) private var router
@@ -93,6 +95,20 @@ struct TopicsHome: View {
                 Text("Topics")
                     .font(.system(size: 44, weight: .black)).tracking(-1.5)
                     .accessibilityAddTraits(.isHeader)
+                Button { FX.play(.open); search() } label: {
+                    HStack(spacing: 10) {
+                        Image(systemName: "magnifyingglass").font(.system(size: 18, weight: .bold)).accessibilityHidden(true)
+                        Text("Search \(catalog.quizzes.count) topics").font(.system(size: 18, weight: .semibold)).lineLimit(1)
+                        Spacer(minLength: 0)
+                    }
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 20)
+                    .frame(minHeight: 56)
+                    .background(.primary.opacity(0.07), in: .capsule)
+                    .contentShape(.capsule)
+                }
+                .buttonStyle(PressScale())
+                .accessibilityLabel("Search topics")
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 12) {
                     ForEach(TopicGroup.ordered(catalog.quizzes)) { card($0) }
                     if !saved.isEmpty { card(TopicGroup(id: "saved", title: "Saved", subtitle: "", quizzes: saved, wide: [])) }

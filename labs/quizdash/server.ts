@@ -48,7 +48,8 @@ export function serve(port = Number(process.env.PORT || 3220), secret = process.
   }, answers => {
     recordAnswers(db, answers).catch(error => console.error('Question stats:', error))
   })
-  const challenges = new Challenges(db, bank, Date.now, rankings, ids)
+  const challenges = new Challenges(db, bank, Date.now, rankings, ids,
+    id => Bun.file(new URL(`./public/content/learn/v1/${id}.json`, import.meta.url)).json())
   const daily = new DailyQuiz(db, bank, rankings)
   const learn = new LearnSync(db)
   const accounts = new Accounts(db, secret, undefined, undefined, device => recall.forget(device))

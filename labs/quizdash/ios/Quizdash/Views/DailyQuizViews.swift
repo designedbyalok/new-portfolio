@@ -86,7 +86,7 @@ struct DailyFinished: View {
             }
             .padding(.bottom, Theme.xs)
         }
-        .onHill(birdHeight: 230)
+        .onHill(birdHeight: 230, place: .after((summary.correct ?? 0) * 5 >= summary.size * 4 ? 1 : good ? 0 : -1))
         .onAppear { act = BirdAct(turn: 1, mood: good ? "happy" : "neutral", move: good ? "wave" : nil) }
     }
 }

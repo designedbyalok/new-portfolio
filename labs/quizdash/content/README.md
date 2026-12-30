@@ -53,9 +53,9 @@ For a partial release, retain the private review files. See the 2026-12-22 batch
 `learn/library.json` holds every Learn path. To update it, replace the file with a newer library and run `bun run build:learn`. The script checks all paths, then writes one file per unit to `public/content/learn/v1/`, with an `index.json` that lists them. The number of paths is not fixed anywhere in code.
 
 - **Visible paths:** `learn/visible.json` lists the paths to publish, in the order to show them. The rest are checked but never written to `public/`. Add a path there once its facts are reviewed.
-- **Subjects:** `learn/subjects.json` groups the paths, so Yoga holds Yoga Basics, Name That Pose, Hatha Yoga, and Texts and Philosophy. Each course has a level and a line about it. A course that isn't visible yet shows as Coming soon and can't be opened. A visible path missing from the file gets a subject of its own.
+- **Subjects:** `learn/subjects.json` groups the paths, so Yoga holds Yoga Basics, Name That Pose, Hatha Yoga, Texts and Philosophy, Body, Mind and Food, and Health, Teaching and Research. Each course has a level and a line about it. A course that isn't visible yet shows as Coming soon and can't be opened. A visible path missing from the file gets a subject of its own. A course's `title` replaces the one in the library, as Personal Finance does for Money Basics. A subject's `note` is the small print at the foot of its courses, such as "It is not medical advice".
 - **Answers are public:** Learn has no clock, opponents or rankings, so its answers may sit in `public/`. This applies to nothing else.
-- **Pictures:** Name That Pose uses `public/art/yoga-poses/001.webp` to `060.webp`. Every other picture is drawn in code in `crayons/learn/`, one file for each course, under its question id. The words and numbers in a drawing must match the question's `picture` text exactly, since players hear that text as the image description, and the drawing must not give away the answer. After a change run `bun scripts/drawings.ts` (add ids to export only those), then `bun scripts/art.ts`, `bun run build:learn`, `bun scripts/ios-learn.ts` and `bun scripts/site.ts`. The question returns once `public/art/learn/<question id>.webp` exists; until then a reserve question takes its place. All seven of these courses are fully drawn, including the hidden ones. `props.js` holds things used in more than one picture, and `people.js` draws people with the same body as the pose drawings.
+- **Pictures:** Name That Pose uses `public/art/yoga-poses/001.webp` to `060.webp`. Every other picture is drawn in code in `crayons/learn/`, one file for each course, under its question id. The words and numbers in a drawing must match the question's `picture` text exactly, since players hear that text as the image description, and the drawing must not give away the answer. After a change run `bun scripts/drawings.ts` (add ids to export only those), then `bun scripts/art.ts`, `bun run build:learn`, `bun scripts/ios-learn.ts` and `bun scripts/site.ts`. The question returns once `public/art/learn/<question id>.webp` exists; until then a reserve question takes its place. Every course is fully drawn. A drawing may be a function of time, from 0 (the still picture) to 1 (back to the still picture). Its film is saved in `public/art/learn/form/`, and both apps play it twice, only after the answer. Give new drawings the detail of the real thing and one movement with a reason. `props.js` holds things used in more than one picture, and `people.js` draws people with the same body as the pose drawings.
 - **Yoga poses:** drawings must be detailed and accurate: study detailed images of each pose first, and check hands, feet, joints and balance against them. How they are made is below.
 - **Ids:** tell questions apart by `id`. Never reuse or change one, because players' progress refers to it.
 
@@ -64,8 +64,12 @@ For a partial release, retain the private review files. See the 2026-12-22 batch
 `public/learn.js` holds the rules and `tests/learn-rules.test.ts` checks each one. An idea is what one step teaches.
 
 - **Step:** six questions in order, then each missed one once more at the end. Only first tries count. Two or more wrong makes the idea missed. Leaving early saves nothing.
-- **Unit check:** eight questions from the unit and two from other units the player has begun, or ten from the unit if there are none. Every step is asked once before missed ideas get a second question. Eight right passes, and a pass is never lost.
+- **Unit check:** eight questions from the unit and two from other units the player has begun, or ten from the unit if there are none. Every step is asked once before missed ideas get a second question. Eight right passes, and a pass is never lost. True or false questions are never used, since a guess is right half the time.
+- **Next unit:** a passed check leads to the next unit in order whose check isn't passed, then round to the start of the course.
 - **Reviews:** a missed idea returns after 1, 3, 7 and 21 days, one that was right after 7 and 21. Each gap runs from the day of the last review. A miss starts the short gaps again.
+- **Challenges:** `bun run build:learn` also writes `content/learn/units.json`, the names the server uses for a challenge on a unit or course. `src/learn-deck.ts` picks the seven questions.
+- **On a topic's page:** `content/learn/topics.json` says which match topics lead to a course (`path:`) or a subject (`subject:`). A course that isn't visible shows nothing.
+- **On Home:** one suggestion for someone who has begun a course: ideas to review first, then the next step. It goes away after 14 days without a lesson, and Home then has no more than five suggestions with it.
 - **Learned:** right once, then right again on a later day, in a step, check or review. A learned idea stays learned, but still returns if it is missed.
 - **Questions:** checks and reviews use the reserve first, then the step's own questions, then whichever was asked longest ago.
 - **Ways in:** New to This shows the scene and Know the Basics skips it. Test Me opens with the unit check, then only the steps it showed were missed.
@@ -81,9 +85,31 @@ The match topic Name That Pose (`live/yoga-poses.json`, in Lifestyle) uses the s
 
 `web/learn.jsx` draws them, `web/lesson.js` plays one run and `public/app.js` opens and saves it. The addresses are
 `/?view=learn`, `/?subject=yoga`, `/?path=poses` and `/?unit=poses1`, which opens the path's map at that unit. A subject with one course opens its map directly. Each path keeps its own way in (New to This, Know the Basics, Test Me).
-A new path needs no code: it appears once it is in `visible.json`. Give it colours, a drawing and a picture for each unit in `looks` in `web/learn.jsx`, and in `LearnLook` in the iPhone app. Then run `bun scripts/ios-learn.ts`, which gives the iPhone app the new list.
+A new path needs no code: it appears once it is in `visible.json`. Give it colours, a drawing and a picture for each unit (a topic's drawing, or a pose listed in `cut` in `scripts/poses.ts`) in `looks` in `web/learn.jsx`, and in `LearnLook` in the iPhone app. Then run `bun scripts/ios-learn.ts`, which gives the iPhone app the new list.
 A finished run counts for the days in a row and earns no XP.
+
+Passing the last unit check of a course ends on Course finished and gives its medal, kept in `earned` as `course-<id>.1`. It earns no XP. The rule is `courseProgress` and `giveCourses` in
+`public/awards.js`, and `CourseAward` on iPhone. The medals are drawn in `crayons/detailed/medals.js`: a new course needs an entry in `looks` there, then `bun scripts/medals.ts`, `bun scripts/art.ts`,
+`bun run build:learn` (which also writes `learn/courses.json`), `bun scripts/ios-learn.ts` and `bun scripts/site.ts`.
 
 Progress is saved in the browser first. For signed-in players `web/learn-sync.js` then shares it with the account through
 `src/learn-sync.ts` and the `learn` table, one row per player and path. Merging is in `public/learn.js`: the last day an idea was asked decides,
 a miss wins a tie, and nothing learned, done or passed is lost. Ids must nest (`maths`, `maths1`, `maths1.2`, `maths1.2.3`), because saved progress finds its path from the id.
+
+## Backgrounds behind results, invitations and countdowns
+
+`crayons/backdrops/art.js` draws them and `bun scripts/backdrops.ts [name ...]` renders them with Blender for the web and the iPhone app; then run `bun scripts/art.ts` and `bun scripts/site.ts`.
+They are simple, hazy pastel crayon with no outlines, in greys that become lighter or darker shades of whatever colour the page is.
+
+| Scene | Where |
+|---|---|
+| `fair` | a win, or a high score |
+| `kites` | a draw, a middling score, or a challenge just sent |
+| `dusk` | a loss, or a low score |
+| `summit` | the end of a Learn step or unit check |
+| `beams`, `curtain`, `valance` | Course finished |
+| `letter` | someone challenged you, and waiting for a friend to join |
+| `start`, `gate` | countdowns; `gate` has no word, for Solo, where the bird stands in front of it |
+| `lights` | the party lobby and party result |
+
+Web: `Scenery`, `Footing` and `Theatre` in `web/ui.jsx`. iPhone: `Setting` in `Scenery.swift`.

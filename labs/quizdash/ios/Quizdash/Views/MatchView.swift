@@ -66,7 +66,7 @@ struct MatchView: View {
             if let state = game.state, state.isBout {
                 Color(hex: "#121116").ignoresSafeArea()
             } else {
-                GameScene(colour: paint.bg, hills: game.state?.isParty == true || game.state?.phase != .end)
+                GameScene(colour: paint.bg, hills: game.state?.isParty == true || game.state?.phase != .end, place: place)
             }
         }
         .modifier(GameColours(paint: game.state?.isBout == true ? nil : paint))
@@ -104,6 +104,12 @@ struct MatchView: View {
 
     /// The topic's colour. A mixed match keeps its own, so the ground doesn't change with every question.
     private var paint: Paint { game.state.flatMap { catalog.quiz($0.topic) }.map { Paint.of($0) } ?? Paint.of("Mixed") }
+    /// Questions keep a plain page, so nothing competes with them.
+    private var place: Setting? {
+        guard let state = game.state, !inQuestion else { return nil }
+        if state.isParty { return .lights }
+        return state.phase == .waiting ? .letter : state.phase == .ready ? (state.isSolo ? .gate : .start) : nil
+    }
     private var inQuestion: Bool { game.state.map { [.play, .reveal].contains($0.phase) } ?? false }
     /// Solo can switch its clock off.
     private var timed: Bool { game.state?.solo?.timed != false }
@@ -380,7 +386,7 @@ struct QuestionStage: View {
                     .accessibilityAddTraits(.isHeader)
             }
             if let image = question.image {
-                QuestionImage(path: image, alt: question.alt, maxWidth: 300, maxHeight: LearnFiles.film(image) == nil ? 190 : 198, play: reveal != nil).frame(maxWidth: .infinity)
+                QuestionImage(path: image, alt: question.alt, maxWidth: 300, maxHeight: LearnFiles.isPose(image) ? 198 : 190, film: question.film == true, play: reveal != nil).frame(maxWidth: .infinity)
                 Spacer(minLength: 0)
             } else if art, let quiz {
                 TileArt(name: quiz.id, whole: true).frame(maxWidth: .infinity, maxHeight: 190).frame(maxHeight: .infinity)
@@ -511,7 +517,7 @@ private struct ResultView: View {
         .scrollIndicators(.hidden)
         .scrollBounceBehavior(.basedOnSize)
         .floatingBar { ResultActions(state: state) }
-        .onHill(birdHeight: 230)
+        .onHill(birdHeight: 230, place: .after(mine - theirs))
         .overlay { if mine > theirs { Confetti().ignoresSafeArea() } }
         .onAppear {
             act = mine > theirs ? BirdAct(turn: 1, mood: "happy", move: "dance") : mine < theirs ? BirdAct(turn: 1, mood: "sad", move: nil) : BirdAct(turn: 1, mood: "wow", move: "wave")

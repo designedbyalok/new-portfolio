@@ -6,11 +6,11 @@ import {api} from './session.js'
 
 export const listChallenges = () => api('GET','challenges')
 
-/** Plays one challenge alone against the clock. `launch` is {id} to open one, {mode,topic,size,difficulty,to} to start one, where `to` is a friend's pid, or {daily:true} for the Daily Quiz. */
+/** Plays one challenge alone against the clock. `launch` is {id} to open one, {mode,topic,size,difficulty,to} to start one, with `learn` ({id,path,title}) instead of a topic for a unit or course, where `to` is a friend's pid, or {daily:true} for the Daily Quiz. */
 export function createDuel(launch,{name,avatar,seen,sound,award,change}) {
   const {daily}=launch
   const at=path=>daily?'daily'+path:'challenges/'+id+path
-  const s={daily,stage:'loading',topic:launch.topic??'mixed',size:launch.size??7,marks:[],deadline:0}
+  const s={daily,stage:'loading',topic:launch.topic??'mixed',learn:launch.learn,size:launch.size??7,marks:[],deadline:0}
   let id=launch.id,gone=false
   const timers=new Set()
   const later=(fn,ms)=>{const t=setTimeout(()=>{timers.delete(t);if(!gone)fn()},ms);timers.add(t)}
@@ -52,7 +52,7 @@ export function createDuel(launch,{name,avatar,seen,sound,award,change}) {
       set({stage:'finished',summary})
       return sound('end')
     }
-    if(summary.rounds&&summary.you!=null)award(id,summary.rounds.map(q=>({topic:q.topic,hash:questionHash(q),correct:correct(q,summary.you)})))
+    if(summary.rounds&&summary.you!=null)award(id,summary.rounds.map(q=>({topic:q.topic,hash:questionHash(q),correct:correct(q,summary.you)})),!!summary.learn)
     set({stage:'finished',summary})
     const [mine,theirs]=[summary.you,1-summary.you].map(seat=>summary.players.find(p=>p.seat===seat)?.score)
     sound(summary.status==='done'&&mine>theirs?'win':'end')
@@ -64,13 +64,13 @@ export function createDuel(launch,{name,avatar,seen,sound,award,change}) {
       return summary.status==='done'?finish():set({stage:'intro'})
     }
     if(!id) {
-      const {mode,topic,size,difficulty,to}=launch
-      id=(await api('POST','challenges',{mode,topic,size,difficulty,name,avatar,seen,to,v:4})).id
+      const {mode,topic,size,difficulty,to,learn}=launch
+      id=(await api('POST','challenges',{mode,topic,learn:learn?.id,size,difficulty,name,avatar,seen,to,v:4})).id
       set({summary:await api('GET',at(''))})
       return countdown()
     }
     const summary=await api('GET',at(''))
-    set({summary,topic:summary.topic,size:summary.size})
+    set({summary,topic:summary.topic,learn:summary.learn,size:summary.size})
     if(['join','play','closed','expired'].includes(summary.status))set({stage:'intro'})
     else await finish()
   })

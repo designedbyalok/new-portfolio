@@ -5,17 +5,19 @@ import {start as startViews,mount,clear} from '../web/mount.jsx'
 import {blank,birdOn,bouting,inMatch,tint} from '../web/app.jsx'
 import {dressBird} from '../web/live-bird.jsx'
 import {picks} from '../web/home.jsx'
+import {taught} from '../web/learn.jsx'
 import {paint,palette} from '../web/shapes.js'
 import {backdrop} from '../web/bird-art.js'
-import {tiers,feats,giveFeats} from './awards.js'
+import {tiers,feats,giveFeats,giveCourses} from './awards.js'
+import courses from '../content/learn/courses.json'
 import {user,restore,authenticate,logout,push} from '../web/sync.js'
 import {asset,info,topics,groups,title,titled,icon,esc,btn,control,tone,AVATARS} from './lobby.js'
 import {characters,dyes,looks,MASCOTS,pack,progressTo,recolor,unlocked,unpack} from './looks.js'
 import {categoryOf} from '../web/dress.jsx'
 import {unlock,chime} from './audio.js'
 import {reactions} from './reactions.js'
-import {read,save,record,award,attend,seenFor,headToHead} from './progress.js'
-import {blankLearn,chooseWay,mergeLearn,sameProgress} from './learn.js'
+import {read,save,record,award,attend,attendOnce,seenFor,headToHead} from './progress.js'
+import {blankLearn,chooseWay,lately,mergeLearn,sameProgress} from './learn.js'
 import {syncLearn} from '../web/learn-sync.js'
 import {addRecent} from './search.js'
 import {createLesson,loadIndex,findPath,findSubject,subjectOf,findUnit} from '../web/lesson.js'
@@ -116,6 +118,8 @@ function show(view,{scroll=0,rows:along=[],swiped,depth:to}={}) {
   if(['friends','profile'].includes(view.name)) loadLeaders()
   if(view.name==='player') loadPerson(view)
   if(learnViews.includes(view.name)) loadLearn()
+  if(view.name==='home') loadHomeLearn()
+  if(view.name==='topic' && taught(view.id)) loadPaths()
   if(view.name==='home') { S.quiz = quizToday(); S.today = quizDay(); S.way = 0 }
   // Going in, the new screen's picture travels. Coming back out, the old one's does.
   const inner = inward?view:from, moved = !swiped && from.name!==view.name, key = inner.id?inner.name+':'+inner.id:inner.name, next = ()=>{ change(); land(from) }
@@ -614,9 +618,10 @@ function startDuel(launch) {
   S.shield = null
   duel = createDuel(launch,{
     name:displayName(), avatar:S.profile.avatar, sound,
-    seen:launch.topic ? seenFor(S.profile,launch.topic) : undefined,
-    award(id,results) {
+    seen:launch.learn ? launch.seen : launch.topic ? seenFor(S.profile,launch.topic) : undefined,
+    award(id,results,learn) {
       S.profile = read()
+      if(learn) { attendOnce(S.profile,id); persist(); setTimeout(()=>loadFriends(false),1200); return }
       const topic = results.every(q=>q.topic===results[0].topic) ? results[0]?.topic : null
       const {items,goals,shield} = earning(()=>award(S.profile,id,results),{marks:results.map(q=>q.correct),topic,last:results.at(-1)?.topic})
       S.goals = goals
@@ -639,14 +644,19 @@ const shareLearn = () => syncLearn(learned,progress=>{
   const now = mergeLearn(S.profile.learn,progress)
   if(sameProgress(now,learned())) return
   S.profile = {...S.profile,learn:now}
-  save(S.profile)
+  const held = Object.keys(S.profile.earned??{}).length
+  giveCourses(S.profile,courses)
+  if(Object.keys(S.profile.earned??{}).length>held) persist()
+  else save(S.profile)
   draw()
 })
 const learning = () => learnViews.includes(S.view.name)
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden && learning() && !inMatch(S)) shareLearn() })
 /** The list of paths, once a visit. */
-async function loadLearn() {
-  shareLearn()
+function loadLearn() { shareLearn(); return loadPaths() }
+/** Home needs the list only for someone who has been learning, so it stays quick for everyone else. */
+function loadHomeLearn() { if(lately(learned(),dayKey())) loadPaths() }
+async function loadPaths() {
   if(S.learn.index || S.learn.loading) return
   S.learn = {loading:true}
   try { S.learn = {index:await loadIndex()} } catch { S.learn = {failed:true} }
@@ -660,6 +670,7 @@ function startLesson(launch) {
     save(progress) {
       S.profile = read()
       S.profile.learn = progress
+      giveCourses(S.profile,courses)
       attend(S.profile)
       persist()
       shareLearn()
@@ -799,6 +810,11 @@ const actions = {
     if(!inMatch(S)) return open()
     // Leaving the match steps back in history first.
     addEventListener('popstate',()=>setTimeout(open),{once:true})
+    leave()
+  },
+  /** From a finished course to Learn. */
+  subjects() {
+    addEventListener('popstate',()=>setTimeout(()=>go({name:'learn'})),{once:true})
     leave()
   },
   dress:part=>actions.bird(part),
@@ -956,11 +972,20 @@ const actions = {
     modal('Who do you want to challenge?','<div id="challengeBox"></div>')
     mount('#challengeBox','ChallengeWho',{friends:S.social.friends,start(friend) { sheet.close(); start(friend) }})
   },
+  /** Sends a friend seven questions from a Learn unit, or from a whole course. */
+  dare(id) {
+    const {index} = S.learn, at = findUnit(index,id), path = at?.path??findPath(index,id)
+    const learn = {id,path:path.id,title:(at?.unit??path).title}, seen = S.lesson?.asked
+    const start = friend => restart(()=>startDuel({mode:'friend',learn,size:7,seen,to:friend?.pid}))
+    if(!S.social?.friends.length) return start()
+    modal('Who do you want to challenge?','<div id="challengeBox"></div>')
+    mount('#challengeBox','ChallengeWho',{friends:S.social.friends,start(friend) { sheet.close(); start(friend) }})
+  },
   openChallenge:id=>startDuel({id}),
   playChallenge:()=>duel.play(),
   shareChallenge() {
-    const {topic} = S.duel
-    share(`Beat my score in ${title(topic)} on Quizdash. Same questions, same clock.`,gameURL(topic,{challenge:duel.id}),title(topic)+' · Quizdash')
+    const {topic,learn} = S.duel, name = learn?.title??title(topic)
+    share(`Beat my score in ${name} on Quizdash. Same questions, same clock.`,gameURL(topic,{challenge:duel.id}),name+' · Quizdash')
   },
   reloadChallenges() { S.challenges=undefined; draw(); loadChallenges() },
 
@@ -990,6 +1015,8 @@ const actions = {
   },
   shareAward(id) {
     const [topic,n] = id.split('.')
+    const course = courses.find(c=>'course-'+c.id===topic)
+    if(course) return share('I finished the '+course.title+' course on Quizdash. Can you?',gameURL('mixed',{}))
     const feat = feats.find(f=>'feat-'+f.id===topic)
     if(feat) return share('I won '+titled(feat.name)+' on Quizdash. Can you match it?',gameURL('mixed',{}))
     share('I earned '+titled(tiers.find(t=>t.xp===+n).name)+' in '+title(topic)+' on Quizdash. Can you match it?',gameURL(topic,{play:1}))
@@ -1112,6 +1139,8 @@ startViews(root,submit,set=>{
     if(S.view.name==='rankings') loadBoard()
     if(S.view.name==='player') loadPerson(S.view)
     if(learnViews.includes(S.view.name)) loadLearn()
+    if(S.view.name==='home') loadHomeLearn()
+    if(S.view.name==='topic' && taught(S.view.id)) loadPaths()
     loadFriends()
     if(room) join(room,S.view.name==='topic'?S.view.id:params.has('n')?'mixed':'',S.size,params.has('party'))
     else if(/^[\w-]{4,64}$/.test(invited??'')) startDuel({id:invited})
@@ -1124,6 +1153,7 @@ restore(authResult==='success'?S.profile:null).then(profile=>{
   S.profile = profile
   if(authResult==='success') { persist(); toast('Progress synced') }
   if(authResult==='success' || learning()) shareLearn()
+  if(S.view.name==='home') loadHomeLearn()
   draw()
   // The page may have asked as a guest first.
   loadFriends()

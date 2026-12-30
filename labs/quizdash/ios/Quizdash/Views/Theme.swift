@@ -182,7 +182,9 @@ struct QuestionImage: View {
     let alt: String?
     var maxWidth: CGFloat = 320
     var maxHeight: CGFloat = 190
-    /// A yoga pose shows once how it forms when this turns true, which is after the answer.
+    /// This drawing has a film, as every yoga pose does.
+    var film = false
+    /// The film plays when this turns true, which is after the answer.
     var play = false
     @State private var image: UIImage?
     @State private var frame: UIImage?
@@ -192,7 +194,7 @@ struct QuestionImage: View {
         Group {
             if let image = image ?? ImagePipeline.shared.cached(path) {
                 // A pose has no background of its own, so it needs no frame.
-                let fit = fitted(image.size), pose = LearnFiles.film(path) != nil
+                let fit = fitted(image.size), pose = LearnFiles.isPose(path)
                 Image(uiImage: image)
                     .resizable()
                     .frame(width: fit.width, height: fit.height)
@@ -214,14 +216,15 @@ struct QuestionImage: View {
         .task(id: play) { if play && !reduceMotion { await form() } else { frame = nil } }
     }
 
-    /// The film is one tall picture, a frame under another, each three quarters as high as it is wide.
-    /// It unwinds quickly from the finished pose, then forms it step by step. The same as web/pose.jsx.
+    /// The film is one tall picture, a frame under another. The same as web/pose.jsx.
+    /// A pose unwinds quickly, then forms step by step. A drawing goes round twice.
     private func form() async {
-        guard let film = LearnFiles.film(path), let strip = await ImagePipeline.shared.image(film)?.cgImage else { return }
-        let height = strip.width * 3 / 4, count = height > 0 ? strip.height / height : 0
+        guard let film = LearnFiles.film(path, drawing: film), let strip = await ImagePipeline.shared.image(film)?.cgImage else { return }
+        let pose = LearnFiles.isPose(path), height = pose ? strip.width * 3 / 4 : strip.width * 2 / 3, count = height > 0 ? strip.height / height : 0
         guard count > 1 else { return }
-        let back = stride(from: 0, to: count, by: 3).reversed()
-        for (i, wait) in back.map({ ($0, 70) }) + (0..<count).map({ ($0, 120) }) {
+        let once = (0..<count).map { ($0, 120) }
+        let first = pose ? stride(from: 0, to: count, by: 3).reversed().map { ($0, 70) } : once
+        for (i, wait) in first + once {
             guard !Task.isCancelled, let part = strip.cropping(to: CGRect(x: 0, y: i * height, width: strip.width, height: height)) else { break }
             frame = UIImage(cgImage: part)
             try? await Task.sleep(for: .milliseconds(wait))

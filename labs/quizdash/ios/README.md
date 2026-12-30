@@ -38,7 +38,7 @@ The team ID `XLXN7ZG58J` is set in the project and in `src/applinks.ts`. Change 
 
 ## Async challenges
 
-Topic sheets have **Challenge a friend**: you play now, then share a link. Your friend gets the same questions, ten seconds each, whenever they open it. While you wait in the live queue, **Play an async match** plays against the next person who picks that topic. The lobby lists your challenges with "Your turn", "Waiting" or the result. `Net/ChallengeAPI.swift` is the client, `Game/ChallengeModel.swift` runs a play-through and `Views/ChallengeView.swift` draws it. A challenge you leave partway can be continued from the lobby. Questions you missed while away count as unanswered.
+Topic sheets have **Challenge a friend**: you play now, then share a link. Your friend gets the same questions, ten seconds each, whenever they open it. While you wait in the live queue, **Play an async match** plays against the next person who picks that topic. The lobby lists your challenges with "Your turn", "Waiting" or the result. `Net/ChallengeAPI.swift` is the client, `Game/ChallengeModel.swift` runs a play-through and `Views/ChallengeView.swift` draws it. A passed Learn check and a finished course have the same button, with seven questions from that unit or course. A challenge you leave partway can be continued from the lobby. Questions you missed while away count as unanswered.
 
 ## Parties and 2 against 2
 
@@ -58,7 +58,7 @@ The Learn tab has the same subjects, courses, steps, unit checks and reviews as 
 
 - **Rules:** the app runs the web's own code (`public/learn.js` and `web/lesson.js`) in JavaScriptCore, so the two never differ. `web/ios-learn.js` is the way in, and `Game/LearnStore.swift` calls it.
 - **After a change** to those files or the library, run `bun run build:learn`, then `bun scripts/ios-learn.ts`, which writes `learn-rules.js`, `learn-index.json` and the pictures into `Resources`. `tests/ios-learn.test.ts` checks the script the app runs.
-- **Offline:** opening any lesson keeps its whole unit on the phone, questions and pictures (`Net/LearnFiles.swift`). The course list ships with the app. A unit never opened needs the internet once, and says so. Pose films follow in the background.
+- **Offline:** opening any lesson keeps its whole unit on the phone, questions and pictures (`Net/LearnFiles.swift`). The course list ships with the app. A unit never opened needs the internet once, and says so. The films of poses and moving drawings follow in the background.
 - **Progress** is stored with the profile and shared with the account through `/api/learn`, as on the web.
 - **Looks:** colours and pictures for each course are in `LearnLook` in `Views/New/LearnHome.swift`. Keep them in step with `looks` in `web/learn.jsx`.
 

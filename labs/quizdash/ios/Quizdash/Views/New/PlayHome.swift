@@ -2,7 +2,13 @@ import SwiftUI
 
 /// One thing home suggests: where it goes, and the colours it turns the screen.
 struct HomePick: Identifiable, Equatable {
-    enum Kind: Equatable { case daily, quick, topic(Quiz) }
+    enum Kind: Equatable {
+        case daily, quick, topic(Quiz)
+        #if !APPCLIP
+        /// The course's id gives the picture.
+        case learn(LearnLaunch, course: String)
+        #endif
+    }
     let id: String
     let why: LocalizedStringKey
     let name: String
@@ -16,11 +22,12 @@ struct HomePick: Identifiable, Equatable {
     private static let starters = ["flags", "space", "harry-potter", "football", "capitals", "music", "indian-food", "movies", "history", "gaming", "cars", "nature"]
 
     /// What home suggests, best first: never more than five, each with one thing to press.
-    static func list(catalog: CatalogStore, profile: ProfileStore, dailyDone: Bool) -> [HomePick] {
+    static func list(catalog: CatalogStore, profile: ProfileStore, dailyDone: Bool, learn: HomePick? = nil) -> [HomePick] {
         var picks: [HomePick] = []
         if !dailyDone {
             picks.append(HomePick(id: "daily", why: "Same questions for everyone", name: "Daily Quiz", press: "Play", paint: .of("Daily"), kind: .daily))
         }
+        if let learn { picks.append(learn) }
         var seen = Set<String>()
         let recent = profile.history.map(\.topic).filter { seen.insert($0).inserted }.compactMap(catalog.quiz).prefix(2)
         for quiz in recent {
@@ -35,8 +42,28 @@ struct HomePick: Identifiable, Equatable {
             picks.append(HomePick(id: quiz.id, why: "Something new", name: quiz.title.titleCased, press: "Play", paint: .of(quiz), kind: .topic(quiz)))
         }
         picks.append(HomePick(id: "mixed", why: "A bit of everything", name: "Quick match", press: "Play", paint: .of("Mixed"), kind: .quick))
+        // Learn takes the place of the suggestions home can best do without.
+        if learn != nil {
+            let spare = [recent.count > 1 ? recent.last?.id : nil, fresh.isEmpty ? nil : picks.dropLast().last?.id, recent.first?.id]
+            for id in spare.compactMap({ $0 }) where picks.count > 5 { picks.removeAll { $0.id == id } }
+        }
         return picks
     }
+
+    #if !APPCLIP
+    /// Learn's suggestion, for someone who has begun a course.
+    static func learning(_ learn: LearnStore) -> HomePick? {
+        guard let home = learn.overview.home, let path = learn.index.path(home.path) else { return nil }
+        let paint = LearnLook.of(path.id).paint
+        if let due = home.due {
+            return HomePick(id: "learn", why: "From what you learned", name: "\(due) idea\(due == 1 ? "" : "s") to review", press: "Review", paint: paint, kind: .learn(.reviews, course: path.id))
+        }
+        guard let unit = path.units.first(where: { $0.id == home.unit }) else { return nil }
+        let step = unit.steps.first { $0.id == home.next }
+        return HomePick(id: "learn", why: "Carry on learning", name: step?.title ?? "Unit check", press: "Carry on", paint: paint,
+                        kind: .learn(step.map { .step($0.id) } ?? .check(unit.id), course: path.id))
+    }
+    #endif
 }
 
 /// Home: one suggestion at a time, with your bird standing in it. Swipe for the next.
@@ -47,6 +74,9 @@ struct PlayHome: View {
     @Environment(ProfileStore.self) private var profile
     @Environment(GameModel.self) private var game
     @Environment(Router.self) private var router
+    #if !APPCLIP
+    @Environment(LearnStore.self) private var learn
+    #endif
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var at = 0
     @State private var act = BirdAct()
@@ -60,7 +90,7 @@ struct PlayHome: View {
     private static let greetings: [(String, String?)] = [("happy", "clap"), ("wink", "wave"), ("laugh", nil), ("happy", "dance"), ("wow", "jump")]
 
     var body: some View {
-        let picks = HomePick.list(catalog: catalog, profile: profile, dailyDone: DailyQuiz.score(dailyResult) != nil)
+        let picks = picks
         let pick = picks[min(at, picks.count - 1)]
         let paint = pick.paint
         VStack(spacing: 0) {
@@ -84,6 +114,15 @@ struct PlayHome: View {
         .sheet(isPresented: $today) { TodaySheet() }
     }
 
+    private var picks: [HomePick] {
+        let dailyDone = DailyQuiz.score(dailyResult) != nil
+        #if APPCLIP
+        return HomePick.list(catalog: catalog, profile: profile, dailyDone: dailyDone)
+        #else
+        return HomePick.list(catalog: catalog, profile: profile, dailyDone: dailyDone, learn: HomePick.learning(learn))
+        #endif
+    }
+
     private func show(_ index: Int, of count: Int) {
         guard index != at, index < count else { return }
         FX.play(.select)
@@ -103,6 +142,9 @@ struct PlayHome: View {
         case .daily: router.challenge = .daily
         case .quick: game.start(.random, topic: "mixed", size: 7)
         case .topic(let quiz): game.start(.random, topic: quiz.id, size: 7)
+        #if !APPCLIP
+        case .learn(let launch, _): router.lesson = launch
+        #endif
         }
     }
 }

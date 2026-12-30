@@ -38,7 +38,7 @@ struct ProfilePage: View {
     var body: some View {
         let level = profile.overall, days = Daily.running(profile.daily)
         let best = profile.played(catalog)
-        let awards = Feat.all.count { $0.progress(profile).done } + best.reduce(0) { sum, p in sum + AwardTier.all.count { p.stats.xp >= $0.xp } }
+        let awards = Feat.all.count { $0.progress(profile).done } + CourseAward.all.count { $0.progress(profile).done } + best.reduce(0) { sum, p in sum + AwardTier.all.count { p.stats.xp >= $0.xp } }
         ScrollView {
             VStack(spacing: 0) {
                 stage

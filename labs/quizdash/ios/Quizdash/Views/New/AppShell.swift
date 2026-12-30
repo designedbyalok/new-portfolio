@@ -56,7 +56,7 @@ struct AppShell: View {
                 #endif
                 case .topics:
                     // Topics stays behind search, so closing it puts you back where you were.
-                    TopicsHome().background(Theme.background.ignoresSafeArea())
+                    TopicsHome { search(true) }.background(Theme.background.ignoresSafeArea())
                         .ignoresSafeArea(.keyboard).accessibilityHidden(router.searching)
                     if router.searching { SearchPage(query: query).transition(.opacity) }
                 case .friends:
@@ -70,20 +70,12 @@ struct AppShell: View {
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if router.searching {
                     SearchDock(query: $query) { search(false) }
-                        .transition(reduceMotion ? .opacity : .scale(scale: 0.5, anchor: .bottomTrailing).combined(with: .opacity))
+                        .transition(reduceMotion ? .opacity : .scale(scale: 0.85, anchor: .bottom).combined(with: .opacity))
                 } else {
-                    HStack(spacing: 10) {
-                        Dock(tab: $router.tab)
-                        if tab == .topics {
-                            Button { FX.play(.open); search(true) } label: {
-                                Image(systemName: "magnifyingglass").font(.system(size: 21, weight: .bold)).frame(width: 64, height: 64).contentShape(.circle)
-                            }
-                            .buttonStyle(PressScale()).glassCircle().accessibilityLabel("Search topics")
-                            .transition(.scale(scale: 0.4).combined(with: .opacity))
-                        }
-                    }
-                    .padding(.horizontal, tab == .topics ? 16 : 28).padding(.bottom, 6)
-                    .transition(reduceMotion ? .opacity : .scale(scale: 0.85, anchor: .bottomLeading).combined(with: .opacity))
+                    // The same size and place on every tab.
+                    Dock(tab: $router.tab)
+                        .padding(.horizontal, 28).padding(.bottom, 6)
+                        .transition(reduceMotion ? .opacity : .scale(scale: 0.85, anchor: .bottom).combined(with: .opacity))
                 }
             }
             .toolbar(.hidden, for: .navigationBar)

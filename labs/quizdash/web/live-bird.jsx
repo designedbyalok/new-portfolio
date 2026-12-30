@@ -25,8 +25,8 @@ export function birdMood({phase,answered,right,timedOut,streak,first}) {
 /** How it takes the final score. */
 export const birdEnding=diff=>diff>0?['happy','dance']:diff<0?['sad']:['wry']
 /** Your bird, reacting to the match. Shows nothing until it is ready, and `instead` if it can't load. `n` is what it wears, if not what you wear.
- *  `whole` shows it from head to shoes at any size. 'tall' leaves room to jump, 'face' comes closer, and `stay` stands still instead of staying away when motion is reduced. `walk` strolls on the spot, and `spin` lets you turn it around. */
-export function LiveBird({n,mood,move,turn,whole,walk,spin,stay=whole==='tall',instead}) {
+ *  `whole` shows it from head to shoes at any size. 'tall' leaves room to jump, 'face' comes closer, and `stay` stands still instead of staying away when motion is reduced. `onReady` is told when it first appears. `walk` strolls on the spot, and `spin` lets you turn it around. */
+export function LiveBird({n,mood,move,turn,whole,walk,spin,stay=whole==='tall',instead,onReady}) {
   const mine=useWorn(),look=n??mine,{kind}=unpack(look)
   const box=useRef(null),wear=useRef(look),[bird,setBird]=useState(null),[lost,setLost]=useState(false)
   wear.current=look
@@ -48,6 +48,7 @@ export function LiveBird({n,mood,move,turn,whole,walk,spin,stay=whole==='tall',i
       watch.observe(box.current)
       b.start()
       setBird(b)
+      onReady?.()
     }).catch(()=>{ if(!gone)setLost(true) })
     return ()=>{ gone=true; watch?.disconnect(); mine?.stop(); mine?.walk(false); mine?.canvas.remove(); setBird(null) }
   },[kind])

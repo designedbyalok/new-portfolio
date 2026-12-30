@@ -5,6 +5,8 @@ import Observation
 enum ChallengeLaunch: Identifiable, Hashable {
     /// Start a new one. "friend" goes to the friend in `to`, or makes a link to share; "open" plays against the next person on the topic.
     case create(mode: String, topic: String, size: Int, difficulty: String, to: String? = nil)
+    /// Start a new one on something from Learn. `seen` is what the player was just asked.
+    case learn(LessonRef, seen: [String], to: String? = nil)
     /// Open an existing challenge from a link or the lobby list.
     case open(String)
     /// Today's Daily Quiz.
@@ -13,6 +15,7 @@ enum ChallengeLaunch: Identifiable, Hashable {
     var id: String {
         switch self {
         case .create(let mode, let topic, let size, let difficulty, let to): "new-\(mode)-\(topic)-\(size)-\(difficulty)-\(to ?? "")"
+        case .learn(let lesson, _, let to): "learn-\(lesson.id)-\(to ?? "")"
         case .open(let id): id
         case .daily: "daily"
         }
@@ -39,6 +42,8 @@ final class ChallengeModel {
     private(set) var marks: [Bool?] = []
     private(set) var size = 7
     private(set) var topic = "mixed"
+    /// Set when this is about something in Learn instead of a topic.
+    private(set) var learn: LessonRef?
 
     @ObservationIgnored private let launch: ChallengeLaunch
     @ObservationIgnored private let profile: ProfileStore
@@ -66,11 +71,18 @@ final class ChallengeModel {
                 id = seat.id
                 summary = try await ChallengeAPI.summary(seat.id)
                 await countdown()
+            case .learn(let lesson, let seen, let to):
+                learn = lesson
+                let seat = try await ChallengeAPI.create(learn: lesson.id, name: profile.displayName, avatar: profile.avatar, seen: seen, to: to)
+                id = seat.id
+                summary = try await ChallengeAPI.summary(seat.id)
+                await countdown()
             case .open(let id):
                 self.id = id
                 let summary = try await ChallengeAPI.summary(id)
                 self.summary = summary
                 topic = summary.topic
+                learn = summary.learn
                 size = summary.size
                 switch summary.state {
                 case .join, .play, .closed, .expired: stage = .intro
@@ -184,7 +196,9 @@ final class ChallengeModel {
         do {
             let summary = try await ChallengeAPI.summary(id)
             self.summary = summary
-            if let rounds = summary.rounds, let you = summary.you {
+            if summary.learn != nil {
+                profile.attend(challenge: id)
+            } else if let rounds = summary.rounds, let you = summary.you {
                 let won = summary.state == .done && (summary.me?.score ?? 0) > (summary.rival?.score ?? 0)
                 extras = profile.award(challenge: id, topic: summary.topic, won: won, results: rounds.map { ($0.topic, $0.isCorrect($0.pick(you))) }, asked: rounds)
             }

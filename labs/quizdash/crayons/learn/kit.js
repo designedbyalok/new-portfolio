@@ -58,3 +58,18 @@ export const kid=({skin=SK,hair=INK,shirt=RED,pants=NAVY,cap,up,dress}={})=>o(0,
   +g(0,-54,.78,face({skin,hair})+(cap?p('M-12 -4C-13 -18 13 -18 12 -4z',cap)+p('M6 -7C14 -8 20 -6 20 -4C15 -3 9 -3 5 -4z',cap)+sh('M4 -14C10 -12 12 -8 12 -4H7z')+o(0,-14.500,1.500,WH):''))
 export const cloud=(x,y,k,c=WH)=>g(x,y,k,o(0,0,9,c,7)+o(9,2,8,c,5)+o(-9,2,7,c,5))
 export const flower=(x,y,a=3,c=OR)=>range(7,i=>o(x+a*.75*Math.cos(i*.9),y+a*.75*Math.sin(i*.9),a*.5,c))+o(x,y,a*.45,'#ffd35c')
+
+// ---------- Drawings that move ----------
+// A drawing can be a function of `t`, from 0 to 1. At 0 it is the picture in the question, and 1 must look like 0. It plays only after the answer, so it may show why the answer is right.
+const TAU=Math.PI*2,f1=v=>+v.toFixed(1)
+/** Goes out and comes back: 0, up to 1 halfway, and 0 again. */
+export const hump=t=>(1-Math.cos(TAU*t))/2
+export const wave=(t,k=1,a=0)=>Math.sin(TAU*(t*k+a))-Math.sin(TAU*a)
+export const mix=(a,b,u)=>a+(b-a)*u
+/** Scaled or turned about a point. */
+export const about=(x,y,s,k=1,a=0,k2=k)=>`<g transform="translate(${x} ${y}) rotate(${f1(a)}) scale(${k.toFixed(3)} ${k2.toFixed(3)}) translate(${-x} ${-y})">${s}</g>`
+export const at=(x,y,s,a=0)=>`<g transform="translate(${f1(x)} ${f1(y)})${a?` rotate(${f1(a)})`:''}">${s}</g>`
+/** A closed smooth shape through points. */
+export const blob=q=>q.map((_,i)=>{const n=q.length,[a,b,c,d]=[-1,0,1,2].map(k=>q[(i+k+n)%n]);return (i?'':`M${f1(b[0])} ${f1(b[1])}`)+`C${f1(b[0]+(c[0]-a[0])/6)} ${f1(b[1]+(c[1]-a[1])/6)} ${f1(c[0]-(d[0]-b[0])/6)} ${f1(c[1]-(d[1]-b[1])/6)} ${f1(c[0])} ${f1(c[1])}`}).join('')+'z'
+/** Loose marks of the crayon, to give a large shape its material. */
+export const grain=(x,y,w,h,n,c,seed=3,l=4,a=.35)=>{const d=dice(seed*7919);return range(n,()=>{const q=x+d()*w,v=y+d()*h;return st(`M${f1(q)} ${f1(v)}l${f1(l*(.5+d()))} ${f1((d()-.5)*2)}`,c,.9,`opacity="${a}"`)})}

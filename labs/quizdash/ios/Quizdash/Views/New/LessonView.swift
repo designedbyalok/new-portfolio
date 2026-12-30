@@ -24,7 +24,7 @@ struct LessonView: View {
             .frame(maxWidth: 560).padding(.horizontal, Theme.m + 4)
             .frame(maxHeight: .infinity)
         }
-        .background { GameScene(colour: paint.bg, hills: lesson?.stage != .end) }
+        .background { GameScene(colour: paint.bg, hills: lesson?.stage != .end, place: lesson?.stage == .end && lesson?.end?.course != nil ? .theatre : nil) }
         .arena(paint)
         .animation(.app(reduceMotion), value: lesson?.stage)
         .animation(.app(reduceMotion), value: lesson?.at)
@@ -54,7 +54,8 @@ struct LessonView: View {
         case .ask, .why:
             if let question = lesson.question { Playing(lesson: lesson, question: question).id("\(learn.round) \(lesson.at)").transition(.question(reduceMotion)) }
         case .end:
-            if let end = lesson.end { LessonEnd(lesson: lesson, end: end, play: play) { dismiss() } }
+            if let end = lesson.end, let course = end.course { CourseEnd(course: course, asked: end.asked ?? []) { dismiss() } }
+            else if let end = lesson.end { LessonEnd(lesson: lesson, end: end, play: play) { dismiss() } }
         }
     }
 }
@@ -176,6 +177,122 @@ private struct Why: View {
     }
 }
 
+/// The last check of a course: its medal, and what the course came to.
+private struct CourseEnd: View {
+    @Environment(ProfileStore.self) private var profile
+    @Environment(Router.self) private var router
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let course: Lesson.End.Finished
+    let asked: [String]
+    let close: () -> Void
+    @State private var landed = false
+    @State private var lowered = false
+    @State private var aside = false
+    @State private var width: CGFloat = 400
+    @State private var act = BirdAct(mood: "happy", move: nil)
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 7) {
+                // The medal hangs from the top of the screen and the bird dances in front of it, then steps aside. The dance ends with
+                // an arm held out towards the medal, so everyone sees it. Then it claps.
+                ZStack(alignment: .bottom) {
+                    MedalView(look: "course-\(course.id)", tone: .clear)
+                        .background(alignment: .top) {
+                            HStack { cord; Spacer(); cord }.frame(width: Self.medal * 0.41, height: 700).offset(y: -700 + Self.medal * 0.035)
+                        }
+                        .frame(width: Self.medal, height: Self.medal)
+                        .modifier(Swinging(from: -0.45))
+                        .offset(y: lowered || reduceMotion ? 0 : -560)
+                        .frame(height: Self.stage, alignment: .top)
+                    BirdView(look: profile.avatar, act: act, whole: "yes").frame(height: 215)
+                        .offset(x: aside ? -min(width / 2 - 42, 195) : 0)
+                }
+                .frame(height: Self.stage)
+                .accessibilityHidden(true)
+                Text("Course finished").font(.system(size: 46, weight: .black)).tracking(-1.6).minimumScaleFactor(0.6).lineLimit(1)
+                    .scaleEffect(landed || reduceMotion ? 1 : 0.4).accessibilityAddTraits(.isHeader)
+                Text(course.title).font(.system(size: 19, weight: .bold)).padding(.top, -8)
+                HStack(spacing: 8) {
+                    sum(course.checks, "check passed", "checks passed")
+                    // Checks can be passed without doing the steps.
+                    if course.steps > 0 { sum(course.steps, "step done", "steps done") }
+                    if course.learned > 0 { sum(course.learned, "idea learned", "ideas learned") }
+                }
+            }
+            .multilineTextAlignment(.center).padding(.bottom, Theme.m)
+        }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
+        .scrollClipDisabled()
+        .scrollIndicators(.hidden).scrollBounceBehavior(.basedOnSize)
+        .floatingBar {
+            VStack(spacing: 10) {
+                DareButton(lesson: LessonRef(id: course.id, path: course.id, title: course.title), asked: asked, close: close)
+                PrimaryButton(title: "See other subjects") { FX.play(.tap); router.path = []; router.tab = .learn; close() }
+            }
+            .padding(.bottom, Theme.xs)
+        }
+        .onHill(birdHeight: Self.stage)
+        .overlay { Confetti().ignoresSafeArea() }
+        .task {
+            guard !reduceMotion else { aside = true; return }
+            withAnimation(.easeOut(duration: 0.7)) { lowered = true }
+            act = BirdAct(turn: 1, mood: "happy", move: "dance")
+            do {
+                try await Task.sleep(for: .seconds(2.5))
+                withAnimation(.easeInOut(duration: 0.9)) { aside = true }
+                try await Task.sleep(for: .seconds(2.6))
+                for turn in 2...4 {
+                    act = BirdAct(turn: turn, mood: "grin", move: "clap")
+                    try await Task.sleep(for: .seconds(3.2))
+                }
+            } catch {}
+        }
+        .onAppear {
+            withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.7, bounce: 0.45).delay(0.15)) { landed = true }
+        }
+    }
+
+    private static let medal: CGFloat = 340, stage: CGFloat = 384
+    private var cord: some View { Rectangle().fill(Color(hex: "#8a5a16")).frame(width: 4) }
+
+    private func sum(_ n: Int, _ one: String, _ many: String) -> some View {
+        VStack(spacing: 1) {
+            Text("\(n)").font(.system(size: 32, weight: .heavy)).tracking(-1)
+            Text(n == 1 ? one : many).font(.system(size: 13.5, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.75)
+        }
+        .frame(maxWidth: .infinity).padding(.vertical, 12).padding(.horizontal, 6).arenaCard(22)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// Seven questions from what was just finished, for a friend to answer too.
+private struct DareButton: View {
+    @Environment(FriendStore.self) private var friends
+    @Environment(Router.self) private var router
+    let lesson: LessonRef
+    let asked: [String]
+    let close: () -> Void
+    @State private var choosing = false
+
+    var body: some View {
+        Button {
+            FX.play(.tap)
+            if friends.list?.friends.isEmpty == false { choosing = true } else { start(nil) }
+        } label: {
+            Label("Challenge a friend", systemImage: "paperplane").font(.system(size: 17, weight: .bold))
+                .frame(maxWidth: .infinity, minHeight: 54).background(.arena.opacity(0.14), in: .capsule).contentShape(.capsule)
+        }
+        .buttonStyle(PressScale())
+        .sheet(isPresented: $choosing) { ChallengeWhoSheet { start($0?.pid) } }
+    }
+
+    private func start(_ pid: String?) {
+        close()
+        router.show(.learn(lesson, seen: asked, to: pid))
+    }
+}
+
 /// How it went, the idea to take away, and what comes next.
 private struct LessonEnd: View {
     @Environment(LearnStore.self) private var learn
@@ -223,8 +340,16 @@ private struct LessonEnd: View {
             .multilineTextAlignment(.center).padding(.bottom, Theme.m)
         }
         .scrollIndicators(.hidden).scrollBounceBehavior(.basedOnSize)
-        .floatingBar { next.padding(.bottom, Theme.xs) }
-        .onHill(birdHeight: 210)
+        .floatingBar {
+            VStack(spacing: 10) {
+                if lesson.kind == .check, end.passed, let unit = lesson.unit {
+                    DareButton(lesson: LessonRef(id: unit, path: lesson.path, title: lesson.title), asked: end.asked ?? [], close: close)
+                }
+                next
+            }
+            .padding(.bottom, Theme.xs)
+        }
+        .onHill(birdHeight: 210, place: .summit)
         .overlay { if lesson.kind == .check && end.passed { Confetti().ignoresSafeArea() } }
         .onAppear {
             act = good ? BirdAct(turn: 1, mood: "happy", move: "dance") : BirdAct(turn: 1, mood: "wry", move: "clap")
@@ -249,6 +374,16 @@ private struct LessonEnd: View {
 
     @ViewBuilder private var next: some View {
         if lesson.kind == .review, end.left > 0 { button("Review \(end.left) more", .reviews) }
+        else if let onward = end.onward {
+            Button { FX.play(.open); play(onward.next == "check" ? .check(onward.unit) : .step(onward.next)) } label: {
+                VStack(spacing: 1) {
+                    Text("Next unit")
+                    Text(onward.title).font(.footnote.weight(.semibold)).opacity(0.75)
+                }
+                .lineLimit(1).minimumScaleFactor(0.7).padding(.horizontal, 12)
+            }
+            .buttonStyle(GlowButtonStyle())
+        }
         else if let id = end.next, id != "check" { button("Next: \(title(id))", .step(id)) }
         else if end.next != nil, let unit = lesson.unit { button(lesson.kind == .check ? "Try the check again" : "Take the unit check", .check(unit)) }
         else { PrimaryButton(title: "Done") { FX.play(.tap); close() } }

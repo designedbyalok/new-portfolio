@@ -322,6 +322,14 @@ final class ProfileStore {
                       awards: Set(earned.keys).subtracting(before).filter { !$0.hasPrefix("days.") && !$0.hasPrefix("gift.") }.sorted(), shield: shield, xp: marks.count(where: \.self) * xp)
     }
 
+    /// A finished challenge on something from Learn: a day played, and like the rest of Learn no XP.
+    func attend(challenge id: String) {
+        guard awarded.insert(id).inserted else { return }
+        daily = Daily.played(daily)
+        keepRun()
+        save()
+    }
+
     /// Combines progress from an account: the higher XP per topic, and all saved topics.
     func merge(stats remote: [String: TopicStats], saved remoteSaved: Set<String>, earned dates: [String:Double] = [:], daily remoteDaily: Daily? = nil) {
         daily = Daily.merge(daily, remoteDaily)
@@ -338,6 +346,11 @@ final class ProfileStore {
     /// Keeps Learn progress. A finished lesson also counts for the days in a row, but earns no XP.
     func keep(learn progress: LearnProgress, finished: Bool) {
         learn = progress
+        for course in CourseAward.all where earned[course.key] == nil && course.progress(self).done {
+            // Dated by its last check, which may have been passed on another device.
+            let last = course.units.compactMap { progress.checks[$0]?.passed }.max().flatMap { try? Date($0 + "T12:00:00Z", strategy: .iso8601) } ?? .now
+            earned[course.key] = (min(last, .now).timeIntervalSince1970 * 1000).rounded()
+        }
         if finished { daily = Daily.played(daily); keepRun() }
         save()
     }

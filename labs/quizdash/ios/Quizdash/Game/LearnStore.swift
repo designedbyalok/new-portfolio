@@ -5,7 +5,7 @@ import Observation
 
 /// Learn's subjects, courses, units and step titles: public/content/learn/v1/index.json, made by scripts/learn.ts.
 struct LearnIndex: Decodable {
-    struct Subject: Decodable, Identifiable { let id: String; let title: String; let courses: [Course] }
+    struct Subject: Decodable, Identifiable { let id: String; let title: String; var note: String?; let courses: [Course] }
     struct Course: Decodable, Identifiable {
         let id: String
         let title: String
@@ -49,7 +49,13 @@ struct LearnOverview: Decodable, Equatable {
     var due = 0
     /// The lesson to put first. `next` is a step's id or "check".
     var first: First?
+    /// Learn's one suggestion on Home: ideas to review, or the next step of a course already begun.
+    var home: Home?
+    /// The match topics with something to learn, and where it is: "path:ai" or "subject:yoga".
+    var topics: [String: String] = [:]
     var paths: [String: Path] = [:]
+
+    struct Home: Decodable, Equatable { let path: String; var unit: String?; var next: String?; var due: Int? }
 }
 
 /// Something to play.
@@ -76,7 +82,15 @@ struct Lesson: Decodable {
         let passed: Bool
         /// A step's id or "check".
         var next: String?
+        /// Another unit to go to, once this one is finished.
+        var onward: Onward?
         let left: Int
+        /// Hashes of the questions just played, so a challenge sent from here asks others.
+        var asked: [String]?
+        /// Set when this check finished the whole course.
+        var course: Finished?
+        struct Finished: Decodable { let id: String, title: String; let checks: Int, steps: Int, learned: Int, back: Int }
+        struct Onward: Decodable { let unit: String, title: String, next: String }
     }
     let stage: Stage
     let kind: Kind

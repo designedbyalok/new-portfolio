@@ -7,10 +7,11 @@ const native = globalThis.native, quiet = () => {}
 globalThis.console ??= {log:quiet,warn:quiet,error:quiet}
 globalThis.fetch = file => new Promise(done=>native.load(file,text=>done({ok:text!=null,json:async()=>JSON.parse(text)})))
 
-import {blankLearn,carryOn,chooseWay,dueOn,mergeLearn,nextInPath,sameProgress,wayInto} from '../public/learn.js'
+import {blankLearn,carryOn,chooseWay,dueOn,mergeLearn,nextInPath,onHome,sameProgress,wayInto} from '../public/learn.js'
 import {visible} from '../src/questions.ts'
 import {createSync} from './learn-cloud.js'
-import {createLesson} from './lesson.js'
+import {createLesson,findPath,findSubject} from './lesson.js'
+import topicCourses from '../content/learn/topics.json'
 
 let index = {subjects:[],paths:[]}, lesson
 const learned = () => ({...blankLearn(),...JSON.parse(native.progress())})
@@ -23,14 +24,14 @@ const share = () => { sync(learned,progress=>{
 
 /** What a screen needs of a lesson. */
 function shown(s) {
-  const {stage,kind,path='',title='',item,entry,q,mine,right,result,run,step,next,left=0} = s, asking = stage==='ask'||stage==='why'
+  const {stage,kind,path='',title='',item,entry,q,mine,right,result,run,step,next,onward,course,left=0} = s, asking = stage==='ask'||stage==='why'
   return JSON.stringify({
     stage,kind,path,title,unit:s.unit?.id,
     ...(run&&{count:run.queue.length,marks:run.marks}),
     ...(step&&{scene:step.scene,idea:step.idea}),
-    ...(asking&&{question:visible(q),about:item.idea,retry:!!item.retry}),
+    ...(asking&&{question:{...visible(q),...(q.film&&{film:true})},about:item.idea,retry:!!item.retry}),
     ...(stage==='why'&&{mine,right,key:q.key,why:entry.why,sources:entry.sources}),
-    ...(stage==='end'&&{end:{score:result.score,of:result.of,missed:result.missed,learned:result.learned,passed:!!result.passed,next:next??undefined,left}})
+    ...(stage==='end'&&{end:{asked:s.asked,score:result.score,of:result.of,missed:result.missed,learned:result.learned,passed:!!result.passed,next:next??undefined,left,course,...(onward&&{onward:{unit:onward.unit.id,title:onward.unit.title,next:onward.next}})}})
   })
 }
 
@@ -59,6 +60,8 @@ globalThis.learn = {
     return JSON.stringify({
       due:dueOn(index,now,day).length,
       first:first?{path:first.path.id,unit:first.unit.id,next:first.next,begun:first.begun}:undefined,
+      home:onHome(index,now,day)??undefined,
+      topics:Object.fromEntries(Object.entries(topicCourses).filter(([,to])=>{ const [kind,id] = to.split(':'); return (kind==='subject'?findSubject:findPath)(index,id) })),
       paths:Object.fromEntries(index.paths.map(p=>[p.id,{way:wayInto(now,p.id),now:at(p)??undefined}]))
     })
   },

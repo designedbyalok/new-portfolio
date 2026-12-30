@@ -69,7 +69,8 @@ test('mistakes in a new library stop the build and name the question',()=>{
 
 test('subjects: Yoga holds its courses, unready ones are named but closed, and nothing visible goes missing',()=>{
   const listed=group(paths,visible,subjects),yoga=listed.find(s=>s.id==='yoga')!
-  expect(yoga.courses.map(c=>c.id)).toEqual(['yoga','poses','hatha','texts'])
+  expect(yoga.courses.map(c=>c.id)).toEqual(['yoga','poses','hatha','texts','body','health'])
+  expect(yoga.courses.every(c=>visible.includes(c.id))).toBe(true)
   for(const c of listed.flatMap(s=>s.courses)) expect(!!(c as any).soon).toBe(!visible.includes(c.id))
   expect(listed.flatMap(s=>s.courses.map(c=>c.id))).toEqual(expect.arrayContaining(visible))
   // A path nobody placed still shows, on its own. A subject with nothing ready doesn't.

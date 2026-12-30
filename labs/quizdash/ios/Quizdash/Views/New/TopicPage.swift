@@ -70,6 +70,9 @@ struct TopicPage: View {
                     .buttonStyle(PressScale())
                 }
                 .padding(.top, 17)
+                #if !APPCLIP
+                LearnRow(topic: quiz.id, paint: paint).padding(.top, 10)
+                #endif
             }
             .padding(.horizontal, Theme.gutter).padding(.bottom, 12)
             .frame(maxWidth: 560)
@@ -96,6 +99,42 @@ struct TopicPage: View {
         }
     }
 }
+
+#if !APPCLIP
+/// The way to this topic's course, for the few topics that have one.
+private struct LearnRow: View {
+    @Environment(LearnStore.self) private var learn
+    @Environment(Router.self) private var router
+    let topic: String
+    let paint: Paint
+
+    var body: some View {
+        if let (route, note) = target {
+            Button { FX.play(.open); router.go(route) } label: {
+                HStack(spacing: 14) {
+                    Image(systemName: "graduationcap").font(.system(size: 20, weight: .semibold)).accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text("Learn").font(.system(size: 17, weight: .bold))
+                        Text(note).font(.subheadline.weight(.semibold)).opacity(0.75)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right").font(.system(size: 15, weight: .bold)).opacity(0.6).accessibilityHidden(true)
+                }
+                .multilineTextAlignment(.leading)
+                .padding(.horizontal, 18).frame(maxWidth: .infinity, minHeight: 64)
+                .background(paint.soft, in: .card(20))
+            }
+            .buttonStyle(PressScale())
+        }
+    }
+
+    private var target: (Route, String)? {
+        guard let parts = learn.overview.topics[topic]?.split(separator: ":").map(String.init), parts.count == 2 else { return nil }
+        if parts[0] == "subject" { return learn.index.subject(parts[1]).map { (.subject($0.id), "\($0.courses.count) courses") } }
+        return learn.index.path(parts[1]).map { (.course($0.id), learn.progress.line($0)) }
+    }
+}
+#endif
 
 /// How hard and how long, then the rest of what a topic offers.
 private struct MatchOptionsSheet: View {

@@ -41,16 +41,29 @@ async function play(launch:any,choose:(right:boolean,n:number)=>boolean,progress
 test('Learn home puts the next lesson first, then every subject, and none is named in the code as a must',()=>{
   const html=show({view:{name:'learn'}})
   for(const s of index.subjects) expect(html).toContain(s.courses.length>1?'/?subject='+s.id:'/?path='+s.courses[0].id)
-  expect(html).toContain('lesson:poses1.1')
+  expect(html).toContain('lesson:yoga1.1')
   expect(html).not.toContain('/?path=poses')
   const extra={schema:1,subjects:[...index.subjects,{id:'brand-new',title:'Brand New',courses:[{id:'brand-new',title:'Brand New'}]}],paths:[...index.paths,{id:'brand-new',title:'Brand New',units:index.paths[0].units}]}
   expect(show({view:{name:'learn'},learn:{index:extra}})).toContain('Brand New')
   expect(show({view:{name:'learn'},learn:{}})).toContain('Loading')
   expect(show({view:{name:'learn'},learn:{failed:true}})).toContain('Learn didn’t load')
 })
+test('each unit of each course has its own picture, and yoga and money courses say what they are not',()=>{
+  const heads=index.paths.flatMap((p:any)=>{
+    const html=show({view:{name:'path',id:p.id}}),units=html.split('class="land"').slice(1)
+    expect(units.length).toBe(p.units.length)
+    for(const [n,u] of units.entries()) expect(p.id+n+/<\/h2><(img|[^>]*tileArt)/.test(u)).toBe(p.id+n+true)
+    return [[p.id,html]]
+  })
+  for(const [id,html] of heads) expect([id,html.includes('not medical advice'),html.includes('not financial advice')]).toEqual([id,['yoga','poses','hatha','texts','body','health'].includes(id),id==='money'])
+  expect(show({view:{name:'learn'}})).toContain('Personal Finance')
+})
 test('a subject opens its ready courses and only names the others',()=>{
-  const html=show({view:{name:'subject',id:'yoga'}})
-  for(const c of index.subjects.find((s:any)=>s.id==='yoga').courses) {
+  // Every course is ready today, so one is held back here.
+  const some={...index,subjects:index.subjects.map((s:any)=>s.id==='yoga'?{...s,courses:s.courses.map((c:any)=>c.id==='texts'?{...c,soon:true}:c)}:s),paths:index.paths.filter((p:any)=>p.id!=='texts')}
+  const html=show({view:{name:'subject',id:'yoga'},learn:{index:some}})
+  expect(html).toContain('Coming soon')
+  for(const c of some.subjects.find((s:any)=>s.id==='yoga').courses) {
     expect(html).toContain(c.title)
     if(c.soon) expect(html).not.toContain('path:'+c.id+'"')
     else expect(html).toContain('path:'+c.id+'"')
@@ -71,7 +84,7 @@ test('a path shows every step and check of every unit, all open, and an unknown 
 })
 test('Learn carries on with the path played last, in the unit already begun',()=>{
   const idea=(at:string)=>({at,ok:at,done:at,missed:false,n:0}),progress=(ideas:any)=>({...blankLearn(),ideas})
-  expect(carryOn(index,blankLearn())).toMatchObject({path:{id:'poses'},next:'poses1.1',begun:false})
+  expect(carryOn(index,blankLearn())).toMatchObject({path:{id:'yoga'},next:'yoga1.1',begun:false})
   expect(carryOn(index,progress({'poses1.1':idea('2026-12-01'),'ai3.1':idea('2026-12-02')}))).toMatchObject({path:{id:'ai'},unit:{id:'ai3'},next:'ai3.2',begun:true})
   expect(carryOn({paths:[]},blankLearn())).toBeNull()
 })
@@ -86,14 +99,33 @@ test('a step: scene, six questions, the misses once more, then a saved result',a
   expect(html).toContain(findStep(index,index.paths[0].units[0].steps[1].id)!.step.title)
 })
 test('a unit check passes at eight and shows what to go over',async()=>{
-  const unit=index.paths.at(-1).units[0].id
+  const path=index.paths.at(-1),unit=path.units[0].id
   const {state,html}=await play({check:unit},(_,n)=>n>=2)
+  expect(html).toContain('Next unit<small>'+path.units[1].title.replaceAll("'",'&#x27;')+'</small>')
+  expect(html).toContain('lesson:'+path.units[1].steps[0].id+'"')
   expect(state.result.passed).toBe(true)
   expect(html).toContain('Passed!')
   expect(html).toContain('Worth going over')
   const failed=await play({check:unit},(_,n)=>n>=3)
   expect(failed.state.result.passed).toBe(false)
   expect(failed.html).toContain('Not yet')
+  expect(failed.html).not.toContain('Next unit')
+  // The last check of a course has nowhere left to go.
+  const rest={...blankLearn(),checks:Object.fromEntries(path.units.slice(1).map((u:any)=>[u.id,{best:9,tries:1,passed:'2026-12-01'}]))}
+  const last=await play({check:unit},()=>true,rest)
+  expect(last.html).not.toContain('Next unit')
+  expect(last.html).toContain('Course finished')
+  expect(last.html).toContain('medal-course-'+path.id)
+  expect(last.html).toContain('data-do="subjects"')
+  expect(last.html).toContain('<b>'+path.units.length+'</b>checks passed')
+  // Checks can be passed without the steps, so an empty count isn't shown.
+  expect(last.html).not.toContain('steps done')
+  const some=await play({check:unit},()=>true,{...rest,ideas:{[path.units[1].steps[0].id]:{at:'2026-12-01',done:'2026-12-01',missed:false,n:0,due:'2027-01-20'}}})
+  expect(some.html).toContain('<b>1</b>step done')
+  // Taking the check again later is an ordinary pass.
+  const again=await play({check:unit},()=>true,last.state.result.progress)
+  expect(again.html).toContain('Passed!'); expect(again.html).not.toContain('Course finished')
+  expect(again.html).toContain('>Done</button>')
 })
 test('a run counts as a match on screen, and a failed load offers another try',async()=>{
   expect(inMatch({...blank(),lesson:{}})).toBe(true)

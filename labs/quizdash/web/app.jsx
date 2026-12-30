@@ -31,6 +31,7 @@ export const bouting = s => meeting(s)||!s.duel&&s.game?.phase==='ready'&&!['par
 export function tint(s) {
   if(s.lesson)return s.lesson.path?pathFamily(s.lesson.path):'Mixed'
   if(s.duel) {
+    if(s.duel.learn)return pathFamily(s.duel.learn.path)
     const playing=['question','reveal'].includes(s.duel.stage)&&s.duel.turn
     return playing?familyOf(playing.question.topic):s.duel.daily?'Daily':familyOf(s.duel.topic)
   }

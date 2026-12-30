@@ -88,6 +88,13 @@ export function attend(profile) {
   profile.daily = playedToday(profile.daily)
   keepRun(profile)
 }
+/** A finished challenge on a Learn unit: a day played, and like the rest of Learn no XP. */
+export function attendOnce(profile, id) {
+  profile.awarded ??= []
+  if (profile.awarded.includes(id)) return
+  profile.awarded = [id,...profile.awarded].slice(0,100)
+  attend(profile)
+}
 export function record(profile, played) {
   const game = headToHead(played)
   const {id, topic, results, players, me, mode} = game

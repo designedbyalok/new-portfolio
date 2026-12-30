@@ -1,7 +1,7 @@
 // Plays one run of Learn: a step, a unit check or today's reviews. No clock and no server: the questions
 // are static files (scripts/learn.ts) and the rules are in public/learn.js. web/learn.jsx draws it.
-import {deal,isCorrect,normalize} from '../src/questions.ts'
-import {answer,current,dueOn,finish,nextIn,planCheck,startCheck,startReview,startStep,wayInto,REVIEW} from '../public/learn.js'
+import {deal,isCorrect,normalize,questionHash} from '../src/questions.ts'
+import {answer,courseTotals,current,dueOn,finish,finishedOn,nextIn,nextUnit,planCheck,startCheck,startReview,startStep,wayInto,REVIEW} from '../public/learn.js'
 
 const folder = '/content/learn/v1/'
 async function get(file) {
@@ -33,7 +33,8 @@ export function findStep(index,id) {
 /** Shuffled for the screen. An ordering question never arrives already solved. */
 export function dealt(path,entry) {
   for(;;) {
-    const q = deal(normalize(path,entry))
+    // Only Learn has films for its drawings, so the match rules don't know about them.
+    const q = {...deal(normalize(path,entry)),...(entry.film&&{film:true})}
     if(q.kind!=='order'||q.key.some((v,i)=>v!==i)) return q
   }
 }
@@ -53,11 +54,18 @@ export function createLesson(launch,{index,progress,day,save,sound,change}) {
     sound('go')
   }
   function end() {
-    const today = day(), result = finish(progress(),s.run,today)
+    const today = day(), before = progress(), result = finish(before,s.run,today)
     // Written before the screen changes, so closing the tab here loses nothing.
     save(result.progress)
     const unit = s.unit&&findUnit(index,s.unit.id).unit, next = unit&&nextIn(unit,result.progress,wayInto(result.progress,s.path))
-    set({stage:'end',result,next,left:dueOn(index,result.progress,today).length})
+    // A finished unit leads to another one.
+    const onward = unit&&(result.passed||s.kind==='step'&&!next)?nextUnit(findPath(index,s.path),unit.id,result.progress):null
+    // The check that finishes the whole course ends on its own screen, once.
+    const path = findPath(index,s.path), all = path?.units.map(u=>u.id)
+    const course = result.passed&&finishedOn(all,result.progress)&&!finishedOn(all,before)?{id:path.id,title:path.title,...courseTotals(path,result.progress)}:undefined
+    // So a challenge sent from here asks a friend something the player hasn't just answered.
+    const asked = [...new Set(s.run.queue.map(item=>questionHash(byId[item.q])))]
+    set({stage:'end',asked,result,course,next:result.passed?null:next,onward,left:dueOn(index,result.progress,today).length})
     sound(result.passed||result.score===result.of?'win':'end')
   }
   return {

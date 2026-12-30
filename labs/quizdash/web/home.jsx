@@ -9,6 +9,9 @@ import {standing} from './bird-art.js'
 import {shelves,arrange} from './shelves'
 import {LiveBird} from './live-bird.jsx'
 import {Goals} from './gift'
+import {blankLearn,onHome} from '../public/learn.js'
+import {findStep} from './lesson.js'
+import {pathBack,pathFamily} from './learn'
 import {Pals} from './friends'
 
 export const overall = profile => level(Object.values(profile.stats).reduce((n,s)=>n+s.xp,0))
@@ -24,21 +27,35 @@ const xpOf = (profile,id) => profile.stats[id]?.xp??0
 // Good first games, one a day until you have played them all.
 const starters = ['flags','space','harry-potter','football','capitals','music','indian-food','movies','history','gaming','cars','nature'].filter(id=>info[id])
 /** What home suggests, best first: never more than five, each with one thing to press. */
-export function picks({profile,quiz,turns,today,likes=[]}) {
+export function picks({profile,quiz,turns,today,likes=[],learn}) {
   const recent=[...new Set(profile.history.map(m=>m.topic))].filter(id=>info[id]).slice(0,2)
   const liked=likes.flatMap(n=>groups.find(g=>g.title===n)?.ids.slice(0,3)??[]).filter((id,i,all)=>all.indexOf(id)===i)
   const fresh=(liked.length?liked:starters).filter(id=>!xpOf(profile,id)&&!recent.includes(id)),day=today?Date.parse(today)/86400000:0
   const next=fresh[day%fresh.length]
   const topic=(id,why)=>({key:id,why,name:title(id),press:'Play',action:'play:'+id,family:familyOf(id),art:topicArt(id,familyOf(id))})
   const own=(key,family,why,name,press,action)=>({key,why,name,press,action,family,art:vista(family)})
-  return [
+  const study=learn?.index&&learning(learn.index,{...blankLearn(),...profile.learn})
+  const list=[
     profile.ready>0&&own('gift','Gift','You finished today’s goals','Your gift','Open','gift'),
     !quiz&&own('daily','Daily','Same questions for everyone','Daily Quiz','Play','daily'),
     turns>0&&own('turn','Challenges',turns===1?'A friend is waiting':turns+' friends are waiting','Your turn',turns===1?'See challenge':'See challenges','view:challenges'),
+    study,
     ...recent.map(id=>topic(id,'Carry on')),
     next&&topic(next,'Something new'),
     own('mixed','Mixed','A bit of everything','Quick match','Play','quick:random')
   ].filter(Boolean)
+  // Learn takes the place of the suggestions Home can best do without.
+  if(study) for(const id of [recent[1],next,recent[0]]) if(list.length>5&&id) list.splice(list.findIndex(p=>p.key===id),1)
+  return list
+}
+/** Learn's suggestion, for someone who has begun a path. */
+function learning(index,progress) {
+  const on=onHome(index,progress,dayKey())
+  if(!on)return null
+  const look={key:'learn',family:pathFamily(on.path),art:pathBack(on.path)}
+  if(on.due)return {...look,why:'From what you learned',name:on.due+(on.due===1?' idea':' ideas')+' to review',press:'Review',action:'recall'}
+  const step=on.next!=='check'&&findStep(index,on.next)?.step
+  return {...look,why:'Carry on learning',name:step?step.title:'Unit check',press:'Carry on',action:step?'lesson:'+on.next:'check:'+on.unit}
 }
 export const picked = s => { const list=picks(s); return list.find(p=>p.key===s.pick)??list[0] }
 
@@ -104,7 +121,7 @@ export function Home(s) {
     <div className="vista" ref={back} aria-hidden="true" dangerouslySetInnerHTML={{__html:now.art}}/><Hills/>
     <button type="button" className="nest" data-do="tap" aria-label="Say hi to your bird" onClick={()=>feel(...greetings[hellos.current++%greetings.length])}><LiveBird mood={act.mood} move={act.move} turn={act.n} whole="tall"/></button>
     <div className="ground">
-      <div ref={words}><p>{now.why}</p><h1 className={now.name.length>15?'long':undefined}>{now.name}</h1></div>
+      <div ref={words}><p>{now.why}</p><h1 className={now.name.length>20?'two':now.name.length>15?'long':undefined}>{now.name}</h1></div>
       <Action action={now.action} className="go">{now.press}</Action>
       <div className="dots" role="group" aria-label="Suggestions">{list.map((p,i)=><button type="button" key={p.key} data-do={'pick:'+p.key} aria-label={p.name} aria-current={i===at||undefined}/>)}</div>
     </div>

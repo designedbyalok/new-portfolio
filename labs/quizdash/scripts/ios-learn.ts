@@ -11,6 +11,7 @@ export async function rules() {
 if(import.meta.main) {
   await Bun.write(join(app,'learn-rules.js'),await rules())
   await Bun.write(join(app,'learn-index.json'),Bun.file(join(root,'public/content/learn/v1/index.json')))
+  await Bun.write(join(app,'learn-courses.json'),Bun.file(join(root,'content/learn/courses.json')))
   const poses=join(root,'public/art/yoga-poses')
   for(const file of new Bun.Glob('*.webp').scanSync(join(poses,'cut')))await Bun.write(join(app,'Art/pose-cut-'+file),Bun.file(join(poses,'cut',file)))
   // The three on the course's card: keep in step with poseStrip in web/learn.jsx.

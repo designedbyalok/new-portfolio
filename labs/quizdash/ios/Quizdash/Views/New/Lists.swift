@@ -51,6 +51,21 @@ struct TopicSquare: View {
     }
 }
 
+/// The picture of what a challenge is about: a topic's, or a Learn unit's or course's.
+struct ChallengeSquare: View {
+    let topic: String
+    let learn: LessonRef?
+    var size: CGFloat = 62
+
+    var body: some View {
+        #if APPCLIP
+        TopicSquare(topic: topic, size: size)
+        #else
+        if let learn { LearnSquare(lesson: learn, size: size) } else { TopicSquare(topic: topic, size: size) }
+        #endif
+    }
+}
+
 extension View {
     /// The page's colour, with the phone's own corners. iOS 26 rounds a sheet to sit evenly inside the screen's
     /// corners by itself, and any radius set by hand breaks that.
@@ -233,11 +248,11 @@ struct ChallengesPage: View {
         let status = status(item)
         let who = item.rival?.name ?? item.to?.name
         return HStack(spacing: 14) {
-            TopicSquare(topic: item.topic)
+            ChallengeSquare(topic: item.topic, learn: item.learn)
             VStack(alignment: .leading, spacing: 2) {
-                Text(who.map { "vs \($0)" } ?? catalog.title(item.topic).titleCased)
+                Text(who.map { "vs \($0)" } ?? item.title(in: catalog))
                     .font(.system(size: 17, weight: .bold)).tracking(-0.3).lineLimit(1)
-                Text(who == nil ? "\(item.size) questions" : "\(catalog.title(item.topic).titleCased) · \(item.size) questions").font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+                Text(who == nil ? "\(item.size) questions" : "\(item.title(in: catalog)) · \(item.size) questions").font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
             }
             Spacer(minLength: 4)
             Text(status.text).font(.system(size: 14, weight: .heavy)).monospacedDigit()

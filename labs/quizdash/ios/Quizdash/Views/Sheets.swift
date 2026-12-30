@@ -97,9 +97,9 @@ private struct ChallengeRow: View {
                        color: catalog.quiz(item.topic)?.color ?? "#ffb530", ratio: 1, radius: 10)
                 .frame(width: 48)
             VStack(alignment: .leading, spacing: 2) {
-                Text((item.rival?.name ?? item.to?.name).map { "vs \($0)" } ?? catalog.title(item.topic))
+                Text((item.rival?.name ?? item.to?.name).map { "vs \($0)" } ?? item.title(in: catalog))
                     .font(.headline).foregroundStyle(Color(uiColor: .label))
-                Text("\(catalog.title(item.topic)) · \(item.size) questions")
+                Text("\(item.title(in: catalog)) · \(item.size) questions")
                     .font(.subheadline).foregroundStyle(Color(uiColor: .secondaryLabel))
             }
             Spacer()

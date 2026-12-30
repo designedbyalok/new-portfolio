@@ -97,6 +97,13 @@ struct HomeScene: View {
         case .topic(let quiz):
             melting(tileImage(quiz.id) ?? tileImage("category-" + quiz.category.lowercased().replacingOccurrences(of: " ", with: "-")), side * 0.92)
                 .opacity(0.34).blendMode(.luminosity)
+        #if !APPCLIP
+        case .learn(_, let course):
+            let art = LearnLook.of(course).art
+            // A figure's head would show above the bird's, so those get the yoga drawing.
+            melting(tileImage(art.first?.isNumber == true ? "yoga-fitness" : art), side * 0.92)
+                .opacity(0.34).blendMode(.luminosity)
+        #endif
         }
     }
 
@@ -253,18 +260,110 @@ extension Color {
     var ground: Color { mix(with: .black, by: 0.09) }
 }
 
+/// Where a page is set, behind its hills. Drawn in crayons/backdrops; keep the sizes in step with `.at` in home.css.
+enum Setting: String {
+    case fair, kites, dusk, summit, letter, start, gate, lights, theatre
+    /// How a game went: ahead, level or behind.
+    static func after(_ diff: Int) -> Setting { diff > 0 ? .fair : diff < 0 ? .dusk : .kites }
+}
+
+/// The scene, and what floats in it as a picture of its own.
+private struct PlaceView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let place: Setting
+    @State private var shown = false
+    @State private var aloft = false
+    static let side: CGFloat = 720
+
+    private var drift: (x: CGFloat, y: CGFloat, seconds: Double) {
+        switch place {
+        case .dusk, .summit: (14, 0, 11)
+        case .start, .gate: (1, -2, 3)
+        case .kites: (6, -4, 4)
+        default: (4, -7, 6)
+        }
+    }
+
+    var body: some View {
+        ZStack {
+            picture(place.rawValue)
+            picture(place.rawValue + "-air").offset(x: aloft ? drift.x : 0, y: aloft ? drift.y : 0)
+        }
+        .frame(width: Self.side, height: Self.side)
+        .opacity(shown ? 1 : 0).offset(y: shown || reduceMotion ? 0 : 14)
+        .onAppear {
+            withAnimation(.easeOut(duration: reduceMotion ? 0.2 : 0.7)) { shown = true }
+            if !reduceMotion { withAnimation(.easeInOut(duration: drift.seconds).repeatForever(autoreverses: true)) { aloft = true } }
+        }
+    }
+
+    @ViewBuilder private func picture(_ name: String) -> some View {
+        if let image = sceneImage("at-" + name) { Image(uiImage: image).resizable() }
+    }
+}
+
+/// A strip across the page that repeats from the middle, however wide the page is.
+private struct Garland: View {
+    let name: String
+    let width: CGFloat
+
+    var body: some View {
+        if let image = sceneImage(name) {
+            let height = width * image.size.height / image.size.width
+            GeometryReader { g in
+                let count = Int((g.size.width / width).rounded(.up)) + 1 | 1
+                HStack(spacing: 0) { ForEach(0..<count, id: \.self) { _ in Image(uiImage: image).resizable().frame(width: width, height: height) } }
+                    .frame(width: g.size.width)
+            }
+            .frame(height: height)
+        }
+    }
+}
+
+/// The stage a course's medal hangs over: curtains at the page's edges, and spotlights.
+private struct Theatre: View {
+    var body: some View {
+        GeometryReader { g in
+            let height: CGFloat = 640, wide = min(max(g.size.width * 0.42, 360), 560)
+            ZStack(alignment: .top) {
+                if let beams = sceneImage("at-beams") { Image(uiImage: beams).resizable().frame(width: 720, height: height) }
+                if let curtain = sceneImage("at-curtain") {
+                    Image(uiImage: curtain).resizable().frame(width: wide, height: height).frame(width: g.size.width, alignment: .leading)
+                    Image(uiImage: curtain).resizable().frame(width: wide, height: height).scaleEffect(x: -1).frame(width: g.size.width, alignment: .trailing)
+                }
+                Garland(name: "at-valance", width: 400)
+            }
+            .frame(width: g.size.width, height: height, alignment: .top)
+        }
+    }
+}
+
 /// Behind a game: its topic's colour, with hills that rise just above the answers. Results stand on a hill of their own.
 struct GameScene: View {
     let colour: Color
     var hills = true
+    var place: Setting?
 
     var body: some View {
         ZStack {
             colour
             // The horizon shows between the picture and the answers.
-            if hills { GeometryReader { g in Hills(colour: colour, back: g.size.height * 0.41, front: g.size.height * 0.36) }.transition(.opacity) }
+            if hills {
+                // Under a letter the ground is higher, so the invitation's words stand on it.
+                let ground = place == .letter ? 0.475 : 0.41
+                GeometryReader { g in
+                    if let place, place != .theatre, place != .lights {
+                        PlaceView(place: place).id(place).position(x: g.size.width / 2, y: g.size.height * (1 - ground) + 34 - PlaceView.side / 2).transition(.opacity)
+                    }
+                    Hills(colour: colour, back: g.size.height * ground, front: g.size.height * (ground - 0.05))
+                }
+                .transition(.opacity)
+            }
+            if place == .theatre { Theatre().transition(.opacity) }
+            if place == .lights { Garland(name: "at-lights", width: 480).padding(.top, 56).frame(maxHeight: .infinity, alignment: .top).transition(.opacity) }
         }
         .animation(.easeOut(duration: 0.4), value: hills)
+        .animation(.easeOut(duration: 0.4), value: place)
         .ignoresSafeArea()
         .allowsHitTesting(false)
         .accessibilityHidden(true)
@@ -273,12 +372,13 @@ struct GameScene: View {
 
 extension View {
     /// Stands the bird at the top of a result page on a hill. The page below is that hill's ground, and scrolls with it.
-    func onHill(birdHeight: CGFloat) -> some View { modifier(OnHill(birdHeight: birdHeight)) }
+    func onHill(birdHeight: CGFloat, place: Setting? = nil) -> some View { modifier(OnHill(birdHeight: birdHeight, place: place)) }
 }
 
 private struct OnHill: ViewModifier {
     @Environment(\.arena) private var arena
     let birdHeight: CGFloat
+    let place: Setting?
     @State private var scrolled: CGFloat = 0
 
     func body(content: Content) -> some View {
@@ -289,6 +389,7 @@ private struct OnHill: ViewModifier {
                 .background(alignment: .top) {
                     VStack(spacing: 0) {
                         Hills(colour: arena.bg, back: 38, front: 12).frame(height: birdHeight)
+                            .background(alignment: .bottom) { if let place { PlaceView(place: place).offset(y: 4) } }
                         arena.bg.ground.frame(height: 4000)
                     }
                     .padding(.horizontal, -60)

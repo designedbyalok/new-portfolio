@@ -4,6 +4,8 @@ import {level} from '../public/progress.js'
 import {Symbol,Action,IconButton,Bar,Cover,Reach,Close,Drawing} from './ui'
 import {svg,drawn} from './shapes'
 import {keepPlaying} from './live-crayon'
+import {blankLearn} from '../public/learn.js'
+import {LearnRow} from './learn'
 import {p,l,g} from './draw'
 
 /** Choices side by side, with a pill that slides to the one you pick. */
@@ -15,7 +17,7 @@ export function Options({name,label,options,value}) {
 }
 
 /** One topic: its picture, how you are doing, and Play. Everything else is one press away. */
-export function Topic({id,profile,notice,size,difficulty}) {
+export function Topic({id,profile,notice,size,difficulty,learn}) {
   const quiz=info[id],lv=level(profile.stats[id]?.xp),picture=useRef(null)
   useEffect(()=>keepPlaying(picture.current),[id])
   return <main className="topicFull" tabIndex="-1">
@@ -28,6 +30,7 @@ export function Topic({id,profile,notice,size,difficulty}) {
       <div className="levelBar" role="img" aria-label={`Level ${lv.number}, ${lv.progress} of 100 XP`}><span>Level {lv.number}</span><Bar value={lv.progress}/><span>{lv.number+1}</span></div>
       <Action action="start:random" className="go said">Play<small>{size} questions · {difficulties.find(d=>d.id===difficulty).title}</small></Action>
       <div className="otherWays"><Action action="start:solo" glyph="UserRound" size={20} className="alsoPlay">Solo</Action><Action action="together" glyph="Users" size={20} className="alsoPlay" aria-haspopup="dialog">With friends</Action></div>
+      <LearnRow topic={id} learn={learn} progress={{...blankLearn(),...profile.learn}}/>
     </div>
   </main>
 }

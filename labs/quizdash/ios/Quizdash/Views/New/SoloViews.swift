@@ -286,7 +286,7 @@ private struct SoloResult: View {
             }
             .padding(.bottom, Theme.xs)
         }
-        .onHill(birdHeight: 190)
+        .onHill(birdHeight: 190, place: .after(share >= 0.7 || beaten && was > 0 ? 1 : share >= 0.4 ? 0 : -1))
         .overlay { if beaten && was > 0 { Confetti().ignoresSafeArea() } }
         .onAppear { act = share >= 0.7 || beaten && was > 0 ? BirdAct(turn: 1, mood: "happy", move: "dance") : share >= 0.4 ? BirdAct(turn: 1, mood: "happy", move: "wave") : BirdAct(turn: 1, mood: "wry", move: nil) }
         .onAppear { withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.7, bounce: 0.45).delay(0.15)) { landed = true } }

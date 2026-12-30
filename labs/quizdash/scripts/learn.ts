@@ -2,6 +2,7 @@
 //   public/content/learn/v1/index.json     subjects, paths, units and step titles, with a version for each unit
 //   public/content/learn/v1/<unit>.json    the steps and questions of one unit
 // Learn has no clock, opponents or rankings, so unlike match questions its answers may be public.
+import {looks} from '../crayons/detailed/medals.js'
 import {pathOf} from '../public/learn.js'
 import {mkdir,readdir,rm} from 'node:fs/promises'
 import {join} from 'node:path'
@@ -36,7 +37,7 @@ export function convert(q:Raw,drawn:Set<string>):LearnQuestion|null {
     case 'choice': return {id,kind:'choice',level,prompt,options:q.options,...rest}
     case 'picture': {
       const image=imageOf(q)
-      return drawn.has(image)?{id,kind:'choice',level,prompt,options:q.options,image,alt:q.alt??q.picture,...rest}:null
+      return drawn.has(image)?{id,kind:'choice',level,prompt,options:q.options,image,alt:q.alt??q.picture,...(drawn.has(image.replace('art/learn/','art/learn/form/'))&&image.startsWith('art/learn/')&&{film:true}),...rest}:null
     }
     case 'truefalse': return {id,kind:'truefalse',level,prompt,answer:q.answer,...rest}
     case 'estimate': return {id,kind:'estimate',level,prompt,answer:q.answer,min:q.min,max:q.max,step:q.step,tolerance:q.tolerance,...(q.unit&&{unit:q.unit}),...rest}
@@ -112,7 +113,8 @@ export async function drawings() {
   return new Set(files.filter(f=>/^(learn|yoga-poses)\//.test(f)&&f.endsWith('.webp')).map(f=>'art/'+f))
 }
 
-export type Subject={id:string,title:string,courses:{id:string,level?:string,about?:string}[]}
+/** `note` is the small print at the foot of its courses. A course's `title` replaces the one in library.json. */
+export type Subject={id:string,title:string,note?:string,courses:{id:string,title?:string,level?:string,about?:string}[]}
 /** The subjects with something to open. A course that isn't visible yet is listed as coming soon, and a visible path nobody placed gets its own subject. */
 export function group(paths:RawPath[],visible:string[],subjects:Subject[]) {
   const placed=subjects.flatMap(s=>s.courses.map(c=>c.id)),known=(id:string)=>paths.find(p=>p.id===id)
@@ -121,7 +123,7 @@ export function group(paths:RawPath[],visible:string[],subjects:Subject[]) {
   for(const id of placed) assert(known(id),'Unknown course in subjects.json: '+id)
   const extra=visible.filter(id=>!placed.includes(id)).map(id=>({id,title:known(id)!.title,courses:[{id}]}))
   return [...subjects,...extra].filter(s=>s.courses.some(c=>visible.includes(c.id)))
-    .map(s=>({...s,courses:s.courses.map(c=>({...c,title:known(c.id)!.title,...(!visible.includes(c.id)&&{soon:true})}))}))
+    .map(s=>({...s,courses:s.courses.map(c=>({...c,title:c.title??known(c.id)!.title,...(!visible.includes(c.id)&&{soon:true})}))}))
 }
 
 /** Every file to publish, by name. */
@@ -132,7 +134,7 @@ export function build(paths:RawPath[],visible:string[],drawn:Set<string>,subject
   const index=visible.map(id=>{
     const path=paths.find(p=>p.id===id)
     assert(path,'Unknown path in visible.json: '+id)
-    return {id,title:path.title,units:path.units.map(raw=>{
+    return {id,title:subjects.flatMap(s=>s.courses).find(c=>c.id===id)?.title??path.title,units:path.units.map(raw=>{
       const unit=buildUnit(id,raw,drawn),json=JSON.stringify(unit)+'\n'
       files[unit.id+'.json']=json
       // Apps ask for <unit>.json?v=<version>, so they keep a unit until it changes.
@@ -156,6 +158,12 @@ if(import.meta.main) {
   await rm(out,{recursive:true,force:true})
   await mkdir(out,{recursive:true})
   for(const [name,body] of Object.entries(files)) await Bun.write(join(out,name),body)
+  // What the awards need to know of each course, without loading Learn.
+  const list=JSON.parse(files['index.json']!).paths.map((p:any)=>({id:p.id,title:p.title,color:looks[p.id as keyof typeof looks][0].ribbon[0],units:p.units.map((u:any)=>u.id)}))
+  await Bun.write(join(root,'content/learn/courses.json'),'[\n'+list.map((c:any)=>' '+JSON.stringify(c)).join(',\n')+'\n]\n')
+  // The names of the units, for the server: see src/learn-deck.ts.
+  const named=JSON.parse(files['index.json']!).paths.flatMap((p:any)=>p.units.map((u:any)=>({id:u.id,path:p.id,title:u.title})))
+  await Bun.write(join(root,'content/learn/units.json'),'[\n'+named.map((u:any)=>' '+JSON.stringify(u)).join(',\n')+'\n]\n')
   const waiting=paths.flatMap(p=>p.units.flatMap(u=>u.steps.flatMap(s=>[...s.play,...s.reserve]))).filter(q=>!convert(q,drawn)).length
   console.log(`Learn built. ${visible.length} of ${paths.length} paths visible, ${Object.keys(files).length-1} units, ${waiting} pictures still to draw.`)
 }

@@ -5,7 +5,7 @@ import SwiftUI
 /// Keep in step with `looks` in web/learn.jsx.
 struct LearnLook {
     let family: String
-    let art: String?
+    let art: String
     var units: [String] = []
 
     private static let all: [String: LearnLook] = [
@@ -13,8 +13,12 @@ struct LearnLook {
         "ai": .init(family: "Tech", art: "artificial-intelligence", units: ["smartphones", "odd-one-out", "computer-science", "math-computing", "photography", "languages", "true-false-myths", "cybersecurity"]),
         "logic": .init(family: "Gaming", art: "chess", units: ["sherlock-holmes", "computer-science", "odd-one-out", "chess", "board-games", "social-media"]),
         "maths": .init(family: "Science", art: "math-computing", units: ["math-computing", "brands", "money", "tea-coffee", "football", "board-games"]),
-        "money": .init(family: "Business", art: "money"), "yoga": .init(family: "India", art: "yoga-fitness"),
-        "texts": .init(family: "Arts", art: "books"), "hatha": .init(family: "Challenges", art: nil),
+        "money": .init(family: "Business", art: "money", units: ["brands", "money", "history", "currencies", "weather", "cybersecurity"]),
+        "yoga": .init(family: "India", art: "yoga-fitness", units: ["021", "history", "012", "046", "nature", "medicine"]),
+        "hatha": .init(family: "Challenges", art: "030", units: ["books", "fruits-spices", "waterways", "013", "023", "022"]),
+        "texts": .init(family: "Arts", art: "indian-books", units: ["books", "indian-books", "varanasi", "ramayana-mahabharata", "021", "psychology", "026", "022"]),
+        "body": .init(family: "Food", art: "human-body", units: ["013", "human-body", "indian-food", "biology", "psychology", "fruits-spices"]),
+        "health": .init(family: "Science", art: "medicine", units: ["medicine", "nature", "odd-one-out", "030", "021", "chemistry"]),
     ]
     /// A course that isn't listed gets the plain look.
     static func of(_ path: String) -> LearnLook { all[path] ?? .init(family: "Mixed", art: "mixed") }
@@ -34,7 +38,7 @@ struct PoseCut: View {
 
 struct CourseArt: View {
     let path: String
-    var body: some View { if let art = LearnLook.of(path).art { TileArt(name: art) } }
+    var body: some View { let art = LearnLook.of(path).art; if art.first?.isNumber == true { PoseCut(id: art) } else { TileArt(name: art) } }
 }
 
 private struct UnitArt: View {
@@ -48,9 +52,26 @@ private struct UnitArt: View {
     }
 }
 
+/// A unit or a course in the list of challenges. Units are numbered: ai3 is the third in ai.
+struct LearnSquare: View {
+    @Environment(\.arena) private var arena
+    let lesson: LessonRef
+    var size: CGFloat = 62
+
+    var body: some View {
+        Group {
+            if let n = Int(lesson.id.dropFirst(lesson.path.count)) { UnitArt(path: lesson.path, n: n - 1) } else { CourseArt(path: lesson.path) }
+        }
+        .padding(size * 0.05).frame(width: size, height: size).background(LearnLook.of(lesson.path).paint.bg)
+        .clipShape(.card(size * 0.3))
+        .overlay { if arena != nil { RoundedRectangle.card(size * 0.3).strokeBorder(.arena.opacity(0.4), lineWidth: 2) } }
+        .accessibilityHidden(true)
+    }
+}
+
 private func plural(_ n: Int, _ one: String) -> String { "\(n) \(one)\(n == 1 ? "" : "s")" }
 
-private extension LearnProgress {
+extension LearnProgress {
     func done(_ unit: LearnIndex.Unit) -> Int { unit.steps.count { ideas[$0.id]?.done != nil } }
     func steps(_ path: LearnIndex.Path) -> (done: Int, all: Int) { (path.units.reduce(0) { $0 + done($1) }, path.units.reduce(0) { $0 + $1.steps.count }) }
     func line(_ path: LearnIndex.Path) -> String {
@@ -240,6 +261,66 @@ struct SubjectPage: View {
     }
 }
 
+/// A course at a glance: a short walk towards its drawing, with a stone for each unit. Stones fill as steps are done, and Dash stands where the player is.
+/// Keep in step with `UnitWalk` in web/learn.jsx.
+private struct UnitWalk: View {
+    @Environment(LearnStore.self) private var learn
+    let path: LearnIndex.Path
+    let ink: Color, face: Color
+    /// Whether the walk leads on to a drawing beside it.
+    var tail = true
+    private static let rise: [CGFloat] = [56, 40, 60, 34, 50, 30, 52, 34]
+
+    var body: some View {
+        let units = path.units, begun = learn.progress.steps(path).done > 0
+        let now = begun ? units.firstIndex { learn.progress.done($0) < $0.steps.count } : nil
+        GeometryReader { area in
+            let points = units.indices.map { CGPoint(x: (Double($0) + 0.5) / Double(units.count) * area.size.width, y: Self.rise[$0 % Self.rise.count]) }
+            WalkLine(points: points, tail: tail).stroke(ink.opacity(0.3), style: .init(lineWidth: 4, lineCap: .round, dash: [0.1, 9]))
+            ForEach(Array(units.enumerated()), id: \.element.id) { n, unit in
+                let part = Double(learn.progress.done(unit)) / Double(max(1, unit.steps.count))
+                ZStack {
+                    Ellipse().fill(ink.opacity(0.24)).offset(y: 4)
+                    Ellipse().fill(.white)
+                    if part > 0 { Slice(part: part).fill(ink).clipShape(.ellipse) }
+                    if part >= 1 { Image(systemName: "checkmark").font(.system(size: 10, weight: .black)).foregroundStyle(face) }
+                    if part == 0 { Text("\(n + 1)").font(.system(size: 13, weight: .heavy)).foregroundStyle(Color(red: 0.08, green: 0.08, blue: 0.1)) }
+                }
+                .frame(width: 28, height: 24)
+                .overlay(alignment: .bottom) {
+                    if n == now, let dash = Bundled.image(named: "dash-3d.webp") { Image(uiImage: dash).resizable().scaledToFit().frame(width: 42).fixedSize().offset(y: -12) }
+                }
+                .position(points[n])
+            }
+        }
+        .frame(height: 80)
+        .accessibilityElement(children: .ignore).accessibilityLabel(learn.progress.line(path))
+    }
+
+    private nonisolated struct WalkLine: Shape {
+        let points: [CGPoint], tail: Bool
+        func path(in rect: CGRect) -> SwiftUI.Path {
+            SwiftUI.Path { line in
+                guard let first = points.first, let last = points.last else { return }
+                line.move(to: first)
+                for (a, b) in zip(points, points.dropFirst()) { let m = (a.x + b.x) / 2; line.addCurve(to: b, control1: .init(x: m, y: a.y), control2: .init(x: m, y: b.y)) }
+                if tail { line.addCurve(to: .init(x: rect.maxX + rect.width * 0.06, y: 48), control1: .init(x: rect.maxX, y: last.y), control2: .init(x: rect.maxX, y: 48)) }
+            }
+        }
+    }
+    private nonisolated struct Slice: Shape {
+        let part: Double
+        func path(in rect: CGRect) -> SwiftUI.Path {
+            SwiftUI.Path { p in
+                let middle = CGPoint(x: rect.midX, y: rect.midY)
+                p.move(to: middle)
+                p.addArc(center: middle, radius: rect.width, startAngle: .degrees(-90), endAngle: .degrees(-90 + part * 360), clockwise: false)
+                p.closeSubpath()
+            }
+        }
+    }
+}
+
 private struct CourseCard: View {
     @Environment(LearnStore.self) private var learn
     let course: LearnIndex.Course
@@ -249,7 +330,7 @@ private struct CourseCard: View {
         let paint = LearnLook.of(course.id).paint, soon = path == nil
         VStack(alignment: .leading, spacing: 5) {
             Text(soon ? "Coming soon" : course.level ?? "").font(.footnote.weight(.bold))
-            Text(course.title).font(.system(size: 26, weight: .black)).tracking(-1)
+            Text(course.title).font(.system(size: 26, weight: .black)).tracking(-1).fixedSize(horizontal: false, vertical: true).padding(.trailing, soon ? 92 : 0)
             Text(course.about ?? "").font(.subheadline.weight(.medium)).fixedSize(horizontal: false, vertical: true).padding(.trailing, course.id == "poses" ? 0 : 96)
             if course.id == "poses" {
                 HStack(spacing: 8) {
@@ -260,18 +341,15 @@ private struct CourseCard: View {
                 .padding(.top, 8).accessibilityHidden(true)
             }
             if let path {
-                let steps = learn.progress.steps(path)
-                HStack(spacing: 12) {
-                    LevelBar(progress: steps.done * 100 / max(1, steps.all), fill: steps.done > 0 ? paint.ink : .clear, track: paint.ink.opacity(0.15))
-                    Text(learn.progress.line(path)).font(.footnote.weight(.semibold))
-                }
-                .padding(.top, 8)
+                UnitWalk(path: path, ink: paint.ink, face: paint.bg, tail: course.id != "poses")
+                    .padding(.trailing, course.id == "poses" ? 0 : 112).padding(.top, 18)
             }
         }
         .multilineTextAlignment(.leading)
         .frame(maxWidth: .infinity, alignment: .leading).padding(18)
         .background(alignment: .bottomTrailing) {
-            if course.id != "poses" { CourseArt(path: course.id).frame(width: 104, height: 104).opacity(soon ? 0.55 : 1).offset(y: 6).accessibilityHidden(true) }
+            if course.id != "poses" { CourseArt(path: course.id).frame(width: 104, height: 104).opacity(soon ? 0.55 : 1)
+                .padding(.trailing, soon ? 0 : 12).padding(.bottom, soon ? -6 : 14).accessibilityHidden(true) }
         }
         .foregroundStyle(soon ? AnyShapeStyle(.primary) : AnyShapeStyle(paint.ink))
         .background(soon ? paint.bg.opacity(0.26) : paint.bg)
@@ -302,6 +380,10 @@ struct CoursePage: View {
                     top(path, paint, state?.way ?? "new")
                     ForEach(Array(path.units.enumerated()), id: \.element.id) { n, unit in
                         Land(path: path, unit: unit, n: n, now: state?.now?.unit == unit.id ? state?.now?.next : nil) { arrive(at: $0, in: path) }
+                    }
+                    if let note = learn.index.subjects.first(where: { $0.courses.contains { $0.id == id } })?.note {
+                        Text(note).font(.footnote).multilineTextAlignment(.center).foregroundStyle(last.ink)
+                            .padding(.horizontal, Theme.gutter).padding(.bottom, 30).frame(maxWidth: .infinity).background(last.bg)
                     }
                 }
                 .background(alignment: .bottom) { last.bg.frame(height: 1200).offset(y: 900) }

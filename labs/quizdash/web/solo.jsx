@@ -1,6 +1,6 @@
 import React,{useEffect,useRef} from 'react'
 import {correct} from '../public/answers.js'
-import {Symbol,Action,IconButton,Reach,topicLine,Footing} from './ui'
+import {Symbol,Action,IconButton,Reach,topicLine,Footing,sceneFor} from './ui'
 import {LiveBird,birdMood} from './live-bird.jsx'
 import {GameBar,Leave,Segments,Timer,Countdown,QuestionStage,Foot,Progress,Confetti,Count,Earned,mark} from './match'
 
@@ -102,7 +102,7 @@ export function SoloResult({game,profile,soloWas=0}) {
   const [feeling,move]=share>=.7?['happy','dance']:share>=.4?['grin','clap']:['wry']
   return <><Leave action="leave" label="Done"/><main className="result duelEnd soloEnd" tabIndex="-1">
     <section className="outcome">
-      <LiveBird mood={feeling} move={move} whole/><Footing/>
+      <LiveBird mood={feeling} move={move} whole/><Footing scene={sceneFor(share>=.7||beaten&&soloWas>0?1:share>=.4?0:-1)}/>
       <h1 className={share>=.7?'won':''}>{right===size?'Perfect!':share>=.7?'Nicely done':share>=.4?'Good going':'Good try'}</h1>
       <p className="soloTotal"><b><Count to={score}/></b> points</p>
       <p className="soloBest" role="status">{beaten&&soloWas>0?<><Symbol name="Trophy" size={17}/>New best! You beat {soloWas}</>:beaten?<><Symbol name="Trophy" size={17}/>That’s your score to beat</>:soloWas>0?`Your best is ${soloWas}`:'Every right answer scores'}</p>

@@ -59,10 +59,17 @@ export const backPicture=name=>asset(`art/scenes/back-${name}.webp`)
 /** The crayon hills a bird stands on, in the page's own colour. */
 export const Hills=()=>['back','front'].map(n=><i key={n} className={'hill '+n} aria-hidden="true" style={{'--hill':`url(${asset(`art/scenes/hill-${n}.webp`)})`}}/>)
 
+const at=name=>asset(`art/scenes/at-${name}.webp`)
+/** The place a page is set in, behind its hills: fair, kites, dusk, summit, letter or start. What floats is a picture of its own. Drawn in crayons/backdrops. */
+const Backdrop=({name})=><React.Fragment key={name}><img className="at" src={at(name)} alt="" draggable="false"/><img className={'at air at-'+name} src={at(name+'-air')} alt="" draggable="false"/></React.Fragment>
+/** The scene for how a game went: ahead, level or behind. */
+export const sceneFor=diff=>diff>0?'fair':diff<0?'dusk':'kites'
 /** Behind a game: hills that rise just above the answers. Put it first inside .arena. */
-export const Scenery=()=><div className="scenery" aria-hidden="true"><Hills/></div>
+export const Scenery=({scene})=><div className="scenery" aria-hidden="true">{scene==='lights'?<i key="lights" className="lights" style={{backgroundImage:`url(${at('lights')})`}}/>:scene&&<Backdrop name={scene}/>}<Hills/></div>
 /** The hill a bird stands on at the top of a result. Put it right after the bird: the page below is that hill's ground. */
-export const Footing=()=><div className="footing" aria-hidden="true"><div><Hills/></div></div>
+export const Footing=({scene})=><div className="footing" aria-hidden="true"><div>{scene&&<Backdrop name={scene}/>}<Hills/></div></div>
+/** The stage a course's medal hangs over: curtains at the page's edges, and spotlights. Put it first inside .arena. */
+export const Theatre=()=><div className="theatre" aria-hidden="true"><img className="beams" src={at('beams')} alt=""/>{['left','right'].map(side=><img key={side} className={'curtain '+side} src={at('curtain')} alt=""/>)}<i style={{backgroundImage:`url(${at('valance')})`}}/></div>
 
 /** A question's picture in a white frame. The frame takes the picture's own shape, so its edge is the same width all round. */
 export function Clue({image,alt,className='clue',...props}) {

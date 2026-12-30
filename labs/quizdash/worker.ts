@@ -5,6 +5,7 @@ import { authorize, guestSession, limiter, deviceSockets, subprotocol } from './
 import { DEVICE_SOCKETS } from './src/protocol'
 import { AASA_PATH, aasaResponse } from './src/applinks'
 import { Challenges, d1, route } from './src/challenges'
+import type { LearnUnit } from './scripts/learn'
 import {identity,identityRoute} from './src/identity'
 import { Accounts, routeAccounts } from './src/accounts'
 import { verify } from './src/session'
@@ -41,6 +42,13 @@ const questionDb = (env: Env) => env.DB ? d1(env.DB) : {
 let shared: QuestionBank | undefined
 const challengeBank = (env: Env) => shared ??= new QuestionBank(questionDb(env), Date.now, undefined, false)
 
+/** A Learn unit, from the site's own files. */
+const readUnit = (env: Env, site: URL) => async (id: string) => {
+  const response = await env.ASSETS.fetch(new URL(`/content/learn/v1/${id}.json`, site))
+  if (!response.ok) throw new Error('Could not load ' + id)
+  return response.json<LearnUnit>()
+}
+
 export default {
   async fetch(req: Request, env: Env) {
     const url = new URL(req.url)
@@ -68,7 +76,7 @@ export default {
       const access = await authorize(req, env.SESSION_SECRET,false,accounts)
       if (!access.ok || !access.device) return new Response(null, {status: access.ok ? 401 : access.status})
       if (!env.DB) return Response.json({error:'unavailable', message:'Challenges are not configured.'}, {status:503})
-      return route(req, url.pathname, access.device, new Challenges(d1(env.DB), challengeBank(env), undefined, new Rankings(d1(env.DB)), ids), near(req).country)
+      return route(req, url.pathname, access.device, new Challenges(d1(env.DB), challengeBank(env), undefined, new Rankings(d1(env.DB)), ids, readUnit(env, url)), near(req).country)
     }
     if (url.pathname === '/api/learn' || url.pathname.startsWith('/api/learn/')) {
       const access = await authorize(req, env.SESSION_SECRET,false,accounts)

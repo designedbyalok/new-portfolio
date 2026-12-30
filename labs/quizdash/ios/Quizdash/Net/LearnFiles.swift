@@ -15,16 +15,20 @@ final class LearnFiles {
 
     /// Where a picture is kept, whether or not it is there.
     nonisolated static func picture(_ path: String) -> URL { pictures.appending(path: path.replacingOccurrences(of: "/", with: "~")) }
-    /// The film of a pose forming, for a pose's picture.
-    nonisolated static func film(_ path: String) -> String? {
-        path.hasPrefix("art/yoga-poses/") ? path.replacingOccurrences(of: "art/yoga-poses/", with: "art/yoga-poses/form/") : nil
+    nonisolated static func isPose(_ path: String) -> Bool { path.hasPrefix("art/yoga-poses/") }
+    /// The film for a picture: every pose has one, and so do the drawings whose question says so.
+    nonisolated static func film(_ path: String, drawing: Bool = false) -> String? {
+        if isPose(path) { return path.replacingOccurrences(of: "art/yoga-poses/", with: "art/yoga-poses/form/") }
+        return drawing && path.hasPrefix("art/learn/") ? path.replacingOccurrences(of: "art/learn/", with: "art/learn/form/") : nil
     }
 
     private struct Unit: Decodable {
         struct Step: Decodable { let play: [Item]; let reserve: [Item] }
-        struct Item: Decodable { let image: String? }
+        struct Item: Decodable { let image: String?; let film: Bool? }
         let steps: [Step]
-        var images: Set<String> { Set(steps.flatMap { ($0.play + $0.reserve).compactMap(\.image) }) }
+        private var items: [Item] { steps.flatMap { $0.play + $0.reserve } }
+        var images: Set<String> { Set(items.compactMap(\.image)) }
+        var films: Set<String> { Set(items.compactMap { item in item.image.flatMap { LearnFiles.film($0, drawing: item.film == true) } }) }
     }
 
     private init() {
@@ -85,10 +89,10 @@ final class LearnFiles {
         return data
     }
 
-    /// The films are extras: they arrive after the lesson has begun, and a pose just stays still without one.
+    /// The films are extras: they arrive after the lesson has begun, and a picture just stays still without one.
     private func films(for data: Data) {
         guard let unit = try? JSONDecoder().decode(Unit.self, from: data) else { return }
-        let wanted = unit.images.compactMap(Self.film).filter { !Self.has($0) }
+        let wanted = unit.films.filter { !Self.has($0) }
         guard !wanted.isEmpty else { return }
         Task { for path in wanted { _ = await Self.save(path) } }
     }

@@ -201,6 +201,8 @@ Async matches. Both players answer the same questions, at different times, withi
 | `POST /api/challenges/:id/next` | | `{done, turn, size, left, question}`. Asking again for an open question resends it with the time left. Once its `clock` runs out it is recorded as unanswered |
 | `POST /api/challenges/:id/answer` | `turn`, and `choice`, `value` or `order` for the question's kind | `{turn, key, correct, points, time, done}`. The server measures `time` from when it sent the question. Picks up to 1.5 seconds late still count |
 
+**Learn challenges:** send `learn` (a unit or course id, such as `ai1` or `ai`) in place of `topic`, with `mode` `friend` and `size` 7. The server picks seven questions from that course's published files, so a course that isn't visible is `invalid`. They skip rankings and question statistics, because Learn's answers are public, but still count for friend streaks. Their summary has `topic` `mixed` and `learn`: `{id, path, title}`. An app that doesn't know `learn` shows them as mixed topics and can still play them.
+
 A summary has `id`, `topic`, `size`, `mode`, `createdAt`, `expiresAt`, `you` (your seat or null), `status` and `players` (`seat`, `name`, `avatar`, `finished`, `progress`, `score`, `correct`, and `pid` for the other player). A challenge sent to a friend also has `to`: `{name, avatar, you, declined}`. It appears in the friend's list, as `join`, once the sender has finished. `status` is one of:
 
 | status | meaning |

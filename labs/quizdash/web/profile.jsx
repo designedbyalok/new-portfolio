@@ -3,6 +3,7 @@ import {info,title} from '../public/lobby.js'
 import {level} from '../public/progress.js'
 import {Action,Bar,Cover,familyOf,painted,Close} from './ui'
 import {Empty} from './home'
+import {LearnPicture,pathFamily} from './learn'
 import {ordinal} from './rankings'
 
 /** Your points and theirs. A solo game has no one else in it. */
@@ -46,7 +47,7 @@ export function Challenges({challenges}) {
     {challenges===undefined?<p role="status">Loading…</p>:challenges===null?<Empty art="Offline" title="Challenges didn’t load" action={<Action action="reloadChallenges" className="pill primary">Try again</Action>}>Check your connection.</Empty>:
     challenges.length?challenges.map(c=>{
       const [text,kind]=status(c),them=c.players.find(p=>p.seat!==c.you)
-      return <Action key={c.id} action={'openChallenge:'+c.id} className="topicRow" style={painted(familyOf(c.topic))}><Cover id={c.topic}/><span className="about"><b>{title(c.topic)}</b><small>{them?.name??c.to?.name??(c.mode==='open'?'Next player on this topic':'Invite sent')} · {when(c.createdAt)}</small></span><span className={'tallyOf '+kind}><b>{text}</b></span></Action>
+      return <Action key={c.id} action={'openChallenge:'+c.id} className="topicRow" style={painted(c.learn?pathFamily(c.learn.path):familyOf(c.topic))}>{c.learn?<LearnPicture {...c.learn}/>:<Cover id={c.topic}/>}<span className="about"><b>{c.learn?.title??title(c.topic)}</b><small>{them?.name??c.to?.name??(c.mode==='open'?'Next player on this topic':'Invite sent')} · {when(c.createdAt)}</small></span><span className={'tallyOf '+kind}><b>{text}</b></span></Action>
     }):<Empty art="Challenges" title="Play when it suits you both" action={<Action action="tab:topics" className="pill primary">Pick a topic</Action>}>You answer first. Your friend then gets the same questions and has a week to beat you.</Empty>}
   </Page>
 }
