@@ -19,7 +19,7 @@ const SIDE=512,WEB=384,ACROSS=6,DOWN=4
 const slug=(title:string)=>'category-'+title.toLowerCase().replaceAll(' ','-')
 const family=new Map<string,string>([...catalog.map(p=>[p.id,p.category] as [string,string]),
   // The app's own cards. The match options sit on any colour, so theirs is only a stand-in.
-  ...Object.entries({party:'Party',challenges:'Challenges',join:'Join',gift:'Gift',rankings:'Rankings',saved:'Saved',mixed:'Mixed',level:'Mixed',streak:'Comedy',wins:'Rankings',matches:'World',awards:'Music',climb:'Sports',easy:'Sports',medium:'Sports',hard:'Sports'}).map(([k,v])=>['ui-'+k,v] as [string,string])])
+  ...Object.entries({party:'Party',challenges:'Challenges',join:'Join',gift:'Gift',rankings:'Rankings',saved:'Saved',mixed:'Mixed',level:'Mixed',streak:'Comedy',wins:'Rankings',matches:'Matches',awards:'Music',climb:'Sports',easy:'Sports',medium:'Sports',hard:'Sports',offline:'Offline',friends:'Friends',hidden:'Hidden'}).map(([k,v])=>['ui-'+k,v] as [string,string])])
 const all=[...Object.entries(crayons).map(([title,inside])=>({name:slug(title),inside,family:title})),
   ...Object.entries(topicCrayons).map(([id,inside])=>({name:id,inside,family:family.get(id)!}))] as {name:string,inside:string,family:string}[]
 for(const t of all)if(!palette[t.family])throw new Error(`No colours for ${t.name}`)

@@ -802,6 +802,15 @@
 .live.live .crayon .k-ui-uiwave{animation:cr-ui-uiwave 4s steps(2) infinite}
 .live.live .crayon .k-ui-uimild{animation:cr-ui-uimild 2.4s steps(3) infinite}
 .live.live .crayon .k-ui-uiwarm{animation:cr-ui-uiwarm 1.8s steps(2) infinite}
+.live.live .crayon .k-ui-uiplug{animation:cr-ui-uiplug 3s steps(5) infinite}
+.live.live .crayon .k-ui-uispark{animation:cr-ui-uispark 3s steps(1) infinite}
+.live.live .crayon .k-ui-uitalk{animation:cr-ui-uitalk 2.8s steps(3) infinite}
+.live.live .crayon .k-ui-uihear{animation:cr-ui-uihear 2.8s steps(3) infinite}
+.live.live .crayon .k-ui-uistring{animation:cr-ui-uistring 2.8s steps(2) infinite}
+.live.live .crayon .k-ui-uiwaves{animation:cr-ui-uiwaves 2.8s steps(1) infinite}
+.live.live .crayon .k-ui-uibrow{animation:cr-ui-uibrow 2.4s steps(3) infinite}
+.live.live .crayon .k-ui-uilate{animation-delay:.14s}
+.live.live .crayon .k-ui-uitache{animation:cr-ui-uitache 2.4s steps(2) infinite}
 .live.live .crayon .k-ui-uihot{animation:cr-ui-uihot 1.2s steps(2) infinite}
 @keyframes cr-ui-uikick{0%,24%,100%{transform:none}5%{transform:translate(3px,-3px) scale(1.03)}10%{transform:translate(-5px,5px) scale(.95)}}
 @keyframes cr-ui-uiburst{0%,70%,100%{transform:none;opacity:1}5%{transform:scale(.9);opacity:0}8%{transform:scale(.2);opacity:0}10%{transform:scale(.3);opacity:1}32%{transform:scale(1.13)}}
@@ -830,6 +839,14 @@
 @keyframes cr-ui-uimild{0%,40%,100%{transform:none}10%{transform:rotate(4deg)}25%{transform:rotate(-3deg)}}
 @keyframes cr-ui-uiwarm{0%,60%,100%{transform:none}10%,34%{transform:rotate(5deg)}22%,46%{transform:rotate(-5deg)}}
 @keyframes cr-ui-uihot{0%,100%{transform:none}20%,60%{transform:rotate(4deg) translateY(-1px)}40%,80%{transform:rotate(-4deg)}}
+@keyframes cr-ui-uiplug{0%,8%,70%,100%{transform:none}30%{transform:translate(6px,-6px)}38%{transform:translate(4px,-4px)}46%{transform:translate(7px,-7px)}58%{transform:translate(-3px,3px)}}
+@keyframes cr-ui-uispark{0%,24%{opacity:0}28%,40%{opacity:1}42%{opacity:.2}46%,100%{opacity:1}}
+@keyframes cr-ui-uitalk{0%,34%,100%{transform:none}8%,20%{transform:rotate(-5deg)}14%,26%{transform:rotate(4deg)}}
+@keyframes cr-ui-uihear{0%,42%,78%,100%{transform:none}50%,64%{transform:rotate(6deg)}57%{transform:rotate(-3deg)}}
+@keyframes cr-ui-uistring{0%,20%,60%,100%{transform:none}28%,44%{transform:translateY(-2.5px)}36%,52%{transform:translateY(2px)}}
+@keyframes cr-ui-uiwaves{0%,100%{opacity:1}6%{opacity:0}14%{opacity:1}20%{opacity:0}26%,90%{opacity:1}}
+@keyframes cr-ui-uibrow{0%,8%,56%,100%{transform:none}16%,40%{transform:translateY(-6px)}28%{transform:translateY(1px)}}
+@keyframes cr-ui-uitache{0%,54%,100%{transform:none}62%,78%{transform:translateY(-2px)}70%,86%{transform:translateY(1px)}}
 .crayon :is(.k-worlda-wahop,.k-worlda-washade,.k-worlda-waflame){transform-box:fill-box;transform-origin:center}
 .crayon .k-worlda-waflame{opacity:0}
 .live.live .crayon .k-worlda-waflap{animation:cr-worlda-waflap 1.2s steps(3) infinite}

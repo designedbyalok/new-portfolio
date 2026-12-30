@@ -94,9 +94,9 @@ export function Rankings({board,social}) {
       {!blocked&&<div className="fold" inert={split}><div><Podium key={players?.rows?'in'+(board.seq??0):'wait'} rows={players?.rows} flat={split}/></div></div>}
     </div></header>
     <div className="column catBody">
-      {failed?<Empty glyph="Trophy" title="Rankings didn’t load" action={<Action action="reloadBoard" className="pill primary">Try again</Action>}>{failed}</Empty>
-      :place?.hidden?<Empty glyph="EyeOff" title="You’re hidden from rankings" action={<Action action="showMe" className="pill primary">Show me again</Action>}>Nobody can see your name or points. You still earn them.</Empty>
-      :alone?<Empty glyph="Users" title="Add friends to compare" action={<Action action="view:friends" className="pill primary">Add friends</Action>}>See who’s ahead, on any topic.</Empty>
+      {failed?<Empty art="Offline" title="Rankings didn’t load" action={<Action action="reloadBoard" className="pill primary">Try again</Action>}>{failed}</Empty>
+      :place?.hidden?<Empty art="Hidden" title="You’re hidden from rankings" action={<Action action="showMe" className="pill primary">Show me again</Action>}>Nobody can see your name or points. You still earn them.</Empty>
+      :alone?<Empty art="Friends" title="Add friends to compare" action={<Action action="view:friends" className="pill primary">Add friends</Action>}>See who’s ahead, on any topic.</Empty>
       :waiting?<PlaceCard suggested={place.suggested} scope={scope}/>
       :!rows?<p className="fine" role="status">Loading…</p>
       :split?<><TopicLeaders list={rows}/>{rows.length>0&&<p className="fine">{data.ends?`Starts again in ${resets(data.ends)}. `:''}Topics nobody has scored on yet aren’t listed.</p>}</>

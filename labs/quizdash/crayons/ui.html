@@ -104,6 +104,15 @@ h1{font-size:44px;letter-spacing:-1.6px;margin:0 0 14px;font-weight:800}
 .t:hover .uiwave{animation:uiwave 4s steps(2) infinite}
 .t:hover .uimild{animation:uimild 2.4s steps(3) infinite}
 .t:hover .uiwarm{animation:uiwarm 1.8s steps(2) infinite}
+.t:hover .uiplug{animation:uiplug 3s steps(5) infinite}
+.t:hover .uispark{animation:uispark 3s steps(1) infinite}
+.t:hover .uitalk{animation:uitalk 2.8s steps(3) infinite}
+.t:hover .uihear{animation:uihear 2.8s steps(3) infinite}
+.t:hover .uistring{animation:uistring 2.8s steps(2) infinite}
+.t:hover .uiwaves{animation:uiwaves 2.8s steps(1) infinite}
+.t:hover .uibrow{animation:uibrow 2.4s steps(3) infinite}
+.t:hover .uilate{animation-delay:.14s}
+.t:hover .uitache{animation:uitache 2.4s steps(2) infinite}
 .t:hover .uihot{animation:uihot 1.2s steps(2) infinite}
 @keyframes uikick{0%,24%,100%{transform:none}5%{transform:translate(3px,-3px) scale(1.03)}10%{transform:translate(-5px,5px) scale(.95)}}
 @keyframes uiburst{0%,70%,100%{transform:none;opacity:1}5%{transform:scale(.9);opacity:0}8%{transform:scale(.2);opacity:0}10%{transform:scale(.3);opacity:1}32%{transform:scale(1.13)}}
@@ -132,6 +141,14 @@ h1{font-size:44px;letter-spacing:-1.6px;margin:0 0 14px;font-weight:800}
 @keyframes uimild{0%,40%,100%{transform:none}10%{transform:rotate(4deg)}25%{transform:rotate(-3deg)}}
 @keyframes uiwarm{0%,60%,100%{transform:none}10%,34%{transform:rotate(5deg)}22%,46%{transform:rotate(-5deg)}}
 @keyframes uihot{0%,100%{transform:none}20%,60%{transform:rotate(4deg) translateY(-1px)}40%,80%{transform:rotate(-4deg)}}
+@keyframes uiplug{0%,8%,70%,100%{transform:none}30%{transform:translate(6px,-6px)}38%{transform:translate(4px,-4px)}46%{transform:translate(7px,-7px)}58%{transform:translate(-3px,3px)}}
+@keyframes uispark{0%,24%{opacity:0}28%,40%{opacity:1}42%{opacity:.2}46%,100%{opacity:1}}
+@keyframes uitalk{0%,34%,100%{transform:none}8%,20%{transform:rotate(-5deg)}14%,26%{transform:rotate(4deg)}}
+@keyframes uihear{0%,42%,78%,100%{transform:none}50%,64%{transform:rotate(6deg)}57%{transform:rotate(-3deg)}}
+@keyframes uistring{0%,20%,60%,100%{transform:none}28%,44%{transform:translateY(-2.5px)}36%,52%{transform:translateY(2px)}}
+@keyframes uiwaves{0%,100%{opacity:1}6%{opacity:0}14%{opacity:1}20%{opacity:0}26%,90%{opacity:1}}
+@keyframes uibrow{0%,8%,56%,100%{transform:none}16%,40%{transform:translateY(-6px)}28%{transform:translateY(1px)}}
+@keyframes uitache{0%,54%,100%{transform:none}62%,78%{transform:translateY(-2px)}70%,86%{transform:translateY(1px)}}
 @media(prefers-reduced-motion:reduce){.t *{animation:none!important}}
 </style>
 <h1>ui</h1>
@@ -271,11 +288,36 @@ Easy(){return `<g class="uimild vb" style="transform-origin:28px 24px"><g transf
 Medium(){return `<g class="uiwarm vb" style="transform-origin:66px 16px"><g transform="translate(62 25) rotate(-9) scale(.92)">${chilli('uich2')}</g></g><g class="uiwarm vb" style="transform-origin:34px 16px;animation-delay:.12s"><g transform="translate(37 25) rotate(9) scale(-.92 .92)">${chilli('uich3')}</g></g>`},
 Hard(){const f='M50 99Q4 98 5 60 6 42 18 30 20 42 28 44 24 22 40 8 41 20 50 24 52 8 64-4 63 12 74 22 82 24 84 16 98 40 96 62 93 98 50 99z'
   return `<g class="uifire">${poly(f,'#8a1c08',6)}<path d="${f}" fill="#ff8a1f"/><g class="uifire uicore"><path d="M50 98Q13 96 14 66 15 54 22 47 27 54 33 53 31 36 41 25 45 36 53 38 54 24 63 14 64 28 74 36 82 38 84 34 91 50 88 66 84 96 50 98z" fill="#ffd23c"/></g></g>
-  <g class="uihot"><g transform="translate(66 36) rotate(-17) scale(.74)">${chilli('uich4')}</g></g><g class="uihot" style="animation-delay:.1s"><g transform="translate(34 36) rotate(17) scale(-.74 .74)">${chilli('uich5')}</g></g><g class="uihot" style="animation-delay:.2s"><g transform="translate(50 33) rotate(17) scale(.76)">${chilli('uich6')}</g></g>`}
+  <g class="uihot"><g transform="translate(66 36) rotate(-17) scale(.74)">${chilli('uich4')}</g></g><g class="uihot" style="animation-delay:.1s"><g transform="translate(34 36) rotate(17) scale(-.74 .74)">${chilli('uich5')}</g></g><g class="uihot" style="animation-delay:.2s"><g transform="translate(50 33) rotate(17) scale(.76)">${chilli('uich6')}</g></g>`},
+Offline(){const c='#1b2468',y='#ffc928',yd='#e0930c',w='#fff7ea',wd='#cdb68c'
+  return `${st('M91 8Q105-4 101 18 98 36 86 46',c,9)}${st('M91 8Q105-4 101 18 98 36 86 46','#4c62d9',4.5)}
+  <g class="uiplug">${st('M9 90Q-6 104 16 104 34 104 42 92',c,9)}${st('M9 90Q-6 104 16 104 34 104 42 92','#4c62d9',4.5)}</g>
+  <g class="uiplug"><g transform="translate(22 77) rotate(45) scale(.86)">
+    <rect x="-10" y="-31" width="6.500" height="17" rx="2.500" fill="#8f9bb8"/><rect x="4" y="-31" width="6.500" height="17" rx="2.500" fill="#8f9bb8"/>${st('M-8.300-28v10M5.700-28v10','#fff',1.800)}
+    ${poly('M-17-14h34v14q0 13-11 16v5h-12v-5q-11-3-11-16z',yd,3)}${poly('M-17-14h27v14q0 13-7 16v5h-9v-5q-11-3-11-16z',y,2)}
+    <rect x="-20" y="-19" width="40" height="8" rx="3.500" fill="${w}"/>${st('M-15-13.500h30',wd,2.200)}${st('M-11-5v7q0 4 3 6','#fff3b8',3.200)}${st('M1-3L-4 4h7l-5 8',c,3)}</g></g>
+  <g transform="translate(77 22) rotate(225) scale(.86)">
+    ${poly('M-19-13h38v15q0 13-12 15v5h-14v-5q-12-2-12-15z','#b3301c',3)}${poly('M-19-13h30v15q0 13-8 15v5h-10v-5q-12-2-12-15z','#ff6a4d',2)}
+    <rect x="-22" y="-18" width="44" height="9" rx="4" fill="${w}"/>${st('M-17-11.500h34',wd,2.200)}<rect x="-10" y="-17" width="7" height="5.500" rx="1.500" fill="${c}"/><rect x="4" y="-17" width="7" height="5.500" rx="1.500" fill="${c}"/>${st('M-12-3v6q0 4 3 6','#ffd0b8',3.200)}</g>
+  <g class="uispark">${st('M50 34l-7-7M64 50l8 7',c,7)}${st('M50 34l-7-7M64 50l8 7','#fff',3.600)}${poly('M59 36L49 44 55 47 48 55 62 47 56 44z','#ffe27a',2)}</g>`},
+Friends(){const can=(l,ld,li)=>`<path d="M-18-20V19a18 7 0 0 0 36 0V-20z" fill="#dfe6f5"/><path d="M8-20V25q10-2 10-6V-20z" fill="#aab6d3"/>
+    <path d="M-18-9a18 7 0 0 0 36 0V11a18 7 0 0 1-36 0z" fill="${l}"/><path d="M8-3q10-2 10-6V11q0 4-10 6z" fill="${ld}"/>${st('M-12-1v11',li,3.600)}
+    ${st('M-16 20a18 7 0 0 0 32 0','#8794b8',2)}<ellipse cy="-20" rx="18" ry="7" fill="#fff"/><ellipse cy="-20" rx="14" ry="4.800" fill="#3b4263"/>${dot(0,26,3.200,'#7a3f22')}`
+  return `<g class="uistring">${st('M37 52C44 84 56 90 64 78 70 69 66 64 66 56','#a86a2c',5)}${st('M37 52C44 84 56 90 64 78 70 69 66 64 66 56','#ffe3a8',2.200)}</g>
+  <g class="uitalk vb" style="transform-origin:37px 52px"><g transform="translate(22 32) rotate(-37)">${can('#ffc928','#e0930c','#fff3b8')}${five(-3,4,6.500,3,'#e8303a',1.500)}</g></g>
+  <g class="uihear vb" style="transform-origin:66px 56px"><g transform="translate(80 35) rotate(35)">${can('#17b3b0','#0f7f86','#a8f0e8')}${poly('M-3 11C-13 3-8-5-3 0 2-5 7 3-3 11z','#fff',1.500)}</g></g>
+  <g class="uiwaves">${st('M42 14q7 5 5 14','#fff',4)}${st('M50 6q12 9 9 24','#fff',4)}</g>`},
+Hidden(){const k='#23212c',b='#4f2612',bl='#8a4a26'
+  return `${st('M12 38L0 30M88 38L100 30',k,7)}
+  ${dot(27,42,20,'#e9f6ff')}${dot(73,42,20,'#e9f6ff')}${st('M17 42q2-10 10-12M63 42q2-10 10-12','#fff',5)}${st('M35 53q4-3 5-8M81 53q4-3 5-8','#a9d4ee',4)}
+  <circle cx="27" cy="42" r="20" fill="none" stroke="${k}" stroke-width="7"/><circle cx="73" cy="42" r="20" fill="none" stroke="${k}" stroke-width="7"/>${st('M44 36q6-6 12 0',k,7)}${st('M12 33q4-7 11-9M58 33q4-7 11-9','#6d6a80',2.600)}
+  ${poly('M43 38Q42 56 34 63 30 73 41 75 50 79 59 75 70 73 66 63 58 56 57 38z','#ff9a78',2)}${st('M58 46q2 12 6 18 2 6-4 8','#e0683f',4)}${st('M47 43q-1 12-5 19','#ffd0b8',4)}${st('M43 72q3 2 6 0M52 72q3 2 6 0','#a83c1c',2.600)}
+  <g class="uibrow">${poly('M7 18Q22 2 44 13 47 20 40 21 24 13 12 24 6 25 7 18z',b,3)}${st('M14 18q12-9 26-3',bl,2.800)}</g><g class="uibrow uilate">${poly('M93 18Q78 2 56 13 53 20 60 21 76 13 88 24 94 25 93 18z',b,3)}${st('M86 18q-12-9-26-3',bl,2.800)}</g>
+  <g class="uitache">${poly('M50 78Q34 70 22 82 12 90 4 84 8 100 26 99 42 98 50 88 58 98 74 99 92 100 96 84 88 90 78 82 66 70 50 78z',b,3)}${st('M43 81q-10-3-17 5-6 6-13 5M57 81q10-3 17 5 6 6 13 5M44 89q-7 6-17 5M56 89q7 6 17 5',bl,2.600)}</g>`}
 }
-const place={Party:'translate(66 37) scale(.86)',Challenges:'translate(66 37) scale(.86)',Join:'translate(66 37) scale(.86)',Gift:'translate(66 37) scale(.86)',Rankings:'translate(66 37) scale(.86)',Saved:'translate(66 37) scale(.86)',Mixed:'translate(66 37) scale(.86)',Level:'translate(66 37) scale(.86)',Streak:'translate(66 37) scale(.86)',Wins:'translate(66 37) scale(.86)',Matches:'translate(66 37) scale(.86)',Awards:'translate(66 37) scale(.86)',Climb:'translate(66 37) scale(.86)',Easy:'translate(66 37) scale(.86)',Medium:'translate(66 37) scale(.86)',Hard:'translate(66 37) scale(.86)'}
-const box={"Party": [3, -1, 98, 99], "Challenges": [2, 2, 98, 97], "Join": [2, 3, 96, 96], "Gift": [4, 5, 97, 95], "Rankings": [-3, 1, 106, 99], "Saved": [7, -8, 83, 105], "Mixed": [9, -1, 88, 104], "Level": [0, -1, 100, 99], "Streak": [10, 0, 82, 100], "Wins": [-4, 3, 108, 97], "Matches": [-3, 4, 103, 97], "Awards": [13, -2, 74, 103], "Climb": [0, -3, 101, 102], "Easy": [8,-5,89,105], "Medium": [-3,-3,105,102], "Hard": [-7,-8,114,110]}
-const tiles=[['Party','#ff5c8a',0,'ui-party'],['Challenges','#0f8f9c',1,'ui-challenges'],['Join','#2fc27d',0,'ui-join'],['Gift','#ff5a64',0,'ui-gift'],['Rankings','#ffc928',0,'ui-rankings'],['Saved','#3a3a46',1,'ui-saved'],['Mixed','#7a3be8',1,'ui-mixed'],['Level','#7a3be8',1,'ui-level'],['Streak','#d9561f',1,'ui-streak'],['Wins','#a3690f',1,'ui-wins'],['Matches','#2a63dc',1,'ui-matches'],['Awards','#c23d7c',1,'ui-awards'],['Climb','#2f8045',1,'ui-climb'],['Easy','#2f8045',1,'ui-easy'],['Medium','#2f8045',1,'ui-medium'],['Hard','#2f8045',1,'ui-hard']]
+const place={Party:'translate(66 37) scale(.86)',Challenges:'translate(66 37) scale(.86)',Join:'translate(66 37) scale(.86)',Gift:'translate(66 37) scale(.86)',Rankings:'translate(66 37) scale(.86)',Saved:'translate(66 37) scale(.86)',Mixed:'translate(66 37) scale(.86)',Level:'translate(66 37) scale(.86)',Streak:'translate(66 37) scale(.86)',Wins:'translate(66 37) scale(.86)',Matches:'translate(66 37) scale(.86)',Awards:'translate(66 37) scale(.86)',Climb:'translate(66 37) scale(.86)',Easy:'translate(66 37) scale(.86)',Medium:'translate(66 37) scale(.86)',Hard:'translate(66 37) scale(.86)',Offline:'translate(66 37) scale(.86)',Friends:'translate(66 37) scale(.86)',Hidden:'translate(66 37) scale(.86)'}
+const box={"Party": [3, -1, 98, 99], "Challenges": [2, 2, 98, 97], "Join": [2, 3, 96, 96], "Gift": [4, 5, 97, 95], "Rankings": [-3, 1, 106, 99], "Saved": [7, -8, 83, 105], "Mixed": [9, -1, 88, 104], "Level": [0, -1, 100, 99], "Streak": [10, 0, 82, 100], "Wins": [-4, 3, 108, 97], "Matches": [-3, 4, 103, 97], "Awards": [13, -2, 74, 103], "Climb": [0, -3, 101, 102], "Easy": [8,-5,89,105], "Medium": [-3,-3,105,102], "Hard": [-7,-8,114,110], "Offline": [0,-3,106,112], "Friends": [-3,1,106,90], "Hidden": [-3,4,106,98]}
+const tiles=[['Party','#ff5c8a',0,'ui-party'],['Challenges','#0f8f9c',1,'ui-challenges'],['Join','#2fc27d',0,'ui-join'],['Gift','#ff5a64',0,'ui-gift'],['Rankings','#ffc928',0,'ui-rankings'],['Saved','#3a3a46',1,'ui-saved'],['Mixed','#7a3be8',1,'ui-mixed'],['Level','#7a3be8',1,'ui-level'],['Streak','#d9561f',1,'ui-streak'],['Wins','#a3690f',1,'ui-wins'],['Matches','#2a63dc',1,'ui-matches'],['Awards','#c23d7c',1,'ui-awards'],['Climb','#2f8045',1,'ui-climb'],['Easy','#2f8045',1,'ui-easy'],['Medium','#2f8045',1,'ui-medium'],['Hard','#2f8045',1,'ui-hard'],['Offline','#9ccdf0',0,'ui-offline'],['Friends','#ff5c8a',0,'ui-friends'],['Hidden','#ffc928',0,'ui-hidden']]
 document.getElementById('defs').innerHTML=[3,11,23].map((seed,n)=>`<filter id="cr${n}" x="-8%" y="-8%" width="116%" height="116%">
   <feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.500" xChannelSelector="R" yChannelSelector="G" result="d"/>
   <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="${seed+1}" result="g"/><feDisplacementMap in="d" in2="g" scale="1" xChannelSelector="G" yChannelSelector="R" result="e"/>

@@ -1,5 +1,5 @@
 // Validate before writing either side. Draft checks never change the playable catalog.
-import {readdir, writeFile, readFile, stat, mkdir,copyFile} from 'node:fs/promises'
+import {readdir,writeFile,readFile,stat,mkdir} from 'node:fs/promises'
 import {PROTOCOL, MIN_PROTOCOL} from '../src/protocol'
 import {join, resolve} from 'node:path'
 import type {Difficulty} from '../src/difficulty'
@@ -162,13 +162,6 @@ async function writeCatalog(packs:Pack[]) {
   await writeFile(join(root,'public/content/v1/catalog.json'),json)
   // The iOS app ships this snapshot so the first launch needs no network.
   await writeFile(join(root,'ios/Quizdash/Resources/catalog.json'),json)
-  for(const {cover} of packs){
-    const dest=join(root,'ios/Quizdash/Resources/Art',cover.slice(4))
-    await mkdir(join(dest,'..'),{recursive:true})
-    await copyFile(join(root,'public',cover),dest)
-  }
-  const {pictures}=JSON.parse(await readFile(join(root,'content/noto-art.json'),'utf8'))
-  for(const name of Object.keys(pictures)) await copyFile(join(root,'public/art/category-'+name+'.webp'),join(root,'ios/Quizdash/Resources/Art/category-'+name+'.webp'))
 }
 
 if (import.meta.main) {

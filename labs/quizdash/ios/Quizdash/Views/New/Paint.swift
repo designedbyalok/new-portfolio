@@ -28,6 +28,9 @@ struct Paint: Hashable {
     var soft: Color { ink.opacity(0.14) }
 
     private static let table: [String: [String]] = [
+        // What an empty or failed page shows.
+        "Matches": ["#2a63dc", "#fff", "#b9d0ff", "#ffd23f", "#1b2468"], "Offline": ["#9ccdf0", "#0c2c42", "#e3f4ff", "#ffc928", "#1b2468"],
+        "Friends": ["#ff5c8a", "#3d0018", "#ffd7e3", "#ffd23f", "#7a0f3a"], "Hidden": ["#ffc928", "#3b2600", "#fff6dc", "#e8432f", "#4f2612"],
         "Gift": ["#ff5a64", "#3b0009", "#fff", "#ffd23f", "#b81f3a"],
         "Party": ["#ff5c8a", "#3d0018", "#ffd7e3", "#ffd23f", "#7a0f3a"],
         "Rankings": ["#ffc928", "#3b2600", "#fff6dc", "#ff6b3d", "#7a4300"],

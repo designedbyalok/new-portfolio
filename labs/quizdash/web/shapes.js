@@ -54,5 +54,7 @@ Business:['#b9dd3f','#233000','#f1ffc2','#ffc21a','#3f5600'],Food:['#ffc928','#3
 Comedy:['#ff6f4f','#3d0c00','#ffe0d6','#ffd23f','#5e1500'],Arts:['#f3b4d0','#46102b','#5cb8ff','#ff5d49','#46102b'],
 Lifestyle:['#45b8f5','#00263d','#d8f2ff','#ffd23f','#003e63'],
 // Not categories, but they fill the screen in the same way
-Daily:['#ffb81f','#3b2200','#fff3cf','#ffdf7a','#7a4300'],Mixed:['#7a3be8','#fff','#d8c4ff','#ffd23f','#33107a'],Challenges:['#0f8f9c','#fff','#c9f5f7','#ffd23f','#04474f'],Saved:['#3a3a46','#fff','#ffd23f','#ffd23f','#17171d']}
+Daily:['#ffb81f','#3b2200','#fff3cf','#ffdf7a','#7a4300'],Mixed:['#7a3be8','#fff','#d8c4ff','#ffd23f','#33107a'],Challenges:['#0f8f9c','#fff','#c9f5f7','#ffd23f','#04474f'],Saved:['#3a3a46','#fff','#ffd23f','#ffd23f','#17171d'],
+// What an empty or failed page shows
+Matches:['#2a63dc','#fff','#b9d0ff','#ffd23f','#1b2468'],Offline:['#9ccdf0','#0c2c42','#e3f4ff','#ffc928','#1b2468'],Friends:['#ff5c8a','#3d0018','#ffd7e3','#ffd23f','#7a0f3a'],Hidden:['#ffc928','#3b2600','#fff6dc','#e8432f','#4f2612']}
 export const paint=n=>{const [bg,ink,a,b,c]=palette[n];return `--bg1:${bg};--ink:${ink};--sa:${a};--sb:${b};--sc:${c}`}

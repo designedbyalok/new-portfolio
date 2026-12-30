@@ -116,7 +116,7 @@ private struct Stage: View {
                 if let daily = model.daily, model.isDaily { DailyFinished(summary: daily, extras: model.extras) }
                 else if let summary = model.summary { Finished(summary: summary, extras: model.extras) }
             case .failed(let message):
-                ContentUnavailableView(model.isDaily ? "Daily Quiz unavailable" : "Challenge unavailable", systemImage: "exclamationmark.triangle", description: Text(message))
+                EmptyNote(art: "Offline", title: model.isDaily ? "Daily Quiz unavailable" : "Challenge unavailable", text: message).padding(.horizontal, 24)
             }
         }
         .animation(.app(reduceMotion), value: model.stage)

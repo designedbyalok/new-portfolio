@@ -3,7 +3,7 @@ import {grouped,info,ranked,title,topics,titled} from '../public/lobby.js'
 import {level} from '../public/progress.js'
 import {status,doneToday,dayKey,MAX_SHIELDS,SHIELD_EVERY} from '../public/daily.js'
 import {Symbol,Action,Avatar,Bar,Cover,Drawing,topicURL,familyOf,painted,Reach,Close,Hills} from './ui'
-import {topicArt,shape,vista} from './shapes'
+import {topicArt,drawn,shape,vista} from './shapes'
 import {shelves,arrange} from './shelves'
 import {LiveBird} from './live-bird.jsx'
 import {Goals} from './gift'
@@ -170,11 +170,11 @@ export function Category({profile,name}) {
     <main tabIndex="-1">
       <header className="catHead" data-hero={'category:'+name}><div className="column"><h1>{titled(name)}</h1><Drawing html={shape(name)}/></div></header>
       <div className="column catBody">{list.map(({head,look='list',ids})=><Shelf key={head} head={head} look={look} ids={ids} profile={profile}/>)}
-        {!list.length&&<Empty glyph="Bookmark" title="No saved topics yet">Open a topic, tap the options button and save it.</Empty>}</div>
+        {!list.length&&<Empty art="Saved" title="No saved topics yet">Open a topic, tap the options button and save it.</Empty>}</div>
     </main>
   </div>
 }
 
-export function Empty({glyph,art,title,children,action}) {
-  return <div className="empty">{art?<Drawing className="cover drawn" style={painted(art)} html={shape(art)}/>:<Symbol name={glyph} size={36}/>}<h2>{title}</h2><p>{children}</p>{action}</div>
+export function Empty({art,title,children,action}) {
+  return <div className="empty"><Drawing className="cover drawn" style={painted(art)} html={drawn(art)??shape(art)}/><h2>{title}</h2><p>{children}</p>{action}</div>
 }

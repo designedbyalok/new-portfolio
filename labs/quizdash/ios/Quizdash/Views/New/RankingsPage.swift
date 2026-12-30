@@ -148,15 +148,15 @@ struct RankingsPage: View {
 
     @ViewBuilder private var content: some View {
         if let failure {
-            notice("Rankings didn’t load", "trophy", failure) { action("Try again") { Task { await load() } } }
+            notice("Rankings didn’t load", "Offline", failure) { action("Try again") { Task { await load() } } }
         } else if place?.hidden == true {
-            notice("You’re hidden from rankings", "eye.slash", "Nobody can see your name or points. You still earn them.") { action("Show me again") { save(nil) } }
+            notice("You’re hidden from rankings", "Hidden", "Nobody can see your name or points. You still earn them.") { action("Show me again") { save(nil) } }
         } else if alone {
-            notice("Add friends to compare", "person.2", "See who’s ahead, on any topic.") { action("Add friends") { router.path.removeAll() } }
+            notice("Add friends to compare", "Friends", "See who’s ahead, on any topic.") { action("Add friends") { router.path.removeAll() } }
         } else if waiting, let place {
             let s = place.suggested, known = scope == .city ? s.city : s.region
             notice(known.map { "Are you in \($0)?" } ?? (scope == .country ? "Where are you playing from?" : "Choose your \(scope.rawValue)"),
-                   "mappin.and.ellipse", "Everyone on the rankings can see the place you choose.") {
+                   "World", tile: "capitals", "Everyone on the rankings can see the place you choose.") {
                 if let known {
                     action("Yes, rank me in \(known)") { save(s) }.disabled(saving)
                     Button("Somewhere else") { editing = true }.font(.headline).frame(minHeight: 44)
@@ -210,9 +210,9 @@ struct RankingsPage: View {
         .buttonStyle(PressScale())
     }
 
-    private func notice(_ title: String, _ symbol: String, _ text: String, @ViewBuilder actions: () -> some View) -> some View {
+    private func notice(_ title: String, _ art: String, tile: String? = nil, _ text: String, @ViewBuilder actions: () -> some View) -> some View {
         VStack(spacing: 8) {
-            Image(systemName: symbol).font(.system(size: 30, weight: .semibold)).padding(.bottom, 4).accessibilityHidden(true)
+            SpotArt(art: art, tile: tile)
             Text(title).font(.system(size: 22, weight: .heavy)).tracking(-0.5)
             Text(text).font(.subheadline).foregroundStyle(.secondary)
             VStack(spacing: 6) { actions() }.padding(.top, 12)

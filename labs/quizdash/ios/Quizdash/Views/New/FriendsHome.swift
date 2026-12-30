@@ -148,13 +148,7 @@ struct FriendsHome: View {
                     .font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity, minHeight: 44)
             }
         } else if friends.failure != nil {
-            VStack(spacing: 10) {
-                Image(systemName: "person.2").font(.largeTitle).foregroundStyle(.secondary)
-                Text("Friends didn’t load").font(.headline)
-                Text("Check your connection.").font(.subheadline).foregroundStyle(.secondary)
-                Button("Try again") { Task { await load() } }.buttonStyle(.borderedProminent).buttonBorderShape(.capsule)
-            }
-            .frame(maxWidth: .infinity).padding(.top, 30)
+            EmptyNote(art: "Offline", title: "Friends didn’t load", text: "Check your connection.", button: "Try again") { Task { await load() } }
         } else {
             VStack(spacing: 10) {
                 ForEach(0..<3, id: \.self) { _ in RoundedRectangle.card(18).fill(Theme.fill).frame(height: 58) }

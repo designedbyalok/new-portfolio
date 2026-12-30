@@ -37,7 +37,7 @@ struct FriendLinkSheet: View {
     var body: some View {
         Group {
             if let person { PlayerSheet(person: person, code: link.id) }
-            else if let failure { ContentUnavailableView("Friend link", systemImage: "link", description: Text(failure)) }
+            else if let failure { EmptyNote(art: "Offline", title: "Friend link didn’t open", text: failure).padding(.horizontal, 24) }
             else { ProgressView() }
         }
         .presentationDetents([.medium, .large])

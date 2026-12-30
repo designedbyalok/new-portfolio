@@ -25,7 +25,7 @@ export function Match({m,i}) {
 }
 export function History({profile}) {
   return <Page name="Matches">{profile.history.length?profile.history.map((m,i)=><Match key={m.id} m={m} i={i}/>)
-    :<Empty art="Mixed" title="No matches yet" action={<Action action="quick:random" className="pill primary">Play a quick match</Action>}>Your last 50 matches show up here, with every answer.</Empty>}</Page>
+    :<Empty art="Matches" title="No matches yet" action={<Action action="quick:random" className="pill primary">Play a quick match</Action>}>Your last 50 matches show up here, with every answer.</Empty>}</Page>
 }
 
 const status = c => {
@@ -41,7 +41,7 @@ const status = c => {
 }
 export function Challenges({challenges}) {
   return <Page name="Challenges">
-    {challenges===undefined?<p role="status">Loading…</p>:challenges===null?<Empty art="Challenges" title="Challenges didn’t load" action={<Action action="reloadChallenges" className="pill primary">Try again</Action>}>Check your connection.</Empty>:
+    {challenges===undefined?<p role="status">Loading…</p>:challenges===null?<Empty art="Offline" title="Challenges didn’t load" action={<Action action="reloadChallenges" className="pill primary">Try again</Action>}>Check your connection.</Empty>:
     challenges.length?challenges.map(c=>{
       const [text,kind]=status(c),them=c.players.find(p=>p.seat!==c.you)
       return <Action key={c.id} action={'openChallenge:'+c.id} className="topicRow" style={painted(familyOf(c.topic))}><Cover id={c.topic}/><span className="about"><b>{title(c.topic)}</b><small>{them?.name??c.to?.name??(c.mode==='open'?'Next player on this topic':'Invite sent')} · {when(c.createdAt)}</small></span><span className={'tallyOf '+kind}><b>{text}</b></span></Action>

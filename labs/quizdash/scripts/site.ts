@@ -140,7 +140,7 @@ await writeFile(dir+'/index.html',`${documentHead(gameTitle,description,origin+'
   <nav id="dock" class="tabs glass e2e-fixed" aria-label="Main" style="--at:0">${dock}</nav>
   <dialog id="sheet" tabindex="-1" aria-labelledby="heading"></dialog>
   <div id="toast" class="e2e-fixed" role="status"></div>
-  <div id="splash" class="e2e-bleed" aria-hidden="true" hidden><img src="${asset('art/bird-portrait.webp')}" width="224" height="224" alt=""><span class="wordmark">Quizdash</span></div>
+  <div id="splash" class="e2e-bleed" aria-hidden="true" hidden><img src="${asset('art/sunny.webp')}" width="224" height="224" alt=""><span class="wordmark">Quizdash</span></div>
   <script src="/splash.js"></script>
 </body>
 </html>`)

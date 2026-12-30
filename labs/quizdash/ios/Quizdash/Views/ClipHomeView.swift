@@ -69,10 +69,13 @@ struct ClipHomeView: View {
         }
     }
 
-    private var cover: some View {
-        let quiz = topic.flatMap(catalog.quiz)
-        return CoverImage(path: quiz?.cover ?? "art/sunny.webp", color: quiz?.color ?? "#ffb530", ratio: 1, radius: 28)
-            .frame(width: 128)
+    /// The topic's own illustration, or Dash when the invite isn't about one.
+    @ViewBuilder private var cover: some View {
+        if let topic {
+            TopicSquare(topic: topic, size: 168)
+        } else if let dash = Bundled.image(named: "sunny.webp") {
+            Image(uiImage: dash).resizable().scaledToFit().frame(width: 188).accessibilityHidden(true)
+        }
     }
 
     @ViewBuilder private var content: some View {

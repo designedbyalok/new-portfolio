@@ -41,7 +41,7 @@ export function Player({person:p,profile}) {
       <div className="column catBody">
         <div className="myName"><h1>{p.name??'\u00a0'}</h1></div>
         <p className="myAbout">{about||'\u00a0'}</p>
-        {p.failed?<Empty glyph="UserRound" title="This profile didn’t load" action={<Action action="reloadPerson" className="pill primary">Try again</Action>}>{p.failed}</Empty>
+        {p.failed?<Empty art="Offline" title="This profile didn’t load" action={<Action action="reloadPerson" className="pill primary">Try again</Action>}>{p.failed}</Empty>
         :!p.relation?<div className="soon" role="status" aria-label="Loading"><i/><i/></div>
         :<div className="facts">
           {p.relation==='friend'&&(p.streak?<p className="runWith"><Flames streak={p.streak}/>{due(p.streak)||(p.streak.days===1?'You both played today':'days in a row together')}</p>

@@ -61,18 +61,18 @@ Read the reports players send with `bun scripts/reports.ts`, or `bun scripts/rep
 - Account tables use D1 migrations through `0004_auth.sql`. Use `bun test tests/identity.test.ts` for isolated email, Google callback, account linking and session revocation checks. No real emails are sent by those tests.
 - `bun install --frozen-lockfile` installs Wrangler. Run `bun run cf:dev` to use the Cloudflare emulator, or `bun run cf:deploy --dry-run` to check the bundle without publishing. The configuration uses a separate quizdash Worker. The Worker serves `quizdash.designedbyalok.com`. Running `bun run cf:deploy` regenerates HTML and publishes the Worker and public files to that domain.
 
-Art and awards are packaged locally. Geist and Lucide licenses are in `public/`. ElevenLabs clips for match start, victory and award unlocks play alongside synthetic cues. Regenerate the app icon with `node brand/icon.mjs`. The game does not require an ElevenLabs account or API key. Reduced motion follows the device setting.
+Art and awards are packaged locally. Geist and Lucide licenses are in `public/`. ElevenLabs clips for match start, victory and award unlocks play alongside synthetic cues. `bun run build:brand` makes the app icons, web icons and start-up Dash from his crayon drawing. The game does not require an ElevenLabs account or API key. Reduced motion follows the device setting.
 
-Players earn things for Dash to wear with XP in a topic, a category or overall, and with days in a row. `public/looks.js` lists every item, where it sits and what earns it. After changing it, run `node scripts/looks.mjs` to fetch the pictures and update the app's copy, then `bun scripts/art.ts` and `bun scripts/site.ts`. The items are from Google's Noto Emoji 3D set under the SIL Open Font License 1.1 (`public/noto-emoji-license.txt`). `scripts/looks.mjs` widens the headphones and removes the helmet's strap. The front-facing Dashes are our own art.
+Players earn things for Dash to wear with XP in a topic, a category or overall, and with days in a row. `public/looks.js` lists every item, where it sits and what earns it. Hats, glasses and backdrops are our own drawings in `web/bird-art.js`. After changing either, run `bun scripts/site.ts`, `bun scripts/shop.ts` and `bun scripts/ios-art.ts` to update the web and the app's copies.
 
 ## Publishing and regression checks
 
-- Run `bun run build:site` to refresh the browser client, the iOS catalog and covers, quiz guides, share previews, robots.txt and the sitemap. Follow the [weekly review workflow](content/README.md).
-- Category pictures are 3D art from Google's Noto Emoji (SIL Open Font License 1.1), listed in `content/noto-art.json`. `node scripts/noto-art.mjs` downloads them; run `bun run build:site` afterwards.
+- Run `bun run build:site` to refresh the browser client, the iOS catalog, quiz guides, share previews, robots.txt and the sitemap. Follow the [weekly review workflow](content/README.md).
+- `bun scripts/cards.ts` makes the share pictures (also part of `build:site`), and `bun scripts/cards.ts game` the one for the game. A topic about one show, film or person shows its category's drawing, because posters stay out of git.
+- The older 3D pictures in `public/art`, which the crayon drawings replaced, are from Google's Noto Emoji (SIL Open Font License 1.1), listed in `content/noto-art.json`. `node scripts/noto-art.mjs` downloads them; run `bun run build:site` afterwards.
 
 Lego and Indian states use two Wikimedia Commons pictures instead: `node scripts/commons-art.mjs`.
 - Pictures in `public/art` are served with a fingerprint of their contents (`scripts/art.ts`, part of `build:site`), so browsers fetch a changed one straight after a deploy. Give new image tags `asset('art/…')` from `public/lobby.js`.
-- Run `bun run build:brand` to regenerate the 1200 × 630 share card and install icons from local art using the portfolio graphics dependencies.
 - Run `TEST_LIVE=1 bun test` after a release to verify all canonical pages, guide links, metadata, share image and a five-question private duel on the published server. No public queue or real player is used.
 - The Edge to Edge assets are adapted from Alok Kumar’s portfolio skill. Update the source and the game copies together. Verify Safari with toolbars expanded, the installed web app, Android, iPad split view, both orientations, pinch zoom, reduced motion and the on-screen keyboard. On iPhone Safari every game screen uses the immersive layout: the page is parked and every screen scrolls inside `#root`. Elsewhere the window scrolls.
 

@@ -49,7 +49,7 @@ export function Friends({social:s,user,turns,leaders}) {
       <Way action="view:challenges" name={turns>0?'Your turn':'Challenge'} art="Challenges" badge={turns} aria-label={turns>0?`Challenges, ${turns===1?'a friend is':turns+' friends are'} waiting for you`:undefined}/>
       <Way action="join" name="Join" art="Join" aria-label="Join with a room code" aria-haspopup="dialog"/>
     </section>
-    {s===undefined?<div className="soon" role="status" aria-label="Loading your friends"><i/><i/><i/></div>:s===null?<Empty glyph="Users" title="Friends didn’t load" action={<Action action="reloadFriends" className="pill primary">Try again</Action>}>Check your connection.</Empty>:<>
+    {s===undefined?<div className="soon" role="status" aria-label="Loading your friends"><i/><i/><i/></div>:s===null?<Empty art="Offline" title="Friends didn’t load" action={<Action action="reloadFriends" className="pill primary">Try again</Action>}>Check your connection.</Empty>:<>
       {s.asking.length>0&&<Group name="Friend requests">{s.asking.map(p=><Person key={p.pid} p={p} note={handle(p)||'Wants to be friends'}>
         <IconButton action={'decline:'+p.pid} glyph="X" label={'Decline '+p.name}/><IconButton action={'accept:'+p.pid} glyph="Check" className="round yesButton" label={'Accept '+p.name}/>
       </Person>)}</Group>}

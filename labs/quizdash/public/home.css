@@ -109,7 +109,7 @@ html.e2e .catHead{margin-top:calc(-1*var(--e2e-top));padding-top:var(--e2e-top);
 .topicRows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));column-gap:32px}
 .topicRow{display:flex;align-items:center;gap:14px;padding:8px 0;text-decoration:none;color:var(--fg)} .topicRow .cover{width:64px;--round:18px}
 /* In a list the square is small, so the drawing nearly fills it. */
-:is(.topicRow,.matchTag,.leadRow,.choices,.topicPick,.topicHead) .cover .shape{width:88%;height:88%}
+:is(.topicRow,.matchTag,.leadRow,.choices,.topicPick,.topicHead,.empty) .cover .shape{width:88%;height:88%}
 .about{flex:1;min-width:0;display:grid;gap:3px} .about b,.film b{font-size:17px;font-weight:700;letter-spacing:-.025em;line-height:1.2} .about .bar{height:8px;margin-top:5px;max-width:180px;background:var(--wash)} .about .bar i{background:color-mix(in oklab,var(--bg1) 88%,#000)} [data-scheme=dark] .about .bar i{background:color-mix(in oklab,var(--bg1) 80%,#fff)} :is(.about,.film) small{font-size:14px;color:var(--muted)} .lvl{font-weight:650;font-size:14px;color:var(--muted)}
 .films{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:20px 12px} .film{display:grid;align-content:start;gap:2px;text-decoration:none;color:var(--fg)} .film .cover{aspect-ratio:2/3;margin-bottom:6px} .film b{font-size:15px} .film small{font-size:13px}
 

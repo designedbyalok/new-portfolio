@@ -107,9 +107,23 @@ struct InkButton: View {
     }
 }
 
-/// An empty page's message, with one thing to do about it.
+/// One of the app's own illustrations on its colour, for a page with nothing on it. `tile` is for one that isn't named after its colours.
+struct SpotArt: View {
+    let art: String
+    var tile: String?
+    var size: CGFloat = 132
+
+    var body: some View {
+        TileArt(name: tile ?? "ui-" + art.lowercased())
+            .padding(size * 0.05).frame(width: size, height: size)
+            .background(Paint.of(art).bg).clipShape(.card(size * 0.27))
+            .padding(.bottom, 8).accessibilityHidden(true)
+    }
+}
+
+/// An empty or failed page's message, with one thing to do about it.
 struct EmptyNote: View {
-    let symbol: String
+    let art: String
     let title: String
     let text: String
     var button: String?
@@ -117,7 +131,7 @@ struct EmptyNote: View {
 
     var body: some View {
         VStack(spacing: 8) {
-            Image(systemName: symbol).font(.system(size: 30, weight: .semibold)).foregroundStyle(.secondary).padding(.bottom, 4).accessibilityHidden(true)
+            SpotArt(art: art)
             Text(title).font(.system(size: 22, weight: .heavy)).tracking(-0.5)
             Text(text).font(.subheadline).foregroundStyle(.secondary)
             if let button {
@@ -144,7 +158,7 @@ struct HistoryPage: View {
     var body: some View {
         ListPage(title: "Matches", lead: profile.history.isEmpty ? nil : "\(profile.wins) won of your last \(profile.history.count).") {
             if profile.history.isEmpty {
-                EmptyNote(symbol: "bolt", title: "No matches yet", text: "Your last 50 games appear here.", button: "Pick a topic") { router.path.removeAll() }
+                EmptyNote(art: "Matches", title: "No matches yet", text: "Your last 50 games appear here.", button: "Pick a topic") { router.path.removeAll() }
             }
             ForEach(profile.history) { match in
                 let solo = match.players.count < 2, mine = match.players[match.me].score, theirs = solo ? 0 : match.players[1 - match.me].score
@@ -192,7 +206,7 @@ struct ChallengesPage: View {
         let finished = challenges.items.filter { $0.state == .done }
         ListPage(title: "Challenges", lead: turn.isEmpty ? nil : turn.count == 1 ? "One is waiting for you." : "\(turn.count) are waiting for you.") {
             if challenges.items.isEmpty {
-                EmptyNote(symbol: "paperplane", title: "No challenges yet",
+                EmptyNote(art: "Challenges", title: "No challenges yet",
                           text: "Play a topic, then dare a friend to beat you. They get the same questions and play whenever they like.",
                           button: "Pick a topic") { router.path.removeAll() }
             }
