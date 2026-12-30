@@ -223,6 +223,7 @@ main.waiting:has(>.stack)::before{content:'';flex:1} main.waiting:has(>.stack)>.
 .answer.dim{opacity:.55}
 .answer:is(.right,.wrong) .letter{background:#ffffff33!important;color:#fff}
 .answer small{opacity:.9}
+.answer .other{display:block;margin-top:2px;font-size:.78em;font-weight:500;letter-spacing:0;line-height:1.2;opacity:.72}
 @keyframes bump{40%{scale:1.035}}
 @keyframes shake{20%,60%{translate:-6px 0}40%,80%{translate:6px 0}}
 .feedback{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 12px;min-height:44px;font-weight:700;font-size:17px}

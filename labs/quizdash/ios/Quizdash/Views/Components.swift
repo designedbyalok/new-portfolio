@@ -7,8 +7,44 @@ enum AnswerState: Equatable {
 
 /// Four full-width answers stacked in thumb reach. Each row is at least 56 points tall
 /// and grows with Dynamic Type; long answers wrap instead of truncating.
+/// The other name of each option, when every option is a yoga pose: Sanskrit under English, English under Sanskrit.
+/// Where the question is about the names, the other name would give the answer away, so it waits until it is answered.
+/// Keep in step with web/pose-names.js.
+enum PoseNames {
+    private static let pairs: [[String]] = Bundle.main.url(forResource: "pose-names", withExtension: "json")
+        .flatMap { try? Data(contentsOf: $0) }.flatMap { try? JSONDecoder().decode([[String]].self, from: $0) } ?? []
+    private static let sanskrit = Dictionary(pairs.map { ($0[0], $0[1]) }, uniquingKeysWith: { a, _ in a })
+    private static let english = Dictionary(pairs.map { ($0[1], $0[0]) }, uniquingKeysWith: { a, _ in a })
+
+    static func others(prompt: String, options: [String], answered: Bool) -> [String] {
+        guard !options.isEmpty else { return [] }
+        let isEnglish = options.allSatisfy { sanskrit[$0] != nil }
+        guard isEnglish || options.allSatisfy({ english[$0] != nil }) else { return [] }
+        let asksName = prompt.range(of: #"sanskrit|asana|\bmeans?\b|\bnamed?\b|\bcalled?\b|\bknown\b|\bword\b"#, options: [.regularExpression, .caseInsensitive]) != nil
+        guard answered || (isEnglish && !asksName) else { return [] }
+        return options.compactMap { isEnglish ? sanskrit[$0] : english[$0] }
+    }
+}
+
+/// An option, with a pose's second name under it.
+struct OptionText: View {
+    let text: String
+    let other: String?
+    let weight: Font.Weight
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 1) {
+            Text(text).font(.body.weight(weight))
+            if let other { Text(other).font(.footnote.weight(.medium)).opacity(0.72) }
+        }
+        .multilineTextAlignment(.leading)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
 struct AnswerList: View {
     let options: [String]
+    var others: [String] = []
     let state: (Int) -> AnswerState
     let enabled: Bool
     /// Leaves out the ones that are neither right nor picked.
@@ -21,7 +57,7 @@ struct AnswerList: View {
         VStack(spacing: 10) {
             ForEach(Array(options.enumerated()), id: \.offset) { i, option in
                 if !brief || state(i) != .dimmed {
-                    AnswerRow(index: i, text: option, state: state(i), faces: faces(i)) { pick(i) }
+                    AnswerRow(index: i, text: option, other: others.indices.contains(i) ? others[i] : nil, state: state(i), faces: faces(i)) { pick(i) }
                         .disabled(!enabled)
                         .modifier(Cascade(index: i))
                 }
@@ -55,6 +91,7 @@ private struct Bounce {
 private struct AnswerRow: View {
     let index: Int
     let text: String
+    let other: String?
     let state: AnswerState
     let faces: [Int]
     let action: () -> Void
@@ -70,10 +107,7 @@ private struct AnswerRow: View {
                     .frame(width: 34, height: 34)
                     .background(foreground.opacity(state == .idle || state == .dimmed ? 0.07 : 0.2), in: .card(11))
                     .accessibilityHidden(true)
-                Text(text)
-                    .font(.body.weight(.semibold))
-                    .multilineTextAlignment(.leading)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                OptionText(text: text, other: other, weight: .semibold)
                 HStack(spacing: faces.count > 2 ? -14 : 4) {
                     ForEach(faces, id: \.self) { face in
                         AvatarView(index: face, size: 30)

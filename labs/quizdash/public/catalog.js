@@ -2666,7 +2666,7 @@ export const catalog = [
       "poses",
       "picture quiz"
     ],
-    "count": 60,
+    "count": 66,
     "visual": true
   },
   {

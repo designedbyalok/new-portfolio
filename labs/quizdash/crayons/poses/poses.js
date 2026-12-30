@@ -2,6 +2,7 @@
 // `stages` are how the pose forms, in order; the last one is the finished pose, and the picture at rest.
 // `floor` is where the ground is, `scale` and `at` place the body on the 160 x 120 picture.
 import {more} from './more.js'
+import {fresh} from './new.js'
 const commons=name=>'https://commons.wikimedia.org/wiki/File:'+name
 const front=[8,5.700,7.900,8.700], side=[6.8,5.700,6.600,5.400]
 const stand={order:['armL','armR','legR','legL','trunk','band','head'],
@@ -65,5 +66,5 @@ const first={
     armL:{shoulder:[-17.500,-20],elbow:[-7.200,-8],wrist:[-16.500,3.700],to:[-25.500,4],kind:'floor'},armR:{shoulder:[-17.500,-21],elbow:[-6,-10],wrist:[-15,.8],to:[-24,1],kind:'floor'},
     trunk:{hips:[0,0],mid:[-16.500,-.5],neck:[-19,-25.500],w:side,straps:'side'},head:{at:[-21.500,-35],look:-1,tilt:10}}]},
 }
-/** All 60, by the number in the picture's file name. */
-export const poses=Object.fromEntries(Object.entries({...first,...more}).sort(([a],[b])=>a-b))
+/** All of them, by the number in the picture's file name. */
+export const poses=Object.fromEntries(Object.entries({...first,...more,...fresh}).sort(([a],[b])=>a-b))

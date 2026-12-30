@@ -18,7 +18,7 @@ import {CourseMedal} from './awards'
  * A drawing or picture is a topic's, or a yoga pose by number (it must be in `cut` in scripts/poses.ts). A path that isn't listed gets the plain look.
  */
 const looks={
-  poses:{family:'Lifestyle',art:'yoga-fitness',units:['007','017','022','033','045','057']},
+  poses:{family:'Lifestyle',art:'yoga-fitness',units:['007','017','022','033','045','057','063']},
   ai:{family:'Tech',art:'artificial-intelligence',units:['smartphones','odd-one-out','computer-science','math-computing','photography','languages','true-false-myths','cybersecurity']},
   logic:{family:'Gaming',art:'chess',units:['sherlock-holmes','computer-science','odd-one-out','chess','board-games','social-media']},
   maths:{family:'Science',art:'math-computing',units:['math-computing','brands','money','tea-coffee','football','board-games']},

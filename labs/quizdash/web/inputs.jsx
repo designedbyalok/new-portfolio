@@ -1,6 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react'
 import {responseText} from '../public/answers.js'
 import {Symbol,Avatar} from './ui'
+import {otherNames} from './pose-names'
 
 /** The answer area for any question format. Live matches and challenges both use it. */
 export function QuestionInput(props) {
@@ -12,14 +13,18 @@ export function QuestionInput(props) {
   }
 }
 
+/** A pose's second name, under its first. */
+const Other=({name})=>name?<small className="other"><span className="hush">, </span>{name}</small>:null
+
 function Answers({q,enabled,mine,result,theirs,faces,crowd,submit}) {
   crowd??=faces&&[mine,theirs].map((pick,who)=>({pick,avatar:faces[who]}))
+  const others=otherNames(q,!!result)
   return <div className="answers">{q.options.map((text,i)=>{
     const chosen=mine?.choice===i
     const state=result?(i===result.key?'right':chosen?'wrong':'dim'):chosen?'locked':mine?'dim':''
     const said={right:'correct answer',wrong:'your answer, wrong',locked:'your answer'}[state]
     return <button key={i} type="button" className={'answer '+state} disabled={!enabled} onClick={()=>submit({choice:i})}>
-      <span className="letter" aria-hidden="true">{'ABCD'[i]}</span><strong>{text}</strong>{said&&<span className="hush">, {said}</span>}
+      <span className="letter" aria-hidden="true">{'ABCD'[i]}</span><strong>{text}<Other name={others[i]}/></strong>{said&&<span className="hush">, {said}</span>}
       {result&&crowd&&<span className="pickers">{crowd.map(({pick,avatar},who)=>pick?.choice===i&&<Avatar key={who} n={avatar}/>)}</span>}
       {state&&state!=='dim'&&<Symbol name={{right:'CircleCheck',wrong:'X',locked:'Lock'}[state]} size={22}/>}
     </button>
@@ -93,6 +98,7 @@ function Estimate({q,unset,enabled,mine,result,theirs,submit}) {
 /** Tap items in order. Tap a numbered one to take it back. The reveal shows the right order. */
 function Order({q,enabled,mine,result,submit}) {
   const [order,setOrder]=useState([])
+  const others=otherNames(q,!!result)
   const labels=q.labels??['First','Last'],current=mine?.order??order
   const list=useRef(null),before=useRef(null)
   // Rows glide to their right place on the reveal.
@@ -109,7 +115,7 @@ function Order({q,enabled,mine,result,submit}) {
     <div ref={list} className="orderList">{(result?result.key:q.options.map((_,i)=>i)).map((i,place)=>{
       const rank=current.indexOf(i),right=result&&rank===place
       return <button key={i} data-item={i} type="button" disabled={!enabled} aria-pressed={result?undefined:rank>=0} className={'answer '+(result?(right?'right':'wrong soft'):rank>=0?'picked':'')} onClick={()=>setOrder(rank<0?[...order,i]:order.filter(n=>n!==i))}>
-        <span className="letter">{result?place+1:rank<0?'':rank+1}</span><strong>{q.options[i]}</strong>
+        <span className="letter">{result?place+1:rank<0?'':rank+1}</span><strong>{q.options[i]}<Other name={others[i]}/></strong>
         {result&&!right&&<small>{rank<0?'Not placed':'You: '+(rank+1)}</small>}{result&&<Symbol name={right?'CircleCheck':'X'}/>}
       </button>
     })}</div>

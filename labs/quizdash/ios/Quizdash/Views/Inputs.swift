@@ -30,7 +30,7 @@ struct QuestionInput: View {
     @ViewBuilder private var inputs: some View {
         switch question.kind {
         case .choice:
-            AnswerList(options: question.options, state: choiceState, enabled: enabled && chosen == nil, brief: learning && reveal != nil, faces: faces) { submit(.choice($0)) }
+            AnswerList(options: question.options, others: PoseNames.others(prompt: question.prompt, options: question.options, answered: reveal != nil), state: choiceState, enabled: enabled && chosen == nil, brief: learning && reveal != nil, faces: faces) { submit(.choice($0)) }
         case .truefalse:
             TrueFalseInput(prompt: question.prompt, enabled: enabled && chosen == nil, chosen: chosen?.choice,
                            reveal: reveal?.index, submit: { submit(.choice($0)) })
@@ -349,6 +349,8 @@ struct OrderInput: View {
     private var rows: [Int] { reveal ?? Array(question.options.indices) }
 
     private func row(_ i: Int) -> some View {
+        let others = PoseNames.others(prompt: question.prompt, options: question.options, answered: reveal != nil)
+        let other = others.indices.contains(i) ? others[i] : nil
         let rank = current.firstIndex(of: i)
         let position = rows.firstIndex(of: i) ?? 0
         let right = reveal != nil && rank == position
@@ -368,8 +370,7 @@ struct OrderInput: View {
                         .contentTransition(.numericText())
                 }
                 .frame(width: 32, height: 32)
-                Text(question.options[i]).font(.body.weight(.medium)).foregroundStyle(.primary)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                OptionText(text: question.options[i], other: other, weight: .medium).foregroundStyle(.primary)
                 if reveal != nil {
                     if !right {
                         Text(rank.map { "You: \($0 + 1)" } ?? "Not placed")
@@ -386,7 +387,7 @@ struct OrderInput: View {
             .foregroundStyle(Color(hex: "#15141a"))
         }
         .buttonStyle(AnswerPress(fill: .white, edge: arena?.edge ?? .black.opacity(0.25), down: rank != nil || reveal != nil))
-        .accessibilityLabel(question.options[i])
+        .accessibilityLabel(question.options[i] + (other.map { ", \($0)" } ?? ""))
         .accessibilityValue(rank.map { "Position \($0 + 1)" } ?? "Not placed")
     }
 }

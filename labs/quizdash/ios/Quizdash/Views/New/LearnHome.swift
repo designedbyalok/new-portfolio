@@ -9,7 +9,7 @@ struct LearnLook {
     var units: [String] = []
 
     private static let all: [String: LearnLook] = [
-        "poses": .init(family: "Lifestyle", art: "yoga-fitness", units: ["007", "017", "022", "033", "045", "057"]),
+        "poses": .init(family: "Lifestyle", art: "yoga-fitness", units: ["007", "017", "022", "033", "045", "057", "063"]),
         "ai": .init(family: "Tech", art: "artificial-intelligence", units: ["smartphones", "odd-one-out", "computer-science", "math-computing", "photography", "languages", "true-false-myths", "cybersecurity"]),
         "logic": .init(family: "Gaming", art: "chess", units: ["sherlock-holmes", "computer-science", "odd-one-out", "chess", "board-games", "social-media"]),
         "maths": .init(family: "Science", art: "math-computing", units: ["math-computing", "brands", "money", "tea-coffee", "football", "board-games"]),
