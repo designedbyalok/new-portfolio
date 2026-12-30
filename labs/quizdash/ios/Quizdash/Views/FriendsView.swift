@@ -109,7 +109,7 @@ struct PlayerSheet: View {
         }
         .background(Theme.background)
         .presentationDetents([.large])
-        .presentationCornerRadius(34)
+        .sheetStyle()
         .sheet(isPresented: $picking) {
             ChoiceSheet(title: "Challenge \(person.name)") {
                 ChoiceRow(title: "Anything", note: "A mix of every topic", symbol: "sparkles", on: false) { topic = "all"; challenge() }

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quizdash tiles: india-states-a</title>
+<style>
+@font-face{font-family:Geist;src:url(geist.woff2) format('woff2');font-weight:100 900}
+*{box-sizing:border-box}
+body{margin:0;padding:34px clamp(16px,5vw,84px) 80px;background:#fff;color:#16141a;font:16px/1.4 Geist,system-ui,sans-serif}
+h1{font-size:44px;letter-spacing:-1.6px;margin:0 0 14px;font-weight:800}
+.search{display:flex;align-items:center;gap:12px;height:44px;border-radius:14px;background:#f0f0f2;color:#6b6b74;padding:0 16px;margin-bottom:18px;font-size:16px}
+.search svg{width:18px;height:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;max-width:1000px}
+.t{position:relative;overflow:hidden;aspect-ratio:160/124;border-radius:18px;--bg1:var(--bg);background:var(--bg);color:var(--fg);cursor:pointer;transition:transform .15s}
+.t:hover{transform:translateY(-2px)}
+.t b{position:absolute;left:15px;top:12px;font-size:18px;letter-spacing:-.4px;font-weight:750;z-index:1}
+.t svg{position:absolute;inset:0;width:100%;height:100%}
+.note{max-width:640px;color:#6b6b74;font-size:14.500px;margin-top:26px}
+.t :is(.bounce,.shade,.wiggle,.press,.nudge,.rumble,.steam,.zap,.lamp,.flap,.twinkle,.grow,.flip,.glint,.pop,.stroke,.bars,.play,.pulse,.pound,.hop,.swim,.tail,.wheel,.ride,.puff,.clackl,.clackr,.spark,.toss,.settle,.bob,.drift,.unripe,.halfripe,.row,.surge,.wind,.sprout){transform-box:fill-box;transform-origin:center}
+.t .vb.vb{transform-box:view-box}
+.t .bars,.t .pop{opacity:0}
+.t:hover .turn{animation:turn 6s linear infinite}
+.t:hover .fly{animation:spin 9s linear infinite}
+.t:hover .clap{animation:clap 1.8s steps(12) infinite}
+.t:hover .pop{animation:pop 1.8s steps(12) infinite}
+.t:hover .bounce{transform-origin:bottom;animation:bounce 1s steps(12) infinite}
+.t:hover .shade{animation:shade 1s steps(12) infinite}
+.t:hover .disc{animation:spin 2.4s steps(24) infinite}
+.t:hover .arm{animation:arm 4.8s steps(24) infinite}
+.t:hover .ring{animation:spin 16s steps(64) infinite}
+.t:hover .ringr{animation:spin 16s steps(64) infinite reverse}
+.t:hover .atom{animation:spin 7s steps(42) infinite}
+.t:hover .wiggle{transform-origin:bottom;animation:wiggle .5s steps(2) 3}
+.t:hover .bars{animation:bars 3.2s steps(1) infinite}
+.t:hover .play{animation:play 3.2s steps(1) infinite}
+.t:hover .press{animation:press 1.6s steps(8) infinite}
+.t:hover .nudge{animation:nudge 1.6s steps(4) infinite}
+.t:hover .rumble{animation:rumble 1.6s steps(8) infinite}
+.t:hover .steam{animation:steam 2.4s steps(12) infinite}
+.t:hover .lift{animation:lift 2.4s steps(12) infinite}
+.t:hover .zap{animation:zap 1.2s steps(1) infinite}
+.t:hover .lamp{animation:lamp 1.2s steps(6) infinite}
+.t:hover .paint{animation:paint 3s steps(10) infinite}
+.t:hover .stroke{transform-origin:left;animation:stroke 3s steps(10) infinite}
+.t:hover .flap{transform-origin:left;animation:flap .6s steps(3) infinite alternate}
+.t:hover .twinkle{animation:twinkle 1.4s steps(4) infinite alternate}
+.t:hover .grow{transform-origin:bottom;animation:grow 2.4s steps(12) infinite}
+.t:hover .draw{animation:draw 2.4s steps(12) infinite}
+.t:hover .flip{animation:flip 2.4s steps(12) infinite}
+.t:hover .glint{animation:glint 2.2s steps(14) infinite}
+.t:hover .pulse{animation:pulse .9s steps(4) infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes turn{to{transform:translateX(100px)}}
+@keyframes clap{0%,45%,100%{transform:none}55%,70%{transform:rotate(16deg)}}
+@keyframes pop{0%,54%,72%,100%{opacity:0;transform:scale(.6)}56%,68%{opacity:1;transform:scale(1.1)}}
+@keyframes bounce{0%,100%{transform:scale(1.05,.93)}12%{transform:translateY(-4px)}50%{transform:translateY(-18px) scale(.98,1.02)}88%{transform:translateY(-4px)}}
+@keyframes shade{0%,100%{transform:scale(1)}50%{transform:scale(.7)}}
+@keyframes arm{0%,6%{transform:rotate(-13deg)}16%,90%{transform:none}100%{transform:rotate(-13deg)}}
+@keyframes wiggle{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes bars{0%{opacity:1;transform:none}12%{opacity:1;transform:translateX(-6px)}24%{opacity:1;transform:translateX(4px)}36%,100%{opacity:0}}
+@keyframes play{0%,35%{opacity:0}36%,100%{opacity:1}}
+@keyframes press{0%,30%,100%{transform:none}12%{transform:scale(.72)}}
+@keyframes nudge{0%,50%,100%{transform:none}25%{transform:translateX(-1.5px)}75%{transform:translateY(1.5px)}}
+@keyframes rumble{0%,100%{transform:none}25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
+@keyframes steam{0%{transform:translateY(5px);opacity:0}30%{opacity:.85}100%{transform:translateY(-9px);opacity:0}}
+@keyframes lift{0%,100%{transform:none}50%{transform:rotate(-5deg) translateY(-3px)}}
+@keyframes zap{0%,40%,60%{opacity:1}30%,50%{opacity:.25}}
+@keyframes lamp{0%,45%,100%{opacity:.3;transform:scale(.8)}15%{opacity:1;transform:scale(1.4)}}
+@keyframes paint{0%,100%{transform:none}30%{transform:rotate(-6deg)}70%{transform:rotate(7deg)}}
+@keyframes stroke{0%,70%,100%{transform:none}30%{transform:scaleX(.15)}}
+@keyframes flap{to{transform:scaleX(.6) skewY(9deg)}}
+@keyframes twinkle{from{transform:scale(.5)}to{transform:scale(1.15) rotate(20deg)}}
+@keyframes grow{0%{transform:scaleY(.3)}35%,100%{transform:none}}
+@keyframes draw{0%{stroke-dashoffset:90}45%,100%{stroke-dashoffset:0}}
+@keyframes flip{0%,40%,100%{transform:none}55%{transform:scaleX(.1)}70%{transform:none}}
+@keyframes glint{0%,30%{transform:translateX(-44px)}70%,100%{transform:translateX(52px)}}
+@keyframes pulse{to{transform:scale(1.06)}}
+.t:hover .pound{animation:pound 1.2s steps(4) infinite}
+.t:hover .hop{animation:hop 1.2s steps(3) infinite}
+.t:hover .swim{animation:swim 1.6s steps(4) infinite}
+.t:hover .tail{animation:tail 1.6s steps(4) infinite}
+.t:hover .wheel{animation:spin 1.2s steps(12) infinite}
+.t:hover .ride{animation:ride .8s steps(2) infinite}
+.t:hover .puff{animation:puff 1.6s steps(12) infinite}
+.t:hover .clackl{animation:clackl 1.2s steps(4) infinite}
+.t:hover .clackr{animation:clackr 1.2s steps(4) infinite}
+.t:hover .spark{animation:spark 1.2s steps(1) infinite}
+.t:hover .toss{animation:toss 1.8s steps(5) infinite}
+.t:hover .settle{animation:settle 1.8s steps(2) infinite}
+.t:hover .bob{animation:bob 2.8s steps(7) infinite}
+.t:hover .drift{animation:drift 2.8s steps(7) infinite}
+.t:hover .unripe{animation:unripe 4s steps(1) infinite}
+.t:hover .halfripe{animation:halfripe 4s steps(1) infinite}
+.t:hover .row{animation:row 1.4s steps(4) infinite}
+.t:hover .surge{animation:surge 1.4s steps(4) infinite}
+.t:hover .wind{transform-origin:top;animation:wind 1s steps(3) infinite}
+.t:hover .sprout{animation:sprout 3s steps(5) infinite}
+@keyframes pound{0%,58%,100%{transform:none}40%{transform:translate(8px,-14px)}}
+@keyframes hop{0%,56%,84%,100%{transform:none}68%{transform:translateY(-4px)}}
+@keyframes swim{0%,100%{transform:none}25%{transform:translate(-2px,-1px) rotate(2.5deg)}75%{transform:translate(1px,1px) rotate(-2.5deg)}}
+@keyframes tail{0%,100%{transform:none}25%{transform:scaleX(.72) skewY(-7deg)}75%{transform:scaleX(.8) skewY(8deg)}}
+@keyframes ride{0%,60%,100%{transform:none}30%{transform:translateY(-1.8px) rotate(-.8deg)}}
+@keyframes puff{0%{opacity:0;transform:scale(.4)}20%{opacity:.9}100%{opacity:0;transform:translate(9px,-7px) scale(1.3)}}
+@keyframes clackl{0%,62%,100%{transform:none}38%{transform:rotate(-13deg)}}
+@keyframes clackr{0%,62%,100%{transform:none}38%{transform:rotate(13deg)}}
+@keyframes spark{0%,61%,86%,100%{opacity:0}62%{opacity:1}}
+@keyframes toss{0%,60%,100%{transform:none}30%{transform:translateY(-11px) rotate(16deg)}}
+@keyframes settle{0%,60%,80%,100%{transform:none}68%{transform:translateY(1.6px)}}
+@keyframes bob{0%,100%{transform:none}30%{transform:translateY(-2px) rotate(-1.6deg)}70%{transform:translateY(1.4px) rotate(1.4deg)}}
+@keyframes drift{0%,100%{transform:none}50%{transform:translateX(6px)}}
+@keyframes unripe{0%,44%,100%{opacity:0}8%,43%{opacity:1}}
+@keyframes halfripe{0%,43%,68%,100%{opacity:0}44%{opacity:1}}
+@keyframes row{0%,100%{transform:none}35%{transform:rotate(26deg)}70%{transform:rotate(-14deg)}}
+@keyframes surge{0%,100%{transform:none}35%{transform:translateX(-3px)}}
+@keyframes wind{0%,100%{transform:none}35%{transform:skewX(-13deg) scaleY(.88)}70%{transform:skewX(8deg)}}
+@keyframes sprout{0%,70%,100%{transform:none}8%{transform:scale(0)}35%{transform:scale(1.2)}45%{transform:none}}
+@media(prefers-reduced-motion:reduce){.t *{animation:none!important}}
+</style>
+<h1>india-states-a</h1>
+<div class="grid" id="grid"></div>
+<p class="note">Indian states, first half. Still by default; hover a tile to play its sequence.</p>
+<svg width="0" height="0" style="position:absolute"><defs id="defs"></defs></svg>
+<script>
+const range=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const Y='#f5c234',ink='#1c1a1f',W='#fff'
+const st=(d,c,w,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`
+const star=(x,y,r,c,d=0)=>`<path class="twinkle" style="animation-delay:${d}s" d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}z" fill="${c}" stroke="${c}" stroke-width="1.2" stroke-linejoin="round"/>`
+const chilli=(x,y,a,s=1,c='#c4122f')=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0-6Q14-9 26-2 36 4 41 15 28 14 15 9 5 7 0 6z" fill="${c}" stroke="${c}" stroke-width="1.500" stroke-linejoin="round"/><path d="M4 5q12 3 20 6 8 3 15 3-12-9-35-13z" fill="#8a0b22"/>${st('M9-3q9-1 16 4','#ff9d92',2.200)}<path d="M4-7Q8 0 3 7-5 5-5 0-5-5 4-7z" fill="#2f9a55"/>${st('M-4 0q-6 0-9-5','#0b8040',3)}</g>`
+const apple=(x,y,r,a=0)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${r/12})"><path d="M0-9Q8-14 12-5 14 6 5 12 0 13-5 12-14 6-12-5-8-14 0-9z" fill="#d3202f"/><path d="M12-5Q14 6 5 12 0 13-3 12 9 6 8-10 11-9 12-5z" fill="#9c1226"/>${st('M-2-5q-1 5 0 9M3-5q1 4 0 7','#ff7d6a',1.300)}${st('M-8-3q0-4 3-5','#fff',2.200)}<path d="M-4-8.500q4 3 8 0" fill="none" stroke="#7a0f1c" stroke-width="1.800" stroke-linecap="round"/>${st('M0-8q0-5 3-7','#4a2414',2)}</g>`
+const art={
+'Andhra and Telangana'(){const s='#8ea2c8',l='#c3d1ea',d='#5d6f98',dd='#33406a'
+  return `<ellipse cx="124" cy="136" rx="46" ry="5" fill="#d96f08"/>
+  <path d="M79 94Q80 116 93 124L90 138h64l-3-14Q164 116 165 94z" fill="${s}"/><path d="M138 100h27q-1 22-14 24l3 14h-20z" fill="${d}"/>
+  <path d="M91 124q31 7 61 0l1 6q-31 7-63 0z" fill="${dd}"/>
+  ${st('M85 111q37 14 74 0','#5d6f98',2)}${range(7,i=>`<path d="M${93+i*10.300} ${[108,110.500,112,112.500,112,110.500,108][i]}l3.500 4-3.500 4-3.500-4z" fill="#fff"/>`)}
+  ${[[97,133],[108,121],[132,122],[146,134],[121,134]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.200" fill="${dd}" opacity=".6"/>`).join('')}
+  <ellipse cx="122" cy="93" rx="44" ry="14" fill="${l}"/><ellipse cx="122" cy="93" rx="33" ry="9.500" fill="${dd}"/>
+  <g class="hop">${chilli(103,88,-52,.8,'#a80f28')}${chilli(136,92,-68,.75,'#a80f28')}</g>
+  <g class="pound"><g transform="rotate(29 122 90)"><rect x="115" y="26" width="14" height="70" rx="6.500" fill="#6b3a22"/><path d="M123 27q6 1 6 7v56q0 5-6 6z" fill="#4a2414"/>${st('M118.500 34v38','#b57a52',2)}<rect x="113.500" y="76" width="17" height="6" rx="2" fill="${l}"/><rect x="113.500" y="40" width="17" height="4.500" rx="2" fill="${Y}"/></g></g>
+  <g class="hop" style="animation-delay:.05s">${chilli(94,95,-14,.86)}${chilli(153,95,196,.8)}${chilli(109,99,-22,.8,'#d81e36')}</g>
+  <path d="M78 93A44 14 0 0 0 166 93L155 93A33 9.500 0 0 1 89 93z" fill="${l}"/>${st('M84 98q8 6 22 7.500','#fff',2.600)}
+  <g transform="translate(150 101) rotate(66)">${chilli(0,0,0,.82)}</g>`},
+'Bihar and Jharkhand'(){const n='#1b2468',m='#d4206c',g='#0b8040',b='#2b78d8'
+  const body='M66 96Q82 62 122 62 148 64 158 88 148 118 116 124 80 124 66 96z'
+  return `<defs><clipPath id="isa-f"><path d="${body}"/></clipPath></defs><g class="swim vb" style="transform-origin:112px 94px"><g transform="rotate(-9 112 94)">
+  <g class="tail vb" style="transform-origin:154px 89px"><path d="M152 88Q164 74 184 60 188 76 178 89 188 104 182 122 163 106 152 92z" fill="${b}" stroke="${n}" stroke-width="2.800" stroke-linejoin="round"/>${st('M160 87l20-18M162 88l17-9M162 90l17 9M161 92l18 19','#fff',2)}<path d="M156 90q7-6 9 0-2 6-9 0z" fill="${Y}"/></g>
+  <path d="M94 68Q104 44 138 46 146 56 144 70z" fill="${g}" stroke="${n}" stroke-width="2.800" stroke-linejoin="round"/>${st('M106 63q5-9 13-12M117 62q4-8 12-11M128 63q3-7 9-10M138 66q1-5 3-9','#d9f3c8',1.900)}
+  <path d="M98 121q2 13 17 17 6-8 5-16zM128 119q6 9 17 9 1-9-4-16z" fill="${g}" stroke="${n}" stroke-width="2.800" stroke-linejoin="round"/>${st('M106 125q2 5 7 8M113 125l3 6M134 118q3 4 8 6','#d9f3c8',1.800)}
+  <path d="${body}" fill="#fff7ea"/><g clip-path="url(#isa-f)">
+  ${range(6,c=>range(6,r=>{const x=103+c*10.500,y=62+r*12+(c%2)*6;return `<path d="M${x} ${y-6}q9 0 9 6t-9 6z" fill="${['#2b78d8','#d4206c','#0b8040'][(c+r)%3]}"/><path d="M${x} ${y-2.800}q4 0 4 2.800t-4 2.800z" fill="#fff7ea"/>${st(`M${x} ${y-6}q9 0 9 6t-9 6`,n,1.300)}`}))}
+  <path d="M60 60h32q14 34 0 68H60z" fill="${m}"/>${st('M92 58q15 35 0 70',n,2.200)}${st('M97.500 58q15 35 0 70','#fff7ea',5)}${range(11,i=>`<path d="M${98+[0,3,5,6.300,7,7.300,7,6.300,5,3,0][i]} ${61+i*6.300}h5" stroke="${n}" stroke-width="1.500"/>`)}${st('M103 58q15 35 0 70',n,2.200)}
+  ${st('M67 101l8 1',n,2.200)}${[[82,112],[89,116],[90,72],[96,106]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.800" fill="${Y}"/>`).join('')}</g>
+  <path d="${body}" fill="none" stroke="${n}" stroke-width="3.200"/>
+  <path d="M76 90q9-12 20 0-10 10-20 0z" fill="#fff" stroke="${n}" stroke-width="2"/><circle cx="86.500" cy="89.500" r="3.700" fill="${n}"/></g></g>`},
+Goa(){const t='#1597b5',td='#0b6b8a',w='#fff7ea',k='#2a1a2c'
+  const wheel=(x)=>`<g class="wheel vb" style="transform-origin:${x}px 121px"><circle cx="${x}" cy="121" r="15" fill="${k}"/><circle cx="${x}" cy="121" r="8.500" fill="#dfe6f2"/>${range(5,i=>`<path d="M${x} 121v-7" transform="rotate(${i*72} ${x} 121)" stroke="#7f8ba6" stroke-width="2.200" stroke-linecap="round"/>`)}<circle cx="${x}" cy="121" r="2.600" fill="${td}"/></g>`
+  return `<ellipse cx="124" cy="136" rx="54" ry="4" fill="#d96f08"/>
+  <circle class="puff" cx="184" cy="122" r="5" fill="#fff" opacity="0"/>
+  <g class="ride vb" style="transform-origin:124px 121px">
+  <g transform="rotate(14 156 66)"><path d="M156 12Q173 42 170 76 168 104 160 114h-8Q144 104 142 76 139 42 156 12z" fill="#fff"/><path d="M156 12Q173 42 170 76 168 104 160 114h-4z" fill="#ffd9ea"/><path d="M142.300 58h27.600l.4 9h-28.200zM142.500 80h27.200l-1 7h-25z" fill="#d4206c"/>${st('M156 20v90','#2b78d8',2.400)}${st('M148 38q-2 8-2.500 14','#fff',2)}</g>
+  <rect x="150" y="86" width="26" height="6" rx="3" fill="#dfe6f2"/>
+  </g>${wheel(90)}${wheel(157)}
+  <g class="ride vb" style="transform-origin:124px 121px">
+  ${st('M168 124h14','#aab4c8',5)}
+  ${st('M100 68L90 116','#dfe6f2',4.500)}
+  <path d="M70 118Q71 101 89 101q15 1 18 14l-8 1q-4-6-11-6-9 0-10 9z" fill="${t}"/>${st('M76 110q4-6 11-6','#9be4ee',2)}
+  <path d="M96 62h12q2 28 9 44h20v12h-28q-13-1-14-24z" fill="${t}"/><path d="M105 64h4q2 28 9 43h19v5h-24q-9-20-8-48z" fill="${td}"/>
+  <path d="M129 118Q124 90 142 86h30q12 8 12 24 0 7-7 6-3-13-20-13-17 1-19 15z" fill="${t}"/><path d="M147 92h25q7 6 8 14-6-7-19-7-9 0-14 4-3-7 0-11z" fill="${w}"/>${st('M155 95.500h13','#e6cf9f',1.500)}${st('M133 104q1-9 7-12','#9be4ee',2.200)}
+  <path d="M130 87q-3-9 7-10 7 1 12 1 14-3 27 1 4 5 0 8z" fill="#7a2418"/>${st('M137 80.500q6 1 12 1 10-2 22 0','#c96a4c',1.800)}
+  ${st('M102 64L110 55l8 1',k,4)}${st('M112 55.500l7 1',k,5.500)}${st('M105 60l2-15','#dfe6f2',2.200)}<ellipse cx="107" cy="41" rx="6" ry="5" fill="#dfe6f2"/><ellipse cx="107" cy="41" rx="3.500" ry="2.800" fill="#7fb8e8"/>
+  <path d="M94 58q8-4 14 1l1 12H96z" fill="${t}"/><circle cx="94" cy="65" r="6.500" fill="#dfe6f2"/><circle cx="93" cy="65" r="4.200" fill="#fff3b0"/>
+  ${st('M100 76q0 12 4 22',w,2.600)}<circle cx="178" cy="99" r="3" fill="#e03a2a"/></g>`},
+Gujarat(){const stick=(a,b,c,id)=>`<defs><clipPath id="${id}"><rect x="-8" y="-62" width="16" height="106" rx="7"/></clipPath></defs>
+  ${[-7,0,7].map((x,i)=>st(`M0 44q${x*.4} 8 ${x} 20`,[b,'#fff',b][i],4)).join('')}<circle cx="0" cy="49" r="5.500" fill="${Y}"/>${st('M-4 50h8','#a85a08',1.400)}
+  <rect x="-8" y="-62" width="16" height="106" rx="7" fill="${a}"/><g clip-path="url(#${id})">${range(4,i=>`<path d="M-9 ${-34+i*9}l18-9v5l-18 9z" fill="#fff"/>`)}<path d="M-9-57H9v7H-9zM-9 8H9v6H-9zM-9 34H9v6H-9z" fill="${Y}"/><path d="M-9-50H9v5H-9zM-9 14H9v5H-9zM-9 29H9v5H-9z" fill="${b}"/><path d="M4-62h5V46H4z" fill="${c}" opacity=".45"/></g>
+  <circle cx="0" cy="24" r="4.300" fill="#dff1ff" stroke="${b}" stroke-width="1.600"/><circle cx="0" cy="1" r="3.600" fill="#dff1ff" stroke="${b}" stroke-width="1.600"/>${st('M-4.500-54V-6','#fff',2,'opacity=".6"')}`
+  return `<g class="clackr vb" style="transform-origin:174px 150px"><g transform="translate(141.500 99) rotate(-31)">${stick('#1f5fc4','#d4206c','#0d2c6b','isa-s1')}</g></g>
+  <g class="clackl vb" style="transform-origin:74px 150px"><g transform="translate(106.500 99) rotate(31)">${stick('#c21766','#0b8040','#5e0a38','isa-s2')}</g></g>
+  <g class="spark" opacity="0">${st('M124 53V41M108 66l-9-4M140 66l9-4','#fff',3.400)}</g>`},
+'Himachal Pradesh'(){const w='#f7e3b8',wd='#d9b67c',k='#7a3b1e'
+  return `<ellipse cx="124" cy="137" rx="54" ry="4" fill="#d96f08"/>
+  <path d="M78 92h92v44H78z" fill="#5a1d14"/>
+  ${apple(101,72,13.500,-12)}${apple(147,72,13.500,14)}<path d="M151 61q5-9 17-7-3 11-17 7z" fill="#2f9a55"/>${st('M153 60.500q6-1 11-4','#a5dba0',1.400)}
+  <g class="toss"><path d="M126 42q4-11 17-10-3 12-17 10z" fill="#0b8040"/>${st('M128 41q6-3 11-7','#8fd39a',1.500)}${apple(124,55,14.500,4)}</g>
+  <g class="settle">${apple(124,77,14)}${apple(88,86,13,-20)}${apple(112,88,13,8)}${apple(137,88,13,-6)}${apple(161,86,13,18)}</g>
+  <path d="M91 74q-12 2-17-7 12-4 17 7z" fill="#0b8040"/>${st('M88 72q-5-3-9-4','#8fd39a',1.500)}
+  ${[95,110,125].map((y,i)=>`<rect x="74" y="${y}" width="100" height="12.500" rx="2" fill="${i==1?'#2b78d8':w}"/><path d="M76 ${y+9.500}h96v3H76z" fill="${i==1?'#1b4fa0':wd}"/>`).join('')}
+  ${st('M92 99q12-2 24 0t26-1M98 129q14 2 28 0t26 1','#d9b67c',1.500)}
+  <path d="M106 120l9-8 4 3.500 6-5 11 9.500z" fill="#fff"/>
+  ${[76,162].map(x=>`<rect x="${x}" y="92" width="11" height="47" rx="2" fill="${w}"/><rect x="${x+8}" y="93" width="3" height="45" fill="${wd}"/>${[100,116,131].map(y=>`<circle cx="${x+4.500}" cy="${y}" r="1.700" fill="${k}"/>`).join('')}`).join('')}${st('M78 95v18','#fff',2)}`},
+'Jammu and Kashmir'(){const h='#7a2a1c',hd='#521610',m='#d4206c',b='#2b78d8'
+  return `<defs><clipPath id="isa-w"><path d="M58 117Q120 108 186 117v24H62z"/></clipPath></defs>
+  <path d="M60 119Q62 114 80 114h92q14 0 16 6-2 18-62 20-60-2-66-21z" fill="${b}"/>
+  <g class="bob vb" style="transform-origin:122px 116px">
+  ${st('M97 72v36M151 72v36',Y,3.400)}${st('M115 72v32M133 72v32','#e8cf98',2.200)}
+  <path d="M99 97q25-9 50 0v14H99z" fill="${m}"/><path d="M99 104h50v8H99z" fill="#8f1048"/>${range(4,i=>`<path d="M${105+i*12.500} 95l4.500 5-4.500 5-4.500-5z" fill="#fff"/>`)}
+  <path d="M97 72h15q0 18-13 24 1 6-2 11z" fill="#fff"/><path d="M151 72h-15q0 18 13 24-1 6 2 11z" fill="#fff"/>${st('M106 74q-1 12-7 18M142 74q1 12 7 18','#b9cdf0',1.700)}${st('M97 95l5 1M151 95l-5 1',m,3)}
+  <path d="M86 68Q90 54 104 53h40q14 1 18 15z" fill="#0b8040"/><path d="M124 53h20q14 1 18 15h-34z" fill="#075c2d"/>${st('M103 55l-6 12M115 54l-2 13M135 54l2 13M146 55l6 12','#8fd39a',1.700)}
+  <path d="M84 66h80v6q-5 7-10 0-5 7-10 0-5 7-10 0-5 7-10 0-5 7-10 0-5 7-10 0-5 7-10 0-5 7-10 0-5 7-10 0z" fill="${Y}"/>${st('M86 67.500h76',m,2.600)}
+  <path d="M54 94Q66 105 92 107h64q22-1 36-14-5 23-25 27H84Q62 118 54 94z" fill="${h}"/><path d="M58 101q10 15 28 19h81q15-4 22-19-10 10-27 12H86q-18-2-28-12z" fill="${hd}"/>${st('M62 101q14 8 32 9h60q18 0 30-9',Y,2.200)}${range(6,i=>`<circle cx="${96+i*11}" cy="115.500" r="2" fill="#fff"/>`)}
+  ${st('M168 78L152 116','#f3dcae',3.200)}<path d="M153 112q9 4 5 12-4 6-10 9-1-6-1-12 1-7 6-9z" fill="#f3dcae"/></g>
+  <path d="M62 121q14 5 30 1t30 2 30-2 34-3q-4 18-62 21-54-2-62-19z" fill="${b}"/>
+  <g clip-path="url(#isa-w)"><g class="drift">${st('M72 127q6-3 12 0t12 0M108 131q6-3 12 0t12 0 12 0M146 125q6-3 12 0t12 0','#cfe6ff',2.200)}${st('M88 135q6-2 12 0M128 137q6-2 12 0','#1b4fa0',2)}</g></g>`},
+Karnataka(){const g='#0b7a3e',gd='#075229',gl='#58b56c'
+  const leaf=(x,y,a,s=1)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0 0Q8-14 17-12 23-17 31-12 38-14 43-8 52-6 60 1 50 6 43 8 38 14 30 11 23 16 16 12 6 12 0 0z" fill="${g}"/><path d="M0 0Q30 3 60 1 50 6 43 8 38 14 30 11 23 16 16 12 6 12 0 0z" fill="${gd}"/>${st('M1 0Q30 3 55 1',gl,2)}${st('M13 0q3-5 6-7M25 1q3-5 7-8M37 1q3-4 6-5M14 2q4 4 7 5M27 2q4 4 6 5M39 2q3 2 5 3',gl,1.400)}${st('M10-7q3-2 6-2','#d6f5cf',2)}</g>`
+  const berry=(x,y,r,i,d)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#c4122f"/><path d="M${x+r*.35} ${y-r*.93}a${r} ${r} 0 0 1-${r*.6} ${r*1.9}q${r*.9}-${r*.8} ${r*.6}-${r*1.900}z" fill="#8a0b22"/><g class="halfripe" opacity="0" style="animation-delay:${d}s"><circle cx="${x}" cy="${y}" r="${r}" fill="${Y}"/></g><g class="unripe" opacity="0" style="animation-delay:${d}s"><circle cx="${x}" cy="${y}" r="${r}" fill="#8cc63f"/></g>${st(`M${x-r*.55} ${y-r*.1}q0-${r*.45} ${r*.45}-${r*.5}`,'#fff',2.200)}<circle cx="${x+r*.25}" cy="${y+r*.5}" r="1.400" fill="#4a0b18"/>`
+  const fl=(x,y)=>`${range(5,i=>`<ellipse cx="${x}" cy="${y-6}" rx="3" ry="6" transform="rotate(${i*72} ${x} ${y})" fill="#fff"/>`)}<circle cx="${x}" cy="${y}" r="2.400" fill="${Y}"/>`
+  return `${leaf(146,66,-58,.78)}${leaf(140,72,12,.72)}${leaf(110,92,-128,.86)}
+  ${st('M182 40Q150 58 128 78 102 98 84 134','#5a2a16',5)}${st('M178 41Q150 57 128 76','#a8623c',1.600)}
+  ${leaf(113,96,14,1.05)}${leaf(92,120,-162,.6)}
+  ${[[132,64,8.500],[148,76,8.500],[136,80,9.500],[122,76,9],[126,91,8.500]].map(([x,y,r],i)=>berry(x,y,r,i,i*.12)).join('')}
+  ${[[94,96,8],[88,110,8.500],[104,108,9],[95,123,9]].map(([x,y,r],i)=>berry(x,y,r,i,.6+i*.12)).join('')}
+  ${fl(160,53)}${fl(150,60)}`},
+Kerala(){const h='#4a1a14',hl='#7d3122',b='#2b78d8'
+  return `<path d="M58 124Q120 114 188 124v16H62z" fill="#1b4fa0"/>
+  <g class="surge">
+  ${st('M108 62V108','#fff7ea',3)}<path d="M80 74Q82 48 108 46q26 2 28 28z" fill="#d4206c"/><path d="M108 46q26 2 28 28h-16q-1-20-12-28z" fill="#8f1048"/>${st('M108 47q-12 9-12 26M108 47q11 9 12 26','#ff9cc6',1.600)}<path d="M79 72h58v4q-4.800 6-9.700 0-4.800 6-9.700 0-4.800 6-9.700 0-4.800 6-9.700 0-4.800 6-9.700 0-4.800 6-9.700 0z" fill="${Y}"/>${st('M108 46v-6',Y,3.400)}<circle cx="108" cy="39" r="3" fill="${Y}"/>${st('M86 67q2-9 9-13','#fff',2.400,'opacity=".7"')}
+  <path d="M54 104Q100 112 130 104 156 92 157 28q1-10 11-12 9 0 9 8-1 6-6 5 4 62-22 88-10 11-29 13H78Q60 126 54 104z" fill="${h}"/>
+  <path d="M54 104Q100 112 130 104 156 92 157 28l5-2Q164 98 133 111 100 120 57 111z" fill="${hl}"/>
+  ${[[159,44,171.500],[158,56,170.800],[155.500,68,169],[151.500,80,166]].map(([x,y,X],i)=>st(`M${x} ${y}L${X} ${y+3+i}`,Y,3.600)).join('')}
+  ${[[165,38],[164.500,51],[162.500,64],[159,77],[153,90],[145,101],[134,110]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.100" fill="#fff3c4"/>`).join('')}
+  ${st('M160 30q1-9 8-10','#fff',2,'opacity=".6"')}${st('M174 28v10',Y,2.400)}<path d="M174 36l4 9h-8z" fill="#d4206c"/>${st('M62 112q34 7 62 1',Y,2.200)}</g>
+  ${[0,1,2,3].map(i=>`<g class="row vb" style="transform-origin:${76+i*18}px 104px"><g transform="translate(${76+i*18} 104) rotate(16)">${st('M0-13V18','#f3dcae',3.200)}<path d="M-1 14q7 1 6 11-1 8-5 11-5-4-6-11 0-10 5-11z" fill="#fff7ea"/>${st('M-3-13h6','#f3dcae',3.200)}</g></g>`).join('')}
+  <path d="M56 130q8-5 16 0t16 0 16 0 16 0 16 0 16 0 16 0 18-1v12H60z" fill="${b}"/>${st('M66 136q6-3 12 0t12 0M112 136q6-3 12 0t12 0M156 136q6-3 12 0','#cfe6ff',2)}`},
+Ladakh(){const m='#4a63b8',md='#33469a',s='#fff'
+  const fx=[84,102,120.500,139,157],fy=[80,88.500,91.500,90,84],fa=[24,14,2,-9,-20],fc=['#1f6bd8','#fff','#d3202f','#0b8040',Y],fl=['#bcd8ff','#8fa3cf','#ffb3a8','#a5dba0','#a8620a']
+  return `<path d="M64 134L98 74l12 8 26-50 18 34 8-8 26 76z" fill="${m}" stroke="${m}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M136 32l18 34 8-8 26 76h-50l8-32-14-22 8-20z" fill="${md}"/>
+  <path d="M136 31L117 68l7-3 5 9 7-10 6 11 5-7 8 5-1-7z" fill="${s}" stroke="${s}" stroke-width="2" stroke-linejoin="round"/><path d="M137 34l17 32 1 6-8-4-5 7-3-12z" fill="#cddcf7"/><path d="M98 73L87 92l6-2 5 6 5-8 6 2 0-9z" fill="${s}" stroke="${s}" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M58 140q8-18 34-20 30-4 50 2 34-2 46 18z" fill="#7a3a2a"/><path d="M130 140q10-12 30-16 22 4 28 16z" fill="#56231a"/>${st('M106 139q24-1 26-5','#f3dcae',5)}${st('M132 134q-2-4-15-5','#f3dcae',3.400)}${st('M117 129q2-4 14-5','#f3dcae',2.200)}
+  ${st('M72 68Q118 110 176 68','#2a1a2c',2.200)}
+  ${fx.map((x,i)=>`<g transform="translate(${x} ${fy[i]}) rotate(${fa[i]})"><g class="wind" style="animation-delay:${i*.1}s"><path d="M-8 0H8.500l-.5 20q-4 3-8 0t-8 0z" fill="${fc[i]}"/>${st('M-4 5H4.500M-4 14.500H4.500',fl[i],1.500)}<circle cx="0" cy="9.700" r="2.200" fill="${fl[i]}"/></g></g>`).join('')}
+  ${st('M176 62V126','#f3dcae',4)}<circle cx="176" cy="60" r="3.500" fill="#d4206c"/>
+  ${[[176,133,14,6],[172,124,10,5],[178,116.500,7,4.500]].map(([x,y,a,b],i)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${['#9fb0d6','#dfe8f8','#b9c8ea'][i]}"/>`).join('')}
+  ${st('M72 64V126','#f3dcae',4)}<circle cx="72" cy="62" r="3.500" fill="#d4206c"/>
+  ${[[72,133,14,6],[75,124,10,5],[70,116.500,7,4.500]].map(([x,y,a,b],i)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${['#9fb0d6','#dfe8f8','#b9c8ea'][i]}"/>`).join('')}`},
+'Madhya Pradesh'(){const b='#0c5a6e',bd='#083f50',a='#7a1f2e',body='M80 104Q78 81 98 81 114 87 128 82 138 76 140 62 146 54 156 58l16 11q3 5-3 8l-15 1Q154 104 144 113 124 121 100 116 82 117 80 104z'
+  const lf=(x,y,r,c,d)=>`<g transform="translate(${x} ${y}) rotate(${r})"><g class="sprout vb" style="transform-origin:0px 0px;animation-delay:${d}s"><path d="M0 1Q-10-8 0-19 10-8 0 1z" fill="${c}"/>${st('M0-3v-9','#fff',1.500)}</g></g>`
+  return `<defs><clipPath id="isa-d"><path d="${body}"/></clipPath></defs>
+  <ellipse cx="116" cy="138" rx="42" ry="4" fill="#d96f08"/>
+  ${st('M98 106l5 14-3 16M130 104l-3 15 3 17',bd,6.500)}
+  ${st('M90 104l-3 15 2 17M140 100l3 18-2 18',b,7)}${st('M87 113v14M143 113v14','#fff',1.800,'stroke-dasharray=".1 4.500"')}
+  ${st('M89 135v2M141 135v2M100 135v2M130 135v2','#2a1a2c',7)}
+  ${st('M148 58Q140 44 126 42 116 38 114 26M130 43q-2-12 4-19M140 49q-3-8 2-14',a,4.400)}${st('M153 57Q152 42 164 36 173 30 172 18M160 39q-6-10-3-19M167 33q8 0 13-6',a,4.400)}
+  ${[[114,26,-20,'#0b8040',0],[134,24,14,'#d4206c',.1],[142,35,18,'#0b8040',.2],[118,37,-75,'#fff7ea',.3],[172,18,6,'#0b8040',.4],[157,20,-14,'#d4206c',.5],[180,27,50,'#fff7ea',.6],[172,29,120,'#0b8040',.7]].map(v=>lf(...v)).join('')}
+  <path d="M142 62q-12-6-17 1 6 8 17 5z" fill="${b}" stroke="${b}" stroke-width="1.500" stroke-linejoin="round"/>${st('M130 63l8 2','#ff9cc6',2)}
+  <path d="${body}" fill="${b}" stroke="${b}" stroke-width="2" stroke-linejoin="round"/>
+  <g clip-path="url(#isa-d)">${st('M86 90Q112 96 130 88 146 80 148 62','#fff',2,'stroke-dasharray="3.500 4"')}${st('M84 97Q114 102 134 93 150 84 153 72',Y,2.200,'stroke-dasharray=".1 5"')}${st('M83 104Q114 109 140 100 152 92 156 78','#ff7eb0',2.200,'stroke-dasharray="3.500 4"')}${st('M84 111Q116 116 146 106','#8fe0c8',2,'stroke-dasharray=".1 5"')}</g>
+  <path d="M82 92q-9 0-9 10 8 0 11-5z" fill="#fff7ea"/>
+  <path d="M150 65q5-5 10 1-6 4-10-1z" fill="#fff"/><circle cx="155" cy="65.300" r="1.900" fill="${ink}"/><circle cx="170" cy="71.500" r="2" fill="#2a1a2c"/>
+  ${st('M140 80q6 5 14 2','#d4206c',3.400)}<circle cx="147" cy="86" r="3" fill="${Y}"/>`}
+}
+const place={'Andhra and Telangana':'translate(22 9) scale(.8)','Bihar and Jharkhand':'translate(29 25) scale(.69)',Goa:'translate(11 7) scale(.82)',Gujarat:'translate(4 -7) scale(.84)','Himachal Pradesh':'translate(27 18) scale(.74)','Jammu and Kashmir':'translate(21 20) scale(.72)',Karnataka:'translate(6 9) scale(.85)',Kerala:'translate(10 9) scale(.8)',Ladakh:'translate(12 12) scale(.78)','Madhya Pradesh':'translate(35 31) scale(.64)'}
+const box={'Andhra and Telangana':[77,28,93,113],'Bihar and Jharkhand':[65,41,123,98],Goa:[70,14,115,126],Gujarat:[66,44,118,116],'Himachal Pradesh':[72,31,105,110],'Jammu and Kashmir':[53,51,140,90],Karnataka:[55,19,130,117],Kerala:[53,15,136,126],Ladakh:[57,29,134,112],'Madhya Pradesh':[72,-1,121,144]}
+const tiles=[['Andhra and Telangana','#ff8f1f',0,'andhra-telangana'],['Bihar and Jharkhand','#ff8f1f',0,'bihar-jharkhand'],['Goa','#ff8f1f',0,'goa'],['Gujarat','#ff8f1f',0,'gujarat'],['Himachal Pradesh','#ff8f1f',0,'himachal'],['Jammu and Kashmir','#ff8f1f',0,'kashmir'],['Karnataka','#ff8f1f',0,'karnataka'],['Kerala','#ff8f1f',0,'kerala'],['Ladakh','#ff8f1f',0,'ladakh'],['Madhya Pradesh','#ff8f1f',0,'madhya-pradesh']]
+document.getElementById('defs').innerHTML=[3,11,23].map((seed,n)=>`<filter id="cr${n}" x="-8%" y="-8%" width="116%" height="116%">
+  <feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.500" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="${seed+1}" result="g"/><feDisplacementMap in="d" in2="g" scale="1" xChannelSelector="G" yChannelSelector="R" result="e"/>
+  <feTurbulence type="fractalNoise" baseFrequency=".5 .8" numOctaves="2" seed="${seed+2}"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 10 -7.300" result="h"/>
+  <feComposite in="e" in2="h" operator="out"/></filter>`).join('')
+document.getElementById('grid').innerHTML=tiles.map(([name,bg,light])=>`<div class="t" style="--bg:${bg};--fg:${light?'#fff':'#1b1420'}"><b>${name}</b><svg viewBox="0 0 160 124" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="${name}"><g class="boil" filter="url(#cr0)"><g transform="${place[name]||'translate(-13 -3)'}">${art[name]()}</g></g></svg></div>`).join('')
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.t').forEach(card=>{
+  let timer,n=0;const g=card.querySelector('.boil')
+  card.addEventListener('pointerenter',()=>timer=setInterval(()=>{n=(n+1)%3;g.setAttribute('filter',`url(#cr${n})`)},210))
+  card.addEventListener('pointerleave',()=>{clearInterval(timer);g.setAttribute('filter','url(#cr0)')})
+})
+</script>
+</html>

@@ -1,5 +1,7 @@
 import {r,o,p,l,g,star,turn as spin} from './draw.js'
 import {art} from './topic-art.js'
+import {asset} from '../public/lobby.js'
+import {tiles} from './crayon-tiles.js'
 // One picture per category, all drawn from the same few plain shapes on a 200 grid.
 // Colours come from the page: a = light, b = accent, c = dark, d = white.
 const turn=(n,f)=>Array.from({length:n},(_,i)=>f(i*360/n)).join('')
@@ -29,10 +31,17 @@ Gift:r(34,98,132,86,'a',12)+r(86,98,28,86,'b')+'<g class="lid">'+p('M100 62C78 1
 Rankings:p('M52 16h96v48c0 38-20 60-48 60s-48-22-48-60z','a')+l('M54 34H22c0 38 12 54 38 56M146 34h32c0 38-12 54-38 56','a',13)+r(88,116,24,38,'a')+r(54,152,92,34,'c',9)+star(100,66,28,'b'),
 Join:p('M26 44h148a12 12 0 0 1 12 12v24a20 20 0 0 0 0 40v24a12 12 0 0 1-12 12H26a12 12 0 0 1-12-12v-24a20 20 0 0 0 0-40V56a12 12 0 0 1 12-12z','a')+l('M126 62v14M126 93v14M126 124v14','c',9)+star(72,102,32,'b'),
 Saved:p('M44 12h112a12 12 0 0 1 12 12v164l-68-46l-68 46V24a12 12 0 0 1 12-12z','a')})
+// The crayon pictures are flat images made by scripts/tiles.ts. web/live-crayon.js swaps in the moving drawing on hover.
+const tile=name=>`<img class="shape crayon" src="${asset(`art/tiles/${name}.webp`)}" data-live="${name}" alt="" width="384" height="384" loading="lazy" decoding="async" draggable="false">`
+const category=name=>'category-'+name.toLowerCase().replaceAll(' ','-')
 /** A topic's own picture. A few topics are their whole category, and a new topic borrows it until it is drawn. */
-export const topicArt=(id,name)=>art[id]?svg(art[id]):shape(name)
+export const topicArt=(id,name)=>tiles.has(id)?tile(id):art[id]?svg(art[id]):shape(name)
 export const svg=inside=>`<svg class="shape" viewBox="0 0 200 200" aria-hidden="true">${inside}</svg>`
-export const shape=name=>svg(shapes[name])
+export const shape=name=>drawn(name)??(tiles.has(category(name))?tile(category(name)):svg(shapes[name]))
+/** One of the app's own pictures (Party, Gift, Streak, Climb…) by name, once it has been drawn in crayon. */
+export const drawn=name=>{ const id='ui-'+name.toLowerCase(); return tiles.has(id)?tile(id):undefined }
+/** What stands behind the bird at Home for a suggestion that isn't a topic. */
+export const vista=name=>`<img src="${asset(`art/scenes/${name.toLowerCase()}.webp`)}" alt="" decoding="async" draggable="false">`
 // bg, ink on it, then the picture's light, accent and dark
 export const palette={
 Gift:['#ff5a64','#3b0009','#fff','#ffd23f','#b81f3a'],Party:['#ff5c8a','#3d0018','#ffd7e3','#ffd23f','#7a0f3a'],Rankings:['#ffc928','#3b2600','#fff6dc','#ff6b3d','#7a4300'],Join:['#2fc27d','#00301b','#d9fbe8','#ffd23f','#0b5c38'],

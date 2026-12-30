@@ -1,8 +1,9 @@
-import React,{useState} from 'react'
+import React,{useEffect,useRef,useState} from 'react'
 import {asset,info,difficulties,focus,tone} from '../public/lobby.js'
 import {level} from '../public/progress.js'
 import {Symbol,Action,IconButton,Bar,Cover,Reach,Close,Drawing} from './ui'
-import {svg} from './shapes'
+import {svg,drawn} from './shapes'
+import {keepPlaying} from './live-crayon'
 import {p,l,g} from './draw'
 
 /** Choices side by side, with a pill that slides to the one you pick. */
@@ -15,10 +16,11 @@ export function Options({name,label,options,value}) {
 
 /** One topic: its picture, how you are doing, and Play. Everything else is one press away. */
 export function Topic({id,profile,notice,size,difficulty}) {
-  const quiz=info[id],lv=level(profile.stats[id]?.xp)
+  const quiz=info[id],lv=level(profile.stats[id]?.xp),picture=useRef(null)
+  useEffect(()=>keepPlaying(picture.current),[id])
   return <main className="topicFull" tabIndex="-1">
     <Close back="back" end={<IconButton action="setup" glyph="Settings2" size={22} className="round back" label="Match options" aria-haspopup="dialog"/>}/>
-    <div className="heroArt" data-hero={'topic:'+id}><Cover id={id} eager/></div>
+    <div className="heroArt" ref={picture} data-hero={'topic:'+id}><Cover id={id} eager/></div>
     <div className="deed">
       {notice&&<p className="notice" role="status">{notice}</p>}
       <h1>{quiz.title}</h1>
@@ -53,7 +55,7 @@ const Extra=({action,glyph,name,fill,...props})=><Action action={action} classNa
 export function Setup({id,size,difficulty,profile}) {
   const saved=!!profile.saved?.includes(id)
   return <div className="setup">
-    <div className="heats" role="group" aria-label="Difficulty">{difficulties.map(d=><Action key={d.id} action={'difficulty:'+d.id} className="optCard heat" aria-pressed={d.id===difficulty}><Drawing html={svg(pictures[d.id])}/><strong>{d.title}</strong><small>{d.note}</small></Action>)}</div>
+    <div className="heats" role="group" aria-label="Difficulty">{difficulties.map(d=><Action key={d.id} action={'difficulty:'+d.id} className="optCard heat" aria-pressed={d.id===difficulty}><Drawing html={drawn(d.id)??svg(pictures[d.id])}/><strong>{d.title}</strong><small>{d.note}</small></Action>)}</div>
     <h3>Questions</h3>
     <div className="lengths" role="group" aria-label="Questions">{lengths.map(([n,name])=><Action key={n} action={'size:'+n} className="optCard" aria-pressed={n===size} aria-label={n+' questions, '+name.toLowerCase()}><strong>{n}</strong><small>{name}</small></Action>)}</div>
     <Action action="start:random" className="go">Play</Action>

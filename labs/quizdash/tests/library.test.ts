@@ -77,7 +77,7 @@ test('films and shows have posters, and the rest of the web is our own art',asyn
     expect(src).toStartWith('/art/')
     // Posters are fetched per copy and never in git, so they may not be here.
     if(src.startsWith('/art/posters/')) continue
-    expect(existsSync(new URL('../public'+src,import.meta.url))).toBe(true)
+    expect(existsSync(new URL('../public'+src.split('?')[0],import.meta.url))).toBe(true)
   }
 })
 test('categories, saved topics and search',()=>{

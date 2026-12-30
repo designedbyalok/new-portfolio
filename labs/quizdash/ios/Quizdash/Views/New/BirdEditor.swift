@@ -213,11 +213,11 @@ struct BirdEditorPage: View {
         }
         .ignoresSafeArea(edges: .top)
         .background(Theme.background.ignoresSafeArea())
-        .toolbarBackground(.hidden, for: .navigationBar)
+        .colourHeader(dark: false)
         .navigationBarTitleDisplayMode(.inline)
         .tint(Color(hex: "#15141a"))
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) { Button("Surprise me", systemImage: "shuffle", action: shuffle) }
+            ToolbarItem(placement: .topBarTrailing) { Button("Surprise me", systemImage: "shuffle", action: shuffle).tint(Color(hex: "#15141a")) }
         }
         .onAppear { trying = saved }
         .animation(reduceMotion ? nil : .spring(duration: 0.35, bounce: 0.3), value: trying)

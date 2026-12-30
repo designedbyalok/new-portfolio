@@ -24,19 +24,53 @@ struct ListPage<Rows: View>: View {
     }
 }
 
+extension View {
+    /// For a page whose top is a strong colour: its buttons match that colour, and nothing is laid over it as you scroll.
+    @ViewBuilder func colourHeader(dark: Bool) -> some View {
+        let page = toolbarBackground(.hidden, for: .navigationBar).toolbarColorScheme(dark ? .dark : .light, for: .navigationBar)
+        if #available(iOS 26.0, *) { page.scrollEdgeEffectHidden(true, for: .top) } else { page }
+    }
+}
+
 /// A topic's square: its new illustration, or its first letter on its colour until that exists.
 struct TopicSquare: View {
     @Environment(CatalogStore.self) private var catalog
+    @Environment(\.arena) private var arena
     let topic: String
     var size: CGFloat = 52
 
     var body: some View {
         let quiz = catalog.quiz(topic), paint = quiz.map { Paint.of($0) } ?? Paint.of("Mixed")
-        Text(String((quiz?.title ?? "Mix").prefix(1))).font(.system(size: size * 0.44, weight: .black)).foregroundStyle(paint.ink)
+        TileArt(name: topic) { Text(String((quiz?.title ?? "Mix").prefix(1))).font(.system(size: size * 0.44, weight: .black)).foregroundStyle(paint.ink) }
+            .padding(tileImage(topic) == nil ? 0 : size * 0.08)
             .frame(width: size, height: size).background(paint.bg)
-            .overlay { TileArt(name: topic) }
             .clipShape(.card(size * 0.3))
+            // In a game the ground can be the same colour, so a ring keeps it visible.
+            .overlay { if arena != nil { RoundedRectangle.card(size * 0.3).strokeBorder(.arena.opacity(0.4), lineWidth: 2) } }
             .accessibilityHidden(true)
+    }
+}
+
+extension View {
+    /// The page's colour, with the phone's own corners. iOS 26 rounds a sheet to sit evenly inside the screen's
+    /// corners by itself, and any radius set by hand breaks that.
+    @ViewBuilder func sheetStyle() -> some View {
+        if #available(iOS 26.0, *) { presentationBackground(Theme.background) }
+        else { presentationBackground(Theme.background).presentationCornerRadius(34) }
+    }
+    /// A sheet exactly as tall as what is in it. It scrolls when that is more than the screen, such as with large text.
+    /// `guess` is its height before it has been measured.
+    func fittedSheet(_ guess: CGFloat) -> some View { modifier(FittedSheet(height: guess)) }
+}
+private struct FittedSheet: ViewModifier {
+    @State var height: CGFloat
+
+    func body(content: Content) -> some View {
+        ScrollView { content.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 } }
+            .scrollBounceBehavior(.basedOnSize)
+            .scrollIndicators(.hidden)
+            .presentationDetents([.height(height)])
+            .sheetStyle()
     }
 }
 

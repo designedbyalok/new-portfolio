@@ -59,7 +59,7 @@ struct RankingsPage: View {
         .scrollIndicators(.hidden)
         .ignoresSafeArea(edges: .top)
         .background(Theme.background.ignoresSafeArea())
-        .toolbarBackground(.hidden, for: .navigationBar)
+        .colourHeader(dark: paint.dark)
         .navigationBarTitleDisplayMode(.inline)
         .tint(paint.ink)
         .safeAreaInset(edge: .bottom) { if !blocked, board != nil || leaders != nil { standing } }
@@ -225,7 +225,7 @@ struct RankingsPage: View {
 
     /// Where you stand, or a way onto the board. The pin sets your place.
     private var standing: some View {
-        let you = byTopic ? nil : board?.you
+        let you = board?.you
         return HStack(spacing: 10) {
             if let you {
                 HStack {
@@ -238,6 +238,9 @@ struct RankingsPage: View {
                 .padding(.horizontal, 20).frame(height: 54)
                 .background(Color.primary, in: .capsule)
                 .accessibilityElement(children: .combine)
+            } else if board == nil {
+                // By topic, before the players' board has ever loaded.
+                Spacer(minLength: 0)
             } else {
                 Button {
                     FX.play(.tap)
@@ -443,12 +446,8 @@ private struct LeadRow: View {
     let lead: TopicLeaders.Leader
 
     var body: some View {
-        let paint = Paint.of(quiz)
         HStack(spacing: 14) {
-            Text(String(quiz.title.prefix(1))).font(.system(size: 26, weight: .black)).foregroundStyle(paint.ink)
-                .frame(width: 60, height: 60).background(paint.bg, in: .card(18))
-                .overlay { TileArt(name: quiz.id).clipShape(.card(18)) }
-                .accessibilityHidden(true)
+            TopicSquare(topic: quiz.id, size: 60)
             VStack(alignment: .leading, spacing: 3) {
                 Text(quiz.title.titleCased).font(.system(size: 17, weight: .bold)).tracking(-0.3).lineLimit(1)
                 HStack(spacing: 7) {
@@ -490,8 +489,7 @@ struct ChoiceSheet<Rows: View>: View {
             .scrollIndicators(.hidden)
         }
         .presentationDetents([.medium, .large])
-        .presentationCornerRadius(34)
-        .presentationBackground(Theme.background)
+        .sheetStyle()
     }
 }
 

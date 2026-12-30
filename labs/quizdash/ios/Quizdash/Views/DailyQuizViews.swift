@@ -121,7 +121,7 @@ struct DailyFinished: View {
     @Environment(Router.self) private var router
     @Environment(ProfileStore.self) private var profile
     let summary: DailySummary
-    let items: [String]
+    let extras: Extras
     @State private var act = BirdAct(mood: "happy", move: nil)
 
     var body: some View {
@@ -133,7 +133,7 @@ struct DailyFinished: View {
                     .accessibilityAddTraits(.isHeader)
                 Text("\(DailyQuiz.ordinal(summary.rank ?? 1)) of \(summary.players ?? 1) today · Next quiz in \(DailyQuiz.remaining(until: summary.ends))")
                     .font(.system(size: 16, weight: .semibold)).multilineTextAlignment(.center)
-                NewItems(items: items)
+                ExtrasView(extras: extras)
                 if let rounds = summary.rounds { Recap(rounds: rounds, me: 0).padding(.top, 6) }
             }
             .padding(.bottom, Theme.m)

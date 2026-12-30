@@ -53,7 +53,7 @@ const focus = file => centers[file.replace(/^art\/|\.webp$/g,'')] ?? .5
 // Marked landscape in the library, but the art is a cut-out icon.
 const cutouts=new Set(['anime','cartoons'])
 // Topics about one person show their portrait.
-const people=new Set(['christopher-nolan','shah-rukh-khan','ar-rahman'])
+const people=new Set(['christopher-nolan','shah-rukh-khan'])
 // Film and TV topics about many titles. They have our own drawing, never one title's poster.
 const collections=new Set(['tv-rewind','sitcoms','anime','cartoons','kids-cartoons-india','sherlock-crime-tv','indian-shows','k-dramas',
   'movies','hollywood','bollywood','directors','film-cast','oscars','bollywood-90s','bollywood-dialogues','bollywood-golden','movie-sagas',

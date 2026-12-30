@@ -114,8 +114,7 @@ struct MatchTag: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            // The ring keeps it visible on a ground of its own colour.
-            TopicSquare(topic: topic, size: 42).overlay(RoundedRectangle.card(13).strokeBorder(.arena.opacity(0.4), lineWidth: 2))
+            TopicSquare(topic: topic, size: 42)
             VStack(alignment: .leading, spacing: 1) {
                 Text(catalog.title(topic).titleCased).font(.system(size: 17, weight: .heavy)).tracking(-0.3).lineLimit(1)
                 Text("\(size) questions").font(.system(size: 13.5, weight: .semibold)).foregroundStyle(.secondary)

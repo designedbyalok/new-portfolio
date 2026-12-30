@@ -159,16 +159,17 @@ private struct SoloQuestion: View {
 
     var body: some View {
         if let q = state.question {
-            VStack(spacing: 14) {
+            // The gap leaves room for the points that pop out under the bar.
+            VStack(spacing: 24) {
                 SoloHud(state: state)
                 QuestionStage(question: q, caption: "Question \(state.turn + 1) of \(state.size)", quiz: catalog.quiz(q.topic),
                               double: state.turn == state.size - 1,
                               enabled: state.phase == .play, chosen: chosen,
-                              reveal: state.phase == .reveal ? state.results.last?.key : nil) { game.submit($0) }
+                              reveal: state.phase == .reveal ? state.results.last?.key : nil,
+                              note: AnyView(feedback)) { game.submit($0) }
                     .id(state.turn)
                     .transition(.question(reduceMotion))
                     .frame(maxHeight: .infinity)
-                feedback.frame(maxWidth: .infinity).frame(height: 36)
             }
             .frame(maxHeight: .infinity)
             .padding(.bottom, Theme.xs)
@@ -187,9 +188,8 @@ private struct SoloQuestion: View {
     @ViewBuilder private var feedback: some View {
         if state.phase == .reveal, let q = state.results.last, let solo = state.solo {
             let mine = q.pick(state.me), right = q.isCorrect(mine), shift = soloRank(solo.next) - soloRank(solo.level)
-            let points = q.points?.first ?? 0
             Label {
-                Text(right ? "+\(points) points" + (shift > 0 ? ". Next one is harder" : "")
+                Text(right ? "Correct" + (shift > 0 ? ". Next one is harder" : "")
                            : (mine == nil ? "Out of time" : "Not quite") + (shift < 0 ? ". Next one is easier" : ""))
             } icon: {
                 Image(systemName: right ? "checkmark.circle.fill" : "xmark.circle.fill")
@@ -231,8 +231,10 @@ private struct SoloResult: View {
     @Environment(GameModel.self) private var game
     @Environment(CatalogStore.self) private var catalog
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(ProfileStore.self) private var profile
     let state: MatchState
     @State private var landed = false
+    @State private var act = BirdAct(mood: "happy", move: nil)
 
     private var shareURL: URL {
         Config.publicSite.appending(path: state.topic == "mixed" ? "" : "quiz/\(state.topic)/")
@@ -244,7 +246,8 @@ private struct SoloResult: View {
         let right = state.results.count { $0.isCorrect($0.pick(state.me)) }, share = Double(right) / Double(max(1, state.size))
         let beaten = score > was && score > 0
         ScrollView {
-            VStack(spacing: 18) {
+            VStack(spacing: 14) {
+                BirdView(look: profile.avatar, act: act, whole: "yes").frame(height: 190).accessibilityHidden(true)
                 Text(right == state.size ? "Perfect!" : share >= 0.7 ? "Nicely done" : share >= 0.4 ? "Good going" : "Good try")
                     .font(.system(size: 54, weight: .black)).tracking(-1.5)
                     .minimumScaleFactor(0.6).lineLimit(1)
@@ -284,6 +287,7 @@ private struct SoloResult: View {
             .padding(.bottom, Theme.xs)
         }
         .overlay { if beaten && was > 0 { Confetti().ignoresSafeArea() } }
+        .onAppear { act = share >= 0.7 || beaten && was > 0 ? BirdAct(turn: 1, mood: "happy", move: "dance") : share >= 0.4 ? BirdAct(turn: 1, mood: "happy", move: "wave") : BirdAct(turn: 1, mood: "wry", move: nil) }
         .onAppear { withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.7, bounce: 0.45).delay(0.15)) { landed = true } }
     }
 }

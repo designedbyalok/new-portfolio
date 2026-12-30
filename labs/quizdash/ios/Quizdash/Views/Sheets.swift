@@ -30,9 +30,7 @@ struct JoinSheet: View {
             Spacer(minLength: 0)
         }
         .padding(20)
-        .presentationDetents([.height(330)])
-        .presentationCornerRadius(34)
-        .presentationBackground(Theme.background)
+        .fittedSheet(330)
         .onAppear { focused = true }
     }
 

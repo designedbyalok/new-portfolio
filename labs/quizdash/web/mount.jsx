@@ -8,6 +8,7 @@ import {Gift} from './gift'
 import {AccountPanel} from './account'
 import {AwardDetail,Prize} from './awards'
 import {glass} from './glass'
+import {liveCrayons} from './live-crayon'
 import {PlacePicker} from './rankings'
 import {Choose} from './choose'
 import {Setup,Together,WarmUp} from './topic'
@@ -22,6 +23,7 @@ export function start(root,submit,ready) {
   }
   hydrateRoot(root,<Root/>)
   glass()
+  liveCrayons()
 }
 
 // Small views inside dialogs.

@@ -335,9 +335,7 @@ struct AwardSheet: View {
             }
         }
         .padding(20)
-        .presentationDetents([.height(560)])
-        .presentationCornerRadius(34)
-        .presentationBackground(Theme.background)
+        .fittedSheet(560)
         .onAppear { turning = true }
     }
 

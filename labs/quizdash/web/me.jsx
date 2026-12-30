@@ -3,9 +3,9 @@ import {asset,info,title,topics,titled} from '../public/lobby.js'
 import {level} from '../public/progress.js'
 import {characters,cloth,dyes,looks,pack,unpack,progressTo,titleOf,MASCOTS} from '../public/looks.js'
 import {running} from '../public/daily.js'
-import {Symbol,Action,IconButton,Avatar,Bar,Cover,Drawing,Reach,painted,familyOf,Close} from './ui'
+import {Symbol,Action,IconButton,Avatar,Bar,Cover,Drawing,Reach,painted,familyOf,Close,Hills,backPicture} from './ui'
 import {alone,feather,garment,palette,backdrop,scenery,standing} from './bird-art.js'
-import {shape} from './shapes'
+import {shape,vista,drawn} from './shapes'
 import {LiveBird} from './live-bird.jsx'
 import {overall,families} from './home'
 import {ordinal} from './rankings'
@@ -15,7 +15,7 @@ import {Match,score} from './profile'
 import {Ledge,NextUp,holding,played} from './awards'
 
 /** Your bird, standing at the bottom of its own colour. */
-export const Stage=({n,hero,children})=><div className="stage" style={backdrop(n)} data-hero={hero}><Drawing className="behindBird" html={scenery(n)}/>{children??<Drawing className="bust" html={standing(n)}/>}</div>
+export const Stage=({n,hero,children})=><div className="stage" style={backdrop(n)} data-hero={hero}>{scenery(n)?<Drawing className="behindBird" html={scenery(n,backPicture)}/>:<Hills/>}{children??<Drawing className="bust" html={standing(n)}/>}</div>
 
 /** Your bird itself, moving, in the colour it stands on. Poke it and it answers. `act` is what it does when something changes. */
 function LiveStage({n,whole,act,spin,children}) {
@@ -24,7 +24,7 @@ function LiveStage({n,whole,act,spin,children}) {
   // A new outfit matters more than the last poke.
   if(last.current!==act){ last.current=act; if(poke)setPoke(0) }
   const [mood,move]=mine??act??['happy','wave']
-  return <div className="stage lively" style={backdrop(n)}><Drawing className="behindBird" html={scenery(n)}/><i className="yard"/>
+  return <div className="stage lively" style={backdrop(n)}>{scenery(n)?<Drawing className="behindBird" html={scenery(n,backPicture)}/>:<Hills/>}
     <button type="button" className="perch" data-do="tap" aria-label={spin?'Your bird. Tap to say hi, drag to turn':'Say hi to your bird'} onClick={()=>setPoke(poke+1)}><LiveBird mood={mood} move={move} turn={poke||act?.[2]} whole={whole} spin={spin} stay instead={<Drawing className="bust" html={standing(n)}/>}/></button>
     {children}</div>
 }
@@ -41,8 +41,9 @@ const pictures={
   cup:art('<path d="M22 20H8c0 22 8 34 24 36M78 20h14c0 22-8 34-24 36" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 10h56v26c0 20-12 34-28 34S22 56 22 36z" fill="#fff"/><path d="M43 66h14v14H43z" fill="#fff"/><rect x="28" y="78" width="44" height="14" rx="6" fill="#fff"/><path d="M50 20l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#e79a00"/>'),
   cards:art('<rect x="12" y="20" width="46" height="62" rx="11" fill="#ffffff80" transform="rotate(-14 35 51)"/><rect x="38" y="14" width="50" height="68" rx="12" fill="#fff" transform="rotate(8 63 48)"/><path d="M53 41c0-15 23-15 22 0-1 9-11 8-12 17M62 69v.2" transform="rotate(4 63 48)" fill="none" stroke="#2874ee" stroke-width="9" stroke-linecap="round"/>'),
   medal:art('<path d="M28 4h18l10 34H40zM72 4H54L44 38h16z" fill="#ffffff8c"/><circle cx="50" cy="62" r="32" fill="#fff"/><path d="M50 42l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z" fill="#e0428c"/>')}
+const stands={flame:'Streak',cup:'Wins',cards:'Matches',medal:'Awards'}
 function Stat({look,n,name,none,action,...props}) {
-  return <Action action={action} className={'stat '+look} {...props}><Drawing html={pictures[look]}/><b>{n.toLocaleString()}</b><strong>{name}</strong>{!n&&<small>{none}</small>}</Action>
+  return <Action action={action} className={'stat '+look} {...props}><Drawing html={drawn(stands[look])??pictures[look]}/><b>{n.toLocaleString()}</b><strong>{name}</strong>{!n&&<small>{none}</small>}</Action>
 }
 
 /** A topic you have played: its picture and how far along you are. */
@@ -62,7 +63,7 @@ export function Profile({profile,user,social,leaders}) {
         <Action action="name" className="myName" aria-haspopup="dialog" aria-label={`${profile.name||'Player'}. Change your name`}><h1>{profile.name||'Add your name'}</h1><Symbol name="Pencil" size={20}/></Action>
         {about&&<p className="myAbout">{about}</p>}
         <div className="lvlCard" role="img" aria-label={`Level ${lv.number}, ${100-lv.progress} XP to level ${lv.number+1}`}>
-          <span className="lvlStar"><svg viewBox="0 0 100 100"><path d="M50 5l12 10 16-2 5 15 14 8-5 15 5 15-14 8-5 15-16-2-12 10-12-10-16 2-5-15-14-8 5-15-5-15 14-8 5-15 16 2z" fill="#ffd21f"/></svg><b>{lv.number}</b></span>
+          <span className="lvlStar">{drawn('Level')?<Drawing html={drawn('Level')}/>:<svg viewBox="0 0 100 100"><path d="M50 5l12 10 16-2 5 15 14 8-5 15 5 15-14 8-5 15-16-2-12 10-12-10-16 2-5-15-14-8 5-15-5-15 14-8 5-15 16 2z" fill="#ffd21f"/></svg>}<b>{lv.number}</b></span>
           <span className="grow"><strong>Level {lv.number}</strong><Bar value={lv.progress}/><small>{100-lv.progress} XP to level {lv.number+1}</small></span></div>
         <div className="stats">
           <Stat look="flame" n={days} name={days===1?'Day in a row':'Days in a row'} none="Play today to start" action="streak" aria-haspopup="dialog"/>
@@ -87,7 +88,7 @@ export function Profile({profile,user,social,leaders}) {
 export function Cast({n,action,live}) {
   const {kind}=unpack(n)
   return <div className="cast" role="radiogroup" aria-label="Who you play as">{characters.map((c,i)=>{ const on=i===kind; return <Action key={c.id} action={action(i)} className={'castCard '+c.id} role="radio" aria-checked={on} aria-label={`${c.name}. ${c.about}`}>
-    <i className="yard"/>{live&&on?<LiveBird mood="happy" move="wave" whole stay instead={<img src={asset(`art/${c.id}-3d.webp`)} alt=""/>}/>:null}<img src={asset(`art/${c.id}-3d.webp`)} alt="" width="300" height="400"/>
+    <Hills/>{live&&on?<LiveBird mood="happy" move="wave" whole stay instead={<img src={asset(`art/${c.id}-3d.webp`)} alt=""/>}/>:null}<img src={asset(`art/${c.id}-3d.webp`)} alt="" width="300" height="400"/>
     <span className="castName"><strong>{c.name}</strong><small>{c.about}</small></span>{on&&<i className="tick"><Symbol name="Check" size={18}/></i>}</Action> })}</div>
 }
 
@@ -135,7 +136,7 @@ export function BirdEditor({profile,trying=profile.avatar,part='kind',worn:past=
       :<div className={'rail'+(part==='title'?' words':' shop')} key={part} role="radiogroup" aria-label={parts[part]}>{looks[part].map((item,i)=>{
         const {done,have,need}=goal(part,i)
         return <Action key={i} action={'try:'+pack({...on,[part]:i})} className={done?'':'shut'} role="radio" aria-checked={on[part]===i} aria-label={name(i)+(done?'':'. Locked. '+rule(item))}>
-          {part!=='title'&&<span className="fitTile">{item?<Drawing className={part==='back'?'scene':'thing'} html={alone(part,item.id)}/>:part==='eyes'&&on.kind?<Drawing className="thing" html={alone('eyes','plain')}/>:part==='back'?<span style={{background:colours[on.mascot][3]}}/>
+          {part!=='title'&&<span className="fitTile">{item?part==='back'?<span className="scene"><img src={backPicture(item.id)} alt="" loading="lazy" decoding="async" draggable="false"/></span>:<Drawing className="thing" html={alone(part,item.id)}/>:part==='eyes'&&on.kind?<Drawing className="thing" html={alone('eyes','plain')}/>:part==='back'?<span style={{background:colours[on.mascot][3]}}/>
             :<span className="none"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="4" aria-hidden="true"><circle cx="20" cy="20" r="16"/><path d="M9 9l22 22"/></svg></span>}{!done&&<><i><Symbol name="Lock" size={14}/></i><Bar value={have/need*100}/></>}</span>}<span>{name(i)}</span>{part==='title'&&!done&&<i><Symbol name="Lock" size={13}/></i>}</Action>
       })}</div>}
       <p className={'fitNote'+(item?' why':'')} role="status">{item?<><b>{item.name}:</b> {rule(item).toLowerCase().replace(/xp/g,'XP')}. {state.have.toLocaleString()} of {state.need.toLocaleString()} so far.</>:part==='title'?'Your title shows under your name and before each match.':part==='kind'?'Drag your bird to see all around it.':''}</p>
@@ -205,7 +206,7 @@ export function EditName({name,username,save}) {
 
 export function Welcome({profile,step=0,likes=[]}) {
   if(step===0)return <main className="start hello" tabIndex="-1">
-    <div className="vista" aria-hidden="true" dangerouslySetInnerHTML={{__html:shape('Mixed')}}/>
+    <div className="vista" aria-hidden="true" dangerouslySetInnerHTML={{__html:vista('Mixed')}}/><Hills/>
     <div className="nest"><LiveBird mood="happy" move="wave" turn={1} whole="tall"/></div>
     <div className="ground"><p>Welcome to Quizdash</p><h1>Quick quizzes,<br/>real rivals</h1><Action action="step:1" className="go">Get started</Action><Action action="account" className="quietly" aria-haspopup="dialog">I have an account</Action></div>
   </main>

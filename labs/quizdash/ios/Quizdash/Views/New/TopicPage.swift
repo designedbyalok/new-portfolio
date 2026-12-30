@@ -22,7 +22,7 @@ struct TopicPage: View {
             // The picture's place keeps its room even before the topic has a picture.
             Color.clear
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .overlay { TileArt(name: quiz.id).frame(maxWidth: 300).padding(.horizontal, 36).padding(.vertical, 12) }
+                .overlay { TileArt(name: quiz.id, whole: true).frame(maxWidth: 300).padding(.horizontal, 36).padding(.vertical, 12) }
                 .accessibilityHidden(true)
             VStack(spacing: 0) {
                 Text(quiz.title.titleCased)
@@ -90,11 +90,9 @@ struct TopicPage: View {
         }
         .sheet(isPresented: $options) {
             MatchOptionsSheet(quiz: quiz, size: $size, difficulty: $difficulty)
-                .presentationDetents([.medium, .large])
         }
         .sheet(isPresented: $together) {
             TogetherSheet(quiz: quiz, size: size, difficulty: difficulty)
-                .presentationDetents([.height(330)])
         }
     }
 }
@@ -112,16 +110,17 @@ private struct MatchOptionsSheet: View {
 
     var body: some View {
         let saved = profile.saved.contains(quiz.id)
-        NavigationStack {
-            ScrollView {
+        VStack(spacing: 0) {
+            SheetHead(title: "Match Options").padding(.bottom, 16)
                 VStack(alignment: .leading, spacing: 18) {
                     LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible())], spacing: 10) {
                         ForEach(Difficulty.allCases) { level in
                             choice(on: level == difficulty) { difficulty = level } label: {
                                 VStack(alignment: .leading, spacing: 3) {
-                                    Image(systemName: level.symbol).font(.system(size: 20, weight: .bold))
+                                    TileArt(name: "ui-\(level.rawValue)") { Image(systemName: level.symbol).font(.system(size: 20, weight: .bold)) }
+                                        .frame(width: 44, height: 44).accessibilityHidden(true)
                                     Text(level.title).font(.system(size: 19, weight: .heavy))
-                                    Text(level.note).font(.footnote).opacity(0.8).lineLimit(2).multilineTextAlignment(.leading)
+                                    Text(level.note).font(.footnote).opacity(0.8).lineLimit(2, reservesSpace: true).multilineTextAlignment(.leading)
                                 }
                                 .frame(maxWidth: .infinity, minHeight: 86, alignment: .leading)
                             }
@@ -146,6 +145,8 @@ private struct MatchOptionsSheet: View {
                             Text("Off means no time limit").font(.footnote).foregroundStyle(.secondary)
                         }
                     }
+                    .tint(Color(hex: "#17976b"))
+                    .padding(.horizontal, 14).padding(.vertical, 10).background(Theme.fill, in: .card(20))
                     HStack(spacing: 10) {
                         extra("Practice", "sparkles") { dismiss(); game.start(.bot, topic: quiz.id, size: size, difficulty: difficulty.rawValue) }
                         extra("Rankings", "trophy") { dismiss(); router.go(.rankings(quiz.id)) }
@@ -154,12 +155,9 @@ private struct MatchOptionsSheet: View {
                         }
                     }
                 }
-                .padding(Theme.gutter)
-            }
-            .navigationTitle("Match Options")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Close", systemImage: "xmark") { dismiss() } } }
         }
+        .padding(20)
+        .fittedSheet(640)
     }
 
     private func choice<Label: View>(on: Bool, pick: @escaping () -> Void, @ViewBuilder label: () -> Label) -> some View {
@@ -167,7 +165,7 @@ private struct MatchOptionsSheet: View {
             label()
                 .padding(12)
                 .foregroundStyle(on ? Color(.systemBackground) : .primary)
-                .background(on ? AnyShapeStyle(.primary) : AnyShapeStyle(.primary.opacity(0.07)), in: .card(20))
+                .background(on ? AnyShapeStyle(.primary) : AnyShapeStyle(Theme.fill), in: .card(20))
         }
         .buttonStyle(PressScale())
         .accessibilityAddTraits(on ? .isSelected : [])
@@ -200,8 +198,8 @@ private struct TogetherSheet: View {
     let difficulty: Difficulty
 
     var body: some View {
-        NavigationStack {
-            VStack(spacing: 4) {
+        VStack(spacing: 4) {
+                SheetHead(title: "Play with Friends").padding(.bottom, 6)
                 way("Play a friend now", "Send a link or a room code", "person.badge.plus") {
                     dismiss(); game.start(.private, topic: quiz.id, size: size, difficulty: difficulty.rawValue)
                 }
@@ -216,15 +214,12 @@ private struct TogetherSheet: View {
                     dismiss(); game.start(.party, topic: quiz.id, size: size, difficulty: difficulty.rawValue)
                 }
                 Spacer(minLength: 0)
-            }
-            .padding(.horizontal, Theme.gutter).padding(.top, 4)
-            .navigationTitle("Play with Friends")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Close", systemImage: "xmark") { dismiss() } } }
-            #if !APPCLIP
-            .sheet(isPresented: $choosing) { ChallengeWhoSheet { challenge($0?.pid) } }
-            #endif
         }
+        .padding(20)
+        .fittedSheet(330)
+        #if !APPCLIP
+        .sheet(isPresented: $choosing) { ChallengeWhoSheet { challenge($0?.pid) } }
+        #endif
     }
 
     private func challenge(_ pid: String?) {

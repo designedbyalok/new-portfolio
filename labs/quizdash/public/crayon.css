@@ -1,0 +1,10 @@
+/* Where the crayon pictures sit on cards. Their motion is in crayon-motion.css, loaded the first time one is pointed at. */
+.catTile:hover>span:has(.crayon){rotate:none}
+.catTiles .catTile>span:has(.crayon){right:-4px;bottom:-12px}
+.overviews .catTile>span:has(.crayon),.overviews .catTile:first-child>span:has(.crayon){width:88px;height:88px;right:6px;bottom:6px}
+img.crayon{object-fit:contain}
+/* The live drawing lies over its flat picture. */
+img.crayon.resting{position:absolute;visibility:hidden}
+/* Three narrow cards on Friends: the whole picture has to fit under the name. */
+.friends .ways .catTile>span:has(.crayon),.friends .ways .catTile:first-child>span:has(.crayon){width:74px;height:74px;right:5px;bottom:4px}
+@media(min-width:700px){.friends .ways .catTile>span:has(.crayon),.friends .ways .catTile:first-child>span:has(.crayon){width:104px;height:104px;right:12px;bottom:4px}}

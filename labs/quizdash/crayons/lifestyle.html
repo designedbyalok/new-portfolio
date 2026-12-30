@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quizdash tiles: lifestyle batch</title>
+<style>
+@font-face{font-family:Geist;src:url(geist.woff2) format('woff2');font-weight:100 900}
+*{box-sizing:border-box}
+body{margin:0;padding:34px clamp(16px,5vw,84px) 80px;background:#fff;color:#16141a;font:16px/1.4 Geist,system-ui,sans-serif}
+h1{font-size:44px;letter-spacing:-1.6px;margin:0 0 14px;font-weight:800}
+.search{display:flex;align-items:center;gap:12px;height:44px;border-radius:14px;background:#f0f0f2;color:#6b6b74;padding:0 16px;margin-bottom:18px;font-size:16px}
+.search svg{width:18px;height:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;max-width:1000px}
+.t{position:relative;overflow:hidden;aspect-ratio:160/124;border-radius:18px;--bg1:var(--bg);background:var(--bg);color:var(--fg);cursor:pointer;transition:transform .15s}
+.t:hover{transform:translateY(-2px)}
+.t b{position:absolute;left:15px;top:12px;font-size:18px;letter-spacing:-.4px;font-weight:750;z-index:1}
+.t svg{position:absolute;inset:0;width:100%;height:100%}
+.note{max-width:640px;color:#6b6b74;font-size:14.500px;margin-top:26px}
+.t :is(.bounce,.shade,.wiggle,.press,.nudge,.rumble,.steam,.zap,.lamp,.flap,.twinkle,.grow,.flip,.glint,.pop,.stroke,.bars,.play,.pulse){transform-box:fill-box;transform-origin:center}
+.t .vb.vb{transform-box:view-box}
+.t .bars,.t .pop{opacity:0}
+.t:hover .turn{animation:turn 6s linear infinite}
+.t:hover .fly{animation:spin 9s linear infinite}
+.t:hover .clap{animation:clap 1.8s steps(12) infinite}
+.t:hover .pop{animation:pop 1.8s steps(12) infinite}
+.t:hover .bounce{transform-origin:bottom;animation:bounce 1s steps(12) infinite}
+.t:hover .shade{animation:shade 1s steps(12) infinite}
+.t:hover .disc{animation:spin 2.4s steps(24) infinite}
+.t:hover .arm{animation:arm 4.8s steps(24) infinite}
+.t:hover .ring{animation:spin 16s steps(64) infinite}
+.t:hover .ringr{animation:spin 16s steps(64) infinite reverse}
+.t:hover .atom{animation:spin 7s steps(42) infinite}
+.t:hover .wiggle{transform-origin:bottom;animation:wiggle .5s steps(2) 3}
+.t:hover .bars{animation:bars 3.2s steps(1) infinite}
+.t:hover .play{animation:play 3.2s steps(1) infinite}
+.t:hover .press{animation:press 1.6s steps(8) infinite}
+.t:hover .nudge{animation:nudge 1.6s steps(4) infinite}
+.t:hover .rumble{animation:rumble 1.6s steps(8) infinite}
+.t:hover .steam{animation:steam 2.4s steps(12) infinite}
+.t:hover .lift{animation:lift 2.4s steps(12) infinite}
+.t:hover .zap{animation:zap 1.2s steps(1) infinite}
+.t:hover .lamp{animation:lamp 1.2s steps(6) infinite}
+.t:hover .paint{animation:paint 3s steps(10) infinite}
+.t:hover .stroke{transform-origin:left;animation:stroke 3s steps(10) infinite}
+.t:hover .flap{transform-origin:left;animation:flap .6s steps(3) infinite alternate}
+.t:hover .twinkle{animation:twinkle 1.4s steps(4) infinite alternate}
+.t:hover .grow{transform-origin:bottom;animation:grow 2.4s steps(12) infinite}
+.t:hover .draw{animation:draw 2.4s steps(12) infinite}
+.t:hover .flip{animation:flip 2.4s steps(12) infinite}
+.t:hover .glint{animation:glint 2.2s steps(14) infinite}
+.t:hover .pulse{animation:pulse .9s steps(4) infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes turn{to{transform:translateX(100px)}}
+@keyframes clap{0%,45%,100%{transform:none}55%,70%{transform:rotate(16deg)}}
+@keyframes pop{0%,54%,72%,100%{opacity:0;transform:scale(.6)}56%,68%{opacity:1;transform:scale(1.1)}}
+@keyframes bounce{0%,100%{transform:scale(1.05,.93)}12%{transform:translateY(-4px)}50%{transform:translateY(-18px) scale(.98,1.02)}88%{transform:translateY(-4px)}}
+@keyframes shade{0%,100%{transform:scale(1)}50%{transform:scale(.7)}}
+@keyframes arm{0%,6%{transform:rotate(-13deg)}16%,90%{transform:none}100%{transform:rotate(-13deg)}}
+@keyframes wiggle{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes bars{0%{opacity:1;transform:none}12%{opacity:1;transform:translateX(-6px)}24%{opacity:1;transform:translateX(4px)}36%,100%{opacity:0}}
+@keyframes play{0%,35%{opacity:0}36%,100%{opacity:1}}
+@keyframes press{0%,30%,100%{transform:none}12%{transform:scale(.72)}}
+@keyframes nudge{0%,50%,100%{transform:none}25%{transform:translateX(-1.5px)}75%{transform:translateY(1.5px)}}
+@keyframes rumble{0%,100%{transform:none}25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
+@keyframes steam{0%{transform:translateY(5px);opacity:0}30%{opacity:.85}100%{transform:translateY(-9px);opacity:0}}
+@keyframes lift{0%,100%{transform:none}50%{transform:rotate(-5deg) translateY(-3px)}}
+@keyframes zap{0%,40%,60%{opacity:1}30%,50%{opacity:.25}}
+@keyframes lamp{0%,45%,100%{opacity:.3;transform:scale(.8)}15%{opacity:1;transform:scale(1.4)}}
+@keyframes paint{0%,100%{transform:none}30%{transform:rotate(-6deg)}70%{transform:rotate(7deg)}}
+@keyframes stroke{0%,70%,100%{transform:none}30%{transform:scaleX(.15)}}
+@keyframes flap{to{transform:scaleX(.6) skewY(9deg)}}
+@keyframes twinkle{from{transform:scale(.5)}to{transform:scale(1.15) rotate(20deg)}}
+@keyframes grow{0%{transform:scaleY(.3)}35%,100%{transform:none}}
+@keyframes draw{0%{stroke-dashoffset:90}45%,100%{stroke-dashoffset:0}}
+@keyframes flip{0%,40%,100%{transform:none}55%{transform:scaleX(.1)}70%{transform:none}}
+@keyframes glint{0%,30%{transform:translateX(-44px)}70%,100%{transform:translateX(52px)}}
+@keyframes pulse{to{transform:scale(1.06)}}
+.t :is(.rope,.bulb,.click,.puff,.thump,.jog,.hop,.rep){transform-box:fill-box;transform-origin:center}
+.t .puff{opacity:0}
+.t:hover .steer{animation:steer 3.2s steps(7) infinite}
+.t:hover .jog{animation:jog 1.6s steps(3) infinite}
+.t:hover .hop{animation:hop 1.6s steps(3) infinite}
+.t:hover .roll{animation:spin 1.6s steps(16) infinite}
+.t:hover .rope{transform-origin:top;animation:rope 2.4s steps(5) infinite}
+.t:hover .drape{animation:drape 2.4s steps(6) infinite}
+.t:hover .bulb{animation:bulb 1.2s steps(3) infinite}
+.t:hover .click{animation:click 2.4s steps(5) infinite}
+.t:hover .thump{animation:thump .5s steps(2) infinite}
+.t:hover .puff{animation:puff 1.5s steps(14) infinite}
+.t:hover .tick{animation:spin 6s steps(60) infinite}
+.t:hover .scissor{animation:scissor 3.6s steps(8) infinite}
+.t:hover .toss{animation:toss 2.8s steps(4) infinite}
+.t:hover .trundle{animation:trundle 1.6s steps(3) infinite}
+.t:hover .tag{animation:tag 1.6s steps(4) infinite}
+.t:hover .rep{animation:rep 2.4s steps(7) infinite}
+@keyframes steer{0%,8%,100%{transform:none}30%,38%{transform:rotate(-48deg)}72%,80%{transform:rotate(42deg)}}
+@keyframes jog{0%,30%,100%{transform:none}45%{transform:translateY(-2.5px) rotate(-1.4deg)}60%{transform:translateY(1px) rotate(1deg)}75%{transform:translateY(-.8px)}}
+@keyframes hop{0%,38%,85%,100%{transform:none}55%{transform:translateY(-4px) rotate(-2deg)}72%{transform:translateY(.5px)}}
+@keyframes rope{0%,100%{transform:none}22%{transform:scaleY(.72)}44%{transform:scaleY(1.1)}62%{transform:scaleY(.86)}80%{transform:scaleY(1.04)}}
+@keyframes drape{0%,100%{transform:none}35%{transform:rotate(-9deg) skewY(-3deg)}65%{transform:rotate(-4deg) skewY(2deg)}}
+@keyframes bulb{0%,60%,100%{opacity:1;transform:none}25%{opacity:.35;transform:scale(.85)}}
+@keyframes click{0%,20%,100%{transform:none}45%,60%{transform:translateY(-15px)}72%{transform:translateY(1px)}80%{transform:none}}
+@keyframes thump{0%,100%{transform:none}35%{transform:translateY(-1.3px)}65%{transform:translateY(.6px) rotate(.5deg)}}
+@keyframes puff{0%{transform:scale(.4);opacity:0}15%{opacity:.95}100%{transform:translate(-8px,-8px) scale(1.35);opacity:0}}
+@keyframes scissor{0%,12%,100%{transform:none}38%,58%{transform:rotate(68deg)}84%{transform:none}}
+@keyframes toss{0%,8%,100%{transform:none}24%{transform:translateY(-31px)}36%{transform:translate(-7px,-32px) rotate(-11deg)}48%{transform:translateY(-31px) rotate(9deg)}60%{transform:none}67%{transform:translateY(-3px) rotate(9deg)}74%{transform:none}81%{transform:rotate(5deg)}88%{transform:none}}
+@keyframes trundle{0%,100%{transform:none}30%{transform:rotate(2deg)}65%{transform:rotate(-2deg)}}
+@keyframes tag{0%,100%{transform:none}30%{transform:rotate(-15deg)}65%{transform:rotate(17deg)}}
+@keyframes rep{0%,12%,100%{transform:none}42%,55%{transform:translateY(-20px)}88%{transform:none}}
+@media(prefers-reduced-motion:reduce){.t *{animation:none!important}}
+</style>
+<h1>lifestyle</h1>
+<div class="grid" id="grid"></div>
+<p class="note">Lifestyle batch for the crayons skill. Still by default; hover a tile to play its sequence.</p>
+<svg width="0" height="0" style="position:absolute"><defs id="defs"></defs></svg>
+<script>
+const range=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const Y='#f5c234',ink='#1c1a1f',W='#fff'
+const st=(d,c,w,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`
+const star=(x,y,r,c,d=0)=>`<path class="twinkle" style="animation-delay:${d}s" d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}z" fill="${c}" stroke="${c}" stroke-width="1.2" stroke-linejoin="round"/>`
+// lifestyle batch helpers
+const mari=(pts,r=3)=>pts.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${i%2?Y:'#ff8a1f'}"/><circle cx="${x}" cy="${y}" r="${r*.38}" fill="${i%2?'#e08a10':'#d4550f'}"/>`).join('')
+const quad=(a,b,c,n)=>Array.from({length:n},(_,i)=>{const t=i/(n-1),u=1-t;return [u*u*a[0]+2*u*t*b[0]+t*t*c[0],u*u*a[1]+2*u*t*b[1]+t*t*c[1]].map(v=>+v.toFixed(1))})
+const pg=(p,c)=>`<path d="M${p.map(q=>q.map(v=>v.toFixed(1)).join(' ')).join('L')}z" fill="${c}" stroke="${c}" stroke-width="1.2" stroke-linejoin="round"/>`
+// a plain building block in isometric view: S = stud pitch, H = height; position in stud units
+const BS=16,BH=15,BO=[108,83]
+const iso=(u,v,z)=>[BO[0]+(u-v)*.866*BS,BO[1]+(u+v)*.5*BS-z*BH]
+const block=(u,v,z,w,d,[top,left,right,line])=>{
+  const P=(a,b,c)=>iso(u+a,v+b,z+c)
+  const seam=(a,b)=>`M${a.map(n=>n.toFixed(1)).join(' ')}L${b.map(n=>n.toFixed(1)).join(' ')}`
+  return pg([P(0,d,1),P(w,d,1),P(w,d,0),P(0,d,0)],left)+pg([P(w,d,1),P(w,0,1),P(w,0,0),P(w,d,0)],right)+pg([P(0,0,1),P(w,0,1),P(w,d,1),P(0,d,1)],top)
+  +st(seam(P(.12,d,.9),P(w-.15,d,.9)),'#fff',1.8,'opacity=".55"')+st(seam(P(.2,d,.2),P(w*.45,d,.2)),line,1.5,'opacity=".6"')+st(seam(P(w,d-.15,.18),P(w,.2,.18)),line,1.5,'opacity=".45"')
+  +Array.from({length:w*d},(_,i)=>{const [x,y]=P((i%w)+.5,Math.floor(i/w)+.5,1).map(n=>+n.toFixed(1))
+    return `<path d="M${x-5.4} ${y-4}v4a5.4 3.1 0 0 0 10.8 0v-4z" fill="${right}"/><ellipse cx="${x}" cy="${y-4}" rx="5.4" ry="3.1" fill="${top}"/><ellipse cx="${x}" cy="${y-4}" rx="2.6" ry="1.4" fill="${line}" opacity=".55"/>${st(`M${x-4.2} ${y-4.6}q1.200-1.700 3.600-1.900`,'#fff',1.3,'opacity=".8"')}`}).join('')}
+const art={
+Cars(){const cx=124,cy=88,lea='#4a2214',lit='#7a3c22'
+  const at=(r,a)=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)].map(v=>+v.toFixed(1))
+  const arc=(r,a,b)=>`M${at(r,a).join(' ')}A${r} ${r} 0 ${b-a>180?1:0} 1 ${at(r,b).join(' ')}`
+  return `${st('M112 92L76 80',ink,5)}${st('M84 82.500L76 80','#e03a2a',5)}${st('M136 92L172 80',ink,5)}${st('M164 82.500L172 80',Y,5)}
+  <g class="steer vb" style="transform-origin:${cx}px ${cy}px"><g transform="rotate(-10 ${cx} ${cy})">
+  <path d="M86 82L112 76h24l26 6v9l-22 6-5 9v22h-22v-22l-5-9-22-6z" fill="#d9c7ae"/><path d="M86 88l24 5 6 11v24h-3v-22l-5-9-22-6zM162 88l-24 5-6 11v24h3v-22l5-9 22-6z" fill="#a8906f"/>
+  ${st('M90 84.500l20-5M158 84.500l-20-5','#fff',1.800,'opacity=".8"')}
+  ${[[93,87],[101,87],[155,87],[147,87],[124,112],[124,120]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${2.4}" fill="${ink}"/>`).join('')}
+  <circle cx="${cx}" cy="${cy}" r="39" fill="none" stroke="${lea}" stroke-width="11"/>
+  ${st(arc(40.500,150,390),lit,6.500)}
+  ${st(arc(39,162,198),'#e03a2a',11,'style="stroke-linecap:butt"')}${st(arc(39,-18,18),'#e03a2a',11,'style="stroke-linecap:butt"')}${st(arc(36,162,198)+arc(36,-18,18),'#a81f1c',4,'style="stroke-linecap:butt"')}
+  ${st(arc(35.500,22,158)+arc(35.500,202,338),'#f3d9b0',1.500,'stroke-dasharray="2.200 3.200"')}
+  ${st(arc(39,266,274),Y,11,'style="stroke-linecap:butt"')}${st(arc(42,205,250),'#fff',2.600,'opacity=".7"')}
+  <circle cx="${cx}" cy="${cy}" r="16" fill="${ink}"/><circle cx="${cx}" cy="${cy}" r="12.500" fill="#e03a2a"/><path d="M${cx-12.500} ${cy}a12.500 12.500 0 0 0 25 0q-12 7-25 0z" fill="#a81f1c"/>
+  <circle cx="${cx}" cy="${cy}" r="8" fill="none" stroke="${Y}" stroke-width="2.200"/><circle cx="${cx}" cy="${cy}" r="3.200" fill="#fff7ea"/>${st('M115 84q2-4 6-5.500','#ff9a86',1.800)}</g></g>`},
+'Cars of India'(){const c='#fff3d6',s='#e3c795',l='#8a6a3c',ch='#b9bdca',win='#2b2f55',m='#a3202e'
+  const glass='M87 88Q91 74 102 72H112V88zM116 72H128Q139 73 145 87H116z'
+  const wheel=x=>`<circle cx="${x}" cy="114.500" r="10.500" fill="${ink}"/><circle cx="${x}" cy="114.500" r="6.300" fill="${ch}"/><circle cx="${x}" cy="114.500" r="3.400" fill="#fff7ea"/><g class="roll vb" style="transform-origin:${x}px 114.500px">${range(6,i=>`<circle cx="${x}" cy="109.600" r="1" fill="${ink}" transform="rotate(${i*60} ${x} 114.500)"/>`)}</g><circle cx="${x}" cy="114.500" r="1.500" fill="${m}"/>`
+  return `<defs><clipPath id="lfAmb"><path d="${glass}"/></clipPath></defs>
+  <ellipse cx="124" cy="125" rx="57" ry="3.600" fill="#1f86c4"/>
+  <g class="jog">
+  <g class="hop"><rect x="92" y="50" width="26" height="13" rx="2.500" fill="#0b8040"/><path d="M92 58h26v3q0 2-2 2H94q-2 0-2-2z" fill="#075c2d"/>${st('M97 51v11M113 51v11','#8fd0a0',1.700)}<rect x="103" y="54" width="4.500" height="4.500" rx="1" fill="${Y}"/>
+  <rect x="118" y="52" width="19" height="11" rx="5.500" fill="#e03a2a"/><path d="M119 59h17q-1.500 4-5 4h-8q-3 0-4-4z" fill="#a81f1c"/>${st('M123.500 52.500v10M131.500 52.500v10','#fff3d6',1.900)}</g>
+  ${st('M87 64.500h56M94 65l-2 5M115 65v3M137 65l2 5',ink,2.200)}
+  <path d="M64 111Q61 99 65 94Q71 88 84 87Q89 71 101 68.500Q117 66.500 130 68.500Q141 70 149 85Q165 84 176 89Q184 94 183 111z" fill="${c}"/>
+  <path d="M63 103Q84 101 104 105T146 104T183 103V113H64z" fill="${s}"/>
+  <path d="${glass}" fill="${win}"/><g clip-path="url(#lfAmb)"><path d="M102 70l-10 20h6l10-20zM126 70l-9 20h5l9-20z" fill="#8a92d0"/><rect x="126" y="82" width="9" height="8" rx="3" fill="${m}"/></g>
+  ${st(glass,ch,1.700)}${st('M96 76v12M138 78v9',ch,1.500)}
+  ${st('M114 70v40M87 89Q82 93 87 99',l,1.500)}${st('M145 88q3 10 0 17',l,1.500)}${st('M66 99.500H141',ch,2)}${st('M104 93.500h6M118 93.500h6',l,2.300)}
+  ${st('M73 109Q74 99 85 99T99 110M146 109Q148 99 159 99T173 109',c,4)}${st('M72 108Q74 97 85 97T99.500 109M145 108Q147 97 159 97T173 108',l,1.500)}
+  ${st('M92 74Q97 70.500 108 70M70 91.500q5-2 10-2.500',W,2.200)}
+  <rect x="60" y="106.500" width="15" height="4.500" rx="2" fill="${ch}"/><rect x="172" y="106.500" width="15" height="4.500" rx="2" fill="${ch}"/><rect x="98" y="109.500" width="49" height="4" rx="1.500" fill="${m}"/>
+  <rect x="62" y="95" width="4" height="8" rx="1.800" fill="#e03a2a"/><circle cx="178" cy="96" r="5.600" fill="${ch}"/><circle cx="179" cy="96" r="3.900" fill="${Y}"/><rect x="177" y="102.800" width="5" height="3" rx="1.500" fill="#ff8a1f"/>
+  ${mari(quad([150,85],[161,103],[174,90],9),2.8)}</g>
+  ${wheel(85.5)}${wheel(159)}`},
+Celebrities(){const g='#f2b41f',gl='#ffe07a',gd='#b87410',r='#d9232e',rd='#a3131f',v='#5c0f3a'
+  const post=x=>`<ellipse cx="${x}" cy="128" rx="11" ry="4" fill="${gd}"/><ellipse cx="${x}" cy="126" rx="11" ry="4" fill="${g}"/><rect x="${x-3.2}" y="62" width="6.400" height="64" fill="${g}"/><rect x="${x+.6}" y="62" width="2.600" height="64" fill="${gd}"/>${st(`M${x-1.4} 80v40`,gl,1.500)}<rect x="${x-6}" y="62" width="12" height="9" rx="2.500" fill="${g}"/>${st(`M${x-4} 68.500h8`,gd,1.700)}<rect x="${x-4.500}" y="57" width="9" height="5" rx="2" fill="${gd}"/><circle cx="${x}" cy="52" r="6.500" fill="${g}"/><path d="M${x+2} 46a6.500 6.500 0 0 1-3 12.500q6-5 3-12.500z" fill="${gd}"/>${st(`M${x-3.500} 51q.5-2.500 2.500-3`,'#fff',1.800)}`
+  return `<rect x="100" y="68" width="50" height="14" fill="#fff3d6"/><rect x="95" y="82" width="60" height="14" fill="#f6e2b8"/><rect x="90" y="96" width="70" height="14" fill="#fff3d6"/>
+  <path d="M100 78h50v4h-50zM95 92h60v4H95zM90 106h70v4H90z" fill="#cfa96a"/>
+  <path d="M109 68h32v14h-32z" fill="${r}"/><path d="M106.500 82h37v14h-37z" fill="${r}"/><path d="M104 96h42v14h-42z" fill="${r}"/><path d="M104 110h42l14 22H90z" fill="${r}"/>
+  <path d="M109 77h32v5h-32zM106.500 91h37v5h-37zM104 105h42v5h-42z" fill="${rd}"/>
+  ${st('M112 70v11M138 70v11M110 84v11M140 84v11M107.500 98v11M142.500 98v11M106 113l-9 17M144 113l9 17',gl,1.700)}${st('M125 114l-1 5M116 122l-2 6M135 122l2 5','#ff7a6a',1.600)}
+  <g class="rope">${st('M88 67Q125 124 162 67',v,8.500)}${st('M89 70Q125 121 161 70','#8f2a62',3)}${st('M92 74Q125 116 158 74','#e58ab8',1.600,'stroke-dasharray="1 6"')}${st('M88 67l3 4.500M162 67l-3 4.500',gl,8,'style="stroke-linecap:butt"')}</g>
+  ${post(82)}${post(168)}`},
+Fashion(){const p='#d4145f',pd='#970a45',pl='#f0568f',g='#f7b92b',gd='#b8740c',f='#f4dcb4',bl='#5b1a78'
+  return `<ellipse cx="126" cy="131" rx="27" ry="3.500" fill="#1f86c4"/>${st('M126 116v12M126 123l-16 7M126 123l16 7','#6b3a22',4.500)}
+  <g class="drape vb" style="transform-origin:145px 48px"><path d="M138 47Q150 43 154 54Q160 78 172 112L150 120Q149 88 138 62z" fill="${pd}"/><path d="M146 47Q153 47 156 60Q162 86 172 112L163 115Q152 82 146 47z" fill="${p}"/><path d="M170 105.500l3 8.500-24 8-.5-9z" fill="${g}"/>${st('M152 118.500l18-6','#970a45',1.700,'stroke-dasharray=".1 4"')}${st('M151 122v5M156 120.500l.5 5M161 119l1 5M166 117l1.500 5M171 115l2 5',g,1.800)}${st('M144 66q6 20 7 42',g,1.600)}</g>
+  <path d="M120 36h12v9q12 2 16 8-3 8-5 13-5 9-4 18h-26q1-9-4-18-2-5-5-13 4-6 16-8z" fill="${f}"/><path d="M130 45h2q12 2 16 8-3 8-5 13-5 9-4 18h-7q0-20 4-26z" fill="#d9b67e"/>
+  ${st('M126 40v5M120.500 41.500h11','#b98f52',1.300)}<rect x="117.500" y="33.500" width="17" height="4.500" rx="2" fill="#6b3a22"/><rect x="124" y="29" width="4" height="5" rx="1" fill="${gd}"/><rect x="121.500" y="26.500" width="9" height="3.500" rx="1.700" fill="${g}"/>
+  <path d="M115 47q-7 2-11 6-3 6-5 11l9 3q2 4 1 7 17 5 34 0-1-4 1-7l9-3q-2-5-5-11-4-4-11-6-11 17-22 0z" fill="${bl}"/>${st('M115 47q11 18 22 0M99.500 63l8.500 3M152.500 63l-8.500 3',g,2.200)}
+  <path d="M112 82h28q7 22 17 45-31 5-62 0 12-23 17-45z" fill="${p}"/><path d="M133 82h7q7 22 17 45-7 1.500-13 2-3-26-11-47z" fill="${pd}"/>
+  <path d="M97.500 121Q126 126 154.500 121l2.500 6q-31 5-62 0z" fill="${g}"/>${st('M100 125q26 4 52 0',pd,1.700,'stroke-dasharray=".1 4.200"')}
+  ${st('M120 88q-4 17-7 33M125 88q-1 17-2 34M130 88q2 17 3 34',pd,1.700)}${st('M113 88q-6 18-10 31',pl,2.200)}
+  ${[[112,104],[118,96],[108,115],[139,100],[143,112],[119,112],[128,104]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.500" fill="${gd=='x'?gd:g}"/>`).join('')}
+  <path d="M110 84Q112 74 126 64Q138 55 138 47Q146 44 149 52Q148 66 134 76Q126 82 141 86L112 90z" fill="${p}"/><path d="M112 90Q120 82 134 76Q148 66 149 52L145 49Q143 62 130 71Q114 80 111 86z" fill="${g}"/>${st('M115 84q8-6 16-10 13-8 15-20',pd,1.500,'stroke-dasharray=".1 3.800"')}${st('M117 76q7-6 13-11 8-6 10-13',pl,1.800)}`},
+'Indian celebrities'(){const f='#a3124f',fd='#6b0a36',fl='#d8427f'
+  const bulbs=[...[62,78,94,110].map(y=>[86,y]),...[62,78,94,110].map(y=>[170,y]),...[100,114,128,142,156].map(x=>[x,120])]
+  const j=(x,y)=>`<g class="jhumka vb" style="transform-origin:${x}px ${y-2}px">${st(`M${x} ${y+2}v-6q0-3 3-3`,'#b8740c',1.800)}${range(8,i=>`<circle cx="${x}" cy="${y-.5}" r="2" fill="${i%2?'#ffd84a':'#e09a18'}" transform="rotate(${i*45} ${x} ${y+4})"/>`)}<circle cx="${x}" cy="${y+4}" r="3.600" fill="#d9232e"/><circle cx="${x-1}" cy="${y+3}" r="1.100" fill="#fff"/><path d="M${x-10} ${y+24}Q${x-9} ${y+12} ${x} ${y+11}Q${x+9} ${y+12} ${x+10} ${y+24}z" fill="#f2b41f"/><path d="M${x+2} ${y+11.500}q7 2 8 12.500h-5q0-8-3-12.500z" fill="#c98810"/>${st(`M${x-8} ${y+19}q8 3 16 0`,'#8f5c08',1.400)}${[-4.500,0,4.500].map(d=>`<circle cx="${x+d}" cy="${y+16.500+(d?0:.3)}" r="1.300" fill="${d?'#0b8040':'#d9232e'}"/>`).join('')}${st(`M${x-10} ${y+24}h20`,'#b8740c',2.200)}${[-9,-5.400,-1.800,1.800,5.400,9].map(d=>`${st(`M${x+d} ${y+25}v2.500`,'#b8740c',1.300)}<circle cx="${x+d}" cy="${y+29}" r="1.900" fill="#a3124f"/>`).join('')}</g>`
+  return `<defs><clipPath id="lfMir"><rect x="94" y="58" width="68" height="54" rx="5"/></clipPath></defs>
+  <rect x="78" y="50" width="100" height="78" rx="11" fill="${fd}"/><rect x="78" y="50" width="100" height="74" rx="11" fill="${f}"/>${st('M82 114V60',fl,2)}
+  <rect x="94" y="58" width="68" height="54" rx="5" fill="#ffe1c9"/><g clip-path="url(#lfMir)"><path d="M94 90L128 58h16L94 106zM94 112h6l56-54h-5L94 111z" fill="#fff"/><path d="M162 72v40h-42z" fill="#ffc7a3"/></g>${st('M94 63q0-5 5-5h58q5 0 5 5v44q0 5-5 5H99q-5 0-5-5z',Y,2.200)}
+  ${bulbs.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="5.200" fill="${fd}"/><g class="bulb" style="animation-delay:${(i%4)*.3}s"><circle cx="${x}" cy="${y}" r="4.300" fill="#ffcf3f"/><circle cx="${x-.8}" cy="${y-.8}" r="2.200" fill="#fff8dc"/></g>`).join('')}
+  ${[[104,103,3.6,'#a3124f'],[113,104,2.9,'#e03a2a'],[120.5,105,2.3,'#a3124f'],[104,94,2.6,'#e03a2a']].map(([x,y,r,c])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x-r*.3}" cy="${y-r*.3}" r="${r*.3}" fill="#ffd0a8"/>`).join('')}
+  ${j(146,72)}
+  ${mari(quad([80,52],[93,72],[106,53],8),3.6)}${mari(quad([106,53],[128,74],[150,53],11),3.6)}${mari(quad([150,53],[163,72],[176,52],8),3.6)}
+  <rect x="73" y="125" width="110" height="7" rx="2.500" fill="#6b3a22"/>${st('M78 127.500h60M146 127.500h14','#a5643c',1.600)}`},
+Lego(){const G=['#35ad5e','#1f8a45','#0f6630','#0a4a22'],O=['#ff9d3a','#f07a16','#c25508','#8a3a04'],Ye=['#ffd84a','#f2b41f','#c98810','#8f5c08'],R=['#f2584a','#d9232e','#a3131f','#6b0a14']
+  return `<path d="M82 114L126 139 171 113 120 90z" fill="#1f86c4"/>${block(0,0,0,2,2,O)}${block(2,0,0,2,2,G)}${block(0,0,1,3,2,Ye)}<g class="click">${block(1,0,2,2,2,R)}</g>`},
+Motorcycles(){const m='#a3202e',md='#6b0f1c',g=Y,si='#d5d7df',sd='#8f93a3'
+  const wh=x=>`<circle cx="${x}" cy="107" r="16" fill="none" stroke="${ink}" stroke-width="6.500"/><circle cx="${x}" cy="107" r="12" fill="none" stroke="${si}" stroke-width="2"/>${range(10,i=>st(`M${x} 107v-11`,'#fff3d6',1.300,`transform="rotate(${i*36} ${x} 107)"`))}<circle cx="${x}" cy="107" r="4.400" fill="${sd}"/><circle cx="${x}" cy="107" r="2" fill="${ink}"/>`
+  return `<ellipse cx="124" cy="126.500" rx="52" ry="3.400" fill="#1f86c4"/>${[0,.5,1].map(d=>`<circle class="puff" style="animation-delay:${d}s" cx="68" cy="112" r="4.500" fill="#fff7ea"/>`).join('')}
+  ${wh(88)}${wh(158)}
+  <g class="thump">
+  ${st('M104 82L90 105M106 84l10 32h16l10-42M88 107l28 8',ink,3.600)}${st('M96 86L89 104',sd,5)}${st('M95.500 89l3 1.500M93.500 93l3 1.500M91.500 97l3 1.500',ink,1.500)}
+  <path d="M70 99Q73 86 89 86Q101 87 106 97L101 98Q97 91 88 91Q78 91 75 101z" fill="${m}"/>${st('M74 96q4-7 14-7',g,1.500)}
+  <rect x="67" y="88" width="6" height="7" rx="2" fill="#e03a2a"/>
+  <path d="M112 86h20l-2 18h-16z" fill="${sd}"/>${st('M110.500 87h23M111 91h22M111.500 95h21M112 99h20',si,2.300)}
+  <path d="M107 105q0-4 5-4h20q7 0 7 7t-8 9h-17q-7-1-7-12z" fill="${si}"/><path d="M108 111q8 3 30 0-2 6-7 6h-17q-5-1-6-6z" fill="${sd}"/><circle cx="116" cy="109" r="5" fill="#fff"/><circle cx="116" cy="109" r="2.600" fill="${sd}"/><circle cx="131" cy="108" r="3.600" fill="${g}"/>
+  ${st('M132 91q10 2 6 14t-12 14L108 119',si,3.600)}${st('M108 119L74 113.500',si,7)}${st('M106 117.500L76 112.500','#fff',1.800)}${st('M100 121l-22-3.500',sd,1.700)}
+  <path d="M96 88h13l2 13H98q-3-6-2-13z" fill="${m}"/>${st('M99.500 91.500h7l1 6h-6.500z',g,1.300)}
+  <path d="M79 80Q82 74 91 77Q99 80 108 76L110 85Q96 87 84 85Q79 84 79 80z" fill="#6b3a22"/>${st('M83 79q4-2 9 1 7 2 13 0','#b06a40',1.800)}${st('M84 83.500q10 2 23 0','#e0a878',1.300,'stroke-dasharray="1.500 2.500"')}
+  <path d="M105 82Q104 71 118 67Q134 63 143 71Q146 77 139 82Q132 88 120 88Q106 88 105 82z" fill="${m}"/><path d="M106 84Q124 86 143 76Q142 81 137 84Q130 88 120 88Q108 88 106 84z" fill="${md}"/>
+  <path d="M111 79q2-6 9-7 6 0 6 4-1 6-9 6-6 0-6-3z" fill="${ink}"/>${st('M109 82Q108 74 119 70.500Q132 67 140 73',g,1.600)}${st('M130 69q5-.5 8 1.500','#fff',2.200,'opacity=".8"')}<rect x="124" y="63" width="8" height="4" rx="1.700" fill="${si}"/>
+  ${st('M143 68L158 107',si,5)}${st('M145 70l13 34','#fff',1.500)}${st('M144 72l6 15',ink,6)}
+  <path d="M139 98Q143 84 159 85Q172 87 177 99L172 101Q168 91 158 91Q147 91 144 100z" fill="${m}"/>${st('M146 91q5-4 13-3.500',g,1.500)}
+  ${st('M143 67L140 58L130 59',si,3)}${st('M134 58.500L125 60',ink,5)}
+  <path d="M143 66q8-5 14-4v18q-8 1-13-5z" fill="${ink}"/><ellipse cx="157" cy="71" rx="4.500" ry="9.500" fill="${si}"/><ellipse cx="158" cy="71" rx="3" ry="7.500" fill="${g}"/>${st('M157.500 67v3','#fff',1.600)}</g>`},
+'Sneakers and watches'(){const r='#e03a2a',rd='#a81f1c',c='#fff3d6',cs='#e3c795',b='#5a2a12'
+  return `<ellipse cx="124" cy="131" rx="52" ry="3.500" fill="#1f86c4"/>
+  <path d="M75 119Q70 101 86 97Q104 94 116 80L124 57Q126 50 133 50L160 47Q169 46 168 55Q165 85 173 102V119z" fill="${r}"/>
+  <path d="M75 119Q70 101 86 97Q96 95 101 108Q103 114 102 119z" fill="${c}"/><path d="M75 119q-1-5 0-9 12 6 27 5v4z" fill="${cs}"/>${[[82,103],[88,102],[85,107.5],[91,106.5]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.200" fill="${b}"/>`).join('')}
+  <path d="M141 119Q139 104 149 95L170 92Q170 97 173 102V119z" fill="${ink}"/>${st('M145 116q-1-11 7-18l18-2.500','#ff9a3c',1.600,'stroke-dasharray="2.200 2.600"')}
+  <path d="M105 119Q104 107 116 96L132 87 148 86Q140 97 138 119z" fill="${rd}"/>${st('M108 116Q108 107 118 98.500L133 90 143 89.500','#ff9a3c',1.600,'stroke-dasharray="2.200 2.600"')}${[[116,108],[122,103.500],[128,99],[122,111.500],[128,107],[134,102.500],[128,114.500],[134,110.500]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.500" fill="${ink}"/>`).join('')}
+  <path d="M108 87L125 54 133 52 134 60 118 94z" fill="${c}"/>${st('M107 88l13 6M112 82l12 5M117 75l11 5',ink,3.200)}${st('M107 88l13 6M112 82l12 5M117 75l11 5',W,1.300)}${st('M121 58q-3-8 4-11 6-2 10 4',c,4)}
+  <path d="M133 50L160 47Q169 46 168 55L133 58z" fill="${ink}"/>${st('M136 54.500l28-3','#5b5866',1.600)}
+  <path d="M72 118h103q3 13-6 13H82q-10 0-10-13z" fill="${c}"/><path d="M72.500 125h103q-1 6-7 6H82q-8 0-9.500-6z" fill="#ff9a3c"/>${st('M76 121.500h96',r,1.700)}${st(range(9,i=>`M${84+i*10} 127v3`),'#b85a10',1.700)}
+  <path d="M122 63L170 58 170 76 120 79z" fill="${b}"/><path d="M120.500 74l49.500-3v5l-50 3z" fill="#3a1808"/>${st('M125 66l10-1M163 62.500l5-.5M124 76l8-.5M163 73.500l5-.3','#e0a878',1.500,'stroke-dasharray="2 2.200"')}
+  <rect x="163" y="65" width="6" height="7" rx="2" fill="#c98810"/><circle cx="148" cy="69" r="17" fill="#c98810"/><circle cx="147.500" cy="68.500" r="15.500" fill="${Y}"/><circle cx="148" cy="69" r="12.500" fill="#fffaf0"/>
+  ${range(12,i=>st('M148 58.800v2',ink,i%3?1.300:2.400,`transform="rotate(${i*30} 148 69)"`))}${st('M148 69v-6.500M148 69l5 3',ink,2.300)}
+  <g class="tick vb" style="transform-origin:148px 69px">${st('M147 72.500l3.500-11.500',r,1.500)}</g><circle cx="148" cy="69" r="1.700" fill="${r}"/>${st('M134.500 66q2-8 9-10.500',W,1.800)}`},
+Supercars(){const r='#e8301f',rd='#a3131f',rl='#ff7a5c',s='#1f86c4'
+  const wh=(x,R)=>`<circle cx="${x}" cy="${124-R}" r="${R}" fill="${ink}"/><circle cx="${x}" cy="${124-R}" r="${R-4}" fill="#f2b41f"/>${range(5,i=>`<circle cx="${x}" cy="${124-R-(R-7)}" r="1.900" fill="${ink}" transform="rotate(${i*72} ${x} ${124-R})"/>`)}<circle cx="${x}" cy="${124-R}" r="1.500" fill="#fff"/>`
+  const door='M109 101L128 85 142 83 146 91 140 113H115z'
+  return `<ellipse cx="124" cy="125" rx="55" ry="3.200" fill="${s}"/>
+  ${st('M165 90l2-9M173 91l2-9',ink,3)}<path d="M158 80l22-4 1 5-22 3z" fill="${ink}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M69 116L70 109Q72 105 82 102L105 96 126 81Q132 78 142 79L160 86 178 89 180 97 177 117z" fill="${r}"/>
+  <path d="M69 116L70 110 108 107 150 105 179 99 177 117z" fill="${rd}"/>
+  <path d="M107 97L127 83 131 82 118 97z" fill="${ink}"/>${st('M112 95.500l12-9','#8a92d0',2)}
+  <path d="${door}" fill="${ink}"/><path d="M128 111l4-16q1-5 5-5 4 1 3 5l-3 16z" fill="#c9762e"/><path d="M119 112q0-6 5-6h8l5 6z" fill="#c9762e"/>${st('M133.500 97l4 .5M132.500 101l4 .5','#7a3c12',1.500)}${st('M116.500 101q4-2 5 3','#8f93a3',2.200)}
+  <path d="M145 93L159 90 153 105 143 107z" fill="${ink}"/>${st('M147.500 96l8-1.800M146.500 100l7.500-1.700','#6b6b7a',1.500)}
+  ${st('M147 84l12 4.500M150 83l12 4.500',ink,1.700)}
+  <path d="M77 105.500l13-3.500-2 4.500-11 2z" fill="#fff3c4"/>${st('M71 114h12M168 113h9',ink,3)}<rect x="174" y="92" width="5" height="5" rx="1.500" fill="${Y}"/>
+  ${st('M86 101l18-5M151 84.500l9 3',rl,2)}${st('M108 115.500h34',ink,3)}${st('M80 109q4-10 14-10 9 0 12 9M143 110q4-13 15-13 10 0 14 9',rl,1.500)}
+  ${wh(93,11)}${wh(158,12.5)}
+  <g class="scissor vb" style="transform-origin:112px 101px"><g transform="rotate(-68 112 101)"><path d="${door}" fill="${r}"/><path d="M112 107l31-3-3 9H115z" fill="${rd}"/><path d="M114 100L129 87.500 140 86 142 91 139 98z" fill="${ink}"/>${st('M122 97l10-8','#8a92d0',2.200)}${st('M133 102.500h5',ink,2.200)}${st('M112.500 103l22-1.500',rl,1.500)}</g></g><circle cx="112" cy="102" r="2.200" fill="${ink}"/>`},
+'Toys and party games'(){const X=124,wd='#6b3a22',wl='#a5643c',wk='#43200f'
+  // half a ring: the far half passes behind the peg, the near half in front of it
+  const half=(y,front,[c,d,l],o=0)=>{const p=(rx,ry,dy)=>`M${X-rx} ${y+dy}A${rx} ${ry} 0 0 ${front?0:1} ${X+rx} ${y+dy}`,flat='style="stroke-linecap:butt"'
+    return st(p(34,13,0),c,13,flat)+st(p(34,13,0),'#fff3d6',13,`style="stroke-linecap:butt" stroke-dasharray="6 14" stroke-dashoffset="${o}"`)
+    +(front?st(p(36.5,14,3.4),d,4.6,'style="stroke-linecap:butt" opacity=".8"')+st(`M${X-27} ${y+4.500}Q${X-18} ${y+9.500} ${X-6} ${y+10}`,'#fff',2,'opacity=".75"'):st(p(29.5,9.5,1.5),d,3.4,flat)+st(`M${X-24} ${y-11.500}q9-4 20-4.500`,l,1.800))}
+  const ring=(y,c,o)=>half(y,0,c,o)+half(y,1,c,o)
+  const gr=['#1f9a4a','#0b5c2a','#7fd49a'],ye=['#f5b81e','#b8740c','#ffe58a'],re=['#e03a2a','#9c1a18','#ff9a86']
+  return `<ellipse cx="${X}" cy="130" rx="47" ry="6" fill="#1f86c4"/>
+  <path d="M80 119v5q3 10 44 10t44-10v-5z" fill="${wk}"/><ellipse cx="${X}" cy="119" rx="44" ry="12" fill="${wd}"/>${st('M84 122q8 7 32 8.500M134 130.300q20-1.500 29-7',wl,1.700)}${st('M92 130q14 2.300 30 2.300',wl,1.500)}
+  ${ring(112,gr,14)}${ring(99.500,ye,10)}
+  <g class="toss vb" style="transform-origin:${X}px 86.500px"><g transform="rotate(-7 ${X} 86.500)">${half(86.500,0,re,12)}</g></g>
+  <g transform="translate(0 13.500)"><path d="M118.500 57h11v33h-11z" fill="${wd}"/><path d="M125.500 57h4v33h-4z" fill="${wk}"/>${st('M121 61v22',wl,1.700)}<path d="M118.500 64h11v5h-11z" fill="${Y}"/><circle cx="${X}" cy="54" r="7.500" fill="#e03a2a"/><path d="M126.500 47a7.500 7.500 0 0 1-3 14.500q6-6 3-14.500z" fill="#9c1a18"/>${st('M119.800 53q.6-2.800 3-3.400','#fff',1.900)}</g>
+  ${half(99.500,1,ye,10)}
+  <g class="toss vb" style="transform-origin:${X}px 86.500px"><g transform="rotate(-7 ${X} 86.500)">${half(86.500,1,re,12)}</g></g>`},
+'Travel and airlines'(){const o='#ff7a2a',od='#c94c0c',ol='#ffb07a',n='#1b2468'
+  return `<ellipse cx="126" cy="131" rx="38" ry="3.500" fill="#1f86c4"/><g class="trundle vb" style="transform-origin:128px 130px"><g transform="rotate(6 128 130)">
+  ${st('M112 64V48q0-3 3-3h26q3 0 3 3v16',ink,4)}${st('M118 45h20','#6b6b7a',1.800)}
+  <circle cx="104" cy="126" r="5" fill="${ink}"/><circle cx="152" cy="126" r="5" fill="${ink}"/><circle cx="104" cy="126" r="1.700" fill="#b9bdca"/><circle cx="152" cy="126" r="1.700" fill="#b9bdca"/>
+  <rect x="93" y="60" width="70" height="63" rx="11" fill="${o}"/><path d="M152 60q11 0 11 11v41q0 11-11 11H104q-10 0-11-9 20 5 46 3 15-1 15-14z" fill="${od}"/>
+  ${st('M103 66v50M114 65v52M125 65v53M136 65v52M147 65v49',od,2)}${st('M98 78v-5q0-7 6-8',W,2.600,'opacity=".8"')}${st('M108.500 66v48M119.500 66v50',ol,1.500)}
+  <path d="M93 69q0-9 9-9l-9 14zM163 69q0-9-9-9l9 14zM93 112q0 11 9 11l-9-14zM163 112q0 11-9 11l9-14z" fill="#6b3a22"/>
+  <rect x="120" y="56" width="16" height="6" rx="2.500" fill="${ink}"/>
+  <circle cx="115" cy="86" r="16.500" fill="#fff7ea"/><circle cx="115" cy="86" r="14.200" fill="${n}"/><g transform="rotate(42 115 86)"><path d="M115 74.500q2.300 1.500 2.300 6.500l9.700 6.500v3l-9.700-3-.6 6 3.300 2.500v2l-5-1.200-5 1.200v-2l3.300-2.500-.6-6-9.700 3v-3l9.700-6.500q0-5 2.300-6.500z" fill="#fff" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></g>
+  <g transform="rotate(-9 148 106)"><rect x="136" y="98" width="24" height="16" rx="2" fill="#fff7ea"/><rect x="138" y="100" width="20" height="12" fill="${Y}"/><circle cx="148" cy="108" r="4.500" fill="#e03a2a"/><path d="M138 108h20v4h-20z" fill="#0b8040"/></g>
+  <g transform="rotate(8 107 111)">${st('M100 108h14v7h-14z','#8a1450',2)}${st('M103 111.500h8','#8a1450',1.600)}</g></g>
+  <g class="tag vb" style="transform-origin:149px 52px">${st('M149 51q5 5 4 13','#fff7ea',2.600)}<path d="M147 63l5-4h3l5 4v28h-13z" fill="#fff7ea"/><rect x="147" y="66" width="13" height="6" fill="#e03a2a"/>${st('M150 76v7M152.500 76v7M155 76v7M157.300 76v7',ink,1.300)}${st('M150 87h7',ink,1.500)}</g></g>`},
+'Yoga and fitness'(){const p='#7a2f9e',pd='#4f1670',pl='#c48ae0',r='#e03a2a',rd='#9c1a18'
+  const head=(x)=>`<path d="M${x-8} ${105}l4-5h9l4 5v18l-4 5h-9l-4-5z" fill="${r}"/><path d="M${x+2} 100h3l4 5v18l-4 5h-9l-4-5q12 0 10-23z" fill="${rd}"/>${st(`M${x-5} 107v9`,'#ff9a86',2.200)}`
+  return `<ellipse cx="126" cy="130" rx="48" ry="3.500" fill="#1f86c4"/>
+  <g transform="rotate(-11 126 90)"><path d="M94 109h76q6 0 6 5v3H92z" fill="${pd}"/><path d="M92 62h76q10 3 10 25t-10 25H92z" fill="${p}"/><path d="M92 97h85q-2 13-9 15H92z" fill="${pd}"/>${st('M108 67h20M138 67h26',pl,2.400)}${st(range(5,i=>`M${106+i*4} ${77}h.1M${108+i*4} ${83}h.1M${106+i*4} ${89}h.1M${140+i*4} ${77}h.1M${142+i*4} ${83}h.1M${140+i*4} ${89}h.1`),'#a55cc8',1.800)}
+  <path d="M129 62h6q5 25 0 50h-6q5-25 0-50zM162 62h6q5 25 0 50h-6q5-25 0-50z" fill="${Y}"/><path d="M131.500 97h5q-.5 9-1.500 15h-6q2-7 2.500-15zM164.500 97h5q-.5 9-1.500 15h-6q2-7 2.500-15z" fill="#c98810"/>${st('M133 72Q150 46 166 72',Y,3.600)}
+  <ellipse cx="92" cy="87" rx="15" ry="25" fill="${pl}"/>${st('M92 62.500a15 24.500 0 1 0 14 24q-1-18-13-18-10 1-10 18 1 13 9 13 7-1 7-12-1-8-6-8-4 1-4 8 1 4 4 4',pd,2.400)}</g>
+  <g class="rep">${st('M118 114h40','#8f93a3',8)}${st('M126 112h24','#e3e6ee',2)}${st('M131 110.500l-2 7M137 110.500l-2 7M143 110.500l-2 7M149 110.500l-2 7',ink,1.500)}<rect x="104" y="106" width="6" height="16" rx="2" fill="${ink}"/><rect x="166" y="106" width="6" height="16" rx="2" fill="${ink}"/>${head(117)}${head(160)}</g>`}
+}
+const place={'Cars':'translate(-14.0 -12.0) scale(1.000)','Cars of India':'translate(10.9 19.0) scale(0.798)','Supercars':'translate(-2.0 6.5) scale(0.896)','Celebrities':'translate(-6.7 -1.9) scale(0.932)','Indian celebrities':'translate(-8.2 -0.3) scale(0.920)','Fashion':'translate(6.9 5.6) scale(0.862)','Lego':'translate(-15.0 -18.0) scale(1.000)','Motorcycles':'translate(-0.7 4.5) scale(0.904)','Sneakers and watches':'translate(-6.1 -2.4) scale(0.921)','Toys and party games':'translate(-1.2 -4.0) scale(0.92)','Travel and airlines':'translate(10.4 4.2) scale(0.872)','Yoga and fitness':'translate(-5.8 -0.1) scale(0.912)'}
+const box={'Cars':[73,42,102,92],'Cars of India':[59,49,129,80],'Supercars':[67,63,115,66],'Celebrities':[70,45,110,88],'Indian celebrities':[72,47,112,86],'Fashion':[94,26,80,109],'Lego':[80,46,92,94],'Motorcycles':[65,55,114,75],'Sneakers and watches':[71,46,106,89],'Toys and party games':[76,59,96,78],'Travel and airlines':[87,41,81,94],'Yoga and fitness':[70,49,113,85]}
+const tiles=[['Cars','#45b8f5',0,'cars'],['Cars of India','#45b8f5',0,'indian-cars'],['Supercars','#45b8f5',0,'supercars'],['Celebrities','#45b8f5',0,'celebrities'],['Indian celebrities','#45b8f5',0,'indian-celebrities'],['Fashion','#45b8f5',0,'fashion'],['Lego','#45b8f5',0,'lego'],['Motorcycles','#45b8f5',0,'motorcycles'],['Sneakers and watches','#45b8f5',0,'sneakers-watches'],['Toys and party games','#45b8f5',0,'toys-games'],['Travel and airlines','#45b8f5',0,'travel'],['Yoga and fitness','#45b8f5',0,'yoga-fitness']]
+document.getElementById('defs').innerHTML=[3,11,23].map((seed,n)=>`<filter id="cr${n}" x="-8%" y="-8%" width="116%" height="116%">
+  <feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.500" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="${seed+1}" result="g"/><feDisplacementMap in="d" in2="g" scale="1" xChannelSelector="G" yChannelSelector="R" result="e"/>
+  <feTurbulence type="fractalNoise" baseFrequency=".5 .8" numOctaves="2" seed="${seed+2}"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 10 -7.300" result="h"/>
+  <feComposite in="e" in2="h" operator="out"/></filter>`).join('')
+document.getElementById('grid').innerHTML=tiles.map(([name,bg,light])=>`<div class="t" style="--bg:${bg};--fg:${light?'#fff':'#1b1420'}"><b>${name}</b><svg viewBox="0 0 160 124" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="${name}"><g class="boil" filter="url(#cr0)"><g transform="${place[name]||'translate(-13 -3)'}">${art[name]()}</g></g></svg></div>`).join('')
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.t').forEach(card=>{
+  let timer,n=0;const g=card.querySelector('.boil')
+  card.addEventListener('pointerenter',()=>timer=setInterval(()=>{n=(n+1)%3;g.setAttribute('filter',`url(#cr${n})`)},210))
+  card.addEventListener('pointerleave',()=>{clearInterval(timer);g.setAttribute('filter','url(#cr0)')})
+})
+</script>
+</html>

@@ -50,9 +50,14 @@ export function Cover({id,eager}) {
   const gone=()=>{ missing.add(id); lost(n=>n+1) }
   // In a page drawn by the server, the picture can fail before React is listening.
   if(poster&&!missing.has(id)) return <span className="cover photo poster"><img key={id} alt="" src={asset(`art/posters/${id}.jpg`)} loading={eager?undefined:'lazy'} decoding="async" onError={gone} ref={img=>{ if(img?.complete&&img.src&&!img.naturalWidth&&!(img.loading==='lazy'&&!img.currentSrc)) gone() }}/></span>
-  if(!poster||!quiz.scene) return <Drawing className="cover drawn" style={painted(family)} html={quiz?topicArt(id,family):shape('Mixed')}/>
+  if(!poster||!quiz.scene) return <Drawing className="cover drawn" style={painted(family)} html={quiz?eager?topicArt(id,family).replace('loading="lazy"',''):topicArt(id,family):shape('Mixed')}/>
   return <span className="cover photo poster"><img alt="" src={asset(quiz.cover.replace('art/','art/covers/'))} loading={eager?undefined:'lazy'} decoding="async"/></span>
 }
+
+/** The address of a backdrop's picture. */
+export const backPicture=name=>asset(`art/scenes/back-${name}.webp`)
+/** The crayon hills a bird stands on, in the page's own colour. */
+export const Hills=()=>['back','front'].map(n=><i key={n} className={'hill '+n} aria-hidden="true" style={{'--hill':`url(${asset(`art/scenes/hill-${n}.webp`)})`}}/>)
 
 /** A question's picture in a white frame. The frame takes the picture's own shape, so its edge is the same width all round. */
 export function Clue({image,alt,className='clue',...props}) {

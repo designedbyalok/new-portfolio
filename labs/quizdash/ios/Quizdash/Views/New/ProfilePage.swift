@@ -57,10 +57,10 @@ struct ProfilePage: View {
                     if !about.isEmpty { Text(about).font(.body.weight(.semibold)).foregroundStyle(.secondary).padding(.top, -8) }
                     levelCard(level)
                     LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible())], spacing: 12) {
-                        stat(days, days == 1 ? "Day in a row" : "Days in a row", "Play today to start", "flame.fill", "#d9480f") { router.path.removeAll() }
-                        stat(profile.wins, profile.wins == 1 ? "Win" : "Wins", "The first is waiting", "trophy.fill", "#a86400") { router.go(.history) }
-                        stat(profile.history.count, profile.history.count == 1 ? "Match" : "Matches", "Play your first", "rectangle.on.rectangle.angled.fill", "#2166d8") { router.go(.history) }
-                        stat(awards, awards == 1 ? "Award" : "Awards", "Win one today", "medal.fill", "#c42c75") { router.go(.awards) }
+                        stat(days, days == 1 ? "Day in a row" : "Days in a row", "Play today to start", "ui-streak", "#d9480f") { router.path.removeAll() }
+                        stat(profile.wins, profile.wins == 1 ? "Win" : "Wins", "The first is waiting", "ui-wins", "#a86400") { router.go(.history) }
+                        stat(profile.history.count, profile.history.count == 1 ? "Match" : "Matches", "Play your first", "ui-matches", "#2166d8") { router.go(.history) }
+                        stat(awards, awards == 1 ? "Award" : "Awards", "Win one today", "ui-awards", "#c42c75") { router.go(.awards) }
                     }
                     rankCard
                     if !account.signedIn {
@@ -81,7 +81,7 @@ struct ProfilePage: View {
                     }
                     if !best.isEmpty {
                         heading("Your topics", more: best.count > 6 ? (allTopics ? "Show less" : "See all") : nil) { withAnimation(.snappy) { allTopics.toggle() } }
-                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 3), spacing: 18) {
+                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: 3), spacing: 18) {
                             ForEach(allTopics ? best.map(\.quiz) : best.prefix(6).map(\.quiz)) { quiz in
                                 Button { FX.play(.open); router.go(.topic(quiz, size: 7, source: "profile")) } label: { PlayedTopic(quiz: quiz, level: profile.level(quiz.id).number) }
                                     .buttonStyle(PressScale())
@@ -100,12 +100,12 @@ struct ProfilePage: View {
         .scrollIndicators(.hidden)
         .ignoresSafeArea(edges: .top)
         .background(Theme.background.ignoresSafeArea())
-        .toolbarBackground(.hidden, for: .navigationBar)
+        .colourHeader(dark: false)
         .navigationBarTitleDisplayMode(.inline)
         .tint(Color(hex: "#15141a"))
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button("Settings", systemImage: "gearshape") { FX.play(.open); router.go(.settings) }
+                Button("Settings", systemImage: "gearshape") { FX.play(.open); router.go(.settings) }.tint(Color(hex: "#15141a"))
             }
         }
         .safeAreaInset(edge: .bottom) {
@@ -148,7 +148,7 @@ struct ProfilePage: View {
 
     private func levelCard(_ level: Level) -> some View {
         HStack(spacing: 14) {
-            Image(systemName: "seal.fill").font(.system(size: 56)).foregroundStyle(Color(hex: "#ffd21f"))
+            TileArt(name: "ui-level").frame(width: 68, height: 68)
                 .overlay { Text("\(level.number)").font(.system(size: 22, weight: .black)).foregroundStyle(Color(hex: "#3b2600")) }
             VStack(alignment: .leading, spacing: 6) {
                 Text("Level \(level.number)").font(.system(size: 20, weight: .heavy)).tracking(-0.6)
@@ -167,7 +167,7 @@ struct ProfilePage: View {
         .accessibilityLabel("Level \(level.number), \(100 - level.progress) XP to level \(level.number + 1)")
     }
 
-    private func stat(_ n: Int, _ name: String, _ none: String, _ symbol: String, _ colour: String, action: @escaping () -> Void) -> some View {
+    private func stat(_ n: Int, _ name: String, _ none: String, _ art: String, _ colour: String, action: @escaping () -> Void) -> some View {
         Button { FX.play(.tap); action() } label: {
             VStack(alignment: .leading, spacing: 5) {
                 Spacer(minLength: 0)
@@ -178,7 +178,7 @@ struct ProfilePage: View {
             .frame(maxWidth: .infinity, minHeight: 110, alignment: .bottomLeading)
             .padding(16)
             .overlay(alignment: .topTrailing) {
-                Image(systemName: symbol).font(.system(size: 40, weight: .bold)).padding(12).accessibilityHidden(true)
+                TileArt(name: art).frame(width: 76, height: 76).padding(8).accessibilityHidden(true)
             }
             .foregroundStyle(.white)
             .background(Color(hex: colour), in: .card(26))
@@ -196,7 +196,7 @@ struct ProfilePage: View {
                     Text(rank == nil ? "Win points to get your place" : "See who’s just ahead of you").font(.system(size: 15, weight: .semibold)).opacity(0.85)
                 }
                 Spacer(minLength: 0)
-                Image(systemName: "trophy.fill").font(.system(size: 44, weight: .bold)).foregroundStyle(paint.a).rotationEffect(.degrees(8))
+                TileArt(name: "ui-rankings").frame(width: 84, height: 84).accessibilityHidden(true)
             }
             .foregroundStyle(paint.ink)
             .padding(.horizontal, 18).frame(minHeight: 92)
@@ -225,9 +225,9 @@ private struct PlayedTopic: View {
         VStack(spacing: 6) {
             ZStack(alignment: .bottomLeading) {
                 paint.bg
-                Text(String(quiz.title.prefix(1))).font(.system(size: 40, weight: .black)).foregroundStyle(paint.ink.opacity(0.9))
+                TileArt(name: quiz.id) { Text(String(quiz.title.prefix(1))).font(.system(size: 40, weight: .black)).foregroundStyle(paint.ink.opacity(0.9)) }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                TileArt(name: quiz.id)
+                    .padding(tileImage(quiz.id) == nil ? 0 : 8)
                 Text("Level \(level)").font(.system(size: 12, weight: .heavy)).foregroundStyle(Color(hex: "#15141a"))
                     .padding(.horizontal, 8).frame(height: 24).background(.white, in: .capsule).padding(8)
             }
@@ -303,9 +303,7 @@ struct NameSheet: View {
             .buttonStyle(PressScale()).disabled(busy)
         }
         .padding(20)
-        .presentationDetents([.medium])
-        .presentationCornerRadius(34)
-        .presentationBackground(Theme.background)
+        .fittedSheet(430)
         .onAppear {
             name = profile.name
             #if !APPCLIP
@@ -522,9 +520,7 @@ private struct RulesSheet: View {
             Spacer(minLength: 0)
         }
         .padding(20)
-        .presentationDetents([.medium])
-        .presentationCornerRadius(34)
-        .presentationBackground(Theme.background)
+        .fittedSheet(420)
     }
 
     private func point(_ symbol: String, _ title: String, _ text: String) -> some View {

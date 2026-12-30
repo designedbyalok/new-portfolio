@@ -137,9 +137,7 @@ struct TodaySheet: View {
             }
         }
         .padding(20)
-        .presentationDetents([.height(600)])
-        .presentationCornerRadius(34)
-        .presentationBackground(Theme.background)
+        .fittedSheet(600)
         .sheet(isPresented: $gift) { GiftSheet() }
     }
 }
@@ -211,7 +209,7 @@ struct GiftSheet: View {
                 button("Done") { dismiss() }
             } else {
                 Button(action: open) {
-                    Image(systemName: "gift.fill").font(.system(size: 92, weight: .bold)).foregroundStyle(paint.ink)
+                    TileArt(name: "ui-gift").padding(18)
                         .frame(width: 190, height: 190).background(paint.bg, in: .card(54))
                         .rotationEffect(.degrees(shake ? 4 : -4))
                 }
@@ -226,9 +224,7 @@ struct GiftSheet: View {
         .multilineTextAlignment(.center)
         .padding(20)
         .overlay { if got != nil { Confetti().allowsHitTesting(false) } }
-        .presentationDetents([.height(480)])
-        .presentationCornerRadius(34)
-        .presentationBackground(Theme.background)
+        .fittedSheet(480)
         .onAppear { withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.5).repeatForever(autoreverses: true)) { shake = true } }
     }
 

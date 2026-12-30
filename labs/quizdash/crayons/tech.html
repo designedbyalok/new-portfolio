@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quizdash tiles: tech</title>
+<style>
+@font-face{font-family:Geist;src:url(geist.woff2) format('woff2');font-weight:100 900}
+*{box-sizing:border-box}
+body{margin:0;padding:34px clamp(16px,5vw,84px) 80px;background:#fff;color:#16141a;font:16px/1.4 Geist,system-ui,sans-serif}
+h1{font-size:44px;letter-spacing:-1.6px;margin:0 0 14px;font-weight:800}
+.search{display:flex;align-items:center;gap:12px;height:44px;border-radius:14px;background:#f0f0f2;color:#6b6b74;padding:0 16px;margin-bottom:18px;font-size:16px}
+.search svg{width:18px;height:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;max-width:1000px}
+.t{position:relative;overflow:hidden;aspect-ratio:160/124;border-radius:18px;--bg1:var(--bg);background:var(--bg);color:var(--fg);cursor:pointer;transition:transform .15s}
+.t:hover{transform:translateY(-2px)}
+.t b{position:absolute;left:15px;top:12px;font-size:18px;letter-spacing:-.4px;font-weight:750;z-index:1}
+.t svg{position:absolute;inset:0;width:100%;height:100%}
+.note{max-width:640px;color:#6b6b74;font-size:14.500px;margin-top:26px}
+.t :is(.bounce,.shade,.wiggle,.press,.nudge,.rumble,.steam,.zap,.lamp,.flap,.twinkle,.grow,.flip,.glint,.pop,.stroke,.bars,.play,.pulse){transform-box:fill-box;transform-origin:center}
+.t .vb.vb{transform-box:view-box}
+.t .bars,.t .pop{opacity:0}
+.t:hover .turn{animation:turn 6s linear infinite}
+.t:hover .fly{animation:spin 9s linear infinite}
+.t:hover .clap{animation:clap 1.8s steps(12) infinite}
+.t:hover .pop{animation:pop 1.8s steps(12) infinite}
+.t:hover .bounce{transform-origin:bottom;animation:bounce 1s steps(12) infinite}
+.t:hover .shade{animation:shade 1s steps(12) infinite}
+.t:hover .disc{animation:spin 2.4s steps(24) infinite}
+.t:hover .arm{animation:arm 4.8s steps(24) infinite}
+.t:hover .ring{animation:spin 16s steps(64) infinite}
+.t:hover .ringr{animation:spin 16s steps(64) infinite reverse}
+.t:hover .atom{animation:spin 7s steps(42) infinite}
+.t:hover .wiggle{transform-origin:bottom;animation:wiggle .5s steps(2) 3}
+.t:hover .bars{animation:bars 3.2s steps(1) infinite}
+.t:hover .play{animation:play 3.2s steps(1) infinite}
+.t:hover .press{animation:press 1.6s steps(8) infinite}
+.t:hover .nudge{animation:nudge 1.6s steps(4) infinite}
+.t:hover .rumble{animation:rumble 1.6s steps(8) infinite}
+.t:hover .steam{animation:steam 2.4s steps(12) infinite}
+.t:hover .lift{animation:lift 2.4s steps(12) infinite}
+.t:hover .zap{animation:zap 1.2s steps(1) infinite}
+.t:hover .lamp{animation:lamp 1.2s steps(6) infinite}
+.t:hover .paint{animation:paint 3s steps(10) infinite}
+.t:hover .stroke{transform-origin:left;animation:stroke 3s steps(10) infinite}
+.t:hover .flap{transform-origin:left;animation:flap .6s steps(3) infinite alternate}
+.t:hover .twinkle{animation:twinkle 1.4s steps(4) infinite alternate}
+.t:hover .grow{transform-origin:bottom;animation:grow 2.4s steps(12) infinite}
+.t:hover .draw{animation:draw 2.4s steps(12) infinite}
+.t:hover .flip{animation:flip 2.4s steps(12) infinite}
+.t:hover .glint{animation:glint 2.2s steps(14) infinite}
+.t:hover .pulse{animation:pulse .9s steps(4) infinite alternate}
+.t:hover .tedota{animation:tedota 3s steps(1) infinite}
+.t:hover .tedotb{animation:tedotb 3s steps(1) infinite}
+.t:hover .tedotc{animation:tedotc 3s steps(1) infinite}
+.t:hover .tedotd{animation:tedotd 3s steps(1) infinite}
+.t:hover .tebara{animation:tebara 3s steps(1) infinite}
+.t:hover .tebarb{animation:tebarb 3s steps(1) infinite}
+.t:hover .tebarc{animation:tebarc 3s steps(1) infinite}
+.t:hover .tewob{animation:tewob 1.6s steps(4) infinite}
+.t:hover .techer{animation:techer 1.6s steps(4) infinite}
+.t:hover .tedraw{animation:tedraw 4s steps(6) infinite}
+.t:hover .tecur{animation:tecur 4s steps(6) infinite}
+.t:hover .tearm{animation:tearm 3s steps(7) infinite}
+.t:hover .tegrip{animation:tegrip 3s steps(7) infinite}
+.t:hover .teclick{animation:teclick 1.6s steps(1) infinite}
+.t:hover .tetick{animation:tetick 1.6s steps(1) infinite}
+.t:hover .terefuse{animation:terefuse 3s steps(1) infinite}
+.t:hover .teflow{animation:teflow 1s steps(10) infinite}
+.t:hover .teblade{animation:teblade .4s steps(2) infinite}
+.t:hover .tehover{animation:tehover 2.4s steps(6) infinite}
+.t:hover .teshade{animation:teshade 2.4s steps(6) infinite}
+.t:hover .telens{animation:telens 3.6s steps(8) infinite}
+.t:hover .temag{animation:temag 3.6s steps(8) infinite}
+.t:hover .tering{animation:tering 2s steps(1) infinite}
+.t:hover .tearc{animation:tearc 2s steps(1) infinite}
+.t:hover .tenote{animation:tenote 2.8s steps(5) infinite}
+.t:hover .tebuzz{animation:tebuzz 2.8s steps(1) infinite}
+.t:hover .teshut{animation:teshut 2.4s steps(5) infinite}
+.t:hover .tekey{animation:tekey 2.4s steps(1) infinite}
+.t:hover .teflash{animation:teflash 2s steps(1) infinite}
+.t:hover .teiris{animation:teiris 2s steps(3) infinite}
+.t:hover .tebeat{animation:tebeat 1.2s steps(3) infinite}
+.t:hover .tefloat{animation:tefloat 2.4s steps(10) infinite}
+.t:hover .tecrane{animation:tecrane 3.2s steps(9) infinite}
+@keyframes tewob{0%,50%,100%{transform:none}25%{transform:skewX(4deg)}75%{transform:skewX(-4deg)}}
+@keyframes techer{0%,50%,100%{transform:none}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+@keyframes tedraw{0%,10%{stroke-dashoffset:0}10.1%,16%{stroke-dashoffset:100}35%{stroke-dashoffset:68}52%{stroke-dashoffset:44}62%{stroke-dashoffset:29}80%,100%{stroke-dashoffset:0}}
+@keyframes tecur{0%,10%{transform:none}10.1%,16%{transform:translate(-45px,1px)}35%{transform:translate(-32px,-18px)}52%{transform:translate(-22px,-5px)}62%{transform:translate(-13px,-13px)}80%,100%{transform:none}}
+@keyframes tearm{0%,15%,85%,100%{transform:none}42%,58%{transform:rotate(-13deg)}}
+@keyframes tegrip{0%,15%,85%,100%{transform:none}42%,58%{transform:rotate(13deg)}}
+@keyframes teclick{0%,14%,28%,42%,100%{transform:none}15%,29%{transform:translateY(2.5px)}22%,36%{transform:none}}
+@keyframes tetick{0%,14%{opacity:0}15%{opacity:1}22%{opacity:0}29%{opacity:1}36%,100%{opacity:0}}
+@keyframes tedota{0%{opacity:1}8%{opacity:0}16%,100%{opacity:1}}
+@keyframes tedotb{0%{opacity:1}8%{opacity:0}25%,100%{opacity:1}}
+@keyframes tedotc{0%{opacity:1}8%{opacity:0}34%,100%{opacity:1}}
+@keyframes tedotd{0%{opacity:1}8%{opacity:0}43%,100%{opacity:1}}
+@keyframes terefuse{0%,50%{transform:none}52%,60%,68%{transform:rotate(-4deg)}56%,64%,72%{transform:rotate(4deg)}76%,100%{transform:none}}
+@keyframes teflow{to{stroke-dashoffset:-20}}
+@keyframes tebara{0%{opacity:1}8%{opacity:.15}25%,100%{opacity:1}}
+@keyframes tebarb{0%{opacity:1}8%{opacity:.15}45%,100%{opacity:1}}
+@keyframes tebarc{0%{opacity:1}8%{opacity:.15}65%,100%{opacity:1}}
+@keyframes teblade{0%,100%{transform:none}50%{transform:scaleX(.25)}}
+@keyframes tehover{0%,100%{transform:none}30%{transform:translateY(-6px) rotate(-2deg)}65%{transform:translateY(-3px) rotate(2deg)}}
+@keyframes teshade{0%,100%{transform:none}30%{transform:scaleX(.78)}65%{transform:scaleX(.88)}}
+@keyframes telens{0%,10%,90%,100%{transform:none}35%,45%{transform:translate(-5px,-12px)}65%,72%{transform:translate(-9px,7px)}}
+@keyframes temag{0%,10%,90%,100%{transform:none}35%,45%{transform:translate(8px,19.2px)}65%,72%{transform:translate(14.4px,-11.2px)}}
+@keyframes tering{0%{transform:none}5%,15%,25%,35%{transform:rotate(-6deg)}10%,20%,30%,40%{transform:rotate(6deg)}45%,100%{transform:none}}
+@keyframes tearc{0%{opacity:0}5%,25%{opacity:1}15%{opacity:.4}35%{opacity:.4}45%,100%{opacity:0}}
+@keyframes tenote{0%,12%{transform:none;opacity:1}12.1%,20%{transform:translateY(-14px);opacity:0}36%,100%{transform:none;opacity:1}}
+@keyframes tebuzz{0%,36%{transform:none}38%,44%,50%{transform:translateX(-1.8px) rotate(-1.5deg)}41%,47%,53%{transform:translateX(1.8px) rotate(1.5deg)}56%,100%{transform:none}}
+@keyframes teshut{0%,15%,80%,100%{transform:none}35%,62%{transform:translateX(-17px)}}
+@keyframes tekey{0%{transform:none}6%{transform:translateY(3.5px)}14%,100%{transform:none}}
+@keyframes teflash{0%,34%{opacity:0;transform:scale(.6)}35%{opacity:1;transform:scale(.8)}40%{opacity:1;transform:scale(1.1)}48%{opacity:.6;transform:scale(1.2)}54%,100%{opacity:0;transform:scale(.6)}}
+@keyframes teiris{0%,12%,62%,100%{transform:none}32%,46%{transform:scale(.5)}}
+@keyframes tebeat{0%,45%,100%{transform:none}15%{transform:scale(1.18)}30%{transform:scale(.94)}}
+@keyframes tefloat{0%{transform:none;opacity:0}15%{opacity:1}75%{opacity:1}100%{transform:translateY(-30px);opacity:0}}
+@keyframes tecrane{0%,12%,88%,100%{transform:none}42%,60%{transform:translateY(17px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes turn{to{transform:translateX(100px)}}
+@keyframes clap{0%,45%,100%{transform:none}55%,70%{transform:rotate(16deg)}}
+@keyframes pop{0%,54%,72%,100%{opacity:0;transform:scale(.6)}56%,68%{opacity:1;transform:scale(1.1)}}
+@keyframes bounce{0%,100%{transform:scale(1.05,.93)}12%{transform:translateY(-4px)}50%{transform:translateY(-18px) scale(.98,1.02)}88%{transform:translateY(-4px)}}
+@keyframes shade{0%,100%{transform:scale(1)}50%{transform:scale(.7)}}
+@keyframes arm{0%,6%{transform:rotate(-13deg)}16%,90%{transform:none}100%{transform:rotate(-13deg)}}
+@keyframes wiggle{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes bars{0%{opacity:1;transform:none}12%{opacity:1;transform:translateX(-6px)}24%{opacity:1;transform:translateX(4px)}36%,100%{opacity:0}}
+@keyframes play{0%,35%{opacity:0}36%,100%{opacity:1}}
+@keyframes press{0%,30%,100%{transform:none}12%{transform:scale(.72)}}
+@keyframes nudge{0%,50%,100%{transform:none}25%{transform:translateX(-1.5px)}75%{transform:translateY(1.5px)}}
+@keyframes rumble{0%,100%{transform:none}25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
+@keyframes steam{0%{transform:translateY(5px);opacity:0}30%{opacity:.85}100%{transform:translateY(-9px);opacity:0}}
+@keyframes lift{0%,100%{transform:none}50%{transform:rotate(-5deg) translateY(-3px)}}
+@keyframes zap{0%,40%,60%{opacity:1}30%,50%{opacity:.25}}
+@keyframes lamp{0%,45%,100%{opacity:.3;transform:scale(.8)}15%{opacity:1;transform:scale(1.4)}}
+@keyframes paint{0%,100%{transform:none}30%{transform:rotate(-6deg)}70%{transform:rotate(7deg)}}
+@keyframes stroke{0%,70%,100%{transform:none}30%{transform:scaleX(.15)}}
+@keyframes flap{to{transform:scaleX(.6) skewY(9deg)}}
+@keyframes twinkle{from{transform:scale(.5)}to{transform:scale(1.15) rotate(20deg)}}
+@keyframes grow{0%{transform:scaleY(.3)}35%,100%{transform:none}}
+@keyframes draw{0%{stroke-dashoffset:90}45%,100%{stroke-dashoffset:0}}
+@keyframes flip{0%,40%,100%{transform:none}55%{transform:scaleX(.1)}70%{transform:none}}
+@keyframes glint{0%,30%{transform:translateX(-44px)}70%,100%{transform:translateX(52px)}}
+@keyframes pulse{to{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.t *{animation:none!important}}
+</style>
+<h1>tech</h1>
+<div class="grid" id="grid"></div>
+<p class="note">Tech topics. Still by default; hover a tile to play its sequence.</p>
+<svg width="0" height="0" style="position:absolute"><defs id="defs"></defs></svg>
+<script>
+const range=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const Y='#f5c234',ink='#1c1a1f',W='#fff'
+const st=(d,c,w,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`
+const star=(x,y,r,c,d=0)=>`<path class="twinkle" style="animation-delay:${d}s" d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}z" fill="${c}" stroke="${c}" stroke-width="1.2" stroke-linejoin="round"/>`
+const N='#1b2468',R='#e03a2a',C='#ff6a4d',O='#ff9a3c',G='#2f9a55',DG='#0b8040',K='#fff7ea',B='#6b3a22',S='#6ba6cf'
+const o=(x,y)=>`style="transform-origin:${x}px ${y}px"`
+const heart=(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 9C-14 0-11-10-5-10-2-10 0-7 0-6 0-7 2-10 5-10 11-10 14 0 0 9z" fill="${c}" stroke="${c}" stroke-width="1.5" stroke-linejoin="round"/>`
+const art={
+Android(){const ch='#4a2412'
+  return `<ellipse cx="50" cy="96" rx="46" ry="5" fill="${N}"/>${st('M14 95h40','#5a68b8',1.6)}
+  <g class="tewob vb" ${o(50,94)}>
+  <rect x="13" y="82" width="74" height="11" rx="4" fill="${ch}"/><rect x="16" y="72" width="68" height="13" rx="4" fill="${K}"/><path d="M16 78h68v3q0 4-4 4H20q-4 0-4-4z" fill="#f0d9b8"/><path d="M24 80q0 7 4 7t4-7zM62 80q0 9 4 9t4-9z" fill="${K}"/>
+  <rect x="13" y="64" width="74" height="11" rx="4" fill="${B}"/>${st('M18 67.500h30','#a8683f',1.800)}${range(8,i=>`<circle cx="${20+i*8.600}" cy="71" r="1.300" fill="${ch}"/><circle cx="${20+i*8.600}" cy="89" r="1.300" fill="#8a4c2c"/>`)}
+  <rect x="19" y="43" width="62" height="22" rx="11" fill="#e39a3e"/><path d="M24 58q26 7 52 0-3 7-8 7H32q-5 0-8-7z" fill="#b96d22"/>
+  <path d="M19 53q0-12 12-12h38q12 0 12 12 0 5-4 5t-5-3q-3-2-5 1t-6 3-6-3-6 0-6 4-6-4-6 0-6 2q-6 0-6-5z" fill="#f0508f"/>${st('M25 50q1-5 7-6','#fff',2.400,'opacity=".75"')}
+  ${[[38,48,20,Y],[47,46,-40,'#fff'],[56,50,60,N],[65,46,10,Y],[72,51,-50,'#fff'],[31,53,70,N],[50,53,0,Y]].map(([x,y,a,c])=>`<path d="M${x-1.800} ${y}h3.600" transform="rotate(${a} ${x} ${y})" stroke="${c}" stroke-width="2" stroke-linecap="round"/>`).join('')}
+  <path d="M32 27h36l-5 16H37z" fill="${DG}" stroke="${DG}" stroke-width="2" stroke-linejoin="round"/>${st('M39 28l2 14M46 28l1 14M54 28l-1 14M61 28l-2 14','#5fc07f',2)}
+  <path d="M29 27q-3-8 6-9-1-8 8-8 2-6 7-6t7 6q9 0 8 8 9 1 6 9-2 3-7 3H36q-5 0-7-3z" fill="${K}"/><path d="M35 18q14 6 28-1M43 10q8 4 14 0M31 26q18 5 38 0" fill="none" stroke="#e8c79a" stroke-width="2" stroke-linecap="round"/>
+  <g class="techer vb" ${o(50,6)}><circle cx="50" cy="1" r="6" fill="${R}"/>${st('M50-4q1-5 7-6',B,2)}${st('M46.500 0q.5-2 2.500-2.500','#fff',1.600)}</g></g>`},
+'Apple and the Mac'(){const b='#d42a6a',d='#9c1449'
+  return `<defs><clipPath id="team"><rect x="11" y="10" width="78" height="47" rx="5"/></clipPath></defs>
+  <ellipse cx="50" cy="84" rx="29" ry="5" fill="${d}"/><path d="M40 68h20l4 15H36z" fill="${d}"/><path d="M40 68h9l-3 15H36z" fill="#b51d58"/>${st('M30 83q20 4 40 0','#ee6c9b',1.600)}
+  <rect x="4" y="3" width="92" height="70" rx="11" fill="${b}"/><path d="M4 61h92q0 12-11 12H15Q4 73 4 61z" fill="${d}"/>${st('M8 16q0-9 9-9.500','#ffb3cf',2.400)}${st('M36 67h28','#ee6c9b',2,'stroke-dasharray=".1 4"')}<circle cx="84" cy="67" r="2" fill="${Y}"/><circle cx="50" cy="6.600" r="1.200" fill="${d}"/>
+  <rect x="11" y="10" width="78" height="47" rx="5" fill="${N}"/><g clip-path="url(#team)"><path d="M8 40q22-16 42-2t44-10v34H8z" fill="#4b3bb0"/><path d="M8 50q20-10 44 0t42-6v18H8z" fill="${C}"/><path d="M11 10h78v5H11z" fill="${K}"/>${st('M14 12.500h5M22 12.500h7M32 12.500h5M80 12.500h5',N,1.500)}</g>
+  <rect x="18" y="19" width="58" height="34" rx="3.500" fill="${K}"/><path d="M18 25v-2.500q0-3.500 3.500-3.500h51q3.500 0 3.500 3.500V25z" fill="${Y}"/>${st('M23 22h2M28 22h2',B,1.800)}<circle cx="66" cy="31" r="3.500" fill="${O}"/>
+  <path class="tedraw" pathLength="100" d="M23 48L36 30 46 43 55 35 68 47" fill="none" stroke="${G}" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="100"/>
+  <g class="tecur"><path d="M68 46l0 13 3.500-3 2.500 5.500 3-1.400-2.500-5.300 4.700-.5z" fill="${ink}" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"/></g>
+  <rect x="8" y="90" width="64" height="11" rx="3.500" fill="${N}"/>${st('M13 93.700h54M13 97.600h8M59 97.600h8','#ffd0a8',2.200,'stroke-dasharray="2.500 4.200"')}${st('M27 97.600h26','#ffd0a8',2.200)}<rect x="78" y="88" width="14" height="14" rx="6.500" fill="${N}"/>${st('M85 91v3','#ffd0a8',1.800)}`},
+'Artificial intelligence'(){
+  const pawn=(x,y,c,d)=>`<path d="M${x-7} ${y}h14l-1.500-4q-3.500-2-4-10h-3q-.5 8-4 10z" fill="${c}" stroke="${c}" stroke-width="2" stroke-linejoin="round"/><circle cx="${x}" cy="${y-17}" r="5" fill="${c}"/>${st(`M${x-4} ${y-11.500}h8M${x-5} ${y-3}h10`,d,1.600)}`
+  return `<defs><clipPath id="teai"><path d="M10 80h58l6 14H2z"/></clipPath></defs>
+  <path d="M2 94h72v6H2z" fill="${B}"/><path d="M10 80h58l6 14H2z" fill="${K}"/><g clip-path="url(#teai)">${range(7,i=>`<path d="M${9.600+i*8.300} 80h8.300l${(i-2.500)*.28} 7h-8.600z" fill="${i%2?R:K}"/><path d="M${8.600+i*8.600} 87h8.600l${(i-2.500)*.28} 7h-9z" fill="${i%2?K:R}"/>`)}</g>
+  ${pawn(56,88,N,'#6d7bd0')}
+  <path d="M72 100V90q0-6 6-6h14q6 0 6 6v10z" fill="${N}"/>${st('M77 94h16','#6d7bd0',2)}<circle cx="85" cy="89" r="1.800" fill="${Y}"/>
+  ${st('M85 78L72 24','#c98512',15)}${st('M83 78L70 24',Y,12)}${st('M80.500 68L74 40','#fff',2.200,'opacity=".7"')}${st('M88 70q8-20-8-40',N,2.600)}
+  <circle cx="84" cy="78" r="10" fill="${N}"/><circle cx="84" cy="78" r="4.500" fill="${C}"/>
+  <g class="tearm vb" ${o(71,22)}>${st('M71 22L24 26','#c98512',13)}${st('M71 20.500L24 24.500',Y,10)}${st('M58 18.500l-20 1.800','#fff',2,'opacity=".7"')}${st('M50 27l-6 .5M55 27.500h0',B,1.800)}
+  <g class="tegrip vb" ${o(23,25)}><path d="M18 26h10v12H18z" fill="${N}"/><rect x="11" y="37" width="24" height="7" rx="3" fill="${N}"/>${st('M13 42l-1 9 4 6M33 42l1 9-4 6',N,4.500)}
+  <g transform="translate(0 -1)">${pawn(23,76,'#fff','#d9b98a')}</g>${st('M15.500 57.500h1.500M30.500 57.500H29',C,3)}<circle cx="23" cy="25" r="7.500" fill="${N}"/><circle cx="23" cy="25" r="3" fill="${C}"/></g></g>
+  <circle cx="71" cy="22" r="11.500" fill="${N}"/><circle cx="71" cy="22" r="6" fill="${C}"/><circle cx="71" cy="22" r="2.300" fill="#fff"/>${st('M63 17q2-4 6-5','#8a97e8',2)}`},
+'Computers and the internet'(){
+  return `${st('M60 24Q62 2 40 4T10 22t14 22-6 26',N,5)}${st('M58 12Q52 6 40 6.500','#6d7bd0',1.500)}
+  <rect x="9" y="68" width="18" height="12" rx="2.500" fill="${N}"/><path d="M11 80h14v9H11z" fill="${Y}"/>${st('M15 83v3M21 83v3',B,2)}${st('M13 72h10','#6d7bd0',1.600)}
+  <g transform="rotate(12 62 60)">
+  <path d="M34 50q0-28 28-28t28 28v22q0 28-28 28T34 72z" fill="#a81f17"/><path d="M34 47q0-27 28-27t28 27v20q0 27-28 27T34 67z" fill="${R}"/>
+  <g class="teclick"><path d="M36.500 51V46q0-22 23.500-23.500V51z" fill="${K}"/>${st('M41 43q1-10 9-14','#fff',2.600)}<path d="M36.500 47h23.500v4H36.500z" fill="#efcf9f"/></g>
+  <path d="M87.500 51V46q0-22-23.500-23.500V51z" fill="${K}"/><path d="M64 47h23.500v4H64z" fill="#efcf9f"/>
+  <rect x="56" y="28" width="12" height="19" rx="6" fill="${N}"/><rect x="59" y="31" width="6" height="13" rx="3" fill="${Y}"/>${st('M60 35h4M60 38h4M60 41h4','#b96d22',1.300)}
+  ${st('M66.500 72a5 5 0 1 1-1-3.500M67 67v6q1 4 4.500 2.500 3-2 2-7.500-2-9-12-9-11.500 1-11.500 12.500Q51 83 62 83.500q4 0 7-1.800','#fff',2.800)}
+  ${st('M38 66q0 10 5 17','#ff9d86',2.600)}</g>
+  <g class="tetick" opacity="0">${st('M38 24l-7-5M34 34h-9M47 17l-3-8',R,3)}</g>`},
+Cybersecurity(){
+  return `<g class="terefuse vb" ${o(50,8)}>
+  ${st('M27 50V30a23 23 0 0 1 46 0V50',N,12)}${st('M25 44V30a25 25 0 0 1 12-20','#7d8be0',2.600)}
+  <path d="M18 46h18v6H18zM64 46h18v6H64z" fill="#a86a10"/>
+  <rect x="9" y="44" width="82" height="58" rx="12" fill="#d9921a"/><rect x="9" y="42" width="82" height="54" rx="12" fill="${Y}"/>${st('M15 60v-5q0-7 7-7h9','#fff',2.800,'opacity=".85"')}
+  ${[[17,88],[83,88],[83,50]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.500" fill="#b8740f"/>${st(`M${x-1} ${y-1}l2 2`,'#ffe9a8',1.300)}`).join('')}
+  <path d="M50 46l15 5v9q0 10-15 17-15-7-15-17v-9z" fill="${N}" stroke="${N}" stroke-width="2.500" stroke-linejoin="round"/>${st('M38.500 53v7q0 7 8 12','#7d8be0',1.600)}
+  <circle cx="50" cy="57" r="4.800" fill="${Y}"/><path d="M48 58h4l2 10h-8z" fill="${Y}" stroke="${Y}" stroke-linejoin="round"/>
+  <rect x="25" y="80" width="50" height="12" rx="6" fill="${B}"/>${[33,44.300,55.600,67].map((x,i)=>`<circle cx="${x}" cy="86" r="3.200" fill="#97511f"/><circle ${['class="tedota"','class="tedotb"','class="tedotc"','class="tedotd"'][i]} cx="${x}" cy="86" r="3.200" fill="${K}"/>`).join('')}</g>`},
+'Electric cars'(){
+  const wheel=x=>`<circle cx="${x}" cy="84" r="10.500" fill="${ink}"/><circle cx="${x}" cy="84" r="5.800" fill="${K}"/>${range(5,i=>`<path d="M${x} 84v-4.500" transform="rotate(${i*72} ${x} 84)" stroke="${N}" stroke-width="1.700" stroke-linecap="round"/>`)}`
+  return `<ellipse cx="50" cy="95" rx="50" ry="4.500" fill="${S}"/>
+  <rect x="74" y="88" width="26" height="7" rx="2" fill="#0f1748"/><rect x="77" y="14" width="21" height="76" rx="6" fill="${N}"/>${st('M80.500 30V21q0-3 3-3.500','#7d8be0',2)}
+  <rect x="81" y="21" width="13" height="20" rx="3" fill="${Y}"/><path d="M89 23l-5.500 8.500h4l-1.500 7 5.500-9h-4z" fill="${R}" stroke="${R}" stroke-linejoin="round"/>
+  ${[60,53,46].map((y,i)=>`<rect ${['class="tebara"','class="tebarb"','class="tebarc"'][i]} x="82" y="${y}" width="11" height="4.500" rx="1.500" fill="#4fd07a"/>`).join('')}<path d="M80 70h15" stroke="#7d8be0" stroke-width="1.500"/>
+  <path d="M1 80V72q0-8 13-11l13-15q4-4 11-4h14q9 0 13 8l6 12q4 2 4 9v9q0 4-4 4H5q-4 0-4-4z" fill="${R}"/><path d="M1 76h74v4q0 4-4 4H5q-4 0-4-4z" fill="#a81f17"/>
+  <path d="M20 61l11-12q2-2.500 6-2.500h4V61zM45 46.500h7q6 0 9 5.500l4 9H45z" fill="${N}"/>${st('M29 57l6-7M50 57l4-7','#8fb4ff',2.200)}
+  ${st('M43 62v13M22 64.500h16','#a81f17',1.700)}${st('M47 66.500h5','#ffd0a8',2)}${st('M7 65.500q5-2 9-2.700','#ff9d86',2.200)}<path d="M2 69q6-3 9-1-1 4-9 4z" fill="${Y}"/><path d="M75 66h-5v5h5z" fill="${O}"/>
+  ${wheel(18)}${wheel(58)}
+  ${st('M88 64q-1 14-9 11t-6-15-8 4',ink,3.600)}<path class="teflow" d="M88 64q-1 14-9 11t-6-15-8 4" fill="none" stroke="${Y}" stroke-width="1.900" stroke-linecap="round" stroke-dasharray="3 7"/>
+  <circle cx="64" cy="65.500" r="4.500" fill="${K}"/><circle cx="64" cy="65.500" r="2.500" fill="${ink}"/>`},
+'Gadgets and devices'(){
+  const rot=(x,y,s,front)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-6" y="-2" width="12" height="13" rx="3.500" fill="${front?'#a81f17':'#7d1510'}"/>${front?st('M-3 1v6','#ff9d86',1.800):''}<rect x="-2" y="-7" width="4" height="6" fill="${N}"/><g class="teblade vb" ${o(0,-7)}><path d="M-18-7q8-8 18-2 10-6 18 2-9 6-18 2-9 4-18-2z" fill="${N}"/><path d="M-15-7.500q7-4 13-1M5-8.500q5-2 10 1" fill="none" stroke="#7d8be0" stroke-width="1.400" stroke-linecap="round"/></g><circle cy="-7.500" r="2.800" fill="${Y}"/></g>`
+  return `<ellipse class="teshade vb" ${o(50,95)} cx="50" cy="95" rx="30" ry="4.500" fill="${S}"/>
+  <g class="tehover vb" ${o(50,50)}>
+  ${st('M40 40L22 27M60 40L78 27','#a81f17',5.500)}${rot(24,22,.9)}${rot(76,22,.9)}
+  ${st('M32 60l-7 21M68 60l7 21',N,4)}${st('M19 82h12M69 82h12',N,4.500)}
+  ${st('M38 50L12 46M62 50L88 46',R,8)}${st('M34 47.500l-14-2.500','#ff9d86',1.800)}${rot(15,45,1.1,1)}${rot(85,45,1.1,1)}
+  <path d="M27 50q0-17 23-17t23 17q0 15-23 15T27 50z" fill="#c42a1d"/><path d="M27 48q0-16 23-16t23 16q-8 7-23 7t-23-7z" fill="${C}"/><path d="M40 33.500q10-3 20 0l-3 9q-7 2-14 0z" fill="${N}"/>${st('M32 45q2-6 7-8','#fff',2.600,'opacity=".8"')}${st('M46 37h8','#7d8be0',1.700)}
+  ${st('M34 57.500h4M62 57.500h4',Y,3)}
+  <path d="M42 61h16v8H42z" fill="#0f1748"/><circle cx="50" cy="73" r="12" fill="${N}"/><circle cx="50" cy="73" r="8" fill="${Y}"/><circle cx="50" cy="73" r="5.500" fill="${ink}"/><circle cx="50" cy="73" r="2.500" fill="#7d8be0"/><circle cx="47.800" cy="70.500" r="1.500" fill="#fff"/></g>`},
+Google(){
+  const rows=[[50,C,30],[65,O,22],[80,'#8a4fd0',34]].map(([y,c,w])=>`<circle cx="13" cy="${y}" r="4.500" fill="${c}"/>${st(`M23 ${y-2.500}h${w}`,N,3.200)}${st(`M23 ${y+3}h${w*.6}`,'#b98a5a',2.200)}`).join('')
+  return `<defs><clipPath id="tego"><circle cx="58" cy="60" r="24"/></clipPath></defs>
+  <path d="M8 34h80v46q0 10-10 10H18Q8 90 8 80z" fill="${N}"/><path d="M4 36h80v42q0 10-10 10H14Q4 88 4 78z" fill="${K}"/>${rows}
+  <rect x="0" y="10" width="98" height="30" rx="15" fill="${N}"/><rect x="4" y="13.500" width="90" height="23" rx="11.500" fill="#fff"/>
+  ${st('M16 21l3 9 3-9 3 9 3-9M33 18v12M33 25q4-4 6 0v5M44 22l3.500 8M51 22l-4.500 12',ink,2.600)}${st('M57 19v13',C,2.600)}<circle cx="82" cy="25" r="8" fill="${C}"/>${st('M79 21.500l4 3.500-4 3.500','#fff',2.400)}
+  <g class="telens">${st('M77 79L98 100','#8f1c12',13)}${st('M76 78L97 99',R,10.500)}${st('M82 80l12 12','#ffb09c',2.200)}${st('M74 76l5 5',Y,10)}
+  <circle cx="58" cy="60" r="24" fill="#ffe9b0"/><g clip-path="url(#tego)"><g class="temag"><g transform="translate(58 60) scale(1.600) translate(-24 -65)">${rows}</g></g></g>
+  <circle cx="58" cy="60" r="25" fill="none" stroke="${N}" stroke-width="7"/>${st('M42 53q4-9 13-11','#fff',3.400)}${st('M34 52q5-15 20-17','#7d8be0',1.800)}</g>`},
+Inventions(){
+  return `${st('M80 78q2 16-9 16t-9-8',B,3)}
+  <ellipse cx="42" cy="95" rx="32" ry="7" fill="#0f1748"/><path d="M12 92q2-14 22-17h16q20 3 22 17-30 8-60 0z" fill="${N}"/>${st('M18 89q3-7 12-10','#7d8be0',2.200)}
+  <ellipse cx="42" cy="86" rx="15" ry="8" fill="${Y}"/>${range(9,i=>{const a=(i*36-60)*Math.PI/180;return `<circle cx="${(42+10.500*Math.cos(a)).toFixed(1)}" cy="${(86+5*Math.sin(a)).toFixed(1)}" r="1.500" fill="${B}"/>`})}<ellipse cx="42" cy="86" rx="4" ry="2.200" fill="${R}"/>
+  <path d="M37 34h10l2 42H35z" fill="${Y}"/><path d="M43 34h4l2 42h-6z" fill="#d9921a"/>${st('M39.500 40l-1 28','#fff',1.800,'opacity=".8"')}<rect x="32" y="70" width="20" height="7" rx="3" fill="#d9921a"/><rect x="33" y="44" width="18" height="6" rx="3" fill="${N}"/>
+  ${st('M46 40h26q5 0 5-5M66 40V35','#d9921a',4.500)}
+  <g class="tering vb" ${o(77,34)}><path d="M72 28q0-5 5-5t5 5l1 34H71z" fill="${N}"/><path d="M71 60h12l6 14q1 5-4 5H69q-5 0-4-5z" fill="${N}"/><rect x="69.500" y="56" width="15" height="6" rx="2.500" fill="${Y}"/>${st('M75 30v22','#7d8be0',2)}${st('M67 75h20',R,3)}</g>
+  <rect x="35" y="26" width="16" height="12" rx="4" fill="#d9921a"/>
+  <path d="M46 10l8 4v14l-8 5z" fill="#0f1748" stroke="#0f1748" stroke-width="3" stroke-linejoin="round"/><ellipse cx="34" cy="21" rx="16" ry="18" fill="${N}"/><ellipse cx="32" cy="21" rx="12.500" ry="14.500" fill="${Y}"/><ellipse cx="32" cy="21" rx="9.500" ry="11.500" fill="${R}"/>${[[32,21],[32,14.500],[32,27.500],[27,18],[27,24],[37,18],[37,24]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.500" fill="#5a0f0a"/>`).join('')}${st('M22 15q2-5 6-7','#fff',2.200)}
+  <g class="tearc" opacity="0">${st('M87 26q5 6 4 14M65 24q-3 4-3 9',R,3)}</g>`},
+iPhone(){
+  return `<defs><clipPath id="teip"><rect x="27" y="4" width="50" height="92" rx="7"/></clipPath></defs>
+  <g class="tebuzz vb" ${o(52,50)}><g transform="rotate(9 52 50)">
+  <rect x="24" y="-1" width="60" height="103" rx="13" fill="#0f1748"/><rect x="20" y="-2" width="61" height="103" rx="13" fill="${N}"/>${st('M19.500 22v9M19.500 36v9','#0f1748',3)}${st('M23.500 14V9q0-7 7-8','#8a97e8',2)}
+  <g transform="translate(-1.500 0)"><rect x="27" y="4" width="50" height="92" rx="7" fill="#8f2a70"/><g clip-path="url(#teip)"><path d="M20 44h64v60H20z" fill="${C}"/><circle cx="52" cy="66" r="19" fill="${O}"/><circle cx="52" cy="66" r="13.500" fill="${Y}"/><path d="M20 72q14-10 26 0t34-6v40H20z" fill="#5c1c66"/><path d="M20 84q18-10 32-1t32-3v26H20z" fill="#3a1050"/>${st('M30 78q6-3 11 0M58 77q8-1 14-4','#a04aa8',1.700)}</g>
+  <circle cx="52" cy="9" r="1.700" fill="${ink}"/>
+  ${st('M38.500 21.500a3.600 3.600 0 1 1 0-1v3q0 5-5 5.500M43.500 20v0M43.500 26v0M53.500 29V16L47.500 25h9M62 18.500l3-2.500v13','#fff',2.800)}
+  <g class="tenote"><rect x="31" y="37" width="42" height="17" rx="5" fill="${K}"/><rect x="34" y="40.500" width="10" height="10" rx="3" fill="${G}"/>${st('M37 45.500l1.500 2 3-4','#fff',1.700)}${st('M48 43h18M48 48h12',N,2.200)}</g></g></g></g>`},
+'Microsoft and Windows'(){const g='#0b7a3e',d='#075c2d'
+  return `<g transform="rotate(-6 50 50)"><path d="M8 14q0-6 6-6h66l14 14v68q0 6-6 6H14q-6 0-6-6z" fill="${d}"/><path d="M5 11q0-6 6-6h66l14 14v68q0 6-6 6H11q-6 0-6-6z" fill="${g}"/>${st('M10 26V14q0-4 4-4h7','#7fd6a0',2.600)}
+  <rect x="21" y="5" width="54" height="31" rx="2" fill="${d}"/><path d="M50 7h14v24H50z" fill="${B}"/>${st('M53 9v20','#a8683f',1.600)}
+  <g class="teshut"><rect x="28" y="4" width="44" height="30" rx="3" fill="${Y}"/><path d="M28 27h44v4q0 3-3 3H31q-3 0-3-3z" fill="#d9921a"/><rect x="52" y="9" width="11" height="19" rx="2" fill="${B}"/>${st('M33 9v14','#fff',2.400,'opacity=".85"')}${st('M40 12h6M40 16h6','#b8740f',1.600)}</g>
+  <rect x="14" y="44" width="68" height="49" rx="4" fill="${K}"/><path d="M14 54v-6q0-4 4-4h60q4 0 4 4v6z" fill="${C}"/>${st('M20 49h16','#ffd9c8',2.400)}
+  ${st('M24 77h50M24 86h50','#e0bd92',1.800)}
+  ${st('M28 66a4 4 0 1 0 0 5M28.500 58v14M34.500 65v7M34.500 60v0M45 64q-5-1.500-5 1.500 5 1 5 4-1 3-6 1.500M50 58v14M56 64l-6 4 6 4.500M64 61l4-3v14',N,2.700)}
+  <rect x="8" y="82" width="4" height="6" rx="1" fill="${d}"/><path d="M84 30l4 4-4 4z" fill="${Y}"/></g>`},
+Programming(){
+  const key=(x,y,w,t,b,s,d,l=2)=>`<rect x="${x}" y="${y+3}" width="${w}" height="26" rx="5" fill="${b}"/><g class="tekey" style="animation-delay:${d}s"><rect x="${x}" y="${y}" width="${w}" height="25" rx="5" fill="${b}"/><rect x="${x+2.500}" y="${y}" width="${w-5}" height="20" rx="4.500" fill="${t}"/>${st(`M${x+5.500} ${y+7}q0-4 4-4`,'#fff',1.800,'opacity=".75"')}${s}</g>`
+  const c=[K,'#d9b98a'],p=['#ffc93a','#c98512'],r=[C,'#b52e1a'],v=['#a86cf0','#6632b0']
+  return `${st('M72 8q2-12 14-11t12-12',ink,4)}
+  <g transform="rotate(-7 50 52)"><rect x="-1" y="6" width="102" height="99" rx="11" fill="#0f1748"/><rect x="-1" y="3" width="102" height="96" rx="11" fill="${N}"/>${st('M4 15q0-7 7-7.500h12','#7d8be0',2)}
+  ${key(6,11,27,...p,st('M22 14.500q-3.500 0-3 3.500t-2.500 3q3 0 2.500 3t3 3.500',ink,2.400),0)}${key(36.500,11,27,...c,st('M50 17v0M50.500 23q0 2.500-2 4',ink,3.200),.3)}${key(67,11,27,...p,st('M78 14.500q3.500 0 3 3.500t2.500 3q-3 0-2.500 3t-3 3.500',ink,2.400),.6)}
+  ${key(6,40,27,...c,st('M23 45l-6 5 6 5',ink,2.800),.9)}${key(36.500,40,27,...v,st('M53 44l-6 12','#fff',2.800),1.100)}${key(67,40,27,...c,st('M77.500 45l6 5-6 5',ink,2.800),1.300)}
+  ${key(6,69,27,...v,st('M16 76h7M16 82h7','#fff',2.800),1.600)}${key(36.500,69,57.500,...r,st('M76 74v6H57M62 75l-5.500 5 5.500 5','#fff',3.200),1.900)}</g>`},
+Smartphones(){
+  const lens=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#5c68b8"/><circle cx="${x}" cy="${y}" r="${r-1.600}" fill="${ink}"/><g class="teiris vb" ${o(x,y)}><circle cx="${x}" cy="${y}" r="${r*.5}" fill="#8a4fd0"/></g><circle cx="${x-r*.3}" cy="${y-r*.35}" r="${r*.2}" fill="#fff"/>`
+  return `<defs><clipPath id="tesm"><rect x="0" y="22" width="106" height="54" rx="12"/></clipPath></defs><g transform="rotate(64 53 50)">
+  <rect x="1" y="26" width="106" height="54" rx="12" fill="#a8480c"/><rect x="0" y="22" width="106" height="54" rx="12" fill="#f47a1c"/><g clip-path="url(#tesm)"><path d="M62 18h50v62H44z" fill="${O}"/><path d="M82 18h10L74 80H64z" fill="#ffc07a"/></g>
+  ${st('M5 38v-4q0-7 7-7.500h8','#fff',2.600,'opacity=".8"')}${st('M56 20.500h12M74 20.500h7','#a8480c',3)}
+  <circle cx="29" cy="50" r="23" fill="#b34f0e"/><circle cx="29" cy="48.500" r="22.500" fill="${N}"/><circle cx="29" cy="48.500" r="20" fill="none" stroke="#7d8be0" stroke-width="1.500"/>
+  ${lens(22,40,8.500)}${lens(22,58,8)}${lens(39,49,7.500)}<circle cx="35" cy="35" r="3" fill="${Y}"/>${st('M35 62.500h3','#7d8be0',2)}
+  ${st('M96 41v16','#a8480c',2.600)}${st('M91 45v8','#a8480c',2.200)}${st('M103.500 34v30','#ffd9ae',1.800)}
+  <g class="teflash vb" ${o(35,35)} opacity="0">${range(8,i=>`<path d="M35 24V${i%2?16:11}" transform="rotate(${i*45} 35 35)" stroke="#fff" stroke-width="3.400" stroke-linecap="round"/>`)}<circle cx="35" cy="35" r="7.500" fill="#fff"/><circle cx="35" cy="35" r="4" fill="${Y}"/></g></g>`},
+'Social media'(){
+  return `<defs><clipPath id="teso"><rect x="9" y="9" width="58" height="49" rx="3"/></clipPath></defs><g transform="rotate(-7 40 45)">
+  <rect x="5" y="5" width="70" height="82" rx="6" fill="${N}"/><rect x="2" y="2" width="72" height="82" rx="6" fill="${K}"/><rect x="9" y="9" width="58" height="49" rx="3" fill="${Y}"/>
+  <g clip-path="url(#teso)"><path d="M5 48q14-14 26-4t18-8 22 6v22H5z" fill="${G}"/><path d="M5 56q22-10 40-3t26-4v14H5z" fill="${DG}"/><path d="M17 26q0-13 13-13t13 13q0 8-9 15h-8q-9-7-9-15z" fill="#8a4fd0"/><path d="M26 41q-5-14 4-28 9 14 4 28z" fill="#ff9ec4"/>${st('M27 41l1 5M33 41l-1 5',B,1.500)}<rect x="26.500" y="45.500" width="7" height="5" rx="1.500" fill="${B}"/>${st('M54 20q2-4 5-1 4 0 3 3h-10q-1-2 2-2z','#fff',2.200)}</g>
+  ${st('M12 67h22M12 75h13',N,3)}</g>
+  <path d="M42 48h47q12 0 12 12v16q0 12-12 12H64L50 101l1-13h-9Q31 88 31 76V60q0-12 11-12z" fill="#a81f17"/><path d="M42 45h45q12 0 12 12v16q0 12-12 12H64L51 97l1-12H42Q30 85 30 73V57q0-12 12-12z" fill="${R}"/>${st('M35 62v-4q0-8 8-8h8','#ffb09c',2.800)}
+  <g class="tebeat vb" ${o(65,66)}>${heart(65,67,1.500,'#fff')}${st('M53 61q0-5 4.500-6','#ffc2c9',2.400)}</g>
+  <g class="tefloat" opacity="0">${heart(82,38,.55,R)}</g><g class="tefloat" style="animation-delay:-1.200s" opacity="0">${heart(92,40,.4,'#d42a6a')}</g>`},
+'Web development'(){
+  return `<defs><clipPath id="tewc"><path d="M-5 9h110v95H-5z"/></clipPath><clipPath id="tewh"><rect x="-2" y="88" width="104" height="12" rx="3"/></clipPath></defs>
+  <rect x="4" y="9" width="96" height="86" rx="9" fill="#0f1748"/><rect x="1" y="6" width="98" height="86" rx="9" fill="${N}"/><path d="M6 24h88v64H6z" fill="${K}"/>
+  <circle cx="10" cy="15" r="3" fill="${C}"/><circle cx="19" cy="15" r="3" fill="${Y}"/><rect x="27" y="10.500" width="28" height="9" rx="4.500" fill="${K}"/>${st('M32 15h12',C,2.200)}${st('M88 12.500h5M88 17.500h5','#7d8be0',2)}
+  <rect x="10" y="28" width="22" height="13" rx="2.500" fill="#8a4fd0"/>${st('M14 34.500h9','#fff',2.200)}${st('M12 49h18M12 56h14M12 63h18M12 70h10','#c9a27a',2.600)}<rect x="11" y="76" width="18" height="8" rx="4" fill="${G}"/>
+  <rect x="39" y="56" width="50" height="28" rx="3" fill="#ffe3b0" stroke="#d9921a" stroke-width="2" stroke-dasharray="4 4"/>
+  <g clip-path="url(#tewc)"><g class="tecrane">${st('M64-14V20',ink,2.600)}<rect x="59" y="18" width="10" height="8" rx="2.500" fill="${R}"/>${st('M64 26v2q4 1 3 4t-5 1',R,2.800)}${st('M64 32L45 41M64 32l19 9',ink,2)}
+  <rect x="39" y="40" width="50" height="28" rx="3" fill="#b52e1a"/><rect x="39" y="39" width="50" height="26" rx="3" fill="${C}"/><circle cx="76" cy="47" r="4" fill="${Y}"/><path d="M43 61l11-13 8 9 5-5 9 9z" fill="${K}" stroke="${K}" stroke-width="1.500" stroke-linejoin="round"/></g></g>
+  <rect x="52" y="0" width="24" height="10" rx="3" fill="${Y}"/><circle cx="58" cy="5" r="1.800" fill="${ink}"/><circle cx="70" cy="5" r="1.800" fill="${ink}"/>
+  <path d="M10 98h7v6h-7zM83 98h7v6h-7z" fill="${ink}"/><rect x="-2" y="88" width="104" height="12" rx="3" fill="${Y}"/><g clip-path="url(#tewh)"><path d="${range(7,i=>`M${2+i*16} 104l10-20`)}" stroke="${ink}" stroke-width="6.500"/></g>`}
+}
+const place={"Android": "translate(69.5 33.9) scale(0.903)", "Apple and the Mac": "translate(72.4 35.1) scale(0.874)", "Artificial intelligence": "translate(84.9 51.4) scale(0.731)", "Computers and the internet": "translate(88.6 58.0) scale(0.694)", "Cybersecurity": "translate(77.5 36.0) scale(0.865)", "Electric cars": "translate(55.9 23.9) scale(1.011)", "Gadgets and devices": "translate(79.7 51.3) scale(0.739)", "Google": "translate(55.9 22.0) scale(0.963)", "Inventions": "translate(75.9 35.1) scale(0.882)", "iPhone": "translate(73.2 29.4) scale(0.903)", "Microsoft and Windows": "translate(90.7 58.0) scale(0.673)", "Programming": "translate(79.5 48.2) scale(0.720)", "Smartphones": "translate(76.8 40.8) scale(0.804)", "Social media": "translate(67.1 38.7) scale(0.891)", "Web development": "translate(71.4 37.7) scale(0.841)"}
+const box={"Android": [2, -11, 96, 113], "Apple and the Mac": [2, 1, 96, 103], "Artificial intelligence": [0, 9, 100, 93], "Computers and the internet": [4, 0, 96, 98], "Cybersecurity": [7, 0, 86, 104], "Electric cars": [-1, 12, 102, 89], "Gadgets and devices": [-6, 9, 112, 92], "Google": [-2, 8, 108, 100], "Inventions": [8, 1, 85, 102], "iPhone": [11, -6, 83, 113], "Microsoft and Windows": [-1, 0, 101, 101], "Programming": [-9, -17, 118, 125], "Smartphones": [5, -6, 96, 112], "Social media": [-2, -3, 104, 101], "Web development": [-4, -2, 107, 107]}
+const tiles=[['Android','#9ccdf0',0,'android'],['Apple and the Mac','#9ccdf0',0,'apple-mac'],['Artificial intelligence','#9ccdf0',0,'artificial-intelligence'],['Computers and the internet','#9ccdf0',0,'tech-history'],['Cybersecurity','#9ccdf0',0,'cybersecurity'],['Electric cars','#9ccdf0',0,'elon-tesla-ev'],['Gadgets and devices','#9ccdf0',0,'gadgets'],['Google','#9ccdf0',0,'google'],['Inventions','#9ccdf0',0,'inventions'],['iPhone','#9ccdf0',0,'iphone'],['Microsoft and Windows','#9ccdf0',0,'microsoft'],['Programming','#9ccdf0',0,'programming'],['Smartphones','#9ccdf0',0,'smartphones'],['Social media','#9ccdf0',0,'social-media'],['Web development','#9ccdf0',0,'web-development']]
+document.getElementById('defs').innerHTML=[3,11,23].map((seed,n)=>`<filter id="cr${n}" x="-8%" y="-8%" width="116%" height="116%">
+  <feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.500" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="${seed+1}" result="g"/><feDisplacementMap in="d" in2="g" scale="1" xChannelSelector="G" yChannelSelector="R" result="e"/>
+  <feTurbulence type="fractalNoise" baseFrequency=".5 .8" numOctaves="2" seed="${seed+2}"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 10 -7.300" result="h"/>
+  <feComposite in="e" in2="h" operator="out"/></filter>`).join('')
+document.getElementById('grid').innerHTML=tiles.map(([name,bg,light])=>`<div class="t" style="--bg:${bg};--fg:${light?'#fff':'#1b1420'}"><b>${name}</b><svg viewBox="0 0 160 124" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="${name}"><g class="boil" filter="url(#cr0)"><g transform="${place[name]||'translate(-13 -3)'}">${art[name]()}</g></g></svg></div>`).join('')
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.t').forEach(card=>{
+  let timer,n=0;const g=card.querySelector('.boil')
+  card.addEventListener('pointerenter',()=>timer=setInterval(()=>{n=(n+1)%3;g.setAttribute('filter',`url(#cr${n})`)},210))
+  card.addEventListener('pointerleave',()=>{clearInterval(timer);g.setAttribute('filter','url(#cr0)')})
+})
+</script>
+</html>

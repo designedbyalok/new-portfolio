@@ -246,7 +246,6 @@ private struct QuestionView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let state: MatchState
     var scoresInIsland = false
-    @State private var tray = false
     private var answered: Bool { state.phase == .reveal || state.answered == true || game.pending != nil }
 
     var body: some View {
@@ -255,44 +254,21 @@ private struct QuestionView: View {
                 if !scoresInIsland { Scoreboard(state: state) }
                 HStack(spacing: 14) {
                     ScoreRail(score: state.players[state.me].score, best: state.best, avatar: state.avatar(state.me))
-                    VStack(spacing: 12) {
-                        QuestionStage(question: q, caption: "Question \(state.turn + 1) of \(state.size)", quiz: catalog.quiz(q.topic),
-                                      double: state.scored && state.turn == state.size - 1,
-                                      enabled: state.phase == .play, chosen: chosen,
-                                      reveal: state.phase == .reveal ? state.results.last?.key : nil,
-                                      theirs: state.phase == .reveal ? state.results.last?.pick(state.opponent) : nil,
-                                      mascots: (state.avatar(state.me), state.avatar(state.opponent))) { game.submit($0) }
-                            .id(state.turn)
-                            .transition(.question(reduceMotion))
-                        HStack(spacing: 0) {
-                            Color.clear.frame(width: 44, height: 44)
-                            Feedback(state: state).frame(maxWidth: .infinity, minHeight: 36)
-                            Button { FX.play(.tap); tray.toggle() } label: {
-                                Image(systemName: tray ? "xmark" : "face.smiling").font(.title3.weight(.semibold)).foregroundStyle(.arena)
-                                    .frame(width: 44, height: 44).background(.arena.opacity(0.16), in: .circle).contentShape(.circle)
-                            }
-                            .buttonStyle(PressScale())
-                            .accessibilityLabel(tray ? "Close reactions" : "Reactions")
-                            .opacity(answered ? 1 : 0).disabled(!answered)
-                        }
-                        .overlay(alignment: .bottomTrailing) {
-                            if tray && answered {
-                                ReactionTray { tray = false }
-                                    .offset(y: -52)
-                                    .transition(.scale(scale: 0.8, anchor: .bottomTrailing).combined(with: .opacity))
-                            }
-                        }
-                        .zIndex(1)
-                        .animation(.app(reduceMotion), value: tray)
-                        .animation(.app(reduceMotion), value: answered)
-                    }
+                    QuestionStage(question: q, caption: "Question \(state.turn + 1) of \(state.size)", quiz: catalog.quiz(q.topic),
+                                  double: state.scored && state.turn == state.size - 1,
+                                  enabled: state.phase == .play, chosen: chosen,
+                                  reveal: state.phase == .reveal ? state.results.last?.key : nil,
+                                  theirs: state.phase == .reveal ? state.results.last?.pick(state.opponent) : nil,
+                                  mascots: (state.avatar(state.me), state.avatar(state.opponent)),
+                                  note: AnyView(NoteRow(answered: answered) { Feedback(state: state) })) { game.submit($0) }
+                        .id(state.turn)
+                        .transition(.question(reduceMotion))
                     ScoreRail(score: state.players[state.opponent].score, best: state.best, avatar: state.avatar(state.opponent))
                 }
                 .padding(.horizontal, -8)
             }
             .padding(.bottom, Theme.xs)
             .animation(.app(reduceMotion), value: state.turn)
-            .onChange(of: state.turn) { tray = false }
             .overlay(alignment: .topLeading) { FlashBubble(flash: game.flashes[state.me]).offset(y: scoresInIsland ? -4 : 44) }
             .overlay(alignment: .topTrailing) { FlashBubble(flash: game.flashes[state.opponent], trailing: true).offset(y: scoresInIsland ? -4 : 44) }
         }
@@ -304,6 +280,37 @@ private struct QuestionView: View {
         if let p = game.pending { return p }
         if state.phase == .reveal, let pick = state.results.last?.pick(state.me) { return Answer(pick) }
         return nil
+    }
+}
+
+/// The verdict in the middle, and the reactions button beside it once you have answered.
+struct NoteRow<Verdict: View>: View {
+    let answered: Bool
+    @ViewBuilder var verdict: Verdict
+    @State private var tray = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        HStack(spacing: 0) {
+            Color.clear.frame(width: 44, height: 44)
+            verdict.frame(maxWidth: .infinity)
+            Button { FX.play(.tap); tray.toggle() } label: {
+                Image(systemName: tray ? "xmark" : "face.smiling").font(.title3.weight(.semibold)).foregroundStyle(.arena)
+                    .frame(width: 44, height: 44).background(.arena.opacity(0.16), in: .circle).contentShape(.circle)
+            }
+            .buttonStyle(PressScale())
+            .accessibilityLabel(tray ? "Close reactions" : "Reactions")
+            .opacity(answered ? 1 : 0).disabled(!answered)
+        }
+        .overlay(alignment: .bottomTrailing) {
+            if tray && answered {
+                ReactionTray { tray = false }
+                    .offset(y: -52)
+                    .transition(.scale(scale: 0.8, anchor: .bottomTrailing).combined(with: .opacity))
+            }
+        }
+        .animation(.app(reduceMotion), value: tray)
+        .animation(.app(reduceMotion), value: answered)
     }
 }
 
@@ -333,6 +340,8 @@ struct QuestionStage: View {
     var mascots: (mine: Int, theirs: Int)? = nil
     /// Everyone in a party, for showing who picked what after the reveal.
     var crowd: [Picker] = []
+    /// The verdict line. It sits above the answers, so they stay at the very bottom, under your thumb.
+    var note: AnyView?
     let submit: (Answer) -> Void
 
     var body: some View {
@@ -352,7 +361,7 @@ struct QuestionStage: View {
             }
             if question.kind != .truefalse {
                 Text(question.prompt)
-                    .font((question.image == nil && question.kind == .choice ? Font.title : .title2).weight(.heavy))
+                    .font((question.image == nil && question.kind != .order ? Font.title : .title2).weight(.heavy))
                     .multilineTextAlignment(.center)
                     .minimumScaleFactor(0.6)
                     .layoutPriority(1)
@@ -364,10 +373,12 @@ struct QuestionStage: View {
                 QuestionImage(path: image, alt: question.alt, maxWidth: 300).frame(maxWidth: .infinity)
                 Spacer(minLength: 0)
             } else if art, let quiz {
-                TileArt(name: quiz.id).frame(maxWidth: .infinity, maxHeight: 190).frame(maxHeight: .infinity)
-            } else if question.kind == .order {
+                TileArt(name: quiz.id, whole: true).frame(maxWidth: .infinity, maxHeight: 190).frame(maxHeight: .infinity)
+            } else if question.kind == .truefalse {
                 Spacer(minLength: 0)
             }
+            // Always in the layout, so nothing moves when the verdict arrives.
+            if let note { note.frame(maxWidth: .infinity).frame(height: 44).zIndex(1) }
             QuestionInput(question: question, enabled: enabled, chosen: chosen, reveal: reveal, theirs: theirs, mascots: mascots, crowd: crowd, submit: submit)
         }
         .frame(maxWidth: .infinity)
@@ -375,7 +386,7 @@ struct QuestionStage: View {
     }
 
     /// Only a choice leaves room for the topic's illustration.
-    private var art: Bool { question.image != nil || question.kind == .choice && quiz.map { tileImage($0.id) != nil } == true }
+    private var art: Bool { question.image != nil || question.kind == .choice && quiz.map { tileImage($0.id) != nil || posterImage($0.id) != nil } == true }
     private var hint: (text: String, icon: String, color: Color)? {
         switch question.kind {
         case .choice: return nil
@@ -559,25 +570,43 @@ struct Earnings: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("You earned \(record.xp) XP and got \(record.correct) of \(size) right")
             if let days = record.days, days > 1 { DailyRun(days: days) }
-            if let shield = record.shield { ShieldNote(saved: shield == "saved") }
-            if let goals = record.goals, !goals.isEmpty { GoalNote(goals: goals) }
-            NewItems(items: record.items ?? [])
-            let won = (record.awards ?? []).compactMap { AwardInfo($0, profile: profile, catalog: catalog) }.prefix(4)
-            if !won.isEmpty {
-                HStack(alignment: .top, spacing: 8) {
-                    ForEach(won) { award in
-                        VStack(spacing: 8) {
-                            MedalView(look: award.look, tone: award.color).frame(width: 74)
-                            Text(award.name).font(.system(size: 14, weight: .bold)).multilineTextAlignment(.center).lineLimit(2)
+            ExtrasView(extras: Extras(items: record.items ?? [], goals: record.goals ?? [], awards: record.awards ?? [], shield: record.shield))
+        }
+    }
+}
+
+/// Anything special a game brought: a shield, goals finished, something new to wear, and medals.
+struct ExtrasView: View {
+    @Environment(CatalogStore.self) private var catalog
+    @Environment(ProfileStore.self) private var profile
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let extras: Extras
+    @State private var landed = false
+
+    var body: some View {
+        let won = extras.awards.compactMap { AwardInfo($0, profile: profile, catalog: catalog) }.prefix(4)
+        if extras.shield != nil || !extras.goals.isEmpty || !extras.items.isEmpty || !won.isEmpty {
+            VStack(spacing: 12) {
+                if let shield = extras.shield { ShieldNote(saved: shield == "saved") }
+                if !extras.goals.isEmpty { GoalNote(goals: extras.goals) }
+                NewItems(items: extras.items)
+                if !won.isEmpty {
+                    HStack(alignment: .top, spacing: 8) {
+                        ForEach(won) { award in
+                            VStack(spacing: 8) {
+                                MedalView(look: award.look, tone: award.color).frame(width: 74)
+                                Text(award.name).font(.system(size: 14, weight: .bold)).multilineTextAlignment(.center).lineLimit(2)
+                            }
+                            .frame(maxWidth: 110)
+                            .scaleEffect(landed || reduceMotion ? 1 : 0.3)
+                            .accessibilityElement(children: .combine)
+                            .accessibilityLabel("New award: \(award.name)")
                         }
-                        .frame(maxWidth: 110)
-                        .scaleEffect(landed ? 1 : 0.3)
-                        .accessibilityElement(children: .combine)
-                        .accessibilityLabel("New award: \(award.name)")
                     }
+                    .padding(.top, 4)
                 }
-                .padding(.top, 4)
             }
+            .onAppear { withAnimation(.spring(duration: 0.6, bounce: 0.5).delay(0.4)) { landed = true } }
         }
     }
 }
@@ -594,7 +623,7 @@ struct Recap: View {
                 let right = round.isCorrect(round.pick(me))
                 HStack(alignment: .firstTextBaseline, spacing: 12) {
                     Image(systemName: right ? "checkmark.circle.fill" : "xmark.circle.fill")
-                        .foregroundStyle(right ? Theme.win : Theme.loss)
+                        .foregroundStyle(right ? Theme.winFill : Theme.lossFill)
                         .accessibilityLabel(right ? "Correct" : "Missed")
                     VStack(alignment: .leading, spacing: 2) {
                         Text(round.prompt).font(.subheadline).foregroundStyle(.secondary)

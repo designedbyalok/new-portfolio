@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quizdash crayons: Politics batch</title>
+<style>
+@font-face{font-family:Geist;src:url(geist.woff2) format('woff2');font-weight:100 900}
+*{box-sizing:border-box}
+body{margin:0;padding:34px clamp(16px,5vw,84px) 80px;background:#fff;color:#16141a;font:16px/1.4 Geist,system-ui,sans-serif}
+h1{font-size:44px;letter-spacing:-1.6px;margin:0 0 14px;font-weight:800}
+.search{display:flex;align-items:center;gap:12px;height:44px;border-radius:14px;background:#f0f0f2;color:#6b6b74;padding:0 16px;margin-bottom:18px;font-size:16px}
+.search svg{width:18px;height:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;max-width:1000px}
+.t{position:relative;overflow:hidden;aspect-ratio:160/124;border-radius:18px;--bg1:var(--bg);background:var(--bg);color:var(--fg);cursor:pointer;transition:transform .15s}
+.t:hover{transform:translateY(-2px)}
+.t b{position:absolute;left:15px;top:12px;font-size:18px;letter-spacing:-.4px;font-weight:750;z-index:1}
+.t svg{position:absolute;inset:0;width:100%;height:100%}
+.note{max-width:640px;color:#6b6b74;font-size:14.500px;margin-top:26px}
+.t :is(.bounce,.shade,.wiggle,.press,.nudge,.rumble,.steam,.zap,.lamp,.flap,.twinkle,.grow,.flip,.glint,.pop,.stroke,.bars,.play,.pulse){transform-box:fill-box;transform-origin:center}
+.t .vb.vb{transform-box:view-box}
+.t .bars,.t .pop{opacity:0}
+.t:hover .turn{animation:turn 6s linear infinite}
+.t:hover .fly{animation:spin 9s linear infinite}
+.t:hover .clap{animation:clap 1.8s steps(12) infinite}
+.t:hover .pop{animation:pop 1.8s steps(12) infinite}
+.t:hover .bounce{transform-origin:bottom;animation:bounce 1s steps(12) infinite}
+.t:hover .shade{animation:shade 1s steps(12) infinite}
+.t:hover .disc{animation:spin 2.4s steps(24) infinite}
+.t:hover .arm{animation:arm 4.8s steps(24) infinite}
+.t:hover .ring{animation:spin 16s steps(64) infinite}
+.t:hover .ringr{animation:spin 16s steps(64) infinite reverse}
+.t:hover .atom{animation:spin 7s steps(42) infinite}
+.t:hover .wiggle{transform-origin:bottom;animation:wiggle .5s steps(2) 3}
+.t:hover .bars{animation:bars 3.2s steps(1) infinite}
+.t:hover .play{animation:play 3.2s steps(1) infinite}
+.t:hover .press{animation:press 1.6s steps(8) infinite}
+.t:hover .nudge{animation:nudge 1.6s steps(4) infinite}
+.t:hover .rumble{animation:rumble 1.6s steps(8) infinite}
+.t:hover .steam{animation:steam 2.4s steps(12) infinite}
+.t:hover .lift{animation:lift 2.4s steps(12) infinite}
+.t:hover .zap{animation:zap 1.2s steps(1) infinite}
+.t:hover .lamp{animation:lamp 1.2s steps(6) infinite}
+.t:hover .paint{animation:paint 3s steps(10) infinite}
+.t:hover .stroke{transform-origin:left;animation:stroke 3s steps(10) infinite}
+.t:hover .flap{transform-origin:left;animation:flap .6s steps(3) infinite alternate}
+.t:hover .twinkle{animation:twinkle 1.4s steps(4) infinite alternate}
+.t:hover .grow{transform-origin:bottom;animation:grow 2.4s steps(12) infinite}
+.t:hover .draw{animation:draw 2.4s steps(12) infinite}
+.t:hover .flip{animation:flip 2.4s steps(12) infinite}
+.t:hover .glint{animation:glint 2.2s steps(14) infinite}
+.t:hover .pulse{animation:pulse .9s steps(4) infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes turn{to{transform:translateX(100px)}}
+@keyframes clap{0%,45%,100%{transform:none}55%,70%{transform:rotate(16deg)}}
+@keyframes pop{0%,54%,72%,100%{opacity:0;transform:scale(.6)}56%,68%{opacity:1;transform:scale(1.1)}}
+@keyframes bounce{0%,100%{transform:scale(1.05,.93)}12%{transform:translateY(-4px)}50%{transform:translateY(-18px) scale(.98,1.02)}88%{transform:translateY(-4px)}}
+@keyframes shade{0%,100%{transform:scale(1)}50%{transform:scale(.7)}}
+@keyframes arm{0%,6%{transform:rotate(-13deg)}16%,90%{transform:none}100%{transform:rotate(-13deg)}}
+@keyframes wiggle{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes bars{0%{opacity:1;transform:none}12%{opacity:1;transform:translateX(-6px)}24%{opacity:1;transform:translateX(4px)}36%,100%{opacity:0}}
+@keyframes play{0%,35%{opacity:0}36%,100%{opacity:1}}
+@keyframes press{0%,30%,100%{transform:none}12%{transform:scale(.72)}}
+@keyframes nudge{0%,50%,100%{transform:none}25%{transform:translateX(-1.5px)}75%{transform:translateY(1.5px)}}
+@keyframes rumble{0%,100%{transform:none}25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
+@keyframes steam{0%{transform:translateY(5px);opacity:0}30%{opacity:.85}100%{transform:translateY(-9px);opacity:0}}
+@keyframes lift{0%,100%{transform:none}50%{transform:rotate(-5deg) translateY(-3px)}}
+@keyframes zap{0%,40%,60%{opacity:1}30%,50%{opacity:.25}}
+@keyframes lamp{0%,45%,100%{opacity:.3;transform:scale(.8)}15%{opacity:1;transform:scale(1.4)}}
+@keyframes paint{0%,100%{transform:none}30%{transform:rotate(-6deg)}70%{transform:rotate(7deg)}}
+@keyframes stroke{0%,70%,100%{transform:none}30%{transform:scaleX(.15)}}
+@keyframes flap{to{transform:scaleX(.6) skewY(9deg)}}
+@keyframes twinkle{from{transform:scale(.5)}to{transform:scale(1.15) rotate(20deg)}}
+@keyframes grow{0%{transform:scaleY(.3)}35%,100%{transform:none}}
+@keyframes draw{0%{stroke-dashoffset:90}45%,100%{stroke-dashoffset:0}}
+@keyframes flip{0%,40%,100%{transform:none}55%{transform:scaleX(.1)}70%{transform:none}}
+@keyframes glint{0%,30%{transform:translateX(-44px)}70%,100%{transform:translateX(52px)}}
+@keyframes pulse{to{transform:scale(1.06)}}
+.t :is(.pohold,.pospark,.poflash,.poglow,.poflutter,.poshake){transform-box:fill-box;transform-origin:center}
+.t .pospark,.t .poflash,.t .poglow{opacity:0}
+.t:hover .podrop{animation:podrop 2.6s steps(8) infinite}
+.t:hover .pohold{transform-origin:bottom;animation:pohold 2s steps(4) infinite}
+.t:hover .pogavel{animation:pogavel 1.6s steps(5) infinite}
+.t:hover .pospark{animation:pospark 1.6s steps(2) infinite}
+.t:hover .poflash{animation:poflash 2.4s steps(2) infinite}
+.t:hover .poglow{animation:poglow 3s steps(2) infinite}
+.t:hover .poflutter{transform-origin:left;animation:poflutter .7s steps(4) infinite alternate}
+.t:hover .poshake{animation:poshake .9s steps(3) infinite}
+@keyframes podrop{0%,18%{transform:none;opacity:1}50%{transform:translateY(36px);opacity:1}51%,58%{transform:translateY(-10px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes pohold{0%,100%{transform:none}20%{transform:translateY(-3px) rotate(-5deg)}40%{transform:translateY(-3px) rotate(4deg)}60%{transform:translateY(-3px) rotate(-5deg)}80%{transform:translateY(-1px) rotate(2deg)}}
+@keyframes pogavel{0%,100%{transform:none}30%,40%{transform:rotate(9deg)}50%{transform:none}}
+@keyframes pospark{0%,49%,70%,100%{opacity:0;transform:scale(.6)}52%,62%{opacity:1;transform:scale(1.1)}}
+@keyframes poflash{0%,16%,100%{opacity:0;transform:scale(.4)}8%{opacity:1;transform:scale(1.2)}}
+@keyframes poglow{0%,30%,100%{opacity:0;transform:scale(.8)}8%,20%{opacity:1;transform:scale(1.5)}}
+@keyframes poflutter{to{transform:scaleX(.88) skewY(5deg)}}
+@keyframes poshake{0%,100%{transform:none}25%{transform:translateY(-3px)}50%{transform:translateY(2.5px)}75%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.t *{animation:none!important}}
+</style>
+<h1>Politics batch</h1>
+<div class="grid" id="grid"></div>
+<p class="note">Politics topics, drawn with the crayons skill. Still by default; hover a tile to play its sequence.</p>
+<svg width="0" height="0" style="position:absolute"><defs id="defs"></defs></svg>
+<script>
+const range=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const Y='#f5c234',ink='#1c1a1f',W='#fff'
+const st=(d,c,w,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`
+const star=(x,y,r,c,d=0)=>`<path class="twinkle" style="animation-delay:${d}s" d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}z" fill="${c}" stroke="${c}" stroke-width="1.2" stroke-linejoin="round"/>`
+const flash=(x,y,r,c,d=0)=>`<path class="poflash" style="animation-delay:${d}s" d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}z" fill="${c}" stroke="${c}" stroke-width="1.4" stroke-linejoin="round"/>`
+const art={
+'World politics'(){const b=Y,bd='#d99a1c',lid='#ffe08a',pap='#fff7ea',ln='#c9b99a'
+  return `<defs><clipPath id="pobx"><rect x="96" y="10" width="68" height="70.500"/></clipPath></defs>
+  <path d="M82 88L95 72H161L174 88z" fill="${lid}"/>${st('M100 76h56','#fff3c4',1.600)}${st('M107 80h42','#6b3a22',4.200)}
+  <g clip-path="url(#pobx)"><g class="podrop"><g transform="rotate(-5 128 62)"><rect x="113" y="47" width="30" height="44" rx="2.500" fill="${pap}"/>
+  <rect x="117" y="52" width="8" height="8" rx="1.500" fill="none" stroke="#e03a2a" stroke-width="1.700"/>${st('M119 56l2 2 3-4.500','#e03a2a',1.700)}${st('M128 54h11M128 58h8',ln,1.700)}
+  <rect x="117" y="64" width="8" height="8" rx="1.500" fill="none" stroke="${ln}" stroke-width="1.700"/>${st('M128 66h11M128 70h8',ln,1.700)}</g></g></g>
+  <rect x="82" y="87" width="92" height="48" rx="4" fill="${b}"/><path d="M158 87h12q4 0 4 4v44h-16z" fill="${bd}"/>
+  <rect x="79" y="84" width="98" height="8" rx="3.500" fill="#fff3c4"/>${st('M84 90h88','#e8cf7a',1.400)}
+  ${st('M88 99v22','#fff',2.800,'opacity=".65"')}
+  <rect x="100" y="100" width="46" height="24" rx="3.500" fill="${pap}"/>${st('M107 112l5 5 8-10','#2f9a55',3.200)}${st('M126 107h14M126 112.500h10M126 118h13',ln,1.900)}
+  <circle cx="90" cy="126" r="1.700" fill="#b97f10"/><circle cx="152" cy="126" r="1.700" fill="#b97f10"/><circle cx="168" cy="126" r="1.700" fill="#9a6a0c"/>
+  ${st('M159 94v-6q5-7 10 0v6','#9aa3bd',2.800)}<rect x="155" y="93" width="18" height="14" rx="3.500" fill="#ff6a4d"/>${st('M158 96.500h6','#ffb09c',1.500)}<circle cx="164" cy="100" r="1.900" fill="#4a0b18"/>${st('M164 100v3.500','#4a0b18',1.500)}`},
+'Indian politics'(){const s='#c98a5a',sd='#a86d42',sl='#e2ad80',vi='#4b1d8f'
+  return `<g class="pohold"><rect x="107" y="112" width="36" height="32" fill="${s}"/><path d="M107 112h10v32h-10z" fill="${sd}" opacity=".55"/>
+  <path d="M98 127h54l3 18H95z" fill="#fff7ea"/>${st('M100 132h50','#e6d6b8',1.700)}<circle cx="143" cy="138" r="2.500" fill="${Y}"/>
+  <g transform="rotate(-10 151 104)"><rect x="144" y="88" width="14" height="31" rx="7" fill="${sd}"/>${st('M151 93v8',s,2)}</g>
+  <path d="M97 99q0-13 13-13h29q11 0 11 11v16q0 13-13 13h-25q-15 0-15-15z" fill="${s}"/>
+  <circle cx="105" cy="91" r="7.500" fill="${s}"/><circle cx="115.500" cy="88.500" r="7.500" fill="${s}"/><circle cx="126" cy="89" r="7.500" fill="${s}"/>
+  ${st('M110.500 93v15M121 92v16M131.500 96v12',sd,1.800)}${st('M101 91q4-5 8-1M111.500 88q4-5 8-1M122 88.500q4-5 8-1',sl,1.700)}
+  ${st('M102 118q10 5 24 3',sd,1.700)}
+  <rect x="133" y="48" width="16" height="56" rx="8" fill="${s}"/><path d="M145 56q4 0 4 6v36q0 6-4 6z" fill="${sd}" opacity=".6"/>${st('M136.500 66v10M136.500 88v8',sl,2.200)}
+  ${st('M137 80.500h8.500M137 84h8.500',sd,1.500)}
+  <rect x="136.500" y="51" width="9" height="12.500" rx="4.200" fill="#f8e3cf"/>${st('M139 54v5','#fff',1.400)}
+  ${st('M141.300 50.500q1.600 10-.2 21.500',vi,4)}${st('M103 106q0-7 5-10','#fff',2.400,'opacity=".4"')}</g>`},
+'Indian government and law'(){const w='#d08a4e',wl='#ecb680',wd='#a2622f'
+  return `<ellipse cx="112" cy="124" rx="35" ry="9" fill="${wd}"/><rect x="77" y="115" width="70" height="9" fill="${wd}"/><ellipse cx="112" cy="115" rx="35" ry="9" fill="${w}"/>
+  <ellipse cx="112" cy="115" rx="26" ry="5.800" fill="none" stroke="${wl}" stroke-width="1.700"/>${st('M82 120q12 9 30 10',wl,1.500,'opacity=".6"')}
+  <g class="pospark">${st('M86 103l-7-5M82 112h-9M98 99l-3-8','#fff',2.800)}</g>
+  <g class="pogavel vb" style="transform-origin:186px 95px"><g transform="translate(118 80) rotate(12)">
+  ${st('M12 0H74',w,7)}${st('M16 -1.800H70',wl,1.700)}${st('M40 2.200h30',wd,1.500)}
+  <rect x="-13" y="-25" width="26" height="50" rx="5" fill="${w}"/><path d="M4 -25h4q5 0 5 5v40q0 5-5 5h-4z" fill="${wd}"/>
+  <rect x="-14.500" y="-19" width="29" height="6.500" rx="2" fill="${Y}"/><rect x="-14.500" y="12.500" width="29" height="6.500" rx="2" fill="${Y}"/>${st('M-12 -17h8M-12 14.500h8','#fff3c4',1.400)}
+  <rect x="11" y="-6" width="7" height="12" rx="2.500" fill="${Y}"/>
+  ${st('M-8 -9v18','#fff',2.600,'opacity=".6"')}${st('M-2 -8v6M-2 3v7M1.500 -3v5',wd,1.400)}</g></g>`},
+'Presidents and leaders'(){const c='#fff7ea',cd='#e6d6b8',w='#d08a4e',g='#cfd6e6'
+  return `${[[104,-14,'#ff6a4d'],[119,-5,Y],[136,5,'#3fd0c0'],[151,14,'#ff7eb0']].map(([x,l,col])=>{const hx=x+l*.3;return `${st(`M${x} 80Q${x} 68 ${hx} 64`,g,2.800)}<g transform="rotate(${l} ${hx} 64)"><rect x="${hx-5.500}" y="46" width="11" height="16" rx="5.500" fill="#eef1f8"/>${st(`M${hx-3} 50h6M${hx-3.500} 53.500h7M${hx-3} 57h6`,'#9aa3bd',1.400)}<rect x="${hx-6.500}" y="60" width="13" height="8" rx="2" fill="${col}"/></g>`}).join('')}
+  <path d="M90 78h76l5 11H85z" fill="${w}"/>${st('M95 81.500h34','#ecb680',1.800)}<rect x="85" y="88" width="86" height="5.500" rx="2.500" fill="#a2622f"/>
+  <path d="M95 93h66l-6 46h-54z" fill="${c}"/><path d="M147 93h14l-6 46h-10z" fill="${cd}"/>${st('M103 99h42M104 99l4 34',cd,1.700)}
+  <circle cx="125" cy="115" r="12" fill="${Y}"/><circle cx="125" cy="115" r="8.200" fill="none" stroke="#d99a1c" stroke-width="1.700"/>${st('M120.500 113h9M122 117h6','#b97f10',1.700)}${st('M116 110q2-5 6-6','#fff',2,'opacity=".7"')}
+  ${flash(87,66,6.500,'#fff',0)}${flash(80,107,5.500,Y,.8)}${flash(159,57,5,'#fff',1.500)}`},
+'US presidents'(){const r='#e03a2a',bl='#3d6fd8',gold='#e9b23a',wave=y=>`M88 ${y}q10-5 20 0t20 0 20 0 20 0`
+  return `${st('M86 52V140',gold,4.400)}${st('M85 58V132','#fff3c4',1.400)}
+  ${st('M86 50q-10 9-5 22',Y,1.900)}${st('M81 72v9',Y,4.200)}<circle cx="81" cy="71.500" r="2.800" fill="#fff3c4"/>
+  <defs><clipPath id="pofl"><path d="M88 54q10-5 20 0t20 0 20 0 20 0v52q-10 5-20 0t-20 0-20 0-20 0z"/></clipPath></defs>
+  <g class="poflutter"><g clip-path="url(#pofl)"><rect x="86" y="44" width="84" height="70" fill="${r}"/>${[1,3,5,7,9,11].map(i=>st(wave(56+i*4),'#fff',4,'stroke-linecap="butt"')).join('')}
+  <rect x="86" y="44" width="36" height="38" fill="${bl}"/>${range(5,j=>range(j%2?3:4,i=>`<circle cx="${(j%2?97.500:93.500)+i*8}" cy="${57.500+j*5}" r="1.500" fill="#fff"/>`))}
+  <path d="M108 44h18v70h-18zM148 44h18v70h-18z" fill="#23417f" opacity=".16"/>${st('M168.500 52v56',Y,2.600)}</g></g>
+  <circle cx="86" cy="50" r="5.500" fill="${Y}"/>${st('M83.500 48q1-2 3-2.500','#fff',1.600)}<rect x="82.500" y="54.500" width="7" height="4" rx="1.500" fill="#b97f10"/>`},
+'World leaders'(){const a='#b8733f',ad='#8f5527',al='#d39a68',b='#f6d0ac',bd='#dba77c',sl='#8fb0ff',sr=Y
+  return `<g class="poshake"><g transform="rotate(-4 122 92)">
+  <rect x="68" y="78" width="30" height="28" rx="3" fill="${sl}"/>${st('M72 84h20','#c4d5ff',1.800)}${st('M74 100h18','#6f90e0',1.600)}
+  <rect x="150" y="77" width="34" height="28" rx="3" fill="${sr}"/>${st('M156 83h24','#fff3c4',1.800)}${st('M156 99h22','#d99a1c',1.600)}
+  <rect x="93" y="76" width="10" height="32" rx="3" fill="#fff"/><circle cx="98" cy="101" r="2.300" fill="${Y}"/>
+  <rect x="145" y="75" width="10" height="32" rx="3" fill="#fff"/><circle cx="150" cy="100" r="2.300" fill="#ff6a4d"/>
+  <rect x="101" y="81" width="12" height="22" fill="${a}"/><rect x="136" y="80" width="11" height="22" fill="${b}"/>
+  <rect x="113" y="77" width="33" height="28" rx="11" fill="${b}"/>${st('M139 82q3 2 3 8',bd,1.600)}
+  ${range(3,i=>`<circle cx="${109+i*6.500}" cy="${106.500-i*.3}" r="3.600" fill="${b}"/>`)}${st('M112.300 107v2.500M118.800 107v2.500',bd,1.400)}
+  ${st('M135 80L120 73.500',b,9.500)}${st('M123.500 74.300l-3.500-1.500','#fff',2.600,'opacity=".8"')}
+  <rect x="102" y="79" width="27" height="27" rx="11" fill="${a}"/>
+  ${st('M110 83L124 75',a,9.500)}${st('M121.500 76l2.500-1.400','#f0cfb0',3)}${st('M111 86q5-1 9-5',ad,1.500)}
+  ${range(4,i=>st(`M128 ${84.500+i*6}l10.500 1.800`,a,5.800))}${st(range(3,i=>`M127.500 ${87.500+i*6}l11.500 2`),ad,1.500)}${range(4,i=>st(`M136.500 ${85.500+i*6}l1.800.3`,al,2.600))}
+  ${st('M106 96q0-8 5-10','#fff',2.400,'opacity=".45"')}${st('M110 101q8 3 15 1',ad,1.600)}</g></g>`},
+'World organisations'(){const cx=132,cy=92,rx=50,ry=25,t='#f1f5ff',td='#9db4f0',ch='#ff6a4d',chd='#d94a30'
+  const pos=(a,k)=>[cx+rx*k*Math.cos(a*Math.PI/180),cy+ry*k*Math.sin(a*Math.PI/180)]
+  const F=(bg,inner)=>(x,y)=>`<rect x="${x}" y="${y}" width="14" height="10" rx="1.200" fill="${bg}"/>${inner(x,y)}`
+  const flags=[F('#ff7eb0',(x,y)=>range(3,i=>`<circle cx="${x+3.500+i*3.500}" cy="${y+2.800+i*2.200}" r="1.500" fill="#fff"/>`)),
+   F('#ff6a4d',(x,y)=>`<circle cx="${x+6}" cy="${y+5}" r="2.700" fill="none" stroke="#fff" stroke-width="1.600"/>`),
+   F(Y,(x,y)=>`<path d="M${x+14} ${y}L${x+6.500} ${y+5}L${x+14} ${y+10}z" fill="#2f9a55"/>`),
+   F('#3fd0c0',(x,y)=>`<circle cx="${x+4.500}" cy="${y+5}" r="2" fill="#fff7ea"/><circle cx="${x+9.800}" cy="${y+5}" r="2" fill="#fff7ea"/>`),
+   F('#2f9a55',(x,y)=>st(`M${x+3} ${y+3}l4 4 4-4`,'#fff7ea',1.700)),
+   F('#a6cbff',(x,y)=>`<rect x="${x+4.500}" y="${y+2.500}" width="5" height="5" fill="#ff9a3c"/>`)]
+  const chair=(a,front)=>{const [x,y]=pos(a,1.2);return `<rect x="${x-10}" y="${y-13+(front?4:0)}" width="20" height="22" rx="6.500" fill="${front?chd:ch}"/>${st(`M${x-5} ${y-7+(front?4:0)}h10`,front?'#ff8a70':'#ffb09c',1.800)}`}
+  const seat=(a,i)=>{const [x,y]=pos(a,.73);return `<circle cx="${x-6}" cy="${y+3}" r="2.200" fill="#5f6f9c"/><circle class="poglow" style="animation-delay:${i*.5}s" cx="${x-6}" cy="${y+3}" r="3" fill="#fff36a"/>${st(`M${x} ${y+1}v-17`,'#fff',1.800)}${flags[i](x+.9,y-16.500)}<ellipse cx="${x}" cy="${y+1.200}" rx="2.800" ry="1.400" fill="#5f6f9c"/>`}
+  return `${[210,270,330].map(a=>chair(a,0)).join('')}
+  <ellipse cx="${cx}" cy="${cy+8}" rx="${rx}" ry="${ry}" fill="${td}"/><rect x="${cx-rx}" y="${cy}" width="${rx*2}" height="8" fill="${td}"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${t}"/>
+  <ellipse cx="${cx}" cy="${cy}" rx="${rx*.46}" ry="${ry*.46}" fill="${td}"/><ellipse cx="${cx}" cy="${cy+2.500}" rx="${rx*.46-1.500}" ry="${ry*.46-1.500}" fill="var(--bg1)"/>
+  <ellipse cx="${cx}" cy="${cy}" rx="${rx*.86}" ry="${ry*.86}" fill="none" stroke="#c9d6fb" stroke-width="1.600"/>${st(`M${cx-38} ${cy+21}q18 9 38 10`,'#c9d6fb',1.500)}
+  ${[[270,0],[330,1],[210,5],[30,2],[150,4],[90,3]].map(([a,i])=>seat(a,i)).join('')}
+  ${[30,150,90].map(a=>chair(a,1)).join('')}`}
+}
+const place={'Indian politics':'translate(-40 -15) scale(1.2)','Indian government and law':'translate(-22 -8) scale(1.1)','Presidents and leaders':'translate(-5 1)','US presidents':'translate(-11 -3)','World leaders':'translate(-16 -20) scale(1.1) rotate(-7 122 92)'}
+const box={'World politics':[79,45,98,90],'Indian politics':[95,48,65,97],'Indian government and law':[77,52,117,81],'Presidents and leaders':[85,45,86,94],'US presidents':[78,44,92,98],'World leaders':[67,69,118,45],'World organisations':[70,49,124,86]}
+const tiles=[['World politics','#23417f',1,'world-politics'],['Indian politics','#23417f',1,'indian-politics'],['Indian government and law','#23417f',1,'indian-parliament'],['Presidents and leaders','#23417f',1,'political-leaders'],['US presidents','#23417f',1,'presidents'],['World leaders','#23417f',1,'world-leaders'],['World organisations','#23417f',1,'un-world-orgs']]
+document.getElementById('defs').innerHTML=[3,11,23].map((seed,n)=>`<filter id="cr${n}" x="-8%" y="-8%" width="116%" height="116%">
+  <feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.500" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="${seed+1}" result="g"/><feDisplacementMap in="d" in2="g" scale="1" xChannelSelector="G" yChannelSelector="R" result="e"/>
+  <feTurbulence type="fractalNoise" baseFrequency=".5 .8" numOctaves="2" seed="${seed+2}"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 10 -7.300" result="h"/>
+  <feComposite in="e" in2="h" operator="out"/></filter>`).join('')
+document.getElementById('grid').innerHTML=tiles.map(([name,bg,light])=>`<div class="t" style="--bg:${bg};--fg:${light?'#fff':'#1b1420'}"><b>${name}</b><svg viewBox="0 0 160 124" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="${name}"><g class="boil" filter="url(#cr0)"><g transform="${place[name]||'translate(-13 -3)'}">${art[name]()}</g></g></svg></div>`).join('')
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.t').forEach(card=>{
+  let timer,n=0;const g=card.querySelector('.boil')
+  card.addEventListener('pointerenter',()=>timer=setInterval(()=>{n=(n+1)%3;g.setAttribute('filter',`url(#cr${n})`)},210))
+  card.addEventListener('pointerleave',()=>{clearInterval(timer);g.setAttribute('filter','url(#cr0)')})
+})
+</script>
+</html>

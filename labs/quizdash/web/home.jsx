@@ -2,8 +2,8 @@ import React,{useEffect,useLayoutEffect,useRef,useState} from 'react'
 import {grouped,info,ranked,title,topics,titled} from '../public/lobby.js'
 import {level} from '../public/progress.js'
 import {status,doneToday,dayKey,MAX_SHIELDS,SHIELD_EVERY} from '../public/daily.js'
-import {Symbol,Action,Avatar,Bar,Cover,Drawing,topicURL,familyOf,painted,Reach,Close} from './ui'
-import {topicArt,shape} from './shapes'
+import {Symbol,Action,Avatar,Bar,Cover,Drawing,topicURL,familyOf,painted,Reach,Close,Hills} from './ui'
+import {topicArt,shape,vista} from './shapes'
 import {shelves,arrange} from './shelves'
 import {LiveBird} from './live-bird.jsx'
 import {Goals} from './gift'
@@ -28,7 +28,7 @@ export function picks({profile,quiz,turns,today,likes=[]}) {
   const fresh=(liked.length?liked:starters).filter(id=>!xpOf(profile,id)&&!recent.includes(id)),day=today?Date.parse(today)/86400000:0
   const next=fresh[day%fresh.length]
   const topic=(id,why)=>({key:id,why,name:title(id),press:'Play',action:'play:'+id,family:familyOf(id),art:topicArt(id,familyOf(id))})
-  const own=(key,family,why,name,press,action)=>({key,why,name,press,action,family,art:shape(family)})
+  const own=(key,family,why,name,press,action)=>({key,why,name,press,action,family,art:vista(family)})
   return [
     profile.ready>0&&own('gift','Gift','You finished today’s goals','Your gift','Open','gift'),
     !quiz&&own('daily','Daily','Same questions for everyone','Daily Quiz','Play','daily'),
@@ -99,7 +99,7 @@ export function Home(s) {
       <Action action="tap" className={'key flameKey'+(shielded?' shielded':'')} data-badge={profile.ready||undefined} aria-expanded={week} aria-label={(days?days+'-day streak'+(shielded?', held by a shield':''):'No streak yet')+'. Today’s goals'+(profile.ready?'. A gift is waiting':'')} onClick={()=>{setWeek(!week);feel(week?'cool':'happy')}}><Symbol name={shielded?'Shield':'Flame'} size={24} fill/>{days}</Action>
     </header>
     {week&&<Week profile={profile} social={social}/>}
-    <div className="vista" ref={back} aria-hidden="true" dangerouslySetInnerHTML={{__html:now.art}}/>
+    <div className="vista" ref={back} aria-hidden="true" dangerouslySetInnerHTML={{__html:now.art}}/><Hills/>
     <button type="button" className="nest" data-do="tap" aria-label="Say hi to your bird" onClick={()=>feel(...greetings[hellos.current++%greetings.length])}><LiveBird mood={act.mood} move={act.move} turn={act.n} whole="tall"/></button>
     <div className="ground">
       <div ref={words}><p>{now.why}</p><h1 className={now.name.length>15?'long':undefined}>{now.name}</h1></div>
@@ -136,10 +136,11 @@ function Collection({id,profile}) {
 }
 /** Pictures with the name underneath, in two rows that scroll sideways. */
 const Squares=({ids,profile})=><div className={'squares'+(ids.length<5?' one':'')}>{ids.map(id=><Film key={id} id={id} profile={profile}/>)}</div>
-/** One shelf of a long category. The style changes from shelf to shelf so a page never reads as one long list. */
+/** One shelf of a long category. Every drawn topic is the same card, title inside, so shelves line up; only real posters keep their own shape. */
 function Shelf({head,look,ids,profile}) {
-  return <section><h2>{head}</h2>{look==='squares'?<Squares ids={ids} profile={profile}/>
-    :look==='cards'?<div className="overviews">{ids.map(id=><Collection key={id} id={id} profile={profile}/>)}</div>:<TopicList ids={ids} profile={profile}/>}</section>
+  const posters=look==='list'&&ids.some(id=>info[id].format==='poster')
+  return <section>{head&&<h2>{head}</h2>}{posters?<TopicList ids={ids} profile={profile}/>
+    :<div className="overviews">{ids.map(id=><Collection key={id} id={id} profile={profile}/>)}</div>}</section>
 }
 /** Every shelf with topics on it. What you play most comes first. */
 const shelved=(name,ids,profile)=>arrange(name,ids).map(s=>({...s,ids:mostPlayed(s.ids,profile)}))
@@ -168,7 +169,7 @@ export function Category({profile,name}) {
     <Close back="back"/>
     <main tabIndex="-1">
       <header className="catHead" data-hero={'category:'+name}><div className="column"><h1>{titled(name)}</h1><Drawing html={shape(name)}/></div></header>
-      <div className="column catBody">{list.map(({head,look,ids})=>shelves[name]?<Shelf key={head} head={head} look={look} ids={ids} profile={profile}/>:<section key={head}>{head&&<h2>{head}</h2>}<TopicList ids={ids} profile={profile}/></section>)}
+      <div className="column catBody">{list.map(({head,look='list',ids})=><Shelf key={head} head={head} look={look} ids={ids} profile={profile}/>)}
         {!list.length&&<Empty glyph="Bookmark" title="No saved topics yet">Open a topic, tap the options button and save it.</Empty>}</div>
     </main>
   </div>

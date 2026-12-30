@@ -1,24 +1,35 @@
 import SwiftUI
 
-/// The picture on a card or a topic's page: one of the new illustrations, named `tile-<id>` for a topic
-/// and `tile-category-<name>` for a category. Until one has been exported for it, the slot stays empty
-/// and `otherwise` shows. The old pictures are never used here.
+/// The picture on a card or a topic's page: one of the illustrations, named `tile-<id>` for a topic and
+/// `tile-category-<name>` for a category (made by scripts/tiles.ts). A single show, film or person has its
+/// real poster instead, which fills its card. `otherwise` shows when there is neither.
 struct TileArt<Otherwise: View>: View {
     let name: String
+    /// Shows all of a poster, with rounded corners, where there is room for it.
+    var whole = false
     @ViewBuilder var otherwise: Otherwise
 
     var body: some View {
         if let image = tileImage(name) {
             Image(uiImage: image).resizable().aspectRatio(contentMode: .fit)
+        } else if let poster = posterImage(name) {
+            if whole {
+                Image(uiImage: poster).resizable().aspectRatio(contentMode: .fit).clipShape(.card(26))
+            } else {
+                // Faces and titles sit in the upper part of a poster.
+                Color.clear.overlay(alignment: .top) { Image(uiImage: poster).resizable().scaledToFill() }.clipped()
+            }
         } else {
             otherwise
         }
     }
 }
-/// The new illustration with this name, if it has been exported yet.
-func tileImage(_ name: String) -> UIImage? { Bundled.image(named: "tile-\(name).webp") ?? Bundled.image(named: "tile-\(name).png") }
+/// The illustration with this name.
+func tileImage(_ name: String) -> UIImage? { Bundled.image(named: name == "mixed" ? "tile-ui-mixed.webp" : "tile-\(name).webp") }
+/// The poster of a topic that is one show, film or person.
+func posterImage(_ topic: String) -> UIImage? { Bundled.image(named: "poster-\(topic).jpg") ?? Bundled.image(named: "mix-\(topic).jpg") }
 extension TileArt where Otherwise == EmptyView {
-    init(name: String) { self.init(name: name) { EmptyView() } }
+    init(name: String, whole: Bool = false) { self.init(name: name, whole: whole) { EmptyView() } }
 }
 extension TopicGroup {
     /// The name of this category's illustration.
@@ -147,7 +158,7 @@ struct TopicRows: View {
                                 TileArt(name: quiz.id) {
                                     Text(quiz.title.prefix(1)).font(.system(size: 24, weight: .black)).foregroundStyle(Paint.of(quiz).ink)
                                 }
-                                .padding(6)
+                                .padding(tileImage(quiz.id) == nil ? 0 : 6)
                             }
                             .accessibilityHidden(true)
                             .clipShape(.card(16))
@@ -217,7 +228,7 @@ struct CategoryPage: View {
         .scrollIndicators(.hidden)
         .ignoresSafeArea(edges: .top)
         .background(Theme.background.ignoresSafeArea())
-        .toolbarBackground(.hidden, for: .navigationBar)
+        .colourHeader(dark: paint.dark)
         .navigationBarTitleDisplayMode(.inline)
         .tint(paint.ink)
     }

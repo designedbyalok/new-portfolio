@@ -2,7 +2,7 @@ import React,{useState} from 'react'
 import {title} from '../public/lobby.js'
 import {gifts,looks,pack,parts,unpack} from '../public/looks.js'
 import {goalsToday} from '../public/goals.js'
-import {Symbol,Action,Cover,Drawing,painted} from './ui'
+import {Symbol,Action,Cover,Drawing,painted,backPicture} from './ui'
 import {backdrop,scenery,standing} from './bird-art.js'
 import {shape} from './shapes'
 import {Confetti} from './match'
@@ -45,7 +45,7 @@ export function Gift({avatar,open}) {
   const wait=nextItem(gifts(got.profile))-gifts(got.profile)
   return <div className="gift opened">
     <Confetti/>
-    {item?<div className="stage" style={backdrop(worn)}><Drawing className="behindBird" html={scenery(worn)}/><Drawing className="bust" html={standing(worn)}/></div>:<Cover id={got.topic}/>}
+    {item?<div className="stage" style={backdrop(worn)}><Drawing className="behindBird" html={scenery(worn,backPicture)}/><Drawing className="bust" html={standing(worn)}/></div>:<Cover id={got.topic}/>}
     <h2 role="status">{item?item.name:`+${got.xp} XP`}</h2>
     <p>{item?<>{part==='title'?'A new title to show under your name. ':''}Plus {got.xp} XP in {title(got.topic)}.</>:<>In {title(got.topic)}.{Number.isFinite(wait)&&` ${wait===1?'Your next gift has':`In ${wait} gifts there’s`} something for your bird.`}</>}</p>
     {item?<><Action action={'putOn:'+got.item} className="pill primary">{part==='title'?'Use it':'Wear it'}</Action><Action action="close" className="quietly">Keep it for later</Action></>:<Action action="close" className="pill primary">Done</Action>}

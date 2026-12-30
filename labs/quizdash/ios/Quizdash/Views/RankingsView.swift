@@ -362,8 +362,7 @@ struct PlaceSheet: View {
         .padding(20)
         .task { list = try? await RankingAPI.places() }
         .presentationDetents([.large])
-        .presentationCornerRadius(34)
-        .presentationBackground(Theme.background)
+        .sheetStyle()
     }
 
     private func pick(_ p: Place) {

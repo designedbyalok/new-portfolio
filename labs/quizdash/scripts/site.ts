@@ -70,6 +70,7 @@ function documentHead(title:string,desc:string,url:string) {
   <link rel="preload" as="font" href="/geist.woff2" type="font/woff2" crossorigin>
   <script src="/appearance.js"></script>
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/crayon.css">
   <script type="application/ld+json">${JSON.stringify(data)}</script>`
 }
 const brand=`<a class="brand" href="/"><img src="${asset('art/sunny.webp')}" width="34" height="34" alt="">Quizdash</a>`
@@ -122,6 +123,7 @@ await Bun.write(dir+'/client.js',bundle)
 await writeFile(dir+'/index.html',`${documentHead(gameTitle,description,origin+'/').replace('<html lang="en">',`<html lang="en" data-view="home" data-tint style="${colours}">`)}
   <link rel="stylesheet" href="/game.css">
   <link rel="stylesheet" href="/home.css">
+  <link rel="stylesheet" href="/crayon.css">
   <link rel="stylesheet" href="/edge-to-edge.css">
   <link rel="stylesheet" href="/parked.css">
   <script src="/edge-to-edge.js"></script>

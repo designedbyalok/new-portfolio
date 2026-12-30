@@ -32,10 +32,10 @@ struct FriendsHome: View {
                 Button { FX.play(.open); router.go(.rankings("all")) } label: { TopPlayersCard(board: leaders, failed: leadersFailed) }
                     .buttonStyle(PressScale())
                 HStack(spacing: 12) {
-                    way("Party", "Party", "party.popper.fill") { game.start(.party, topic: "mixed", size: 7, difficulty: "climb") }
-                    way(turns > 0 ? "Your turn" : "Challenge", "Challenges", "paperplane.fill", badge: turns) { router.go(.challenges) }
+                    way("Party", "Party") { game.start(.party, topic: "mixed", size: 7, difficulty: "climb") }
+                    way(turns > 0 ? "Your turn" : "Challenge", "Challenges", badge: turns) { router.go(.challenges) }
                         .accessibilityLabel(turns > 0 ? "Challenges, \(turns) waiting for you" : "Challenge")
-                    way("Join", "Join", "ticket.fill") { joining = true }
+                    way("Join", "Join") { joining = true }
                         .accessibilityLabel("Join with a room code")
                 }
                 people
@@ -62,13 +62,12 @@ struct FriendsHome: View {
         _ = await (list, turns)
     }
 
-    private func way(_ name: String, _ paint: String, _ symbol: String, badge: Int = 0, action: @escaping () -> Void) -> some View {
+    private func way(_ name: String, _ paint: String, badge: Int = 0, action: @escaping () -> Void) -> some View {
         let p = Paint.of(paint)
         return Button { FX.play(.open); action() } label: {
             ZStack(alignment: .bottomTrailing) {
                 p.bg
-                Image(systemName: symbol).font(.system(size: 54, weight: .bold)).foregroundStyle(p.a)
-                    .rotationEffect(.degrees(-8)).offset(x: 6, y: 8).accessibilityHidden(true)
+                TileArt(name: "ui-" + paint.lowercased()).frame(width: 84, height: 84).offset(x: 8, y: 14).accessibilityHidden(true)
                 Text(name).font(.system(size: 17, weight: .heavy)).tracking(-0.3).lineLimit(1).minimumScaleFactor(0.8)
                     .foregroundStyle(p.ink)
                     .padding(.leading, 14).padding(.top, 12)
@@ -311,9 +310,7 @@ private struct AddFriendSheet: View {
             Spacer(minLength: 0)
         }
         .padding(20)
-        .presentationDetents([.medium])
-        .presentationCornerRadius(34)
-        .presentationBackground(Theme.background)
+        .fittedSheet(380)
     }
 
     private func find() {

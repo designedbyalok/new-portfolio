@@ -113,8 +113,8 @@ private struct Stage: View {
                         .transition(.question(reduceMotion))
                 }
             case .finished:
-                if let daily = model.daily, model.isDaily { DailyFinished(summary: daily, items: model.items) }
-                else if let summary = model.summary { Finished(summary: summary, items: model.items) }
+                if let daily = model.daily, model.isDaily { DailyFinished(summary: daily, extras: model.extras) }
+                else if let summary = model.summary { Finished(summary: summary, extras: model.extras) }
             case .failed(let message):
                 ContentUnavailableView(model.isDaily ? "Daily Quiz unavailable" : "Challenge unavailable", systemImage: "exclamationmark.triangle", description: Text(message))
             }
@@ -135,15 +135,15 @@ private struct Intro: View {
         let invited = summary?.you != 0
         VStack(spacing: Theme.l) {
             Spacer()
-            AvatarView(index: (invited ? summary?.creator?.avatar : summary?.me?.avatar) ?? 0, size: 96)
+            AvatarView(index: (invited ? summary?.creator?.avatar : summary?.me?.avatar) ?? 0, size: 116).overlay(Circle().strokeBorder(.white, lineWidth: 5))
             VStack(spacing: Theme.s) {
                 Text(invited ? "\(summary?.creator?.name ?? "A friend") challenged you" : "Your challenge")
-                    .font(.title.weight(.bold))
-                Text("\(catalog.title(model.topic)) · \(model.size) questions")
-                    .font(.subheadline).foregroundStyle(.secondary)
+                    .font(.system(size: 34, weight: .black)).tracking(-1.2)
+                Text("\(catalog.title(model.topic).titleCased) · \(model.size) questions")
+                    .font(.headline)
             }
             Text("You get the same questions. Quicker correct answers score more, and the last one counts double.")
-                .font(.body).foregroundStyle(.secondary)
+                .font(.body).opacity(0.85)
             Spacer()
             switch summary?.state {
             case .join, .play:
@@ -173,18 +173,18 @@ private struct Play: View {
     let question: Question
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Theme.m) {
-            QuestionStage(question: question, caption: "Question \(turn.turn + 1) of \(turn.size)", quiz: catalog.quiz(question.topic), double: turn.turn == turn.size - 1,
-                          enabled: model.stage == .question, chosen: model.picked,
-                          reveal: model.stage == .reveal ? model.answer?.key : nil) { model.submit($0) }
-            Text(feedback.text)
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(feedback.good.map { AnyShapeStyle($0 ? Theme.winFill : Theme.lossFill) } ?? AnyShapeStyle(.arena))
-                .verdict(feedback.good != nil)
-                .frame(maxWidth: .infinity)
-                .frame(height: 36)
-                .padding(.bottom, Theme.s)
-        }
+        QuestionStage(question: question, caption: "Question \(turn.turn + 1) of \(turn.size)", quiz: catalog.quiz(question.topic), double: turn.turn == turn.size - 1,
+                      enabled: model.stage == .question, chosen: model.picked,
+                      reveal: model.stage == .reveal ? model.answer?.key : nil,
+                      note: AnyView(verdict)) { model.submit($0) }
+            .padding(.bottom, Theme.xs)
+    }
+
+    private var verdict: some View {
+        Text(feedback.text)
+            .font(.subheadline.weight(.bold))
+            .foregroundStyle(feedback.good.map { AnyShapeStyle($0 ? Theme.winFill : Theme.lossFill) } ?? AnyShapeStyle(.arena))
+            .verdict(feedback.good != nil)
     }
 
     private var feedback: (text: String, good: Bool?) {
@@ -200,79 +200,107 @@ private struct Finished: View {
     @Environment(CatalogStore.self) private var catalog
     @Environment(\.dismiss) private var dismiss
     let summary: ChallengeSummary
-    let items: [String]
+    let extras: Extras
     #if !APPCLIP
     @State private var shown: Person?
     #endif
 
-    private var headline: String {
-        guard summary.state == .done, let me = summary.me?.score, let them = summary.rival?.score else {
-            return "\(summary.me?.correct ?? 0) of \(summary.size) correct"
-        }
-        return me > them ? "You win" : me < them ? "You lost" : "Draw"
-    }
+    @Environment(ProfileStore.self) private var profile
+    @State private var act = BirdAct(mood: "happy", move: nil)
 
-    private var detail: String {
+    private var over: (mine: Int, theirs: Int)? {
+        guard summary.state == .done, let me = summary.me?.score, let them = summary.rival?.score else { return nil }
+        return (me, them)
+    }
+    private var unsent: Bool { summary.state == .open && summary.mode == "friend" && summary.to == nil }
+    private var headline: String {
+        guard let over else { return "\(summary.me?.score ?? 0) points" }
+        return over.mine > over.theirs ? "You win!" : over.mine < over.theirs ? "You lost" : "It’s a draw"
+    }
+    private var detail: String? {
         switch summary.state {
-        case .done: "\(summary.me?.score ?? 0) – \(summary.rival?.score ?? 0) against \(summary.rival?.name ?? "them")"
-        case .waiting: "Waiting for \(summary.rival?.name ?? "your opponent") to play. The result appears in Challenges."
-        case .open where summary.to != nil: summary.to!.declined ? "\(summary.to!.name) declined this one." : "Sent to \(summary.to!.name). The result appears in Challenges."
-        case .open where summary.mode == "open": "The next player on this topic gets your questions. The result appears in Challenges."
-        default: "Send the link. Your friend gets the same questions and the same time for each."
+        case .done: nil
+        case .waiting: "Waiting for \(summary.rival?.name ?? "your opponent") to play."
+        case .open where summary.to != nil: summary.to!.declined ? "\(summary.to!.name) declined this one." : "Sent to \(summary.to!.name). We’ll show who won in Challenges."
+        case .open where summary.mode == "open": "The next player on this topic gets your questions. We’ll show who won in Challenges."
+        default: "Now send it. Your friend gets the same questions and the same time."
         }
     }
 
     var body: some View {
         ScrollView {
-            VStack(spacing: Theme.l) {
-                VStack(spacing: Theme.s) {
-                    Text(catalog.title(summary.topic)).font(.subheadline.weight(.semibold)).foregroundStyle(.arena)
-                    Text(headline).font(.largeTitle.weight(.heavy))
-                    Text(detail).font(.body).foregroundStyle(.secondary).multilineTextAlignment(.center)
-                    #if !APPCLIP
-                    if let rival = summary.rival, let pid = rival.pid {
-                        Button { shown = Person(pid: pid, name: rival.name, avatar: rival.avatar) } label: {
-                            Label(rival.name, systemImage: "person.fill").font(.subheadline.weight(.bold)).padding(.horizontal, 18).frame(minHeight: 44).contentShape(.capsule)
-                        }
-                        .buttonStyle(PressScale()).glassCapsule(interactive: true).padding(.top, Theme.s)
-                        .sheet(item: $shown) { PlayerSheet(person: $0) }
+            VStack(spacing: 14) {
+                BirdView(look: profile.avatar, act: act, whole: "yes").frame(height: 220).accessibilityHidden(true)
+                Text(headline).font(.system(size: 54, weight: .black)).tracking(-1.8).minimumScaleFactor(0.6).lineLimit(1).accessibilityAddTraits(.isHeader)
+                if let detail { Text(detail).font(.system(size: 17, weight: .semibold)).multilineTextAlignment(.center).frame(maxWidth: 320) }
+                if let over, let rival = summary.rival {
+                    HStack(spacing: 12) {
+                        side(profile.avatar, "You", over.mine, 0.22)
+                        #if APPCLIP
+                        side(rival.avatar, rival.name, over.theirs, 0.11)
+                        #else
+                        Button { if let pid = rival.pid { FX.play(.tap); shown = Person(pid: pid, name: rival.name, avatar: rival.avatar) } } label: { side(rival.avatar, rival.name, over.theirs, 0.11) }
+                            .buttonStyle(PressScale()).disabled(rival.pid == nil)
+                            .sheet(item: $shown) { PlayerSheet(person: $0) }
+                        #endif
                     }
-                    #endif
                 }
-                .padding(.top, Theme.l)
-                NewItems(items: items)
-                if summary.state == .open && summary.mode == "friend" && summary.to == nil {
-                    ShareLink(item: summary.shareURL,
-                              message: Text("I challenge you to \(summary.size) \(catalog.title(summary.topic)) questions on Quizdash. Can you beat me?")) {
-                        Label("Send challenge", systemImage: "paperplane.fill").font(.headline).frame(maxWidth: .infinity, minHeight: 34)
-                    }
-                    .prominentCapsule()
-                }
+                ExtrasView(extras: extras)
                 if let rounds = summary.rounds {
-                    VStack(spacing: 0) {
-                        HStack {
-                            Text("Questions").frame(maxWidth: .infinity, alignment: .leading)
-                            Text("You").frame(width: 52)
-                            Text(summary.rival?.name ?? "Them").lineLimit(1).frame(width: 60)
-                        }
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.secondary)
-                        .padding(.horizontal, Theme.m)
-                        .padding(.bottom, Theme.s)
-                        VStack(spacing: 0) {
-                            ForEach(Array(rounds.enumerated()), id: \.offset) { i, round in
-                                RoundRow(round: round, you: summary.you ?? 0)
-                                if i < rounds.count - 1 { Divider().padding(.leading, Theme.m) }
-                            }
-                        }
-                        .arenaCard(24)
-                    }
+                    if summary.rival == nil { Recap(rounds: rounds, me: summary.you ?? 0) } else { against(rounds) }
                 }
-                SecondaryButton(title: "Done") { dismiss() }.padding(.bottom, Theme.m)
             }
+            .padding(.bottom, Theme.m)
         }
         .scrollIndicators(.hidden)
-        .overlay { if headline == "You win" { Confetti().ignoresSafeArea() } }
+        .floatingBar {
+            Group {
+                if unsent {
+                    ShareLink(item: summary.shareURL,
+                              message: Text("I challenge you to \(summary.size) \(catalog.title(summary.topic)) questions on Quizdash. Can you beat me?")) {
+                        Label("Send challenge", systemImage: "paperplane.fill")
+                    }
+                    .prominentCapsule()
+                } else { PrimaryButton(title: "Done") { FX.play(.tap); dismiss() } }
+            }
+            .padding(.bottom, Theme.xs)
+        }
+        .overlay { if let over, over.mine > over.theirs { Confetti().ignoresSafeArea() } }
+        .onAppear {
+            act = over.map { $0.mine > $0.theirs ? BirdAct(turn: 1, mood: "happy", move: "dance") : $0.mine < $0.theirs ? BirdAct(turn: 1, mood: "sad", move: nil) : BirdAct(turn: 1, mood: "wry", move: nil) }
+                ?? BirdAct(turn: 1, mood: "happy", move: "wave")
+        }
+    }
+
+    private func side(_ avatar: Int, _ name: String, _ score: Int, _ wash: Double) -> some View {
+        HStack(spacing: 10) {
+            AvatarView(index: avatar, size: 44)
+            VStack(alignment: .leading, spacing: 0) {
+                Text(name).font(.system(size: 14.5, weight: .bold)).lineLimit(1).opacity(0.85)
+                Text("\(score)").font(.system(size: 30, weight: .black)).tracking(-1).monospacedDigit()
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(10).background(.arena.opacity(wash), in: .card(22)).contentShape(.card(22))
+        .accessibilityElement(children: .combine)
+    }
+
+    /// Every question, yours beside theirs.
+    private func against(_ rounds: [Round]) -> some View {
+        VStack(spacing: 0) {
+            HStack {
+                Text("Questions").frame(maxWidth: .infinity, alignment: .leading)
+                Text("You").frame(width: 52)
+                Text(summary.rival?.name ?? "Them").lineLimit(1).frame(width: 60)
+            }
+            .font(.footnote.weight(.bold)).foregroundStyle(.secondary)
+            .padding(.horizontal, Theme.m).padding(.top, 14).padding(.bottom, 4)
+            ForEach(Array(rounds.enumerated()), id: \.offset) { i, round in
+                RoundRow(round: round, you: summary.you ?? 0)
+                if i < rounds.count - 1 { Divider().padding(.leading, Theme.m) }
+            }
+        }
+        .arenaCard(26)
     }
 }
 

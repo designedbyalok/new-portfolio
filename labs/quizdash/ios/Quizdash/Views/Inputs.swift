@@ -98,9 +98,9 @@ struct TrueFalseInput: View {
 
     private var card: some View {
         let stamp: (text: String, color: Color)? = {
-            if let reveal { return reveal == 0 ? ("TRUE", Theme.win) : ("FALSE", Theme.loss) }
-            if let chosen { return chosen == 0 ? ("TRUE", Theme.win) : ("FALSE", Theme.loss) }
-            if let leaning { return leaning == 0 ? ("TRUE", Theme.win) : ("FALSE", Theme.loss) }
+            if let reveal { return reveal == 0 ? ("TRUE", Theme.winFill) : ("FALSE", Theme.lossFill) }
+            if let chosen { return chosen == 0 ? ("TRUE", Theme.winFill) : ("FALSE", Theme.lossFill) }
+            if let leaning { return leaning == 0 ? ("TRUE", Theme.winFill) : ("FALSE", Theme.lossFill) }
             return nil
         }()
         return Text(prompt)
@@ -108,7 +108,7 @@ struct TrueFalseInput: View {
 
             .multilineTextAlignment(.center)
             .padding(Theme.l)
-            .frame(maxWidth: .infinity, minHeight: 230, maxHeight: 440)
+            .frame(maxWidth: .infinity, minHeight: 210, maxHeight: 400)
             .foregroundStyle(Color(hex: "#15141a"))
             .background(.white, in: .card(32))
             .environment(\.colorScheme, .light)
@@ -125,12 +125,12 @@ struct TrueFalseInput: View {
                         .transition(.scale.combined(with: .opacity))
                 }
             }
-            .overlay {
+            .overlay(alignment: .bottom) {
                 if let reveal, let chosen {
                     Image(systemName: reveal == chosen ? "checkmark.circle.fill" : "xmark.circle.fill")
                         .font(.system(size: 44))
-                        .foregroundStyle(.white, reveal == chosen ? Theme.win : Theme.loss)
-                        .offset(y: 70)
+                        .foregroundStyle(.white, reveal == chosen ? Theme.winFill : Theme.lossFill)
+                        .padding(.bottom, 22)
                         .transition(.scale.combined(with: .opacity))
                 }
             }
@@ -154,7 +154,9 @@ struct TrueFalseInput: View {
     }
 
     private func verdictButton(index: Int, title: String, icon: String) -> some View {
-        let picked = chosen == index, color = index == 0 ? Theme.winFill : Theme.lossFill
+        // Before the verdict each button keeps its colour. After it, green marks the truth and red a wrong pick.
+        let mine = chosen == index, truth = reveal == index, picked = mine || truth
+        let color = reveal == nil ? (index == 0 ? Theme.winFill : Theme.lossFill) : truth ? Theme.winFill : Theme.lossFill
         return Button { choose(index) } label: {
             Label(title, systemImage: icon)
                 .font(.headline)
@@ -162,7 +164,7 @@ struct TrueFalseInput: View {
                 .frame(maxWidth: .infinity, minHeight: 58)
                 .contentShape(.card(20))
         }
-        .buttonStyle(AnswerPress(fill: picked ? color : .white, edge: arena?.edge ?? .black.opacity(0.25), down: chosen != nil || reveal != nil))
+        .buttonStyle(AnswerPress(fill: picked ? color : .white, edge: arena?.edge ?? .black.opacity(0.25), down: chosen != nil || reveal != nil, ring: reveal != nil && picked))
         .disabled(!enabled)
         .opacity(chosen != nil && !picked ? 0.5 : 1)
     }
@@ -216,8 +218,8 @@ struct EstimateInput: View {
                     Spacer()
                     Text(formatNumber(high, unit: question.unit))
                 }
-                .font(.caption.weight(.semibold).monospacedDigit())
-                .foregroundStyle(.secondary)
+                .font(.subheadline.weight(.bold).monospacedDigit())
+                .opacity(0.85)
                 .padding(.horizontal, Theme.s)
                 Button(chosen == nil ? "Lock in" : "Locked in") { submit(.value(shown)) }
                     .buttonStyle(GlowButtonStyle())
@@ -264,12 +266,12 @@ private struct RevealScale: View {
                     Capsule().fill(Color.primary.opacity(0.1)).frame(height: 10)
                     if let theirs { marker(color: Color(uiColor: .secondaryLabel), label: "Them").position(x: x(theirs), y: mid) }
                     if let mine { marker(color: Color(hex: "#7a3be8"), label: "You").position(x: x(mine), y: mid) }
-                    marker(color: Theme.win, label: "Answer", big: true).position(x: x(answer), y: mid)
+                    marker(color: Theme.winFill, label: "Answer", big: true).position(x: x(answer), y: mid)
                 }
             }
             .frame(height: 60)
             .padding(.horizontal, Theme.l)
-            Text("Answer: \(formatNumber(answer, unit: unit))\(mine.map { " · You were \(formatNumber(abs($0 - answer), unit: unit)) off" } ?? "")")
+            Text("Answer: \(formatNumber(answer, unit: unit))\(mine.map { $0 == answer ? ". Spot on!" : " · You were \(formatNumber(abs($0 - answer), unit: unit)) off" } ?? "")")
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.secondary)
         }
@@ -318,7 +320,7 @@ struct OrderInput: View {
                     .opacity(canReset ? 1 : 0)
                     .disabled(!canReset)
             }
-            .font(.footnote.weight(.semibold)).foregroundStyle(.secondary)
+            .font(.subheadline.weight(.bold)).opacity(0.85)
             ForEach(rows, id: \.self) { i in
                 row(i)
             }
@@ -326,7 +328,7 @@ struct OrderInput: View {
                 Label(labels.last ?? "Last", systemImage: "arrow.down")
                 Spacer()
             }
-            .font(.footnote.weight(.semibold)).foregroundStyle(.secondary)
+            .font(.subheadline.weight(.bold)).opacity(0.85)
             // Kept in the layout after the reveal (just hidden) so the rows don't shift.
             Button(chosen == nil ? "Lock in order" : "Locked in") { submit(.order(sequence)) }
                 .buttonStyle(GlowButtonStyle())
@@ -346,7 +348,7 @@ struct OrderInput: View {
         let rank = current.firstIndex(of: i)
         let position = rows.firstIndex(of: i) ?? 0
         let right = reveal != nil && rank == position
-        let tint: Color? = reveal == nil ? (rank != nil ? Color(hex: "#15141a") : nil) : (right ? Theme.win : Theme.loss)
+        let tint: Color? = reveal == nil ? (rank != nil ? Color(hex: "#15141a") : nil) : (right ? Theme.winFill : Theme.lossFill)
         return Button {
             guard enabled, reveal == nil else { return }
             if let rank { sequence.remove(at: rank) } else { sequence.append(i) }
@@ -370,7 +372,7 @@ struct OrderInput: View {
                             .font(.caption.weight(.semibold)).foregroundStyle(.secondary)
                     }
                     Image(systemName: right ? "checkmark.circle.fill" : "xmark.circle.fill")
-                        .foregroundStyle(right ? Theme.win : Theme.loss)
+                        .foregroundStyle(right ? Theme.winFill : Theme.lossFill)
                 }
             }
             .padding(.horizontal, Theme.m)

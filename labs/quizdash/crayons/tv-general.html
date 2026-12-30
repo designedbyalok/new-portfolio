@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quizdash tiles: TV general batch</title>
+<style>
+@font-face{font-family:Geist;src:url(geist.woff2) format('woff2');font-weight:100 900}
+*{box-sizing:border-box}
+body{margin:0;padding:34px clamp(16px,5vw,84px) 80px;background:#fff;color:#16141a;font:16px/1.4 Geist,system-ui,sans-serif}
+h1{font-size:44px;letter-spacing:-1.6px;margin:0 0 14px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;max-width:1000px}
+.t{position:relative;overflow:hidden;aspect-ratio:160/124;border-radius:18px;--bg1:var(--bg);background:var(--bg);color:var(--fg);cursor:pointer;transition:transform .15s}
+.t:hover{transform:translateY(-2px)}
+.t b{position:absolute;left:15px;top:12px;font-size:18px;letter-spacing:-.4px;font-weight:750;z-index:1}
+.t svg{position:absolute;inset:0;width:100%;height:100%}
+.note{max-width:640px;color:#6b6b74;font-size:14.500px;margin-top:26px}
+.t :is(.bounce,.shade,.wiggle,.press,.nudge,.rumble,.steam,.zap,.lamp,.flap,.twinkle,.grow,.flip,.glint,.pop,.stroke,.bars,.play,.pulse,.spring){transform-box:fill-box;transform-origin:center}
+.t .vb.vb{transform-box:view-box}
+.t .bars,.t .pop{opacity:0}
+.t:hover .turn{animation:turn 6s linear infinite}
+.t:hover .fly{animation:spin 9s linear infinite}
+.t:hover .clap{animation:clap 1.8s steps(12) infinite}
+.t:hover .pop{animation:pop 1.8s steps(12) infinite}
+.t:hover .bounce{transform-origin:bottom;animation:bounce 1s steps(12) infinite}
+.t:hover .shade{animation:shade 1s steps(12) infinite}
+.t:hover .disc{animation:spin 2.4s steps(24) infinite}
+.t:hover .arm{animation:arm 4.8s steps(24) infinite}
+.t:hover .ring{animation:spin 16s steps(64) infinite}
+.t:hover .ringr{animation:spin 16s steps(64) infinite reverse}
+.t:hover .atom{animation:spin 7s steps(42) infinite}
+.t:hover .wiggle{transform-origin:bottom;animation:wiggle .5s steps(2) 3}
+.t:hover .bars{animation:bars 3.2s steps(1) infinite}
+.t:hover .play{animation:play 3.2s steps(1) infinite}
+.t:hover .press{animation:press 1.6s steps(8) infinite}
+.t:hover .nudge{animation:nudge 1.6s steps(4) infinite}
+.t:hover .rumble{animation:rumble 1.6s steps(8) infinite}
+.t:hover .steam{animation:steam 2.4s steps(12) infinite}
+.t:hover .lift{animation:lift 2.4s steps(12) infinite}
+.t:hover .zap{animation:zap 1.2s steps(1) infinite}
+.t:hover .lamp{animation:lamp 1.2s steps(6) infinite}
+.t:hover .paint{animation:paint 3s steps(10) infinite}
+.t:hover .stroke{transform-origin:left;animation:stroke 3s steps(10) infinite}
+.t:hover .flap{transform-origin:left;animation:flap .6s steps(3) infinite alternate}
+.t:hover .twinkle{animation:twinkle 1.4s steps(4) infinite alternate}
+.t:hover .grow{transform-origin:bottom;animation:grow 2.4s steps(12) infinite}
+.t:hover .draw{animation:draw 2.4s steps(12) infinite}
+.t:hover .flip{animation:flip 2.4s steps(12) infinite}
+.t:hover .glint{animation:glint 2.2s steps(14) infinite}
+.t:hover .pulse{animation:pulse .9s steps(4) infinite alternate}
+.t .pow{opacity:0}
+.t:hover .sketch{animation:sketch 3s steps(6) infinite}
+.t:hover .pencil{animation:pencil 3s steps(6) infinite}
+.t:hover .punch{animation:punch 1.8s steps(2) infinite}
+.t:hover .spring{transform-origin:bottom;animation:spring 1.8s steps(2) infinite}
+.t:hover .pow{animation:pow 1.8s steps(1) infinite}
+.t:hover .rays{animation:spin 8s steps(64) infinite}
+.t:hover .lensmove{animation:lensmove 3.2s steps(8) infinite}
+.t:hover .lensprint{animation:lensprint 3.2s steps(8) infinite}
+.t:hover .rain{animation:rain 1.2s steps(6) infinite}
+.t:hover .rew{animation:spin 2.4s steps(24) infinite reverse}
+@keyframes sketch{0%,60%,100%{stroke-dashoffset:0}2%,12%{stroke-dashoffset:60}36%{stroke-dashoffset:30}}
+@keyframes pencil{0%,60%,100%{transform:none}12%{transform:translate(-50px,0)}36%{transform:translate(-25px,4px)}}
+@keyframes punch{0%,30%,82%,100%{transform:none}40%{transform:translateY(5px)}50%{transform:translateY(-17px)}60%{transform:translateY(-10px)}70%{transform:translateY(-15px)}}
+@keyframes spring{0%,30%,82%,100%{transform:none}40%{transform:scaleY(.81)}50%{transform:scaleY(1.63)}60%{transform:scaleY(1.37)}70%{transform:scaleY(1.56)}}
+@keyframes pow{0%,49%,62%,100%{opacity:0}50%,61%{opacity:1}}
+@keyframes lensmove{0%,100%{transform:none}35%{transform:translate(-14px,8px)}70%{transform:translate(-4px,-6px)}}
+@keyframes lensprint{0%,100%{transform:none}35%{transform:translate(25.2px,-14.4px)}70%{transform:translate(7.2px,10.8px)}}
+@keyframes rain{0%,100%{transform:none;opacity:1}60%{transform:translate(-5px,13px);opacity:0}61%{transform:translate(5px,-13px);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes turn{to{transform:translateX(100px)}}
+@keyframes clap{0%,45%,100%{transform:none}55%,70%{transform:rotate(16deg)}}
+@keyframes pop{0%,54%,72%,100%{opacity:0;transform:scale(.6)}56%,68%{opacity:1;transform:scale(1.1)}}
+@keyframes bounce{0%,100%{transform:scale(1.05,.93)}12%{transform:translateY(-4px)}50%{transform:translateY(-18px) scale(.98,1.02)}88%{transform:translateY(-4px)}}
+@keyframes shade{0%,100%{transform:scale(1)}50%{transform:scale(.7)}}
+@keyframes arm{0%,6%{transform:rotate(-13deg)}16%,90%{transform:none}100%{transform:rotate(-13deg)}}
+@keyframes wiggle{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@keyframes bars{0%{opacity:1;transform:none}12%{opacity:1;transform:translateX(-6px)}24%{opacity:1;transform:translateX(4px)}36%,100%{opacity:0}}
+@keyframes play{0%,35%{opacity:0}36%,100%{opacity:1}}
+@keyframes press{0%,30%,100%{transform:none}12%{transform:scale(.72)}}
+@keyframes nudge{0%,50%,100%{transform:none}25%{transform:translateX(-1.5px)}75%{transform:translateY(1.5px)}}
+@keyframes rumble{0%,100%{transform:none}25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
+@keyframes steam{0%{transform:translateY(5px);opacity:0}30%{opacity:.85}100%{transform:translateY(-9px);opacity:0}}
+@keyframes lift{0%,100%{transform:none}50%{transform:rotate(-5deg) translateY(-3px)}}
+@keyframes zap{0%,40%,60%{opacity:1}30%,50%{opacity:.25}}
+@keyframes lamp{0%,45%,100%{opacity:.3;transform:scale(.8)}15%{opacity:1;transform:scale(1.4)}}
+@keyframes paint{0%,100%{transform:none}30%{transform:rotate(-6deg)}70%{transform:rotate(7deg)}}
+@keyframes stroke{0%,70%,100%{transform:none}30%{transform:scaleX(.15)}}
+@keyframes flap{to{transform:scaleX(.6) skewY(9deg)}}
+@keyframes twinkle{from{transform:scale(.5)}to{transform:scale(1.15) rotate(20deg)}}
+@keyframes grow{0%{transform:scaleY(.3)}35%,100%{transform:none}}
+@keyframes draw{0%{stroke-dashoffset:90}45%,100%{stroke-dashoffset:0}}
+@keyframes flip{0%,40%,100%{transform:none}55%{transform:scaleX(.1)}70%{transform:none}}
+@keyframes glint{0%,30%{transform:translateX(-44px)}70%,100%{transform:translateX(52px)}}
+@keyframes pulse{to{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.t *{animation:none!important}}
+</style>
+<h1>TV general batch</h1>
+<div class="grid" id="grid"></div>
+<p class="note">TV general topics batch for the crayons skill. Still by default; hover a tile to play its sequence.</p>
+<svg width="0" height="0" style="position:absolute"><defs id="defs"></defs></svg>
+<script>
+const range=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const Y='#f5c234',ink='#1c1a1f',W='#fff'
+const st=(d,c,w,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`
+const star=(x,y,r,c,d=0)=>`<path class="twinkle" style="animation-delay:${d}s" d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}z" fill="${c}" stroke="${c}" stroke-width="1.2" stroke-linejoin="round"/>`
+const art={
+Anime(){const pk='#ff9ec4',bl='#9fd0f0'
+  return `<g transform="rotate(-7 126 94)">
+  <rect x="76" y="56" width="106" height="84" rx="9" fill="#f2a65a"/>${st('M80 78h5M80 118h6M174 72h5M173 126h6M90 60h6','#d98a3e',1.600)}${st('M82 66q1-5 6-5','#ffd0a0',2.400)}
+  <rect x="87" y="66" width="84" height="72" rx="3" fill="#ffd3a0" transform="rotate(4 128 100)"/><rect x="87" y="66" width="84" height="72" rx="3" fill="#ffe6c2" transform="rotate(-3 128 100)"/>
+  <rect x="86" y="67" width="84" height="72" rx="3" fill="#fffaf0"/>
+  <rect x="100" y="61" width="56" height="10" rx="3.500" fill="#4aa8f0"/><circle cx="128" cy="66" r="2.800" fill="${Y}"/><rect x="106" y="64.300" width="8" height="3.400" rx="1.700" fill="${Y}"/><rect x="142" y="64.300" width="8" height="3.400" rx="1.700" fill="${Y}"/>
+  ${st('M124 77v46M101 100h46',bl,1.400,'stroke-dasharray="3 3.500"')}<circle cx="124" cy="100" r="22" fill="none" stroke="${bl}" stroke-width="1.400" stroke-dasharray="3 3.500"/>
+  ${range(5,i=>`<g transform="rotate(${i*72} 124 100)"><ellipse cx="124" cy="88" rx="8" ry="11.500" fill="${i%2?'#ffb8d4':pk}"/>${st('M124 78.500v4.500','#f06aa0',1.500)}${st('M124 90v4','#f06aa0',1.300)}</g>`)}
+  <circle cx="124" cy="100" r="5.200" fill="${Y}"/>${range(5,i=>`<circle cx="124" cy="92.500" r="1.300" fill="#e03a2a" transform="rotate(${i*72+36} 124 100)"/>`)}
+  ${st('M92 74h10v7H92z','#f06aa0',1.400)}${st('M156 76h8M158 80h6',bl,1.500)}
+  ${st('M98 127q25 9 50 0','#1b2468',2.600,'class="sketch" stroke-dasharray="60"')}
+  <g class="pencil"><path d="M148 127l2.400-12.700 7.200 4.400z" fill="#ffd9a0" stroke="#ffd9a0" stroke-width="1.500" stroke-linejoin="round"/><circle cx="148.800" cy="125.300" r="1.700" fill="${ink}"/>
+  <path d="M154 116.500L175 83" stroke="${Y}" stroke-width="8.500"/>${st('M157.200 115.500L176.500 85','#e0a21c',1.600)}${st('M152.500 111.500L171 82','#ffe38a',1.600)}
+  <path d="M175 83l2.400-3.800" stroke="#cfd6e0" stroke-width="8.500"/>${st('M177.800 78.500l.8-1.300','#ff7eb0',8.500)}</g></g>`},
+Cartoons(){const tl='#3fd0c0',td='#1f8f84',rd='#e03a2a'
+  return `<g transform="rotate(8 126 112)">
+  <path d="M96 102L74 93l4-10 24 8z" fill="${Y}" stroke="${Y}" stroke-width="2" stroke-linejoin="round"/>${st('M79 88l18 7','#e0a21c',1.600)}
+  <path d="M93 102l9-10h48l9 10z" fill="${td}"/>
+  <g class="spring">${st('M116 99l20-4.500-20-4.500 20-4.500-20-4.500 20-4.500-20-4.500','#e3e6ee',3.200)}</g>
+  <g class="punch"><rect x="113" y="60" width="26" height="12" rx="4" fill="#fff7ea"/>${st('M118 66h16',rd,1.700,'stroke-dasharray=".1 4"')}
+  <ellipse cx="107" cy="50" rx="7.500" ry="11" transform="rotate(-14 107 50)" fill="#c42a1e"/>
+  <path d="M112 62Q104 30 126 28Q149 29 144 52Q142 62 137 62z" fill="${rd}"/>${st('M117 39q4-6 11-6','#fff',3,'opacity=".7"')}${st('M137 40q3 8 0 17','#b02318',1.800)}${st('M112 46q3 5 2 12','#b02318',1.600)}</g>
+  <g class="pow">${st('M104 18l-6-8M126 13V3M148 18l6-8',Y,3)}</g>
+  <rect x="94" y="102" width="64" height="42" fill="${tl}"/><rect x="149" y="102" width="9" height="42" fill="${td}"/><rect x="120" y="102" width="12" height="42" fill="${Y}"/>${st('M123 108v30','#ffe38a',1.600)}
+  ${[[104,114,'#ff6a4d'],[110,130,'#fff7ea'],[141,115,'#fff7ea'],[139,131,'#ff6a4d']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="3.400" fill="${c}"/>`).join('')}
+  <rect x="90" y="98" width="72" height="8" rx="3.500" fill="#8aeadd"/>${st('M95 101h20','#fff',1.800,'opacity=".7"')}</g>`},
+'Cartoons Indian kids love'(){const cx=131,cy=93,o='#ff9a3c'
+  const pt=(a,r)=>`${(cx+r*Math.cos(a*Math.PI/180)).toFixed(1)} ${(cy+r*Math.sin(a*Math.PI/180)).toFixed(1)}`
+  const starD='M'+range(10,i=>`${i?'L':''}${pt(i*36-90,i%2?7.5:16)}`)+'z'
+  return `<defs><clipPath id="kci"><rect x="93" y="71" width="76" height="44" rx="11"/></clipPath></defs>
+  ${st('M112 64q0-12 19-12t19 12',o,4.600)}
+  <rect x="96" y="130" width="13" height="10" rx="3" fill="${o}"/><rect x="153" y="130" width="13" height="10" rx="3" fill="${o}"/>
+  <rect x="84" y="62" width="94" height="72" rx="15" fill="${Y}"/><path d="M84 117h94v2q0 15-15 15H99q-15 0-15-15z" fill="#f2a91c"/>${st('M90 76q1-7 8-8','#fff',2.600,'opacity=".7"')}
+  <rect x="89" y="67" width="84" height="52" rx="14" fill="#fff7ea"/><rect x="93" y="71" width="76" height="44" rx="11" fill="#4aa8f0"/>
+  <g clip-path="url(#kci)"><g class="rays vb" style="transform-origin:${cx}px ${cy}px">${range(8,i=>`<path d="M${cx} ${cy}L${pt(i*45,56)}L${pt(i*45+22.5,56)}z" fill="#9bd4ff"/>`)}</g>
+  <circle cx="${cx}" cy="${cy}" r="22" fill="#fff7ea"/><circle cx="${cx}" cy="${cy}" r="22" fill="none" stroke="${Y}" stroke-width="2.400" stroke-dasharray=".1 6.800" stroke-linecap="round"/></g>
+  <g class="pulse"><path d="${starD}" fill="#ff6a4d" stroke="#ff6a4d" stroke-width="3.400" stroke-linejoin="round"/>${st(`M${cx-6} ${cy-3}q2-4 6-5`,'#fff',2.200,'opacity=".75"')}</g>
+  ${st('M99 81q2-5 8-6','#fff',2.600,'opacity=".75"')}
+  ${range(4,i=>`<circle cx="${96+i*6}" cy="126" r="1.700" fill="#a86a08"/>`)}
+  ${[['#e03a2a',140],['#fff7ea',152],['#3fd0c0',164]].map(([c,x])=>`<circle cx="${x}" cy="126" r="4.200" fill="${c}"/>`).join('')}`},
+'Crime and thriller TV'(){const nv='#1b2468',px=106,py=112,lx=128,ly=97
+  const print=w=>st(range(5,i=>{const r=4+i*4.6;return `M${px-r} ${py+10-i*1.5}v-5a${r} ${(r*1.12).toFixed(1)} 0 0 1 ${2*r} 0v5`})+`M${px} ${py+9}v-7`,nv,w)
+  return `<defs><clipPath id="crl"><circle cx="${lx}" cy="${ly}" r="25"/></clipPath></defs>
+  <g transform="rotate(-6 110 100)"><rect x="76" y="64" width="66" height="74" rx="5" fill="#fff7ea"/><path d="M76 76v-7q0-5 5-5h56q5 0 5 5v7z" fill="#ff6a4d"/>${st('M82 70h22','#fff',2.200)}<circle cx="134" cy="70" r="2.400" fill="${Y}"/>
+  ${st('M82 82h16M82 87h10','#e6cfa8',1.800)}<rect x="118" y="80" width="18" height="9" rx="2" fill="none" stroke="#e03a2a" stroke-width="1.600"/>${st('M122 84.500h10','#e03a2a',1.500)}${print(2.200)}</g>
+  <g class="lensmove">${st(`M${lx+18} ${ly+18}L${lx+45} ${ly+45}`,'#6b3a22',9.500)}${st(`M${lx+26} ${ly+24}l17 17`,'#8a5232',2)}${st(`M${lx+18} ${ly+18}l4 4`,'#e3e6ee',9.500)}
+  <circle cx="${lx}" cy="${ly}" r="25" fill="#e9f6ff"/><g clip-path="url(#crl)"><g class="lensprint"><g transform="translate(${lx} ${ly}) scale(1.8) translate(${-lx} ${-ly})"><g transform="rotate(-6 110 100)">${print(2.200)}</g></g></g></g>
+  <circle cx="${lx}" cy="${ly}" r="25" fill="none" stroke="${Y}" stroke-width="5.500"/><circle cx="${lx}" cy="${ly}" r="28" fill="none" stroke="#e0a21c" stroke-width="1.500"/>${st(`M${lx-16} ${ly-8}q4-9 13-11`,'#fff',3.200,'opacity=".85"')}</g>`},
+'Indian shows'(){const cx=112,cy=98,hx=143,hy=67,o='#ff9a3c',rot=`transform="rotate(45 ${cx} ${cy})"`
+  return `<rect x="72" y="128" width="108" height="16" rx="2" fill="${o}"/>${st('M74 128h104','#ffc58a',2.600)}${st('M88 135v6M120 135v6M152 135v6M74 135h104','#d9742a',1.600)}
+  ${st('M110 110L104 128','#cfd6e0',7)}<rect x="93" y="123" width="24" height="7" rx="2.500" fill="#8f93a3"/><circle cx="98" cy="126.500" r="1.400" fill="#fff"/><circle cx="112" cy="126.500" r="1.400" fill="#fff"/>
+  <ellipse cx="${cx-5}" cy="${cy+5}" rx="38" ry="25" transform="rotate(45 ${cx-5} ${cy+5})" fill="#d9b88a"/>
+  <ellipse cx="${cx}" cy="${cy}" rx="38" ry="25" ${rot} fill="#fff7ea"/><ellipse cx="${cx+3}" cy="${cy+1}" rx="29" ry="17" transform="rotate(45 ${cx+3} ${cy+1})" fill="#ffe6c2"/>
+  <ellipse cx="${cx}" cy="${cy}" rx="19" ry="11" ${rot} fill="none" stroke="#ecc592" stroke-width="1.600"/>
+  <ellipse cx="${cx}" cy="${cy}" rx="38" ry="25" ${rot} fill="none" stroke="${o}" stroke-width="3.200"/>
+  ${range(8,i=>`<circle cx="${cx+33*Math.cos(i*Math.PI/4+.4)}" cy="${cy+20.5*Math.sin(i*Math.PI/4+.4)}" r="1.300" fill="#d9742a" ${rot}/>`)}
+  ${st('M92 76q8-9 20-9','#fff',3,'opacity=".8"')}
+  ${st(`M139 125L${hx} ${hy}M85 71L${hx} ${hy}`,'#e3e6ee',2.800)}<circle cx="${cx}" cy="${cy}" r="3.200" fill="#8f93a3"/>
+  <g transform="rotate(45 ${hx} ${hy})"><rect x="${hx-6}" y="${hy-9}" width="12" height="18" rx="4" fill="${o}"/><rect x="${hx-7.500}" y="${hy+5}" width="15" height="6" rx="3" fill="${Y}"/>${st(`M${hx-2} ${hy-5}v6`,'#ffc58a',1.600)}</g>
+  ${[30,21,12].map((r,i)=>st(`M${(hx+.174*r).toFixed(1)} ${(hy-.985*r).toFixed(1)}A${r} ${r} 0 0 1 ${(hx+.985*r).toFixed(1)} ${(hy-.174*r).toFixed(1)}`,Y,3,`class="lamp" style="animation-delay:${i*.18}s"`)).join('')}`},
+'K-dramas'(){const d='#e0a21c',br='#6b3a22'
+  return `${[[122,26],[142,16],[158,34],[174,22],[176,54],[183,82]].map(([x,y],i)=>st(`M${x} ${y}l-3 8`,'#bfe3ff',2.600,`class="rain" style="animation-delay:${(i%3)*.2}s"`)).join('')}
+  <g transform="rotate(-10 124 92)">${st('M124 60v62q0 9 8 9t8-8',br,4.400)}${st('M124 100v20','#8a5232',1.500)}
+  <path d="M76 99Q80 52 124 50Q168 52 172 99q-12-10-24 0-12-10-24 0-12-10-24 0-12-10-24 0z" fill="${Y}"/>
+  <path d="M124 50Q104 62 100 99q12-10 24 0z" fill="#ffe38a"/><path d="M124 50Q168 52 172 99q-12-10-24 0Q144 62 124 50z" fill="#ffe38a"/>
+  ${st('M124 50Q104 62 100 99M124 51v48M124 50Q144 62 148 99',d,1.800)}${st('M78 96q11-8 21 1M101 97q11-8 22 0M125 97q11-8 22 0M149 97q11-9 21-1',d,1.600)}
+  ${st('M86 82q5-18 24-25','#fff',3.200,'opacity=".7"')}
+  ${st('M124 50v-8',br,3.600)}<circle cx="124" cy="49" r="4" fill="#ff6a4d"/>
+  ${[76,100,124,148,172].map(x=>`<circle cx="${x}" cy="100" r="2" fill="#ff6a4d"/>`).join('')}</g>`},
+'Sitcom classics'(){const rd='#e03a2a',L=(x,d)=>d.replace(/X/g,x)
+  const bulbs=[...range(8,i=>`${89+i*11.2},62 `).trim().split(' '),'172,75','172,88','172,101',...range(8,i=>`${167.4-i*11.2},114 `).trim().split(' '),'84,101','84,88','84,75']
+  const lt=x=>[`M${x} 77v22h10`,`M${x} 99l5-22 5 22M${x+2.2} 91h5.600`,`M${x} 77v15q0 7 5 7t5-7V77`,`M${x+10} 81q-1-4-5-4-5 0-5 11t5 11q5 0 5-8h-4`,`M${x} 77v22M${x+10} 77v22M${x} 88h10`]
+  return `<g transform="rotate(-5 128 90)">${st('M128 120v24','#e3e6ee',6)}<rect x="116" y="119" width="24" height="7" rx="3" fill="#8f93a3"/>
+  <rect x="78" y="56" width="100" height="64" rx="10" fill="${rd}"/>${st('M86 117h84','#b02318',2.400)}
+  <rect x="90" y="68" width="76" height="40" rx="5" fill="#fff7ea"/>${st('M94 104h68','#f2dfc0',2)}
+  <g class="zap">${range(5,i=>st(lt(95+i*14.2)[i],i%2?'#ff6a4d':rd,3.400))}</g>
+  ${bulbs.map((p,i)=>{const [x,y]=p.split(',');return `<circle cx="${x}" cy="${y}" r="3.700" fill="#b02318"/><circle class="lamp" style="animation-delay:${(i*.054).toFixed(2)}s" cx="${x}" cy="${y}" r="3" fill="${Y}"/>`}).join('')}
+  ${st('M92 72q1-2 4-2','#fff',1.800)}</g>`},
+'TV rewind'(){const b='#4aa8f0',bd='#2f7fc0',nv='#1b2468'
+  const reel=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#8a5232"/><circle cx="${x}" cy="${y}" r="${r-2.5}" fill="none" stroke="#6b3a22" stroke-width="1.400"/><g class="rew vb" style="transform-origin:${x}px ${y}px"><circle cx="${x}" cy="${y}" r="7.600" fill="#fff7ea"/>${range(3,i=>`<rect x="${x-1.7}" y="${y-7.6}" width="3.400" height="5" rx="1" fill="${nv}" transform="rotate(${i*120} ${x} ${y})"/>`)}<circle cx="${x}" cy="${y}" r="1.900" fill="${nv}"/></g>`
+  return `<defs><clipPath id="tvr1"><rect x="92" y="96" width="72" height="27" rx="6"/></clipPath><clipPath id="tvr2"><rect x="86" y="67" width="84" height="23" rx="4"/></clipPath></defs>
+  <g transform="rotate(-8 128 96)"><rect x="76" y="60" width="104" height="74" rx="7" fill="${b}"/><rect x="76" y="126" width="104" height="8" fill="${bd}"/>${st('M81 70q1-5 6-5','#cfeaff',2.400)}
+  <rect x="86" y="67" width="84" height="23" rx="4" fill="#fff7ea"/><g clip-path="url(#tvr2)"><rect x="86" y="82.500" width="84" height="2.800" fill="#e03a2a"/><rect x="86" y="85.300" width="84" height="2.600" fill="#ff9a3c"/><rect x="86" y="87.900" width="84" height="2.600" fill="${Y}"/></g>
+  <path d="M103 70.500l-8 5 8 5zM114 70.500l-8 5 8 5z" fill="#e03a2a" stroke="#e03a2a" stroke-width="1.600" stroke-linejoin="round"/>${st('M122 73h42M122 78h28','#e6cfa8',1.800)}
+  <rect x="92" y="96" width="72" height="27" rx="6" fill="${nv}"/><g clip-path="url(#tvr1)">${reel(109,109.500,14.500)}${reel(147,109.500,9)}${st('M123.500 109.500h14.500','#8a5232',2)}${st('M97 101q2-3 6-3','#fff',2,'opacity=".6"')}</g>
+  <rect x="92" y="96" width="72" height="27" rx="6" fill="none" stroke="${bd}" stroke-width="2"/>
+  ${[[82,119],[174,119],[174,66]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="${bd}"/>`).join('')}<rect x="120" y="126" width="16" height="5" rx="2" fill="${nv}"/>${st('M84 98v14M172 98v14',bd,1.800)}</g>`}
+}
+const place={Anime:'translate(-4 -4) scale(.88)',Cartoons:'translate(16 10) scale(.85)','Cartoons Indian kids love':'translate(8 10) scale(.85)','Crime and thriller TV':'translate(-16 -5) scale(.95)','Indian shows':'translate(-15 -13)','K-dramas':'translate(-13 -9)','Sitcom classics':'translate(-15 -8)','TV rewind':'translate(-8 -6) scale(.93)'}
+const box={Anime:[72,49,116,97],Cartoons:[77,28,87,120],'Cartoons Indian kids love':[84,50,94,90],'Crime and thriller TV':[72,61,106,86],'Indian shows':[72,36,108,108],'K-dramas':[76,15,109,119],'Sitcom classics':[75,52,107,94],'TV rewind':[71,53,113,88]}
+const tiles=[['Anime','#8f2b74',1,'anime'],['Cartoons','#8f2b74',1,'cartoons'],['Cartoons Indian kids love','#8f2b74',1,'kids-cartoons-india'],['Crime and thriller TV','#8f2b74',1,'sherlock-crime-tv'],['Indian shows','#8f2b74',1,'indian-shows'],['K-dramas','#8f2b74',1,'k-dramas'],['Sitcom classics','#8f2b74',1,'sitcoms'],['TV rewind','#8f2b74',1,'tv-rewind']]
+document.getElementById('defs').innerHTML=[3,11,23].map((seed,n)=>`<filter id="cr${n}" x="-8%" y="-8%" width="116%" height="116%">
+  <feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.500" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="${seed+1}" result="g"/><feDisplacementMap in="d" in2="g" scale="1" xChannelSelector="G" yChannelSelector="R" result="e"/>
+  <feTurbulence type="fractalNoise" baseFrequency=".5 .8" numOctaves="2" seed="${seed+2}"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 10 -7.300" result="h"/>
+  <feComposite in="e" in2="h" operator="out"/></filter>`).join('')
+document.getElementById('grid').innerHTML=tiles.map(([name,bg,light])=>`<div class="t" style="--bg:${bg};--fg:${light?'#fff':'#1b1420'}"><b>${name}</b><svg viewBox="0 0 160 124" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="${name}"><g class="boil" filter="url(#cr0)"><g transform="${place[name]||'translate(-13 -3)'}">${art[name]()}</g></g></svg></div>`).join('')
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.t').forEach(card=>{
+  let timer,n=0;const g=card.querySelector('.boil')
+  card.addEventListener('pointerenter',()=>timer=setInterval(()=>{n=(n+1)%3;g.setAttribute('filter',`url(#cr${n})`)},210))
+  card.addEventListener('pointerleave',()=>{clearInterval(timer);g.setAttribute('filter','url(#cr0)')})
+})
+</script>
+</html>

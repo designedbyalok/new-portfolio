@@ -115,15 +115,15 @@ private struct PartyLobby: View {
 
     private func person(_ i: Int) -> some View {
         let p = state.players[i]
-        return HStack(spacing: 10) {
-            AvatarView(index: p.avatar, size: 40)
+        return HStack(spacing: teams ? 7 : 10) {
+            AvatarView(index: p.avatar, size: teams ? 34 : 40)
             VStack(alignment: .leading, spacing: 0) {
-                Text(state.shownName(i)).font(teams ? .subheadline.weight(.bold) : .headline).lineLimit(1)
+                Text(state.shownName(i)).font(teams ? .footnote.weight(.bold) : .headline).lineLimit(teams ? 2 : 1).minimumScaleFactor(0.85)
                 if p.away || i == state.host { Text(p.away ? "Away" : "Host").font(.caption.weight(.medium)) } else { TitleText(avatar: p.avatar).font(.caption.weight(.medium)) }
             }
             Spacer(minLength: 0)
             if state.isHost && i != state.me {
-                Button { FX.play(.tap); game.remove(p) } label: { Image(systemName: "xmark").font(.footnote.weight(.bold)).frame(width: 36, height: 44).contentShape(.rect) }
+                Button { FX.play(.tap); game.remove(p) } label: { Image(systemName: "xmark").font(.footnote.weight(.bold)).frame(width: teams ? 26 : 36, height: 44).contentShape(.rect) }
                     .buttonStyle(PressScale()).accessibilityLabel("Remove \(p.name)")
             }
         }
@@ -187,7 +187,6 @@ private struct PartyQuestion: View {
     @Environment(CatalogStore.self) private var catalog
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let state: MatchState
-    @State private var tray = false
 
     private var result: Round? { state.phase == .reveal ? state.results.last : nil }
     private var answered: Bool { state.phase == .reveal || state.answered == true || game.pending != nil }
@@ -202,29 +201,14 @@ private struct PartyQuestion: View {
                 PartyScores(state: state, result: result).zIndex(1)
                 QuestionStage(question: q, caption: "Question \(state.turn + 1) of \(state.size)", quiz: catalog.quiz(q.topic),
                               double: state.turn == state.size - 1, enabled: state.phase == .play, chosen: chosen, reveal: result?.key,
-                              crowd: result.map { r in state.players.indices.map { .init(avatar: state.players[$0].avatar, pick: r.pick($0)) } } ?? []) { game.submit($0) }
+                              crowd: result.map { r in state.players.indices.map { .init(avatar: state.players[$0].avatar, pick: r.pick($0)) } } ?? [],
+                              note: AnyView(NoteRow(answered: answered) { feedback })) { game.submit($0) }
                     .id(state.turn)
                     .transition(.question(reduceMotion))
-                HStack(spacing: 0) {
-                    Color.clear.frame(width: 44, height: 44)
-                    feedback.frame(maxWidth: .infinity, minHeight: 36)
-                    Button { FX.play(.tap); tray.toggle() } label: {
-                        Image(systemName: tray ? "xmark" : "face.smiling").font(.title3.weight(.semibold))
-                            .frame(width: 44, height: 44).background(.arena.opacity(0.16), in: .circle).contentShape(.circle)
-                    }
-                    .buttonStyle(PressScale())
-                    .accessibilityLabel(tray ? "Close reactions" : "Reactions")
-                    .opacity(answered ? 1 : 0).disabled(!answered)
-                }
-                .overlay(alignment: .bottomTrailing) {
-                    if tray && answered { ReactionTray { tray = false }.offset(y: -52).transition(.scale(scale: 0.8, anchor: .bottomTrailing).combined(with: .opacity)) }
-                }
-                .animation(.app(reduceMotion), value: tray)
             }
             .foregroundStyle(.arena)
             .padding(.bottom, Theme.xs)
             .animation(.app(reduceMotion), value: state.turn)
-            .onChange(of: state.turn) { tray = false }
         }
     }
 

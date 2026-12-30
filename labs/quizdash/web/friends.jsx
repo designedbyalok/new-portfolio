@@ -1,6 +1,6 @@
 import React,{useState} from 'react'
 import {title} from '../public/lobby.js'
-import {Symbol,Action,IconButton,Avatar,Cover,Title,Drawing,painted} from './ui'
+import {Symbol,Action,IconButton,Avatar,Cover,Title,Drawing,painted,backPicture} from './ui'
 import {backdrop,scenery,standing} from './bird-art.js'
 import {shape} from './shapes'
 import {Empty} from './home'
@@ -99,7 +99,7 @@ export function PlayerCard({player,act,challenge,code,menu}) {
     {r==='friend'&&<Button onClick={()=>go('remove')}>Remove friend</Button>}{r==='asked'&&<Button onClick={run('/remove')}>Cancel request</Button>}{r==='asking'&&<Button onClick={run('/remove')}>Decline request</Button>}
     <Button onClick={()=>go('block')}>Block</Button><Button onClick={()=>go('report')}>Report</Button></div>{error&&<p role="alert" className="loss">{error}</p>}</div>
   return <div className="playerCard">
-    {!step&&<><div className="stage" style={backdrop(p.avatar)}><Drawing className="behindBird" html={scenery(p.avatar)}/><Drawing className="bust" html={standing(p.avatar)}/></div><h2>{p.name}</h2><Title n={p.avatar}/>{p.username&&<p>@{p.username}</p>}</>}
+    {!step&&<><div className="stage" style={backdrop(p.avatar)}><Drawing className="behindBird" html={scenery(p.avatar,backPicture)}/><Drawing className="bust" html={standing(p.avatar)}/></div><h2>{p.name}</h2><Title n={p.avatar}/>{p.username&&<p>@{p.username}</p>}</>}
     {step==='report'?<><h2>Report {p.name}</h2><p>We’ll review it. You won’t meet or hear from them again.</p><div className="stack">
         {[['name','Offensive name'],['harassment','Harassment'],['cheating','Cheating']].map(([id,name])=><Button key={id} onClick={run('/report',{reason:id})}>{name}</Button>)}<Button cls="" onClick={()=>go('')}>Cancel</Button></div></>
     :step==='block'?<><h2>Block {p.name}?</h2><p>You won’t be matched again, and they can’t add or challenge you. We won’t tell them.</p><div className="stack"><Button cls="primary" onClick={run('/block')}>Block</Button><Button onClick={()=>go('')}>Cancel</Button></div></>

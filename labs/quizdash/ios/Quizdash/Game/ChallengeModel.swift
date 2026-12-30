@@ -29,7 +29,7 @@ final class ChallengeModel {
     private(set) var summary: ChallengeSummary?
     private(set) var daily: DailySummary?
     /// What this quiz added to Dash's wardrobe.
-    private(set) var items: [String] = []
+    private(set) var extras = Extras()
     var isDaily: Bool { launch == .daily }
     private(set) var turn: ChallengeTurn?
     private(set) var answer: ChallengeAnswer?
@@ -185,7 +185,8 @@ final class ChallengeModel {
             let summary = try await ChallengeAPI.summary(id)
             self.summary = summary
             if let rounds = summary.rounds, let you = summary.you {
-                items = profile.award(challenge: id, results: rounds.map { ($0.topic, $0.isCorrect($0.pick(you))) }, asked: rounds)
+                let won = summary.state == .done && (summary.me?.score ?? 0) > (summary.rival?.score ?? 0)
+                extras = profile.award(challenge: id, topic: summary.topic, won: won, results: rounds.map { ($0.topic, $0.isCorrect($0.pick(you))) }, asked: rounds)
             }
             stage = .finished
             if summary.state == .done, let me = summary.me?.score, let them = summary.rival?.score {
@@ -207,7 +208,7 @@ final class ChallengeModel {
                 return
             }
             self.daily = daily
-            items = profile.award(challenge: "daily-" + daily.day, results: rounds.map { ($0.topic, $0.isCorrect($0.pick(0))) }, asked: rounds)
+            extras = profile.award(challenge: "daily-" + daily.day, topic: nil, results: rounds.map { ($0.topic, $0.isCorrect($0.pick(0))) }, asked: rounds)
             UserDefaults.standard.set("\(daily.day) \(daily.score ?? 0)", forKey: DailyQuiz.key)
             stage = .finished
             FX.play(.draw)

@@ -109,7 +109,7 @@ export const portrait=n=>{ const d=dress(n); return `<svg viewBox="0 0 200 200" 
 /** The bird alone, for standing at the bottom of a coloured panel. */
 export const standing=n=>`<svg viewBox="-6 -24 212 224" aria-hidden="true">${bust(dress(n))}</svg>`
 /** What is behind it, for filling that panel. */
-export const scenery=n=>{ const {back}=dress(n); return back?`<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${backs[back]()}</svg>`:'' }
+export const scenery=(n,picture)=>{ const {back}=dress(n); return back&&picture?`<img src="${picture(back)}" alt="" decoding="async" draggable="false">`:back?`<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${backs[back]()}</svg>`:'' }
 export const colour=n=>dress(n).bird[1]
 
 /** From the waist up, wings crossed, ready to win. Looks to the right. */

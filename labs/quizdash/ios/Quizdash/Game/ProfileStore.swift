@@ -7,6 +7,15 @@ struct TopicStats: Codable, Hashable {
     var correct = 0
 }
 
+/// What a finished challenge or Daily Quiz added besides points.
+struct Extras: Hashable {
+    var items: [String] = []
+    var goals: [String] = []
+    var awards: [String] = []
+    var shield: String?
+    var xp = 0
+}
+
 struct MatchRecord: Codable, Identifiable, Hashable {
     let id: String
     let topic: String
@@ -215,7 +224,7 @@ final class ProfileStore {
         let marks = game.results.map { $0.isCorrect($0.pick(game.me)) }
         let reached: [String: Bool] = ["win": won && !game.isSolo, "perfect": marks.count >= 5 && marks.allSatisfy(\.self),
                                        "friend": won && game.mode == .private && game.players[game.opponent].bot != true,
-                                       "party": won && game.isParty]
+                                       "party": two.party?.place == 1 && score > 0]
         for feat in Feat.all where earned[feat.key] == nil && (reached[feat.id] == true || feat.need != nil && feat.progress(self).done) {
             earned[feat.key] = match.date.timeIntervalSince1970 * 1000
             match.awards?.append(feat.key)
@@ -268,10 +277,12 @@ final class ProfileStore {
 
     /// XP for a finished challenge, once per challenge: 10 per correct answer, times the daily run.
     /// Returns what it added to Dash's wardrobe.
+    /// `topic` is nil for the Daily Quiz, which is a mix. `won` is known once both have played.
     @discardableResult
-    func award(challenge id: String, results: [(topic: String, correct: Bool)], asked rounds: [Round] = []) -> [String] {
-        guard !awarded.contains(id) else { return [] }
-        let had = unlocked
+    func award(challenge id: String, topic: String?, won: Bool = false, results: [(topic: String, correct: Bool)], asked rounds: [Round] = []) -> Extras {
+        guard !awarded.contains(id) else { return Extras() }
+        let had = unlocked, before = Set(earned.keys), run = daily
+        let fresh = topic.map { $0 != "mixed" && (stats[$0]?.total ?? 0) == 0 } ?? false, marks = results.map(\.correct)
         awarded.insert(id)
         Self.add(rounds, to: &asked)
         let played = Daily.played(daily), xp = Daily.tenths(played.count)
@@ -287,8 +298,15 @@ final class ProfileStore {
             s.xp += correct ? xp : 0
             stats[topic] = s
         }
+        let goals = track(marks: marks, topic: topic ?? "mixed", fresh: fresh, won: won)
+        let reached: [String: Bool] = ["win": won, "perfect": marks.count >= 5 && marks.allSatisfy(\.self)]
+        for feat in Feat.all where earned[feat.key] == nil && (reached[feat.id] == true || feat.need != nil && feat.progress(self).done) {
+            earned[feat.key] = Date.now.timeIntervalSince1970 * 1000
+        }
         save()
-        return unlocked.subtracting(had).sorted()
+        let shield: String? = switch Daily.shieldNews(before: run, after: played) { case .saved: "saved"; case .earned: "earned"; case nil: nil }
+        return Extras(items: unlocked.subtracting(had).sorted(), goals: goals,
+                      awards: Set(earned.keys).subtracting(before).filter { !$0.hasPrefix("days.") && !$0.hasPrefix("gift.") }.sorted(), shield: shield, xp: marks.count(where: \.self) * xp)
     }
 
     /// Combines progress from an account: the higher XP per topic, and all saved topics.
