@@ -13,6 +13,27 @@ struct Person: Codable, Hashable, Identifiable {
     /// This week's ranking points, for friends who show theirs.
     var points: Int?
     var relation: Relation?
+    /// The days in a row you have both played, for friends.
+    var streak: Together?
+
+    // Only on a player's own page (see `look(full:)`), where `points` is everything they have ever scored.
+    var week: Int?
+    /// Your own points this week, to compare.
+    var yours: Int?
+    var rank: Int?
+    /// How many topics they have points on.
+    var played: Int?
+    var topics: [Topic]?
+    var place: Place?
+
+    struct Topic: Codable, Hashable { let topic: String; let points: Int }
+    struct Together: Codable, Hashable {
+        let days: Int
+        /// Whether each of you has played today.
+        let you: Bool
+        let them: Bool
+        var safe: Bool { you && them }
+    }
 
     var id: String { pid }
     var handle: String? { username.map { "@" + $0 } }
@@ -80,9 +101,10 @@ final class FriendStore {
         await refresh()
     }
 
-    func look(_ key: String, _ value: String) async throws -> Person {
+    /// `full` adds how they are doing: points, rank and favourite topics.
+    func look(_ key: String, _ value: String, full: Bool = false) async throws -> Person {
         let value = value.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? ""
-        return try await ChallengeAPI.call("GET", "/player?\(key)=\(value)", base: "friends")
+        return try await ChallengeAPI.call("GET", "/player?\(key)=\(value)\(full ? "&full=1" : "")", base: "friends")
     }
 
     /// Asks, accepts, or follows a friend link when `code` is given.

@@ -14,7 +14,7 @@ struct ChallengeView: View {
 
     private var inQuestion: Bool { model.map { [.question, .reveal].contains($0.stage) } ?? false }
 
-    private var finished: Bool { model?.stage == .finished }
+    private var paint: Paint { model?.isDaily == true ? .of("Daily") : (model?.topic).flatMap(catalog.quiz).map { Paint.of($0) } ?? .of("Mixed") }
 
     var body: some View {
         GeometryReader { proxy in
@@ -22,16 +22,17 @@ struct ChallengeView: View {
             VStack(spacing: 0) {
                 if let island {
                     IslandBand(island: island, deadline: inQuestion ? model?.deadline : nil,
+                               total: model?.turn?.question?.seconds ?? 10,
                                timerActive: model?.stage == .question) {
                         if inQuestion, let model, let turn = model.turn {
                             Text("\(turn.turn + 1)/\(turn.size)")
-                                .font(.title3.weight(.heavy).monospacedDigit()).fontDesign(.rounded)
+                                .font(.title3.weight(.heavy).monospacedDigit())
                                 .accessibilityLabel("Question \(turn.turn + 1) of \(turn.size)")
                         }
                     } trailing: {
                         if inQuestion, let model {
                             Label("\(model.marks.filter { $0 == true }.count)", systemImage: "checkmark.circle.fill")
-                                .font(.title3.weight(.heavy).monospacedDigit()).fontDesign(.rounded)
+                                .font(.title3.weight(.heavy).monospacedDigit())
                                 .foregroundStyle(Theme.win)
                                 .contentTransition(.numericText())
                                 .accessibilityLabel("\(model.marks.filter { $0 == true }.count) correct")
@@ -42,7 +43,7 @@ struct ChallengeView: View {
                     if inQuestion, let model, let turn = model.turn {
                         HStack(spacing: 14) {
                             ChallengeProgress(marks: model.marks, turn: turn.turn, count: turn.size)
-                            if island == nil { TimerRing(deadline: model.deadline, active: model.stage == .question) }
+                            if island == nil { TimerRing(deadline: model.deadline, active: model.stage == .question, total: turn.question?.seconds ?? 10) }
                         }
                     }
                 }
@@ -54,8 +55,12 @@ struct ChallengeView: View {
             }
             .ignoresSafeArea(.container, edges: island == nil ? [] : .top)
         }
-        .background { TopicBackdrop(quiz: quiz, vivid: !inQuestion && !finished).animation(.smooth, value: quiz?.id) }
-        .environment(\.colorScheme, .dark)
+        .background {
+            // The Daily Quiz opens on a walk outdoors, until the first question.
+            if let model, model.isDaily, [.loading, .intro, .countdown].contains(model.stage) { DailyWorld().transition(.opacity) }
+            else { paint.bg.ignoresSafeArea() }
+        }
+        .arena(paint)
         .gameStatusBarHidden()
         .task {
             let model = ChallengeModel(launch: launch, profile: profile)
@@ -72,10 +77,7 @@ private struct ChallengeProgress: View {
 
     var body: some View {
         ProgressSegments(count: count) { i in
-            if i < marks.count {
-                return marks[i].map { $0 ? Theme.win : Theme.loss } ?? .white.opacity(0.4)
-            }
-            return .white.opacity(i == turn ? 1 : 0.18)
+            i < marks.count ? (marks[i] == true ? .right : .wrong) : i == turn ? .on : .ahead
         }
         .padding(.trailing, Theme.xs)
     }
@@ -91,17 +93,19 @@ private struct Stage: View {
             switch model.stage {
             case .loading:
                 ProgressView().controlSize(.large).frame(maxHeight: .infinity)
-            case .intro:
-                if model.isDaily { DailyIntro(model: model) } else { Intro(model: model) }
-            case .countdown:
+            case .intro where !model.isDaily: Intro(model: model)
+            case .countdown where !model.isDaily:
                 VStack(spacing: Theme.l) {
                     Spacer()
-                    Text("\(model.isDaily ? "Daily Quiz" : catalog.title(model.topic)) · \(model.size) questions")
-                        .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.ink)
+                    TopicSquare(topic: model.topic, size: 96)
+                    Text("\(catalog.title(model.topic).titleCased) · \(model.size) questions").font(.headline)
                     CountdownNumber(deadline: model.deadline)
+                        .foregroundStyle(Color(hex: "#15141a")).frame(width: 104, height: 104).background(.white, in: .card(34))
                     Spacer()
                     Spacer()
                 }
+            // One view for both, so the bird walks on through the countdown.
+            case .intro, .countdown: DailyIntro(model: model)
             case .question, .reveal:
                 if let turn = model.turn, let question = turn.question {
                     Play(model: model, turn: turn, question: question)
@@ -135,7 +139,7 @@ private struct Intro: View {
             VStack(spacing: Theme.s) {
                 Text(invited ? "\(summary?.creator?.name ?? "A friend") challenged you" : "Your challenge")
                     .font(.title.weight(.bold))
-                Text("\(catalog.title(model.topic)) · \(model.size) questions · 10 seconds each")
+                Text("\(catalog.title(model.topic)) · \(model.size) questions")
                     .font(.subheadline).foregroundStyle(.secondary)
             }
             Text("You get the same questions. Quicker correct answers score more, and the last one counts double.")
@@ -175,19 +179,20 @@ private struct Play: View {
                           reveal: model.stage == .reveal ? model.answer?.key : nil) { model.submit($0) }
             Text(feedback.text)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(feedback.color)
+                .foregroundStyle(feedback.good.map { AnyShapeStyle($0 ? Theme.winFill : Theme.lossFill) } ?? AnyShapeStyle(.arena))
+                .verdict(feedback.good != nil)
                 .frame(maxWidth: .infinity)
-                .frame(height: 24)
+                .frame(height: 36)
                 .padding(.bottom, Theme.s)
         }
     }
 
-    private var feedback: (text: String, color: Color) {
-        guard model.stage == .reveal else { return (model.picked != nil ? "Checking…" : "", .secondary) }
-        guard let answer = model.answer else { return ("Out of time", Theme.loss) }
-        guard let time = answer.time else { return ("Too late", Theme.loss) }
+    private var feedback: (text: String, good: Bool?) {
+        guard model.stage == .reveal else { return (model.picked != nil ? "Checking…" : "", nil) }
+        guard let answer = model.answer else { return ("Out of time", false) }
+        guard let time = answer.time else { return ("Too late", false) }
         let seconds = (time / 1000).formatted(.number.precision(.fractionLength(1)))
-        return answer.correct ? (answer.points.map { "+\($0) in \(seconds) s" } ?? "Correct in \(seconds) s", Theme.win) : ("Not quite", Theme.loss)
+        return answer.correct ? (answer.points.map { "+\($0) in \(seconds) s" } ?? "Correct in \(seconds) s", true) : ("Not quite", false)
     }
 }
 
@@ -213,7 +218,7 @@ private struct Finished: View {
         case .waiting: "Waiting for \(summary.rival?.name ?? "your opponent") to play. The result appears in Challenges."
         case .open where summary.to != nil: summary.to!.declined ? "\(summary.to!.name) declined this one." : "Sent to \(summary.to!.name). The result appears in Challenges."
         case .open where summary.mode == "open": "The next player on this topic gets your questions. The result appears in Challenges."
-        default: "Send the link. Your friend gets the same questions and ten seconds each."
+        default: "Send the link. Your friend gets the same questions and the same time for each."
         }
     }
 
@@ -221,8 +226,8 @@ private struct Finished: View {
         ScrollView {
             VStack(spacing: Theme.l) {
                 VStack(spacing: Theme.s) {
-                    Text(catalog.title(summary.topic)).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.ink)
-                    Text(headline).font(.largeTitle.weight(.heavy)).fontDesign(.rounded)
+                    Text(catalog.title(summary.topic)).font(.subheadline.weight(.semibold)).foregroundStyle(.arena)
+                    Text(headline).font(.largeTitle.weight(.heavy))
                     Text(detail).font(.body).foregroundStyle(.secondary).multilineTextAlignment(.center)
                     #if !APPCLIP
                     if let rival = summary.rival, let pid = rival.pid {
@@ -260,7 +265,7 @@ private struct Finished: View {
                                 if i < rounds.count - 1 { Divider().padding(.leading, Theme.m) }
                             }
                         }
-                        .background(Theme.fill, in: .card(16))
+                        .arenaCard(24)
                     }
                 }
                 SecondaryButton(title: "Done") { dismiss() }.padding(.bottom, Theme.m)

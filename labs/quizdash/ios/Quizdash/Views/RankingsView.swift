@@ -229,7 +229,7 @@ private struct RankingRowView: View {
     }
 
     private var detail: String {
-        [row.country == nil ? nil : "\(row.place.flag) \(row.place.short)", Look.title(row.avatar)].compactMap(\.self).joined(separator: " · ")
+        [row.country == nil ? nil : row.place.short, Look.title(row.avatar)].compactMap(\.self).joined(separator: " · ")
     }
     private var medal: Color? {
         switch row.rank {
@@ -271,13 +271,16 @@ struct TopicMenu: View {
     }
 }
 
-/// Pick a place, or stay off the rankings.
-private struct PlaceSheet: View {
+/// Say where you play from, as exactly as you like, or stay off the rankings.
+struct PlaceSheet: View {
     @Environment(ProfileStore.self) private var profile
     @Environment(\.dismiss) private var dismiss
     let current: RankingPlace
     let done: (RankingPlace) -> Void
-    @State private var place: Place
+    /// The place last looked up. The rows are it and the wider ones around it.
+    @State private var base: Place
+    @State private var at: Place
+    @State private var query = ""
     @State private var shown: Bool
     @State private var list: PlaceList?
     @State private var failure: String?
@@ -286,68 +289,87 @@ private struct PlaceSheet: View {
     init(current: RankingPlace, done: @escaping (RankingPlace) -> Void) {
         self.current = current
         self.done = done
-        _place = State(initialValue: current.confirmed ? current.place : current.suggested)
+        let start = current.confirmed || current.suggested.country == nil ? current.place : current.suggested
+        _base = State(initialValue: start)
+        _at = State(initialValue: start)
         _shown = State(initialValue: !current.hidden)
     }
 
-    private var here: Place { current.suggested }
-    private var countries: [(code: String, name: String)] {
-        let codes = Set(list?.countries ?? []).union([place.country, here.country].compactMap(\.self))
-        return codes.map { ($0, Place.countryName($0)) }.sorted { $0.name.localizedCompare($1.name) == .orderedAscending }
+    /// The place itself and everything around it, from the most exact out.
+    private func levels(_ p: Place) -> [Place] {
+        [p.city == nil ? nil : p, p.region == nil ? nil : Place(country: p.country, region: p.region), p.country == nil ? nil : Place(country: p.country)].compactMap(\.self)
     }
-    private var regions: [String] {
-        var names = place.country == "IN" ? (list?.states.map(\.name) ?? []) : []
-        for option in [here, current.place] + [place] where option.country == place.country {
-            if let region = option.region, !names.contains(region) { names.append(region) }
+    private var found: [Place] {
+        let words = query.trimmingCharacters(in: .whitespaces)
+        guard !words.isEmpty else {
+            let near = levels(base), here = levels(current.suggested).first
+            return near + (here.map { near.contains($0) ? [] : [$0] } ?? [])
         }
-        return names
+        let india = (list?.states ?? []).flatMap { s in s.cities.map { Place(country: "IN", region: s.name, city: $0) } + [Place(country: "IN", region: s.name)] }
+        let all = levels(current.suggested) + india + (list?.countries ?? []).map { Place(country: $0) }
+        func rank(_ p: Place) -> Int? {
+            let options: String.CompareOptions = [.caseInsensitive, .diacriticInsensitive]
+            let hit = p.short.range(of: words, options: options) ?? Self.also[p.short]?.range(of: words, options: options)
+            guard hit != nil else { return nil }
+            return p.short.range(of: words, options: options.union(.anchored)) != nil || Self.also[p.short]?.range(of: words, options: options.union(.anchored)) != nil ? 0 : 1
+        }
+        var seen = Set<Place>()
+        return Array(all.compactMap { p in rank(p).map { (p, $0) } }.sorted { $0.1 < $1.1 }.map(\.0).filter { seen.insert($0).inserted }.prefix(5))
     }
-    private var cities: [String] {
-        var names = place.country == "IN" ? (list?.states.first { $0.name == place.region }?.cities ?? []) : []
-        for option in [here, current.place] + [place] where option.country == place.country && option.region == place.region {
-            if let city = option.city, !names.contains(city) { names.append(city) }
-        }
-        return names.sorted()
+    /// Names people still type.
+    private static let also = ["Bengaluru": "Bangalore", "Mumbai": "Bombay", "Kolkata": "Calcutta", "Chennai": "Madras", "Gurugram": "Gurgaon", "Thiruvananthapuram": "Trivandrum",
+                               "Kochi": "Cochin", "Vadodara": "Baroda", "Mysuru": "Mysore", "Puducherry": "Pondicherry", "Varanasi": "Banaras", "Prayagraj": "Allahabad"]
+    /// What a place is part of.
+    private func inside(_ p: Place) -> String {
+        [p.city == nil ? nil : p.region, p.city == nil && p.region == nil ? nil : Place.countryName(p.country)].compactMap(\.self).joined(separator: ", ")
     }
 
     var body: some View {
-        NavigationStack {
-            Form {
-                Section {
-                    Picker("Country", selection: Binding(get: { place.country }, set: { place = Place(country: $0) })) {
-                        if place.country == nil { Text("Choose").tag(String?.none) }
-                        ForEach(countries, id: \.code) { Text($0.name).tag(String?.some($0.code)) }
-                    }
-                    if !regions.isEmpty {
-                        Picker("State or region", selection: Binding(get: { place.region }, set: { place = Place(country: place.country, region: $0) })) {
-                            Text("Don't show").tag(String?.none)
-                            ForEach(regions, id: \.self) { Text($0).tag(String?.some($0)) }
-                        }
-                    }
-                    if !cities.isEmpty {
-                        Picker("City", selection: $place.city) {
-                            Text("Don't show").tag(String?.none)
-                            ForEach(cities, id: \.self) { Text($0).tag(String?.some($0)) }
-                        }
-                    }
-                } footer: {
-                    if let failure { Text(failure).foregroundStyle(Theme.loss) }
+        let searching = !query.trimmingCharacters(in: .whitespaces).isEmpty, here = levels(current.suggested).first
+        VStack(alignment: .leading, spacing: 14) {
+            SheetHead(title: "Your place")
+            // How you look to everyone else.
+            HStack(spacing: 12) {
+                AvatarView(index: profile.avatar, size: 48)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(profile.displayName).font(.system(size: 17, weight: .bold))
+                    Text(shown ? (at.country == nil ? "Choose a place" : at.short) : "Hidden from everyone").font(.subheadline).foregroundStyle(.secondary)
                 }
-                Section {
-                    Toggle("Show me on rankings", isOn: $shown)
-                } footer: {
-                    Text(shown ? "Everyone can see your name, mascot, place and points." : "Your name and points are hidden from everyone.")
+                Spacer(minLength: 0)
+                Image(systemName: shown ? "mappin.and.ellipse" : "eye.slash").font(.system(size: 19, weight: .semibold)).foregroundStyle(.secondary)
+            }
+            .padding(12).background(Theme.fill, in: .card(24)).opacity(shown ? 1 : 0.6)
+            .accessibilityElement(children: .combine)
+            HStack(spacing: 10) {
+                Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+                TextField("City, state or country", text: $query).autocorrectionDisabled().submitLabel(.search)
+                    .onSubmit { if let first = found.first { pick(first) } }
+            }
+            .font(.system(size: 17, weight: .medium)).padding(.horizontal, 16).frame(minHeight: 52).background(Theme.fill, in: .capsule)
+            ScrollView {
+                VStack(spacing: 6) {
+                    ForEach(found, id: \.self) { p in
+                        ChoiceRow(title: p.short, note: (p == here ? "Near you · " : "") + (inside(p).isEmpty ? "Country" : inside(p)), symbol: nil, on: p == at) { pick(p) }
+                    }
+                    if searching && found.isEmpty { Text(list == nil ? "Loading places…" : "No match. Try your state or country.").foregroundStyle(.secondary).padding(.vertical, 20) }
                 }
             }
-            .navigationTitle("Your place")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) { Button("Save", action: save).disabled(saving || place.country == nil) }
-            }
-            .task { list = try? await RankingAPI.places() }
+            .scrollIndicators(.hidden)
+            Toggle(isOn: $shown) { Text("Show me on rankings").font(.system(size: 17, weight: .semibold)) }.tint(Color(hex: "#17976b"))
+            if let failure { Text(failure).font(.subheadline).foregroundStyle(Theme.loss) }
+            InkButton(title: saving ? "Saving…" : "Save", action: save).disabled(saving || at.country == nil).opacity(at.country == nil ? 0.4 : 1)
         }
-        .presentationDetents([.medium, .large])
+        .padding(20)
+        .task { list = try? await RankingAPI.places() }
+        .presentationDetents([.large])
+        .presentationCornerRadius(34)
+        .presentationBackground(Theme.background)
+    }
+
+    private func pick(_ p: Place) {
+        at = p
+        failure = nil
+        if !query.isEmpty { base = p; query = "" }
     }
 
     private func save() {
@@ -355,7 +377,7 @@ private struct PlaceSheet: View {
         Task {
             defer { saving = false }
             do {
-                done(try await RankingAPI.save(place: place, hidden: !shown, name: profile.displayName, avatar: profile.avatar))
+                done(try await RankingAPI.save(place: at, hidden: !shown, name: profile.displayName, avatar: profile.avatar))
                 dismiss()
             } catch { failure = error.localizedDescription }
         }

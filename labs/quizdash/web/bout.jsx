@@ -1,8 +1,8 @@
 import React,{useEffect,useState} from 'react'
 import {characters,titleOf,unpack} from '../public/looks.js'
 import {fighter,ringside} from './bird-art.js'
-import {Action,Drawing,Symbol,topicLine} from './ui'
-import {Countdown,GameBar,Leave,rival} from './match'
+import {Action,Drawing,Symbol} from './ui'
+import {Countdown,GameBar,Leave,MatchTag,rival} from './match'
 import {loadBird} from './live-bird.jsx'
 
 /** The title a player earned, or what their bird is known for. */
@@ -26,15 +26,14 @@ export function Bout({game,topic,size,deadline,profile}) {
   useEffect(()=>{ if(ready)return; const t=setInterval(()=>setGuess(g=>g+1),900); return ()=>clearInterval(t) },[ready])
   const other=characters[unpack(profile.avatar).kind?0:1].name
   return <div className={'arena bout '+(ready?'ready':'seeking')}>
-    <Leave sound={profile.sound}/>
+    <Leave sound={profile.sound}><MatchTag topic={topic} size={size}/></Leave>
     <main className="boutRing" tabIndex="-1">
       {ready?<Boxer key="them" n={them.avatar} side="them" name={<h1><span className="hush">You against </span>{rival(them)}</h1>} about={billing(them.avatar)}/>
-        :<Boxer key="maybe" n={maybe[guess%maybe.length]} side="them maybe" name={<h1 role="status">Finding a player</h1>} about={topicLine(topic,size)}/>}
+        :<Boxer key="maybe" n={maybe[guess%maybe.length]} side="them maybe" name={<h1 role="status">Finding a player</h1>} about="Could be anyone"/>}
       <div className="versusMark">{ready?<Countdown deadline={deadline}/>:<strong className="count" aria-hidden="true"><span>VS</span></strong>}</div>
       <Boxer n={mine} side="me" name={<h2>You</h2>} about={billing(mine)}/>
     </main>
-    <GameBar>{ready?<p className="line">{topicLine(topic,size)}</p>
-      :<div className="instead" data-on={game||undefined}>
+    <GameBar>{!ready&&<div className="instead" data-on={game||undefined}>
         <small>Don’t want to wait?</small>
         <Skip action="practice" glyph="Bot" name="Play a practice bot" note={`Start now against ${other}. Not ranked`} disabled={!game}/>
         <Skip action="challenge:open" glyph="Clock3" name="Play now, get matched later" note="The next player gets your questions" disabled={!game}/>

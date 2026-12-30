@@ -1,72 +1,28 @@
 import SwiftUI
 
-/// Art first: a quick match, the categories, then a shelf of covers for each one.
-struct HomeView: View {
-    @Environment(CatalogStore.self) private var catalog
-    @Environment(ProfileStore.self) private var profile
-    @Environment(Router.self) private var router
-    @Namespace private var zoom
-    @State private var join = false
-
-    var body: some View {
-        @Bindable var router = router
-        NavigationStack(path: $router.path) {
-            ScrollView {
-                LazyVStack(alignment: .leading, spacing: 22) {
-                    if catalog.needsUpdate { UpdateBanner() }
-                    QuickMatchCard()
-                    TodayCards()
-                    let groups = TopicGroup.all(catalog.quizzes)
-                    CategoryStrip(groups: groups)
-                    ForEach(TopicGroup.personal(catalog: catalog, profile: profile)) { Shelf(group: $0, zoom: zoom) }
-                    ForEach(groups) { Shelf(group: $0, zoom: zoom) }
-                }
-                .padding(.horizontal, Theme.gutter)
-                .padding(.vertical, Theme.s)
-                .frame(maxWidth: 966).frame(maxWidth: .infinity)
-            }
-            .scrollIndicators(.hidden)
-            .background { MeshBackground(strength: 0.65) }
-            .softTopEdge()
-            .floatingBar { HomeBar(zoom: zoom) }
-            .navigationTitle("Quizdash")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) { DrawerButton() }
-                ToolbarItem(placement: .principal) { Wordmark() }
-                ToolbarItem(placement: .topBarTrailing) { ChallengesButton() }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("Join with a code", systemImage: "ticket") { FX.play(.tap); join = true }
-                }
-            }
-            .navigationDestination(for: Route.self) { RouteView(route: $0, zoom: zoom) }
-            .sheet(isPresented: $join) { JoinSheet() }
-        }
-    }
-}
-
 /// Where each route goes. Covers and buttons zoom open into their screens.
-private struct RouteView: View {
+struct RouteView: View {
     let route: Route
     let zoom: Namespace.ID
 
     var body: some View {
         switch route {
-        case .topic(let quiz, let size, let source):
-            TopicView(quiz: quiz, initialSize: size)
-                .navigationTransition(.zoom(sourceID: source + quiz.id, in: zoom))
-        case .group(let group): GroupView(group: group, zoom: zoom)
+        case .topic(let quiz, let size, _):
+            TopicPage(quiz: quiz, initialSize: size)
+        case .group(let group): CategoryPage(group: group)
         case .search: SearchView(zoom: zoom)
-        case .challenges: ChallengesView()
+        case .challenges: ChallengesPage()
         case .friends:
             #if !APPCLIP
-            FriendsView()
+            FriendsHome()
             #endif
-        case .rankings(let topic): RankingsView(topic: topic)
-        case .awards: AwardsView()
-        case .history: HistoryView()
-        case .customize: CustomizeView()
+        case .rankings(let topic): RankingsPage(topic: topic)
+        case .awards: AwardsPage()
+        case .history: HistoryPage()
+        case .customize: BirdEditorPage()
         case .account: AccountView()
+        case .profile: ProfilePage()
+        case .settings: SettingsPage()
         }
     }
 }

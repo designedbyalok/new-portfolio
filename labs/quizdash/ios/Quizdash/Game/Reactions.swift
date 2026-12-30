@@ -10,20 +10,7 @@ enum Reaction: String, CaseIterable, Identifiable {
     static let faces: [Reaction] = [.laugh, .wow, .cool, .cry, .think]
 
     var id: String { rawValue }
-    var emoji: String {
-        switch self {
-        case .played: "👏"
-        case .close: "😅"
-        case .nice: "🔥"
-        case .rematch: "🔁"
-        case .laugh: "😂"
-        case .wow: "😮"
-        case .cool: "😎"
-        case .cry: "😭"
-        case .think: "🤔"
-        }
-    }
-    /// Words beside the emoji. Faces have none.
+    /// The words. Faces have none: they are drawn, see ReactionFace.
     var text: String? {
         switch self {
         case .played: "Well played!"
@@ -48,5 +35,7 @@ enum Reaction: String, CaseIterable, Identifiable {
 /// A reaction on screen for a moment.
 struct Flash: Equatable {
     let reaction: Reaction
+    /// Whose bird pulls the face.
+    let avatar: Int
     let key = UUID()
 }

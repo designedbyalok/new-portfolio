@@ -48,7 +48,7 @@ enum Route: Hashable {
     case group(TopicGroup)
     /// A quiz id, "all" or "daily".
     case rankings(String)
-    case search, friends, challenges, awards, history, customize, account
+    case search, friends, challenges, awards, history, customize, account, profile, settings
 }
 
 /// Holds an invite until the screen that handles it is ready.

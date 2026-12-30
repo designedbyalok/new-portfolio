@@ -49,19 +49,18 @@ private struct PartyLobby: View {
         ScrollView {
             VStack(spacing: Theme.m) {
                 VStack(spacing: 2) {
-                    Text(teams ? "2 against 2" : "Party").font(.largeTitle.weight(.black)).fontDesign(.rounded).accessibilityAddTraits(.isHeader)
-                    Text("\(catalog.title(state.topic)) · \(state.size) questions").font(.subheadline).foregroundStyle(.white.opacity(0.85))
+                    Text(teams ? "2 against 2" : "Party").font(.system(size: 40, weight: .black)).tracking(-1.4).accessibilityAddTraits(.isHeader)
                 }
                 VStack(spacing: Theme.xs) {
-                    Text("Room code").font(.footnote.weight(.medium)).foregroundStyle(.white.opacity(0.85))
+                    Text("Room code").font(.footnote.weight(.bold)).foregroundStyle(.secondary)
                     Text(state.code).font(.system(.largeTitle, design: .monospaced, weight: .bold)).tracking(6).textSelection(.enabled)
                     ShareLink(item: inviteURL, message: Text("Join my \(catalog.title(state.topic)) party on Quizdash. Room \(state.code).")) {
-                        Label("Share invite", systemImage: "square.and.arrow.up").font(.headline).fontDesign(.rounded)
+                        Label("Share invite", systemImage: "square.and.arrow.up").font(.headline)
                             .frame(maxWidth: .infinity, minHeight: 48).contentShape(.capsule)
                     }
-                    .buttonStyle(PressScale()).background(.white.opacity(0.16), in: .capsule).padding(.top, Theme.s)
+                    .buttonStyle(PressScale()).background(Color.primary.opacity(0.08), in: .capsule).padding(.top, Theme.s)
                 }
-                .padding(Theme.m).glassCard(radius: 28)
+                .padding(Theme.m).arenaCard(28)
                 if state.isHost {
                     Picker("How to play", selection: Binding(get: { teams }, set: { FX.play(.select); game.setTeams($0) })) {
                         Text("Free for all").tag(false)
@@ -69,7 +68,7 @@ private struct PartyLobby: View {
                     }
                     .pickerStyle(.segmented).controlSize(.large)
                     .disabled(!teams && state.players.count > 4)
-                    if !teams && state.players.count > 4 { Text("2 against 2 is for four players.").font(.footnote).foregroundStyle(.white.opacity(0.85)) }
+                    if !teams && state.players.count > 4 { Text("2 against 2 is for four players.").font(.footnote).foregroundStyle(.arena.opacity(0.85)) }
                 }
                 if teams {
                     AdaptiveStack(vertical: .top) { ForEach([0, 1], id: \.self) { team($0) } }
@@ -79,17 +78,17 @@ private struct PartyLobby: View {
                         if state.players.count < 8 { OpenSeat() }
                     }
                     .padding(8).glassCard(radius: 28)
-                    Text("\(state.players.count) of 8 players").font(.footnote).foregroundStyle(.white.opacity(0.85))
+                    Text("\(state.players.count) of 8 players").font(.footnote).foregroundStyle(.arena.opacity(0.85))
                 }
             }
             .padding(.bottom, Theme.m)
         }
         .scrollIndicators(.hidden).scrollBounceBehavior(.basedOnSize)
-        .foregroundStyle(.white)
+        .foregroundStyle(.arena)
         .animation(.snappy, value: state.players)
         .floatingBar {
             VStack(spacing: 10) {
-                if let note { Text(note).font(.subheadline.weight(.semibold)).foregroundStyle(.white) }
+                if let note { Text(note).font(.subheadline.weight(.semibold)).foregroundStyle(.arena) }
                 if state.isHost { PrimaryButton(title: "Start", systemImage: "play.fill") { game.begin() }.disabled(!ready).opacity(ready ? 1 : 0.5) }
             }
             .padding(.bottom, Theme.xs)
@@ -99,19 +98,19 @@ private struct PartyLobby: View {
     private func team(_ team: Int) -> some View {
         let members = state.players.indices.filter { state.players[$0].team == team }
         return VStack(spacing: 4) {
-            Text(teamNames[team]).font(.headline).fontDesign(.rounded)
+            Text(teamNames[team]).font(.headline)
             ForEach(members, id: \.self) { person($0) }
             ForEach(0..<max(0, 2 - members.count), id: \.self) { _ in OpenSeat() }
             if state.players[state.me].team != team {
                 Button { FX.play(.select); game.join(team: team) } label: {
                     Text("Join this team").font(.subheadline.weight(.bold)).frame(maxWidth: .infinity, minHeight: 44)
-                        .background(.white.opacity(0.2), in: .capsule).contentShape(.capsule)
+                        .background(.arena.opacity(0.2), in: .capsule).contentShape(.capsule)
                 }
                 .buttonStyle(PressScale())
             }
         }
         .padding(10).frame(maxWidth: .infinity)
-        .background(teamColors[team], in: .card(24))
+        .foregroundStyle(.white).environment(\.arena, nil).background(teamColors[team], in: .card(24))
     }
 
     private func person(_ i: Int) -> some View {
@@ -137,11 +136,11 @@ private struct OpenSeat: View {
     var body: some View {
         HStack(spacing: 10) {
             Image(systemName: "plus").font(.subheadline.weight(.bold)).frame(width: 40, height: 40)
-                .overlay(Circle().strokeBorder(.white.opacity(0.4), style: StrokeStyle(lineWidth: 2, dash: [5, 4])))
+                .overlay(Circle().strokeBorder(.arena.opacity(0.4), style: StrokeStyle(lineWidth: 2, dash: [5, 4])))
             Text("Open seat").font(.subheadline).lineLimit(1).minimumScaleFactor(0.8)
             Spacer(minLength: 0)
         }
-        .foregroundStyle(.white.opacity(0.85)).frame(minHeight: 50).padding(.horizontal, 4)
+        .foregroundStyle(.arena.opacity(0.85)).frame(minHeight: 50).padding(.horizontal, 4)
         .accessibilityElement(children: .combine)
     }
 }
@@ -160,14 +159,11 @@ private struct PartyReady: View {
         VStack(spacing: Theme.l) {
             faces(rows[0]).frame(maxHeight: .infinity, alignment: .bottom)
             CountdownNumber(deadline: game.deadline)
-                .foregroundStyle(.black).frame(width: 116, height: 116)
-                .background(Color(hex: "#FFD32E").gradient, in: .circle)
-                .overlay(Circle().strokeBorder(.white, lineWidth: 6))
+                .foregroundStyle(Color(hex: "#15141a")).frame(width: 104, height: 104)
+                .background(.white, in: .card(34))
             faces(rows[1]).frame(maxHeight: .infinity, alignment: .top)
-            Text("\(catalog.title(state.topic)) · \(state.size) questions").font(.headline).fontDesign(.rounded)
-                .padding(.horizontal, 18).padding(.vertical, 12).background(.black.opacity(0.4), in: .capsule).padding(.bottom, Theme.m)
         }
-        .foregroundStyle(.white).frame(maxWidth: .infinity)
+        .foregroundStyle(.arena).frame(maxWidth: .infinity)
     }
 
     private func faces(_ row: [Int]) -> some View {
@@ -175,7 +171,7 @@ private struct PartyReady: View {
             ForEach(row, id: \.self) { i in
                 VStack(spacing: 7) {
                     AvatarView(index: state.players[i].avatar, size: row.count > 2 ? 70 : 104).overlay(Circle().strokeBorder(.white, lineWidth: 4))
-                    Text(state.shownName(i)).font(.subheadline.weight(.bold)).fontDesign(.rounded).lineLimit(1).minimumScaleFactor(0.7)
+                    Text(state.shownName(i)).font(.subheadline.weight(.bold)).lineLimit(1).minimumScaleFactor(0.7)
                     TitleText(avatar: state.players[i].avatar).font(.caption.weight(.semibold))
                 }
                 .frame(maxWidth: 130)
@@ -214,7 +210,7 @@ private struct PartyQuestion: View {
                     feedback.frame(maxWidth: .infinity, minHeight: 36)
                     Button { FX.play(.tap); tray.toggle() } label: {
                         Image(systemName: tray ? "xmark" : "face.smiling").font(.title3.weight(.semibold))
-                            .frame(width: 44, height: 44).background(.white.opacity(0.16), in: .circle).contentShape(.circle)
+                            .frame(width: 44, height: 44).background(.arena.opacity(0.16), in: .circle).contentShape(.circle)
                     }
                     .buttonStyle(PressScale())
                     .accessibilityLabel(tray ? "Close reactions" : "Reactions")
@@ -225,7 +221,7 @@ private struct PartyQuestion: View {
                 }
                 .animation(.app(reduceMotion), value: tray)
             }
-            .foregroundStyle(.white)
+            .foregroundStyle(.arena)
             .padding(.bottom, Theme.xs)
             .animation(.app(reduceMotion), value: state.turn)
             .onChange(of: state.turn) { tray = false }
@@ -236,14 +232,14 @@ private struct PartyQuestion: View {
         Group {
             if let result {
                 let got = result.points.map { $0[state.me] } ?? 0
-                if got > 0 { Label(result.winner == state.me ? "+\(got), the fastest" : "+\(got) points", systemImage: "checkmark.circle.fill").foregroundStyle(Theme.win) }
-                else { Label(result.pick(state.me) == nil ? "Out of time" : "Not quite", systemImage: "xmark.circle.fill").foregroundStyle(Theme.loss) }
+                if got > 0 { Label(result.winner == state.me ? "+\(got), the fastest" : "+\(got) points", systemImage: "checkmark.circle.fill").foregroundStyle(Theme.winFill).verdict(true) }
+                else { Label(result.pick(state.me) == nil ? "Out of time" : "Not quite", systemImage: "xmark.circle.fill").foregroundStyle(Theme.lossFill).verdict(true) }
             } else if answered {
                 let left = state.players.indices.count { state.players[$0].left != true && !(state.locked.indices.contains($0) && state.locked[$0]) }
-                Text(left > 0 && state.answered == true ? "Locked in · waiting for \(left)" : "Locked in").foregroundStyle(.white.opacity(0.85))
+                Text(left > 0 && state.answered == true ? "Locked in · waiting for \(left)" : "Locked in").foregroundStyle(.arena.opacity(0.85))
             }
         }
-        .font(.subheadline.weight(.bold)).fontDesign(.rounded).lineLimit(1).minimumScaleFactor(0.8)
+        .font(.subheadline.weight(.bold)).lineLimit(1).minimumScaleFactor(0.8)
     }
 }
 
@@ -259,11 +255,11 @@ private struct PartyScores: View {
                 ForEach(state.sides) { side in
                     HStack(spacing: 2) {
                         ForEach(side.members) { cell($0.index) }
-                        Text("\(side.score)").font(.title2.weight(.black).monospacedDigit()).fontDesign(.rounded)
+                        Text("\(side.score)").font(.title2.weight(.black).monospacedDigit())
                             .contentTransition(.numericText(value: Double(side.score))).frame(minWidth: 40)
                     }
                     .padding(4).padding(.trailing, 4).frame(maxWidth: .infinity)
-                    .background(teamColors[side.team], in: .card(20))
+                    .foregroundStyle(.white).environment(\.arena, nil).background(teamColors[side.team], in: .card(20))
                     .accessibilityElement(children: .contain).accessibilityLabel(Text(teamNames[side.team]))
                 }
             }
@@ -280,13 +276,13 @@ private struct PartyScores: View {
         return VStack(spacing: 1) {
             AvatarView(index: p.avatar, size: 34)
                 .overlay(alignment: .bottomTrailing) { if locked { Image(systemName: "checkmark.circle.fill").font(.caption).foregroundStyle(.white, Theme.winFill).transition(.scale) } }
-                .overlay(alignment: .top) { if leads { Image(systemName: "crown.fill").font(.caption2).foregroundStyle(.yellow).offset(y: -9) } }
-            Text("\(p.score)").font(.subheadline.weight(.heavy).monospacedDigit()).fontDesign(.rounded).contentTransition(.numericText(value: Double(p.score)))
-            Text(status).font(.caption2.weight(.medium)).lineLimit(1).minimumScaleFactor(0.8).foregroundStyle(.white.opacity(0.88))
+                .overlay(alignment: .top) { if leads { Image(systemName: "crown.fill").font(.caption2).foregroundStyle(.arena).offset(y: -9) } }
+            Text("\(p.score)").font(.subheadline.weight(.heavy).monospacedDigit()).contentTransition(.numericText(value: Double(p.score)))
+            Text(status).font(.caption2.weight(.medium)).lineLimit(1).minimumScaleFactor(0.8).foregroundStyle(.arena.opacity(0.88))
         }
         .dynamicTypeSize(...DynamicTypeSize.xLarge)
         .padding(.top, 8).padding(.bottom, 4).frame(maxWidth: 92)
-        .background { if i == state.me { RoundedRectangle.card(15).fill(.white.opacity(0.18)).strokeBorder(.white.opacity(0.35)) } }
+        .background { if i == state.me { RoundedRectangle.card(15).fill(.arena.opacity(0.18)).strokeBorder(.arena.opacity(0.35)) } }
         .opacity(gone ? 0.45 : 1)
         .overlay(alignment: i == 0 ? .topLeading : i == state.players.count - 1 ? .topTrailing : .top) { FlashBubble(flash: game.flashes[i], trailing: i == state.players.count - 1).offset(y: 62) }
         .zIndex(game.flashes[i] == nil ? 0 : 1)
@@ -317,10 +313,10 @@ private struct PartyEnd: View {
         ScrollView {
             VStack(spacing: 20) {
                 VStack(spacing: 2) {
-                    Text(heading).font(.system(size: 48, weight: .black, design: .rounded)).minimumScaleFactor(0.5).lineLimit(1)
-                        .foregroundStyle(won ? AnyShapeStyle(Color(hex: "#FFD32E").gradient) : AnyShapeStyle(.white))
+                    Text(heading).font(.system(size: 48, weight: .black)).minimumScaleFactor(0.5).lineLimit(1)
+                        .foregroundStyle(won ? AnyShapeStyle(.arena) : AnyShapeStyle(.arena))
                         .scaleEffect(landed || reduceMotion ? 1 : 0.4).accessibilityAddTraits(.isHeader)
-                    Text("\(catalog.title(state.topic)) · \(state.size) questions").font(.subheadline.weight(.semibold)).foregroundStyle(.white.opacity(0.85))
+                    Text("\(catalog.title(state.topic)) · \(state.size) questions").font(.subheadline.weight(.semibold)).foregroundStyle(.arena.opacity(0.85))
                 }
                 if sides.isEmpty {
                     VStack(spacing: 0) { ForEach(table) { row($0, ranked: true) } }.glassCard(radius: 26)
@@ -332,10 +328,10 @@ private struct PartyEnd: View {
                                 Spacer()
                                 Text("\(side.score)").font(.title.weight(.black).monospacedDigit())
                             }
-                            .fontDesign(.rounded).padding(.horizontal, 16).padding(.top, 10)
+                            .padding(.horizontal, 16).padding(.top, 10)
                             ForEach(side.members.sorted { $0.player.score > $1.player.score }) { row($0, ranked: false) }
                         }
-                        .background(teamColors[side.team], in: .card(26))
+                        .foregroundStyle(.white).environment(\.arena, nil).background(teamColors[side.team], in: .card(26))
                     }
                 }
                 if state.closed != true { ReactionRow() }
@@ -344,7 +340,7 @@ private struct PartyEnd: View {
             }
             .padding(.vertical, Theme.m)
         }
-        .foregroundStyle(.white)
+        .foregroundStyle(.arena)
         .scrollIndicators(.hidden).scrollBounceBehavior(.basedOnSize).softTopEdge()
         .floatingBar { actions }
         .overlay { if won { Confetti().ignoresSafeArea() } }
@@ -358,7 +354,7 @@ private struct PartyEnd: View {
         let p = s.player, me = s.index == state.me
         return HStack(spacing: 11) {
             if ranked {
-                Text(p.left == true ? "–" : "\(s.place)").font(.subheadline.weight(.heavy).monospacedDigit()).fontDesign(.rounded)
+                Text(p.left == true ? "–" : "\(s.place)").font(.subheadline.weight(.heavy).monospacedDigit())
                     .foregroundStyle(s.place == 1 && p.left != true ? .black.opacity(0.8) : .white)
                     .frame(width: 32, height: 32).background { if s.place == 1 && p.left != true { Circle().fill(Color(hex: "#FFC83A").gradient) } }
             }
@@ -377,7 +373,7 @@ private struct PartyEnd: View {
                 .buttonStyle(PressScale()).accessibilityLabel("About \(p.name)")
             }
             #endif
-            Text("\(p.score)").font(.title3.weight(.heavy).monospacedDigit()).fontDesign(.rounded)
+            Text("\(p.score)").font(.title3.weight(.heavy).monospacedDigit())
         }
         .padding(.leading, 10).padding(.trailing, 16).padding(.vertical, 8)
         .background(me ? Color.white.opacity(0.14) : .clear, in: .card(26))
@@ -390,11 +386,10 @@ private struct PartyEnd: View {
             if state.closed == true {
                 Text("The party has ended").font(.subheadline.weight(.semibold))
             } else if state.isHost {
-                PrimaryButton(title: "Play again", systemImage: "arrow.clockwise") { game.again() }
+                PrimaryButton(title: "Play again") { game.again() }
             } else if let host = state.host {
                 Text("\(state.players[host].name) can start the next game").font(.subheadline.weight(.semibold))
             }
-            SecondaryButton(title: state.closed == true ? "Done" : "Leave party") { FX.play(.back); game.leave() }
         }
         .padding(.bottom, Theme.xs)
     }

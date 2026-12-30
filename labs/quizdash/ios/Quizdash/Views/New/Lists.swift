@@ -1,0 +1,213 @@
+import SwiftUI
+
+/// A plain page in the new look: a big title, an optional line under it, then its rows.
+struct ListPage<Rows: View>: View {
+    let title: String
+    var lead: String?
+    @ViewBuilder var rows: Rows
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(title).font(.system(size: 44, weight: .black)).tracking(-1.5).accessibilityAddTraits(.isHeader)
+                if let lead { Text(lead).font(.body.weight(.semibold)).foregroundStyle(.secondary).padding(.top, -4).padding(.bottom, 6) }
+                rows
+            }
+            .padding(.horizontal, Theme.gutter).padding(.bottom, 30)
+            .frame(maxWidth: 620).frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .scrollIndicators(.hidden)
+        .background(Theme.background.ignoresSafeArea())
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(.hidden, for: .navigationBar)
+        .tint(Color.primary)
+    }
+}
+
+/// A topic's square: its new illustration, or its first letter on its colour until that exists.
+struct TopicSquare: View {
+    @Environment(CatalogStore.self) private var catalog
+    let topic: String
+    var size: CGFloat = 52
+
+    var body: some View {
+        let quiz = catalog.quiz(topic), paint = quiz.map { Paint.of($0) } ?? Paint.of("Mixed")
+        Text(String((quiz?.title ?? "Mix").prefix(1))).font(.system(size: size * 0.44, weight: .black)).foregroundStyle(paint.ink)
+            .frame(width: size, height: size).background(paint.bg)
+            .overlay { TileArt(name: topic) }
+            .clipShape(.card(size * 0.3))
+            .accessibilityHidden(true)
+    }
+}
+
+/// A sheet's title and the cross that closes it.
+struct SheetHead: View {
+    @Environment(\.dismiss) private var dismiss
+    let title: String
+
+    var body: some View {
+        HStack {
+            Text(title).font(.system(size: 26, weight: .heavy)).tracking(-0.6).accessibilityAddTraits(.isHeader)
+            Spacer()
+            CloseButton(label: "Close") { dismiss() }
+        }
+    }
+}
+
+/// The main button on a page or sheet.
+struct InkButton: View {
+    let title: String
+    var symbol: String?
+    let action: () -> Void
+
+    var body: some View {
+        Button { FX.play(.tap); action() } label: {
+            HStack(spacing: 8) {
+                if let symbol { Image(systemName: symbol) }
+                Text(title)
+            }
+            .font(.headline).foregroundStyle(Color(uiColor: .systemBackground))
+            .frame(maxWidth: .infinity, minHeight: 54).background(Color.primary, in: .capsule)
+        }
+        .buttonStyle(PressScale())
+    }
+}
+
+/// An empty page's message, with one thing to do about it.
+struct EmptyNote: View {
+    let symbol: String
+    let title: String
+    let text: String
+    var button: String?
+    var action: () -> Void = {}
+
+    var body: some View {
+        VStack(spacing: 8) {
+            Image(systemName: symbol).font(.system(size: 30, weight: .semibold)).foregroundStyle(.secondary).padding(.bottom, 4).accessibilityHidden(true)
+            Text(title).font(.system(size: 22, weight: .heavy)).tracking(-0.5)
+            Text(text).font(.subheadline).foregroundStyle(.secondary)
+            if let button {
+                Button { FX.play(.tap); action() } label: {
+                    Text(button).font(.headline).foregroundStyle(Color(uiColor: .systemBackground))
+                        .padding(.horizontal, 24).frame(minHeight: 52).background(Color.primary, in: .capsule)
+                }
+                .buttonStyle(PressScale()).padding(.top, 12)
+            }
+        }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity).padding(.vertical, 50)
+    }
+}
+
+// MARK: Match history
+
+/// Your last 50 games, newest first.
+struct HistoryPage: View {
+    @Environment(CatalogStore.self) private var catalog
+    @Environment(ProfileStore.self) private var profile
+    @Environment(Router.self) private var router
+
+    var body: some View {
+        ListPage(title: "Matches", lead: profile.history.isEmpty ? nil : "\(profile.wins) won of your last \(profile.history.count).") {
+            if profile.history.isEmpty {
+                EmptyNote(symbol: "bolt", title: "No matches yet", text: "Your last 50 games appear here.", button: "Pick a topic") { router.path.removeAll() }
+            }
+            ForEach(profile.history) { match in
+                let solo = match.players.count < 2, mine = match.players[match.me].score, theirs = solo ? 0 : match.players[1 - match.me].score
+                HStack(spacing: 14) {
+                    TopicSquare(topic: match.topic)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(catalog.title(match.topic).titleCased).font(.system(size: 17, weight: .bold)).tracking(-0.3).lineLimit(1)
+                        Text("\(who(match)) · \(match.date.formatted(.relative(presentation: .named)))")
+                            .font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+                    }
+                    Spacer(minLength: 4)
+                    VStack(alignment: .trailing, spacing: 1) {
+                        Text(solo ? "\(mine)" : "\(mine)–\(theirs)").font(.system(size: 18, weight: .heavy)).monospacedDigit()
+                        if !solo {
+                            Text(mine > theirs ? "Won" : mine < theirs ? "Lost" : "Draw").font(.footnote.weight(.bold))
+                                .foregroundStyle(mine > theirs ? Theme.win : mine < theirs ? Theme.loss : Color.secondary)
+                        } else {
+                            Text("points").font(.footnote.weight(.semibold)).foregroundStyle(.secondary)
+                        }
+                    }
+                }
+                .frame(minHeight: 66)
+                .accessibilityElement(children: .combine)
+            }
+        }
+    }
+
+    private func who(_ match: MatchRecord) -> String {
+        if let party = match.party, !party.teams { return "Party · \(DailyQuiz.ordinal(party.place)) of \(party.of)" }
+        return match.players.count > 1 ? match.players[1 - match.me].name : "Solo"
+    }
+}
+
+// MARK: Challenges
+
+/// Games you and a friend play in turn: yours to play first, then the ones you are waiting on, then the finished.
+struct ChallengesPage: View {
+    @Environment(ChallengeList.self) private var challenges
+    @Environment(CatalogStore.self) private var catalog
+    @Environment(Router.self) private var router
+
+    var body: some View {
+        let turn = challenges.items.filter(\.yourTurn)
+        let waiting = challenges.items.filter { [.open, .waiting].contains($0.state) }
+        let finished = challenges.items.filter { $0.state == .done }
+        ListPage(title: "Challenges", lead: turn.isEmpty ? nil : turn.count == 1 ? "One is waiting for you." : "\(turn.count) are waiting for you.") {
+            if challenges.items.isEmpty {
+                EmptyNote(symbol: "paperplane", title: "No challenges yet",
+                          text: "Play a topic, then dare a friend to beat you. They get the same questions and play whenever they like.",
+                          button: "Pick a topic") { router.path.removeAll() }
+            }
+            section("Your turn", turn)
+            section("Waiting", waiting)
+            section("Finished", finished)
+        }
+        .refreshable { await challenges.refresh() }
+        .task { await challenges.refresh() }
+    }
+
+    @ViewBuilder private func section(_ title: String, _ items: [ChallengeSummary]) -> some View {
+        if !items.isEmpty {
+            Text(title).font(.system(size: 20, weight: .heavy)).tracking(-0.5).padding(.top, 14).accessibilityAddTraits(.isHeader)
+            ForEach(items) { item in
+                Button { FX.play(.open); router.challenge = .open(item.id) } label: { row(item) }.buttonStyle(PressScale())
+            }
+        }
+    }
+
+    private func row(_ item: ChallengeSummary) -> some View {
+        let status = status(item)
+        return HStack(spacing: 14) {
+            TopicSquare(topic: item.topic)
+            VStack(alignment: .leading, spacing: 2) {
+                Text((item.rival?.name ?? item.to?.name).map { "vs \($0)" } ?? catalog.title(item.topic).titleCased)
+                    .font(.system(size: 17, weight: .bold)).tracking(-0.3).lineLimit(1)
+                Text("\(catalog.title(item.topic).titleCased) · \(item.size) questions").font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+            }
+            Spacer(minLength: 4)
+            Text(status.text).font(.system(size: 14, weight: .heavy)).monospacedDigit()
+                .foregroundStyle(status.play ? Color(uiColor: .systemBackground) : status.color)
+                .padding(.horizontal, 12).frame(height: 34)
+                .background(status.play ? AnyShapeStyle(Color.primary) : AnyShapeStyle(status.color.opacity(0.13)), in: .capsule)
+        }
+        .foregroundStyle(Color.primary)
+        .frame(minHeight: 66).contentShape(.rect)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func status(_ item: ChallengeSummary) -> (text: String, color: Color, play: Bool) {
+        switch item.state {
+        case .play, .join: return ("Play", .primary, true)
+        case .waiting: return ("Waiting", .secondary, false)
+        case .open: return (item.to?.declined == true ? "Declined" : item.to != nil ? "Sent" : item.mode == "open" ? "Matching" : "Not sent", .secondary, false)
+        case .done:
+            let me = item.me?.score ?? 0, them = item.rival?.score ?? 0
+            return me > them ? ("Won \(me)–\(them)", Theme.win, false) : me < them ? ("Lost \(me)–\(them)", Theme.loss, false) : ("Draw", .secondary, false)
+        default: return ("Closed", .secondary, false)
+        }
+    }
+}

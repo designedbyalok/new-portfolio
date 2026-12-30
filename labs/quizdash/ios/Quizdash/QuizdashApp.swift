@@ -78,7 +78,7 @@ private struct RootView: View {
             // One home screen with the profile drawer behind it.
             // The splash draws first; Home is built behind it while the picture holds still.
             ZStack {
-                if homeReady { DrawerHost { HomeView() } } else { Color("LaunchBackground").ignoresSafeArea() }
+                if homeReady { AppShell() } else { Color("LaunchBackground").ignoresSafeArea() }
             }
             .overlay { if router.splash { SplashView(settled: { homeReady = true }) { router.splash = false } } }
             .alert("Match ended", isPresented: Binding(get: { game.notice != nil }, set: { if !$0 { game.notice = nil } })) {

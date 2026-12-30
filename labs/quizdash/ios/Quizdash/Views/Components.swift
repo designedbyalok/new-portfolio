@@ -54,6 +54,7 @@ private struct AnswerRow: View {
     let state: AnswerState
     let faces: [Int]
     let action: () -> Void
+    @Environment(\.arena) private var arena
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -61,9 +62,9 @@ private struct AnswerRow: View {
             HStack(spacing: 12) {
                 Text(["A", "B", "C", "D"][index % 4])
                     .font(.subheadline.weight(.heavy))
-                    .fontDesign(.rounded)
+
                     .frame(width: 34, height: 34)
-                    .background(solid == nil ? AnyShapeStyle(answerColors[index % 4].opacity(0.45).gradient) : AnyShapeStyle(foreground.opacity(0.16)), in: .card(11))
+                    .background(foreground.opacity(state == .idle || state == .dimmed ? 0.07 : 0.2), in: .card(11))
                     .accessibilityHidden(true)
                 Text(text)
                     .font(.body.weight(.semibold))
@@ -83,16 +84,13 @@ private struct AnswerRow: View {
                 }
             }
             .foregroundStyle(foreground)
-            .padding(.horizontal, 14)
-            .padding(.vertical, 12)
-            .frame(minHeight: 60)
-            .background { if let solid { RoundedRectangle.card(20).fill(solid.gradient) } }
-            .glassCard(radius: 20)
-            .shadow(color: solid?.opacity(0.5) ?? .clear, radius: 14)
-            .opacity(state == .dimmed ? 0.5 : 1)
+            .padding(.leading, 11).padding(.trailing, 16)
+            .padding(.vertical, 10)
+            .frame(minHeight: 58)
             .contentShape(.card(20))
         }
-        .buttonStyle(PressScale())
+        .buttonStyle(AnswerPress(fill: solid, edge: arena?.edge ?? .black.opacity(0.25), down: state != .idle, ring: state == .correct || state == .wrong))
+        .opacity(state == .dimmed ? 0.55 : 1)
         .animation(.snappy(duration: 0.25), value: state)
         // The right answer pops; a wrong pick shakes. Still with Reduce Motion.
         .keyframeAnimator(initialValue: Bounce(), trigger: reduceMotion ? .idle : state) { row, value in
@@ -122,16 +120,16 @@ private struct AnswerRow: View {
         default: nil
         }
     }
-    /// Your pick turns white the moment you tap; the verdict turns it green or red.
-    private var solid: Color? {
+    /// White until you pick. Yours turns dark at once; the verdict turns it green or red.
+    private var solid: Color {
         switch state {
-        case .chosen: .white
+        case .chosen: Color(hex: "#15141a")
         case .correct: Theme.winFill
         case .wrong: Theme.lossFill
-        default: nil
+        default: .white
         }
     }
-    private var foreground: Color { state == .chosen ? .black : .primary }
+    private var foreground: Color { state == .idle || state == .dimmed ? Color(hex: "#15141a") : .white }
     private var accessibilityValue: String {
         switch state {
         case .chosen: "Your answer"
@@ -139,6 +137,26 @@ private struct AnswerRow: View {
         case .wrong: "Your answer, wrong"
         default: ""
         }
+    }
+}
+
+/// An answer stands on a thick edge, and stays pressed onto it once the round has moved on.
+struct AnswerPress: ButtonStyle {
+    let fill: Color
+    let edge: Color
+    let down: Bool
+    var ring = false
+
+    func makeBody(configuration: Configuration) -> some View {
+        let sunk = down || configuration.isPressed
+        configuration.label
+            .background(fill, in: .card(20))
+            .overlay { if ring { RoundedRectangle.card(23).inset(by: -3).strokeBorder(.white, lineWidth: 3) } }
+            .offset(y: sunk ? 5 : 0)
+            .background { RoundedRectangle.card(20).fill(edge).offset(y: 5).opacity(sunk ? 0 : 1) }
+            .padding(.bottom, 5)
+            .compositingGroup()
+            .animation(.snappy(duration: 0.1), value: sunk)
     }
 }
 
@@ -152,23 +170,31 @@ struct PressScale: ButtonStyle {
     }
 }
 
-/// One thin segment per question.
+/// One segment per question: solid when you got it, an outline when you didn't.
 struct ProgressSegments: View {
+    enum Mark { case ahead, on, right, wrong }
     let count: Int
-    let color: (Int) -> Color
+    let mark: (Int) -> Mark
 
     var body: some View {
-        HStack(spacing: Theme.xs) {
+        HStack(spacing: 5) {
             ForEach(0..<count, id: \.self) { i in
-                Capsule().fill(color(i)).frame(height: 8)
+                Group {
+                    switch mark(i) {
+                    case .ahead: Capsule().fill(.arena.opacity(0.16))
+                    case .on: Capsule().fill(.arena.opacity(0.5))
+                    case .right: Capsule().fill(.arena)
+                    case .wrong: Capsule().strokeBorder(.arena.opacity(0.55), lineWidth: 2)
+                    }
+                }
+                .frame(height: 10)
             }
         }
-        .animation(.smooth, value: (0..<count).map { color($0).description })
         .accessibilityHidden(true)
     }
 }
 
-/// Ten-second clock: a ring that empties, with the seconds left in tabular figures.
+/// The question's clock: a ring that empties over `total` seconds, with the seconds left in tabular figures.
 struct TimerRing: View {
     let deadline: Date
     let active: Bool
@@ -179,10 +205,10 @@ struct TimerRing: View {
         TimelineView(.animation(minimumInterval: 1 / 30, paused: !active)) { context in
             let left = active ? max(0, deadline.timeIntervalSince(context.date)) : 0
             ZStack {
-                Circle().stroke(Color.secondary.opacity(0.2), lineWidth: 3.5)
+                Circle().stroke(.arena.opacity(0.16), lineWidth: 5)
                 Circle()
                     .trim(from: 0, to: left / total)
-                    .stroke(left < 3 ? Theme.loss : Theme.accent, style: StrokeStyle(lineWidth: 3.5, lineCap: .round))
+                    .stroke(.arena, style: StrokeStyle(lineWidth: 5, lineCap: .round))
                     .rotationEffect(.degrees(-90))
                 Text("\(Int(left.rounded(.up)))")
                     .font(.subheadline.weight(.semibold).monospacedDigit())
@@ -202,7 +228,7 @@ struct CountdownNumber: View {
         TimelineView(.periodic(from: .now, by: 0.25)) { context in
             let left = max(0, deadline.timeIntervalSince(context.date))
             Text(left > 0.4 ? "\(Int(left.rounded(.up)))" : "Go")
-                .font(.system(.largeTitle, design: .rounded, weight: .bold).monospacedDigit())
+                .font(.system(.largeTitle, weight: .bold).monospacedDigit())
                 .scaleEffect(1.6)
                 .contentTransition(.numericText(countsDown: true))
                 .animation(.snappy, value: Int(left.rounded(.up)))
@@ -232,7 +258,7 @@ struct PlayerChip: View {
         .overlay(alignment: trailing ? .leading : .trailing) {
             Text("\(score)")
                 .font(.title2.weight(.heavy).monospacedDigit())
-                .fontDesign(.rounded)
+
                 .contentTransition(.numericText(value: Double(score)))
                 .animation(.snappy, value: score)
                 .keyframeAnimator(initialValue: 1.0, trigger: score) { text, scale in text.scaleEffect(scale) } keyframes: { _ in
@@ -273,7 +299,7 @@ struct Fighter: View {
                     }
                 }
             VStack(spacing: 1) {
-                Text(name).font(.headline).fontDesign(.rounded).lineLimit(1).minimumScaleFactor(0.8)
+                Text(name).font(.headline).lineLimit(1).minimumScaleFactor(0.8)
                 TitleText(avatar: avatar).font(.caption.weight(.semibold)).opacity(0.85)
             }
         }
@@ -326,9 +352,9 @@ struct StatTile: View {
     var body: some View {
         VStack(spacing: 4) {
             Image(systemName: symbol).font(.subheadline.weight(.bold)).foregroundStyle(tint)
-            Text(value).font(.system(.title, design: .rounded, weight: .black).monospacedDigit())
+            Text(value).font(.system(.title, weight: .black).monospacedDigit())
                 .contentTransition(.numericText()).lineLimit(1).minimumScaleFactor(0.6)
-            Text(label).font(.footnote.weight(.semibold)).foregroundStyle(.white.opacity(0.85))
+            Text(label).font(.footnote.weight(.semibold)).foregroundStyle(.arena.opacity(0.85))
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 14)
@@ -361,13 +387,11 @@ struct ScoreRail: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        let color = AvatarView.color(avatar)
-        Capsule().fill(.white.opacity(0.12)).frame(width: 8)
+        Capsule().fill(.arena.opacity(0.12)).frame(width: 8)
             .overlay(alignment: .bottom) {
                 GeometryReader { g in
-                    Capsule().fill(color.gradient)
+                    Capsule().fill(.arena)
                         .frame(height: score == 0 ? 8 : max(8, g.size.height * CGFloat(score) / CGFloat(max(1, best))))
-                        .shadow(color: color.opacity(0.9), radius: score == 0 ? 0 : 7)
                         .frame(maxHeight: .infinity, alignment: .bottom)
                 }
             }
@@ -390,7 +414,7 @@ struct TopicBadge: View {
                 Group {
                     if quiz.hasScene {
                         FocalArt(quiz: quiz).frame(width: min(g.size.width, size * 1.7), height: size)
-                            .clipShape(.card(26)).overlay(RoundedRectangle.card(26).strokeBorder(.white.opacity(0.25)))
+                            .clipShape(.card(26)).overlay(RoundedRectangle.card(26).strokeBorder(.arena.opacity(0.25)))
                             .shadow(color: .black.opacity(0.35), radius: 16, y: 8)
                     } else {
                         FloatingIcon(path: quiz.cover, size: size)

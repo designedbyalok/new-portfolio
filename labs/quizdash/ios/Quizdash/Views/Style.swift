@@ -52,7 +52,14 @@ private extension SIMD2 where Scalar == Float {
 
 extension View {
     /// Liquid Glass on iOS 26 and later, a frosted material before that.
-    @ViewBuilder func glassCard(radius: CGFloat = Theme.radius, tint: Color? = nil) -> some View {
+    func glassCard(radius: CGFloat = Theme.radius, tint: Color? = nil) -> some View {
+        modifier(ArenaCardSurface(radius: radius, tint: tint))
+    }
+    func glassCapsule(tint: Color? = nil, interactive: Bool = false) -> some View {
+        modifier(ArenaCapsuleSurface(tint: tint, interactive: interactive))
+    }
+
+    @ViewBuilder func realGlassCard(radius: CGFloat, tint: Color?) -> some View {
         let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
         if #available(iOS 26.0, *) {
             glassEffect(tint.map { Glass.regular.tint($0.opacity(0.22)) } ?? .regular, in: shape)
@@ -62,7 +69,7 @@ extension View {
         }
     }
 
-    @ViewBuilder func glassCapsule(tint: Color? = nil, interactive: Bool = false) -> some View {
+    @ViewBuilder func realGlassCapsule(tint: Color?, interactive: Bool) -> some View {
         if #available(iOS 26.0, *) {
             let glass = tint.map { Glass.regular.tint($0.opacity(0.3)) } ?? .regular
             glassEffect(interactive ? glass.interactive() : glass, in: .capsule)
@@ -106,7 +113,15 @@ struct GlowPill<Content: View>: View {
 }
 
 /// The main call to action: a glowing gradient capsule in the theme's colors.
-struct GlowButtonStyle: ButtonStyle {
+struct GlowButtonStyle: PrimitiveButtonStyle {
+    @Environment(\.arena) private var arena
+
+    @ViewBuilder func makeBody(configuration: Configuration) -> some View {
+        if let arena { Button(configuration).buttonStyle(ArenaPress(edge: arena.edge)) } else { Button(configuration).buttonStyle(Glow()) }
+    }
+}
+
+private struct Glow: ButtonStyle {
     private var colors: [Color] {
         AccentTheme.current == .sunshine
             ? [Color(hex: "#FFDE53"), Color(hex: "#FFAF22"), Color(hex: "#FF8922")]

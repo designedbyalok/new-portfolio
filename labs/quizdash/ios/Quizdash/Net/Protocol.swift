@@ -57,7 +57,14 @@ enum Phase: String, Codable {
 }
 
 enum MatchMode: String, Codable {
-    case random, `private`, bot, party
+    case random, `private`, bot, party, solo
+}
+
+/// Solo only: how hard the open question is, how hard the next will be, and whether the clock is on.
+struct SoloInfo: Codable, Hashable {
+    let level: String
+    let next: String
+    let timed: Bool
 }
 
 struct Player: Codable, Hashable {
@@ -97,8 +104,11 @@ struct Question: Codable, Hashable {
     var step: Double?
     var unit: String?
     var labels: [String]?
+    /// How long the question stays open, in milliseconds. Ten seconds from a server that doesn't say.
+    var clock: Double?
+    var seconds: Double { (clock ?? 10000) / 1000 }
 
-    enum CodingKeys: String, CodingKey { case topic, prompt, options, image, alt, kind, min, max, step, unit, labels }
+    enum CodingKeys: String, CodingKey { case topic, prompt, options, image, alt, kind, min, max, step, unit, labels, clock }
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         topic = try c.decode(String.self, forKey: .topic)
@@ -112,6 +122,7 @@ struct Question: Codable, Hashable {
         step = try c.decodeIfPresent(Double.self, forKey: .step)
         unit = try c.decodeIfPresent(String.self, forKey: .unit)
         labels = try c.decodeIfPresent([String].self, forKey: .labels)
+        clock = try c.decodeIfPresent(Double.self, forKey: .clock)
     }
 }
 
@@ -182,8 +193,10 @@ struct Round: Codable, Hashable {
     var unit: String?
     var tolerance: Double?
     var labels: [String]?
+    /// easy, medium or hard.
+    var difficulty: String?
 
-    enum CodingKeys: String, CodingKey { case topic, prompt, options, image, alt, key, picks, winner, points, kind, unit, tolerance, labels }
+    enum CodingKeys: String, CodingKey { case topic, prompt, options, image, alt, key, picks, winner, points, kind, unit, tolerance, labels, difficulty }
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         topic = try c.decode(String.self, forKey: .topic)
@@ -199,6 +212,7 @@ struct Round: Codable, Hashable {
         unit = try c.decodeIfPresent(String.self, forKey: .unit)
         tolerance = try c.decodeIfPresent(Double.self, forKey: .tolerance)
         labels = try c.decodeIfPresent([String].self, forKey: .labels)
+        difficulty = try c.decodeIfPresent(String.self, forKey: .difficulty)
     }
 
     /// Same rules as the server's isCorrect.
@@ -257,10 +271,12 @@ struct MatchState: Codable {
     var teams: Bool?
     /// The most a player can score, or the number of questions in matches with an older app.
     let max: Int?
+    var solo: SoloInfo?
 
     var isParty: Bool { mode == .party }
-    /// The other player, or in a party the best of the others.
-    var opponent: Int { isParty ? standings.first { $0.index != me }?.index ?? me : 1 - me }
+    var isSolo: Bool { mode == .solo }
+    /// The other player, or in a party the best of the others. Alone, it is you.
+    var opponent: Int { isSolo ? me : isParty ? standings.first { $0.index != me }?.index ?? me : 1 - me }
     var best: Int { Swift.max(1, max ?? size) }
     /// Points for speed, rather than one per question won.
     var scored: Bool { best > size }
@@ -385,4 +401,7 @@ struct ClientMessage: Encodable {
     var seat: Int?
     /// Hashes of questions already played, so the server deals new ones.
     var seen: [String]?
+    /// Solo: where to start (easy, medium or hard), and false to switch the clock off.
+    var level: String?
+    var timed: Bool?
 }

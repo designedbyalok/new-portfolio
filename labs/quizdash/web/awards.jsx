@@ -19,10 +19,22 @@ export function about(key,profile) {
   return {key,name:titled(tier.name),look:tier.xp,color:tier.color,topic:id,have:Math.min(xp,tier.xp),need:tier.xp,done,counted:true,
     note:done?`You earned ${n} XP in ${title(id)}.`:`Earn ${tier.xp-xp} more XP in ${title(id)}.`,left:done?title(id):tier.xp-xp+' XP to go'}
 }
-/** The award itself. One you're working toward is plain clay, and its colour rises as you get closer. */
-export function Medal({look,share=1,topic}) {
+// The outlines a medal can have, in a 100 by 100 box. A wavy ring is a circle whose edge rises and falls `n` times.
+const wavy=(n,r,depth)=>Array.from({length:180},(_,i)=>{ const t=i/180*Math.PI*2,k=r+depth*Math.cos(n*t); return (i?'L':'M')+(50+k*Math.sin(t)).toFixed(1)+' '+(50-k*Math.cos(t)).toFixed(1) }).join('')+'z'
+const sided=(n,r,turn=0)=>Array.from({length:n},(_,i)=>{ const t=(i/n+turn)*Math.PI*2; return (i?'L':'M')+(50+r*Math.sin(t)).toFixed(1)+' '+(50-r*Math.cos(t)).toFixed(1) }).join('')+'z'
+const outlines={round:wavy(1,44,0),scallop:wavy(12,42,2.4),flower:wavy(8,40.5,3.8),burst:wavy(22,43,1.5),hex:sided(6,43),oct:sided(8,43.5,1/16),
+  shield:'M50 7C63 14 76 16 88 16C88 50 80 76 50 93C20 76 12 50 12 16C24 16 37 14 50 7z'}
+// Which outline each award is struck on.
+const struck={15:'round',100:'scallop',400:'hex',900:'burst',win:'shield',perfect:'oct',week:'flower',friend:'scallop',explorer:'round',party:'hex'}
+/** The metal under an award: an outline with a thick edge, a raised face and a pressed-in well where the shape sits. */
+const Plate=({look})=>{ const d=outlines[struck[look]??'round']; return <svg className="plate" viewBox="-4 -4 108 114" aria-hidden="true">
+  <path className="edge" d={d} transform="translate(0 6)"/><path className="face" d={d}/><path className="well" d={d} transform="translate(50 50) scale(.74) translate(-50 -50)"/>
+  <path className="gloss" d="M22 40C24 26 34 17 48 15C38 21 30 29 27 41z"/></svg> }
+/** The award itself: its shape set into a medal. One you're working toward is plain metal, and its colour rises as you get closer. `tone` colours the medal. */
+export function Medal({look,share=1,topic,tone}) {
   const src=asset(`art/medal-${look}.webp`)
-  return <span className={'medal'+(share<1?' clay':'')} aria-hidden="true">
+  return <span className={'medal'+(share<1?' clay':'')} style={tone?{'--tone':tone}:undefined} aria-hidden="true">
+    <Plate look={look}/>
     <img src={src} width="480" height="480" alt="" draggable="false"/>
     {share>0&&share<1&&<img className="risen" src={src} width="480" height="480" alt="" draggable="false" style={{clipPath:`inset(${100-share*100}% 0 0 0)`}}/>}
     {topic&&<Cover id={topic}/>}</span>
@@ -30,10 +42,10 @@ export function Medal({look,share=1,topic}) {
 const shareOf = a => a.done?1:a.counted?a.have/a.need:0
 export function Award({id,profile,chip}) {
   const a=about(id,profile)
-  return <Action action={'award:'+id} className={'awardBtn'+(a.done?'':' ahead')} aria-label={`${a.name}${a.topic?', '+title(a.topic):''}. ${a.done?'Earned':a.left}`} aria-haspopup="dialog">
-    <Medal look={a.look} share={shareOf(a)} topic={chip&&a.topic}/><b>{a.name}</b>{(!a.done||chip&&a.topic)&&<small>{a.left}</small>}</Action>
+  return <Action action={'award:'+id} className={'awardBtn'+(a.done?'':' ahead')} style={{'--tone':a.color}} aria-label={`${a.name}${a.topic?', '+title(a.topic):''}. ${a.done?'Earned':a.left}`} aria-haspopup="dialog">
+    <span className="disc"><Medal look={a.look} share={shareOf(a)} topic={chip&&a.topic} tone={a.color}/></span><b>{a.name}</b><small>{a.done?(chip&&a.topic?a.left:'Earned'):a.topic?`${a.need-a.have} to go`:a.counted?a.left:'Not yet'}</small></Action>
 }
-/** A row of awards standing on a ledge. */
+/** Awards in a tidy grid: each in its own tile, on a round badge that takes its colour once it is won. */
 export const Ledge=({ids,profile,chip})=><div className="ledge" style={{'--n':ids.length}}>{ids.map(id=><Award key={id} id={id} profile={profile} chip={chip}/>)}</div>
 
 /** The award a player is closest to. */
@@ -44,24 +56,24 @@ export function nextAward(profile) {
 export function NextUp({profile}) {
   const a=nextAward(profile)
   return a?<Action action={'award:'+a.key} className="nextUp" style={{'--tone':a.color}} aria-haspopup="dialog">
-    <span className="grow"><small>Next award</small><strong>{a.name}</strong><span>{a.topic?`${a.left} in ${title(a.topic)}`:a.counted?`${a.note.slice(0,-1)}, ${a.left} so far`:a.note}</span>{a.counted&&<Bar value={a.have/a.need*100}/>}</span><Medal look={a.look} share={shareOf(a)}/></Action>:null
+    <span className="grow"><small>Next award</small><strong>{a.name}</strong><span>{a.topic?`${a.left} in ${title(a.topic)}`:a.counted?`${a.note.slice(0,-1)}, ${a.left} so far`:a.note}</span>{a.counted&&<Bar value={a.have/a.need*100}/>}</span><Medal look={a.look} share={shareOf(a)} tone={a.color}/></Action>:null
 }
 export function AwardsPage({profile}) {
   const topics=played(profile),got=holding(profile).length,mine=feats.map(f=>'feat-'+f.id+'.1')
   return <div className="page list-page awards"><Close back="back"/><main tabIndex="-1">
-    <h1>Awards</h1><p className="lead">{got?`You’ve won ${got} so far.`:'Your shelf is ready for its first one.'}</p>
+    <h1>Awards</h1><p className="lead">{got?`You’ve won ${got} so far.`:'Your first award is waiting.'}</p>
     <NextUp profile={profile}/>
-    <section><h2>How You Play</h2><Ledge ids={mine.slice(0,3)} profile={profile}/><Ledge ids={mine.slice(3)} profile={profile}/></section>
+    <section><h2><span className="grow">How You Play</span><small>{mine.filter(id=>about(id,profile).done).length} of {mine.length}</small></h2><Ledge ids={mine} profile={profile}/></section>
     {topics.length?topics.map(id=><section key={id}><h2 className="topicHead"><Cover id={id}/><span className="grow">{title(id)}</span><small>{tiers.filter(t=>profile.stats[id].xp>=t.xp).length} of {tiers.length}</small></h2>
       <Ledge ids={tiers.map(t=>id+'.'+t.xp)} profile={profile}/></section>)
-    :<section><h2>In Every Topic</h2><div className="ledge" style={{'--n':4}}>{tiers.map(t=><span key={t.xp} className="awardBtn ahead"><Medal look={t.xp} share={0}/><b>{titled(t.name)}</b><small>{t.xp} XP</small></span>)}</div><Action action="tab:topics" className="pill primary">Pick a topic</Action></section>}
+    :<section><h2>In Every Topic</h2><div className="ledge" style={{'--n':4}}>{tiers.map(t=><span key={t.xp} className="awardBtn ahead"><span className="disc"><Medal look={t.xp} share={0} tone={t.color}/></span><b>{titled(t.name)}</b><small>{t.xp} XP</small></span>)}</div><Action action="tab:topics" className="pill primary">Pick a topic</Action></section>}
   </main></div>
 }
 
 /** Leans toward the finger, like something you're holding. */
 const lean=e=>{ const r=e.currentTarget.getBoundingClientRect(),s=e.currentTarget.style; s.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*46+'deg'); s.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*38+'deg') }
 const rest=e=>{ for(const k of ['--rx','--ry']) e.currentTarget.style.removeProperty(k) }
-const Stand=({a,className=''})=><div className={'stand '+className} style={{'--tone':a.color}} onPointerMove={lean} onPointerLeave={rest} onPointerUp={rest} onPointerCancel={rest}>{a.done&&<i className="rays"/>}<Medal look={a.look} share={shareOf(a)} topic={a.topic}/></div>
+const Stand=({a,className=''})=><div className={'medalStand '+className} style={{'--tone':a.color}} onPointerMove={lean} onPointerLeave={rest} onPointerUp={rest} onPointerCancel={rest}>{a.done&&<i className="rays"/>}<Medal look={a.look} share={shareOf(a)} topic={a.topic} tone={a.color}/></div>
 
 export function AwardDetail({profile,id}) {
   const a=about(id,profile),date=profile.earned?.[id]
@@ -78,7 +90,7 @@ export function Prize({profile,ids}) {
   return <div className="prize"><Confetti key={'c'+at}/>
     <Stand key={at} a={a} className="lands"/>
     <h2 role="status">{a.name}</h2><p>{a.note}</p>
-    {last?<Action action="close" className="pill primary">Put it on my shelf</Action>:<button type="button" data-do="tap" className="pill primary" onClick={()=>go(at+1)}>Next award</button>}
+    {last?<Action action="close" className="pill primary">Add to my awards</Action>:<button type="button" data-do="tap" className="pill primary" onClick={()=>go(at+1)}>Next award</button>}
     <Action action={'shareAward:'+ids[at]} className="quietly"><Symbol name="Share2" size={17}/>Share</Action>
     <input id="awardCopy" aria-label="Award link" hidden readOnly/>
   </div>

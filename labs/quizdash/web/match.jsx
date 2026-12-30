@@ -61,7 +61,9 @@ export function Segments({count,color}) {
  * The way out of a game: a cross at the top left on every screen of it, from finding a player to the result.
  * It asks first while a game is running. `sound` adds the sound switch across from it, on the screens before play.
  */
-export const Leave=({action='exit',label='Leave',sound})=><header className="topbar lone"><IconButton action={action} glyph="X" size={22} label={label}/>
+/** What is being played: the topic's picture, its name and how many questions. It sits in the middle of the top bar. */
+export const MatchTag=({topic,size})=><p className="matchTag"><Cover id={topic}/><span><strong>{title(topic)}</strong><small>{size} questions</small></span></p>
+export const Leave=({action='exit',label='Leave',sound,children})=><header className="topbar lone"><IconButton action={action} glyph="X" size={22} label={label}/>{children}
   {sound!=null&&<span className="end"><IconButton action="sound" glyph={sound?'Volume2':'VolumeX'} size={22} label={sound?'Mute sounds':'Turn on sounds'}/></span>}</header>
 /** The bottom row around a match: what to do next, if anything. */
 export const GameBar=({children})=>children?<div className="reach whole">{children}</div>:null

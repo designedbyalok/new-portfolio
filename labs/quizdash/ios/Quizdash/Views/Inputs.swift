@@ -72,6 +72,7 @@ struct TrueFalseInput: View {
     let reveal: Int?
     let submit: (Int) -> Void
     @State private var drag: CGSize = .zero
+    @Environment(\.arena) private var arena
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private let threshold: CGFloat = 110
@@ -86,8 +87,8 @@ struct TrueFalseInput: View {
                 .accessibilityAction(named: "True") { choose(0) }
                 .accessibilityAction(named: "False") { choose(1) }
             HStack(spacing: Theme.m) {
-                verdictButton(index: 1, title: "False", icon: "xmark", color: Theme.loss)
-                verdictButton(index: 0, title: "True", icon: "checkmark", color: Theme.win)
+                verdictButton(index: 1, title: "False", icon: "xmark")
+                verdictButton(index: 0, title: "True", icon: "checkmark")
             }
         }
     }
@@ -104,15 +105,17 @@ struct TrueFalseInput: View {
         }()
         return Text(prompt)
             .font(.title.weight(.heavy))
-            .fontDesign(.rounded)
+
             .multilineTextAlignment(.center)
             .padding(Theme.l)
-            .frame(maxWidth: .infinity, minHeight: 230)
-            .glassCard(radius: 32, tint: stamp?.color)
+            .frame(maxWidth: .infinity, minHeight: 230, maxHeight: 440)
+            .foregroundStyle(Color(hex: "#15141a"))
+            .background(.white, in: .card(32))
+            .environment(\.colorScheme, .light)
             .overlay(alignment: .top) {
                 if let stamp {
                     Text(stamp.text)
-                        .font(.title3.weight(.black)).fontDesign(.rounded)
+                        .font(.title3.weight(.black))
                         .foregroundStyle(stamp.color)
                         .padding(.horizontal, 14).padding(.vertical, 6)
                         .overlay(Capsule().strokeBorder(stamp.color, lineWidth: 3))
@@ -131,7 +134,8 @@ struct TrueFalseInput: View {
                         .transition(.scale.combined(with: .opacity))
                 }
             }
-            .shadow(color: (stamp?.color ?? .black).opacity(0.25), radius: 20, y: 10)
+            .compositingGroup()
+            .shadow(color: .black.opacity(0.14), radius: 14, y: 8)
     }
 
     private var swipe: some Gesture {
@@ -149,18 +153,16 @@ struct TrueFalseInput: View {
         submit(index)
     }
 
-    private func verdictButton(index: Int, title: String, icon: String, color: Color) -> some View {
-        let picked = chosen == index
+    private func verdictButton(index: Int, title: String, icon: String) -> some View {
+        let picked = chosen == index, color = index == 0 ? Theme.winFill : Theme.lossFill
         return Button { choose(index) } label: {
             Label(title, systemImage: icon)
-                .font(.headline).fontDesign(.rounded)
-                .foregroundStyle(.primary)
-                .frame(maxWidth: .infinity, minHeight: 56)
-                .contentShape(.capsule)
+                .font(.headline)
+                .foregroundStyle(picked ? .white : color)
+                .frame(maxWidth: .infinity, minHeight: 58)
+                .contentShape(.card(20))
         }
-        .buttonStyle(PressScale())
-        .glassCapsule(tint: picked || reveal == index ? color : color.opacity(0.4), interactive: true)
-        .overlay(Capsule().strokeBorder(color.opacity(picked ? 1 : 0.35), lineWidth: picked ? 2 : 1))
+        .buttonStyle(AnswerPress(fill: picked ? color : .white, edge: arena?.edge ?? .black.opacity(0.25), down: chosen != nil || reveal != nil))
         .disabled(!enabled)
         .opacity(chosen != nil && !picked ? 0.5 : 1)
     }
@@ -190,11 +192,10 @@ struct EstimateInput: View {
     var body: some View {
         VStack(spacing: Theme.m) {
             Text(formatNumber(shown, unit: question.unit))
-                .font(.system(size: 58, weight: .heavy, design: .rounded))
+                .font(.system(size: 58, weight: .heavy))
                 .monospacedDigit()
                 .contentTransition(.numericText(value: shown))
                 .animation(.snappy(duration: 0.15), value: shown)
-                .foregroundStyle(Theme.ink.gradient)
                 .accessibilityLabel("Your guess \(formatNumber(shown, unit: question.unit))")
             if let reveal {
                 RevealScale(low: low, high: high, answer: reveal, mine: chosenValue, theirs: theirs, unit: question.unit)
@@ -203,14 +204,13 @@ struct EstimateInput: View {
                 HStack(spacing: Theme.s) {
                     nudge("minus", -step)
                     Slider(value: Binding(get: { shown }, set: { value = snapped($0) }), in: low...high, step: step)
-                        .tint(Theme.accent)
                         .disabled(!enabled)
                         .accessibilityLabel(question.prompt)
                     nudge("plus", step)
                 }
                 .padding(.horizontal, Theme.s)
                 .padding(.vertical, 12)
-                .glassCard(radius: 24)
+                .arenaCard()
                 HStack {
                     Text(formatNumber(low, unit: question.unit))
                     Spacer()
@@ -261,9 +261,9 @@ private struct RevealScale: View {
                 let x = { (v: Double) in CGFloat((v - low) / (high - low)) * g.size.width }
                 let mid = g.size.height / 2
                 ZStack(alignment: .leading) {
-                    Capsule().fill(Theme.fill).frame(height: 10)
+                    Capsule().fill(Color.primary.opacity(0.1)).frame(height: 10)
                     if let theirs { marker(color: Color(uiColor: .secondaryLabel), label: "Them").position(x: x(theirs), y: mid) }
-                    if let mine { marker(color: Theme.accent, label: "You").position(x: x(mine), y: mid) }
+                    if let mine { marker(color: Color(hex: "#7a3be8"), label: "You").position(x: x(mine), y: mid) }
                     marker(color: Theme.win, label: "Answer", big: true).position(x: x(answer), y: mid)
                 }
             }
@@ -274,7 +274,7 @@ private struct RevealScale: View {
                 .foregroundStyle(.secondary)
         }
         .padding(.vertical, Theme.m)
-        .glassCard(radius: 24)
+        .arenaCard()
     }
 
     /// The answer's label sits above the bar and guesses' labels below, so they never collide.
@@ -301,6 +301,7 @@ struct OrderInput: View {
     let reveal: [Int]?
     let submit: (Answer) -> Void
     @State private var sequence: [Int] = []
+    @Environment(\.arena) private var arena
 
     private var current: [Int] { if case .order(let o)? = chosen { o } else { sequence } }
     private var labels: [String] { question.labels ?? ["First", "Last"] }
@@ -345,7 +346,7 @@ struct OrderInput: View {
         let rank = current.firstIndex(of: i)
         let position = rows.firstIndex(of: i) ?? 0
         let right = reveal != nil && rank == position
-        let tint: Color? = reveal == nil ? (rank != nil ? Theme.accent : nil) : (right ? Theme.win : Theme.loss)
+        let tint: Color? = reveal == nil ? (rank != nil ? Color(hex: "#15141a") : nil) : (right ? Theme.win : Theme.loss)
         return Button {
             guard enabled, reveal == nil else { return }
             if let rank { sequence.remove(at: rank) } else { sequence.append(i) }
@@ -354,10 +355,10 @@ struct OrderInput: View {
                 // Before the reveal: your rank. After: the correct rank.
                 let badge: Int? = reveal != nil ? position : rank
                 ZStack {
-                    Circle().fill(badge != nil ? (tint ?? Theme.accent) : Theme.fill)
+                    Circle().fill(badge != nil ? (tint ?? Color(hex: "#15141a")) : Color(hex: "#15141a").opacity(0.07))
                     Text(badge.map { "\($0 + 1)" } ?? "")
-                        .font(.subheadline.weight(.heavy)).fontDesign(.rounded)
-                        .foregroundStyle(reveal != nil ? .white : Theme.onAccent)
+                        .font(.subheadline.weight(.heavy))
+                        .foregroundStyle(.white)
                         .contentTransition(.numericText())
                 }
                 .frame(width: 32, height: 32)
@@ -374,10 +375,11 @@ struct OrderInput: View {
             }
             .padding(.horizontal, Theme.m)
             .frame(minHeight: 54)
-            .glassCard(radius: 18, tint: tint)
             .contentShape(.rect)
+            .environment(\.colorScheme, .light)
+            .foregroundStyle(Color(hex: "#15141a"))
         }
-        .buttonStyle(PressScale())
+        .buttonStyle(AnswerPress(fill: .white, edge: arena?.edge ?? .black.opacity(0.25), down: rank != nil || reveal != nil))
         .accessibilityLabel(question.options[i])
         .accessibilityValue(rank.map { "Position \($0 + 1)" } ?? "Not placed")
     }

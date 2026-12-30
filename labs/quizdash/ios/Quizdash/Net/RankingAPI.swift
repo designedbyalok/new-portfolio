@@ -50,6 +50,21 @@ struct RankingBoard: Codable {
     let you: You?
 }
 
+struct TopicLeaders: Codable {
+    struct Leader: Codable, Hashable {
+        let topic: String
+        let name: String
+        let avatar: Int
+        let points: Int
+        let you: Bool
+        /// Your own points on it.
+        let mine: Int
+    }
+    let ends: Double?
+    let place: RankingPlace
+    let topics: [Leader]
+}
+
 struct PlaceList: Codable {
     struct State: Codable, Hashable { let name: String; let cities: [String] }
     let states: [State]
@@ -67,6 +82,10 @@ enum RankingAPI {
             body["place"] = ["country": place.country as Any? ?? NSNull(), "region": place.region as Any? ?? NSNull(), "city": place.city as Any? ?? NSNull()]
         }
         return try await ChallengeAPI.call("PUT", "/me", body, base: "rankings")
+    }
+    /// The best player on every topic that has points.
+    static func leaders(scope: String, period: String) async throws -> TopicLeaders {
+        try await ChallengeAPI.call("GET", "/topics?scope=\(scope)&period=\(period)", base: "rankings")
     }
     static func places() async throws -> PlaceList { try await ChallengeAPI.call("GET", "", base: "places") }
 }

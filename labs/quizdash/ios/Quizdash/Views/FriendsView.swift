@@ -1,141 +1,6 @@
 #if !APPCLIP
 import SwiftUI
 
-/// Friends, requests, and the ways to add someone.
-struct FriendsView: View {
-    @Environment(FriendStore.self) private var friends
-    @Environment(ProfileStore.self) private var profile
-    @Environment(AccountStore.self) private var account
-    @Environment(Router.self) private var router
-    @State private var shown: Person?
-    @State private var search = ""
-    @State private var username = ""
-    @State private var naming = false
-    @State private var replacing = false
-    @State private var signIn = false
-    @State private var problem: String?
-
-    var body: some View {
-        List {
-            if let list = friends.list {
-                if !list.asking.isEmpty {
-                    Section("Friend requests") { ForEach(list.asking) { request($0) } }
-                }
-                addSection(list)
-                Section {
-                    Button { username = list.username ?? ""; naming = true } label: {
-                        PersonRow(avatar: profile.avatar, name: list.username.map { "@" + $0 } ?? "Choose a username",
-                                  note: list.username == nil ? "So friends can find you" : "Friends can find you by this name", symbol: "pencil")
-                    }
-                }
-                if !list.friends.isEmpty {
-                    Section(list.friends.count == 1 ? "1 friend" : "\(list.friends.count) friends") {
-                        ForEach(list.friends) { person in row(person, note: note(person)) }
-                        Button("See who's ahead", systemImage: "trophy") {
-                            UserDefaults.standard.set("friends", forKey: "rankingScope")
-                            router.go(.rankings("all"))
-                        }
-                    }
-                }
-                if !list.asked.isEmpty { Section("Waiting for an answer") { ForEach(list.asked) { row($0, note: $0.handle ?? "Request sent") } } }
-                if !list.blocked.isEmpty { Section("Blocked") { ForEach(list.blocked) { row($0, note: $0.handle ?? "") } } }
-                Section {
-                    if !account.signedIn { Button("Sign in to keep your friends on every device") { signIn = true } }
-                    if list.code != nil { Button("Replace your friend link") { replacing = true } }
-                }
-            } else if let failure = friends.failure {
-                ContentUnavailableView { Label("Friends didn't load", systemImage: "person.2") } description: { Text(failure) } actions: {
-                    Button("Try again") { Task { await friends.refresh(linked: true) } }
-                }
-                .listRowBackground(Color.clear)
-            } else {
-                ProgressView().frame(maxWidth: .infinity).listRowBackground(Color.clear)
-            }
-        }
-        .scrollContentBackground(.hidden)
-        .background { MeshBackground(strength: 0.65) }
-        .navigationTitle("Friends")
-        .refreshable { await friends.refresh(linked: true) }
-        .task { await friends.refresh(linked: true) }
-        .sheet(item: $shown) { PlayerSheet(person: $0) }
-        .sheet(isPresented: $signIn) { SignInSheet() }
-        .alert("Your username", isPresented: $naming) {
-            TextField("quizfan_92", text: $username).textInputAutocapitalization(.never).autocorrectionDisabled()
-            Button("Save") { attempt { try await friends.rename(username) } }
-            Button("Cancel", role: .cancel) {}
-        } message: {
-            Text("3 to 15 letters, numbers or underscores. Anyone who plays you or sees you on the rankings can see it.")
-        }
-        .confirmationDialog("Replace your friend link?", isPresented: $replacing, titleVisibility: .visible) {
-            Button("Replace link") { attempt { try await friends.newLink() } }
-        } message: {
-            Text("The link you shared before stops working. Your friends stay.")
-        }
-        .alert("Friends", isPresented: Binding(get: { problem != nil }, set: { if !$0 { problem = nil } })) {
-            Button("OK", role: .cancel) {}
-        } message: { Text(problem ?? "") }
-    }
-
-    @ViewBuilder private func addSection(_ list: FriendList) -> some View {
-        Section("Add a friend") {
-            if let link = friends.link {
-                ShareLink(item: link, message: Text("Be my friend on Quizdash, then play me.")) {
-                    Label("Share your friend link", systemImage: "square.and.arrow.up").font(.headline).frame(maxWidth: .infinity, minHeight: 34)
-                }
-                .prominentCapsule()
-                .listRowBackground(Color.clear).listRowInsets(EdgeInsets())
-            }
-        }
-        .listSectionSpacing(Theme.s)
-        Section {
-            HStack(spacing: 4) {
-                Text("@").foregroundStyle(.secondary).accessibilityHidden(true)
-                TextField("username", text: $search)
-                    .textInputAutocapitalization(.never).autocorrectionDisabled().submitLabel(.search).onSubmit(find)
-                    .accessibilityLabel("Find by username")
-                Button("Find", action: find).font(.headline).buttonStyle(.borderless).disabled(search.count < 3)
-            }
-            .frame(minHeight: 34)
-        } footer: {
-            Text(list.friends.isEmpty ? "Whoever opens your link becomes your friend. You can also add someone after you play them." : "Whoever opens your link becomes your friend.")
-        }
-    }
-
-    private func request(_ person: Person) -> some View {
-        HStack(spacing: Theme.s) {
-            Button { shown = person } label: { PersonRow(avatar: person.avatar, name: person.name, note: person.handle ?? "Wants to be friends") }
-                .buttonStyle(.plain)
-            Button { attempt { _ = try await friends.remove(person) } } label: { Image(systemName: "xmark").frame(width: 44, height: 44) }
-                .buttonStyle(.plain).glassCircle().accessibilityLabel("Decline \(person.name)")
-            Button { attempt { _ = try await friends.add(person); FX.play(.found) } } label: {
-                Image(systemName: "checkmark").foregroundStyle(Theme.onAccent).frame(width: 44, height: 44).background(Theme.accent, in: .circle)
-            }
-            .buttonStyle(.plain).accessibilityLabel("Accept \(person.name)")
-        }
-        .font(.body.weight(.bold))
-    }
-
-    private func row(_ person: Person, note: String) -> some View {
-        Button { FX.play(.tap); shown = person } label: { PersonRow(avatar: person.avatar, name: person.name, note: note, symbol: "chevron.right") }
-    }
-
-    private func note(_ person: Person) -> String {
-        [person.handle, person.points.map { "\($0.formatted()) points this week" }].compactMap(\.self).joined(separator: " · ")
-    }
-
-    private func find() {
-        let name = search
-        attempt {
-            shown = try await friends.look("username", name)
-            search = ""
-        }
-    }
-
-    private func attempt(_ work: @escaping () async throws -> Void) {
-        Task { do { try await work() } catch { problem = error.localizedDescription } }
-    }
-}
-
 struct PersonRow: View {
     let avatar: Int
     let name: String
@@ -196,36 +61,67 @@ struct PlayerSheet: View {
 
     private enum Step { case report, block, remove }
 
+    @Environment(ProfileStore.self) private var profile
+    @Environment(CatalogStore.self) private var catalog
+    @State private var picking = false
+
     var body: some View {
-        ScrollView {
-            VStack(spacing: Theme.m) {
-                AvatarView(index: person.avatar, size: 104).padding(.top, Theme.l)
-                VStack(spacing: 2) {
-                    Text(person.name).font(.title2.weight(.heavy)).fontDesign(.rounded).accessibilityAddTraits(.isHeader)
-                    TitleText(avatar: person.avatar).font(.subheadline.weight(.semibold))
-                    if let handle = person.handle { Text(handle).foregroundStyle(.secondary) }
-                }
-                actions.disabled(busy)
-                if let problem { Text(problem).font(.subheadline).foregroundStyle(Theme.loss) }
-                if person.relation != nil, ![.you, .blocked].contains(person.relation) {
-                    HStack(spacing: Theme.l) {
-                        Button("Report") { asking = .report }
-                        Button("Block") { asking = .block }
+        let stage = Look.stage(person.avatar)
+        VStack(spacing: 0) {
+            ScrollView {
+                VStack(spacing: 0) {
+                    ZStack(alignment: .bottom) {
+                        stage
+                        Ellipse().fill(stage.mix(with: .black, by: 0.14)).frame(height: 130).padding(.horizontal, -90).offset(y: 80)
+                        if let bird = BirdPortrait.standing(person.avatar) { Image(uiImage: bird).resizable().scaledToFit().frame(height: 200) }
                     }
-                    .font(.subheadline.weight(.semibold)).foregroundStyle(.secondary).buttonStyle(.borderless).frame(minHeight: 44)
+                    .frame(height: 230).clipped().accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 14) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(person.name).font(.system(size: 34, weight: .heavy)).tracking(-1.4).lineLimit(2).accessibilityAddTraits(.isHeader)
+                            let about = [person.handle, Look.title(person.avatar), person.place?.short].compactMap(\.self).filter { !$0.isEmpty }.joined(separator: " · ")
+                            if !about.isEmpty { Text(about).font(.body.weight(.semibold)).foregroundStyle(.secondary) }
+                        }
+                        facts
+                        if let problem { Text(problem).font(.subheadline).foregroundStyle(Theme.loss) }
+                    }
+                    .padding(20).frame(maxWidth: 560, alignment: .leading).frame(maxWidth: .infinity)
                 }
             }
-            .multilineTextAlignment(.center)
-            .padding(.horizontal, Theme.l).padding(.bottom, Theme.m)
-            .frame(maxWidth: 460).frame(maxWidth: .infinity)
+            .scrollIndicators(.hidden)
+            next.disabled(busy).padding(.horizontal, 20).padding(.bottom, 10)
         }
-        .scrollBounceBehavior(.basedOnSize)
-        .presentationDetents([.medium, .large])
-        .presentationDragIndicator(.visible)
+        .overlay(alignment: .top) {
+            HStack {
+                if let r = person.relation, r != .you, r != .blocked {
+                    Menu {
+                        if r == .friend { Button("Remove friend") { asking = .remove } }
+                        if r == .asked { Button("Cancel request") { run { try await friends.remove(person) } } }
+                        Button("Report") { asking = .report }
+                        Button("Block", role: .destructive) { asking = .block }
+                    } label: { Image(systemName: "ellipsis").font(.title3.weight(.semibold)).foregroundStyle(Color(hex: "#15141a")).frame(width: 44, height: 44).contentShape(.circle) }
+                        .glassCircle().accessibilityLabel("More")
+                }
+                Spacer()
+                CloseButton(label: "Close") { dismiss() }.environment(\.colorScheme, .light)
+            }
+            .padding(16)
+        }
+        .background(Theme.background)
+        .presentationDetents([.large])
+        .presentationCornerRadius(34)
+        .sheet(isPresented: $picking) {
+            ChoiceSheet(title: "Challenge \(person.name)") {
+                ChoiceRow(title: "Anything", note: "A mix of every topic", symbol: "sparkles", on: false) { topic = "all"; challenge() }
+                ForEach(TopicGroup.all(catalog.quizzes)) { group in
+                    Text(group.title.titleCased).font(.system(size: 15, weight: .bold)).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading).padding(.top, 12)
+                    ForEach(group.quizzes) { quiz in ChoiceRow(title: quiz.title.titleCased, note: nil, symbol: nil, on: false) { topic = quiz.id; challenge() } }
+                }
+            }
+        }
         .task {
-            // Lists already know the relation. Rankings and results don't.
             guard code == nil else { return }
-            do { person = try await friends.look("pid", person.pid) } catch { problem = error.localizedDescription }
+            do { person = try await friends.look("pid", person.pid, full: true) } catch { problem = error.localizedDescription }
         }
         .confirmationDialog("Report \(person.name)", isPresented: step(.report), titleVisibility: .visible) {
             ForEach(ReportReason.allCases) { reason in Button { run { try await friends.report(person, reason) } } label: { Text(reason.title) } }
@@ -238,29 +134,82 @@ struct PlayerSheet: View {
         } message: { Text("You'll leave each other's friends lists. We won't tell them.") }
     }
 
-    @ViewBuilder private var actions: some View {
-        VStack(spacing: 10) {
-            switch person.relation {
-            case nil: if problem == nil { ProgressView().padding(Theme.m) }
-            case .you: Text(code == nil ? "This is you." : "This is your own friend link. Send it to a friend.").foregroundStyle(.secondary)
-            case .friend:
-                Label("You're friends", systemImage: "person.fill.checkmark").font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
-                TopicMenu(topic: $topic, any: "Anything", daily: false)
-                PrimaryButton(title: "Challenge", systemImage: "paperplane.fill", action: challenge)
-                SecondaryButton(title: "Remove friend") { asking = .remove }
-            case .asking:
-                Text("Wants to be friends").foregroundStyle(.secondary)
-                PrimaryButton(title: "Accept", systemImage: "checkmark", action: add)
-                SecondaryButton(title: "Decline") { run { try await friends.remove(person) } }
-            case .asked:
-                Text("Friend request sent").foregroundStyle(.secondary)
-                SecondaryButton(title: "Cancel request") { run { try await friends.remove(person) } }
-            case .blocked:
-                Text("You blocked this player").foregroundStyle(.secondary)
-                SecondaryButton(title: "Unblock") { run { try await friends.unblock(person) } }
-            case .some(.none):
-                PrimaryButton(title: code == nil ? "Add friend" : "Be friends", systemImage: "person.badge.plus", action: add)
+    /// How they are doing, and against you this week.
+    @ViewBuilder private var facts: some View {
+        if person.relation == .friend {
+            HStack(spacing: 8) {
+                if let s = person.streak { Flames(streak: s); Text(s.safe ? (s.days == 1 ? "You both played today" : "days in a row together") : s.you ? "Hasn’t played today" : "Play today to keep it") }
+                else { Image(systemName: "person.fill.checkmark"); Text("You’re friends") }
             }
+            .font(.subheadline.weight(.bold))
+        }
+        if person.relation == .blocked {
+            hint("You blocked \(person.name). You won’t meet or hear from them.")
+        } else if code == nil, person.relation != nil {
+            if person.points == nil { hint("\(person.name) isn’t showing their points.") }
+            else if (person.points ?? 0) == 0 { hint("\(person.name) hasn’t won any points yet.") }
+            else {
+                HStack(spacing: 10) {
+                    fact((person.points ?? 0).formatted(), "Points")
+                    if let rank = person.rank { fact(DailyQuiz.ordinal(rank), "In the world") }
+                    if let n = person.played { fact("\(n)", n == 1 ? "Topic" : "Topics") }
+                }
+                if person.relation != .you, let week = person.week, let yours = person.yours, week + yours > 0 {
+                    heading("This week")
+                    let most = Double(max(week, yours, 1))
+                    ForEach([(person.avatar, person.name, week), (profile.avatar, "You", yours)].sorted { $0.2 > $1.2 }, id: \.1) { row in
+                        HStack(spacing: 12) {
+                            AvatarView(index: row.0, size: 44)
+                            VStack(spacing: 5) {
+                                HStack { Text(row.1).fontWeight(.bold).lineLimit(1); Spacer(); Text(row.2.formatted()).fontWeight(.heavy).monospacedDigit() }
+                                Capsule().fill(Color.primary.opacity(0.08)).frame(height: 12)
+                                    .overlay(alignment: .leading) { GeometryReader { g in Capsule().fill(AvatarView.color(row.0)).frame(width: max(12, g.size.width * Double(row.2) / most)) } }
+                            }
+                        }
+                        .accessibilityElement(children: .combine)
+                    }
+                }
+                let top = (person.topics ?? []).compactMap { t in catalog.quiz(t.topic).map { ($0, t.points) } }
+                if !top.isEmpty {
+                    heading("Top topics")
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: 3), spacing: 16) {
+                        ForEach(top, id: \.0.id) { quiz, points in
+                            VStack(spacing: 5) {
+                                TopicSquare(topic: quiz.id, size: 92)
+                                Text(quiz.title.titleCased).font(.system(size: 14.5, weight: .bold)).lineLimit(2).multilineTextAlignment(.center)
+                                Text(points.formatted()).font(.footnote.weight(.semibold)).foregroundStyle(.secondary)
+                            }
+                            .accessibilityElement(children: .combine)
+                        }
+                    }
+                }
+            }
+        }
+    }
+    private func hint(_ text: String) -> some View { Text(text).foregroundStyle(.secondary) }
+    private func heading(_ text: String) -> some View { Text(text).font(.system(size: 20, weight: .heavy)).tracking(-0.5).padding(.top, 8).accessibilityAddTraits(.isHeader) }
+    private func fact(_ value: String, _ name: String) -> some View {
+        VStack(spacing: 1) {
+            Text(value).font(.system(size: 24, weight: .black)).tracking(-0.8).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
+            Text(name).font(.footnote.weight(.semibold)).foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity).padding(.vertical, 14).background(Theme.fill, in: .card(22)).accessibilityElement(children: .combine)
+    }
+
+    /// The one thing to do next, by the thumb.
+    @ViewBuilder private var next: some View {
+        switch person.relation {
+        case nil: if problem == nil { ProgressView().frame(height: 54) }
+        case .you: if code != nil { hint("This is your own friend link. Send it to a friend.") }
+        case .friend: InkButton(title: "Challenge", symbol: "paperplane.fill") { picking = true }
+        case .asking:
+            VStack(spacing: 4) {
+                InkButton(title: "Accept request", symbol: "checkmark", action: add)
+                Button("Decline") { run { try await friends.remove(person) } }.font(.headline).tint(Color.primary).frame(minHeight: 44)
+            }
+        case .asked: Label("Request sent", systemImage: "checkmark").font(.headline).foregroundStyle(.secondary).frame(minHeight: 54)
+        case .blocked: InkButton(title: "Unblock") { run { try await friends.unblock(person) } }
+        case .some(.none): InkButton(title: code == nil ? "Add friend" : "Be friends", symbol: "person.badge.plus", action: add)
         }
     }
 
@@ -281,7 +230,11 @@ struct PlayerSheet: View {
         Task {
             defer { busy = false }
             do {
+                let was = person
                 person = try await work()
+                // Answers to a change don't repeat how they are doing.
+                person.points = was.points; person.week = was.week; person.yours = was.yours; person.rank = was.rank
+                person.played = was.played; person.topics = was.topics; person.place = was.place
                 // Blocking the person you are with ends the match too.
                 if person.relation == .blocked {
                     dismiss()
@@ -292,6 +245,7 @@ struct PlayerSheet: View {
     }
 
     private func challenge() {
+        picking = false
         dismiss()
         if game.isPresented { game.leave() }
         router.challenge = nil
@@ -306,19 +260,16 @@ struct ChallengeWhoSheet: View {
     let start: (Person?) -> Void
 
     var body: some View {
-        NavigationStack {
-            List {
-                Section {
-                    ForEach(friends.list?.friends ?? []) { person in
-                        Button { dismiss(); start(person) } label: { PersonRow(avatar: person.avatar, name: person.name, note: person.handle ?? "", symbol: "chevron.right") }
-                    }
-                } footer: { Text("You play first. They then get the same questions.") }
-                Button("Someone else, with a link", systemImage: "link") { dismiss(); start(nil) }
+        ChoiceSheet(title: "Challenge a friend") {
+            Text("You play first. They then get the same questions.").foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading).padding(.bottom, 6)
+            ForEach(friends.list?.friends ?? []) { person in
+                Button { FX.play(.tap); dismiss(); start(person) } label: {
+                    PersonRow(avatar: person.avatar, name: person.name, note: person.handle ?? "", symbol: "chevron.right").padding(.horizontal, 12).frame(minHeight: 62).background(Theme.fill, in: .card(20))
+                }
+                .buttonStyle(PressScale())
             }
-            .navigationTitle("Challenge a friend").navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
+            ChoiceRow(title: "Someone else", note: "Send them a link", symbol: "link", on: false) { dismiss(); start(nil) }
         }
-        .presentationDetents([.medium, .large])
     }
 }
 
@@ -358,7 +309,7 @@ struct MetRow: View {
         Label(title, systemImage: symbol).font(.subheadline.weight(.bold)).fontDesign(.rounded).lineLimit(1).minimumScaleFactor(0.7)
             .padding(.horizontal, 18).frame(minHeight: 48).contentShape(.capsule)
     }
-    private func still(_ title: LocalizedStringKey, _ symbol: String) -> some View { capsule(title, symbol).background(.white.opacity(0.1), in: .capsule) }
+    private func still(_ title: LocalizedStringKey, _ symbol: String) -> some View { capsule(title, symbol).background(.arena.opacity(0.12), in: .capsule) }
 
     private func add(_ person: Person) {
         busy = true

@@ -22,6 +22,8 @@ final class GameModel {
     /// Difficulty of the match this player started. Climb when they did not pick.
     private(set) var difficulty = "climb"
     var isPresented = false
+    /// Solo: the best score on this topic and length before the game that just ended.
+    private(set) var soloWas = 0
 
     @ObservationIgnored private let profile: ProfileStore
     @ObservationIgnored private let socket = MatchSocket()
@@ -43,6 +45,13 @@ final class GameModel {
     func start(_ mode: MatchMode, topic: String, size: Int, difficulty: String = "climb") {
         self.difficulty = difficulty
         open(ClientMessage(action: "create", mode: mode, topic: topic, size: size, difficulty: difficulty, seen: profile.seen(topic)))
+    }
+
+    /// Plays alone. It carries on from the difficulty you reached on this topic.
+    func startSolo(topic: String, size: Int) {
+        difficulty = "climb"
+        open(ClientMessage(action: "create", mode: .solo, topic: topic, size: size, seen: profile.seen(topic),
+                           level: SoloStore.level(topic), timed: SoloStore.timed))
     }
 
     func join(code: String, topic: String? = nil) {
@@ -77,7 +86,7 @@ final class GameModel {
     #endif
 
     private func flash(_ reaction: Reaction, from player: Int) {
-        let flash = Flash(reaction: reaction)
+        let flash = Flash(reaction: reaction, avatar: state?.avatar(player) ?? 0)
         flashes[player] = flash
         after(2.6) { if self.flashes[player] == flash { self.flashes[player] = nil } }
     }
@@ -229,11 +238,14 @@ final class GameModel {
                 FX.play(.opponentLocked)
             }
             if next.isParty, next.phase == .waiting, let before = state, next.players.count > before.players.count { FX.play(.found) }
-            if !next.isParty, next.phase == .end, next.players[next.opponent].again == true, state?.players[next.opponent].again != true { FX.play(.found) }
+            if !next.isParty, !next.isSolo, next.phase == .end, next.players[next.opponent].again == true, state?.players[next.opponent].again != true { FX.play(.found) }
             state = next
             deadline = Date.now.addingTimeInterval(max(0, next.left) / 1000)
             if changed && next.phase == .ready { warm(next.preload ?? []) }
-            if changed && next.phase == .end { lastRecord = profile.record(next) }
+            if changed && next.phase == .end {
+                lastRecord = profile.record(next)
+                if next.isSolo { soloWas = SoloStore.finish(next) }
+            }
             if changed { cue(next) }
         }
     }
@@ -277,7 +289,8 @@ final class GameModel {
             if streak >= 2 { after(0.6) { FX.play(.streak(streak)) } }
         case .end:
             let two = state.headToHead
-            let mine = two.players[two.me].score, theirs = two.players[1 - two.me].score
+            // Alone, more than half the points is a good game.
+            let mine = two.players[two.me].score, theirs = state.isSolo ? state.best / 2 : two.players[1 - two.me].score
             FX.play(mine > theirs ? .win : mine < theirs ? .lose : .draw)
             if lastRecord?.awards?.isEmpty == false || lastRecord?.items?.isEmpty == false || lastRecord?.upgrades.isEmpty == false { after(1.1) { FX.play(.level) } }
         }

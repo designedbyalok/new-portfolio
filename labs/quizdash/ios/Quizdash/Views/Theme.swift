@@ -211,62 +211,23 @@ struct QuestionImage: View {
     }
 }
 
-/// Dash: two mascots, each in six hues (same palette as the web and server), and whatever it wears (see Look).
+/// A player's bird: Dash or Zip in twelve colours, and whatever it wears. Drawn flat, as on the web (see BirdPortrait).
 struct AvatarView: View {
     static let count = 12
-    static let hues: [Double] = [0, 115, 230, 55, 170, 290]
     /// The mascot's fur color, for its side of the versus screen and its score bar.
     static func color(_ index: Int) -> Color {
-        let hue = (index % 2 == 0 ? 262 : 22) + hues[(index / 2) % 6]
-        return Color(hue: hue.truncatingRemainder(dividingBy: 360) / 360, saturation: 0.78, brightness: 0.92)
+        Color(hex: BirdLook.palette(Look.kind(of: index))[max(0, index) % count].fur)
     }
     let index: Int
     var size: CGFloat = 44
 
     var body: some View {
-        let look = Look(index)
         Group {
-            if look.dressed {
-                dressed(look)
-            } else {
-                picture("player\(index % 2).webp").scaledToFill().hueRotation(hue)
-            }
+            if let image = BirdPortrait.image(index) { Image(uiImage: image).resizable() } else { AvatarView.color(index) }
         }
         .frame(width: size, height: size)
         .clipShape(.circle)
         .accessibilityHidden(true)
-    }
-
-    private var hue: Angle { .degrees(AvatarView.hues[(index / 2) % 6]) }
-
-    @ViewBuilder private func picture(_ file: String) -> some View {
-        if let image = Bundled.image(named: file) { Image(uiImage: image).resizable() } else { Theme.raised }
-    }
-
-    /// Dash facing front: background, body, glasses, then headwear.
-    private func dressed(_ look: Look) -> some View {
-        let head = look.item(.head), back = look.item(.back), fur = AvatarView.color(index)
-        return ZStack {
-            if let back, back.code != nil {
-                picture(back.picture)
-            } else {
-                RadialGradient(colors: back?.colors?.map { Color(hex: $0) } ?? [fur.mix(with: .white, by: 0.82), fur.mix(with: .white, by: 0.45)],
-                               center: UnitPoint(x: 0.5, y: 0.35), startRadius: 0, endRadius: size * 0.7)
-            }
-            picture("dash\(index % 2)\(head?.hat == true ? "-hat" : "").webp").hueRotation(hue)
-            item(look.item(.eyes), lowered: Look.eyeLevel(look.mascot))
-            item(head)
-        }
-        .compositingGroup()
-    }
-
-    @ViewBuilder private func item(_ item: Look.Item?, lowered: Double = 0) -> some View {
-        if let item, let at = item.at, at.count == 4, let image = Bundled.image(named: item.picture) {
-            Image(uiImage: image).resizable().scaledToFit()
-                .frame(width: size * at[2] / 100)
-                .rotationEffect(.degrees(at[3]))
-                .position(x: size * at[0] / 100, y: size * (at[1] + lowered) / 100)
-        }
     }
 }
 

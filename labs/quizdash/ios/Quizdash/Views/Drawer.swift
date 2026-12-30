@@ -268,7 +268,8 @@ struct HistoryView: View {
 
     var body: some View {
         List(profile.history) { match in
-            let mine = match.players[match.me].score, theirs = match.players[1 - match.me].score
+            // A solo game has nobody to beat, so it shows your points against none.
+            let mine = match.players[match.me].score, theirs = match.players.count > 1 ? match.players[1 - match.me].score : 0
             HStack(spacing: 12) {
                 if let quiz = catalog.quiz(match.topic) {
                     TopicCover(quiz: quiz, width: quiz.format == .tile ? 48 : 38).frame(width: 48)
@@ -299,7 +300,7 @@ struct HistoryView: View {
 
 private func rival(_ match: MatchRecord) -> String {
     if let party = match.party, !party.teams { return "Party · \(DailyQuiz.ordinal(party.place)) of \(party.of)" }
-    return match.players[1 - match.me].name
+    return match.players.count > 1 ? match.players[1 - match.me].name : "Solo"
 }
 
 struct AccountView: View {

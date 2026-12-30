@@ -10,8 +10,8 @@ struct FlashBubble: View {
         ZStack {
             if let flash {
                 HStack(spacing: 5) {
-                    Text(flash.reaction.emoji).font(flash.reaction.text == nil ? .title : .body)
-                    if let text = flash.reaction.text { Text(text).font(.callout.weight(.bold)).fontDesign(.rounded) }
+                    if flash.reaction.text == nil { ReactionFace(reaction: flash.reaction, avatar: flash.avatar, size: 54) }
+                    if let text = flash.reaction.text { Text(text).font(.callout.weight(.bold)) }
                 }
                 .foregroundStyle(Color(hex: "#251A14"))
                 .padding(.horizontal, 13).padding(.vertical, flash.reaction.text == nil ? 3 : 8)
@@ -28,8 +28,22 @@ struct FlashBubble: View {
     }
 }
 
+/// The sender's own bird pulling the face.
+struct ReactionFace: View {
+    let reaction: Reaction
+    let avatar: Int
+    let size: CGFloat
+
+    var body: some View {
+        if let image = Bundled.image(named: "react-\(Look.kind(of: avatar) == 0 ? "dash-" : "")\(reaction.rawValue).webp") {
+            Image(uiImage: image).resizable().scaledToFit().frame(width: size, height: size).accessibilityHidden(true)
+        }
+    }
+}
+
 private struct ReactionButton: View {
     @Environment(GameModel.self) private var game
+    @Environment(ProfileStore.self) private var profile
     let reaction: Reaction
     var wide = false
     var sent: () -> Void = {}
@@ -37,12 +51,12 @@ private struct ReactionButton: View {
     var body: some View {
         Button { game.react(reaction); sent() } label: {
             HStack(spacing: 6) {
-                Text(reaction.emoji).font(reaction.text == nil ? .title2 : .body)
-                if let text = reaction.text { Text(text).font(.subheadline.weight(.semibold)).fontDesign(.rounded).lineLimit(1) }
+                if reaction.text == nil { ReactionFace(reaction: reaction, avatar: profile.avatar, size: 36) }
+                if let text = reaction.text { Text(text).font(.subheadline.weight(.semibold)).lineLimit(1) }
             }
             .padding(.horizontal, 13)
             .frame(maxWidth: wide ? .infinity : nil, minHeight: 44)
-            .background(.white.opacity(0.16), in: .capsule)
+            .background(.arena.opacity(0.16), in: .capsule)
             .contentShape(.capsule)
         }
         .buttonStyle(PressScale())
@@ -82,7 +96,7 @@ struct ReactionRow: View {
     var body: some View {
         ScrollView(.horizontal) {
             HStack(spacing: 8) { ForEach(Reaction.allCases) { ReactionButton(reaction: $0) } }
-                .foregroundStyle(.white)
+                .foregroundStyle(.arena)
                 .padding(.horizontal, Theme.m + 4)
                 // Named here: a label on the scroll view itself hides the buttons from VoiceOver.
                 .accessibilityElement(children: .contain)
@@ -116,8 +130,8 @@ struct DailyRun: View {
     }
 
     private var title: some View {
-        Label { Text(days == 1 ? "Day 1" : "\(days) days in a row").fontWeight(.bold).fontDesign(.rounded) } icon: {
-            Image(systemName: "flame.fill").foregroundStyle(.orange)
+        Label { Text(days == 1 ? "Day 1" : "\(days) days in a row").fontWeight(.bold) } icon: {
+            Image(systemName: "flame.fill")
         }
     }
 }

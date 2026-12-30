@@ -12,35 +12,28 @@ struct JoinSheet: View {
     private var valid: Bool { code.range(of: "^[A-HJ-NP-Z2-9]{5}$", options: .regularExpression) != nil }
 
     var body: some View {
-        NavigationStack {
-            ScrollView { VStack(spacing: Theme.l) {
-                Text("Enter the five-character code your friend shared. A match starts as soon as you join. A party waits for its host.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-                TextField("ABCDE", text: $code)
-                    .font(.system(.largeTitle, design: .monospaced, weight: .bold))
-                    .multilineTextAlignment(.center)
-                    .textInputAutocapitalization(.characters)
-                    .autocorrectionDisabled()
-                    .focused($focused)
-                    .onChange(of: code) { _, new in code = String(new.uppercased().filter { $0.isLetter || $0.isNumber }.prefix(5)) }
-                    .padding(.vertical, Theme.m)
-                    .glassCard(radius: 18)
-                    .submitLabel(.join)
-                    .onSubmit(join)
-                PrimaryButton(title: "Join", action: join)
-                    .disabled(!valid)
-                Spacer()
-            }
-            .padding(Theme.l) }
-            .background(Theme.background)
-            .navigationTitle("Join with code")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
-            .onAppear { focused = true }
+        VStack(alignment: .leading, spacing: 16) {
+            SheetHead(title: "Join a game")
+            Text("Type the five-character code your friend shared.").foregroundStyle(.secondary)
+            TextField("ABCDE", text: $code)
+                .font(.system(size: 44, weight: .black, design: .monospaced)).tracking(6)
+                .multilineTextAlignment(.center)
+                .textInputAutocapitalization(.characters)
+                .autocorrectionDisabled()
+                .focused($focused)
+                .onChange(of: code) { _, new in code = String(new.uppercased().filter { $0.isLetter || $0.isNumber }.prefix(5)) }
+                .padding(.vertical, 16).background(Theme.fill, in: .card(24))
+                .submitLabel(.join)
+                .onSubmit(join)
+                .accessibilityLabel("Room code")
+            InkButton(title: "Join", action: join).disabled(!valid).opacity(valid ? 1 : 0.4)
+            Spacer(minLength: 0)
         }
-        .presentationDetents([.medium,.large])
+        .padding(20)
+        .presentationDetents([.height(330)])
+        .presentationCornerRadius(34)
+        .presentationBackground(Theme.background)
+        .onAppear { focused = true }
     }
 
     private func join() {

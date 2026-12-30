@@ -26,6 +26,10 @@ struct MatchRecord: Codable, Identifiable, Hashable {
     var items: [String]?
     /// Set for parties, where `players` holds you and the best of the others, or the two teams.
     var party: PartyResult?
+    /// The daily goals this match finished, by name.
+    var goals: [String]?
+    /// What it did to the streak's shields: "saved" the run or "earned" one.
+    var shield: String?
 }
 
 struct Level: Hashable {
@@ -47,6 +51,10 @@ final class ProfileStore {
     private(set) var stats: [String: TopicStats]
     private(set) var history: [MatchRecord]
     private(set) var daily: Daily?
+    /// Today's counts toward the daily goals, gifts waiting to be opened, and the topic played last.
+    private(set) var goals: GoalDay?
+    private(set) var ready = 0
+    private(set) var lastTopic: String?
     @ObservationIgnored private var awarded: Set<String>
     /// Questions played per topic as hashes, newest first, so the server can deal new ones.
     @ObservationIgnored private var asked: [String: [String]]
@@ -63,6 +71,9 @@ final class ProfileStore {
         var earned: [String:Double]?
         var asked: [String: [String]]?
         var daily: Daily?
+        var goals: GoalDay?
+        var ready: Int?
+        var lastTopic: String?
     }
     @ObservationIgnored private var file = URL.applicationSupportDirectory.appending(path: "profile.json")
     @ObservationIgnored private var switching = false
@@ -84,6 +95,7 @@ final class ProfileStore {
         earned = record.earned ?? [:]
         awarded = record.awarded ?? []
         daily = record.daily
+        goals = record.goals; ready = record.ready ?? 0; lastTopic = record.lastTopic
         asked = record.asked ?? Self.asked(in: record.history)
     }
 
@@ -97,6 +109,7 @@ final class ProfileStore {
         history = stored.history
         awarded = stored.awarded ?? []
         daily = stored.daily
+        goals = stored.goals; ready = stored.ready ?? 0; lastTopic = stored.lastTopic
         asked = stored.asked ?? Self.asked(in: stored.history)
     }
 
@@ -125,7 +138,7 @@ final class ProfileStore {
 
     /// One level across every topic, for the mascot's ring.
     var overall: Level { Level(xp: stats.values.reduce(0) { $0 + $1.xp }) }
-    var wins: Int { history.count { $0.players[$0.me].score > $0.players[1 - $0.me].score } }
+    var wins: Int { history.count { $0.players.count > 1 && $0.players[$0.me].score > $0.players[1 - $0.me].score } }
 
     /// Topics you have earned XP in, best first.
     func played(_ catalog: CatalogStore) -> [(quiz: Quiz, stats: TopicStats)] {
@@ -166,7 +179,13 @@ final class ProfileStore {
         var match = MatchRecord(id: game.id, topic: game.topic, mode: game.mode, me: two.me,
                                 players: two.players, results: two.results, date: .now)
         match.party = two.party
+        let fresh = (stats[game.topic]?.total ?? 0) == 0 && game.topic != "mixed"
         let played = Daily.played(daily)
+        switch Daily.shieldNews(before: daily, after: played) {
+        case .saved: match.shield = "saved"
+        case .earned: match.shield = "earned"
+        case nil: break
+        }
         daily = played
         keepRun()
         match.days = played.count
@@ -191,11 +210,60 @@ final class ProfileStore {
             if Level(xp: s.xp).number != before { match.upgrades.append(q.topic) }
             stats[q.topic] = s
         }
+        // Awards for how you play: see Feat.
+        let score = two.players[two.me].score, won = two.players.count > 1 && score > two.players[1 - two.me].score
+        let marks = game.results.map { $0.isCorrect($0.pick(game.me)) }
+        let reached: [String: Bool] = ["win": won && !game.isSolo, "perfect": marks.count >= 5 && marks.allSatisfy(\.self),
+                                       "friend": won && game.mode == .private && game.players[game.opponent].bot != true,
+                                       "party": won && game.isParty]
+        for feat in Feat.all where earned[feat.key] == nil && (reached[feat.id] == true || feat.need != nil && feat.progress(self).done) {
+            earned[feat.key] = match.date.timeIntervalSince1970 * 1000
+            match.awards?.append(feat.key)
+        }
+        match.goals = track(marks: marks, topic: game.topic, fresh: fresh, won: won)
         match.items = unlocked.subtracting(had).sorted()
         Self.add(game.results, to: &asked)
         history = Array(([match] + history).prefix(50))
         save()
         return match
+    }
+
+    // MARK: Daily goals
+
+    /// Today's three goals, each with how far along it is.
+    var goalsToday: [Goal] { Goal.today(goals) }
+
+    /// Counts a finished game. Returns the names of the goals it completed; finishing the third leaves a gift to open.
+    private func track(marks: [Bool], topic: String, fresh: Bool, won: Bool) -> [String] {
+        let day = Daily.key(), was = Goal.today(goals)
+        var now = goals?.day == day ? goals! : GoalDay(day: day)
+        var row = 0
+        for right in marks { row = right ? row + 1 : 0; now.row = max(now.row, row) }
+        now.games += 1
+        now.right += marks.count(where: \.self)
+        now.wins += won ? 1 : 0
+        now.fresh += fresh ? 1 : 0
+        if let category = Look.categories[topic], !now.categories.contains(category) { now.categories.append(category) }
+        goals = now
+        if topic != "mixed" { lastTopic = topic }
+        let all = Goal.today(now)
+        if all.allSatisfy(\.done) && !was.allSatisfy(\.done) { ready += 1 }
+        return zip(all, was).filter { $0.done && !$1.done }.map(\.0.name)
+    }
+
+    /// Opens a waiting gift: XP in the topic played last. Returns the topic and the XP, or nil when none is waiting.
+    func openGift() -> (topic: String, xp: Int)? {
+        guard ready > 0 else { return nil }
+        ready -= 1
+        let nth = earned.keys.count { $0.hasPrefix("gift.") } + 1
+        if nth <= 40 { earned["gift.\(nth)"] = Date.now.timeIntervalSince1970 * 1000 }
+        let topic = lastTopic ?? "general-knowledge"
+        var s = stats[topic] ?? TopicStats()
+        for tier in AwardTier.all where s.xp < tier.xp && s.xp + Goal.giftXP >= tier.xp { earned[tier.key(topic)] = Date.now.timeIntervalSince1970 * 1000 }
+        s.xp += Goal.giftXP
+        stats[topic] = s
+        save()
+        return (topic, Goal.giftXP)
     }
 
     /// XP for a finished challenge, once per challenge: 10 per correct answer, times the daily run.
@@ -237,7 +305,7 @@ final class ProfileStore {
 
     private func save() {
         guard !switching else { return }
-        let stored = Stored(name: name, avatar: avatar, saved: saved, stats: stats, history: history, awarded: awarded, earned: earned, asked: asked, daily: daily)
+        let stored = Stored(name: name, avatar: avatar, saved: saved, stats: stats, history: history, awarded: awarded, earned: earned, asked: asked, daily: daily, goals: goals, ready: ready, lastTopic: lastTopic)
         guard let data = try? JSONEncoder().encode(stored) else { return }
         try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
         try? data.write(to: file, options: .atomic)

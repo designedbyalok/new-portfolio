@@ -55,7 +55,7 @@ struct IslandOutline: Shape {
 }
 
 /// The question timer as a glowing ring wrapped around the Dynamic Island. It empties
-/// over ten seconds and turns red for the last three, and the seconds show just below it.
+/// over the question's own time and turns red for the last three, and the seconds show just below it.
 struct IslandTimer: View {
     let island: CGRect
     let deadline: Date
@@ -69,19 +69,20 @@ struct IslandTimer: View {
             let ring = island.insetBy(dx: -4, dy: -4)
             ZStack(alignment: .topLeading) {
                 IslandOutline()
-                    .stroke(Color.secondary.opacity(0.25), lineWidth: 3)
+                    .stroke(.arena.opacity(0.2), lineWidth: 4)
                     .frame(width: ring.width, height: ring.height)
                     .offset(x: ring.minX, y: ring.minY)
                 IslandOutline()
                     .trim(from: 0, to: left / total)
-                    .stroke(urgent ? Theme.loss : Theme.accent, style: StrokeStyle(lineWidth: 3.5, lineCap: .round))
-                    .shadow(color: (urgent ? Theme.loss : Theme.accent).opacity(0.8), radius: 6)
+                    .stroke(.arena, style: StrokeStyle(lineWidth: 4, lineCap: .round))
                     .frame(width: ring.width, height: ring.height)
                     .offset(x: ring.minX, y: ring.minY)
                 Text("\(Int(left.rounded(.up)))")
                     .font(.caption.weight(.heavy).monospacedDigit())
                     .fontDesign(.rounded)
-                    .foregroundStyle(urgent ? Theme.loss : .secondary)
+                    .foregroundStyle(urgent ? AnyShapeStyle(Theme.lossFill) : AnyShapeStyle(.arena))
+                    .padding(.horizontal, 7).padding(.vertical, 1)
+                    .background(urgent ? .white : .clear, in: .capsule)
                     .contentTransition(.numericText(countsDown: true))
                     .frame(width: ring.width)
                     .offset(x: ring.minX, y: ring.maxY + 3)
@@ -109,7 +110,7 @@ struct IslandRipples: View {
                         let grow = phase * 90
                         let r = island.insetBy(dx: -grow * 1.6, dy: -grow)
                         IslandOutline()
-                            .stroke(Theme.accent.opacity((1 - phase) * 0.6), lineWidth: 2)
+                            .stroke(.arena.opacity((1 - phase) * 0.6), lineWidth: 2)
                             .frame(width: r.width, height: r.height)
                             .offset(x: r.minX, y: r.minY)
                     }
@@ -128,6 +129,8 @@ struct IslandRipples: View {
 struct IslandBand<Leading: View, Trailing: View>: View {
     let island: CGRect
     var deadline: Date?
+    /// How many seconds the open question gets.
+    var total: Double = 10
     var timerActive = false
     var ripples = false
     @ViewBuilder var leading: Leading
@@ -138,7 +141,7 @@ struct IslandBand<Leading: View, Trailing: View>: View {
         let leftStart: CGFloat = 14, gap: CGFloat = 10
         ZStack(alignment: .topLeading) {
             if ripples { IslandRipples(island: island) }
-            if let deadline { IslandTimer(island: island, deadline: deadline, active: timerActive) }
+            if let deadline { IslandTimer(island: island, deadline: deadline, active: timerActive, total: total) }
             leading
                 .frame(width: max(0, island.minX - gap - leftStart), alignment: .trailing)
                 .position(x: (leftStart + island.minX - gap) / 2, y: island.midY)

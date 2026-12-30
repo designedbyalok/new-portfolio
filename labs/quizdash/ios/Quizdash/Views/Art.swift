@@ -260,15 +260,35 @@ struct LevelRing: View {
 
 extension View {
     /// An interactive glass circle for icon buttons.
-    @ViewBuilder func glassCircle() -> some View {
+    func glassCircle() -> some View {
+        modifier(ArenaCircleSurface())
+    }
+    @ViewBuilder func realGlassCircle() -> some View {
         if #available(iOS 26.0, *) { glassEffect(.regular.interactive(), in: .circle) }
         else { background(.ultraThinMaterial, in: .circle).overlay(Circle().strokeBorder(Theme.border, lineWidth: 0.75)) }
     }
 
     /// Content fades under a bar that floats at the bottom.
-    @ViewBuilder func floatingBar<Bar: View>(@ViewBuilder _ bar: () -> Bar) -> some View {
-        if #available(iOS 26.0, *) { safeAreaBar(edge: .bottom, content: bar) }
-        else { safeAreaInset(edge: .bottom, content: bar) }
+    func floatingBar<Bar: View>(@ViewBuilder _ bar: () -> Bar) -> some View {
+        modifier(FloatingBar(bar: bar()))
+    }
+}
+
+/// Actions pinned over the end of a scroll. In a game the page's own colour fades in behind them; elsewhere the system blurs.
+private struct FloatingBar<Bar: View>: ViewModifier {
+    @Environment(\.arena) private var arena
+    let bar: Bar
+
+    func body(content: Content) -> some View {
+        if let arena {
+            content.safeAreaInset(edge: .bottom, spacing: 0) {
+                bar.padding(.top, 26).background(alignment: .top) {
+                    LinearGradient(stops: [.init(color: arena.bg.opacity(0), location: 0), .init(color: arena.bg, location: 0.24)], startPoint: .top, endPoint: .bottom)
+                        .padding(.horizontal, -60).ignoresSafeArea()
+                }
+            }
+        } else if #available(iOS 26.0, *) { content.safeAreaBar(edge: .bottom) { bar } }
+        else { content.safeAreaInset(edge: .bottom) { bar } }
     }
 }
 

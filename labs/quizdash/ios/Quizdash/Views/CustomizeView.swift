@@ -371,7 +371,7 @@ struct CustomizeView: View {
 }
 
 /// Alternate home screen icons, after Luma's picker. Sunshine is the default.
-private struct AppIconPicker: View {
+struct AppIconPicker: View {
     private static let icons: [(name: String, file: String, alternate: String?)] = [
         ("Dash", "icon-sunshine.png", nil), ("Violet", "icon-violet.png", "AppIcon-Violet"),
         ("Midnight", "icon-midnight.png", "AppIcon-Midnight"), ("Candy", "icon-candy.png", "AppIcon-Candy"),
