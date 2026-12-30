@@ -3,6 +3,7 @@
 import * as THREE from 'three'
 import {Quills} from './feathers.js'
 import {smooth} from './garment.js'
+import {normals} from './normals.js'
 const R = .205, WIDE = 1.45, COLS = 30, ROWS = 11, clamp = THREE.MathUtils.clamp, lerp = THREE.MathUtils.lerp
 
 /** Moves brows and cheeks; shared by the skin, the coat and the fine down. uFace: raise, slant, cheek for each side. */
@@ -68,7 +69,7 @@ class Eye {
       for (let r = 0; r <= ROWS; r++) for (let i = 0; i <= COLS; i++) { const f = (i / COLS * 2 - 1), ph = f * WIDE, keep = 1 - Math.abs(f) ** bow, slope = tilt * f * this.side
           const eu = lerp(-.06, up + slope, keep), el = Math.min(eu, lerp(-.06, low + slope * .25, keep)), edge = top > 0 ? Math.max(eu, el) : el, root = top * 1.5, k = Math.min(1, r / (ROWS - 2)), e = lerp(root, edge + top * (k === 1 ? 0 : .035), 1 - (1 - k) ** 1.5) + (r === ROWS ? top * .02 : 0)
           const rad = R + (r === ROWS ? .001 : r === ROWS - 1 ? .022 : .021 + .005 * Math.sin(k * 3.1)), ce = Math.cos(e); P[o++] = Math.sin(ph) * ce * rad; P[o++] = Math.sin(e) * rad; P[o++] = Math.cos(ph) * ce * rad }
-      g.attributes.position.needsUpdate = true; g.computeVertexNormals() } }
+      g.attributes.position.needsUpdate = true; normals(g) } }
 }
 
 export class Face {

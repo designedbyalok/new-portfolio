@@ -66,6 +66,7 @@ private struct RootView: View {
     @Environment(ChallengeList.self) private var challenges
     @Environment(FriendStore.self) private var friends
     @Environment(AccountStore.self) private var account
+    @Environment(ProfileStore.self) private var profile
     @State private var homeReady = false
 
     var body: some View {
@@ -78,7 +79,11 @@ private struct RootView: View {
             // One home screen with the profile drawer behind it.
             // The splash draws first; Home is built behind it while the picture holds still.
             ZStack {
-                if homeReady { AppShell() } else { Color("LaunchBackground").ignoresSafeArea() }
+                if homeReady { AppShell() } else {
+                    // The bird is made here, out of sight, so it is already there when the splash lifts.
+                    BirdView(look: profile.avatar, act: BirdAct(mood: "happy", move: nil)).frame(width: 200, height: 220)
+                    Color("LaunchBackground").ignoresSafeArea()
+                }
             }
             .overlay { if router.splash { SplashView(settled: { homeReady = true }) { router.splash = false } } }
             .alert("Match ended", isPresented: Binding(get: { game.notice != nil }, set: { if !$0 { game.notice = nil } })) {

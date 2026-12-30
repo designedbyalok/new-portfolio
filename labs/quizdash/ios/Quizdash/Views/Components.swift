@@ -378,28 +378,6 @@ struct AdaptiveStack<Content: View>: View {
     }
 }
 
-/// A mascot's score, rising up the side of the screen toward a perfect game.
-struct ScoreRail: View {
-    let score: Int
-    /// The most a player can score.
-    let best: Int
-    let avatar: Int
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    var body: some View {
-        Capsule().fill(.arena.opacity(0.12)).frame(width: 8)
-            .overlay(alignment: .bottom) {
-                GeometryReader { g in
-                    Capsule().fill(.arena)
-                        .frame(height: score == 0 ? 8 : max(8, g.size.height * CGFloat(score) / CGFloat(max(1, best))))
-                        .frame(maxHeight: .infinity, alignment: .bottom)
-                }
-            }
-            .animation(reduceMotion ? nil : .spring(duration: 0.7, bounce: 0.35), value: score)
-            .accessibilityHidden(true)
-    }
-}
-
 /// The topic's art in whatever room is left between the prompt and the answers.
 /// It shrinks on small screens and with large text, and leaves when there is no room.
 struct TopicBadge: View {

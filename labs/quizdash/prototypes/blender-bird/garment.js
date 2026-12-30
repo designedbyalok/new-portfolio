@@ -1,6 +1,7 @@
 // Cloth, strings and feathers. Everything is simulated as points in the world, so it swings,
 // drags and settles from the bird's real movement instead of a drawn animation.
 import * as THREE from 'three'
+import {normals} from './normals.js'
 export const STEP = 1 / 120
 const V = () => new THREE.Vector3(), clamp = THREE.MathUtils.clamp, a_ = V(), b_ = V(), c_ = V(), d_ = V(), Q1 = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), Q3 = new THREE.Quaternion(), M1 = new THREE.Matrix4()
 export const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t) }
@@ -74,7 +75,7 @@ export class Hood extends Grid {
     for (let r = 0; r < VR; r++) { const v = r / (VR - 1), h = .024 * (1 - .15 * v) + .012 * smooth(.88, .94, v), dent = .010 * bump(v - .885, .016), ru = Math.min(VR - 1, r + 1) * TC, rd = Math.max(0, r - 1) * TC; for (let c = 0; c < TC; c++) { const k = (r * TC + c) * 3, e = (c + 1) % TC, w = (c + TC - 1) % TC, A = (r * TC + e) * 3, B = (r * TC + w) * 3, U = (ru + c) * 3, W = (rd + c) * 3
       a_.set(mid[A] - mid[B], mid[A + 1] - mid[B + 1], mid[A + 2] - mid[B + 2]); b_.set(mid[U] - mid[W], mid[U + 1] - mid[W + 1], mid[U + 2] - mid[W + 2]); c_.crossVectors(a_, b_).normalize(); const o = h - dent, j = k + n * 3
       pos[k] = mid[k] + c_.x * o; pos[k + 1] = mid[k + 1] + c_.y * o; pos[k + 2] = mid[k + 2] + c_.z * o; pos[j] = mid[k] - c_.x * h; pos[j + 1] = mid[k + 1] - c_.y * h; pos[j + 2] = mid[k + 2] - c_.z * h } }
-    this.g.attributes.position.needsUpdate = true; this.g.computeVertexNormals() }
+    this.g.attributes.position.needsUpdate = true; normals(this.g) }
 }
 /** A drawstring: a rope that hangs from its eyelet and lies on the chest. */
 export class String_ {
@@ -90,7 +91,7 @@ export class String_ {
       for (let i = 1; i < this.n; i++) { a_.copy(P[i].p).applyMatrix4(inv); const z = this.depth(a_.x, a_.y) + .024; if (a_.z < z) { a_.z = z; P[i].p.copy(a_.applyMatrix4(spine)); P[i].o.lerp(P[i].p, .22) } }   // rubs on the fabric
       P[0].p.copy(top.set(this.side * .125, 1.955, this.depth(this.side * .125, 1.955) + .030).applyMatrix4(spine)) } }
   draw(inv) { const {S, K, pos, curve} = this; a_.set(0, 0, 1); for (let i = 0; i <= S; i++) { curve.getPoint(i / S, b_); curve.getTangent(i / S, c_); d_.set(0, 0, 1).cross(c_).normalize(); const e = V().crossVectors(c_, d_); for (let j = 0; j < K; j++) { const t = j / K * 6.2832, r = .0165 * (1 + .08 * Math.sin(i * 2.2 + t * 2)); a_.copy(b_).addScaledVector(d_, Math.cos(t) * r).addScaledVector(e, Math.sin(t) * r).applyMatrix4(inv); pos.set([a_.x, a_.y, a_.z], (i * K + j) * 3) } }
-    this.g.attributes.position.needsUpdate = true; this.g.computeVertexNormals(); const e = this.p[9].p, f = this.p[8].p; this.tip.quaternion.setFromUnitVectors(d_.set(0, -1, 0), a_.copy(e).sub(f).transformDirection(inv).normalize()); this.tip.position.copy(e).applyMatrix4(inv).addScaledVector(a_, .025) }
+    this.g.attributes.position.needsUpdate = true; normals(this.g); const e = this.p[9].p, f = this.p[8].p; this.tip.quaternion.setFromUnitVectors(d_.set(0, -1, 0), a_.copy(e).sub(f).transformDirection(inv).normalize()); this.tip.position.copy(e).applyMatrix4(inv).addScaledVector(a_, .025) }
 }
 /** One feather with three joints. Its base is held firmly and its tip whips behind. */
 export class Plume {

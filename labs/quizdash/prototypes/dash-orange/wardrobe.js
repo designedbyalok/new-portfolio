@@ -1,5 +1,6 @@
 // Fittings are parented to the head, in the same local space as the eyes.
 import * as T from 'three'
+import {normals} from '../blender-bird/normals.js'
 import {looks} from '../../public/looks.js'
 const pi=Math.PI,black='#231d30',white='#fffaf0',blue='#204ac6',pink='#fa2e62',yellow='#ffc121'
 function fitting(id){
@@ -68,7 +69,7 @@ function fitting(id){
       const geo=new T.CylinderGeometry(.792,.721,.3,16,1,true)
       const p=geo.attributes.position
       for(let i=0;i<=16;i++)if(i%2)p.setY(i,-.116)
-      geo.computeVertexNormals()
+      normals(geo)
       piece(geo,yellow,0,1.035,0)
       for(let i=0;i<8;i++){
         const a=i*pi/4

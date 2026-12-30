@@ -252,20 +252,15 @@ private struct QuestionView: View {
         if let q = state.question {
             VStack(spacing: 12) {
                 if !scoresInIsland { Scoreboard(state: state) }
-                HStack(spacing: 14) {
-                    ScoreRail(score: state.players[state.me].score, best: state.best, avatar: state.avatar(state.me))
-                    QuestionStage(question: q, caption: "Question \(state.turn + 1) of \(state.size)", quiz: catalog.quiz(q.topic),
-                                  double: state.scored && state.turn == state.size - 1,
-                                  enabled: state.phase == .play, chosen: chosen,
-                                  reveal: state.phase == .reveal ? state.results.last?.key : nil,
-                                  theirs: state.phase == .reveal ? state.results.last?.pick(state.opponent) : nil,
-                                  mascots: (state.avatar(state.me), state.avatar(state.opponent)),
-                                  note: AnyView(NoteRow(answered: answered) { Feedback(state: state) })) { game.submit($0) }
-                        .id(state.turn)
-                        .transition(.question(reduceMotion))
-                    ScoreRail(score: state.players[state.opponent].score, best: state.best, avatar: state.avatar(state.opponent))
-                }
-                .padding(.horizontal, -8)
+                QuestionStage(question: q, caption: "Question \(state.turn + 1) of \(state.size)", quiz: catalog.quiz(q.topic),
+                              double: state.scored && state.turn == state.size - 1,
+                              enabled: state.phase == .play, chosen: chosen,
+                              reveal: state.phase == .reveal ? state.results.last?.key : nil,
+                              theirs: state.phase == .reveal ? state.results.last?.pick(state.opponent) : nil,
+                              mascots: (state.avatar(state.me), state.avatar(state.opponent)),
+                              note: AnyView(NoteRow(answered: answered) { Feedback(state: state) })) { game.submit($0) }
+                    .id(state.turn)
+                    .transition(.question(reduceMotion))
             }
             .padding(.bottom, Theme.xs)
             .animation(.app(reduceMotion), value: state.turn)

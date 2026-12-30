@@ -32,7 +32,7 @@ struct AppShell: View {
         NavigationStack(path: $router.path) {
             ZStack {
                 // Home stays in place behind the other tabs, so its bird never has to load again.
-                PlayHome()
+                PlayHome(active: tab == .play)
                     .opacity(tab == .play ? 1 : 0)
                     .allowsHitTesting(tab == .play)
                     .accessibilityHidden(tab != .play)
@@ -59,6 +59,11 @@ private struct Dock: View {
     @Binding var tab: AppTab
     @Namespace private var pill
 
+    /// The selected tab is a solid drop inside the glass: white on Home, whose page is a strong colour, and the app's orange on the pale pages.
+    private var chosen: (fill: Color, ink: Color) {
+        tab == .play ? (.white, Color(hex: "#15141a")) : (Color(hex: "#ff8a1f"), Color(hex: "#15141a"))
+    }
+
     var body: some View {
         HStack(spacing: 0) {
             ForEach(AppTab.allCases) { item in
@@ -74,7 +79,8 @@ private struct Dock: View {
                         Text(item.title).font(.caption.weight(.bold))
                     }
                     .frame(maxWidth: .infinity, minHeight: 54)
-                    .background { if on { Capsule().fill(.primary.opacity(0.12)).matchedGeometryEffect(id: "on", in: pill) } }
+                    .foregroundStyle(on ? chosen.ink : .primary)
+                    .background { if on { Capsule().fill(chosen.fill).shadow(color: .black.opacity(0.14), radius: 5, y: 2).matchedGeometryEffect(id: "on", in: pill) } }
                     .contentShape(.capsule)
                 }
                 .buttonStyle(PressScale())

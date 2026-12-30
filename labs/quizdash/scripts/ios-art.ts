@@ -29,4 +29,9 @@ await Bun.write(import.meta.dir+'/../ios/Quizdash/Views/New/BirdArt.swift',file)
 const entry=await Bun.build({entrypoints:[import.meta.dir+'/ios-portrait.ts'],target:'browser',format:'iife',minify:true})
 if(!entry.success)throw new AggregateError(entry.logs)
 await Bun.write(import.meta.dir+'/../ios/Quizdash/Resources/bird-portrait.js',entry.outputs[0])
-console.log('Wrote BirdArt.swift and bird-portrait.js')
+// The live 3D bird travels inside the app: no waiting for a download, and it works offline. Run scripts/site.ts first.
+import {mkdir} from 'node:fs/promises'
+const pub=import.meta.dir+'/../public/',nest=import.meta.dir+'/../ios/Quizdash/Resources/Bird/'
+await mkdir(nest,{recursive:true})
+for(const file of ['bird.html','bird-embed.js','looks.js','live-bird.js','live-bird.qdb','dash/face.glb','dash/down.bin'])await Bun.write(nest+file.split('/').pop(),Bun.file(pub+file))
+console.log('Wrote BirdArt.swift, bird-portrait.js and the live bird')

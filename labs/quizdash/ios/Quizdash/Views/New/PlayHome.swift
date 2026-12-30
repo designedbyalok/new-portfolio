@@ -41,6 +41,8 @@ struct HomePick: Identifiable, Equatable {
 
 /// Home: one suggestion at a time, with your bird standing in it. Swipe for the next.
 struct PlayHome: View {
+    /// Whether this is the tab on show. Home stays in place behind the others.
+    var active = true
     @Environment(CatalogStore.self) private var catalog
     @Environment(ProfileStore.self) private var profile
     @Environment(GameModel.self) private var game
@@ -61,7 +63,7 @@ struct PlayHome: View {
         let paint = pick.paint
         VStack(spacing: 0) {
             TopKeys(paint: paint, today: $today)
-            BirdView(look: profile.avatar, act: act, whole: "tall") { greet() }
+            BirdView(look: profile.avatar, act: act, whole: "tall", active: active) { greet() }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .accessibilityLabel("Your bird")
             Ground(pick: pick, count: picks.count, at: min(at, picks.count - 1)) { go(pick) } choose: { show($0, of: picks.count) }
