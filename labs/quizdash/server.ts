@@ -1,3 +1,4 @@
+import type { AuthConfig } from './src/auth-email'
 import { Arena, type Client } from './src/arena'
 import { recordAnswers } from './src/question-stats'
 import { authorize, guestSession, limiter, deviceSockets, subprotocol } from './src/session'
@@ -49,13 +50,16 @@ export function serve(port = Number(process.env.PORT || 3220), secret = process.
   const challenges = new Challenges(db, bank, Date.now, rankings, ids)
   const daily = new DailyQuiz(db, bank, rankings)
   const accounts = new Accounts(db, secret, undefined, undefined, device => recall.forget(device))
+  // QD_SHOW_CODES=1 prints sign-in codes here instead of emailing them, to try signing up on this computer.
+  const config: AuthConfig = process.env.QD_SHOW_CODES
+    ? { ...process.env, sendCode: async ({ otp }) => console.log('Sign-in code:', otp) } : process.env
   const clock = setInterval(() => arena.tick(), 50)
   clock.unref()
   const server = Bun.serve<Socket>({
     port,
     async fetch(req, srv) {
       const url = new URL(req.url)
-      if (identityRoute(url.pathname)) return identity(req,db.raw,secret,accounts,process.env) 
+      if (identityRoute(url.pathname)) return identity(req,db.raw,secret,accounts,config) 
     if (url.pathname === AASA_PATH) return aasaResponse()
       if (url.pathname === '/lan' && ['localhost','127.0.0.1','[::1]'].includes(url.hostname)) {
         const local = Object.values(networkInterfaces()).flat().find(ip =>

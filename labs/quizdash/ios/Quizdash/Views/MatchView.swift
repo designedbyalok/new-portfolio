@@ -9,7 +9,7 @@ struct MatchView: View {
     @Environment(CatalogStore.self) private var catalog
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    @State private var leaving = false
+    @State private var ask: Ask?
 
     /// Mixed matches take the world of the current question's topic.
     private var quiz: Quiz? { (game.state?.question?.topic ?? game.state?.topic).flatMap(catalog.quiz) }
@@ -30,7 +30,7 @@ struct MatchView: View {
                         if inQuestion, let s = game.state, !s.isParty, !s.isSolo { ScorePip(state: s, index: s.opponent, trailing: true) }
                     }
                 }
-                GameBar(close: { if inQuestion { leaving = true } else { game.leave() } }) {
+                GameBar(needsRoom: island == nil, close: { if inQuestion { FX.play(.tap); ask = leaving } else { game.leave() } }) {
                     if let state = game.state, state.isBout || [.waiting, .ready].contains(state.phase) {
                         MatchTag(topic: state.topic, size: state.size)
                     } else if inQuestion, let state = game.state {
@@ -40,6 +40,7 @@ struct MatchView: View {
                         }
                     }
                 }
+                .zIndex(1) // Stays above a result's hill as it scrolls.
                 Group {
                     if let state = game.state {
                         if state.isParty { PartyMatchView(state: state) } else if state.isSolo { SoloMatchView(state: state) } else { switch state.phase {
@@ -65,20 +66,21 @@ struct MatchView: View {
             if let state = game.state, state.isBout {
                 Color(hex: "#121116").ignoresSafeArea()
             } else {
-                paint.bg.ignoresSafeArea()
+                GameScene(colour: paint.bg, hills: game.state?.isParty == true || game.state?.phase != .end)
             }
         }
         .modifier(GameColours(paint: game.state?.isBout == true ? nil : paint))
         .animation(.easeOut(duration: 0.4), value: paint)
         .gameStatusBarHidden()
-        .alert("Leave this match?", isPresented: $leaving) {
-            Button("Leave", role: .destructive) { game.leave() }
-            Button("Keep playing", role: .cancel) {}
-        } message: {
-            Text(game.state?.isParty == true ? "The others can keep playing, but you won't earn XP for this game." : game.state?.isSolo == true ? "This game won't earn XP if you leave now." : "The match ends for both of you.")
+        .ask($ask)
+        // A link opened during a game.
+        .onChange(of: game.notice) { _, text in
+            guard let text, game.state != nil else { return }
+            game.notice = nil
+            ask = Ask(face: .wow, paint: "Challenges", title: "One game at a time", note: text)
         }
         // The match can finish while the question is on screen.
-        .onChange(of: inQuestion) { _, playing in if !playing { leaving = false } }
+        .onChange(of: inQuestion) { _, playing in if !playing { ask = nil } }
         .overlay(alignment: .top) {
             if game.reconnecting {
                 Label("Connection lost. Rejoining…", systemImage: "wifi.exclamationmark")
@@ -91,6 +93,13 @@ struct MatchView: View {
         }
         .animation(.app(reduceMotion), value: game.state?.phase)
         .animation(.app(reduceMotion), value: game.reconnecting)
+    }
+
+    private var leaving: Ask {
+        let state = game.state
+        return Ask(face: .sad, paint: "Challenges", title: state?.isSolo == true ? "Leave this game?" : "Leave this match?",
+                   note: state?.isParty == true ? "The others can keep playing, but you won’t earn XP for this game." : state?.isSolo == true ? "This game won’t earn XP if you leave now." : "The match ends for both of you.",
+                   yes: "Leave", no: "Keep playing") { game.leave() }
     }
 
     /// The topic's colour. A mixed match keeps its own, so the ground doesn't change with every question.
@@ -155,6 +164,8 @@ struct GameBar<Middle: View>: View {
     /// Where the row starts under a Dynamic Island, matching the system navigation bar.
     static var top: CGFloat { 62 }
 
+    /// On for phones without an island: with the status bar hidden, nothing else holds the row off the top edge.
+    var needsRoom = false
     let close: () -> Void
     @ViewBuilder var middle: Middle
 
@@ -166,6 +177,7 @@ struct GameBar<Middle: View>: View {
         // Holds the button at the leading edge when there is nothing beside it.
         .frame(maxWidth: .infinity, minHeight: 44, maxHeight: 44, alignment: .leading)
         .padding(.horizontal, Theme.m)
+        .padding(.top, needsRoom ? 10 : 0)
         .padding(.bottom, Theme.s)
     }
 }
@@ -496,6 +508,7 @@ private struct ResultView: View {
         .scrollIndicators(.hidden)
         .scrollBounceBehavior(.basedOnSize)
         .floatingBar { ResultActions(state: state) }
+        .onHill(birdHeight: 230)
         .overlay { if mine > theirs { Confetti().ignoresSafeArea() } }
         .onAppear {
             act = mine > theirs ? BirdAct(turn: 1, mood: "happy", move: "dance") : mine < theirs ? BirdAct(turn: 1, mood: "sad", move: nil) : BirdAct(turn: 1, mood: "wow", move: "wave")

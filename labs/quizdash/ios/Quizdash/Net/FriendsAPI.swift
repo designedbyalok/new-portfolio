@@ -79,7 +79,7 @@ final class FriendStore {
 
     var requests: Int { list?.asking.count ?? 0 }
     var link: URL? {
-        list?.code.map { Config.publicSite.appending(path: "").appending(queryItems: [URLQueryItem(name: "friend", value: $0)]) }
+        list?.code.map { Config.server.appending(path: "").appending(queryItems: [URLQueryItem(name: "friend", value: $0)]) }
     }
 
     /// `linked` makes the player's friend link the first time.

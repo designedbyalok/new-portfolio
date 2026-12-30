@@ -14,7 +14,7 @@ enum AppTab: String, CaseIterable, Identifiable {
     var symbol: String {
         switch self {
         case .play: "play"
-        case .topics: "magnifyingglass"
+        case .topics: "square.grid.2x2"
         case .friends: "person.2"
         }
     }
@@ -25,10 +25,12 @@ enum AppTab: String, CaseIterable, Identifiable {
 struct AppShell: View {
     @Environment(Router.self) private var router
     @Namespace private var zoom
-    @State private var tab = AppTab.play
+    @State private var query = ""
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         @Bindable var router = router
+        let tab = router.tab
         NavigationStack(path: $router.path) {
             ZStack {
                 // Home stays in place behind the other tabs, so its bird never has to load again.
@@ -36,9 +38,14 @@ struct AppShell: View {
                     .opacity(tab == .play ? 1 : 0)
                     .allowsHitTesting(tab == .play)
                     .accessibilityHidden(tab != .play)
+                    .ignoresSafeArea(.keyboard)
                 switch tab {
                 case .play: EmptyView()
-                case .topics: TopicsHome().background(Theme.background.ignoresSafeArea())
+                case .topics:
+                    // Topics stays behind search, so closing it puts you back where you were.
+                    TopicsHome().background(Theme.background.ignoresSafeArea())
+                        .ignoresSafeArea(.keyboard).accessibilityHidden(router.searching)
+                    if router.searching { SearchPage(query: query).transition(.opacity) }
                 case .friends:
                     #if APPCLIP
                     EmptyView()
@@ -47,10 +54,33 @@ struct AppShell: View {
                     #endif
                 }
             }
-            .safeAreaInset(edge: .bottom, spacing: 0) { Dock(tab: $tab) }
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if router.searching {
+                    SearchDock(query: $query) { search(false) }
+                        .transition(reduceMotion ? .opacity : .scale(scale: 0.5, anchor: .bottomTrailing).combined(with: .opacity))
+                } else {
+                    HStack(spacing: 10) {
+                        Dock(tab: $router.tab)
+                        if tab == .topics {
+                            Button { FX.play(.open); search(true) } label: {
+                                Image(systemName: "magnifyingglass").font(.system(size: 21, weight: .bold)).frame(width: 64, height: 64).contentShape(.circle)
+                            }
+                            .buttonStyle(PressScale()).glassCircle().accessibilityLabel("Search topics")
+                            .transition(.scale(scale: 0.4).combined(with: .opacity))
+                        }
+                    }
+                    .padding(.horizontal, tab == .topics ? 16 : 28).padding(.bottom, 6)
+                    .transition(reduceMotion ? .opacity : .scale(scale: 0.85, anchor: .bottomLeading).combined(with: .opacity))
+                }
+            }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Route.self) { RouteView(route: $0, zoom: zoom) }
         }
+    }
+
+    private func search(_ on: Bool) {
+        withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.38, bounce: 0.2)) { router.searching = on }
+        if !on { query = "" }
     }
 }
 
@@ -90,7 +120,5 @@ private struct Dock: View {
         .padding(5)
         .frame(maxWidth: 340)
         .glassCapsule()
-        .padding(.horizontal, 28)
-        .padding(.bottom, 6)
     }
 }

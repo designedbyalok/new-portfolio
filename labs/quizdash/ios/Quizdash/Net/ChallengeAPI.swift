@@ -41,7 +41,7 @@ struct ChallengeSummary: Codable, Identifiable, Hashable {
 
     /// Link that opens the app, the App Clip, or the web page for this challenge.
     var shareURL: URL {
-        var parts = URLComponents(url: Config.publicSite.appending(path: topic == "mixed" ? "/" : "quiz/\(topic)/"),
+        var parts = URLComponents(url: Config.server.appending(path: topic == "mixed" ? "/" : "quiz/\(topic)/"),
                                   resolvingAgainstBaseURL: false)!
         parts.queryItems = [URLQueryItem(name: "challenge", value: id)]
         return parts.url!

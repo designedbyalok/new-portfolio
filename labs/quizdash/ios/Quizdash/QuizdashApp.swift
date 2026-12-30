@@ -68,6 +68,8 @@ private struct RootView: View {
     @Environment(AccountStore.self) private var account
     @Environment(ProfileStore.self) private var profile
     @State private var homeReady = false
+    /// A new player goes from the splash directly to the welcome. An invite skips it and opens the game.
+    private var welcome: Bool { !onboarded && !game.isPresented && router.path.isEmpty && router.challenge == nil }
 
     var body: some View {
         @Bindable var game = game
@@ -79,25 +81,20 @@ private struct RootView: View {
             // One home screen with the profile drawer behind it.
             // The splash draws first; Home is built behind it while the picture holds still.
             ZStack {
-                if homeReady { AppShell() } else {
+                if homeReady && welcome { OnboardingView().transition(.opacity).zIndex(1) } else if homeReady { AppShell() } else {
                     // The bird is made here, out of sight, so it is already there when the splash lifts.
                     BirdView(look: profile.avatar, act: BirdAct(mood: "happy", move: nil)).frame(width: 200, height: 220)
                     Color("LaunchBackground").ignoresSafeArea()
                 }
             }
-            .overlay { if router.splash { SplashView(settled: { homeReady = true }) { router.splash = false } } }
-            .alert("Match ended", isPresented: Binding(get: { game.notice != nil }, set: { if !$0 { game.notice = nil } })) {
-                Button("OK", role: .cancel) {}
-            } message: {
-                Text(game.notice ?? "")
-            }
+            .overlay { if router.splash { SplashView(welcoming: welcome, settled: { homeReady = true }) { router.splash = false } } }
+            .modifier(MatchNotice())
             .task { await challenges.refresh() }
             .task { await friends.refresh() }
             .onChange(of: account.account?.id) { Task { await friends.reset(); await challenges.refresh() } }
             .sheet(item: $router.friendLink) { FriendLinkSheet(link: $0) }
             // Changing the theme rebuilds this view after the splash is long gone.
             .onAppear { if !router.splash { homeReady = true } }
-            .fullScreenCover(isPresented: Binding(get: { !onboarded && !router.splash && !game.isPresented && router.path.isEmpty && router.challenge == nil }, set: { _ in })) { OnboardingView() }
             #endif
         }
         .fullScreenCover(isPresented: $game.isPresented) { MatchView() }

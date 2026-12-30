@@ -303,12 +303,39 @@ private func rival(_ match: MatchRecord) -> String {
     return match.players.count > 1 ? match.players[1 - match.me].name : "Solo"
 }
 
+/// Who you are signed in as, and the two ways out.
 struct AccountView: View {
     @Environment(AccountStore.self) private var account
+    @Environment(ProfileStore.self) private var profile
+    @State private var email = false
+    @State private var ask: Ask?
+
     var body: some View {
-        Form { if account.signedIn { AccountSection() } else { SignInPromptSection() } }
-            .scrollContentBackground(.hidden)
-            .background { MeshBackground(strength: 0.65) }
-            .navigationTitle("Account")
+        ListPage(title: "Account", lead: account.signedIn ? "Your XP, awards, topics and friends follow you to any device." : "Sign in and your XP, awards and friends follow you to any device.") {
+            if let user = account.account {
+                HStack(spacing: 14) {
+                    AvatarView(index: profile.avatar, size: 56)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(user.name).font(.system(size: 20, weight: .heavy)).tracking(-0.4)
+                        Label("Signed in", systemImage: "checkmark.circle.fill").font(.subheadline.weight(.semibold)).foregroundStyle(Color(hex: "#17976b"))
+                    }
+                    Spacer(minLength: 0)
+                }
+                .padding(16).background(Theme.fill, in: .card(24))
+                ChoiceRow(title: "Sign out", note: "Your account stays safe", symbol: "rectangle.portrait.and.arrow.right", on: false) {
+                    ask = Ask(face: .sad, paint: "Offline", title: "Sign out?", note: "Everything is saved. Sign in again to pick up where you left off.", yes: "Sign out", danger: false, no: "Stay") { account.signOut() }
+                }
+                .padding(.top, 10)
+                ChoiceRow(title: "Delete account", note: "Gone for good", symbol: "trash.fill", on: false) {
+                    ask = Ask(face: .sad, paint: "Gift", title: "Delete your account?", note: "This removes your account, friends, username and challenges for good. Your guest profile stays on this device.", yes: "Delete account", no: "Keep it") { Task { await account.deleteAccount() } }
+                }
+            } else {
+                SignInButtons { email = true }.padding(.top, 8)
+            }
+            if let error = account.error, !email { Text(error).font(.subheadline.weight(.semibold)).foregroundStyle(Theme.loss).padding(.top, 8) }
+        }
+        .onAppear { account.error = nil }
+        .ask($ask)
+        .sheet(isPresented: $email) { SignInSheet(start: .email) }
     }
 }

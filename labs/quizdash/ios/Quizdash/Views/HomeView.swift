@@ -10,7 +10,6 @@ struct RouteView: View {
         case .topic(let quiz, let size, _):
             TopicPage(quiz: quiz, initialSize: size)
         case .group(let group): CategoryPage(group: group)
-        case .search: SearchView(zoom: zoom)
         case .challenges: ChallengesPage()
         case .friends:
             #if !APPCLIP
@@ -107,7 +106,7 @@ private struct HomeBar: View {
     var body: some View {
         GlassGroup {
             HStack(spacing: 10) {
-                Button { FX.play(.tap); router.go(.search) } label: {
+                Button { FX.play(.tap); router.searching = true } label: {
                     Label("Search \(catalog.quizzes.count) topics", systemImage: "magnifyingglass")
                         .font(.body.weight(.medium)).lineLimit(1).minimumScaleFactor(0.8)
                         .foregroundStyle(.secondary)
@@ -420,35 +419,5 @@ private struct GroupView: View {
         }
         .navigationBarTitleDisplayMode(.inline)
         .softTopEdge()
-    }
-}
-
-private struct SearchView: View {
-    @Environment(CatalogStore.self) private var catalog
-    let zoom: Namespace.ID
-    @State private var query = ""
-    @State private var searching = true
-
-    private var results: [Quiz] {
-        let q = query.trimmingCharacters(in: .whitespaces)
-        guard !q.isEmpty else { return catalog.quizzes }
-        return catalog.quizzes.filter { $0.title.localizedStandardContains(q) || $0.category.localizedStandardContains(q) }
-    }
-
-    var body: some View {
-        ScrollView {
-            if results.isEmpty {
-                ContentUnavailableView.search(text: query).padding(.top, 60)
-            } else {
-                CoverGrid(quizzes: results, source: "search", zoom: zoom)
-                    .padding(.horizontal, Theme.gutter).padding(.vertical, Theme.s)
-                    .frame(maxWidth: 966).frame(maxWidth: .infinity)
-            }
-        }
-        .background { MeshBackground(strength: 0.5) }
-        .scrollDismissesKeyboard(.immediately)
-        .navigationTitle("Search")
-        .navigationBarTitleDisplayMode(.inline)
-        .searchable(text: $query, isPresented: $searching, prompt: "Topics and categories")
     }
 }

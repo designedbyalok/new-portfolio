@@ -158,7 +158,7 @@ struct HistoryPage: View {
     var body: some View {
         ListPage(title: "Matches", lead: profile.history.isEmpty ? nil : "\(profile.wins) won of your last \(profile.history.count).") {
             if profile.history.isEmpty {
-                EmptyNote(art: "Matches", title: "No matches yet", text: "Your last 50 games appear here.", button: "Pick a topic") { router.path.removeAll() }
+                EmptyNote(art: "Matches", title: "No matches yet", text: "Your last 50 games appear here.", button: "Pick a topic") { router.pickTopic() }
             }
             ForEach(profile.history) { match in
                 let solo = match.players.count < 2, mine = match.players[match.me].score, theirs = solo ? 0 : match.players[1 - match.me].score
@@ -210,7 +210,7 @@ struct ChallengesPage: View {
             } else if challenges.items.isEmpty {
                 EmptyNote(art: "Challenges", title: "No challenges yet",
                           text: "Play a topic, then dare a friend to beat you. They get the same questions and play whenever they like.",
-                          button: "Pick a topic") { router.path.removeAll() }
+                          button: "Pick a topic") { router.pickTopic() }
             }
             section("Your turn", turn)
             section("Waiting", waiting)
@@ -231,12 +231,13 @@ struct ChallengesPage: View {
 
     private func row(_ item: ChallengeSummary) -> some View {
         let status = status(item)
+        let who = item.rival?.name ?? item.to?.name
         return HStack(spacing: 14) {
             TopicSquare(topic: item.topic)
             VStack(alignment: .leading, spacing: 2) {
-                Text((item.rival?.name ?? item.to?.name).map { "vs \($0)" } ?? catalog.title(item.topic).titleCased)
+                Text(who.map { "vs \($0)" } ?? catalog.title(item.topic).titleCased)
                     .font(.system(size: 17, weight: .bold)).tracking(-0.3).lineLimit(1)
-                Text("\(catalog.title(item.topic).titleCased) · \(item.size) questions").font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+                Text(who == nil ? "\(item.size) questions" : "\(catalog.title(item.topic).titleCased) · \(item.size) questions").font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
             }
             Spacer(minLength: 4)
             Text(status.text).font(.system(size: 14, weight: .heavy)).monospacedDigit()

@@ -62,11 +62,7 @@ private struct PartyLobby: View {
                 }
                 .padding(Theme.m).arenaCard(28)
                 if state.isHost {
-                    Picker("How to play", selection: Binding(get: { teams }, set: { FX.play(.select); game.setTeams($0) })) {
-                        Text("Free for all").tag(false)
-                        Text("2 against 2").tag(true)
-                    }
-                    .pickerStyle(.segmented).controlSize(.large)
+                    Toggle2(first: "Free for all", second: "2 against 2", isFirst: Binding(get: { !teams }, set: { game.setTeams(!$0) }))
                     .disabled(!teams && state.players.count > 4)
                     if !teams && state.players.count > 4 { Text("2 against 2 is for four players.").font(.footnote).foregroundStyle(.arena.opacity(0.85)) }
                 }

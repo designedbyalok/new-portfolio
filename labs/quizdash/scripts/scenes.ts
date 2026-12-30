@@ -1,15 +1,17 @@
 // Renders the larger crayon pictures: bun scripts/scenes.ts, then bun scripts/art.ts and bun scripts/site.ts
 //   crayons/scenes/scenes.js  -> public/art/scenes/<name>.webp         behind the bird at Home and the Daily Quiz walk
+//   crayons/scenes/start.js  -> ios Resources/Art/scene-<name>.webp   the iPhone app's opening and sign-in
 //   crayons/scenes/backs.html -> public/art/scenes/back-<name>.webp    the backgrounds a player can pick
 import {mkdir,rm} from 'node:fs/promises'
 import {homedir,tmpdir} from 'node:os'
 import {join} from 'node:path'
 import sharp from 'sharp'
 import {scenes} from '../crayons/scenes/scenes.js'
+import {start} from '../crayons/scenes/start.js'
 
 type Scene={w:number,h:number,px:number,strip?:boolean,mask?:boolean,draw:()=>string}
-const root=join(import.meta.dir,'..'),out=join(root,'public/art/scenes'),only=process.argv.slice(2)
-const all:Record<string,Scene>={...scenes}
+const root=join(import.meta.dir,'..'),ios=join(root,'ios/Quizdash/Resources/Art'),out=join(root,'public/art/scenes'),only=process.argv.slice(2)
+const all:Record<string,Scene>={...scenes,...start}
 const page=Bun.file(join(root,'crayons/scenes/backs.html'))
 if(await page.exists()){
   const html=await page.text(),from=html.indexOf('// helpers'),to=html.indexOf('// end backs')
@@ -45,13 +47,12 @@ ${name.startsWith('back-')?inside.match(/^\s*<rect[^>]*>/)?.[0]??'':''}<g filter
     }
     picture=sharp(body,{raw:{width:w,height:H,channels:4}})
   }
-  await picture.webp({quality:80,alphaQuality:90,effort:6}).toFile(join(out,name+'.webp'))
+  await picture.webp({quality:80,alphaQuality:90,effort:6}).toFile(name in start?join(ios,`scene-${name}.webp`):join(out,name+'.webp'))
   await Promise.all(['.html','.png','-profile'].map(e=>rm(file+e,{recursive:true,force:true})))
 }
 const names=Object.keys(all).filter(n=>!only.length||only.some(o=>n.startsWith(o)))
 for(let i=0;i<names.length;i+=5)await Promise.all(names.slice(i,i+5).map(n=>shot(n,all[n]!)))
 // The iPhone app has the face-off too. It makes its own crayon grain, from noise: how far to push each point (red and green), and where the paper shows through.
-const ios=join(root,'ios/Quizdash/Resources/Art')
 await Promise.all(names.filter(n=>n.startsWith('bout-')).map(n=>Bun.write(join(ios,n+'.webp'),Bun.file(join(out,n+'.webp')))))
 if(names.some(n=>n.startsWith('bout-'))){
   const S=512

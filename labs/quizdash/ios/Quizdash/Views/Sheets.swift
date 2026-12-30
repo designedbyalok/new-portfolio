@@ -60,7 +60,7 @@ struct ChallengesView: View {
                 } description: {
                     Text("Play a topic, then dare a friend to beat you. They get the same questions and play whenever they like.")
                 } actions: {
-                    PrimaryButton(title: "Pick a topic", systemImage: "square.grid.2x2.fill") { router.path = [.search] }
+                    PrimaryButton(title: "Pick a topic", systemImage: "square.grid.2x2.fill") { router.pickTopic() }
                 }
                 .listRowBackground(Color.clear)
             }

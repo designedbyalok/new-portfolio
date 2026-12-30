@@ -212,9 +212,11 @@ struct TimerRing: View {
                     .rotationEffect(.degrees(-90))
                 Text("\(Int(left.rounded(.up)))")
                     .font(.subheadline.weight(.semibold).monospacedDigit())
+                    .opacity(active ? 1 : 0)
             }
             .frame(width: size, height: size)
             .accessibilityElement()
+            .accessibilityHidden(!active)
             .accessibilityLabel("\(Int(left.rounded(.up))) seconds left")
         }
     }

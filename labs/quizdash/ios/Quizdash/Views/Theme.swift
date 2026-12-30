@@ -21,6 +21,9 @@ enum Theme {
     static let raised = adaptiveColor(light: UIColor(white: 1, alpha: 0.9), dark: UIColor(white: 1, alpha: 0.12))
     /// Fill for controls on game screens.
     static let fill = adaptiveColor(light: UIColor(white: 1, alpha: 0.7), dark: UIColor(white: 1, alpha: 0.08))
+    /// A quiet thick button: its top, and the edge it sinks onto.
+    static let fillSolid = adaptiveColor(light: .white, dark: UIColor(white: 0.2, alpha: 1))
+    static let fillEdge = adaptiveColor(light: UIColor(red: 0.85, green: 0.81, blue: 0.76, alpha: 1), dark: UIColor(white: 0.33, alpha: 1))
     static let border = adaptiveColor(light: UIColor(white: 0, alpha: 0.08), dark: UIColor(white: 1, alpha: 0.12))
     static let win = adaptiveColor(light: UIColor(red: 0, green: 0.42, blue: 0.26, alpha: 1), dark: .systemMint)
     static let loss = adaptiveColor(light: UIColor(red: 0.74, green: 0.13, blue: 0.21, alpha: 1), dark: .systemRed)

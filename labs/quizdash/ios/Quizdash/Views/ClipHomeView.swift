@@ -43,11 +43,7 @@ struct ClipHomeView: View {
         .background { MeshBackground() }
         .scrollDismissesKeyboard(.immediately)
         .appStoreOverlay(isPresented: $showStore) { SKOverlay.AppClipConfiguration(position: .bottom) }
-        .alert("Match ended", isPresented: Binding(get: { game.notice != nil }, set: { if !$0 { game.notice = nil } })) {
-            Button("OK", role: .cancel) {}
-        } message: {
-            Text(game.notice ?? "")
-        }
+        .modifier(MatchNotice())
         // A finished room can't be joined again: offer a fresh match on the same topic instead.
         .onChange(of: game.isPresented) { _, presented in
             if !presented, game.lastRecord != nil, case .join(_, let topic, let size) = router.invite {
@@ -65,7 +61,7 @@ struct ClipHomeView: View {
         switch router.invite {
         case .join(_, let topic, _): topic
         case .play(let topic, _), .topic(let topic): topic
-        case .challenge, .friend, nil: nil
+        case .challenge, .friend, .daily, nil: nil
         }
     }
 
@@ -82,17 +78,20 @@ struct ClipHomeView: View {
         switch router.invite {
         case .join(let code, let topic, let size):
             Text("You're invited to a duel").font(.title.weight(.bold))
-            Text("\(catalog.title(topic ?? "mixed")) · \(size ?? 7) questions · 10 seconds each").font(.subheadline).foregroundStyle(.secondary)
+            Text("\(catalog.title(topic ?? "mixed")) · \(size ?? 7) questions").font(.subheadline).foregroundStyle(.secondary)
             Text("Room \(code)").font(.subheadline.monospaced().weight(.semibold)).foregroundStyle(Theme.ink)
         case .challenge:
             Text("You've been challenged").font(.title.weight(.bold))
-            Text("Same questions, ten seconds each. Beat their answers to win.").font(.subheadline).foregroundStyle(.secondary)
+            Text("Same questions for both of you. Beat their answers to win.").font(.subheadline).foregroundStyle(.secondary)
         case .play(let topic, let size):
             Text("Can you beat that?").font(.title.weight(.bold))
-            Text("\(catalog.title(topic)) · \(size) questions · 10 seconds each").font(.subheadline).foregroundStyle(.secondary)
+            Text("\(catalog.title(topic)) · \(size) questions").font(.subheadline).foregroundStyle(.secondary)
         case .topic(let topic):
             Text(catalog.title(topic)).font(.title.weight(.bold))
             Text(catalog.quiz(topic)?.intro ?? "").font(.subheadline).foregroundStyle(.secondary)
+        case .daily:
+            Text("Today’s Daily Quiz").font(.title.weight(.bold))
+            Text("The same questions for everyone, once a day.").font(.subheadline).foregroundStyle(.secondary)
         case .friend, nil:
             Text("Quizdash").font(.largeTitle.weight(.bold))
             Text("1v1 trivia. Open an invite link from a friend to join their match.").font(.subheadline).foregroundStyle(.secondary)
@@ -112,6 +111,8 @@ struct ClipHomeView: View {
             case .topic(let topic):
                 PrimaryButton(title: "Play", systemImage: "play.fill") { game.start(.random, topic: topic, size: 7) }
                 SecondaryButton(title: "Practice with Dash", systemImage: "sparkles") { game.start(.bot, topic: topic, size: 7) }
+            case .daily:
+                PrimaryButton(title: "Play today’s quiz", systemImage: "play.fill") { router.challenge = .daily }
             case .friend, nil:
                 PrimaryButton(title: "Practice with Dash", systemImage: "sparkles") { game.start(.bot, topic: "mixed", size: 5) }
             }

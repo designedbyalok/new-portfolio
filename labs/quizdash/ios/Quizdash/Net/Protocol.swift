@@ -14,7 +14,7 @@ enum Config {
            !value.isEmpty, let url = URL(string: value) { return url }
         return publicSite
     }()
-    /// Invite links always point at the public site, which opens the app or the web game.
+    /// Topic and privacy pages. Invites use `server`, since a room or friend only exists where it was made.
     static let publicSite = URL(string: "https://quizdash.designedbyalok.com")!
 
     static func asset(_ path: String) -> URL { server.appending(path: path) }

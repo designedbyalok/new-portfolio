@@ -25,10 +25,14 @@ struct OnboardingView: View {
     @Environment(CatalogStore.self) private var catalog
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var step = 0
+    /// How much of the screen the words take, so the hills meet the bird's feet.
+    @State private var floor: CGFloat = 320
     @State private var act = BirdAct()
     @State private var name = ""
     @State private var likes: Set<String> = []
-    @State private var signIn = false
+    @State private var signIn: SignInSheet.Start?
+    /// How tall the screen is.
+    @State private var tall: CGFloat = 0
     @FocusState private var typing: Bool
 
     private static let steps = 5
@@ -41,9 +45,11 @@ struct OnboardingView: View {
         let paint = Paint.of(Self.paints[step])
         VStack(spacing: 0) {
             if step > 0 { ProgressTop(step: step, of: Self.steps - 1, paint: paint) { move(to: step - 1) } }
-            BirdView(look: profile.avatar, act: act, whole: step == 0 ? "tall" : "yes")
+            BirdView(look: profile.avatar, act: act, whole: "yes")
                 .frame(maxWidth: .infinity)
                 .frame(maxHeight: step == 0 ? .infinity : 230)
+                // On the first screen Dash is part of the picture. This one gets ready meanwhile.
+                .opacity(step == 0 ? 0 : 1)
                 .accessibilityHidden(true)
             Group {
                 switch step {
@@ -58,40 +64,52 @@ struct OnboardingView: View {
             .frame(maxWidth: 520)
             .padding(.horizontal, Theme.gutter)
             .padding(.bottom, 12)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height + $0.safeAreaInsets.bottom } action: { floor = $0 }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .foregroundStyle(paint.ink)
-        .background { paint.bg.ignoresSafeArea() }
+        .foregroundStyle(step == 0 ? Color(hex: "#fff6e2") : paint.ink)
+        .background { ZStack { paint.bg; Hills(colour: paint.bg, back: floor + 60, front: floor + 24); scenery }.ignoresSafeArea().onGeometryChange(for: CGFloat.self) { $0.size.height + $0.safeAreaInsets.top + $0.safeAreaInsets.bottom } action: { tall = $0 } }
         .environment(\.colorScheme, paint.dark ? .dark : .light)
         .animation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.45, bounce: 0.15), value: step)
-        .sheet(isPresented: $signIn) { SignInSheet() }
+        .sheet(item: $signIn) { SignInSheet(start: $0) }
         .onAppear { name = profile.name }
         .onChange(of: account.signedIn) { _, signedIn in if signedIn { finish() } }
         .onChange(of: game.isPresented) { _, active in if active { entered = true } }
     }
 
+    /// The first screen is where the splash ended: same hill, same Dash.
+    @ViewBuilder private var scenery: some View {
+        if step == 0 {
+            GeometryReader { g in DashWorld(up: true, ground: g.size.height * SplashView.ground, dash: true, flowers: false) }
+                .transition(.opacity)
+        }
+    }
+
     // MARK: Steps
 
     private var hello: some View {
-        VStack(spacing: 14) {
+        VStack(spacing: 12) {
             Text("Welcome to Quizdash").font(.subheadline.weight(.semibold)).opacity(0.85)
             Text("Quick quizzes,\nreal rivals")
                 .font(.system(size: 42, weight: .black)).tracking(-1.5)
                 .multilineTextAlignment(.center).minimumScaleFactor(0.7)
                 .accessibilityAddTraits(.isHeader)
-            BigButton(title: "Get started", paint: paint(0)) { move(to: 1) }
-            Button("I have an account") { FX.play(.tap); signIn = true }
+            Spacer(minLength: 0)
+            Button("Get started") { move(to: 1) }.buttonStyle(ChunkyStyle(edge: Color(hex: "#d9760c"), height: 62))
+            Button("I have an account") { FX.play(.tap); signIn = .back }
                 .font(.system(size: 17, weight: .bold)).frame(minHeight: 44)
         }
+        // Starts below the top of the hill.
+        .frame(height: max(272, tall * (1 - SplashView.ground) - 88))
     }
 
     private var tour: some View {
         VStack(spacing: 18) {
             Bubble(text: "Here’s what we can do", paint: paint(1))
-            VStack(alignment: .leading, spacing: 16) {
-                Point(symbol: "bolt.fill", title: "Play anyone, live", note: "Seven questions, about two minutes. Quicker right answers score more.", paint: paint(1))
-                Point(symbol: "person.2.fill", title: "Go solo or bring friends", note: "Play alone, send a challenge, or fill a party of up to eight.", paint: paint(1))
-                Point(symbol: "flame.fill", title: "Keep a streak, win awards", note: "Play each day, earn medals, and unlock things for your bird to wear.", paint: paint(1))
+            VStack(alignment: .leading, spacing: 10) {
+                Point(art: "ui-matches", title: "Play anyone, live", note: "Seven questions, about two minutes. Quicker right answers score more.", paint: paint(1))
+                Point(art: "ui-party", title: "Go solo or bring friends", note: "Play alone, send a challenge, or fill a party of up to eight.", paint: paint(1))
+                Point(art: "ui-streak", title: "Keep a streak, win awards", note: "Play each day, earn medals, and unlock things for your bird to wear.", paint: paint(1))
             }
             Spacer(minLength: 0)
             BigButton(title: "Continue", paint: paint(1)) { move(to: 2) }
@@ -130,20 +148,29 @@ struct OnboardingView: View {
         return VStack(spacing: 14) {
             Bubble(text: "What do you like? Pick a few", paint: paint(3))
             ScrollView {
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 104), spacing: 8)], spacing: 8) {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 100), spacing: 10)], spacing: 10) {
                     ForEach(names, id: \.self) { title in
-                        let on = likes.contains(title)
+                        let on = likes.contains(title), own = Paint.of(title)
                         Button {
                             FX.play(.select)
                             if on { likes.remove(title) } else { likes.insert(title) }
                         } label: {
-                            HStack(spacing: 6) {
-                                if on { Image(systemName: "checkmark").font(.system(size: 13, weight: .heavy)) }
-                                Text(title.titleCased).font(.system(size: 16, weight: .bold)).lineLimit(1).minimumScaleFactor(0.8)
+                            VStack(spacing: 2) {
+                                TileArt(name: "category-" + title.lowercased().replacingOccurrences(of: " ", with: "-")).frame(width: 58, height: 58)
+                                    .scaleEffect(on ? 1.12 : 1).rotationEffect(.degrees(on ? -6 : 0))
+                                Text(title.titleCased).font(.system(size: 15, weight: .heavy)).lineLimit(1).minimumScaleFactor(0.8)
                             }
-                            .frame(maxWidth: .infinity, minHeight: 50)
-                            .foregroundStyle(on ? Color(hex: "#15141a") : paint(3).ink)
-                            .background(on ? AnyShapeStyle(.white) : AnyShapeStyle(paint(3).soft), in: .card(18))
+                            .frame(maxWidth: .infinity, minHeight: 98)
+                            .foregroundStyle(own.ink)
+                            .background(own.bg, in: .card(22))
+                            .overlay { RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(.white.opacity(on ? 1 : 0.28), lineWidth: on ? 4 : 1.5) }
+                            .overlay(alignment: .topTrailing) {
+                                if on {
+                                    Image(systemName: "checkmark").font(.system(size: 12, weight: .black)).foregroundStyle(Color(hex: "#15141a"))
+                                        .frame(width: 26, height: 26).background(.white, in: .circle).padding(5).transition(.scale)
+                                }
+                            }
+                            .animation(reduceMotion ? nil : .spring(duration: 0.3, bounce: 0.45), value: on)
                         }
                         .buttonStyle(PressScale())
                         .accessibilityAddTraits(on ? .isSelected : [])
@@ -151,6 +178,7 @@ struct OnboardingView: View {
                 }
             }
             .scrollIndicators(.hidden)
+            .mask { VStack(spacing: 0) { Color.black; LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom).frame(height: 22) } }
             BigButton(title: likes.isEmpty ? "Skip" : "Continue", paint: paint(3)) {
                 UserDefaults.standard.set(Array(likes), forKey: Likes.key)
                 move(to: 4)
@@ -164,11 +192,7 @@ struct OnboardingView: View {
             Text("Sign in to keep your XP, awards and friends on every device, and on the web. You can also do this later.")
                 .font(.body).multilineTextAlignment(.center).opacity(0.9)
             Spacer(minLength: 0)
-            // On their own white card, so all three read the same on any colour.
-            SignInButtons { signIn = true }
-                .foregroundStyle(Color(hex: "#15141a"))
-                .padding(12)
-                .background(.white, in: .card(30))
+            SignInButtons { signIn = .email }
                 .environment(\.colorScheme, .light)
             Button("Not now") { FX.play(.tap); finish() }
                 .font(.system(size: 17, weight: .bold)).frame(minHeight: 44)
@@ -186,12 +210,16 @@ struct OnboardingView: View {
             profile.avatar = Look.kindBase * index + profile.avatar % Look.kindBase
             act = BirdAct(turn: act.turn + 1, mood: "happy", move: reduceMotion ? nil : "jump")
         } label: {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.system(size: 19, weight: .heavy))
+            VStack(spacing: 2) {
+                if let bird = BirdPortrait.standing(Look.kindBase * index + profile.avatar % Look.kindBase) {
+                    Image(uiImage: bird).resizable().scaledToFit().frame(height: 96)
+                        .scaleEffect(on ? 1.06 : 0.94, anchor: .bottom).accessibilityHidden(true)
+                }
+                Text(title).font(.system(size: 20, weight: .heavy))
                 Text(note).font(.footnote.weight(.semibold)).opacity(0.8)
             }
-            .frame(maxWidth: .infinity, minHeight: 62, alignment: .leading)
-            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            .frame(maxWidth: .infinity)
             .foregroundStyle(on ? Color(hex: "#15141a") : paint(2).ink)
             .background(on ? AnyShapeStyle(.white) : AnyShapeStyle(paint(2).soft), in: .card(20))
         }
@@ -256,21 +284,23 @@ private struct Bubble: View {
 
 /// One thing you can do in the app.
 private struct Point: View {
-    let symbol: String
+    /// The illustration: see TileArt.
+    let art: String
     let title: LocalizedStringKey
     let note: LocalizedStringKey
     let paint: Paint
 
     var body: some View {
-        HStack(alignment: .top, spacing: 14) {
-            Image(systemName: symbol).font(.system(size: 20, weight: .bold))
-                .frame(width: 48, height: 48).background(paint.soft, in: .circle)
-                .accessibilityHidden(true)
+        HStack(spacing: 14) {
+            TileArt(name: art).frame(width: 66, height: 66).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.system(size: 19, weight: .heavy))
                 Text(note).font(.subheadline).opacity(0.88)
             }
+            Spacer(minLength: 0)
         }
+        .padding(12)
+        .background(paint.soft, in: .card(24))
     }
 }
 

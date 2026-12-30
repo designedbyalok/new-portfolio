@@ -52,6 +52,8 @@ struct PlayHome: View {
     @State private var act = BirdAct()
     @State private var hellos = 0
     @State private var today = false
+    /// How much of the screen the words and buttons take, down to its very bottom.
+    @State private var floor: CGFloat = 320
     /// Today's quiz, once it is finished. Any other game leaves it on offer.
     @AppStorage(DailyQuiz.key) private var dailyResult = ""
 
@@ -67,9 +69,10 @@ struct PlayHome: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .accessibilityLabel("Your bird")
             Ground(pick: pick, count: picks.count, at: min(at, picks.count - 1)) { go(pick) } choose: { show($0, of: picks.count) }
+                .onGeometryChange(for: CGFloat.self) { $0.size.height + $0.safeAreaInsets.bottom } action: { floor = $0 }
         }
         .foregroundStyle(paint.ink)
-        .background { paint.bg.ignoresSafeArea() }
+        .background { HomeScene(pick: pick, floor: floor).ignoresSafeArea() }
         .animation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.45, bounce: 0.2), value: pick.id)
         .contentShape(.rect)
         .gesture(DragGesture(minimumDistance: 30).onEnded { drag in

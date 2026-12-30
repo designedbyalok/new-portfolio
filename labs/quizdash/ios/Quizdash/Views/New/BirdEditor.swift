@@ -186,11 +186,10 @@ struct BirdEditorPage: View {
     }
 
     var body: some View {
-        let colour = Look.stage(trying.avatar), same = trying.avatar == profile.avatar
+        let same = trying.avatar == profile.avatar
         VStack(spacing: 0) {
             ZStack(alignment: .bottom) {
-                colour
-                Ellipse().fill(colour.mix(with: .black, by: 0.14)).frame(height: 170).padding(.horizontal, -90).offset(y: 85)
+                BirdStageScene(look: trying.avatar)
                 BirdView(look: trying.avatar, act: act, whole: tab.frame)
                     .padding(.top, 70)
                 if let title = Look.item(.title, trying.title)?.name {
@@ -441,7 +440,7 @@ struct BirdEditorPage: View {
                             VStack(spacing: 5) {
                                 ZStack {
                                     RoundedRectangle.card(20).fill(Theme.fill)
-                                    if let item = items[i], let image = Bundled.image(named: item.picture) {
+                                    if let item = items[i], let image = (part == .back ? sceneImage("back-\(item.id)") : nil) ?? Bundled.image(named: item.picture) {
                                         Image(uiImage: image).resizable().aspectRatio(contentMode: part == .back ? .fill : .fit)
                                             .padding(part == .back ? 0 : 9).saturation(state.done ? 1 : 0.2).opacity(state.done ? 1 : 0.7)
                                     } else if part == .back {

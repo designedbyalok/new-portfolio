@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import UIKit
 
 /// Links the web game shares, read the same way by the app and the App Clip:
 ///   /?room=ABCDE&n=7               private room, mixed topics
@@ -8,6 +9,7 @@ import Observation
 ///   /quiz/flags/                   topic page
 ///   /quiz/flags/?challenge=ab12cd34ef  async challenge (also /?challenge=…)
 ///   /?friend=ab12cd34ef            be friends with whoever shared it
+///   /?daily=1                      today's Daily Quiz
 /// Also accepts quizdash://quiz/flags?room=ABCDE for testing and other apps.
 enum Invite: Equatable {
     case join(code: String, topic: String?, size: Int?)
@@ -15,6 +17,7 @@ enum Invite: Equatable {
     case play(topic: String, size: Int)
     case topic(String)
     case friend(String)
+    case daily
 
     init?(url: URL) {
         guard let parts = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return nil }
@@ -30,6 +33,8 @@ enum Invite: Equatable {
             self = .friend(code)
         } else if let room = query["room"]?.uppercased(), room.range(of: "^[A-HJ-NP-Z2-9]{5}$", options: .regularExpression) != nil {
             self = .join(code: room, topic: topic, size: size)
+        } else if query["daily"] != nil {
+            self = .daily
         } else if query["play"] != nil {
             let topic = topic ?? "mixed"
             self = .play(topic: topic, size: size ?? 7)
@@ -48,7 +53,7 @@ enum Route: Hashable {
     case group(TopicGroup)
     /// A quiz id, "all" or "daily".
     case rankings(String)
-    case search, friends, challenges, awards, history, customize, account, profile, settings
+    case friends, challenges, awards, history, customize, account, profile, settings
 }
 
 /// Holds an invite until the screen that handles it is ready.
@@ -57,6 +62,10 @@ final class Router {
     var path: [Route] = []
     /// The splash plays once, on a cold launch.
     var splash = true
+    /// Which of the three main screens is behind everything.
+    var tab = AppTab.play
+    /// Topics is showing search.
+    var searching = false
     /// Whether the profile drawer is open.
     var drawer = false
     /// Bumped when the accent color changes, to redraw the app in the new color.
@@ -74,6 +83,13 @@ final class Router {
             try? await Task.sleep(for: .milliseconds(450))
             challenge = launch
         }
+    }
+
+    /// Back to Topics, to choose what to play.
+    func pickTopic() {
+        path = []
+        searching = false
+        tab = .topics
     }
 
     /// Closes the drawer and moves to a screen.
@@ -100,15 +116,24 @@ final class Router {
             return
         }
         if game.isPresented { game.leave() }
+        // A sheet left open would cover whatever the link opens.
+        UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow?.rootViewController }.forEach { $0.dismiss(animated: true) }
         // Someone following a link wants the match, not the show.
         splash = false
         drawer = false
+        searching = false
         path = []
         switch invite {
         case .join(let code, let topic, _):
-            game.join(code: code, topic: topic)
+            // Waits for a sheet to go, like the others.
+            Task {
+                try? await Task.sleep(for: .milliseconds(450))
+                game.join(code: code, topic: topic)
+            }
         case .challenge(let id):
             show(.open(id))
+        case .daily:
+            show(.daily)
         case .play(let topic, let size):
             openTopic(topic, size: size, in: catalog)
         case .topic(let topic):

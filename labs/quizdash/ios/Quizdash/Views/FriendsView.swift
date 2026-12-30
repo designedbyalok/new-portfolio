@@ -57,22 +57,18 @@ struct PlayerSheet: View {
     @State private var topic = "all"
     @State private var busy = false
     @State private var problem: String?
-    @State private var asking: Step?
-
-    private enum Step { case report, block, remove }
+    @State private var more = false
 
     @Environment(ProfileStore.self) private var profile
     @Environment(CatalogStore.self) private var catalog
     @State private var picking = false
 
     var body: some View {
-        let stage = Look.stage(person.avatar)
         VStack(spacing: 0) {
             ScrollView {
                 VStack(spacing: 0) {
                     ZStack(alignment: .bottom) {
-                        stage
-                        Ellipse().fill(stage.mix(with: .black, by: 0.14)).frame(height: 130).padding(.horizontal, -90).offset(y: 80)
+                        BirdStageScene(look: person.avatar)
                         if let bird = BirdPortrait.standing(person.avatar) { Image(uiImage: bird).resizable().scaledToFit().frame(height: 200) }
                     }
                     .frame(height: 230).clipped().accessibilityHidden(true)
@@ -94,13 +90,8 @@ struct PlayerSheet: View {
         .overlay(alignment: .top) {
             HStack {
                 if let r = person.relation, r != .you, r != .blocked {
-                    Menu {
-                        if r == .friend { Button("Remove friend") { asking = .remove } }
-                        if r == .asked { Button("Cancel request") { run { try await friends.remove(person) } } }
-                        Button("Report") { asking = .report }
-                        Button("Block", role: .destructive) { asking = .block }
-                    } label: { Image(systemName: "ellipsis").font(.title3.weight(.semibold)).foregroundStyle(Color(hex: "#15141a")).frame(width: 44, height: 44).contentShape(.circle) }
-                        .glassCircle().accessibilityLabel("More")
+                    Button { FX.play(.open); more = true } label: { Image(systemName: "ellipsis").font(.title3.weight(.semibold)).foregroundStyle(Color(hex: "#15141a")).frame(width: 44, height: 44).contentShape(.circle) }
+                        .buttonStyle(PressScale()).glassCircle().accessibilityLabel("More")
                 }
                 Spacer()
                 CloseButton(label: "Close") { dismiss() }.environment(\.colorScheme, .light)
@@ -123,15 +114,17 @@ struct PlayerSheet: View {
             guard code == nil else { return }
             do { person = try await friends.look("pid", person.pid, full: true) } catch { problem = error.plain }
         }
-        .confirmationDialog("Report \(person.name)", isPresented: step(.report), titleVisibility: .visible) {
-            ForEach(ReportReason.allCases) { reason in Button { run { try await friends.report(person, reason) } } label: { Text(reason.title) } }
-        } message: { Text("We'll review it. You won't meet or hear from them again.") }
-        .confirmationDialog("Block \(person.name)?", isPresented: step(.block), titleVisibility: .visible) {
-            Button("Block", role: .destructive) { run { try await friends.block(person) } }
-        } message: { Text("You won't be matched again, and they can't add or challenge you. We won't tell them.") }
-        .confirmationDialog("Remove \(person.name)?", isPresented: step(.remove), titleVisibility: .visible) {
-            Button("Remove friend", role: .destructive) { run { try await friends.remove(person) } }
-        } message: { Text("You'll leave each other's friends lists. We won't tell them.") }
+        .sheet(isPresented: $more) {
+            PersonActions(person: person) { action in
+                run {
+                    switch action {
+                    case .remove: try await friends.remove(person)
+                    case .report(let reason): try await friends.report(person, reason)
+                    case .block: try await friends.block(person)
+                    }
+                }
+            }
+        }
     }
 
     /// How they are doing, and against you this week.
@@ -213,8 +206,6 @@ struct PlayerSheet: View {
         }
     }
 
-    private func step(_ step: Step) -> Binding<Bool> { Binding(get: { asking == step }, set: { if !$0, asking == step { asking = nil } }) }
-
     private func add() {
         run {
             let next = try await friends.add(person, code: code)
@@ -251,6 +242,49 @@ struct PlayerSheet: View {
         router.challenge = nil
         router.show(.create(mode: "friend", topic: topic == "all" ? "mixed" : topic, size: 7, difficulty: "climb", to: person.pid))
     }
+}
+
+/// What you can do about a player: end the friendship, report or block. Each asks before it does anything, in the same sheet.
+private struct PersonActions: View {
+    enum Action { case remove, block, report(ReportReason) }
+    private enum Step { case list, remove, report, block }
+
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let person: Person
+    let act: (Action) -> Void
+    @State private var step = Step.list
+
+    var body: some View {
+        Group {
+            switch step {
+            case .list:
+                VStack(alignment: .leading, spacing: 8) {
+                    SheetHead(title: person.name).padding(.bottom, 4)
+                    if person.relation == .friend { ChoiceRow(title: "Remove friend", note: "You’ll leave each other’s lists", symbol: "person.badge.minus", on: false) { step = .remove } }
+                    if person.relation == .asked { ChoiceRow(title: "Cancel request", note: "Take back your friend request", symbol: "arrow.uturn.backward", on: false) { finish(.remove) } }
+                    ChoiceRow(title: "Report", note: "Tell us what they did", symbol: "flag.fill", on: false) { step = .report }
+                    ChoiceRow(title: "Block", note: "Never meet or hear from them", symbol: "hand.raised.fill", on: false) { step = .block }
+                }
+                .padding(20)
+            case .report:
+                VStack(alignment: .leading, spacing: 8) {
+                    SheetHead(title: "What happened?")
+                    Text("We’ll review it. You won’t meet or hear from \(person.name) again.").font(.body).foregroundStyle(.secondary).padding(.bottom, 4)
+                    ForEach(ReportReason.allCases) { reason in ChoiceRow(title: String(localized: reason.title), note: nil, symbol: nil, on: false) { finish(.report(reason)) } }
+                }
+                .padding(20)
+            case .remove:
+                AskBody(ask: Ask(face: .sad, paint: "Friends", title: "Remove \(person.name)?", note: "You’ll leave each other’s friends lists. We won’t tell them.", yes: "Remove friend", no: "Keep them")) { $0 ? finish(.remove) : dismiss() }
+            case .block:
+                AskBody(ask: Ask(face: .think, paint: "Friends", title: "Block \(person.name)?", note: "You won’t be matched again, and they can’t add or challenge you. We won’t tell them.", yes: "Block", no: "Never mind")) { $0 ? finish(.block) : dismiss() }
+            }
+        }
+        .transition(.opacity)
+        .animation(reduceMotion ? nil : .smooth(duration: 0.3), value: step)
+        .fittedSheet(330)
+    }
+    private func finish(_ action: Action) { dismiss(); act(action) }
 }
 
 /// Which friend gets this challenge, or a link for someone else.

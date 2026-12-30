@@ -39,7 +39,7 @@ struct ChallengeView: View {
                         }
                     }
                 }
-                GameBar(close: { dismiss() }) {
+                GameBar(needsRoom: island == nil, close: { dismiss() }) {
                     if inQuestion, let model, let turn = model.turn {
                         HStack(spacing: 14) {
                             ChallengeProgress(marks: model.marks, turn: turn.turn, count: turn.size)
@@ -47,6 +47,7 @@ struct ChallengeView: View {
                         }
                     }
                 }
+                .zIndex(1) // Stays above a result's hill as it scrolls.
                 Group {
                     if let model { Stage(model: model) } else { Color.clear }
                 }
@@ -57,8 +58,8 @@ struct ChallengeView: View {
         }
         .background {
             // The Daily Quiz opens on a walk outdoors, until the first question.
-            if let model, model.isDaily, [.loading, .intro, .countdown].contains(model.stage) { DailyWorld().transition(.opacity) }
-            else { paint.bg.ignoresSafeArea() }
+            if let model, model.isDaily, [.loading, .intro, .countdown].contains(model.stage) { DailyWalk(stage: model.stage).transition(.opacity) }
+            else { GameScene(colour: paint.bg, hills: model?.stage != .finished) }
         }
         .arena(paint)
         .gameStatusBarHidden()
@@ -91,8 +92,15 @@ private struct Stage: View {
     var body: some View {
         Group {
             switch model.stage {
+            case .loading where !model.isDaily: ProgressView().controlSize(.large).frame(maxHeight: .infinity)
+            // Your bird is already walking.
             case .loading:
-                ProgressView().controlSize(.large).frame(maxHeight: .infinity)
+                VStack(spacing: 4) {
+                    Text("Daily Quiz").font(.system(size: 17, weight: .bold)).opacity(0.85)
+                    Text("On the way…").font(.system(size: 40, weight: .black)).tracking(-1.5)
+                }
+                .foregroundStyle(Color(hex: "#2f1c00")).frame(minHeight: 216, alignment: .top).padding(.bottom, Theme.m)
+                .frame(maxHeight: .infinity, alignment: .bottom)
             case .intro where !model.isDaily: Intro(model: model)
             case .countdown where !model.isDaily:
                 VStack(spacing: Theme.l) {
@@ -213,8 +221,14 @@ private struct Finished: View {
         return (me, them)
     }
     private var unsent: Bool { summary.state == .open && summary.mode == "friend" && summary.to == nil }
+    /// The server keeps both scores back until both have played, so until then your own come from your answers.
+    private var mine: Int {
+        if let score = summary.me?.score { return score }
+        guard let you = summary.you else { return 0 }
+        return (summary.rounds ?? []).reduce(0) { $0 + ($1.points?[you] ?? 0) }
+    }
     private var headline: String {
-        guard let over else { return "\(summary.me?.score ?? 0) points" }
+        guard let over else { return "\(mine) points" }
         return over.mine > over.theirs ? "You win!" : over.mine < over.theirs ? "You lost" : "It’s a draw"
     }
     private var detail: String? {
@@ -265,6 +279,7 @@ private struct Finished: View {
             }
             .padding(.bottom, Theme.xs)
         }
+        .onHill(birdHeight: 220)
         .overlay { if let over, over.mine > over.theirs { Confetti().ignoresSafeArea() } }
         .onAppear {
             act = over.map { $0.mine > $0.theirs ? BirdAct(turn: 1, mood: "happy", move: "dance") : $0.mine < $0.theirs ? BirdAct(turn: 1, mood: "sad", move: nil) : BirdAct(turn: 1, mood: "wry", move: nil) }

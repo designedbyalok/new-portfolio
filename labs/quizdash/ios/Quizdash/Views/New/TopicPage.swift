@@ -22,7 +22,7 @@ struct TopicPage: View {
             // The picture's place keeps its room even before the topic has a picture.
             Color.clear
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .overlay { TileArt(name: quiz.id, whole: true).frame(maxWidth: 300).padding(.horizontal, 36).padding(.vertical, 12) }
+                .overlay { LiveTile(name: quiz.id).frame(maxWidth: 300).padding(.horizontal, 36).padding(.vertical, 12) }
                 .accessibilityHidden(true)
             VStack(spacing: 0) {
                 Text(quiz.title.titleCased)

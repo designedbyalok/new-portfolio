@@ -1,0 +1,21 @@
+<svg class="shape" viewBox="0 0 200 200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g class="crayon"><defs><filter id="cr0" x="-8%" y="-8%" width="116%" height="116%">
+<feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feTurbulence type="fractalNoise" baseFrequency=".28" numOctaves="2" seed="4" result="g"/><feDisplacementMap in="d" in2="g" scale="2" xChannelSelector="G" yChannelSelector="R" result="e"/>
+<feTurbulence type="fractalNoise" baseFrequency=".25 .4" numOctaves="2" seed="5"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 10 -7.3" result="h"/>
+<feComposite in="e" in2="h" operator="out"/></filter><filter id="cr1" x="-8%" y="-8%" width="116%" height="116%">
+<feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feTurbulence type="fractalNoise" baseFrequency=".28" numOctaves="2" seed="12" result="g"/><feDisplacementMap in="d" in2="g" scale="2" xChannelSelector="G" yChannelSelector="R" result="e"/>
+<feTurbulence type="fractalNoise" baseFrequency=".25 .4" numOctaves="2" seed="13"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 10 -7.3" result="h"/>
+<feComposite in="e" in2="h" operator="out"/></filter><filter id="cr2" x="-8%" y="-8%" width="116%" height="116%">
+<feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="3" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feTurbulence type="fractalNoise" baseFrequency=".28" numOctaves="2" seed="24" result="g"/><feDisplacementMap in="d" in2="g" scale="2" xChannelSelector="G" yChannelSelector="R" result="e"/>
+<feTurbulence type="fractalNoise" baseFrequency=".25 .4" numOctaves="2" seed="25"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 10 -7.3" result="h"/>
+<feComposite in="e" in2="h" operator="out"/></filter></defs><g class="k-boil" filter="url(#cr0)"><g transform="translate(-100.4 -47.9) scale(1.643)"><defs><clipPath id="wacm"><path d="M78 100L108 92 140 100 172 92 178 120 138 129 102 121 66 129z"/></clipPath></defs>
+  <path d="M78 100L108 92 140 100 172 92 178 120 138 129 102 121 66 129z" fill="#fff7ea"/><path d="M108 92L140 100 138 129 102 121z" fill="#f0dcae"/>
+  <g clip-path="url(#wacm)"><path d="M146 96q10 4 8 12t8 14l14 2V92z" fill="#bfe0ff"/><ellipse cx="86" cy="106" rx="8" ry="4" fill="#9ad6a8"/><ellipse cx="128" cy="123" rx="7" ry="3" fill="#9ad6a8"/>
+  <path d="M66 120q22-12 40-10t34 2 40-14M96 90q4 16 22 20M124 112q12 6 14 20" fill="none" stroke="#ff9a3c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><path d="M70 110l14 12M150 122l-6-12" fill="none" stroke="#e6b98a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="84" cy="116" r="2" fill="#6b3a22"/><circle cx="100" cy="100" r="2" fill="#6b3a22"/><circle cx="152" cy="110" r="2" fill="#6b3a22"/><circle cx="166" cy="100" r="2" fill="#6b3a22"/><path d="M88 119h7M104 101h6M156 113h7" fill="none" stroke="#c9a878" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></g>
+  <path d="M108 92l-6 29M140 100l-2 29" fill="none" stroke="#dcc493" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+  <ellipse class="k-worlda-washade" cx="124" cy="113" rx="10" ry="3.200" fill="#c9a878"/>
+  <g class="k-worlda-wahop"><path d="M124 113C116 98 103 88 103 72A21 21 0 1 1 145 72C145 88 132 98 124 113z" fill="#e03a2a"/><path d="M124 113C132 98 145 88 145 72A21 21 0 0 0 137 55.500Q142 76 124 113z" fill="#b82a1c"/>
+  <circle cx="124" cy="72" r="14" fill="#f5c234"/><circle cx="124" cy="72" r="11.800" fill="#fff7ea"/><path d="M124.0 63.5L126.4 69.2L132.6 69.7L127.9 73.8L129.3 79.8L124.0 76.5L118.7 79.8L120.1 73.8L115.4 69.7L121.6 69.2z" fill="#e03a2a" stroke="#e03a2a" stroke-width="1.2" stroke-linejoin="round"/><path d="M108 64q3-9 11-12" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/></g></g></g></g></svg>

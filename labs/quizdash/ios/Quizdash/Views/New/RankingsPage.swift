@@ -152,7 +152,7 @@ struct RankingsPage: View {
         } else if place?.hidden == true {
             notice("You’re hidden from rankings", "Hidden", "Nobody can see your name or points. You still earn them.") { action("Show me again") { save(nil) } }
         } else if alone {
-            notice("Add friends to compare", "Friends", "See who’s ahead, on any topic.") { action("Add friends") { router.path.removeAll() } }
+            notice("Add friends to compare", "Friends", "See who’s ahead, on any topic.") { action("Add friends") { router.path = []; router.tab = .friends } }
         } else if waiting, let place {
             let s = place.suggested, known = scope == .city ? s.city : s.region
             notice(known.map { "Are you in \($0)?" } ?? (scope == .country ? "Where are you playing from?" : "Choose your \(scope.rawValue)"),

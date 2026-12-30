@@ -190,7 +190,7 @@ struct AwardsPage: View {
                             }
                         }
                     }
-                    Button { FX.play(.tap); router.path.removeAll() } label: {
+                    Button { FX.play(.tap); router.pickTopic() } label: {
                         Text("Pick a topic").font(.headline).foregroundStyle(Color(uiColor: .systemBackground))
                             .frame(maxWidth: .infinity, minHeight: 54).background(Color.primary, in: .capsule)
                     }
@@ -329,7 +329,7 @@ struct AwardSheet: View {
                 Button {
                     FX.play(.tap)
                     dismiss()
-                    if let topic = a.topic, let quiz = catalog.quiz(topic) { router.go(.topic(quiz, size: 7, source: "award")) } else { router.path.removeAll() }
+                    if let topic = a.topic, let quiz = catalog.quiz(topic) { router.go(.topic(quiz, size: 7, source: "award")) } else if ["friend", "party"].contains(a.look) { router.path = []; router.tab = .friends } else { router.pickTopic() }
                 } label: { button(a.topic.map { "Play \(catalog.title($0).titleCased)" } ?? (["friend", "party"].contains(a.look) ? "Play with friends" : "Pick a topic"), nil) }
                 .buttonStyle(PressScale())
             }

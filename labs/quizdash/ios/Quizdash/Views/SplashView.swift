@@ -1,49 +1,62 @@
 import SwiftUI
 
-/// The first thing you see: Dash hops in over the brand colour with the name underneath,
-/// then the whole card lifts away and Home is already there behind it. Runs once per launch; a tap skips it.
+/// The first thing you see: the sun bursts open, the hills roll up and Dash pops out from behind one as the name bounces in.
+/// Then the picture lifts away and Home is already there, or it fades into the welcome, which happens in the same place.
+/// Runs once per launch; a tap skips it.
 struct SplashView: View {
-    /// The picture has landed and holds still: a good moment for heavy work behind it.
+    /// How far down the top of the hill is. The welcome keeps it there.
+    static let ground: CGFloat = 0.54
+    /// The welcome comes next.
+    var welcoming = false
+    /// The picture has landed: a good moment for heavy work behind it.
     let settled: () -> Void
     let done: () -> Void
-    @State private var landed = false
+    @State private var up = false
+    @State private var dash = false
     @State private var named = false
     @State private var lifted = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         GeometryReader { g in
+            let ground = g.size.height * Self.ground, size = min(76, g.size.width * 0.185)
             ZStack {
                 Color("LaunchBackground")
-                VStack(spacing: 14) {
-                    if let portrait = Bundled.image(named: "sunny.webp") {
-                        Image(uiImage: portrait).resizable().scaledToFit()
-                            .frame(width: 150, height: 150)
-                            .scaleEffect(landed || reduceMotion ? 1 : 0.3, anchor: .bottom)
-                            .offset(y: landed || reduceMotion ? 0 : 60)
+                DashWorld(up: up, ground: ground, dash: dash)
+                HStack(spacing: 0) {
+                    ForEach(Array("Quizdash".enumerated()), id: \.offset) { i, letter in
+                        Text(String(letter))
+                            .rotationEffect(.degrees(i.isMultiple(of: 2) ? -3 : 3))
+                            .offset(y: i.isMultiple(of: 2) ? 2 : -3)
+                            .scaleEffect(named || reduceMotion ? 1 : 0.1, anchor: .bottom)
+                            .opacity(named || reduceMotion ? 1 : 0)
+                            .animation(.spring(duration: 0.5, bounce: 0.55).delay(Double(i) * 0.045), value: named)
                     }
-                    Text("Quizdash")
-                        .font(.system(size: 46, weight: .black)).tracking(-1.5)
-                        .foregroundStyle(Color(hex: "#301a04"))
-                        .scaleEffect(named || reduceMotion ? 1 : 0.5)
-                        .opacity(named || reduceMotion ? 1 : 0)
                 }
+                .font(.system(size: size, weight: .black)).tracking(-size * 0.04)
+                .foregroundStyle(Color(hex: "#fff6e2"))
+                .shadow(color: Color(hex: "#053824"), radius: 0, y: size * 0.075)
+                .position(x: g.size.width / 2, y: ground + (g.size.height - ground) * 0.44)
             }
-            .offset(y: lifted && !reduceMotion ? -g.size.height - 60 : 0)
-            .opacity(lifted && reduceMotion ? 0 : 1)
+            .offset(y: lifted && !reduceMotion && !welcoming ? -g.size.height - 60 : 0)
+            // Fades as one picture, so nothing behind something else shows through.
+            .compositingGroup()
+            .opacity(lifted && (reduceMotion || welcoming) ? 0 : 1)
         }
         .ignoresSafeArea()
         .contentShape(.rect)
         .onTapGesture { finish() }
         .accessibilityHidden(true)
         .task {
-            withAnimation(.spring(duration: 0.6, bounce: 0.5)) { landed = true }
-            try? await Task.sleep(for: .seconds(0.12))
-            withAnimation(.spring(duration: 0.45, bounce: 0.4)) { named = true }
-            try? await Task.sleep(for: .seconds(0.6))
+            up = true
+            try? await Task.sleep(for: .seconds(0.42))
+            dash = true
+            try? await Task.sleep(for: .seconds(0.2))
+            named = true
+            try? await Task.sleep(for: .seconds(0.95))
             settled()
             // Counts from when Home is up, so the opening never stutters.
-            try? await Task.sleep(for: .seconds(0.35))
+            try? await Task.sleep(for: .seconds(0.9))
             finish()
         }
     }
@@ -51,6 +64,6 @@ struct SplashView: View {
     private func finish() {
         guard !lifted else { return }
         settled()
-        withAnimation(reduceMotion ? .easeOut(duration: 0.25) : .easeIn(duration: 0.34)) { lifted = true } completion: { done() }
+        withAnimation(reduceMotion || welcoming ? .easeOut(duration: 0.4) : .easeIn(duration: 0.36)) { lifted = true } completion: { done() }
     }
 }

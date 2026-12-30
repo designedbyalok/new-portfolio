@@ -86,9 +86,12 @@ struct IslandTimer: View {
                     .contentTransition(.numericText(countsDown: true))
                     .frame(width: ring.width)
                     .offset(x: ring.minX, y: ring.maxY + 3)
+                    // Once you've answered the clock is over: a red 0 would say you ran out of time.
+                    .opacity(active ? 1 : 0)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .accessibilityElement()
+            .accessibilityHidden(!active)
             .accessibilityLabel("\(Int(left.rounded(.up))) seconds left")
         }
         .allowsHitTesting(false)

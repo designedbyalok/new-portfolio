@@ -57,7 +57,7 @@ struct ProfilePage: View {
                     if !about.isEmpty { Text(about).font(.body.weight(.semibold)).foregroundStyle(.secondary).padding(.top, -8) }
                     levelCard(level)
                     LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible())], spacing: 12) {
-                        stat(days, days == 1 ? "Day in a row" : "Days in a row", "Play today to start", "ui-streak", "#d9480f") { router.path.removeAll() }
+                        stat(days, days == 1 ? "Day in a row" : "Days in a row", "Play today to start", "ui-streak", "#d9480f") { router.path = []; router.tab = .play }
                         stat(profile.wins, profile.wins == 1 ? "Win" : "Wins", "The first is waiting", "ui-wins", "#a86400") { router.go(.history) }
                         stat(profile.history.count, profile.history.count == 1 ? "Match" : "Matches", "Play your first", "ui-matches", "#2166d8") { router.go(.history) }
                         stat(awards, awards == 1 ? "Award" : "Awards", "Win one today", "ui-awards", "#c42c75") { router.go(.awards) }
@@ -128,10 +128,8 @@ struct ProfilePage: View {
 
     /// Your bird itself, moving, on the colour it stands on. Tap it and it answers.
     private var stage: some View {
-        let colour = Look.stage(profile.avatar)
-        return ZStack(alignment: .bottom) {
-            colour
-            Ellipse().fill(colour.mix(with: .black, by: 0.14)).frame(height: 190).padding(.horizontal, -90).offset(y: 95)
+        ZStack(alignment: .bottom) {
+            BirdStageScene(look: profile.avatar)
             BirdView(look: profile.avatar, act: act, whole: "yes") {
                 let moves = [("happy", "wave"), ("laugh", "jump"), ("wink", "spin"), ("happy", "dance")]
                 let next = moves[pokes % moves.count]

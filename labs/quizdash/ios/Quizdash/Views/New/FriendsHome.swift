@@ -16,6 +16,7 @@ struct FriendsHome: View {
     @State private var signIn = false
     @State private var all = false
     @State private var problem: String?
+    @State private var ask: Ask?
 
     var body: some View {
         let turns = challenges.items.count(where: \.yourTurn)
@@ -49,9 +50,12 @@ struct FriendsHome: View {
         .sheet(isPresented: $adding) { AddFriendSheet { shown = $0 } }
         .sheet(isPresented: $joining) { JoinSheet() }
         .sheet(isPresented: $signIn) { SignInSheet() }
-        .alert("Friends", isPresented: Binding(get: { problem != nil }, set: { if !$0 { problem = nil } })) {
-            Button("OK", role: .cancel) {}
-        } message: { Text(problem ?? "") }
+        .onChange(of: problem) { _, text in
+            guard let text else { return }
+            problem = nil
+            ask = Ask(face: .sad, paint: "Friends", title: "That didn’t work", note: text)
+        }
+        .ask($ask)
     }
 
     private func load() async {
