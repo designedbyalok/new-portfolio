@@ -93,7 +93,7 @@ test('categories, saved topics and search',()=>{
   expect(search('ted lasso')).toContain('1 topic')
   expect(search('friends')).toContain('Sitcom Classics')
   expect(search('basketball')).toContain('US Sports')
-  expect(search('zxqw')).toContain('No topics match that')
+  expect(search('zxqw')).toContain('Nothing called')
 })
 test('a finished challenge earns XP and awards once',()=>{
   const profile:any={stats:{science:{xp:90,total:10,correct:9}}}

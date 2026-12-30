@@ -62,13 +62,15 @@ function TrueFalse({q,enabled,mine,result,submit,heading}) {
 
 const said = (n,unit) => (unit==='year'||!unit&&n>=1000&&n<=2100?String(n):n.toLocaleString())+(unit&&unit!=='year'?' '+unit:'')
 
-function Estimate({q,enabled,mine,result,theirs,submit}) {
+/** `unset`: shows no number until the slider is moved, for questions whose answer may sit where it starts. */
+function Estimate({q,unset,enabled,mine,result,theirs,submit}) {
   const {min,max,step=1,unit}=q
   const snap=v=>Math.min(max,Math.max(min,+(min+Math.round((v-min)/step)*step).toFixed(6)))
-  const [value,setValue]=useState(()=>snap((min+max)/2))
+  const [value,setValue]=useState(()=>snap((min+max)/2)),[moved,setMoved]=useState(!unset)
+  const move=v=>{ setMoved(true); setValue(v) }
   const guess=mine?.value??value,at=v=>(v-min)/(max-min)*100+'%'
   return <div className="estimate">
-    <output>{said(guess,unit)}</output>
+    {moved||result?<output>{said(guess,unit)}</output>:<output className="unset">Slide to answer</output>}
     {result?<div className="scale glass">
       <div className="track">
         {theirs?.value!=null&&<i className="them" style={{left:at(theirs.value)}}><small>Them</small></i>}
@@ -78,12 +80,12 @@ function Estimate({q,enabled,mine,result,theirs,submit}) {
       <p>Answer: {said(result.key,unit)}{mine?.value!=null&&` · You were ${said(Math.abs(+(mine.value-result.key).toFixed(6)),unit)} off`}</p>
     </div>:<>
       <div className="slider glass">
-        <button type="button" className="round" aria-label="Decrease" disabled={!enabled} onClick={()=>setValue(snap(value-step))}><Symbol name="Minus"/></button>
-        <input type="range" aria-label={q.prompt} aria-valuetext={said(guess,unit)} min={min} max={max} step={step} value={guess} disabled={!enabled} style={{'--progress':at(guess)}} onChange={e=>setValue(e.target.valueAsNumber)}/>
-        <button type="button" className="round" aria-label="Increase" disabled={!enabled} onClick={()=>setValue(snap(value+step))}><Symbol name="Plus"/></button>
+        <button type="button" className="round" aria-label="Decrease" disabled={!enabled} onClick={()=>move(snap(value-step))}><Symbol name="Minus"/></button>
+        <input type="range" aria-label={q.prompt} aria-valuetext={moved?said(guess,unit):'Not set'} min={min} max={max} step={step} value={guess} disabled={!enabled} style={{'--progress':at(guess)}} onChange={e=>move(e.target.valueAsNumber)}/>
+        <button type="button" className="round" aria-label="Increase" disabled={!enabled} onClick={()=>move(snap(value+step))}><Symbol name="Plus"/></button>
       </div>
       <div className="between"><small>{said(min,unit)}</small><small>{said(max,unit)}</small></div>
-      <button type="button" className="pill primary" disabled={!enabled} onClick={()=>submit({value})}>{enabled?'Lock in':'Locked in'}</button>
+      <button type="button" className="pill primary" disabled={!enabled||!moved} onClick={()=>submit({value})}>{enabled?'Lock in':'Locked in'}</button>
     </>}
   </div>
 }

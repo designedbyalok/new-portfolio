@@ -83,6 +83,11 @@ export function headToHead(game) {
 function keepRun(profile) {
   for (const days of runs) if (profile.daily.count>=days) (profile.earned ??= {})['days.'+days] ??= Date.now()
 }
+/** A finished Learn run counts for the days in a row. It earns no XP. */
+export function attend(profile) {
+  profile.daily = playedToday(profile.daily)
+  keepRun(profile)
+}
 export function record(profile, played) {
   const game = headToHead(played)
   const {id, topic, results, players, me, mode} = game

@@ -2655,6 +2655,21 @@ export const catalog = [
     "visual": false
   },
   {
+    "id": "yoga-poses",
+    "title": "Name That Pose",
+    "category": "Lifestyle",
+    "color": "#f08a3c",
+    "cover": "art/yoga-poses.webp",
+    "keywords": [
+      "yoga",
+      "asana",
+      "poses",
+      "picture quiz"
+    ],
+    "count": 60,
+    "visual": true
+  },
+  {
     "id": "naruto",
     "title": "Naruto",
     "category": "TV shows",

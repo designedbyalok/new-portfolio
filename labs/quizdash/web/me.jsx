@@ -3,7 +3,9 @@ import {asset,info,title,topics,titled} from '../public/lobby.js'
 import {level} from '../public/progress.js'
 import {characters,cloth,dyes,looks,pack,unpack,progressTo,titleOf,MASCOTS} from '../public/looks.js'
 import {running} from '../public/daily.js'
-import {Symbol,Action,IconButton,Avatar,Bar,Cover,Drawing,Reach,painted,familyOf,Close,Hills,backPicture} from './ui'
+import {Symbol,Action,IconButton,Avatar,Bar,Cover,Drawing,Reach,painted,familyOf,Close,Hills,backPicture,Footing} from './ui'
+import {DashWorld} from './world'
+import {SignInButtons} from './account'
 import {alone,feather,garment,palette,backdrop,scenery,standing} from './bird-art.js'
 import {shape,vista,drawn} from './shapes'
 import {LiveBird} from './live-bird.jsx'
@@ -204,25 +206,38 @@ export function EditName({name,username,save}) {
 
 // ---------- First visit ----------
 
+/** The colours each step turns the page, and how the bird takes it. The iPhone app has the same steps in OnboardingView.swift. */
+export const welcomePaints=['Daily','Science','Music','World','Mixed']
+const welcomeActs=[[],['proud','clap'],['wink'],['wow','jump'],['happy','dance']]
+const points=[['Matches','Play anyone, live','Seven questions, about two minutes. Quicker right answers score more.'],
+  ['Party','Go solo or bring friends','Play alone, send a challenge, or fill a party of up to eight.'],
+  ['Streak','Keep a streak, win awards','Play each day, earn medals, and unlock things for your bird to wear.']]
+const sayings=['','Here’s what we can do','What should I call you?','What do you like? Pick a few','Want to keep your progress?']
+
+/** The first run: your bird says hello, shows what you can do, learns your name and what you like, and offers to save your progress. One button at the bottom of each. */
 export function Welcome({profile,step=0,likes=[]}) {
   if(step===0)return <main className="start hello" tabIndex="-1">
-    <div className="vista" aria-hidden="true" dangerouslySetInnerHTML={{__html:vista('Mixed')}}/><Hills/>
-    <div className="nest"><LiveBird mood="happy" move="wave" turn={1} whole="tall"/></div>
-    <div className="ground"><p>Welcome to Quizdash</p><h1>Quick quizzes,<br/>real rivals</h1><Action action="step:1" className="go">Get started</Action><Action action="account" className="quietly" aria-haspopup="dialog">I have an account</Action></div>
+    <DashWorld/>
+    <div className="ground"><p>Welcome to Quizdash</p><h1>Quick quizzes,<br/>real rivals</h1><Action action="step:1" className="chunky">Get started</Action><Action action="account:back" className="quietly" aria-haspopup="dialog">I have an account</Action></div>
   </main>
-  if(step===1)return <main className="fit" tabIndex="-1">
-    <Close back="step:0"/>
-    <LiveStage n={profile.avatar} whole="face"/>
-    <div className="fitPanel">
-      <h1>Pick your bird</h1>
-      <div className="duo" role="radiogroup" aria-label="Who you play as">{characters.map((c,i)=><Action key={c.id} action={'playAs:'+i} className="" role="radio" aria-checked={unpack(profile.avatar).kind===i}><Avatar n={pack({kind:i})}/>{c.name}</Action>)}</div>
-      <div className="swatches" role="radiogroup" aria-label="Your bird’s colour">{palette(unpack(profile.avatar).kind).map(([name,c],i)=><Action key={name} action={'hatch:'+i} className="" role="radio" aria-label={name} aria-checked={profile.avatar%MASCOTS===i} style={{'--c':c}}/>)}</div>
-      <label className="find"><Symbol name="UserRound"/><input id="hello" defaultValue={profile.name} maxLength="18" placeholder="Your name" aria-label="Your name" autoComplete="nickname" enterKeyHint="done"/></label>
-      <Reach><Action action="step:2" className="pill primary">Continue</Action></Reach>
+  const [mood,move]=welcomeActs[step],{kind}=unpack(profile.avatar)
+  return <main className={'intro step'+step} tabIndex="-1">
+    <div className="introTop"><IconButton action={'step:'+(step-1)} glyph="ChevronLeft" size={24} label="Back"/><span role="progressbar" aria-label="Setting up" aria-valuemin={0} aria-valuemax={4} aria-valuenow={step}><Bar value={step*25}/></span></div>
+    <div className="introBird"><LiveBird mood={mood} move={move} turn={step*10+kind} whole stay instead={<img src={asset(`art/${characters[kind].id}-3d.webp`)} alt=""/>}/></div>
+    <Footing/>
+    <h1 className="bubble">{sayings[step]}</h1>
+    <div className="introBody" key={step}>
+      {step===1&&<ul className="points">{points.map(([art,name,note])=><li key={art}><Drawing html={shape(art)}/><span><strong>{name}</strong>{note}</span></li>)}</ul>}
+      {step===2&&<>
+        <input id="hello" className="nameField" defaultValue={profile.name} maxLength="18" placeholder="Your name" aria-label="Your name" autoComplete="nickname" enterKeyHint="done"/>
+        <h2>Pick your bird</h2>
+        <div className="kinds" role="radiogroup" aria-label="Who you play as">{characters.map((c,i)=><Action key={c.id} action={'playAs:'+i} className="" role="radio" aria-checked={kind===i}><img src={asset(`art/${c.id}-3d.webp`)} alt=""/><strong>{c.name}</strong><small>{['Quick off the mark','Cool under pressure'][i]}</small></Action>)}</div>
+        <div className="swatches" role="radiogroup" aria-label="Your bird’s colour">{palette(kind).map(([name,c],i)=><Action key={name} action={'hatch:'+i} className="" role="radio" aria-label={name} aria-checked={profile.avatar%MASCOTS===i} style={{'--c':c}}/>)}</div>
+      </>}
+      {step===3&&<div className="tastes">{families.map(n=><Action key={n} action={'like:'+n} className="" style={painted(n)} aria-pressed={likes.includes(n)}><Drawing html={shape(n)}/><b>{titled(n)}</b><i><Symbol name="Check" size={16}/></i></Action>)}</div>}
+      {step===4&&<p className="keepNote">Sign in to keep your XP, awards and friends on every device, and in the iPhone app. You can also do this later.</p>}
     </div>
+    {step===4?<div className="introEnd"><SignInButtons emailAction="account:email"/><Action action="step:5" className="quietly">Not now</Action></div>
+      :<div className="introEnd"><Action action={'step:'+(step+1)} className="chunky white">{step===3&&!likes.length?'Skip':'Continue'}</Action></div>}
   </main>
-  return <div className="page list-page likes"><Close back="step:1"/><main tabIndex="-1">
-    <h1>What do you like?</h1><p className="lead">Pick a few. We’ll suggest these first.</p>
-    <div className="catTiles">{families.map(n=><Action key={n} action={'like:'+n} className="catTile" style={painted(n)} aria-pressed={likes.includes(n)}><b>{titled(n)}</b><Drawing html={shape(n)}/><i><Symbol name="Check" size={18}/></i></Action>)}</div>
-  </main><Reach><Action action="step:3" className="pill primary">{likes.length?'Start playing':'Skip'}</Action></Reach></div>
 }

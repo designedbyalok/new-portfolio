@@ -5,6 +5,7 @@ import { authorize, guestSession, limiter, deviceSockets, subprotocol } from './
 import { Rankings, routeRankings, placesResponse, type Place } from './src/rankings'
 import { DailyQuiz, routeDaily } from './src/daily-quiz'
 import { Friends, routeFriends } from './src/friends'
+import { LearnSync, routeLearn } from './src/learn-sync'
 import { seal, unseal } from './src/ids'
 import { tidyPlace } from './public/places.js'
 import { DEVICE_SOCKETS } from './src/protocol'
@@ -49,6 +50,7 @@ export function serve(port = Number(process.env.PORT || 3220), secret = process.
   })
   const challenges = new Challenges(db, bank, Date.now, rankings, ids)
   const daily = new DailyQuiz(db, bank, rankings)
+  const learn = new LearnSync(db)
   const accounts = new Accounts(db, secret, undefined, undefined, device => recall.forget(device))
   // QD_SHOW_CODES=1 prints sign-in codes here instead of emailing them, to try signing up on this computer.
   const config: AuthConfig = process.env.QD_SHOW_CODES
@@ -59,7 +61,7 @@ export function serve(port = Number(process.env.PORT || 3220), secret = process.
     port,
     async fetch(req, srv) {
       const url = new URL(req.url)
-      if (identityRoute(url.pathname)) return identity(req,db.raw,secret,accounts,config) 
+      if (identityRoute(url.pathname)) return identity(req,db.raw,secret,accounts,config)
     if (url.pathname === AASA_PATH) return aasaResponse()
       if (url.pathname === '/lan' && ['localhost','127.0.0.1','[::1]'].includes(url.hostname)) {
         const local = Object.values(networkInterfaces()).flat().find(ip =>
@@ -78,6 +80,10 @@ export function serve(port = Number(process.env.PORT || 3220), secret = process.
         const access = await authorize(req, secret,false,accounts)
         if (!access.ok || !access.device) return new Response(null, {status: access.ok ? 401 : access.status})
         return route(req, url.pathname, access.device, challenges, near.country)
+      }
+      if (url.pathname === '/api/learn' || url.pathname.startsWith('/api/learn/')) {
+        const access = await authorize(req, secret,false,accounts)
+        return access.ok ? routeLearn(req, url.pathname, access.device, learn) : new Response(null, {status: access.status})
       }
       if (url.pathname === '/api/places') return placesResponse()
       if (/^\/api\/(rankings|daily|friends)(\/|$)/.test(url.pathname)) {

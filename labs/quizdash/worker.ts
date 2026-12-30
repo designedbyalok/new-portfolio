@@ -13,6 +13,7 @@ import { Recall } from './src/recall'
 import { Rankings, routeRankings, placesResponse, type Place } from './src/rankings'
 import { DailyQuiz, routeDaily } from './src/daily-quiz'
 import { Friends, routeFriends } from './src/friends'
+import { LearnSync, routeLearn } from './src/learn-sync'
 import { seal, unseal } from './src/ids'
 import { tidyPlace } from './public/places.js'
 
@@ -68,6 +69,12 @@ export default {
       if (!access.ok || !access.device) return new Response(null, {status: access.ok ? 401 : access.status})
       if (!env.DB) return Response.json({error:'unavailable', message:'Challenges are not configured.'}, {status:503})
       return route(req, url.pathname, access.device, new Challenges(d1(env.DB), challengeBank(env), undefined, new Rankings(d1(env.DB)), ids), near(req).country)
+    }
+    if (url.pathname === '/api/learn' || url.pathname.startsWith('/api/learn/')) {
+      const access = await authorize(req, env.SESSION_SECRET,false,accounts)
+      if (!access.ok) return new Response(null, {status: access.status})
+      if (!env.DB) return Response.json({error:'unavailable', message:'Accounts are not configured.'}, {status:503})
+      return routeLearn(req, url.pathname, access.device, new LearnSync(d1(env.DB)))
     }
     if (url.pathname === '/api/places') return placesResponse()
     if (/^\/api\/(rankings|daily|friends)(\/|$)/.test(url.pathname)) {

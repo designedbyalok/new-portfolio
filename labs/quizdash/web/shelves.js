@@ -50,7 +50,7 @@ export const shelves={
   Lifestyle:[
     ['On the Move','cards','cars indian-cars supercars motorcycles travel'],
     ['Fame and Fashion','list','celebrities indian-celebrities fashion sneakers-watches'],
-    ['Play and Fitness','cards','toys-games lego yoga-fitness']]
+    ['Play and Fitness','cards','toys-games lego yoga-fitness yoga-poses']]
 }
 /** Puts a category's topics on its shelves in the order named above, and leaves out empty shelves. */
 export function arrange(name,ids) {

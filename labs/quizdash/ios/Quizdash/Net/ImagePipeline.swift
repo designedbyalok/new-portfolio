@@ -21,6 +21,8 @@ final class ImagePipeline {
         if let running = inFlight[path] { return await running.value }
         let url = Config.asset(path)
         let task = Task<UIImage?, Never>.detached(priority: .userInitiated) {
+            // A picture from a Learn unit kept on this phone.
+            if let image = UIImage(contentsOfFile: LearnFiles.picture(path).path(percentEncoded: false)) { return image.preparingForDisplay() ?? image }
             guard let (data, response) = try? await URLSession.shared.data(from: url),
                   (response as? HTTPURLResponse)?.statusCode == 200,
                   let image = UIImage(data: data) else { return nil }

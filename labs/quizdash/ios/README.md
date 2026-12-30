@@ -52,6 +52,16 @@ Topic sheets have **Challenge a friend**: you play now, then share a link. Your 
 
 `Net/FriendsAPI.swift` holds the client and `FriendStore`, which every screen shares. `Views/FriendsView.swift` draws the Friends screen, the player sheet (add, challenge, remove, report, block) and the row under a finished match. Friend links open as `/?friend=<code>`, or `quizdash://home?friend=<code>` for testing. The App Clip leaves friends out.
 
+## Learn
+
+The Learn tab has the same subjects, courses, steps, unit checks and reviews as the web. The App Clip leaves it out.
+
+- **Rules:** the app runs the web's own code (`public/learn.js` and `web/lesson.js`) in JavaScriptCore, so the two never differ. `web/ios-learn.js` is the way in, and `Game/LearnStore.swift` calls it.
+- **After a change** to those files or the library, run `bun run build:learn`, then `bun scripts/ios-learn.ts`, which writes `learn-rules.js`, `learn-index.json` and the pictures into `Resources`. `tests/ios-learn.test.ts` checks the script the app runs.
+- **Offline:** opening any lesson keeps its whole unit on the phone, questions and pictures (`Net/LearnFiles.swift`). The course list ships with the app. A unit never opened needs the internet once, and says so. Pose films follow in the background.
+- **Progress** is stored with the profile and shared with the account through `/api/learn`, as on the web.
+- **Looks:** colours and pictures for each course are in `LearnLook` in `Views/New/LearnHome.swift`. Keep them in step with `looks` in `web/learn.jsx`.
+
 ## Design
 
 Playful on top, native underneath.

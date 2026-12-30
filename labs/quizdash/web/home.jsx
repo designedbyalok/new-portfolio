@@ -1,9 +1,11 @@
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react'
-import {grouped,info,ranked,title,topics,titled} from '../public/lobby.js'
+import {grouped,info,title,topics,titled} from '../public/lobby.js'
 import {level} from '../public/progress.js'
 import {status,doneToday,dayKey,MAX_SHIELDS,SHIELD_EVERY} from '../public/daily.js'
-import {Symbol,Action,Avatar,Bar,Cover,Drawing,topicURL,familyOf,painted,Reach,Close,Hills} from './ui'
+import {Symbol,Action,Avatar,Bar,Cover,Drawing,topicURL,familyOf,painted,Reach,Close,Hills,IconButton} from './ui'
 import {topicArt,drawn,shape,vista} from './shapes'
+import {findTopics} from '../public/search.js'
+import {standing} from './bird-art.js'
 import {shelves,arrange} from './shelves'
 import {LiveBird} from './live-bird.jsx'
 import {Goals} from './gift'
@@ -145,14 +147,34 @@ function Shelf({head,look,ids,profile}) {
 /** Every shelf with topics on it. What you play most comes first. */
 const shelved=(name,ids,profile)=>arrange(name,ids).map(s=>({...s,ids:mostPlayed(s.ids,profile)}))
 export const Tile=({name,note})=><Action action={'category:'+name} href={categoryURL(name)} className="catTile" style={painted(name)} data-hero={'category:'+name} aria-label={titled(name)+', '+note+(note===1?' topic':' topics')}><b>{titled(name)}</b><Drawing html={shape(name)}/></Action>
-export function Topics({profile,q=''}) {
-  const hits=q.trim()?ranked(profile,'',q):null,saved=topics.filter(id=>profile.saved?.includes(id))
-  return <main className="plain" tabIndex="-1">
-    <h1 className="tabTitle">Topics</h1>
-    <label className="find"><Symbol name="Search"/><input id="q" type="search" defaultValue={q} placeholder={`Search ${topics.length} topics`} aria-label="Search topics" autoComplete="off" enterKeyHint="search"/></label>
-    <p className="hush" role="status">{hits&&(hits.length===1?'1 topic':hits.length+' topics')}</p>
-    {hits?hits.length?<TopicList ids={hits} profile={profile}/>:<p className="none">No topics match that. Try a shorter word.</p>
-      :<><div className="catTiles">{families.map(n=><Tile key={n} name={n} note={groups.find(g=>g.title===n).ids.length}/>)}{saved.length>0&&<Tile name="Saved" note={saved.length}/>}</div></>}
+const SearchRows=({ids,profile})=><div className="topicRows">{ids.map(id=><TopicRow key={id} id={id} profile={profile}/>)}</div>
+/** One topic from each of eight categories, the ones you like first. They change every day. */
+export function ideas({today,likes=[],seen=[]}) {
+  const day=today?Math.floor(Date.parse(today)/86400000):0,turn=day%families.length
+  const names=[...families.filter(n=>likes.includes(n)),...[...families.slice(turn),...families.slice(0,turn)].filter(n=>!likes.includes(n))]
+  return names.slice(0,8).flatMap(n=>{ const left=groups.find(g=>g.title===n).ids.filter(id=>!seen.includes(id)); return left.length?[left[day*7%left.length]]:[] })
+}
+/** What the page holds once you go into the field: what you looked for last and a few to try, then what you type finds. */
+function Search({q,profile,recent=[],likes,today}) {
+  const words=q.trim()
+  if(!words)return <>
+    {recent.length>0&&<section><div className="shelfHead"><h2>Recent</h2><Action action="clearRecent" className="link" aria-label="Clear recent searches">Clear</Action></div><SearchRows ids={recent} profile={profile}/></section>}
+    <section><div className="shelfHead"><h2>Try These</h2></div><SearchRows ids={ideas({today,likes,seen:recent})} profile={profile}/></section>
+  </>
+  const hits=findTopics(words),name=words.length>2&&families.find(n=>titled(n).toLowerCase().startsWith(words.toLowerCase()))
+  return <>
+    <p className="hush" role="status">{hits.length===1?'1 topic':hits.length+' topics'}</p>
+    {name&&<Action action={'category:'+name} href={categoryURL(name)} className="catTile groupHit" style={painted(name)}><b>{titled(name)}</b><small>See the category</small><Drawing html={shape(name)}/></Action>}
+    {hits.length?<SearchRows ids={hits.slice(0,40)} profile={profile}/>:!name&&<div className="noHits"><Drawing html={standing(profile.avatar)}/><h2>Nothing called “{words}”</h2><p>Try a shorter word, or a show, sport or country.</p></div>}
+  </>
+}
+export function Topics({profile,q='',searching,recent,likes,today}) {
+  const saved=topics.filter(id=>profile.saved?.includes(id)),on=searching||!!q.trim()
+  return <main className={'plain'+(on?' searching':'')} tabIndex="-1">
+    <h1 className="tabTitle">{on?'Search':'Topics'}</h1>
+    <div className="findRow"><label className="find"><Symbol name="Search"/><input id="q" type="search" defaultValue={q} placeholder={`Search ${topics.length} topics`} aria-label="Search topics" autoComplete="off" autoCorrect="off" autoCapitalize="none" enterKeyHint="search"/></label>{on&&<IconButton action="endSearch" glyph="X" size={22} label="Close search"/>}</div>
+    {on?<Search {...{q,profile,recent,likes,today}}/>
+      :<div className="catTiles">{families.map(n=><Tile key={n} name={n} note={groups.find(g=>g.title===n).ids.length}/>)}{saved.length>0&&<Tile name="Saved" note={saved.length}/>}</div>}
   </main>
 }
 

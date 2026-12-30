@@ -7,6 +7,7 @@ import { issue, SESSION_DAYS, type Session } from './session'
 import type { Db } from './challenges'
 import { Rankings } from './rankings'
 import { Friends } from './friends'
+import { LearnSync } from './learn-sync'
 
 export const APPLE_ISSUER = 'https://appleid.apple.com'
 export const APPLE_AUDIENCES = ['com.designedbyalok.quizdash', 'com.designedbyalok.quizdash.Clip']
@@ -138,7 +139,7 @@ export class Accounts {
     return this.me(device)
   }
 
-  /** Deletes the account, its challenge history, rankings, friends and recent questions. */
+  /** Deletes the account, its challenge history, rankings, friends, Learn progress and recent questions. */
   async remove(device: string) {
     const user = await this.user(device)
     // First, so a failure leaves the account in place and the player can try again.
@@ -153,7 +154,8 @@ export class Accounts {
       for(const table of ['account','session']) await this.db.run('DELETE FROM "'+table+'" WHERE userId = ?',identity)
       await this.db.run('DELETE FROM "user" WHERE id = ?',identity)
     }
-    await this.db.run('DELETE FROM users WHERE id = ?', user.id)
+    // Together, so a device syncing at this moment can't leave Learn progress behind.
+    await this.db.batch([LearnSync.erase(user.id), ['DELETE FROM users WHERE id = ?', user.id]])
   }
 
   private async user(device: string) {

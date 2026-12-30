@@ -349,6 +349,9 @@ struct QuestionStage: View {
     var crowd: [Picker] = []
     /// The verdict line. It sits above the answers, so they stay at the very bottom, under your thumb.
     var note: AnyView?
+    /// For Learn: a slider shows no number until it is moved, as the answer may sit where it starts,
+    /// and an answered question keeps only the right option and yours, to leave room for the reason.
+    var learning = false
     let submit: (Answer) -> Void
 
     var body: some View {
@@ -377,7 +380,7 @@ struct QuestionStage: View {
                     .accessibilityAddTraits(.isHeader)
             }
             if let image = question.image {
-                QuestionImage(path: image, alt: question.alt, maxWidth: 300).frame(maxWidth: .infinity)
+                QuestionImage(path: image, alt: question.alt, maxWidth: 300, maxHeight: LearnFiles.film(image) == nil ? 190 : 198, play: reveal != nil).frame(maxWidth: .infinity)
                 Spacer(minLength: 0)
             } else if art, let quiz {
                 TileArt(name: quiz.id, whole: true).frame(maxWidth: .infinity, maxHeight: 190).frame(maxHeight: .infinity)
@@ -386,7 +389,7 @@ struct QuestionStage: View {
             }
             // Always in the layout, so nothing moves when the verdict arrives.
             if let note { note.frame(maxWidth: .infinity).frame(height: 44).zIndex(1) }
-            QuestionInput(question: question, enabled: enabled, chosen: chosen, reveal: reveal, theirs: theirs, mascots: mascots, crowd: crowd, submit: submit)
+            QuestionInput(question: question, enabled: enabled, chosen: chosen, reveal: reveal, theirs: theirs, mascots: mascots, crowd: crowd, learning: learning, submit: submit)
         }
         .frame(maxWidth: .infinity)
         .padding(.top, 6)

@@ -12,6 +12,9 @@ struct QuizdashApp: App {
     @State private var challenges = ChallengeList()
     @State private var account: AccountStore
     @State private var friends: FriendStore
+    #if !APPCLIP
+    @State private var learn: LearnStore
+    #endif
 
     init() {
         // Topic art and question pictures are cached on disk across launches (server sends max-age).
@@ -20,7 +23,11 @@ struct QuizdashApp: App {
         _profile = State(initialValue: profile)
         _game = State(initialValue: GameModel(profile: profile))
         _friends = State(initialValue: FriendStore(profile: profile))
-        _account = State(initialValue: AccountStore(profile: profile))
+        let account = AccountStore(profile: profile)
+        _account = State(initialValue: account)
+        #if !APPCLIP
+        _learn = State(initialValue: LearnStore(profile: profile, account: account))
+        #endif
     }
 
     var body: some Scene {
@@ -33,6 +40,9 @@ struct QuizdashApp: App {
                 .environment(challenges)
                 .environment(account)
                 .environment(friends)
+                #if !APPCLIP
+                .environment(learn)
+                #endif
                 .tint(Theme.ink)
                 .preferredColorScheme(appearance.scheme)
                 // Rebuild with a new accent only after leaving Customize, so you stay where you are.
@@ -67,6 +77,9 @@ private struct RootView: View {
     @Environment(FriendStore.self) private var friends
     @Environment(AccountStore.self) private var account
     @Environment(ProfileStore.self) private var profile
+    #if !APPCLIP
+    @Environment(LearnStore.self) private var learn
+    #endif
     @State private var homeReady = false
     /// A new player goes from the splash directly to the welcome. An invite skips it and opens the game.
     private var welcome: Bool { !onboarded && !game.isPresented && router.path.isEmpty && router.challenge == nil }
@@ -91,7 +104,8 @@ private struct RootView: View {
             .modifier(MatchNotice())
             .task { await challenges.refresh() }
             .task { await friends.refresh() }
-            .onChange(of: account.account?.id) { Task { await friends.reset(); await challenges.refresh() } }
+            .onChange(of: account.account?.id) { Task { await friends.reset(); await challenges.refresh() }; learn.share() }
+            .fullScreenCover(item: $router.lesson, onDismiss: { learn.close() }) { LessonView(launch: $0) }
             .sheet(item: $router.friendLink) { FriendLinkSheet(link: $0) }
             // Changing the theme rebuilds this view after the splash is long gone.
             .onAppear { if !router.splash { homeReady = true } }

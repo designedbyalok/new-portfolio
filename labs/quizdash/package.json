@@ -12,7 +12,8 @@
     "check:draft": "bun scripts/library.ts --draft",
     "posters": "bun scripts/fetch-posters.ts",
     "review": "bun scripts/review.ts",
-    "build:site": "bun scripts/library.ts && node brand/awards.mjs && bun scripts/art.ts && bun scripts/site.ts && bun scripts/cards.ts",
+    "build:learn": "bun scripts/learn.ts",
+    "build:site": "bun scripts/library.ts && bun scripts/learn.ts && node brand/awards.mjs && bun scripts/art.ts && bun scripts/site.ts && bun scripts/cards.ts",
     "build:brand": "bun scripts/icons.ts",
     "cf:dev": "wrangler dev",
     "cf:deploy": "bun run build:site && wrangler deploy"

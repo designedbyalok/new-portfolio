@@ -1,6 +1,7 @@
 import React,{useState} from 'react'
 import {title} from '../public/lobby.js'
 import {Symbol,Action,IconButton,Avatar,Cover,Title,Drawing,painted,backPicture} from './ui'
+import {Ask} from './ask'
 import {backdrop,scenery,standing} from './bird-art.js'
 import {shape} from './shapes'
 import {Empty} from './home'
@@ -102,8 +103,8 @@ export function PlayerCard({player,act,challenge,code,menu}) {
     {!step&&<><div className="stage" style={backdrop(p.avatar)}><Drawing className="behindBird" html={scenery(p.avatar,backPicture)}/><Drawing className="bust" html={standing(p.avatar)}/></div><h2>{p.name}</h2><Title n={p.avatar}/>{p.username&&<p>@{p.username}</p>}</>}
     {step==='report'?<><h2>Report {p.name}</h2><p>We’ll review it. You won’t meet or hear from them again.</p><div className="stack">
         {[['name','Offensive name'],['harassment','Harassment'],['cheating','Cheating']].map(([id,name])=><Button key={id} onClick={run('/report',{reason:id})}>{name}</Button>)}<Button cls="" onClick={()=>go('')}>Cancel</Button></div></>
-    :step==='block'?<><h2>Block {p.name}?</h2><p>You won’t be matched again, and they can’t add or challenge you. We won’t tell them.</p><div className="stack"><Button cls="primary" onClick={run('/block')}>Block</Button><Button onClick={()=>go('')}>Cancel</Button></div></>
-    :step==='remove'?<><h2>Remove {p.name}?</h2><p>You’ll leave each other’s friends lists. We won’t tell them.</p><div className="stack"><Button cls="primary" onClick={run('/remove')}>Remove friend</Button><Button onClick={()=>go('')}>Cancel</Button></div></>
+    :step==='block'?<Ask face="think" paint="Friends" title={`Block ${p.name}?`} note="You won’t be matched again, and they can’t add or challenge you. We won’t tell them." yes="Block" no="Never mind" busy={busy} onYes={run('/block')} onNo={()=>go('')}/>
+    :step==='remove'?<Ask face="sad" paint="Friends" title={`Remove ${p.name}?`} note="You’ll leave each other’s friends lists. We won’t tell them." yes="Remove friend" no="Keep them" busy={busy} onYes={run('/remove')} onNo={()=>go('')}/>
     :<><div className="stack">
       {r==='you'?<p>{code?'This is your own friend link. Send it to a friend.':'This is you.'}</p>
       :r==='friend'?<>{p.streak?<p className="runWith"><Flames streak={p.streak}/>{p.streak.you&&p.streak.them?(p.streak.days===1?'You both played today':'days in a row together'):due(p.streak)}</p>:<p className="win"><Symbol name="UserRoundCheck" size={18}/> You’re friends</p>}{!p.streak&&<p>Play on the same day to start a streak.</p>}<Button cls="primary" glyph="Send" onClick={()=>challenge(p)}>Challenge</Button><Button onClick={()=>go('remove')}>Remove friend</Button></>

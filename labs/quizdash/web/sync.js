@@ -1,4 +1,5 @@
 import {mergeDaily} from '../public/daily.js'
+import {mergeLearn} from '../public/learn.js'
 import {read,save,scope} from '../public/progress.js'
 import {setAccount,stored,forgetDevice} from './session.js'
 export let user=null
@@ -37,6 +38,8 @@ export async function restore(guest){
   }
   if(guest?.goals?.day>(profile.goals?.day??''))profile.goals=guest.goals
   if(guest?.ready>(profile.ready??0))profile.ready=guest.ready
+  // The account's own Learn progress arrives separately (learn-sync.js).
+  if(guest?.learn)profile.learn=mergeLearn(profile.learn,guest.learn)
   save(profile)
   return profile
 }

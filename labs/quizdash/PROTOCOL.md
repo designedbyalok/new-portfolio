@@ -290,6 +290,17 @@ A `pid` is another player's id, encrypted by the server (`src/ids.ts`). It stays
 - Limits: 200 friends, 50 waiting requests and 20 reports a day.
 - `bun scripts/reports.ts` lists reports from the live database.
 
+## 9. Learn
+
+Progress for signed-in players. Guests get 401 and keep theirs on the device. The rules and the merge are in `public/learn.js`.
+
+| Request | Result |
+| --- | --- |
+| GET `/api/learn` | `{paths: {<path>: part}}`, every path the player has started. |
+| PUT `/api/learn/<path>` | Send this device's part. The server merges it with the account's, saves it and returns the merged part, which the app should merge back. |
+
+A part is `{way?: {id, at}, ideas: {<step>: {...}}, checks: {<unit>: {best, tries, passed?}}}`. Entries that don't belong to the path, or name days that haven't come yet, are dropped. Sending the same part twice changes nothing.
+
 ## Changing the protocol
 
 - Adding a field to a server message is compatible. Clients must ignore fields they do not know.

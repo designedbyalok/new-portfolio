@@ -1,11 +1,12 @@
 import React,{useEffect,useRef,useState} from 'react'
+import {Pose,isPose} from './pose'
 import {asset,info,title,topics,tone,fur} from '../public/lobby.js'
 import {correct,solution} from '../public/answers.js'
 import {level} from '../public/progress.js'
 import {tenths,times} from '../public/daily.js'
 import {reactions} from '../public/reactions.js'
 import {unpack} from '../public/looks.js'
-import {Symbol,Action,IconButton,Avatar,Bar,Cover,Clue,Reach,Drawing,painted,topicLine} from './ui'
+import {Symbol,Action,IconButton,Avatar,Bar,Cover,Clue,Reach,Drawing,painted,topicLine,Scenery,Footing} from './ui'
 import {shape} from './shapes'
 import {NewItems} from './dress'
 import {GoalsDone,ShieldNote} from './gift'
@@ -101,19 +102,19 @@ function PlayerChip({p,name,detail,end,flash,open,tray}) {
   </Box>
 }
 
-/** One question from prompt to answers. Live matches and challenges both use it. */
-export function QuestionStage({q,caption,turn,double,enabled,mine,result,theirs,faces,crowd,submit}) {
+/** One question from prompt to answers. Live matches, challenges and Learn use it. Learn gives its own `name` and an `unset` slider. */
+export function QuestionStage({q,name,unset,caption,turn,double,enabled,mine,result,theirs,faces,crowd,submit}) {
   const quiz=info[q.topic],kind=q.kind??'choice'
   const heading=useRef(null)
   // The last question's buttons are gone, so keyboard and screen reader users start from the new prompt.
   useEffect(()=>{ if(document.activeElement===document.body)heading.current?.focus({preventScroll:true}) },[])
   const hint={truefalse:['Swipe it',''],estimate:['Get close',''],order:['Tap in order','']}[kind]
   return <div className={'questionStage '+kind+(q.image?' visual':'')}>
-    <p className="caption"><span>{title(q.topic)} · {caption}</span>{hint&&<em>{hint[0]}</em>}{double&&<em className="double"><Symbol name="Zap" size={14} fill/>Double points</em>}</p>
+    <p className="caption"><span>{name??title(q.topic)} · {caption}</span>{hint&&<em>{hint[0]}</em>}{double&&<em className="double"><Symbol name="Zap" size={14} fill/>Double points</em>}</p>
     {kind!=='truefalse'&&<h1 ref={heading} tabIndex="-1">{q.prompt}</h1>}
-    {q.image?<div className="room"><Clue image={q.image} alt={q.alt}/></div>
+    {q.image?<div className="room">{isPose(q.image)?<Pose image={q.image} alt={q.alt} play={!!result}/>:<Clue image={q.image} alt={q.alt}/>}</div>
       :kind==='choice'&&quiz?<div className="room" aria-hidden="true"><span className="badge"><Cover id={q.topic}/></span></div>:null}
-    <QuestionInput key={turn} {...{q,enabled,mine,result,theirs,faces,crowd,submit,heading}}/>
+    <QuestionInput key={turn} {...{q,unset,enabled,mine,result,theirs,faces,crowd,submit,heading}}/>
   </div>
 }
 
@@ -243,7 +244,7 @@ function Result({game,profile,met,social,cheer,flashes={}}) {
   const close=(game.max??size)>size?10:1,[feeling,move]=cheer?birdEnding(1):birdEnding(diff)
   return <><Leave action="leave" label="Done"/><main className="result duelEnd" tabIndex="-1">
     <section className="outcome">
-      <LiveBird mood={feeling} move={move} whole/>
+      <LiveBird mood={feeling} move={move} whole/><Footing/>
       <h1 className={diff>0?'won':''}>{diff>0?'You win!':diff===0?'It’s a draw':diff>=-close?'So close!':'You lost'}</h1>
       <Scoreline mine={mine} them={them} name={rival(them)} flashes={flashes}/>
       {met?.id===game.id&&<MetRow met={met} social={social}/>}
@@ -268,13 +269,13 @@ export function Match(props) {
   if(!game)return <div className="arena"><Leave sound={sound}/><main className="waiting" tabIndex="-1"><span className="spinner"/><h1>Connecting…</h1></main></div>
   if(game.mode==='party') {
     const View={waiting:PartyLobby,ready:PartyReady,end:PartyResult}[game.phase]??PartyPlaying
-    return <div className={'arena party '+game.phase}><View {...props} flashes={props.flashes??{}} sound={sound}/></div>
+    return <div className={'arena party '+game.phase}><Scenery/><View {...props} flashes={props.flashes??{}} sound={sound}/></div>
   }
   if(game.mode==='solo') {
     const View={ready:SoloReady,end:SoloResult}[game.phase]??SoloPlaying
-    return <div className={'arena solo '+game.phase}><View {...props} sound={sound}/></div>
+    return <div className={'arena solo '+game.phase}>{game.phase!=='end'&&<Scenery/>}<View {...props} sound={sound}/></div>
   }
-  return <div className={'arena '+game.phase}>
+  return <div className={'arena '+game.phase}>{game.phase!=='end'&&<Scenery/>}
     {game.phase==='waiting'?<Waiting {...props} sound={sound}/>:game.phase==='end'?<Result {...props} sound={sound}/>:<Playing {...props}/>}
   </div>
 }

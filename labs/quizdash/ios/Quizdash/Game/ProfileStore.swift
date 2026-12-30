@@ -64,6 +64,10 @@ final class ProfileStore {
     private(set) var goals: GoalDay?
     private(set) var ready = 0
     private(set) var lastTopic: String?
+    #if !APPCLIP
+    /// What they have done in Learn. Only LearnStore changes it.
+    private(set) var learn: LearnProgress?
+    #endif
     @ObservationIgnored private var awarded: Set<String>
     /// Questions played per topic as hashes, newest first, so the server can deal new ones.
     @ObservationIgnored private var asked: [String: [String]]
@@ -83,6 +87,9 @@ final class ProfileStore {
         var goals: GoalDay?
         var ready: Int?
         var lastTopic: String?
+        #if !APPCLIP
+        var learn: LearnProgress?
+        #endif
     }
     @ObservationIgnored private var file = URL.applicationSupportDirectory.appending(path: "profile.json")
     @ObservationIgnored private var switching = false
@@ -106,6 +113,9 @@ final class ProfileStore {
         daily = record.daily
         goals = record.goals; ready = record.ready ?? 0; lastTopic = record.lastTopic
         asked = record.asked ?? Self.asked(in: record.history)
+        #if !APPCLIP
+        learn = record.learn
+        #endif
     }
 
     init() {
@@ -120,6 +130,9 @@ final class ProfileStore {
         daily = stored.daily
         goals = stored.goals; ready = stored.ready ?? 0; lastTopic = stored.lastTopic
         asked = stored.asked ?? Self.asked(in: stored.history)
+        #if !APPCLIP
+        learn = stored.learn
+        #endif
     }
 
     var displayName: String {
@@ -321,9 +334,21 @@ final class ProfileStore {
         save()
     }
 
+    #if !APPCLIP
+    /// Keeps Learn progress. A finished lesson also counts for the days in a row, but earns no XP.
+    func keep(learn progress: LearnProgress, finished: Bool) {
+        learn = progress
+        if finished { daily = Daily.played(daily); keepRun() }
+        save()
+    }
+    #endif
+
     private func save() {
         guard !switching else { return }
-        let stored = Stored(name: name, avatar: avatar, saved: saved, stats: stats, history: history, awarded: awarded, earned: earned, asked: asked, daily: daily, goals: goals, ready: ready, lastTopic: lastTopic)
+        var stored = Stored(name: name, avatar: avatar, saved: saved, stats: stats, history: history, awarded: awarded, earned: earned, asked: asked, daily: daily, goals: goals, ready: ready, lastTopic: lastTopic)
+        #if !APPCLIP
+        stored.learn = learn
+        #endif
         guard let data = try? JSONEncoder().encode(stored) else { return }
         try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
         try? data.write(to: file, options: .atomic)

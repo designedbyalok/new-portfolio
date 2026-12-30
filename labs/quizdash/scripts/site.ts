@@ -105,8 +105,8 @@ for (const pack of packs as Pack[]) {
   await writeFile(dir+path(k)+'index.html',html)
 }
 
-// The three places in the game. A match or a topic has no tabs.
-const dock=[['home','Play','Play'],['topics','Search','Topics'],['friends','Users','Friends']]
+// The four places in the game. A match, a topic or a lesson has no tabs.
+const dock=[['home','Play','Play'],['learn','BookOpen','Learn'],['topics','Search','Topics'],['friends','Users','Friends']]
   .map(([to,glyph,label])=>renderToStaticMarkup(el(Action,{action:'tab:'+to,glyph,size:23,className:''} as any,el('span',null,label)))).join('')
 const first=blank(),colours=paint(tint(first)!)
 

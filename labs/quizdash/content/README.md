@@ -2,7 +2,7 @@
 
 ## Monday review
 
-The weekly Codex task prepares a dated batch at 10 AM India time on this device. It stops for Alok’s review. Check other pending folders before choosing a quiz. Rotate categories, avoid repeating facts across quizzes, and keep each batch self-contained in `content/drafts/YYYY-MM-DD/`. Never put drafts or answer keys inside `public/`.
+The weekly Codex task prepares a dated batch at 10 AM India time on this device. It stops for Alok’s review. Check other pending folders before choosing a quiz. Rotate categories, avoid repeating facts across quizzes, and keep each batch self-contained in `content/drafts/YYYY-MM-DD/`. Never put drafts or answer keys inside `public/`. Learn is the one exception: see [Learn](#learn).
 
 From `labs/quizdash`, use `bun run check:draft content/drafts/YYYY-MM-DD` to check the combined library without changing the playable version. Run `bun run review content/drafts/YYYY-MM-DD` to write `review.html` in that folder. Share the local review path, three examples and the sources. Run `bun run review` with no folder to review the current build.
 
@@ -47,3 +47,43 @@ Every entry needs a `level`: `easy` (most people who chose the topic get it), `m
 Only after review, merge the additions and source lists into their target file. Place the new file in `live/`, replace the cover proposal with a packaged image path and credit, then run `bun run build:site`, `bun run review` and `TEST_SOCKETS=1 bun test`. This updates the web bundle, metadata, share images and native catalog. Test an invite and both clients. Publishing the Worker and distributing an iOS build are separate release steps.
 
 For a partial release, retain the private review files. See the 2026-12-22 batch for a `sources/release.json` example. Its `newTopics` lists newly published quiz IDs. Its `entries` maps each released review ID to the target quiz, field and digest of the published entry. Draft validation checks the recorded items and reconstructs the original review without counting published additions twice.
+
+## Learn
+
+`learn/library.json` holds every Learn path. To update it, replace the file with a newer library and run `bun run build:learn`. The script checks all paths, then writes one file per unit to `public/content/learn/v1/`, with an `index.json` that lists them. The number of paths is not fixed anywhere in code.
+
+- **Visible paths:** `learn/visible.json` lists the paths to publish, in the order to show them. The rest are checked but never written to `public/`. Add a path there once its facts are reviewed.
+- **Subjects:** `learn/subjects.json` groups the paths, so Yoga holds Yoga Basics, Name That Pose, Hatha Yoga, and Texts and Philosophy. Each course has a level and a line about it. A course that isn't visible yet shows as Coming soon and can't be opened. A visible path missing from the file gets a subject of its own.
+- **Answers are public:** Learn has no clock, opponents or rankings, so its answers may sit in `public/`. This applies to nothing else.
+- **Pictures:** Name That Pose uses `public/art/yoga-poses/001.webp` to `060.webp`. Every other picture is drawn in code in `crayons/learn/`, one file for each course, under its question id. The words and numbers in a drawing must match the question's `picture` text exactly, since players hear that text as the image description, and the drawing must not give away the answer. After a change run `bun scripts/drawings.ts` (add ids to export only those), then `bun scripts/art.ts`, `bun run build:learn`, `bun scripts/ios-learn.ts` and `bun scripts/site.ts`. The question returns once `public/art/learn/<question id>.webp` exists; until then a reserve question takes its place. All seven of these courses are fully drawn, including the hidden ones. `props.js` holds things used in more than one picture, and `people.js` draws people with the same body as the pose drawings.
+- **Yoga poses:** drawings must be detailed and accurate: study detailed images of each pose first, and check hands, feet, joints and balance against them. How they are made is below.
+- **Ids:** tell questions apart by `id`. Never reuse or change one, because players' progress refers to it.
+
+### Learn rules
+
+`public/learn.js` holds the rules and `tests/learn-rules.test.ts` checks each one. An idea is what one step teaches.
+
+- **Step:** six questions in order, then each missed one once more at the end. Only first tries count. Two or more wrong makes the idea missed. Leaving early saves nothing.
+- **Unit check:** eight questions from the unit and two from other units the player has begun, or ten from the unit if there are none. Every step is asked once before missed ideas get a second question. Eight right passes, and a pass is never lost.
+- **Reviews:** a missed idea returns after 1, 3, 7 and 21 days, one that was right after 7 and 21. Each gap runs from the day of the last review. A miss starts the short gaps again.
+- **Learned:** right once, then right again on a later day, in a step, check or review. A learned idea stays learned, but still returns if it is missed.
+- **Questions:** checks and reviews use the reserve first, then the step's own questions, then whichever was asked longest ago.
+- **Ways in:** New to This shows the scene and Know the Basics skips it. Test Me opens with the unit check, then only the steps it showed were missed.
+
+### Yoga poses
+
+The 60 poses are drawn in code in `crayons/poses/`: one body with fixed proportions, posed by its joints. Each entry lists its stages, from a starting position to the finished pose, and the photo it was checked against (`seen`). The photos are for reference only and are never published. Three have no photo and follow the library's written notes: Puppy Pose (040), Happy Baby (053) and Legs Up the Wall (055).
+After a change run `bun scripts/poses.ts`, then `bun scripts/art.ts`, `bun run build:learn`, `bun scripts/ios-learn.ts` and `bun scripts/site.ts`. In `public/art/yoga-poses/`, `<n>.webp` is the finished pose, `form/<n>.webp` is the film of it forming (frames stacked top to bottom) and `cut/<n>.webp` is the figure alone. `web/pose.jsx` plays the film on hover and once after an answer, never with reduced motion.
+
+The match topic Name That Pose (`live/yoga-poses.json`, in Lifestyle) uses the same 60 drawings, so changing one changes both. Its cover is the wooden figure in `crayons/lifestyle.html`.
+
+### Learn screens (web)
+
+`web/learn.jsx` draws them, `web/lesson.js` plays one run and `public/app.js` opens and saves it. The addresses are
+`/?view=learn`, `/?subject=yoga`, `/?path=poses` and `/?unit=poses1`, which opens the path's map at that unit. A subject with one course opens its map directly. Each path keeps its own way in (New to This, Know the Basics, Test Me).
+A new path needs no code: it appears once it is in `visible.json`. Give it colours, a drawing and a picture for each unit in `looks` in `web/learn.jsx`, and in `LearnLook` in the iPhone app. Then run `bun scripts/ios-learn.ts`, which gives the iPhone app the new list.
+A finished run counts for the days in a row and earns no XP.
+
+Progress is saved in the browser first. For signed-in players `web/learn-sync.js` then shares it with the account through
+`src/learn-sync.ts` and the `learn` table, one row per player and path. Merging is in `public/learn.js`: the last day an idea was asked decides,
+a miss wins a tie, and nothing learned, done or passed is lost. Ids must nest (`maths`, `maths1`, `maths1.2`, `maths1.2.3`), because saved progress finds its path from the id.

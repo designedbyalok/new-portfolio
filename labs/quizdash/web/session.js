@@ -6,6 +6,8 @@ const valid = s => s?.exp>Date.now()+60000
 export function stored() { try { const s=JSON.parse(localStorage.getItem(KEY)); return valid(s)?s:null } catch { return null } }
 export function forgetDevice() { try { localStorage.removeItem(KEY) } catch {} }
 export function setAccount(session) { account=session??null }
+/** The signed-in account's token, never a guest's. */
+export const accountToken = () => valid(account)?account.token:null
 /** A browser that never played has nothing to ask the server for. */
 export const hasDevice = () => valid(account)||!!stored()
 

@@ -59,6 +59,11 @@ export const backPicture=name=>asset(`art/scenes/back-${name}.webp`)
 /** The crayon hills a bird stands on, in the page's own colour. */
 export const Hills=()=>['back','front'].map(n=><i key={n} className={'hill '+n} aria-hidden="true" style={{'--hill':`url(${asset(`art/scenes/hill-${n}.webp`)})`}}/>)
 
+/** Behind a game: hills that rise just above the answers. Put it first inside .arena. */
+export const Scenery=()=><div className="scenery" aria-hidden="true"><Hills/></div>
+/** The hill a bird stands on at the top of a result. Put it right after the bird: the page below is that hill's ground. */
+export const Footing=()=><div className="footing" aria-hidden="true"><div><Hills/></div></div>
+
 /** A question's picture in a white frame. The frame takes the picture's own shape, so its edge is the same width all round. */
 export function Clue({image,alt,className='clue',...props}) {
   const fit=el=>el?.naturalWidth&&el.parentNode.style.setProperty('--r',el.naturalWidth/el.naturalHeight)

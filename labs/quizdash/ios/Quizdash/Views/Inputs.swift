@@ -14,6 +14,7 @@ struct QuestionInput: View {
     /// Both mascots, to show who picked what after the reveal.
     var mascots: (mine: Int, theirs: Int)? = nil
     var crowd: [QuestionStage.Picker] = []
+    var learning = false
     let submit: (Answer) -> Void
 
     var body: some View {
@@ -29,13 +30,13 @@ struct QuestionInput: View {
     @ViewBuilder private var inputs: some View {
         switch question.kind {
         case .choice:
-            AnswerList(options: question.options, state: choiceState, enabled: enabled && chosen == nil, faces: faces) { submit(.choice($0)) }
+            AnswerList(options: question.options, state: choiceState, enabled: enabled && chosen == nil, brief: learning && reveal != nil, faces: faces) { submit(.choice($0)) }
         case .truefalse:
             TrueFalseInput(prompt: question.prompt, enabled: enabled && chosen == nil, chosen: chosen?.choice,
                            reveal: reveal?.index, submit: { submit(.choice($0)) })
         case .estimate:
             EstimateInput(question: question, enabled: enabled && chosen == nil, chosen: chosen,
-                          reveal: reveal?.number, theirs: theirs?.value, submit: submit)
+                          reveal: reveal?.number, theirs: theirs?.value, blank: learning, submit: submit)
         case .order:
             OrderInput(question: question, enabled: enabled && chosen == nil, chosen: chosen,
                        reveal: reveal?.order, submit: submit)
@@ -180,9 +181,12 @@ struct EstimateInput: View {
     let chosen: Answer?
     let reveal: Double?
     let theirs: Double?
+    /// Shows no number until the slider is moved.
+    var blank = false
     let submit: (Answer) -> Void
     @State private var value: Double = .nan
 
+    private var waiting: Bool { blank && value.isNaN && chosen == nil }
     private var low: Double { question.min ?? 0 }
     private var high: Double { question.max ?? 100 }
     private var step: Double { question.step ?? 1 }
@@ -193,12 +197,12 @@ struct EstimateInput: View {
 
     var body: some View {
         VStack(spacing: Theme.m) {
-            Text(formatNumber(shown, unit: question.unit))
-                .font(.system(size: 58, weight: .heavy))
+            Text(waiting ? "Slide to answer" : formatNumber(shown, unit: question.unit))
+                .font(.system(size: waiting ? 32 : 58, weight: .heavy)).frame(minHeight: 70)
                 .monospacedDigit()
                 .contentTransition(.numericText(value: shown))
                 .animation(.snappy(duration: 0.15), value: shown)
-                .accessibilityLabel("Your guess \(formatNumber(shown, unit: question.unit))")
+                .accessibilityLabel(waiting ? "No answer yet" : "Your guess \(formatNumber(shown, unit: question.unit))")
             if let reveal {
                 RevealScale(low: low, high: high, answer: reveal, mine: chosenValue, theirs: theirs, unit: question.unit)
                     .transition(.opacity.combined(with: .move(edge: .bottom)))
@@ -223,8 +227,8 @@ struct EstimateInput: View {
                 .padding(.horizontal, Theme.s)
                 Button(chosen == nil ? "Lock in" : "Locked in") { submit(.value(shown)) }
                     .buttonStyle(GlowButtonStyle())
-                    .disabled(!enabled)
-                    .opacity(enabled ? 1 : 0.6)
+                    .disabled(!enabled || waiting)
+                    .opacity(enabled && !waiting ? 1 : 0.6)
             }
         }
         .sensoryFeedback(.selection, trigger: Int((shown - low) / max(step, (high - low) / 40)))

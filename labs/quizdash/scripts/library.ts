@@ -34,7 +34,8 @@ export function entryKey(entry:Entry):string {
   if (!Array.isArray(entry) && !entry.kind) return (entry as any).image
   return (Array.isArray(entry) ? entry[0] : entry.prompt).toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'')
 }
-export function validateEntry(entry:Entry, seen:Set<string>) {
+/** `anyStart`: for Learn, whose slider shows no value until it is moved. */
+export function validateEntry(entry:Entry, seen:Set<string>, {anyStart=false}={}) {
   const prompt = Array.isArray(entry) ? entry[0] : entry.prompt
   assert(text(prompt) && prompt.length<=140,'Invalid or long prompt')
   const level = (entry as {level?:string}).level
@@ -57,7 +58,7 @@ export function validateEntry(entry:Entry, seen:Set<string>) {
     if (entry.unit !== undefined) assert(entry.unit.length <= 8,'Short unit only: '+prompt)
     // The slider starts in the middle; the answer must not sit there.
     const start = min + Math.round((max - min) / 2 / step) * step
-    assert(Math.abs(answer - start) > Math.max(tolerance, step) * 2,'Answer is too close to where the slider starts: '+prompt)
+    assert(anyStart || Math.abs(answer - start) > Math.max(tolerance, step) * 2,'Answer is too close to where the slider starts: '+prompt)
     return
   }
   if (!Array.isArray(entry) && entry.kind === 'order') {

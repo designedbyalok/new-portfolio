@@ -1,12 +1,19 @@
 import SwiftUI
 
-/// The three places the app opens to.
+/// The places the app opens to. The App Clip has no Learn.
 enum AppTab: String, CaseIterable, Identifiable {
-    case play, topics, friends
+    case play
+    #if !APPCLIP
+    case learn
+    #endif
+    case topics, friends
     var id: String { rawValue }
     var title: LocalizedStringKey {
         switch self {
         case .play: "Play"
+        #if !APPCLIP
+        case .learn: "Learn"
+        #endif
         case .topics: "Topics"
         case .friends: "Friends"
         }
@@ -14,13 +21,16 @@ enum AppTab: String, CaseIterable, Identifiable {
     var symbol: String {
         switch self {
         case .play: "play"
+        #if !APPCLIP
+        case .learn: "graduationcap"
+        #endif
         case .topics: "square.grid.2x2"
         case .friends: "person.2"
         }
     }
 }
 
-/// Play, Topics and Friends, with a floating dock to move between them.
+/// Play, Learn, Topics and Friends, with a floating dock to move between them.
 /// Everything else is a page you step into, with a back arrow at its top left.
 struct AppShell: View {
     @Environment(Router.self) private var router
@@ -41,6 +51,9 @@ struct AppShell: View {
                     .ignoresSafeArea(.keyboard)
                 switch tab {
                 case .play: EmptyView()
+                #if !APPCLIP
+                case .learn: LearnHome()
+                #endif
                 case .topics:
                     // Topics stays behind search, so closing it puts you back where you were.
                     TopicsHome().background(Theme.background.ignoresSafeArea())
@@ -84,7 +97,7 @@ struct AppShell: View {
     }
 }
 
-/// The floating bar at the bottom of the three main screens.
+/// The floating bar at the bottom of the main screens.
 private struct Dock: View {
     @Binding var tab: AppTab
     @Namespace private var pill

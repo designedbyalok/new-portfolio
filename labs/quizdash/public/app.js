@@ -14,11 +14,15 @@ import {characters,dyes,looks,MASCOTS,pack,progressTo,recolor,unlocked,unpack} f
 import {categoryOf} from '../web/dress.jsx'
 import {unlock,chime} from './audio.js'
 import {reactions} from './reactions.js'
-import {read,save,record,award,seenFor,headToHead} from './progress.js'
+import {read,save,record,award,attend,seenFor,headToHead} from './progress.js'
+import {blankLearn,chooseWay,mergeLearn,sameProgress} from './learn.js'
+import {syncLearn} from '../web/learn-sync.js'
+import {addRecent} from './search.js'
+import {createLesson,loadIndex,findPath,findSubject,subjectOf,findUnit} from '../web/lesson.js'
 import {track,openGift} from './goals.js'
 import {createDuel,listChallenges} from '../web/duel.js'
 import {api,hasDevice,tokenSoon} from '../web/session.js'
-import {quizDay,shieldNews} from './daily.js'
+import {dayKey,quizDay,shieldNews} from './daily.js'
 import {zoom,flow,slide,settle} from './zoom.js'
 
 const $ = selector => document.querySelector(selector)
@@ -31,8 +35,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)')
 /** Today's Daily Quiz result on this browser, so the home page can show it without asking. */
 function quizToday() { try { const q=JSON.parse(localStorage.getItem('quizdash.quiz')); return q?.day===quizDay()?q:null } catch { return null } }
 const stored = key => { try { return JSON.parse(localStorage.getItem(key)) } catch { return null } }
-const S = {...blank(), profile:read(), quiz:quizToday(), today:quizDay(), likes:stored('quizdash.likes')??[]}
-let render, duel, socket, reconnecting, retry, toastTimer, cues=[]
+const S = {...blank(), profile:read(), quiz:quizToday(), today:quizDay(), likes:stored('quizdash.likes')??[], recent:(stored('quizdash.recent')??[]).filter(id=>topics.includes(id))}
+let render, duel, lesson, socket, reconnecting, retry, toastTimer, cues=[]
 const sound = id => { if(S.profile.sound) chime(id) }
 const displayName = () => S.profile.name || 'Player'
 const persist = () => { push(S.profile,toast); if(!save(S.profile)) toast('Browser storage is unavailable. Progress is temporary.') }
@@ -43,9 +47,10 @@ function toast(message) {
   toastTimer = setTimeout(()=>$('#toast').classList.remove('on'),3200)
 }
 
-const names = {topic:v=>title(v.id), category:v=>titled(v.id), topics:()=>'Topics', history:()=>'Match history', awards:()=>'Awards', challenges:()=>'Challenges', rankings:()=>'Rankings', friends:()=>'Friends', player:()=>S.person?.name??'Player', profile:()=>'Profile', bird:()=>'Your bird', settings:()=>'Settings', welcome:()=>'Welcome'}
+const names = {topic:v=>title(v.id), category:v=>titled(v.id), topics:()=>'Topics', learn:()=>'Learn', subject:v=>findSubject(S.learn.index,v.id)?.title??'Learn', path:v=>findPath(S.learn.index,v.id)?.title??'Learn', unit:v=>findUnit(S.learn.index,v.id)?.unit.title??'Learn', history:()=>'Match history', awards:()=>'Awards', challenges:()=>'Challenges', rankings:()=>'Rankings', friends:()=>'Friends', player:()=>S.person?.name??'Player', profile:()=>'Profile', bird:()=>'Your bird', settings:()=>'Settings', welcome:()=>'Welcome'}
 const homeTitle = document.title
-const tabs = ['home','topics','friends']
+const tabs = ['home','learn','topics','friends']
+const learnViews = ['learn','subject','path','unit']
 /** Fills the page with a category's colour, or clears it for the plain pages. */
 function paintPage() {
   const face = bouting(S), name = !face&&tint(S), bird = birdOn(S), colours = bird!=null?Object.entries(backdrop(bird)):name?paint(name).split(';').map(p=>p.split(':')):[]
@@ -77,14 +82,16 @@ function draw() {
 const scrollTop = () => edge.active() ? root.scrollTop : window.scrollY
 function scrollTo(y) { root.scrollTop=y; if(!edge.active()) window.scrollTo(0,y) }
 function urlFor({name,id}) {
-  return ['home','welcome'].includes(name)?'/':name==='topic'?'/?topic='+id:name==='category'?'/?category='+encodeURIComponent(id):name==='player'?'/?player='+id:'/?view='+name
+  return ['home','welcome'].includes(name)?'/':name==='topic'?'/?topic='+id:name==='category'?'/?category='+encodeURIComponent(id):['player','subject','path','unit'].includes(name)?`/?${name}=${id}`:'/?view='+name
 }
 function viewFrom(params) {
   const topic=params.get('topic'), category=params.get('category'), view=params.get('view')
   if(topics.includes(topic)) return {name:'topic',id:topic}
   if(/^[\w-]{40,160}$/.test(params.get('player')??'')) return {name:'player',id:params.get('player')}
+  // The list of paths arrives later. One that isn't in it says so on its page.
+  for(const name of ['unit','path','subject']) if(/^[a-z][a-z0-9-]{0,40}$/.test(params.get(name)??'')) return {name,id:params.get(name)}
   if(category==='Saved'||groups.some(g=>g.title===category)) return {name:'category',id:category}
-  return {name:['history','awards','challenges','rankings','friends','topics','profile','bird','settings'].includes(view)?view:view==='search'?'topics':'home'}
+  return {name:['history','awards','challenges','rankings','friends','topics','learn','profile','bird','settings'].includes(view)?view:view==='search'?'topics':'home'}
 }
 const depth = () => history.state?.depth ?? 0
 // Rows that scroll sideways come back where you left them, too.
@@ -108,6 +115,7 @@ function show(view,{scroll=0,rows:along=[],swiped,depth:to}={}) {
   if(['friends','profile','settings'].includes(view.name)) loadFriends(view.name==='friends')
   if(['friends','profile'].includes(view.name)) loadLeaders()
   if(view.name==='player') loadPerson(view)
+  if(learnViews.includes(view.name)) loadLearn()
   if(view.name==='home') { S.quiz = quizToday(); S.today = quizDay(); S.way = 0 }
   // Going in, the new screen's picture travels. Coming back out, the old one's does.
   const inner = inward?view:from, moved = !swiped && from.name!==view.name, key = inner.id?inner.name+':'+inner.id:inner.name, next = ()=>{ change(); land(from) }
@@ -132,7 +140,9 @@ function back() {
   if(depth()) return history.back()
   // Opened from a link, so there is nothing behind it: go one level up.
   settle()
-  const up = S.view.name==='topic'?{name:'category',id:info[S.view.id].category}:{name:S.view.name==='category'?'topics':S.view.name==='player'?'friends':'home'}
+  // A path sits inside its subject, when that has a page of its own. A unit is a place on its path's map.
+  const subject = ['path','unit'].includes(S.view.name)&&subjectOf(S.learn.index,S.view.name==='unit'?findUnit(S.learn.index,S.view.id)?.path.id:S.view.id)
+  const up = S.view.name==='topic'?{name:'category',id:info[S.view.id].category}:subject?{name:'subject',id:subject.id}:{name:['subject','path','unit'].includes(S.view.name)?'learn':S.view.name==='category'?'topics':S.view.name==='player'?'friends':'home'}
   history.replaceState({depth:0,view:up},'',urlFor(up))
   show(up,{depth:-1})
 }
@@ -375,8 +385,15 @@ function rules() {
   <article><h3>Climb the rankings</h3>Points from live matches, finished challenges and the Daily Quiz count in your city, state, country and the world. A new week starts every Monday.</article>
   <article><h3>Challenges</h3>No one around? Send a challenge. You both answer the same questions at different times.</article>${btn('close','Got it','pill primary')}`,'review')
 }
+/** Dash asks, or tells you something. `act` is the action behind `yes`. */
+function ask(question) {
+  modal(esc(question.title),'<div id="askBox"></div>')
+  mount('#askBox','Ask',question)
+}
 function askToLeave() {
-  modal('Leave match?',`<p>${S.game?.mode==='party'?'The others can keep playing, but you won’t earn XP for this game.':S.game?.mode==='solo'?'This game won’t earn XP if you leave now.':'The match ends for both of you, and this game won’t earn XP.'}</p><div class="stack">${btn('close','Keep playing','pill primary')}${btn('leave','Leave match','pill glass')}</div>`,'ask')
+  if(lesson) return ask({face:'sad',paint:'Challenges',title:lesson.state.kind==='check'?'Leave the check?':lesson.state.kind==='step'?'Leave this step?':'Leave your reviews?',note:'These answers won’t be saved, so you’ll start from the first question next time.',yes:'Leave',no:'Keep going',act:'leave'})
+  const mode = S.game?.mode
+  ask({face:'sad',paint:'Challenges',title:mode==='solo'?'Leave this game?':'Leave this match?',note:mode==='party'?'The others can keep playing, but you won’t earn XP for this game.':mode==='solo'?'This game won’t earn XP if you leave now.':'The match ends for both of you, and this game won’t earn XP.',yes:'Leave',no:'Keep playing',act:'leave'})
 }
 
 // The colour at the top of a category gives way to the page once you scroll past it.
@@ -385,7 +402,7 @@ document.addEventListener('scroll',()=>page.toggleAttribute('data-past',scrollTo
 // ---------- Live matches ----------
 
 /** A question is on screen, so leaving would cost something. */
-const busy = () => ['play','reveal'].includes(S.game?.phase)
+const busy = () => ['play','reveal'].includes(S.game?.phase) || S.lesson?.run?.at>0 && S.lesson.stage!=='end'
 const send = data => {
   if(socket?.readyState !== WebSocket.OPEN) return false
   socket.send(JSON.stringify({v:5,id:S.game?.id,...data}))
@@ -417,6 +434,7 @@ function endMatch() {
   S.flashes = {}
   S.tray = false
   old?.close()
+  if(lesson) { lesson.stop(); lesson = S.lesson = null }
   if(duel) { duel.stop(); duel = S.duel = null; loadChallenges() }
   sheet.close()
 }
@@ -535,7 +553,7 @@ function open(request,token) {
     }
     reconnecting ??= Date.now()
     if(S.game?.phase==='end' && Date.now()-reconnecting>12000) { S.game={...S.game,closed:true}; return draw() }
-    if(!S.game || Date.now()-reconnecting>12000) return leave('Connection lost. Please try again.')
+    if(!S.game || Date.now()-reconnecting>12000) { leave(); return void setTimeout(()=>{ if(!inMatch(S)&&!sheet.open) ask({face:'sad',paint:'Offline',title:'Match ended',note:'The connection was lost. Please try again.'}) },500) }
     toast('Connection lost. Rejoining…')
     retry = setTimeout(()=>{
       S.pending = null
@@ -550,6 +568,7 @@ function start(mode,topic=S.view.id,size=S.size) {
   connect({action:'create',mode,size,topic,difficulty:S.difficulty,seen:seenFor(S.profile,topic),...solo})
 }
 function submit(pick) {
+  if(lesson) return lesson.submit(pick)
   if(duel) return duel.submit(pick)
   const {game} = S
   if(game?.phase!=='play' || S.pending || game.answered || performance.now()>=S.deadline) return
@@ -613,6 +632,52 @@ function startDuel(launch) {
   duel.begin()
 }
 
+// ---------- Learn ----------
+
+/** Shares Learn progress with the account, when there is one. */
+const shareLearn = () => syncLearn(learned,progress=>{
+  const now = mergeLearn(S.profile.learn,progress)
+  if(sameProgress(now,learned())) return
+  S.profile = {...S.profile,learn:now}
+  save(S.profile)
+  draw()
+})
+const learning = () => learnViews.includes(S.view.name)
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden && learning() && !inMatch(S)) shareLearn() })
+/** The list of paths, once a visit. */
+async function loadLearn() {
+  shareLearn()
+  if(S.learn.index || S.learn.loading) return
+  S.learn = {loading:true}
+  try { S.learn = {index:await loadIndex()} } catch { S.learn = {failed:true} }
+  draw()
+}
+const learned = () => ({...blankLearn(),...S.profile.learn})
+function startLesson(launch) {
+  enterMatch()
+  lesson = createLesson(launch,{
+    index:S.learn.index, progress:learned, day:()=>dayKey(), sound,
+    save(progress) {
+      S.profile = read()
+      S.profile.learn = progress
+      attend(S.profile)
+      persist()
+      shareLearn()
+    },
+    change() {
+      const stage = S.lesson?.stage, item = S.lesson?.item
+      S.lesson = {...lesson.state}
+      if(!stage || stage==='loading') for(const path of S.lesson.pictures??[]) { const image=new Image(); image.src=asset(path) }
+      draw()
+      if(S.lesson.stage!==stage && S.lesson.stage!=='why' || S.lesson.item!==item) scrollTo(0)
+    }
+  })
+  S.lesson = {...lesson.state}
+  draw()
+  scrollTo(0)
+  lesson.begin()
+}
+
 // ---------- Sharing ----------
 
 let inviteOrigin = location.origin
@@ -658,6 +723,7 @@ let reactedAt = -Infinity
 S.reacted = !!stored('quizdash.reacted')
 // A tap anywhere else puts the reactions away.
 addEventListener('pointerdown',e=>{ if(S.tray && !e.target.closest?.('.reactions,[data-do=tray]')) { S.tray=false; draw() } })
+const keepRecent = () => { try { localStorage.setItem('quizdash.recent',JSON.stringify(S.recent)) } catch {} }
 const actions = {
   back,
   tap(){},
@@ -668,6 +734,8 @@ const actions = {
   warmup() { S.details ||= null; modal('Warm Up','<div id="warmBox"></div>','painted'); drawWarmUp(); loadDetails() },
   together() { modal('Play with Friends','<div id="togetherBox"></div>','painted'); mount('#togetherBox','Together',{}) },
   search() { if(S.view.name!=='topics') go({name:'topics'}); $('#q').focus() },
+  endSearch() { S.view={name:'topics'}; $('#q').value=''; $('#q').blur(); remember(); draw(); scrollTo(0) },
+  clearRecent() { S.recent=[]; keepRecent(); draw() },
   view:name=>go({name}),
   ranks(topic) { S.board = {...S.board,by:'players',topic,data:null,kept:null,tab:null,turned:false}; go({name:'rankings'}) },
   boardBy(by) { if(by!==(S.board.tab??S.board.by)) turnBoard({by,topic:by===S.board.by?S.board.topic:'all'}) },
@@ -711,7 +779,7 @@ const actions = {
   },
   ranksFriends() { S.board = {...S.board,by:'players',scope:'friends',period:'all',topic:'all',data:null,kept:null,tab:null,turned:false}; go({name:'rankings'}) },
   shareFriend() { share('Be my friend on Quizdash, then play me.',new URL('/?friend='+S.social.code,inviteOrigin).href,'Quizdash') },
-  newFriendLink:()=>modal('Replace your friend link?',`<p>The link you shared before stops working. Your friends stay.</p><div class="stack">${btn('close','Cancel','pill primary')}${btn('friendLinkConfirmed','Replace link','pill glass')}</div>`,'ask'),
+  newFriendLink:()=>ask({face:'think',paint:'Friends',title:'Replace your friend link?',note:'The link you shared before stops working. Your friends stay.',yes:'Replace link',act:'friendLinkConfirmed',danger:false}),
   friendLinkConfirmed() { quietly(api('POST','friends/link',me()).then(({code})=>{ S.social={...S.social,code}; sheet.close(); draw(); toast('Your new link is ready to share') })) },
   addFriend() { modal('Add a friend','<div id="addBox"></div>'); mount('#addBox','AddFriend',{social:S.social}) },
   name() {
@@ -789,7 +857,9 @@ const actions = {
   step(n) {
     const field = $('#hello')
     if(field) { S.profile={...S.profile,name:field.value.trim().slice(0,18)}; persist() }
-    if(+n===3) return begun()
+    if(+n>4 || +n===4&&user) return begun()
+    // Signing in with Google leaves the page, so what they like is kept now.
+    if(+n===4) try { localStorage.setItem('quizdash.likes',JSON.stringify(S.likes)) } catch {}
     S.step = +n
     draw()
     scrollTo(0)
@@ -805,8 +875,21 @@ const actions = {
     leave()
   },
   shareDaily() { share(`I scored ${S.duel.summary.score} in today’s Quizdash Daily Quiz. Can you beat that?`,new URL('/?daily=1',inviteOrigin).href,'Quizdash Daily Quiz') },
+  subject:id=>go({name:'subject',id}),
+  path:id=>go({name:'path',id}),
+  unit:id=>go({name:'unit',id}),
+  reloadLearn:()=>{ S.learn={}; draw(); loadLearn() },
+  way(id) { S.profile={...S.profile,learn:chooseWay(learned(),S.view.name==='unit'?findUnit(S.learn.index,S.view.id).path.id:S.view.id,id,Date.now())}; persist(); draw(); shareLearn() },
+  lesson:step=>restart(()=>startLesson({step})),
+  check:unit=>restart(()=>startLesson({check:unit})),
+  recall:()=>restart(()=>startLesson({reviews:true})),
+  retryLesson() { const {launch}=S.lesson; restart(()=>startLesson(launch)) },
+  onward:()=>lesson?.next(),
   category:id=>go({name:'category',id}),
-  topic:id=>go({name:'topic',id}),
+  topic(id) {
+    if(S.view.name==='topics' && S.view.searching) { S.recent=addRecent(S.recent,id); keepRecent() }
+    go({name:'topic',id})
+  },
   quick:mode=>start(mode,'mixed',7),
   start:mode=>start(mode),
   size(n) { S.size=+n; draw(); drawSetup() },
@@ -881,13 +964,14 @@ const actions = {
   },
   reloadChallenges() { S.challenges=undefined; draw(); loadChallenges() },
 
-  account() {
-    modal(user?'Your account':'Save your progress','<div id="account"></div>')
-    mount('#account','AccountPanel',{user,submit:async(mode,data)=>{
+  account(start) {
+    modal(user?'Your account':'Sign in','<div id="account"></div>',user?'':'doorSheet')
+    mount('#account','AccountPanel',{user,start,submit:async(mode,data)=>{
       await authenticate(mode,data,displayName())
       if(mode==='verify'||mode==='signin') {
         S.profile = await restore(S.profile)
         persist()
+        shareLearn()
         sheet.close()
         if(S.view.name==='welcome') begun()
         draw()
@@ -896,9 +980,10 @@ const actions = {
       }
     }})
   },
-  removeAccount:()=>modal('Delete account?',`<p>Your synced progress, friends and challenges will be removed permanently.</p><div class="stack">${btn('close','Cancel','pill primary')}${btn('deleteConfirmed','Delete account','pill glass loss')}</div>`,'ask'),
+  removeAccount:()=>ask({face:'sad',paint:'Gift',title:'Delete your account?',note:'This removes your account, synced progress, friends, username and challenges for good.',yes:'Delete account',no:'Keep it',act:'deleteConfirmed'}),
   deleteConfirmed:()=>signOut(true),
-  logout:()=>signOut(false),
+  logout:()=>ask({face:'sad',paint:'Offline',title:'Sign out?',note:'Everything is saved. Sign in again to pick up where you left off.',yes:'Sign out',no:'Stay',act:'logoutConfirmed',danger:false}),
+  logoutConfirmed:()=>signOut(false),
   award(id) {
     modal('','<div id="award"></div>','giftSheet')
     mount('#award','AwardDetail',{profile:S.profile,id})
@@ -951,9 +1036,16 @@ document.addEventListener('submit',e=>{
   const username = new FormData(e.target).get('username')
   quietly(api('GET','friends/player?username='+encodeURIComponent(username)).then(p=>{ e.target.reset(); openPerson(p.pid,{name:p.name,avatar:p.avatar}) }))
 })
+// Going into the field turns Topics into search.
+document.addEventListener('focusin',e=>{
+  if(e.target.id!=='q' || S.view.searching) return
+  S.view = {...S.view,searching:true}
+  remember()
+  draw()
+})
 document.addEventListener('input',e=>{
   if(e.target.id!=='q') return
-  S.view = {...S.view,q:e.target.value}
+  S.view = {...S.view,searching:true,q:e.target.value}
   remember()
   draw()
 })
@@ -970,7 +1062,8 @@ document.addEventListener('keydown',e=>{
   } else if(e.key==='/' && !typing) {
     e.preventDefault()
     actions.search()
-  } else if(e.key==='Escape' && S.view.name!=='home') back()
+  } else if(e.key==='Escape' && S.view.searching) actions.endSearch()
+  else if(e.key==='Escape' && S.view.name!=='home') back()
   else if(S.view.name==='home' && ['ArrowRight','ArrowLeft'].includes(e.key)) { const list=picks(S), n=list.length; actions.pick(list[(list.findIndex(p=>p.key===S.pick)+(e.key==='ArrowRight'?1:n-1))%n].key) }
 })
 sheet.addEventListener('submit',e=>{
@@ -1001,7 +1094,7 @@ if([5,7,10].includes(number)) S.size = number
 S.view = viewFrom(params)
 // Someone new who came to the front door. A link to a game or a topic goes straight there.
 if(!location.search && S.view.name==='home' && !stored('quizdash.met') && !S.profile.name && !S.profile.history.length && !Object.keys(S.profile.stats).length) S.view = {name:'welcome'}
-if(S.view.name==='topics') S.view.q = history.state?.view?.q
+if(S.view.name==='topics') S.view = {name:'topics',searching:!!history.state?.view?.searching||params.get('view')==='search',q:history.state?.view?.q}
 if(S.view.name==='player') { S.view.known = history.state?.view?.known; S.person = {pid:S.view.id,...S.view.known} }
 // Browsers restore scroll before the page is drawn, so the game does it.
 history.scrollRestoration = 'manual'
@@ -1018,6 +1111,7 @@ startViews(root,submit,set=>{
     if(S.view.name==='challenges' || hasDevice()) loadChallenges()
     if(S.view.name==='rankings') loadBoard()
     if(S.view.name==='player') loadPerson(S.view)
+    if(learnViews.includes(S.view.name)) loadLearn()
     loadFriends()
     if(room) join(room,S.view.name==='topic'?S.view.id:params.has('n')?'mixed':'',S.size,params.has('party'))
     else if(/^[\w-]{4,64}$/.test(invited??'')) startDuel({id:invited})
@@ -1029,6 +1123,7 @@ startViews(root,submit,set=>{
 restore(authResult==='success'?S.profile:null).then(profile=>{
   S.profile = profile
   if(authResult==='success') { persist(); toast('Progress synced') }
+  if(authResult==='success' || learning()) shareLearn()
   draw()
   // The page may have asked as a guest first.
   loadFriends()

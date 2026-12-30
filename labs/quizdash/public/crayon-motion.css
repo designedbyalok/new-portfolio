@@ -417,6 +417,20 @@
 @keyframes cr-lifestyle-trundle{0%,100%{transform:none}30%{transform:rotate(2deg)}65%{transform:rotate(-2deg)}}
 @keyframes cr-lifestyle-tag{0%,100%{transform:none}30%{transform:rotate(-15deg)}65%{transform:rotate(17deg)}}
 @keyframes cr-lifestyle-rep{0%,12%,100%{transform:none}42%,55%{transform:translateY(-20px)}88%{transform:none}}
+@keyframes cr-lifestyle-tpthigh{0%,18%,72%,100%{transform:none}40%,52%{transform:rotate(60deg)}}
+@keyframes cr-lifestyle-tpshin{0%,18%,72%,100%{transform:none}40%,52%{transform:rotate(-163deg)}}
+@keyframes cr-lifestyle-tparma{0%,24%,80%,100%{transform:none}42%,54%{transform:rotate(-140deg)}}
+@keyframes cr-lifestyle-tparmb{0%,24%,80%,100%{transform:none}42%,54%{transform:rotate(140deg)}}
+@keyframes cr-lifestyle-tpforea{0%,24%,80%,100%{transform:none}42%,54%{transform:rotate(-86deg)}}
+@keyframes cr-lifestyle-tpforeb{0%,24%,80%,100%{transform:none}42%,54%{transform:rotate(86deg)}}
+@keyframes cr-lifestyle-tpsway{0%,72%,96%,100%{transform:none}79%{transform:rotate(-3deg)}85%{transform:rotate(2.5deg)}91%{transform:rotate(-1.2deg)}}
+.live.live .crayon .k-lifestyle-tpthigh{animation:cr-lifestyle-tpthigh 5.6s steps(9) infinite}
+.live.live .crayon .k-lifestyle-tpshin{animation:cr-lifestyle-tpshin 5.6s steps(9) infinite}
+.live.live .crayon .k-lifestyle-tparma{animation:cr-lifestyle-tparma 5.6s steps(9) infinite}
+.live.live .crayon .k-lifestyle-tparmb{animation:cr-lifestyle-tparmb 5.6s steps(9) infinite}
+.live.live .crayon .k-lifestyle-tpforea{animation:cr-lifestyle-tpforea 5.6s steps(9) infinite}
+.live.live .crayon .k-lifestyle-tpforeb{animation:cr-lifestyle-tpforeb 5.6s steps(9) infinite}
+.live.live .crayon .k-lifestyle-tpsway{animation:cr-lifestyle-tpsway 5.6s steps(3) infinite}
 .crayon .k-moviescollections-shout{opacity:0}
 .crayon .k-moviescollections-bob,.crayon .k-moviescollections-floata,.crayon .k-moviescollections-floatb,.crayon .k-moviescollections-floatc,.crayon .k-moviescollections-glow,.crayon .k-moviescollections-shout{transform-box:fill-box;transform-origin:center}
 .live.live .crayon .k-moviescollections-blast{animation:cr-moviescollections-blast 1.6s steps(3) infinite}

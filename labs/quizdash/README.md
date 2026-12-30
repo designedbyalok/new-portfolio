@@ -46,6 +46,10 @@ A party is a room for 2 to 8 people with one code. The host starts each game and
 
 Read the reports players send with `bun scripts/reports.ts`, or `bun scripts/reports.ts --days 7`. It needs a signed-in wrangler, and the output contains private player ids. Reports are deleted after a year.
 
+## Learn
+
+The rules, content and screens are described in [the library](content/README.md). `src/learn-sync.ts` keeps signed-in players' progress in D1. It needs `migrations/0017_learn.sql`, which must be applied before the Worker is deployed, or deleting an account fails. Section 9 of `PROTOCOL.md` describes the endpoints. Guests' progress stays on their device until they sign in.
+
 ## Implementation and tests
 
 `src/arena.ts` runs the match clock, matchmaking, private room codes, answer visibility, scoring and rematches. `src/questions.ts` builds decks from validated files in [the library](content/README.md). The server shuffles choices before sending them. Direct rematches avoid the previous set.

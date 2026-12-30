@@ -107,6 +107,20 @@ h1{font-size:44px;letter-spacing:-1.6px;margin:0 0 14px;font-weight:800}
 @keyframes trundle{0%,100%{transform:none}30%{transform:rotate(2deg)}65%{transform:rotate(-2deg)}}
 @keyframes tag{0%,100%{transform:none}30%{transform:rotate(-15deg)}65%{transform:rotate(17deg)}}
 @keyframes rep{0%,12%,100%{transform:none}42%,55%{transform:translateY(-20px)}88%{transform:none}}
+@keyframes tpthigh{0%,18%,72%,100%{transform:none}40%,52%{transform:rotate(60deg)}}
+@keyframes tpshin{0%,18%,72%,100%{transform:none}40%,52%{transform:rotate(-163deg)}}
+@keyframes tparma{0%,24%,80%,100%{transform:none}42%,54%{transform:rotate(-140deg)}}
+@keyframes tparmb{0%,24%,80%,100%{transform:none}42%,54%{transform:rotate(140deg)}}
+@keyframes tpforea{0%,24%,80%,100%{transform:none}42%,54%{transform:rotate(-86deg)}}
+@keyframes tpforeb{0%,24%,80%,100%{transform:none}42%,54%{transform:rotate(86deg)}}
+@keyframes tpsway{0%,72%,96%,100%{transform:none}79%{transform:rotate(-3deg)}85%{transform:rotate(2.5deg)}91%{transform:rotate(-1.2deg)}}
+.t:hover .tpthigh{animation:tpthigh 5.6s steps(9) infinite}
+.t:hover .tpshin{animation:tpshin 5.6s steps(9) infinite}
+.t:hover .tparma{animation:tparma 5.6s steps(9) infinite}
+.t:hover .tparmb{animation:tparmb 5.6s steps(9) infinite}
+.t:hover .tpforea{animation:tpforea 5.6s steps(9) infinite}
+.t:hover .tpforeb{animation:tpforeb 5.6s steps(9) infinite}
+.t:hover .tpsway{animation:tpsway 5.6s steps(3) infinite}
 @media(prefers-reduced-motion:reduce){.t *{animation:none!important}}
 </style>
 <h1>lifestyle</h1>
@@ -119,6 +133,10 @@ const Y='#f5c234',ink='#1c1a1f',W='#fff'
 const st=(d,c,w,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`
 const star=(x,y,r,c,d=0)=>`<path class="twinkle" style="animation-delay:${d}s" d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}z" fill="${c}" stroke="${c}" stroke-width="1.2" stroke-linejoin="round"/>`
 // lifestyle batch helpers
+// A wooden artist's figure: turned limbs that swell in the middle, joined by darker balls.
+const limb=(x1,y1,x2,y2,a,b)=>{const L=Math.hypot(x2-x1,y2-y1),t=Math.atan2(y2-y1,x2-x1)*180/Math.PI-90
+  return `<g transform="translate(${x1} ${y1}) rotate(${t.toFixed(1)})"><path d="M${-a*.7} 1Q${-a*1.35} ${L*.36} ${-b*.8} ${L-1}Q0 ${L+1.5} ${b*.8} ${L-1}Q${a*1.35} ${L*.36} ${a*.7} 1Q0 -1.5 ${-a*.7} 1z" fill="#f0bd78"/><path d="M${a*.2} 0Q${a*.75} ${L*.4} ${b*.15} ${L}L${b*.8} ${L-1}Q${a*1.35} ${L*.36} ${a*.7} 1z" fill="#c98743"/>${st(`M${-a*.5} ${L*.22}Q${-a*.7} ${L*.4} ${-b*.4} ${L*.66}`,'#fff0cf',1.500)}</g>`}
+const ball=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#8a4f22"/><circle cx="${x-r*.25}" cy="${y-r*.25}" r="${r*.55}" fill="#b8733a"/>`
 const mari=(pts,r=3)=>pts.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${i%2?Y:'#ff8a1f'}"/><circle cx="${x}" cy="${y}" r="${r*.38}" fill="${i%2?'#e08a10':'#d4550f'}"/>`).join('')
 const quad=(a,b,c,n)=>Array.from({length:n},(_,i)=>{const t=i/(n-1),u=1-t;return [u*u*a[0]+2*u*t*b[0]+t*t*c[0],u*u*a[1]+2*u*t*b[1]+t*t*c[1]].map(v=>+v.toFixed(1))})
 const pg=(p,c)=>`<path d="M${p.map(q=>q.map(v=>v.toFixed(1)).join(' ')).join('L')}z" fill="${c}" stroke="${c}" stroke-width="1.2" stroke-linejoin="round"/>`
@@ -280,11 +298,28 @@ Supercars(){const r='#e8301f',rd='#a3131f',rl='#ff7a5c',s='#1f86c4'
   <g transform="rotate(-11 126 90)"><path d="M94 109h76q6 0 6 5v3H92z" fill="${pd}"/><path d="M92 62h76q10 3 10 25t-10 25H92z" fill="${p}"/><path d="M92 97h85q-2 13-9 15H92z" fill="${pd}"/>${st('M108 67h20M138 67h26',pl,2.400)}${st(range(5,i=>`M${106+i*4} ${77}h.1M${108+i*4} ${83}h.1M${106+i*4} ${89}h.1M${140+i*4} ${77}h.1M${142+i*4} ${83}h.1M${140+i*4} ${89}h.1`),'#a55cc8',1.800)}
   <path d="M129 62h6q5 25 0 50h-6q5-25 0-50zM162 62h6q5 25 0 50h-6q5-25 0-50z" fill="${Y}"/><path d="M131.500 97h5q-.5 9-1.500 15h-6q2-7 2.500-15zM164.500 97h5q-.5 9-1.500 15h-6q2-7 2.500-15z" fill="#c98810"/>${st('M133 72Q150 46 166 72',Y,3.600)}
   <ellipse cx="92" cy="87" rx="15" ry="25" fill="${pl}"/>${st('M92 62.500a15 24.500 0 1 0 14 24q-1-18-13-18-10 1-10 18 1 13 9 13 7-1 7-12-1-8-6-8-4 1-4 8 1 4 4 4',pd,2.400)}</g>
-  <g class="rep">${st('M118 114h40','#8f93a3',8)}${st('M126 112h24','#e3e6ee',2)}${st('M131 110.500l-2 7M137 110.500l-2 7M143 110.500l-2 7M149 110.500l-2 7',ink,1.500)}<rect x="104" y="106" width="6" height="16" rx="2" fill="${ink}"/><rect x="166" y="106" width="6" height="16" rx="2" fill="${ink}"/>${head(117)}${head(160)}</g>`}
+  <g class="rep">${st('M118 114h40','#8f93a3',8)}${st('M126 112h24','#e3e6ee',2)}${st('M131 110.500l-2 7M137 110.500l-2 7M143 110.500l-2 7M149 110.500l-2 7',ink,1.500)}<rect x="104" y="106" width="6" height="16" rx="2" fill="${ink}"/><rect x="166" y="106" width="6" height="16" rx="2" fill="${ink}"/>${head(117)}${head(160)}</g>`},
+'Name That Pose'(){const w='#f0bd78',d='#c98743',k='#8a4f22',hi='#fff0cf',m='#7a2f9e',md='#4f1670',ml='#c48ae0'
+  const vb=(c,x,y,inside)=>`<g class="${c} vb" style="transform-origin:${x}px ${y}px">${inside}</g>`
+  const hand=(x,y,a)=>`<path transform="rotate(${a} ${x} ${y})" d="M${x-2.6} ${y+1}Q${x-3.4} ${y-7} ${x} ${y-12}Q${x+3.4} ${y-7} ${x+2.6} ${y+1}z" fill="${a>0?w:d}"/>`
+  return `<ellipse cx="126" cy="133" rx="43" ry="4" fill="#1f86c4"/>
+  <path d="M88 121v7q0 7 36 7t36-7v-7z" fill="${k}"/><path d="M88 121v4q0 7 36 7t36-7v-4z" fill="${d}"/><ellipse cx="124" cy="121" rx="36" ry="7.500" fill="${w}"/>${st('M92 126.500q6 3 17 4',hi,1.800)}${st('M137 129.500q10-1 17-3.500',k,1.400)}
+  <path d="M101 117h47l7 7H94z" fill="${m}"/><path d="M94 124h61v2.500H94z" fill="${md}"/>${st('M103 119h31',ml,1.500)}${st('M101 122h45',"#a55cc8",1.200,'stroke-dasharray="1 3"')}<path d="M101 117h4l-6 9.500h-5V124zM144 117h4l7 7v2.500h-5z" fill="${Y}"/>
+  ${st('M128 120V66',"#5d6272",4.200)}${st('M127.200 118V70',"#c9cedb",1.800)}<ellipse cx="128" cy="120.500" rx="4" ry="1.700" fill="#5d6272"/>
+  ${vb('tpsway',116,120,`
+   ${vb('tparma',111,37,limb(111,37,102,19,4.2,3)+vb('tpforea',102,19,limb(102,19,119,3,3.300,2.300)+hand(120.500,2,14)+ball(119,3,2.200))+ball(102,19,3.200))}
+   ${vb('tparmb',137,37,limb(137,37,146,19,4.2,3)+vb('tpforeb',146,19,limb(146,19,129,3,3.300,2.300)+hand(127.500,2,-14)+ball(129,3,2.200))+ball(146,19,3.200))}
+   ${limb(117,68,116,94,5.600,3.800)}${limb(116,94,116,115,4.600,2.700)}<path d="M112 115q4-3 8 0l1.500 5q-5.500 2.500-11 0z" fill="${w}"/><path d="M117 113.800q2 .2 3 1.200l1.500 5q-2 1-4.500 1.200z" fill="${d}"/>${ball(116,94,3.900)}${ball(116,115,2.500)}
+   ${vb('tpthigh',131,68,limb(131,68,154,81,5.600,3.800)+vb('tpshin',154,81,limb(154,81,127,75,4.600,2.700)+`<path d="M127 72.500q-5-1.500-7 2l-.5 11q3.500 2 5.500-1l3-7z" fill="${w}"/><path d="M125 84.500l3-7q.8-3-1-5 -1 6-4.500 13.500 1.500 0 2.500-1.500z" fill="${d}"/>`+ball(127,75,2.500))+ball(154,81,3.900))}
+   ${ball(124,57,5)}
+   <path d="M112 62q12-5 24 0l1 7q-5 6-13 6t-13-6z" fill="${w}"/><path d="M128 60q5 .5 8 2l1 7q-4 5-10 6 4-6 1-15z" fill="${d}"/>${st('M115.500 64.500q3-1.500 7-1.500',hi,1.600)}
+   <path d="M110 34q14-6 28 0 1 12-6 20-8 3-16 0-7-8-6-20z" fill="${w}"/><path d="M130 31.700q5 .6 8 2.300 1 12-6 20-3 1.200-6 1.400 7-9 4-23.700z" fill="${d}"/>${st('M114 37q0 7 3 11.500',hi,2.200)}${st('M122 38q1.500 7 0 13M126 37q1 5 .3 10','#d99c55',1.200)}
+   ${ball(111,37,3.700)}${ball(137,37,3.700)}${ball(124,30,3.200)}
+   <path d="M124 8q9 0 9 9.500 0 8-9 12-9-4-9-12Q115 8 124 8z" fill="${w}"/><path d="M127 8.500q6 1.500 6 9 0 8-9 12 7-8 3-21z" fill="${d}"/><path d="M115.200 14.500q9-3.500 17.600 0l.2 4.500q-9-3.500-18 0z" fill="#e03a2a"/>${st('M117.500 15.500q4-1.300 7-1.200','#ff9a86',1.400)}${st('M120 24q1.500 2 3 2.600',hi,1.400)}`)}`}
 }
-const place={'Cars':'translate(-14.0 -12.0) scale(1.000)','Cars of India':'translate(10.9 19.0) scale(0.798)','Supercars':'translate(-2.0 6.5) scale(0.896)','Celebrities':'translate(-6.7 -1.9) scale(0.932)','Indian celebrities':'translate(-8.2 -0.3) scale(0.920)','Fashion':'translate(6.9 5.6) scale(0.862)','Lego':'translate(-15.0 -18.0) scale(1.000)','Motorcycles':'translate(-0.7 4.5) scale(0.904)','Sneakers and watches':'translate(-6.1 -2.4) scale(0.921)','Toys and party games':'translate(-1.2 -4.0) scale(0.92)','Travel and airlines':'translate(10.4 4.2) scale(0.872)','Yoga and fitness':'translate(-5.8 -0.1) scale(0.912)'}
-const box={'Cars':[73,42,102,92],'Cars of India':[59,49,129,80],'Supercars':[67,63,115,66],'Celebrities':[70,45,110,88],'Indian celebrities':[72,47,112,86],'Fashion':[94,26,80,109],'Lego':[80,46,92,94],'Motorcycles':[65,55,114,75],'Sneakers and watches':[71,46,106,89],'Toys and party games':[76,59,96,78],'Travel and airlines':[87,41,81,94],'Yoga and fitness':[70,49,113,85]}
-const tiles=[['Cars','#45b8f5',0,'cars'],['Cars of India','#45b8f5',0,'indian-cars'],['Supercars','#45b8f5',0,'supercars'],['Celebrities','#45b8f5',0,'celebrities'],['Indian celebrities','#45b8f5',0,'indian-celebrities'],['Fashion','#45b8f5',0,'fashion'],['Lego','#45b8f5',0,'lego'],['Motorcycles','#45b8f5',0,'motorcycles'],['Sneakers and watches','#45b8f5',0,'sneakers-watches'],['Toys and party games','#45b8f5',0,'toys-games'],['Travel and airlines','#45b8f5',0,'travel'],['Yoga and fitness','#45b8f5',0,'yoga-fitness']]
+const place={'Cars':'translate(-14.0 -12.0) scale(1.000)','Cars of India':'translate(10.9 19.0) scale(0.798)','Supercars':'translate(-2.0 6.5) scale(0.896)','Celebrities':'translate(-6.7 -1.9) scale(0.932)','Indian celebrities':'translate(-8.2 -0.3) scale(0.920)','Fashion':'translate(6.9 5.6) scale(0.862)','Lego':'translate(-15.0 -18.0) scale(1.000)','Motorcycles':'translate(-0.7 4.5) scale(0.904)','Sneakers and watches':'translate(-6.1 -2.4) scale(0.921)','Toys and party games':'translate(-1.2 -4.0) scale(0.92)','Travel and airlines':'translate(10.4 4.2) scale(0.872)','Yoga and fitness':'translate(-5.8 -0.1) scale(0.912)','Name That Pose':'translate(49 48.6) scale(0.55)'}
+const box={'Cars':[73,42,102,92],'Cars of India':[59,49,129,80],'Supercars':[67,63,115,66],'Celebrities':[70,45,110,88],'Indian celebrities':[72,47,112,86],'Fashion':[94,26,80,109],'Lego':[80,46,92,94],'Motorcycles':[65,55,114,75],'Sneakers and watches':[71,46,106,89],'Toys and party games':[76,59,96,78],'Travel and airlines':[87,41,81,94],'Yoga and fitness':[70,49,113,85],'Name That Pose':[88,-12,75,149]}
+const tiles=[['Cars','#45b8f5',0,'cars'],['Cars of India','#45b8f5',0,'indian-cars'],['Supercars','#45b8f5',0,'supercars'],['Celebrities','#45b8f5',0,'celebrities'],['Indian celebrities','#45b8f5',0,'indian-celebrities'],['Fashion','#45b8f5',0,'fashion'],['Lego','#45b8f5',0,'lego'],['Motorcycles','#45b8f5',0,'motorcycles'],['Sneakers and watches','#45b8f5',0,'sneakers-watches'],['Toys and party games','#45b8f5',0,'toys-games'],['Travel and airlines','#45b8f5',0,'travel'],['Yoga and fitness','#45b8f5',0,'yoga-fitness'],['Name That Pose','#45b8f5',0,'yoga-poses']]
 document.getElementById('defs').innerHTML=[3,11,23].map((seed,n)=>`<filter id="cr${n}" x="-8%" y="-8%" width="116%" height="116%">
   <feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.500" xChannelSelector="R" yChannelSelector="G" result="d"/>
   <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="${seed+1}" result="g"/><feDisplacementMap in="d" in2="g" scale="1" xChannelSelector="G" yChannelSelector="R" result="e"/>

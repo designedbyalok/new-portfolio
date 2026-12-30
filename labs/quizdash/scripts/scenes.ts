@@ -1,6 +1,7 @@
 // Renders the larger crayon pictures: bun scripts/scenes.ts, then bun scripts/art.ts and bun scripts/site.ts
 //   crayons/scenes/scenes.js  -> public/art/scenes/<name>.webp         behind the bird at Home and the Daily Quiz walk
-//   crayons/scenes/start.js  -> ios Resources/Art/scene-<name>.webp   the iPhone app's opening and sign-in
+//   crayons/scenes/start.js  -> ios Resources/Art/scene-<name>.webp   the opening, sign-in and Dash's questions
+//                              and public/art/scenes/<name>.webp
 //   crayons/scenes/backs.html -> public/art/scenes/back-<name>.webp    the backgrounds a player can pick
 import {mkdir,rm} from 'node:fs/promises'
 import {homedir,tmpdir} from 'node:os'
@@ -52,6 +53,8 @@ ${name.startsWith('back-')?inside.match(/^\s*<rect[^>]*>/)?.[0]??'':''}<g filter
 }
 const names=Object.keys(all).filter(n=>!only.length||only.some(o=>n.startsWith(o)))
 for(let i=0;i<names.length;i+=5)await Promise.all(names.slice(i,i+5).map(n=>shot(n,all[n]!)))
+// The web uses the same ones.
+await Promise.all(names.filter(n=>n in start).map(n=>Bun.write(join(out,n+'.webp'),Bun.file(join(ios,`scene-${n}.webp`)))))
 // The iPhone app has the face-off too. It makes its own crayon grain, from noise: how far to push each point (red and green), and where the paper shows through.
 await Promise.all(names.filter(n=>n.startsWith('bout-')).map(n=>Bun.write(join(ios,n+'.webp'),Bun.file(join(out,n+'.webp')))))
 if(names.some(n=>n.startsWith('bout-'))){

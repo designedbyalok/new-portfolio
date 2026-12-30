@@ -54,6 +54,10 @@ enum Route: Hashable {
     /// A quiz id, "all" or "daily".
     case rankings(String)
     case friends, challenges, awards, history, customize, account, profile, settings
+    #if !APPCLIP
+    /// Several Learn courses on one subject, and one course.
+    case subject(String), course(String)
+    #endif
 }
 
 /// Holds an invite until the screen that handles it is ready.
@@ -62,7 +66,7 @@ final class Router {
     var path: [Route] = []
     /// The splash plays once, on a cold launch.
     var splash = true
-    /// Which of the three main screens is behind everything.
+    /// Which of the main screens is behind everything.
     var tab = AppTab.play
     /// Topics is showing search.
     var searching = false
@@ -75,6 +79,8 @@ final class Router {
     var challenge: ChallengeLaunch?
     #if !APPCLIP
     var friendLink: FriendLink?
+    /// The Learn lesson on screen.
+    var lesson: LearnLaunch?
     #endif
 
     /// Opens a challenge after any sheet or match cover has finished closing.

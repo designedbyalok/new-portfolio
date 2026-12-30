@@ -5,7 +5,8 @@ import {Action,Bar,Cover,familyOf,painted,Close} from './ui'
 import {Empty} from './home'
 import {ordinal} from './rankings'
 
-export const score = m => [m.players[m.me].score,m.players[1-m.me].score]
+/** Your points and theirs. A solo game has no one else in it. */
+export const score = m => [m.players[m.me].score,m.players[1-m.me]?.score]
 export function TopicProgress({id,xp}) {
   const lv=level(xp)
   return <Action action={'topic:'+id} className="topicRow" style={painted(familyOf(id))}><Cover id={id}/><span className="about"><b>{title(id)}</b><Bar value={lv.progress}/></span><span className="lvl">Level {lv.number}</span></Action>
@@ -20,6 +21,7 @@ const when = date => {
 }
 export function Match({m,i}) {
   const [mine,theirs]=score(m),them=m.players[1-m.me],how=mine>theirs?'win':mine<theirs?'loss':''
+  if(!them)return <Action action={'review:'+i} className="topicRow" style={painted(familyOf(m.topic))} aria-haspopup="dialog"><Cover id={m.topic}/><span className="about"><b>{title(m.topic)}</b><small>Solo · {when(m.date)}</small></span><span className="tallyOf"><b>{mine}</b><small>{mine===1?'point':'points'}</small></span></Action>
   return <Action action={'review:'+i} className="topicRow" style={painted(familyOf(m.topic))} aria-haspopup="dialog"><Cover id={m.topic}/><span className="about"><b>{title(m.topic)}</b><small>{m.party&&!m.party.teams?`Party, ${ordinal(m.party.place)} of ${m.party.of}`:them.name+(them.bot?' (bot)':'')} · {when(m.date)}</small></span>
     <span className={'tallyOf '+how} aria-label={`${mine>theirs?'Won':mine<theirs?'Lost':'Draw'}, ${mine} to ${theirs}`}><b>{mine}–{theirs}</b><small>{mine>theirs?'Won':mine<theirs?'Lost':'Draw'}</small></span></Action>
 }

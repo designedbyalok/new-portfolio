@@ -1,6 +1,6 @@
 import React from 'react'
 import {correct,solution} from '../public/answers.js'
-import {Symbol,Action,IconButton,Avatar,Reach,topicLine} from './ui'
+import {Symbol,Action,IconButton,Avatar,Reach,topicLine,Scenery,Footing} from './ui'
 import {LiveBird,birdEnding} from './live-bird.jsx'
 import {ordinal} from './rankings'
 import {Leave,Segments,Timer,Countdown,QuestionStage,Foot,Progress,Confetti,Pips,Scoreline} from './match'
@@ -29,7 +29,7 @@ function DailyFinished({s}) {
   const c=s.summary,good=c.correct>=c.size/2
   return <main className="result duelEnd" tabIndex="-1">
     <section className="outcome">
-      <LiveBird mood={good||s.cheer?'happy':'neutral'} move={s.cheer?'dance':good?'wave':undefined} whole/>
+      <LiveBird mood={good||s.cheer?'happy':'neutral'} move={s.cheer?'dance':good?'wave':undefined} whole/><Footing/>
       <h1>{c.score} points</h1>
       <p>{ordinal(c.rank)} of {c.players} today · Next quiz in {until(c.ends)}</p>
       <ShieldNote news={s.shield}/>
@@ -67,7 +67,7 @@ function Finished({s}) {
   const [feeling,move]=s.cheer?birdEnding(1):done?birdEnding(me.score-them.score):['happy','wave']
   return <main className="result duelEnd" tabIndex="-1">
     <section className="outcome">
-      <LiveBird mood={feeling} move={move} whole/>
+      <LiveBird mood={feeling} move={move} whole/><Footing/>
       <h1 className={won?'won':''}>{!done?`${me?.correct??0} of ${c.size} right`:won?'You win!':me.score<them.score?'You lost':'It’s a draw'}</h1>
       {done?<Scoreline mine={me} them={them}/>:<p>{detail}</p>}
       <WithFriend social={s.social} pid={them?.pid}/>
@@ -91,7 +91,7 @@ function Finished({s}) {
 export function Challenge({duel,profile,submit}) {
   const s=duel,playing=s.turn&&['question','reveal'].includes(s.stage)
   if(s.daily&&['loading','intro','countdown'].includes(s.stage))return <DailyTrail s={s} sound={profile.sound}/>
-  return <div className={'arena '+(playing?'play':s.stage==='finished'?'end':'waiting')}>
+  return <div className={'arena '+(playing?'play':s.stage==='finished'?'end':'waiting')}>{s.stage!=='finished'&&<Scenery/>}
     {playing&&<Progress><Segments count={s.turn.size} color={i=>i<s.marks.length?(s.marks[i]===null?'none':s.marks[i]?'win':'loss'):i===s.turn.turn?'on':''}/><Timer deadline={s.deadline} active={s.stage==='question'} total={s.turn.question?.clock}/></Progress>}
     {!playing&&(s.stage==='finished'?<Leave action="leave" label="Done"/>:<Leave sound={profile.sound}/>)}
     {s.stage==='loading'?<main className="waiting" tabIndex="-1"><span className="spinner"/><h1>Getting your questions…</h1></main>

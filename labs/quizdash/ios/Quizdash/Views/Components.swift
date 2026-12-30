@@ -11,6 +11,8 @@ struct AnswerList: View {
     let options: [String]
     let state: (Int) -> AnswerState
     let enabled: Bool
+    /// Leaves out the ones that are neither right nor picked.
+    var brief = false
     /// Mascots of whoever chose an answer, shown on it after the reveal.
     var faces: (Int) -> [Int] = { _ in [] }
     let pick: (Int) -> Void
@@ -18,9 +20,11 @@ struct AnswerList: View {
     var body: some View {
         VStack(spacing: 10) {
             ForEach(Array(options.enumerated()), id: \.offset) { i, option in
-                AnswerRow(index: i, text: option, state: state(i), faces: faces(i)) { pick(i) }
-                    .disabled(!enabled)
-                    .modifier(Cascade(index: i))
+                if !brief || state(i) != .dimmed {
+                    AnswerRow(index: i, text: option, state: state(i), faces: faces(i)) { pick(i) }
+                        .disabled(!enabled)
+                        .modifier(Cascade(index: i))
+                }
             }
         }
     }
