@@ -8,10 +8,10 @@ import {checkEvidence,digest,evidence} from './evidence'
 
 const root = resolve(import.meta.dir,'..')
 export type Entry = string[]
-  | {kind?: undefined, prompt:string, options:string[], image:string, alt:string}
+  | {kind?: undefined, prompt:string, options:string[], image:string, alt:string, level?:Difficulty}
   | {kind:'choice', prompt:string, options:string[], level?:Difficulty}
   | {kind:'truefalse', prompt:string, answer:boolean, level?:Difficulty}
-  | {kind:'estimate', prompt:string, answer:number, min:number, max:number, step?:number, unit?:string, tolerance?:number}
+  | {kind:'estimate', prompt:string, answer:number, min:number, max:number, step?:number, unit?:string, tolerance?:number, level?:Difficulty}
   | {kind:'order', prompt:string, items:string[], labels?:[string,string], level?:Difficulty}
 export interface Pack {
   id:string, title:string, category:string, order?:number, color:string, cover:string, credit:string,
@@ -39,6 +39,8 @@ export function validateEntry(entry:Entry, seen:Set<string>) {
   assert(text(prompt) && prompt.length<=140,'Invalid or long prompt')
   const level = (entry as {level?:string}).level
   assert(level===undefined || ['easy','medium','hard'].includes(level),'Unknown level: '+prompt)
+  const seconds = (entry as {seconds?:number}).seconds
+  assert(seconds===undefined || Number.isInteger(seconds) && seconds>=10 && seconds<=35,'Seconds must be 10 to 35: '+prompt)
   const key = entryKey(entry)
   assert(!seen.has(key),'Duplicate question: '+key)
   seen.add(key)

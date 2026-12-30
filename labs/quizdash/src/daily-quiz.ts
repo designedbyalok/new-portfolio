@@ -1,10 +1,11 @@
 // The Daily Quiz: the same seven questions for everyone, one try each, new at midnight in India.
 // It plays like one side of a challenge, so clients share the code: see src/challenges.ts.
 import { tidy } from '../public/looks.js'
-import { ChallengeError, GRACE_MS, QUESTION_MS, readBody, type Db } from './challenges'
+import { ChallengeError, GRACE_MS, readBody, type Db } from './challenges'
 import type { Bank } from './question-bank'
-import { ALL_KINDS, isCorrect, maxPoints, points, questionHash, readPick, visible, type Dealt, type Pick } from './questions'
+import { ALL_KINDS, clockOf, isCorrect, LONGEST_MS, maxPoints, points, questionHash, readPick, visible, type Dealt, type Pick } from './questions'
 import { Friends } from './friends'
+import { answersOf, recordAnswers } from './question-stats'
 import { dayEnds, dayOf, type Rankings } from './rankings'
 
 export const DAILY_SIZE = 7
@@ -40,7 +41,7 @@ export class DailyQuiz {
     const now = this.now(), day = dayOf(now)
     const play = await this.play(day, player)
     if (play) return { day, play }
-    const before = dayOf(now - QUESTION_MS * DAILY_SIZE * 2)
+    const before = dayOf(now - LONGEST_MS * DAILY_SIZE * 2)
     if (before === day) return { day, play: null }
     const late = await this.play(before, player)
     return late && late.finished_at == null ? { day: before, play: late } : { day, play: null }
@@ -62,7 +63,7 @@ export class DailyQuiz {
     const now = this.now()
     let { day, play } = await this.current(player)
     const deck = await this.deck(day)
-    const turnOf = (turn: number, left = QUESTION_MS) => ({ done: false, turn, size: DAILY_SIZE, left, question: visible(deck[turn]) })
+    const turnOf = (turn: number, left = clockOf(deck[turn])) => ({ done: false, turn, size: DAILY_SIZE, left, question: visible(deck[turn]) })
     if (!play) {
       const name = String(body?.name ?? '').trim().slice(0, 18) || 'Player'
       const avatar = tidy(body?.avatar)
@@ -75,7 +76,8 @@ export class DailyQuiz {
     let turn = play.turn
     if (play.sent_at != null) {
       const elapsed = now - play.sent_at
-      if (elapsed < QUESTION_MS) return turnOf(turn, QUESTION_MS - elapsed)
+      const clock = clockOf(deck[turn])
+      if (elapsed < clock) return turnOf(turn, clock - elapsed)
       picks[turn++] = null
     }
     if (turn >= DAILY_SIZE) {
@@ -95,9 +97,10 @@ export class DailyQuiz {
     if (!play || play.finished_at != null || play.sent_at == null || turn !== play.turn) throw closed
     const deck = await this.deck(day), q = deck[turn], picks: Pick[] = JSON.parse(play.picks)
     const elapsed = this.now() - play.sent_at
-    const read = readPick(q, body, Math.min(elapsed, QUESTION_MS))
+    const clock = clockOf(q)
+    const read = readPick(q, body, Math.min(elapsed, clock))
     if (!read) throw new ChallengeError(400, 'invalid', 'That answer does not fit the question.')
-    const pick: Pick = elapsed <= QUESTION_MS + GRACE_MS ? read : null
+    const pick: Pick = elapsed <= clock + GRACE_MS ? read : null
     picks[turn] = pick
     const done = turn + 1 >= DAILY_SIZE
     if (!await this.save(play, deck, picks, turn + 1, country)) throw closed
@@ -115,6 +118,8 @@ export class DailyQuiz {
       // The quiz is finished either way, so a ranking failure must not lose the player's result.
       try { await this.rankings.record('daily', [{ player: play.player, name: play.name, avatar: play.avatar, points: total!, country }], play.day) }
       catch (error) { console.error('Daily Quiz ranking:', error) }
+      try { await recordAnswers(this.db, answersOf(deck, picks)) }
+      catch (error) { console.error('Question stats:', error) }
       try { await Friends.played(this.db, [play.player], this.now()) }
       catch (error) { console.error('Friend streaks:', error) }
     }

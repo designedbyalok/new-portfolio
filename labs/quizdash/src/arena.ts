@@ -1,4 +1,5 @@
-import { questionId, questionHash, seenHashes, visible as shown, readPick, isCorrect, points, maxPoints, faster, roundWinner, CLASSIC, ALL_KINDS, type Topic, type Pick, type Dealt } from './questions'
+import { clockOf, questionId, questionHash, seenHashes, visible as shown, readPick, isCorrect, points, maxPoints, faster, roundWinner, CLASSIC, ALL_KINDS, type Topic, type Pick, type Dealt } from './questions'
+import { answersOf, type Answer } from './question-stats'
 import { difficultyChoice, type DifficultyChoice } from './difficulty'
 import type { Bank } from './question-bank'
 import { Recall } from './recall'
@@ -50,6 +51,8 @@ type Player = {
 const barred = (a: Client, b?: { device?: string, barred?: string[] }) => !!(a.device && b?.device && (a.barred?.includes(b.device) || b.barred?.includes(a.device)))
 /** Told about every finished match between two people that used the current scoring. */
 export type Finished = (topic: string, results: { player?: string, country?: string, name: string, avatar: number, points: number }[]) => void
+/** Told how the people in a finished game answered each question. */
+export type Answered = (answers: Answer[]) => void
 /** Told who finished any game, practice included. */
 export type Played = (players: string[]) => void
 type Round = Dealt & { picks: (Pick | null)[], winner: number, points?: number[] }
@@ -80,13 +83,12 @@ interface Room {
 }
 const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 const code = () => Array.from(crypto.getRandomValues(new Uint8Array(5)), v => alphabet[v % 32]).join('')
-const duration = 10000
 
 export class Arena {
   rooms = new Map<string, Room>()
   /** Question fetches in flight. */
   pending = new Set<Promise<void>>()
-  constructor(private bank: Bank, private now = Date.now, private recall = new Recall(), private finished?: Finished, private played?: Played) {}
+  constructor(private bank: Bank, private now = Date.now, private recall = new Recall(), private finished?: Finished, private played?: Played, private answered_?: Answered) {}
 
   /** Resolves once no fetch is in flight. */
   async settled() {
@@ -339,7 +341,7 @@ export class Arena {
     }
     if (msg.action === 'pick' && room.phase === 'play' && msg.turn === room.turn && this.now() < room.until) {
       const q = room.rounds[room.turn]
-      const pick = readPick(q, msg, duration - (room.until - this.now()))
+      const pick = readPick(q, msg, clockOf(q) - (room.until - this.now()))
       if (pick) this.pick(room, room.players.indexOf(player), pick)
     }
   }
@@ -449,6 +451,10 @@ export class Arena {
   private report(room: Room) {
     const players = room.players.filter(p => !p.left), devices = players.flatMap(p => p.device ?? [])
     if (devices.length) this.played?.(devices)
+    if (this.answered_) {
+      const seats = room.players.flatMap((p, i) => p.bot || p.left ? [] : [i])
+      this.answered_(seats.flatMap(i => answersOf(room.rounds, room.rounds.map(q => q.picks[i]))))
+    }
     // Practice is not ranked, and neither is playing yourself in two windows.
     if (players.some(p => p.bot) || !this.scored(room) || new Set(devices).size < devices.length) return
     this.finished?.(room.topic, players.map(p => ({ player: p.device, country: p.country, name: p.name, avatar: p.avatar, points: p.score })))
@@ -509,7 +515,8 @@ export class Arena {
       }
       if (room.phase === 'play' && now >= room.botAt && now < room.until) {
         room.botAt = Infinity
-        this.pick(room, 1, botPick(room.rounds[room.turn], duration - (room.until - now)))
+        const q = room.rounds[room.turn]
+        this.pick(room, 1, botPick(q, clockOf(q) - (room.until - now)))
       }
       if (now < room.until || room.loading) continue
       if (room.phase === 'waiting' || room.phase === 'end') {
@@ -525,8 +532,9 @@ export class Arena {
       } else {
         if (room.phase === 'reveal') room.turn++
         room.phase = 'play'
-        room.until = now + duration
-        room.botAt = room.mode === 'bot' ? now + 1900 + Math.random()*3700 : Infinity
+        const clock = clockOf(room.rounds[room.turn])
+        room.until = now + clock
+        room.botAt = room.mode === 'bot' ? now + clock * (.19 + Math.random() * .37) : Infinity
         this.update(room)
       }
     }

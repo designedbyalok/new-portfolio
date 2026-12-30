@@ -23,150 +23,231 @@
     "https://en.wikipedia.org/wiki/List_of_Ted_Lasso_episodes"
   ],
   "questions": [
-    [
-      "Which club hires Ted at the start of the show?",
-      "AFC Richmond",
-      "Manchester City",
-      "West Ham United",
-      "Crystal Palace"
-    ],
-    [
-      "Who plays Ted Lasso?",
-      "Jason Sudeikis",
-      "Brendan Hunt",
-      "Brett Goldstein",
-      "Nick Mohammed"
-    ],
-    [
-      "Which sport did Ted coach in the US?",
-      "American football",
-      "Baseball",
-      "Basketball",
-      "Ice hockey"
-    ],
-    [
-      "Who owns Richmond when Ted arrives?",
-      "Rebecca Welton",
-      "Keeley Jones",
-      "Leslie Higgins",
-      "Rupert Mannion"
-    ],
-    [
-      "What does Ted bring Rebecca in a pink box?",
-      "Biscuits",
-      "Doughnuts",
-      "Tea bags",
-      "Muffins"
-    ],
-    [
-      "Which coach travels with Ted from America?",
-      "Coach Beard",
-      "Roy Kent",
-      "Nate Shelley",
-      "George Cartrick"
-    ],
-    [
-      "Which word appears on Ted’s yellow sign?",
-      "Believe",
-      "Together",
-      "Focus",
-      "Courage"
-    ],
-    [
-      "Which former captain joins Richmond’s coaching staff?",
-      "Roy Kent",
-      "Jamie Tartt",
-      "Sam Obisanya",
-      "Isaac McAdoo"
-    ],
-    [
-      "What is Nate’s first job at Richmond?",
-      "Kit man",
-      "Scout",
-      "Physiotherapist",
-      "Goalkeeper"
-    ],
-    [
-      "Which player is from Nigeria?",
-      "Sam Obisanya",
-      "Dani Rojas",
-      "Jan Maas",
-      "Colin Hughes"
-    ],
-    [
-      "Who starts her own PR firm?",
-      "Keeley Jones",
-      "Mae Green",
-      "Dottie Lasso",
-      "Sharon Fieldstone"
-    ],
-    [
-      "Which animal is Richmond’s mascot?",
-      "Greyhound",
-      "Fox",
-      "Lion",
-      "Eagle"
-    ],
-    [
-      "What is the name of the local pub the fans frequent?",
-      "The Crown & Anchor",
-      "The Queen’s Arms",
-      "The Red Lion",
-      "The White Horse"
-    ],
-    [
-      "Which striker arrives from Mexico?",
-      "Dani Rojas",
-      "Jamie Tartt",
-      "Sam Obisanya",
-      "Zava"
-    ],
-    [
-      "Who is the sports psychologist who joins Richmond?",
-      "Sharon Fieldstone",
-      "Rebecca Welton",
-      "Sassy Collins",
-      "Michelle Lasso"
-    ],
-    [
-      "What game does Ted play against Rupert in the pub?",
-      "Darts",
-      "Pool",
-      "Chess",
-      "Table tennis"
-    ],
-    [
-      "Which journalist follows the team to write a book?",
-      "Trent Crimm",
-      "Leslie Higgins",
-      "Nate Shelley",
-      "Coach Beard"
-    ],
-    [
-      "What is the name of Roy’s niece?",
-      "Phoebe",
-      "Nora",
-      "Keeley",
-      "Mae"
-    ],
-    [
-      "Which club does Nate manage in season three?",
-      "West Ham United",
-      "Chelsea",
-      "Arsenal",
-      "Tottenham Hotspur"
-    ],
-    [
-      "What is the name of Sam’s Nigerian restaurant?",
-      "Ola’s",
-      "Sam’s Kitchen",
-      "Lagos House",
-      "Richmond Table"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Which club hires Ted at the start of the show?",
+      "options": [
+        "AFC Richmond",
+        "Manchester City",
+        "West Ham United",
+        "Crystal Palace"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who plays Ted Lasso?",
+      "options": [
+        "Jason Sudeikis",
+        "Brendan Hunt",
+        "Brett Goldstein",
+        "Nick Mohammed"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which sport did Ted coach in the US?",
+      "options": [
+        "American football",
+        "Baseball",
+        "Basketball",
+        "Ice hockey"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who owns Richmond when Ted arrives?",
+      "options": [
+        "Rebecca Welton",
+        "Keeley Jones",
+        "Leslie Higgins",
+        "Rupert Mannion"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does Ted bring Rebecca in a pink box?",
+      "options": [
+        "Biscuits",
+        "Doughnuts",
+        "Tea bags",
+        "Muffins"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which coach travels with Ted from America?",
+      "options": [
+        "Coach Beard",
+        "Roy Kent",
+        "Nate Shelley",
+        "George Cartrick"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which word appears on Ted’s yellow sign?",
+      "options": [
+        "Believe",
+        "Together",
+        "Focus",
+        "Courage"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which former captain joins Richmond’s coaching staff?",
+      "options": [
+        "Roy Kent",
+        "Jamie Tartt",
+        "Sam Obisanya",
+        "Isaac McAdoo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is Nate’s first job at Richmond?",
+      "options": [
+        "Kit man",
+        "Scout",
+        "Physiotherapist",
+        "Goalkeeper"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which player is from Nigeria?",
+      "options": [
+        "Sam Obisanya",
+        "Dani Rojas",
+        "Jan Maas",
+        "Colin Hughes"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who starts her own PR firm?",
+      "options": [
+        "Keeley Jones",
+        "Mae Green",
+        "Dottie Lasso",
+        "Sharon Fieldstone"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which animal is Richmond’s mascot?",
+      "options": [
+        "Greyhound",
+        "Fox",
+        "Lion",
+        "Eagle"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of the local pub the fans frequent?",
+      "options": [
+        "The Crown & Anchor",
+        "The Queen’s Arms",
+        "The Red Lion",
+        "The White Horse"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which striker arrives from Mexico?",
+      "options": [
+        "Dani Rojas",
+        "Jamie Tartt",
+        "Sam Obisanya",
+        "Zava"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who is the sports psychologist who joins Richmond?",
+      "options": [
+        "Sharon Fieldstone",
+        "Rebecca Welton",
+        "Sassy Collins",
+        "Michelle Lasso"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What game does Ted play against Rupert in the pub?",
+      "options": [
+        "Darts",
+        "Pool",
+        "Chess",
+        "Table tennis"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which journalist follows the team to write a book?",
+      "options": [
+        "Trent Crimm",
+        "Leslie Higgins",
+        "Nate Shelley",
+        "Coach Beard"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Roy’s niece?",
+      "options": [
+        "Phoebe",
+        "Nora",
+        "Keeley",
+        "Mae"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which club does Nate manage in season three?",
+      "options": [
+        "West Ham United",
+        "Chelsea",
+        "Arsenal",
+        "Tottenham Hotspur"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Sam’s Nigerian restaurant?",
+      "options": [
+        "Ola’s",
+        "Sam’s Kitchen",
+        "Lagos House",
+        "Richmond Table"
+      ],
+      "level": "medium"
+    },
     {
       "kind": "truefalse",
       "prompt": "Before moving to England, Ted Lasso coached American college football.",
-      "answer": true
+      "answer": true,
+      "level": "easy"
     },
     {
       "kind": "choice",

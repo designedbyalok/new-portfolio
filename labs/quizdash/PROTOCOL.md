@@ -104,7 +104,7 @@ One number holds a player's Dash, everything it wears and the player's title:
 | `turn` | Current question, from 0 |
 | `left` | Milliseconds until the phase ends. Count down locally from the time the message arrives |
 | `preload` | In `ready` only: image paths used in this match. Download them during the countdown |
-| `question` | In `play` and `reveal`: `topic`, `kind`, `prompt`, `options`, `image` and `alt` for picture questions, and `min`, `max`, `step`, `unit` and `labels` where the kind uses them. The answer is not included |
+| `question` | In `play` and `reveal`: `topic`, `kind`, `prompt`, `options`, `image` and `alt` for picture questions, and `min`, `max`, `step`, `unit` and `labels` where the kind uses them. `clock` is how long the question stays open in milliseconds, 10000 to 35000; without it, assume 10000. The answer is not included |
 | `locked` | In `play` and `reveal`: which players have answered |
 | `choice` | This client's pick for the current question, if it was a multiple-choice or true/false one |
 | `answered` | Whether this client has answered the current question, of any kind. Sliders and order questions have no `choice`, so use this to show the locked-in state |
@@ -149,7 +149,7 @@ Clients on version 2 and later get a few questions in each match that are not mu
 
 ### Scoring
 
-A correct answer scores 20 points in its first second, then one less for each second after, down to 11. A slider guess is correct within `tolerance`. A wrong or missing answer scores 0. The last question counts double, so a match of `size` questions is worth at most `20 × (size + 1)`, sent as `max`. Each finished question in `results` has `points` for both players, and `winner` is the correct player, the faster one if both are.
+A correct answer scores 20 points in the first tenth of the question's `clock`, then one less for each tenth after, down to 11. A slider guess is correct within `tolerance`. A wrong or missing answer scores 0. The last question counts double, so a match of `size` questions is worth at most `20 × (size + 1)`, sent as `max`. Each finished question in `results` has `points` for both players, and `winner` is the correct player, the faster one if both are.
 
 A match with an app older than version 3 keeps the earlier scoring for both players: one point per question, to the first correct answer or the closer slider guess within 25% of the range. `max` is then the number of questions and `results` have no `points`.
 
@@ -196,7 +196,7 @@ Async matches. Both players answer the same questions, at different times, withi
 | `GET /api/challenges/:id` | | Summary. `rounds` is included only after you have played |
 | `POST /api/challenges/:id/join` | `name`, `avatar` | `{id, seat}`. Takes the free seat |
 | `POST /api/challenges/:id/decline` | | `{}`. For a challenge sent to you that you have not accepted |
-| `POST /api/challenges/:id/next` | | `{done, turn, size, left, question}`. Asking again for an open question resends it with the time left. After 10 seconds it is recorded as unanswered |
+| `POST /api/challenges/:id/next` | | `{done, turn, size, left, question}`. Asking again for an open question resends it with the time left. Once its `clock` runs out it is recorded as unanswered |
 | `POST /api/challenges/:id/answer` | `turn`, and `choice`, `value` or `order` for the question's kind | `{turn, key, correct, points, time, done}`. The server measures `time` from when it sent the question. Picks up to 1.5 seconds late still count |
 
 A summary has `id`, `topic`, `size`, `mode`, `createdAt`, `expiresAt`, `you` (your seat or null), `status` and `players` (`seat`, `name`, `avatar`, `finished`, `progress`, `score`, `correct`, and `pid` for the other player). A challenge sent to a friend also has `to`: `{name, avatar, you, declined}`. It appears in the friend's list, as `join`, once the sender has finished. `status` is one of:

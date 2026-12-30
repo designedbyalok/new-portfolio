@@ -38,7 +38,7 @@ All four options should be tempting. Use the same kind of thing, from the same w
 - Do not lean on the same few famous names. Spread across the whole slice: no single show, person or place in more than one question in twelve.
 - One question must not give away another.
 - Vary the sentence shape: a clue riddle, a direct question, a quote, "Which came first", "Pick the odd one out", "What links", a statement to judge. Two neighbours should never start the same way.
-- Put the key clue early. A player has ten seconds to read, think and tap, so one idea per question.
+- Put the key clue early. Most questions stay open for 10 to 15 seconds to read, think and tap, so one idea per question.
 - Launch years, founders, inventors and makers are welcome in tech, business and invention topics, when people who like the subject would enjoy knowing them.
 
 ## Mix

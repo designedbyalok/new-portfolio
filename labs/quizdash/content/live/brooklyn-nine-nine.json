@@ -20,164 +20,253 @@
     "https://en.wikipedia.org/wiki/List_of_Brooklyn_Nine-Nine_episodes"
   ],
   "questions": [
-    [
-      "Who co-created Brooklyn Nine-Nine with Dan Goor?",
-      "Michael Schur",
-      "Greg Daniels",
-      "Bill Lawrence",
-      "Jason Katims"
-    ],
-    [
-      "In which year did Brooklyn Nine-Nine premiere on Fox?",
-      "2013",
-      "2011",
-      "2012",
-      "2014"
-    ],
-    [
-      "Who plays Captain Raymond Holt?",
-      "Andre Braugher",
-      "Terry Crews",
-      "Craig Robinson",
-      "Keith David"
-    ],
-    [
-      "Who plays Detective Amy Santiago?",
-      "Melissa Fumero",
-      "Stephanie Beatriz",
-      "Chelsea Peretti",
-      "Nasim Pedrad"
-    ],
-    [
-      "Who plays Detective Rosa Diaz?",
-      "Stephanie Beatriz",
-      "Melissa Fumero",
-      "Aubrey Plaza",
-      "Gina Rodriguez"
-    ],
-    [
-      "What is the name of Captain Holt's pet corgi?",
-      "Cheddar",
-      "Biscuit",
-      "Waffles",
-      "Pickles"
-    ],
-    [
-      "What food does Terry Jeffords famously love?",
-      "Yogurt",
-      "Waffles",
-      "Tacos",
-      "Doughnuts"
-    ],
-    [
-      "What annual competition takes place on October 31?",
-      "The Halloween Heist",
-      "Precinct Trivia",
-      "Badge Race",
-      "Midnight Stakeout"
-    ],
-    [
-      "Who plays Detective Charles Boyle?",
-      "Joe Lo Truglio",
-      "Dirk Blocker",
-      "Joel McKinnon Miller",
-      "Jason Mantzoukas"
-    ],
-    [
-      "Who plays civilian administrator Gina Linetti?",
-      "Chelsea Peretti",
-      "Jenny Slate",
-      "Retta",
-      "Maya Rudolph"
-    ],
-    [
-      "What is the name of the Pontiac Bandit?",
-      "Doug Judy",
-      "Adrian Pimento",
-      "Keith Pembroke",
-      "Teddy Wells"
-    ],
-    [
-      "Who plays Doug Judy, the Pontiac Bandit?",
-      "Craig Robinson",
-      "Kenan Thompson",
-      "Jay Pharoah",
-      "Hannibal Buress"
-    ],
-    [
-      "Who is the commanding officer's husband?",
-      "Kevin Cozner",
-      "Bob Annderson",
-      "Victor Santiago",
-      "CJ Stentley"
-    ],
-    [
-      "Which network picked up Brooklyn Nine-Nine after Fox?",
-      "NBC",
-      "CBS",
-      "ABC",
-      "TBS"
-    ],
-    [
-      "How many seasons did Brooklyn Nine-Nine run?",
-      "8",
-      "6",
-      "7",
-      "9"
-    ],
-    [
-      "Which veteran detectives are inseparable desk partners?",
-      "Hitchcock and Scully",
-      "Boyle and Jeffords",
-      "Peralta and Judy",
-      "Diaz and Santiago"
-    ],
-    [
-      "What is the name of Jake and Amy's son?",
-      "Mac",
-      "John",
-      "Raymond",
-      "Nikolaj"
-    ],
-    [
-      "What is the name of Charles Boyle's adopted son?",
-      "Nikolaj",
-      "Mikhail",
-      "Sergei",
-      "Mac"
-    ],
-    [
-      "What is the name of Gina Linetti's dance troupe?",
-      "Floorgasm",
-      "Nine-Nine Steps",
-      "Brooklyn Beat",
-      "Sync Squad"
-    ],
-    [
-      "Which rival captain is nicknamed The Vulture?",
-      "Keith Pembroke",
-      "Madeline Wuntch",
-      "CJ Stentley",
-      "Frank O'Sullivan"
-    ],
-    [
-      "What is Amy Santiago's favorite office supply obsession?",
-      "Binders",
-      "Staplers",
-      "Whiteboards",
-      "Label tapes"
-    ],
-    [
-      "What is Jake Peralta's signature catchphrase?",
-      "Cool, cool, cool, cool, cool",
-      "Case closed, baby",
-      "Boom goes the precinct",
-      "Time for justice"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Who co-created Brooklyn Nine-Nine with Dan Goor?",
+      "options": [
+        "Michael Schur",
+        "Greg Daniels",
+        "Bill Lawrence",
+        "Jason Katims"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In which year did Brooklyn Nine-Nine premiere on Fox?",
+      "options": [
+        "2013",
+        "2011",
+        "2012",
+        "2014"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who plays Captain Raymond Holt?",
+      "options": [
+        "Andre Braugher",
+        "Terry Crews",
+        "Craig Robinson",
+        "Keith David"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who plays Detective Amy Santiago?",
+      "options": [
+        "Melissa Fumero",
+        "Stephanie Beatriz",
+        "Chelsea Peretti",
+        "Nasim Pedrad"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who plays Detective Rosa Diaz?",
+      "options": [
+        "Stephanie Beatriz",
+        "Melissa Fumero",
+        "Aubrey Plaza",
+        "Gina Rodriguez"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Captain Holt's pet corgi?",
+      "options": [
+        "Cheddar",
+        "Biscuit",
+        "Waffles",
+        "Pickles"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What food does Terry Jeffords famously love?",
+      "options": [
+        "Yogurt",
+        "Waffles",
+        "Tacos",
+        "Doughnuts"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What annual competition takes place on October 31?",
+      "options": [
+        "The Halloween Heist",
+        "Precinct Trivia",
+        "Badge Race",
+        "Midnight Stakeout"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who plays Detective Charles Boyle?",
+      "options": [
+        "Joe Lo Truglio",
+        "Dirk Blocker",
+        "Joel McKinnon Miller",
+        "Jason Mantzoukas"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who plays civilian administrator Gina Linetti?",
+      "options": [
+        "Chelsea Peretti",
+        "Jenny Slate",
+        "Retta",
+        "Maya Rudolph"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of the Pontiac Bandit?",
+      "options": [
+        "Doug Judy",
+        "Adrian Pimento",
+        "Keith Pembroke",
+        "Teddy Wells"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who plays Doug Judy, the Pontiac Bandit?",
+      "options": [
+        "Craig Robinson",
+        "Kenan Thompson",
+        "Jay Pharoah",
+        "Hannibal Buress"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who is the commanding officer's husband?",
+      "options": [
+        "Kevin Cozner",
+        "Bob Annderson",
+        "Victor Santiago",
+        "CJ Stentley"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which network picked up Brooklyn Nine-Nine after Fox?",
+      "options": [
+        "NBC",
+        "CBS",
+        "ABC",
+        "TBS"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many seasons did Brooklyn Nine-Nine run?",
+      "options": [
+        "8",
+        "6",
+        "7",
+        "9"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which veteran detectives are inseparable desk partners?",
+      "options": [
+        "Hitchcock and Scully",
+        "Boyle and Jeffords",
+        "Peralta and Judy",
+        "Diaz and Santiago"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Jake and Amy's son?",
+      "options": [
+        "Mac",
+        "John",
+        "Raymond",
+        "Nikolaj"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Charles Boyle's adopted son?",
+      "options": [
+        "Nikolaj",
+        "Mikhail",
+        "Sergei",
+        "Mac"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Gina Linetti's dance troupe?",
+      "options": [
+        "Floorgasm",
+        "Nine-Nine Steps",
+        "Brooklyn Beat",
+        "Sync Squad"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which rival captain is nicknamed The Vulture?",
+      "options": [
+        "Keith Pembroke",
+        "Madeline Wuntch",
+        "CJ Stentley",
+        "Frank O'Sullivan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is Amy Santiago's favorite office supply obsession?",
+      "options": [
+        "Binders",
+        "Staplers",
+        "Whiteboards",
+        "Label tapes"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is Jake Peralta's signature catchphrase?",
+      "options": [
+        "Cool, cool, cool, cool, cool",
+        "Case closed, baby",
+        "Boom goes the precinct",
+        "Time for justice"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "truefalse",
       "prompt": "Captain Raymond Holt's dog Cheddar is a German Shepherd.",
-      "answer": false
+      "answer": false,
+      "level": "easy"
     },
     {
       "kind": "choice",

@@ -102,7 +102,8 @@ describe('party rooms', () => {
     expect(a.state.locked).toEqual([false, false, true])
     expect(a.state.question.key).toBeUndefined()
     expect(a.state.results).toEqual([])
-    step(1500)
+    // Into the second tenth of the question's clock.
+    step(a.state.question.clock * .15)
     await answer(a)
     await answer(b, false)
     expect(a.state.phase).toBe('reveal')

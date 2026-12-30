@@ -26,8 +26,10 @@ export interface Question {
   tolerance?: number
   /** order: what the first and last positions mean, such as Closest and Farthest. */
   labels?: [string, string]
-  /** easy, medium, or hard. Set from the wording when the deck is built. */
+  /** easy, medium, or hard, as rated in the pack. Wording decides only for an entry with no level. */
   difficulty: Difficulty
+  /** Seconds on the clock, when the pack sets them for this question. Otherwise the time bands decide. */
+  seconds?: number
 }
 
 /** A player's answer. Which field is set depends on the question kind. */
@@ -35,6 +37,11 @@ export type Pick = { choice?: number, value?: number, order?: number[], time: nu
 
 /** A pack entry, as written in content/live and stored in questions.body. */
 export function normalize(topic: string, row: Entry | any): Question {
+  const q = read(topic, row)
+  if (!Array.isArray(row) && row.seconds != null) q.seconds = row.seconds
+  return q
+}
+function read(topic: string, row: Entry | any): Question {
   if (Array.isArray(row)) {
     const [prompt, ...options] = row
     return { topic, kind: 'choice', prompt, options, difficulty: rateDifficulty(prompt, options[0] ?? '') }
@@ -95,8 +102,38 @@ export function seenHashes(raw: unknown): string[] {
   return raw.slice(0, MAX_SEEN).filter(item => typeof item === 'string' && /^[0-9a-z]{1,8}$/.test(item))
 }
 
-/** A question as played: options shown in random order, with the key for scoring. */
-export function deal(q: Question) {
+/** The clock of decks dealt before each question had its own, and the shortest one. */
+export const QUESTION_MS = 10000
+export const LONGEST_MS = 35000
+/** Words a player reads before answering: the prompt and the options shown. True and False are not counted. */
+export const readingWords = (q: { kind: Kind, prompt: string, options: string[] }) =>
+  [q.prompt, ...q.kind === 'truefalse' ? [] : q.options].join(' ').split(/\s+/).filter(Boolean).length
+/**
+ * Seconds a question stays open, by how much there is to read and how hard it is.
+ * Each row covers reading its longest question at three words a second, then 5, 6 or 8 seconds to think.
+ */
+export const TIME_BANDS: { name: string, words: number, seconds: Record<Difficulty, number> }[] = [
+  { name: 'short', words: 15, seconds: { easy: 10, medium: 11, hard: 13 } },
+  { name: 'medium', words: 25, seconds: { easy: 13, medium: 14, hard: 16 } },
+  { name: 'long', words: 40, seconds: { easy: 18, medium: 19, hard: 21 } },
+  { name: 'very long', words: 60, seconds: { easy: 25, medium: 26, hard: 28 } },
+  { name: 'longest', words: Infinity, seconds: { easy: 30, medium: 31, hard: 33 } }
+]
+/** Seconds added for what the player has to do besides read: drag a slider, tap items in order, study a picture. */
+export const EXTRA_SECONDS = { estimate: 3, order: 5, picture: 2 }
+export const timeBand = (words: number) => TIME_BANDS.find(band => words <= band.words)!
+
+/** How long a question stays open, in ms. A pack entry can set its own `seconds`. */
+export function clockFor(q: { kind: Kind, prompt: string, options: string[], difficulty: Difficulty, image?: string, seconds?: number }): number {
+  const seconds = q.seconds ?? timeBand(readingWords(q)).seconds[q.difficulty] +
+    (q.kind === 'estimate' ? EXTRA_SECONDS.estimate : q.kind === 'order' ? EXTRA_SECONDS.order : 0) + (q.image ? EXTRA_SECONDS.picture : 0)
+  return Math.min(LONGEST_MS, Math.max(QUESTION_MS, seconds * 1000))
+}
+export const clockOf = (q: { clock?: number }) => q.clock ?? QUESTION_MS
+
+/** A question as played: options shown in random order, with the key for scoring and its clock. */
+export function deal(question: Question) {
+  const q: Question & { clock?: number } = { ...question, clock: clockFor(question) }
   switch (q.kind) {
     case 'choice': {
       const options = shuffled(q.options)
@@ -117,7 +154,7 @@ export type Dealt = ReturnType<typeof deal>
 /** What a player sees: never the answer. */
 export function visible(q: Dealt) {
   const {topic, kind, prompt, options, image, alt, min, max, step, unit, labels} = q
-  return {topic, kind, prompt, options, image, alt, min, max, step, unit, labels}
+  return {topic, kind, prompt, options, image, alt, min, max, step, unit, labels, clock: clockOf(q)}
 }
 
 /** Checks a submitted answer has the right shape for its question, or returns null. */
@@ -151,11 +188,11 @@ export function isCorrect(q: Dealt, p: Pick): boolean {
 }
 
 /**
- * Points for one answer: 20 within the first second, one less for each second after, 11 at the least.
+ * Points for one answer: 20 in the first tenth of the question's clock, one less for each tenth after, 11 at the least.
  * The last question counts double. A wrong or missing answer is 0.
  */
 export function points(q: Dealt, p: Pick, last: boolean): number {
-  return isCorrect(q, p) ? Math.max(11, 20 - Math.floor(p!.time / 1000)) * (last ? 2 : 1) : 0
+  return isCorrect(q, p) ? Math.max(11, 20 - Math.floor(p!.time * 10 / clockOf(q))) * (last ? 2 : 1) : 0
 }
 /** The most a match of this length can score. */
 export const maxPoints = (size: number) => 20 * (size + 1)

@@ -25,383 +25,591 @@
     "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/religion-faith"
   ],
   "questions": [
-    [
-      "Which of these musicians played in Metallica before founding Megadeth?",
-      "Dave Mustaine",
-      "Kurt Cobain",
-      "Joey Belladonna",
-      "Dave Lombardo"
-    ],
-    [
-      "Who is the lead singer of Green Day?",
-      "Billie Joe Armstrong",
-      "Mike Dirnt",
-      "Sean Hughes",
-      "Tré Cool"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Which of these musicians played in Metallica before founding Megadeth?",
+      "options": [
+        "Dave Mustaine",
+        "Kurt Cobain",
+        "Joey Belladonna",
+        "Dave Lombardo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who is the lead singer of Green Day?",
+      "options": [
+        "Billie Joe Armstrong",
+        "Mike Dirnt",
+        "Sean Hughes",
+        "Tré Cool"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "truefalse",
       "prompt": "Lead Singer Rivers Cuomo of American rock band Weezer attended Harvard.",
-      "answer": true
+      "answer": true,
+      "level": "medium"
     },
-    [
-      "The 'In the Flesh' tour was used in support of what Pink Floyd album?",
-      "Animals",
-      "The Wall",
-      "Wish You Were Here",
-      "The Final Cut"
-    ],
-    [
-      "Who is the Pink Floyd song \"Shine On You Crazy Diamond\" written about?",
-      "Syd Barrett",
-      "John Lennon",
-      "David Gilmour",
-      "Floyd"
-    ],
-    [
-      "Who was the lead singer and frontman of rock band R.E.M?",
-      "Michael Stipe",
-      "Chris Martin",
-      "Thom Yorke",
-      "George Michael"
-    ],
-    [
-      "Which one of these Pink Floyd albums were also a movie?",
-      "The Wall",
-      "The Dark Side of the Moon",
-      "Wish You Were Here",
-      "Animals"
-    ],
-    [
-      "Which popular rock band has a one-armed drummer?",
-      "Def Leppard",
-      "The Beatles",
-      "Lynyrd Skynyrd",
-      "Foreigner"
-    ],
-    [
-      "Who is the vocalist and frontman of rock band \"Guns N' Roses\"?",
-      "Axl Rose",
-      "Kurt Cobain",
-      "Slash",
-      "Bono"
-    ],
-    [
-      "Which country does the power metal band \"Sabaton\" originate from?",
-      "Sweden",
-      "Germany",
-      "United States",
-      "Finland"
-    ],
-    [
-      "Who is the founder and leader of industrial rock band, 'Nine Inch Nails'?",
-      "Trent Reznor",
-      "Marilyn Manson",
-      "Robin Finck",
-      "Josh Homme"
-    ],
-    [
-      "Which of the following is not a studio album by the band Pink Floyd?",
-      "Moving Pictures",
-      "The Dark Side of the Moon",
-      "Wish You Were Here",
-      "Animals"
-    ],
-    [
-      "What's the most common time signature for rock songs?",
-      "4/4",
-      "1/2",
-      "8/12",
-      "2/4"
-    ],
-    [
-      "Chino Moreno is the lead singer of which alternative metal band?",
-      "Deftones",
-      "Tool",
-      "Korn",
-      "Type O Negative"
-    ],
-    [
-      "Which of these songs is not on the \"untitled\" album by Led Zeppelin?",
-      "Celebration Day",
-      "Stairway to Heaven",
-      "Black Dog",
-      "Rock and Roll"
-    ],
-    [
-      "Which of these is not a single by Pink Floyd guitarist, David Gilmour?",
-      "Sunset Strip",
-      "Rattle That Lock",
-      "Blue Light",
-      "Arnold Layne"
-    ],
-    [
-      "Saul Hudson (Slash) of the band Guns N' Roses is known for playing what type of guitar?",
-      "Les Paul Standard",
-      "Fender Stratocaster",
-      "LsL Mongrel",
-      "Gretsch Falcon"
-    ],
-    [
-      "Which of these songs from American Idiot: The Musical was a previously unreleased Green Day song?",
-      "When It's Time",
-      "Are We The Waiting",
-      "Before The Lobotomy",
-      "Favorite Son"
-    ],
-    [
-      "What was the name of the rock band that Nobuo Uematsu formed that played songs from various Final Fantasy games?",
-      "The Black Mages",
-      "The Final Fantasies",
-      "The Espers",
-      "The Rock Summoners"
-    ],
-    [
-      "In the metal band Slipknot, there are 9 members, which member labelled themselves number 6?",
-      "Shawn Crahan (Clown)",
-      "Sid Wilson",
-      "Cory Taylor",
-      "Mick Thomson"
-    ],
-    [
-      "Who recorded Imagine, the #77album on Rolling Stones list of the top 500 albums?",
-      "John Lennon",
-      "Elvis Costello",
-      "Elvis Presley",
-      "Chuck Berry"
-    ],
-    [
-      "In 1970, British progressive rock keyboard player, Rick Wakeman, joined which group?",
-      "The Strawbs",
-      "Steely Dan",
-      "Mother Earth",
-      "Yes"
-    ],
-    [
-      "What year did David Gilmour join Pink Floyd?",
-      "1968",
-      "1967",
-      "1971",
-      "1972"
-    ],
-    [
-      "The song Lady Jane was featured on what 1966 album by The Rolling Stones?",
-      "Aftermath",
-      "Goats Head Soup",
-      "Emotional Rescue",
-      "Flowers"
-    ],
-    [
-      "Who was legendary vocalist of jazz-rock band Blood, Sweat Tears?",
-      "David Clayton-Thomas",
-      "Jerry Fisher",
-      "Peter Cetera",
-      "Larry Willis"
-    ],
-    [
-      "Where did Black Sabbath take their name from?",
-      "a Boris Karloff film",
-      "a church in their native town",
-      "a book by Tony Iommis father",
-      "graffiti on a tombstone"
-    ],
-    [
-      "What Black Sabbath members right hand was damaged as a result of an industrial accident?",
-      "Tony Iommi",
-      "Geezer Butler",
-      "Ozzy Osbourne",
-      "Bill Ward"
-    ],
-    [
-      "In 1968, Toni Iommi briefly left Black Sabbath to play in this band.",
-      "Jethro Tull",
-      "Deep Purple",
-      "Led Zeppelin",
-      "Rolling Stones"
-    ],
-    [
-      "Which of these singers never recorded albums with Black Sabbath in the period 1968-2008?",
-      "Joe Lynn Turner",
-      "Tony Martin",
-      "Ronnie James Dio",
-      "Ian Gillan"
-    ],
-    [
-      "What is the name of the Oxfordshire town, where the members of Radiohead met for the first time?",
-      "Abingdon",
-      "Burford",
-      "Woodstock",
-      "Banbury"
-    ],
-    [
-      "Before they called themselves Radiohead, they were named after this day of the week on which they usually rehearsed.",
-      "Friday",
-      "Thursday",
-      "Monday",
-      "Sunday"
-    ],
-    [
-      "Which of these Radiohead songs, featured on Pablo Honey is covered by performer Richard Cheese?",
-      "Creep",
-      "You",
-      "Prove Yourself",
-      "How do you"
-    ],
-    [
-      "Which is the first Radiohead album to reach the number one position on the UK chart?",
-      "OK Computer",
-      "Kid A",
-      "The Bends",
-      "Pablo Honey"
-    ],
-    [
-      "Which of these Radiohead songs from OK Computer is featured in the movie William Shakespeares Romeo+Juliet?",
-      "Exit Music (For a Film)",
-      "Karma Police",
-      "Airbag",
-      "Paranoid Android"
-    ],
-    [
-      "Which of these great guitarists did not play for The Yardbirds, the band that became Led Zeppelin?",
-      "Brian May",
-      "Eric Clapton",
-      "Jimmy Page",
-      "Jeff Beck"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "The 'In the Flesh' tour was used in support of what Pink Floyd album?",
+      "options": [
+        "Animals",
+        "The Wall",
+        "Wish You Were Here",
+        "The Final Cut"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who is the Pink Floyd song \"Shine On You Crazy Diamond\" written about?",
+      "options": [
+        "Syd Barrett",
+        "John Lennon",
+        "David Gilmour",
+        "Floyd"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who was the lead singer and frontman of rock band R.E.M?",
+      "options": [
+        "Michael Stipe",
+        "Chris Martin",
+        "Thom Yorke",
+        "George Michael"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which one of these Pink Floyd albums were also a movie?",
+      "options": [
+        "The Wall",
+        "The Dark Side of the Moon",
+        "Wish You Were Here",
+        "Animals"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which popular rock band has a one-armed drummer?",
+      "options": [
+        "Def Leppard",
+        "The Beatles",
+        "Lynyrd Skynyrd",
+        "Foreigner"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who is the vocalist and frontman of rock band \"Guns N' Roses\"?",
+      "options": [
+        "Axl Rose",
+        "Kurt Cobain",
+        "Slash",
+        "Bono"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country does the power metal band \"Sabaton\" originate from?",
+      "options": [
+        "Sweden",
+        "Germany",
+        "United States",
+        "Finland"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who is the founder and leader of industrial rock band, 'Nine Inch Nails'?",
+      "options": [
+        "Trent Reznor",
+        "Marilyn Manson",
+        "Robin Finck",
+        "Josh Homme"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of the following is not a studio album by the band Pink Floyd?",
+      "options": [
+        "Moving Pictures",
+        "The Dark Side of the Moon",
+        "Wish You Were Here",
+        "Animals"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What's the most common time signature for rock songs?",
+      "options": [
+        "4/4",
+        "1/2",
+        "8/12",
+        "2/4"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Chino Moreno is the lead singer of which alternative metal band?",
+      "options": [
+        "Deftones",
+        "Tool",
+        "Korn",
+        "Type O Negative"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these songs is not on the \"untitled\" album by Led Zeppelin?",
+      "options": [
+        "Celebration Day",
+        "Stairway to Heaven",
+        "Black Dog",
+        "Rock and Roll"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these is not a single by Pink Floyd guitarist, David Gilmour?",
+      "options": [
+        "Sunset Strip",
+        "Rattle That Lock",
+        "Blue Light",
+        "Arnold Layne"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Saul Hudson (Slash) of the band Guns N' Roses is known for playing what type of guitar?",
+      "options": [
+        "Les Paul Standard",
+        "Fender Stratocaster",
+        "LsL Mongrel",
+        "Gretsch Falcon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these songs from American Idiot: The Musical was a previously unreleased Green Day song?",
+      "options": [
+        "When It's Time",
+        "Are We The Waiting",
+        "Before The Lobotomy",
+        "Favorite Son"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was the name of the rock band that Nobuo Uematsu formed that played songs from various Final Fantasy games?",
+      "options": [
+        "The Black Mages",
+        "The Final Fantasies",
+        "The Espers",
+        "The Rock Summoners"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the metal band Slipknot, there are 9 members, which member labelled themselves number 6?",
+      "options": [
+        "Shawn Crahan (Clown)",
+        "Sid Wilson",
+        "Cory Taylor",
+        "Mick Thomson"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who recorded Imagine, the #77album on Rolling Stones list of the top 500 albums?",
+      "options": [
+        "John Lennon",
+        "Elvis Costello",
+        "Elvis Presley",
+        "Chuck Berry"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 1970, British progressive rock keyboard player, Rick Wakeman, joined which group?",
+      "options": [
+        "The Strawbs",
+        "Steely Dan",
+        "Mother Earth",
+        "Yes"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What year did David Gilmour join Pink Floyd?",
+      "options": [
+        "1968",
+        "1967",
+        "1971",
+        "1972"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The song Lady Jane was featured on what 1966 album by The Rolling Stones?",
+      "options": [
+        "Aftermath",
+        "Goats Head Soup",
+        "Emotional Rescue",
+        "Flowers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who was legendary vocalist of jazz-rock band Blood, Sweat Tears?",
+      "options": [
+        "David Clayton-Thomas",
+        "Jerry Fisher",
+        "Peter Cetera",
+        "Larry Willis"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Where did Black Sabbath take their name from?",
+      "options": [
+        "a Boris Karloff film",
+        "a church in their native town",
+        "a book by Tony Iommis father",
+        "graffiti on a tombstone"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What Black Sabbath members right hand was damaged as a result of an industrial accident?",
+      "options": [
+        "Tony Iommi",
+        "Geezer Butler",
+        "Ozzy Osbourne",
+        "Bill Ward"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 1968, Toni Iommi briefly left Black Sabbath to play in this band.",
+      "options": [
+        "Jethro Tull",
+        "Deep Purple",
+        "Led Zeppelin",
+        "Rolling Stones"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these singers never recorded albums with Black Sabbath in the period 1968-2008?",
+      "options": [
+        "Joe Lynn Turner",
+        "Tony Martin",
+        "Ronnie James Dio",
+        "Ian Gillan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of the Oxfordshire town, where the members of Radiohead met for the first time?",
+      "options": [
+        "Abingdon",
+        "Burford",
+        "Woodstock",
+        "Banbury"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Before they called themselves Radiohead, they were named after this day of the week on which they usually rehearsed.",
+      "options": [
+        "Friday",
+        "Thursday",
+        "Monday",
+        "Sunday"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these Radiohead songs, featured on Pablo Honey is covered by performer Richard Cheese?",
+      "options": [
+        "Creep",
+        "You",
+        "Prove Yourself",
+        "How do you"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which is the first Radiohead album to reach the number one position on the UK chart?",
+      "options": [
+        "OK Computer",
+        "Kid A",
+        "The Bends",
+        "Pablo Honey"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these Radiohead songs from OK Computer is featured in the movie William Shakespeares Romeo+Juliet?",
+      "options": [
+        "Exit Music (For a Film)",
+        "Karma Police",
+        "Airbag",
+        "Paranoid Android"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these great guitarists did not play for The Yardbirds, the band that became Led Zeppelin?",
+      "options": [
+        "Brian May",
+        "Eric Clapton",
+        "Jimmy Page",
+        "Jeff Beck"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "truefalse",
       "prompt": "The movie Almost Famous was loosely based on Cameron Crowes adventures as a teenage journalist touring with Led Zeppelin.",
-      "answer": true
+      "answer": true,
+      "level": "medium"
     },
-    [
-      "Who came up with the name Led Zeppelin?",
-      "Keith Moon",
-      "Jimi Hendrix",
-      "Paul McCartney",
-      "Jimmy Page"
-    ],
-    [
-      "Who managed rock band Led Zeppelin?",
-      "Peter Grant",
-      "Pete Townsend",
-      "Don Kirschner",
-      "Jimmy Page"
-    ],
-    [
-      "Which artist was not ever a member of Led Zeppelin?",
-      "Roger Daltry",
-      "Robert Plant",
-      "John Bonham",
-      "John Paul Jones"
-    ],
-    [
-      "What the real name of John Paul Jones of Led Zeppelin?",
-      "John Baldwin",
-      "John Entwhistle",
-      "Peter Paul Jones",
-      "John Bonham"
-    ],
-    [
-      "Born Stephen Tallarico on March 26, 1948, Steven Tyler is the frontman for the Bad Boys of Boston, Aerosmith. Where was Steven born?",
-      "Yonkers, NY",
-      "Concord, NH",
-      "Boston, MA",
-      "Foxboro, MA"
-    ],
-    [
-      "Monkey on my Back is a song from this Aerosmith album that won Grammys and MTV Music Awards.",
-      "Pump",
-      "Nine Lives",
-      "Permanent Vacation",
-      "Get a Grip"
-    ],
-    [
-      "Which member of Aerosmith recorded the solo album titled, Let the Music Do the Talking?",
-      "Joe Perry",
-      "Brad Whitford",
-      "Steven Tyler",
-      "Tom Hamilton"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Who came up with the name Led Zeppelin?",
+      "options": [
+        "Keith Moon",
+        "Jimi Hendrix",
+        "Paul McCartney",
+        "Jimmy Page"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who managed rock band Led Zeppelin?",
+      "options": [
+        "Peter Grant",
+        "Pete Townsend",
+        "Don Kirschner",
+        "Jimmy Page"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which artist was not ever a member of Led Zeppelin?",
+      "options": [
+        "Roger Daltry",
+        "Robert Plant",
+        "John Bonham",
+        "John Paul Jones"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What the real name of John Paul Jones of Led Zeppelin?",
+      "options": [
+        "John Baldwin",
+        "John Entwhistle",
+        "Peter Paul Jones",
+        "John Bonham"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Born Stephen Tallarico on March 26, 1948, Steven Tyler is the frontman for the Bad Boys of Boston, Aerosmith. Where was Steven born?",
+      "options": [
+        "Yonkers, NY",
+        "Concord, NH",
+        "Boston, MA",
+        "Foxboro, MA"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Monkey on my Back is a song from this Aerosmith album that won Grammys and MTV Music Awards.",
+      "options": [
+        "Pump",
+        "Nine Lives",
+        "Permanent Vacation",
+        "Get a Grip"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which member of Aerosmith recorded the solo album titled, Let the Music Do the Talking?",
+      "options": [
+        "Joe Perry",
+        "Brad Whitford",
+        "Steven Tyler",
+        "Tom Hamilton"
+      ],
+      "level": "medium"
+    },
     {
       "kind": "truefalse",
       "prompt": "Pink is a song by Guns N Roses.",
-      "answer": false
+      "answer": false,
+      "level": "easy"
     },
-    [
-      "What is the title of a 1973 song by The Rolling Stones?",
-      "Silver Train",
-      "Silver Boat",
-      "Silver Car",
-      "Silver Ride"
-    ],
-    [
-      "What Rolling Stones member made a cameo appearance in the 2007 movie Pirates of the Caribbean: At Worlds End?",
-      "Keith Richards",
-      "Charlie Watts",
-      "Mick Jagger",
-      "Bill Wyman"
-    ],
-    [
-      "In 2003, Kelly Osbourne recorded a duet with her father, Ozzy Osbourne, which Black Sabbath song?",
-      "Changes",
-      "Papa Dont Preach",
-      "One Word",
-      "Shut up"
-    ],
-    [
-      "How did Nirvana vocalist Kurt Cobain end his life on April 5, 1994?",
-      "He shot himself.",
-      "He poisoned himself.",
-      "He jumped from a building.",
-      "He hanged himself."
-    ],
-    [
-      "What year were the English rock band Rolling Stones formed?",
-      "1962",
-      "1958",
-      "1955",
-      "1964"
-    ],
-    [
-      "Which ex-Rolling Stones band member died in 1969?",
-      "Brian Jones",
-      "Charlie Watts",
-      "Country Joe McDonald",
-      "Mick Taylor"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "What is the title of a 1973 song by The Rolling Stones?",
+      "options": [
+        "Silver Train",
+        "Silver Boat",
+        "Silver Car",
+        "Silver Ride"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What Rolling Stones member made a cameo appearance in the 2007 movie Pirates of the Caribbean: At Worlds End?",
+      "options": [
+        "Keith Richards",
+        "Charlie Watts",
+        "Mick Jagger",
+        "Bill Wyman"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 2003, Kelly Osbourne recorded a duet with her father, Ozzy Osbourne, which Black Sabbath song?",
+      "options": [
+        "Changes",
+        "Papa Dont Preach",
+        "One Word",
+        "Shut up"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How did Nirvana vocalist Kurt Cobain end his life on April 5, 1994?",
+      "options": [
+        "He shot himself.",
+        "He poisoned himself.",
+        "He jumped from a building.",
+        "He hanged himself."
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What year were the English rock band Rolling Stones formed?",
+      "options": [
+        "1962",
+        "1958",
+        "1955",
+        "1964"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which ex-Rolling Stones band member died in 1969?",
+      "options": [
+        "Brian Jones",
+        "Charlie Watts",
+        "Country Joe McDonald",
+        "Mick Taylor"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "truefalse",
       "prompt": "The Rolling Stones A Bigger Bang Tour began on August 21, 2005.",
-      "answer": true
+      "answer": true,
+      "level": "hard"
     },
-    [
-      "Who officially replaced Rolling Stones member Mick Taylor in 1976?",
-      "Ron Wood",
-      "Ed Wood",
-      "Wilbur Wood",
-      "Roy Wood"
-    ],
-    [
-      "Which Rolling Stones band members real name is William Perks?",
-      "Bill Wyman",
-      "Keith Richards",
-      "Ron Wood",
-      "Charlie Watts"
-    ],
-    [
-      "In 1994, The Rolling Stones won their first Grammy award for Best Rock Album. What was the name of that album?",
-      "Voodoo Lounge",
-      "Metamorphosis",
-      "Dirty Work",
-      "Stripped"
-    ],
-    [
-      "This Coptic Orthodox monastery is located in an oasis in the Eastern Desert of Egypt.",
-      "St. Anthony Monastery",
-      "St. George Monastery",
-      "St. Bishoy Monastery",
-      "St. Mina Monastery"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Who officially replaced Rolling Stones member Mick Taylor in 1976?",
+      "options": [
+        "Ron Wood",
+        "Ed Wood",
+        "Wilbur Wood",
+        "Roy Wood"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Rolling Stones band members real name is William Perks?",
+      "options": [
+        "Bill Wyman",
+        "Keith Richards",
+        "Ron Wood",
+        "Charlie Watts"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 1994, The Rolling Stones won their first Grammy award for Best Rock Album. What was the name of that album?",
+      "options": [
+        "Voodoo Lounge",
+        "Metamorphosis",
+        "Dirty Work",
+        "Stripped"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "This Coptic Orthodox monastery is located in an oasis in the Eastern Desert of Egypt.",
+      "options": [
+        "St. Anthony Monastery",
+        "St. George Monastery",
+        "St. Bishoy Monastery",
+        "St. Mina Monastery"
+      ],
+      "level": "hard"
+    },
     {
       "kind": "choice",
       "prompt": "A baby swims underwater towards a dollar bill. Which album cover?",

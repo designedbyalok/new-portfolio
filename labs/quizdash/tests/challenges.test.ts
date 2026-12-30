@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { Challenges, QUESTION_MS, GRACE_MS, TTL_MS, DAILY_CREATES, winner, route } from '../src/challenges'
+import { Challenges, GRACE_MS, TTL_MS, DAILY_CREATES, winner, route } from '../src/challenges'
 import { sqlite } from '../src/sqlite'
 import { questionHash } from '../src/questions'
 import { bank } from './bank'
@@ -14,7 +14,7 @@ function setup() {
       const q = await ch.next(device, id)
       if (q.done) return
       const p = pick(q.turn)
-      if (!p) { step(QUESTION_MS + 1); continue }
+      if (!p) { step(q.question!.clock + 1); continue }
       step(p[1])
       const r = await ch.answer(device, id, { turn: q.turn, choice: p[0] })
       if (r.done) return
@@ -62,9 +62,10 @@ test('friend challenge: both play the same questions later, then see a scored co
   const done = await ch.summary('lin', id)
   expect(done.status).toBe('done')
   const lin = done.players.find((p: any) => p.seat === 1)
-  // 1.2 s is 19 points, and the last question counts double.
-  expect(lin.score).toBe(19 * 6)
-  expect(done.rounds.map((r: any) => r.points[1])).toEqual([19, 19, 19, 19, 38])
+  // 1.2 s is within the second tenth of a ten-second clock and the first of a longer one. The last question counts double.
+  const points = done.rounds.map((r: any, i: number) => (r.clock > 12000 ? 20 : 19) * (i === 4 ? 2 : 1))
+  expect(done.rounds.map((r: any) => r.points[1])).toEqual(points)
+  expect(lin.score).toBe(points.reduce((n: number, p: number) => n + p, 0))
   expect(lin.correct).toBe(5)
   expect(done.rounds.every((r: any) => r.winner === 1 && r.picks[0] && r.picks[1])).toBe(true)
 })
@@ -76,19 +77,19 @@ test('timing: open questions resend with time left, late answers in grace count,
   step(4000)
   const again = await ch.next('ada', id)
   expect(again.turn).toBe(0)
-  expect(again.left).toBe(QUESTION_MS - 4000)
+  const clock = q0.question!.clock
+  expect(q0.left).toBe(clock)
+  expect(again.left).toBe(clock - 4000)
   expect(again.question).toEqual(q0.question)
-  step(QUESTION_MS - 4000 + GRACE_MS - 1)
+  step(clock - 4000 + GRACE_MS - 1)
   const late = await ch.answer('ada', id, { turn: 0, choice: 1 })
-  expect(late.time).toBe(QUESTION_MS)
-  await ch.next('ada', id)
-  step(QUESTION_MS + GRACE_MS + 1)
+  expect(late.time).toBe(clock)
+  step((await ch.next('ada', id)).left! + GRACE_MS + 1)
   const tooLate = await ch.answer('ada', id, { turn: 1, choice: 1 })
   expect(tooLate.time).toBeNull()
   expect(tooLate.correct).toBe(false)
   // Skipping ahead records a timeout and moves on.
-  await ch.next('ada', id)
-  step(QUESTION_MS)
+  step((await ch.next('ada', id)).left!)
   expect((await ch.next('ada', id)).turn).toBe(3)
   await expect(ch.answer('ada', id, { turn: 2, choice: 0 })).rejects.toThrow('no longer open')
 })

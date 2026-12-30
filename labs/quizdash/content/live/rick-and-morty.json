@@ -20,169 +20,259 @@
     "https://en.wikipedia.org/wiki/List_of_Rick_and_Morty_episodes"
   ],
   "questions": [
-    [
-      "Who co-created Rick and Morty with Justin Roiland?",
-      "Dan Harmon",
-      "Matt Groening",
-      "Seth MacFarlane",
-      "Alex Hirsch"
-    ],
-    [
-      "In which year did Rick and Morty officially premiere?",
-      "2013",
-      "2011",
-      "2012",
-      "2014"
-    ],
-    [
-      "What is Beth Smith's profession?",
-      "Equine surgeon",
-      "Pediatrician",
-      "Marine biologist",
-      "Robotics engineer"
-    ],
-    [
-      "What is the name of Morty's older sister?",
-      "Summer",
-      "Jessica",
-      "Tammy",
-      "Annie"
-    ],
-    [
-      "What is the name of Morty's father?",
-      "Jerry",
-      "Rick",
-      "Brad",
-      "Gene"
-    ],
-    [
-      "What blue creatures appear from a box to do one task?",
-      "Mr. Meeseeks",
-      "Gazorpazorps",
-      "Plumbuses",
-      "Cromulons"
-    ],
-    [
-      "Who is Rick's stoic hawk-like intergalactic best friend?",
-      "Birdperson",
-      "Squanchy",
-      "Gearhead",
-      "Mr. Poopybutthole"
-    ],
-    [
-      "What is Birdperson transformed into after being rebuilt?",
-      "Phoenixperson",
-      "Cyberhawk",
-      "Ironwing",
-      "MechaBird"
-    ],
-    [
-      "What metropolis is governed by alternate Ricks and Mortys?",
-      "The Citadel",
-      "The Nexus",
-      "The Spire",
-      "The Hub"
-    ],
-    [
-      "What phrase does Rick shout as a joke catchphrase?",
-      "Wubba Lubba Dub-Dub",
-      "Time to get squanchy",
-      "Portal power activate",
-      "Science never sleeps"
-    ],
-    [
-      "Into what vegetable does Rick turn himself in season three?",
-      "A pickle",
-      "A carrot",
-      "A potato",
-      "A cucumber"
-    ],
-    [
-      "What song do Rick and Morty perform for the Cromulons?",
-      "Get Schwifty",
-      "Head Bent Over",
-      "Human Music",
-      "Moonmen"
-    ],
-    [
-      "What is the name of Morty's high school?",
-      "Harry Herpson High",
-      "James Madison High",
-      "Hill Valley High",
-      "Springfield High"
-    ],
-    [
-      "What is Rick's favorite discontinued McDonald's sauce?",
-      "Szechuan sauce",
-      "Sweet and sour",
-      "Honey mustard",
-      "Chipotle mayo"
-    ],
-    [
-      "What is the name of Rick's sentient cat-like friend?",
-      "Squanchy",
-      "Snuffles",
-      "Scary Terry",
-      "Krombopulos Michael"
-    ],
-    [
-      "What name does the Smith family dog demand to be called?",
-      "Snowball",
-      "Buster",
-      "Muffin",
-      "Rex"
-    ],
-    [
-      "What is the name of Morty's longtime school crush?",
-      "Jessica",
-      "Summer",
-      "Tricia",
-      "Tammy"
-    ],
-    [
-      "What is the name of the cursed antique shop run by the Devil?",
-      "Needful Things",
-      "Gazorpazorp Goods",
-      "Portal Pawn",
-      "Rick's Emporium"
-    ],
-    [
-      "What household item gets a tutorial on Interdimensional Cable?",
-      "A plumbus",
-      "A microverse",
-      "A portal gun",
-      "A butter robot"
-    ],
-    [
-      "What is the sole purpose of the small robot at breakfast?",
-      "Pass butter",
-      "Pour coffee",
-      "Toast bread",
-      "Check email"
-    ],
-    [
-      "What alien name is Rick's surname?",
-      "Sanchez",
-      "Smith",
-      "Gomez",
-      "Martinez"
-    ],
-    [
-      "Which season three episode centers on Evil Morty's win?",
-      "The Ricklantis Mixup",
-      "Pickle Rick",
-      "Total Rickall",
-      "Close Rick-counters"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Who co-created Rick and Morty with Justin Roiland?",
+      "options": [
+        "Dan Harmon",
+        "Matt Groening",
+        "Seth MacFarlane",
+        "Alex Hirsch"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In which year did Rick and Morty officially premiere?",
+      "options": [
+        "2013",
+        "2011",
+        "2012",
+        "2014"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is Beth Smith's profession?",
+      "options": [
+        "Equine surgeon",
+        "Pediatrician",
+        "Marine biologist",
+        "Robotics engineer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Morty's older sister?",
+      "options": [
+        "Summer",
+        "Jessica",
+        "Tammy",
+        "Annie"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Morty's father?",
+      "options": [
+        "Jerry",
+        "Rick",
+        "Brad",
+        "Gene"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What blue creatures appear from a box to do one task?",
+      "options": [
+        "Mr. Meeseeks",
+        "Gazorpazorps",
+        "Plumbuses",
+        "Cromulons"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who is Rick's stoic hawk-like intergalactic best friend?",
+      "options": [
+        "Birdperson",
+        "Squanchy",
+        "Gearhead",
+        "Mr. Poopybutthole"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is Birdperson transformed into after being rebuilt?",
+      "options": [
+        "Phoenixperson",
+        "Cyberhawk",
+        "Ironwing",
+        "MechaBird"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What metropolis is governed by alternate Ricks and Mortys?",
+      "options": [
+        "The Citadel",
+        "The Nexus",
+        "The Spire",
+        "The Hub"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What phrase does Rick shout as a joke catchphrase?",
+      "options": [
+        "Wubba Lubba Dub-Dub",
+        "Time to get squanchy",
+        "Portal power activate",
+        "Science never sleeps"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Into what vegetable does Rick turn himself in season three?",
+      "options": [
+        "A pickle",
+        "A carrot",
+        "A potato",
+        "A cucumber"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What song do Rick and Morty perform for the Cromulons?",
+      "options": [
+        "Get Schwifty",
+        "Head Bent Over",
+        "Human Music",
+        "Moonmen"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Morty's high school?",
+      "options": [
+        "Harry Herpson High",
+        "James Madison High",
+        "Hill Valley High",
+        "Springfield High"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is Rick's favorite discontinued McDonald's sauce?",
+      "options": [
+        "Szechuan sauce",
+        "Sweet and sour",
+        "Honey mustard",
+        "Chipotle mayo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Rick's sentient cat-like friend?",
+      "options": [
+        "Squanchy",
+        "Snuffles",
+        "Scary Terry",
+        "Krombopulos Michael"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What name does the Smith family dog demand to be called?",
+      "options": [
+        "Snowball",
+        "Buster",
+        "Muffin",
+        "Rex"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Morty's longtime school crush?",
+      "options": [
+        "Jessica",
+        "Summer",
+        "Tricia",
+        "Tammy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of the cursed antique shop run by the Devil?",
+      "options": [
+        "Needful Things",
+        "Gazorpazorp Goods",
+        "Portal Pawn",
+        "Rick's Emporium"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What household item gets a tutorial on Interdimensional Cable?",
+      "options": [
+        "A plumbus",
+        "A microverse",
+        "A portal gun",
+        "A butter robot"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the sole purpose of the small robot at breakfast?",
+      "options": [
+        "Pass butter",
+        "Pour coffee",
+        "Toast bread",
+        "Check email"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What alien name is Rick's surname?",
+      "options": [
+        "Sanchez",
+        "Smith",
+        "Gomez",
+        "Martinez"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which season three episode centers on Evil Morty's win?",
+      "options": [
+        "The Ricklantis Mixup",
+        "Pickle Rick",
+        "Total Rickall",
+        "Close Rick-counters"
+      ],
+      "level": "medium"
+    },
     {
       "kind": "truefalse",
       "prompt": "Rick Sanchez creates a portal gun that travels between dimensions.",
-      "answer": true
+      "answer": true,
+      "level": "easy"
     },
     {
       "kind": "truefalse",
       "prompt": "Morty Smith is Rick Sanchez's nephew.",
-      "answer": false
+      "answer": false,
+      "level": "easy"
     },
     {
       "kind": "choice",

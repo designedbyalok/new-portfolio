@@ -22,198 +22,304 @@
     "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/hobbies"
   ],
   "questions": [
-    [
-      "What is the name of Ross Geller's pet capuchin monkey?",
-      "Marcel",
-      "Bobo",
-      "George",
-      "Milo"
-    ],
-    [
-      "Which European city hosts Ross's wedding to Emily?",
-      "London",
-      "Paris",
-      "Rome",
-      "Dublin"
-    ],
-    [
-      "What name does Phoebe legally change hers to temporarily?",
-      "Princess Consuela Bananahammock",
-      "Regina Phalange",
-      "Lady Phoebe Buffay",
-      "Duchess Banana"
-    ],
-    [
-      "What is Chandler Bing's middle name?",
-      "Muriel",
-      "Michael",
-      "Matthew",
-      "Morris"
-    ],
-    [
-      "Who plays Dr. Richard Burke, Monica's older boyfriend?",
-      "Tom Selleck",
-      "Bruce Willis",
-      "Brad Pitt",
-      "Alec Baldwin"
-    ],
-    [
-      "Which fictional soap opera stars Joey Tribbiani?",
-      "Days of Our Lives",
-      "General Hospital",
-      "All My Children",
-      "The Young and the Restless"
-    ],
-    [
-      "What is the name of Joey's character on Days of Our Lives?",
-      "Dr. Drake Ramoray",
-      "Dr. Derek Shepherd",
-      "Dr. Ross Geller",
-      "Dr. Tony Tribbiani"
-    ],
-    [
-      "What is the name of Phoebe's most famous guitar song?",
-      "Smelly Cat",
-      "Sticky Shoes",
-      "Cold Coffee",
-      "Crusty Dog"
-    ],
-    [
-      "What is the name of Chandler's recurring girlfriend?",
-      "Janice",
-      "Kathy",
-      "Emily",
-      "Mona"
-    ],
-    [
-      "Which country does Chandler claim he is moving to?",
-      "Yemen",
-      "Oman",
-      "Peru",
-      "Poland"
-    ],
-    [
-      "Which pets do Joey and Chandler raise together?",
-      "A chick and a duck",
-      "A cat and a hamster",
-      "Two goldfish",
-      "A dog and a parrot"
-    ],
-    [
-      "What is the name of Ross and Carol's son?",
-      "Ben",
-      "Jack",
-      "Luke",
-      "Sam"
-    ],
-    [
-      "What is the name of Ross and Rachel's daughter?",
-      "Emma",
-      "Erica",
-      "Ella",
-      "Emily"
-    ],
-    [
-      "Who plays Phoebe's husband Mike Hannigan?",
-      "Paul Rudd",
-      "Hank Azaria",
-      "Jon Favreau",
-      "David Arquette"
-    ],
-    [
-      "What is the name of the Central Perk manager who loves Rachel?",
-      "Gunther",
-      "Treeger",
-      "Heckles",
-      "Terry"
-    ],
-    [
-      "What is the name of Phoebe's identical twin sister?",
-      "Ursula",
-      "Wendy",
-      "Amy",
-      "Jill"
-    ],
-    [
-      "What fashion label hires Rachel after Bloomingdale's?",
-      "Ralph Lauren",
-      "Calvin Klein",
-      "Donna Karan",
-      "Tommy Hilfiger"
-    ],
-    [
-      "What is Joey's stuffed penguin called?",
-      "Hugsy",
-      "Waddles",
-      "Pingu",
-      "Chilly"
-    ],
-    [
-      "What Thanksgiving dessert does Rachel accidentally ruin?",
-      "An English trifle",
-      "A pumpkin pie",
-      "An apple crisp",
-      "A pecan tart"
-    ],
-    [
-      "What is the apartment number shared by Monica and Rachel?",
-      "20",
-      "19",
-      "14",
-      "22"
-    ],
-    [
-      "Which holiday does Chandler famously dislike?",
-      "Thanksgiving",
-      "Halloween",
-      "Christmas",
-      "Valentine's Day"
-    ],
-    [
-      "Who puts a turkey on their head to cheer Chandler up?",
-      "Monica",
-      "Joey",
-      "Rachel",
-      "Ross"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Ross Geller's pet capuchin monkey?",
+      "options": [
+        "Marcel",
+        "Bobo",
+        "George",
+        "Milo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which European city hosts Ross's wedding to Emily?",
+      "options": [
+        "London",
+        "Paris",
+        "Rome",
+        "Dublin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What name does Phoebe legally change hers to temporarily?",
+      "options": [
+        "Princess Consuela Bananahammock",
+        "Regina Phalange",
+        "Lady Phoebe Buffay",
+        "Duchess Banana"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is Chandler Bing's middle name?",
+      "options": [
+        "Muriel",
+        "Michael",
+        "Matthew",
+        "Morris"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who plays Dr. Richard Burke, Monica's older boyfriend?",
+      "options": [
+        "Tom Selleck",
+        "Bruce Willis",
+        "Brad Pitt",
+        "Alec Baldwin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which fictional soap opera stars Joey Tribbiani?",
+      "options": [
+        "Days of Our Lives",
+        "General Hospital",
+        "All My Children",
+        "The Young and the Restless"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Joey's character on Days of Our Lives?",
+      "options": [
+        "Dr. Drake Ramoray",
+        "Dr. Derek Shepherd",
+        "Dr. Ross Geller",
+        "Dr. Tony Tribbiani"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Phoebe's most famous guitar song?",
+      "options": [
+        "Smelly Cat",
+        "Sticky Shoes",
+        "Cold Coffee",
+        "Crusty Dog"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Chandler's recurring girlfriend?",
+      "options": [
+        "Janice",
+        "Kathy",
+        "Emily",
+        "Mona"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country does Chandler claim he is moving to?",
+      "options": [
+        "Yemen",
+        "Oman",
+        "Peru",
+        "Poland"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which pets do Joey and Chandler raise together?",
+      "options": [
+        "A chick and a duck",
+        "A cat and a hamster",
+        "Two goldfish",
+        "A dog and a parrot"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Ross and Carol's son?",
+      "options": [
+        "Ben",
+        "Jack",
+        "Luke",
+        "Sam"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Ross and Rachel's daughter?",
+      "options": [
+        "Emma",
+        "Erica",
+        "Ella",
+        "Emily"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who plays Phoebe's husband Mike Hannigan?",
+      "options": [
+        "Paul Rudd",
+        "Hank Azaria",
+        "Jon Favreau",
+        "David Arquette"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of the Central Perk manager who loves Rachel?",
+      "options": [
+        "Gunther",
+        "Treeger",
+        "Heckles",
+        "Terry"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Phoebe's identical twin sister?",
+      "options": [
+        "Ursula",
+        "Wendy",
+        "Amy",
+        "Jill"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What fashion label hires Rachel after Bloomingdale's?",
+      "options": [
+        "Ralph Lauren",
+        "Calvin Klein",
+        "Donna Karan",
+        "Tommy Hilfiger"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is Joey's stuffed penguin called?",
+      "options": [
+        "Hugsy",
+        "Waddles",
+        "Pingu",
+        "Chilly"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What Thanksgiving dessert does Rachel accidentally ruin?",
+      "options": [
+        "An English trifle",
+        "A pumpkin pie",
+        "An apple crisp",
+        "A pecan tart"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the apartment number shared by Monica and Rachel?",
+      "options": [
+        "20",
+        "19",
+        "14",
+        "22"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which holiday does Chandler famously dislike?",
+      "options": [
+        "Thanksgiving",
+        "Halloween",
+        "Christmas",
+        "Valentine's Day"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who puts a turkey on their head to cheer Chandler up?",
+      "options": [
+        "Monica",
+        "Joey",
+        "Rachel",
+        "Ross"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "truefalse",
       "prompt": "Friends premiered on NBC in September 1994.",
-      "answer": true
+      "answer": true,
+      "level": "medium"
     },
     {
       "kind": "truefalse",
       "prompt": "Phoebe's twin sister Ursula works at Central Perk.",
-      "answer": false
+      "answer": false,
+      "level": "easy"
     },
-    [
-      "Name the two pets that Chandler Bing and Joey Tribbiani had when they roomed together on the Friends TV show.",
-      "a chicken and a duck",
-      "a cat and a dog",
-      "a pair of gerbils",
-      "a fish and a spider"
-    ],
-    [
-      "What character from the famous American sitcom Friends has the last name of Green?",
-      "Rachel",
-      "Janice",
-      "Chandler",
-      "Ross and Monica"
-    ],
-    [
-      "Dr. Ross Geller from the TV show Friends teaches paleontology at this university in New York City.",
-      "New York University",
-      "Rockefeller University",
-      "Columbia University",
-      "Fordham University"
-    ],
-    [
-      "Which of these toys is seen in Chandler and Joeys apartment on the TV show Friends?",
-      "Magna Doodle",
-      "Silly Puty",
-      "LEGO Building Blocks",
-      "Draughts"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Name the two pets that Chandler Bing and Joey Tribbiani had when they roomed together on the Friends TV show.",
+      "options": [
+        "a chicken and a duck",
+        "a cat and a dog",
+        "a pair of gerbils",
+        "a fish and a spider"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What character from the famous American sitcom Friends has the last name of Green?",
+      "options": [
+        "Rachel",
+        "Janice",
+        "Chandler",
+        "Ross and Monica"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dr. Ross Geller from the TV show Friends teaches paleontology at this university in New York City.",
+      "options": [
+        "New York University",
+        "Rockefeller University",
+        "Columbia University",
+        "Fordham University"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these toys is seen in Chandler and Joeys apartment on the TV show Friends?",
+      "options": [
+        "Magna Doodle",
+        "Silly Puty",
+        "LEGO Building Blocks",
+        "Draughts"
+      ],
+      "level": "medium"
+    },
     {
       "kind": "choice",
       "prompt": "One word, a heavy sofa and a narrow staircase. What does Ross keep shouting?",

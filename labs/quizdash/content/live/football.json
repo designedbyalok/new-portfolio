@@ -31,146 +31,226 @@
     "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/humanities"
   ],
   "questions": [
-    [
-      "Which country hosted the first men’s FIFA World Cup in 1930?",
-      "Uruguay",
-      "France",
-      "Brazil",
-      "Italy"
-    ],
-    [
-      "How long is normal playing time in a standard senior football match?",
-      "90 minutes",
-      "60 minutes",
-      "80 minutes",
-      "100 minutes"
-    ],
-    [
-      "What color card sends a footballer off immediately?",
-      "Red",
-      "Yellow",
-      "Blue",
-      "Green"
-    ],
-    [
-      "Which country won the 1966 men’s World Cup?",
-      "England",
-      "Brazil",
-      "West Germany",
-      "Italy"
-    ],
-    [
-      "Which country did Pelé represent?",
-      "Brazil",
-      "Portugal",
-      "Argentina",
-      "Uruguay"
-    ],
-    [
-      "From how many yards is a standard penalty kick taken?",
-      "12",
-      "6",
-      "10",
-      "18"
-    ],
-    [
-      "Which country won its first men’s football World Cup in 2010?",
-      "Spain",
-      "France",
-      "Portugal",
-      "Netherlands"
-    ],
-    [
-      "Which team won the men’s World Cup in 2014?",
-      "Germany",
-      "Argentina",
-      "Brazil",
-      "Spain"
-    ],
-    [
-      "Who scored the winning goal in the 2014 men’s World Cup final?",
-      "Mario Götze",
-      "Thomas Müller",
-      "Miroslav Klose",
-      "Mesut Özil"
-    ],
-    [
-      "What is it called when a team concedes no goals in a match?",
-      "Clean sheet",
-      "Golden goal",
-      "Hat-trick",
-      "Nutmeg"
-    ],
-    [
-      "What does VAR stand for in football?",
-      "Video assistant referee",
-      "Virtual action replay",
-      "Visual assistant review",
-      "Verified action report"
-    ],
-    [
-      "Which tournament is contested by South American national teams?",
-      "Copa América",
-      "Copa Libertadores",
-      "UEFA Euro",
-      "AFC Asian Cup"
-    ],
-    [
-      "Which country won the 2018 men’s World Cup?",
-      "France",
-      "Croatia",
-      "Belgium",
-      "England"
-    ],
-    [
-      "Who won the 2023 FIFA Women’s World Cup?",
-      "Spain",
-      "England",
-      "Japan",
-      "Sweden"
-    ],
-    [
-      "Which player is allowed to handle the ball inside their own penalty area during open play?",
-      "Goalkeeper",
-      "Captain",
-      "Striker",
-      "Fullback"
-    ],
-    [
-      "Which country did Diego Maradona represent?",
-      "Argentina",
-      "Spain",
-      "Brazil",
-      "Italy"
-    ],
-    [
-      "How many yellow cards in a match result in a player being sent off?",
-      "2",
-      "1",
-      "3",
-      "4"
-    ],
-    [
-      "Which two countries co-hosted the 2002 men’s World Cup?",
-      "Japan and South Korea",
-      "China and Japan",
-      "Japan and Australia",
-      "Thailand and Vietnam"
-    ],
-    [
-      "Which country did Zinedine Zidane represent as a senior international?",
-      "France",
-      "Italy",
-      "Algeria",
-      "Spain"
-    ],
-    [
-      "Which restart follows when the ball fully crosses a touchline in normal play?",
-      "Throw-in",
-      "Goal kick",
-      "Corner kick",
-      "Penalty kick"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Which country hosted the first men’s FIFA World Cup in 1930?",
+      "options": [
+        "Uruguay",
+        "France",
+        "Brazil",
+        "Italy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How long is normal playing time in a standard senior football match?",
+      "options": [
+        "90 minutes",
+        "60 minutes",
+        "80 minutes",
+        "100 minutes"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What color card sends a footballer off immediately?",
+      "options": [
+        "Red",
+        "Yellow",
+        "Blue",
+        "Green"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country won the 1966 men’s World Cup?",
+      "options": [
+        "England",
+        "Brazil",
+        "West Germany",
+        "Italy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country did Pelé represent?",
+      "options": [
+        "Brazil",
+        "Portugal",
+        "Argentina",
+        "Uruguay"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "From how many yards is a standard penalty kick taken?",
+      "options": [
+        "12",
+        "6",
+        "10",
+        "18"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country won its first men’s football World Cup in 2010?",
+      "options": [
+        "Spain",
+        "France",
+        "Portugal",
+        "Netherlands"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which team won the men’s World Cup in 2014?",
+      "options": [
+        "Germany",
+        "Argentina",
+        "Brazil",
+        "Spain"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who scored the winning goal in the 2014 men’s World Cup final?",
+      "options": [
+        "Mario Götze",
+        "Thomas Müller",
+        "Miroslav Klose",
+        "Mesut Özil"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is it called when a team concedes no goals in a match?",
+      "options": [
+        "Clean sheet",
+        "Golden goal",
+        "Hat-trick",
+        "Nutmeg"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does VAR stand for in football?",
+      "options": [
+        "Video assistant referee",
+        "Virtual action replay",
+        "Visual assistant review",
+        "Verified action report"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which tournament is contested by South American national teams?",
+      "options": [
+        "Copa América",
+        "Copa Libertadores",
+        "UEFA Euro",
+        "AFC Asian Cup"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country won the 2018 men’s World Cup?",
+      "options": [
+        "France",
+        "Croatia",
+        "Belgium",
+        "England"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who won the 2023 FIFA Women’s World Cup?",
+      "options": [
+        "Spain",
+        "England",
+        "Japan",
+        "Sweden"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which player is allowed to handle the ball inside their own penalty area during open play?",
+      "options": [
+        "Goalkeeper",
+        "Captain",
+        "Striker",
+        "Fullback"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country did Diego Maradona represent?",
+      "options": [
+        "Argentina",
+        "Spain",
+        "Brazil",
+        "Italy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many yellow cards in a match result in a player being sent off?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "4"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which two countries co-hosted the 2002 men’s World Cup?",
+      "options": [
+        "Japan and South Korea",
+        "China and Japan",
+        "Japan and Australia",
+        "Thailand and Vietnam"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country did Zinedine Zidane represent as a senior international?",
+      "options": [
+        "France",
+        "Italy",
+        "Algeria",
+        "Spain"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which restart follows when the ball fully crosses a touchline in normal play?",
+      "options": [
+        "Throw-in",
+        "Goal kick",
+        "Corner kick",
+        "Penalty kick"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "estimate",
       "prompt": "How many minutes is a regular football match, without stoppage time?",
@@ -179,788 +259,1226 @@
       "max": 200,
       "step": 1,
       "unit": "min",
-      "tolerance": 0
+      "tolerance": 0,
+      "level": "easy"
     },
     {
       "kind": "truefalse",
       "prompt": "The FIFA World Cup is held every four years.",
-      "answer": true
+      "answer": true,
+      "level": "easy"
     },
-    [
-      "What is the name of Manchester United's home stadium?",
-      "Old Trafford",
-      "Anfield",
-      "City of Manchester Stadium",
-      "St James Park"
-    ],
-    [
-      "Which country beat Germany in the 2002 men’s World Cup final?",
-      "Brazil",
-      "Spain",
-      "Germany",
-      "England"
-    ],
-    [
-      "Which country hosted the 2022 FIFA World Cup?",
-      "Qatar",
-      "USA",
-      "Japan",
-      "Switzerland"
-    ],
-    [
-      "What was the score in Germany’s 2014 World Cup semifinal against Brazil, with Germany listed first?",
-      "7–1",
-      "1–0",
-      "3–4",
-      "6–2"
-    ],
-    [
-      "Which club won the 2015–16 Premier League title?",
-      "Leicester City",
-      "Tottenham Hotspur",
-      "Watford",
-      "Stoke City"
-    ],
-    [
-      "Which country hosted the 2018 FIFA World Cup?",
-      "Russia",
-      "Germany",
-      "United States",
-      "Saudi Arabia"
-    ],
-    [
-      "Which team lost the 2010 men’s World Cup final in extra time?",
-      "Netherlands",
-      "England",
-      "France",
-      "Spain"
-    ],
-    [
-      "Which team did Argentina beat in the 2022 men’s World Cup final?",
-      "France",
-      "Italy",
-      "Brazil",
-      "Croatia"
-    ],
-    [
-      "Who scored 183 Premier League goals for Manchester United between 2004 and 2017?",
-      "Wayne Rooney",
-      "Sir Bobby Charlton",
-      "Ryan Giggs",
-      "David Beckham"
-    ],
-    [
-      "Which nation hosted the FIFA World Cup in 2006?",
-      "Germany",
-      "United Kingdom",
-      "Brazil",
-      "South Africa"
-    ],
-    [
-      "Which nation lost the 2018 men’s World Cup final to France?",
-      "Croatia",
-      "Brazil",
-      "Germany",
-      "England"
-    ],
-    [
-      "Who was the top scorer of the 2014 FIFA World Cup?",
-      "James Rodríguez",
-      "Thomas Müller",
-      "Lionel Messi",
-      "Neymar"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Manchester United's home stadium?",
+      "options": [
+        "Old Trafford",
+        "Anfield",
+        "City of Manchester Stadium",
+        "St James Park"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country beat Germany in the 2002 men’s World Cup final?",
+      "options": [
+        "Brazil",
+        "Spain",
+        "Germany",
+        "England"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country hosted the 2022 FIFA World Cup?",
+      "options": [
+        "Qatar",
+        "USA",
+        "Japan",
+        "Switzerland"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was the score in Germany’s 2014 World Cup semifinal against Brazil, with Germany listed first?",
+      "options": [
+        "7–1",
+        "1–0",
+        "3–4",
+        "6–2"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which club won the 2015–16 Premier League title?",
+      "options": [
+        "Leicester City",
+        "Tottenham Hotspur",
+        "Watford",
+        "Stoke City"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country hosted the 2018 FIFA World Cup?",
+      "options": [
+        "Russia",
+        "Germany",
+        "United States",
+        "Saudi Arabia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which team lost the 2010 men’s World Cup final in extra time?",
+      "options": [
+        "Netherlands",
+        "England",
+        "France",
+        "Spain"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which team did Argentina beat in the 2022 men’s World Cup final?",
+      "options": [
+        "France",
+        "Italy",
+        "Brazil",
+        "Croatia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who scored 183 Premier League goals for Manchester United between 2004 and 2017?",
+      "options": [
+        "Wayne Rooney",
+        "Sir Bobby Charlton",
+        "Ryan Giggs",
+        "David Beckham"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which nation hosted the FIFA World Cup in 2006?",
+      "options": [
+        "Germany",
+        "United Kingdom",
+        "Brazil",
+        "South Africa"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which nation lost the 2018 men’s World Cup final to France?",
+      "options": [
+        "Croatia",
+        "Brazil",
+        "Germany",
+        "England"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who was the top scorer of the 2014 FIFA World Cup?",
+      "options": [
+        "James Rodríguez",
+        "Thomas Müller",
+        "Lionel Messi",
+        "Neymar"
+      ],
+      "level": "medium"
+    },
     {
       "kind": "truefalse",
       "prompt": "In association football, or soccer, a corner kick is when the game restarts after someone scores a goal.",
-      "answer": false
+      "answer": false,
+      "level": "easy"
     },
-    [
-      "Which country beat France on penalties in the 2006 men’s World Cup final?",
-      "Italy",
-      "France",
-      "Portugal",
-      "Croatia"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Which country beat France on penalties in the 2006 men’s World Cup final?",
+      "options": [
+        "Italy",
+        "France",
+        "Portugal",
+        "Croatia"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "truefalse",
       "prompt": "The original FIFA World Cup trophy was renamed in honor of Jules Rimet.",
-      "answer": true
+      "answer": true,
+      "level": "medium"
     },
-    [
-      "Which team lost the first men’s World Cup final to Uruguay?",
-      "Argentina",
-      "England",
-      "Netherlands",
-      "Italy"
-    ],
-    [
-      "Who won the UEFA Champions League in 2017?",
-      "Real Madrid C.F.",
-      "Atletico Madrid",
-      "AS Monaco FC",
-      "Juventus F.C."
-    ],
-    [
-      "Which soccer team won the Copa América 2015 Championship?",
-      "Chile",
-      "Argentina",
-      "Brazil",
-      "Paraguay"
-    ],
-    [
-      "Which of the following player scored a hat-trick during their Manchester United debut?",
-      "Wayne Rooney",
-      "Cristiano Ronaldo",
-      "Robin Van Persie",
-      "David Beckham"
-    ],
-    [
-      "What team did England beat in the semi-final stage to win in the 1966 World Cup final?",
-      "Portugal",
-      "West Germany",
-      "Soviet Union",
-      "Brazil"
-    ],
-    [
-      "Where was the inaugural ICC World Cup final played?",
-      "Lords, London",
-      "Edgbaston Cricket Ground, Birmingham",
-      "The Oval, London",
-      "Trent Bridge, Nottingham"
-    ],
-    [
-      "Which of the following soccer teams plays in the French Le Championat?",
-      "AJ Auxerre",
-      "Charleroi SC",
-      "DSC Arminia Bilefeld",
-      "AS Jeunesse Esch"
-    ],
-    [
-      "Which UEFA member cannot have a team in the Champions League?",
-      "Liechtenstein",
-      "San Marino",
-      "Bosnia and Herzegovina",
-      "Andorra"
-    ],
-    [
-      "Which of these soccer teams is based in Poland?",
-      "Korona Kielce",
-      "Zimbru Chisinau",
-      "Skonto FC",
-      "Metalist Kharkiv"
-    ],
-    [
-      "Which big legend of Manchester United survived an airplane crash in 1958?",
-      "Sir Bobby Charlton",
-      "Sir Stanley Matthews",
-      "David Seaman",
-      "George Best"
-    ],
-    [
-      "How much did Manchester United pay PSV Eindhoven for Ruud Van Nistelrooy in 2001?",
-      "19 million pounds",
-      "20 million pounds",
-      "18 million pounds",
-      "200 000 pounds"
-    ],
-    [
-      "Which of these soccer teams cannot play in the Italian Championship Serie A?",
-      "Getafe CF",
-      "Lazio",
-      "Fiorentina",
-      "Reggina"
-    ],
-    [
-      "Which European soccer star was nicknamed \"The black pearl\"?",
-      "Eusebio da Silva Ferriera",
-      "George Weah",
-      "Ronaldinho",
-      "Ferenc Puskas"
-    ],
-    [
-      "How many games did Spain lose in the UEFA Euro 2008 Tournament?",
-      "0",
-      "3",
-      "2",
-      "1"
-    ],
-    [
-      "Which of the following is a Czech soccer team?",
-      "SK Sigma Olomouc",
-      "FC Nitra",
-      "Vejle BK",
-      "NK Domzale"
-    ],
-    [
-      "Which of these is a Hungarian soccer club?",
-      "FC Sopron",
-      "FC Ashdod",
-      "FC Haka",
-      "SCR Altach"
-    ],
-    [
-      "Which great soccer goalkeeper was nicknamed „The black spider\"?",
-      "Lev Yashin",
-      "Maradona",
-      "Zinedine Zidane",
-      "Michael Balack"
-    ],
-    [
-      "Who was the winning captain of the inaugural ICC World Cup tournament?",
-      "Clive Lloyd",
-      "AIvin Kallicharran",
-      "Garry Gilmour",
-      "Vivian Richards"
-    ],
-    [
-      "Which of the listed soccer teams is from Norway?",
-      "Rosenborg BK",
-      "Silkeborg IF",
-      "VFL Wolfsburg",
-      "IF Elfsborg"
-    ],
-    [
-      "Which country stood runner-up in the final of the inaugural ICC World Cup?",
-      "Australia",
-      "England",
-      "India",
-      "Pakistan"
-    ],
-    [
-      "At which stadium was the 2006 FIFA World Cup final held?",
-      "Olympiastadium (Berlin)",
-      "Aol Arena (Hamburg)",
-      "Allianz Stadium (Munich)",
-      "Signal Iduna Park (Dortmund)"
-    ],
-    [
-      "Which player received the Golden Ball award at the 2006 FIFA World Cup finals?",
-      "Zinadine Zidane",
-      "Gianluigi Buffon",
-      "Wayne Rooney",
-      "Fabio Cannavarro"
-    ],
-    [
-      "What year did England host and win the World Cup?",
-      "1966",
-      "1958",
-      "1962",
-      "1974"
-    ],
-    [
-      "How many goals did Denis Law score during his 11 seasons with Manchester United?",
-      "239",
-      "260",
-      "240",
-      "179"
-    ],
-    [
-      "Who acquired soccer club A.C. Milan in 1986?",
-      "Silvio Berlusconi",
-      "Benito Craxi",
-      "Joy Damato",
-      "Tinto Brass"
-    ],
-    [
-      "Which player top scored at the 2006 FIFA World Cup?",
-      "Miroslav Klose",
-      "Luca Toni",
-      "Michael Owen",
-      "Zinadine Zidane"
-    ],
-    [
-      "How many teams played in the 2006 edition of the UEFA Champions League?",
-      "32",
-      "24",
-      "16",
-      "48"
-    ],
-    [
-      "F91 Dudelange is a soccer team based in which country?",
-      "Luxembourg",
-      "Malta",
-      "Ireland",
-      "England"
-    ],
-    [
-      "During which season did Manchester United first become English Champions?",
-      "1907-08",
-      "1910-11",
-      "1958-59",
-      "1956-57"
-    ],
-    [
-      "Which team of Brazil won the first Club World Championship organized by FIFA?",
-      "Corinthians/SP",
-      "Sao Paulo/SP",
-      "Santos/SP",
-      "Flamengo/RJ"
-    ],
-    [
-      "How many teams participated in the first ICC World Cup tournament?",
-      "8",
-      "6",
-      "12",
-      "10"
-    ],
-    [
-      "In what year did AC Milan win their first UEFA champions league final?",
-      "1963",
-      "1970",
-      "1980",
-      "1945"
-    ],
-    [
-      "Who was the first player to score over 1000 goals in soccer?",
-      "Pele",
-      "David Beckham",
-      "Johann De Gruyff",
-      "Rinaldo"
-    ],
-    [
-      "Where was the first organized soccer team formed?",
-      "Sheffield, England",
-      "Madrid, Spain",
-      "Milan, Italy",
-      "Munich, Germany"
-    ],
-    [
-      "Name the soccer team which is not based in Romania?",
-      "Politehnica Chisinau",
-      "Gloria Bistrita",
-      "FC Arges",
-      "CFR Cluj"
-    ],
-    [
-      "Which of the following soccer teams is not from Cyprus?",
-      "Kerkira",
-      "Appolon",
-      "Omonia",
-      "AEK Larnaca"
-    ],
-    [
-      "Which of these is not a Scottish soccer team?",
-      "Donegal Celtic FC",
-      "Aberdeen",
-      "Celtic FC",
-      "Dundee United"
-    ],
-    [
-      "Which German soccer star was voted European Soccer Player of the Year in both 1972 and 1976?",
-      "Franz Beckenbauer",
-      "Lev Yashin",
-      "Ferenc Puskas",
-      "Michael Balack"
-    ],
-    [
-      "Which Bulgarian soccer star played for FC Barcelona in the years when they were famous as \"Dream Team\"?",
-      "Hristo Stoichkov",
-      "Trifon Ivanov",
-      "Hristo Ivanov",
-      "Dimitar Berbatov"
-    ],
-    [
-      "Which player scored the winning penalty to secure Italys 4th World Cup victory in 2006?",
-      "Fabio Grosso",
-      "Franseco Totti",
-      "Luca Toni",
-      "Gennarro Gattusso"
-    ],
-    [
-      "Which player was sent off in the 2006 FIFA World Cup quarter final match between England and Portugal?",
-      "Wayne Rooney",
-      "David Beckham",
-      "Owen Hargreves",
-      "Michael Owen"
-    ],
-    [
-      "Which famous soccer player was born under the name Luis Nazario de Lima in a suburb of Rio de Janeiro?",
-      "Ronaldo",
-      "Ronaldhino",
-      "Rivaldo",
-      "Kaka"
-    ],
-    [
-      "Which professional soccer player spent his entire club career (25 years) in A.C. Milan?",
-      "Paolo Maldini",
-      "Vialli",
-      "Marco van Basten",
-      "Franco Baresi"
-    ],
-    [
-      "What is the maximum number of teams from one country that can participate in the UEFA Champions League?",
-      "5",
-      "3",
-      "There is no limit.",
-      "4"
-    ],
-    [
-      "Which nation defeated Brazil, the defending champions, in the quarter finals of the 2006 FIFA World Cup?",
-      "France",
-      "Italy",
-      "Germany",
-      "Portugal"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Which team lost the first men’s World Cup final to Uruguay?",
+      "options": [
+        "Argentina",
+        "England",
+        "Netherlands",
+        "Italy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who won the UEFA Champions League in 2017?",
+      "options": [
+        "Real Madrid C.F.",
+        "Atletico Madrid",
+        "AS Monaco FC",
+        "Juventus F.C."
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which soccer team won the Copa América 2015 Championship?",
+      "options": [
+        "Chile",
+        "Argentina",
+        "Brazil",
+        "Paraguay"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of the following player scored a hat-trick during their Manchester United debut?",
+      "options": [
+        "Wayne Rooney",
+        "Cristiano Ronaldo",
+        "Robin Van Persie",
+        "David Beckham"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What team did England beat in the semi-final stage to win in the 1966 World Cup final?",
+      "options": [
+        "Portugal",
+        "West Germany",
+        "Soviet Union",
+        "Brazil"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Where was the inaugural ICC World Cup final played?",
+      "options": [
+        "Lords, London",
+        "Edgbaston Cricket Ground, Birmingham",
+        "The Oval, London",
+        "Trent Bridge, Nottingham"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of the following soccer teams plays in the French Le Championat?",
+      "options": [
+        "AJ Auxerre",
+        "Charleroi SC",
+        "DSC Arminia Bilefeld",
+        "AS Jeunesse Esch"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which UEFA member cannot have a team in the Champions League?",
+      "options": [
+        "Liechtenstein",
+        "San Marino",
+        "Bosnia and Herzegovina",
+        "Andorra"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these soccer teams is based in Poland?",
+      "options": [
+        "Korona Kielce",
+        "Zimbru Chisinau",
+        "Skonto FC",
+        "Metalist Kharkiv"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which big legend of Manchester United survived an airplane crash in 1958?",
+      "options": [
+        "Sir Bobby Charlton",
+        "Sir Stanley Matthews",
+        "David Seaman",
+        "George Best"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How much did Manchester United pay PSV Eindhoven for Ruud Van Nistelrooy in 2001?",
+      "options": [
+        "19 million pounds",
+        "20 million pounds",
+        "18 million pounds",
+        "200 000 pounds"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these soccer teams cannot play in the Italian Championship Serie A?",
+      "options": [
+        "Getafe CF",
+        "Lazio",
+        "Fiorentina",
+        "Reggina"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which European soccer star was nicknamed \"The black pearl\"?",
+      "options": [
+        "Eusebio da Silva Ferriera",
+        "George Weah",
+        "Ronaldinho",
+        "Ferenc Puskas"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many games did Spain lose in the UEFA Euro 2008 Tournament?",
+      "options": [
+        "0",
+        "3",
+        "2",
+        "1"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of the following is a Czech soccer team?",
+      "options": [
+        "SK Sigma Olomouc",
+        "FC Nitra",
+        "Vejle BK",
+        "NK Domzale"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these is a Hungarian soccer club?",
+      "options": [
+        "FC Sopron",
+        "FC Ashdod",
+        "FC Haka",
+        "SCR Altach"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which great soccer goalkeeper was nicknamed „The black spider\"?",
+      "options": [
+        "Lev Yashin",
+        "Maradona",
+        "Zinedine Zidane",
+        "Michael Balack"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who was the winning captain of the inaugural ICC World Cup tournament?",
+      "options": [
+        "Clive Lloyd",
+        "AIvin Kallicharran",
+        "Garry Gilmour",
+        "Vivian Richards"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of the listed soccer teams is from Norway?",
+      "options": [
+        "Rosenborg BK",
+        "Silkeborg IF",
+        "VFL Wolfsburg",
+        "IF Elfsborg"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country stood runner-up in the final of the inaugural ICC World Cup?",
+      "options": [
+        "Australia",
+        "England",
+        "India",
+        "Pakistan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At which stadium was the 2006 FIFA World Cup final held?",
+      "options": [
+        "Olympiastadium (Berlin)",
+        "Aol Arena (Hamburg)",
+        "Allianz Stadium (Munich)",
+        "Signal Iduna Park (Dortmund)"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which player received the Golden Ball award at the 2006 FIFA World Cup finals?",
+      "options": [
+        "Zinadine Zidane",
+        "Gianluigi Buffon",
+        "Wayne Rooney",
+        "Fabio Cannavarro"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What year did England host and win the World Cup?",
+      "options": [
+        "1966",
+        "1958",
+        "1962",
+        "1974"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many goals did Denis Law score during his 11 seasons with Manchester United?",
+      "options": [
+        "239",
+        "260",
+        "240",
+        "179"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who acquired soccer club A.C. Milan in 1986?",
+      "options": [
+        "Silvio Berlusconi",
+        "Benito Craxi",
+        "Joy Damato",
+        "Tinto Brass"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which player top scored at the 2006 FIFA World Cup?",
+      "options": [
+        "Miroslav Klose",
+        "Luca Toni",
+        "Michael Owen",
+        "Zinadine Zidane"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many teams played in the 2006 edition of the UEFA Champions League?",
+      "options": [
+        "32",
+        "24",
+        "16",
+        "48"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "F91 Dudelange is a soccer team based in which country?",
+      "options": [
+        "Luxembourg",
+        "Malta",
+        "Ireland",
+        "England"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "During which season did Manchester United first become English Champions?",
+      "options": [
+        "1907-08",
+        "1910-11",
+        "1958-59",
+        "1956-57"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which team of Brazil won the first Club World Championship organized by FIFA?",
+      "options": [
+        "Corinthians/SP",
+        "Sao Paulo/SP",
+        "Santos/SP",
+        "Flamengo/RJ"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many teams participated in the first ICC World Cup tournament?",
+      "options": [
+        "8",
+        "6",
+        "12",
+        "10"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In what year did AC Milan win their first UEFA champions league final?",
+      "options": [
+        "1963",
+        "1970",
+        "1980",
+        "1945"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who was the first player to score over 1000 goals in soccer?",
+      "options": [
+        "Pele",
+        "David Beckham",
+        "Johann De Gruyff",
+        "Rinaldo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Where was the first organized soccer team formed?",
+      "options": [
+        "Sheffield, England",
+        "Madrid, Spain",
+        "Milan, Italy",
+        "Munich, Germany"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Name the soccer team which is not based in Romania?",
+      "options": [
+        "Politehnica Chisinau",
+        "Gloria Bistrita",
+        "FC Arges",
+        "CFR Cluj"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of the following soccer teams is not from Cyprus?",
+      "options": [
+        "Kerkira",
+        "Appolon",
+        "Omonia",
+        "AEK Larnaca"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these is not a Scottish soccer team?",
+      "options": [
+        "Donegal Celtic FC",
+        "Aberdeen",
+        "Celtic FC",
+        "Dundee United"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which German soccer star was voted European Soccer Player of the Year in both 1972 and 1976?",
+      "options": [
+        "Franz Beckenbauer",
+        "Lev Yashin",
+        "Ferenc Puskas",
+        "Michael Balack"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Bulgarian soccer star played for FC Barcelona in the years when they were famous as \"Dream Team\"?",
+      "options": [
+        "Hristo Stoichkov",
+        "Trifon Ivanov",
+        "Hristo Ivanov",
+        "Dimitar Berbatov"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which player scored the winning penalty to secure Italys 4th World Cup victory in 2006?",
+      "options": [
+        "Fabio Grosso",
+        "Franseco Totti",
+        "Luca Toni",
+        "Gennarro Gattusso"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which player was sent off in the 2006 FIFA World Cup quarter final match between England and Portugal?",
+      "options": [
+        "Wayne Rooney",
+        "David Beckham",
+        "Owen Hargreves",
+        "Michael Owen"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which famous soccer player was born under the name Luis Nazario de Lima in a suburb of Rio de Janeiro?",
+      "options": [
+        "Ronaldo",
+        "Ronaldhino",
+        "Rivaldo",
+        "Kaka"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which professional soccer player spent his entire club career (25 years) in A.C. Milan?",
+      "options": [
+        "Paolo Maldini",
+        "Vialli",
+        "Marco van Basten",
+        "Franco Baresi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the maximum number of teams from one country that can participate in the UEFA Champions League?",
+      "options": [
+        "5",
+        "3",
+        "There is no limit.",
+        "4"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which nation defeated Brazil, the defending champions, in the quarter finals of the 2006 FIFA World Cup?",
+      "options": [
+        "France",
+        "Italy",
+        "Germany",
+        "Portugal"
+      ],
+      "level": "medium"
+    },
     {
       "kind": "truefalse",
       "prompt": "Pele is the real name of the former Brazilian football player who won three World Cup medals.",
-      "answer": false
+      "answer": false,
+      "level": "easy"
     },
-    [
-      "Which of these teams won the UEFA Champions League trophy after trailing 0:3 at half-time during the final match?",
-      "Liverpool",
-      "Bayern Munich",
-      "AC Milan",
-      "Real Madrid"
-    ],
-    [
-      "Which of the following teams did not win the UEFA Champions League in the period 1991/1992-2006/2007?",
-      "Valencia",
-      "FC Porto",
-      "Olimpique Marseilles",
-      "Borussia Dortmund"
-    ],
-    [
-      "Which of these countries was never represented in the UEFA Champions League from 1991 to 2007?",
-      "Ireland",
-      "Bulgaria",
-      "Finland",
-      "Poland"
-    ],
-    [
-      "Which of these soccer players is popular not only on the soccerfield, but in the fashion circles, too?",
-      "David Beckham",
-      "Pele",
-      "Lev Yashin",
-      "Maradona"
-    ],
-    [
-      "\"Stadium of Light\" is the home stadium for which soccer team?",
-      "Sunderland FC",
-      "Barcelona FC",
-      "Paris Saints-Germain",
-      "Manchester United"
-    ],
-    [
-      "How many games did Arsenal FC go unbeaten during the 2003-2004 season of the English Premier League",
-      "38",
-      "51",
-      "49",
-      "22"
-    ],
-    [
-      "Who scored the injury time winning goal in the 1999 UEFA Champions League final between Manchester United and Bayern Munich?",
-      "Ole Gunnar Solskjær",
-      "Dwight Yorke",
-      "Andy Cole",
-      "David Beckham"
-    ],
-    [
-      "Which Italian footballer told Neuer where he's putting his shot and dragging it wide, during the match Italy-Germany, UEFA EURO 2016?",
-      "Pelle",
-      "Insigne",
-      "Barzagli",
-      "Giaccherini"
-    ],
-    [
-      "Which nation didnt concede a goal in the entire 2006 FIFA World tournament?",
-      "Switzerland",
-      "Italy",
-      "France",
-      "Germany"
-    ],
-    [
-      "This famous football nation won its first World Cup in 1978.",
-      "Argentina",
-      "the Soviet Union",
-      "France",
-      "Holland"
-    ],
-    [
-      "Which club has won most UEFA Champions League competitions between 1991/1992 and 2006/2007?",
-      "AC Milan and Real Madrid, 3 times each",
-      "Barcelona, 3 times",
-      "Liverpool, 4 times",
-      "Real Madrid, 4 times"
-    ],
-    [
-      "This player scored the famous hand of god goal at the 1986 World Cup.",
-      "Diego Maradonna",
-      "Pele",
-      "David Beckham",
-      "Paolo Rossi"
-    ],
-    [
-      "In the 1970s this professional soccer team played their home games at Yankee Stadium.",
-      "The Cosmos",
-      "The Nets",
-      "Milan A.C.",
-      "The Kicks"
-    ],
-    [
-      "What was the highest score in the UEFA Champions League history from 1991/1992 until 2006/2007?",
-      "Liverpool - Besiktas 8:0",
-      "Ajax Amsterdam - FA Red Boys Differdange 14:0",
-      "Arsenal - Slavia Prague 7:0",
-      "Dinamo Bucharest - Crusaders 11-0"
-    ],
-    [
-      "The EHF Champions League is a major competition in this sport.",
-      "Handball",
-      "Volleyball",
-      "Basketball",
-      "Football"
-    ],
-    [
-      "The Union is an American professional soccer team based in this city.",
-      "Philadelphia",
-      "New York",
-      "Houston",
-      "Toronto"
-    ],
-    [
-      "Clubs from the top divisions and the Premier League join the competition at this stage.",
-      "Third Round",
-      "Fifth Round",
-      "Fourth Round",
-      "Second Round"
-    ],
-    [
-      "United is an American professional soccer club located in this city.",
-      "Washington DC",
-      "Chicago",
-      "Dallas",
-      "Boston"
-    ],
-    [
-      "Which great soccer player is famous for his \"Hand of God goal against England in 1986 FIFA World Cup quarter-final?",
-      "Maradona",
-      "Pele",
-      "Zidane",
-      "Messi"
-    ],
-    [
-      "Which Hungarian soccer player was known throughout his career as The Galloping Major and later with Real Madrid as \"Little Cannon?",
-      "Ferenc Puskas",
-      "Trifon Ivanov",
-      "Lukas Podolski",
-      "Victor Valdes"
-    ],
-    [
-      "The 1999 match between Juventus and Manchester United ends in 2:3. Which player scored first for Manchester United?",
-      "Roy Keane",
-      "David Bekcham",
-      "Ryan Giggs",
-      "Andy Cole"
-    ],
-    [
-      "This nation played a style of soccer termed total football and reached consecutive world cups in the 1970s.",
-      "Holland",
-      "Germany",
-      "Argentina",
-      "Brazil"
-    ],
-    [
-      "Which brilliant top goal scorer is a product of Atletico Madrids youth system but legend of the rival team Real Madrid?",
-      "Raul Blanco",
-      "Mendieta",
-      "Victor Valdes",
-      "Michel Platini"
-    ],
-    [
-      "Which Argentinean top goal scorer played most of his career for the famous 1950s Real Madrid team as they dominated the European Club Cup?",
-      "Alfredo Di Stefano",
-      "Zinedine Zidane",
-      "George Best",
-      "Diego Maradona"
-    ],
-    [
-      "In 1982, Spain hosted the FIFA World Cup for the first time. How many cities in Spain hosted this world tournament?",
-      "14",
-      "10",
-      "12",
-      "8"
-    ],
-    [
-      "In 2002, this nation stunned some of soccers big names to reach the semi finals of the World Cup.",
-      "South Korea",
-      "Cameroon",
-      "Australia",
-      "Japan"
-    ],
-    [
-      "Which Brazilian soccer player was part of Barcelona's \"Dream Team\" (1993-1994 season) and scored 30 goals in 33 matches?",
-      "Romario",
-      "Rivaldo",
-      "Ronaldo",
-      "Pele"
-    ],
-    [
-      "I was born crippled and the operation that let me walk left me with a distorted leg. Yet, I managed to win two World Cup titles. Who am I?",
-      "Garrincha",
-      "Michael Platini",
-      "Stanley Mathews",
-      "Zico"
-    ],
-    [
-      "This Dutch soccer legend that played for Ajax is one of the few players named European Footballer of the Year three times.",
-      "Johan Cruyff",
-      "Hristo Stoichkov",
-      "David Beckham",
-      "Cristiano Ronaldo"
-    ],
-    [
-      "Which player broke the dead lock with only 2 minutes left of extra time in the Germany v Italy 2006 World Cup semi final?",
-      "Fabio Grosso",
-      "Luca Toni",
-      "Alberto Gilardino",
-      "Alessandro Delpiero"
-    ],
-    [
-      "Which Brazilian team signed a contract with soccer legend Edson Arantes do Nascimento, Pelé, when he was just 15 years old?",
-      "Santos/SP",
-      "Sport/PE",
-      "Santo Andre/SP",
-      "Vasco/RJ"
-    ],
-    [
-      "How many games and how many goals are accredited to David Beckham while playing for Manchester United",
-      "394-85",
-      "500-91",
-      "250-65",
-      "350-35"
-    ],
-    [
-      "The great Brazilian soccer player was born Manoel Francisco dos Santos, but we known him better by this name.",
-      "Garrincha",
-      "Ronaldo",
-      "Zico",
-      "Pele"
-    ],
-    [
-      "At the World Cup in 1982, this player was involved in a controversial incident in his countrys semi-final victory.",
-      "Harald Schumacher",
-      "Marco Materazzi",
-      "Paolo Rossi",
-      "Micelle Platini"
-    ],
-    [
-      "In which of these Brazilian championships soccer legend Pelé never played in a team which finished first?",
-      "Campeonato Brasileiro",
-      "Sao Paulo championship",
-      "Internacional Costa Rica championship",
-      "World Cup"
-    ],
-    [
-      "Istanbul is the home city of the most powerful Turkish soccer teams. Which of the following teams is not based in Istanbul?",
-      "Genclerbirligi SK",
-      "Galatasaray",
-      "Besiktas",
-      "Fenerbahce"
-    ],
-    [
-      "Soccer star David Beckham was born on May 2, 1975 in what English city?",
-      "London",
-      "Birmingham",
-      "Manchester",
-      "Liverpool"
-    ],
-    [
-      "The 1962 Soccer World Cup tournament was held in this country.",
-      "Chile",
-      "Switzerland",
-      "Mexico",
-      "Italy"
-    ],
-    [
-      "Simply Red is a British band. The bands name is related to this soccer team.",
-      "Manchester United",
-      "Arsenal",
-      "Liverpool",
-      "Middlesbrough"
-    ],
-    [
-      "Which was the first country to win two consecutive FIFA World Cups in 1958 and 1962?",
-      "Brazil",
-      "Italy",
-      "France",
-      "Argentina"
-    ],
-    [
-      "The team of this country won the first FIFA Womens World Cup.",
-      "The USA",
-      "Italy",
-      "Brazil",
-      "Germany"
-    ],
-    [
-      "What nation won the fourth World Cup (of football/soccer) in 1950?",
-      "Uruguay",
-      "England",
-      "Brazil",
-      "France"
-    ],
-    [
-      "In 1986, Sir Alex Ferguson became manager of this English Premier League soccer club, nicknamed The Red Devils.",
-      "Manchester United",
-      "Chelsea",
-      "Aston Villa",
-      "Blackburn Rovers"
-    ],
-    [
-      "Approximately how many people attended the soccer match between Uruguay and Brazil during the 1950 FIFA World Cup tournament?",
-      "199,800",
-      "300,000",
-      "500,000",
-      "1,000,000"
-    ],
-    [
-      "This English city is home to a top European soccer team, which contains the word United in its name and is nicknamed The Red Devils.",
-      "Manchester",
-      "Glasgow",
-      "Liverpool",
-      "London"
-    ],
-    [
-      "Which one of the following soccer stars, who were all born in 1984, is not from Europe?",
-      "Carlos Tevez",
-      "Arjen Robben",
-      "Darren Bent",
-      "Cristiano Ronaldo"
-    ],
-    [
-      "Which team did English soccer star David Beckham play for before joining Real Madrid in 2003?",
-      "Manchester United",
-      "FC Bayern",
-      "FC Arsenal",
-      "DC United"
-    ],
-    [
-      "Edvin van der Saar is famous as the goalie of Manchester United. What nationality is his name typical of?",
-      "Dutch",
-      "Turkish",
-      "French",
-      "Danish"
-    ],
-    [
-      "In 2007, English soccer player David Beckham, whose fame has extended well beyond sport, joined what American Major League Soccer team?",
-      "Los Angeles Galaxy",
-      "Houston Dynamo",
-      "D.C. United",
-      "Chicago Fire"
-    ],
-    [
-      "During the UEFA Champions League semi-final in 2006, what rodent suddenly ran onto the pitch?",
-      "Squirrel",
-      "Chinchilla",
-      "Hamster",
-      "Dormouse"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Which of these teams won the UEFA Champions League trophy after trailing 0:3 at half-time during the final match?",
+      "options": [
+        "Liverpool",
+        "Bayern Munich",
+        "AC Milan",
+        "Real Madrid"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of the following teams did not win the UEFA Champions League in the period 1991/1992-2006/2007?",
+      "options": [
+        "Valencia",
+        "FC Porto",
+        "Olimpique Marseilles",
+        "Borussia Dortmund"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these countries was never represented in the UEFA Champions League from 1991 to 2007?",
+      "options": [
+        "Ireland",
+        "Bulgaria",
+        "Finland",
+        "Poland"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these soccer players is popular not only on the soccerfield, but in the fashion circles, too?",
+      "options": [
+        "David Beckham",
+        "Pele",
+        "Lev Yashin",
+        "Maradona"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "\"Stadium of Light\" is the home stadium for which soccer team?",
+      "options": [
+        "Sunderland FC",
+        "Barcelona FC",
+        "Paris Saints-Germain",
+        "Manchester United"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many games did Arsenal FC go unbeaten during the 2003-2004 season of the English Premier League",
+      "options": [
+        "38",
+        "51",
+        "49",
+        "22"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who scored the injury time winning goal in the 1999 UEFA Champions League final between Manchester United and Bayern Munich?",
+      "options": [
+        "Ole Gunnar Solskjær",
+        "Dwight Yorke",
+        "Andy Cole",
+        "David Beckham"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Italian footballer told Neuer where he's putting his shot and dragging it wide, during the match Italy-Germany, UEFA EURO 2016?",
+      "options": [
+        "Pelle",
+        "Insigne",
+        "Barzagli",
+        "Giaccherini"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which nation didnt concede a goal in the entire 2006 FIFA World tournament?",
+      "options": [
+        "Switzerland",
+        "Italy",
+        "France",
+        "Germany"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "This famous football nation won its first World Cup in 1978.",
+      "options": [
+        "Argentina",
+        "the Soviet Union",
+        "France",
+        "Holland"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which club has won most UEFA Champions League competitions between 1991/1992 and 2006/2007?",
+      "options": [
+        "AC Milan and Real Madrid, 3 times each",
+        "Barcelona, 3 times",
+        "Liverpool, 4 times",
+        "Real Madrid, 4 times"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "This player scored the famous hand of god goal at the 1986 World Cup.",
+      "options": [
+        "Diego Maradonna",
+        "Pele",
+        "David Beckham",
+        "Paolo Rossi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the 1970s this professional soccer team played their home games at Yankee Stadium.",
+      "options": [
+        "The Cosmos",
+        "The Nets",
+        "Milan A.C.",
+        "The Kicks"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was the highest score in the UEFA Champions League history from 1991/1992 until 2006/2007?",
+      "options": [
+        "Liverpool - Besiktas 8:0",
+        "Ajax Amsterdam - FA Red Boys Differdange 14:0",
+        "Arsenal - Slavia Prague 7:0",
+        "Dinamo Bucharest - Crusaders 11-0"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The EHF Champions League is a major competition in this sport.",
+      "options": [
+        "Handball",
+        "Volleyball",
+        "Basketball",
+        "Football"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Union is an American professional soccer team based in this city.",
+      "options": [
+        "Philadelphia",
+        "New York",
+        "Houston",
+        "Toronto"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Clubs from the top divisions and the Premier League join the competition at this stage.",
+      "options": [
+        "Third Round",
+        "Fifth Round",
+        "Fourth Round",
+        "Second Round"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "United is an American professional soccer club located in this city.",
+      "options": [
+        "Washington DC",
+        "Chicago",
+        "Dallas",
+        "Boston"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which great soccer player is famous for his \"Hand of God goal against England in 1986 FIFA World Cup quarter-final?",
+      "options": [
+        "Maradona",
+        "Pele",
+        "Zidane",
+        "Messi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Hungarian soccer player was known throughout his career as The Galloping Major and later with Real Madrid as \"Little Cannon?",
+      "options": [
+        "Ferenc Puskas",
+        "Trifon Ivanov",
+        "Lukas Podolski",
+        "Victor Valdes"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 1999 match between Juventus and Manchester United ends in 2:3. Which player scored first for Manchester United?",
+      "options": [
+        "Roy Keane",
+        "David Bekcham",
+        "Ryan Giggs",
+        "Andy Cole"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "This nation played a style of soccer termed total football and reached consecutive world cups in the 1970s.",
+      "options": [
+        "Holland",
+        "Germany",
+        "Argentina",
+        "Brazil"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which brilliant top goal scorer is a product of Atletico Madrids youth system but legend of the rival team Real Madrid?",
+      "options": [
+        "Raul Blanco",
+        "Mendieta",
+        "Victor Valdes",
+        "Michel Platini"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Argentinean top goal scorer played most of his career for the famous 1950s Real Madrid team as they dominated the European Club Cup?",
+      "options": [
+        "Alfredo Di Stefano",
+        "Zinedine Zidane",
+        "George Best",
+        "Diego Maradona"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 1982, Spain hosted the FIFA World Cup for the first time. How many cities in Spain hosted this world tournament?",
+      "options": [
+        "14",
+        "10",
+        "12",
+        "8"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 2002, this nation stunned some of soccers big names to reach the semi finals of the World Cup.",
+      "options": [
+        "South Korea",
+        "Cameroon",
+        "Australia",
+        "Japan"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Brazilian soccer player was part of Barcelona's \"Dream Team\" (1993-1994 season) and scored 30 goals in 33 matches?",
+      "options": [
+        "Romario",
+        "Rivaldo",
+        "Ronaldo",
+        "Pele"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "I was born crippled and the operation that let me walk left me with a distorted leg. Yet, I managed to win two World Cup titles. Who am I?",
+      "options": [
+        "Garrincha",
+        "Michael Platini",
+        "Stanley Mathews",
+        "Zico"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "This Dutch soccer legend that played for Ajax is one of the few players named European Footballer of the Year three times.",
+      "options": [
+        "Johan Cruyff",
+        "Hristo Stoichkov",
+        "David Beckham",
+        "Cristiano Ronaldo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which player broke the dead lock with only 2 minutes left of extra time in the Germany v Italy 2006 World Cup semi final?",
+      "options": [
+        "Fabio Grosso",
+        "Luca Toni",
+        "Alberto Gilardino",
+        "Alessandro Delpiero"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Brazilian team signed a contract with soccer legend Edson Arantes do Nascimento, Pelé, when he was just 15 years old?",
+      "options": [
+        "Santos/SP",
+        "Sport/PE",
+        "Santo Andre/SP",
+        "Vasco/RJ"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many games and how many goals are accredited to David Beckham while playing for Manchester United",
+      "options": [
+        "394-85",
+        "500-91",
+        "250-65",
+        "350-35"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The great Brazilian soccer player was born Manoel Francisco dos Santos, but we known him better by this name.",
+      "options": [
+        "Garrincha",
+        "Ronaldo",
+        "Zico",
+        "Pele"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "At the World Cup in 1982, this player was involved in a controversial incident in his countrys semi-final victory.",
+      "options": [
+        "Harald Schumacher",
+        "Marco Materazzi",
+        "Paolo Rossi",
+        "Micelle Platini"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In which of these Brazilian championships soccer legend Pelé never played in a team which finished first?",
+      "options": [
+        "Campeonato Brasileiro",
+        "Sao Paulo championship",
+        "Internacional Costa Rica championship",
+        "World Cup"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Istanbul is the home city of the most powerful Turkish soccer teams. Which of the following teams is not based in Istanbul?",
+      "options": [
+        "Genclerbirligi SK",
+        "Galatasaray",
+        "Besiktas",
+        "Fenerbahce"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Soccer star David Beckham was born on May 2, 1975 in what English city?",
+      "options": [
+        "London",
+        "Birmingham",
+        "Manchester",
+        "Liverpool"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 1962 Soccer World Cup tournament was held in this country.",
+      "options": [
+        "Chile",
+        "Switzerland",
+        "Mexico",
+        "Italy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Simply Red is a British band. The bands name is related to this soccer team.",
+      "options": [
+        "Manchester United",
+        "Arsenal",
+        "Liverpool",
+        "Middlesbrough"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which was the first country to win two consecutive FIFA World Cups in 1958 and 1962?",
+      "options": [
+        "Brazil",
+        "Italy",
+        "France",
+        "Argentina"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The team of this country won the first FIFA Womens World Cup.",
+      "options": [
+        "The USA",
+        "Italy",
+        "Brazil",
+        "Germany"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What nation won the fourth World Cup (of football/soccer) in 1950?",
+      "options": [
+        "Uruguay",
+        "England",
+        "Brazil",
+        "France"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 1986, Sir Alex Ferguson became manager of this English Premier League soccer club, nicknamed The Red Devils.",
+      "options": [
+        "Manchester United",
+        "Chelsea",
+        "Aston Villa",
+        "Blackburn Rovers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Approximately how many people attended the soccer match between Uruguay and Brazil during the 1950 FIFA World Cup tournament?",
+      "options": [
+        "199,800",
+        "300,000",
+        "500,000",
+        "1,000,000"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "This English city is home to a top European soccer team, which contains the word United in its name and is nicknamed The Red Devils.",
+      "options": [
+        "Manchester",
+        "Glasgow",
+        "Liverpool",
+        "London"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which one of the following soccer stars, who were all born in 1984, is not from Europe?",
+      "options": [
+        "Carlos Tevez",
+        "Arjen Robben",
+        "Darren Bent",
+        "Cristiano Ronaldo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which team did English soccer star David Beckham play for before joining Real Madrid in 2003?",
+      "options": [
+        "Manchester United",
+        "FC Bayern",
+        "FC Arsenal",
+        "DC United"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Edvin van der Saar is famous as the goalie of Manchester United. What nationality is his name typical of?",
+      "options": [
+        "Dutch",
+        "Turkish",
+        "French",
+        "Danish"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 2007, English soccer player David Beckham, whose fame has extended well beyond sport, joined what American Major League Soccer team?",
+      "options": [
+        "Los Angeles Galaxy",
+        "Houston Dynamo",
+        "D.C. United",
+        "Chicago Fire"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "During the UEFA Champions League semi-final in 2006, what rodent suddenly ran onto the pitch?",
+      "options": [
+        "Squirrel",
+        "Chinchilla",
+        "Hamster",
+        "Dormouse"
+      ],
+      "level": "medium"
+    },
     {
       "kind": "truefalse",
       "prompt": "Tomentum is a word describing the increase in speed of a rolling object which is then accelerated e.g. kicking a soccer ball",
-      "answer": false
+      "answer": false,
+      "level": "medium"
     },
     {
       "kind": "choice",

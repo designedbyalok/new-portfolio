@@ -468,7 +468,8 @@
       "min": 1,
       "max": 118,
       "step": 1,
-      "tolerance": 1
+      "tolerance": 1,
+      "level": "medium"
     },
     {
       "kind": "order",
@@ -482,17 +483,20 @@
       "labels": [
         "Lowest",
         "Highest"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "kind": "truefalse",
       "prompt": "Mercury is a liquid at room temperature.",
-      "answer": true
+      "answer": true,
+      "level": "easy"
     },
     {
       "kind": "truefalse",
       "prompt": "Helium is the lightest element.",
-      "answer": false
+      "answer": false,
+      "level": "medium"
     },
     {
       "kind": "choice",

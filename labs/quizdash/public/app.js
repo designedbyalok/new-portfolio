@@ -7,7 +7,7 @@ import {dressBird} from '../web/live-bird.jsx'
 import {picks} from '../web/home.jsx'
 import {paint,palette} from '../web/shapes.js'
 import {backdrop} from '../web/bird-art.js'
-import {tiers} from './awards.js'
+import {tiers,feats,giveFeats} from './awards.js'
 import {user,restore,authenticate,logout,push} from '../web/sync.js'
 import {asset,info,topics,groups,title,titled,icon,esc,btn,control,tone,AVATARS} from './lobby.js'
 import {characters,dyes,looks,MASCOTS,pack,progressTo,recolor,unlocked,unpack} from './looks.js'
@@ -319,12 +319,30 @@ const drawWarmUp = () => { if($('#warmBox')) mount('#warmBox','WarmUp',{details:
 /** Notes what a finished game added to the wardrobe, and which of today's goals it finished. */
 function earning(play,game) {
   const run = S.profile.daily
-  const had = new Set(unlocked(S.profile,categoryOf)), fresh = game?.topic && !S.profile.stats[game.topic]?.total
+  const had = new Set(unlocked(S.profile,categoryOf)), before = new Set(Object.keys(S.profile.earned??{})), fresh = game?.topic && !S.profile.stats[game.topic]?.total
   const result = play(), goals = game && result ? track(S.profile,{...game,fresh,...(result.players&&{won:result.players[result.me].score>result.players[1-result.me].score})},categoryOf) : []
   if(goals.length && S.profile.ready) S.pick = 'gift'
+  let prizes = []
+  if(game && result) {
+    const {party,players,me,mode} = result, them = players?.[1-me]
+    giveFeats(S.profile,{marks:game.marks,mode,bot:them?.bot,won:party ? party.place===1&&players[me].score>0 : !!players&&players[me].score>them.score})
+    prizes = Object.keys(S.profile.earned??{}).filter(key=>!before.has(key) && (key.startsWith('feat-')||info[key.split('.')[0]]))
+    S.prizes = prizes
+    if(prizes.length) S.prizeTimer = setTimeout(present,1900)
+  }
   // The server counts the day for streaks with friends as the game ends, so ask just after.
   if(game && result) setTimeout(()=>loadFriends(false),1200)
-  return {result, goals, shield:game&&result?shieldNews(run,S.profile.daily):undefined, items:unlocked(S.profile,categoryOf).filter(key=>!had.has(key))}
+  return {result, goals, prizes, shield:game&&result?shieldNews(run,S.profile.daily):undefined, items:unlocked(S.profile,categoryOf).filter(key=>!had.has(key))}
+}
+/** Hands over what the game won, once the score has had its moment. */
+function present() {
+  if(!S.prizes?.length || S.game?.phase!=='end' && !S.duel) return
+  if(sheet.open) return void (S.prizeTimer = setTimeout(present,1200))
+  S.cheer = true
+  draw()
+  modal('','<div id="prizeBox"></div>','giftSheet prizeSheet')
+  mount('#prizeBox','Prize',{profile:S.profile,ids:S.prizes})
+  sound('level')
 }
 function join(code='',key='mixed',count=7,party) {
   modal(party?'Join the party':'Join a friend',`<form id="join" data-topic="${code && key!=='mixed'?esc(key):''}">
@@ -349,7 +367,7 @@ function review(index) {
 function rules() {
   modal('How to play',`<article><h3>Pick a match</h3>Quick match mixes seven topics. Open a topic to play 5, 7 or 10 questions on it. Meet a live opponent, send a friend a room code or practise against a bot.</article>
   <article><h3>Bring a party</h3>Two to eight people can share a room and play the same questions together. With four, you can also play 2 against 2: a team’s score is both players’ points added up.</article>
-  <article><h3>Be right, and be quick</h3>You get ten seconds and one try per question. A correct answer scores 20 points in the first second, then one less each second, down to 11. The last question counts double. On a keyboard, use 1–4 or A–D. In estimates, a guess close to the answer is correct. In ordering rounds, tap the items in order.</article>
+  <article><h3>Be right, and be quick</h3>You get one try per question, and at least 10 seconds. Longer and harder questions give you more. A correct answer scores 20 points if you’re quick, down to 11 as the clock runs out. The last question counts double. On a keyboard, use 1–4 or A–D. In estimates, a guess close to the answer is correct. In ordering rounds, tap the items in order.</article>
   <article><h3>Level up</h3>Every correct answer earns 10 XP for its topic, plus 5 if you were faster. Every 100 XP is a new level. Finish the match to keep your XP.</article>
   <article><h3>Play every day</h3>Finish a game on days in a row to multiply your XP: 1.2× on day two, up to 2× from day six. A shield covers a day you miss. Everyone starts with one, and every 7 days in a row earns another, up to 2.</article>
   <article><h3>Dress up your bird</h3>Play as Dash or Zip. Your XP and days in a row unlock hats, glasses, backdrops and titles. Find them under Customise in your profile.</article>
@@ -378,14 +396,17 @@ function cue(left,when) {
   clearCues()
   for(const n of when) if(left>n*1000) cues.push(setTimeout(()=>{ if(!S.pending && !S.game?.answered) sound('tick') },left-n*1000))
 }
+function noPrizes() { clearTimeout(S.prizeTimer); S.prizes = []; S.cheer = false }
 function enterMatch() {
   sheet.close()
+  noPrizes()
   if(history.state?.match) return
   remember()
   history.pushState({depth:depth()+1,view:S.view,match:1},'')
 }
 /** Drops the match without touching history. */
 function endMatch() {
+  noPrizes()
   clearTimeout(retry)
   clearCues()
   send({action:'leave'})
@@ -483,8 +504,8 @@ function open(request,token) {
         sheet.close()
         if(party) S.met = null; else meet(next)
         S.profile = read()
-        const {result,items,goals,shield} = earning(()=>record(S.profile,next),{marks:next.results.map(q=>correct(q,next.me)),topic:info[next.topic]?next.topic:null,last:next.results.at(-1)?.topic})
-        if(result) Object.assign(result,{items,goals,shield})
+        const {result,items,goals,shield,prizes} = earning(()=>record(S.profile,next),{marks:next.results.map(q=>correct(q,next.me)),topic:info[next.topic]?next.topic:null,last:next.results.at(-1)?.topic})
+        if(result) Object.assign(result,{items,goals,shield,prizes})
         persist()
         const two = headToHead(next), mine = two.players[two.me].score, theirs = two.players[1-two.me].score
         sound(items.length||result?.awards.length||result?.upgrades.length?'level':mine>theirs?'win':'end')
@@ -841,7 +862,7 @@ const actions = {
   playChallenge:()=>duel.play(),
   shareChallenge() {
     const {topic} = S.duel
-    share(`Beat my score in ${title(topic)} on Quizdash. Same questions, ten seconds each.`,gameURL(topic,{challenge:duel.id}),title(topic)+' · Quizdash')
+    share(`Beat my score in ${title(topic)} on Quizdash. Same questions, same clock.`,gameURL(topic,{challenge:duel.id}),title(topic)+' · Quizdash')
   },
   reloadChallenges() { S.challenges=undefined; draw(); loadChallenges() },
 
@@ -864,13 +885,14 @@ const actions = {
   deleteConfirmed:()=>signOut(true),
   logout:()=>signOut(false),
   award(id) {
-    const [topic,n] = id.split('.')
-    modal((S.profile.stats[topic]?.xp??0)>=+n?'Award earned':'Next award','<div id="award"></div>','ask')
+    modal('','<div id="award"></div>','giftSheet')
     mount('#award','AwardDetail',{profile:S.profile,id})
   },
   shareAward(id) {
     const [topic,n] = id.split('.')
-    share('I earned '+tiers.find(t=>t.xp===+n).name+' in '+title(topic)+' on Quizdash. Can you match it?',gameURL(topic,{play:1}))
+    const feat = feats.find(f=>'feat-'+f.id===topic)
+    if(feat) return share('I won '+titled(feat.name)+' on Quizdash. Can you match it?',gameURL('mixed',{}))
+    share('I earned '+titled(tiers.find(t=>t.xp===+n).name)+' in '+title(topic)+' on Quizdash. Can you match it?',gameURL(topic,{play:1}))
   }
 }
 /** Swaps one match for another in the same history entry. */

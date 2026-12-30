@@ -1,7 +1,8 @@
 import { expect, test } from 'bun:test'
 import { Accounts } from '../src/accounts'
 import { Arena, type Client } from '../src/arena'
-import { Challenges, QUESTION_MS } from '../src/challenges'
+import { Challenges } from '../src/challenges'
+import { LONGEST_MS } from '../src/questions'
 import { DailyQuiz, DAILY_SIZE } from '../src/daily-quiz'
 import { boardName } from '../src/names'
 import { Rankings, dayEnds, dayOf, weekEnds, weekOf, type Place } from '../src/rankings'
@@ -131,8 +132,8 @@ async function live(arena: Arena, clients: Client[], step: (ms: number) => void,
     const q: any = room.rounds[i]
     const right = q.kind === 'order' ? { order: q.key } : q.kind === 'estimate' ? { value: q.key } : { choice: q.key }
     arena.receive(clients[0], JSON.stringify({ action: 'pick', v: 3, id: room.id, turn: i, ...right }))
-    step(10001); arena.tick()
-    step(10001); arena.tick()
+    step(LONGEST_MS + 1); arena.tick()
+    step(LONGEST_MS + 1); arena.tick()
   }
   expect(room.phase).toBe('end')
 }
@@ -167,7 +168,7 @@ test('a challenge counts once, when both have played', async () => {
   expect((await rankings.board('ada', pune, { scope: 'world' })).rows).toEqual([])
   await ch.join('lin', id, { name: 'Lin' })
   // Lin lets every question time out, so the last call to next() finishes it.
-  while (!(await ch.next('lin', id)).done) step(QUESTION_MS + 1)
+  while (!(await ch.next('lin', id)).done) step(LONGEST_MS)
   expect(names(await rankings.board('ada', pune, { scope: 'world', topic: 'flags' }))).toEqual(['1 Ada 120'])
   await expect(ch.next('lin', id)).rejects.toThrow('already played')
 })
@@ -192,9 +193,9 @@ test('Daily Quiz: same questions for everyone, one try, then a board', async () 
   expect(JSON.stringify(first)).not.toContain('"key"')
   // Leaving and coming back keeps the clock running.
   step(4000)
-  expect(await daily.next('ada', {})).toMatchObject({ turn: 0, left: 6000 })
+  expect(await daily.next('ada', {})).toMatchObject({ turn: 0, left: first.question.clock - 4000 })
   expect(await daily.summary('ada')).not.toHaveProperty('rounds')
-  step(QUESTION_MS)
+  step(LONGEST_MS)
   await playDaily(daily, db, 'ada')
   const done: any = await daily.summary('ada')
   expect(done).toMatchObject({ status: 'done', score: 140, correct: DAILY_SIZE - 1 })
@@ -213,13 +214,13 @@ test('Daily Quiz: same questions for everyone, one try, then a board', async () 
 test('Daily Quiz: a play that starts before midnight can finish after it', async () => {
   const { daily, db, rankings, step } = setup()
   step(dayEnds(start) - start - 3000)
-  await daily.next('ada', { name: 'ada' })
+  const { question: { clock } }: any = await daily.next('ada', { name: 'ada' })
   step(5000)
-  expect(await daily.next('ada', {})).toMatchObject({ turn: 0, left: 5000 })
+  expect(await daily.next('ada', {})).toMatchObject({ turn: 0, left: clock - 5000 })
   await playDaily(daily, db, 'ada')
   // The points belong to the day it started, and today's quiz is still open to them.
   expect((await rankings.board('ada', pune, { scope: 'world', topic: 'daily' })).rows).toEqual([])
-  expect((await rankings.board('ada', pune, { scope: 'world', period: 'all' })).you!.points).toBe(155)
+  expect((await rankings.board('ada', pune, { scope: 'world', period: 'all' })).you!.points).toBe(160 - Math.floor(50000 / clock))
   expect((await daily.summary('ada')).status).toBe('new')
 })
 

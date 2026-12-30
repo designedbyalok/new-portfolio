@@ -24,176 +24,270 @@
     "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/rated"
   ],
   "questions": [
-    [
-      "What is the orange and white bot's name in \"Star Wars: The Force Awakens\"?",
-      "BB-8",
-      "BB-3",
-      "AA-A",
-      "R2-D2"
-    ],
-    [
-      "What does TIE stand for in reference to the TIE Fighter in \"Star Wars\"?",
-      "Twin Ion Engine",
-      "Twin Iron Engine",
-      "Twin Intercepter Engine",
-      "Twin Inception Engine"
-    ],
-    [
-      "According to the Star Wars lore, what is Han Solo's home planet?",
-      "Corellia",
-      "Tatooine",
-      "Naboo",
-      "Coruscant"
-    ],
-    [
-      "Which subtitle was later given to the 1977 Star Wars film?",
-      "A New Hope",
-      "The Phantom Menace",
-      "The Force Awakens",
-      "Revenge of the Sith"
-    ],
-    [
-      "In Star Wars, what's the name of the new Government created after the defeat of the Galactic Empire?",
-      "The New Republic",
-      "The Rebel Alliance",
-      "The Crimson Dawn",
-      "The First Order"
-    ],
-    [
-      "In which conflict did Obi-Wan serve as a Jedi general alongside Anakin?",
-      "Clone Wars",
-      "Rebellion Uprising",
-      "Cold Wars",
-      "Imperial Wars"
-    ],
-    [
-      "Which Gungan becomes a representative for Naboo in the Galactic Senate?",
-      "Jar Jar Binks",
-      "Bail Organa",
-      "Nute Gunray",
-      "Padme Amidala"
-    ],
-    [
-      "Who is Han Solo’s Wookiee co-pilot?",
-      "Chewbacca",
-      "Greedo",
-      "Boba Fett",
-      "Jabba the Hutt"
-    ],
-    [
-      "Who trains Luke on Dagobah?",
-      "Yoda",
-      "Mace Windu",
-      "Qui-Gon Jinn",
-      "Lando Calrissian"
-    ],
-    [
-      "Who plays Luke Skywalker in Star Wars: Episode 4?",
-      "Mark Hamill",
-      "Paul Bacon",
-      "Ewan McGregor",
-      "Samuel L Jackson"
-    ],
-    [
-      "Which gold protocol droid accompanies R2-D2 in the original trilogy?",
-      "C-3PO",
-      "Battle Droid",
-      "Storm trooper",
-      "R-4"
-    ],
-    [
-      "Padme Amidala is the queen of which planet in the Star Wars universe?",
-      "Naboo",
-      "Coruscant",
-      "Alderaan",
-      "Corellia"
-    ],
-    [
-      "Who serves as the genetic template for the clone army?",
-      "Jango Fett",
-      "Boba Fett",
-      "Count Dooku",
-      "Qui-Gon Jinn"
-    ],
-    [
-      "Who gives R2-D2 a message for Obi-Wan Kenobi in A New Hope?",
-      "Princess Leia",
-      "Obi Wan Kenobi",
-      "Luke Skywalker",
-      "Anakin Skywalker"
-    ],
-    [
-      "On which desert planet does Rey work as a scavenger?",
-      "Jakku",
-      "Tatooine",
-      "Hoth",
-      "Endor"
-    ],
-    [
-      "What is the name of the child protected by Din Djarin?",
-      "Grogu",
-      "Ezra",
-      "Jabba",
-      "Wicket"
-    ],
-    [
-      "Which Imperial officer commands the first Death Star in A New Hope?",
-      "Grand Moff Tarkin",
-      "Darth Vader",
-      "Emperor Palpatine",
-      "Han Solo"
-    ],
-    [
-      "Who directed The Last Jedi?",
-      "Rian Johnson",
-      "J. J. Abrams",
-      "George Lucas",
-      "Ron Howard"
-    ],
-    [
-      "Which Sith fights with a double-bladed lightsaber in The Phantom Menace?",
-      "Darth Maul",
-      "Count Dooku",
-      "Emperor Palpatine",
-      "Darth Vader"
-    ],
-    [
-      "Where does Star Wars character Obi-Wan kill General Grievous?",
-      "Utapau",
-      "Felucia",
-      "Kessel",
-      "Mustafar"
-    ],
-    [
-      "Who plays Anakin Skywalker in Star Wars Episode 1: The Phantom Menace?",
-      "Jake Lloyd",
-      "Ian McDiarmid",
-      "Sylvester Styllone",
-      "Hayden Christiansen"
-    ],
-    [
-      "Who is the viceroy of the Trade Federation in The Phantom Menace?",
-      "Nute Gunray",
-      "Rune Haako",
-      "passel Argente",
-      "Poggle the Lesser"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "What is the orange and white bot's name in \"Star Wars: The Force Awakens\"?",
+      "options": [
+        "BB-8",
+        "BB-3",
+        "AA-A",
+        "R2-D2"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does TIE stand for in reference to the TIE Fighter in \"Star Wars\"?",
+      "options": [
+        "Twin Ion Engine",
+        "Twin Iron Engine",
+        "Twin Intercepter Engine",
+        "Twin Inception Engine"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "According to the Star Wars lore, what is Han Solo's home planet?",
+      "options": [
+        "Corellia",
+        "Tatooine",
+        "Naboo",
+        "Coruscant"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which subtitle was later given to the 1977 Star Wars film?",
+      "options": [
+        "A New Hope",
+        "The Phantom Menace",
+        "The Force Awakens",
+        "Revenge of the Sith"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Star Wars, what's the name of the new Government created after the defeat of the Galactic Empire?",
+      "options": [
+        "The New Republic",
+        "The Rebel Alliance",
+        "The Crimson Dawn",
+        "The First Order"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In which conflict did Obi-Wan serve as a Jedi general alongside Anakin?",
+      "options": [
+        "Clone Wars",
+        "Rebellion Uprising",
+        "Cold Wars",
+        "Imperial Wars"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Gungan becomes a representative for Naboo in the Galactic Senate?",
+      "options": [
+        "Jar Jar Binks",
+        "Bail Organa",
+        "Nute Gunray",
+        "Padme Amidala"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who is Han Solo’s Wookiee co-pilot?",
+      "options": [
+        "Chewbacca",
+        "Greedo",
+        "Boba Fett",
+        "Jabba the Hutt"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who trains Luke on Dagobah?",
+      "options": [
+        "Yoda",
+        "Mace Windu",
+        "Qui-Gon Jinn",
+        "Lando Calrissian"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who plays Luke Skywalker in Star Wars: Episode 4?",
+      "options": [
+        "Mark Hamill",
+        "Paul Bacon",
+        "Ewan McGregor",
+        "Samuel L Jackson"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which gold protocol droid accompanies R2-D2 in the original trilogy?",
+      "options": [
+        "C-3PO",
+        "Battle Droid",
+        "Storm trooper",
+        "R-4"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Padme Amidala is the queen of which planet in the Star Wars universe?",
+      "options": [
+        "Naboo",
+        "Coruscant",
+        "Alderaan",
+        "Corellia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who serves as the genetic template for the clone army?",
+      "options": [
+        "Jango Fett",
+        "Boba Fett",
+        "Count Dooku",
+        "Qui-Gon Jinn"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who gives R2-D2 a message for Obi-Wan Kenobi in A New Hope?",
+      "options": [
+        "Princess Leia",
+        "Obi Wan Kenobi",
+        "Luke Skywalker",
+        "Anakin Skywalker"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On which desert planet does Rey work as a scavenger?",
+      "options": [
+        "Jakku",
+        "Tatooine",
+        "Hoth",
+        "Endor"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of the child protected by Din Djarin?",
+      "options": [
+        "Grogu",
+        "Ezra",
+        "Jabba",
+        "Wicket"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Imperial officer commands the first Death Star in A New Hope?",
+      "options": [
+        "Grand Moff Tarkin",
+        "Darth Vader",
+        "Emperor Palpatine",
+        "Han Solo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who directed The Last Jedi?",
+      "options": [
+        "Rian Johnson",
+        "J. J. Abrams",
+        "George Lucas",
+        "Ron Howard"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Sith fights with a double-bladed lightsaber in The Phantom Menace?",
+      "options": [
+        "Darth Maul",
+        "Count Dooku",
+        "Emperor Palpatine",
+        "Darth Vader"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Where does Star Wars character Obi-Wan kill General Grievous?",
+      "options": [
+        "Utapau",
+        "Felucia",
+        "Kessel",
+        "Mustafar"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who plays Anakin Skywalker in Star Wars Episode 1: The Phantom Menace?",
+      "options": [
+        "Jake Lloyd",
+        "Ian McDiarmid",
+        "Sylvester Styllone",
+        "Hayden Christiansen"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who is the viceroy of the Trade Federation in The Phantom Menace?",
+      "options": [
+        "Nute Gunray",
+        "Rune Haako",
+        "passel Argente",
+        "Poggle the Lesser"
+      ],
+      "level": "medium"
+    },
     {
       "kind": "truefalse",
       "prompt": "Luke and his sister Leia, the famous characters from Star Wars, were secretly hidden from their father, but not from the Emperor.",
-      "answer": false
+      "answer": false,
+      "level": "medium"
     },
-    [
-      "The first lightsaber duel between Luke Skywalker and Darth Vader took place in which episode of Star Wars?",
-      "Episode 5 - The Empire Strikes Back",
-      "Episode 6 - The Return of the Jedi",
-      "Episode 4 - A new hope",
-      "Episode 1 - The Phantom Menace"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "The first lightsaber duel between Luke Skywalker and Darth Vader took place in which episode of Star Wars?",
+      "options": [
+        "Episode 5 - The Empire Strikes Back",
+        "Episode 6 - The Return of the Jedi",
+        "Episode 4 - A new hope",
+        "Episode 1 - The Phantom Menace"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "truefalse",
       "prompt": "George Lucas directed all episodes of the first trilogy of Star Wars.",
-      "answer": false
+      "answer": false,
+      "level": "easy"
     },
     {
       "kind": "choice",

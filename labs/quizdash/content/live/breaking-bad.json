@@ -23,146 +23,226 @@
     "https://en.wikipedia.org/wiki/List_of_Breaking_Bad_episodes"
   ],
   "questions": [
-    [
-      "Which city is home to the White family?",
-      "Albuquerque",
-      "Tucson",
-      "El Paso",
-      "Phoenix"
-    ],
-    [
-      "What subject does Walt teach at the start?",
-      "Chemistry",
-      "Biology",
-      "Physics",
-      "Mathematics"
-    ],
-    [
-      "Which actor plays Jesse Pinkman?",
-      "Aaron Paul",
-      "Dean Norris",
-      "Bob Odenkirk",
-      "Bryan Cranston"
-    ],
-    [
-      "What alias does Walt choose?",
-      "Heisenberg",
-      "Schrödinger",
-      "Einstein",
-      "Oppenheimer"
-    ],
-    [
-      "Which agency employs Hank Schrader?",
-      "DEA",
-      "CIA",
-      "FBI",
-      "NSA"
-    ],
-    [
-      "What kind of business do Walt and Skyler buy?",
-      "Car wash",
-      "Laundromat",
-      "Car dealership",
-      "Bowling alley"
-    ],
-    [
-      "Who runs Los Pollos Hermanos?",
-      "Gus Fring",
-      "Tuco Salamanca",
-      "Saul Goodman",
-      "Mike Ehrmantraut"
-    ],
-    [
-      "What vehicle serves as Walt and Jesse’s first mobile lab?",
-      "RV",
-      "School bus",
-      "Ambulance",
-      "Box truck"
-    ],
-    [
-      "Which company did Walt help found with Elliott?",
-      "Gray Matter",
-      "Madrigal",
-      "Vamonos Pest",
-      "Beneke Fabricators"
-    ],
-    [
-      "How does Hector Salamanca usually communicate?",
-      "A bell",
-      "A whistle",
-      "A keyboard",
-      "A radio"
-    ],
-    [
-      "What is the first name of Skyler’s sister?",
-      "Marie",
-      "Jane",
-      "Lydia",
-      "Andrea"
-    ],
-    [
-      "Which color is especially associated with Marie?",
-      "Purple",
-      "Orange",
-      "Green",
-      "Yellow"
-    ],
-    [
-      "What name does Walter Jr. prefer to use at school?",
-      "Flynn",
-      "Finn",
-      "Frank",
-      "Felix"
-    ],
-    [
-      "Which lawyer becomes Walt and Jesse’s fixer?",
-      "Saul Goodman",
-      "Howard Hamlin",
-      "Cliff Main",
-      "Rich Schweikart"
-    ],
-    [
-      "What does Walt throw onto the roof of his house?",
-      "Pizza",
-      "A hat",
-      "A phone",
-      "A sandwich"
-    ],
-    [
-      "What is hidden above Gus’s underground lab at street level?",
-      "Industrial laundry",
-      "A diner",
-      "A tire shop",
-      "A pharmacy"
-    ],
-    [
-      "Which actor plays Walter White?",
-      "Bryan Cranston",
-      "Giancarlo Esposito",
-      "Jonathan Banks",
-      "Dean Norris"
-    ],
-    [
-      "Who is Jesse’s landlord and love interest in season two?",
-      "Jane Margolis",
-      "Lydia Rodarte-Quayle",
-      "Andrea Cantillo",
-      "Gretchen Schwartz"
-    ],
-    [
-      "What is the title of the final episode?",
-      "Felina",
-      "Ozymandias",
-      "Granite State",
-      "Face Off"
-    ],
-    [
-      "Which object is a recurring symbol after the plane collision?",
-      "Pink teddy bear",
-      "Silver watch",
-      "Yellow umbrella",
-      "Red bicycle"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Which city is home to the White family?",
+      "options": [
+        "Albuquerque",
+        "Tucson",
+        "El Paso",
+        "Phoenix"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What subject does Walt teach at the start?",
+      "options": [
+        "Chemistry",
+        "Biology",
+        "Physics",
+        "Mathematics"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which actor plays Jesse Pinkman?",
+      "options": [
+        "Aaron Paul",
+        "Dean Norris",
+        "Bob Odenkirk",
+        "Bryan Cranston"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What alias does Walt choose?",
+      "options": [
+        "Heisenberg",
+        "Schrödinger",
+        "Einstein",
+        "Oppenheimer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which agency employs Hank Schrader?",
+      "options": [
+        "DEA",
+        "CIA",
+        "FBI",
+        "NSA"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What kind of business do Walt and Skyler buy?",
+      "options": [
+        "Car wash",
+        "Laundromat",
+        "Car dealership",
+        "Bowling alley"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who runs Los Pollos Hermanos?",
+      "options": [
+        "Gus Fring",
+        "Tuco Salamanca",
+        "Saul Goodman",
+        "Mike Ehrmantraut"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What vehicle serves as Walt and Jesse’s first mobile lab?",
+      "options": [
+        "RV",
+        "School bus",
+        "Ambulance",
+        "Box truck"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which company did Walt help found with Elliott?",
+      "options": [
+        "Gray Matter",
+        "Madrigal",
+        "Vamonos Pest",
+        "Beneke Fabricators"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How does Hector Salamanca usually communicate?",
+      "options": [
+        "A bell",
+        "A whistle",
+        "A keyboard",
+        "A radio"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the first name of Skyler’s sister?",
+      "options": [
+        "Marie",
+        "Jane",
+        "Lydia",
+        "Andrea"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which color is especially associated with Marie?",
+      "options": [
+        "Purple",
+        "Orange",
+        "Green",
+        "Yellow"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What name does Walter Jr. prefer to use at school?",
+      "options": [
+        "Flynn",
+        "Finn",
+        "Frank",
+        "Felix"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which lawyer becomes Walt and Jesse’s fixer?",
+      "options": [
+        "Saul Goodman",
+        "Howard Hamlin",
+        "Cliff Main",
+        "Rich Schweikart"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What does Walt throw onto the roof of his house?",
+      "options": [
+        "Pizza",
+        "A hat",
+        "A phone",
+        "A sandwich"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is hidden above Gus’s underground lab at street level?",
+      "options": [
+        "Industrial laundry",
+        "A diner",
+        "A tire shop",
+        "A pharmacy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which actor plays Walter White?",
+      "options": [
+        "Bryan Cranston",
+        "Giancarlo Esposito",
+        "Jonathan Banks",
+        "Dean Norris"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who is Jesse’s landlord and love interest in season two?",
+      "options": [
+        "Jane Margolis",
+        "Lydia Rodarte-Quayle",
+        "Andrea Cantillo",
+        "Gretchen Schwartz"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the title of the final episode?",
+      "options": [
+        "Felina",
+        "Ozymandias",
+        "Granite State",
+        "Face Off"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which object is a recurring symbol after the plane collision?",
+      "options": [
+        "Pink teddy bear",
+        "Silver watch",
+        "Yellow umbrella",
+        "Red bicycle"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "estimate",
       "prompt": "How many seasons does Breaking Bad have?",
@@ -170,12 +250,14 @@
       "min": 1,
       "max": 20,
       "step": 1,
-      "tolerance": 0
+      "tolerance": 0,
+      "level": "easy"
     },
     {
       "kind": "truefalse",
       "prompt": "Breaking Bad is set in Albuquerque, New Mexico.",
-      "answer": true
+      "answer": true,
+      "level": "easy"
     },
     {
       "kind": "choice",

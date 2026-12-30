@@ -24,245 +24,376 @@
     "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/literature"
   ],
   "questions": [
-    [
-      "In which year did Seinfeld premiere on NBC?",
-      "1989",
-      "1987",
-      "1990",
-      "1992"
-    ],
-    [
-      "What is Kramer's first name?",
-      "Cosmo",
-      "Arthur",
-      "Frank",
-      "Morty"
-    ],
-    [
-      "What is Jerry's apartment number in Manhattan?",
-      "5A",
-      "4B",
-      "3A",
-      "6C"
-    ],
-    [
-      "What is Newman's occupation?",
-      "Mail carrier",
-      "Subway conductor",
-      "Taxi driver",
-      "Deli clerk"
-    ],
-    [
-      "Who plays George Costanza?",
-      "Jason Alexander",
-      "Michael Richards",
-      "Wayne Knight",
-      "Larry David"
-    ],
-    [
-      "Who plays Elaine Benes?",
-      "Julia Louis-Dreyfus",
-      "Courteney Cox",
-      "Lisa Kudrow",
-      "Megan Mullally"
-    ],
-    [
-      "Who plays Cosmo Kramer?",
-      "Michael Richards",
-      "Jason Alexander",
-      "Wayne Knight",
-      "Jerry Stiller"
-    ],
-    [
-      "What fake company does George pretend to work for?",
-      "Vandelay Industries",
-      "Kramerica Industries",
-      "Costanza Exports",
-      "Manhattan Latex"
-    ],
-    [
-      "What kind of business does Kramerica Industries supposedly run?",
-      "An oil tanker bladder idea",
-      "A coffee chain",
-      "A shoe store",
-      "A taxi fleet"
-    ],
-    [
-      "What name does George use for his fake architect persona?",
-      "Art Vandelay",
-      "Bob Sacamano",
-      "Lloyd Braun",
-      "H. E. Pennypacker"
-    ],
-    [
-      "What is the name of the diner where the gang meets?",
-      "Monk's Cafe",
-      "Central Perk",
-      "Luke's Diner",
-      "Tom's Bistro"
-    ],
-    [
-      "What is the name of Elaine's eccentric boss at J. Peterman?",
-      "Jacopo Peterman",
-      "Justin Pitt",
-      "J. Jonah Jameson",
-      "Arthur Wilhelm"
-    ],
-    [
-      "Which brand of candy falls into the operating room?",
-      "Junior Mints",
-      "Milk Duds",
-      "Skittles",
-      "M&Ms"
-    ],
-    [
-      "Who plays George's father, Frank Costanza?",
-      "Jerry Stiller",
-      "Barney Martin",
-      "Ben Stiller",
-      "Richard Herd"
-    ],
-    [
-      "What is the name of Babu Bhatt's ill-fated restaurant?",
-      "Dream Cafe",
-      "Taj Palace",
-      "Monk's Cafe",
-      "Little Italy"
-    ],
-    [
-      "What is the surname of George Costanza's fiancee Susan?",
-      "Ross",
-      "Benes",
-      "Bania",
-      "Rosten"
-    ],
-    [
-      "What is the nickname of Jerry's rival comedian?",
-      "Kenny Bania",
-      "Tim Whatley",
-      "Mickey Abbott",
-      "David Puddy"
-    ],
-    [
-      "Who plays Elaine's boyfriend David Puddy?",
-      "Patrick Warburton",
-      "Bryan Cranston",
-      "Jon Favreau",
-      "Bob Odenkirk"
-    ],
-    [
-      "Which character plays Jerry's dentist Tim Whatley?",
-      "Bryan Cranston",
-      "Patrick Warburton",
-      "Bob Odenkirk",
-      "Steve Carell"
-    ],
-    [
-      "Where is the series finale courtroom scene set?",
-      "Massachusetts",
-      "New Jersey",
-      "Florida",
-      "Connecticut"
-    ],
-    [
-      "What is the name of the bakery where Jerry loses a marble rye?",
-      "Schnitzer's",
-      "Zabar's",
-      "Katz's",
-      "Levain"
-    ],
-    [
-      "What do Jerry and George pitch to NBC executives?",
-      "A show about nothing",
-      "A detective drama",
-      "A cooking contest",
-      "A sci-fi anthology"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "In which year did Seinfeld premiere on NBC?",
+      "options": [
+        "1989",
+        "1987",
+        "1990",
+        "1992"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is Kramer's first name?",
+      "options": [
+        "Cosmo",
+        "Arthur",
+        "Frank",
+        "Morty"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is Jerry's apartment number in Manhattan?",
+      "options": [
+        "5A",
+        "4B",
+        "3A",
+        "6C"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is Newman's occupation?",
+      "options": [
+        "Mail carrier",
+        "Subway conductor",
+        "Taxi driver",
+        "Deli clerk"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who plays George Costanza?",
+      "options": [
+        "Jason Alexander",
+        "Michael Richards",
+        "Wayne Knight",
+        "Larry David"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who plays Elaine Benes?",
+      "options": [
+        "Julia Louis-Dreyfus",
+        "Courteney Cox",
+        "Lisa Kudrow",
+        "Megan Mullally"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who plays Cosmo Kramer?",
+      "options": [
+        "Michael Richards",
+        "Jason Alexander",
+        "Wayne Knight",
+        "Jerry Stiller"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What fake company does George pretend to work for?",
+      "options": [
+        "Vandelay Industries",
+        "Kramerica Industries",
+        "Costanza Exports",
+        "Manhattan Latex"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What kind of business does Kramerica Industries supposedly run?",
+      "options": [
+        "An oil tanker bladder idea",
+        "A coffee chain",
+        "A shoe store",
+        "A taxi fleet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What name does George use for his fake architect persona?",
+      "options": [
+        "Art Vandelay",
+        "Bob Sacamano",
+        "Lloyd Braun",
+        "H. E. Pennypacker"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of the diner where the gang meets?",
+      "options": [
+        "Monk's Cafe",
+        "Central Perk",
+        "Luke's Diner",
+        "Tom's Bistro"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Elaine's eccentric boss at J. Peterman?",
+      "options": [
+        "Jacopo Peterman",
+        "Justin Pitt",
+        "J. Jonah Jameson",
+        "Arthur Wilhelm"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which brand of candy falls into the operating room?",
+      "options": [
+        "Junior Mints",
+        "Milk Duds",
+        "Skittles",
+        "M&Ms"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who plays George's father, Frank Costanza?",
+      "options": [
+        "Jerry Stiller",
+        "Barney Martin",
+        "Ben Stiller",
+        "Richard Herd"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Babu Bhatt's ill-fated restaurant?",
+      "options": [
+        "Dream Cafe",
+        "Taj Palace",
+        "Monk's Cafe",
+        "Little Italy"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the surname of George Costanza's fiancee Susan?",
+      "options": [
+        "Ross",
+        "Benes",
+        "Bania",
+        "Rosten"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the nickname of Jerry's rival comedian?",
+      "options": [
+        "Kenny Bania",
+        "Tim Whatley",
+        "Mickey Abbott",
+        "David Puddy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who plays Elaine's boyfriend David Puddy?",
+      "options": [
+        "Patrick Warburton",
+        "Bryan Cranston",
+        "Jon Favreau",
+        "Bob Odenkirk"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which character plays Jerry's dentist Tim Whatley?",
+      "options": [
+        "Bryan Cranston",
+        "Patrick Warburton",
+        "Bob Odenkirk",
+        "Steve Carell"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Where is the series finale courtroom scene set?",
+      "options": [
+        "Massachusetts",
+        "New Jersey",
+        "Florida",
+        "Connecticut"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of the bakery where Jerry loses a marble rye?",
+      "options": [
+        "Schnitzer's",
+        "Zabar's",
+        "Katz's",
+        "Levain"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do Jerry and George pitch to NBC executives?",
+      "options": [
+        "A show about nothing",
+        "A detective drama",
+        "A cooking contest",
+        "A sci-fi anthology"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "truefalse",
       "prompt": "Jerry Seinfeld's father Morty lives in Florida in the series.",
-      "answer": true
+      "answer": true,
+      "level": "easy"
     },
     {
       "kind": "truefalse",
       "prompt": "Seinfeld aired its series finale in May 1998.",
-      "answer": true
+      "answer": true,
+      "level": "easy"
     },
-    [
-      "How much did Larry David get for the sale of the syndication rights for his role of co-creator of Seinfeld?",
-      "$200 million",
-      "$10 million",
-      "$100 million",
-      "$50 million"
-    ],
-    [
-      "How many times was Larry David nominated for an Emmy award for his work on the Seinfeld series?",
-      "12",
-      "6",
-      "19",
-      "7"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "How much did Larry David get for the sale of the syndication rights for his role of co-creator of Seinfeld?",
+      "options": [
+        "$200 million",
+        "$10 million",
+        "$100 million",
+        "$50 million"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many times was Larry David nominated for an Emmy award for his work on the Seinfeld series?",
+      "options": [
+        "12",
+        "6",
+        "19",
+        "7"
+      ],
+      "level": "hard"
+    },
     {
       "kind": "truefalse",
       "prompt": "Britney Spears first husband, to whom she was married for a short time, had the same name as one of the actors on Seinfeld.",
-      "answer": true
+      "answer": true,
+      "level": "medium"
     },
-    [
-      "Which statement about the birth of actor Jerry Seinfeld is true?",
-      "He was born on 29 April 1954 in Brooklyn, New York",
-      "He was born on 29 April 1954 in The Bronx, New York",
-      "He was born on 29 April 1954 in Flushing, New York",
-      "He was born on 29 April 1954 in Massepequa, Long Island"
-    ],
-    [
-      "On the TV series Seinfeld\" Jerry was very smitten with the character played by actress Debra Messing. What stood in Jerrys way?",
-      "She was married and anti-Semitic.",
-      "She was divorced three times.",
-      "She was not a very neat person.",
-      "She wanted Jerry to change his job."
-    ],
-    [
-      "Jane Leeves, who is famous for her roles on Frasier and Seinfeld, first worked for which comedian?",
-      "Benny Hill",
-      "Tom Hendra",
-      "Jerry Lewis",
-      "Flip Wilson"
-    ],
-    [
-      "This standup comedian became famous as the large Massachusetts man attacked by a mugger in the next to last episode of Seinfeld.",
-      "John Pinette",
-      "Eric Bana",
-      "John Caponera",
-      "Jimmy Pardo"
-    ],
-    [
-      "What are the names of George Costanzas parents on the TV show Seinfeld?",
-      "Frank and Estelle",
-      "Fred and Jean",
-      "Gene and Estelle",
-      "Fred and Harriet"
-    ],
-    [
-      "He was the luckless lawyer for Cosmo Kramer in Seinfeld.",
-      "Jackie Chiles",
-      "Jimmy Lee Cofield",
-      "Joey Chadwick",
-      "Johnny Childress"
-    ],
-    [
-      "What movie title was translated in China as I Am That Guy From Seinfeld So Its Acceptable for Straight People to Enjoy This Gay Movie?",
-      "Love! Valour! Compassion!",
-      "The Brothers Sinclair",
-      "Friends and Family",
-      "Homo Heights"
-    ],
-    [
-      "In the Seinfeld episode The Seven, this character revealed that he wanted to name his first child Seven.",
-      "George Costanza",
-      "George Steinbrenner",
-      "Jerry Seinfeld",
-      "Cosmo Kramer"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Which statement about the birth of actor Jerry Seinfeld is true?",
+      "options": [
+        "He was born on 29 April 1954 in Brooklyn, New York",
+        "He was born on 29 April 1954 in The Bronx, New York",
+        "He was born on 29 April 1954 in Flushing, New York",
+        "He was born on 29 April 1954 in Massepequa, Long Island"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On the TV series Seinfeld\" Jerry was very smitten with the character played by actress Debra Messing. What stood in Jerrys way?",
+      "options": [
+        "She was married and anti-Semitic.",
+        "She was divorced three times.",
+        "She was not a very neat person.",
+        "She wanted Jerry to change his job."
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Jane Leeves, who is famous for her roles on Frasier and Seinfeld, first worked for which comedian?",
+      "options": [
+        "Benny Hill",
+        "Tom Hendra",
+        "Jerry Lewis",
+        "Flip Wilson"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "This standup comedian became famous as the large Massachusetts man attacked by a mugger in the next to last episode of Seinfeld.",
+      "options": [
+        "John Pinette",
+        "Eric Bana",
+        "John Caponera",
+        "Jimmy Pardo"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What are the names of George Costanzas parents on the TV show Seinfeld?",
+      "options": [
+        "Frank and Estelle",
+        "Fred and Jean",
+        "Gene and Estelle",
+        "Fred and Harriet"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "He was the luckless lawyer for Cosmo Kramer in Seinfeld.",
+      "options": [
+        "Jackie Chiles",
+        "Jimmy Lee Cofield",
+        "Joey Chadwick",
+        "Johnny Childress"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What movie title was translated in China as I Am That Guy From Seinfeld So Its Acceptable for Straight People to Enjoy This Gay Movie?",
+      "options": [
+        "Love! Valour! Compassion!",
+        "The Brothers Sinclair",
+        "Friends and Family",
+        "Homo Heights"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the Seinfeld episode The Seven, this character revealed that he wanted to name his first child Seven.",
+      "options": [
+        "George Costanza",
+        "George Steinbrenner",
+        "Jerry Seinfeld",
+        "Cosmo Kramer"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "choice",
       "prompt": "An aluminium pole, an airing of grievances and feats of strength. Which holiday?",

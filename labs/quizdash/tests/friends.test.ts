@@ -203,7 +203,7 @@ test('a friend request shows on the other screen after a match', async () => {
   const ask = () => arena.receive(a, JSON.stringify({ action: 'friend', v: 4, id: room.id }))
   ask()
   expect(sent[1].at(-1).type).toBe('state')
-  for (let i = 0; i < 12; i++) { s.step(10001); arena.tick() }
+  for (let i = 0; i < 12; i++) { s.step(25001); arena.tick() }
   expect(room.phase).toBe('end')
   ask()
   expect(sent[1].at(-1)).toMatchObject({ type: 'friend', id: room.id })

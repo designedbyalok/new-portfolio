@@ -5,7 +5,8 @@ import {App,blank} from './app'
 import {EditName} from './me'
 import {Week} from './home'
 import {Gift} from './gift'
-import {AwardDetail,AccountPanel} from './account'
+import {AccountPanel} from './account'
+import {AwardDetail,Prize} from './awards'
 import {glass} from './glass'
 import {PlacePicker} from './rankings'
 import {Choose} from './choose'
@@ -24,7 +25,7 @@ export function start(root,submit,ready) {
 }
 
 // Small views inside dialogs.
-const views={EditName,Week,AddFriend,AwardDetail,AccountPanel,PlacePicker,Choose,PlayerCard,ChallengeTopic,ChallengeWho,Setup,Together,WarmUp,Gift}
+const views={EditName,Week,AddFriend,AwardDetail,AccountPanel,PlacePicker,Choose,PlayerCard,ChallengeTopic,ChallengeWho,Setup,Together,WarmUp,Gift,Prize}
 const mounted=new Map()
 export function mount(selector,name,props){
   const node=document.querySelector(selector)

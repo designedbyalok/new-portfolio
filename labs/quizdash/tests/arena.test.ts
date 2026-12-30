@@ -116,7 +116,7 @@ describe('two-player rules',()=>{
     const {a,b,pair,step} = setup()
     const room = await pair()
     a.pick((room.rounds[0].key+1)%4)
-    step(10000)
+    step(room.rounds[0].clock!)
     b.pick(room.rounds[0].key)
     expect(a.state.results[0].winner).toBe(-1)
     expect(a.state.results[0].picks[1]).toBeNull()
@@ -175,7 +175,7 @@ describe('two-player rules',()=>{
     expect(a.state.players[1].bot).toBe(true)
     step(3200)
     for(let i=0;i<7;i++) {
-      step(6000)
+      step(a.state.question.clock * .6)
       expect(a.state.locked[1]).toBe(true)
       a.pick(0)
       step(2200)
@@ -215,7 +215,7 @@ test('a flags match is mostly pictures, though the topic also has written questi
 
 /** Draws decks until one contains the requested format. */
 async function dealt(kind: string, topic: string) {
-  for (let i = 0; i < 200; i++) {
+  for (let i = 0; i < 5000; i++) {
     const q = (await bank.deck(topic, 10, [], ALL_KINDS)).find(q => q.kind === kind)
     if (q) return q
   }
@@ -353,8 +353,9 @@ describe('protocol 3', () => {
     const room = await start()
     expect(a.state.max).toBe(120)
     for (const [i, q] of room.rounds.entries()) {
-      step(500); a.act('pick', answer(q))
-      step(3000); b.act('pick', answer(q, i !== 1))
+      // Five and thirty-five hundredths of the question's own clock.
+      step(q.clock * .05); a.act('pick', answer(q))
+      step(q.clock * .3); b.act('pick', answer(q, i !== 1))
       expect(a.state.results.at(-1).points).toEqual([i === 4 ? 40 : 20, i === 1 ? 0 : i === 4 ? 34 : 17])
       expect(a.state.results.at(-1).winner).toBe(0)
       step(2200)

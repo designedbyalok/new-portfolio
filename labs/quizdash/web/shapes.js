@@ -47,6 +47,3 @@ Lifestyle:['#45b8f5','#00263d','#d8f2ff','#ffd23f','#003e63'],
 // Not categories, but they fill the screen in the same way
 Daily:['#ffb81f','#3b2200','#fff3cf','#ffdf7a','#7a4300'],Mixed:['#7a3be8','#fff','#d8c4ff','#ffd23f','#33107a'],Challenges:['#0f8f9c','#fff','#c9f5f7','#ffd23f','#04474f'],Saved:['#3a3a46','#fff','#ffd23f','#ffd23f','#17171d']}
 export const paint=n=>{const [bg,ink,a,b,c]=palette[n];return `--bg1:${bg};--ink:${ink};--sa:${a};--sb:${b};--sc:${c}`}
-/** An award: the topic's own picture inside a rim. Each step adds petals and a star. */
-export const badge=(id,step,rim)=>`<svg class="shape badge" viewBox="0 0 200 200" aria-hidden="true"><g style="--sb:${rim}">${spin([8,10,12,16][step],o(100,[26,24,22,19][step],[30,26,23,18][step],'b'))}${o(100,96,74,'b')}</g><circle cx="100" cy="96" r="62" fill="var(--bg1)"/>${g('translate(62 58) scale(.38)',art[id]??shapes[info(id)])}${Array.from({length:step+1},(_,i)=>star(100+(i-step/2)*30,176,17,'d')).join('')}</svg>`
-const info=id=>({movies:'Movies',sports:'Sports',science:'Science',music:'Music',gaming:'Gaming'})[id]??'Mixed'

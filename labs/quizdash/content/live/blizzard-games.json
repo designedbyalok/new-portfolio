@@ -21,369 +21,569 @@
     "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/entertainment"
   ],
   "questions": [
-    [
-      "Which Overwatch hero wields a Rocket Hammer?",
-      "Reinhardt",
-      "Winston",
-      "Doomfist",
-      "Torbjörn"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Which Overwatch hero wields a Rocket Hammer?",
+      "options": [
+        "Reinhardt",
+        "Winston",
+        "Doomfist",
+        "Torbjörn"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "truefalse",
       "prompt": "In Overwatch, Mercy is Pharah’s mother.",
-      "answer": false
+      "answer": false,
+      "level": "medium"
     },
-    [
-      "In \"Overwatch\", Coalescence is the name for the ultimate of which hero?",
-      "Moira",
-      "Zenyatta",
-      "Torbjorn",
-      "Symmetra"
-    ],
-    [
-      "What genre was the original Warcraft: Orcs & Humans?",
-      "Real-time strategy",
-      "First-person shooter",
-      "Turn-based tactics",
-      "Action RPG"
-    ],
-    [
-      "Which Overwatch hero is also known as Fareeha Amari?",
-      "Pharah",
-      "Ana",
-      "Sombra",
-      "Mei"
-    ],
-    [
-      "Which Overwatch hero leads the Deadlock Gang?",
-      "Ashe",
-      "Sombra",
-      "Tracer",
-      "Zarya"
-    ],
-    [
-      "Which Overwatch hero fights with a Scrap Gun?",
-      "Roadhog",
-      "Junkrat",
-      "Bastion",
-      "Torbjörn"
-    ],
-    [
-      "Which studio developed the original Diablo II?",
-      "Blizzard North",
-      "Valve",
-      "Obsidian Entertainment",
-      "Westwood Studios"
-    ],
-    [
-      "What was the first expansion for World of Warcraft?",
-      "The Burning Crusade",
-      "Wrath of the Lich King",
-      "Cataclysm",
-      "Legion"
-    ],
-    [
-      "Which continent did Wrath of the Lich King introduce?",
-      "Northrend",
-      "Pandaria",
-      "Kalimdor",
-      "Eastern Kingdoms"
-    ],
-    [
-      "Which of these Overwatch heroes is Brazilian?",
-      "Lúcio",
-      "Sombra",
-      "Cassidy",
-      "Symmetra"
-    ],
-    [
-      "Which dragon’s return triggers the events of Cataclysm?",
-      "Deathwing",
-      "Alexstrasza",
-      "Ysera",
-      "Nozdormu"
-    ],
-    [
-      "What new playable class arrived with Mists of Pandaria?",
-      "Monk",
-      "Warlock",
-      "Druid",
-      "Paladin"
-    ],
-    [
-      "Which new playable hero class arrived with Legion?",
-      "Demon Hunter",
-      "Death Knight",
-      "Warrior",
-      "Rogue"
-    ],
-    [
-      "Which expansion introduced player-built garrisons?",
-      "Warlords of Draenor",
-      "Legion",
-      "Shadowlands",
-      "Dragonflight"
-    ],
-    [
-      "Which insectoid race in StarCraft is associated with the Swarm?",
-      "Zerg",
-      "Terrans",
-      "Protoss",
-      "Orcs"
-    ],
-    [
-      "Which faction is the focus of the Wings of Liberty campaign?",
-      "Terrans",
-      "Zerg",
-      "Protoss",
-      "Scourge"
-    ],
-    [
-      "Which demon is summoned in the opening of Diablo IV?",
-      "Lilith",
-      "Diablo",
-      "Baal",
-      "Azmodan"
-    ],
-    [
-      "Who acts as Junkrat’s bodyguard in Overwatch?",
-      "Roadhog",
-      "Reaper",
-      "Wrecking Ball",
-      "Winston"
-    ],
-    [
-      "Hearthstone draws its original characters from which franchise?",
-      "Warcraft",
-      "Diablo",
-      "StarCraft",
-      "Overwatch"
-    ],
-    [
-      "How many players are on each team in Overwatch 2’s standard launch format?",
-      "Five",
-      "Six",
-      "Four",
-      "Eight"
-    ],
-    [
-      "In World of Warcraft Lore, four Old Gods created a giant and powerful creature. What was it called?",
-      "The Ancient One",
-      "Anomalous",
-      "Eater of Souls",
-      "The Lich King"
-    ],
-    [
-      "In \"World of Warcraft,\" what dragon appears in the human guise of Lord Victor Nefarius?",
-      "Nefarian",
-      "Nefarius",
-      "Neltharion",
-      "Nefaran"
-    ],
-    [
-      "In World of Warcraft lore, which of the following is known as the God of Spiders in the troll's loa beliefs?",
-      "Elortha no Shadra",
-      "Bwonsamdi",
-      "Hakkar",
-      "Shirvallah"
-    ],
-    [
-      "Which of the following Terran units from the RTS game Starcraft was first introduced in the expansion Brood War?",
-      "Medic",
-      "Wraith",
-      "Science Vessel",
-      "SCV"
-    ],
-    [
-      "Which of the following races cannot play a Hunter in World of Warcraft?",
-      "Gnome",
-      "Draenei",
-      "Dwarf",
-      "Tauren"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "In \"Overwatch\", Coalescence is the name for the ultimate of which hero?",
+      "options": [
+        "Moira",
+        "Zenyatta",
+        "Torbjorn",
+        "Symmetra"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What genre was the original Warcraft: Orcs & Humans?",
+      "options": [
+        "Real-time strategy",
+        "First-person shooter",
+        "Turn-based tactics",
+        "Action RPG"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Overwatch hero is also known as Fareeha Amari?",
+      "options": [
+        "Pharah",
+        "Ana",
+        "Sombra",
+        "Mei"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Overwatch hero leads the Deadlock Gang?",
+      "options": [
+        "Ashe",
+        "Sombra",
+        "Tracer",
+        "Zarya"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Overwatch hero fights with a Scrap Gun?",
+      "options": [
+        "Roadhog",
+        "Junkrat",
+        "Bastion",
+        "Torbjörn"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which studio developed the original Diablo II?",
+      "options": [
+        "Blizzard North",
+        "Valve",
+        "Obsidian Entertainment",
+        "Westwood Studios"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was the first expansion for World of Warcraft?",
+      "options": [
+        "The Burning Crusade",
+        "Wrath of the Lich King",
+        "Cataclysm",
+        "Legion"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which continent did Wrath of the Lich King introduce?",
+      "options": [
+        "Northrend",
+        "Pandaria",
+        "Kalimdor",
+        "Eastern Kingdoms"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these Overwatch heroes is Brazilian?",
+      "options": [
+        "Lúcio",
+        "Sombra",
+        "Cassidy",
+        "Symmetra"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which dragon’s return triggers the events of Cataclysm?",
+      "options": [
+        "Deathwing",
+        "Alexstrasza",
+        "Ysera",
+        "Nozdormu"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What new playable class arrived with Mists of Pandaria?",
+      "options": [
+        "Monk",
+        "Warlock",
+        "Druid",
+        "Paladin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which new playable hero class arrived with Legion?",
+      "options": [
+        "Demon Hunter",
+        "Death Knight",
+        "Warrior",
+        "Rogue"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which expansion introduced player-built garrisons?",
+      "options": [
+        "Warlords of Draenor",
+        "Legion",
+        "Shadowlands",
+        "Dragonflight"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which insectoid race in StarCraft is associated with the Swarm?",
+      "options": [
+        "Zerg",
+        "Terrans",
+        "Protoss",
+        "Orcs"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which faction is the focus of the Wings of Liberty campaign?",
+      "options": [
+        "Terrans",
+        "Zerg",
+        "Protoss",
+        "Scourge"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which demon is summoned in the opening of Diablo IV?",
+      "options": [
+        "Lilith",
+        "Diablo",
+        "Baal",
+        "Azmodan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who acts as Junkrat’s bodyguard in Overwatch?",
+      "options": [
+        "Roadhog",
+        "Reaper",
+        "Wrecking Ball",
+        "Winston"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Hearthstone draws its original characters from which franchise?",
+      "options": [
+        "Warcraft",
+        "Diablo",
+        "StarCraft",
+        "Overwatch"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many players are on each team in Overwatch 2’s standard launch format?",
+      "options": [
+        "Five",
+        "Six",
+        "Four",
+        "Eight"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In World of Warcraft Lore, four Old Gods created a giant and powerful creature. What was it called?",
+      "options": [
+        "The Ancient One",
+        "Anomalous",
+        "Eater of Souls",
+        "The Lich King"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In \"World of Warcraft,\" what dragon appears in the human guise of Lord Victor Nefarius?",
+      "options": [
+        "Nefarian",
+        "Nefarius",
+        "Neltharion",
+        "Nefaran"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In World of Warcraft lore, which of the following is known as the God of Spiders in the troll's loa beliefs?",
+      "options": [
+        "Elortha no Shadra",
+        "Bwonsamdi",
+        "Hakkar",
+        "Shirvallah"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of the following Terran units from the RTS game Starcraft was first introduced in the expansion Brood War?",
+      "options": [
+        "Medic",
+        "Wraith",
+        "Science Vessel",
+        "SCV"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of the following races cannot play a Hunter in World of Warcraft?",
+      "options": [
+        "Gnome",
+        "Draenei",
+        "Dwarf",
+        "Tauren"
+      ],
+      "level": "medium"
+    },
     {
       "kind": "truefalse",
       "prompt": "The Horde and the Alliance are the two playable factions in World of Warcraft.",
-      "answer": true
+      "answer": true,
+      "level": "easy"
     },
-    [
-      "In the third quest of Act III in Diablo II, how many items must be retrieved?",
-      "4",
-      "1",
-      "5",
-      "2"
-    ],
-    [
-      "Who must be rescued in the third quest of the game Diablo II?",
-      "Deckard Cain",
-      "Raven",
-      "Gheed",
-      "Flavie"
-    ],
-    [
-      "What is the title of the last quest in Act IV of the computer game Diablo II?",
-      "Terrors End",
-      "Diablo: Lord of Terror",
-      "Revenge",
-      "Restoration of Goodness"
-    ],
-    [
-      "What boss must be fought in the last quest in Act III of the computer game Diablo II?",
-      "Mephisto",
-      "Andariel",
-      "Diablo",
-      "Baal"
-    ],
-    [
-      "What is the last quest in Chapter I of the computer game Diablo II?",
-      "Sisters to the Slaughter",
-      "Fathers to the Slaughter",
-      "Brothers to the Slaughter",
-      "Mothers to the Slaughter"
-    ],
-    [
-      "What is the 2nd quest in the first chapter of the computer game Diablo II?",
-      "Sisters Burial Grounds",
-      "The Forgotten Tower",
-      "Den of Evil",
-      "The Search for Cain"
-    ],
-    [
-      "Which of the following is not a realm type in World of Warcraft?",
-      "RP",
-      "PvP",
-      "RP-PvP",
-      "Normal"
-    ],
-    [
-      "Which of the following is NOT a character class in World of Warcraft?",
-      "Blood-Elf",
-      "Warlock",
-      "Paladin",
-      "Druid"
-    ],
-    [
-      "Who must you talk to, in order to activate the Lam Esens Tome quest in the computer game Diablo II?",
-      "Alkor",
-      "Asheara",
-      "Ormus",
-      "Deckard Cain"
-    ],
-    [
-      "Which item must be formed, to succeed in the second quest of Chapter II of the computer game Diablo II?",
-      "Horadric Staff",
-      "Horadric Malus",
-      "Horadric Shaft",
-      "Horadric Headpiece"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "In the third quest of Act III in Diablo II, how many items must be retrieved?",
+      "options": [
+        "4",
+        "1",
+        "5",
+        "2"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who must be rescued in the third quest of the game Diablo II?",
+      "options": [
+        "Deckard Cain",
+        "Raven",
+        "Gheed",
+        "Flavie"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the title of the last quest in Act IV of the computer game Diablo II?",
+      "options": [
+        "Terrors End",
+        "Diablo: Lord of Terror",
+        "Revenge",
+        "Restoration of Goodness"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What boss must be fought in the last quest in Act III of the computer game Diablo II?",
+      "options": [
+        "Mephisto",
+        "Andariel",
+        "Diablo",
+        "Baal"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the last quest in Chapter I of the computer game Diablo II?",
+      "options": [
+        "Sisters to the Slaughter",
+        "Fathers to the Slaughter",
+        "Brothers to the Slaughter",
+        "Mothers to the Slaughter"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the 2nd quest in the first chapter of the computer game Diablo II?",
+      "options": [
+        "Sisters Burial Grounds",
+        "The Forgotten Tower",
+        "Den of Evil",
+        "The Search for Cain"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of the following is not a realm type in World of Warcraft?",
+      "options": [
+        "RP",
+        "PvP",
+        "RP-PvP",
+        "Normal"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of the following is NOT a character class in World of Warcraft?",
+      "options": [
+        "Blood-Elf",
+        "Warlock",
+        "Paladin",
+        "Druid"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who must you talk to, in order to activate the Lam Esens Tome quest in the computer game Diablo II?",
+      "options": [
+        "Alkor",
+        "Asheara",
+        "Ormus",
+        "Deckard Cain"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which item must be formed, to succeed in the second quest of Chapter II of the computer game Diablo II?",
+      "options": [
+        "Horadric Staff",
+        "Horadric Malus",
+        "Horadric Shaft",
+        "Horadric Headpiece"
+      ],
+      "level": "medium"
+    },
     {
       "kind": "truefalse",
       "prompt": "In World of Warcraft, it is sometimes necessary to fight other groups of players inside an instance.",
-      "answer": false
+      "answer": false,
+      "level": "medium"
     },
-    [
-      "What reward will you receive upon completing the first quest in Act IV of the game Diablo II?",
-      "Two skill points",
-      "Free repair",
-      "Free potions",
-      "Two points in your attributes"
-    ],
-    [
-      "What must be retrieved in the fifth quest of the first act of the computer game Diablo II?",
-      "Horadric Malus",
-      "Horadric Headpiece",
-      "Horadric Staff",
-      "Horadric Cube"
-    ],
-    [
-      "Who must be defeated in the first quest of the second chapter of the computer game Diablo II?",
-      "Radament",
-      "Duriel",
-      "Tal Rasha",
-      "Summoner"
-    ],
-    [
-      "Who do you have to talk in order to receive your first quest after creating a character in the game Diablo II?",
-      "Akara",
-      "Kashya",
-      "Warriv",
-      "Charsi"
-    ],
-    [
-      "Who must be saved in the last quest in Chapter II (The Seven Tombs) of the computer game Diablo II?",
-      "Tyrael",
-      "Ormus",
-      "Jamella",
-      "Halbu"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "What reward will you receive upon completing the first quest in Act IV of the game Diablo II?",
+      "options": [
+        "Two skill points",
+        "Free repair",
+        "Free potions",
+        "Two points in your attributes"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What must be retrieved in the fifth quest of the first act of the computer game Diablo II?",
+      "options": [
+        "Horadric Malus",
+        "Horadric Headpiece",
+        "Horadric Staff",
+        "Horadric Cube"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who must be defeated in the first quest of the second chapter of the computer game Diablo II?",
+      "options": [
+        "Radament",
+        "Duriel",
+        "Tal Rasha",
+        "Summoner"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who do you have to talk in order to receive your first quest after creating a character in the game Diablo II?",
+      "options": [
+        "Akara",
+        "Kashya",
+        "Warriv",
+        "Charsi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who must be saved in the last quest in Chapter II (The Seven Tombs) of the computer game Diablo II?",
+      "options": [
+        "Tyrael",
+        "Ormus",
+        "Jamella",
+        "Halbu"
+      ],
+      "level": "hard"
+    },
     {
       "kind": "truefalse",
       "prompt": "The ultimate phrase used by Pharah from Overwatch is: \"Justice rains from above!\"",
-      "answer": true
+      "answer": true,
+      "level": "easy"
     },
-    [
-      "Which Overwatch character says the line \"Heroes never die!\"?",
-      "Mercy",
-      "Reaper",
-      "Sonic",
-      "Ana"
-    ],
-    [
-      "Which one of these is NOT a character in the video game Overwatch",
-      "Garen",
-      "Reaper",
-      "Hana Song",
-      "Tracer"
-    ],
-    [
-      "In World of Warcraft, What was the name of the spell that caused a plague that famously killed millions of players in 2005?",
-      "Corrupted Blood",
-      "Necrotic Plague",
-      "Unbound Infestation",
-      "Mutated Infection"
-    ],
-    [
-      "In Diablo lore, this lesser evil spawned from one of the seven heads of Tathamet, and was known as the Maiden of Anguish.",
-      "Andariel",
-      "Valla",
-      "Malthael",
-      "Kashya"
-    ],
-    [
-      "In the game \"Overwatch,\" which quote does the hero \"McCree\" NOT say upon using his flashbang ability?",
-      "\"You done?\"",
-      "\"Whoa there.\"",
-      "\"Hold up now.\"",
-      "\"Don't move.\""
-    ],
-    [
-      "Who must be killed in the 5th quest in Chapter II of Diablo II?",
-      "Summoner",
-      "Hell Clan",
-      "Ghoul Lord",
-      "Specter"
-    ],
-    [
-      "What is your objective of the 4th quest of Chapter II in the game Diablo II?",
-      "to get the Journal",
-      "to kill the Summoner",
-      "to kill all monsters in the Arcane Sanctuary",
-      "to open the portal to the Kurast Docks"
-    ],
-    [
-      "The 5th quest in Act III of Diablo II is activated by Ormus, only if you are able to find this place.",
-      "Travincal",
-      "Kurast Bazaar",
-      "Durance of Hate",
-      "Upper Kurast"
-    ],
-    [
-      "In Warcraft III:The Frozen Throne, Illidan Stormrage works for?",
-      "Kiljaeden",
-      "Tichondrius",
-      "Sargeras",
-      "Archimond"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Which Overwatch character says the line \"Heroes never die!\"?",
+      "options": [
+        "Mercy",
+        "Reaper",
+        "Sonic",
+        "Ana"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which one of these is NOT a character in the video game Overwatch",
+      "options": [
+        "Garen",
+        "Reaper",
+        "Hana Song",
+        "Tracer"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In World of Warcraft, What was the name of the spell that caused a plague that famously killed millions of players in 2005?",
+      "options": [
+        "Corrupted Blood",
+        "Necrotic Plague",
+        "Unbound Infestation",
+        "Mutated Infection"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Diablo lore, this lesser evil spawned from one of the seven heads of Tathamet, and was known as the Maiden of Anguish.",
+      "options": [
+        "Andariel",
+        "Valla",
+        "Malthael",
+        "Kashya"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the game \"Overwatch,\" which quote does the hero \"McCree\" NOT say upon using his flashbang ability?",
+      "options": [
+        "\"You done?\"",
+        "\"Whoa there.\"",
+        "\"Hold up now.\"",
+        "\"Don't move.\""
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who must be killed in the 5th quest in Chapter II of Diablo II?",
+      "options": [
+        "Summoner",
+        "Hell Clan",
+        "Ghoul Lord",
+        "Specter"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is your objective of the 4th quest of Chapter II in the game Diablo II?",
+      "options": [
+        "to get the Journal",
+        "to kill the Summoner",
+        "to kill all monsters in the Arcane Sanctuary",
+        "to open the portal to the Kurast Docks"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The 5th quest in Act III of Diablo II is activated by Ormus, only if you are able to find this place.",
+      "options": [
+        "Travincal",
+        "Kurast Bazaar",
+        "Durance of Hate",
+        "Upper Kurast"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Warcraft III:The Frozen Throne, Illidan Stormrage works for?",
+      "options": [
+        "Kiljaeden",
+        "Tichondrius",
+        "Sargeras",
+        "Archimond"
+      ],
+      "level": "medium"
+    },
     {
       "kind": "choice",
       "prompt": "Illidan and Malfurion Stormrage both loved the same night elf. Who?",

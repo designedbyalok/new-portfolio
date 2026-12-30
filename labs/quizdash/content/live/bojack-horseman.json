@@ -20,164 +20,253 @@
     "https://en.wikipedia.org/wiki/List_of_BoJack_Horseman_episodes"
   ],
   "questions": [
-    [
-      "Who created BoJack Horseman?",
-      "Raphael Bob-Waksberg",
-      "Dan Harmon",
-      "Matt Groening",
-      "Alex Hirsch"
-    ],
-    [
-      "In which year did BoJack Horseman premiere on Netflix?",
-      "2014",
-      "2012",
-      "2013",
-      "2015"
-    ],
-    [
-      "How many seasons did BoJack Horseman run?",
-      "6",
-      "4",
-      "5",
-      "7"
-    ],
-    [
-      "Who voices BoJack Horseman?",
-      "Will Arnett",
-      "Aaron Paul",
-      "Jason Bateman",
-      "Bob Odenkirk"
-    ],
-    [
-      "What letter is stolen from the Hollywood sign in season one?",
-      "D",
-      "H",
-      "W",
-      "L"
-    ],
-    [
-      "What kind of animal is Princess Carolyn?",
-      "Pink Persian cat",
-      "Golden retriever",
-      "Gray rabbit",
-      "Calico cat"
-    ],
-    [
-      "Who voices Todd Chavez?",
-      "Aaron Paul",
-      "Will Arnett",
-      "Paul F. Tompkins",
-      "Ben Schwartz"
-    ],
-    [
-      "Who voices ghostwriter Diane Nguyen?",
-      "Alison Brie",
-      "Amy Sedaris",
-      "Kristen Schaal",
-      "Stephanie Beatriz"
-    ],
-    [
-      "Who voices Princess Carolyn?",
-      "Amy Sedaris",
-      "Alison Brie",
-      "Kristen Schaal",
-      "Lisa Kudrow"
-    ],
-    [
-      "What breed of dog is Mr. Peanutbutter?",
-      "Yellow Labrador",
-      "Beagle",
-      "Golden retriever",
-      "Border collie"
-    ],
-    [
-      "What was Mr. Peanutbutter's 1990s sitcom called?",
-      "Mr. Peanutbutter's House",
-      "Dog Days",
-      "Good Boy Mansion",
-      "Barking Mad"
-    ],
-    [
-      "Who voices Mr. Peanutbutter?",
-      "Paul F. Tompkins",
-      "Will Arnett",
-      "Aaron Paul",
-      "Patton Oswalt"
-    ],
-    [
-      "What is the title of BoJack's memoir written by Diane?",
-      "One Trick Pony",
-      "The Long Face",
-      "Horsin' Forever",
-      "Unbridled"
-    ],
-    [
-      "Which former child star played the youngest orphan?",
-      "Sarah Lynn",
-      "Gina Cazador",
-      "Wanda Pierce",
-      "Charlotte Carson"
-    ],
-    [
-      "Who voices Sarah Lynn?",
-      "Kristen Schaal",
-      "Alison Brie",
-      "Amy Sedaris",
-      "Aubrey Plaza"
-    ],
-    [
-      "Which racehorse does BoJack portray in a biopic?",
-      "Secretariat",
-      "Seabiscuit",
-      "War Admiral",
-      "Man o' War"
-    ],
-    [
-      "What is the name of Princess Carolyn's adopted porcupine?",
-      "Ruthie",
-      "Penny",
-      "Hollyhock",
-      "Beatrice"
-    ],
-    [
-      "What is the name of BoJack's critical mother?",
-      "Beatrice Horseman",
-      "Butterscotch Horseman",
-      "Henrietta Platchkey",
-      "Charlotte Moore"
-    ],
-    [
-      "What is the name of the famous restaurant BoJack owns?",
-      "Elefante",
-      "Cabracadabra",
-      "Hollywoo Bistro",
-      "The Trough"
-    ],
-    [
-      "What is the title of the nearly silent underwater episode?",
-      "Fish Out of Water",
-      "Time's Arrow",
-      "Free Churro",
-      "Stupid Piece of Sh*t"
-    ],
-    [
-      "Which season five episode is a single-location eulogy?",
-      "Free Churro",
-      "Escape from L.A.",
-      "The View from Halfway Down",
-      "That's Too Much, Man!"
-    ],
-    [
-      "What is BoJack's house manager and friend Hollyhock to him?",
-      "His half-sister",
-      "His daughter",
-      "His niece",
-      "His cousin"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Who created BoJack Horseman?",
+      "options": [
+        "Raphael Bob-Waksberg",
+        "Dan Harmon",
+        "Matt Groening",
+        "Alex Hirsch"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In which year did BoJack Horseman premiere on Netflix?",
+      "options": [
+        "2014",
+        "2012",
+        "2013",
+        "2015"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many seasons did BoJack Horseman run?",
+      "options": [
+        "6",
+        "4",
+        "5",
+        "7"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who voices BoJack Horseman?",
+      "options": [
+        "Will Arnett",
+        "Aaron Paul",
+        "Jason Bateman",
+        "Bob Odenkirk"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What letter is stolen from the Hollywood sign in season one?",
+      "options": [
+        "D",
+        "H",
+        "W",
+        "L"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What kind of animal is Princess Carolyn?",
+      "options": [
+        "Pink Persian cat",
+        "Golden retriever",
+        "Gray rabbit",
+        "Calico cat"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who voices Todd Chavez?",
+      "options": [
+        "Aaron Paul",
+        "Will Arnett",
+        "Paul F. Tompkins",
+        "Ben Schwartz"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who voices ghostwriter Diane Nguyen?",
+      "options": [
+        "Alison Brie",
+        "Amy Sedaris",
+        "Kristen Schaal",
+        "Stephanie Beatriz"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who voices Princess Carolyn?",
+      "options": [
+        "Amy Sedaris",
+        "Alison Brie",
+        "Kristen Schaal",
+        "Lisa Kudrow"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What breed of dog is Mr. Peanutbutter?",
+      "options": [
+        "Yellow Labrador",
+        "Beagle",
+        "Golden retriever",
+        "Border collie"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was Mr. Peanutbutter's 1990s sitcom called?",
+      "options": [
+        "Mr. Peanutbutter's House",
+        "Dog Days",
+        "Good Boy Mansion",
+        "Barking Mad"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who voices Mr. Peanutbutter?",
+      "options": [
+        "Paul F. Tompkins",
+        "Will Arnett",
+        "Aaron Paul",
+        "Patton Oswalt"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the title of BoJack's memoir written by Diane?",
+      "options": [
+        "One Trick Pony",
+        "The Long Face",
+        "Horsin' Forever",
+        "Unbridled"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which former child star played the youngest orphan?",
+      "options": [
+        "Sarah Lynn",
+        "Gina Cazador",
+        "Wanda Pierce",
+        "Charlotte Carson"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who voices Sarah Lynn?",
+      "options": [
+        "Kristen Schaal",
+        "Alison Brie",
+        "Amy Sedaris",
+        "Aubrey Plaza"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which racehorse does BoJack portray in a biopic?",
+      "options": [
+        "Secretariat",
+        "Seabiscuit",
+        "War Admiral",
+        "Man o' War"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Princess Carolyn's adopted porcupine?",
+      "options": [
+        "Ruthie",
+        "Penny",
+        "Hollyhock",
+        "Beatrice"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of BoJack's critical mother?",
+      "options": [
+        "Beatrice Horseman",
+        "Butterscotch Horseman",
+        "Henrietta Platchkey",
+        "Charlotte Moore"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of the famous restaurant BoJack owns?",
+      "options": [
+        "Elefante",
+        "Cabracadabra",
+        "Hollywoo Bistro",
+        "The Trough"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the title of the nearly silent underwater episode?",
+      "options": [
+        "Fish Out of Water",
+        "Time's Arrow",
+        "Free Churro",
+        "Stupid Piece of Sh*t"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which season five episode is a single-location eulogy?",
+      "options": [
+        "Free Churro",
+        "Escape from L.A.",
+        "The View from Halfway Down",
+        "That's Too Much, Man!"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is BoJack's house manager and friend Hollyhock to him?",
+      "options": [
+        "His half-sister",
+        "His daughter",
+        "His niece",
+        "His cousin"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "truefalse",
       "prompt": "Mr. Peanutbutter is a Golden Retriever.",
-      "answer": false
+      "answer": false,
+      "level": "medium"
     },
     {
       "kind": "choice",

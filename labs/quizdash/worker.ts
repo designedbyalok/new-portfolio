@@ -1,4 +1,5 @@
 import { DurableObject } from 'cloudflare:workers'
+import { recordAnswers } from './src/question-stats'
 import { Arena, type Client } from './src/arena'
 import { authorize, guestSession, limiter, deviceSockets, subprotocol } from './src/session'
 import { DEVICE_SOCKETS } from './src/protocol'
@@ -117,6 +118,8 @@ export class QuizArena extends DurableObject<Env> {
     this.ctx.waitUntil(new Rankings(d1(this.env.DB)).record(topic, results).catch(error => console.error('Match ranking:', error)))
   }, players => {
     if (this.env.DB) this.ctx.waitUntil(Friends.played(d1(this.env.DB), players).catch(error => console.error('Friend streaks:', error)))
+  }, answers => {
+    if (this.env.DB) this.ctx.waitUntil(recordAnswers(d1(this.env.DB), answers).catch(error => console.error('Question stats:', error)))
   })
   devices = deviceSockets(DEVICE_SOCKETS)
   clock?: ReturnType<typeof setInterval>

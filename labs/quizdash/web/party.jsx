@@ -92,7 +92,7 @@ export function PartyPlaying({game,pending,deadline,submit,tray,flashes,profile}
   const answered=mine!=null||game.answered
   const [text,mood,streak]=feedback(game,answered)
   return <>
-    <Progress><Segments count={size} color={i=>results[i]?mark(results[i],me):i===turn?'on':''}/><Timer deadline={deadline} active={phase==='play'}/></Progress>
+    <Progress><Segments count={size} color={i=>results[i]?mark(results[i],me):i===turn?'on':''}/><Timer deadline={deadline} active={phase==='play'} total={q.clock}/></Progress>
     <main className="battle solo crowd" tabIndex="-1">
       <div className="crowdTop"><Strip {...{game,result,flashes}} open={!!(answered||result)} tray={tray}/>{tray&&<Reactions on={profile.reactions} n={profile.avatar}/>}</div>
       <div className="battleMiddle">

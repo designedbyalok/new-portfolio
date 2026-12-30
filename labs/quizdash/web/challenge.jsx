@@ -6,6 +6,7 @@ import {ordinal} from './rankings'
 import {GameBar,Segments,Timer,Countdown,QuestionStage,Foot,Progress,Confetti,Pips,Scoreline} from './match'
 import {DailyTrail} from './trail'
 import {GoalsDone,ShieldNote} from './gift'
+import {Won} from './awards'
 import {Together as WithFriend} from './friends'
 
 function Intro({s}) {
@@ -13,8 +14,8 @@ function Intro({s}) {
   return <main className="waiting" tabIndex="-1">
     <div className="waitArt"><span className="pulsing"><Avatar n={who?.avatar??0}/></span></div>
     <h1>{invited?`${who?.name??'A friend'} challenged you`:'Your challenge'}</h1>
-    <p>{topicLine(s.topic,s.size)} · 10 seconds each</p>
-    <p>You get the same questions. Quicker correct answers score more, and the last one counts double.</p>
+    <p>{topicLine(s.topic,s.size)}</p>
+    <p>You get the same questions and the same time for each one. Quicker correct answers score more, and the last one counts double.</p>
     <div className="stack">{['join','play'].includes(summary.status)?<><Action action="playChallenge" glyph="Play" fill className="pill primary" disabled={s.busy}>{summary.status==='play'?'Continue':'Play'}</Action>
         {summary.status==='join'&&summary.to&&<Action action="declineChallenge" className="link center">No thanks</Action>}</>
       :<><p role="status">{summary.status==='closed'?(summary.to?.declined?'You declined this challenge.':'Someone else already accepted this challenge.'):'This challenge has expired.'}</p><Action action="leave" className="pill glass">Done</Action></>}</div>
@@ -28,11 +29,12 @@ function DailyFinished({s}) {
   const c=s.summary,good=c.correct>=c.size/2
   return <main className="result duelEnd" tabIndex="-1">
     <section className="outcome">
-      <LiveBird mood={good?'happy':'neutral'} move={good?'wave':undefined} whole/>
+      <LiveBird mood={good||s.cheer?'happy':'neutral'} move={s.cheer?'dance':good?'wave':undefined} whole/>
       <h1>{c.score} points</h1>
       <p>{ordinal(c.rank)} of {c.players} today · Next quiz in {until(c.ends)}</p>
       <ShieldNote news={s.shield}/>
       <GoalsDone profile={s.profile} goals={s.goals}/>
+      <Won ids={s.prizes} profile={s.profile}/>
       <Answers marks={c.rounds.map(q=>correct(q,0))}><ol>{c.rounds.map((q,i)=><li key={i}><span className="grow"><span>{q.prompt}</span><strong>{solution(q)}</strong></span>
         <Mark pick={q.picks[0]} right={correct(q,0)} won={q.points[0]>0} points={q.points[0]}/></li>)}</ol></Answers>
     </section>
@@ -61,8 +63,8 @@ function Finished({s}) {
   const done=c.status==='done',won=done&&me.score>them.score
   const detail=c.status==='waiting'?`Waiting for ${them?.name??'your opponent'} to play. The result appears in Challenges.`
     :c.to?(c.to.declined?`${c.to.name} declined this one.`:`Sent to ${c.to.name}. The result appears in Challenges.`)
-    :c.mode==='open'?'The next player on this topic gets your questions. The result appears in Challenges.':'Send the link. Your friend gets the same questions and ten seconds each.'
-  const [feeling,move]=done?birdEnding(me.score-them.score):['happy','wave']
+    :c.mode==='open'?'The next player on this topic gets your questions. The result appears in Challenges.':'Send the link. Your friend gets the same questions and the same time for each one.'
+  const [feeling,move]=s.cheer?birdEnding(1):done?birdEnding(me.score-them.score):['happy','wave']
   return <main className="result duelEnd" tabIndex="-1">
     <section className="outcome">
       <LiveBird mood={feeling} move={move} whole/>
@@ -71,6 +73,7 @@ function Finished({s}) {
       <WithFriend social={s.social} pid={them?.pid}/>
       <ShieldNote news={s.shield}/>
       <GoalsDone profile={s.profile} goals={s.goals}/>
+      <Won ids={s.prizes} profile={s.profile}/>
       {c.rounds&&<Answers marks={c.rounds.map(q=>correct(q,c.you))}>
         <div className="tableHead" aria-hidden="true"><span className="grow"/><span>You</span><span>{them?.name??'Them'}</span></div>
         <ol>{c.rounds.map((q,i)=><li key={i}><span className="grow"><span>{q.prompt}</span><strong>{solution(q)}</strong></span>
@@ -89,7 +92,7 @@ export function Challenge({duel,profile,submit}) {
   const s=duel,playing=s.turn&&['question','reveal'].includes(s.stage)
   if(s.daily&&['loading','intro','countdown'].includes(s.stage))return <DailyTrail s={s} sound={profile.sound}/>
   return <div className={'arena '+(playing?'play':s.stage==='finished'?'end':'waiting')}>
-    {playing&&<Progress><Segments count={s.turn.size} color={i=>i<s.marks.length?(s.marks[i]===null?'none':s.marks[i]?'win':'loss'):i===s.turn.turn?'on':''}/><Timer deadline={s.deadline} active={s.stage==='question'}/></Progress>}
+    {playing&&<Progress><Segments count={s.turn.size} color={i=>i<s.marks.length?(s.marks[i]===null?'none':s.marks[i]?'win':'loss'):i===s.turn.turn?'on':''}/><Timer deadline={s.deadline} active={s.stage==='question'} total={s.turn.question?.clock}/></Progress>}
     {s.stage==='loading'?<main className="waiting" tabIndex="-1"><span className="spinner"/><h1>Getting your questions…</h1></main>
     :s.stage==='intro'?<Intro s={s}/>
     :s.stage==='countdown'?<main className="waiting" tabIndex="-1"><Countdown deadline={s.deadline}/><p>{topicLine(s.topic,s.size)}</p></main>

@@ -25,369 +25,569 @@
     "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/for-kids"
   ],
   "questions": [
-    [
-      "What is the oldest team in the NFL?",
-      "Arizona Cardinals",
-      "Chicago Bears",
-      "Green Bay Packers",
-      "New York Giants"
-    ],
-    [
-      "Which year was the third Super Bowl held?",
-      "1969",
-      "1968",
-      "1971",
-      "1970"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "What is the oldest team in the NFL?",
+      "options": [
+        "Arizona Cardinals",
+        "Chicago Bears",
+        "Green Bay Packers",
+        "New York Giants"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which year was the third Super Bowl held?",
+      "options": [
+        "1969",
+        "1968",
+        "1971",
+        "1970"
+      ],
+      "level": "medium"
+    },
     {
       "kind": "truefalse",
       "prompt": "Penn State Nittany Lions American football players wear a blue jersey at home.",
-      "answer": true
+      "answer": true,
+      "level": "medium"
     },
     {
       "kind": "truefalse",
       "prompt": "Priest Holmes and Deacon Jones are both the actual names of two NFL stars.",
-      "answer": false
+      "answer": false,
+      "level": "medium"
     },
-    [
-      "In his rookie season Dan Marino was the starting quarterback for which team?",
-      "Dolphins",
-      "Cowboys",
-      "Chargers",
-      "Saints"
-    ],
-    [
-      "From 1983-1998 John Elway was the starting quarterback for which team?",
-      "Broncos",
-      "Jets",
-      "Packers",
-      "Rams"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "In his rookie season Dan Marino was the starting quarterback for which team?",
+      "options": [
+        "Dolphins",
+        "Cowboys",
+        "Chargers",
+        "Saints"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "From 1983-1998 John Elway was the starting quarterback for which team?",
+      "options": [
+        "Broncos",
+        "Jets",
+        "Packers",
+        "Rams"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "truefalse",
       "prompt": "There was a team in the NFL named the Carpets.",
-      "answer": true
+      "answer": true,
+      "level": "medium"
     },
-    [
-      "Terry Bradshaw was a quarterback for which of the following teams?",
-      "Steelers",
-      "Falcons",
-      "Giants",
-      "Eagles"
-    ],
-    [
-      "What NFL football team has a lightening bolt logo?",
-      "San Diego Chargers",
-      "Atlanta Falcons",
-      "New York Giants",
-      "St. Louis Rams"
-    ],
-    [
-      "What was the original home to the NFL Rams?",
-      "Cleveland, OH",
-      "Cincinnati, OH",
-      "Canton, OH",
-      "L.A., CA"
-    ],
-    [
-      "How many NFL teams did Pete Carroll coach for prior to coaching at USC?",
-      "5",
-      "7",
-      "1",
-      "3"
-    ],
-    [
-      "Who was appointed NFL Commissioner after the retirement of Paul Tagliabue?",
-      "Roger Goodell",
-      "Terrell Owens",
-      "Mark Cohon",
-      "Bert Bell"
-    ],
-    [
-      "Which Bear Bryant quarterback said When you win, nothing hurts.?",
-      "Joe Namath",
-      "Jerry Rome",
-      "Kenny Stabler",
-      "Mike Ditka"
-    ],
-    [
-      "What NFL teams logo is a horseshoe?",
-      "Colts",
-      "Bears",
-      "Ravens",
-      "Falcons"
-    ],
-    [
-      "What NFL team went 1-15 during the 1989 season?",
-      "Dallas Cowboys",
-      "Houston Texans",
-      "Chicago Bears",
-      "The New York Jets"
-    ],
-    [
-      "Who was the Giants running back in Super Bowl XXI?",
-      "Joe Morris",
-      "Tiki Barber",
-      "Otis Anderson",
-      "Rodney Hampton"
-    ],
-    [
-      "What NFL team did O.J. Simpson play for at the end of his career?",
-      "San Francisco 49ers",
-      "Oakland Raiders",
-      "Philadelphia Eagles",
-      "Miami Dolphins"
-    ],
-    [
-      "Who did the Steelers face in the Super Bowl in the 2005-2006 season?",
-      "Seahawks",
-      "Colts",
-      "Browns",
-      "Eagles"
-    ],
-    [
-      "Sir Purr is the mascot of what NFL football team?",
-      "The Panthers",
-      "The Falcons",
-      "The saints",
-      "The Bucks"
-    ],
-    [
-      "What NFL football team had the second to worst record in 2007?",
-      "St. Louis Rams",
-      "The Tennessee Titans",
-      "Green Bay Packers",
-      "Atlanta Falcons"
-    ],
-    [
-      "What was the nickname of NFL Hall of Famer Reggie White?",
-      "The Minister of Defense",
-      "The Preacher of Pressure",
-      "The Reverend of Defense",
-      "The Pastor of Pressure"
-    ],
-    [
-      "Who did New England Patriots play against in their second Super Bowl appearance?",
-      "the Packers",
-      "the Rams",
-      "the 49ers",
-      "the Cowboys"
-    ],
-    [
-      "Which of these Cowboys won the Super Bowl XII MVP trophy?",
-      "Harvey Martin",
-      "Tony Dorsett",
-      "Duane Thomas",
-      "Michael Irvin"
-    ],
-    [
-      "Who was the Super Bowl MVP in 1972?",
-      "S Jake Scott",
-      "RB Larry Csonka",
-      "WR Paul Warfield",
-      "RB Mercury Morris"
-    ],
-    [
-      "Which NFL team won their 12th Championship in 1997?",
-      "Green Bay Packers",
-      "New England Patriots",
-      "Chicago Bears",
-      "Cleveland Bowns"
-    ],
-    [
-      "Which of these players won the Super Bowl MVP despite his teams loss?",
-      "Chuck Howley",
-      "Roger Staubach",
-      "Harvey Martin",
-      "Randy White"
-    ],
-    [
-      "What NFL wide receiver was drafted by the Colts in 1996?",
-      "Marvin Harrison",
-      "Jerry Rice",
-      "Terrell Owens",
-      "Pearless Price"
-    ],
-    [
-      "What year was the NFL Players Association formed?",
-      "1956",
-      "1945",
-      "1972",
-      "1964"
-    ],
-    [
-      "Which team won Super Bowl XXXII?",
-      "Broncos",
-      "Steelers",
-      "Packers",
-      "Seahawks"
-    ],
-    [
-      "The top price for a ticket to the Super Bowl I in 1967.",
-      "$12",
-      "$27",
-      "$55",
-      "$100"
-    ],
-    [
-      "This famous head American football coach at Florida A M College, used to say: I like my boys to be agile, mobile, and hostile.",
-      "Jake Gaither",
-      "Joe Paterno",
-      "Knute Rockne",
-      "Peal Bear Bryant"
-    ],
-    [
-      "How many teams in the National Football League (NFL) are named for animals?",
-      "14",
-      "16",
-      "12",
-      "9"
-    ],
-    [
-      "Which team won the second Super Bowl?",
-      "The Green Bay Packers",
-      "The New York Jets",
-      "The Washington Redskins",
-      "The Kansas City Chiefs"
-    ],
-    [
-      "Name the first NFL team to win the Super Bowl indoors.",
-      "Dallas",
-      "Tampa Bay",
-      "Miami",
-      "Pittsburgh"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Terry Bradshaw was a quarterback for which of the following teams?",
+      "options": [
+        "Steelers",
+        "Falcons",
+        "Giants",
+        "Eagles"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What NFL football team has a lightening bolt logo?",
+      "options": [
+        "San Diego Chargers",
+        "Atlanta Falcons",
+        "New York Giants",
+        "St. Louis Rams"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was the original home to the NFL Rams?",
+      "options": [
+        "Cleveland, OH",
+        "Cincinnati, OH",
+        "Canton, OH",
+        "L.A., CA"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many NFL teams did Pete Carroll coach for prior to coaching at USC?",
+      "options": [
+        "5",
+        "7",
+        "1",
+        "3"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who was appointed NFL Commissioner after the retirement of Paul Tagliabue?",
+      "options": [
+        "Roger Goodell",
+        "Terrell Owens",
+        "Mark Cohon",
+        "Bert Bell"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Bear Bryant quarterback said When you win, nothing hurts.?",
+      "options": [
+        "Joe Namath",
+        "Jerry Rome",
+        "Kenny Stabler",
+        "Mike Ditka"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What NFL teams logo is a horseshoe?",
+      "options": [
+        "Colts",
+        "Bears",
+        "Ravens",
+        "Falcons"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What NFL team went 1-15 during the 1989 season?",
+      "options": [
+        "Dallas Cowboys",
+        "Houston Texans",
+        "Chicago Bears",
+        "The New York Jets"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who was the Giants running back in Super Bowl XXI?",
+      "options": [
+        "Joe Morris",
+        "Tiki Barber",
+        "Otis Anderson",
+        "Rodney Hampton"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What NFL team did O.J. Simpson play for at the end of his career?",
+      "options": [
+        "San Francisco 49ers",
+        "Oakland Raiders",
+        "Philadelphia Eagles",
+        "Miami Dolphins"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who did the Steelers face in the Super Bowl in the 2005-2006 season?",
+      "options": [
+        "Seahawks",
+        "Colts",
+        "Browns",
+        "Eagles"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Sir Purr is the mascot of what NFL football team?",
+      "options": [
+        "The Panthers",
+        "The Falcons",
+        "The saints",
+        "The Bucks"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What NFL football team had the second to worst record in 2007?",
+      "options": [
+        "St. Louis Rams",
+        "The Tennessee Titans",
+        "Green Bay Packers",
+        "Atlanta Falcons"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was the nickname of NFL Hall of Famer Reggie White?",
+      "options": [
+        "The Minister of Defense",
+        "The Preacher of Pressure",
+        "The Reverend of Defense",
+        "The Pastor of Pressure"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who did New England Patriots play against in their second Super Bowl appearance?",
+      "options": [
+        "the Packers",
+        "the Rams",
+        "the 49ers",
+        "the Cowboys"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these Cowboys won the Super Bowl XII MVP trophy?",
+      "options": [
+        "Harvey Martin",
+        "Tony Dorsett",
+        "Duane Thomas",
+        "Michael Irvin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who was the Super Bowl MVP in 1972?",
+      "options": [
+        "S Jake Scott",
+        "RB Larry Csonka",
+        "WR Paul Warfield",
+        "RB Mercury Morris"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which NFL team won their 12th Championship in 1997?",
+      "options": [
+        "Green Bay Packers",
+        "New England Patriots",
+        "Chicago Bears",
+        "Cleveland Bowns"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these players won the Super Bowl MVP despite his teams loss?",
+      "options": [
+        "Chuck Howley",
+        "Roger Staubach",
+        "Harvey Martin",
+        "Randy White"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What NFL wide receiver was drafted by the Colts in 1996?",
+      "options": [
+        "Marvin Harrison",
+        "Jerry Rice",
+        "Terrell Owens",
+        "Pearless Price"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What year was the NFL Players Association formed?",
+      "options": [
+        "1956",
+        "1945",
+        "1972",
+        "1964"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which team won Super Bowl XXXII?",
+      "options": [
+        "Broncos",
+        "Steelers",
+        "Packers",
+        "Seahawks"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The top price for a ticket to the Super Bowl I in 1967.",
+      "options": [
+        "$12",
+        "$27",
+        "$55",
+        "$100"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "This famous head American football coach at Florida A M College, used to say: I like my boys to be agile, mobile, and hostile.",
+      "options": [
+        "Jake Gaither",
+        "Joe Paterno",
+        "Knute Rockne",
+        "Peal Bear Bryant"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many teams in the National Football League (NFL) are named for animals?",
+      "options": [
+        "14",
+        "16",
+        "12",
+        "9"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which team won the second Super Bowl?",
+      "options": [
+        "The Green Bay Packers",
+        "The New York Jets",
+        "The Washington Redskins",
+        "The Kansas City Chiefs"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Name the first NFL team to win the Super Bowl indoors.",
+      "options": [
+        "Dallas",
+        "Tampa Bay",
+        "Miami",
+        "Pittsburgh"
+      ],
+      "level": "medium"
+    },
     {
       "kind": "truefalse",
       "prompt": "George Taliaferro was the second black player ever to be drafted in the NFL.",
-      "answer": false
+      "answer": false,
+      "level": "hard"
     },
-    [
-      "He was the coach of the first American football team to have numbers on their uniforms.",
-      "Amos Alonzo Stagg",
-      "Knute Rockne",
-      "George Halas",
-      "Pop Warner"
-    ],
-    [
-      "He was the star quarterback and running back at Notre Dame. He played in the first Super Bowl for the Greenbay Packers.",
-      "Paul Hornung",
-      "John David Crow",
-      "Randy Duncan",
-      "Jimmy Taylor"
-    ],
-    [
-      "This this former LSU star was the first number one draft choice to sign with the AFL rather than the NFL.",
-      "Billy Cannon",
-      "Tommy Mason",
-      "King Hill",
-      "Pete Gogolak"
-    ],
-    [
-      "This quarterback from Louisiana Tech was the first player selected in the 1970 NFL Draft by the Pittsburgh Steelers.",
-      "Terry Bradshaw",
-      "Ron Yary",
-      "Jim Plunkett",
-      "Troy Aikman"
-    ],
-    [
-      "What is the last name of the first pair of brothers who have both been taken number one in the NFL draft?",
-      "Manning",
-      "Sanders",
-      "Smith",
-      "Rodgers"
-    ],
-    [
-      "Footballs Iron Man, Brett Farve was a quarterback for which team prior to signing with Green Bay?",
-      "Atlanta Falcons",
-      "He was always a Packer",
-      "Chicago Bears",
-      "New York Jets"
-    ],
-    [
-      "What number did football quarterback Brian Griese wear while playing for the Chicago Bears (2006-2007)?",
-      "14",
-      "12",
-      "11",
-      "10"
-    ],
-    [
-      "What NFL team won the 1999 Super Bowl?",
-      "Denver Broncos",
-      "San Diego Chargers",
-      "New England Patriots",
-      "Atlanta Falcons"
-    ],
-    [
-      "This NFL team established their dominance in the 1980s, winning three Super Bowls during the decade.",
-      "San Francisco 49ers",
-      "Pittsburgh Steelers",
-      "Washington Redskins",
-      "Green Bay Packers"
-    ],
-    [
-      "What should you wear on your head when you play American football?",
-      "Helmet",
-      "Hat",
-      "Wig",
-      "Shoe"
-    ],
-    [
-      "In American football, the player who throws the ball to the other players on the field is called what?",
-      "Quarterback",
-      "Running back",
-      "Kicker",
-      "Tight End"
-    ],
-    [
-      "Which of these items is not used in an American football game?",
-      "Stick",
-      "Helmet",
-      "Padding",
-      "Football"
-    ],
-    [
-      "What is the main method of scoring in American football?",
-      "Touchdown",
-      "Three Pointer",
-      "Home Run",
-      "Hat Trick"
-    ],
-    [
-      "What is the professional team of Miami in American football called?",
-      "Dolphins",
-      "Patriots",
-      "Yankees",
-      "Jets"
-    ],
-    [
-      "What do you call the grassy area on which an American football game is played?",
-      "Field",
-      "Court",
-      "Rink",
-      "Diamond"
-    ],
-    [
-      "What is the color of a traditional American football?",
-      "Brown and white",
-      "Green and yellow",
-      "Pink and purple",
-      "Blue and red"
-    ],
-    [
-      "How many points is a touchdown worth in American football?",
-      "6",
-      "2",
-      "4",
-      "5"
-    ],
-    [
-      "What is the shape of a traditional American football?",
-      "Oval",
-      "Rectangle",
-      "Square",
-      "Round"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "He was the coach of the first American football team to have numbers on their uniforms.",
+      "options": [
+        "Amos Alonzo Stagg",
+        "Knute Rockne",
+        "George Halas",
+        "Pop Warner"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "He was the star quarterback and running back at Notre Dame. He played in the first Super Bowl for the Greenbay Packers.",
+      "options": [
+        "Paul Hornung",
+        "John David Crow",
+        "Randy Duncan",
+        "Jimmy Taylor"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "This this former LSU star was the first number one draft choice to sign with the AFL rather than the NFL.",
+      "options": [
+        "Billy Cannon",
+        "Tommy Mason",
+        "King Hill",
+        "Pete Gogolak"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "This quarterback from Louisiana Tech was the first player selected in the 1970 NFL Draft by the Pittsburgh Steelers.",
+      "options": [
+        "Terry Bradshaw",
+        "Ron Yary",
+        "Jim Plunkett",
+        "Troy Aikman"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the last name of the first pair of brothers who have both been taken number one in the NFL draft?",
+      "options": [
+        "Manning",
+        "Sanders",
+        "Smith",
+        "Rodgers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Footballs Iron Man, Brett Farve was a quarterback for which team prior to signing with Green Bay?",
+      "options": [
+        "Atlanta Falcons",
+        "He was always a Packer",
+        "Chicago Bears",
+        "New York Jets"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What number did football quarterback Brian Griese wear while playing for the Chicago Bears (2006-2007)?",
+      "options": [
+        "14",
+        "12",
+        "11",
+        "10"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What NFL team won the 1999 Super Bowl?",
+      "options": [
+        "Denver Broncos",
+        "San Diego Chargers",
+        "New England Patriots",
+        "Atlanta Falcons"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "This NFL team established their dominance in the 1980s, winning three Super Bowls during the decade.",
+      "options": [
+        "San Francisco 49ers",
+        "Pittsburgh Steelers",
+        "Washington Redskins",
+        "Green Bay Packers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What should you wear on your head when you play American football?",
+      "options": [
+        "Helmet",
+        "Hat",
+        "Wig",
+        "Shoe"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In American football, the player who throws the ball to the other players on the field is called what?",
+      "options": [
+        "Quarterback",
+        "Running back",
+        "Kicker",
+        "Tight End"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these items is not used in an American football game?",
+      "options": [
+        "Stick",
+        "Helmet",
+        "Padding",
+        "Football"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the main method of scoring in American football?",
+      "options": [
+        "Touchdown",
+        "Three Pointer",
+        "Home Run",
+        "Hat Trick"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the professional team of Miami in American football called?",
+      "options": [
+        "Dolphins",
+        "Patriots",
+        "Yankees",
+        "Jets"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do you call the grassy area on which an American football game is played?",
+      "options": [
+        "Field",
+        "Court",
+        "Rink",
+        "Diamond"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the color of a traditional American football?",
+      "options": [
+        "Brown and white",
+        "Green and yellow",
+        "Pink and purple",
+        "Blue and red"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many points is a touchdown worth in American football?",
+      "options": [
+        "6",
+        "2",
+        "4",
+        "5"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the shape of a traditional American football?",
+      "options": [
+        "Oval",
+        "Rectangle",
+        "Square",
+        "Round"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "choice",
       "prompt": "An NFL team puts the same number of players on the field as which sport?",

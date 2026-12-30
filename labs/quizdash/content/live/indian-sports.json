@@ -21,13 +21,17 @@
     "https://creativecommons.org/publicdomain/zero/1.0/"
   ],
   "questions": [
-    [
-      "In which sport did Neeraj Chopra win an Olympic medal?",
-      "Athletics",
-      "Field hockey",
-      "Freestyle wrestling",
-      "Shooting"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "In which sport did Neeraj Chopra win an Olympic medal?",
+      "options": [
+        "Athletics",
+        "Field hockey",
+        "Freestyle wrestling",
+        "Shooting"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "choice",
       "prompt": "One of these was born after Neeraj Chopra. Who?",
@@ -39,13 +43,17 @@
       ],
       "level": "medium"
     },
-    [
-      "In which sport did Saina Nehwal win an Olympic medal?",
-      "Badminton",
-      "Wrestling",
-      "Weightlifting",
-      "Field hockey"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "In which sport did Saina Nehwal win an Olympic medal?",
+      "options": [
+        "Badminton",
+        "Wrestling",
+        "Weightlifting",
+        "Field hockey"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "choice",
       "prompt": "Who here is older than Saina Nehwal?",
@@ -57,13 +65,17 @@
       ],
       "level": "medium"
     },
-    [
-      "In which sport did Mary Kom win an Olympic medal?",
-      "Boxing",
-      "Shooting",
-      "Athletics",
-      "Weightlifting"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "In which sport did Mary Kom win an Olympic medal?",
+      "options": [
+        "Boxing",
+        "Shooting",
+        "Athletics",
+        "Weightlifting"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "choice",
       "prompt": "Who here is younger than Mary Kom?",
@@ -75,13 +87,17 @@
       ],
       "level": "medium"
     },
-    [
-      "In which sport did Leander Paes win an Olympic medal?",
-      "Tennis",
-      "Field hockey",
-      "Shot put",
-      "Athletics"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "In which sport did Leander Paes win an Olympic medal?",
+      "options": [
+        "Tennis",
+        "Field hockey",
+        "Shot put",
+        "Athletics"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "choice",
       "prompt": "Who here is older than Leander Paes?",
@@ -93,13 +109,17 @@
       ],
       "level": "medium"
     },
-    [
-      "In which sport did Manu Bhaker win an Olympic medal?",
-      "Shooting",
-      "Athletics",
-      "Freestyle wrestling",
-      "Field hockey"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "In which sport did Manu Bhaker win an Olympic medal?",
+      "options": [
+        "Shooting",
+        "Athletics",
+        "Freestyle wrestling",
+        "Field hockey"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "choice",
       "prompt": "Which of these names is a 2002 baby?",
@@ -111,13 +131,17 @@
       ],
       "level": "medium"
     },
-    [
-      "In which sport did Mirabai Chanu win an Olympic medal?",
-      "Weightlifting",
-      "Athletics",
-      "Boxing",
-      "Freestyle wrestling"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "In which sport did Mirabai Chanu win an Olympic medal?",
+      "options": [
+        "Weightlifting",
+        "Athletics",
+        "Boxing",
+        "Freestyle wrestling"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "choice",
       "prompt": "One of these was born before Mirabai Chanu. Who?",
@@ -129,13 +153,17 @@
       ],
       "level": "medium"
     },
-    [
-      "In which sport did Abhinav Bindra win an Olympic medal?",
-      "Shooting",
-      "Weightlifting",
-      "Shot put",
-      "Boxing"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "In which sport did Abhinav Bindra win an Olympic medal?",
+      "options": [
+        "Shooting",
+        "Weightlifting",
+        "Shot put",
+        "Boxing"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "choice",
       "prompt": "Which year was Abhinav Bindra born?",
@@ -147,13 +175,17 @@
       ],
       "level": "hard"
     },
-    [
-      "In which sport did Sushil Kumar win an Olympic medal?",
-      "Freestyle wrestling",
-      "Wrestling",
-      "Boxing",
-      "Shooting"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "In which sport did Sushil Kumar win an Olympic medal?",
+      "options": [
+        "Freestyle wrestling",
+        "Wrestling",
+        "Boxing",
+        "Shooting"
+      ],
+      "level": "medium"
+    },
     {
       "kind": "choice",
       "prompt": "One of these was born before Sushil Kumar. Who?",
@@ -165,13 +197,17 @@
       ],
       "level": "medium"
     },
-    [
-      "In which sport did Vijender Singh win an Olympic medal?",
-      "Boxing",
-      "Athletics",
-      "Weightlifting",
-      "Wrestling"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "In which sport did Vijender Singh win an Olympic medal?",
+      "options": [
+        "Boxing",
+        "Athletics",
+        "Weightlifting",
+        "Wrestling"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "choice",
       "prompt": "One of these was born before Vijender Singh. Who?",
@@ -183,13 +219,17 @@
       ],
       "level": "medium"
     },
-    [
-      "In which sport did Lovlina Borgohain win an Olympic medal?",
-      "Boxing",
-      "Shooting",
-      "Shot put",
-      "Freestyle wrestling"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "In which sport did Lovlina Borgohain win an Olympic medal?",
+      "options": [
+        "Boxing",
+        "Shooting",
+        "Shot put",
+        "Freestyle wrestling"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "choice",
       "prompt": "Lovlina Borgohain was born first. Who came along later?",
@@ -212,13 +252,17 @@
       ],
       "level": "medium"
     },
-    [
-      "In which sport did Ravi Kumar Dahiya win an Olympic medal?",
-      "Freestyle wrestling",
-      "Weightlifting",
-      "Shooting",
-      "Field hockey"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "In which sport did Ravi Kumar Dahiya win an Olympic medal?",
+      "options": [
+        "Freestyle wrestling",
+        "Weightlifting",
+        "Shooting",
+        "Field hockey"
+      ],
+      "level": "medium"
+    },
     {
       "kind": "choice",
       "prompt": "Pick the year on Ravi Kumar Dahiya's birth certificate.",
@@ -230,13 +274,17 @@
       ],
       "level": "hard"
     },
-    [
-      "In which sport did Gagan Narang win an Olympic medal?",
-      "Shooting",
-      "Badminton",
-      "Athletics",
-      "Boxing"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "In which sport did Gagan Narang win an Olympic medal?",
+      "options": [
+        "Shooting",
+        "Badminton",
+        "Athletics",
+        "Boxing"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "choice",
       "prompt": "Gagan Narang's birth year is which of these?",
@@ -248,13 +296,17 @@
       ],
       "level": "hard"
     },
-    [
-      "In which sport did Vijay Kumar win an Olympic medal?",
-      "Shooting",
-      "Field hockey",
-      "Athletics",
-      "Tennis"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "In which sport did Vijay Kumar win an Olympic medal?",
+      "options": [
+        "Shooting",
+        "Field hockey",
+        "Athletics",
+        "Tennis"
+      ],
+      "level": "medium"
+    },
     {
       "kind": "choice",
       "prompt": "Vijay Kumar was born first. Who came along later?",
@@ -288,13 +340,17 @@
       ],
       "level": "medium"
     },
-    [
-      "In which sport did Rajyavardhan Rathore win an Olympic medal?",
-      "Shooting",
-      "Field hockey",
-      "Wrestling",
-      "Badminton"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "In which sport did Rajyavardhan Rathore win an Olympic medal?",
+      "options": [
+        "Shooting",
+        "Field hockey",
+        "Wrestling",
+        "Badminton"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "choice",
       "prompt": "Which year was Rajyavardhan Rathore born?",
@@ -306,13 +362,17 @@
       ],
       "level": "hard"
     },
-    [
-      "In which sport did Sarabjot Singh win an Olympic medal?",
-      "Shooting",
-      "Badminton",
-      "Tennis",
-      "Shot put"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "In which sport did Sarabjot Singh win an Olympic medal?",
+      "options": [
+        "Shooting",
+        "Badminton",
+        "Tennis",
+        "Shot put"
+      ],
+      "level": "medium"
+    },
     {
       "kind": "choice",
       "prompt": "Which of these names is a 2001 baby?",
@@ -324,13 +384,17 @@
       ],
       "level": "medium"
     },
-    [
-      "In which sport did Abhishek Nain win an Olympic medal?",
-      "Field hockey",
-      "Freestyle wrestling",
-      "Badminton",
-      "Weightlifting"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "In which sport did Abhishek Nain win an Olympic medal?",
+      "options": [
+        "Field hockey",
+        "Freestyle wrestling",
+        "Badminton",
+        "Weightlifting"
+      ],
+      "level": "hard"
+    },
     {
       "kind": "choice",
       "prompt": "Guess the birth year: Abhishek Nain.",

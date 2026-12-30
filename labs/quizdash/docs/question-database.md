@@ -56,15 +56,46 @@ See `migrations/0005_questions.sql`.
 
 - `categories(id, title, position)`
 - `topics(id, category_id, title, spoilers, community, choice_count, special_count, levels)`
-- `questions(topic_id, pool, slot, body)`, primary key `(topic_id, pool, slot)`, `WITHOUT ROWID`
+- `questions(topic_id, pool, slot, body, id, level, words)`, primary key `(topic_id, pool, slot)`, `WITHOUT ROWID`
 
 `pool` is 0 for four-option questions (including pictures) and 1 for true or false, estimate and order. Web and older apps only take pool 0. `slot` runs from 0 to the pool's count minus 1. `body` is the pack entry as JSON, so every format uses the same code as before.
 
 There is no secondary index. An index adds a written row for every insert ([D1 indexes](https://developers.cloudflare.com/d1/best-practices/use-indexes/)), and writes are shared with accounts and challenges.
 
+### Facts kept with each question (migrations 0013 to 0015)
+
+The importer fills three columns beside `body`, from the same code the game uses:
+
+- `id`: a short stable hash of the wording or picture (`questionHash`). It stays the same when a question moves to another slot, and it is unique inside a topic.
+- `level`: easy, medium or hard. Every pack entry has a `level`; the wording rule in `src/difficulty.ts` is only a fallback for an entry without one.
+- `words`: how many words a player reads, prompt and options together (`readingWords`).
+
+These are facts about the question, not decisions. The clock is a decision made from them, in one table in code (`TIME_BANDS` in `src/questions.ts`), so tuning times costs no row writes:
+
+| Words to read | Easy | Medium | Hard |
+| --- | --- | --- | --- |
+| Short, up to 15 | 10 s | 11 s | 13 s |
+| Medium, 16 to 25 | 13 s | 14 s | 16 s |
+| Long, 26 to 40 | 18 s | 19 s | 21 s |
+| Very long, 41 to 60 | 25 s | 26 s | 28 s |
+| Longest, over 60 | 30 s | 31 s | 33 s |
+
+Each row covers reading its longest question at three words a second, then 5, 6 or 8 seconds to think. Ordering adds 5 seconds, a slider 3 and a picture 2. A pack entry can set its own `seconds` (10 to 35), for example for a sum that needs working out.
+
+`topics.levels` (migration 0007) stays as the index a match picks from: one letter per question (e, m or h), pool 0 in slot order and then pool 1, written from the same levels. A match still reads only the rows it deals.
+
+The first import after these migrations rewrites every row once (about 115,000 writes, two days at the default budget). Rows not yet rewritten keep working, since the game reads `body`.
+
+### How people answer (migration 0016)
+
+`question_stats(topic_id, id, shown, correct, missed, ms)` holds totals per question: times asked, right answers, times the clock ran out, and the total time of the answers given. No player is stored. Bots and players who left are not counted. A finished game adds its answers in one statement, one written row per question (5 to 10 a game), from live matches, parties, practice, challenges and the Daily Quiz. A failed write never affects a game.
+
+`bun run db:stats --local | --remote` prints the mix of levels and lengths, and lists questions whose level or clock disagrees with real answers once they have 30 or more: rated easy but under 70% right, rated hard but over 45%, more than one in five running out of time, or answered in under a third of the clock. Change the `level` or `seconds` in the pack and import; nothing changes levels automatically.
+
+At the free plan's 100,000 written rows a day, these totals are the first thing to sample down if matches ever reach tens of thousands a day.
+
 Fields deliberately left out:
 
-- **Difficulty per row:** kept on the topic instead (migration 0007). `topics.levels` holds one letter per question (e, m or h), pool 0 in slot order and then pool 1. The importer writes it with the counts, so a match picks exact positions by level without extra reads. An entry's `level` wins; otherwise the wording decides.
 - **Question tags and language:** no data and no reader. Everything is English.
 - **Status:** drafts stay in `content/drafts` and are never imported. Removing a question from a pack deletes its row; git holds the history, and challenges keep their own copy of the deck.
 - **Source and licence per question:** packs record sources per topic, and the site prints attribution from the JSON. `topics.community` marks the CC BY-SA 4.0 adapted packs.

@@ -1,4 +1,5 @@
 import { Arena, type Client } from './src/arena'
+import { recordAnswers } from './src/question-stats'
 import { authorize, guestSession, limiter, deviceSockets, subprotocol } from './src/session'
 import { Rankings, routeRankings, placesResponse, type Place } from './src/rankings'
 import { DailyQuiz, routeDaily } from './src/daily-quiz'
@@ -42,6 +43,8 @@ export function serve(port = Number(process.env.PORT || 3220), secret = process.
     rankings.record(topic, results).catch(error => console.error('Match ranking:', error))
   }, players => {
     Friends.played(db, players).catch(error => console.error('Friend streaks:', error))
+  }, answers => {
+    recordAnswers(db, answers).catch(error => console.error('Question stats:', error))
   })
   const challenges = new Challenges(db, bank, Date.now, rankings, ids)
   const daily = new DailyQuiz(db, bank, rankings)

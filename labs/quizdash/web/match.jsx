@@ -5,13 +5,12 @@ import {level} from '../public/progress.js'
 import {tenths,times} from '../public/daily.js'
 import {reactions} from '../public/reactions.js'
 import {unpack} from '../public/looks.js'
-import {tiers} from '../public/awards.js'
 import {Symbol,Action,IconButton,Avatar,Bar,Cover,Clue,Reach,Drawing,painted,topicLine} from './ui'
 import {shape} from './shapes'
 import {NewItems} from './dress'
 import {GoalsDone,ShieldNote} from './gift'
 import {QuestionInput} from './inputs'
-import {Badge} from './profile'
+import {Won} from './awards'
 import {MetRow} from './friends'
 import {LiveBird,birdMood,birdEnding,loadBird} from './live-bird.jsx'
 import {PartyLobby,PartyReady,PartyPlaying,PartyResult} from './party'
@@ -31,12 +30,12 @@ function useClock(deadline,active,fn) {
   },[deadline,active])
 }
 
-/** Ten-second clock: a ring that empties, with the seconds left. */
-export function Timer({deadline,active}) {
+/** The question's clock: a ring that empties over `total` ms, with the seconds left. */
+export function Timer({deadline,active,total=10000}) {
   const ref=useRef(null)
   useClock(deadline,active,ms=>{
     const el=ref.current,left=active?ms:0,seconds=String(Math.ceil(left/1000))
-    el.style.setProperty('--left',left/100+'%')
+    el.style.setProperty('--left',left/total*100+'%')
     el.classList.toggle('short',active&&left<=3000)
     if(el.textContent!==seconds)el.textContent=seconds
   })
@@ -133,7 +132,7 @@ function Playing({game,pending,deadline,submit,tray,reacted,flashes={},profile})
   const [text,mood,streak]=feedback(game,answered),max=game.max??size
   const [feeling,move]=birdMood({phase,answered,right:result&&correct(result,me),timedOut:result&&!result.picks[me],streak,first:turn===0})
   return <>
-    <Progress><Segments count={size} color={i=>results[i]?mark(results[i],me):i===turn?'on':''}/><Timer deadline={deadline} active={phase==='play'}/></Progress>
+    <Progress><Segments count={size} color={i=>results[i]?mark(results[i],me):i===turn?'on':''}/><Timer deadline={deadline} active={phase==='play'} total={q.clock}/></Progress>
     <main className="battle" tabIndex="-1">
       <div className="scoreboard"><PlayerChip p={players[me]} name="You" detail={detail(me)} flash={flashes.me}/><PlayerChip p={players[them]} name={rival(players[them])} detail={detail(them)} flash={flashes.them} open={!!(answered||result)} tray={tray} end/>{tray&&<Reactions on={profile.reactions} n={profile.avatar}/>}</div>
       <div className="battleMiddle">
@@ -217,7 +216,7 @@ export function Earned({match,profile,topic,rounds,me}) {
     <ShieldNote news={match.shield}/>
     <GoalsDone profile={profile} goals={match.goals}/>
     <NewItems items={match.items}/>
-    {match.awards.length>0&&<div className="shelf">{match.awards.map(key=>{const [id,n]=key.split('.');return <Badge key={key} id={id} tier={tiers.find(t=>t.xp===+n)}/>})}</div>}
+    <Won ids={match.prizes??match.awards} profile={profile}/>
   </>
 }
 
@@ -229,10 +228,10 @@ export function Scoreline({mine,them,name=them.name,flashes={}}) {
 /** One dot for each question. */
 export const Pips=({marks})=><span className="pips">{marks.map((right,i)=><i key={i} className={right?'yes':''} style={{animationDelay:.5+i*.07+'s'}}><Symbol name={right?'Check':'X'} size={13}/></i>)}</span>
 
-function Result({game,profile,met,social,flashes={}}) {
+function Result({game,profile,met,social,cheer,flashes={}}) {
   const {players,me,topic,size,closed,results}=game,them=players[1-me],mine=players[me],diff=mine.score-them.score
   const match=profile.history.find(m=>m.id===game.id)
-  const close=(game.max??size)>size?10:1,[feeling,move]=birdEnding(diff)
+  const close=(game.max??size)>size?10:1,[feeling,move]=cheer?birdEnding(1):birdEnding(diff)
   return <main className="result duelEnd" tabIndex="-1">
     <section className="outcome">
       <LiveBird mood={feeling} move={move} whole/>

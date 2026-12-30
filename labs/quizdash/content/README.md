@@ -28,13 +28,15 @@ The first import downloads a pinned [Open Trivia DB snapshot](https://github.com
 - Add one new `topic-id.json` containing at least 20 classic questions, plus optional special rounds. Use `live/ted-lasso.json` or `live/flags.json` as a model. Keep the ID stable because links and progression use it. Include a short title, category, color, intro, at least two warm-ups and HTTPS sources. Set `spoilers` for material that should only appear when requested.
 - Add a file named after an existing quiz containing `{"extends":"science","sources":["https://science.nasa.gov/"],"questions":[]}` with at least ten additional entries. Include real sources for those answers. Document which facts each source supports and any time limits in a neighboring Markdown file.
 - Provide a `coverConcept` for each new draft. Use a simple focal point and a quiet lower band for the title. A landscape cover uses a 2:1 composition and `landscape: true`. Existing images must have a local `cover` path and `credit`. Use original artwork or document the license, attribution, URL, permitted uses and acquisition date for licensed work. For factual imagery use verified sources. Flag illustrations come from [flag-icons](https://github.com/lipis/flag-icons) with the license in `public`.
-- Write original prompts that players can read in ten seconds. Verify the answer and eliminate ambiguous alternatives. Avoid unqualified current office holders or standings. Check spoilers and duplication by meaning as well as wording. Nine legacy packs still need source backfill. The automated checks validate structure and detect duplicates, without certifying the underlying facts.
+- Write original prompts that players can read at a glance: under 90 characters is best. Verify the answer and eliminate ambiguous alternatives. Avoid unqualified current office holders or standings. Check spoilers and duplication by meaning as well as wording. Nine legacy packs still need source backfill. The automated checks validate structure and detect duplicates, without certifying the underlying facts.
 
 ## Entries
 
+Every entry needs a `level`: `easy` (most people who chose the topic get it), `medium` (a regular fan knows) or `hard` (keen fans only). An entry may set `seconds` (10 to 35) when it needs more time than its length suggests, such as a sum to work out.
+
 | Format | Authoring rule |
 | --- | --- |
-| Multiple choice | Use an array containing the prompt, correct answer, then three plausible alternatives. |
+| Multiple choice | Use `kind` set to `choice`, `prompt`, `options` with the correct answer first and three plausible alternatives, and `level`. |
 | Picture | Use `prompt`, `options` in the same order, `image` and descriptive `alt`. Avoid filenames or descriptions that give away the answer. |
 | True or false | Use `kind` set to `truefalse`, `prompt` and a boolean `answer`. |
 | Estimate | Use `kind` set to `estimate`, `prompt`, numeric `answer`, `min`, `max` and optional `unit`, `step` and `tolerance`. Check slider reachability. |

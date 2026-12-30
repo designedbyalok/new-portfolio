@@ -1,7 +1,7 @@
 // Brings the question tables in line with the packs, writing only what changed.
 // Shared by the import command, the local Bun server and the tests.
 import { entryKey, type Entry, type Pack } from './library'
-import { normalize } from '../src/questions'
+import { normalize, questionHash, readingWords } from '../src/questions'
 
 export interface Target {
   query<T = any>(sql: string): Promise<T[]>
@@ -14,7 +14,7 @@ export interface SyncOptions { dryRun?: boolean, maxWrites?: number, allowMassRe
 
 type Category = { id: string, title: string, position: number }
 type Topic = { id: string, category_id: string, title: string, spoilers: number, community: number, choice_count: number, special_count: number, levels?: string }
-type Row = { topic_id: string, pool: number, slot: number, body: string }
+type Row = { topic_id: string, pool: number, slot: number, body: string, id?: string | null, level?: string | null, words?: number | null }
 export type State = { categories: Category[], topics: Topic[], rows: Row[] }
 /** A statement and the rows it writes. */
 type Step = { sql: string, writes: number }
@@ -27,8 +27,12 @@ const STATEMENT_BYTES = 40000, CHUNK_BYTES = 90000, CHUNK_ROWS = 400
 export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const quote = (s: string) => "'" + s.replaceAll("'", "''") + "'"
 const bytes = (s: string) => new TextEncoder().encode(s).length
-/** One letter a question, e, m or h, for topics.levels. */
-const levelOf = (topic: string, body: string) => normalize(topic, JSON.parse(body)).difficulty[0]
+/** What is stored beside a question's body: its stable id, its level and how many words there are to read. */
+export function facts(topic: string, body: string) {
+  const q = normalize(topic, JSON.parse(body))
+  return { id: questionHash(q), level: q.difficulty, words: readingWords(q) }
+}
+const same = (row: Row | undefined, f: ReturnType<typeof facts>) => row?.id === f.id && row.level === f.level && row.words === f.words
 const poolOf = (topic: string, entry: Entry) => normalize(topic, entry).kind === 'choice' ? 0 : 1
 
 export function desired(packs: Pack[]) {
@@ -55,7 +59,7 @@ export async function current(db: Target): Promise<State> {
   const rows: Row[] = []
   for (let last: Row | undefined; ;) {
     const after = last ? `WHERE (topic_id, pool, slot) > (${quote(last.topic_id)}, ${last.pool}, ${last.slot}) ` : ''
-    const page = await db.query<Row>(`SELECT topic_id, pool, slot, body FROM questions ${after}ORDER BY topic_id, pool, slot LIMIT ${PAGE}`)
+    const page = await db.query<Row>(`SELECT topic_id, pool, slot, body, id, level, words FROM questions ${after}ORDER BY topic_id, pool, slot LIMIT ${PAGE}`)
     rows.push(...page)
     if (page.length < PAGE) return { categories, topics, rows }
     last = page[page.length - 1]
@@ -89,10 +93,11 @@ export function plan(packs: Pack[], state: State) {
         `spoilers = ${t.spoilers}, community = ${t.community} WHERE id = ${quote(t.id)}` })
   }
 
-  const have = new Map<string, Map<number, string>>()
+  const have = new Map<string, Map<number, string>>(), stored = new Map<string, Row>()
   for (const r of state.rows) {
     const k = r.topic_id + ' ' + r.pool
     ;(have.get(k) ?? have.set(k, new Map()).get(k)!).set(r.slot, r.body)
+    stored.set(k + ' ' + r.slot, r)
   }
   const keyOf = (body: string) => entryKey(JSON.parse(body))
   const wantedKeys = new Set([...want.pools.values()].flat().map(entryKey))
@@ -126,11 +131,12 @@ export function plan(packs: Pack[], state: State) {
       change.added += wanted.size
       change.removed += [...slots.values()].filter(body => !keys.has(keyOf(body))).length
       const fill = [...moved, ...wanted.values()]
-      const writes: [number, string][] = []
+      const writes: [number, string, ReturnType<typeof facts>][] = []
       for (let slot = 0; slot < size; slot++) {
-        const body = final[slot] ?? fill.shift()!
-        levels += levelOf(topic.id, body)
-        if (slots.get(slot) !== body) writes.push([slot, body])
+        const body = final[slot] ?? fill.shift()!, f = facts(topic.id, body)
+        levels += f.level[0]
+        // A row is also written when only its stored facts are missing or out of date.
+        if (slots.get(slot) !== body || !same(stored.get(k + ' ' + slot), f)) writes.push([slot, body, f])
       }
       steps.push(...inserts(topic.id, pool, writes))
       const column = pool ? 'special_count' : 'choice_count'
@@ -153,17 +159,17 @@ export function plan(packs: Pack[], state: State) {
 }
 
 /** Multi-row upserts, each well under D1's statement size limit. */
-function inserts(topic: string, pool: number, writes: [number, string][]): Step[] {
+function inserts(topic: string, pool: number, writes: [number, string, ReturnType<typeof facts>][]): Step[] {
   const steps: Step[] = []
   let values: string[] = [], size = 0
   const flush = () => {
     if (!values.length) return
-    steps.push({ writes: values.length, sql: `INSERT INTO questions (topic_id, pool, slot, body) VALUES ${values.join(',')} ` +
-      'ON CONFLICT(topic_id, pool, slot) DO UPDATE SET body = excluded.body' })
+    steps.push({ writes: values.length, sql: `INSERT INTO questions (topic_id, pool, slot, body, id, level, words) VALUES ${values.join(',')} ` +
+      'ON CONFLICT(topic_id, pool, slot) DO UPDATE SET body = excluded.body, id = excluded.id, level = excluded.level, words = excluded.words' })
     values = []; size = 0
   }
-  for (const [slot, body] of writes) {
-    const value = `(${quote(topic)},${pool},${slot},${quote(body)})`
+  for (const [slot, body, f] of writes) {
+    const value = `(${quote(topic)},${pool},${slot},${quote(body)},${quote(f.id)},${quote(f.level)},${f.words})`
     if (size + bytes(value) > STATEMENT_BYTES || values.length >= CHUNK_ROWS / 4) flush()
     values.push(value); size += bytes(value) + 1
   }

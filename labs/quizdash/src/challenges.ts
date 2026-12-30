@@ -1,8 +1,9 @@
 // Async challenges on the Worker and D1, with no Durable Object involved.
 // Each question costs two Worker requests (next, answer) and two row writes, so the free
 // plan's 100,000 daily writes cover several thousand challenge plays a day.
+import { answersOf, recordAnswers } from './question-stats'
 import { tidy } from '../public/looks.js'
-import { questionHash, seenHashes, visible, readPick, isCorrect, points, faster, CLASSIC, ALL_KINDS, type Dealt, type Pick } from './questions'
+import { clockOf, questionHash, seenHashes, visible, readPick, isCorrect, points, faster, CLASSIC, ALL_KINDS, type Dealt, type Pick } from './questions'
 import { difficultyChoice } from './difficulty'
 import type { Bank } from './question-bank'
 import type { Rankings } from './rankings'
@@ -18,7 +19,6 @@ export interface Db {
   batch(statements: Statement[]): Promise<void>
 }
 
-export const QUESTION_MS = 10000
 // A pick that arrives a little after the clock ran out still counts, to absorb network delay.
 export const GRACE_MS = 1500
 export const TTL_MS = 7 * 86400000
@@ -147,20 +147,22 @@ export class Challenges {
     if (attempt.sent_at != null) {
       const elapsed = now - attempt.sent_at
       // Asking again for an open question resends it with the time left, never a fresh clock.
-      if (elapsed < QUESTION_MS)
-        return { done: false, turn, size: challenge.size, left: QUESTION_MS - elapsed, question: visible(questions[turn]) }
+      const clock = clockOf(questions[turn])
+      if (elapsed < clock)
+        return { done: false, turn, size: challenge.size, left: clock - elapsed, question: visible(questions[turn]) }
       picks[turn] = null
       turn++
     }
     if (turn >= challenge.size) {
       await this.db.run('UPDATE attempts SET turn = ?, picks = ?, sent_at = NULL, finished_at = ? WHERE challenge_id = ? AND seat = ?',
         turn, JSON.stringify(picks), now, id, attempt.seat)
+      await this.measure(questions.slice(0, challenge.size), picks)
       await this.score(id, device, country)
       return { done: true, turn, size: challenge.size }
     }
     await this.db.run('UPDATE attempts SET turn = ?, picks = ?, sent_at = ? WHERE challenge_id = ? AND seat = ?',
       turn, JSON.stringify(picks), now, id, attempt.seat)
-    return { done: false, turn, size: challenge.size, left: QUESTION_MS, question: visible(questions[turn]) }
+    return { done: false, turn, size: challenge.size, left: clockOf(questions[turn]), question: visible(questions[turn]) }
   }
 
   async answer(device: string, id: string, body: any, country?: string | null) {
@@ -173,15 +175,21 @@ export class Challenges {
     const picks: Pick[] = JSON.parse(attempt.picks)
     const now = this.now()
     const elapsed = now - attempt.sent_at
-    const read = readPick(q, body, Math.min(elapsed, QUESTION_MS))
+    const clock = clockOf(q)
+    const read = readPick(q, body, Math.min(elapsed, clock))
     if (!read) throw new ChallengeError(400, 'invalid', 'That answer does not fit the question.')
-    const pick: Pick = elapsed <= QUESTION_MS + GRACE_MS ? read : null
+    const pick: Pick = elapsed <= clock + GRACE_MS ? read : null
     picks[turn] = pick
     const done = turn + 1 >= challenge.size
     await this.db.run('UPDATE attempts SET turn = ?, picks = ?, sent_at = NULL, finished_at = ? WHERE challenge_id = ? AND seat = ?',
       turn + 1, JSON.stringify(picks), done ? now : null, id, attempt.seat)
-    if (done) await this.score(id, device, country)
+    if (done) { await this.measure(questions.slice(0, challenge.size), picks); await this.score(id, device, country) }
     return { turn, key: q.key, correct: isCorrect(q, pick), points: points(q, pick, done), time: pick?.time ?? null, done }
+  }
+
+  /** Adds a finished attempt to the totals of how each question is answered. Never fails the attempt. */
+  private async measure(questions: Entry[], picks: Pick[]) {
+    try { await recordAnswers(this.db, answersOf(questions, picks)) } catch (error) { console.error('Question stats:', error) }
   }
 
   /** Counts the day for this player's streaks. Then adds both players' points to the rankings, once, when the second one finishes. */

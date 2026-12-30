@@ -1,17 +1,18 @@
-import React,{useRef,useState} from 'react'
+import React,{useEffect,useRef,useState} from 'react'
 import {asset,info,title,topics,titled} from '../public/lobby.js'
 import {level} from '../public/progress.js'
 import {characters,cloth,dyes,looks,pack,unpack,progressTo,titleOf,MASCOTS} from '../public/looks.js'
 import {running} from '../public/daily.js'
 import {Symbol,Action,IconButton,Avatar,Bar,Cover,Drawing,Reach,painted,familyOf,Close} from './ui'
-import {alone,palette,backdrop,scenery,standing} from './bird-art.js'
+import {alone,feather,garment,palette,backdrop,scenery,standing} from './bird-art.js'
 import {shape} from './shapes'
 import {LiveBird} from './live-bird.jsx'
 import {overall,families} from './home'
 import {ordinal} from './rankings'
 import {categoryOf,rule} from './dress'
 import {Options} from './topic'
-import {Badge,Match,earnedAwards,played,score} from './profile'
+import {Match,score} from './profile'
+import {Ledge,NextUp,holding,played} from './awards'
 
 /** Your bird, standing at the bottom of its own colour. */
 export const Stage=({n,hero,children})=><div className="stage" style={backdrop(n)} data-hero={hero}><Drawing className="behindBird" html={scenery(n)}/>{children??<Drawing className="bust" html={standing(n)}/>}</div>
@@ -50,7 +51,7 @@ const PlayedTopic=({id,xp})=>{ const lv=level(xp); return <Action action={'topic
 
 export function Profile({profile,user,social,leaders}) {
   const [all,setAll]=useState(false)
-  const lv=overall(profile),best=played(profile),awards=earnedAwards(profile),worn=titleOf(profile.avatar),fresh=!profile.history.length
+  const lv=overall(profile),best=played(profile),awards=holding(profile),worn=titleOf(profile.avatar),fresh=!profile.history.length
   const wins=profile.history.filter(m=>score(m)[0]>score(m)[1]).length,days=running(profile.daily),rank=leaders?.you?.rank
   const about=[social?.username&&'@'+social.username,worn].filter(Boolean).join(' · ')
   return <div className="cat me hub">
@@ -67,12 +68,12 @@ export function Profile({profile,user,social,leaders}) {
           <Stat look="flame" n={days} name={days===1?'Day in a row':'Days in a row'} none="Play today to start" action="streak" aria-haspopup="dialog"/>
           <Stat look="cup" n={wins} name={wins===1?'Win':'Wins'} none="The first is waiting" action="view:history"/>
           <Stat look="cards" n={profile.history.length} name={profile.history.length===1?'Match':'Matches'} none="Play your first" action="view:history"/>
-          <Stat look="medal" n={awards.length} name={awards.length===1?'Award':'Awards'} none="Earn 15 XP for one" action="view:awards"/>
+          <Stat look="medal" n={awards.length} name={awards.length===1?'Award':'Awards'} none="Win one today" action="view:awards"/>
         </div>
         <Action action="ranks:all" className="trophyCard" style={painted('Rankings')}><span className="grow"><strong>{rank?`${ordinal(rank)} in the world`:'Rankings'}</strong><small>{rank?'See who’s just ahead of you':'Win points to get your place'}</small></span><Drawing html={shape('Rankings')}/></Action>
         {!user&&<Action action="account" className="keep" aria-haspopup="dialog"><Symbol name="CloudUpload" size={26}/><span className="grow"><strong>Save your progress</strong><small>Sign in to keep it on every device</small></span><Symbol name="ChevronRight"/></Action>}
+        <Section name="Awards" action="view:awards">{awards.length?<Ledge ids={awards.slice(0,4)} profile={profile} chip/>:<NextUp profile={profile}/>}</Section>
         {best.length>0&&<section><div className="between"><h2>Your topics</h2>{best.length>6&&<button type="button" className="more" data-do="tap" aria-expanded={all} onClick={()=>setAll(!all)}>{all?'Show less':'See all'}</button>}</div><div className="loves">{(all?best:best.slice(0,6)).map(id=><PlayedTopic key={id} id={id} xp={profile.stats[id].xp}/>)}</div></section>}
-        {awards.length>0&&<Section name="Awards" action="view:awards"><div className="shelf">{awards.slice(0,4).map(a=><Badge key={a.id+a.tier.xp} {...a}/>)}</div></Section>}
         {!fresh&&<Section name="Recent matches" action="view:history">{profile.history.slice(0,3).map((m,i)=><Match key={m.id} m={m} i={i}/>)}</Section>}
       </div>
     </main>
@@ -98,9 +99,16 @@ const showing={kind:['happy','wave'],mascot:['happy','spin'],hoodie:['proud'],sh
 // How close the camera comes for each kind of thing.
 const views={kind:true,cloth:true,head:'head',eyes:'head',back:true,title:'face'}
 const pieces={hoodie:'Hoodie',shorts:'Shorts',shoes:'Shoes'}
-/** A row of colours. */
-const Dyes=({name,list,on,wrap,look})=><div><h3 id={'dye-'+name}>{name}<span>{list[on][0]}</span></h3><div className={'dyes'+(wrap?' wrap':'')} role="radiogroup" aria-labelledby={'dye-'+name}>{list.map(([label,c],i)=>
-  <Action key={i} action={'try:'+look(i)} className="dye" style={{'--c':c}} role="radio" aria-checked={i===on} aria-label={label}/>)}</div></div>
+/** The colours one thing comes in, each drawn as the thing itself: a fan of tail feathers, or a row of clothes. */
+function Dyes({name,list,on,piece,look}) {
+  const row=useRef(null)
+  // Open with the one you wear in view.
+  useEffect(()=>{ const el=row.current,mine=el.children[on]; if(piece) el.scrollLeft=mine.offsetLeft-(el.clientWidth-mine.offsetWidth)/2 },[])
+  return <div><h3 id={'dye-'+name}>{name}<span>{list[on][0]}</span></h3><div ref={row} className={piece?'pieces':'fan'} role="radiogroup" aria-labelledby={'dye-'+name}>{list.map(([label,c],i)=>{
+    const turn=i/(list.length-1)*2-1
+    return <Action key={i} action={'try:'+look(i)} className="dye" style={piece?{color:c}:{color:c,'--turn':turn,zIndex:i===on?20:10-Math.round(Math.abs(turn)*9)}} role="radio" aria-checked={i===on} aria-label={label}><Drawing html={piece?garment(piece,!i):feather}/></Action>
+  })}</div></div>
+}
 export function BirdEditor({profile,trying=profile.avatar,part='kind',worn:past=[]}) {
   const on=unpack(trying),saved=unpack(profile.avatar),before=useRef({trying,act:['happy','wave',0]})
   if(before.current.trying!==trying){
@@ -122,15 +130,15 @@ export function BirdEditor({profile,trying=profile.avatar,part='kind',worn:past=
       <div className="fitTabs" role="group" aria-label="What to change">{Object.entries(parts).map(([id,label])=><Action key={id} action={'part:'+id} className="" aria-pressed={part===id}>{label}</Action>)}</div>
       {part==='kind'?<div className="dyeing" key="kind">
           <div className="duo" role="radiogroup" aria-label="Who you play as">{characters.map((c,i)=><Action key={c.id} action={'try:'+pack(i===on.kind?on:{...on,kind:i,mascot:0})} className="" role="radio" aria-checked={on.kind===i}><Avatar n={pack({kind:i})}/>{c.name}</Action>)}</div>
-          <Dyes name="Feathers" wrap list={colours} on={on.mascot} look={i=>pack({...on,mascot:i})}/></div>
-      :part==='cloth'?<div className="dyeing" key="cloth">{cloth.map(k=><Dyes key={k} name={pieces[k]} list={dyes.map(d=>d??['Original',own[k]])} on={on[k]} look={i=>pack({...on,[k]:i})}/>)}</div>
+          <Dyes key={on.kind} name="Feathers" list={colours} on={on.mascot} look={i=>pack({...on,mascot:i})}/></div>
+      :part==='cloth'?<div className="dyeing" key="cloth">{cloth.map(k=><Dyes key={k} piece={k} name={pieces[k]} list={dyes.map(d=>d??['Original',own[k]])} on={on[k]} look={i=>pack({...on,[k]:i})}/>)}</div>
       :<div className={'rail'+(part==='title'?' words':' shop')} key={part} role="radiogroup" aria-label={parts[part]}>{looks[part].map((item,i)=>{
         const {done,have,need}=goal(part,i)
         return <Action key={i} action={'try:'+pack({...on,[part]:i})} className={done?'':'shut'} role="radio" aria-checked={on[part]===i} aria-label={name(i)+(done?'':'. Locked. '+rule(item))}>
           {part!=='title'&&<span className="fitTile">{item?<Drawing className={part==='back'?'scene':'thing'} html={alone(part,item.id)}/>:part==='eyes'&&on.kind?<Drawing className="thing" html={alone('eyes','plain')}/>:part==='back'?<span style={{background:colours[on.mascot][3]}}/>
             :<span className="none"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="4" aria-hidden="true"><circle cx="20" cy="20" r="16"/><path d="M9 9l22 22"/></svg></span>}{!done&&<><i><Symbol name="Lock" size={14}/></i><Bar value={have/need*100}/></>}</span>}<span>{name(i)}</span>{part==='title'&&!done&&<i><Symbol name="Lock" size={13}/></i>}</Action>
       })}</div>}
-      <p className="fitNote" role="status">{item?<><b>{item.name}:</b> {rule(item).toLowerCase().replace(/xp/g,'XP')}. {state.have.toLocaleString()} of {state.need.toLocaleString()} so far.</>:part==='title'?'Your title shows under your name and before each match.':part==='kind'?'Drag your bird to see all around it.':''}</p>
+      <p className={'fitNote'+(item?' why':'')} role="status">{item?<><b>{item.name}:</b> {rule(item).toLowerCase().replace(/xp/g,'XP')}. {state.have.toLocaleString()} of {state.need.toLocaleString()} so far.</>:part==='title'?'Your title shows under your name and before each match.':part==='kind'?'Drag your bird to see all around it.':''}</p>
       <Reach>{locked?<Action action={'try:'+pack({...on,[locked]:saved[locked]})} className="pill">Take it off</Action>:<Action action="wear" className="pill primary" disabled={trying===profile.avatar}>{trying===profile.avatar?'Wearing this':'Wear it'}</Action>}</Reach>
     </div>
   </main>

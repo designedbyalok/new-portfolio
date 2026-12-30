@@ -29,233 +29,357 @@
     {
       "kind": "truefalse",
       "prompt": "George Lucas directed the entire original Star Wars trilogy.",
-      "answer": false
+      "answer": false,
+      "level": "medium"
     },
     {
       "kind": "truefalse",
       "prompt": "In the original Star Wars trilogy, Alec Guinness provided the voice for Darth Vader.",
-      "answer": false
+      "answer": false,
+      "level": "easy"
     },
-    [
-      "In Star Wars, which icy planet houses the Rebel base at the start of The Empire Strikes Back?",
-      "Hoth",
-      "Endor",
-      "Tatooine",
-      "Dagobah"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "In Star Wars, which icy planet houses the Rebel base at the start of The Empire Strikes Back?",
+      "options": [
+        "Hoth",
+        "Endor",
+        "Tatooine",
+        "Dagobah"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "truefalse",
       "prompt": "In the original Star Wars trilogy, David Prowse was the actor who physically portrayed Darth Vader.",
-      "answer": true
+      "answer": true,
+      "level": "medium"
     },
-    [
-      "In Star Wars, which small forest dwellers help the Rebels on Endor?",
-      "Ewoks",
-      "Jawas",
-      "Gungans",
-      "Tuskens"
-    ],
-    [
-      "In Star Wars, who goes with Luke to Mos Eisley and hires Han Solo for the trip to Alderaan?",
-      "Obi-Wan Kenobi",
-      "Bail Organa",
-      "Yoda",
-      "Leia Organa"
-    ],
-    [
-      "In Star Wars, who trains Luke on Dagobah?",
-      "Yoda",
-      "Mace Windu",
-      "Qui-Gon Jinn",
-      "Lando Calrissian"
-    ],
-    [
-      "In Star Wars, which character is frozen in carbonite in The Empire Strikes Back?",
-      "Han Solo",
-      "Luke Skywalker",
-      "Leia Organa",
-      "Chewbacca"
-    ],
-    [
-      "In Star Wars, which planet houses the Galactic Senate in The Phantom Menace?",
-      "Coruscant",
-      "Naboo",
-      "Alderaan",
-      "Kamino"
-    ],
-    [
-      "In Star Wars, who serves as the genetic template for the clone army?",
-      "Jango Fett",
-      "Boba Fett",
-      "Count Dooku",
-      "Qui-Gon Jinn"
-    ],
-    [
-      "In Star Wars, which senator adopts Leia at the end of Revenge of the Sith?",
-      "Bail Organa",
-      "Palpatine",
-      "Mon Mothma",
-      "Padmé Amidala"
-    ],
-    [
-      "In Star Wars, which cyborg general fights Obi-Wan with four lightsabers?",
-      "General Grievous",
-      "Emperor Palpatine",
-      "Darth Maul",
-      "Jango Fett"
-    ],
-    [
-      "In Star Wars, on which desert planet does Rey work as a scavenger?",
-      "Jakku",
-      "Tatooine",
-      "Hoth",
-      "Endor"
-    ],
-    [
-      "In Star Wars, what is the name of the child protected by Din Djarin?",
-      "Grogu",
-      "Ezra",
-      "Jabba",
-      "Wicket"
-    ],
-    [
-      "In Star Wars, which former Imperial security droid assists Cassian Andor?",
-      "K-2SO",
-      "R2-D2",
-      "C-3PO",
-      "BB-8"
-    ],
-    [
-      "In Star Wars, who directed The Last Jedi?",
-      "Rian Johnson",
-      "J. J. Abrams",
-      "George Lucas",
-      "Ron Howard"
-    ],
-    [
-      "Who plays the younger Han Solo in Solo: A Star Wars Story?",
-      "Alden Ehrenreich",
-      "Adam Driver",
-      "Donald Glover",
-      "Oscar Isaac"
-    ],
-    [
-      "In Star Wars, what are the white-armoured assault troops of the Galactic Empire called?",
-      "Stormtroopers",
-      "Battle Droids",
-      "Marines",
-      "Super Battle Droids"
-    ],
-    [
-      "In Star Wars, who is the viceroy of the Trade Federation in The Phantom Menace?",
-      "Nute Gunray",
-      "Rune Haako",
-      "passel Argente",
-      "Poggle the Lesser"
-    ],
-    [
-      "In Star Wars, which former Jedi is also known as Darth Tyranus?",
-      "Count Dooku",
-      "Anakin Skywalker",
-      "General Grievous",
-      "Shalamagalagatamaga"
-    ],
-    [
-      "Which film marked Pierce Brosnan’s first appearance as Bond?",
-      "GoldenEye",
-      "Die Another Day",
-      "The World Is Not Enough",
-      "Tomorrow Never Dies"
-    ],
-    [
-      "Who made his debut as James Bond in Casino Royale (2006)?",
-      "Daniel Craig",
-      "Viggo Mortensen",
-      "Roger Moore",
-      "Sean Connery"
-    ],
-    [
-      "Which of the James Bond movies starred Pierce Brosnan and was released in 1997?",
-      "Tomorrow Never Dies",
-      "GoldenEye",
-      "The World is Not Enough",
-      "Die Another Day"
-    ],
-    [
-      "What actor portrayed agent James Bond in the 1989 movie Licence to Kill?",
-      "Timothy Dalton",
-      "Roger Moore",
-      "Pierce Brosnan",
-      "Sean Connery"
-    ],
-    [
-      "Who directed both GoldenEye and Casino Royale (2006)?",
-      "Martin Campbell",
-      "Guy Hamilton",
-      "Sam Mendes",
-      "John Glen"
-    ],
-    [
-      "Who created the character of James Bond?",
-      "Ian Fleming",
-      "Alistair McLean",
-      "George Sand",
-      "Louis Bromfield"
-    ],
-    [
-      "Which actor played Bond in Thunderball?",
-      "Sean Connery",
-      "George Lazenby",
-      "Roger Moore",
-      "Pierce Brosnan"
-    ],
-    [
-      "Who directed the first Bond movie, Dr. No, in 1962?",
-      "Terence Young",
-      "Peter R. Hunt",
-      "Guy Hamilton",
-      "John Glen"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "In Star Wars, which small forest dwellers help the Rebels on Endor?",
+      "options": [
+        "Ewoks",
+        "Jawas",
+        "Gungans",
+        "Tuskens"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Star Wars, who goes with Luke to Mos Eisley and hires Han Solo for the trip to Alderaan?",
+      "options": [
+        "Obi-Wan Kenobi",
+        "Bail Organa",
+        "Yoda",
+        "Leia Organa"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Star Wars, who trains Luke on Dagobah?",
+      "options": [
+        "Yoda",
+        "Mace Windu",
+        "Qui-Gon Jinn",
+        "Lando Calrissian"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Star Wars, which character is frozen in carbonite in The Empire Strikes Back?",
+      "options": [
+        "Han Solo",
+        "Luke Skywalker",
+        "Leia Organa",
+        "Chewbacca"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Star Wars, which planet houses the Galactic Senate in The Phantom Menace?",
+      "options": [
+        "Coruscant",
+        "Naboo",
+        "Alderaan",
+        "Kamino"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Star Wars, who serves as the genetic template for the clone army?",
+      "options": [
+        "Jango Fett",
+        "Boba Fett",
+        "Count Dooku",
+        "Qui-Gon Jinn"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Star Wars, which senator adopts Leia at the end of Revenge of the Sith?",
+      "options": [
+        "Bail Organa",
+        "Palpatine",
+        "Mon Mothma",
+        "Padmé Amidala"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Star Wars, which cyborg general fights Obi-Wan with four lightsabers?",
+      "options": [
+        "General Grievous",
+        "Emperor Palpatine",
+        "Darth Maul",
+        "Jango Fett"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Star Wars, on which desert planet does Rey work as a scavenger?",
+      "options": [
+        "Jakku",
+        "Tatooine",
+        "Hoth",
+        "Endor"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Star Wars, what is the name of the child protected by Din Djarin?",
+      "options": [
+        "Grogu",
+        "Ezra",
+        "Jabba",
+        "Wicket"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Star Wars, which former Imperial security droid assists Cassian Andor?",
+      "options": [
+        "K-2SO",
+        "R2-D2",
+        "C-3PO",
+        "BB-8"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Star Wars, who directed The Last Jedi?",
+      "options": [
+        "Rian Johnson",
+        "J. J. Abrams",
+        "George Lucas",
+        "Ron Howard"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who plays the younger Han Solo in Solo: A Star Wars Story?",
+      "options": [
+        "Alden Ehrenreich",
+        "Adam Driver",
+        "Donald Glover",
+        "Oscar Isaac"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Star Wars, what are the white-armoured assault troops of the Galactic Empire called?",
+      "options": [
+        "Stormtroopers",
+        "Battle Droids",
+        "Marines",
+        "Super Battle Droids"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Star Wars, who is the viceroy of the Trade Federation in The Phantom Menace?",
+      "options": [
+        "Nute Gunray",
+        "Rune Haako",
+        "passel Argente",
+        "Poggle the Lesser"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Star Wars, which former Jedi is also known as Darth Tyranus?",
+      "options": [
+        "Count Dooku",
+        "Anakin Skywalker",
+        "General Grievous",
+        "Shalamagalagatamaga"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which film marked Pierce Brosnan’s first appearance as Bond?",
+      "options": [
+        "GoldenEye",
+        "Die Another Day",
+        "The World Is Not Enough",
+        "Tomorrow Never Dies"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who made his debut as James Bond in Casino Royale (2006)?",
+      "options": [
+        "Daniel Craig",
+        "Viggo Mortensen",
+        "Roger Moore",
+        "Sean Connery"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of the James Bond movies starred Pierce Brosnan and was released in 1997?",
+      "options": [
+        "Tomorrow Never Dies",
+        "GoldenEye",
+        "The World is Not Enough",
+        "Die Another Day"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What actor portrayed agent James Bond in the 1989 movie Licence to Kill?",
+      "options": [
+        "Timothy Dalton",
+        "Roger Moore",
+        "Pierce Brosnan",
+        "Sean Connery"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who directed both GoldenEye and Casino Royale (2006)?",
+      "options": [
+        "Martin Campbell",
+        "Guy Hamilton",
+        "Sam Mendes",
+        "John Glen"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who created the character of James Bond?",
+      "options": [
+        "Ian Fleming",
+        "Alistair McLean",
+        "George Sand",
+        "Louis Bromfield"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which actor played Bond in Thunderball?",
+      "options": [
+        "Sean Connery",
+        "George Lazenby",
+        "Roger Moore",
+        "Pierce Brosnan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who directed the first Bond movie, Dr. No, in 1962?",
+      "options": [
+        "Terence Young",
+        "Peter R. Hunt",
+        "Guy Hamilton",
+        "John Glen"
+      ],
+      "level": "medium"
+    },
     {
       "kind": "truefalse",
       "prompt": "Sam Mendes directed both Skyfall and Spectre.",
-      "answer": true
+      "answer": true,
+      "level": "easy"
     },
-    [
-      "Who first played James Bond in the Eon film series?",
-      "Sean Connery",
-      "Roger Moore",
-      "George Lazenby",
-      "Timothy Dalton"
-    ],
-    [
-      "Who played James Bond in On Her Majesty's Secret Service (1969)?",
-      "George Lazenby",
-      "Michael York",
-      "Sean Connery",
-      "Roger Moore"
-    ],
-    [
-      "Which Bond film followed Casino Royale in 2008?",
-      "Quantum of Solace",
-      "Skyfall",
-      "Spectre",
-      "Die Another Day"
-    ],
-    [
-      "Which actor played Bond in Moonraker?",
-      "Roger Moore",
-      "Sean Connery",
-      "Timothy Dalton",
-      "Daniel Craig"
-    ],
-    [
-      "Which film was Timothy Dalton’s second outing as Bond?",
-      "Licence to Kill",
-      "Octopussy",
-      "The Living Daylights",
-      "GoldenEye"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Who first played James Bond in the Eon film series?",
+      "options": [
+        "Sean Connery",
+        "Roger Moore",
+        "George Lazenby",
+        "Timothy Dalton"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who played James Bond in On Her Majesty's Secret Service (1969)?",
+      "options": [
+        "George Lazenby",
+        "Michael York",
+        "Sean Connery",
+        "Roger Moore"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Bond film followed Casino Royale in 2008?",
+      "options": [
+        "Quantum of Solace",
+        "Skyfall",
+        "Spectre",
+        "Die Another Day"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which actor played Bond in Moonraker?",
+      "options": [
+        "Roger Moore",
+        "Sean Connery",
+        "Timothy Dalton",
+        "Daniel Craig"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which film was Timothy Dalton’s second outing as Bond?",
+      "options": [
+        "Licence to Kill",
+        "Octopussy",
+        "The Living Daylights",
+        "GoldenEye"
+      ],
+      "level": "medium"
+    },
     {
       "kind": "choice",
       "prompt": "Ankle bells, a locked room and a wronged dancer. Which ghost haunts Bhool Bhulaiyaa?",

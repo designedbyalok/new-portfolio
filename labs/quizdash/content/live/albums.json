@@ -32,216 +32,336 @@
     "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/hobbies"
   ],
   "questions": [
-    [
-      "Who released the album “Lemonade”?",
-      "Beyoncé",
-      "Amy Winehouse",
-      "Nirvana",
-      "Billie Eilish"
-    ],
-    [
-      "Who released the album “OK Computer”?",
-      "Radiohead",
-      "Taylor Swift",
-      "The Weeknd",
-      "Olivia Rodrigo"
-    ],
-    [
-      "Who released the album “Rumours”?",
-      "Fleetwood Mac",
-      "Arctic Monkeys",
-      "Kendrick Lamar",
-      "Dua Lipa"
-    ],
-    [
-      "Who released the album “Back to Black”?",
-      "Amy Winehouse",
-      "Adele",
-      "Bruce Springsteen",
-      "Kacey Musgraves"
-    ],
-    [
-      "Who released the album “1989”?",
-      "Taylor Swift",
-      "Nirvana",
-      "Green Day",
-      "Daft Punk"
-    ],
-    [
-      "Who released the album “AM (2013)”?",
-      "Arctic Monkeys",
-      "The Weeknd",
-      "U2",
-      "Lady Gaga"
-    ],
-    [
-      "Who released the album “25”?",
-      "Adele",
-      "Kendrick Lamar",
-      "Billie Eilish",
-      "D’Angelo"
-    ],
-    [
-      "Who released the album “Nevermind”?",
-      "Nirvana",
-      "Bruce Springsteen",
-      "Olivia Rodrigo",
-      "Joni Mitchell"
-    ],
-    [
-      "Who released the album “After Hours”?",
-      "The Weeknd",
-      "Green Day",
-      "Dua Lipa",
-      "Frank Ocean"
-    ],
-    [
-      "Who released the album “DAMN.”?",
-      "Kendrick Lamar",
-      "U2",
-      "Kacey Musgraves",
-      "Alanis Morissette"
-    ],
-    [
-      "Who released the album “Born to Run”?",
-      "Bruce Springsteen",
-      "Billie Eilish",
-      "Daft Punk",
-      "Kanye West"
-    ],
-    [
-      "Who released the album “Dookie”?",
-      "Green Day",
-      "Olivia Rodrigo",
-      "Lady Gaga",
-      "Lorde"
-    ],
-    [
-      "Who released the album “The Joshua Tree”?",
-      "U2",
-      "Dua Lipa",
-      "D’Angelo",
-      "Linkin Park"
-    ],
-    [
-      "Who released the album “Happier Than Ever”?",
-      "Billie Eilish",
-      "Kacey Musgraves",
-      "Joni Mitchell",
-      "Coldplay"
-    ],
-    [
-      "Who released the album “SOUR”?",
-      "Olivia Rodrigo",
-      "Daft Punk",
-      "Frank Ocean",
-      "SZA"
-    ],
-    [
-      "Who released the album “Future Nostalgia”?",
-      "Dua Lipa",
-      "Lady Gaga",
-      "Alanis Morissette",
-      "Queen"
-    ],
-    [
-      "Who released the album “Golden Hour (2018)”?",
-      "Kacey Musgraves",
-      "D’Angelo",
-      "Kanye West",
-      "Rihanna"
-    ],
-    [
-      "Who released the album “Homework”?",
-      "Daft Punk",
-      "Joni Mitchell",
-      "Lorde",
-      "Beyoncé"
-    ],
-    [
-      "Who released the album “The Fame”?",
-      "Lady Gaga",
-      "Frank Ocean",
-      "Linkin Park",
-      "Radiohead"
-    ],
-    [
-      "Who released the album “Voodoo (2000)”?",
-      "D’Angelo",
-      "Alanis Morissette",
-      "Coldplay",
-      "Fleetwood Mac"
-    ],
-    [
-      "Who released the album “Hejira”?",
-      "Joni Mitchell",
-      "Kanye West",
-      "SZA",
-      "Amy Winehouse"
-    ],
-    [
-      "Who released the album “Channel Orange”?",
-      "Frank Ocean",
-      "Lorde",
-      "Queen",
-      "Taylor Swift"
-    ],
-    [
-      "Who released the album “Jagged Little Pill”?",
-      "Alanis Morissette",
-      "Linkin Park",
-      "Rihanna",
-      "Arctic Monkeys"
-    ],
-    [
-      "Who released the album “The College Dropout”?",
-      "Kanye West",
-      "Coldplay",
-      "Beyoncé",
-      "Adele"
-    ],
-    [
-      "Who released the album “Melodrama”?",
-      "Lorde",
-      "SZA",
-      "Radiohead",
-      "Nirvana"
-    ],
-    [
-      "Who released the album “Hybrid Theory”?",
-      "Linkin Park",
-      "Queen",
-      "Fleetwood Mac",
-      "The Weeknd"
-    ],
-    [
-      "Who released the album “Parachutes”?",
-      "Coldplay",
-      "Rihanna",
-      "Amy Winehouse",
-      "Kendrick Lamar"
-    ],
-    [
-      "Who released the album “Ctrl”?",
-      "SZA",
-      "Beyoncé",
-      "Taylor Swift",
-      "Bruce Springsteen"
-    ],
-    [
-      "Who released the album “A Night at the Opera (1975)”?",
-      "Queen",
-      "Radiohead",
-      "Arctic Monkeys",
-      "Green Day"
-    ],
-    [
-      "Who released the album “ANTI”?",
-      "Rihanna",
-      "Fleetwood Mac",
-      "Adele",
-      "U2"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Who released the album “Lemonade”?",
+      "options": [
+        "Beyoncé",
+        "Amy Winehouse",
+        "Nirvana",
+        "Billie Eilish"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who released the album “OK Computer”?",
+      "options": [
+        "Radiohead",
+        "Taylor Swift",
+        "The Weeknd",
+        "Olivia Rodrigo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who released the album “Rumours”?",
+      "options": [
+        "Fleetwood Mac",
+        "Arctic Monkeys",
+        "Kendrick Lamar",
+        "Dua Lipa"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who released the album “Back to Black”?",
+      "options": [
+        "Amy Winehouse",
+        "Adele",
+        "Bruce Springsteen",
+        "Kacey Musgraves"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who released the album “1989”?",
+      "options": [
+        "Taylor Swift",
+        "Nirvana",
+        "Green Day",
+        "Daft Punk"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who released the album “AM (2013)”?",
+      "options": [
+        "Arctic Monkeys",
+        "The Weeknd",
+        "U2",
+        "Lady Gaga"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who released the album “25”?",
+      "options": [
+        "Adele",
+        "Kendrick Lamar",
+        "Billie Eilish",
+        "D’Angelo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who released the album “Nevermind”?",
+      "options": [
+        "Nirvana",
+        "Bruce Springsteen",
+        "Olivia Rodrigo",
+        "Joni Mitchell"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who released the album “After Hours”?",
+      "options": [
+        "The Weeknd",
+        "Green Day",
+        "Dua Lipa",
+        "Frank Ocean"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who released the album “DAMN.”?",
+      "options": [
+        "Kendrick Lamar",
+        "U2",
+        "Kacey Musgraves",
+        "Alanis Morissette"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who released the album “Born to Run”?",
+      "options": [
+        "Bruce Springsteen",
+        "Billie Eilish",
+        "Daft Punk",
+        "Kanye West"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who released the album “Dookie”?",
+      "options": [
+        "Green Day",
+        "Olivia Rodrigo",
+        "Lady Gaga",
+        "Lorde"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who released the album “The Joshua Tree”?",
+      "options": [
+        "U2",
+        "Dua Lipa",
+        "D’Angelo",
+        "Linkin Park"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who released the album “Happier Than Ever”?",
+      "options": [
+        "Billie Eilish",
+        "Kacey Musgraves",
+        "Joni Mitchell",
+        "Coldplay"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who released the album “SOUR”?",
+      "options": [
+        "Olivia Rodrigo",
+        "Daft Punk",
+        "Frank Ocean",
+        "SZA"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who released the album “Future Nostalgia”?",
+      "options": [
+        "Dua Lipa",
+        "Lady Gaga",
+        "Alanis Morissette",
+        "Queen"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who released the album “Golden Hour (2018)”?",
+      "options": [
+        "Kacey Musgraves",
+        "D’Angelo",
+        "Kanye West",
+        "Rihanna"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who released the album “Homework”?",
+      "options": [
+        "Daft Punk",
+        "Joni Mitchell",
+        "Lorde",
+        "Beyoncé"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who released the album “The Fame”?",
+      "options": [
+        "Lady Gaga",
+        "Frank Ocean",
+        "Linkin Park",
+        "Radiohead"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who released the album “Voodoo (2000)”?",
+      "options": [
+        "D’Angelo",
+        "Alanis Morissette",
+        "Coldplay",
+        "Fleetwood Mac"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who released the album “Hejira”?",
+      "options": [
+        "Joni Mitchell",
+        "Kanye West",
+        "SZA",
+        "Amy Winehouse"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who released the album “Channel Orange”?",
+      "options": [
+        "Frank Ocean",
+        "Lorde",
+        "Queen",
+        "Taylor Swift"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who released the album “Jagged Little Pill”?",
+      "options": [
+        "Alanis Morissette",
+        "Linkin Park",
+        "Rihanna",
+        "Arctic Monkeys"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who released the album “The College Dropout”?",
+      "options": [
+        "Kanye West",
+        "Coldplay",
+        "Beyoncé",
+        "Adele"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who released the album “Melodrama”?",
+      "options": [
+        "Lorde",
+        "SZA",
+        "Radiohead",
+        "Nirvana"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who released the album “Hybrid Theory”?",
+      "options": [
+        "Linkin Park",
+        "Queen",
+        "Fleetwood Mac",
+        "The Weeknd"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who released the album “Parachutes”?",
+      "options": [
+        "Coldplay",
+        "Rihanna",
+        "Amy Winehouse",
+        "Kendrick Lamar"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who released the album “Ctrl”?",
+      "options": [
+        "SZA",
+        "Beyoncé",
+        "Taylor Swift",
+        "Bruce Springsteen"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who released the album “A Night at the Opera (1975)”?",
+      "options": [
+        "Queen",
+        "Radiohead",
+        "Arctic Monkeys",
+        "Green Day"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who released the album “ANTI”?",
+      "options": [
+        "Rihanna",
+        "Fleetwood Mac",
+        "Adele",
+        "U2"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "estimate",
       "prompt": "In what year was Michael Jackson's Thriller released?",
@@ -249,7 +369,8 @@
       "min": 1960,
       "max": 2010,
       "step": 1,
-      "tolerance": 1
+      "tolerance": 1,
+      "level": "medium"
     },
     {
       "kind": "order",
@@ -263,1017 +384,1576 @@
       "labels": [
         "Earliest",
         "Latest"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "kind": "truefalse",
       "prompt": "Pink Floyd released The Dark Side of the Moon.",
-      "answer": true
+      "answer": true,
+      "level": "easy"
     },
-    [
-      "Which band recorded the album \"Parallel Lines\"?",
-      "Blondie",
-      "Paramore",
-      "Coldplay",
-      "The Police"
-    ],
-    [
-      "Which rap group released the album \"Straight Outta Compton\"?",
-      "N.W.A",
-      "Wu-Tang Clan",
-      "Run-D.M.C.",
-      "Beastie Boys"
-    ],
-    [
-      "Which band released the album \"Sonic Highways\" in 2014?",
-      "Foo Fighters",
-      "Coldplay",
-      "Nickelback",
-      "The Flaming Lips"
-    ],
-    [
-      "Who designed the album cover for True Romance, an album by Estelle?",
-      "Rebecca Sugar",
-      "Matt Burnett",
-      "Ian Jones Quartey",
-      "Ben Leven"
-    ],
-    [
-      "Who recorded the 1975 album 'Captain Fantastic and the Brown Dirt Cowboy'?",
-      "Elton John",
-      "John Denver",
-      "Billy Joel",
-      "Joe Cocker"
-    ],
-    [
-      "Which member of the English band \"The xx\" released their solo album \"In Colour\" in 2015?",
-      "Jamie xx",
-      "Romy Madley Croft",
-      "Oliver Sim",
-      "Baria Qureshi"
-    ],
-    [
-      "Which Pink Floyd album has a prism splitting light on its cover?",
-      "The Dark Side of the Moon",
-      "Animals",
-      "The Wall",
-      "Wish You Were Here"
-    ],
-    [
-      "Who performed Day after Day, a track from the 1971 album, Straight Up?",
-      "Badfinger",
-      "Dave Mason",
-      "Traffic",
-      "Dan Hill"
-    ],
-    [
-      "Schoolboys in Disgrace was an album released in 1975 by what band?",
-      "The Kinks",
-      "Manfred Man",
-      "Pink Floyd",
-      "Frigid Pink"
-    ],
-    [
-      "Who recorded the 1977 album The Stranger?",
-      "Billy Joel",
-      "Elton John",
-      "David Bowie",
-      "John Lennon"
-    ],
-    [
-      "Who recorded Billie Jean for the album Thriller?",
-      "Michael Jackson",
-      "Alan Jackson",
-      "Bobby Brown",
-      "Paul Overstreet"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Which band recorded the album \"Parallel Lines\"?",
+      "options": [
+        "Blondie",
+        "Paramore",
+        "Coldplay",
+        "The Police"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which rap group released the album \"Straight Outta Compton\"?",
+      "options": [
+        "N.W.A",
+        "Wu-Tang Clan",
+        "Run-D.M.C.",
+        "Beastie Boys"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which band released the album \"Sonic Highways\" in 2014?",
+      "options": [
+        "Foo Fighters",
+        "Coldplay",
+        "Nickelback",
+        "The Flaming Lips"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who designed the album cover for True Romance, an album by Estelle?",
+      "options": [
+        "Rebecca Sugar",
+        "Matt Burnett",
+        "Ian Jones Quartey",
+        "Ben Leven"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who recorded the 1975 album 'Captain Fantastic and the Brown Dirt Cowboy'?",
+      "options": [
+        "Elton John",
+        "John Denver",
+        "Billy Joel",
+        "Joe Cocker"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which member of the English band \"The xx\" released their solo album \"In Colour\" in 2015?",
+      "options": [
+        "Jamie xx",
+        "Romy Madley Croft",
+        "Oliver Sim",
+        "Baria Qureshi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Pink Floyd album has a prism splitting light on its cover?",
+      "options": [
+        "The Dark Side of the Moon",
+        "Animals",
+        "The Wall",
+        "Wish You Were Here"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who performed Day after Day, a track from the 1971 album, Straight Up?",
+      "options": [
+        "Badfinger",
+        "Dave Mason",
+        "Traffic",
+        "Dan Hill"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Schoolboys in Disgrace was an album released in 1975 by what band?",
+      "options": [
+        "The Kinks",
+        "Manfred Man",
+        "Pink Floyd",
+        "Frigid Pink"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who recorded the 1977 album The Stranger?",
+      "options": [
+        "Billy Joel",
+        "Elton John",
+        "David Bowie",
+        "John Lennon"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who recorded Billie Jean for the album Thriller?",
+      "options": [
+        "Michael Jackson",
+        "Alan Jackson",
+        "Bobby Brown",
+        "Paul Overstreet"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "truefalse",
       "prompt": "Mardi Gras was the final studio album by Creedence Clearwater Revival.",
-      "answer": true
+      "answer": true,
+      "level": "medium"
     },
     {
       "kind": "truefalse",
       "prompt": "The first album released by British group, King Crimson, was The Cheerful Insanity of Giles, Giles and Fripp.",
-      "answer": false
+      "answer": false,
+      "level": "hard"
     },
-    [
-      "Who performed the hit single Sundown, included in the self-titled 1974 album?",
-      "Gordon Lightfoot",
-      "Crosby Stills and Nash",
-      "America",
-      "Arlo Guthrie"
-    ],
-    [
-      "What band brought us Bungle in the Jungle from their 1974 album War Child?",
-      "Jethro Tull",
-      "Aerosmith",
-      "The Steve Miller Band",
-      "Molly Hatchet"
-    ],
-    [
-      "What group released Revolver, the album ranked #3 by Rolling Stone magazine?",
-      "The Beatles",
-      "Pink Floyd",
-      "The Doors",
-      "The Who"
-    ],
-    [
-      "What is the debut album of the English electronic band Massive Attack?",
-      "Blue Lines",
-      "Melody Nelson",
-      "100th Window",
-      "No Protection"
-    ],
-    [
-      "Paranoid is the title track of what bands album?",
-      "Black Sabbath",
-      "The Police",
-      "Crosby, Stills, Nash, and Young",
-      "The Kinks"
-    ],
-    [
-      "Which of these bands released the album Toulouse Street in 1972?",
-      "The Doobie Brothers",
-      "The Allman Brothers",
-      "Molly Hatchet",
-      "Lynyrd Skynyrd"
-    ],
-    [
-      "Who recorded the album Appetite for Destruction, which was ranked #61by Rolling Stone magazine?",
-      "Guns n Roses",
-      "Iron Maiden",
-      "Dokken",
-      "Bon Jovi"
-    ],
-    [
-      "David Bowie was on the front cover of the album Pinups with which English model, actress, and singer?",
-      "Twiggy",
-      "Marianne Faithfull",
-      "June Bolan",
-      "Angie Bowie"
-    ],
-    [
-      "What is the debut album of King Crimson, a group founded in 1969 by Robert Fripp and Michael Giles?",
-      "In the Court of the Crimson King",
-      "Earthbound",
-      "Larks Tongue in Aspic",
-      "Island"
-    ],
-    [
-      "Which dub artist made a remix album, based on Protection by the British band Massive Attack?",
-      "Mad Professor",
-      "Tosca",
-      "Dub Syndicate",
-      "Asian Dub Foundation"
-    ],
-    [
-      "What Bluegrass singer joined Ray Charles for Friendship, the title track of the self-titled album?",
-      "Rickie Skaggs",
-      "Bill Monroe",
-      "Flatt Scruggs",
-      "Osbourne Brothers"
-    ],
-    [
-      "What is the name of the fifth studio album by the British electronic band Massive Attack?",
-      "Weather Underground",
-      "Trouble The Water",
-      "Sound of the Underground",
-      "Underground"
-    ],
-    [
-      "What was the original name of the girl band Sugababes while they were recording their debut album?",
-      "The Sugababies",
-      "Candy",
-      "The Sweeties",
-      "Juicy"
-    ],
-    [
-      "Who recorded the album Rocket to Russia, which was ranked #106 by Rolling Stone magazine?",
-      "The Ramones",
-      "Van Halen",
-      "Sam Cooke",
-      "The Clash"
-    ],
-    [
-      "The song Faint from Linkin Parks album Meteora is which band members favorite song to play live?",
-      "Mike Shinoda",
-      "Rob Bourdon",
-      "Joe Hahn",
-      "Chester Bennington"
-    ],
-    [
-      "Which member of English boy band Take That titled his debut solo album Life thru a Lens?",
-      "Robbie Williams",
-      "Mark Owen",
-      "Gary Barlow",
-      "Howard Donald"
-    ],
-    [
-      "The song 1stp Klosr from Linkin Parks album Reanimation features the lead singer of which band?",
-      "KoЯn",
-      "Staind",
-      "Slipknot",
-      "Tool"
-    ],
-    [
-      "According to Rolling Stone Magazine which artist has the #80 greatest album entitled Odyssey And Oracle?",
-      "The Zombies",
-      "The Ramones",
-      "The Clash",
-      "The Smiths"
-    ],
-    [
-      "Who recorded Goodbye Yellow Brick Road, the #91 album on Rolling Stone magazines list of top albums?",
-      "Elton John",
-      "David Bowie",
-      "The Who",
-      "Prince"
-    ],
-    [
-      "What singer is featured on Seven Spanish Angels, one of the tracks on the Friendship album?",
-      "Willie Nelson",
-      "Johnny Cash",
-      "Hank William Jr.",
-      "George Jones"
-    ],
-    [
-      "Space Cowboy is a term used by The Steve Miller band. On what album did this term originally appear?",
-      "Brave New World",
-      "Sailor",
-      "Fly Like An Eagle",
-      "The Joker"
-    ],
-    [
-      "What female artist released Tapestry, Rolling Stone magazines #36 album on the top 500 list?",
-      "Carole KIng",
-      "Joni Mithchel",
-      "Patty Smith",
-      "Janis Joplin"
-    ],
-    [
-      "What artist recorded Physical Graffiti, the album ranked #70 by Rolling Stone magazine?",
-      "Led Zeppelin",
-      "The Who",
-      "The Beatles",
-      "The Rolling Stones"
-    ],
-    [
-      "What is the name of the first best of compilation album by the British band Massive Attack?",
-      "Collected",
-      "Reflected",
-      "Connected",
-      "Disconnected"
-    ],
-    [
-      "Which of these is not a song on horn bands Blood, Sweat Tears second, self-titled album?",
-      "Lucretia MacEvil",
-      "And When I Die",
-      "Smiling Phases",
-      "Spinning Wheel"
-    ],
-    [
-      "\"Drink the Sea\" is an album by which electronic music artist?",
-      "The Glitch Mob",
-      "Avicii",
-      "XXYYXX",
-      "Flux Pavilion"
-    ],
-    [
-      "Who is the artist of the recent new album the Uncanny Valley?",
-      "Perturbator",
-      "Carpenter Brut",
-      "GOST",
-      "Dan Terminus"
-    ],
-    [
-      "\"Lift Your Spirit\" is an album by which artist?",
-      "Aloe Blacc",
-      "Lena Meyer-Landrut",
-      "Stevie Wonder",
-      "Taylor Swift"
-    ],
-    [
-      "Who recorded Horses, the #44 greatest album of all time according to Rolling Stone Magazine.",
-      "Patti Smith",
-      "Carole King",
-      "Janis Joplin",
-      "Joni Mitchell"
-    ],
-    [
-      "Which one of these pairs artist- album is wrong?",
-      "Kate Bush- Los Angeles",
-      "Elvis Costello- Trust",
-      "David Bowie- Scary Monsters (And Super Creeps)",
-      "Prince- Dirty Mind"
-    ],
-    [
-      "Dont fear the Reaper is a song from the 1976 album Agents of Fortune, recorded by which group?",
-      "Blue Öyster Cult",
-      "Judas Priest",
-      "Jethro Tull",
-      "Vanilla Fudge"
-    ],
-    [
-      "Who recorded Pet Sounds, the #2 album of all time according to Rolling Stone magazine?",
-      "The Beach Boys",
-      "Rolling Stones",
-      "Pink Floyd",
-      "The Kinks"
-    ],
-    [
-      "This group released the song Amie from their 1972 album Bustin Out.",
-      "Pure Prairie League",
-      "The Eagles",
-      "America",
-      "Little River Band"
-    ],
-    [
-      "This group released the album Dreamboat Annie in 1976.",
-      "Heart",
-      "Fleetwood Mac",
-      "Blondie",
-      "Jefferson Airplane"
-    ],
-    [
-      "Which of these country artists recorded the song Shes So California on his album Living Hard?",
-      "Gary Allan",
-      "Keith Urban",
-      "Trace Adkins",
-      "Kenny Chesney"
-    ],
-    [
-      "Who recorded the album Please Please Me, ranked #39 by Rolling Stone magazine?",
-      "The Beatles",
-      "The Who",
-      "Elvis Presley",
-      "The Kinks"
-    ],
-    [
-      "Dream On was released on this bands debut album.",
-      "Aerosmith",
-      "The Rolling Stones",
-      "The Kinks",
-      "Blue Oyster Cult"
-    ],
-    [
-      "Which one of these is not an album released by the 1960s band, The Monkees?",
-      "Gonna Buy Me a Dog",
-      "Take a Giant Step",
-      "The Birds the Bees and the Monkees",
-      "Pleasant Valley Sunday"
-    ],
-    [
-      "Name the band that performs this power ballad, which helped them propel the only platinum album of their 15-year career.",
-      "Kix",
-      "Winger",
-      "Cinderella",
-      "Stryper"
-    ],
-    [
-      "Dolly Parton and Emmylou Harris cut the album Trio with this former lead singer of the Stone Poneys.",
-      "Linda Ronstadt",
-      "Bette Mildler",
-      "Grace Slick",
-      "Christine McVie"
-    ],
-    [
-      "Which artist recorded Innervisions, the #24 album on Rolling Stone magazines list of greatest albums of all time?",
-      "Stevie Wonder",
-      "Chuck Berry",
-      "Bob Dylan",
-      "Elvis Presley"
-    ],
-    [
-      "This band released Whatcha Gonna Do? in 1976, a single from their A Place in the Sun album which reached #6 on the Billboard charts.",
-      "Pablo Cruise",
-      "Ambrosia",
-      "Little River Band",
-      "Firefall"
-    ],
-    [
-      "Who released Live at Filmore East, the album ranked #49 on Rolling Stone magazines list of greatest albums of all time?",
-      "The Allman Brothers Band",
-      "The Grateful Dead",
-      "Phish",
-      "Little Richard"
-    ],
-    [
-      "Tommy is ranked #97 on Rolling Stone magazines list of the top 500 albums of all time. Who released this album?",
-      "The Who",
-      "The Eagles",
-      "The Doors",
-      "The Rolling Stones"
-    ],
-    [
-      "Which artist has Rolling Stone Magazines #40 greatest album of all time, entitled Forever Changes?",
-      "Love",
-      "Live",
-      "The Love",
-      "Loving"
-    ],
-    [
-      "Rolling Stone magazine ranked The Wall as the #87 album on the list of the greatest albums of all time. Who recorded the album?",
-      "Pink Floyd",
-      "The Who",
-      "The Eagles",
-      "The Rolling Stones"
-    ],
-    [
-      "Who recorded Imagine, the #77 album on Rolling Stone magazines list of the greatest albums of all time?",
-      "John Lennon",
-      "Robert Johnson",
-      "Elton John",
-      "David Bowie"
-    ],
-    [
-      "Which artist released Blonde on Blonde, the #9 album on Rolling Stone magazines list of 500 Greatest Albums of All Time?",
-      "Bob Dylan",
-      "Jimi Hendrix",
-      "Stevie Wonder",
-      "David Bowie"
-    ],
-    [
-      "The Velvet Underground, which was ranked as the #13 album of all time by Rolling Stone magazine, was recorded by this group.",
-      "The Velvet Underground and Nico",
-      "Pink Floyd",
-      "The Doors",
-      "The Rolling Stones"
-    ],
-    [
-      "On Korns song Earache My Eye from the album Follow the Leader, who else is singing besides Korns lead vocalist?",
-      "Cheech Marin",
-      "Robert Plant",
-      "Will Smith",
-      "Michael Jackson"
-    ],
-    [
-      "Music From Big Pink is Rolling Stone Magazines #34 greatest album of all time. Which group released this album?",
-      "The Band",
-      "The Kinks",
-      "David Bowie",
-      "America"
-    ],
-    [
-      "Which artist released This Years Model, the #99 greatest album of all time according to Rolling Stone Magazine?",
-      "Elvis Costello",
-      "Frank Sinatra",
-      "John Coltrane",
-      "Elvis Presley"
-    ],
-    [
-      "This band was sued because their first album used the name of a citys public transportation department.",
-      "Chicago",
-      "Boston",
-      "Orleans",
-      "Kansas"
-    ],
-    [
-      "Whats Going On is the #6 album on Rolling Stone magazines list of the 500 Greatest Albums of all Time. What artist recorded this album?",
-      "Marvin Gaye",
-      "Bob Dylan",
-      "Ottis Redding",
-      "Ray Charles"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Who performed the hit single Sundown, included in the self-titled 1974 album?",
+      "options": [
+        "Gordon Lightfoot",
+        "Crosby Stills and Nash",
+        "America",
+        "Arlo Guthrie"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What band brought us Bungle in the Jungle from their 1974 album War Child?",
+      "options": [
+        "Jethro Tull",
+        "Aerosmith",
+        "The Steve Miller Band",
+        "Molly Hatchet"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What group released Revolver, the album ranked #3 by Rolling Stone magazine?",
+      "options": [
+        "The Beatles",
+        "Pink Floyd",
+        "The Doors",
+        "The Who"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the debut album of the English electronic band Massive Attack?",
+      "options": [
+        "Blue Lines",
+        "Melody Nelson",
+        "100th Window",
+        "No Protection"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Paranoid is the title track of what bands album?",
+      "options": [
+        "Black Sabbath",
+        "The Police",
+        "Crosby, Stills, Nash, and Young",
+        "The Kinks"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these bands released the album Toulouse Street in 1972?",
+      "options": [
+        "The Doobie Brothers",
+        "The Allman Brothers",
+        "Molly Hatchet",
+        "Lynyrd Skynyrd"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who recorded the album Appetite for Destruction, which was ranked #61by Rolling Stone magazine?",
+      "options": [
+        "Guns n Roses",
+        "Iron Maiden",
+        "Dokken",
+        "Bon Jovi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "David Bowie was on the front cover of the album Pinups with which English model, actress, and singer?",
+      "options": [
+        "Twiggy",
+        "Marianne Faithfull",
+        "June Bolan",
+        "Angie Bowie"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the debut album of King Crimson, a group founded in 1969 by Robert Fripp and Michael Giles?",
+      "options": [
+        "In the Court of the Crimson King",
+        "Earthbound",
+        "Larks Tongue in Aspic",
+        "Island"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which dub artist made a remix album, based on Protection by the British band Massive Attack?",
+      "options": [
+        "Mad Professor",
+        "Tosca",
+        "Dub Syndicate",
+        "Asian Dub Foundation"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What Bluegrass singer joined Ray Charles for Friendship, the title track of the self-titled album?",
+      "options": [
+        "Rickie Skaggs",
+        "Bill Monroe",
+        "Flatt Scruggs",
+        "Osbourne Brothers"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of the fifth studio album by the British electronic band Massive Attack?",
+      "options": [
+        "Weather Underground",
+        "Trouble The Water",
+        "Sound of the Underground",
+        "Underground"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was the original name of the girl band Sugababes while they were recording their debut album?",
+      "options": [
+        "The Sugababies",
+        "Candy",
+        "The Sweeties",
+        "Juicy"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who recorded the album Rocket to Russia, which was ranked #106 by Rolling Stone magazine?",
+      "options": [
+        "The Ramones",
+        "Van Halen",
+        "Sam Cooke",
+        "The Clash"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The song Faint from Linkin Parks album Meteora is which band members favorite song to play live?",
+      "options": [
+        "Mike Shinoda",
+        "Rob Bourdon",
+        "Joe Hahn",
+        "Chester Bennington"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which member of English boy band Take That titled his debut solo album Life thru a Lens?",
+      "options": [
+        "Robbie Williams",
+        "Mark Owen",
+        "Gary Barlow",
+        "Howard Donald"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The song 1stp Klosr from Linkin Parks album Reanimation features the lead singer of which band?",
+      "options": [
+        "KoЯn",
+        "Staind",
+        "Slipknot",
+        "Tool"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "According to Rolling Stone Magazine which artist has the #80 greatest album entitled Odyssey And Oracle?",
+      "options": [
+        "The Zombies",
+        "The Ramones",
+        "The Clash",
+        "The Smiths"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who recorded Goodbye Yellow Brick Road, the #91 album on Rolling Stone magazines list of top albums?",
+      "options": [
+        "Elton John",
+        "David Bowie",
+        "The Who",
+        "Prince"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What singer is featured on Seven Spanish Angels, one of the tracks on the Friendship album?",
+      "options": [
+        "Willie Nelson",
+        "Johnny Cash",
+        "Hank William Jr.",
+        "George Jones"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Space Cowboy is a term used by The Steve Miller band. On what album did this term originally appear?",
+      "options": [
+        "Brave New World",
+        "Sailor",
+        "Fly Like An Eagle",
+        "The Joker"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What female artist released Tapestry, Rolling Stone magazines #36 album on the top 500 list?",
+      "options": [
+        "Carole KIng",
+        "Joni Mithchel",
+        "Patty Smith",
+        "Janis Joplin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What artist recorded Physical Graffiti, the album ranked #70 by Rolling Stone magazine?",
+      "options": [
+        "Led Zeppelin",
+        "The Who",
+        "The Beatles",
+        "The Rolling Stones"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of the first best of compilation album by the British band Massive Attack?",
+      "options": [
+        "Collected",
+        "Reflected",
+        "Connected",
+        "Disconnected"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these is not a song on horn bands Blood, Sweat Tears second, self-titled album?",
+      "options": [
+        "Lucretia MacEvil",
+        "And When I Die",
+        "Smiling Phases",
+        "Spinning Wheel"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "\"Drink the Sea\" is an album by which electronic music artist?",
+      "options": [
+        "The Glitch Mob",
+        "Avicii",
+        "XXYYXX",
+        "Flux Pavilion"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who is the artist of the recent new album the Uncanny Valley?",
+      "options": [
+        "Perturbator",
+        "Carpenter Brut",
+        "GOST",
+        "Dan Terminus"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "\"Lift Your Spirit\" is an album by which artist?",
+      "options": [
+        "Aloe Blacc",
+        "Lena Meyer-Landrut",
+        "Stevie Wonder",
+        "Taylor Swift"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who recorded Horses, the #44 greatest album of all time according to Rolling Stone Magazine.",
+      "options": [
+        "Patti Smith",
+        "Carole King",
+        "Janis Joplin",
+        "Joni Mitchell"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which one of these pairs artist- album is wrong?",
+      "options": [
+        "Kate Bush- Los Angeles",
+        "Elvis Costello- Trust",
+        "David Bowie- Scary Monsters (And Super Creeps)",
+        "Prince- Dirty Mind"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dont fear the Reaper is a song from the 1976 album Agents of Fortune, recorded by which group?",
+      "options": [
+        "Blue Öyster Cult",
+        "Judas Priest",
+        "Jethro Tull",
+        "Vanilla Fudge"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who recorded Pet Sounds, the #2 album of all time according to Rolling Stone magazine?",
+      "options": [
+        "The Beach Boys",
+        "Rolling Stones",
+        "Pink Floyd",
+        "The Kinks"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "This group released the song Amie from their 1972 album Bustin Out.",
+      "options": [
+        "Pure Prairie League",
+        "The Eagles",
+        "America",
+        "Little River Band"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "This group released the album Dreamboat Annie in 1976.",
+      "options": [
+        "Heart",
+        "Fleetwood Mac",
+        "Blondie",
+        "Jefferson Airplane"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these country artists recorded the song Shes So California on his album Living Hard?",
+      "options": [
+        "Gary Allan",
+        "Keith Urban",
+        "Trace Adkins",
+        "Kenny Chesney"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who recorded the album Please Please Me, ranked #39 by Rolling Stone magazine?",
+      "options": [
+        "The Beatles",
+        "The Who",
+        "Elvis Presley",
+        "The Kinks"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dream On was released on this bands debut album.",
+      "options": [
+        "Aerosmith",
+        "The Rolling Stones",
+        "The Kinks",
+        "Blue Oyster Cult"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which one of these is not an album released by the 1960s band, The Monkees?",
+      "options": [
+        "Gonna Buy Me a Dog",
+        "Take a Giant Step",
+        "The Birds the Bees and the Monkees",
+        "Pleasant Valley Sunday"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Name the band that performs this power ballad, which helped them propel the only platinum album of their 15-year career.",
+      "options": [
+        "Kix",
+        "Winger",
+        "Cinderella",
+        "Stryper"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Dolly Parton and Emmylou Harris cut the album Trio with this former lead singer of the Stone Poneys.",
+      "options": [
+        "Linda Ronstadt",
+        "Bette Mildler",
+        "Grace Slick",
+        "Christine McVie"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which artist recorded Innervisions, the #24 album on Rolling Stone magazines list of greatest albums of all time?",
+      "options": [
+        "Stevie Wonder",
+        "Chuck Berry",
+        "Bob Dylan",
+        "Elvis Presley"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "This band released Whatcha Gonna Do? in 1976, a single from their A Place in the Sun album which reached #6 on the Billboard charts.",
+      "options": [
+        "Pablo Cruise",
+        "Ambrosia",
+        "Little River Band",
+        "Firefall"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who released Live at Filmore East, the album ranked #49 on Rolling Stone magazines list of greatest albums of all time?",
+      "options": [
+        "The Allman Brothers Band",
+        "The Grateful Dead",
+        "Phish",
+        "Little Richard"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Tommy is ranked #97 on Rolling Stone magazines list of the top 500 albums of all time. Who released this album?",
+      "options": [
+        "The Who",
+        "The Eagles",
+        "The Doors",
+        "The Rolling Stones"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which artist has Rolling Stone Magazines #40 greatest album of all time, entitled Forever Changes?",
+      "options": [
+        "Love",
+        "Live",
+        "The Love",
+        "Loving"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rolling Stone magazine ranked The Wall as the #87 album on the list of the greatest albums of all time. Who recorded the album?",
+      "options": [
+        "Pink Floyd",
+        "The Who",
+        "The Eagles",
+        "The Rolling Stones"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who recorded Imagine, the #77 album on Rolling Stone magazines list of the greatest albums of all time?",
+      "options": [
+        "John Lennon",
+        "Robert Johnson",
+        "Elton John",
+        "David Bowie"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which artist released Blonde on Blonde, the #9 album on Rolling Stone magazines list of 500 Greatest Albums of All Time?",
+      "options": [
+        "Bob Dylan",
+        "Jimi Hendrix",
+        "Stevie Wonder",
+        "David Bowie"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The Velvet Underground, which was ranked as the #13 album of all time by Rolling Stone magazine, was recorded by this group.",
+      "options": [
+        "The Velvet Underground and Nico",
+        "Pink Floyd",
+        "The Doors",
+        "The Rolling Stones"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On Korns song Earache My Eye from the album Follow the Leader, who else is singing besides Korns lead vocalist?",
+      "options": [
+        "Cheech Marin",
+        "Robert Plant",
+        "Will Smith",
+        "Michael Jackson"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Music From Big Pink is Rolling Stone Magazines #34 greatest album of all time. Which group released this album?",
+      "options": [
+        "The Band",
+        "The Kinks",
+        "David Bowie",
+        "America"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which artist released This Years Model, the #99 greatest album of all time according to Rolling Stone Magazine?",
+      "options": [
+        "Elvis Costello",
+        "Frank Sinatra",
+        "John Coltrane",
+        "Elvis Presley"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "This band was sued because their first album used the name of a citys public transportation department.",
+      "options": [
+        "Chicago",
+        "Boston",
+        "Orleans",
+        "Kansas"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Whats Going On is the #6 album on Rolling Stone magazines list of the 500 Greatest Albums of all Time. What artist recorded this album?",
+      "options": [
+        "Marvin Gaye",
+        "Bob Dylan",
+        "Ottis Redding",
+        "Ray Charles"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "truefalse",
       "prompt": "The song P5hng Me A*wy from Linkin Parks album Reanimation is often played at the bands concerts.",
-      "answer": true
+      "answer": true,
+      "level": "hard"
     },
-    [
-      "What jazz singer better known as Mama Corleone from The Godfather first hit the big time with her 1964 album A Taste of Honey?\"",
-      "Morgana King",
-      "Helen Morgan",
-      "Diana King",
-      "J. P. Morgan"
-    ],
-    [
-      "Name British indie folk band whose second studio album, Babel, won the Grammy Award for Album of the Year in 2013.",
-      "Mumford Sons",
-      "LMFAO",
-      "Maroon 5",
-      "The Black Keys"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "What jazz singer better known as Mama Corleone from The Godfather first hit the big time with her 1964 album A Taste of Honey?\"",
+      "options": [
+        "Morgana King",
+        "Helen Morgan",
+        "Diana King",
+        "J. P. Morgan"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Name British indie folk band whose second studio album, Babel, won the Grammy Award for Album of the Year in 2013.",
+      "options": [
+        "Mumford Sons",
+        "LMFAO",
+        "Maroon 5",
+        "The Black Keys"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "truefalse",
       "prompt": "During the recording of the album In Love and Death by The Used, Kate, ex-girlfriend of band member Bert, died of an overdose.",
-      "answer": true
+      "answer": true,
+      "level": "hard"
     },
-    [
-      "Who recorded Let It Bleed, the #32 album on Rolling Stone magazines list of greatest albums of all time?",
-      "The Rolling Stones",
-      "The Doors",
-      "Led Zeppelin",
-      "The Who"
-    ],
-    [
-      "Who recorded the album Legend, ranked #46 on Rolling Stone magazines list of greatest albums of all time?",
-      "Bob Marley and the Wailers",
-      "The Band",
-      "U2",
-      "America"
-    ],
-    [
-      "Who recorded Never Mind, the #17 album on Rolling Stone magazines list of the 500 Greatest Albums of All Time?",
-      "Nirvana",
-      "Pearl Jam",
-      "The Smyths",
-      "The Clash"
-    ],
-    [
-      "Friend of the Devil, Box of Rain and Attics of My Life are songs by The Grateful Dead, included in which album?",
-      "American Beauty",
-      "Anthem of the Sun",
-      "Without a Net",
-      "Infrared Roses"
-    ],
-    [
-      "Which of the following is NOT an album by Iron Maiden?",
-      "2 Minutes to Midnight",
-      "Piece of Mind",
-      "Dance of Death",
-      "Brave New World"
-    ],
-    [
-      "The song Only the Good Die Young appears on which Iron Maiden album?",
-      "Seventh Son of a Seventh Son",
-      "Powerslave",
-      "A Matter of Life and Death",
-      "Killers"
-    ],
-    [
-      "On which of Iron Maidens album covers does Eddie appear wearing a straight jacket?",
-      "Piece of Mind",
-      "Iron Maiden",
-      "Fear of the Dark",
-      "Killers"
-    ],
-    [
-      "On which of the following Iron Maidens album covers does Eddie appear as a face in the clouds?",
-      "Brave New World",
-      "No Prayer for the Dying",
-      "Piece of Mind",
-      "Seventh Son of a Seventh Son"
-    ],
-    [
-      "On the Iron Maiden album Live after Death, the intro before the first song, Aces High, contains which of the following?",
-      "excerpt from a speech by Winston Churchill",
-      "planes and gunfire",
-      "air raid siren",
-      "bomb dropping and exploding"
-    ],
-    [
-      "Where was the majority of Iron Maidens album Live After Death recorded?",
-      "Long Beach, USA",
-      "London, England",
-      "Manchester, England",
-      "Warsaw, Poland"
-    ],
-    [
-      "Which of the following is not a song from the Iron Maiden album Killers?",
-      "Children of the Damned",
-      "Wrathchild",
-      "Murders in the Rue Morgue",
-      "Purgatory"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Who recorded Let It Bleed, the #32 album on Rolling Stone magazines list of greatest albums of all time?",
+      "options": [
+        "The Rolling Stones",
+        "The Doors",
+        "Led Zeppelin",
+        "The Who"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who recorded the album Legend, ranked #46 on Rolling Stone magazines list of greatest albums of all time?",
+      "options": [
+        "Bob Marley and the Wailers",
+        "The Band",
+        "U2",
+        "America"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who recorded Never Mind, the #17 album on Rolling Stone magazines list of the 500 Greatest Albums of All Time?",
+      "options": [
+        "Nirvana",
+        "Pearl Jam",
+        "The Smyths",
+        "The Clash"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Friend of the Devil, Box of Rain and Attics of My Life are songs by The Grateful Dead, included in which album?",
+      "options": [
+        "American Beauty",
+        "Anthem of the Sun",
+        "Without a Net",
+        "Infrared Roses"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of the following is NOT an album by Iron Maiden?",
+      "options": [
+        "2 Minutes to Midnight",
+        "Piece of Mind",
+        "Dance of Death",
+        "Brave New World"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The song Only the Good Die Young appears on which Iron Maiden album?",
+      "options": [
+        "Seventh Son of a Seventh Son",
+        "Powerslave",
+        "A Matter of Life and Death",
+        "Killers"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On which of Iron Maidens album covers does Eddie appear wearing a straight jacket?",
+      "options": [
+        "Piece of Mind",
+        "Iron Maiden",
+        "Fear of the Dark",
+        "Killers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On which of the following Iron Maidens album covers does Eddie appear as a face in the clouds?",
+      "options": [
+        "Brave New World",
+        "No Prayer for the Dying",
+        "Piece of Mind",
+        "Seventh Son of a Seventh Son"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On the Iron Maiden album Live after Death, the intro before the first song, Aces High, contains which of the following?",
+      "options": [
+        "excerpt from a speech by Winston Churchill",
+        "planes and gunfire",
+        "air raid siren",
+        "bomb dropping and exploding"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Where was the majority of Iron Maidens album Live After Death recorded?",
+      "options": [
+        "Long Beach, USA",
+        "London, England",
+        "Manchester, England",
+        "Warsaw, Poland"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of the following is not a song from the Iron Maiden album Killers?",
+      "options": [
+        "Children of the Damned",
+        "Wrathchild",
+        "Murders in the Rue Morgue",
+        "Purgatory"
+      ],
+      "level": "medium"
+    },
     {
       "kind": "truefalse",
       "prompt": "Joaquin Phoenix won a Grammy Award for his work on the album Walk the Line.",
-      "answer": true
+      "answer": true,
+      "level": "medium"
     },
-    [
-      "How many members were there in Slipknot at the time of the recording of the Iowa album?",
-      "9",
-      "8",
-      "11",
-      "10"
-    ],
-    [
-      "What was Hank Williams Jr.s first number one album on the country charts?",
-      "Songs My Father Left Me",
-      "Five-O",
-      "Montana Cafe",
-      "Major Moves"
-    ],
-    [
-      "How many animals and insects are referenced on Weezers second album, Pinkerton?",
-      "11",
-      "3",
-      "2",
-      "7"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "How many members were there in Slipknot at the time of the recording of the Iowa album?",
+      "options": [
+        "9",
+        "8",
+        "11",
+        "10"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was Hank Williams Jr.s first number one album on the country charts?",
+      "options": [
+        "Songs My Father Left Me",
+        "Five-O",
+        "Montana Cafe",
+        "Major Moves"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How many animals and insects are referenced on Weezers second album, Pinkerton?",
+      "options": [
+        "11",
+        "3",
+        "2",
+        "7"
+      ],
+      "level": "hard"
+    },
     {
       "kind": "truefalse",
       "prompt": "In 1994 Milla Jovovich released a musical album.",
-      "answer": true
+      "answer": true,
+      "level": "medium"
     },
     {
       "kind": "truefalse",
       "prompt": "The Cardigans first album Emmerdale was named after a British soap opera.",
-      "answer": true
+      "answer": true,
+      "level": "medium"
     },
-    [
-      "What was the first single of The Cardigans sixth album Super Extra Gravity?",
-      "I Need Some Fine Wine And You, You Need To Be Nicer",
-      "Dont Blame Your Daughter",
-      "Lovefool",
-      "Godspell"
-    ],
-    [
-      "What was the name of The Cardigans first B-sides and Rarities album?",
-      "The Other Side of the Moon",
-      "The Dark Side of the Moon",
-      "The First Band on the Moon",
-      "Life"
-    ],
-    [
-      "What was the name of the fifth album recorded by The Cardigans?",
-      "Long Gone Before Daylight",
-      "For What Its Worth",
-      "Super Extra Gravity",
-      "Gran Turismo"
-    ],
-    [
-      "What is the name of Eddie Murphys debut solo album, released in 1985?",
-      "How Could It Be",
-      "Whatever",
-      "Nevermind",
-      "No Way"
-    ],
-    [
-      "What song was removed from Buffalo Springfields debut album so that their hit For What Its Worth could be added?",
-      "Baby, Dont Scold Me",
-      "Pay the Price",
-      "Sit Down, I Think I Love You",
-      "Go and Say Goodbye"
-    ],
-    [
-      "What is unusual about the Buffalo Springfield album Last Time Around?",
-      "It was released after the band broke up.",
-      "It had a scented innersleeve.",
-      "Three different versions were released.",
-      "It contains no original songs."
-    ],
-    [
-      "What is the title of Hilary Duffs first full-length studio album?",
-      "Metamorphosis",
-      "Hilary Duff",
-      "Denial",
-      "Dignity"
-    ],
-    [
-      "What album by Hilary Duff was released in April, 2007 and was certified Gold in the same year?",
-      "Dignity",
-      "Material Girls",
-      "Hilary Duff",
-      "Metamorphosis"
-    ],
-    [
-      "What is the name of Will Smiths illustrated book for children containing the lyrics of the song Big Willie Style from his first solo album?",
-      "Just the Two of Us",
-      "Chasing Forever",
-      "Dont Say Nothing",
-      "Its All Good"
-    ],
-    [
-      "What is the name of the debut album released by The Notorious B.I.G in 1994?",
-      "Ready to Die",
-      "M.A.F.I.A.",
-      "The Good and the Dead",
-      "Life After Death"
-    ],
-    [
-      "What is the title of the album by The Notorious B.I.G. released posthumously only 16 days after his death in 1997?",
-      "Life After Death",
-      "Ready to Die",
-      "Til Death Do Us Part",
-      "The Notorious B.I.G. Forever"
-    ],
-    [
-      "Radioheads second album The Bends is dedicated to this late famous comedian.",
-      "Bill Hciks",
-      "Chris Farley",
-      "Richard Pryor",
-      "John Belushi"
-    ],
-    [
-      "What is the name of Naomi Campbells debut music album, released in 1995?",
-      "Baby Woman",
-      "Black Panther",
-      "Naomi",
-      "Real Woman"
-    ],
-    [
-      "What is the name of Aretha Franklins debut album, recorded when she was fourteen?",
-      "Songs of Faith",
-      "Amazing Grace",
-      "Aretha Arrives",
-      "Aretha"
-    ],
-    [
-      "Originally in Dream Street, he has since had a platinum album called Beautiful Soul.",
-      "Jesse",
-      "John",
-      "Joey",
-      "Justin"
-    ],
-    [
-      "This album, which in 1977 won the Grammy Award for Best Comedy Album, was Steve Martins first.",
-      "Lets Get Small",
-      "Introducing Steve Martin",
-      "A Wild and Crazy Guy",
-      "Excuse Me!"
-    ],
-    [
-      "The final Led Zep album that featured previously unreleased studio music was titled Coda. What does Coda mean?",
-      "The end of a song",
-      "Satan",
-      "Death",
-      "A drunken stupor"
-    ],
-    [
-      "Which one of these songs is not included in Jennifer Love Hewitts album Lets Go Bang (1995)?",
-      "Rock the Roll",
-      "Cant Stand in the Way of Love",
-      "Everywhere I Go",
-      "Kiss Away from Heaven"
-    ],
-    [
-      "Rapper Bow Wow, who released his first album at the age of 13, starred in which 2005 movie?",
-      "Roll Bounce",
-      "Boyz in The Hood",
-      "Like Mike",
-      "Johnson Family Vacation"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "What was the first single of The Cardigans sixth album Super Extra Gravity?",
+      "options": [
+        "I Need Some Fine Wine And You, You Need To Be Nicer",
+        "Dont Blame Your Daughter",
+        "Lovefool",
+        "Godspell"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was the name of The Cardigans first B-sides and Rarities album?",
+      "options": [
+        "The Other Side of the Moon",
+        "The Dark Side of the Moon",
+        "The First Band on the Moon",
+        "Life"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was the name of the fifth album recorded by The Cardigans?",
+      "options": [
+        "Long Gone Before Daylight",
+        "For What Its Worth",
+        "Super Extra Gravity",
+        "Gran Turismo"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Eddie Murphys debut solo album, released in 1985?",
+      "options": [
+        "How Could It Be",
+        "Whatever",
+        "Nevermind",
+        "No Way"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What song was removed from Buffalo Springfields debut album so that their hit For What Its Worth could be added?",
+      "options": [
+        "Baby, Dont Scold Me",
+        "Pay the Price",
+        "Sit Down, I Think I Love You",
+        "Go and Say Goodbye"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is unusual about the Buffalo Springfield album Last Time Around?",
+      "options": [
+        "It was released after the band broke up.",
+        "It had a scented innersleeve.",
+        "Three different versions were released.",
+        "It contains no original songs."
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the title of Hilary Duffs first full-length studio album?",
+      "options": [
+        "Metamorphosis",
+        "Hilary Duff",
+        "Denial",
+        "Dignity"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What album by Hilary Duff was released in April, 2007 and was certified Gold in the same year?",
+      "options": [
+        "Dignity",
+        "Material Girls",
+        "Hilary Duff",
+        "Metamorphosis"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Will Smiths illustrated book for children containing the lyrics of the song Big Willie Style from his first solo album?",
+      "options": [
+        "Just the Two of Us",
+        "Chasing Forever",
+        "Dont Say Nothing",
+        "Its All Good"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of the debut album released by The Notorious B.I.G in 1994?",
+      "options": [
+        "Ready to Die",
+        "M.A.F.I.A.",
+        "The Good and the Dead",
+        "Life After Death"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the title of the album by The Notorious B.I.G. released posthumously only 16 days after his death in 1997?",
+      "options": [
+        "Life After Death",
+        "Ready to Die",
+        "Til Death Do Us Part",
+        "The Notorious B.I.G. Forever"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Radioheads second album The Bends is dedicated to this late famous comedian.",
+      "options": [
+        "Bill Hciks",
+        "Chris Farley",
+        "Richard Pryor",
+        "John Belushi"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Naomi Campbells debut music album, released in 1995?",
+      "options": [
+        "Baby Woman",
+        "Black Panther",
+        "Naomi",
+        "Real Woman"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Aretha Franklins debut album, recorded when she was fourteen?",
+      "options": [
+        "Songs of Faith",
+        "Amazing Grace",
+        "Aretha Arrives",
+        "Aretha"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Originally in Dream Street, he has since had a platinum album called Beautiful Soul.",
+      "options": [
+        "Jesse",
+        "John",
+        "Joey",
+        "Justin"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "This album, which in 1977 won the Grammy Award for Best Comedy Album, was Steve Martins first.",
+      "options": [
+        "Lets Get Small",
+        "Introducing Steve Martin",
+        "A Wild and Crazy Guy",
+        "Excuse Me!"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The final Led Zep album that featured previously unreleased studio music was titled Coda. What does Coda mean?",
+      "options": [
+        "The end of a song",
+        "Satan",
+        "Death",
+        "A drunken stupor"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which one of these songs is not included in Jennifer Love Hewitts album Lets Go Bang (1995)?",
+      "options": [
+        "Rock the Roll",
+        "Cant Stand in the Way of Love",
+        "Everywhere I Go",
+        "Kiss Away from Heaven"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Rapper Bow Wow, who released his first album at the age of 13, starred in which 2005 movie?",
+      "options": [
+        "Roll Bounce",
+        "Boyz in The Hood",
+        "Like Mike",
+        "Johnson Family Vacation"
+      ],
+      "level": "hard"
+    },
     {
       "kind": "truefalse",
       "prompt": "Bob Newharts album The Button Down Mind of Bob Newhart outsold the cast album of The Sound of Music.",
-      "answer": true
+      "answer": true,
+      "level": "medium"
     },
-    [
-      "What is the debut album by Lindsay Lohan, released on December 7, 2004?",
-      "Speak",
-      "Rumors",
-      "A Little More Personal (Raw)",
-      "Talking"
-    ],
-    [
-      "In the late 1950s, Steve Allen used what pseudonym for his music album?",
-      "Buck Hammer",
-      "Sol Yaged",
-      "Nat Hentoff",
-      "Al Cohn"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "What is the debut album by Lindsay Lohan, released on December 7, 2004?",
+      "options": [
+        "Speak",
+        "Rumors",
+        "A Little More Personal (Raw)",
+        "Talking"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the late 1950s, Steve Allen used what pseudonym for his music album?",
+      "options": [
+        "Buck Hammer",
+        "Sol Yaged",
+        "Nat Hentoff",
+        "Al Cohn"
+      ],
+      "level": "hard"
+    },
     {
       "kind": "truefalse",
       "prompt": "Jerry Lewis had a top 20 music album.",
-      "answer": true
+      "answer": true,
+      "level": "hard"
     },
-    [
-      "What was the name of Vanessa Williams debut album, released in 1988?",
-      "The Right Stuff",
-      "The Sweetest Days",
-      "The Comfort Zone",
-      "Star Bright"
-    ],
-    [
-      "What is the name of Vanessa Williams eighth studio album, released on June 2, 2009?",
-      "The Real Thing",
-      "Everlasting Love",
-      "Woman",
-      "Vanessa"
-    ],
-    [
-      "What is the name of Mary J. Bliges debut album released on July 28, 1992 by Uptown Records?",
-      "Whats the 411?",
-      "Mary the First",
-      "Spiritual",
-      "Go Find"
-    ],
-    [
-      "What notable hip hop and RB artist supervised the creation of Mary J. Bliges debut album?",
-      "P. Diddy",
-      "R. Kelly",
-      "Jay-Z",
-      "Jermaine Dupri"
-    ],
-    [
-      "In 1984, they became the first rap group to have an album certified gold.",
-      "Run-D.M.C.",
-      "Sugarhill Gang",
-      "Naughty By Nature",
-      "Soul II Soul"
-    ],
-    [
-      "What album was released by the rock band Weezer in 2001?",
-      "The Green Album",
-      "Greenage",
-      "Rock it Green",
-      "Greenation"
-    ],
-    [
-      "What band released Bitter Sweet Symphony on 16 June, 1997 as the first single from their third album Urban Hymns?",
-      "The Verve",
-      "Blink-182",
-      "Blur",
-      "Foo Fighters"
-    ],
-    [
-      "What is the name of Marilyn Mansons 1995 remix album in which he included his cover of Eurythmics 1983 Sweet Dreams (Are Made of This)?",
-      "Smells Like Children",
-      "Portrait of an American Family",
-      "Antichrist Superstar",
-      "The Last Tour on Earth"
-    ],
-    [
-      "Which was the first music album to sell at least 20 million units?",
-      "Led Zeppelin - Led Zeppelin IV",
-      "Pink Floyd - The Wall",
-      "Billy Joel - Greatest HitsVolumes I and II",
-      "AC/DC - Back in Black"
-    ],
-    [
-      "In 1963 this soundtrack broke the record for the most weeks as the number one album on the Billboard charts.",
-      "West Side Story",
-      "The Body Guard",
-      "Saturday Night Fever",
-      "South Pacific"
-    ],
-    [
-      "Who was the first performer to have both the Billboard number one and number two album?",
-      "Bob Newhart",
-      "Willie Nelson",
-      "Frank Sinatra",
-      "Johnny Mathis"
-    ],
-    [
-      "The album Whitesnake 1987 by Whitesnake included three of these songs. Which is the odd one?",
-      "Fool For Your Loving",
-      "Here I Go Again",
-      "Still Of The Night",
-      "Is This Love"
-    ],
-    [
-      "What album is considered to be the first rap record?",
-      "Sugar Hill Gangss Rappers Delight",
-      "Public Enemys Fight the Power",
-      "Ike Turners Jet 88",
-      "Yannick Bruynoghes Big Bills Rap"
-    ],
-    [
-      "This musical group debuted on Saturday Night Live in 1978 and released an album called Briefcase Full of Blues that same year.",
-      "The Blues Brothers",
-      "Sunglasses and Briefcases",
-      "Dead Men Walking",
-      "The Killer Bees"
-    ],
-    [
-      "On the 2006 album Stadium Arcadium by the Red Hot Chili Peppers, which song is about the death of bassist Fleas dog?",
-      "Death of a Martian",
-      "Wet Sand",
-      "Tell Me Baby",
-      "Dani California"
-    ],
-    [
-      "Which feature on the surface of Mars inspired Iron Maidens song Face in The Sand, included in their album Dance Of Death?",
-      "The Face on Mars",
-      "The Skull on Mars",
-      "The Martian Belt",
-      "The Red Eye"
-    ],
-    [
-      "What guitarist and singer fronted a band whose debut album was titled Are You Experienced?",
-      "Jimi Hendrix",
-      "James Cagney",
-      "James Brown",
-      "Jim Morrison"
-    ],
-    [
-      "What English singer-songwriter recorded the album 50 Words for Snow, which consists of seven songs set against a backdrop of falling snow?",
-      "Kate Bush",
-      "Adelle",
-      "Bjork",
-      "Amy Winehouse"
-    ],
-    [
-      "What country singer/songwriter recorded an album titled Red Headed Stranger?",
-      "Willie Nelson",
-      "Kris Kristofferson",
-      "Garth Brooks",
-      "Kenny Rogers"
-    ],
-    [
-      "What is the name of Amy Winehouses 2006 album, which made her the first British female to win five Grammys?",
-      "Back to Black",
-      "The Fame Monster",
-      "Frank",
-      "Born This Way"
-    ],
-    [
-      "What is the title of Amy Winehouses debut album which spawned the singles Stronger Than Me, Take the Box, and Help Yourself?",
-      "Frank",
-      "On How Life Is",
-      "Black to Black",
-      "The Trouble with Being Myself"
-    ],
-    [
-      "What is the name of Amy Winehouses goddaughter whose debut album was released in 2009 through Amy Winehouses Lioness Records label?",
-      "Dionne Bromfield",
-      "Lily Allen",
-      "Duffy",
-      "Adele"
-    ],
-    [
-      "What pop rock band recorded the song Manic Monday on their studio 1986 album Different Light?",
-      "The Bangles",
-      "The Mamas the Papas",
-      "Apollonia 6",
-      "The Bee Gees"
-    ],
-    [
-      "What famous duo released their debut album, Wednesday Morning, 3 A.M. in 1964?",
-      "Simon Garfunkel",
-      "Pet Shop Boys",
-      "The Everly Brothers",
-      "Eurythmics"
-    ],
-    [
-      "What band recorded the song Dr. Livingstone, I Presume on their album In Search of the Lost Chord?",
-      "Moody Blues",
-      "The Eagles",
-      "The Rolling Stones",
-      "The Beatles"
-    ],
-    [
-      "Which musician released the album Diamonds and Pearls in 1991?",
-      "Prince",
-      "Madonna",
-      "Cher",
-      "Tina Turner"
-    ],
-    [
-      "Which album did Michael Jackson release in 1997?",
-      "Blood on the Dance Floor: HIStory in the Mix",
-      "Dangerous",
-      "Invincible",
-      "HIStory: Past, Present and Future, Book I"
-    ],
-    [
-      "What musician recorded the album White Snake and later used the album title as the name of his future band?",
-      "David Coverdale",
-      "David Byrne",
-      "David Gilmour",
-      "David Axelrod"
-    ],
-    [
-      "This Irish singer performed with her familys band Clannad before gaining fame with her solo album Watermark in 1988.",
-      "Enya",
-      "Andrea Corr",
-      "Dolores O'Riordan",
-      "Sinead OConnor"
-    ],
-    [
-      "Which of these legendary musicians released his album Nefertiti in 1968?",
-      "Miles Davis",
-      "Jimi Hendrix",
-      "Elvis Presley",
-      "John Lennon"
-    ],
-    [
-      "What actress from the popular 80s television show Night Court sang on Meat Loafs Bat Out Of Hell album (1977)?",
-      "Ellen Foley",
-      "Markie Post",
-      "Marsha Warfield",
-      "Joleen Lutz"
-    ],
-    [
-      "What was the name of the first comedy album that George Carlin released?",
-      "Take Offs and Put Ons",
-      "FM AM Class Clown",
-      "Toledo Window Box",
-      "Occupation: Foole"
-    ],
-    [
-      "Who sang Lido Shuffle, a song featured in the 1976 album, Silk Degrees?",
-      "Boz Scaggs",
-      "Phil Lynott",
-      "Tim Buckley",
-      "David - Clayton- Thomas"
-    ],
-    [
-      "What bands 7th studio album was titled Seventh Son of a Seventh Son?",
-      "Iron Maiden",
-      "The Rolling Stones",
-      "Judas Priest",
-      "Led Zeppelin"
-    ],
-    [
-      "Which British band performed the song Champagne Supernova that was included in the album (Whats the Story) Morning Glory?",
-      "Oasis",
-      "The Who",
-      "Blur",
-      "The Police"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "What was the name of Vanessa Williams debut album, released in 1988?",
+      "options": [
+        "The Right Stuff",
+        "The Sweetest Days",
+        "The Comfort Zone",
+        "Star Bright"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Vanessa Williams eighth studio album, released on June 2, 2009?",
+      "options": [
+        "The Real Thing",
+        "Everlasting Love",
+        "Woman",
+        "Vanessa"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Mary J. Bliges debut album released on July 28, 1992 by Uptown Records?",
+      "options": [
+        "Whats the 411?",
+        "Mary the First",
+        "Spiritual",
+        "Go Find"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What notable hip hop and RB artist supervised the creation of Mary J. Bliges debut album?",
+      "options": [
+        "P. Diddy",
+        "R. Kelly",
+        "Jay-Z",
+        "Jermaine Dupri"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 1984, they became the first rap group to have an album certified gold.",
+      "options": [
+        "Run-D.M.C.",
+        "Sugarhill Gang",
+        "Naughty By Nature",
+        "Soul II Soul"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What album was released by the rock band Weezer in 2001?",
+      "options": [
+        "The Green Album",
+        "Greenage",
+        "Rock it Green",
+        "Greenation"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What band released Bitter Sweet Symphony on 16 June, 1997 as the first single from their third album Urban Hymns?",
+      "options": [
+        "The Verve",
+        "Blink-182",
+        "Blur",
+        "Foo Fighters"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Marilyn Mansons 1995 remix album in which he included his cover of Eurythmics 1983 Sweet Dreams (Are Made of This)?",
+      "options": [
+        "Smells Like Children",
+        "Portrait of an American Family",
+        "Antichrist Superstar",
+        "The Last Tour on Earth"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which was the first music album to sell at least 20 million units?",
+      "options": [
+        "Led Zeppelin - Led Zeppelin IV",
+        "Pink Floyd - The Wall",
+        "Billy Joel - Greatest HitsVolumes I and II",
+        "AC/DC - Back in Black"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In 1963 this soundtrack broke the record for the most weeks as the number one album on the Billboard charts.",
+      "options": [
+        "West Side Story",
+        "The Body Guard",
+        "Saturday Night Fever",
+        "South Pacific"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who was the first performer to have both the Billboard number one and number two album?",
+      "options": [
+        "Bob Newhart",
+        "Willie Nelson",
+        "Frank Sinatra",
+        "Johnny Mathis"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The album Whitesnake 1987 by Whitesnake included three of these songs. Which is the odd one?",
+      "options": [
+        "Fool For Your Loving",
+        "Here I Go Again",
+        "Still Of The Night",
+        "Is This Love"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What album is considered to be the first rap record?",
+      "options": [
+        "Sugar Hill Gangss Rappers Delight",
+        "Public Enemys Fight the Power",
+        "Ike Turners Jet 88",
+        "Yannick Bruynoghes Big Bills Rap"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "This musical group debuted on Saturday Night Live in 1978 and released an album called Briefcase Full of Blues that same year.",
+      "options": [
+        "The Blues Brothers",
+        "Sunglasses and Briefcases",
+        "Dead Men Walking",
+        "The Killer Bees"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "On the 2006 album Stadium Arcadium by the Red Hot Chili Peppers, which song is about the death of bassist Fleas dog?",
+      "options": [
+        "Death of a Martian",
+        "Wet Sand",
+        "Tell Me Baby",
+        "Dani California"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which feature on the surface of Mars inspired Iron Maidens song Face in The Sand, included in their album Dance Of Death?",
+      "options": [
+        "The Face on Mars",
+        "The Skull on Mars",
+        "The Martian Belt",
+        "The Red Eye"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What guitarist and singer fronted a band whose debut album was titled Are You Experienced?",
+      "options": [
+        "Jimi Hendrix",
+        "James Cagney",
+        "James Brown",
+        "Jim Morrison"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What English singer-songwriter recorded the album 50 Words for Snow, which consists of seven songs set against a backdrop of falling snow?",
+      "options": [
+        "Kate Bush",
+        "Adelle",
+        "Bjork",
+        "Amy Winehouse"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What country singer/songwriter recorded an album titled Red Headed Stranger?",
+      "options": [
+        "Willie Nelson",
+        "Kris Kristofferson",
+        "Garth Brooks",
+        "Kenny Rogers"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Amy Winehouses 2006 album, which made her the first British female to win five Grammys?",
+      "options": [
+        "Back to Black",
+        "The Fame Monster",
+        "Frank",
+        "Born This Way"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the title of Amy Winehouses debut album which spawned the singles Stronger Than Me, Take the Box, and Help Yourself?",
+      "options": [
+        "Frank",
+        "On How Life Is",
+        "Black to Black",
+        "The Trouble with Being Myself"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Amy Winehouses goddaughter whose debut album was released in 2009 through Amy Winehouses Lioness Records label?",
+      "options": [
+        "Dionne Bromfield",
+        "Lily Allen",
+        "Duffy",
+        "Adele"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What pop rock band recorded the song Manic Monday on their studio 1986 album Different Light?",
+      "options": [
+        "The Bangles",
+        "The Mamas the Papas",
+        "Apollonia 6",
+        "The Bee Gees"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What famous duo released their debut album, Wednesday Morning, 3 A.M. in 1964?",
+      "options": [
+        "Simon Garfunkel",
+        "Pet Shop Boys",
+        "The Everly Brothers",
+        "Eurythmics"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What band recorded the song Dr. Livingstone, I Presume on their album In Search of the Lost Chord?",
+      "options": [
+        "Moody Blues",
+        "The Eagles",
+        "The Rolling Stones",
+        "The Beatles"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which musician released the album Diamonds and Pearls in 1991?",
+      "options": [
+        "Prince",
+        "Madonna",
+        "Cher",
+        "Tina Turner"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which album did Michael Jackson release in 1997?",
+      "options": [
+        "Blood on the Dance Floor: HIStory in the Mix",
+        "Dangerous",
+        "Invincible",
+        "HIStory: Past, Present and Future, Book I"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What musician recorded the album White Snake and later used the album title as the name of his future band?",
+      "options": [
+        "David Coverdale",
+        "David Byrne",
+        "David Gilmour",
+        "David Axelrod"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "This Irish singer performed with her familys band Clannad before gaining fame with her solo album Watermark in 1988.",
+      "options": [
+        "Enya",
+        "Andrea Corr",
+        "Dolores O'Riordan",
+        "Sinead OConnor"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these legendary musicians released his album Nefertiti in 1968?",
+      "options": [
+        "Miles Davis",
+        "Jimi Hendrix",
+        "Elvis Presley",
+        "John Lennon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What actress from the popular 80s television show Night Court sang on Meat Loafs Bat Out Of Hell album (1977)?",
+      "options": [
+        "Ellen Foley",
+        "Markie Post",
+        "Marsha Warfield",
+        "Joleen Lutz"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What was the name of the first comedy album that George Carlin released?",
+      "options": [
+        "Take Offs and Put Ons",
+        "FM AM Class Clown",
+        "Toledo Window Box",
+        "Occupation: Foole"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who sang Lido Shuffle, a song featured in the 1976 album, Silk Degrees?",
+      "options": [
+        "Boz Scaggs",
+        "Phil Lynott",
+        "Tim Buckley",
+        "David - Clayton- Thomas"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What bands 7th studio album was titled Seventh Son of a Seventh Son?",
+      "options": [
+        "Iron Maiden",
+        "The Rolling Stones",
+        "Judas Priest",
+        "Led Zeppelin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which British band performed the song Champagne Supernova that was included in the album (Whats the Story) Morning Glory?",
+      "options": [
+        "Oasis",
+        "The Who",
+        "Blur",
+        "The Police"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "choice",
       "prompt": "Four men, one zebra crossing, no album name on the front. Which Beatles cover is this?",

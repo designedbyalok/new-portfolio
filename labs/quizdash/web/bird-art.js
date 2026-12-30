@@ -122,6 +122,33 @@ export const fighter=n=>{
 }
 /** Its band of colour, and the paler edge. */
 export const ringside=n=>{ const {bird:[,fur],back}=dress(n),c=around[back]??(fur==='#f3f5fa'?'#8fd0ff':`color-mix(in oklab,${fur} 46%,#fff)`); return {'--band':c,'--edge':`color-mix(in oklab,${c} 48%,#fff)`} }
+/** One piece of clothing in a colour, for choosing. They follow what the 3D bird wears. `plain` is a piece as it comes. */
+const garments={
+  hoodie:()=>`<path fill="currentColor" d="M33 23C18 27 10 45 6 66q-1 4 3 5l9 3q4 1 5-3l9-23zM67 23c15 4 23 22 27 43q1 4-3 5l-9 3q-4 1-5-3l-9-23z"/>
+    <path fill="#000" opacity=".16" d="M33 23C18 27 10 45 6 66q-1 4 3 5l9 3q4 1 5-3l9-23zM67 23c15 4 23 22 27 43q1 4-3 5l-9 3q-4 1-5-3l-9-23z"/>
+    <path fill="#000" opacity=".16" d="M7.500 60l17 5-2 6q-1 4-5 3l-9-3q-4-1-3-5zM92.500 60l-17 5 2 6q1 4 5 3l9-3q4-1 3-5z"/>
+    <path fill="currentColor" d="M31 23q19-8 38 0l4 52q0 5-5 5H32q-5 0-5-5z"/>
+    <path fill="#000" opacity=".15" d="M27.300 72h45.400l.3 3q0 5-5 5H32q-5 0-5-5zM38 52h24q2 0 3 2l4 11q1 4-3 4H34q-4 0-3-4l4-11q1-2 3-2z"/>
+    <path fill="currentColor" d="M29 25C26 11 37 4 50 4s24 7 21 21c-5 8-12 12-21 16-9-4-16-8-21-16z"/><path fill="#fff" opacity=".2" d="M29 25C26 11 37 4 50 4s24 7 21 21c-5 8-12 12-21 16-9-4-16-8-21-16z"/>
+    <path fill="#000" opacity=".5" d="M38 21c0-8 5-11 12-11s12 3 12 11c-2 6-7 9-12 12-5-3-10-6-12-12z"/>
+    <path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" d="M44 38l-1 11M56 38l1 11"/>`,
+  shorts:()=>`<path fill="currentColor" d="M25 9h50q4 0 4.500 4l8 57q.5 5-4.500 5H59q-4 0-4.500-4L50 43l-4.500 28q-.5 4-4.500 4H17q-5 0-4.500-5l8-57Q21 9 25 9z"/>
+    <path fill="#000" opacity=".18" d="M25 9h50q4 0 4.500 4l1 7h-61l1-7Q21 9 25 9zM50 20l5 1c0 9-1 14-5 22zM13.200 65l33.200 1-.9 5q-.5 4-4.500 4H17q-5 0-4.500-5zM86.800 65l-33.200 1 .9 5q.5 4 4.500 4h24q5 0 4.500-5z"/>
+    <path fill="#fff" opacity=".2" d="M18 38l16 1.500-1.500 20-17.500-1.500zM82 38l-16 1.500L67.500 59.500 85 58z"/><path fill="#000" opacity=".2" d="M18 38l16 1.500-.6 7L17 45zM82 38l-16 1.500.6 7L83 45z"/>
+    <path fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" d="M46 15l-2 12M53 15l2 12"/>`,
+  shoes:plain=>`<path fill="currentColor" d="M8 62C5 47 7 34 13 27q4-4 9 0c7 6 15 5 20-3 2-4 6-4 9-1l17 17c8 6 21 5 25 15l1 8z"/>
+    <path fill="#000" opacity=".12" d="M8 62C5 47 7 34 13 27q3-3 6-1c-3 11-1 24 5 36zM73 43c8 3 17 4 20 12l1 7H70c-2-8-1-14 3-19z"/>
+    <path fill="${plain?'#2aa9f5':'#fff'}" opacity="${plain?1:.9}" d="M36 62l9-22 12-6 7 7-8 21z"/>
+    <path fill="none" stroke="${plain?'#c9cad3':'#fff'}" stroke-width="3" stroke-linecap="round" d="M47 31l6-5M53 37l6-5"/>
+    <path fill="#fff" stroke="#00000024" stroke-width="1.500" d="M7 61h87q3 0 3 5 0 9-9 9H15q-9 0-9-9 0-5 1-5z"/><path stroke="#00000024" stroke-width="1.500" d="M8 68h88"/>`
+}
+export const garment=(piece,plain)=>`<svg viewBox="0 0 100 84" aria-hidden="true">${garments[piece](plain)}</svg>`
+/** One tail feather, tip up. */
+const vane='M20 2C32 5 39 24 37.500 50l-7 5 6 3C35 78 30 95 22.500 106h-5C10 96 5 82 3 64l7-6-7.500-2C1 27 8 5 20 2z'
+export const feather=`<svg viewBox="0 0 40 130" aria-hidden="true"><path class="edge" d="${vane}"/><path fill="currentColor" d="${vane}"/>
+  <path fill="#000" opacity=".17" d="M20 2C32 5 39 24 37.500 50l-7 5 6 3C35 78 30 95 22.500 106H20z"/><path fill="#fff" opacity=".28" d="M20 2C32 5 37 17 37.800 32 32 24 26 20 20 19 14 20 8 24 2.600 33 5 16 11 4 20 2z"/>
+  <path fill="none" stroke="#000" opacity=".16" stroke-width="1.600" stroke-linecap="round" d="M20 46 7 36M20 64 9 55M20 82 9 73M20 46l13-10M20 64l10-8M20 82l11-9"/>
+  <path fill="none" stroke="#fff" opacity=".75" stroke-width="2.200" stroke-linecap="round" d="M20 22v82"/><path fill="none" stroke="#efe6d2" stroke-width="3.400" stroke-linecap="round" d="M20 104v23"/></svg>`
 /** A hat, a pair of glasses or a backdrop by itself, for choosing. */
 export const alone=(part,id,n)=>part==='back'?`<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${backs[id]()}</svg>`
   :`<svg viewBox="${{bow:'92 6 96 84',hibiscus:'102 8 84 84',headphones:'4 0 192 148','party-hat':'20 -36 160 108','chef-hat':'20 -36 160 108'}[id]??(part==='head'?'14 -34 172 128':'16 36 168 116')}" aria-hidden="true">${(part==='head'?heads:eyes)[id]()}</svg>`

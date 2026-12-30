@@ -8,6 +8,7 @@
     "test": "bun test",
     "import:questions": "bun scripts/import-questions.ts",
     "db:questions": "bun scripts/db-questions.ts",
+    "db:stats": "bun scripts/question-report.ts",
     "check:draft": "bun scripts/library.ts --draft",
     "posters": "bun scripts/fetch-posters.ts",
     "review": "bun scripts/review.ts",

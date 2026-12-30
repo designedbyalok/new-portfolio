@@ -2,7 +2,6 @@
 // Built from ordinary elements, because iPhone Safari can't show view transitions behind its bars.
 const ease = 'cubic-bezier(.3,.9,.25,1)', still = matchMedia('(prefers-reduced-motion: reduce)')
 const root = document.querySelector('#root'), screenBox = document.querySelector('#backdrop') // empty: it is only here to be measured, as it reaches behind Safari's bars
-const landed = {}
 let finish
 
 /** Jumps to the end of a move that is still running, so a quick second press never lands on the wrong screen. */
@@ -30,13 +29,23 @@ function opened(key) {
 function layer(style,picture) {
   const el = document.createElement('div')
   el.className='zoom'; el.setAttribute('aria-hidden','true'); el.setAttribute('style',style)
-  el.innerHTML='<i class="zoomPage"></i><i class="zoomColour"></i>'
+  el.innerHTML='<i class="zoomPage"></i><i class="zoomColour"></i><i class="zoomColour zoomCrop"></i>'
   const copy = picture?.cloneNode(true)
-  if(copy) { copy.classList.add('zoomPicture'); copy.style.objectPosition=getComputedStyle(picture).objectPosition; el.append(copy) }
+  if(copy) { copy.classList.add('zoomPicture'); copy.style.objectPosition=getComputedStyle(picture).objectPosition; el.lastChild.append(copy) }
   document.body.append(el)
-  const [sheet,colour]=el.children
+  const [sheet,colour,crop]=el.children
   Object.assign(sheet.style,frame(rect(screenBox)))
-  return {el,sheet,colour,copy}
+  return {el,sheet,colour,crop,copy}
+}
+/** A frame for a picture inside the crop. Both move with the same easing, so the picture still flies straight to its place. */
+const within = (r,box,radius) => ({left:r.left-box.left+'px',top:r.top-box.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:radius})
+/** A still copy of the screen, to lie over the new one. It keeps its id, and so its styles. It comes later in the page, so nothing finds it by mistake. */
+function photograph() {
+  const old = getComputedStyle(root), page = getComputedStyle(document.documentElement), copy = root.cloneNode(true)
+  Object.assign(copy.style,{padding:old.padding,overflow:old.overflow,margin:0,inset:'auto',...frame(rect(root),'0px')})
+  for(const name of ['--bg1','--ink']) copy.style.setProperty(name,page.getPropertyValue(name))
+  copy.classList.add('ghost'); copy.inert = true; copy.setAttribute('aria-hidden','true')
+  return copy
 }
 const play = (el,frames,duration,options) => el.animate(frames,{duration,easing:ease,fill:'both',...options})
 const radiusOf = picture => picture?.closest('.poster')?round(picture.closest('.cover')):'0px'
@@ -52,52 +61,53 @@ export function zoom(key,inward,change) {
   change()
   const to = card(key)
   if(!to) return
-  const topic = key.startsWith('topic:'), {el,sheet,colour,copy} = layer(to.style,to.picture)
-  const moves = [play(colour,[frame(from.colour,'0px'),frame(rect(to.box),round(to.box))],360),play(colour,[{opacity:1},{opacity:0}],110,{delay:320,easing:'linear'})]
+  const topic = key.startsWith('topic:'), {el,sheet,colour,crop,copy} = layer(to.style,to.picture), box = rect(to.box), shrink = [frame(from.colour,'0px'),frame(box,round(to.box))]
+  const moves = [play(colour,shrink,360),play(crop,shrink,360),...[colour,crop].map(part=>play(part,[{opacity:1},{opacity:0}],110,{delay:320,easing:'linear'}))]
   if(topic) sheet.remove(); else moves.push(play(sheet,[{opacity:1},{opacity:0}],260))
   if(copy) {
-    if(picture) moves.push(play(copy,[frame(picture.at,picture.radius),frame(rect(to.picture),radiusOf(to.picture))],360))
-    to.picture.style.visibility='hidden'
+    if(picture) moves.push(play(copy,[within(picture.at,from.colour,picture.radius),within(rect(to.picture),box,radiusOf(to.picture))],360))
+    // The real picture is back just before its copy fades, so the tab bar never seems to jump in front of it.
+    moves.push(play(to.picture,[{opacity:0},{opacity:0,offset:.99},{opacity:1}],315,{easing:'linear'}))
   }
   // Drawing the screen underneath takes a moment on a phone. Wait for it, or the start of the move is never seen.
   for(const move of moves) move.pause()
   requestAnimationFrame(()=>requestAnimationFrame(()=>{ if(finish===done) for(const move of moves) move.play() }))
-  const done = finish = () => { if(finish===done) finish=null; clearTimeout(timer); el.remove(); if(to.picture) to.picture.style.visibility='' }
+  const done = finish = () => { if(finish===done) finish=null; clearTimeout(timer); el.remove(); for(const move of moves) move.cancel() }
   const timer = setTimeout(done,520)
 }
 
+/** The new screen is drawn first, under a still copy of the old one, so the card grows to exactly where it lands. */
 function zoomIn(key,change) {
   const from = card(key)
   if(!from) return change()
-  const topic = key.startsWith('topic:'), {el,sheet,colour,copy} = layer(from.style,from.picture), whole = rect(screenBox)
-  const kind = (topic?'topic':'category')+(from.picture?.matches('img')?' photo':'')+innerWidth+'x'+innerHeight
-  // Where the picture will land: where the last one did, or a close guess that the second half of the move corrects.
-  const photo = from.picture?.closest('.poster'), side = photo?Math.min(220,innerHeight*.3):Math.min(270,innerHeight*.32)
-  const guess = landed[kind] ?? {colour:topic?whole:{...whole,height:184-whole.top},picture:topic?{left:(innerWidth-side)/2,top:innerHeight*.16,width:side,height:photo?side*1.5:side}:{left:innerWidth-180,top:14,width:204,height:204}}
-  if(topic) sheet.remove(); else play(sheet,[{opacity:0},{opacity:1}],240)
-  play(colour,[frame(rect(from.box),round(from.box)),frame(guess.colour,'0px')],280)
-  const flight = copy && play(copy,[frame(rect(from.picture),radiusOf(from.picture)),frame(guess.picture,from.picture.closest('.poster')?'28px':'0px')],280)
-  if(copy) from.picture.style.visibility='hidden'
-  let shown = false
-  const arrive = () => {
-    if(shown) return
-    shown = true
-    if(from.picture) from.picture.style.visibility=''
-    change()
-    sheet.remove(); colour.remove()
-    const to = opened(key)
-    if(!to?.picture || !copy) return done()
-    landed[kind]={colour:to.colour,picture:rect(to.picture)}
-    for(const part of root.querySelectorAll('.deed,.corner,.catBody,.catHead h1')) part.animate([{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:240,easing:'ease-out'})
-    to.picture.style.visibility='hidden'
-    const here = rect(copy)
-    flight.cancel()
-    play(copy,[frame(here,radiusOf(to.picture)),frame(rect(to.picture),radiusOf(to.picture))],140)
-    timer = setTimeout(done,150)
+  const box = rect(from.box), corner = round(from.box), at = from.picture && rect(from.picture), radius = radiusOf(from.picture)
+  const topic = key.startsWith('topic:'), {el,sheet,colour,crop,copy} = layer(from.style,from.picture)
+  // The card has left its place, so the copy shows a gap there.
+  from.box.style.visibility = 'hidden'
+  const ghost = photograph(), top = root.scrollTop
+  from.box.style.visibility = ''
+  change()
+  const to = opened(key)
+  if(!to) return el.remove()
+  document.body.insertBefore(ghost,el)
+  ghost.scrollTop = top
+  const time = 360, grow = [frame(box,corner),frame(to.colour,'0px')]
+  const moves = [play(colour,grow,time),play(crop,grow,time)]
+  if(topic) sheet.remove(); else moves.push(play(sheet,[{opacity:0},{opacity:1}],240))
+  if(copy && to.picture) {
+    moves.push(play(copy,[within(at,box,radius),within(rect(to.picture),to.colour,radiusOf(to.picture))],time))
+    to.picture.style.visibility = 'hidden'
   }
-  const done = () => { if(finish===end) finish=null; clearTimeout(timer); el.remove(); const now=opened(key)?.picture; if(now) now.style.visibility='' }
-  const end = finish = () => { clearTimeout(timer); arrive(); done() }
-  let timer = setTimeout(arrive,280)
+  // As when leaving: wait until the page underneath is on screen.
+  for(const move of moves) move.pause()
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ if(finish===done) for(const move of moves) move.play() }))
+  const done = finish = () => {
+    if(finish===done) finish=null
+    clearTimeout(timer); ghost.remove(); el.remove()
+    if(to.picture) to.picture.style.visibility = ''
+    for(const part of root.querySelectorAll('.deed,.corner,.catBody,.catHead h1')) part.animate([{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:240,easing:'ease-out'})
+  }
+  const timer = setTimeout(done,time+40)
 }
 
 /**
@@ -115,10 +125,7 @@ export function flow(key,inward,change) {
   const from = read(inward?small():large())
   if(!from || !seen(from.at)) return change()
 
-  const was = rect(root), top = root.scrollTop, old = getComputedStyle(root), page = getComputedStyle(document.documentElement)
-  const ghost = root.cloneNode(true)
-  Object.assign(ghost.style,{padding:old.padding,overflow:old.overflow,margin:0,inset:'auto'})
-  for(const name of ['--bg1','--ink']) ghost.style.setProperty(name,page.getPropertyValue(name))
+  const top = root.scrollTop, ghost = photograph()
   const copies = from.parts.map(p=>p.part.cloneNode(true)), portrait = face && inward && from.el.cloneNode(true)
   // What travels has already left its place.
   for(const part of ghost.querySelectorAll(`[data-fly],[data-from="${CSS.escape(key)}"].avatar,[data-hero="${CSS.escape(key)}"] .bust`)) part.style.visibility='hidden'
@@ -126,9 +133,6 @@ export function flow(key,inward,change) {
   const to = read(inward?large():small())
   if(!to || !seen(to.at)) return
 
-  // The copy keeps its id, and so its styles. It comes later in the page, so nothing finds it by mistake.
-  ghost.classList.add('ghost'); ghost.inert = true; ghost.setAttribute('aria-hidden','true')
-  Object.assign(ghost.style,frame(was,'0px'))
   const el = document.createElement('div')
   el.className='zoom'; el.setAttribute('aria-hidden','true')
   const colour = el.appendChild(document.createElement('i'))

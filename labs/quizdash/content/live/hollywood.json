@@ -19,169 +19,259 @@
     "https://en.wikipedia.org/wiki/Hollywood"
   ],
   "questions": [
-    [
-      "Which 1994 prison drama stars Tim Robbins and Morgan Freeman?",
-      "The Shawshank Redemption",
-      "The Green Mile",
-      "Cool Hand Luke",
-      "Escape from Alcatraz"
-    ],
-    [
-      "Who directed the 1993 blockbuster Jurassic Park?",
-      "Steven Spielberg",
-      "James Cameron",
-      "Ridley Scott",
-      "George Lucas"
-    ],
-    [
-      "Which 2010 sci-fi thriller follows dream thieves led by Cobb?",
-      "Inception",
-      "Interstellar",
-      "Tenet",
-      "Memento"
-    ],
-    [
-      "Which actress starred as Elle Woods in Legally Blonde?",
-      "Reese Witherspoon",
-      "Cameron Diaz",
-      "Kate Hudson",
-      "Jennifer Aniston"
-    ],
-    [
-      "Which 1999 sci-fi classic introduced bullet-time action?",
-      "The Matrix",
-      "Blade",
-      "Dark City",
-      "Minority Report"
-    ],
-    [
-      "Who played Tony Stark in the Marvel Cinematic Universe?",
-      "Robert Downey Jr.",
-      "Chris Evans",
-      "Chris Hemsworth",
-      "Mark Ruffalo"
-    ],
-    [
-      "Which studio produced Toy Story, the first all-CGI feature?",
-      "Pixar",
-      "DreamWorks",
-      "Illumination",
-      "Blue Sky"
-    ],
-    [
-      "Which 2023 film directed by Greta Gerwig starred Margot Robbie?",
-      "Barbie",
-      "Little Women",
-      "Lady Bird",
-      "Past Lives"
-    ],
-    [
-      "Who directed the 2023 historical drama Oppenheimer?",
-      "Christopher Nolan",
-      "Denis Villeneuve",
-      "Martin Scorsese",
-      "David Fincher"
-    ],
-    [
-      "Which actor played Jack Sparrow in Pirates of the Caribbean?",
-      "Johnny Depp",
-      "Orlando Bloom",
-      "Geoffrey Rush",
-      "Hugh Jackman"
-    ],
-    [
-      "Which 1994 film won Best Picture starring Tom Hanks?",
-      "Forrest Gump",
-      "Pulp Fiction",
-      "The Shawshank Redemption",
-      "Speed"
-    ],
-    [
-      "Which 2003 fantasy film won 11 Academy Awards?",
-      "The Return of the King",
-      "The Two Towers",
-      "The Fellowship of the Ring",
-      "Master and Commander"
-    ],
-    [
-      "Who played the Joker in The Dark Knight?",
-      "Heath Ledger",
-      "Joaquin Phoenix",
-      "Jack Nicholson",
-      "Jared Leto"
-    ],
-    [
-      "Which 1975 thriller by Spielberg launched the summer blockbuster?",
-      "Jaws",
-      "Close Encounters",
-      "Raiders of the Lost Ark",
-      "Duel"
-    ],
-    [
-      "Which actor starred as Ethan Hunt in Mission Impossible?",
-      "Tom Cruise",
-      "Brad Pitt",
-      "Matt Damon",
-      "Keanu Reeves"
-    ],
-    [
-      "Which 1990 comedy follows Kevin McCallister left behind at Christmas?",
-      "Home Alone",
-      "Elf",
-      "Mrs. Doubtfire",
-      "Big"
-    ],
-    [
-      "Which film introduced the fictional Wakanda nation on screen?",
-      "Black Panther",
-      "Avengers Assemble",
-      "Doctor Strange",
-      "Thor Ragnarok"
-    ],
-    [
-      "Who played Katniss Everdeen in The Hunger Games?",
-      "Jennifer Lawrence",
-      "Emma Stone",
-      "Shailene Woodley",
-      "Saoirse Ronan"
-    ],
-    [
-      "Which 1985 time-travel adventure starred Michael J. Fox?",
-      "Back to the Future",
-      "The Goonies",
-      "Ghostbusters",
-      "Ferris Bueller"
-    ],
-    [
-      "Which 2019 comic film starred Joaquin Phoenix as Arthur Fleck?",
-      "Joker",
-      "The Batman",
-      "Venom",
-      "Logan"
-    ],
-    [
-      "Which actor starred as Neo in The Matrix?",
-      "Keanu Reeves",
-      "Brad Pitt",
-      "Will Smith",
-      "Christian Bale"
-    ],
-    [
-      "Which 2008 Pixar film stars a lonely waste-collecting robot?",
-      "WALL-E",
-      "Up",
-      "Ratatouille",
-      "Soul"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Which 1994 prison drama stars Tim Robbins and Morgan Freeman?",
+      "options": [
+        "The Shawshank Redemption",
+        "The Green Mile",
+        "Cool Hand Luke",
+        "Escape from Alcatraz"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who directed the 1993 blockbuster Jurassic Park?",
+      "options": [
+        "Steven Spielberg",
+        "James Cameron",
+        "Ridley Scott",
+        "George Lucas"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 2010 sci-fi thriller follows dream thieves led by Cobb?",
+      "options": [
+        "Inception",
+        "Interstellar",
+        "Tenet",
+        "Memento"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which actress starred as Elle Woods in Legally Blonde?",
+      "options": [
+        "Reese Witherspoon",
+        "Cameron Diaz",
+        "Kate Hudson",
+        "Jennifer Aniston"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 1999 sci-fi classic introduced bullet-time action?",
+      "options": [
+        "The Matrix",
+        "Blade",
+        "Dark City",
+        "Minority Report"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who played Tony Stark in the Marvel Cinematic Universe?",
+      "options": [
+        "Robert Downey Jr.",
+        "Chris Evans",
+        "Chris Hemsworth",
+        "Mark Ruffalo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which studio produced Toy Story, the first all-CGI feature?",
+      "options": [
+        "Pixar",
+        "DreamWorks",
+        "Illumination",
+        "Blue Sky"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 2023 film directed by Greta Gerwig starred Margot Robbie?",
+      "options": [
+        "Barbie",
+        "Little Women",
+        "Lady Bird",
+        "Past Lives"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who directed the 2023 historical drama Oppenheimer?",
+      "options": [
+        "Christopher Nolan",
+        "Denis Villeneuve",
+        "Martin Scorsese",
+        "David Fincher"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which actor played Jack Sparrow in Pirates of the Caribbean?",
+      "options": [
+        "Johnny Depp",
+        "Orlando Bloom",
+        "Geoffrey Rush",
+        "Hugh Jackman"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 1994 film won Best Picture starring Tom Hanks?",
+      "options": [
+        "Forrest Gump",
+        "Pulp Fiction",
+        "The Shawshank Redemption",
+        "Speed"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 2003 fantasy film won 11 Academy Awards?",
+      "options": [
+        "The Return of the King",
+        "The Two Towers",
+        "The Fellowship of the Ring",
+        "Master and Commander"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who played the Joker in The Dark Knight?",
+      "options": [
+        "Heath Ledger",
+        "Joaquin Phoenix",
+        "Jack Nicholson",
+        "Jared Leto"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 1975 thriller by Spielberg launched the summer blockbuster?",
+      "options": [
+        "Jaws",
+        "Close Encounters",
+        "Raiders of the Lost Ark",
+        "Duel"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which actor starred as Ethan Hunt in Mission Impossible?",
+      "options": [
+        "Tom Cruise",
+        "Brad Pitt",
+        "Matt Damon",
+        "Keanu Reeves"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 1990 comedy follows Kevin McCallister left behind at Christmas?",
+      "options": [
+        "Home Alone",
+        "Elf",
+        "Mrs. Doubtfire",
+        "Big"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which film introduced the fictional Wakanda nation on screen?",
+      "options": [
+        "Black Panther",
+        "Avengers Assemble",
+        "Doctor Strange",
+        "Thor Ragnarok"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who played Katniss Everdeen in The Hunger Games?",
+      "options": [
+        "Jennifer Lawrence",
+        "Emma Stone",
+        "Shailene Woodley",
+        "Saoirse Ronan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 1985 time-travel adventure starred Michael J. Fox?",
+      "options": [
+        "Back to the Future",
+        "The Goonies",
+        "Ghostbusters",
+        "Ferris Bueller"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 2019 comic film starred Joaquin Phoenix as Arthur Fleck?",
+      "options": [
+        "Joker",
+        "The Batman",
+        "Venom",
+        "Logan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which actor starred as Neo in The Matrix?",
+      "options": [
+        "Keanu Reeves",
+        "Brad Pitt",
+        "Will Smith",
+        "Christian Bale"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which 2008 Pixar film stars a lonely waste-collecting robot?",
+      "options": [
+        "WALL-E",
+        "Up",
+        "Ratatouille",
+        "Soul"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "truefalse",
       "prompt": "Titanic won 11 Academy Awards including Best Picture.",
-      "answer": true
+      "answer": true,
+      "level": "easy"
     },
     {
       "kind": "truefalse",
       "prompt": "Avatar was directed by Steven Spielberg.",
-      "answer": false
+      "answer": false,
+      "level": "easy"
     },
     {
       "kind": "choice",

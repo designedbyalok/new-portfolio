@@ -30,286 +30,446 @@
     "https://github.com/uberspot/OpenTriviaQA/blob/dcc1cdf36c2985ed5c849d1f2265c5041ffcdfb9/categories/religion-faith"
   ],
   "questions": [
-    [
-      "Which city is the capital of Japan?",
-      "Tokyo",
-      "Brasília",
-      "Mexico City",
-      "Copenhagen"
-    ],
-    [
-      "Which country has Ottawa as its capital?",
-      "Canada",
-      "France",
-      "Australia",
-      "Iceland"
-    ],
-    [
-      "Which city is the capital of India?",
-      "New Delhi",
-      "Berlin",
-      "Wellington",
-      "Madrid"
-    ],
-    [
-      "Which country has Brasília as its capital?",
-      "Brazil",
-      "Italy",
-      "Sweden",
-      "Portugal"
-    ],
-    [
-      "Which city is the capital of France?",
-      "Paris",
-      "Mexico City",
-      "Oslo",
-      "Athens"
-    ],
-    [
-      "Which country has Berlin as its capital?",
-      "Germany",
-      "Australia",
-      "Finland",
-      "Türkiye"
-    ],
-    [
-      "Which city is the capital of Italy?",
-      "Rome",
-      "Wellington",
-      "Copenhagen",
-      "Buenos Aires"
-    ],
-    [
-      "Which country has Mexico City as its capital?",
-      "Mexico",
-      "Sweden",
-      "Iceland",
-      "Chile"
-    ],
-    [
-      "Which city is the capital of Australia?",
-      "Canberra",
-      "Oslo",
-      "Madrid",
-      "Montevideo"
-    ],
-    [
-      "Which country has Wellington as its capital?",
-      "New Zealand",
-      "Finland",
-      "Portugal",
-      "Jamaica"
-    ],
-    [
-      "Which city is the capital of Sweden?",
-      "Stockholm",
-      "Copenhagen",
-      "Athens",
-      "Washington, D.C."
-    ],
-    [
-      "Which country has Oslo as its capital?",
-      "Norway",
-      "Iceland",
-      "Türkiye",
-      "United Kingdom"
-    ],
-    [
-      "Which city is the capital of Finland?",
-      "Helsinki",
-      "Madrid",
-      "Buenos Aires",
-      "Seoul"
-    ],
-    [
-      "Which country has Copenhagen as its capital?",
-      "Denmark",
-      "Portugal",
-      "Chile",
-      "China"
-    ],
-    [
-      "Which city is the capital of Iceland?",
-      "Reykjavík",
-      "Athens",
-      "Montevideo",
-      "Hanoi"
-    ],
-    [
-      "Which country has Madrid as its capital?",
-      "Spain",
-      "Türkiye",
-      "Jamaica",
-      "Bangladesh"
-    ],
-    [
-      "Which city is the capital of Portugal?",
-      "Lisbon",
-      "Buenos Aires",
-      "Washington, D.C.",
-      "Islamabad"
-    ],
-    [
-      "Which country has Athens as its capital?",
-      "Greece",
-      "Chile",
-      "United Kingdom",
-      "Egypt"
-    ],
-    [
-      "Which city is the capital of Türkiye?",
-      "Ankara",
-      "Montevideo",
-      "Seoul",
-      "Abuja"
-    ],
-    [
-      "Which country has Buenos Aires as its capital?",
-      "Argentina",
-      "Jamaica",
-      "China",
-      "Kenya"
-    ],
-    [
-      "Which city is the capital of Chile?",
-      "Santiago",
-      "Washington, D.C.",
-      "Hanoi",
-      "Accra"
-    ],
-    [
-      "Which country has Montevideo as its capital?",
-      "Uruguay",
-      "United Kingdom",
-      "Bangladesh",
-      "Morocco"
-    ],
-    [
-      "Which city is the capital of Jamaica?",
-      "Kingston",
-      "Seoul",
-      "Islamabad",
-      "Singapore"
-    ],
-    [
-      "Which country has Washington, D.C. as its capital?",
-      "United States",
-      "China",
-      "Egypt",
-      "Thailand"
-    ],
-    [
-      "Which city is the capital of the United Kingdom?",
-      "London",
-      "Hanoi",
-      "Abuja",
-      "Warsaw"
-    ],
-    [
-      "Which country has Seoul as its capital?",
-      "South Korea",
-      "Bangladesh",
-      "Kenya",
-      "Ireland"
-    ],
-    [
-      "Which city is the capital of China?",
-      "Beijing",
-      "Islamabad",
-      "Accra",
-      "Kyiv"
-    ],
-    [
-      "Which country has Hanoi as its capital?",
-      "Vietnam",
-      "Egypt",
-      "Morocco",
-      "Japan"
-    ],
-    [
-      "Which city is the capital of Bangladesh?",
-      "Dhaka",
-      "Abuja",
-      "Singapore",
-      "Ottawa"
-    ],
-    [
-      "Which country has Islamabad as its capital?",
-      "Pakistan",
-      "Kenya",
-      "Thailand",
-      "India"
-    ],
-    [
-      "Which city is the capital of Egypt?",
-      "Cairo",
-      "Accra",
-      "Warsaw",
-      "Brasília"
-    ],
-    [
-      "Which country has Abuja as its capital?",
-      "Nigeria",
-      "Morocco",
-      "Ireland",
-      "France"
-    ],
-    [
-      "Which city is the capital of Kenya?",
-      "Nairobi",
-      "Singapore",
-      "Kyiv",
-      "Berlin"
-    ],
-    [
-      "Which country has Accra as its capital?",
-      "Ghana",
-      "Thailand",
-      "Japan",
-      "Italy"
-    ],
-    [
-      "Which city is the capital of Morocco?",
-      "Rabat",
-      "Warsaw",
-      "Ottawa",
-      "Mexico City"
-    ],
-    [
-      "Which country has Singapore as its capital?",
-      "Singapore",
-      "Ireland",
-      "India",
-      "Australia"
-    ],
-    [
-      "Which city is the capital of Thailand?",
-      "Bangkok",
-      "Kyiv",
-      "Brasília",
-      "Wellington"
-    ],
-    [
-      "Which country has Warsaw as its capital?",
-      "Poland",
-      "Japan",
-      "France",
-      "Sweden"
-    ],
-    [
-      "Which city is the capital of Ireland?",
-      "Dublin",
-      "Ottawa",
-      "Berlin",
-      "Oslo"
-    ],
-    [
-      "Which country has Kyiv as its capital?",
-      "Ukraine",
-      "India",
-      "Italy",
-      "Finland"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Which city is the capital of Japan?",
+      "options": [
+        "Tokyo",
+        "Brasília",
+        "Mexico City",
+        "Copenhagen"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country has Ottawa as its capital?",
+      "options": [
+        "Canada",
+        "France",
+        "Australia",
+        "Iceland"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which city is the capital of India?",
+      "options": [
+        "New Delhi",
+        "Berlin",
+        "Wellington",
+        "Madrid"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country has Brasília as its capital?",
+      "options": [
+        "Brazil",
+        "Italy",
+        "Sweden",
+        "Portugal"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which city is the capital of France?",
+      "options": [
+        "Paris",
+        "Mexico City",
+        "Oslo",
+        "Athens"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country has Berlin as its capital?",
+      "options": [
+        "Germany",
+        "Australia",
+        "Finland",
+        "Türkiye"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which city is the capital of Italy?",
+      "options": [
+        "Rome",
+        "Wellington",
+        "Copenhagen",
+        "Buenos Aires"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country has Mexico City as its capital?",
+      "options": [
+        "Mexico",
+        "Sweden",
+        "Iceland",
+        "Chile"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which city is the capital of Australia?",
+      "options": [
+        "Canberra",
+        "Oslo",
+        "Madrid",
+        "Montevideo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country has Wellington as its capital?",
+      "options": [
+        "New Zealand",
+        "Finland",
+        "Portugal",
+        "Jamaica"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which city is the capital of Sweden?",
+      "options": [
+        "Stockholm",
+        "Copenhagen",
+        "Athens",
+        "Washington, D.C."
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country has Oslo as its capital?",
+      "options": [
+        "Norway",
+        "Iceland",
+        "Türkiye",
+        "United Kingdom"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which city is the capital of Finland?",
+      "options": [
+        "Helsinki",
+        "Madrid",
+        "Buenos Aires",
+        "Seoul"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country has Copenhagen as its capital?",
+      "options": [
+        "Denmark",
+        "Portugal",
+        "Chile",
+        "China"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which city is the capital of Iceland?",
+      "options": [
+        "Reykjavík",
+        "Athens",
+        "Montevideo",
+        "Hanoi"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country has Madrid as its capital?",
+      "options": [
+        "Spain",
+        "Türkiye",
+        "Jamaica",
+        "Bangladesh"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which city is the capital of Portugal?",
+      "options": [
+        "Lisbon",
+        "Buenos Aires",
+        "Washington, D.C.",
+        "Islamabad"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country has Athens as its capital?",
+      "options": [
+        "Greece",
+        "Chile",
+        "United Kingdom",
+        "Egypt"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which city is the capital of Türkiye?",
+      "options": [
+        "Ankara",
+        "Montevideo",
+        "Seoul",
+        "Abuja"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country has Buenos Aires as its capital?",
+      "options": [
+        "Argentina",
+        "Jamaica",
+        "China",
+        "Kenya"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which city is the capital of Chile?",
+      "options": [
+        "Santiago",
+        "Washington, D.C.",
+        "Hanoi",
+        "Accra"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country has Montevideo as its capital?",
+      "options": [
+        "Uruguay",
+        "United Kingdom",
+        "Bangladesh",
+        "Morocco"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which city is the capital of Jamaica?",
+      "options": [
+        "Kingston",
+        "Seoul",
+        "Islamabad",
+        "Singapore"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country has Washington, D.C. as its capital?",
+      "options": [
+        "United States",
+        "China",
+        "Egypt",
+        "Thailand"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which city is the capital of the United Kingdom?",
+      "options": [
+        "London",
+        "Hanoi",
+        "Abuja",
+        "Warsaw"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country has Seoul as its capital?",
+      "options": [
+        "South Korea",
+        "Bangladesh",
+        "Kenya",
+        "Ireland"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which city is the capital of China?",
+      "options": [
+        "Beijing",
+        "Islamabad",
+        "Accra",
+        "Kyiv"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country has Hanoi as its capital?",
+      "options": [
+        "Vietnam",
+        "Egypt",
+        "Morocco",
+        "Japan"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which city is the capital of Bangladesh?",
+      "options": [
+        "Dhaka",
+        "Abuja",
+        "Singapore",
+        "Ottawa"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country has Islamabad as its capital?",
+      "options": [
+        "Pakistan",
+        "Kenya",
+        "Thailand",
+        "India"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which city is the capital of Egypt?",
+      "options": [
+        "Cairo",
+        "Accra",
+        "Warsaw",
+        "Brasília"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country has Abuja as its capital?",
+      "options": [
+        "Nigeria",
+        "Morocco",
+        "Ireland",
+        "France"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which city is the capital of Kenya?",
+      "options": [
+        "Nairobi",
+        "Singapore",
+        "Kyiv",
+        "Berlin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country has Accra as its capital?",
+      "options": [
+        "Ghana",
+        "Thailand",
+        "Japan",
+        "Italy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which city is the capital of Morocco?",
+      "options": [
+        "Rabat",
+        "Warsaw",
+        "Ottawa",
+        "Mexico City"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country has Singapore as its capital?",
+      "options": [
+        "Singapore",
+        "Ireland",
+        "India",
+        "Australia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which city is the capital of Thailand?",
+      "options": [
+        "Bangkok",
+        "Kyiv",
+        "Brasília",
+        "Wellington"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country has Warsaw as its capital?",
+      "options": [
+        "Poland",
+        "Japan",
+        "France",
+        "Sweden"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which city is the capital of Ireland?",
+      "options": [
+        "Dublin",
+        "Ottawa",
+        "Berlin",
+        "Oslo"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which country has Kyiv as its capital?",
+      "options": [
+        "Ukraine",
+        "India",
+        "Italy",
+        "Finland"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "order",
       "prompt": "Order these capitals from north to south",
@@ -322,429 +482,665 @@
       "labels": [
         "Northmost",
         "Southmost"
-      ]
+      ],
+      "level": "easy"
     },
     {
       "kind": "truefalse",
       "prompt": "Sydney is the capital of Australia.",
-      "answer": false
+      "answer": false,
+      "level": "easy"
     },
-    [
-      "What is the capital of Scotland?",
-      "Edinburgh",
-      "Glasgow",
-      "Dundee",
-      "London"
-    ],
-    [
-      "What is the capital of the American state of Arizona?",
-      "Phoenix",
-      "Montgomery",
-      "Tallahassee",
-      "Raleigh"
-    ],
-    [
-      "What is the capital of the US State of New York?",
-      "Albany",
-      "Buffalo",
-      "New York",
-      "Rochester"
-    ],
-    [
-      "What is the capital city of the U.S. state of Texas?",
-      "Austin",
-      "Dallas",
-      "Houston",
-      "San Antonio"
-    ],
-    [
-      "What is the capital of Senegal?",
-      "Dakar",
-      "Nouakchott",
-      "Conakry",
-      "Monrovia"
-    ],
-    [
-      "What is the capital of Nevada?",
-      "Carson City",
-      "Las Vegas",
-      "Henderson",
-      "Reno"
-    ],
-    [
-      "What is the capital of Lithuania?",
-      "Vilnius",
-      "Tallinn",
-      "Helsinki",
-      "Riga"
-    ],
-    [
-      "What is the capital of Seychelles?",
-      "Victoria",
-      "Luanda",
-      "N'Djamena",
-      "Tripoli"
-    ],
-    [
-      "What is the capital city of Slovenia?",
-      "Ljubljana",
-      "Maribor",
-      "Velenje",
-      "Trbovlje"
-    ],
-    [
-      "What is the capital of Slovakia?",
-      "Bratislava",
-      "Sofia",
-      "Ljubljana",
-      "Sarajevo"
-    ],
-    [
-      "What is the capital of Greenland?",
-      "Nuuk",
-      "Sisimiut",
-      "Narsaq",
-      "Maniitsoq"
-    ],
-    [
-      "What is the capital of Estonia?",
-      "Tallinn",
-      "Helsinki",
-      "Tartu",
-      "Riga"
-    ],
-    [
-      "What is the capital of Belarus?",
-      "Minsk",
-      "Warsaw",
-      "Kiev",
-      "Vilnius"
-    ],
-    [
-      "What is the capital city of Bermuda?",
-      "Hamilton",
-      "Santo Dominigo",
-      "San Juan",
-      "Havana"
-    ],
-    [
-      "What is the capital of Mauritius?",
-      "Port Louis",
-      "Port Moresby",
-      "Port Vila",
-      "Port-au-Prince"
-    ],
-    [
-      "What is the capital of the Canadian province of Alberta?",
-      "Edmonton",
-      "Banff",
-      "Calgary",
-      "Red Deer"
-    ],
-    [
-      "What is the capital city of the U.S. state of Montana?",
-      "Helena",
-      "Bismarck",
-      "Saint Paul",
-      "Billings"
-    ],
-    [
-      "What is the capital of New Jersey?",
-      "Trenton",
-      "Newark",
-      "Hoboken",
-      "Jersey City"
-    ],
-    [
-      "What is the capital of Vermont?",
-      "Montpelier",
-      "St. Albans",
-      "Bennington",
-      "Newport"
-    ],
-    [
-      "What is the capital of Michigan?",
-      "Lansing",
-      "Flint",
-      "Detroit",
-      "Grand Rapids"
-    ],
-    [
-      "What is the capital of the Dominican Republic?",
-      "Santo Domingo",
-      "San Juan",
-      "Santiago",
-      "Samana"
-    ],
-    [
-      "What is the capital of Belgium?",
-      "Brussels",
-      "Amsterdam",
-      "Luxemburg",
-      "Stockholm"
-    ],
-    [
-      "What is the capital of Uganda?",
-      "Kampala",
-      "Kinshasa",
-      "Kigali",
-      "Khartoum"
-    ],
-    [
-      "What is the capital city of Mozambique?",
-      "Maputo",
-      "Beira",
-      "Matola",
-      "Nampula"
-    ],
-    [
-      "What is the capital city of Switzerland?",
-      "Bern",
-      "Bonn",
-      "Berlin",
-      "Zurich"
-    ],
-    [
-      "What is the capital of Israel?",
-      "Jerusalem",
-      "Tel Aviv",
-      "Kabul",
-      "Islamabad"
-    ],
-    [
-      "What is the capital of Burkina Faso?",
-      "Ouagadougou",
-      "NDjamena",
-      "Moroni",
-      "Praia"
-    ],
-    [
-      "What is the capital city of the country of Papua New Guinea?",
-      "Port Moresby",
-      "Madang",
-      "Wau",
-      "Lae"
-    ],
-    [
-      "What is the capital of Mauritania?",
-      "Nouakchott",
-      "Nouakshit",
-      "Novashot",
-      "Neoshig"
-    ],
-    [
-      "What is the capital of the island African country Cape Verde?",
-      "Praia",
-      "Beira",
-      "Porto Nuovo",
-      "Oslo"
-    ],
-    [
-      "What is the capital of the state of California?",
-      "Sacramento",
-      "Benicia",
-      "San Francisco",
-      "Los Angeles"
-    ],
-    [
-      "What is the capital of Romania?",
-      "Bucuresti",
-      "Belgrade",
-      "Budapest",
-      "Bratislava"
-    ],
-    [
-      "What is the capital of South Dakota?",
-      "Pierre",
-      "linux",
-      "Alberquerque",
-      "Rushmore"
-    ],
-    [
-      "What is the capital of the Netherlands?",
-      "Amsterdam",
-      "Bucharest",
-      "Berlin",
-      "Hungary"
-    ],
-    [
-      "What is the capital city of Algeria?",
-      "Algiers",
-      "Tripoli",
-      "Bamako",
-      "Niamey"
-    ],
-    [
-      "What is the capital of Afghanistan?",
-      "Kabul",
-      "Tirana",
-      "Dushanbe",
-      "Tashkent"
-    ],
-    [
-      "What is the capital of Swaziland?",
-      "Mbabane",
-      "Juba",
-      "Banjul",
-      "Dodoma"
-    ],
-    [
-      "What is the capital of New Hampshire?",
-      "Concord",
-      "Exeter",
-      "Dover",
-      "Manchester"
-    ],
-    [
-      "What is the capital of Micronesia?",
-      "Palikir",
-      "Saipan",
-      "Tahiti",
-      "Delap-Uliga-Djarrit"
-    ],
-    [
-      "What is the capital of the Philippines?",
-      "Manila",
-      "Quezon City",
-      "Cebu City",
-      "Davao City"
-    ],
-    [
-      "What is the capital of the U.S. state in which the largest city is Omaha?",
-      "Lincoln",
-      "Jackson",
-      "Salem",
-      "Nashville"
-    ],
-    [
-      "What is the capital of Ohio?",
-      "Columbus",
-      "Cleveland",
-      "Chillicothe",
-      "Cincinnati"
-    ],
-    [
-      "The capital of Mongolia is this city.",
-      "Ulaanbaatar",
-      "Davao",
-      "Islamabad",
-      "Quezon"
-    ],
-    [
-      "This Chinese city, the capital of Hubei province, lies at the confluence of the Yangtze River and Han River.",
-      "Wuhan",
-      "Xia Jong",
-      "Fujian",
-      "Shanghai"
-    ],
-    [
-      "Which of these cities is not a capital of a country in the European Union?",
-      "Zurich",
-      "Warsaw",
-      "Copenhagen",
-      "Lisbon"
-    ],
-    [
-      "This is the 3rd largest city in Germany and the capital of its largest state, Bavaria.",
-      "Munich",
-      "Hamburg",
-      "Nuremberg",
-      "Berlin"
-    ],
-    [
-      "By what name did Marco Polo call the capital of China, present-day Beijing?",
-      "Cambaluc",
-      "Canton",
-      "Peijing",
-      "Nahnjing"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of Scotland?",
+      "options": [
+        "Edinburgh",
+        "Glasgow",
+        "Dundee",
+        "London"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of the American state of Arizona?",
+      "options": [
+        "Phoenix",
+        "Montgomery",
+        "Tallahassee",
+        "Raleigh"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of the US State of New York?",
+      "options": [
+        "Albany",
+        "Buffalo",
+        "New York",
+        "Rochester"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital city of the U.S. state of Texas?",
+      "options": [
+        "Austin",
+        "Dallas",
+        "Houston",
+        "San Antonio"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of Senegal?",
+      "options": [
+        "Dakar",
+        "Nouakchott",
+        "Conakry",
+        "Monrovia"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of Nevada?",
+      "options": [
+        "Carson City",
+        "Las Vegas",
+        "Henderson",
+        "Reno"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of Lithuania?",
+      "options": [
+        "Vilnius",
+        "Tallinn",
+        "Helsinki",
+        "Riga"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of Seychelles?",
+      "options": [
+        "Victoria",
+        "Luanda",
+        "N'Djamena",
+        "Tripoli"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital city of Slovenia?",
+      "options": [
+        "Ljubljana",
+        "Maribor",
+        "Velenje",
+        "Trbovlje"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of Slovakia?",
+      "options": [
+        "Bratislava",
+        "Sofia",
+        "Ljubljana",
+        "Sarajevo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of Greenland?",
+      "options": [
+        "Nuuk",
+        "Sisimiut",
+        "Narsaq",
+        "Maniitsoq"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of Estonia?",
+      "options": [
+        "Tallinn",
+        "Helsinki",
+        "Tartu",
+        "Riga"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of Belarus?",
+      "options": [
+        "Minsk",
+        "Warsaw",
+        "Kiev",
+        "Vilnius"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital city of Bermuda?",
+      "options": [
+        "Hamilton",
+        "Santo Dominigo",
+        "San Juan",
+        "Havana"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of Mauritius?",
+      "options": [
+        "Port Louis",
+        "Port Moresby",
+        "Port Vila",
+        "Port-au-Prince"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of the Canadian province of Alberta?",
+      "options": [
+        "Edmonton",
+        "Banff",
+        "Calgary",
+        "Red Deer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital city of the U.S. state of Montana?",
+      "options": [
+        "Helena",
+        "Bismarck",
+        "Saint Paul",
+        "Billings"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of New Jersey?",
+      "options": [
+        "Trenton",
+        "Newark",
+        "Hoboken",
+        "Jersey City"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of Vermont?",
+      "options": [
+        "Montpelier",
+        "St. Albans",
+        "Bennington",
+        "Newport"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of Michigan?",
+      "options": [
+        "Lansing",
+        "Flint",
+        "Detroit",
+        "Grand Rapids"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of the Dominican Republic?",
+      "options": [
+        "Santo Domingo",
+        "San Juan",
+        "Santiago",
+        "Samana"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of Belgium?",
+      "options": [
+        "Brussels",
+        "Amsterdam",
+        "Luxemburg",
+        "Stockholm"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of Uganda?",
+      "options": [
+        "Kampala",
+        "Kinshasa",
+        "Kigali",
+        "Khartoum"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital city of Mozambique?",
+      "options": [
+        "Maputo",
+        "Beira",
+        "Matola",
+        "Nampula"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital city of Switzerland?",
+      "options": [
+        "Bern",
+        "Bonn",
+        "Berlin",
+        "Zurich"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of Israel?",
+      "options": [
+        "Jerusalem",
+        "Tel Aviv",
+        "Kabul",
+        "Islamabad"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of Burkina Faso?",
+      "options": [
+        "Ouagadougou",
+        "NDjamena",
+        "Moroni",
+        "Praia"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital city of the country of Papua New Guinea?",
+      "options": [
+        "Port Moresby",
+        "Madang",
+        "Wau",
+        "Lae"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of Mauritania?",
+      "options": [
+        "Nouakchott",
+        "Nouakshit",
+        "Novashot",
+        "Neoshig"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of the island African country Cape Verde?",
+      "options": [
+        "Praia",
+        "Beira",
+        "Porto Nuovo",
+        "Oslo"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of the state of California?",
+      "options": [
+        "Sacramento",
+        "Benicia",
+        "San Francisco",
+        "Los Angeles"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of Romania?",
+      "options": [
+        "Bucuresti",
+        "Belgrade",
+        "Budapest",
+        "Bratislava"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of South Dakota?",
+      "options": [
+        "Pierre",
+        "linux",
+        "Alberquerque",
+        "Rushmore"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of the Netherlands?",
+      "options": [
+        "Amsterdam",
+        "Bucharest",
+        "Berlin",
+        "Hungary"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital city of Algeria?",
+      "options": [
+        "Algiers",
+        "Tripoli",
+        "Bamako",
+        "Niamey"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of Afghanistan?",
+      "options": [
+        "Kabul",
+        "Tirana",
+        "Dushanbe",
+        "Tashkent"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of Swaziland?",
+      "options": [
+        "Mbabane",
+        "Juba",
+        "Banjul",
+        "Dodoma"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of New Hampshire?",
+      "options": [
+        "Concord",
+        "Exeter",
+        "Dover",
+        "Manchester"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of Micronesia?",
+      "options": [
+        "Palikir",
+        "Saipan",
+        "Tahiti",
+        "Delap-Uliga-Djarrit"
+      ],
+      "level": "hard"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of the Philippines?",
+      "options": [
+        "Manila",
+        "Quezon City",
+        "Cebu City",
+        "Davao City"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of the U.S. state in which the largest city is Omaha?",
+      "options": [
+        "Lincoln",
+        "Jackson",
+        "Salem",
+        "Nashville"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of Ohio?",
+      "options": [
+        "Columbus",
+        "Cleveland",
+        "Chillicothe",
+        "Cincinnati"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "The capital of Mongolia is this city.",
+      "options": [
+        "Ulaanbaatar",
+        "Davao",
+        "Islamabad",
+        "Quezon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "This Chinese city, the capital of Hubei province, lies at the confluence of the Yangtze River and Han River.",
+      "options": [
+        "Wuhan",
+        "Xia Jong",
+        "Fujian",
+        "Shanghai"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which of these cities is not a capital of a country in the European Union?",
+      "options": [
+        "Zurich",
+        "Warsaw",
+        "Copenhagen",
+        "Lisbon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "This is the 3rd largest city in Germany and the capital of its largest state, Bavaria.",
+      "options": [
+        "Munich",
+        "Hamburg",
+        "Nuremberg",
+        "Berlin"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "By what name did Marco Polo call the capital of China, present-day Beijing?",
+      "options": [
+        "Cambaluc",
+        "Canton",
+        "Peijing",
+        "Nahnjing"
+      ],
+      "level": "medium"
+    },
     {
       "kind": "truefalse",
       "prompt": "Conakry is the capital of Turkey.",
-      "answer": false
+      "answer": false,
+      "level": "easy"
     },
-    [
-      "The largest gay and lesbian rights march took place in the capital of this country.",
-      "The US",
-      "The UK",
-      "Canada",
-      "France"
-    ],
-    [
-      "What is the capital city of Bahrain?",
-      "Manama",
-      "Niamey",
-      "Bahrain City",
-      "Muscat"
-    ],
-    [
-      "During the Cold War, which city was the capital of West Germany?",
-      "Bonn",
-      "Munich",
-      "West Berlin",
-      "Frankfurt"
-    ],
-    [
-      "What city is the capital of the European Union?",
-      "The EU has no official capital.",
-      "Brussels",
-      "Strasbourg",
-      "Luxembourg"
-    ],
-    [
-      "What city is the capital of the United Arab Emirates?",
-      "Abu Dhabi",
-      "Al Riyadh",
-      "Dauha",
-      "Dubai"
-    ],
-    [
-      "In January, 2010 a 7.0-magnitude earthquake devastated the capital of this country and caused the death of 230,000 people.",
-      "Haiti",
-      "Chile",
-      "Cuba",
-      "Jamaica"
-    ],
-    [
-      "What is the state capital of the U.S. state of Delaware?",
-      "Dover",
-      "Providence",
-      "Wilmington",
-      "Annapolis"
-    ],
-    [
-      "Which king of Israel captured Jerusalem and made it the capital of his kingdom?",
-      "David",
-      "Solomon",
-      "Saul",
-      "Josiah"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "The largest gay and lesbian rights march took place in the capital of this country.",
+      "options": [
+        "The US",
+        "The UK",
+        "Canada",
+        "France"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital city of Bahrain?",
+      "options": [
+        "Manama",
+        "Niamey",
+        "Bahrain City",
+        "Muscat"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "During the Cold War, which city was the capital of West Germany?",
+      "options": [
+        "Bonn",
+        "Munich",
+        "West Berlin",
+        "Frankfurt"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What city is the capital of the European Union?",
+      "options": [
+        "The EU has no official capital.",
+        "Brussels",
+        "Strasbourg",
+        "Luxembourg"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What city is the capital of the United Arab Emirates?",
+      "options": [
+        "Abu Dhabi",
+        "Al Riyadh",
+        "Dauha",
+        "Dubai"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In January, 2010 a 7.0-magnitude earthquake devastated the capital of this country and caused the death of 230,000 people.",
+      "options": [
+        "Haiti",
+        "Chile",
+        "Cuba",
+        "Jamaica"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the state capital of the U.S. state of Delaware?",
+      "options": [
+        "Dover",
+        "Providence",
+        "Wilmington",
+        "Annapolis"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which king of Israel captured Jerusalem and made it the capital of his kingdom?",
+      "options": [
+        "David",
+        "Solomon",
+        "Saul",
+        "Josiah"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "truefalse",
       "prompt": "Cheyenne has served as the state capital of Wyoming since Wyoming established its statehood in 1890.",
-      "answer": true
+      "answer": true,
+      "level": "medium"
     },
-    [
-      "Which state capital also served as a capital of the Confederate States of America?",
-      "Richmond",
-      "Harrisburg",
-      "Albany",
-      "Atlanta"
-    ],
-    [
-      "This city is the capital of Armenia.",
-      "Yerevan",
-      "Ararat",
-      "Tbilisi",
-      "Baku"
-    ],
-    [
-      "What city is called The capital of the Negev (desert)?",
-      "Beer Sheva",
-      "Netanya",
-      "Haifa",
-      "Jaffa"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Which state capital also served as a capital of the Confederate States of America?",
+      "options": [
+        "Richmond",
+        "Harrisburg",
+        "Albany",
+        "Atlanta"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "This city is the capital of Armenia.",
+      "options": [
+        "Yerevan",
+        "Ararat",
+        "Tbilisi",
+        "Baku"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What city is called The capital of the Negev (desert)?",
+      "options": [
+        "Beer Sheva",
+        "Netanya",
+        "Haifa",
+        "Jaffa"
+      ],
+      "level": "medium"
+    },
     {
       "kind": "choice",
       "prompt": "Ahmedabad is bigger and more famous, but which city is Gujarat's capital?",

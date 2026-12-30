@@ -22,146 +22,226 @@
     "https://en.wikipedia.org/wiki/List_of_Game_of_Thrones_characters"
   ],
   "questions": [
-    [
-      "Which house rules Winterfell at the start?",
-      "Stark",
-      "Arryn",
-      "Tyrell",
-      "Greyjoy"
-    ],
-    [
-      "Which animal appears on the Lannister sigil?",
-      "Lion",
-      "Wolf",
-      "Stag",
-      "Eagle"
-    ],
-    [
-      "What is the capital of the Seven Kingdoms?",
-      "King’s Landing",
-      "Oldtown",
-      "Braavos",
-      "Riverrun"
-    ],
-    [
-      "What is the name of Arya’s small sword?",
-      "Needle",
-      "Ice",
-      "Oathkeeper",
-      "Longclaw"
-    ],
-    [
-      "Who plays Tyrion Lannister?",
-      "Peter Dinklage",
-      "Sean Bean",
-      "Kit Harington",
-      "Charles Dance"
-    ],
-    [
-      "Which order guards the Wall?",
-      "Night’s Watch",
-      "Kingsguard",
-      "Golden Company",
-      "Second Sons"
-    ],
-    [
-      "What is the name of Jon Snow’s direwolf?",
-      "Ghost",
-      "Summer",
-      "Grey Wind",
-      "Shaggydog"
-    ],
-    [
-      "Which Stark child is the eldest daughter?",
-      "Sansa",
-      "Arya",
-      "Lyanna",
-      "Meera"
-    ],
-    [
-      "Who is king when the first episode begins?",
-      "Robert Baratheon",
-      "Joffrey Baratheon",
-      "Aerys Targaryen",
-      "Tommen Baratheon"
-    ],
-    [
-      "Where is the Iron Bank located?",
-      "Braavos",
-      "Pentos",
-      "Qarth",
-      "Meereen"
-    ],
-    [
-      "Which title is associated with Daenerys?",
-      "Mother of Dragons",
-      "Queen of Thorns",
-      "The Red Woman",
-      "Lady of the Vale"
-    ],
-    [
-      "What is the ancestral home of House Lannister?",
-      "Casterly Rock",
-      "Dragonstone",
-      "Highgarden",
-      "Storm’s End"
-    ],
-    [
-      "Which house has a golden rose as its sigil?",
-      "Tyrell",
-      "Martell",
-      "Stark",
-      "Tully"
-    ],
-    [
-      "Who is known as the Kingslayer?",
-      "Jaime Lannister",
-      "Sandor Clegane",
-      "Jorah Mormont",
-      "Bronn"
-    ],
-    [
-      "Which city is home to the Citadel of the maesters?",
-      "Oldtown",
-      "Winterfell",
-      "Sunspear",
-      "Harrenhal"
-    ],
-    [
-      "Which character is nicknamed Littlefinger?",
-      "Petyr Baelish",
-      "Varys",
-      "Renly Baratheon",
-      "Davos Seaworth"
-    ],
-    [
-      "What is the name of the great Stark sword carried by Ned?",
-      "Ice",
-      "Heartsbane",
-      "Dawn",
-      "Widow’s Wail"
-    ],
-    [
-      "Who teaches Arya swordplay in King’s Landing?",
-      "Syrio Forel",
-      "Jaqen H’ghar",
-      "Brienne of Tarth",
-      "Barristan Selmy"
-    ],
-    [
-      "Which sea separates Westeros from the west coast of Essos?",
-      "Narrow Sea",
-      "Sunset Sea",
-      "Jade Sea",
-      "Summer Sea"
-    ],
-    [
-      "Which house rules the Iron Islands at the start?",
-      "Greyjoy",
-      "Bolton",
-      "Mormont",
-      "Frey"
-    ],
+    {
+      "kind": "choice",
+      "prompt": "Which house rules Winterfell at the start?",
+      "options": [
+        "Stark",
+        "Arryn",
+        "Tyrell",
+        "Greyjoy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which animal appears on the Lannister sigil?",
+      "options": [
+        "Lion",
+        "Wolf",
+        "Stag",
+        "Eagle"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the capital of the Seven Kingdoms?",
+      "options": [
+        "King’s Landing",
+        "Oldtown",
+        "Braavos",
+        "Riverrun"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Arya’s small sword?",
+      "options": [
+        "Needle",
+        "Ice",
+        "Oathkeeper",
+        "Longclaw"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who plays Tyrion Lannister?",
+      "options": [
+        "Peter Dinklage",
+        "Sean Bean",
+        "Kit Harington",
+        "Charles Dance"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which order guards the Wall?",
+      "options": [
+        "Night’s Watch",
+        "Kingsguard",
+        "Golden Company",
+        "Second Sons"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of Jon Snow’s direwolf?",
+      "options": [
+        "Ghost",
+        "Summer",
+        "Grey Wind",
+        "Shaggydog"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which Stark child is the eldest daughter?",
+      "options": [
+        "Sansa",
+        "Arya",
+        "Lyanna",
+        "Meera"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who is king when the first episode begins?",
+      "options": [
+        "Robert Baratheon",
+        "Joffrey Baratheon",
+        "Aerys Targaryen",
+        "Tommen Baratheon"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Where is the Iron Bank located?",
+      "options": [
+        "Braavos",
+        "Pentos",
+        "Qarth",
+        "Meereen"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which title is associated with Daenerys?",
+      "options": [
+        "Mother of Dragons",
+        "Queen of Thorns",
+        "The Red Woman",
+        "Lady of the Vale"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the ancestral home of House Lannister?",
+      "options": [
+        "Casterly Rock",
+        "Dragonstone",
+        "Highgarden",
+        "Storm’s End"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which house has a golden rose as its sigil?",
+      "options": [
+        "Tyrell",
+        "Martell",
+        "Stark",
+        "Tully"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who is known as the Kingslayer?",
+      "options": [
+        "Jaime Lannister",
+        "Sandor Clegane",
+        "Jorah Mormont",
+        "Bronn"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which city is home to the Citadel of the maesters?",
+      "options": [
+        "Oldtown",
+        "Winterfell",
+        "Sunspear",
+        "Harrenhal"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which character is nicknamed Littlefinger?",
+      "options": [
+        "Petyr Baelish",
+        "Varys",
+        "Renly Baratheon",
+        "Davos Seaworth"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is the name of the great Stark sword carried by Ned?",
+      "options": [
+        "Ice",
+        "Heartsbane",
+        "Dawn",
+        "Widow’s Wail"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Who teaches Arya swordplay in King’s Landing?",
+      "options": [
+        "Syrio Forel",
+        "Jaqen H’ghar",
+        "Brienne of Tarth",
+        "Barristan Selmy"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which sea separates Westeros from the west coast of Essos?",
+      "options": [
+        "Narrow Sea",
+        "Sunset Sea",
+        "Jade Sea",
+        "Summer Sea"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which house rules the Iron Islands at the start?",
+      "options": [
+        "Greyjoy",
+        "Bolton",
+        "Mormont",
+        "Frey"
+      ],
+      "level": "easy"
+    },
     {
       "kind": "estimate",
       "prompt": "How many seasons does Game of Thrones have?",
@@ -169,12 +249,14 @@
       "min": 1,
       "max": 25,
       "step": 1,
-      "tolerance": 0
+      "tolerance": 0,
+      "level": "easy"
     },
     {
       "kind": "truefalse",
       "prompt": "Game of Thrones is based on books by George R. R. Martin.",
-      "answer": true
+      "answer": true,
+      "level": "easy"
     },
     {
       "kind": "choice",
