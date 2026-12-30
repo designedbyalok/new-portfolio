@@ -23,7 +23,7 @@ export const birdOn = s => inMatch(s)?null:s.view.name==='bird'?s.trying??s.prof
 /** Looking for a stranger: still in the colours of home. */
 export const meeting = s => !s.duel&&(s.game?s.game.mode==='random'&&s.game.phase==='waiting':!!s.connecting&&s.mode==='random')
 /** Finding a rival or counting down against one: the page is plain and the two birds bring the colour. */
-export const bouting = s => meeting(s)||!s.duel&&s.game?.phase==='ready'&&s.game.mode!=='party'
+export const bouting = s => meeting(s)||!s.duel&&s.game?.phase==='ready'&&!['party','solo'].includes(s.game.mode)
 /** The category whose colour fills the page, or nothing for the plain pages. */
 export function tint(s) {
   if(s.duel) {

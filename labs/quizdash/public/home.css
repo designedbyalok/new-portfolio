@@ -27,7 +27,7 @@ html:not(.e2e):is([data-tint],[data-view=topics]) #root{padding-block:0}
 [data-tint] :is(.go,.key,.quietly,.back,.nest,.dots button,.catTile):focus-visible{outline-color:var(--ink)}
 
 /* The bottom row on every screen. */
-.reach{display:grid;grid-template-columns:50px minmax(0,1fr) 50px;align-items:center;gap:10px;width:100%;min-height:50px} .reach .round{width:50px;height:50px} .reach .mid{display:grid;justify-items:center;min-width:0} .reach .mid>.pill{width:100%}
+.reach{display:grid;grid-template-columns:50px minmax(0,1fr) 50px;align-items:center;gap:10px;width:100%;min-height:50px} .reach.ended{grid-template-columns:minmax(0,1fr) 50px} .reach .round{width:50px;height:50px} .reach .mid{display:grid;justify-items:center;min-width:0} .reach .mid>.pill{width:100%}
 .arena>.reach{position:sticky;z-index:4;bottom:var(--pb);max-width:560px;margin:14px auto 0;flex:none}
 /* Close stays at the top right while the page moves under it. */
 .corner{position:sticky;z-index:5;top:calc(12px + var(--safe-t));height:0;width:100%;max-width:1040px;margin-inline:auto;display:flex;justify-content:flex-end;pointer-events:none} .corner.before{justify-content:space-between} .corner .round{flex:none;width:46px;height:46px;pointer-events:auto}
@@ -234,7 +234,7 @@ html.e2e :is(.page,.me)>.reach::before{content:none}
 [data-scheme=light]:not([data-scene]) .options:not([data-held])::before{background:#fff}
 
 /* ---------- Rankings ---------- */
-.rankHead,html.e2e .rankHead{height:auto} .rankHead .column{height:auto;padding-top:calc(16px + var(--safe-t))} html.e2e .rankHead .column{padding-top:16px} .rankHead h1{position:static;padding-right:60px;font-size:40px}
+.rankHead,html.e2e .rankHead{height:auto} .rankHead .column{height:auto;padding-top:calc(16px + var(--safe-t))} html.e2e .rankHead .column{padding-top:16px} .rankHead h1{position:static;margin-top:58px;font-size:40px}
 .picks{display:flex;gap:8px;margin:18px 0 22px} .rankPage .pick{min-width:0;height:44px;padding:0 13px;gap:5px;background:#fff;color:#15141a;border-radius:calc(15px*var(--smooth));corner-shape:var(--corner);font-size:15px;font-weight:700;letter-spacing:-.02em;box-shadow:none;align-self:auto} .rankPage .pick>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .rankPage .pick svg{flex:none;opacity:.55} .rankPage .pick:focus-visible{outline-color:var(--ink)} .rankPage .pick:active{scale:.96}
 .podium{display:grid;grid-template-columns:1fr 1.12fr 1fr;align-items:end;gap:8px;max-width:520px;margin:0 auto;padding:0;list-style:none;text-align:center} .podium .step1{order:2} .podium .step2{order:1} .podium .step3{order:3}
 .podium li{min-width:0} .podium .who{display:grid;justify-items:center;width:100%;min-width:0;padding:0 2px 12px;background:none;color:inherit;border-radius:20px} .podium .avatar,.podium .open i{width:72px;height:72px;border:4px solid #fff;border-radius:50%} .podium .step1 .avatar,.podium .step1 .open i{width:98px;height:98px}
@@ -449,3 +449,55 @@ dialog .weekCard :is(p,small){color:#6c6b75!important}
 @keyframes fanOpen{from{transform:rotate(0deg) translateY(calc(-1*var(--far)));opacity:0}} @media(prefers-reduced-motion:reduce){.fan .dye{animation:none;transition:none}}
 @media(max-width:374px){.fan{--spread:43deg}}
 @media(max-height:700px){.dyeing{height:176px} .pieces{--tall:41px} .dyeing .duo button{min-height:52px;--size:38px} .fan{--long:92px;height:138px} .dyeing:has(.fan){overflow:hidden auto} .dyeing:has(+.fitNote:not(.why)){height:232px} .dyeing+.fitNote:not(.why){display:none}}
+/* Solo: playing alone, with questions that follow how you are doing. */
+.otherWays{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:12px}
+.alsoPlay{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 14px;border-radius:calc(20px*var(--smooth));corner-shape:var(--corner);background:color-mix(in srgb,currentColor 13%,transparent);font-weight:750;font-size:17px;transition:scale .15s} .alsoPlay:active{scale:.97}
+.reach.whole{grid-template-columns:minmax(0,1fr);justify-items:center} .reach.whole>.pill{width:100%}
+.bout .instead{display:grid;gap:8px;width:100%;max-width:520px;margin-inline:auto} .bout .instead>small{text-align:center;font-size:14px;font-weight:650;color:var(--muted);transition:opacity .3s} .bout .instead:not([data-on])>small{opacity:0}
+.skip{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px 10px 10px;border-radius:calc(20px*var(--smooth));corner-shape:var(--corner);background:color-mix(in srgb,var(--fg) 9%,transparent);color:var(--fg);text-align:left;transition:opacity .3s,scale .15s} .skip:active{scale:.98} .skip:disabled{opacity:.35}
+.skip>i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:color-mix(in srgb,var(--fg) 12%,transparent)} .skip .grow{display:grid;gap:1px;min-width:0;line-height:1.25} .skip strong{font-size:16.5px;font-weight:750} .skip small{font-size:13.5px;color:var(--muted);text-wrap:pretty} .skip>svg{flex:none;opacity:.6}
+.soloClock{display:flex;align-items:center;justify-content:space-between;gap:14px} .soloClock>span{display:grid;line-height:1.25} .soloClock strong{font-size:17px;font-weight:750} .soloClock small{font-size:14px;opacity:.75} .soloClock .options{flex:none;width:128px}
+.soloHud{display:flex;align-items:center;gap:12px;width:100%;max-width:760px;margin-inline:auto;height:36px}
+.soloHud .points{flex:none;min-width:1.2ch;font-size:27px;line-height:36px;animation:none} .soloHud.gained .points{animation:scoreBump .5s var(--spring)}
+.soloMeter{position:relative;display:block;flex:1;min-width:36px;height:10px} .soloMeter .track{display:block;height:10px;border-radius:99px;background:color-mix(in srgb,var(--ink) 16%,transparent);overflow:hidden}
+.soloMeter .track i{position:relative;display:block;width:var(--at);min-width:12px;height:100%;border-radius:99px;background:var(--ink);transition:width .8s var(--spring);overflow:hidden}
+.soloHud.gained .track i::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 25%,#fffc 50%,transparent 75%);translate:-100%;animation:soloShine 1s .25s var(--out)}
+.soloMeter .gain{position:absolute;z-index:2;left:clamp(20px,var(--at),calc(100% - 20px));top:calc(100% + 8px);translate:-50%;padding:3px 10px;border-radius:99px;background:#fff;color:#15141a;box-shadow:0 6px 14px -6px #0006;font-style:normal;font-weight:850;font-size:16px;white-space:nowrap;animation:gainIn 1.7s var(--out) both}
+.soloHud .goal{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:15px;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
+.soloHud.beaten .track i{background:#fff} .soloHud.beaten .goal svg{animation:trophyShake .9s var(--spring)}
+.soloHud .soloLevel{flex:none;min-height:32px;padding:0 12px 0 10px}
+@keyframes scoreBump{40%{scale:1.25}}
+@keyframes soloShine{to{translate:100%}}
+@keyframes gainIn{0%{opacity:0;translate:-50% 12px;scale:.5}16%{opacity:1;translate:-50% 0;scale:1.12}26%{scale:1}78%{opacity:1;translate:-50% 0}100%{opacity:0;translate:-50% -16px;scale:.7}}
+@keyframes trophyShake{20%{rotate:-18deg;scale:1.3}45%{rotate:14deg}70%{rotate:-8deg}}
+@media(max-width:380px){.soloHud{gap:9px}.soloHud .points{font-size:24px}.soloHud .soloLevel{padding:0 11px 0 9px;gap:7px}}
+@media(prefers-reduced-motion:reduce){.soloHud.gained .points,.soloHud .gain,.soloHud.gained .track i::after,.soloHud.beaten .goal svg{animation:none}.soloMeter .track i{transition:none}}
+.soloLevel{display:inline-flex;align-items:center;gap:9px;min-height:36px;padding:0 14px 0 12px;border-radius:99px;background:var(--soft);color:var(--ink);font-weight:750;font-size:15px}
+.soloLevel.moved{animation:pop .45s var(--spring)}
+.soloLevel .bars{display:flex;align-items:flex-end;gap:3px;height:15px} .soloLevel .bars b{width:5px;border-radius:2px;background:currentColor;opacity:.28} .soloLevel .bars b.on{opacity:1}
+.soloLevel .bars b:nth-child(1){height:6px} .soloLevel .bars b:nth-child(2){height:10px} .soloLevel .bars b:nth-child(3){height:15px}
+main.soloReady h1{font-size:clamp(44px,13vw,64px);line-height:1;font-weight:880;letter-spacing:-.06em} main.soloReady p{text-wrap:balance;max-width:30ch;color:var(--ink);opacity:.85}
+.soloTotal{font-size:19px;font-weight:700} .soloTotal b{font-size:clamp(44px,14vw,60px);line-height:1;font-weight:880;letter-spacing:-.06em;font-variant-numeric:tabular-nums;margin-right:6px}
+.soloBest{display:inline-flex;align-items:center;gap:7px;font-weight:650;opacity:.85}
+@media(prefers-reduced-motion:reduce){.soloLevel.moved{animation:none}}
+.soloReady .liveBird.ready{display:block;position:relative;left:auto;bottom:auto;flex:none;max-height:none;width:min(100%,360px);height:clamp(150px,34vh,340px);margin:0 0 -6px;-webkit-mask-image:none;mask-image:none}
+@media(max-height:520px){.soloReady .liveBird.ready{display:none}} main.soloReady p strong{font-weight:850}
+.soloStart{display:flex;justify-content:center;gap:10px} .soloLevel{white-space:nowrap}
+.soloClimb{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin-top:2px} .soloClimb .bars{display:flex;align-items:flex-end;gap:6px;height:44px} .soloClimb small{font-size:15px;font-weight:700;padding-bottom:1px} .soloClimb i{width:22px;height:16px;border-radius:calc(7px*var(--smooth));corner-shape:var(--corner);background:var(--soft);transform-origin:bottom;animation:soloGrow .4s var(--spring) backwards}
+.soloClimb i.medium{height:30px} .soloClimb i.hard{height:44px} .soloClimb i.yes{background:var(--ink)}
+@keyframes soloGrow{from{scale:1 0}}
+@media(prefers-reduced-motion:reduce){.soloClimb i{animation:none}}
+/* The way out of a game: one bar at the top of every screen of it. */
+.topbar.lone{justify-content:space-between} .arena>.topbar.lone{width:100%;max-width:1040px;margin-inline:auto}
+.bout>.topbar.lone{position:absolute;z-index:6;inset:calc(var(--pt,0px)) var(--side) auto;width:auto}
+@media(max-height:700px){.bout .instead>small{display:none}.bout .instead{gap:6px}.skip{padding:7px 10px 7px 8px}.skip>i{width:36px;height:36px}.bout>.reach.whole{margin-top:6px}}
+/* Side by side, it reads You versus them: you on the left facing right, the other player arriving from the right. */
+@media(min-width:700px) and (min-height:521px),(max-height:520px) and (orientation:landscape){
+  .boutRing>.boxer.me{order:-1}
+  .me .stand svg{animation-name:breathe} .them .stand svg{animation-name:breatheBack}
+  .me .felt{scale:1;clip-path:polygon(0 var(--tilt),100% 0,100% calc(100% - var(--tilt)),0 100%)} .them .felt{scale:-1 1;clip-path:polygon(0 0,100% var(--tilt),100% 100%,0 calc(100% - var(--tilt)))}
+  .me .ropes{animation-name:fromLeft} .them .ropes{animation-name:fromRight} .ready .them .ropes{animation-name:crashBack} .ready .me .stand{animation-name:joltBack}
+}
+@keyframes crashBack{0%{transform:translateX(112%)}62%{transform:translateX(-5%)}100%{transform:none}}
+@keyframes joltBack{25%{transform:translateX(-9px) rotate(-1.4deg)}60%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce) and (min-width:700px) and (min-height:521px),(prefers-reduced-motion:reduce) and (max-height:520px) and (orientation:landscape){.me .stand svg{transform:none} .them .stand svg{transform:scaleX(-1)}}

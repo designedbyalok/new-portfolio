@@ -149,6 +149,8 @@ Clients on version 2 and later get a few questions in each match that are not mu
 
 ### Scoring
 
+Solo: `create` with `mode: "solo"` starts a game for one player at once. Optional `level` (`easy`, `medium` or `hard`) is where to start, and `timed: false` switches the clock off. State adds `solo: {level, next, timed}`: the difficulty of the open question, the difficulty the next one will have, and whether the clock is on. Two right answers in a row step up, a miss steps down, and two misses in a row go back to easy. With the clock off `left` is five minutes, and each right answer scores 10 (the last one 20). Solo is never ranked.
+
 A correct answer scores 20 points in the first tenth of the question's `clock`, then one less for each tenth after, down to 11. A slider guess is correct within `tolerance`. A wrong or missing answer scores 0. The last question counts double, so a match of `size` questions is worth at most `20 × (size + 1)`, sent as `max`. Each finished question in `results` has `points` for both players, and `winner` is the correct player, the faster one if both are.
 
 A match with an app older than version 3 keeps the earlier scoring for both players: one point per question, to the first correct answer or the closer slider guess within 25% of the range. `max` is then the number of questions and `results` have no `points`.

@@ -82,7 +82,7 @@ export function Rankings({board,social}) {
   const blocked=failed||place?.hidden||alone||waiting,rows=split?data?.topics:data?.rows
   // By topic folds the podium away but keeps it, so it can open again.
   const players=split?board.kept:data,you=players?.you,tab=board.tab??board.by,busy=board.loading&&(split?data?.topics:data?.rows)&&!data.brief
-  return <div className={"cat rankPage"+(split?" byTopic":"")+(busy?" busy":"")+(board.turned?" turned":"")}><Close/><main tabIndex="-1">
+  return <div className={"cat rankPage"+(split?" byTopic":"")+(busy?" busy":"")+(board.turned?" turned":"")}><Close back="back"/><main tabIndex="-1">
     <header className="catHead rankHead" data-hero="rankings"><div className="column">
       <h1>Rankings</h1>
       <div className="boards" role="group" aria-label="Show">{[['players','Players'],['topics','By topic']].map(([id,name])=><Action key={id} action={'boardBy:'+id} aria-pressed={tab===id}>{name}</Action>)}</div>

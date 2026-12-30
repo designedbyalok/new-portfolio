@@ -172,10 +172,10 @@ main.waiting:has(>.stack)::before{content:'';flex:1} main.waiting:has(>.stack)>.
 .segments i{flex:1;height:10px;border-radius:9px;background:var(--soft);transition:background-color .3s}
 /* Filled for a point, an outline for a miss, so it reads without colour. */
 .segments .on{background:color-mix(in srgb,var(--ink) 50%,transparent)}.segments .win{background:var(--ink)}.segments :is(.loss,.none){background:none;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 55%,transparent)}
-.timer{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums;
-  background:radial-gradient(closest-side,var(--night) 80%,transparent 82%),conic-gradient(var(--ink) var(--left),var(--soft) 0);transition:opacity .2s}
+.timer{position:relative;display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums;transition:opacity .2s}
+.timer svg{position:absolute;inset:0;width:100%;height:100%;rotate:-90deg} .timer circle{fill:none;stroke-width:5} .timer .rail{stroke:var(--soft)} .timer .arc{stroke:var(--ink);stroke-linecap:round;stroke-dasharray:var(--left,100) 100} .timer b{position:relative;font:inherit}
 .timer.idle{opacity:0}
-.timer.short{color:#c4283c;background:radial-gradient(closest-side,#fff 80%,transparent 82%),conic-gradient(#c4283c var(--left),#fff 0);animation:beat 1s ease-in-out infinite}
+.timer.short{color:#c4283c;background:#fff;animation:beat 1s ease-in-out infinite} .timer.short .rail{stroke:#c4283c26} .timer.short .arc{stroke:#c4283c}
 .battle{display:flex!important;gap:10px}
 .battle .battleMiddle{flex:1}
 .scoreboard{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:30px}
@@ -284,8 +284,11 @@ button.chip{gap:15px;width:100%;color:inherit;font:inherit;text-align:right} but
 .ordering .between{min-height:22px;color:var(--muted)} .ordering .between small{display:flex;align-items:center;gap:5px}
 .ordering .link{min-height:32px;color:var(--ink)}
 @media(forced-colors:none){
-  .slider input{appearance:none;-webkit-appearance:none;height:44px;background:linear-gradient(90deg,var(--bg1) var(--progress),#15141a1f var(--progress)) center/100% 9px no-repeat;cursor:pointer}
-  .slider input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:var(--bg1);box-shadow:0 0 0 4px #fff,0 3px 12px 3px #0005}
+  /* The filled part is drawn on the track itself, so both ends are round. */
+  .slider input{appearance:none;-webkit-appearance:none;height:44px;background:none;cursor:pointer}
+  .slider input::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--bg1) var(--progress),#15141a1f var(--progress))}
+  .slider input::-moz-range-track{height:10px;border-radius:99px;background:#15141a1f} .slider input::-moz-range-progress{height:10px;border-radius:99px;background:var(--bg1)}
+  .slider input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;margin-top:-12px;width:34px;height:34px;border-radius:50%;background:var(--bg1);box-shadow:0 0 0 4px #fff,0 3px 12px 3px #0005}
   .slider input::-moz-range-thumb{width:34px;height:34px;border:0;border-radius:50%;background:var(--bg1);box-shadow:0 0 0 4px #fff,0 3px 12px 3px #0005}
 }
 

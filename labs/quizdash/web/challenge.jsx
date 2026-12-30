@@ -3,7 +3,7 @@ import {correct,solution} from '../public/answers.js'
 import {Symbol,Action,IconButton,Avatar,Reach,topicLine} from './ui'
 import {LiveBird,birdEnding} from './live-bird.jsx'
 import {ordinal} from './rankings'
-import {GameBar,Segments,Timer,Countdown,QuestionStage,Foot,Progress,Confetti,Pips,Scoreline} from './match'
+import {Leave,Segments,Timer,Countdown,QuestionStage,Foot,Progress,Confetti,Pips,Scoreline} from './match'
 import {DailyTrail} from './trail'
 import {GoalsDone,ShieldNote} from './gift'
 import {Won} from './awards'
@@ -39,7 +39,7 @@ function DailyFinished({s}) {
         <Mark pick={q.picks[0]} right={correct(q,0)} won={q.points[0]>0} points={q.points[0]}/></li>)}</ol></Answers>
     </section>
     <div className="dock">
-      <Reach back="leave" glyph="X" label="Done" end={<IconButton action="shareDaily" glyph="Share2" size={22} label="Share"/>}><Action action="dailyRanks" className="pill primary">See rankings</Action></Reach>
+      <Reach end={<IconButton action="shareDaily" glyph="Share2" size={22} label="Share"/>}><Action action="dailyRanks" className="pill primary">See rankings</Action></Reach>
       <input id="invite" readOnly hidden aria-label="Daily Quiz link"/>
     </div>
   </main>
@@ -80,7 +80,7 @@ function Finished({s}) {
           <Mark pick={q.picks[c.you]} right={correct(q,c.you)} won={q.winner===c.you} points={q.points?.[c.you]}/><Mark pick={q.picks[1-c.you]} right={correct(q,1-c.you)} won={q.winner===1-c.you} points={q.points?.[1-c.you]}/></li>)}</ol></Answers>}
     </section>
     <div className="dock">
-      <Reach back="leave" glyph="X" label="Done" end={them?.pid&&<IconButton action={'player:'+them.pid} glyph="UserRound" size={22} label={'About '+them.name}/>}>
+      <Reach end={them?.pid&&<IconButton action={'player:'+them.pid} glyph="UserRound" size={22} label={'About '+them.name}/>}>
         {link?<Action action="shareChallenge" className="pill primary">Send challenge</Action>:<Action action="leave" className="pill primary">Done</Action>}</Reach>
       <input id="invite" readOnly hidden aria-label="Challenge link"/>
     </div>
@@ -93,11 +93,11 @@ export function Challenge({duel,profile,submit}) {
   if(s.daily&&['loading','intro','countdown'].includes(s.stage))return <DailyTrail s={s} sound={profile.sound}/>
   return <div className={'arena '+(playing?'play':s.stage==='finished'?'end':'waiting')}>
     {playing&&<Progress><Segments count={s.turn.size} color={i=>i<s.marks.length?(s.marks[i]===null?'none':s.marks[i]?'win':'loss'):i===s.turn.turn?'on':''}/><Timer deadline={s.deadline} active={s.stage==='question'} total={s.turn.question?.clock}/></Progress>}
+    {!playing&&(s.stage==='finished'?<Leave action="leave" label="Done"/>:<Leave sound={profile.sound}/>)}
     {s.stage==='loading'?<main className="waiting" tabIndex="-1"><span className="spinner"/><h1>Getting your questions…</h1></main>
     :s.stage==='intro'?<Intro s={s}/>
     :s.stage==='countdown'?<main className="waiting" tabIndex="-1"><Countdown deadline={s.deadline}/><p>{topicLine(s.topic,s.size)}</p></main>
     :s.stage==='failed'?<main className="waiting" tabIndex="-1"><Symbol name="Send" size={40}/><h1>{s.daily?'Daily Quiz unavailable':'Challenge unavailable'}</h1><p role="alert">{s.message}</p><div className="stack"><Action action="leave" className="pill glass">Done</Action></div></main>
     :s.stage==='finished'?(s.daily?<DailyFinished s={s}/>:<Finished s={s}/>):<Play s={s} submit={submit}/>}
-    {!playing&&s.stage!=='finished'&&<GameBar sound={profile.sound}/>}
   </div>
 }

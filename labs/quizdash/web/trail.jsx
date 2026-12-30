@@ -58,7 +58,7 @@ export function DailyTrail({s,sound}) {
   },[ready])
   useEffect(()=>{ if(counting)feel('happy') },[counting])
   return <main className="trail" tabIndex="-1">
-    <div className="trailTop"><IconButton action="sound" glyph={sound?'Volume2':'VolumeX'} size={22} label={sound?'Mute sounds':'Turn on sounds'}/><IconButton action="exit" glyph="X" size={24} className="round back" label="Close"/></div>
+    <div className="trailTop"><IconButton action="exit" glyph="X" size={22} className="round back" label="Leave"/><IconButton action="sound" glyph={sound?'Volume2':'VolumeX'} size={22} label={sound?'Mute sounds':'Turn on sounds'}/></div>
     <div className="walkway"><World/><div className="air" ref={air} aria-hidden="true"/>
       <button type="button" className="nest" data-do="tap" aria-label="Say hi to your bird" onClick={()=>feel('cool','wave')}><LiveBird mood={act.mood} move={act.move} turn={act.n} whole="tall" walk/></button></div>
     <div className="ground">

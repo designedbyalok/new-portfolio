@@ -1,6 +1,6 @@
 import { clockOf, questionId, questionHash, seenHashes, visible as shown, readPick, isCorrect, points, maxPoints, faster, roundWinner, CLASSIC, ALL_KINDS, type Topic, type Pick, type Dealt } from './questions'
 import { answersOf, type Answer } from './question-stats'
-import { difficultyChoice, type DifficultyChoice } from './difficulty'
+import { difficultyChoice, type Difficulty, type DifficultyChoice } from './difficulty'
 import type { Bank } from './question-bank'
 import { Recall } from './recall'
 import { characters, pack, recolor, tidy, unpack } from '../public/looks.js'
@@ -63,7 +63,11 @@ interface Room {
   size: number
   /** easy, medium, hard, or climb. People only meet others who picked the same one. */
   difficulty: DifficultyChoice
-  mode: 'random' | 'private' | 'bot' | 'party'
+  mode: 'random' | 'private' | 'bot' | 'party' | 'solo'
+  /** Solo only: see Solo below. */
+  solo?: Solo
+  /** When the open question was asked. */
+  asked?: number
   /** Parties only. */
   teams?: boolean
   seats?: number
@@ -80,6 +84,29 @@ interface Room {
   closed?: boolean
   /** Fetching the next deck. Nobody can join or start the room meanwhile. */
   loading?: boolean
+}
+/**
+ * Playing alone. The next question is picked after each answer: two right in a row step up a level,
+ * a miss steps down, and two misses in a row go back to easy. `pool` holds a match's worth at every level.
+ */
+type Solo = { level: Difficulty, run: number, misses: number, timed: boolean, pool: Record<Difficulty, Dealt[]> }
+const LEVELS: Difficulty[] = ['easy', 'medium', 'hard']
+/** With the clock off, a question still closes after this long, so a forgotten game ends. */
+export const UNTIMED_MS = 300000
+/** With the clock off there is no speed to reward: every right answer scores this, and the last one double. */
+export const CALM_POINTS = 10
+/** A solo player can step away this long before the game closes. Nobody else is waiting. */
+export const SOLO_AWAY_MS = 120000
+/** The level after an answer. */
+export function soloStep(solo: { level: Difficulty, run: number, misses: number }, right: boolean) {
+  const at = LEVELS.indexOf(solo.level)
+  if (right) {
+    solo.misses = 0
+    if (++solo.run >= 2) { solo.run = 0; solo.level = LEVELS[Math.min(2, at + 1)] }
+  } else {
+    solo.run = 0
+    solo.level = ++solo.misses >= 2 ? 'easy' : LEVELS[Math.max(0, at - 1)]
+  }
 }
 const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 const code = () => Array.from(crypto.getRandomValues(new Uint8Array(5)), v => alphabet[v % 32]).join('')
@@ -122,7 +149,16 @@ export class Arena {
     const kinds = room.players.every(p => p.bot || p.v >= 2) ? ALL_KINDS : CLASSIC
     // The room may be gone, or closed after a rematch request, by the time the questions arrive.
     const current = () => this.rooms.get(room.code) === room
-    this.track(this.bank.deck(room.topic, room.size, [...room.seen], kinds, room.difficulty).then(questions => {
+    const { solo } = room
+    const deal = solo
+      ? Promise.all(LEVELS.map(level => this.bank.deck(room.topic, room.size, [...room.seen], kinds, level))).then(decks => {
+          LEVELS.forEach((level, i) => { solo.pool[level] = decks[i] })
+          solo.run = solo.misses = 0
+          room.rounds = []
+          return [this.draw(room)!]
+        })
+      : this.bank.deck(room.topic, room.size, [...room.seen], kinds, room.difficulty)
+    this.track(deal.then(questions => {
       room.loading = false
       if (!current() || room.closed) return
       // Someone may have left the party meanwhile.
@@ -133,6 +169,15 @@ export class Arena {
       room.loading = false
       if (current()) this.drop(room, 'busy', 'Questions are not loading right now. Please try again.')
     }))
+  }
+
+  /** Solo: an unused question at the player's level, or the nearest level that has one. */
+  private draw(room: Room): Dealt | undefined {
+    const solo = room.solo!, used = new Set(room.rounds.map(questionId)), at = LEVELS.indexOf(solo.level)
+    for (const level of [...LEVELS].sort((a, b) => Math.abs(LEVELS.indexOf(a) - at) - Math.abs(LEVELS.indexOf(b) - at))) {
+      const q = solo.pool[level].find(q => !used.has(questionId(q)))
+      if (q) return q
+    }
   }
 
   private play(room: Room, questions: Dealt[]) {
@@ -163,13 +208,14 @@ export class Arena {
       type: 'state', v: PROTOCOL, id, phase, mode, size, topic, turn, players: summary, me,
       code: room.code, token: p.token, left: until - this.now(),
       locked: visible ? q.picks.map(Boolean) : [],
-      preload: phase==='ready' ? room.rounds.flatMap(q=>q.image ? [q.image] : []).sort() : undefined,
+      preload: phase==='ready' ? (room.solo ? Object.values(room.solo.pool).flat() : room.rounds).flatMap(q=>q.image ? [q.image] : []).sort() : undefined,
       choice: visible ? q.picks[me]?.choice : undefined,
       answered: visible ? Boolean(q.picks[me]) : undefined,
       question: visible ? shown(q) : undefined,
       results: room.rounds.slice(0, turn + Number(phase === 'reveal' || phase === 'end')),
-      max: this.scored(room) ? maxPoints(size) : size,
+      max: room.solo?.timed === false ? CALM_POINTS * (size + 1) : this.scored(room) ? maxPoints(size) : size,
       closed: room.closed,
+      ...(room.solo && { solo: { level: visible ? q.difficulty : room.solo.level, next: room.solo.level, timed: room.solo.timed } }),
       ...(party && { host: this.host(room), teams: !!room.teams })
     }))
   }
@@ -284,7 +330,7 @@ export class Arena {
         }))
       }
       const difficulty = difficultyChoice(msg.difficulty)
-      if (!['random','private','bot','party'].includes(mode) || ![5,7,10].includes(size) || !known) return fail('invalid', 'Choose a topic and match length.')
+      if (!['random','private','bot','party','solo'].includes(mode) || ![5,7,10].includes(size) || !known) return fail('invalid', 'Choose a topic and match length.')
       if (mode === 'random') {
         const matches = [...this.rooms.values()].filter(r => r.phase === 'waiting' &&
           r.mode === mode && r.topic === topic && r.size === size && r.difficulty === difficulty && r.players.length === 1 && r.players[0].client && !barred(client, r.players[0].client))
@@ -307,6 +353,11 @@ export class Arena {
         return this.update(room)
       }
       this.add(room,client,name,avatar,version)
+      if (mode === 'solo') {
+        // The level they reached last time on this topic, if the app remembers it.
+        room.solo = { level: LEVELS.includes(msg.level) ? msg.level : 'easy', run: 0, misses: 0, timed: msg.timed !== false, pool: { easy: [], medium: [], hard: [] } }
+        return this.start(room)
+      }
       if (mode === 'bot') return this.practice(room)
       return this.update(room)
     }
@@ -341,7 +392,7 @@ export class Arena {
     }
     if (msg.action === 'pick' && room.phase === 'play' && msg.turn === room.turn && this.now() < room.until) {
       const q = room.rounds[room.turn]
-      const pick = readPick(q, msg, clockOf(q) - (room.until - this.now()))
+      const pick = readPick(q, msg, room.solo ? this.now() - room.asked! : clockOf(q) - (room.until - this.now()))
       if (pick) this.pick(room, room.players.indexOf(player), pick)
     }
   }
@@ -455,8 +506,8 @@ export class Arena {
       const seats = room.players.flatMap((p, i) => p.bot || p.left ? [] : [i])
       this.answered_(seats.flatMap(i => answersOf(room.rounds, room.rounds.map(q => q.picks[i]))))
     }
-    // Practice is not ranked, and neither is playing yourself in two windows.
-    if (players.some(p => p.bot) || !this.scored(room) || new Set(devices).size < devices.length) return
+    // Practice and solo are not ranked, and neither is playing yourself in two windows.
+    if (room.solo || players.some(p => p.bot) || !this.scored(room) || new Set(devices).size < devices.length) return
     this.finished?.(room.topic, players.map(p => ({ player: p.device, country: p.country, name: p.name, avatar: p.avatar, points: p.score })))
   }
 
@@ -486,13 +537,16 @@ export class Arena {
   private reveal(room: Room) {
     const q = room.rounds[room.turn]
     if (this.scored(room)) {
-      q.points = q.picks.map(p => points(q, p, room.turn === room.size - 1))
-      q.winner = faster(q, ...q.picks)
+      const last = room.turn === room.size - 1
+      q.points = room.solo?.timed === false ? [isCorrect(q, q.picks[0]) ? CALM_POINTS * (last ? 2 : 1) : 0] : q.picks.map(p => points(q, p, last))
+      // Alone there is nobody to be faster than.
+      q.winner = room.solo ? -1 : faster(q, ...q.picks)
       room.players.forEach((p, i) => { p.score += q.points![i] })
     } else {
       if (q.kind === 'estimate') q.winner = roundWinner(q, q.picks[0], q.picks[1])
       if (q.winner >= 0) room.players[q.winner].score++
     }
+    if (room.solo) soloStep(room.solo, isCorrect(q, q.picks[0]))
     room.phase = 'reveal'
     room.until = this.now() + 2200
     this.update(room)
@@ -509,8 +563,8 @@ export class Arena {
         const limit = room.phase === 'waiting' || room.phase === 'end' ? PARTY_AWAY_MS : 15000
         for (const p of [...room.players]) if (p.away != null && now - p.away > limit && this.rooms.get(room.code) === room) this.depart(room, p)
         if (this.rooms.get(room.code) !== room) continue
-      } else if (room.phase !== 'end' && room.players.some(p => p.away != null && now - p.away > 15000)) {
-        this.drop(room,'disconnected','A player disconnected. Match cancelled.')
+      } else if (room.phase !== 'end' && room.players.some(p => p.away != null && now - p.away > (room.solo ? SOLO_AWAY_MS : 15000))) {
+        this.drop(room,'disconnected',room.solo ? 'Your solo game closed while you were away.' : 'A player disconnected. Match cancelled.')
         continue
       }
       if (room.phase === 'play' && now >= room.botAt && now < room.until) {
@@ -530,10 +584,18 @@ export class Arena {
         this.report(room)
         if (room.mode === 'bot') this.react(room, 1, 'played')
       } else {
-        if (room.phase === 'reveal') room.turn++
+        if (room.phase === 'reveal') {
+          if (room.solo) {
+            const q = this.draw(room)!
+            room.rounds.push({ ...q, picks: [null], winner: -1 })
+            this.recall.add(room.players[0].client?.device, [questionHash(q)])
+          }
+          room.turn++
+        }
         room.phase = 'play'
         const clock = clockOf(room.rounds[room.turn])
-        room.until = now + clock
+        room.asked = now
+        room.until = now + (room.solo?.timed === false ? UNTIMED_MS : clock)
         room.botAt = room.mode === 'bot' ? now + clock * (.19 + Math.random() * .37) : Infinity
         this.update(room)
       }

@@ -59,10 +59,14 @@ export function Clue({image,alt,className='clue',...props}) {
   const fit=el=>el?.naturalWidth&&el.parentNode.style.setProperty('--r',el.naturalWidth/el.naturalHeight)
   return <span className={className}><img ref={fit} onLoad={e=>fit(e.currentTarget)} src={asset(image)} alt={alt} {...props}/></span>
 }
-/** The bottom row, where a thumb rests: the main thing to do in the middle. Matches and results also leave from here, on the left. */
-export function Reach({back,label,glyph='X',children,end}) {
-  return <div className="reach">{back?<IconButton action={back} glyph={glyph} size={24} className="round back" label={label}/>:<i/>}<span className="mid">{children}</span>{end??<i/>}</div>
+/** The bottom row, where a thumb rests: the main thing to do in the middle, and `end` beside it. The way out is never here: see Close, and Leave in match.jsx. */
+export function Reach({children,end}) {
+  return <div className={'reach'+(end?' ended':'')}>{!end&&<i/>}<span className="mid">{children}</span>{end??<i/>}</div>
 }
-/** Leaves a screen you opened. A cross at the top right closes a page that stands alone. `back` is an arrow at the top left, above the title, for a page inside another: a category, a topic or a step. `end` sits across from it. */
+/**
+ * The way out of a page is always at the top left. `back` is an arrow, above the title, for a page you stepped into from another:
+ * a category, a topic, rankings, a profile or a step. Games leave with a cross in the same corner (Leave in match.jsx), and a sheet
+ * closes with the cross in its own header. `end` sits across from the arrow.
+ */
 export const Close=({action='back',back,label=back?'Back':'Close',end})=><div className={'corner'+(back?' before':'')}><IconButton action={back??action} glyph={back?'ChevronLeft':'X'} size={24} className="round back" label={label}/>{end}</div>
 export const topicLine = (topic,size) => title(topic)+' · '+size+' questions'

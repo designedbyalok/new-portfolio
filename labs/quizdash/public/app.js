@@ -320,12 +320,12 @@ const drawWarmUp = () => { if($('#warmBox')) mount('#warmBox','WarmUp',{details:
 function earning(play,game) {
   const run = S.profile.daily
   const had = new Set(unlocked(S.profile,categoryOf)), before = new Set(Object.keys(S.profile.earned??{})), fresh = game?.topic && !S.profile.stats[game.topic]?.total
-  const result = play(), goals = game && result ? track(S.profile,{...game,fresh,...(result.players&&{won:result.players[result.me].score>result.players[1-result.me].score})},categoryOf) : []
+  const result = play(), goals = game && result ? track(S.profile,{...game,fresh,...(result.players?.[1]&&{won:result.players[result.me].score>result.players[1-result.me].score})},categoryOf) : []
   if(goals.length && S.profile.ready) S.pick = 'gift'
   let prizes = []
   if(game && result) {
     const {party,players,me,mode} = result, them = players?.[1-me]
-    giveFeats(S.profile,{marks:game.marks,mode,bot:them?.bot,won:party ? party.place===1&&players[me].score>0 : !!players&&players[me].score>them.score})
+    giveFeats(S.profile,{marks:game.marks,mode,bot:them?.bot,won:party ? party.place===1&&players[me].score>0 : !!them&&players[me].score>them.score})
     prizes = Object.keys(S.profile.earned??{}).filter(key=>!before.has(key) && (key.startsWith('feat-')||info[key.split('.')[0]]))
     S.prizes = prizes
     if(prizes.length) S.prizeTimer = setTimeout(present,1900)
@@ -366,6 +366,7 @@ function review(index) {
 }
 function rules() {
   modal('How to play',`<article><h3>Pick a match</h3>Quick match mixes seven topics. Open a topic to play 5, 7 or 10 questions on it. Meet a live opponent, send a friend a room code or practise against a bot.</article>
+  <article><h3>Play solo</h3>Play any topic alone. Two right answers in a row make the next question harder, and a miss makes it easier. Solo earns XP and counts for your streak and daily goals, but not for rankings. You can switch its clock off in a topic’s match options.</article>
   <article><h3>Bring a party</h3>Two to eight people can share a room and play the same questions together. With four, you can also play 2 against 2: a team’s score is both players’ points added up.</article>
   <article><h3>Be right, and be quick</h3>You get one try per question, and at least 10 seconds. Longer and harder questions give you more. A correct answer scores 20 points if you’re quick, down to 11 as the clock runs out. The last question counts double. On a keyboard, use 1–4 or A–D. In estimates, a guess close to the answer is correct. In ordering rounds, tap the items in order.</article>
   <article><h3>Level up</h3>Every correct answer earns 10 XP for its topic, plus 5 if you were faster. Every 100 XP is a new level. Finish the match to keep your XP.</article>
@@ -375,7 +376,7 @@ function rules() {
   <article><h3>Challenges</h3>No one around? Send a challenge. You both answer the same questions at different times.</article>${btn('close','Got it','pill primary')}`,'review')
 }
 function askToLeave() {
-  modal('Leave match?',`<p>${S.game?.mode==='party'?'The others can keep playing, but you won’t earn XP for this game.':'The match ends for both of you, and this game won’t earn XP.'}</p><div class="stack">${btn('close','Keep playing','pill primary')}${btn('leave','Leave match','pill glass')}</div>`,'ask')
+  modal('Leave match?',`<p>${S.game?.mode==='party'?'The others can keep playing, but you won’t earn XP for this game.':S.game?.mode==='solo'?'This game won’t earn XP if you leave now.':'The match ends for both of you, and this game won’t earn XP.'}</p><div class="stack">${btn('close','Keep playing','pill primary')}${btn('leave','Leave match','pill glass')}</div>`,'ask')
 }
 
 // The colour at the top of a category gives way to the page once you scroll past it.
@@ -495,19 +496,29 @@ function open(request,token) {
         cue(next.left,[2,1])
       }
       if(next.phase==='waiting') sound('queue')
-      if(next.phase==='play') { sound('go'); cue(next.left,[3,2,1]) }
+      if(next.phase==='play') { sound('go'); if(next.solo?.timed!==false) cue(next.left,[3,2,1]) }
       if(next.phase==='reveal') {
         const q = next.results.at(-1)
-        sound((q.points?q.points[next.me]>0:q.winner===next.me)?'right':correct(q,next.me)?'close':'wrong')
+        // Stepping up a difficulty in solo gets the bigger sound.
+        const harder = next.solo && ['easy','medium','hard'].indexOf(next.solo.next)>['easy','medium','hard'].indexOf(next.solo.level)
+        sound(harder?'level':(q.points?q.points[next.me]>0:q.winner===next.me)?'right':correct(q,next.me)?'close':'wrong')
       }
       if(next.phase==='end') {
         sheet.close()
-        if(party) S.met = null; else meet(next)
+        if(party||next.solo) S.met = null; else meet(next)
         S.profile = read()
         const {result,items,goals,shield,prizes} = earning(()=>record(S.profile,next),{marks:next.results.map(q=>correct(q,next.me)),topic:info[next.topic]?next.topic:null,last:next.results.at(-1)?.topic})
         if(result) Object.assign(result,{items,goals,shield,prizes})
         persist()
-        const two = headToHead(next), mine = two.players[two.me].score, theirs = two.players[1-two.me].score
+        if(next.solo) {
+          // The score to beat and the level to start from next time, kept on this device.
+          const kept = (S.profile.solo ??= {})[next.topic] ??= {best:{}}, score = next.players[0].score, key = next.size+(next.solo.timed===false?'-calm':'')
+          S.soloWas = kept.best[key] ?? 0
+          kept.best[key] = Math.max(S.soloWas,score)
+          kept.level = next.solo.next
+          persist()
+        }
+        const two = headToHead(next), mine = two.players[two.me].score, theirs = next.solo ? next.max*.6 : two.players[1-two.me].score
         sound(items.length||result?.awards.length||result?.upgrades.length?'level':mine>theirs?'win':'end')
       }
     }
@@ -534,7 +545,9 @@ function open(request,token) {
 }
 setInterval(()=>{ if(S.game && !reconnecting) send({action:'ping'}) },25000)
 function start(mode,topic=S.view.id,size=S.size) {
-  connect({action:'create',mode,size,topic,difficulty:S.difficulty,seen:seenFor(S.profile,topic)})
+  // Solo carries on from the level you reached on this topic.
+  const solo = mode==='solo' && {level:S.profile.solo?.[topic]?.level,timed:S.profile.soloClock!==false}
+  connect({action:'create',mode,size,topic,difficulty:S.difficulty,seen:seenFor(S.profile,topic),...solo})
 }
 function submit(pick) {
   if(duel) return duel.submit(pick)
@@ -798,6 +811,7 @@ const actions = {
   start:mode=>start(mode),
   size(n) { S.size=+n; draw(); drawSetup() },
   difficulty(id) { S.difficulty=id; draw(); drawSetup() },
+  soloClock(id) { S.profile.soloClock=id!=='off'; persist(); drawSetup() },
   save(id) {
     const {profile} = S, saved = profile.saved.includes(id)
     S.profile = {...profile,saved:saved?profile.saved.filter(k=>k!==id):[id,...profile.saved]}
@@ -839,6 +853,7 @@ const actions = {
   kick:seat=>send({action:'remove',seat:+seat}),
   newParty() { const {topic,size}=S.game; restart(()=>start('party',topic,size)) },
   cancelAgain:()=>send({action:'cancelAgain'}),
+  soloAgain() { const {topic,size}=S.game; restart(()=>start('solo',topic,size)) },
   another() { const {topic,size}=S.game; restart(()=>start('random',topic,size)) },
   newInvite() { const {topic,size}=S.game; restart(()=>start('private',topic,size)) },
   share() { const {topic,size,code,mode}=S.game; share(mode==='party'?`Join my ${title(topic)} party on Quizdash. Room ${code}.`:`Join my ${size}-question ${title(topic)} match on Quizdash. Room ${code}.`,S.inviteURL,title(topic)+' · Quizdash') },

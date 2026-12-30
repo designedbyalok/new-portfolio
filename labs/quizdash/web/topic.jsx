@@ -25,7 +25,7 @@ export function Topic({id,profile,notice,size,difficulty}) {
       {quiz.spoilers&&<p className="spoilerNote"><Symbol name="EyeOff" size={17}/> Contains spoilers</p>}
       <div className="levelBar" role="img" aria-label={`Level ${lv.number}, ${lv.progress} of 100 XP`}><span>Level {lv.number}</span><Bar value={lv.progress}/><span>{lv.number+1}</span></div>
       <Action action="start:random" className="go said">Play<small>{size} questions · {difficulties.find(d=>d.id===difficulty).title}</small></Action>
-      <Reach><Action action="together" className="quietly" aria-haspopup="dialog">Play with friends</Action></Reach>
+      <div className="otherWays"><Action action="start:solo" glyph="UserRound" size={20} className="alsoPlay">Solo</Action><Action action="together" glyph="Users" size={20} className="alsoPlay" aria-haspopup="dialog">With friends</Action></div>
     </div>
   </main>
 }
@@ -57,6 +57,7 @@ export function Setup({id,size,difficulty,profile}) {
     <h3>Questions</h3>
     <div className="lengths" role="group" aria-label="Questions">{lengths.map(([n,name])=><Action key={n} action={'size:'+n} className="optCard" aria-pressed={n===size} aria-label={n+' questions, '+name.toLowerCase()}><strong>{n}</strong><small>{name}</small></Action>)}</div>
     <Action action="start:random" className="go">Play</Action>
+    <div className="soloClock"><span><strong>Clock in solo</strong><small>Off means no time limit</small></span><Options name="soloClock" label="Clock in solo" options={[{id:'on',title:'On'},{id:'off',title:'Off'}]} value={profile.soloClock===false?'off':'on'}/></div>
     <div className="extras">
       <Extra action="start:bot" glyph="Bot" name="Practice"/>
       <Extra action="warmup" glyph="Sparkles" name="Warm Up"/>

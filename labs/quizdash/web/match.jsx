@@ -14,6 +14,7 @@ import {Won} from './awards'
 import {MetRow} from './friends'
 import {LiveBird,birdMood,birdEnding,loadBird} from './live-bird.jsx'
 import {PartyLobby,PartyReady,PartyPlaying,PartyResult} from './party'
+import {SoloReady,SoloPlaying,SoloResult} from './solo'
 
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 export const rival = p => p.name+(p.bot?' (bot)':'')
@@ -34,12 +35,13 @@ function useClock(deadline,active,fn) {
 export function Timer({deadline,active,total=10000}) {
   const ref=useRef(null)
   useClock(deadline,active,ms=>{
-    const el=ref.current,left=active?ms:0,seconds=String(Math.ceil(left/1000))
-    el.style.setProperty('--left',left/total*100+'%')
+    const el=ref.current,left=active?ms:0,seconds=String(Math.ceil(left/1000)),text=el.lastChild
+    el.style.setProperty('--left',left/total*100)
     el.classList.toggle('short',active&&left<=3000)
-    if(el.textContent!==seconds)el.textContent=seconds
+    if(text.textContent!==seconds)text.textContent=seconds
   })
-  return <span className={'timer'+(active?'':' idle')} ref={ref} role="timer" aria-label="Seconds left"/>
+  // Drawn as a stroke, so the end of the ring is round.
+  return <span className={'timer'+(active?'':' idle')} ref={ref} role="timer" aria-label="Seconds left"><svg viewBox="0 0 46 46" aria-hidden="true"><circle className="rail" cx="23" cy="23" r="20.5"/><circle className="arc" cx="23" cy="23" r="20.5" pathLength="100"/></svg><b/></span>
 }
 
 export function Countdown({deadline}) {
@@ -55,10 +57,14 @@ export function Segments({count,color}) {
   return <span className="segments" aria-hidden="true">{Array.from({length:count},(_,i)=><i key={i} className={color(i)}/>)}</span>
 }
 
-/** Leave and sound, at the bottom of every screen around a match. */
-export function GameBar({children,sound}) {
-  return <Reach back="exit" glyph="X" label="Leave" end={<IconButton action="sound" glyph={sound?'Volume2':'VolumeX'} label={sound?'Mute sounds':'Turn on sounds'}/>}>{children}</Reach>
-}
+/**
+ * The way out of a game: a cross at the top left on every screen of it, from finding a player to the result.
+ * It asks first while a game is running. `sound` adds the sound switch across from it, on the screens before play.
+ */
+export const Leave=({action='exit',label='Leave',sound})=><header className="topbar lone"><IconButton action={action} glyph="X" size={22} label={label}/>
+  {sound!=null&&<span className="end"><IconButton action="sound" glyph={sound?'Volume2':'VolumeX'} size={22} label={sound?'Mute sounds':'Turn on sounds'}/></span>}</header>
+/** The bottom row around a match: what to do next, if anything. */
+export const GameBar=({children})=>children?<div className="reach whole">{children}</div>:null
 /** Above a question: the way out, how far you are, and the clock. Leaving sits up here so no thumb finds it while answering. */
 export const Progress=({children})=><header className="topbar"><IconButton action="exit" glyph="X" size={22} label="Leave"/>{children}</header>
 /** The mark on a bird you can tap to send a reaction. */
@@ -151,6 +157,7 @@ export function Feedback({text,mood,streak=0}) {
 function Waiting({game,local,inviteURL,sound}) {
   const me=game.players[game.me]
   return <>
+    <Leave sound={sound}/>
     <main className="waiting" tabIndex="-1">
       <div className="waitArt"><span className="pulsing"><Avatar n={me.avatar}/></span></div>
       <h1>Invite a friend</h1>
@@ -163,7 +170,6 @@ function Waiting({game,local,inviteURL,sound}) {
         <small>The match starts when your friend joins.{local?' On a local server, use the same Wi-Fi.':''}</small>
       </div>
     </main>
-    <GameBar sound={sound}/>
   </>
 }
 
@@ -174,7 +180,7 @@ export function Confetti() {
 }
 
 /** Counts up to n once, or shows it at once with Reduce Motion. */
-function Count({to}) {
+export function Count({to}) {
   const ref=useRef(null)
   useEffect(()=>{
     if(still()||!to)return
@@ -232,7 +238,7 @@ function Result({game,profile,met,social,cheer,flashes={}}) {
   const {players,me,topic,size,closed,results}=game,them=players[1-me],mine=players[me],diff=mine.score-them.score
   const match=profile.history.find(m=>m.id===game.id)
   const close=(game.max??size)>size?10:1,[feeling,move]=cheer?birdEnding(1):birdEnding(diff)
-  return <main className="result duelEnd" tabIndex="-1">
+  return <><Leave action="leave" label="Done"/><main className="result duelEnd" tabIndex="-1">
     <section className="outcome">
       <LiveBird mood={feeling} move={move} whole/>
       <h1 className={diff>0?'won':''}>{diff>0?'You win!':diff===0?'It’s a draw':diff>=-close?'So close!':'You lost'}</h1>
@@ -243,7 +249,7 @@ function Result({game,profile,met,social,cheer,flashes={}}) {
     </section>
     <div className="dock">
       {closed?<small role="status">Your opponent left</small>:mine.again?<small role="status">Waiting for {them.name}…</small>:them.again&&<small role="status">{them.name} wants a rematch!</small>}
-      <Reach back="leave" glyph="X" label="Done" end={<IconButton action="resultShare" glyph="Share2" size={22} label="Share score"/>}>
+      <Reach end={<IconButton action="resultShare" glyph="Share2" size={22} label="Share score"/>}>
         {closed?<Action action="another" className="pill primary">New opponent</Action>
         :mine.again?<Action action="cancelAgain" className="pill primary">Cancel</Action>
         :<Action action="again" className="pill primary">{them.again?'Accept rematch':them.bot?'Play again':'Rematch'}</Action>}
@@ -251,15 +257,19 @@ function Result({game,profile,met,social,cheer,flashes={}}) {
       <input id="invite" readOnly hidden aria-label="Share your score"/>
     </div>
     {diff>0&&<Confetti/>}
-  </main>
+  </main></>
 }
 
 export function Match(props) {
   const {game,profile}=props,sound=profile.sound
-  if(!game)return <div className="arena"><main className="waiting" tabIndex="-1"><span className="spinner"/><h1>Connecting…</h1></main><GameBar sound={sound}/></div>
+  if(!game)return <div className="arena"><Leave sound={sound}/><main className="waiting" tabIndex="-1"><span className="spinner"/><h1>Connecting…</h1></main></div>
   if(game.mode==='party') {
     const View={waiting:PartyLobby,ready:PartyReady,end:PartyResult}[game.phase]??PartyPlaying
     return <div className={'arena party '+game.phase}><View {...props} flashes={props.flashes??{}} sound={sound}/></div>
+  }
+  if(game.mode==='solo') {
+    const View={ready:SoloReady,end:SoloResult}[game.phase]??SoloPlaying
+    return <div className={'arena solo '+game.phase}><View {...props} sound={sound}/></div>
   }
   return <div className={'arena '+game.phase}>
     {game.phase==='waiting'?<Waiting {...props} sound={sound}/>:game.phase==='end'?<Result {...props} sound={sound}/>:<Playing {...props}/>}
