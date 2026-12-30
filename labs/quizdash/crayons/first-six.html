@@ -173,7 +173,7 @@ Mumbai(){const s='#ffe6b0',sh='#e2b872',br='#8a4a24',dk='#5a2a12',tile='var(--bg
   ${st('M114 112q2 8 9 12',Ph,2.400)}<circle cx="136" cy="118" r="1.300" fill="${Pd}"/><circle cx="141" cy="111" r="1.100" fill="${Pd}"/><circle cx="130" cy="123" r="1.100" fill="${Pd}"/>`}
 }
 const place={Chess:'translate(-13 -8)',Cricket:'translate(-28 -24) scale(1.15)',Mumbai:'translate(-20 -9) scale(1.05)','Harry Potter':'translate(-12 -3) scale(.95)','Street food':'translate(-40 -32) scale(1.15)'}
-const box={"Chess":[85,33,84,103],"Space":[63,18,122,135],"Cricket":[73,24,87,105],"Mumbai":[58,45,128,90],"Harry Potter":[74,15,107,117],"Street food":[78,66,100,72]}
+const box={"Chess":[85,33,84,103],"Space":[81,36,79,99],"Cricket":[73,24,87,105],"Mumbai":[58,45,128,90],"Harry Potter":[74,15,107,117],"Street food":[78,66,100,72]}
 const tiles=[['Chess','#0a7245',1,'chess'],['Space','#1fc8b4',0,'space'],['Cricket','#0b8040',1,'cricket'],['Mumbai','#ff9422',0,'mumbai'],['Harry Potter','#d9212e',1],['Street food','#fdc82a',0,'street-food']]
 document.getElementById('defs').innerHTML=[3,11,23].map((seed,n)=>`<filter id="cr${n}" x="-8%" y="-8%" width="116%" height="116%">
   <feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.500" xChannelSelector="R" yChannelSelector="G" result="d"/>

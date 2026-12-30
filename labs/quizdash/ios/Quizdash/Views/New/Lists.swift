@@ -37,12 +37,12 @@ struct TopicSquare: View {
     @Environment(CatalogStore.self) private var catalog
     @Environment(\.arena) private var arena
     let topic: String
-    var size: CGFloat = 52
+    var size: CGFloat = 62
 
     var body: some View {
         let quiz = catalog.quiz(topic), paint = quiz.map { Paint.of($0) } ?? Paint.of("Mixed")
         TileArt(name: topic) { Text(String((quiz?.title ?? "Mix").prefix(1))).font(.system(size: size * 0.44, weight: .black)).foregroundStyle(paint.ink) }
-            .padding(tileImage(topic) == nil ? 0 : size * 0.08)
+            .padding(tileImage(topic) == nil ? 0 : size * 0.05)
             .frame(width: size, height: size).background(paint.bg)
             .clipShape(.card(size * 0.3))
             // In a game the ground can be the same colour, so a ring keeps it visible.
@@ -166,7 +166,7 @@ struct HistoryPage: View {
                         }
                     }
                 }
-                .frame(minHeight: 66)
+                .frame(minHeight: 76)
                 .accessibilityElement(children: .combine)
             }
         }
