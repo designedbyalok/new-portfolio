@@ -138,8 +138,22 @@ enum ChallengeAPI {
 @Observable
 final class ChallengeList {
     private(set) var items: [ChallengeSummary] = []
+    /// The last try didn't reach the server.
+    private(set) var failed = false
 
     func refresh() async {
-        if let items = try? await ChallengeAPI.list() { self.items = items }
+        do { items = try await ChallengeAPI.list(); failed = false }
+        catch { if !Task.isCancelled { failed = true } }
+    }
+}
+
+extension Error {
+    /// What went wrong, in words for a player: the system's own describe its error codes.
+    var plain: String {
+        switch self {
+        case is URLError: "Check your connection and try again."
+        case is DecodingError: "Something went wrong. Try again in a moment."
+        default: localizedDescription
+        }
     }
 }

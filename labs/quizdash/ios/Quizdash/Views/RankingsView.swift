@@ -176,7 +176,7 @@ struct RankingsView: View {
                 self.place = try await RankingAPI.save(place: place, hidden: false, name: profile.displayName, avatar: profile.avatar)
                 board = nil
                 await load()
-            } catch { failure = error.localizedDescription }
+            } catch { failure = error.plain }
         }
     }
 
@@ -191,7 +191,7 @@ struct RankingsView: View {
             place = fresh.place
         } catch {
             guard !Task.isCancelled, asked == (scope, period, topic) else { return }
-            failure = error.localizedDescription
+            failure = error.plain
         }
     }
 }
@@ -378,7 +378,7 @@ struct PlaceSheet: View {
             do {
                 done(try await RankingAPI.save(place: at, hidden: !shown, name: profile.displayName, avatar: profile.avatar))
                 dismiss()
-            } catch { failure = error.localizedDescription }
+            } catch { failure = error.plain }
         }
     }
 }

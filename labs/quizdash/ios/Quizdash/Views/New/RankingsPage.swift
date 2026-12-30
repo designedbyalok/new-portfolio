@@ -322,7 +322,7 @@ struct RankingsPage: View {
                 self.place = try await RankingAPI.save(place: place, hidden: false, name: profile.displayName, avatar: profile.avatar)
                 board = nil
                 await load()
-            } catch { failure = error.localizedDescription }
+            } catch { failure = error.plain }
         }
     }
 
@@ -344,7 +344,7 @@ struct RankingsPage: View {
             failure = nil
         } catch {
             guard current() else { return }
-            failure = error.localizedDescription
+            failure = error.plain
         }
     }
 }

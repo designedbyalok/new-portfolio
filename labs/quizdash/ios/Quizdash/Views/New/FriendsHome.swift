@@ -149,6 +149,7 @@ struct FriendsHome: View {
             }
         } else if friends.failure != nil {
             EmptyNote(art: "Offline", title: "Friends didn’t load", text: "Check your connection.", button: "Try again") { Task { await load() } }
+                .padding(.top, -44) // Keeps the button above the tab bar.
         } else {
             VStack(spacing: 10) {
                 ForEach(0..<3, id: \.self) { _ in RoundedRectangle.card(18).fill(Theme.fill).frame(height: 58) }
@@ -193,7 +194,7 @@ struct FriendsHome: View {
     }
 
     private func attempt(_ work: @escaping () async throws -> Void) {
-        Task { do { try await work() } catch { problem = error.localizedDescription } }
+        Task { do { try await work() } catch { problem = error.plain } }
     }
 }
 
@@ -317,7 +318,7 @@ private struct AddFriendSheet: View {
                 dismiss()
                 try? await Task.sleep(for: .milliseconds(400))
                 found(person)
-            } catch { problem = error.localizedDescription }
+            } catch { problem = error.plain }
             busy = false
         }
     }

@@ -90,7 +90,7 @@ final class FriendStore {
             list = fresh
             failure = nil
         } catch {
-            if !Task.isCancelled { failure = error.localizedDescription }
+            if !Task.isCancelled { failure = error.plain }
         }
     }
 

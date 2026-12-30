@@ -329,7 +329,7 @@ struct NameSheet: View {
             #if !APPCLIP
             let wanted = username.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: "@", with: "")
             if !wanted.isEmpty, wanted != friends.list?.username {
-                do { try await friends.rename(wanted) } catch { problem = error.localizedDescription; return }
+                do { try await friends.rename(wanted) } catch { problem = error.plain; return }
             }
             #endif
             dismiss()

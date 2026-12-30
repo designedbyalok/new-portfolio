@@ -78,7 +78,7 @@ final class ChallengeModel {
                 }
             }
         } catch {
-            stage = .failed(error.localizedDescription)
+            stage = .failed(error.plain)
         }
     }
 
@@ -92,7 +92,7 @@ final class ChallengeModel {
             }
             await countdown()
         } catch {
-            stage = .failed(error.localizedDescription)
+            stage = .failed(error.plain)
         }
     }
 
@@ -121,7 +121,7 @@ final class ChallengeModel {
             } catch let error as ChallengeError where error.error == "out-of-turn" {
                 await advance()
             } catch {
-                stage = .failed(error.localizedDescription)
+                stage = .failed(error.plain)
             }
         }
     }
@@ -152,7 +152,7 @@ final class ChallengeModel {
             FX.play(.go)
             watchClock(for: next.turn)
         } catch {
-            stage = .failed(error.localizedDescription)
+            stage = .failed(error.plain)
         }
     }
 
@@ -195,7 +195,7 @@ final class ChallengeModel {
                 FX.play(.draw)
             }
         } catch {
-            stage = .failed(error.localizedDescription)
+            stage = .failed(error.plain)
         }
     }
 
@@ -213,7 +213,7 @@ final class ChallengeModel {
             stage = .finished
             FX.play(.draw)
         } catch {
-            stage = .failed(error.localizedDescription)
+            stage = .failed(error.plain)
         }
     }
 }

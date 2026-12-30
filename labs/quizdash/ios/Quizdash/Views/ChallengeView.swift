@@ -151,7 +151,7 @@ private struct Intro: View {
                     Task { await model.play() }
                 }
                 if summary?.state == .join, summary?.to != nil {
-                    Button("No thanks") { Task { do { try await model.decline(); dismiss() } catch { problem = error.localizedDescription } } }
+                    Button("No thanks") { Task { do { try await model.decline(); dismiss() } catch { problem = error.plain } } }
                         .font(.headline).foregroundStyle(.secondary).buttonStyle(.plain).frame(minHeight: 44)
                 }
                 if let problem { Text(problem).font(.subheadline).foregroundStyle(Theme.loss) }

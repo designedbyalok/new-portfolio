@@ -205,7 +205,9 @@ struct ChallengesPage: View {
         let waiting = challenges.items.filter { [.open, .waiting].contains($0.state) }
         let finished = challenges.items.filter { $0.state == .done }
         ListPage(title: "Challenges", lead: turn.isEmpty ? nil : turn.count == 1 ? "One is waiting for you." : "\(turn.count) are waiting for you.") {
-            if challenges.items.isEmpty {
+            if challenges.items.isEmpty, challenges.failed {
+                EmptyNote(art: "Offline", title: "Challenges didn’t load", text: "Check your connection.", button: "Try again") { Task { await challenges.refresh() } }
+            } else if challenges.items.isEmpty {
                 EmptyNote(art: "Challenges", title: "No challenges yet",
                           text: "Play a topic, then dare a friend to beat you. They get the same questions and play whenever they like.",
                           button: "Pick a topic") { router.path.removeAll() }

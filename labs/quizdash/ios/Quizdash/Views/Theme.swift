@@ -211,7 +211,7 @@ struct QuestionImage: View {
     }
 }
 
-/// A player's bird: Dash or Zip in twelve colours, and whatever it wears. Drawn flat, as on the web (see BirdPortrait).
+/// A player's bird: Dash or Zip in twelve colours, and whatever it wears. Drawn in crayon, as on the web (see BirdPortrait).
 struct AvatarView: View {
     static let count = 12
     /// The mascot's fur color, for its side of the versus screen and its score bar.
@@ -223,7 +223,7 @@ struct AvatarView: View {
 
     var body: some View {
         Group {
-            if let image = BirdPortrait.image(index) { Image(uiImage: image).resizable() } else { AvatarView.color(index) }
+            if let image = BirdPortrait.image(index) { Image(uiImage: image).resizable().background(.white) } else { AvatarView.color(index) }
         }
         .frame(width: size, height: size)
         .clipShape(.circle)

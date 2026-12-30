@@ -2,7 +2,7 @@ import CoreImage
 import JavaScriptCore
 import SwiftUI
 
-/// The flat bird that stands for a player, drawn from the web's own code so both always match.
+/// The drawn bird that stands for a player, drawn from the web's own code so both always match.
 /// bird-portrait.js turns an avatar number into an SVG of simple shapes, and this paints them once per look.
 enum BirdPortrait {
     private static let cache = NSCache<NSString, UIImage>()
@@ -50,7 +50,7 @@ enum BirdPortrait {
     private static func picture(_ kind: String, _ avatar: Int, width: CGFloat) -> UIImage? {
         let key = "\(kind) \(avatar)"
         if let hit = cache.object(forKey: key as NSString) { return hit }
-        return ask(kind, avatar).flatMap { picture($0, key: key, width: width) }
+        return ask(kind, avatar).flatMap { picture($0, key: key, width: width, grain: true) }
     }
 
     private static func picture(_ svg: String, key: String, width: CGFloat, grain: Bool = false) -> UIImage? {

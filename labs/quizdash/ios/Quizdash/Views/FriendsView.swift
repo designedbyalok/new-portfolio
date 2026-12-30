@@ -41,7 +41,7 @@ struct FriendLinkSheet: View {
             else { ProgressView() }
         }
         .presentationDetents([.medium, .large])
-        .task { do { person = try await friends.look("code", link.id) } catch { failure = error.localizedDescription } }
+        .task { do { person = try await friends.look("code", link.id) } catch { failure = error.plain } }
     }
 }
 
@@ -121,7 +121,7 @@ struct PlayerSheet: View {
         }
         .task {
             guard code == nil else { return }
-            do { person = try await friends.look("pid", person.pid, full: true) } catch { problem = error.localizedDescription }
+            do { person = try await friends.look("pid", person.pid, full: true) } catch { problem = error.plain }
         }
         .confirmationDialog("Report \(person.name)", isPresented: step(.report), titleVisibility: .visible) {
             ForEach(ReportReason.allCases) { reason in Button { run { try await friends.report(person, reason) } } label: { Text(reason.title) } }
@@ -240,7 +240,7 @@ struct PlayerSheet: View {
                     dismiss()
                     if game.state?.players.contains(where: { $0.pid == person.pid }) == true { game.leave() }
                 }
-            } catch { problem = error.localizedDescription }
+            } catch { problem = error.plain }
         }
     }
 
