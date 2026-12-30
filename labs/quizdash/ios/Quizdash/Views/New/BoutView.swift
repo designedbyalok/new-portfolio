@@ -1,111 +1,5 @@
 import SwiftUI
 
-/// One player's bird on its tilted band of colour, with streaks rushing past. The same look as `.boxer` in public/home.css.
-struct FighterView: View {
-    var look = 0
-    var mine = false
-    /// Outlines of who it might be, one after another, while nobody has turned up.
-    var maybe = false
-    /// Charges in from the side.
-    var crash = false
-    /// Changes when the other player arrives, so yours takes the knock.
-    var jolt = 0
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var here = false
-    @State private var breath = false
-
-    private static let guesses = [0, Look.kindBase, 96, Look.kindBase + 108, 48, Look.kindBase + 24]
-    private let tilt: CGFloat = 24
-
-    var body: some View {
-        GeometryReader { g in
-            let rise = min(92, max(34, g.size.height * 0.22)), w = g.size.width, h = g.size.height
-            let band = maybe ? Color(hex: "#3a393e") : BirdPortrait.band(look)
-            let edge = maybe ? Color(hex: "#242328") : band.mix(with: .white, by: 0.52)
-            ZStack(alignment: .top) {
-                Lip(tilt: tilt).fill(edge).frame(height: h - rise).offset(y: rise)
-                felt(band).frame(height: h - rise - 42).offset(y: rise + 20)
-                Group {
-                    if maybe {
-                        TimelineView(.periodic(from: .now, by: 0.9)) { context in
-                            let n = Int(context.date.timeIntervalSinceReferenceDate / 0.9) % Self.guesses.count
-                            bird(Self.guesses[n]).colorMultiply(.black).opacity(0.55)
-                        }
-                    } else { bird(look) }
-                }
-                .frame(width: w, height: h - 22)
-                .clipShape(Floor(tilt: tilt))
-                .keyframeAnimator(initialValue: 0.0, trigger: jolt) { view, x in view.offset(x: x) } keyframes: { _ in
-                    LinearKeyframe(0, duration: 0.26)
-                    LinearKeyframe(reduceMotion ? 0 : 10, duration: 0.1)
-                    LinearKeyframe(reduceMotion ? 0 : -6, duration: 0.13)
-                    SpringKeyframe(0, duration: 0.2)
-                }
-            }
-            .frame(width: w, height: h, alignment: .top)
-            .offset(x: here || reduceMotion ? 0 : (mine ? w : -w) * 1.1)
-        }
-        .onAppear {
-            guard !reduceMotion else { return }
-            withAnimation(crash ? .spring(duration: 0.42, bounce: 0.28) : .spring(duration: 0.5, bounce: 0.3)) { here = true }
-            withAnimation(.easeInOut(duration: 1.1).repeatForever(autoreverses: true)) { breath = true }
-        }
-        .accessibilityHidden(true)
-    }
-
-    @ViewBuilder private func bird(_ n: Int) -> some View {
-        if let image = BirdPortrait.fighter(n) {
-            Image(uiImage: image).resizable().scaledToFit()
-                .scaleEffect(x: breath ? 1.012 : 1, y: breath ? 1.03 : 1, anchor: .bottom)
-                .scaleEffect(x: mine ? -1 : 1)
-                .frame(maxHeight: .infinity, alignment: .bottom)
-        }
-    }
-
-    /// The coloured band itself, with lighter streaks going by.
-    private func felt(_ colour: Color) -> some View {
-        TimelineView(.animation(minimumInterval: 1 / 60, paused: reduceMotion)) { context in
-            let t = context.date.timeIntervalSinceReferenceDate
-            Canvas { c, size in
-                c.fill(Path(CGRect(origin: .zero, size: size)), with: .color(colour))
-                guard !reduceMotion else { return }
-                for (top, tall, seconds, delay) in [(0.22, 26.0, 1.5, 0.0), (0.37, 7.0, 1.5, 0.5), (0.63, 32.0, 1.9, 0.9), (0.82, 8.0, 1.5, 0.2)] {
-                    let part = ((t + delay) / seconds).truncatingRemainder(dividingBy: 1), long = size.width * 0.46
-                    let x = size.width - part * (size.width + long)
-                    var streak = c
-                    streak.translateBy(x: x, y: size.height * top)
-                    streak.rotate(by: .degrees(-3.4))
-                    streak.fill(Path(CGRect(x: 0, y: 0, width: long, height: tall)),
-                                with: .linearGradient(Gradient(colors: [.white.opacity(0), .white.opacity(0.44)]), startPoint: .zero, endPoint: CGPoint(x: long, y: 0)))
-                }
-            }
-        }
-        .scaleEffect(x: mine ? -1 : 1)
-        .clipShape(Felt(tilt: tilt))
-    }
-
-    private struct Felt: Shape {
-        let tilt: CGFloat
-        nonisolated func path(in r: CGRect) -> Path {
-            Path { $0.addLines([CGPoint(x: 0, y: tilt), CGPoint(x: r.maxX, y: 0), CGPoint(x: r.maxX, y: r.maxY - tilt), CGPoint(x: 0, y: r.maxY)]); $0.closeSubpath() }
-        }
-    }
-    /// The paler edge, with a jag where the two halves of the screen split.
-    private struct Lip: Shape {
-        let tilt: CGFloat
-        nonisolated func path(in r: CGRect) -> Path {
-            Path { $0.addLines([CGPoint(x: 0, y: tilt), CGPoint(x: r.maxX, y: 0), CGPoint(x: r.maxX, y: r.maxY - tilt + 8), CGPoint(x: r.maxX * 0.53, y: r.maxY - 3),
-                                CGPoint(x: r.maxX * 0.545, y: r.maxY - 16), CGPoint(x: 0, y: r.maxY)]); $0.closeSubpath() }
-        }
-    }
-    private struct Floor: Shape {
-        let tilt: CGFloat
-        nonisolated func path(in r: CGRect) -> Path {
-            Path { $0.addLines([.zero, CGPoint(x: r.maxX, y: 0), CGPoint(x: r.maxX, y: r.maxY - tilt), CGPoint(x: 0, y: r.maxY)]); $0.closeSubpath() }
-        }
-    }
-}
-
 /// The topic and how long the match is, beside the cross at the top of the versus screen.
 struct MatchTag: View {
     @Environment(CatalogStore.self) private var catalog
@@ -138,6 +32,7 @@ struct BoutView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let state: MatchState
     @State private var nudge = false
+    private var karate: Bool { FaceOff.karate(for: state.id, ready: ready) }
 
     private var ready: Bool { state.phase == .ready }
 
@@ -147,17 +42,17 @@ struct BoutView: View {
                 if ready {
                     let them = state.players[state.opponent]
                     boxer(name: rival(them), about: BirdPortrait.billing(state.avatar(state.opponent)), label: "You against \(rival(them))") {
-                        FighterView(look: state.avatar(state.opponent), crash: true)
+                        FaceOff(look: state.avatar(state.opponent), karate: karate, deadline: game.deadline)
                     }
                     .id("them")
                 } else {
                     boxer(name: "Finding a player", about: "Could be anyone", label: "Finding a player") {
-                        FighterView(maybe: true)
+                        FaceOff(look: nil, karate: karate)
                     }
                     .id("maybe")
                 }
                 boxer(name: "You", about: BirdPortrait.billing(state.avatar(state.me)), label: "You") {
-                    FighterView(look: state.avatar(state.me), mine: true, jolt: ready ? 1 : 0)
+                    FaceOff(look: state.avatar(state.me), mine: true, karate: karate, deadline: ready ? game.deadline : nil)
                 }
             }
             .padding(.horizontal, -(Theme.m + 4))
@@ -180,18 +75,21 @@ struct BoutView: View {
         .onAppear { withAnimation(reduceMotion ? nil : .easeInOut(duration: 1.1).repeatForever(autoreverses: true)) { nudge = true } }
     }
 
-    /// VS while looking, then the countdown.
+    /// VS while looking, then the countdown, on a paper burst.
     private var mark: some View {
-        Group {
-            if ready { CountdownNumber(deadline: game.deadline) } else { Text("VS").font(.system(size: 31, weight: .black)) }
+        TimelineView(.periodic(from: .now, by: 0.05)) { context in
+            let beat = ready ? FaceOff.beat(game.deadline, context.date) : nil
+            Text(beat.map { $0 == 0 ? "Go" : "\($0)" } ?? "VS").font(.system(size: beat == nil ? 32 : 42, weight: .black)).monospacedDigit()
+                .contentTransition(.numericText(countsDown: true))
+                .scaleEffect(beat == 0 ? 1.3 : 1)
+                .background { ArtPicture(name: "bout-burst").frame(width: 116, height: 116).scaleEffect(beat == 0 ? 1.3 : 1) }
+                .animation(reduceMotion ? nil : .snappy(duration: 0.2), value: beat)
         }
-        .foregroundStyle(Color(hex: "#15141a"))
-        .frame(width: 78, height: 78)
-        .background(Theme.accent, in: .card(28))
-        .background(Theme.accent.mix(with: .black, by: 0.35), in: RoundedRectangle.card(28).offset(y: 5))
+        .frame(width: 104, height: 104)
         .rotationEffect(.degrees(ready || !nudge ? 7 : -9))
         .scaleEffect(ready || !nudge ? 1 : 1.05)
         .accessibilityHidden(!ready)
+        .allowsHitTesting(false)
     }
 
     private func boxer<Bird: View>(name: String, about: String, label: String, @ViewBuilder bird: () -> Bird) -> some View {

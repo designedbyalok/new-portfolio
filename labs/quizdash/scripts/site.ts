@@ -9,6 +9,8 @@ import {packs} from '../src/packs'
 import {asset,esc} from '../public/lobby.js'
 import type {Pack} from './library'
 import credits from '../content/published-covers.json'
+/** The crayon grain for drawings that are made in the page (birds, clothes), used from CSS as filter:url(#crayon-small) or url(#crayon-large). */
+const crayonTexture=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${[['crayon-small',.08,2.6,.42,1.9,.4,-7.6],['crayon-large',.022,5,.2,2.6,.3,-7.6]].map(([id,a,b,c,d,h,cut])=>`<filter id="${id}" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="${a}" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="${b}" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="${c}" numOctaves="2" seed="4" result="g"/><feDisplacementMap in="d" in2="g" scale="${d}" xChannelSelector="G" yChannelSelector="R" result="e"/><feTurbulence type="fractalNoise" baseFrequency="${h}" numOctaves="2" seed="5"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 10 ${cut}" result="h"/><feComposite in="e" in2="h" operator="out"/></filter>`).join('')}</defs></svg>`
 const topics=packs.map(p=>p.id)
 
 const origin='https://quizdash.designedbyalok.com'
@@ -132,6 +134,7 @@ await writeFile(dir+'/index.html',`${documentHead(gameTitle,description,origin+'
 <body>
   <script src="/edge-start.js"></script>
   <div id="backdrop" class="e2e-bleed" aria-hidden="true"></div>
+  ${crayonTexture}
   <div id="root" class="e2e-scroll">${renderToString(el(App,{s:first}))}</div>
   <noscript>Enable JavaScript to start a live game. You can still read the topic guides and try their warm-up questions.<br>${links.replaceAll('\n',' ')}</noscript>
   <nav id="dock" class="tabs glass e2e-fixed" aria-label="Main" style="--at:0">${dock}</nav>

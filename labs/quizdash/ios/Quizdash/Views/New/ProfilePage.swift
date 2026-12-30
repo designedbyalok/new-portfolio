@@ -484,7 +484,10 @@ struct SettingsPage: View {
             profile.avatar = look
         } label: {
             VStack(spacing: 6) {
-                FighterView(look: look).frame(height: 120).allowsHitTesting(false)
+                BirdPortrait.band(look).frame(height: 120)
+                    .overlay(alignment: .bottom) {
+                        if let bird = BirdPortrait.standing(look) { Image(uiImage: bird).resizable().scaledToFit().frame(height: 112) }
+                    }
                 Text(name).font(.system(size: 19, weight: .heavy))
                 Text(about).font(.footnote.weight(.semibold)).foregroundStyle(.secondary)
             }

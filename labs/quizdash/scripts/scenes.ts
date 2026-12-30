@@ -50,4 +50,21 @@ ${name.startsWith('back-')?inside.match(/^\s*<rect[^>]*>/)?.[0]??'':''}<g filter
 }
 const names=Object.keys(all).filter(n=>!only.length||only.some(o=>n.startsWith(o)))
 for(let i=0;i<names.length;i+=5)await Promise.all(names.slice(i,i+5).map(n=>shot(n,all[n]!)))
+// The iPhone app has the face-off too. It makes its own crayon grain, from noise: how far to push each point (red and green), and where the paper shows through.
+const ios=join(root,'ios/Quizdash/Resources/Art')
+await Promise.all(names.filter(n=>n.startsWith('bout-')).map(n=>Bun.write(join(ios,n+'.webp'),Bun.file(join(out,n+'.webp')))))
+if(names.some(n=>n.startsWith('bout-'))){
+  const S=512
+  let seed=7
+  const random=()=>(seed=(seed*16807)%2147483647)/2147483647
+  // Noise that repeats at the edges, `cell` points between its values.
+  const noise=(cell:number)=>{ const n=S/cell,v=Array.from({length:n*n},random),ease=(t:number)=>t*t*(3-2*t)
+    return (x:number,y:number)=>{ const i=x/cell|0,j=y/cell|0,u=ease(x/cell-i),w=ease(y/cell-j),at=(a:number,b:number)=>v[(b%n)*n+a%n]!; return (at(i,j)*(1-u)+at(i+1,j)*u)*(1-w)+(at(i,j+1)*(1-u)+at(i+1,j+1)*u)*w } }
+  const [a,b,c,d,h1,h2]=[noise(64),noise(64),noise(8),noise(8),noise(8),noise(4)] as const,bend=Buffer.alloc(S*S*3),holes=Buffer.alloc(S*S*4)
+  for(let y=0;y<S;y++)for(let x=0;x<S;x++){ const k=y*S+x
+    bend[k*3]=Math.round(255*(a(x,y)*.62+c(x,y)*.38)); bend[k*3+1]=Math.round(255*(b(x,y)*.62+d(x,y)*.38)); bend[k*3+2]=128
+    holes[k*4+3]=Math.round(255*Math.max(0,Math.min(1,(h1(x,y)*.4+h2(x,y)*.6-.83)*9))) }
+  await sharp(bend,{raw:{width:S,height:S,channels:3}}).webp({quality:88}).toFile(join(ios,'bout-bend.webp'))
+  await sharp(holes,{raw:{width:S,height:S,channels:4}}).webp({quality:80}).toFile(join(ios,'bout-holes.webp'))
+}
 console.log(names.length,'scenes rendered')

@@ -13,6 +13,8 @@ const mound=(d,c)=>f(d,c)
 const tree=(x,y,s,c,l,t)=>at(x,y,s,st('M0 0V-26',t,6)+o(0,-40,20,c)+o(-13,-30,13,c)+o(13,-30,13,c)+st('M-10-46Q-6-56 4-56',l,4))
 const flower=(x,y,p,c)=>at(x,y,1,st('M0 0Q2 14 0 30','#1d8a5b',4)+st('M0 20q9-2 11-9','#1d8a5b',4)+range(5,i=>`<ellipse cx="0" cy="-9" rx="5.500" ry="8" fill="${p}" transform="rotate(${i*72})"/>`)+o(0,0,5,c))
 const tuft=(x,y,s=1)=>at(x,y,s,st('M-10 0Q-12-14-18-18M-3 0Q-4-20-7-28M4 0Q6-18 12-24M10 0Q14-10 20-13','#249a69',5))
+/** The spectators at a face-off: x, y and size of each head. */
+const crowd=[[0,66,34],[78,54,38],[164,70,32],[238,50,40],[322,64,34],[400,56,38],[482,70,32],[560,52,40],[644,66,34],[724,54,36]]
 export const scenes={
   // ---- Home: one per suggestion that is not a topic ----
   daily:{w:400,h:400,px:900,draw:()=>range(12,i=>`<g transform="rotate(${i*30} 200 200)">${ray(i%2?'#ffd25a':'#ffda74','#ffe9a8')}</g>`)
@@ -49,5 +51,21 @@ export const scenes={
     +[[30,104,26],[210,118,17],[330,100,20],[450,120,28],[640,104,18],[745,118,22]].map(([x,y,w])=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="6" fill="#34b57d"/>`).join('')
     +[[112,88],[290,92],[540,90],[690,124]].map(([x,y])=>o(x,y,5,'#eafff4')+o(x+11,y+3,3.500,'#cdf2df')).join('')},
   'walk-block':{w:120,h:124,px:360,draw:()=>f('M22 12Q60 4 98 12 110 14 110 28 116 60 110 94 109 108 96 109 60 116 24 109 11 108 10 94 4 60 10 28 11 14 22 12z','#cbb8ee')+f('M22 7Q60 0 98 7 110 9 110 22 115 54 110 86 109 99 96 100 60 106 24 100 11 99 10 86 5 54 10 22 11 9 22 7z','#fffaf2')+st('M22 30Q23 19 36 18','#fff',5)
-    +st('M42 40Q43 24 60 24 78 25 77 41 76 52 62 58V67','#7a3be8',13)+o(62,84,7.500,'#7a3be8')}
+    +st('M42 40Q43 24 60 24 78 25 77 41 76 52 62 58V67','#7a3be8',13)+o(62,84,7.500,'#7a3be8')},
+  // ---- The face-off before a match. Masks, so each side takes its player's colour ----
+  'bout-band':{w:800,h:400,px:1400,mask:true,draw:()=>f('M6 58L200 44 420 31 610 18 794 6V344L620 356 380 372 190 384 6 396z','#000')},
+  'bout-rays':{w:600,h:600,px:1100,mask:true,draw:()=>range(16,i=>`<g transform="rotate(${i*22.5} 300 300)">${f(i%2?'M300 262L276-20Q300-30 324-20z':'M300 262L286 40Q300 32 314 40z','#000')}</g>`)},
+  'bout-crowd':{w:800,h:130,px:1500,mask:true,strip:true,draw:()=>crowd.map(([x,y,r],i)=>o(x+30,y,r,'#000')+f(`M${x-14} 170Q${x-12} ${y+22} ${x+30} ${y+20}T${x+74} 170z`,'#000')
+    +[()=>f(`M${x+18} ${y-r+8}Q${x+8} ${y-r-22} ${x+28} ${y-r-12}Q${x+40} ${y-r-28} ${x+44} ${y-r+8}z`,'#000'),()=>f(`M${x+16} ${y-r+8}Q${x+34} ${y-r-26} ${x+62} ${y-r-10}Q${x+44} ${y-r-4} ${x+44} ${y-r+10}z`,'#000')+st(`M${x-6} ${y+40}Q${x-14} ${y+6} ${x-6} ${y-18}`,'#000',12)+f(`M${x-16} ${y-16}V${y-36}q5-7 9 0v-14q6-7 10 0v34z`,'#000'),()=>st(`M${x+66} ${y+34}Q${x+76} ${y} ${x+68} ${y-30}`,'#000',13)+o(x+67,y-34,11,'#000')+f(`M${x+8} ${y-r+10}L${x+30} ${y-r-24}L${x+52} ${y-r+10}z`,'#000')][i%3]()).join('')},
+  // Their eyes and open beaks, laid over the crowd in a lighter shade.
+  'bout-faces':{w:800,h:130,px:1500,mask:true,strip:true,draw:()=>crowd.map(([x,y],i)=>st(`M${x+17} ${y-3}q5-8 10 0M${x+36} ${y-3}q5-8 10 0`,'#000',4)+(i%2?f(`M${x+22} ${y+8}h20q-3 14-10 14t-10-14z`,'#000'):st(`M${x+23} ${y+10}q9 8 18 0`,'#000',4))+(i%4===1?st(`M${x+8} ${y+40}q24 10 46 0`,'#000',5):'')).join('')},
+  'bout-ropes':{w:400,h:110,px:1000,strip:true,draw:()=>[[14,'#fff7ea','#d9cdb8'],[56,'#ff5148','#b8232f'],[98,'#fff7ea','#d9cdb8']].map(([y,c,d])=>st(`M-20 ${y}H420`,d,13)+st(`M-20 ${y-2}H420`,c,9)+range(20,i=>st(`M${i*20+4} ${y+3}l7-8`,d,2.500))).join('')},
+  'bout-flags':{w:400,h:70,px:1000,strip:true,draw:()=>st('M-20 10Q50 26 100 10T200 10 300 10 420 10','#6b4a3a',4)+range(10,i=>{const x=8+i*40,y=[14,17,14,8,9][i%5];return f(`M${x} ${y}h28l-14 34z`,['#ff5148','#ffd23f','#2f9bff','#ff7fb0','#2fc18c'][i%5],`stroke="${['#ff5148','#ffd23f','#2f9bff','#ff7fb0','#2fc18c'][i%5]}" stroke-width="4" stroke-linejoin="round"`)+(i%2?o(x+14,y+12,4,'#fff7ea'):st(`M${x+8} ${y+8}h12`,'#fff7ea',4))})},
+  'bout-lamps':{w:400,h:150,px:1000,strip:true,draw:()=>st('M-20 8H420','#6b4a3a',6)+[[60,'#ff5a48','#c4302a'],[194,'#ffc72e','#d98a14'],[328,'#ff5a48','#c4302a']].map(([x,c,d],i)=>at(x,i%2?10:0,1,st('M0 8V30','#6b4a3a',4)+`<ellipse cx="0" cy="66" rx="36" ry="34" fill="${c}"/>`+f('M12 34C44 44 44 90 12 99 28 82 28 50 12 34z',d)+st('M-34 58Q0 68 34 58M-34 76Q0 86 34 76M-26 44Q0 52 26 44M-24 90Q0 98 24 90',d,3)+f('M-16 28h32v8h-32zM-14 96h28v8h-28z','#4a2f25')+st('M0 104V122M-6 104V116M6 104V116','#ffd23f',4)+st('M-22 54Q-20 46-12 42','#fff3cf',6))).join('')},
+  'bout-wall':{w:400,h:300,px:1000,mask:true,strip:true,draw:()=>range(2,i=>{const x=i*200;return st(`M${x+4} -20V320M${x+100} -20V320`,'#000',9)+st(`M${x+36} -20V320M${x+68} -20V320M${x+132} -20V320M${x+164} -20V320`,'#000',3.500)})+st('M-20 60H420M-20 124H420M-20 188H420M-20 252H420','#000',3.500)},
+  'bout-mat':{w:400,h:90,px:1000,strip:true,draw:()=>f('M-20 6H420V110H-20z','#d7b765')+range(26,i=>st(`M${i*16-4} 24V100`,'#c19d4b',2.500))+f('M-20 0H420V20H-20z','#2d6a55')+st('M-20 4H420','#4b9a7d',4)+range(10,i=>f(`M${i*40+8} 12l8-5 8 5-8 5z`,'#ffd98a'))+st('M200 22V110','#2d6a55',11)},
+  'bout-burst':{w:200,h:200,px:460,draw:()=>{const spikes=(r,k,c,dy=0)=>f('M'+Array.from({length:28},(_,i)=>{const a=Math.PI*i/14-Math.PI/2,q=i%2?r*k:r*(i%4?.93:1);return (100+q*Math.cos(a)).toFixed(1)+' '+(98+dy+q*Math.sin(a)).toFixed(1)}).join('L')+'z',c,`stroke="${c}" stroke-width="5" stroke-linejoin="round"`)
+    return spikes(90,.78,'#3f1796',6)+spikes(90,.78,'#ffd23f')+spikes(76,.79,'#7a3be8')+st('M54 78Q62 56 84 48','#a87bff',6)}},
+  'bout-hit':{w:240,h:200,px:560,draw:()=>[[60,128,26],[96,150,30],[146,150,28],[184,130,24]].map(([x,y,r])=>o(x,y,r,'#fff7ea')+st(`M${x-r*.5} ${y-r*.3}q${r*.3} ${-r*.4} ${r*.7} ${-r*.4}`,'#e6d8be',4)).join('')
+    +star(120,66,34,'#ffd23f')+star(54,62,20,'#ff8f1f')+star(192,58,22,'#ff5d8f')+[[90,20],[160,16],[24,100],[220,98]].map(([x,y])=>o(x,y,6,'#ffd23f')).join('')}
 }

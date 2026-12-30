@@ -44,8 +44,9 @@ export function Timer({deadline,active,total=10000}) {
   return <span className={'timer'+(active?'':' idle')} ref={ref} role="timer" aria-label="Seconds left"><svg viewBox="0 0 46 46" aria-hidden="true"><circle className="rail" cx="23" cy="23" r="20.5"/><circle className="arc" cx="23" cy="23" r="20.5" pathLength="100"/></svg><b/></span>
 }
 
-export function Countdown({deadline}) {
+export function Countdown({deadline,onBeat}) {
   const [n,setN]=useState(3)
+  useEffect(()=>{ onBeat?.(n) },[n])
   useClock(deadline,true,ms=>setN(ms>400?Math.min(3,Math.ceil(ms/1000)):0))
   return <strong className="count" role="status"><span key={n}>{n||'Go'}</span></strong>
 }

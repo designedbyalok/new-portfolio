@@ -43,7 +43,7 @@ Object.assign(heads,{
 const lens=(c,w=9)=>`<rect x="40" y="70" width="55" height="52" rx="19" fill="none" stroke="${c}" stroke-width="${w}"/><rect x="105" y="70" width="55" height="52" rx="19" fill="none" stroke="${c}" stroke-width="${w}"/>`+s('M95 90h10',c,w)+s('M38 88L30 84M162 88L170 84',c,w)
 const eyes={
   plain:()=>lens(ink),
-  glasses:()=>[68,132].map(x=>`<circle cx="${x}" cy="96" r="29" fill="none" stroke="#e8432f" stroke-width="8"/>`).join('')+s('M97 92h6','#e8432f',8)+s('M38 90L30 86M162 90L170 86','#e8432f',8),
+  glasses:()=>[68,132].map(x=>`<circle cx="${x}" cy="96" r="29" fill="none" stroke="${ink}" stroke-width="8"/>`).join('')+s('M97 92h6',ink,8)+s('M38 90L30 86M162 90L170 86',ink,8),
   sunglasses:()=>f('M32 74H168V84C168 112 158 126 134 126C114 126 108 108 104 92H96C92 108 86 126 66 126C42 126 32 112 32 84z',ink)+s('M52 88L64 86M124 88L136 86','#ffffff90',7),
   goggles:()=>s('M34 96H22M166 96H178','#174a6c',16)+r(34,64,132,66,30,'#ffb400')+r(44,74,112,46,21,'#c4fff3')+[70,130].map(x=>o(x,98,13,ink)+o(x+4,93,4,'#fff')).join(''),
   'dive-mask':()=>s('M30 92H18M170 92H182',ink,14)+f('M34 78C34 66 44 60 56 60H144C156 60 166 66 166 78V104C166 124 152 132 138 132C122 132 116 112 100 112S78 132 62 132C48 132 34 124 34 104z','#e8432f')+f('M46 80C46 74 50 71 58 71H142C150 71 154 74 154 80V102C154 114 146 120 137 120C126 120 118 101 100 101S74 120 63 120C54 120 46 114 46 102z','#9fe4ff')+[70,130].map(x=>o(x,94,12,ink)+o(x+4,89,4,'#fff')).join('')}
@@ -79,29 +79,37 @@ export const backdrop=n=>{ const {bird,back}=dress(n); return {'--bg1':around[ba
 const glare=(y,fur)=>[[68,1],[132,-1]].map(([x,k])=>o(x,y,25,'#fff')+o(x+11,y+7,12.5,'#1d0f0c')+o(x+15,y+3,4,'#fff')
   +f(`M${x-28*k} ${y-30}L${x+28*k} ${y-30}L${x+28*k} ${y+4}L${x-28*k} ${y-13}z`,fur)+s(`M${x-24*k} ${y-12}L${x+24*k} ${y+3}`,'#00000040',5)).join('')
 const scowl=(y,w=27)=>[[68,1],[132,-1]].map(([x,k])=>s(`M${x-w*k} ${y-w*.48}L${x+23*k} ${y+5}`,'#00000094',12)).join('')
+/** Sizing the other one up: lids half down, one brow raised. */
+const sly=(y,fur)=>[68,132].map((x,i)=>o(x,y,25,'#fff')+o(x+11,y+5,12.5,'#1d0f0c')+o(x+15,y+1,4,'#fff')+f(`M${x-28} ${y-30}H${x+28}V${y-(i?10:3)}H${x-28}z`,fur)+s(`M${x-24} ${y-(i?9:2)}H${x+24}`,'#00000040',5)).join('')
+const look=(mood,y,fur)=>(mood==='smug'?sly:glare)(y,fur)
+const brows=(mood,y,w=27)=>mood==='smug'?s(`M${68-w} ${y-2}L91 ${y+4}`,'#00000094',12)+s(`M109 ${y-13}Q${120+w*.4} ${y-26} ${132+w} ${y-12}`,'#00000094',12):scowl(y,w)
+/** A beak wide open: `w` is half its width, `y` where the two halves meet. */
+const yell=(w,y,c)=>f(`M${100-w} ${y}C${92-w} ${y+40} 84 ${y+46} 100 ${y+46}S${108+w} ${y+40} ${100+w} ${y}z`,'#d9720b')+f(`M${105-w} ${y}C${98-w} ${y+34} 88 ${y+38} 100 ${y+38}S${102+w} ${y+34} ${95+w} ${y}z`,'#7a1a18')+e(100,y+30,w*.55,8,'#ff6f6f')+f(`M100 ${y-14}C${100+w*.7} ${y-14} ${102+w} ${y-6} ${102+w} ${y+2}C${100+w*.5} ${y+11} ${100-w*.5} ${y+11} ${98-w} ${y+2}C${98-w} ${y-6} ${100-w*.7} ${y-14} 100 ${y-14}z`,c)
 /** Dash: a round head, a bolt of lightning for hair, heavy brows and a small beak. */
-function dashBust({bird:[,fur,hood],head,hat,eyes:worn},mad) {
+const dashTorso=hood=>f('M8 236C8 176 44 150 100 150S192 176 192 236z',hood)+s('M78 178V204M122 178V204','#ffffffb0',6)
+const dashBust=(d,mad)=>dashTorso(d.bird[2])+dashHead(d,mad)
+function dashHead({bird:[,fur],head,hat,eyes:worn},mad) {
   const bare=['none','plain','glasses'].includes(worn),bolt=fur==='#ffc21a'?'#ff8a1f':'#ffd21f'
-  return f('M8 236C8 176 44 150 100 150S192 176 192 236z',hood)+s('M78 178V204M122 178V204','#ffffffb0',6)
-    +f('M100 32C146 32 180 62 180 104C180 148 146 176 100 176S20 148 20 104C20 62 54 32 100 32z',fur)
+  return f('M100 32C146 32 180 62 180 104C180 148 146 176 100 176S20 148 20 104C20 62 54 32 100 32z',fur)
     +f('M23 84l-12 2l9 10l-11 8l12 5l-6 12l14 1zM177 84l12 2l-9 10l11 8l-12 5l6 12l-14 1z',fur)
     +(hat?'':f('M62 50C76 16 108-4 140 2C158 5 170 11 188 8C178 25 158 33 138 34L146 43C128 48 112 60 97 82C98 70 95 60 90 52C80 47 71 47 62 50z',bolt)+f('M97 82C98 70 95 60 90 52C104 50 122 44 138 34L146 43C128 48 112 60 97 82z','#0000001c'))
-    +(bare&&mad?glare(102,fur):bare?[68,132].map(x=>o(x,102,25,'#fff')+o(x+(x<100?5:-5),102,15,'#2a100c')+o(x+(x<100?10:0),96,5,'#fff')).join(''):'')
-    +(mad?scowl(bare?82:62):s('M46 72C54 63 68 62 80 69M154 72C146 63 132 62 120 69','#00000078',9))
+    +(bare&&mad?look(mad,102,fur):bare?[68,132].map(x=>o(x,102,25,'#fff')+o(x+(x<100?5:-5),102,15,'#2a100c')+o(x+(x<100?10:0),96,5,'#fff')).join(''):'')
+    +(mad?brows(mad,bare?82:62):s('M46 72C54 63 68 62 80 69M154 72C146 63 132 62 120 69','#00000078',9))
     +(worn==='none'?'':`<g transform="translate(0 6)">${eyes[worn]()}</g>`)
-    +f('M100 120C111 120 119 126 119 133C119 143 110 149 100 153C90 149 81 143 81 133C81 126 89 120 100 120z','#ffb21f')+(mad?s('M87 143C94 134 106 134 113 143','#a34c00',5):f('M83 137C93 142 107 142 117 137C113 146 106 150 100 153C94 150 87 146 83 137z','#d9720b'))
+    +(mad==='yell'?yell(20,128,'#ffb21f'):f('M100 120C111 120 119 126 119 133C119 143 110 149 100 153C90 149 81 143 81 133C81 126 89 120 100 120z','#ffb21f')+(mad==='smug'?s('M86 137C96 146 110 143 116 131','#a34c00',5):mad?s('M87 143C94 134 106 134 113 143','#a34c00',5):f('M83 137C93 142 107 142 117 137C113 146 106 150 100 153C94 150 87 146 83 137z','#d9720b')))
     +(head?heads[head]():'')
 }
 /** Head and shoulders. */
 const bust=(d,mad)=>d.dash?dashBust(d,mad):zipBust(d,mad)
-function zipBust({bird:[,fur,hood],crest,head,hat,eyes:worn},mad) {
+const zipTorso=hood=>f('M8 236C8 176 44 150 100 150S192 176 192 236z',hood)+s('M78 176V204M122 176V204','#ffffffb0',6)
+const zipBust=(d,mad)=>zipTorso(d.bird[2])+zipHead(d,mad)
+function zipHead({bird:[,fur],crest,head,hat,eyes:worn},mad) {
   const hidden=['goggles','dive-mask','sunglasses','star-glasses','heart-glasses'].includes(worn)
-  return f('M8 236C8 176 44 150 100 150S192 176 192 236z',hood)+s('M78 176V204M122 176V204','#ffffffb0',6)
-    +(hat?'':crest(fur))+f('M100 38C144 38 172 70 172 108C172 148 142 172 100 172S28 148 28 108C28 70 56 38 100 38z',fur)
+  return (hat?'':crest(fur))+f('M100 38C144 38 172 70 172 108C172 148 142 172 100 172S28 148 28 108C28 70 56 38 100 38z',fur)
     +f('M34 118l-14 12l20 2zM166 118l14 12l-20 2z',fur)
-    +(hidden?'':mad?glare(96,fur):[68,132].map(x=>o(x,96,25,'#fff')+o(x+(x<100?5:-5),98,13,ink)+o(x+(x<100?10:0),92,4.5,'#fff')).join(''))
-    +eyes[worn]()+(mad?scowl(hidden?60:64,14):'')
-    +f('M100 108C116 108 126 116 126 126C126 140 112 150 100 158C88 150 74 140 74 126C74 116 84 108 100 108z','#ff9a1f')+(mad?s('M84 138C93 127 107 127 116 138','#a34c00',5):f('M80 132C92 138 108 138 120 132C114 144 106 152 100 158C94 152 86 144 80 132z','#d9660b'))
+    +(hidden?'':mad?look(mad,96,fur):[68,132].map(x=>o(x,96,25,'#fff')+o(x+(x<100?5:-5),98,13,ink)+o(x+(x<100?10:0),92,4.5,'#fff')).join(''))
+    +eyes[worn]()+(mad?brows(mad,hidden?60:64,14):'')
+    +(mad==='yell'?yell(26,122,'#ff9a1f'):f('M100 108C116 108 126 116 126 126C126 140 112 150 100 158C88 150 74 140 74 126C74 116 84 108 100 108z','#ff9a1f')+(mad==='smug'?s('M82 131C94 145 112 141 121 124','#a34c00',5):mad?s('M84 138C93 127 107 127 116 138','#a34c00',5):f('M80 132C92 138 108 138 120 132C114 144 106 152 100 158C94 152 86 144 80 132z','#d9660b')))
     +(head?heads[head]():'')
 }
 /** A round or square portrait. */
@@ -112,13 +120,57 @@ export const standing=n=>`<svg viewBox="-6 -24 212 224" aria-hidden="true">${bus
 export const scenery=(n,picture)=>{ const {back}=dress(n); return back&&picture?`<img src="${picture(back)}" alt="" decoding="async" draggable="false">`:back?`<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${backs[back]()}</svg>`:'' }
 export const colour=n=>dress(n).bird[1]
 
-/** From the waist up, wings crossed, ready to win. Looks to the right. */
-export const fighter=n=>{
-  const d=dress(n),[,fur,hood]=d.bird,wing=(x,y,t)=>`<g transform="translate(${x} ${y}) rotate(${t})">${[-26,0,26].map(a=>`<g transform="rotate(${a})">${e(20,0,23,9.5,fur)}</g>`).join('')}${o(2,0,15,fur)}</g>`
-  const arm=(path,c)=>s(path,c,48)
-  return `<svg viewBox="-36 -40 272 322" aria-hidden="true">${f('M-22 330C-30 214 22 154 100 154S230 214 222 330z',hood)}${f('M-22 330C-30 214 22 154 100 154S230 214 222 330z','#00000014')}${bust(d,true)}`
-    +wing(150,226,-24)+arm('M8 216C14 262 62 262 128 236',hood)+arm('M8 216C14 262 62 262 128 236','#00000024')
-    +s('M192 220C186 272 136 274 74 250','#00000026',58)+wing(48,240,204)+arm('M192 214C186 264 136 266 72 244',hood)+s('M88 226L76 266M118 218L132 232','#0000002e',5)+'</svg>'
+/** The same bird ready for a face-off, in pieces that move on their own. Boxing: body, head with three faces and two gloves. Karate: body, head and
+ *  three whole poses to cut between. Looks to the right. The moves are in public/home.css, under "Two birds". */
+const ply=(name,g)=>`<svg class="${name}" viewBox="-80 -60 360 373">${g}</svg>`
+const limb=(d,c,edge,w)=>s(d,edge,w+6)+s(d,c,w)
+const cloth='#fff7ea',fold='#d8c8ac',gold='#ffc72e',rust='#c07a0c'
+const corner=red=>red?['#f2413a','#a81f2c','#ff9a8c']:['#2f6bff','#173c9e','#9dbcff']
+const mitt=(c,d,l)=>r(-26,20,52,30,8,cloth)+s('M-21 42H21',c,6)+s('M-9 23L9 35M9 23L-9 35',d,3.5)+`<g stroke="${d}" stroke-width="5" stroke-linejoin="round">${f('M-25 26C-42 4-38-34-8-40 22-45 42-26 37 2 35 14 30 22 25 27z',c)}</g>`
+  +f('M37 2C35 14 30 22 25 27H-25C-31 19-34 11-35 3-16 20 18 18 37 2z',d)+`<g stroke="${d}" stroke-width="5" stroke-linejoin="round">${f('M-22 14C-46 8-50-20-34-25-20-28-15-12-13 0z',c)}</g>`+s('M-8-28Q6-34 18-25',l,7)+s('M-36-14Q-35-18-31-18',l,5)+star(13,-3,13,cloth)
+/** An open wing held like a blade, tips up, with a wrapped wrist. */
+const blade=(fur,c)=>[24,8,-8].map((a,i)=>`<g transform="rotate(${a})">${e(0,-30,10.5,27+i*2,'#00000030')+e(0,-30,8.5,25+i*2,fur)+s('M0-46V-24','#00000026',3)}</g>`).join('')+e(-15,-8,8,15,fur,-38)+o(0,0,18,fur)+s('M-8 4Q0 9 9 3','#00000026',3)+r(-18,11,36,20,6,cloth)+s('M-15 18L15 15M-15 26L15 23',c,4)
+const fist=(fur,c)=>r(-17,12,34,18,6,cloth)+s('M-14 20H14',c,5)+o(0,0,24,'#00000030')+o(0,0,21.5,fur)+s('M-11-10V2M-1-13V1M9-11V2','#00000038',4)+s('M-15 8Q0 15 13 8','#00000030',4)
+/** A bird's foot, sole first: three toes up and a heel. */
+const claw=()=>{ const toes='M0 6L-21-22M0 6L0-32M0 6L21-22M0 6L0 22'; return s(toes,'#b85f0a',22)+s(toes,'#ffa632',15)+o(0,4,15,'#ffa632')+o(0,3,7,'#ffc978')+[[-22,-24],[0,-34],[22,-24]].map(([x,y])=>o(x,y,5,cloth)).join('') }
+/** Karate: a white jacket over their own hoodie, tied with a belt in the colour of their corner. */
+const jacket=(hood,[c,d,l])=>f('M22 210C28 148 172 148 178 210z',hood)+f('M22 210C28 148 172 148 178 210z','#00000024')
+  +f('M-14 340C-26 230 16 172 62 162L100 236L138 162C184 172 226 230 214 340z',cloth)+f('M62 162L100 236L138 162Q100 184 62 162z',hood)+s('M88 180V204M112 180V204','#ffffffc0',5)
+  +f('M-14 340C-20 270-6 226 22 196 14 240 24 290 38 340zM214 340C220 270 206 226 178 196 186 240 176 290 162 340z',fold+'80')
+  +s('M142 160L84 262',fold,26)+s('M142 160L84 262','#fffdf6',19)+s('M58 160L118 262',fold,26)+s('M58 160L118 262','#fffdf6',19)+s('M52 170L106 262',fold,2.5)
+  +s('M44 226Q56 236 60 250M158 222Q148 236 144 250M40 292Q50 302 48 316M152 292Q146 304 150 316',fold,4)
+  +o(152,206,14,c)+star(152,206,10,gold)
+  +`<g stroke="${d}" stroke-width="4" stroke-linejoin="round">${f('M12 252Q100 276 188 252L190 276Q100 300 10 276z',c)}</g>`+s('M24 262Q60 272 80 273M122 273Q150 271 176 262',l,4)
+/** Boxing: their own hoodie, a champion's belt and a plaster on one cheek. */
+const hoodie=hood=>f('M-14 340C-26 214 22 152 100 152S226 214 214 340z',hood)+f('M-14 340C-20 262-8 214 20 184 14 230 22 290 34 340zM214 340C220 262 208 214 180 184 186 230 178 290 166 340z','#00000022')
+  +f('M36 174C52 212 148 212 164 174 150 154 50 154 36 174z','#0000002e')+s('M42 182C62 208 138 208 158 182','#ffffff4d',4)+s('M80 188V226M120 188V222',cloth,7)+r(76,220,8,13,3,rust)+r(116,216,8,13,3,rust)
+  +s('M100 212V252','#00000026',4)+s('M30 222Q40 236 38 252M170 222Q160 236 162 252M52 206Q58 212 58 220M148 206Q142 212 142 220','#0000002b',4)
+  +f('M0 258Q100 282 200 258L202 296Q100 320-2 296z','#5b2130')+s('M8 266Q60 280 100 280T192 266M8 290Q60 305 100 305T192 290','#ffffff30',3)+[[34,281],[166,281]].map(([x,y])=>o(x,y,15,rust)+o(x,y,12,gold)+o(x,y,5,cloth)).join('')
+  +e(100,287,42,27,rust)+e(100,286,37,22,gold)+s('M72 278Q80 268 94 267','#fff3c0',5)+f('M106 266L82 290H97L92 308L118 283H103z','#e8432f')
+const plaster=`<g transform="rotate(-24 152 134)">${r(136,128,32,13,6,'#ffe0b8')+r(146,128,12,13,2,'#f6c48c')+[149,155].map(x=>o(x,132,1.3,rust)+o(x,137,1.3,rust)).join('')}</g>`
+export const contender=(n,red,karate)=>{
+  const d=dress(n),[,fur,hood]=d.bird,c=corner(red),head=d.dash?dashHead:zipHead,mid=d.dash?56:52,wide=d.dash?64:52
+  const down=s('M32 126l8 6M38 140l8 5M168 126l-8 6M162 140l-8 5M88 164l4 6M108 165l-3 6','#00000026',4)+s('M56 60Q66 48 80 43','#ffffff55',6)
+  const band=karate&&!d.hat?`<g stroke="${c[1]}" stroke-width="3.5" stroke-linejoin="round">${f(`M${100-wide} ${mid+6}Q100 ${mid-22} ${100+wide} ${mid+6}L${103+wide} ${mid+20}Q100 ${mid-6} ${97-wide} ${mid+20}z`,cloth)}</g>`+o(100,mid-1,8,c[0]):''
+  const tails=karate&&!d.hat?ply('tails',`<g stroke="${c[1]}" stroke-width="3.5" stroke-linejoin="round">${f(`M${100-wide} ${mid+8}Q${66-wide} ${mid-12} ${38-wide} ${mid+4}L${46-wide} ${mid+16}Q${70-wide} ${mid+4} ${98-wide} ${mid+20}zM${100-wide} ${mid+12}Q${74-wide} ${mid+16} ${54-wide} ${mid+40}L${68-wide} ${mid+44}Q${82-wide} ${mid+26} ${100-wide} ${mid+22}z`,cloth)}</g>`):''
+  const noggin=`<div class="noggin">${tails}${['mad','smug','yell'].map(m=>ply(m,head(d,m)+down+(karate?band:plaster))).join('')}</div>`
+  const steam=ply('steam',[[4,40,1],[196,40,-1]].map(([x,y,k])=>o(x,y,13,cloth)+o(x-13*k,y-11,10,cloth)+o(x-20*k,y-25,7,cloth)).join(''))
+  if(!karate) {
+    const sleeve=(d,cuff)=>limb(d,hood,'#00000030',44)+s(cuff,'#0000002b',5),glove=mitt(...c)
+    return `<div class="puppet boxing" aria-hidden="true">${steam}${ply('trunk',hoodie(hood))}${noggin}`
+      +ply('jab back',sleeve('M22 266L16 240','M0 262Q14 254 36 262')+`<g transform="translate(12 196) rotate(-10) scale(-1 1)">${glove}</g>`)
+      +ply('swish',s('M150 262Q214 254 238 206M170 284Q236 270 258 214M136 238Q188 234 212 196',cloth,8))
+      +ply('jab lead',sleeve('M178 266L188 240','M164 262Q182 254 202 262')+`<g transform="translate(194 194) rotate(12)">${glove}</g>`)+'</div>'
+  }
+  const sleeve=d=>limb(d,cloth,fold,46),arm=d=>limb(d,hood,'#00000030',26),put=(x,y,a,g,k=1)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${k} 1)">${g}</g>`,hand=blade(fur,c[0]),knuckles=fist(fur,c[0])
+  const guard=arm('M2 256L40 238')+sleeve('M24 216L4 250')+put(56,230,62,knuckles)+arm('M212 236L236 196')+sleeve('M176 214L206 236')+put(242,180,14,hand)
+  const wing=arm('M-20 168L-24 118')+sleeve('M26 208L-14 174')+put(-26,104,-128,hand,-1),seam='#bfae8a'
+  const crane=wing+`<g transform="translate(200 0) scale(-1 1)">${wing}</g>`+limb('M108 330L152 214',cloth,seam,52)+limb('M152 214L130 236',cloth,seam,44)+s('M136 218Q150 228 168 222M126 262Q136 270 146 268',fold,4)+s('M112 236L138 262',c[0],10)+put(108,272,200,claw())
+  const kick=arm('M-24 236L-42 206')+sleeve('M24 214L-14 236')+put(-46,192,-12,knuckles)+arm('M160 246L120 232')+sleeve('M174 212L166 240')+put(106,228,-64,knuckles)
+    +s('M176 318Q246 298 262 240M150 292Q160 306 200 300',gold,8)
+    +limb('M96 336L160 270',cloth,seam,60)+limb('M160 270L202 222',cloth,seam,48)+s('M140 262Q150 280 168 286M178 226Q186 242 202 246M112 300Q122 312 138 314',fold,4)+s('M196 204L222 228',c[0],10)+`<g transform="translate(228 188) rotate(40) scale(1.3)">${claw()}</g>`
+  return `<div class="puppet karate" aria-hidden="true">${steam}${ply('trunk',jacket(hood,c))}${ply('sash',`<g stroke="${c[1]}" stroke-width="4" stroke-linejoin="round">${f('M92 274L66 318L84 326L104 280zM108 274L128 322L146 314L118 272z',c[0])+r(84,260,32,28,9,c[0])}</g>`+s('M70 312L86 319M126 315L142 308',cloth,5)+s('M92 268Q100 264 108 268',c[2],4))}${noggin}`
+    +ply('pose guard',guard)+ply('pose crane',crane)+ply('pose kick',kick)+'</div>'
 }
 /** Its band of colour, and the paler edge. */
 export const ringside=n=>{ const {bird:[,fur],back}=dress(n),c=around[back]??(fur==='#f3f5fa'?'#8fd0ff':`color-mix(in oklab,${fur} 46%,#fff)`); return {'--band':c,'--edge':`color-mix(in oklab,${c} 48%,#fff)`} }

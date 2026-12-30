@@ -1,3 +1,4 @@
+import CoreImage
 import JavaScriptCore
 import SwiftUI
 
@@ -17,8 +18,25 @@ enum BirdPortrait {
 
     /// The round face used everywhere.
     static func image(_ avatar: Int) -> UIImage? { picture("portrait", avatar, width: 132) }
-    /// Arms folded and glaring, for the versus screen.
-    static func fighter(_ avatar: Int) -> UIImage? { picture("fighter", avatar, width: 272) }
+    /// The bird ready for a face-off, in the pieces the versus screen moves: `contender` in web/bird-art.js says what they are.
+    /// Drawn one at a time, so nothing on screen stutters meanwhile.
+    static func pieces(_ avatar: Int, red: Bool, karate: Bool) async -> [String: UIImage] {
+        guard let text = script?.objectForKeyedSubscript("pieces")?.call(withArguments: [avatar, red, karate])?.toString(),
+              let drawings = try? JSONDecoder().decode([String: String].self, from: Data(text.utf8)) else { return [:] }
+        var all: [String: UIImage] = [:]
+        for (name, svg) in drawings {
+            guard !Task.isCancelled else { return [:] }
+            all[name] = picture(svg, key: "\(name) \(avatar) \(red) \(karate)", width: 250, grain: true)
+            await Task.yield()
+        }
+        return all
+    }
+    /// All of it at once, for an outline of someone who has not arrived.
+    static func outline(_ avatar: Int, karate: Bool) -> UIImage? {
+        let key = "outline \(avatar) \(karate)"
+        if let hit = cache.object(forKey: key as NSString) { return hit }
+        return script?.objectForKeyedSubscript("outline")?.call(withArguments: [avatar, karate])?.toString().flatMap { picture($0, key: key, width: 250) }
+    }
     /// Facing you with a smile, for a player's own page.
     static func standing(_ avatar: Int) -> UIImage? { picture("standing", avatar, width: 240) }
     /// The title a player earned, or what their bird is known for.
@@ -30,14 +48,19 @@ enum BirdPortrait {
     }
 
     private static func picture(_ kind: String, _ avatar: Int, width: CGFloat) -> UIImage? {
-        let key = "\(kind) \(avatar)" as NSString
-        if let hit = cache.object(forKey: key) { return hit }
-        guard let svg = ask(kind, avatar), svg.hasPrefix("<svg") else { return nil }
+        let key = "\(kind) \(avatar)"
+        if let hit = cache.object(forKey: key as NSString) { return hit }
+        return ask(kind, avatar).flatMap { picture($0, key: key, width: width) }
+    }
+
+    private static func picture(_ svg: String, key: String, width: CGFloat, grain: Bool = false) -> UIImage? {
+        if let hit = cache.object(forKey: key as NSString) { return hit }
+        guard svg.hasPrefix("<svg") else { return nil }
         // viewBox="x y width height"
         let view = svg.components(separatedBy: "viewBox=\"").dropFirst().first?.prefix { $0 != "\"" }.split(separator: " ").compactMap { Double($0) } ?? []
         guard view.count == 4 else { return nil }
         let box = CGRect(x: view[0], y: view[1], width: view[2], height: view[3]), k = width / box.width
-        let image = UIGraphicsImageRenderer(size: CGSize(width: width, height: box.height * k)).image { renderer in
+        var image = UIGraphicsImageRenderer(size: CGSize(width: width, height: box.height * k)).image { renderer in
             renderer.cgContext.scaleBy(x: k, y: k)
             renderer.cgContext.translateBy(x: -box.minX, y: -box.minY)
             let painter = Painter(context: renderer.cgContext)
@@ -45,17 +68,42 @@ enum BirdPortrait {
             parser.delegate = painter
             parser.parse()
         }
-        cache.setObject(image, forKey: key)
+        if grain { image = Crayon.drawn(image) }
+        cache.setObject(image, forKey: key as NSString)
         return image
+    }
+
+    /// The crayon grain of the pictures, for a drawing made in the app: wobbly edges, with specks of paper showing through. scripts/scenes.ts makes the noise.
+    private enum Crayon {
+        // No colour matching: the noise holds plain numbers, with the middle meaning "stay where you are".
+        private static let context = CIContext(options: [.workingColorSpace: NSNull(), .outputColorSpace: NSNull()])
+        private static func noise(_ name: String, _ k: CGFloat) -> CIImage? {
+            guard let picture = Bundled.image(named: name)?.cgImage else { return nil }
+            return CIImage(cgImage: picture, options: [.colorSpace: NSNull()]).transformed(by: CGAffineTransform(scaleX: k, y: k))
+                .applyingFilter("CIAffineTile", parameters: ["inputTransform": CGAffineTransform.identity])
+        }
+        static func drawn(_ image: UIImage) -> UIImage {
+            let k = image.scale / 2.4
+            guard let flat = image.cgImage, let bend = noise("bout-bend.webp", k), let holes = noise("bout-holes.webp", k) else { return image }
+            let whole = CIImage(cgImage: flat, options: [.colorSpace: NSNull()])
+            let bent = whole.clampedToExtent().applyingFilter("CIDisplacementDistortion", parameters: ["inputDisplacementImage": bend, kCIInputScaleKey: 13 * image.scale])
+                .applyingFilter("CISourceOutCompositing", parameters: [kCIInputBackgroundImageKey: holes])
+            guard let made = context.createCGImage(bent, from: whole.extent, format: .RGBA8, colorSpace: flat.colorSpace) else { return image }
+            return UIImage(cgImage: made, scale: image.scale, orientation: .up)
+        }
     }
 
     private final class Painter: NSObject, XMLParserDelegate {
         private let context: CGContext
+        /// Strokes set on a group, for the shapes inside it.
+        private var groups: [[String: String]] = [[:]]
         init(context: CGContext) { self.context = context }
 
-        func parser(_ parser: XMLParser, didStartElement tag: String, namespaceURI: String?, qualifiedName: String?, attributes a: [String: String]) {
+        func parser(_ parser: XMLParser, didStartElement tag: String, namespaceURI: String?, qualifiedName: String?, attributes own: [String: String]) {
             guard tag != "svg" else { return }
             context.saveGState()
+            let a = own.merging((groups.last ?? [:]).filter { $0.key.hasPrefix("stroke") }) { mine, _ in mine }
+            groups.append(a)
             if let transform = a["transform"] { apply(transform) }
             func n(_ key: String) -> CGFloat { a[key].flatMap { Double($0) } ?? 0 }
             let path: CGPath? = switch tag {
@@ -81,7 +129,7 @@ enum BirdPortrait {
         }
 
         func parser(_ parser: XMLParser, didEndElement tag: String, namespaceURI: String?, qualifiedName: String?) {
-            if tag != "svg" { context.restoreGState() }
+            if tag != "svg" { context.restoreGState(); groups.removeLast() }
         }
 
         /// translate, scale and rotate, in the order they are written.
