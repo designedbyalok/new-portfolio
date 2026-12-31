@@ -8,7 +8,7 @@ enum AppTab: String, CaseIterable, Identifiable {
     #endif
     case topics, friends
     var id: String { rawValue }
-    var title: LocalizedStringKey {
+    var title: LocalizedStringResource {
         switch self {
         case .play: "Play"
         #if !APPCLIP
@@ -100,30 +100,159 @@ private struct Dock: View {
     }
 
     var body: some View {
+        if #available(iOS 26.0, *) {
+            GlassTabs(tab: tab, fill: chosen.fill, ink: chosen.ink) { pick($0) }
+                // VoiceOver gets a plain button for each tab.
+                .accessibilityRepresentation {
+                    HStack(spacing: 0) {
+                        ForEach(AppTab.allCases) { item in
+                            Button(item.title) { pick(item) }
+                                .frame(maxWidth: .infinity, minHeight: 54)
+                                .accessibilityAddTraits(item == tab ? .isSelected : [])
+                        }
+                    }
+                }
+                .padding(5)
+                .frame(maxWidth: 340)
+                .glassEffect(.regular.interactive(), in: .capsule)
+        } else {
+            painted.padding(5).frame(maxWidth: 340).glassCapsule()
+        }
+    }
+
+    private func pick(_ item: AppTab) {
+        guard item != tab else { return }
+        FX.play(.tab(AppTab.allCases.firstIndex(of: item) ?? 0))
+        withAnimation(.spring(duration: 0.35, bounce: 0.25)) { tab = item }
+    }
+
+    /// Before Liquid Glass: a drop that slides between the tabs.
+    private var painted: some View {
         HStack(spacing: 0) {
             ForEach(AppTab.allCases) { item in
                 let on = item == tab
-                Button {
-                    guard !on else { return }
-                    FX.play(.select)
-                    withAnimation(.spring(duration: 0.35, bounce: 0.25)) { tab = item }
-                } label: {
-                    VStack(spacing: 2) {
-                        Image(systemName: item.symbol).font(.system(size: 20, weight: .semibold))
-                            .symbolVariant(on ? .fill : .none)
-                        Text(item.title).font(.caption.weight(.bold))
-                    }
-                    .frame(maxWidth: .infinity, minHeight: 54)
-                    .foregroundStyle(on ? chosen.ink : .primary)
-                    .background { if on { Capsule().fill(chosen.fill).shadow(color: .black.opacity(0.14), radius: 5, y: 2).matchedGeometryEffect(id: "on", in: pill) } }
-                    .contentShape(.capsule)
+                Button { pick(item) } label: {
+                    TabFace(item: item, on: on)
+                        .frame(maxWidth: .infinity, minHeight: 54)
+                        .foregroundStyle(on ? chosen.ink : .primary)
+                        .background { if on { Capsule().fill(chosen.fill).shadow(color: .black.opacity(0.14), radius: 5, y: 2).matchedGeometryEffect(id: "on", in: pill) } }
+                        .contentShape(.capsule)
                 }
                 .buttonStyle(PressScale())
                 .accessibilityAddTraits(on ? .isSelected : [])
             }
         }
-        .padding(5)
-        .frame(maxWidth: 340)
-        .glassCapsule()
     }
+}
+
+private struct TabFace: View {
+    let item: AppTab
+    let on: Bool
+
+    var body: some View {
+        VStack(spacing: 2) {
+            Image(systemName: item.symbol).font(.system(size: 20, weight: .semibold))
+                .symbolVariant(on ? .fill : .none)
+                // The symbols are not all as tall; the words still share a line.
+                .frame(height: 24)
+            Text(item.title).font(.caption.weight(.bold)).lineLimit(1)
+        }
+    }
+}
+
+/// The tabs as a system segmented control, whose drop is real Liquid Glass: it lifts under your finger,
+/// bends what is beneath it, and can be dragged from tab to tab.
+@available(iOS 26.0, *)
+private struct GlassTabs: UIViewRepresentable {
+    let tab: AppTab
+    let fill: Color
+    let ink: Color
+    let pick: (AppTab) -> Void
+
+    /// What the pictures of the tabs depend on.
+    struct Look: Equatable {
+        var tab: AppTab, dark: Bool, type: DynamicTypeSize, scale: CGFloat
+    }
+
+    final class Coordinator: NSObject {
+        var pick: (AppTab) -> Void = { _ in }
+        var look: Look?
+        @objc func changed(_ control: UISegmentedControl) {
+            guard AppTab.allCases.indices.contains(control.selectedSegmentIndex) else { return }
+            pick(AppTab.allCases[control.selectedSegmentIndex])
+        }
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator() }
+
+    func makeUIView(context: Context) -> TabStrip {
+        let strip = TabStrip(items: AppTab.allCases.map(\.rawValue))
+        strip.addTarget(context.coordinator, action: #selector(Coordinator.changed), for: .valueChanged)
+        strip.addGestureRecognizer(TabTouch())
+        return strip
+    }
+
+    func updateUIView(_ strip: TabStrip, context: Context) {
+        context.coordinator.pick = pick
+        let at = AppTab.allCases.firstIndex(of: tab) ?? 0
+        let look = Look(tab: tab, dark: context.environment.colorScheme == .dark, type: context.environment.dynamicTypeSize, scale: context.environment.displayScale)
+        if context.coordinator.look != look {
+            context.coordinator.look = look
+            strip.selectedSegmentTintColor = UIColor(fill)
+            for (i, item) in AppTab.allCases.enumerated() {
+                let face = TabFace(item: item, on: i == at)
+                    .foregroundStyle(i == at ? ink : look.dark ? .white : .black)
+                    .environment(\.dynamicTypeSize, look.type)
+                let renderer = ImageRenderer(content: face)
+                renderer.scale = look.scale
+                let image = renderer.uiImage?.withRenderingMode(.alwaysOriginal)
+                image?.accessibilityLabel = String(localized: item.title)
+                strip.setImage(image, forSegmentAt: i)
+            }
+        }
+        if strip.selectedSegmentIndex != at { strip.selectedSegmentIndex = at }
+    }
+
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: TabStrip, context: Context) -> CGSize? {
+        CGSize(width: proposal.width ?? 330, height: 54)
+    }
+}
+
+/// A segmented control with nothing behind it, so only the dock's own glass shows.
+private final class TabStrip: UISegmentedControl {
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        backgroundColor = .clear
+        // The grey behind each segment is an image view of the control's own; the drop is the last of its views.
+        for view in subviews.dropLast() where view is UIImageView { view.alpha = 0 }
+    }
+}
+
+/// Watches the finger without taking the touch, to tick as the drop crosses into another tab.
+private final class TabTouch: UIGestureRecognizer, UIGestureRecognizerDelegate {
+    private var at: Int?
+
+    init() {
+        super.init(target: nil, action: nil)
+        cancelsTouchesInView = false
+        delaysTouchesEnded = false
+        delegate = self
+    }
+
+    private func index(_ touches: Set<UITouch>) -> Int? {
+        guard let strip = view as? UISegmentedControl, let x = touches.first?.location(in: strip).x, strip.bounds.width > 0 else { return nil }
+        let i = Int(x / strip.bounds.width * CGFloat(strip.numberOfSegments))
+        return min(max(strip.effectiveUserInterfaceLayoutDirection == .rightToLeft ? strip.numberOfSegments - 1 - i : i, 0), strip.numberOfSegments - 1)
+    }
+
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) { at = index(touches) }
+    override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent) {
+        guard let now = index(touches), let before = at, now != before else { return }
+        at = now
+        FX.feel(.place)
+    }
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent) { at = nil; state = .failed }
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent) { at = nil; state = .failed }
+
+    func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool { true }
 }

@@ -60,7 +60,7 @@ struct ProfilePage: View {
                         stat(days, days == 1 ? "Day in a row" : "Days in a row", "Play today to start", "ui-streak", "#d9480f") { router.path = []; router.tab = .play }
                         stat(profile.wins, profile.wins == 1 ? "Win" : "Wins", "The first is waiting", "ui-wins", "#a86400") { router.go(.history) }
                         stat(profile.history.count, profile.history.count == 1 ? "Match" : "Matches", "Play your first", "ui-matches", "#2166d8") { router.go(.history) }
-                        stat(awards, awards == 1 ? "Award" : "Awards", "Win one today", "ui-awards", "#c42c75") { router.go(.awards) }
+                        stat(awards, awards == 1 ? "Award" : "Awards", "Win one today", "ui-awards", "#c42c75", cue: .awards) { router.go(.awards) }
                     }
                     rankCard
                     if !account.signedIn {
@@ -83,7 +83,7 @@ struct ProfilePage: View {
                         heading("Your topics", more: best.count > 6 ? (allTopics ? "Show less" : "See all") : nil) { withAnimation(.snappy) { allTopics.toggle() } }
                         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: 3), spacing: 18) {
                             ForEach(allTopics ? best.map(\.quiz) : best.prefix(6).map(\.quiz)) { quiz in
-                                Button { FX.play(.open); router.go(.topic(quiz, size: 7, source: "profile")) } label: { PlayedTopic(quiz: quiz, level: profile.level(quiz.id).number) }
+                                Button { FX.play(FX.topic(quiz.id)); router.go(.topic(quiz, size: 7, source: "profile")) } label: { PlayedTopic(quiz: quiz, level: profile.level(quiz.id).number) }
                                     .buttonStyle(PressScale())
                             }
                         }
@@ -109,7 +109,7 @@ struct ProfilePage: View {
             }
         }
         .safeAreaInset(edge: .bottom) {
-            Button { FX.play(.open); router.go(.customize) } label: {
+            Button { FX.play(.wardrobe); router.go(.customize) } label: {
                 Label("Customise", systemImage: "paintbrush.fill").font(.headline).foregroundStyle(Color(uiColor: .systemBackground))
                     .padding(.horizontal, 26).frame(minHeight: 54).background(Color.primary, in: .capsule)
                     .shadow(color: .black.opacity(0.2), radius: 14, y: 6)
@@ -134,7 +134,7 @@ struct ProfilePage: View {
                 let moves = [("happy", "wave"), ("laugh", "jump"), ("wink", "spin"), ("happy", "dance")]
                 let next = moves[pokes % moves.count]
                 pokes += 1
-                FX.play(.tap)
+                FX.play(.chirp)
                 act = BirdAct(turn: act.turn + 1, mood: next.0, move: next.1)
             }
             .frame(height: 300)
@@ -165,8 +165,8 @@ struct ProfilePage: View {
         .accessibilityLabel("Level \(level.number), \(100 - level.progress) XP to level \(level.number + 1)")
     }
 
-    private func stat(_ n: Int, _ name: String, _ none: String, _ art: String, _ colour: String, action: @escaping () -> Void) -> some View {
-        Button { FX.play(.tap); action() } label: {
+    private func stat(_ n: Int, _ name: String, _ none: String, _ art: String, _ colour: String, cue: Cue = .tap, action: @escaping () -> Void) -> some View {
+        Button { FX.play(cue); action() } label: {
             VStack(alignment: .leading, spacing: 5) {
                 Spacer(minLength: 0)
                 Text(n.formatted()).font(.system(size: 42, weight: .heavy)).tracking(-2).monospacedDigit()
@@ -187,7 +187,7 @@ struct ProfilePage: View {
 
     private var rankCard: some View {
         let paint = Paint.of("Rankings")
-        return Button { FX.play(.open); router.go(.rankings("all")) } label: {
+        return Button { FX.play(.rankings); router.go(.rankings("all")) } label: {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(rank.map { "\(DailyQuiz.ordinal($0)) in the world" } ?? "Rankings").font(.system(size: 20, weight: .heavy)).tracking(-0.5)
@@ -360,7 +360,7 @@ struct SettingsPage: View {
                     character(0, "Dash", "Quick off the mark")
                     character(1, "Zip", "Quick thinker")
                 }
-                Button { FX.play(.open); router.go(.customize) } label: {
+                Button { FX.play(.wardrobe); router.go(.customize) } label: {
                     HStack(spacing: 12) {
                         AvatarView(index: profile.avatar, size: 52)
                         VStack(alignment: .leading, spacing: 1) {

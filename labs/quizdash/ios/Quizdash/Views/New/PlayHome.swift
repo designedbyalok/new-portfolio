@@ -133,11 +133,18 @@ struct PlayHome: View {
     private func greet() {
         let (mood, move) = Self.greetings[hellos % Self.greetings.count]
         hellos += 1
-        FX.play(.tap)
+        FX.play(.chirp)
         act = BirdAct(turn: act.turn + 1, mood: mood, move: reduceMotion ? nil : move)
     }
 
     private func go(_ pick: HomePick) {
+        switch pick.kind {
+        case .daily: FX.play(.daily)
+        case .quick, .topic: FX.play(.begin)
+        #if !APPCLIP
+        case .learn: FX.play(.lesson)
+        #endif
+        }
         switch pick.kind {
         case .daily: router.challenge = .daily
         case .quick: game.start(.random, topic: "mixed", size: 7)
@@ -160,7 +167,7 @@ private struct TopKeys: View {
         let days = Daily.running(profile.daily)
         let shielded = days > 0 && !Daily.doneToday(profile.daily) && days > (profile.daily?.count ?? 0)
         HStack {
-            Button { FX.play(.open); router.go(.profile) } label: {
+            Button { FX.play(.profile); router.go(.profile) } label: {
                 AvatarView(index: profile.avatar, size: 40)
                     .padding(5)
                     .background(paint.soft, in: .circle)
@@ -168,7 +175,7 @@ private struct TopKeys: View {
             .buttonStyle(PressScale())
             .accessibilityLabel("Profile, \(profile.displayName), level \(profile.overall.number)")
             Spacer()
-            Button { FX.play(.open); today = true } label: {
+            Button { FX.play(.flame); today = true } label: {
                 HStack(spacing: 6) {
                     // A shield is holding the run until you play.
                     Image(systemName: shielded ? "shield.fill" : "flame.fill").font(.system(size: 20, weight: .bold))
@@ -211,7 +218,7 @@ private struct Ground: View {
             }
             .id(pick.id)
             .transition(.opacity.combined(with: .scale(scale: 0.92)))
-            Button { FX.play(.tap); go() } label: {
+            Button { go() } label: {
                 Text(pick.press)
                     .font(.system(size: 22, weight: .heavy))
                     .foregroundStyle(Color(hex: "#15141a"))

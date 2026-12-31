@@ -112,7 +112,7 @@ struct SearchPage: View {
         let hits = TopicSearch.hits(words, in: catalog.quizzes)
         let group = words.count > 2 ? TopicGroup.ordered(catalog.quizzes).first { $0.title.lowercased().hasPrefix(words.lowercased()) } : nil
         if let group {
-            Button { FX.play(.open); router.go(.group(group)) } label: {
+            Button { FX.play(.group); router.go(.group(group)) } label: {
                 ColourTile(title: group.title.titleCased, paint: .of(group.title), art: group.tile, note: "See the category")
             }
             .buttonStyle(PressScale())

@@ -49,8 +49,11 @@ struct SplashView: View {
         .accessibilityHidden(true)
         .task {
             up = true
+            FX.prepare()
             try? await Task.sleep(for: .seconds(0.42))
             dash = true
+            // Timed to Dash, then to the letters. Not if a link has already moved you on, or you tapped to skip.
+            if !Task.isCancelled && !lifted { FX.play(.launch) }
             try? await Task.sleep(for: .seconds(0.2))
             named = true
             try? await Task.sleep(for: .seconds(0.95))

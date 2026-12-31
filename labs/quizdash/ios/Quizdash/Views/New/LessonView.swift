@@ -364,7 +364,7 @@ private struct LessonEnd: View {
         VStack(alignment: .leading, spacing: 0) {
             Text(lesson.kind == .check ? "Worth going over" : "Back again tomorrow").font(.footnote.weight(.bold)).foregroundStyle(Color(hex: "#5c5966")).padding(.top, 14).padding(.bottom, 2)
             ForEach(end.missed, id: \.self) { id in
-                Button { FX.play(.open); play(.step(id)) } label: {
+                Button { FX.play(.lesson); play(.step(id)) } label: {
                     HStack { Text(title(id)).font(.system(size: 17, weight: .bold)); Spacer(); Image(systemName: "chevron.right").font(.subheadline.weight(.bold)).opacity(0.5).accessibilityHidden(true) }
                         .frame(minHeight: 48).contentShape(.rect)
                 }
@@ -377,7 +377,7 @@ private struct LessonEnd: View {
     @ViewBuilder private var next: some View {
         if lesson.kind == .review, end.left > 0 { button("Review \(end.left) more", .reviews) }
         else if let onward = end.onward {
-            Button { FX.play(.open); play(onward.next == "check" ? .check(onward.unit) : .step(onward.next)) } label: {
+            Button { FX.play(.lesson); play(onward.next == "check" ? .check(onward.unit) : .step(onward.next)) } label: {
                 VStack(spacing: 1) {
                     Text("Next unit")
                     Text(onward.title).font(.footnote.weight(.semibold)).opacity(0.75)
@@ -391,7 +391,7 @@ private struct LessonEnd: View {
         else { PrimaryButton(title: "Done") { close() } }
     }
     private func button(_ title: String, _ launch: LearnLaunch) -> some View {
-        Button { FX.play(.open); play(launch) } label: { Text(title).lineLimit(1).minimumScaleFactor(0.7).padding(.horizontal, 12) }.buttonStyle(GlowButtonStyle())
+        Button { FX.play(.lesson); play(launch) } label: { Text(title).lineLimit(1).minimumScaleFactor(0.7).padding(.horizontal, 12) }.buttonStyle(GlowButtonStyle())
     }
 }
 #endif

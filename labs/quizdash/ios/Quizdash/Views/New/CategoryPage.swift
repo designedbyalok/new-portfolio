@@ -76,7 +76,7 @@ struct CategoryPage: View {
 
     private func xp(_ quiz: Quiz) -> Int { let l = profile.level(quiz.id); return (l.number - 1) * 100 + l.progress }
     private func note(_ quiz: Quiz) -> String? { xp(quiz) > 0 ? "Level \(profile.level(quiz.id).number)" : nil }
-    private func open(_ quiz: Quiz) { FX.play(.open); router.go(.topic(quiz, size: 7, source: "card")) }
+    private func open(_ quiz: Quiz) { FX.play(FX.topic(quiz.id)); router.go(.topic(quiz, size: 7, source: "card")) }
 
     /// Two to a row. With an odd number the first card takes a whole row, so there is never a gap.
     private func cards(_ quizzes: [Quiz]) -> some View {

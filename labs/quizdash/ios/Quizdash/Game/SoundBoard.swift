@@ -13,6 +13,13 @@ nonisolated enum Cue: Equatable {
     case strike         // both birds swing
     case double         // the last question, worth twice
     case medal          // a course medal reaches the end of its cord
+    // Each part of the app has its own way in.
+    case launch         // Dash pops up on the splash, then the name bounces in
+    case tab(Int)       // the bar at the bottom: one note for each tab, from the left
+    case group, topic(Int), begin       // a category, a topic (which picks the key), and starting a game
+    case profile, chirp, wardrobe       // your page, your bird answering a tap, and dressing it
+    case awards, award(Bool)            // the shelf, and one award up close: yours, or not yet
+    case daily, course, lesson, rankings, flame
     // Felt, not heard: use `FX.feel`.
     case notch, place, armed, disarmed, tally
 }
@@ -24,9 +31,16 @@ enum FX {
     }
     /// The haptic alone, for things under your finger that would be noisy with a sound.
     static func feel(_ cue: Cue) { Haptics.shared.play(cue) }
+    /// Starts the sound and haptic engines away from the main thread, so the opening does not stutter.
+    static func prepare() {
+        DispatchQueue.global(qos: .userInitiated).async { SoundBoard.shared.prepare(); _ = Haptics.shared }
+    }
+    /// A topic's own greeting: the same key every time you open it.
+    static func topic(_ id: String) -> Cue { .topic(id.unicodeScalars.reduce(0) { ($0 * 31 + Int($1.value)) % 9973 }) }
 }
 
-/// Synthesized stereo sound design, built from the web game's cues (public/audio.js):
+/// The Classic pack plays recorded clips for the big moments and for the way into each part of the app.
+/// Everything else, and the other packs, is synthesized stereo sound design, built from the web game's cues (public/audio.js):
 /// notes from one pentatonic family so cues sit well together, percussive clicks and
 /// filtered-noise swooshes, and a quiet ping-pong echo for space.
 /// Uses the ambient audio session: silent with the Ring/Silent switch, mixes with music.
@@ -61,6 +75,14 @@ nonisolated final class SoundBoard: @unchecked Sendable {
     private struct Note {
         var hz: Double, length: Double, delay = 0.0, volume = 0.07
         var hz2: Double? = nil, pan = 0.0, noise = false
+        /// The instrument in the Classic pack. The other packs play everything on their own.
+        var wave = Wave.warm
+    }
+
+    /// Two quick upward whistles, the way a small bird says hello.
+    private static func chirps(at start: Double, volume: Double) -> [Note] {
+        [Note(hz: 2200, length: 0.07, delay: start, volume: volume, hz2: 3500, pan: -0.15, wave: .pure),
+         Note(hz: 2600, length: 0.1, delay: start + 0.1, volume: volume * 1.1, hz2: 4100, pan: 0.15, wave: .pure)]
     }
 
     private static func notes(_ cue: Cue) -> [Note] {
@@ -134,6 +156,71 @@ nonisolated final class SoundBoard: @unchecked Sendable {
                     Note(hz: 784, length: 0.1, pan: -0.3), Note(hz: 1175, length: 0.1, delay: 0.09), Note(hz: 1568, length: 0.34, delay: 0.18, pan: 0.3)]
         case .medal:
             return [Note(hz: 140, length: 0.22, volume: 0.1, hz2: 70), Note(hz: 2637, length: 0.5, volume: 0.022, pan: -0.2), Note(hz: 3520, length: 0.4, delay: 0.03, volume: 0.014, pan: 0.2)]
+        // Dash pops up, one wooden note for each letter of the name, then a bell as the last one settles.
+        case .launch:
+            let run = [523.0, 659, 784, 880, 1047, 1175, 1319, 1568]
+            return [Note(hz: 240, length: 0.18, volume: 0.09, hz2: 760, wave: .pure), Note(hz: 900, length: 0.3, volume: 0.03, hz2: 6000, noise: true)]
+                + run.enumerated().map { i, hz in Note(hz: hz, length: 0.2, delay: 0.24 + Double(i) * 0.045, volume: 0.05, pan: -0.6 + Double(i) * 0.17, wave: .mallet) }
+                + [Note(hz: 1047, length: 0.8, delay: 0.66, volume: 0.05, pan: -0.2, wave: .bell), Note(hz: 1568, length: 0.9, delay: 0.66, volume: 0.035, pan: 0.2, wave: .bell),
+                   Note(hz: 523, length: 0.5, delay: 0.66, volume: 0.04)]
+        // A drop of water with a note in it. Going right goes up.
+        case .tab(let i):
+            let hz = [659.0, 784, 880, 1047][min(max(i, 0), 3)], side = -0.45 + 0.3 * Double(i)
+            return [Note(hz: hz * 0.6, length: 0.06, volume: 0.05, hz2: hz * 1.5, pan: side, wave: .pure),
+                    Note(hz: hz, length: 0.2, delay: 0.035, volume: 0.055, pan: side, wave: .mallet), Note(hz: hz * 2, length: 0.22, delay: 0.09, volume: 0.014, pan: side, wave: .bell)]
+        // Cards fanned out.
+        case .group:
+            return (0..<3).map { Note(hz: 4200 + 700 * Double($0), length: 0.02, delay: 0.035 * Double($0), volume: 0.035, pan: -0.3 + 0.3 * Double($0), noise: true) }
+                + [Note(hz: 587, length: 0.18, volume: 0.05, pan: -0.2, wave: .mallet), Note(hz: 880, length: 0.24, delay: 0.07, volume: 0.045, pan: 0.2, wave: .mallet)]
+        // Come in: two warm notes and a bell above them.
+        case .topic(let key):
+            let hz = [523.0, 587, 659, 698, 784][abs(key) % 5]
+            return [Note(hz: hz, length: 0.26, volume: 0.055, pan: -0.25, wave: .mallet), Note(hz: hz / 2, length: 0.4, volume: 0.035),
+                    Note(hz: hz * 1.5, length: 0.28, delay: 0.085, volume: 0.05, pan: 0.1, wave: .mallet), Note(hz: hz * 2, length: 0.6, delay: 0.18, volume: 0.04, pan: 0.25, wave: .bell)]
+        // A push off the ground.
+        case .begin:
+            return [Note(hz: 170, length: 0.2, volume: 0.1, hz2: 80), Note(hz: 700, length: 0.26, volume: 0.035, hz2: 6500, noise: true),
+                    Note(hz: 523, length: 0.12, volume: 0.05, wave: .mallet), Note(hz: 784, length: 0.12, delay: 0.055, volume: 0.05, wave: .mallet), Note(hz: 1047, length: 0.26, delay: 0.11, volume: 0.055, wave: .mallet)]
+        case .profile:
+            return [Note(hz: 392, length: 0.4, volume: 0.04, pan: -0.3), Note(hz: 523, length: 0.4, delay: 0.035, volume: 0.04), Note(hz: 659, length: 0.42, delay: 0.07, volume: 0.04, pan: 0.3)]
+                + chirps(at: 0.17, volume: 0.028)
+        case .chirp:
+            return chirps(at: 0, volume: 0.04)
+        // Hangers sliding along a rail, and one lifted off.
+        case .wardrobe:
+            return [Note(hz: 2200, length: 0.09, volume: 0.045, hz2: 5200, pan: -0.4, noise: true), Note(hz: 2600, length: 0.09, delay: 0.09, volume: 0.045, hz2: 6200, pan: 0.2, noise: true),
+                    Note(hz: 2093, length: 0.12, delay: 0.04, volume: 0.012, pan: -0.3, wave: .bell), Note(hz: 988, length: 0.2, delay: 0.17, volume: 0.05, pan: 0.2, wave: .mallet)]
+        // Light passing along a shelf of medals.
+        case .awards:
+            return [2093.0, 1568, 1760, 2637].enumerated().map { i, hz in
+                Note(hz: hz, length: 0.45, delay: Double(i) * 0.065, volume: 0.022, pan: -0.6 + Double(i) * 0.4, wave: .bell)
+            } + [Note(hz: 523, length: 0.35, volume: 0.04, wave: .mallet)]
+        case .award(let mine):
+            return mine
+                ? [Note(hz: 150, length: 0.16, volume: 0.07, hz2: 80), Note(hz: 1047, length: 1.0, volume: 0.05, pan: -0.2, wave: .bell), Note(hz: 1319, length: 0.9, delay: 0.07, volume: 0.035, pan: 0.2, wave: .bell),
+                   Note(hz: 2093, length: 0.8, delay: 0.14, volume: 0.022, wave: .bell), Note(hz: 5000, length: 0.35, delay: 0.1, volume: 0.015, hz2: 11000, noise: true)]
+                // Left on a question: it is still to be won.
+                : [Note(hz: 440, length: 0.18, volume: 0.05, wave: .mallet), Note(hz: 587, length: 0.3, delay: 0.11, volume: 0.045, wave: .mallet)]
+        // Sunrise: one low note, then three quick ones climbing to a bell.
+        case .daily:
+            return [Note(hz: 400, length: 0.5, volume: 0.03, hz2: 3600, noise: true), Note(hz: 392, length: 0.4, volume: 0.055, pan: -0.3),
+                    Note(hz: 523, length: 0.16, delay: 0.15, volume: 0.05, pan: -0.15, wave: .mallet), Note(hz: 659, length: 0.16, delay: 0.22, volume: 0.05, wave: .mallet),
+                    Note(hz: 784, length: 0.2, delay: 0.29, volume: 0.05, pan: 0.15, wave: .mallet), Note(hz: 1047, length: 0.8, delay: 0.38, volume: 0.05, pan: 0.3, wave: .bell)]
+        // A page turns.
+        case .course:
+            return [Note(hz: 5200, length: 0.13, volume: 0.05, hz2: 1500, pan: 0.3, noise: true), Note(hz: 587, length: 0.26, delay: 0.09, volume: 0.05, wave: .mallet)]
+        // The same page, then a thought.
+        case .lesson:
+            return [Note(hz: 5200, length: 0.13, volume: 0.05, hz2: 1500, pan: 0.3, noise: true), Note(hz: 587, length: 0.2, delay: 0.09, volume: 0.05, pan: -0.2, wave: .mallet),
+                    Note(hz: 740, length: 0.2, delay: 0.18, volume: 0.05, wave: .mallet), Note(hz: 880, length: 0.4, delay: 0.27, volume: 0.045, pan: 0.2, wave: .mallet)]
+        // A little herald.
+        case .rankings:
+            return [Note(hz: 392, length: 0.1, volume: 0.05, pan: -0.3), Note(hz: 392, length: 0.08, delay: 0.1, volume: 0.045, pan: -0.1),
+                    Note(hz: 587, length: 0.38, delay: 0.18, volume: 0.05, pan: 0.1), Note(hz: 784, length: 0.38, delay: 0.18, volume: 0.035, pan: 0.3)]
+        // A match catching.
+        case .flame:
+            return [Note(hz: 600, length: 0.34, volume: 0.06, hz2: 2600, noise: true), Note(hz: 294, length: 0.3, delay: 0.04, volume: 0.05, hz2: 440)]
+                + [0.06, 0.12, 0.15, 0.24].enumerated().map { i, t in Note(hz: 6500, length: 0.012, delay: t, volume: 0.05, pan: i.isMultiple(of: 2) ? -0.4 : 0.4, noise: true) }
         case .notch, .place, .armed, .disarmed, .tally:
             return []
         case .level:
@@ -145,7 +232,7 @@ nonisolated final class SoundBoard: @unchecked Sendable {
 
     // MARK: Engine
 
-    private enum Wave { case warm, square, triangle, pure }
+    private enum Wave { case warm, square, triangle, pure, mallet, bell }
     private struct Voice {
         var hz, hz2, start, length, volume, pan: Double
         var wave: Wave, noise: Bool
@@ -153,6 +240,7 @@ nonisolated final class SoundBoard: @unchecked Sendable {
     }
     private struct Mix {
         var voices: [Voice] = []
+        var clips: [Playing] = []
         var clock: Double = 0
         var echoL = [Float](repeating: 0, count: 8192), echoR = [Float](repeating: 0, count: 8192)
         var echoIndex = 0
@@ -191,13 +279,15 @@ nonisolated final class SoundBoard: @unchecked Sendable {
                             sample = v.low * 1.6
                         } else {
                             v.phase += hz / rate
-                            if v.phase >= 1 { v.phase -= 1 }
                             let x = 2 * Double.pi * v.phase
                             sample = switch v.wave {
                             case .warm: sin(x) + 0.22 * sin(2 * x) + 0.06 * sin(3 * x)
                             case .square: sin(x) + 0.33 * sin(3 * x) + 0.2 * sin(5 * x) + 0.14 * sin(7 * x)
                             case .triangle: sin(x) - 0.11 * sin(3 * x) + 0.04 * sin(5 * x)
                             case .pure: sin(x)
+                            // Struck wood and struck metal: the overtones die away before the note does.
+                            case .mallet: sin(x) + 0.5 * exp(-local * 45) * sin(4 * x) + 0.18 * exp(-local * 90) * sin(9.2 * x)
+                            case .bell: sin(x) + 0.45 * exp(-local * 7) * sin(2.76 * x) + 0.2 * exp(-local * 16) * sin(5.4 * x)
                             }
                         }
                         sample *= envelope
@@ -213,8 +303,14 @@ nonisolated final class SoundBoard: @unchecked Sendable {
                     m.echoL[m.echoIndex] = Float(left + wetR * 0.32)
                     m.echoR[m.echoIndex] = Float(right + wetL * 0.32)
                     m.echoIndex = (m.echoIndex + 1) % size
-                    let outL = Float(tanh((left + wetL * 0.2) * 1.3) / 1.3)
-                    let outR = Float(tanh((right + wetR * 0.2) * 1.3) / 1.3)
+                    var outL = Float(tanh((left + wetL * 0.2) * 1.3) / 1.3)
+                    var outR = Float(tanh((right + wetR * 0.2) * 1.3) / 1.3)
+                    for i in m.clips.indices where m.clips[i].at < m.clips[i].clip.left.count {
+                        let at = m.clips[i].at, volume = m.clips[i].volume
+                        outL += m.clips[i].clip.left[at] * volume
+                        outR += m.clips[i].clip.right[at] * volume
+                        m.clips[i].at = at + 1
+                    }
                     if output.count > 1 {
                         output[0].mData?.assumingMemoryBound(to: Float.self)[frame] = outL
                         output[1].mData?.assumingMemoryBound(to: Float.self)[frame] = outR
@@ -224,6 +320,7 @@ nonisolated final class SoundBoard: @unchecked Sendable {
                 }
                 m.clock += Double(frameCount) / rate
                 m.voices.removeAll { m.clock > $0.start + $0.length }
+                m.clips.removeAll { $0.at >= $0.clip.left.count }
             }
             return noErr
         }
@@ -232,41 +329,95 @@ nonisolated final class SoundBoard: @unchecked Sendable {
         engine.mainMixerNode.outputVolume = 0.9
     }
 
-    private let samples = OSAllocatedUnfairLock(uncheckedState: [String: AVAudioPlayer]())
+    /// A recording, ready to mix.
+    private struct Clip: Sendable { let left: [Float], right: [Float] }
+    private struct Playing { let clip: Clip, volume: Float; var at = 0 }
+    private let samples = OSAllocatedUnfairLock(initialState: [String: Clip]())
 
     private static func clip(_ cue: Cue) -> String? {
         switch cue {
         case .win: "win"
         case .level: "level"
         case .ready: "ready"
+        case .right: "right"
+        case .wrong: "wrong"
+        case .bolt: "bolt"
+        case .strike: "strike"
+        case .launch: "launch"
+        case .tab(let i): "tab\(min(max(i, 0), 3))"
+        case .group: "group"
+        case .topic(let key): "topic\(abs(key) % 5)"
+        case .begin: "begin"
+        case .chirp: "chirp"
+        case .profile: "profile"
+        case .wardrobe: "wardrobe"
+        case .awards: "awards"
+        case .award(let mine): mine ? "award" : "notyet"
+        case .daily: "daily"
+        case .course: "course"
+        case .lesson: "lesson"
+        case .tap: "tap"
+        case .select: "select"
+        case .open: "open"
+        case .back: "back"
+        case .rankings: "rankings"
+        case .flame: "flame"
         default: nil
         }
     }
+    /// Loaded in this order: the splash and the tabs are needed first.
+    private static let clipNames = ["launch", "tab0", "tab1", "tab2", "tab3", "tap", "select", "open", "back", "daily", "begin", "profile", "chirp", "group",
+                                    "topic0", "topic1", "topic2", "topic3", "topic4", "course", "lesson", "awards", "award", "notyet", "wardrobe", "rankings", "flame",
+                                    "ready", "bolt", "strike", "right", "wrong", "win", "level"]
     /// Whether this cue is a recorded clip in the pack that is on. Its haptic follows the clip, not the notes.
     static func isClip(_ cue: Cue) -> Bool { clip(cue) != nil && pack == .classic }
 
+    /// Recordings go through the same mixer as the notes, so they start as soon as they are asked for.
     private func sample(_ cue: Cue) -> Bool {
         guard let name = Self.clip(cue) else { return false }
-        return samples.withLockUnchecked { clips in
-            if clips[name] == nil, let url = Bundle.main.url(forResource: name, withExtension: "mp3") {
-                clips[name] = try? AVAudioPlayer(contentsOf: url)
+        guard let clip = samples.withLock({ $0[name] }) ?? Self.load(name) else { return false }
+        samples.withLock { $0[name] = clip }
+        mix.withLock { $0.clips.append(Playing(clip: clip, volume: name == "ready" ? 0.27 : 0.49)) }
+        return true
+    }
+
+    /// Every clip is 44.1 kHz stereo, like the mixer.
+    private static func load(_ name: String) -> Clip? {
+        guard let url = Bundle.main.url(forResource: name, withExtension: "mp3"), let file = try? AVAudioFile(forReading: url),
+              let buffer = AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: AVAudioFrameCount(file.length)),
+              (try? file.read(into: buffer)) != nil, let data = buffer.floatChannelData, buffer.frameLength > 0 else { return nil }
+        let count = Int(buffer.frameLength), last = Int(buffer.format.channelCount) - 1
+        return Clip(left: Array(UnsafeBufferPointer(start: data[0], count: count)), right: Array(UnsafeBufferPointer(start: data[last], count: count)))
+    }
+    /// Reads the clips ahead of time, so the first one is not late.
+    private func warm() {
+        DispatchQueue.global(qos: .userInitiated).async { [samples] in
+            for name in Self.clipNames where samples.withLock({ $0[name] == nil }) {
+                guard let clip = Self.load(name) else { continue }
+                samples.withLock { if $0[name] == nil { $0[name] = clip } }
             }
-            guard let player = clips[name] else { return false }
-            player.currentTime = 0
-            player.volume = name == "ready" ? 0.24 : 0.44
-            return player.play()
         }
     }
 
     private static var pack: Pack { Pack(rawValue: UserDefaults.standard.string(forKey: packKey) ?? "") ?? .classic }
 
-    func play(_ cue: Cue) {
-        guard UserDefaults.standard.object(forKey: Self.settingKey) as? Bool ?? true else { return }
-        if !engine.isRunning {
+    private let starting = NSLock()
+    /// Starts the engine if it is not running. Safe from any thread.
+    private func start() {
+        starting.withLock {
+            guard !engine.isRunning else { return }
             try? AVAudioSession.sharedInstance().setCategory(.ambient)
             try? AVAudioSession.sharedInstance().setActive(true)
             try? engine.start()
+            if Self.pack == .classic { warm() }
         }
+    }
+    private static var isOn: Bool { UserDefaults.standard.object(forKey: settingKey) as? Bool ?? true }
+    func prepare() { if Self.isOn { start() } }
+
+    func play(_ cue: Cue) {
+        guard Self.isOn else { return }
+        start()
         let pack = Self.pack
         if pack == .classic && sample(cue) { return }
         let notes = Self.notes(cue)
@@ -276,7 +427,7 @@ nonisolated final class SoundBoard: @unchecked Sendable {
                 var wave: Wave = .warm
                 if !n.noise {
                     switch pack {
-                    case .classic: wave = cue == .wrong || cue == .lose ? .triangle : .warm
+                    case .classic: wave = cue == .wrong || cue == .lose ? .triangle : n.wave
                     case .arcade:
                         wave = .square
                         if cue != .wrong && cue != .lose && hz < 1200 { hz *= 2; hz2 *= 2 }

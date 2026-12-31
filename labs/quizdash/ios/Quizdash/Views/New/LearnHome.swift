@@ -110,7 +110,7 @@ struct LearnHome: View {
     }
 
     private func dueCard(_ due: Int) -> some View {
-        Button { FX.play(.open); router.lesson = .reviews } label: {
+        Button { FX.play(.lesson); router.lesson = .reviews } label: {
             HStack(spacing: 14) {
                 Image(systemName: "arrow.counterclockwise").font(.system(size: 21, weight: .bold)).frame(width: 46, height: 46)
                     .foregroundStyle(Color(hex: "#15141a")).background(Color(hex: "#ffc928"), in: .card(16)).accessibilityHidden(true)
@@ -157,7 +157,7 @@ private struct CarryOnCard: View {
             .padding(.top, 14).padding(.bottom, 16)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("\(progress.done(unit)) of \(unit.steps.count) steps done in \(unit.title)")
-            Button(begun ? "Carry on" : "Start") { FX.play(.open); router.lesson = step.map { .step($0.id) } ?? .check(unit.id) }
+            Button(begun ? "Carry on" : "Start") { FX.play(.lesson); router.lesson = step.map { .step($0.id) } ?? .check(unit.id) }
                 .buttonStyle(ArenaPress(edge: paint.bg.mix(with: .black, by: 0.38)))
         }
         .foregroundStyle(paint.ink)
@@ -199,7 +199,7 @@ private struct SubjectTile: View {
     var body: some View {
         // One course needs no page in between.
         let many = subject.courses.count > 1, course = subject.courses.first?.id ?? "", paint = many ? Paint.of("Lifestyle") : LearnLook.of(course).paint
-        Button { FX.play(.open); router.go(many ? .subject(subject.id) : .course(course)) } label: {
+        Button { FX.play(.course); router.go(many ? .subject(subject.id) : .course(course)) } label: {
             ZStack(alignment: .bottomTrailing) {
                 paint.bg
                 Group {
@@ -243,7 +243,7 @@ struct SubjectPage: View {
                     VStack(spacing: 12) {
                         ForEach(subject.courses) { course in
                             if let path = learn.index.path(course.id) {
-                                Button { FX.play(.open); router.go(.course(course.id)) } label: { CourseCard(course: course, path: path) }.buttonStyle(PressScale(depth: 0.98))
+                                Button { FX.play(.course); router.go(.course(course.id)) } label: { CourseCard(course: course, path: path) }.buttonStyle(PressScale(depth: 0.98))
                             } else { CourseCard(course: course, path: nil) }
                         }
                     }
@@ -547,7 +547,7 @@ private struct Stone: View {
         let done = step == nil ? check?.passed != nil : idea?.done != nil
         let note: String? = step == nil ? check.map { $0.passed != nil ? "Passed, \($0.best) of 10" : "Best \($0.best) of 10" }
             : idea?.learned != nil ? "Learned" : done ? "Done" : idea?.missed == true ? "Missed in a check" : nil
-        Button { FX.play(.open); router.lesson = step.map { .step($0.id) } ?? .check(unit.id) } label: {
+        Button { FX.play(.lesson); router.lesson = step.map { .step($0.id) } ?? .check(unit.id) } label: {
             HStack(spacing: 13) {
                 if left { name(note) }
                 face(done: done, learned: idea?.learned != nil).accessibilityHidden(true)
