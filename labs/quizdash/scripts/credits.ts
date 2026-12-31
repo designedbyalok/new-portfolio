@@ -1,4 +1,4 @@
-// The page that credits the logo pictures, at /credits/. Built by scripts/site.ts from content/logo-credits.json.
+// The Credits page, at /credits/: TMDB, the brand notice and every logo picture that needs a credit. Built by scripts/site.ts from content/logo-credits.json.
 // It names each brand in words and links to the picture's source, and never shows a logo.
 import {esc} from '../public/lobby.js'
 import type {Pack} from './library'
@@ -30,8 +30,8 @@ export function creditsPage(all:Credit[],packs:Pick<Pack,'id'|'title'|'questions
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Logo picture credits | Quizdash</title>
-<meta name="description" content="Who made the logo pictures in Quizdash, where they come from and the licences they are shared under.">
+<title>Credits | Quizdash</title>
+<meta name="description" content="Where the posters and logo pictures in Quizdash come from, and the licences they are shared under.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://quizdash.designedbyalok.com/credits/">
 <link rel="icon" href="/favicon.png">
@@ -42,12 +42,17 @@ export function creditsPage(all:Credit[],packs:Pick<Pack,'id'|'title'|'questions
 </head>
 <body class="guide"><main>
 <a class="brand" href="/"><img src="/art/sunny.webp" width="28" height="28" alt="">Quizdash</a>
-<h1>Logo picture credits</h1>
-<p>Logos and brand names belong to their owners. They appear in Quizdash only as quiz questions. Quizdash is not connected with or endorsed by these brands.</p>
-<p>This page lists the logo pictures whose source names a licence or says the picture is in the public domain. A licence covers the picture, not the trademark. We resized the pictures and placed them on a white background. Each brand name links to its source.</p>
-<h2>Shared under a licence</h2>
+<h1>Credits</h1>
+<h2>Films and shows</h2>
+<!-- Wording required by TMDB's terms. -->
+<p>Film and show posters from <a href="https://www.themoviedb.org/" rel="noreferrer">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+<h2>Logos</h2>
+<!-- Draft wording, for a lawyer to settle. -->
+<p>Logos and brand names belong to their owners. They appear in Quizdash only as quiz questions. Quizdash is not connected with or endorsed by these brands. To ask for a logo to be removed or a credit to be corrected, write to <a href="mailto:designedbyalok@gmail.com">designedbyalok@gmail.com</a>.</p>
+<p>Below are the logo pictures whose source names a licence or says the picture is in the public domain. A licence covers the picture, not the trademark. We resized the pictures and placed them on a white background. Each brand name links to its source.</p>
+<h2>Logo pictures shared under a licence</h2>
 ${part(needsCredit,true)}
-<h2>Public domain</h2>
+<h2>Logo pictures in the public domain</h2>
 <p>These pictures are free to use without credit. We list them so you can see where they come from.</p>
 ${part(c=>!needsCredit(c),false)}
 </main></body></html>

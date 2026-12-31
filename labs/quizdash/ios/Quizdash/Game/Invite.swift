@@ -53,7 +53,7 @@ enum Route: Hashable {
     case group(TopicGroup)
     /// A quiz id, "all" or "daily".
     case rankings(String)
-    case friends, challenges, awards, history, customize, account, profile, settings
+    case friends, challenges, awards, history, customize, account, profile, settings, credits
     #if !APPCLIP
     /// Several Learn courses on one subject, and one course.
     case subject(String), course(String)

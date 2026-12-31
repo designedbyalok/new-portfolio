@@ -31,6 +31,11 @@ test('the page shows no logo, and one licence has one name', () => {
   expect(of('CC BY-SA 4.0')[1]).toBe('https://creativecommons.org/licenses/by-sa/4.0/')
 })
 
+test('the page has the TMDB notice and says where to ask for a logo to be removed', () => {
+  expect(page).toContain('This product uses the TMDB API but is not endorsed or certified by TMDB.')
+  expect(page).toContain('href="mailto:designedbyalok@gmail.com"')
+})
+
 test('text from a source cannot add markup', () => {
   const bad = { brand: '<b>x</b>', picture: 'p', licence: 'MIT', author: '"><script>', source: 'https://example.com/"x' }
   const html = creditsPage([bad], [{ id: 't', title: 'T', questions: [{ image: 'p' }] as any }])

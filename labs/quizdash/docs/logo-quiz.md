@@ -35,6 +35,6 @@ Each topic has its own crayon cover in `crayons/logos.html`, with no real brand 
 
 ## Before it goes out
 
-- An address for take-down requests in the notice (`web/me.jsx`, `ProfilePage.swift`), and a lawyer's look at the wording.
+- A lawyer's look at the wording of the notice (`scripts/credits.ts`, and `CreditsPage` in `ProfilePage.swift`). Requests to remove a logo go to designedbyalok@gmail.com.
 - A yes from Alok for the live question import, the deploy and the App Store submission, each on its own.
 - No brand logo in the app icon, store screenshots, topic covers, share pictures or ads.
