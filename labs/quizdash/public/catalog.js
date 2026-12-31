@@ -1409,7 +1409,7 @@ export const catalog = [
       "sport",
       "logos"
     ],
-    "count": 254,
+    "count": 260,
     "visual": true
   },
   {
@@ -1461,7 +1461,7 @@ export const catalog = [
       "drink",
       "logos"
     ],
-    "count": 133,
+    "count": 147,
     "visual": true
   },
   {
@@ -1575,7 +1575,7 @@ export const catalog = [
       "gaming",
       "logos"
     ],
-    "count": 103,
+    "count": 104,
     "visual": true
   },
   {
@@ -1858,7 +1858,7 @@ export const catalog = [
       "brand",
       "logos"
     ],
-    "count": 114,
+    "count": 116,
     "visual": true
   },
   {
@@ -3380,7 +3380,7 @@ export const catalog = [
       "shop",
       "logos"
     ],
-    "count": 235,
+    "count": 252,
     "visual": true
   },
   {
@@ -3862,7 +3862,7 @@ export const catalog = [
       "travel",
       "logos"
     ],
-    "count": 149,
+    "count": 157,
     "visual": true
   },
   {

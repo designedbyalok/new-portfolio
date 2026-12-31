@@ -17,7 +17,7 @@ To remove one logo, take its question out of `content/live/<topic>.json` and del
 
 All 13 topics have at least 40 easy choice questions (`tests/difficulty.test.ts`) and are in `content/live/`. Food and Drink, Gaming, and TV, Music and News only just pass (42, 40 and 40), so count again before taking easy questions out of them.
 
-`content/logos-waiting/` lists 48 logos that Wikimedia Commons refused to send because of its download limit. To try again:
+`content/logos-waiting/` lists the 48 logos that Wikimedia Commons first refused to send. They were added on 31 December 2026, so nothing is waiting. Commons limits original files to a few every ten minutes; ready-made thumbnails (250, 330 or 500 pixels wide) are not limited that way. To add more logos later:
 
 1. `node scripts/fetch-logos.mjs get content/logos-waiting`
 2. Look at every picture and fill in `.data/logos/marks.json`.
