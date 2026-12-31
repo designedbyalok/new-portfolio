@@ -73,8 +73,16 @@ enum LearnLaunch: Hashable, Identifiable {
 
 /// The lesson on screen, as web/ios-learn.js describes it.
 struct Lesson: Decodable {
-    enum Stage: String, Decodable { case loading, failed, scene, ask, why, end }
+    enum Stage: String, Decodable { case loading, failed, scene, trick, ask, why, end }
     enum Kind: String, Decodable { case step, check, review }
+    /// Set while a lesson that starts with a trick is on, also for the questions in it: see TrickView.
+    struct Trick: Decodable {
+        enum Mark: String, Decodable { case right, wrong, on, ahead }
+        let step: String
+        /// One for each screen.
+        let marks: [Mark]
+        var caption: String?, turn: Int?
+    }
     struct Source: Decodable, Hashable { let name: String; let url: URL }
     struct End: Decodable {
         let score: Int, of: Int
@@ -100,6 +108,8 @@ struct Lesson: Decodable {
     var count: Int?
     var marks: [Bool]?
     var scene: String?, idea: String?
+    /// Something to try today, in the courses that have it.
+    var tip: String?
     var question: Question?
     /// The step the question is about.
     var about: String?
@@ -110,13 +120,14 @@ struct Lesson: Decodable {
     var why: String?
     var sources: [Source]?
     var end: End?
+    var trick: Trick?
 
     struct Mine: Decodable {
         var choice: Int?, value: Double?, order: [Int]?
         var answer: Answer? { choice.map { .choice($0) } ?? value.map { .value($0) } ?? order.map { .order($0) } }
     }
     /// The question on screen, from 0.
-    var at: Int { max(0, (marks?.count ?? 0) - (stage == .why ? 1 : 0)) }
+    var at: Int { trick?.turn ?? max(0, (marks?.count ?? 0) - (stage == .why ? 1 : 0)) }
 }
 
 /// Learn. The rules and the lessons run in the web's own code (learn-rules.js, from web/ios-learn.js), so both apps always agree.
@@ -128,6 +139,8 @@ final class LearnStore {
     /// Goes up with each lesson opened, so a new one starts with fresh screens.
     private(set) var round = 0
 
+    /// Tells the page playing a trick to go on.
+    @ObservationIgnored var trick: (String) -> Void = { _ in }
     @ObservationIgnored private let profile: ProfileStore
     @ObservationIgnored private let account: AccountStore
     @ObservationIgnored private let context = JSContext()!
@@ -204,6 +217,9 @@ final class LearnStore {
     }
     func next() { call("next") }
     func close() { call("stop"); lesson = nil }
+    /// The step on now, for the page that plays its trick, and what that page says.
+    var step: String { call("step")?.toString() ?? "" }
+    func heard(_ text: String) { call("trick", text) }
 
     // MARK: The web's code
 
@@ -238,6 +254,7 @@ final class LearnStore {
         let show: @MainActor @convention(block) (String) -> Void = { [weak self] text in
             do { self?.lesson = try JSONDecoder().decode(Lesson.self, from: Data(text.utf8)) } catch { print("Learn:", error) }
         }
+        let trick: @MainActor @convention(block) (String) -> Void = { [weak self] word in self?.trick(word) }
         // /content/learn/v1/poses1.json?v=<version>
         let load: @MainActor @convention(block) (String, JSValue) -> Void = { file, done in
             let parts = URLComponents(string: file), id = ((parts?.path ?? "") as NSString).lastPathComponent.replacingOccurrences(of: ".json", with: "")
@@ -248,7 +265,7 @@ final class LearnStore {
             Task { let text = await self?.ask(method, path, body); done.call(withArguments: [text ?? NSNull()]) }
         }
         give("player", player); give("day", day); give("progress", progress); give("kept", kept); give("sound", sound)
-        give("save", save); give("show", show); give("load", load); give("ask", ask)
+        give("save", save); give("show", show); give("load", load); give("ask", ask); give("trick", trick)
         context.setObject(native, forKeyedSubscript: "native" as NSString)
     }
 

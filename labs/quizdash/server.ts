@@ -64,6 +64,12 @@ export function serve(port = Number(process.env.PORT || 3220), secret = process.
       const url = new URL(req.url)
       if (identityRoute(url.pathname)) return identity(req,db.raw,secret,accounts,config)
     if (url.pathname === AASA_PATH) return aasaResponse()
+      // QD_LEARN_PREVIEW=1 also shows the courses still being written (content/learn/drafts.json). Built on each request, so an edit shows on reload.
+      if (process.env.QD_LEARN_PREVIEW && url.pathname.startsWith('/content/learn/v1/')) {
+        const { preview } = await import('./scripts/learn')
+        const file = (await preview())[url.pathname.split('/').at(-1)!]
+        return file ? new Response(file, { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } }) : new Response('Not found', { status: 404 })
+      }
       if (url.pathname === '/lan' && ['localhost','127.0.0.1','[::1]'].includes(url.hostname)) {
         const local = Object.values(networkInterfaces()).flat().find(ip =>
           ip?.family === 'IPv4' && !ip.internal && /^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(ip.address))

@@ -165,3 +165,12 @@ test('Google OAuth callback creates the same player via browser cookie and iOS e
   }
 })
 
+
+test('the check on every signed-in request finds the account by its key, never by reading them all',async()=>{
+  const db=sqlite(),asked:string[]=[]
+  const accounts=new Accounts({...db,first:(sql,...args)=>{ asked.push(sql); return db.first(sql,...args) }},'secret')
+  await accounts.active({device:'u_someone',exp:Date.now()} as any)
+  expect(asked).toHaveLength(1)
+  const plan=(db.raw.query('EXPLAIN QUERY PLAN '+asked[0]).all('someone') as {detail:string}[]).map(row=>row.detail)
+  expect(plan.filter(step=>step.startsWith('SCAN'))).toEqual([])
+})

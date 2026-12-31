@@ -4,7 +4,10 @@ import sharp from 'sharp'
 const data=await readFile('brand/awards.json','utf8')
 const ios='ios/Quizdash/Resources/'
 await writeFile(ios+'awards.json',data)
-await writeFile('public/awards.js','export const tiers='+data)
+// Only the tiers come from here. The rest of public/awards.js is written by hand, so it must survive a build.
+const file='public/awards.js',code=await readFile(file,'utf8'),block=/^export const tiers=\[[\s\S]*?^\]\n/m
+if(!block.test(code))throw new Error(file+' has no list of tiers to replace')
+await writeFile(file,code.replace(block,()=>'export const tiers='+data.trim()+'\n'))
 const shapes={
  bolt:'<path d="M299 99 139 276 Q131 288 146 288 H226 L200 388 Q199 405 214 392 L371 204 Q378 193 362 193 H286 L313 107 Q317 91 299 99Z"/>',
  spark:'<path d="M256 91 Q281 223 407 248 Q282 270 256 402 Q229 271 105 248 Q230 222 256 91Z"/><path d="M360 109Q366 143 400 149Q366 156 360 190Q352 156 320 149Q352 142 360 109Z"/>',

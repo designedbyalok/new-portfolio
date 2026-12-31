@@ -283,6 +283,17 @@ enum Bundled {
         cache[file] = image
         return image
     }
+
+    /// Unpacks pictures away from the main thread, so the first time they are drawn nothing waits.
+    static func prepare(_ files: [String]) async {
+        await withTaskGroup(of: (String, UIImage?).self) { group in
+            for file in files {
+                guard let image = image(named: file) else { continue }
+                group.addTask { (file, await image.byPreparingForDisplay()) }
+            }
+            for await (file, image) in group { if let image { cache[file] = image } }
+        }
+    }
 }
 
 // MARK: Buttons

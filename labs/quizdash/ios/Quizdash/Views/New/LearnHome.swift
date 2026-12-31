@@ -9,9 +9,10 @@ struct LearnLook {
     var units: [String] = []
 
     private static let all: [String: LearnLook] = [
-        "poses": .init(family: "Lifestyle", art: "yoga-fitness", units: ["007", "017", "022", "033", "045", "057", "063"]),
+        "poses": .init(family: "Lifestyle", art: "yoga-fitness", units: ["007", "017", "022", "033", "045", "057", "063", "070"]),
         "ai": .init(family: "Tech", art: "artificial-intelligence", units: ["smartphones", "odd-one-out", "computer-science", "math-computing", "photography", "languages", "true-false-myths", "cybersecurity"]),
         "logic": .init(family: "Gaming", art: "chess", units: ["sherlock-holmes", "computer-science", "odd-one-out", "chess", "board-games", "social-media"]),
+        "mind": .init(family: "Science", art: "psychology", units: ["psychology", "odd-one-out", "money", "sherlock-holmes", "football", "tea-coffee"]),
         "maths": .init(family: "Science", art: "math-computing", units: ["math-computing", "brands", "money", "tea-coffee", "football", "board-games"]),
         "money": .init(family: "Business", art: "money", units: ["brands", "money", "history", "currencies", "weather", "cybersecurity"]),
         "yoga": .init(family: "India", art: "yoga-fitness", units: ["021", "history", "012", "046", "nature", "medicine"]),
@@ -92,7 +93,7 @@ struct LearnHome: View {
         let overview = learn.overview
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                Text("Learn").font(.system(size: 44, weight: .black)).tracking(-1.5).accessibilityAddTraits(.isHeader)
+                BigTitle("Learn")
                 if let first = overview.first, let path = learn.index.path(first.path), let n = path.units.firstIndex(where: { $0.id == first.unit }) {
                     CarryOnCard(path: path, n: n, next: first.next, begun: first.begun)
                 }
@@ -100,10 +101,12 @@ struct LearnHome: View {
                 Text("Subjects").font(.system(size: 24, weight: .heavy)).tracking(-0.8).padding(.top, 10).accessibilityAddTraits(.isHeader)
                 SubjectTiles(subjects: learn.index.subjects)
             }
-            .padding(.horizontal, Theme.gutter).padding(.top, 8).padding(.bottom, 24)
+            .padding(.horizontal, Theme.gutter).padding(.bottom, 24)
             .frame(maxWidth: 620).frame(maxWidth: .infinity)
+            .underBar()
         }
         .scrollIndicators(.hidden)
+        .smallTitle("Learn")
         .background(Theme.background.ignoresSafeArea())
         .task { await learn.refresh() }
         .onChange(of: phase) { if phase == .active { Task { await learn.refresh() } } }
@@ -256,8 +259,8 @@ struct SubjectPage: View {
             }
         }
         .scrollIndicators(.hidden)
+        .colourTop(learn.index.subject(id)?.title ?? "", on: paint, colour: 270)
         .background(paint.bg.ignoresSafeArea())
-        .colourHeader(dark: paint.dark).navigationBarTitleDisplayMode(.inline).tint(paint.ink)
     }
 }
 
@@ -365,6 +368,8 @@ struct CoursePage: View {
     @Environment(LearnStore.self) private var learn
     @State private var arrived = false
     @State private var place = ScrollPosition()
+    /// The colours of the unit now behind the bar, so its title and buttons stay readable from one land to the next.
+    @State private var under: Paint?
     let id: String
 
     private static let ways: [(id: String, title: String, note: String)] = [
@@ -380,6 +385,7 @@ struct CoursePage: View {
                     top(path, paint, state?.way ?? "new")
                     ForEach(Array(path.units.enumerated()), id: \.element.id) { n, unit in
                         Land(path: path, unit: unit, n: n, now: state?.now?.unit == unit.id ? state?.now?.next : nil) { arrive(at: $0, in: path) }
+                            .onGeometryChange(for: Bool.self) { let box = $0.frame(in: .scrollView); return box.minY < 0 && box.maxY >= 0 } action: { if $0 { under = LearnLook.of(id).land(n) } }
                     }
                     if let note = learn.index.subjects.first(where: { $0.courses.contains { $0.id == id } })?.note {
                         Text(note).font(.footnote).multilineTextAlignment(.center).foregroundStyle(last.ink)
@@ -394,8 +400,8 @@ struct CoursePage: View {
         }
         .scrollIndicators(.hidden)
         .scrollPosition($place)
+        .colourTop(learn.index.path(id)?.title ?? "", on: under ?? paint)
         .background(paint.bg.ignoresSafeArea())
-        .colourHeader(dark: paint.dark).navigationBarTitleDisplayMode(.inline).tint(paint.ink)
     }
 
     /// Goes to the next stone, once: coming back from a lesson keeps the place.

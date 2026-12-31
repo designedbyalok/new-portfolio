@@ -8,8 +8,8 @@ html.e2e #root{
   padding:var(--e2e-top) 0 var(--e2e-bottom);
   -webkit-mask-image:linear-gradient(#0000 50px,#000 var(--e2e-top));mask-image:linear-gradient(#0000 50px,#000 var(--e2e-top));
 }
-/* These fill the glass from edge to edge, so nothing fades at the top. A category does once you scroll past its colour. */
-html.e2e[data-tint]:not([data-past]) #root{-webkit-mask-image:none;mask-image:none}
+/* These fill the glass from edge to edge, so nothing fades at the top until you scroll. */
+html.e2e[data-tint]:not([data-moved]) #root{-webkit-mask-image:none;mask-image:none}
 html.e2e[data-view=home] #root{overflow:hidden}
 html.e2e .start{overflow:visible}
 /* The mask stops backdrop blur inside #root, so glass there is a little more solid. */

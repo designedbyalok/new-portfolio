@@ -18,6 +18,20 @@ The app should feel like a game from the first screen: art first, one obvious ac
 - **Every touch answers** with motion, sound and a haptic through `FX`. Reduce Motion replaces movement with fades.
 - Dynamic Type, 44-point targets, 4.5:1 text contrast, VoiceOver labels.
 
+## The top of a page
+
+We use Apple's own navigation bar and its behaviour, with our own big titles. `Views/New/Lists.swift` holds it all.
+
+- **Main tabs** (`BigTitle`, `underBar`, `smallTitle`): the big title sits at the very top, level with the bar's buttons, as there is no back button.
+- **Plain pages with a back button** (`BigTitle`, `smallTitle`): the big title sits just below the button.
+- **On scroll**, the big title leaves with the page and a small one fades into the bar. The two never show together at rest.
+- **Tab order:** Play, Topics, Learn, Friends. Play and Topics both start a quick game; Learn is slower and separate.
+- **Changing tab** is instant. Only the drop in the dock slides.
+- **Coloured pages** (`colourTop`: category, subject, course, rankings, profile): the big title is part of the picture and scrolls away, then the name fades into the bar.
+- **Blur.** The system blurs whatever scrolls under the clock and the bar. On a coloured page it starts when you scroll. The web does the same in `home.css` and `parked.css`.
+- **What stays put:** back, settings and other bar buttons, the dock, and the progress bar in a game or lesson. **What scrolls away:** big titles, the search field under Topics, filters on Rankings, and every section heading.
+- **Play** doesn't scroll. Your picture and your streak sit in the same bar.
+
 ## References
 
 - Vertical shelves: [Apple TV](https://mobbin.com/screens/3d790f44-b7b2-48dc-bee8-5fc73a6d5c91), [Netflix](https://mobbin.com/screens/fbdfff10-2fc8-43a4-9f2e-505722d1771e) (posters and square games together)

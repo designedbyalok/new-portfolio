@@ -22,14 +22,7 @@ struct FriendsHome: View {
         let turns = challenges.items.count(where: \.yourTurn)
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                HStack {
-                    Text("Friends").font(.system(size: 44, weight: .black)).tracking(-1.5).accessibilityAddTraits(.isHeader)
-                    Spacer()
-                    Button { FX.play(.open); adding = true } label: {
-                        Image(systemName: "person.badge.plus").font(.system(size: 19, weight: .semibold)).frame(width: 48, height: 48).contentShape(.circle)
-                    }
-                    .buttonStyle(PressScale()).glassCircle().accessibilityLabel("Add a friend")
-                }
+                BigTitle("Friends")
                 Button { FX.play(.open); router.go(.rankings("all")) } label: { TopPlayersCard(board: leaders, failed: leadersFailed) }
                     .buttonStyle(PressScale())
                 HStack(spacing: 12) {
@@ -41,9 +34,14 @@ struct FriendsHome: View {
                 }
                 people
             }
-            .padding(.horizontal, 20).padding(.top, 8).padding(.bottom, 24)
+            .padding(.horizontal, 20).padding(.bottom, 24)
+            .underBar()
         }
         .scrollIndicators(.hidden)
+        .smallTitle("Friends")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) { Button("Add a friend", systemImage: "person.badge.plus") { FX.play(.open); adding = true }.tint(.primary) }
+        }
         .refreshable { await load() }
         .task { await load() }
         .sheet(item: $shown) { PlayerSheet(person: $0) }

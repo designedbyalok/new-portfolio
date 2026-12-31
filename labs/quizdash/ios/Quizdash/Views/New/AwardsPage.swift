@@ -246,7 +246,7 @@ struct AwardsPage: View {
         let got = feats.count(where: \.done) + courses.count(where: \.done) + played.reduce(0) { sum, p in sum + AwardTier.all.count { p.stats.xp >= $0.xp } }
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                Text("Awards").font(.system(size: 44, weight: .black)).tracking(-1.5).accessibilityAddTraits(.isHeader)
+                BigTitle("Awards")
                 Text(got > 0 ? "You’ve won \(got) so far." : "Your first award is waiting.")
                     .font(.body.weight(.semibold)).foregroundStyle(.secondary).padding(.top, -10).padding(.bottom, 4)
                 if let next = nextAward(played) { nextUp(next) }
@@ -287,10 +287,8 @@ struct AwardsPage: View {
             .frame(maxWidth: 620).frame(maxWidth: .infinity)
         }
         .scrollIndicators(.hidden)
+        .smallTitle("Awards")
         .background(Theme.background.ignoresSafeArea())
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(.hidden, for: .navigationBar)
-        .tint(Color.primary)
         .sheet(item: $shown) { AwardSheet(award: $0) }
     }
 

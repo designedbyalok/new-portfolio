@@ -1,0 +1,1664 @@
+{
+ "id": "mind3",
+ "number": 3,
+ "title": "Numbers That Pull",
+ "promise": "You’ll be able to spot when a number, a word or a ready-made choice is doing your deciding for you.",
+ "place": "A busy street market in the late afternoon, with cloth awnings, brass lamps, fruit carts and hand-painted price tags. Stalls line both sides of a narrow lane that leads to a carpet shop at the far end.",
+ "steps": [
+  {
+   "id": "mind3.1",
+   "number": 1,
+   "title": "The First Number You Hear",
+   "idea": "The first number you hear can pull your own guess towards it.",
+   "scene": "Zoya asks the price of a brass lamp. “₹3,000,” says the seller. Zoya had no price in mind before. Now every offer they think of starts from there.",
+   "trick": {
+    "kind": "guess-a-number",
+    "setup": "A stall shows a glass jar of marbles with a card: “More or fewer than 50?” The player taps More or Fewer, then slides to their own guess. A few taps later comes a second jar, turned a little and lit differently, with the card “More or fewer than 900?” They guess again.",
+    "reveal": "Both jars turn to face the player and line up. They are the same jar, with 240 marbles each time. The player’s own two guesses sit on one line, with the 50 and the 900 marked, so they can see which way each guess leaned.",
+    "caught": "Same jar, two guesses, and the second one leaned towards 900. The card was only a question, but it gave your mind a place to start.",
+    "notcaught": "Your guesses stayed close. Perhaps you counted a row first. Having your own number ready is a good way to hold off someone else’s."
+   },
+   "explain": {
+    "text": "When you’re unsure of an amount, the first number you meet becomes a starting point. You move away from it, but often not far enough. This is called anchoring.",
+    "picture": "A rope runs along a line of prices, with a peg marked “first number”. A tag marked “your guess” is tied to the peg with stretchy cord. The player drags the peg left and right and watches the tag get tugged along, always a little behind."
+   },
+   "study": {
+    "text": "Anchoring held up when 36 groups, 6,344 people in all, repeated classic studies. Reviews still find it large, but a number people know is random pulls weakly or not at all.",
+    "sources": [
+     {
+      "name": "Many Labs replication project (abstract)",
+      "url": "https://doi.org/10.31234/osf.io/ux8ef"
+     },
+     {
+      "name": "Scientific American on Many Labs",
+      "url": "https://www.scientificamerican.com/article/dozens-of-labs-respond-to-bolster-reliability-of-psychology-research/"
+     },
+     {
+      "name": "Schley and Weingarten, anchoring meta-analysis (abstract)",
+      "url": "https://doi.org/10.31234/osf.io/teq7k"
+     },
+     {
+      "name": "Röseler and Schütz, anchoring meta-analysis (abstract)",
+      "url": "https://doi.org/10.31234/osf.io/wf2tn"
+     }
+    ]
+   },
+   "try": "Before you ask a price today, decide what the thing is worth to you. Then compare the two numbers.",
+   "play": [
+    {
+     "id": "mind3.1.1",
+     "kind": "choice",
+     "level": "easy",
+     "prompt": "One shop opens at ₹3,000 for a lamp. Another opens at ₹900 for the same lamp. Where will shoppers likely guess it’s worth more?",
+     "options": [
+      "At the shop that opened at ₹3,000",
+      "At the shop that opened at ₹900",
+      "The same, since the lamps are identical",
+      "Wherever the seller talks for longest"
+     ],
+     "answer": 0,
+     "why": "The first price gives people a starting point. A high start tends to leave their own guess higher, even for the same lamp.",
+     "wrong": [
+      "A low first price usually pulls guesses down, not up.",
+      "The lamps match, but the starting numbers don’t, and guesses lean towards those.",
+      "Talk may charm people, but the clear difference here is the first price."
+     ],
+     "sources": [
+      {
+       "name": "Schley and Weingarten, anchoring meta-analysis (abstract)",
+       "url": "https://doi.org/10.31234/osf.io/teq7k"
+      }
+     ]
+    },
+    {
+     "id": "mind3.1.2",
+     "kind": "picture",
+     "level": "easy",
+     "prompt": "Two people each answer their card, then guess the melon’s weight. Who will probably guess heavier?",
+     "picture": "A fruit stall with two identical watermelons side by side on matching cloths. A card in front of the left melon reads “Heavier or lighter than 1 kg?” A card in front of the right melon reads “Heavier or lighter than 12 kg?” No scale is in sight.",
+     "options": [
+      "The person with the 12 kg card",
+      "The person with the 1 kg card",
+      "Neither, as the melons are the same",
+      "The person who answers second"
+     ],
+     "answer": 0,
+     "why": "The melons match, but the cards don’t. Thinking about 12 kg first makes heavy weights come to mind more easily.",
+     "wrong": [
+      "A 1 kg start is likelier to pull the guess down.",
+      "The melons are the same, but each guess starts from a different number.",
+      "Going second doesn’t matter here. Each person sees only their own card."
+     ],
+     "sources": [
+      {
+       "name": "Schley and Weingarten, anchoring meta-analysis (abstract)",
+       "url": "https://doi.org/10.31234/osf.io/teq7k"
+      }
+     ]
+    },
+    {
+     "id": "mind3.1.3",
+     "kind": "choice",
+     "level": "easy",
+     "prompt": "Kabir wants an honest estimate from a carpenter. Which question avoids planting a number?",
+     "options": [
+      "“How many days will it take?”",
+      "“Will it take more than 20 days?”",
+      "“It’s a two-day job, isn’t it?”",
+      "“Can you beat 10 days?”"
+     ],
+     "answer": 0,
+     "why": "The open question gives no starting point. Each of the others hands the carpenter a number to lean on.",
+     "wrong": [
+      "This plants 20, so the answer may drift up.",
+      "This plants two, so the answer may drift down.",
+      "This plants 10, and the reply may stay close to it."
+     ],
+     "sources": [
+      {
+       "name": "Schley and Weingarten, anchoring meta-analysis (abstract)",
+       "url": "https://doi.org/10.31234/osf.io/teq7k"
+      }
+     ]
+    },
+    {
+     "id": "mind3.1.4",
+     "kind": "truefalse",
+     "level": "medium",
+     "prompt": "Thomas knows a number came from a lucky draw. It will pull their guess just as strongly as a real price tag would.",
+     "answer": false,
+     "why": "Numbers that people know are random seem to pull weakly or not at all. A price tag looks like a clue, so it pulls more.",
+     "sources": [
+      {
+       "name": "Schley and Weingarten, anchoring meta-analysis (abstract)",
+       "url": "https://doi.org/10.31234/osf.io/teq7k"
+      },
+      {
+       "name": "Röseler and Schütz, anchoring meta-analysis (abstract)",
+       "url": "https://doi.org/10.31234/osf.io/wf2tn"
+      }
+     ]
+    },
+    {
+     "id": "mind3.1.5",
+     "kind": "choice",
+     "level": "hard",
+     "prompt": "Farmers in rural India were asked to value the canal water they used. No pull from a starting price showed up. Why might that be?",
+     "options": [
+      "They already knew its worth to them",
+      "They hadn’t noticed the starting price",
+      "They’d never paid for anything before",
+      "They all wanted the price to be high"
+     ],
+     "answer": 0,
+     "why": "The result fits the idea that knowing a thing well weakens the pull. It’s a single study, so treat it as a clue, not proof.",
+     "wrong": [
+      "They answered a question about that very price.",
+      "That would leave them less sure of a price, and so easier to pull.",
+      "Wanting a price isn’t the same as being unmoved by one."
+     ],
+     "sources": [
+      {
+       "name": "Biswas, irrigation water in rural India (abstract)",
+       "url": "https://ideas.repec.org/a/ris/badest/0791.html"
+      }
+     ]
+    },
+    {
+     "id": "mind3.1.6",
+     "kind": "choice",
+     "level": "medium",
+     "prompt": "You ask about a used bicycle. “₹9,000,” says the seller. What best loosens that number’s hold on you?",
+     "options": [
+      "Think of reasons ₹9,000 could be wrong",
+      "Promise yourself you’ll ignore the number",
+      "Offer exactly half, to be safe",
+      "Ask the seller to say it again"
+     ],
+     "answer": 0,
+     "why": "Looking for reasons against the number reduced its pull, even for experts in a real setting. Just deciding to ignore it gives you nothing else to go on.",
+     "wrong": [
+      "Good intentions alone don’t give you another starting point.",
+      "Half of ₹9,000 is still built from the seller’s number.",
+      "Hearing it twice only makes it more familiar."
+     ],
+     "sources": [
+      {
+       "name": "Mussweiler and others, considering the opposite (abstract)",
+       "url": "https://doi.org/10.1177/01461672002611010"
+      }
+     ]
+    }
+   ],
+   "reserve": [
+    {
+     "id": "mind3.1.7",
+     "kind": "order",
+     "level": "easy",
+     "prompt": "Sana wants to stay steady while buying a shawl. Put the steps in the best order.",
+     "items": [
+      "Decide what it’s worth to you",
+      "Ask the seller’s price",
+      "List reasons that price could be off",
+      "Say your own offer"
+     ],
+     "ends": [
+      "First",
+      "Last"
+     ],
+     "why": "Your own number has to come before theirs. Then question their price before you answer it.",
+     "sources": [
+      {
+       "name": "Mussweiler and others, considering the opposite (abstract)",
+       "url": "https://doi.org/10.1177/01461672002611010"
+      }
+     ]
+    },
+    {
+     "id": "mind3.1.8",
+     "kind": "choice",
+     "level": "medium",
+     "prompt": "A tea stall says “Pay what you like”. Which extra line would likely bring the smallest payments?",
+     "options": [
+      "“Suggested: ₹5”",
+      "“Suggested: ₹20”",
+      "“Suggested: ₹40”",
+      "“Suggested: ₹60”"
+     ],
+     "answer": 0,
+     "why": "In real pay-what-you-want sales, suggested amounts could pull payments. Very low ones pulled them down more than very high ones pushed them up.",
+     "wrong": [
+      "₹20 gives people a higher starting point than ₹5.",
+      "A high suggestion may not lift payments much, but it won’t sink them most.",
+      "This is the highest starting point of the four."
+     ],
+     "sources": [
+      {
+       "name": "Jung and others, Anchoring in Payment",
+       "url": "https://haas.berkeley.edu/wp-content/uploads/Jung2016.pdf"
+      }
+     ]
+    },
+    {
+     "id": "mind3.1.9",
+     "kind": "choice",
+     "level": "medium",
+     "prompt": "A seller opens with a wildly high price, hoping it will pull the final price up. What’s the main risk?",
+     "options": [
+      "The buyer may leave with no deal",
+      "The buyer may forget the price at once",
+      "The buyer may guess too low",
+      "The buyer may offer even more"
+     ],
+     "answer": 0,
+     "why": "High first offers do tend to raise the agreed price. But pushed too far, they also lead to more talks that end with no deal.",
+     "wrong": [
+      "A shocking price is hard to forget.",
+      "A high start pulls guesses up, not down.",
+      "That would delight the seller. It isn’t a risk."
+     ],
+     "sources": [
+      {
+       "name": "Harvard Program on Negotiation, first offers",
+       "url": "https://www.pon.harvard.edu/daily/negotiation-skills-daily/when-to-make-the-first-offer-in-negotiations"
+      },
+      {
+       "name": "First offers in eBay negotiations (abstract)",
+       "url": "https://doi.org/10.31234/osf.io/wnmz5"
+      }
+     ]
+    },
+    {
+     "id": "mind3.1.10",
+     "kind": "choice",
+     "level": "hard",
+     "prompt": "Asha says, “5,000 people here?” Imran says, “No, 4,600. I went lower, so you didn’t sway me.” What’s the best reply?",
+     "options": [
+      "You can go lower and still be pulled",
+      "Going lower proves you weren’t swayed",
+      "Only a higher guess shows a pull",
+      "A pull happens only with prices"
+     ],
+     "answer": 0,
+     "why": "Being pulled doesn’t mean copying. Without Asha’s number, Imran might have said 2,000. Stopping close to it is the sign to look for.",
+     "wrong": [
+      "The question is how far Imran moved, not only which way.",
+      "The pull is towards the number, from above or below.",
+      "It works for weights, dates and crowds too."
+     ],
+     "sources": [
+      {
+       "name": "Schley and Weingarten, anchoring meta-analysis (abstract)",
+       "url": "https://doi.org/10.31234/osf.io/teq7k"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mind3.2",
+   "number": 2,
+   "title": "Same Facts, Different Words",
+   "idea": "The same fact can feel different when the words change. Turn it round and look again.",
+   "scene": "Two juice stalls stand side by side. One sign says “9 in 10 customers come back”. The other says “1 in 10 never return”. Harpreet walks to the first without thinking.",
+   "trick": {
+    "kind": "rate",
+    "setup": "The player sees a snack stall with one sign, “80 of 100 plates sent out hot”, and slides to show how much they’d like to eat there. Two other stalls follow. Then comes a stall with the sign “20 of 100 plates sent out cold”, and they rate that one too.",
+    "reveal": "The two signs flip over to show the same kitchen. 80 hot plates and 20 cold ones are laid out as 100 small plates, and the player’s two ratings appear beside them.",
+    "caught": "Same kitchen, same 100 plates. One sign pointed your eyes at the hot ones and the other at the cold ones.",
+    "notcaught": "You rated them about the same. You may have turned the sign round in your head, which is the habit this lesson is about."
+   },
+   "explain": {
+    "text": "A true fact can be told from its bright side or its dark side. Each telling brings different things to mind, so the same choice can feel better or worse. This is called framing.",
+    "picture": "A tray of 10 mangoes, 8 ripe and 2 green, under a sliding wooden frame. When the player slides the frame over the ripe ones the sign reads “8 in 10 ripe”. Over the green ones it reads “2 in 10 not ripe”. The tray never changes."
+   },
+   "study": {
+    "text": "In one study, 1,153 patients, students and doctors chose between two imagined treatments. Surgery looked better described by the chance of living than of dying. Across 51 later papers, framing effects were small to moderate.",
+    "sources": [
+     {
+      "name": "McNeil and others, choosing between therapies (abstract)",
+      "url": "https://doi.org/10.1056/nejm198205273062103"
+     },
+     {
+      "name": "Piñon and Gambara, framing meta-analysis",
+      "url": "https://www.psicothema.com/pdf/3107.pdf"
+     }
+    ]
+   },
+   "try": "Find one “90%” or “9 in 10” on a packet or poster today and say the other side out loud.",
+   "play": [
+    {
+     "id": "mind3.2.1",
+     "kind": "choice",
+     "level": "easy",
+     "prompt": "All four signs tell the same truth about one stall. Which will probably bring in the most new customers?",
+     "options": [
+      "“90 of 100 customers came back”",
+      "“10 of 100 customers never came back”",
+      "“We lost only 10 of 100 customers”",
+      "“1 in 10 customers left us for good”"
+     ],
+     "answer": 0,
+     "why": "Every sign says the same thing. Only one makes you picture the people who were happy.",
+     "wrong": [
+      "True, but it makes you picture the unhappy ones.",
+      "“Only” helps a little, but “lost” still points at the bad side.",
+      "This makes the leaving feel final, though the fact is the same."
+     ],
+     "sources": [
+      {
+       "name": "Piñon and Gambara, framing meta-analysis",
+       "url": "https://www.psicothema.com/pdf/3107.pdf"
+      }
+     ]
+    },
+    {
+     "id": "mind3.2.2",
+     "kind": "choice",
+     "level": "easy",
+     "prompt": "“8 of every 10 trains on this line ran on time.” Which sentence gives the same fact?",
+     "options": [
+      "2 of every 10 trains ran late",
+      "8 of every 10 trains ran late",
+      "2 of every 10 trains ran on time",
+      "Most trains on this line ran late"
+     ],
+     "answer": 0,
+     "why": "If 8 ran on time, the other 2 didn’t. Both sentences describe the same ten trains.",
+     "wrong": [
+      "That swaps the late trains with the on-time ones.",
+      "That would leave 8 late, the opposite of the first sentence.",
+      "Only 2 in 10 were late, which is far from most."
+     ],
+     "sources": []
+    },
+    {
+     "id": "mind3.2.3",
+     "kind": "picture",
+     "level": "easy",
+     "prompt": "Which sign is true, but makes this tray sound worse?",
+     "picture": "A flat basket on a fruit cart holding ten mangoes in two rows of five. Eight are ripe and golden, two are hard and green. A blank wooden sign stands beside the basket, waiting to be written.",
+     "options": [
+      "“2 in 10 aren’t ripe”",
+      "“8 in 10 are ripe”",
+      "“8 in 10 aren’t ripe”",
+      "“2 in 10 are ripe”"
+     ],
+     "answer": 0,
+     "why": "Eight mangoes are ripe and two aren’t. Both tellings are true, but pointing at the green ones makes the tray sound poor.",
+     "wrong": [
+      "True, but this is the bright side of the tray.",
+      "This is false. Count the golden ones again.",
+      "This is false. Eight are ripe, not two."
+     ],
+     "sources": []
+    },
+    {
+     "id": "mind3.2.4",
+     "kind": "order",
+     "level": "medium",
+     "prompt": "Whose parcels are most often on time? Watch the wording as you put these couriers in order.",
+     "items": [
+      "5 in 100 parcels arrive late",
+      "90 in 100 parcels arrive on time",
+      "20 in 100 parcels arrive late",
+      "70 in 100 parcels arrive on time"
+     ],
+     "ends": [
+      "Most reliable",
+      "Least reliable"
+     ],
+     "why": "Turn them all the same way round and it’s easy: 95, 90, 80 and 70 on time. The word “late” made the best one sound risky.",
+     "sources": []
+    },
+    {
+     "id": "mind3.2.5",
+     "kind": "choice",
+     "level": "hard",
+     "prompt": "Two thirds of a wall is painted. Lata reports, “A third is still unpainted.” What might that choice of words hint?",
+     "options": [
+      "More should have been done by now",
+      "The wall is very nearly finished now",
+      "Less was expected by this point",
+      "Lata has measured it wrongly"
+     ],
+     "answer": 0,
+     "why": "Wording can carry a real clue. In experiments, people chose the “empty” side more when something was emptier than expected, and listeners picked up on it.",
+     "wrong": [
+      "Pointing at the unpainted part suggests the opposite mood.",
+      "Then Lata would more likely have mentioned what was done.",
+      "A third left is exactly right."
+     ],
+     "sources": [
+      {
+       "name": "Sher and McKenzie, what a frame tells the listener",
+       "url": "https://pages.ucsd.edu/~cmckenzie/Sher&McKenzieFraming&Rationality2008.pdf"
+      }
+     ]
+    },
+    {
+     "id": "mind3.2.6",
+     "kind": "choice",
+     "level": "medium",
+     "prompt": "A bus agent says, “19 of our 20 trips had no trouble.” It’s true. What should you do before choosing?",
+     "options": [
+      "Say it as “1 in 20 went wrong”, then decide",
+      "Accept it, because it’s a true number",
+      "Assume the agent must be hiding a lie",
+      "Pick the agent with the warmest words"
+     ],
+     "answer": 0,
+     "why": "Turning the fact round lets you feel both sides of it. If you’d still choose the same way, the words weren’t doing the choosing.",
+     "wrong": [
+      "True numbers can still be shown from their best side.",
+      "Nothing here is false. It’s just one side of the fact.",
+      "Then the words would be choosing for you."
+     ],
+     "sources": [
+      {
+       "name": "McNeil and others, choosing between therapies (abstract)",
+       "url": "https://doi.org/10.1056/nejm198205273062103"
+      }
+     ]
+    }
+   ],
+   "reserve": [
+    {
+     "id": "mind3.2.7",
+     "kind": "choice",
+     "level": "easy",
+     "prompt": "One bus is “75% full”. Another is “30% empty”. Which has more of its seats taken?",
+     "options": [
+      "The bus that is “75% full”",
+      "The bus that is “30% empty”",
+      "They’re equally full",
+      "There’s no way to tell"
+     ],
+     "answer": 0,
+     "why": "“30% empty” means 70% full, so the first bus is a little fuller. Put both the same way round before comparing.",
+     "wrong": [
+      "30% empty leaves 70% taken, which is less than 75%.",
+      "75% and 70% are close, but not equal.",
+      "You can. Turn “30% empty” into “70% full”."
+     ],
+     "sources": []
+    },
+    {
+     "id": "mind3.2.8",
+     "kind": "truefalse",
+     "level": "medium",
+     "prompt": "In one study, doctors’ choices weren’t affected by whether results were given as chances of living or of dying.",
+     "answer": false,
+     "why": "All three groups, patients, students and 424 doctors, found surgery more attractive when they heard about living. Training didn’t switch the effect off.",
+     "sources": [
+      {
+       "name": "McNeil and others, choosing between therapies (abstract)",
+       "url": "https://doi.org/10.1056/nejm198205273062103"
+      }
+     ]
+    },
+    {
+     "id": "mind3.2.9",
+     "kind": "choice",
+     "level": "medium",
+     "prompt": "A flood threatens 100 shops. When a plan is described as “shops lost”, not “shops saved”, what do people lean towards?",
+     "options": [
+      "Gambling on a plan that may save all",
+      "Taking the plan with a sure result",
+      "Refusing to pick any of the plans at all",
+      "Choosing whichever plan is quicker"
+     ],
+     "answer": 0,
+     "why": "People tend to play safe when they hear about gains and take more risk to dodge losses. The pattern held, a little weaker, across 19 countries.",
+     "wrong": [
+      "A sure result tends to appeal more when the talk is of shops saved.",
+      "People still choose. It’s the kind of choice that shifts.",
+      "Speed isn’t what the wording changes here."
+     ],
+     "sources": [
+      {
+       "name": "Ruggeri and others, 19-country replication (abstract)",
+       "url": "https://ora.ox.ac.uk/objects/uuid:9da308a9-010d-4e44-9943-9cbd989e5e01"
+      },
+      {
+       "name": "Scientific American on Many Labs",
+       "url": "https://www.scientificamerican.com/article/dozens-of-labs-respond-to-bolster-reliability-of-psychology-research/"
+      }
+     ]
+    },
+    {
+     "id": "mind3.2.10",
+     "kind": "choice",
+     "level": "hard",
+     "prompt": "A review of 51 papers found that wording shifts choices by a small to moderate amount. What’s fair to say?",
+     "options": [
+      "Wording can tip a choice, not rule it",
+      "Wording decides nearly every choice we make",
+      "Wording matters only to children",
+      "Wording has never changed a choice"
+     ],
+     "answer": 0,
+     "why": "The effect is real on average, but it varies a lot, and some studies found none or the reverse. Strong feelings about a choice can still win.",
+     "wrong": [
+      "A small to moderate shift is far from deciding everything.",
+      "Most of these studies tested adult students.",
+      "On average the shift was clearly there."
+     ],
+     "sources": [
+      {
+       "name": "Piñon and Gambara, framing meta-analysis",
+       "url": "https://www.psicothema.com/pdf/3107.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mind3.3",
+   "number": 3,
+   "title": "When Losing Hurts More",
+   "idea": "A big loss often weighs more than an equal gain. A tiny one often doesn’t.",
+   "scene": "Meena finds ₹2,000 in an old coat and smiles until lunch. The next day ₹2,000 slips out of a pocket on the bus. A week later, only one of these still stings.",
+   "trick": {
+    "kind": "rate",
+    "setup": "Four small scenes appear one at a time: finding ₹5, losing ₹5, finding ₹500, losing ₹500. After each, the player slides to show how strong the feeling would be, good or bad. No real money is involved.",
+    "reveal": "The four answers stand up as bars in two pairs, ₹5 and ₹500, so the player can compare the gain and the loss at each size.",
+    "caught": "At ₹500, your bar for losing stood taller than your bar for finding. Same amount, but the loss weighed more.",
+    "notcaught": "Your ₹500 bars were about level, and plenty of people answer that way. The pull of losses is a tendency that grows with the amount, not a rule."
+   },
+   "explain": {
+    "text": "When an amount matters to us, losing it often weighs more than gaining the same amount. It can make us cling to what we have. For small amounts, the two often feel about equal.",
+    "picture": "A market weighing scale with “gain” on one pan and “lose” on the other. A dial sets the amount on both pans, from ₹5 to ₹5,000. At ₹5 the pans sit level. As the player turns the dial up, the “lose” pan slowly sinks."
+   },
+   "study": {
+    "text": "About 60 people in India compared imagined wins and losses. At ₹5 most called them equal. At ₹500, 65% said losing would affect them more, though asking in other ways found less. Studies agree more on large losses than small ones.",
+    "sources": [
+     {
+      "name": "Mukherjee and others, losses and gains in India",
+      "url": "https://www.cambridge.org/core/product/183B5EBD58B8FCDBA8B48CBDBD89E641/core-reader"
+     },
+     {
+      "name": "Zeif and Yechiam, smaller losses (abstract)",
+      "url": "https://doi.org/10.1017/s193029750000930x"
+     },
+     {
+      "name": "Bleichrodt and L’Haridon, loss aversion and stakes",
+      "url": "https://cambridge.org/core/product/E36163758B43A3AF57F91DD60E46BF33/core-reader"
+     }
+    ]
+   },
+   "try": "Pick one thing you keep but never use. Ask yourself: if it weren’t mine, would I buy it today?",
+   "play": [
+    {
+     "id": "mind3.3.1",
+     "kind": "choice",
+     "level": "easy",
+     "prompt": "Joseph wins ₹5,000 in a raffle. The same week, ₹5,000 falls out of their bag. Which will probably weigh on them more?",
+     "options": [
+      "Losing the ₹5,000",
+      "Winning the ₹5,000",
+      "Neither, as they cancel out",
+      "Buying the raffle ticket"
+     ],
+     "answer": 0,
+     "why": "The sums cancel out, but feelings often don’t. A loss that size tends to weigh more than an equal win.",
+     "wrong": [
+      "The win feels good, but a loss this big usually outweighs it.",
+      "That’s true on paper. Feelings don’t always do the same sum.",
+      "That was a tiny cost next to the other two."
+     ],
+     "sources": [
+      {
+       "name": "Mukherjee and others, losses and gains in India",
+       "url": "https://www.cambridge.org/core/product/183B5EBD58B8FCDBA8B48CBDBD89E641/core-reader"
+      },
+      {
+       "name": "Zeif and Yechiam, smaller losses (abstract)",
+       "url": "https://doi.org/10.1017/s193029750000930x"
+      }
+     ]
+    },
+    {
+     "id": "mind3.3.2",
+     "kind": "picture",
+     "level": "easy",
+     "prompt": "The two clay cups match. Which would this person probably want more money to give up?",
+     "picture": "A potter’s stall in the market. In the front, a hand holds a blue clay cup with a small paper tag reading “Mine”. On the shelf behind sits an identical blue cup with a tag reading “For sale”. Both have the same shape, colour and pattern.",
+     "options": [
+      "The cup already in their hand",
+      "The cup still on the shelf",
+      "Neither, because the cups match",
+      "Whichever cup looks newer"
+     ],
+     "answer": 0,
+     "why": "Look at the “Mine” tag. In Canadian student experiments, people given a mug asked for over twice what buyers would pay for the same mug.",
+     "wrong": [
+      "It isn’t theirs yet, so there’s nothing to give up.",
+      "The cups match, but owning one often changes its price in our mind.",
+      "They look the same age. The difference is who owns it."
+     ],
+     "sources": [
+      {
+       "name": "Kahneman and others, mug experiments",
+       "url": "https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Behavioral_Decision_Theory/Kahneman_et_al_1990_Experimental_tests.pdf"
+      }
+     ]
+    },
+    {
+     "id": "mind3.3.3",
+     "kind": "choice",
+     "level": "easy",
+     "prompt": "A shop lets Farhan keep a chair at home for a week before deciding. Why might it be hard to send back?",
+     "options": [
+      "Returning it can feel like a loss",
+      "The chair is worth more after a week",
+      "Farhan has forgotten the price",
+      "The shop won’t want it returned"
+     ],
+     "answer": 0,
+     "why": "After a week it feels like Farhan’s chair. Sending it back feels like giving something up, not just saying no.",
+     "wrong": [
+      "A used chair isn’t worth more. It only feels that way.",
+      "Farhan can check the price. The feeling is about giving it up.",
+      "The shop offered the trial, so returns are allowed."
+     ],
+     "sources": [
+      {
+       "name": "Kahneman and others, mug experiments",
+       "url": "https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Behavioral_Decision_Theory/Kahneman_et_al_1990_Experimental_tests.pdf"
+      }
+     ]
+    },
+    {
+     "id": "mind3.3.4",
+     "kind": "estimate",
+     "level": "medium",
+     "prompt": "About 60 people in India imagined a ₹500 coin toss. What share said losing would affect them more than winning?",
+     "answer": 65,
+     "min": 0,
+     "max": 100,
+     "step": 5,
+     "tolerance": 10,
+     "unit": "%",
+     "why": "It was 65%. At ₹5, fewer than 7% said so. It’s one small online study, and a different way of asking gave only 29% at ₹500.",
+     "sources": [
+      {
+       "name": "Mukherjee and others, losses and gains in India",
+       "url": "https://www.cambridge.org/core/product/183B5EBD58B8FCDBA8B48CBDBD89E641/core-reader"
+      }
+     ]
+    },
+    {
+     "id": "mind3.3.5",
+     "kind": "choice",
+     "level": "medium",
+     "prompt": "Two office friends toss a coin for ₹5, just for fun. How will winning and losing most likely compare?",
+     "options": [
+      "They’ll feel about equal",
+      "Losing will feel twice as strong",
+      "Losing will ruin their whole day",
+      "Winning will feel like a fortune"
+     ],
+     "answer": 0,
+     "why": "For tiny amounts, most people in the Indian study called gains and losses equal. The extra weight of losing shows up with bigger sums.",
+     "wrong": [
+      "The “twice as strong” line isn’t a rule, least of all for ₹5.",
+      "A ₹5 loss is too small for that.",
+      "A ₹5 win is a smile, not a fortune."
+     ],
+     "sources": [
+      {
+       "name": "Mukherjee and others, losses and gains in India",
+       "url": "https://www.cambridge.org/core/product/183B5EBD58B8FCDBA8B48CBDBD89E641/core-reader"
+      },
+      {
+       "name": "Zeif and Yechiam, smaller losses (abstract)",
+       "url": "https://doi.org/10.1017/s193029750000930x"
+      }
+     ]
+    },
+    {
+     "id": "mind3.3.6",
+     "kind": "choice",
+     "level": "hard",
+     "prompt": "Gurpreet won’t sell an unused bicycle for ₹3,000, but would never pay ₹3,000 for one like it. What’s the best test?",
+     "options": [
+      "“If I didn’t own it, would I buy it?”",
+      "“What did I pay for it back then?”",
+      "“How will I feel as it’s wheeled away?”",
+      "“What will the buyer do with it?”"
+     ],
+     "answer": 0,
+     "why": "Imagining it isn’t yours takes away the sting of giving it up. Then you’re judging the bicycle, not the loss.",
+     "wrong": [
+      "The old price is gone and says little about its use to you today.",
+      "That’s the very feeling that is pushing the price up.",
+      "That doesn’t tell Gurpreet what it’s worth to them."
+     ],
+     "sources": [
+      {
+       "name": "Kahneman and others, mug experiments",
+       "url": "https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Behavioral_Decision_Theory/Kahneman_et_al_1990_Experimental_tests.pdf"
+      }
+     ]
+    }
+   ],
+   "reserve": [
+    {
+     "id": "mind3.3.7",
+     "kind": "choice",
+     "level": "easy",
+     "prompt": "Which sign leans on the fear of losing something?",
+     "options": [
+      "“Don’t miss your last chance today”",
+      "“Fresh lemon soda, ₹20 a glass”",
+      "“Open every day from 9 to 6”",
+      "“Come in and look around”"
+     ],
+     "answer": 0,
+     "why": "“Miss” and “last chance” make you feel something is slipping away. The other signs just tell or invite.",
+     "wrong": [
+      "That’s a plain price and product.",
+      "That’s simply the opening hours.",
+      "That’s an invitation, with nothing to lose."
+     ],
+     "sources": []
+    },
+    {
+     "id": "mind3.3.8",
+     "kind": "order",
+     "level": "medium",
+     "prompt": "In which coin toss is the loss likely to outweigh an equal win? Order these from least likely to most likely.",
+     "items": [
+      "Win or lose ₹5",
+      "Win or lose ₹50",
+      "Win or lose ₹500",
+      "Win or lose ₹5,000"
+     ],
+     "ends": [
+      "Least likely",
+      "Most likely"
+     ],
+     "why": "The bigger the sum, the more likely that losing outweighs winning. Exact turning points differ between people and studies.",
+     "sources": [
+      {
+       "name": "Mukherjee and others, losses and gains in India",
+       "url": "https://www.cambridge.org/core/product/183B5EBD58B8FCDBA8B48CBDBD89E641/core-reader"
+      },
+      {
+       "name": "Zeif and Yechiam, smaller losses (abstract)",
+       "url": "https://doi.org/10.1017/s193029750000930x"
+      }
+     ]
+    },
+    {
+     "id": "mind3.3.9",
+     "kind": "choice",
+     "level": "medium",
+     "prompt": "Four people compare cars. One has a weaker engine. Who is likely to be least shaken by losing engine power?",
+     "options": [
+      "Someone who knows engines well",
+      "Someone choosing their first car",
+      "Someone who has never driven",
+      "Someone unsure what power means"
+     ],
+     "answer": 0,
+     "why": "Among car buyers, those who knew more about a feature gave less extra weight to losing it. They could judge what the loss really meant.",
+     "wrong": [
+      "With little to go on, a loss can loom larger.",
+      "They have the least experience to judge it by.",
+      "Not knowing a feature well went with stronger loss aversion."
+     ],
+     "sources": [
+      {
+       "name": "Mrkva and others, who is more loss averse (abstract)",
+       "url": "https://doi.org/10.1002/jcpy.1156"
+      }
+     ]
+    },
+    {
+     "id": "mind3.3.10",
+     "kind": "choice",
+     "level": "hard",
+     "prompt": "One team finds that small losses outweigh small gains. Another changes the test and finds they don’t. What’s fairest?",
+     "options": [
+      "The size and the setup both matter",
+      "Losses always count exactly double",
+      "Losses never outweigh equal gains",
+      "One of the teams must have cheated"
+     ],
+     "answer": 0,
+     "why": "Careful researchers still disagree about small sums. They agree far more on large ones. A finding can be real and still have limits.",
+     "wrong": [
+      "Recent estimates are often well below double, and they vary.",
+      "For large losses, the evidence is fairly strong.",
+      "Honest tests can differ when they’re set up differently."
+     ],
+     "sources": [
+      {
+       "name": "Zeif and Yechiam, smaller losses (abstract)",
+       "url": "https://doi.org/10.1017/s193029750000930x"
+      },
+      {
+       "name": "Bleichrodt and L’Haridon, loss aversion and stakes",
+       "url": "https://cambridge.org/core/product/E36163758B43A3AF57F91DD60E46BF33/core-reader"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mind3.4",
+   "number": 4,
+   "title": "Already Paid For",
+   "idea": "Money that can’t come back shouldn’t choose for you. Ask what’s best from here.",
+   "scene": "It’s raining hard and the comedy show is across town. Nikhil has a cold and would rather stay in. “But I’ve paid for the ticket,” Nikhil says, reaching for an umbrella.",
+   "trick": {
+    "kind": "choose-a-path",
+    "setup": "The player holds two tickets for the same evening. Neither can be refunded or sold. One is a magic show that cost ₹900. The other is a music night that cost ₹300, and a note says “You’d enjoy this one more”. They tap the road they’d take.",
+    "reveal": "Both roads light up. A meter over each shows the same thing, ₹1,200 already spent. Only the evening at the end of the road is different, and the music night glows brighter.",
+    "caught": "The ₹900 ticket pulled you. But the full ₹1,200 is gone on both roads, so the only thing left to choose is the better evening.",
+    "notcaught": "You picked the evening you’d enjoy, not the ticket that cost more. The money was gone either way."
+   },
+   "explain": {
+    "text": "Money, time or effort you can’t get back is called a sunk cost. It’s the same whatever you do next. Yet it pulls us to carry on, because stopping feels like waste.",
+    "picture": "A path through the market with a “You are here” marker. Coins already dropped lie behind it, greyed out. Ahead, two paths split, each with its own coins and rewards. The player slides the marker along and sees that the coins behind are the same on both paths."
+   },
+   "study": {
+    "text": "About 60 people bought season tickets at a US theatre, some with a discount. Full payers went to more plays, but only in the first half of the season. A review of 98 results found the pull is real, though its size depends on the kind of choice.",
+    "sources": [
+     {
+      "name": "Friedman and others, a close look at sunk cost studies",
+      "url": "https://www.gwern.net/doc/psychology/cognitive-bias/sunk-cost/2007-friedman.pdf"
+     },
+     {
+      "name": "Roth and others, sunk cost meta-analysis (abstract)",
+      "url": "https://doi.org/10.1007/s40685-014-0014-8"
+     }
+    ]
+   },
+   "try": "Notice one “but I’ve already…” today. Finish the sentence with “and from here, the best thing is…”",
+   "play": [
+    {
+     "id": "mind3.4.1",
+     "kind": "choice",
+     "level": "easy",
+     "prompt": "Ritu paid ₹300 for a film, and it’s dull. There are no refunds. What should decide whether to stay?",
+     "options": [
+      "Whether the rest is worth the time",
+      "How much the ticket cost",
+      "How early the ticket was booked",
+      "Whether people in the next row paid more"
+     ],
+     "answer": 0,
+     "why": "The ₹300 is gone if Ritu stays and gone if they leave. Only the next hour is still theirs to spend.",
+     "wrong": [
+      "The cost is the same whether Ritu stays or goes.",
+      "That’s in the past too, and it can’t change the film.",
+      "Their price doesn’t make this film any better."
+     ],
+     "sources": []
+    },
+    {
+     "id": "mind3.4.2",
+     "kind": "choice",
+     "level": "easy",
+     "prompt": "Two people hold season tickets for the same plays. Who is likely to turn up more often in the first few months?",
+     "options": [
+      "The one who paid full price",
+      "The one who got a big discount",
+      "The one who got a small discount",
+      "They’ll go exactly as often"
+     ],
+     "answer": 0,
+     "why": "Paying more can pull harder. In a small US theatre study it did, in the first half of the season. A later Dutch trial with tutorials saw it only in some students.",
+     "wrong": [
+      "Paying less left buyers with a weaker pull to attend.",
+      "Even a small discount went with fewer visits in the study.",
+      "That would make sense, but in the study full payers did go more often early on."
+     ],
+     "sources": [
+      {
+       "name": "Friedman and others, a close look at sunk cost studies",
+       "url": "https://www.gwern.net/doc/psychology/cognitive-bias/sunk-cost/2007-friedman.pdf"
+      },
+      {
+       "name": "Roth and others, sunk cost meta-analysis (abstract)",
+       "url": "https://doi.org/10.1007/s40685-014-0014-8"
+      },
+      {
+       "name": "Ketel and others, tutorial fee trial (abstract)",
+       "url": "https://repec.iza.org/dp7951.pdf"
+      }
+     ]
+    },
+    {
+     "id": "mind3.4.3",
+     "kind": "picture",
+     "level": "easy",
+     "prompt": "Neither ticket can be refunded or sold. Which event should this person choose?",
+     "picture": "A cork board at a market stall with two tickets pinned side by side, both for 7 pm tonight. The left reads “Puppet show, ₹600, no refund”. The right reads “Folk music, ₹200, no refund” and has a big heart and the words “the one I want!” drawn next to it.",
+     "options": [
+      "Folk music, as they’d enjoy it more",
+      "Puppet show, as it cost more",
+      "Puppet show, so the ₹600 isn’t wasted",
+      "Neither, so nothing more is lost"
+     ],
+     "answer": 0,
+     "why": "All ₹800 is already spent whichever they pick. The heart is the only clue about the evening itself.",
+     "wrong": [
+      "The price is paid either way. It won’t improve the evening.",
+      "The ₹600 is gone even if they sit through the show.",
+      "Staying home doesn’t bring any money back."
+     ],
+     "sources": [
+      {
+       "name": "Roth and others, sunk cost meta-analysis (abstract)",
+       "url": "https://doi.org/10.1007/s40685-014-0014-8"
+      }
+     ]
+    },
+    {
+     "id": "mind3.4.4",
+     "kind": "estimate",
+     "level": "medium",
+     "prompt": "A rival makes a better product. With 10% spent, 37% of students would still finish theirs. With 90% spent, what share would?",
+     "answer": 58,
+     "min": 20,
+     "max": 100,
+     "step": 2,
+     "tolerance": 8,
+     "unit": "%",
+     "why": "It was 58%. The rival was just as far ahead both times, but more money already spent made people keener to go on.",
+     "sources": [
+      {
+       "name": "Arkes and Hutzel, sunk cost and chances of success",
+       "url": "https://www.gwern.net/docs/www/www.communicationcache.com/d334c4417d3da5e05d9b7548fdc4f53e8ccbcc44.pdf"
+      }
+     ]
+    },
+    {
+     "id": "mind3.4.5",
+     "kind": "choice",
+     "level": "medium",
+     "prompt": "Arjun has spent four months writing a guidebook. A better one is now free online. “I can’t stop now,” they say. What’s pulling?",
+     "options": [
+      "The four months already spent",
+      "The praise readers may give",
+      "The quality of the free online book",
+      "The first price Arjun heard"
+     ],
+     "answer": 0,
+     "why": "Time can pull like money does. A careful repeat of an earlier study found that spent time can hold people too, though results were mixed.",
+     "wrong": [
+      "Arjun isn’t talking about what comes next.",
+      "That’s a reason to stop, not to go on.",
+      "No price was mentioned here."
+     ],
+     "sources": [
+      {
+       "name": "Petrov and others, time and money replication (abstract)",
+       "url": "https://doi.org/10.5334/irsp.883"
+      }
+     ]
+    },
+    {
+     "id": "mind3.4.6",
+     "kind": "choice",
+     "level": "hard",
+     "prompt": "A roof repair is nearly done. ₹500 more will finish it, and it’ll work well. “That’s sunk cost, stop!” says a friend. Best reply?",
+     "options": [
+      "“Finishing is cheap and useful from here”",
+      "“We’ve spent far too much to stop now”",
+      "“You should always finish what you start”",
+      "“Stopping would make us look foolish”"
+     ],
+     "answer": 0,
+     "why": "Going on isn’t always a mistake. Here ₹500 buys a good roof, so the future alone is reason enough.",
+     "wrong": [
+      "This is the sunk cost pull itself, even if finishing is right.",
+      "Some things aren’t worth finishing. This one happens to be.",
+      "Looks don’t tell you if ₹500 is well spent."
+     ],
+     "sources": []
+    }
+   ],
+   "reserve": [
+    {
+     "id": "mind3.4.7",
+     "kind": "order",
+     "level": "easy",
+     "prompt": "Four projects are all going badly. Where will the urge to carry on probably be weakest, and where strongest?",
+     "items": [
+      "₹1 lakh of ₹10 lakh spent",
+      "₹3 lakh of ₹10 lakh spent",
+      "₹6 lakh of ₹10 lakh spent",
+      "₹9 lakh of ₹10 lakh spent"
+     ],
+     "ends": [
+      "Weakest urge",
+      "Strongest urge"
+     ],
+     "why": "The more is already spent, the keener people tend to be to go on. The same pattern showed up in studies in the US and Poland.",
+     "sources": [
+      {
+       "name": "Sobkow and others, Polish replications",
+       "url": "https://journals.pan.pl//Content/124284/PDF/2022-03-PPB-02-Sobkow.pdf"
+      },
+      {
+       "name": "Arkes and Hutzel, sunk cost and chances of success",
+       "url": "https://www.gwern.net/docs/www/www.communicationcache.com/d334c4417d3da5e05d9b7548fdc4f53e8ccbcc44.pdf"
+      }
+     ]
+    },
+    {
+     "id": "mind3.4.8",
+     "kind": "choice",
+     "level": "medium",
+     "prompt": "A committee is discussing a failing fair. Which remark looks at the future, not at what’s been spent?",
+     "options": [
+      "“Next month will cost more than it earns”",
+      "“We’ve come too far to give up now”",
+      "“Think of all the work we’ve already put in”",
+      "“Stopping would waste last year”"
+     ],
+     "answer": 0,
+     "why": "Only that remark compares what’s still to come. The rest look back at money and effort that can’t return.",
+     "wrong": [
+      "How far you’ve come doesn’t tell you if the road ahead is good.",
+      "That work is done whether they stop or not.",
+      "Last year is over. Carrying on doesn’t bring it back."
+     ],
+     "sources": []
+    },
+    {
+     "id": "mind3.4.9",
+     "kind": "choice",
+     "level": "medium",
+     "prompt": "A halfway plan is failing. In a US study, which prompt made people readier to drop it?",
+     "options": [
+      "Notice your thoughts and feelings about it",
+      "Think of ways to improve the plan from here",
+      "Think of how close the end is",
+      "Think of who will be let down"
+     ],
+     "answer": 0,
+     "why": "Stopping to notice their thoughts and feelings helped. People asked how to improve things pictured success and hung on more.",
+     "wrong": [
+      "This group was more inclined to continue than the first one.",
+      "That wasn’t a prompt in the study, and it feeds the urge to go on.",
+      "That wasn’t tested, and it adds pressure to continue."
+     ],
+     "sources": [
+      {
+       "name": "Strough and others, reducing sunk cost bias (abstract)",
+       "url": "https://doi.org/10.1037/pag0000130"
+      }
+     ]
+    },
+    {
+     "id": "mind3.4.10",
+     "kind": "choice",
+     "level": "hard",
+     "prompt": "Deepa has stopped enjoying a dance class but keeps going. Which reason is NOT about what’s already spent?",
+     "options": [
+      "“My closest friends are there each week”",
+      "“I paid the fee for the whole year”",
+      "“I’ve given it six whole months already”",
+      "“I bought the shoes and everything”"
+     ],
+     "answer": 0,
+     "why": "Seeing friends is something Deepa still gets by going. The fee, the months and the shoes are spent either way.",
+     "wrong": [
+      "The fee is paid whether Deepa goes or not.",
+      "Those six months can’t be taken back.",
+      "The shoes are bought. Dancing won’t refund them."
+     ],
+     "sources": []
+    }
+   ]
+  },
+  {
+   "id": "mind3.5",
+   "number": 5,
+   "title": "The Easy Choice Already Made",
+   "idea": "When a choice is already filled in, many people leave it. Check what’s ticked for you.",
+   "scene": "At a sweet shop, Tenzin signs an order slip. Later the box arrives gift-wrapped, with an extra charge. Tenzin never asked for wrapping. The slip had it ticked already.",
+   "trick": {
+    "kind": "pick-one",
+    "setup": "A thali stall hands the player an order slip on screen. They choose rice or roti, choose a curry, and tap Done. Lower down, two small boxes for “extra pickle” and “wooden spoon” are already ticked, in plain sight, and can be unticked with one tap.",
+    "reveal": "The tray arrives with everything on it. The items the player chose are ringed in one colour and the ones that were ticked beforehand in another. They tap each extra to say “I wanted that” or “I just left it”.",
+    "caught": "You left something in that you didn’t really want. The slip chose, and doing nothing counted as yes.",
+    "notcaught": "You unticked it, or you truly wanted it. Either way you made the choice yourself, and that’s all this lesson asks."
+   },
+   "explain": {
+    "text": "A default is what happens if you do nothing. Leaving it is easy, it can look like advice, and it can feel like what’s normal. So the ready-made choice often wins.",
+    "picture": "An order slip with a switch at the top: “Ticked for you” or “Left empty”. As the player flips it, a crowd of 20 small paper bags slides between “has pickle” and “no pickle”, with more on the pickle side when the box was ticked beforehand. Labelled as an example, not real data."
+   },
+   "study": {
+    "text": "Across 58 studies with 73,675 people, defaults shifted choices, often strongly, but some did nothing and two went the other way. Another team, allowing for unpublished results, found no clear effect for nudges as a whole.",
+    "sources": [
+     {
+      "name": "Jachimowicz and others, defaults meta-analysis (abstract)",
+      "url": "https://ideas.repec.org/a/cup/bpubpo/v3y2019i02p159-186_00.html"
+     },
+     {
+      "name": "Maier and others, nudges and publication bias",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9351501/"
+     }
+    ]
+   },
+   "try": "Open one app’s settings today. Find a switch you never set, and decide for yourself.",
+   "play": [
+    {
+     "id": "mind3.5.1",
+     "kind": "choice",
+     "level": "easy",
+     "prompt": "An order form comes with “extra chutney” already ticked. Compared with an empty box, what’s likely?",
+     "options": [
+      "More people will end up with chutney",
+      "Fewer people will end up with chutney",
+      "Everyone will untick it at once",
+      "It will make no difference at all"
+     ],
+     "answer": 0,
+     "why": "Changing a ticked box takes noticing and a little effort. Many people leave it, so the ready-made choice tends to win.",
+     "wrong": [
+      "A ready tick usually adds takers. It rarely loses them.",
+      "Some will, but many won’t notice or bother.",
+      "It’s one small tick, yet it often does shift what people take."
+     ],
+     "sources": [
+      {
+       "name": "Jachimowicz and others, defaults meta-analysis (abstract)",
+       "url": "https://ideas.repec.org/a/cup/bpubpo/v3y2019i02p159-186_00.html"
+      }
+     ]
+    },
+    {
+     "id": "mind3.5.2",
+     "kind": "picture",
+     "level": "easy",
+     "prompt": "The customer has only signed. What have they agreed to?",
+     "picture": "A paper order slip on a sweet shop counter. Three lines have boxes: “Gift wrap ₹40” with a tick printed in the same black ink as the form, “Home delivery ₹60” with an empty box, and “Greeting card ₹20” with an empty box. At the bottom is a fresh signature in blue pen. There are no other pen marks.",
+     "options": [
+      "Gift wrap, though they never ticked it",
+      "Nothing, since they ticked no boxes at all",
+      "Home delivery and a greeting card",
+      "Gift wrap, home delivery and a card"
+     ],
+     "answer": 0,
+     "why": "The tick is in printed ink, not blue pen. The form made that choice, and the signature let it stand.",
+     "wrong": [
+      "Look again. One box was ticked before they picked up the pen.",
+      "Those two boxes are empty.",
+      "Only one of the three boxes has a tick."
+     ],
+     "sources": []
+    },
+    {
+     "id": "mind3.5.3",
+     "kind": "choice",
+     "level": "easy",
+     "prompt": "Which rule turns doing nothing into a “yes”?",
+     "options": [
+      "You’re in unless you say no",
+      "You’re in once you sign up",
+      "You must pick either yes or no",
+      "You’re in after you call us"
+     ],
+     "answer": 0,
+     "why": "With “unless you say no”, silence counts as yes. The others all wait for you to act.",
+     "wrong": [
+      "Here silence means no, because you have to sign up.",
+      "Here nobody is counted until they choose.",
+      "Here silence means no, because you have to call."
+     ],
+     "sources": [
+      {
+       "name": "Johnson and Goldstein, Defaults and donation decisions",
+       "url": "https://www.dangoldstein.com/papers/JohnsonGoldstein_Defaults_Transplantation2004.pdf"
+      }
+     ]
+    },
+    {
+     "id": "mind3.5.4",
+     "kind": "truefalse",
+     "level": "medium",
+     "prompt": "Counting everyone as an organ donor unless they say no has clearly raised the number of donors wherever it’s been tried.",
+     "answer": false,
+     "why": "Such rules put more names on the list. But when five places switched, actual donations didn’t rise on average. Families and hospitals matter too.",
+     "sources": [
+      {
+       "name": "Dallacker and others, switching to opt-out (abstract)",
+       "url": "https://doi.org/10.1016/j.puhe.2024.08.009"
+      },
+      {
+       "name": "Arshad and others, organ donation in 35 countries (abstract)",
+       "url": "https://doi.org/10.1016/j.kint.2019.01.036"
+      }
+     ]
+    },
+    {
+     "id": "mind3.5.5",
+     "kind": "estimate",
+     "level": "medium",
+     "prompt": "Given one insurance plan by default, 53% of people in a study kept it. When it wasn’t the default, what share chose it?",
+     "answer": 23,
+     "min": 0,
+     "max": 60,
+     "step": 1,
+     "tolerance": 5,
+     "unit": "%",
+     "why": "Only 23% went for it when they had to switch. It was the same plan. What changed was which choice came ready-made.",
+     "sources": [
+      {
+       "name": "Johnson and Goldstein, Defaults and donation decisions",
+       "url": "https://www.dangoldstein.com/papers/JohnsonGoldstein_Defaults_Transplantation2004.pdf"
+      }
+     ]
+    },
+    {
+     "id": "mind3.5.6",
+     "kind": "choice",
+     "level": "hard",
+     "prompt": "A hostel mess wants to waste less rice but leave everyone free to choose. Which plan does that best?",
+     "options": [
+      "Give small scoops, and more if asked",
+      "Give big scoops, and less if asked",
+      "Allow one small scoop and no more",
+      "Remove rice from the menu for a week"
+     ],
+     "answer": 0,
+     "why": "The small scoop is the default, and anyone can change it with a word. It nudges without taking the choice away.",
+     "wrong": [
+      "Now the easy choice is a big scoop, so more may be left over.",
+      "That cuts waste by removing the choice.",
+      "That takes the choice away from everyone."
+     ],
+     "sources": []
+    }
+   ],
+   "reserve": [
+    {
+     "id": "mind3.5.7",
+     "kind": "order",
+     "level": "easy",
+     "prompt": "Each app has switched on daily messages. Order the ways to stop them, from easiest to hardest.",
+     "items": [
+      "Tap once on the message itself",
+      "Find a switch in the settings",
+      "Fill in a form and wait a day",
+      "Visit an office with a letter"
+     ],
+     "ends": [
+      "Easiest",
+      "Hardest"
+     ],
+     "why": "Effort is one reason defaults stick. The harder it is to leave, the more people stay without having chosen to.",
+     "sources": [
+      {
+       "name": "Johnson and Goldstein, Defaults and donation decisions",
+       "url": "https://www.dangoldstein.com/papers/JohnsonGoldstein_Defaults_Transplantation2004.pdf"
+      }
+     ]
+    },
+    {
+     "id": "mind3.5.8",
+     "kind": "choice",
+     "level": "medium",
+     "prompt": "In rural India, some villagers got weekly payments in cash and others in a bank account. The sums matched. Who saved more?",
+     "options": [
+      "Those paid into an account",
+      "Those paid in cash",
+      "Both groups saved the same",
+      "Those who were paid first"
+     ],
+     "answer": 0,
+     "why": "Money paid into the account tended to stay, and savings there rose 131% in three months. Once everyone was paid in cash, both groups saved alike.",
+     "wrong": [
+      "With cash in hand, people spent more of it.",
+      "The sums matched, but where the money landed made a difference.",
+      "Timing wasn’t what set the groups apart."
+     ],
+     "sources": [
+      {
+       "name": "Somville and Vandewalle, Saving by Default (abstract)",
+       "url": "https://www.aeaweb.org/doi/10.1257/app.20160547"
+      }
+     ]
+    },
+    {
+     "id": "mind3.5.9",
+     "kind": "choice",
+     "level": "medium",
+     "prompt": "A new phone comes with large text switched on. “The makers must know best,” thinks Anil, and leaves it. Why did the default stick?",
+     "options": [
+      "It looked like advice",
+      "It was too hard to change",
+      "It had cost extra money",
+      "It was the first number seen"
+     ],
+     "answer": 0,
+     "why": "People often read a default as a recommendation. Reviews find defaults work better when they seem to carry that message.",
+     "wrong": [
+      "Anil didn’t try to change it, so effort wasn’t the reason given.",
+      "Nothing extra was paid for it.",
+      "No number is involved here."
+     ],
+     "sources": [
+      {
+       "name": "Jachimowicz and others, defaults meta-analysis (abstract)",
+       "url": "https://ideas.repec.org/a/cup/bpubpo/v3y2019i02p159-186_00.html"
+      }
+     ]
+    },
+    {
+     "id": "mind3.5.10",
+     "kind": "choice",
+     "level": "hard",
+     "prompt": "Some US schools pre-ticked exam sign-up. A few more students signed up, but no more of them sat the exam. What does this show?",
+     "options": [
+      "A default can move a tick and little else",
+      "Defaults have no effect on anyone",
+      "Students dislike boxes that come ready-ticked",
+      "Signing up makes exams harder"
+     ],
+     "answer": 0,
+     "why": "Among 32,508 students, sign-up rose by 1.5 points and exam-taking didn’t change. A ready-made “yes” isn’t the same as following through.",
+     "wrong": [
+      "Sign-ups did rise a little, so there was some effect.",
+      "More signed up, not fewer.",
+      "Nothing in the trial points to that."
+     ],
+     "sources": [
+      {
+       "name": "Defaults are not a panacea, US exam sign-up trial",
+       "url": "https://www.cambridge.org/core/product/A9CDEBE021D23C750E14F58C03D2DD83/core-reader"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mind3.6",
+   "number": 6,
+   "title": "The Case of the Costly Carpet",
+   "idea": "Before you pay, ask: is it the thing I’m choosing, or the way it was put to me?",
+   "scene": "Farida set out to buy a plain ₹5,000 carpet. They came home with a ₹14,000 one and a yearly polish plan. Nobody lied to them. So what happened in that shop?",
+   "trick": {
+    "kind": "tap-the-picture",
+    "setup": "A drawn carpet shop shows Farida’s visit: a ₹30,000 tag by the door, a label saying “90% wool”, a carpet rolled up with a “Try it at home” note, a deposit receipt, and an order form with one box already ticked. The player taps the things they think nudged Farida.",
+    "reveal": "Each of the five clues lights up with a thread to the lesson it came from. Anything the player missed glows softly, with one line on what it did.",
+    "caught": "You missed one or more. That’s how these work: each looks like an ordinary part of a shop, and each is small.",
+    "notcaught": "You found all five. None of them is a lie, which is what makes them easy to walk past."
+   },
+   "explain": {
+    "text": "Five small pulls worked together: a first number, a choice of words, the wish not to give something up, money already paid, and a box already ticked. Each was easy to miss on its own.",
+    "picture": "The shop from above, with Farida’s route drawn as a dotted line past five stops. The player lifts one stop away at a time and watches the final bill on the counter come down a little, as an example of how small pulls add up."
+   },
+   "study": {
+    "text": "This case is made up, and no study has tested these five pulls together. Each clue rests on the evidence in the five lessons before it, limits included.",
+    "sources": [
+     {
+      "name": "Schley and Weingarten, anchoring meta-analysis (abstract)",
+      "url": "https://doi.org/10.31234/osf.io/teq7k"
+     },
+     {
+      "name": "Piñon and Gambara, framing meta-analysis",
+      "url": "https://www.psicothema.com/pdf/3107.pdf"
+     },
+     {
+      "name": "Mukherjee and others, losses and gains in India",
+      "url": "https://www.cambridge.org/core/product/183B5EBD58B8FCDBA8B48CBDBD89E641/core-reader"
+     },
+     {
+      "name": "Roth and others, sunk cost meta-analysis (abstract)",
+      "url": "https://doi.org/10.1007/s40685-014-0014-8"
+     },
+     {
+      "name": "Jachimowicz and others, defaults meta-analysis (abstract)",
+      "url": "https://ideas.repec.org/a/cup/bpubpo/v3y2019i02p159-186_00.html"
+     }
+    ]
+   },
+   "try": "Think of something you bought and rarely use. Which of the five pulls might have been at work?",
+   "play": [
+    {
+     "id": "mind3.6.1",
+     "kind": "choice",
+     "level": "easy",
+     "prompt": "The first tag Farida saw said ₹30,000. After that, ₹14,000 felt cheap. Which pull was this?",
+     "options": [
+      "The first number they met",
+      "Money they had already spent",
+      "A box ticked for them",
+      "Not wanting to give something up"
+     ],
+     "answer": 0,
+     "why": "Next to ₹30,000, ₹14,000 looks small. Next to Farida’s own ₹5,000 plan, it looks large.",
+     "wrong": [
+      "Farida had only just walked in and hadn’t paid anything.",
+      "No form had appeared yet.",
+      "They didn’t have the carpet yet, so there was nothing to give up."
+     ],
+     "sources": [
+      {
+       "name": "Schley and Weingarten, anchoring meta-analysis (abstract)",
+       "url": "https://doi.org/10.31234/osf.io/teq7k"
+      }
+     ]
+    },
+    {
+     "id": "mind3.6.2",
+     "kind": "choice",
+     "level": "easy",
+     "prompt": "The label said “90% wool”. It could have said “10% plastic thread”. What would have changed?",
+     "options": [
+      "How it sounds, but not the carpet",
+      "The carpet, but not how it sounds",
+      "Both the carpet and how it sounds",
+      "Neither the label nor the feeling"
+     ],
+     "answer": 0,
+     "why": "Both labels describe the same carpet. One points at the wool and the other at the plastic.",
+     "wrong": [
+      "The threads are the same under either label.",
+      "Only the words differ. The carpet stays as it is.",
+      "The words do change, and feelings can follow."
+     ],
+     "sources": [
+      {
+       "name": "Piñon and Gambara, framing meta-analysis",
+       "url": "https://www.psicothema.com/pdf/3107.pdf"
+      }
+     ]
+    },
+    {
+     "id": "mind3.6.3",
+     "kind": "picture",
+     "level": "easy",
+     "prompt": "Which line on the order form did Farida most likely agree to without choosing it?",
+     "picture": "A carpet shop order form on a wooden counter beside a blue pen. Line one, “Carpet ₹14,000”, has a tick in blue pen. Line two, “Yearly polish ₹600”, has a tick printed in black like the rest of the form. Line three, “Home delivery ₹300”, has an empty box. Farida’s signature is in blue pen at the bottom.",
+     "options": [
+      "The yearly polish",
+      "The carpet itself",
+      "The home delivery",
+      "None of the lines"
+     ],
+     "answer": 0,
+     "why": "The polish tick is printed in black, while Farida’s own marks are blue. It was filled in before they arrived.",
+     "wrong": [
+      "That tick is in Farida’s blue pen, so they chose it.",
+      "That box is empty, so they didn’t agree to it.",
+      "One tick doesn’t match the blue pen. Look again."
+     ],
+     "sources": [
+      {
+       "name": "Jachimowicz and others, defaults meta-analysis (abstract)",
+       "url": "https://ideas.repec.org/a/cup/bpubpo/v3y2019i02p159-186_00.html"
+      }
+     ]
+    },
+    {
+     "id": "mind3.6.4",
+     "kind": "choice",
+     "level": "medium",
+     "prompt": "The shop let Farida try the carpet at home for two nights. Which clue best shows that having it changed how they valued it?",
+     "options": [
+      "On Friday it wasn’t worth ₹14,000 to them",
+      "On Friday the seller was very kind to them",
+      "On Friday they measured the room",
+      "On Friday the shop shut early"
+     ],
+     "answer": 0,
+     "why": "It was the same carpet on Friday and Sunday. After two nights at home, giving it back could feel like losing it.",
+     "wrong": [
+      "Kindness may help a sale, but it doesn’t show a change in value.",
+      "Measuring is sensible and says nothing about price.",
+      "That has no link to what the carpet was worth to them."
+     ],
+     "sources": [
+      {
+       "name": "Kahneman and others, mug experiments",
+       "url": "https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Behavioral_Decision_Theory/Kahneman_et_al_1990_Experimental_tests.pdf"
+      }
+     ]
+    },
+    {
+     "id": "mind3.6.5",
+     "kind": "order",
+     "level": "medium",
+     "prompt": "Farida’s ₹1,000 deposit won’t come back, whatever they choose. Order the choices by what they’d still have to pay.",
+     "items": [
+      "Walk away",
+      "Take a small rug for ₹2,000 more",
+      "Take a plain carpet for ₹5,000 more",
+      "Take the big carpet for ₹13,000 more"
+     ],
+     "ends": [
+      "Least still to pay",
+      "Most still to pay"
+     ],
+     "why": "The deposit is gone in all four, so it can’t help Farida choose. Only what’s still to pay, and what they’d get, can do that.",
+     "sources": []
+    },
+    {
+     "id": "mind3.6.6",
+     "kind": "choice",
+     "level": "hard",
+     "prompt": "Nikhil visits the same shop next week. Which plan guards against the most of these pulls?",
+     "options": [
+      "Write down needs and a limit beforehand",
+      "Start with the costliest carpet they have",
+      "Pay a deposit first to save time later",
+      "Take a carpet home before deciding"
+     ],
+     "answer": 0,
+     "why": "A written plan gives Nikhil their own first number and something to check the words, the form and the deposit against.",
+     "wrong": [
+      "That lets a very high number go first.",
+      "That creates money already spent before any choice is made.",
+      "That makes giving it back feel like a loss."
+     ],
+     "sources": [
+      {
+       "name": "Mussweiler and others, considering the opposite (abstract)",
+       "url": "https://doi.org/10.1177/01461672002611010"
+      }
+     ]
+    }
+   ],
+   "reserve": [
+    {
+     "id": "mind3.6.7",
+     "kind": "choice",
+     "level": "easy",
+     "prompt": "After two hours of talking, Farida thought, “I can’t leave with nothing now.” What was pulling?",
+     "options": [
+      "The two hours already gone",
+      "The first price on the tag",
+      "The words on the wool label",
+      "The box ticked on the form"
+     ],
+     "answer": 0,
+     "why": "Those two hours were over whether Farida bought a carpet or not. They made leaving feel like waste.",
+     "wrong": [
+      "Farida isn’t thinking about a price here.",
+      "The label isn’t what makes leaving feel hard.",
+      "The form hasn’t come up yet."
+     ],
+     "sources": [
+      {
+       "name": "Petrov and others, time and money replication (abstract)",
+       "url": "https://doi.org/10.5334/irsp.883"
+      }
+     ]
+    },
+    {
+     "id": "mind3.6.8",
+     "kind": "truefalse",
+     "level": "medium",
+     "prompt": "Every sign in the shop was true, so the signs can’t have pushed Farida towards one choice.",
+     "answer": false,
+     "why": "True signs can still point your eyes at one side. “90% wool” is true, and so is “10% plastic thread”, but they don’t feel the same.",
+     "sources": [
+      {
+       "name": "Piñon and Gambara, framing meta-analysis",
+       "url": "https://www.psicothema.com/pdf/3107.pdf"
+      }
+     ]
+    },
+    {
+     "id": "mind3.6.9",
+     "kind": "choice",
+     "level": "medium",
+     "prompt": "Farida gives four reasons for the purchase. Which one is really about the carpet?",
+     "options": [
+      "“It’s thick enough for our cold floor”",
+      "“It’s less than half the price on the first tag”",
+      "“I’d already paid the deposit”",
+      "“It was so hard to hand it back”"
+     ],
+     "answer": 0,
+     "why": "A thick carpet on a cold floor is useful whatever the tag, deposit or trial. The other reasons are about how the sale went.",
+     "wrong": [
+      "That compares it with the seller’s first number.",
+      "The deposit was gone either way.",
+      "That’s the pull of not giving something up."
+     ],
+     "sources": []
+    },
+    {
+     "id": "mind3.6.10",
+     "kind": "choice",
+     "level": "hard",
+     "prompt": "“Go now and you’ll lose this ₹14,000 price.” In the next shop, Farida thinks ₹12,000 is cheap. Which two pulls, in order?",
+     "options": [
+      "Fear of losing, then a first number",
+      "A first number, then money spent",
+      "A ticked box, then fear of losing",
+      "Money spent, then a choice of words"
+     ],
+     "answer": 0,
+     "why": "“You’ll lose” leans on the wish not to give something up. Then ₹14,000 becomes the number Farida measures the next shop by.",
+     "wrong": [
+      "The warning comes first, and nothing has been paid in this story.",
+      "Nobody filled in a choice for Farida here.",
+      "No money has been spent, and the second pull is a number."
+     ],
+     "sources": [
+      {
+       "name": "Zeif and Yechiam, smaller losses (abstract)",
+       "url": "https://doi.org/10.1017/s193029750000930x"
+      },
+      {
+       "name": "Schley and Weingarten, anchoring meta-analysis (abstract)",
+       "url": "https://doi.org/10.31234/osf.io/teq7k"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

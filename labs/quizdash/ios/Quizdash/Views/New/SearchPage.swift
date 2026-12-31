@@ -65,13 +65,15 @@ struct SearchPage: View {
         let words = query.trimmingCharacters(in: .whitespaces)
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 24) {
-                Text("Search").font(.system(size: 44, weight: .black)).tracking(-1.5).accessibilityAddTraits(.isHeader)
+                BigTitle("Search")
                 if words.isEmpty { start } else { results(words) }
             }
-            .padding(.horizontal, Theme.gutter).padding(.top, 8).padding(.bottom, 20)
+            .padding(.horizontal, Theme.gutter).padding(.bottom, 20)
             .frame(maxWidth: 820).frame(maxWidth: .infinity)
+            .underBar()
         }
         .scrollIndicators(.hidden)
+        .smallTitle("Search")
         .scrollDismissesKeyboard(.interactively)
         .background(Theme.background.ignoresSafeArea())
     }

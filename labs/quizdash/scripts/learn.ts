@@ -1,4 +1,4 @@
-// Checks content/learn/library.json and splits the visible paths into one small file per unit:
+// Checks content/learn/library.json and mind.json, and splits the visible paths into one small file per unit:
 //   public/content/learn/v1/index.json     subjects, paths, units and step titles, with a version for each unit
 //   public/content/learn/v1/<unit>.json    the steps and questions of one unit
 // Learn has no clock, opponents or rankings, so unlike match questions its answers may be public.
@@ -8,6 +8,7 @@ import {mkdir,readdir,rm} from 'node:fs/promises'
 import {join} from 'node:path'
 import {strict as assert} from 'node:assert'
 import {validateEntry} from './library'
+import {trickArt} from './trick-art'
 import type {Difficulty} from '../src/difficulty'
 
 const root=join(import.meta.dir,'..'),out=join(root,'public/content/learn/v1')
@@ -16,13 +17,15 @@ const levels=['easy','medium','hard']
 
 type Source={name:string,url:string}
 type Raw={id:string,kind:'choice'|'picture'|'truefalse'|'estimate'|'order',level:Difficulty,prompt:string,why:string,sources:Source[],[field:string]:any}
-type RawStep={id:string,number:number,title:string,idea:string,scene:string,play:Raw[],reserve:Raw[]}
+/** A course taught through tricks (mind.json) also has these. `opening` replaces the scene when the trick is played. */
+type Extras={opening?:string,explain?:string,study?:{text:string,sources:Source[]},try?:string}
+type RawStep={id:string,number:number,title:string,idea:string,scene:string,play:Raw[],reserve:Raw[]}&Extras
 type RawUnit={id:string,number:number,title:string,steps:RawStep[]}
 export type RawPath={id:string,title:string,units:RawUnit[]}
 
 /** A question in the same shape as a match pack's entry, plus what only Learn has. The right option is still first. */
 export type LearnQuestion={id:string,kind:'choice'|'truefalse'|'estimate'|'order',level:Difficulty,prompt:string,why:string,sources:Source[],[field:string]:any}
-export type LearnStep={id:string,title:string,idea:string,scene:string,play:LearnQuestion[],reserve:LearnQuestion[]}
+export type LearnStep={id:string,title:string,idea:string,scene:string,play:LearnQuestion[],reserve:LearnQuestion[]}&Extras
 export type LearnUnit={id:string,path:string,title:string,steps:LearnStep[]}
 
 const text=(value:unknown)=>typeof value==='string'&&!!value.trim()&&!/[<>\u2014\x00-\x1f]/.test(value)
@@ -32,7 +35,7 @@ const imageOf=(q:Raw)=>q.image??`art/learn/${q.id}.webp`
 
 /** The app's own shape for a question, or null for a picture nobody has drawn yet. */
 export function convert(q:Raw,drawn:Set<string>):LearnQuestion|null {
-  const {id,level,prompt,why,sources}=q,rest={why,sources}
+  const {id,level,prompt,why,sources}=q,rest={why,sources,...(q.wrong&&{wrong:q.wrong})}
   switch(q.kind) {
     case 'choice': return {id,kind:'choice',level,prompt,options:q.options,...rest}
     case 'picture': {
@@ -69,6 +72,7 @@ export function check(paths:RawPath[]) {
         assert(within(step.id,unit.id),'Step id must be its unit, a dot and a number: '+step.id)
         assert([step.title,step.idea,step.scene].every(text),'Step needs a title, idea and scene: '+step.id)
         assert(step.play.length===PLAY&&step.reserve.length===RESERVE,`Step needs ${PLAY} questions and ${RESERVE} in reserve: `+step.id)
+        if(step.explain!==undefined) assert([step.explain,step.study?.text,step.try,step.opening??step.scene].every(text),'A trick needs an explanation, a study and something to try: '+step.id)
         for(const q of [...step.play,...step.reserve]) {
           claim(q.id,/^[a-z][a-z0-9.-]*$/)
           assert(within(q.id,step.id),'Question id must be its step, a dot and a number: '+q.id)
@@ -76,6 +80,8 @@ export function check(paths:RawPath[]) {
             assert(levels.includes(q.level),'Unknown level')
             assert(text(q.why),'Missing why')
             assert(Array.isArray(q.sources)&&q.sources.every(s=>text(s.name)&&new URL(s.url).protocol==='https:'),'Sources need a name and an https link')
+            // Why each wrong option is wrong, in the order of the options.
+            if(q.wrong) assert(q.wrong.length===q.options.length-1&&q.wrong.every(text),'Each wrong option needs its reason')
             if(q.kind==='picture') assert(text(q.picture)&&text(q.alt??q.picture),'Describe the picture')
             if(q.kind==='choice'||q.kind==='picture') assert(q.answer===0,'The right option must be first')
             // Checked as if drawn. Questions may share wording or a picture here: the id tells them apart.
@@ -104,13 +110,14 @@ export function buildUnit(path:string,unit:RawUnit,drawn:Set<string>):LearnUnit 
       reserve.splice(reserve.indexOf(best),1)
       return best
     })
-    return {id:step.id,title:step.title,idea:step.idea,scene:step.scene,play,reserve}
+    const {opening,explain,study,try:tip}=step
+    return {id:step.id,title:step.title,idea:step.idea,scene:step.scene,...(explain&&{...(opening&&{opening}),explain,study,try:tip}),play,reserve}
   })}
 }
 
 export async function drawings() {
   const files=await readdir(join(root,'public/art'),{recursive:true})
-  return new Set(files.filter(f=>/^(learn|yoga-poses)\//.test(f)&&f.endsWith('.webp')).map(f=>'art/'+f))
+  return new Set(files.filter(f=>/^(learn|yoga-poses|mind|big)\//.test(f)&&f.endsWith('.webp')).map(f=>'art/'+f))
 }
 
 /** `note` is the small print at the foot of its courses. A course's `title` replaces the one in library.json. */
@@ -126,8 +133,8 @@ export function group(paths:RawPath[],visible:string[],subjects:Subject[]) {
     .map(s=>({...s,courses:s.courses.map(c=>({...c,title:c.title??known(c.id)!.title,...(!visible.includes(c.id)&&{soon:true})}))}))
 }
 
-/** Every file to publish, by name. */
-export function build(paths:RawPath[],visible:string[],drawn:Set<string>,subjects:Subject[]=[]) {
+/** Every file to publish, by name. `art` is what each unit's tricks show: see scripts/trick-art.ts. */
+export function build(paths:RawPath[],visible:string[],drawn:Set<string>,subjects:Subject[]=[],art:Record<string,string[]>={}) {
   check(paths)
   assert(new Set(visible).size===visible.length,'A path is listed twice in visible.json')
   const files:Record<string,string>={}
@@ -135,7 +142,7 @@ export function build(paths:RawPath[],visible:string[],drawn:Set<string>,subject
     const path=paths.find(p=>p.id===id)
     assert(path,'Unknown path in visible.json: '+id)
     return {id,title:subjects.flatMap(s=>s.courses).find(c=>c.id===id)?.title??path.title,units:path.units.map(raw=>{
-      const unit=buildUnit(id,raw,drawn),json=JSON.stringify(unit)+'\n'
+      const unit=buildUnit(id,raw,drawn),json=JSON.stringify({...unit,...(art[raw.id]?.length&&{art:art[raw.id]})})+'\n'
       files[unit.id+'.json']=json
       // Apps ask for <unit>.json?v=<version>, so they keep a unit until it changes.
       const version=new Bun.CryptoHasher('sha256').update(json).digest('hex').slice(0,12)
@@ -147,13 +154,24 @@ export function build(paths:RawPath[],visible:string[],drawn:Set<string>,subject
 }
 
 export const source=async()=>({
-  paths:(await Bun.file(join(root,'content/learn/library.json')).json()).paths as RawPath[],
+  paths:[...(await Bun.file(join(root,'content/learn/library.json')).json()).paths,await Bun.file(join(root,'content/learn/mind.json')).json()] as RawPath[],
   visible:await Bun.file(join(root,'content/learn/visible.json')).json() as string[],
   subjects:await Bun.file(join(root,'content/learn/subjects.json')).json() as Subject[]
 })
 
+/** Courses still being written: content/learn/drafts.json. They are checked, and never published. */
+export const drafts=async()=>await Bun.file(join(root,'content/learn/drafts.json')).json() as {paths:RawPath[],subjects:Subject[]}
+/** Every file, with the drafts among them. Only a local server asks for this: QD_LEARN_PREVIEW in server.ts. */
+export async function preview() {
+  const {paths,visible,subjects}=await source(),draft=await drafts(),all=[...paths,...draft.paths]
+  return build(all,[...visible,...draft.paths.map(p=>p.id)],await drawings(),[...subjects,...draft.subjects],await art(all))
+}
+
+export const art=async(paths:RawPath[])=>Object.fromEntries(await Promise.all(paths.flatMap(p=>p.units).filter(u=>u.steps.some(s=>s.explain!==undefined)).map(async u=>[u.id,await trickArt(u.id)] as const)))
+
 if(import.meta.main) {
-  const {paths,visible,subjects}=await source(),drawn=await drawings(),files=build(paths,visible,drawn,subjects)
+  check((await drafts()).paths)
+  const {paths,visible,subjects}=await source(),drawn=await drawings(),files=build(paths,visible,drawn,subjects,await art(paths))
   // Start clean, so a path taken off the list is no longer served.
   await rm(out,{recursive:true,force:true})
   await mkdir(out,{recursive:true})

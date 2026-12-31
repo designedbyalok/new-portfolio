@@ -73,8 +73,9 @@ export class Accounts {
 
   async active(session:Session|null) {
     if(!session?.device.startsWith('u_')) return session
+    // Runs on every signed-in request. Taking the id out of apple_sub finds the one "user" row by its key; joining on 'email:'||b.id would read them all.
     const row=await this.db.first(`SELECT u.apple_sub, r.reset_at, b.emailVerified FROM users u
-      LEFT JOIN auth_resets r ON r.player=u.id LEFT JOIN "user" b ON u.apple_sub='email:'||b.id WHERE u.id=?`,session.device.slice(2))
+      LEFT JOIN auth_resets r ON r.player=u.id LEFT JOIN "user" b ON b.id=CASE WHEN u.apple_sub LIKE 'email:%' THEN substr(u.apple_sub,7) END WHERE u.id=?`,session.device.slice(2))
     if(!row || (row.apple_sub.startsWith('email:') && !row.emailVerified)) return null
     return session.exp - SESSION_DAYS*86400000 <= (row.reset_at??0) ? null : session
   }
@@ -145,14 +146,21 @@ export class Accounts {
   }
 
   async update(device: string, body: any) {
-    const user = await this.user(device)
-    const name = body?.name === undefined ? user.name : String(body.name).trim().slice(0, 18) || 'Player'
-    const avatar = tidy(body?.avatar, user.avatar)
-    const profile = body?.profile === undefined ? user.profile : JSON.stringify(mergeProgress(JSON.parse(user.profile),body.profile))
-    if (profile.length > 32_000) throw new AccountError(413, 'invalid', 'Profile too large.')
-    await this.db.run('UPDATE users SET name = ?, avatar = ?, profile = ?, updated_at = ? WHERE id = ?', name, avatar, profile, this.now(), user.id)
-    if (body?.name !== undefined) await this.introduce(user.id, name, avatar)
-    return this.me(device)
+    // Another device can save between the read and the write. Then read again and merge with that, so neither loses progress.
+    for (let tries = 0; tries < 4; tries++) {
+      const user = await this.user(device)
+      const name = body?.name === undefined ? user.name : String(body.name).trim().slice(0, 18) || 'Player'
+      const avatar = tidy(body?.avatar, user.avatar)
+      const profile = body?.profile === undefined ? user.profile : JSON.stringify(mergeProgress(JSON.parse(user.profile),body.profile))
+      if (profile.length > 32_000) throw new AccountError(413, 'invalid', 'Profile too large.')
+      const { changes } = await this.db.run('UPDATE users SET name = ?, avatar = ?, profile = ?, updated_at = ? WHERE id = ? AND profile = ?',
+        name, avatar, profile, this.now(), user.id, user.profile)
+      if (changes) {
+        if (body?.name !== undefined) await this.introduce(user.id, name, avatar)
+        return publicUser({ ...user, name, avatar, profile })
+      }
+    }
+    throw new AccountError(409, 'busy', 'Could not save your progress. Try again.')
   }
 
   /** Deletes the account, its challenge history, rankings, friends, Learn progress and recent questions. */

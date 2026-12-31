@@ -15,6 +15,8 @@ const topics=packs.map(p=>p.id)
 
 const origin='https://quizdash.designedbyalok.com'
 const dir=import.meta.dir+'/../public'
+/** A style sheet's address changes with its contents, so browsers can keep it (see _headers) and still get every change. */
+const sheets=Object.fromEntries(await Promise.all(['styles','crayon','game','home','edge-to-edge','parked'].map(async k=>[k,`<link rel="stylesheet" href="/${k}.css?v=${Bun.hash(await Bun.file(dir+`/${k}.css`).text()).toString(36)}">`])))
 const name = (k:string)=>packs.find(p=>p.id===k)!.title
 function sources(pack:Pack){
   if(!pack.sources?.length)return ''
@@ -71,8 +73,8 @@ function documentHead(title:string,desc:string,url:string) {
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="preload" as="font" href="/geist.woff2" type="font/woff2" crossorigin>
   <script src="/appearance.js"></script>
-  <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/crayon.css">
+  ${sheets['styles']}
+  ${sheets['crayon']}
   <script type="application/ld+json">${JSON.stringify(data)}</script>`
 }
 const brand=`<a class="brand" href="/"><img src="${asset('art/sunny.webp')}" width="34" height="34" alt="">Quizdash</a>`
@@ -106,7 +108,7 @@ for (const pack of packs as Pack[]) {
 }
 
 // The four places in the game. A match, a topic or a lesson has no tabs.
-const dock=[['home','Play','Play'],['learn','BookOpen','Learn'],['topics','Search','Topics'],['friends','Users','Friends']]
+const dock=[['home','Play','Play'],['topics','Search','Topics'],['learn','BookOpen','Learn'],['friends','Users','Friends']]
   .map(([to,glyph,label])=>renderToStaticMarkup(el(Action,{action:'tab:'+to,glyph,size:23,className:''} as any,el('span',null,label)))).join('')
 const first=blank(),colours=paint(tint(first)!)
 
@@ -122,17 +124,22 @@ for(const who of ['Dash','Zip'])await Bun.write(dir+'/dash/'+who.toLowerCase()+'
 const bird=await Bun.build({entrypoints:[dir+'/../web/live-bird.js'],target:'browser',format:'esm',minify:true})
 if(!bird.success)throw new AggregateError(bird.logs)
 await Bun.write(dir+'/live-bird.js',bird.outputs[0])
+// So are the lessons that start with a trick.
+const tricks=await Bun.build({entrypoints:[dir+'/../web/tricks/index.js'],target:'browser',format:'esm',minify:true})
+if(!tricks.success)throw new AggregateError(tricks.logs)
+await Bun.write(dir+'/tricks.js',tricks.outputs[0]!)
+const trickStyles=Bun.hash(await Bun.file(dir+'/tricks.css').text()).toString(36)
 const pack=Bun.hash(await Bun.file(dir+'/live-bird.qdb').arrayBuffer()).toString(36)
-const result=await Bun.build({entrypoints:[dir+'/app.js'],target:'browser',minify:true,external:['/live-bird.js*'],define:{'process.env.NODE_ENV':'"production"','process.env.LIVE_BIRD':JSON.stringify('/live-bird.js?v='+bird.outputs[0].hash),'process.env.LIVE_BIRD_PACK':JSON.stringify('/live-bird.qdb?v='+pack)}})
+const result=await Bun.build({entrypoints:[dir+'/app.js'],target:'browser',minify:true,external:['/live-bird.js*','/tricks.js*'],define:{'process.env.NODE_ENV':'"production"','process.env.TRICKS':JSON.stringify('/tricks.js?v='+tricks.outputs[0]!.hash),'process.env.TRICKS_CSS':JSON.stringify('/tricks.css?v='+trickStyles),'process.env.LIVE_BIRD':JSON.stringify('/live-bird.js?v='+bird.outputs[0].hash),'process.env.LIVE_BIRD_PACK':JSON.stringify('/live-bird.qdb?v='+pack)}})
 if(!result.success)throw new AggregateError(result.logs)
 const bundle=result.outputs[0]
 await Bun.write(dir+'/client.js',bundle)
 await writeFile(dir+'/index.html',`${documentHead(gameTitle,description,origin+'/').replace('<html lang="en">',`<html lang="en" data-view="home" data-tint style="${colours}">`)}
-  <link rel="stylesheet" href="/game.css">
-  <link rel="stylesheet" href="/home.css">
-  <link rel="stylesheet" href="/crayon.css">
-  <link rel="stylesheet" href="/edge-to-edge.css">
-  <link rel="stylesheet" href="/parked.css">
+  ${sheets['game']}
+  ${sheets['home']}
+  ${sheets['crayon']}
+  ${sheets['edge-to-edge']}
+  ${sheets['parked']}
   <script src="/edge-to-edge.js"></script>
   <script type="module" src="/client.js?v=${bundle.hash}"></script>
 </head>

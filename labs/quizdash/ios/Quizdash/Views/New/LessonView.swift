@@ -15,13 +15,23 @@ struct LessonView: View {
         let lesson = learn.lesson, paint = lesson.map { LearnLook.of($0.path).paint } ?? .of("Mixed")
         VStack(spacing: 0) {
             GameBar(needsRoom: true) { close(lesson) } middle: {
-                if let lesson, let count = lesson.count, [.ask, .why].contains(lesson.stage) { LessonProgress(marks: lesson.marks ?? [], count: count, at: lesson.at) }
+                if let trick = lesson?.trick { TrickProgress(marks: trick.marks) }
+                else if let lesson, let count = lesson.count, [.ask, .why].contains(lesson.stage) { LessonProgress(marks: lesson.marks ?? [], count: count, at: lesson.at) }
             }
             .zIndex(1)
-            Group {
-                if let lesson { stage(lesson) } else { Color.clear }
+            ZStack {
+                // Made ready during the opening, and stays in place under the questions a trick asks. It has its own margins, so nothing it draws is cut at the sides.
+                if let lesson, lesson.trick != nil {
+                    let on = lesson.stage == .trick
+                    TrickView(learn: learn, paint: paint, begun: lesson.stage != .scene, on: on).id(learn.round)
+                        .frame(maxWidth: 600).ignoresSafeArea(.container, edges: .bottom)
+                        .opacity(on ? 1 : 0).allowsHitTesting(on)
+                }
+                Group {
+                    if let lesson { stage(lesson) } else { Color.clear }
+                }
+                .frame(maxWidth: 560).padding(.horizontal, Theme.m + 4)
             }
-            .frame(maxWidth: 560).padding(.horizontal, Theme.m + 4)
             .frame(maxHeight: .infinity)
         }
         .background { GameScene(colour: paint.bg, hills: lesson?.stage != .end, place: lesson?.stage == .end && lesson?.end?.course != nil ? .theatre : nil) }
@@ -36,7 +46,8 @@ struct LessonView: View {
     private func play(_ next: LearnLaunch) { playing = next; learn.open(next) }
 
     private func close(_ lesson: Lesson?) {
-        guard let lesson, [.ask, .why].contains(lesson.stage) else { return dismiss() }
+        // A trick keeps its place, so leaving one loses nothing.
+        guard let lesson, lesson.trick == nil, [.ask, .why].contains(lesson.stage) else { return dismiss() }
         let what = switch lesson.kind { case .step: "Leave this step?"; case .check: "Leave the check?"; case .review: "Leave your reviews?" }
         ask = Ask(face: .sad, paint: "Challenges", title: what, note: "These answers won’t be saved, so you’ll start from the first question next time.", yes: "Leave", no: "Keep going") { dismiss() }
     }
@@ -51,12 +62,25 @@ struct LessonView: View {
                 .foregroundStyle(LearnLook.of(lesson.path).paint.ink, LearnLook.of(lesson.path).paint.ink.opacity(0.85))
         case .scene:
             SceneStage(title: lesson.title, scene: lesson.scene ?? "")
+        case .trick:
+            EmptyView()
         case .ask, .why:
             if let question = lesson.question { Playing(lesson: lesson, question: question).id("\(learn.round) \(lesson.at)").transition(.question(reduceMotion)) }
         case .end:
             if let end = lesson.end, let course = end.course { CourseEnd(course: course, asked: end.asked ?? []) { dismiss() } }
             else if let end = lesson.end { LessonEnd(lesson: lesson, end: end, play: play) { dismiss() } }
         }
+    }
+}
+
+/// How far a trick has come, screen by screen.
+private struct TrickProgress: View {
+    let marks: [Lesson.Trick.Mark]
+    var body: some View {
+        ProgressSegments(count: marks.count) { i in
+            switch marks[i] { case .right: .right; case .wrong: .wrong; case .on: .on; case .ahead: .ahead }
+        }
+        .padding(.trailing, Theme.xs)
     }
 }
 
@@ -97,6 +121,7 @@ private struct Playing: View {
     let question: Question
 
     private var caption: String {
+        if let caption = lesson.trick?.caption { return caption }
         if lesson.retry == true { return "One more try" }
         if lesson.kind == .check, let unit = lesson.unit, let about = lesson.about, !about.hasPrefix(unit + ".") { return "From another unit" }
         return "Question \(lesson.at + 1) of \(lesson.kind == .step ? 6 : lesson.count ?? 0)"
@@ -150,7 +175,7 @@ private struct Why: View {
     let lesson: Lesson
 
     var body: some View {
-        let right = lesson.right == true, last = lesson.marks?.count == lesson.count
+        let right = lesson.right == true, last = lesson.trick == nil && lesson.marks?.count == lesson.count
         VStack(alignment: .leading, spacing: 10) {
             VStack(alignment: .leading, spacing: 4) {
                 Label(right ? "That’s right" : "Not quite", systemImage: right ? "checkmark.circle.fill" : "xmark.circle.fill")
@@ -324,14 +349,8 @@ private struct LessonEnd: View {
                 Text(headline).font(.system(size: 54, weight: .black)).tracking(-1.8).minimumScaleFactor(0.6).lineLimit(1)
                     .scaleEffect(landed || reduceMotion ? 1 : 0.4).accessibilityAddTraits(.isHeader)
                 Text(score).font(.system(size: 17, weight: .bold))
-                if lesson.kind == .step, let idea = lesson.idea {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("The idea").font(.footnote.weight(.bold)).foregroundStyle(Color(hex: "#5c5966"))
-                        Text(idea).font(.system(size: 19, weight: .bold)).tracking(-0.3).fixedSize(horizontal: false, vertical: true)
-                    }
-                    .multilineTextAlignment(.leading)
-                    .frame(maxWidth: .infinity, alignment: .leading).padding(18).arenaCard(26)
-                }
+                if lesson.kind == .step, let idea = lesson.idea { card("The idea", idea, .system(size: 19, weight: .bold)) }
+                if lesson.kind == .step, let tip = lesson.tip { card("Try it today", tip, .system(size: 17, weight: .medium)) }
                 if !end.learned.isEmpty {
                     Label(end.learned.count == 1 ? "You’ve learned “\(title(end.learned[0]))”" : "You’ve learned \(end.learned.count) ideas", systemImage: "star.fill").font(.headline)
                 }
@@ -357,6 +376,15 @@ private struct LessonEnd: View {
             act = good ? BirdAct(turn: 1, mood: "happy", move: "dance") : BirdAct(turn: 1, mood: "wry", move: "clap")
             withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(duration: 0.7, bounce: 0.45).delay(0.15)) { landed = true }
         }
+    }
+
+    private func card(_ title: String, _ text: String, _ font: Font) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title).font(.footnote.weight(.bold)).foregroundStyle(Color(hex: "#5c5966"))
+            Text(text).font(font).tracking(-0.3).fixedSize(horizontal: false, vertical: true)
+        }
+        .multilineTextAlignment(.leading)
+        .frame(maxWidth: .infinity, alignment: .leading).padding(18).arenaCard(26)
     }
 
     /// The steps behind what was missed, one press away.

@@ -107,11 +107,14 @@ export class Challenges {
     const seen = [...seenHashes(body?.seen), ...await this.asked(device)]
     const questions: Entry[] = lesson ? await this.fromLearn(read => lessonDeck(lesson, read, seen))
       : await this.fromBank(bank => bank.deck(topic, size, seen, kinds, difficulty))
-    await this.db.run('INSERT INTO challenges (id, topic, size, mode, difficulty, deck, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-      id, topic, size, mode, difficulty, JSON.stringify(questions), now, now + TTL_MS)
-    await this.db.run('INSERT INTO attempts (challenge_id, seat, device, name, avatar, started_at) VALUES (?, 0, ?, ?, ?, ?)',
-      id, device, player.name, player.avatar, now)
-    if (friend) await this.db.run('INSERT INTO challenge_invites (challenge_id, player) VALUES (?, ?)', id, friend)
+    // Together, so a failure halfway never leaves a challenge without its player or its friend.
+    await this.db.batch([
+      ['INSERT INTO challenges (id, topic, size, mode, difficulty, deck, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+        id, topic, size, mode, difficulty, JSON.stringify(questions), now, now + TTL_MS],
+      ['INSERT INTO attempts (challenge_id, seat, device, name, avatar, started_at) VALUES (?, 0, ?, ?, ?, ?)',
+        id, device, player.name, player.avatar, now],
+      ...(friend ? [['INSERT INTO challenge_invites (challenge_id, player) VALUES (?, ?)', id, friend] as Statement] : [])
+    ])
     return { id, seat: 0 }
   }
 
@@ -147,7 +150,7 @@ export class Challenges {
   }
 
   /** The current question, or the next one. A question whose time ran out is recorded as unanswered. */
-  async next(device: string, id: string, country?: string | null) {
+  async next(device: string, id: string, country?: string | null): Promise<any> {
     const { challenge, attempt } = await this.mine(device, id)
     const questions: Entry[] = JSON.parse(challenge.deck)
     const picks: Pick[] = JSON.parse(attempt.picks)
@@ -163,14 +166,11 @@ export class Challenges {
       turn++
     }
     if (turn >= challenge.size) {
-      await this.db.run('UPDATE attempts SET turn = ?, picks = ?, sent_at = NULL, finished_at = ? WHERE challenge_id = ? AND seat = ?',
-        turn, JSON.stringify(picks), now, id, attempt.seat)
-      await this.measure(challenge.topic, questions.slice(0, challenge.size), picks)
-      await this.score(id, device, country)
+      if (await this.save(attempt, turn, picks, null, now)) await this.finish(challenge, questions, picks, device, country)
       return { done: true, turn, size: challenge.size }
     }
-    await this.db.run('UPDATE attempts SET turn = ?, picks = ?, sent_at = ? WHERE challenge_id = ? AND seat = ?',
-      turn, JSON.stringify(picks), now, id, attempt.seat)
+    // Another tab asked at the same moment; its clock is the one that counts.
+    if (!await this.save(attempt, turn, picks, now, null)) return this.next(device, id, country)
     return { done: false, turn, size: challenge.size, left: clockOf(questions[turn]), question: visible(questions[turn]) }
   }
 
@@ -190,10 +190,23 @@ export class Challenges {
     const pick: Pick = elapsed <= clock + GRACE_MS ? read : null
     picks[turn] = pick
     const done = turn + 1 >= challenge.size
-    await this.db.run('UPDATE attempts SET turn = ?, picks = ?, sent_at = NULL, finished_at = ? WHERE challenge_id = ? AND seat = ?',
-      turn + 1, JSON.stringify(picks), done ? now : null, id, attempt.seat)
-    if (done) { await this.measure(challenge.topic, questions.slice(0, challenge.size), picks); await this.score(id, device, country) }
+    // Only the first of two answers sent at once counts, so nobody can see the result of one and change it with another.
+    if (!await this.save(attempt, turn + 1, picks, null, done ? now : null))
+      throw new ChallengeError(409, 'out-of-turn', 'That question is no longer open.')
+    if (done) await this.finish(challenge, questions, picks, device, country)
     return { turn, key: q.key, correct: isCorrect(q, pick), points: points(q, pick, done), time: pick?.time ?? null, done }
+  }
+
+  /** Moves an attempt on, unless something else already has since it was read. */
+  private async save(was: AttemptRow, turn: number, picks: Pick[], sentAt: number | null, finishedAt: number | null) {
+    const { changes } = await this.db.run(
+      'UPDATE attempts SET turn = ?, picks = ?, sent_at = ?, finished_at = ? WHERE challenge_id = ? AND seat = ? AND turn = ? AND sent_at IS ?',
+      turn, JSON.stringify(picks), sentAt, finishedAt, was.challenge_id, was.seat, was.turn, was.sent_at)
+    return changes > 0
+  }
+
+  private finish(challenge: ChallengeRow, questions: Entry[], picks: Pick[], device: string, country?: string | null) {
+    return Promise.all([this.measure(challenge.topic, questions.slice(0, challenge.size), picks), this.streaks(device), this.score(challenge.id, device, country)])
   }
 
   /** Adds a finished attempt to the totals of how each question is answered, which are about match questions only. Never fails the attempt. */
@@ -202,9 +215,13 @@ export class Challenges {
     try { await recordAnswers(this.db, answersOf(questions, picks)) } catch (error) { console.error('Question stats:', error) }
   }
 
-  /** Counts the day for this player's streaks. Then adds both players' points to the rankings, once, when the second one finishes. */
-  private async score(id: string, device: string, country?: string | null) {
+  /** Counts the day for this player's streaks. */
+  private async streaks(device: string) {
     try { await Friends.played(this.db, [device], this.now()) } catch (error) { console.error('Friend streaks:', error) }
+  }
+
+  /** Adds both players' points to the rankings, once, when the second one finishes. */
+  private async score(id: string, device: string, country?: string | null) {
     if (!this.rankings) return
     try {
       const { challenge, attempts } = await this.load(id)
@@ -239,9 +256,9 @@ export class Challenges {
            WHERE i.player = ? AND NOT i.declined AND a.finished_at IS NOT NULL)
        ORDER BY c.created_at DESC LIMIT 30`, this.now(), device, device)
     if (!rows.length) return []
-    const all = await this.db.all<AttemptRow>(
-      `SELECT * FROM attempts WHERE challenge_id IN (${rows.map(() => '?').join(',')})`, ...rows.map(r => r.id))
-    const invites = await this.invites(rows.map(r => r.id))
+    const [all, invites] = await Promise.all([
+      this.db.all<AttemptRow>(`SELECT * FROM attempts WHERE challenge_id IN (${rows.map(() => '?').join(',')})`, ...rows.map(r => r.id)),
+      this.invites(rows.map(r => r.id))])
     return rows.map(c => this.describe(device, c, all.filter(a => a.challenge_id === c.id), false, invites.find(i => i.challenge_id === c.id)))
   }
 
@@ -260,10 +277,13 @@ export class Challenges {
 
   private async load(id: string) {
     if (!/^[a-z0-9]{10}$/.test(id)) throw new ChallengeError(404, 'missing', 'Challenge not found.')
-    const challenge = await this.db.first<ChallengeRow>('SELECT * FROM challenges WHERE id = ?', id)
+    // Asked together: the database can be far from the player, so one trip after another adds up.
+    const [challenge, attempts, [invite]] = await Promise.all([
+      this.db.first<ChallengeRow>('SELECT * FROM challenges WHERE id = ?', id),
+      this.db.all<AttemptRow>('SELECT * FROM attempts WHERE challenge_id = ? ORDER BY seat', id),
+      this.invites([id])])
     if (!challenge) throw new ChallengeError(404, 'missing', 'Challenge not found.')
-    const attempts = await this.db.all<AttemptRow>('SELECT * FROM attempts WHERE challenge_id = ? ORDER BY seat', id)
-    return { challenge, attempts, invite: (await this.invites([id]))[0] }
+    return { challenge, attempts, invite }
   }
 
   private async mine(device: string, id: string) {

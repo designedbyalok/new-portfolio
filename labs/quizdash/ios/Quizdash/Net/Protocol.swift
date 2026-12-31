@@ -3,8 +3,8 @@ import Foundation
 // Mirrors PROTOCOL.md and src/protocol.ts in the server. Bump with the server.
 enum Wire {
     /// 3: points for speed with a double last question, and reactions. 4: friends.
-    /// 5: parties and 2 against 2.
-    static let version = 5
+    /// 5: parties and 2 against 2. 6: one clock for everyone in a match.
+    static let version = 6
 }
 
 enum Config {
@@ -262,6 +262,9 @@ struct MatchState: Codable {
     let code: String
     let token: String
     let left: Double
+    /// When everyone's screen shows this phase, and when it ends, on the server's clock.
+    var at: Double?
+    var until: Double?
     let locked: [Bool]
     let preload: [String]?
     let choice: Int?
@@ -361,8 +364,10 @@ enum ServerMessage: Decodable {
     case react(id: String, from: Int, reaction: String)
     /// The other player asked to be friends, or accepted.
     case friend(id: String)
+    /// The server's time, in answer to `sync`.
+    case sync(asked: Double, now: Double)
 
-    private enum Keys: String, CodingKey { case type, kind, reason, id, from, reaction }
+    private enum Keys: String, CodingKey { case type, kind, reason, id, from, reaction, t, now }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: Keys.self)
@@ -373,6 +378,7 @@ enum ServerMessage: Decodable {
         case "react":
             self = .react(id: try c.decode(String.self, forKey: .id), from: try c.decode(Int.self, forKey: .from),
                           reaction: try c.decode(String.self, forKey: .reaction))
+        case "sync": self = .sync(asked: try c.decode(Double.self, forKey: .t), now: try c.decode(Double.self, forKey: .now))
         case "friend": self = .friend(id: try c.decode(String.self, forKey: .id))
         default:
             self = .state(try MatchState(from: decoder))
@@ -407,4 +413,9 @@ struct ClientMessage: Encodable {
     /// Solo: where to start (easy, medium or hard), and false to switch the clock off.
     var level: String?
     var timed: Bool?
+    /// `sync`: this phone's time, and how long a round trip takes.
+    var t: Double?
+    var rtt: Double?
+    /// `pick`: when it was given, in milliseconds from the start of the question.
+    var ms: Double?
 }

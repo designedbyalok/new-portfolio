@@ -82,6 +82,8 @@ extension TopicGroup {
 
 /// Search, then every category as a card.
 struct TopicsHome: View {
+    /// Search is open on top of it.
+    var covered = false
     /// Opens search, whose own field sits above the keyboard.
     let search: () -> Void
     @Environment(CatalogStore.self) private var catalog
@@ -92,9 +94,7 @@ struct TopicsHome: View {
         let saved = catalog.quizzes.filter { profile.saved.contains($0.id) }
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 16) {
-                Text("Topics")
-                    .font(.system(size: 44, weight: .black)).tracking(-1.5)
-                    .accessibilityAddTraits(.isHeader)
+                BigTitle("Topics")
                 Button { FX.play(.open); search() } label: {
                     HStack(spacing: 10) {
                         Image(systemName: "magnifyingglass").font(.system(size: 18, weight: .bold)).accessibilityHidden(true)
@@ -115,10 +115,12 @@ struct TopicsHome: View {
                 }
             }
             .padding(.horizontal, Theme.gutter)
-            .padding(.top, 8).padding(.bottom, 24)
+            .padding(.bottom, 24)
             .frame(maxWidth: 820).frame(maxWidth: .infinity)
+            .underBar()
         }
         .scrollIndicators(.hidden)
+        .smallTitle("Topics", shown: !covered)
         .background(Theme.background.ignoresSafeArea())
         // Gets the moving pictures ready before one is opened.
         .task { try? await Task.sleep(for: .seconds(0.5)); _ = LiveStage.shared }

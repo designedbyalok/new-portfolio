@@ -26,8 +26,10 @@ final class LearnFiles {
         struct Step: Decodable { let play: [Item]; let reserve: [Item] }
         struct Item: Decodable { let image: String?; let film: Bool? }
         let steps: [Step]
+        /// The pictures in its tricks.
+        let art: [String]?
         private var items: [Item] { steps.flatMap { $0.play + $0.reserve } }
-        var images: Set<String> { Set(items.compactMap(\.image)) }
+        var images: Set<String> { Set(items.compactMap(\.image) + (art ?? [])) }
         var films: Set<String> { Set(items.compactMap { item in item.image.flatMap { LearnFiles.film($0, drawing: item.film == true) } }) }
     }
 
@@ -60,6 +62,12 @@ final class LearnFiles {
         if let data = await download(id, version: version) { return String(data: data, encoding: .utf8) }
         guard let old = Self.files().first(where: { Self.id($0) == id && Self.complete($0) }) else { return nil }
         return Self.read(old).flatMap { String(data: $0, encoding: .utf8) }
+    }
+
+    /// A picture's file: the one kept here, or downloaded and kept.
+    func data(for path: String) async -> Data? {
+        if !Self.has(path) { _ = await Self.save(path) }
+        return try? Data(contentsOf: Self.picture(path))
     }
 
     /// Brings the kept units up to date after the course list changed.

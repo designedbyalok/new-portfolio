@@ -68,10 +68,8 @@ struct CategoryPage: View {
         }
         .scrollIndicators(.hidden)
         .ignoresSafeArea(edges: .top)
+        .colourTop(group.title.titleCased, on: paint, colour: 110, after: 84)
         .background(Theme.background.ignoresSafeArea())
-        .colourHeader(dark: paint.dark)
-        .navigationBarTitleDisplayMode(.inline)
-        .tint(paint.ink)
     }
 
     private func xp(_ quiz: Quiz) -> Int { let l = profile.level(quiz.id); return (l.number - 1) * 100 + l.progress }

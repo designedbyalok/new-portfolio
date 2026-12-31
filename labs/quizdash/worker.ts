@@ -42,6 +42,9 @@ const questionDb = (env: Env) => env.DB ? d1(env.DB) : {
 let shared: QuestionBank | undefined
 const challengeBank = (env: Env) => shared ??= new QuestionBank(questionDb(env), Date.now, undefined, false)
 
+/** The Daily Quiz's questions, kept while this copy of the Worker runs. */
+const dailyDecks = new Map()
+
 /** A Learn unit, from the site's own files. */
 const readUnit = (env: Env, site: URL) => async (id: string) => {
   const response = await env.ASSETS.fetch(new URL(`/content/learn/v1/${id}.json`, site))
@@ -92,21 +95,26 @@ export default {
       if (url.pathname.startsWith('/api/friends')) return routeFriends(req, access.device, new Friends(d1(env.DB), ids.seal, ids.unseal))
       const rankings = new Rankings(d1(env.DB), undefined, ids.seal)
       return url.pathname.startsWith('/api/daily')
-        ? routeDaily(req, access.device, near(req).country, new DailyQuiz(d1(env.DB), challengeBank(env), rankings))
+        ? routeDaily(req, access.device, near(req).country, new DailyQuiz(d1(env.DB), challengeBank(env), rankings, undefined, dailyDecks))
         : routeRankings(req, access.device, near(req), rankings)
     }
     if (url.pathname !== '/ws') return env.ASSETS.fetch(req)
     if (req.headers.get('Upgrade') !== 'websocket') return new Response(null, {status:426})
     // Checked here, before the arena, so rejected sockets cost no Durable Object request.
-    const access = await authorize(req, env.SESSION_SECRET,false,accounts)
+    // Blocks are read here so the arena never waits on the database, and at the same time as the account, so the match opens
+    // sooner. A failure only means blocks are not applied to this match.
+    let blocks: Promise<string[]> | undefined
+    const access = await authorize(req, env.SESSION_SECRET,false,accounts && {active: session => {
+      if (session) blocks = Friends.barred(d1(env.DB), session.device).catch(error => { console.error('Blocks:', error); return [] })
+      return accounts.active(session)
+    }})
     if (!access.ok) return new Response(null, {status:access.status})
     const forward = new Request(req)
     for (const name of [DEVICE_HEADER, PID_HEADER, BARRED_HEADER]) forward.headers.delete(name)
     if (access.device) {
       forward.headers.set(DEVICE_HEADER, access.device)
       forward.headers.set(PID_HEADER, await ids.seal(access.device))
-      // Read here so the arena never waits on the database. A failure only means blocks are not applied to this match.
-      const barred = env.DB ? await Friends.barred(d1(env.DB), access.device).catch(error => { console.error('Blocks:', error); return [] }) : []
+      const barred = await blocks ?? []
       if (barred.length) forward.headers.set(BARRED_HEADER, barred.join(','))
     }
     forward.headers.set(COUNTRY_HEADER, near(req).country ?? '')

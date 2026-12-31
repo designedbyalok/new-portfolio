@@ -6,7 +6,8 @@
 // 3: points for speed with a double last question (points, max), and reactions.
 // 4: friend messages after a match, and pid for each player.
 // 5: parties of 2 to 8 players, and 2v2 teams.
-export const PROTOCOL = 5
+// 6: one clock for everyone in a match (sync, at, until), and answers timed where they are given (pick.ms).
+export const PROTOCOL = 6
 export const MIN_PROTOCOL = 1
 
 // Stable reasons for an exit message. Clients branch on these, not on the text.
@@ -29,6 +30,12 @@ export const RATE = { burst: 12, perSecond: 4, strikes: 40 }
 
 // Per player: the shortest gap between two reactions. Faster ones are dropped.
 export const REACT_MS = 1200
+
+// One clock. A screen starts this much after the slowest player's message should have arrived, and never later than the most.
+export const LAG_SPARE = 30, LAG_MAX = 250
+// How far back an answer may be dated for its trip here. It also keeps a question open that long for answers on their way.
+// Less than a tenth of the shortest clock, so a dishonest app gains a point at most.
+export const TRIP_SPARE = 60, TRIP_MAX = 400
 
 // A party holds up to this many players. With teams it is two against two.
 export const PARTY = 8, TEAM = 2

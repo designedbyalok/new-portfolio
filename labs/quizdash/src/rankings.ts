@@ -126,7 +126,6 @@ export class Rankings {
     const place = await this.place(player, near)
     const base = { scope, period: kind, topic, ends: kind === 'day' ? dayEnds(now) : kind === 'week' ? weekEnds(now) : null, place }
 
-    const mine = (await this.db.first<{ points: number }>('SELECT points FROM scores WHERE period = ? AND topic = ? AND player = ?', period, topic, player))?.points
     const missing = scope === 'city' ? !place.city : scope === 'state' ? !place.region : scope === 'country' && !place.country
     if (missing) return { ...base, rows: [], you: null }
 
@@ -134,10 +133,13 @@ export class Rankings {
     // Few people share a city, so those boards start from the people. The others read the top scores in order.
     const from = scope === 'city' || scope === 'state' || scope === 'friends' ? 'players p CROSS JOIN scores s ON s.player = p.player' : 'scores s CROSS JOIN players p ON p.player = s.player'
     const where = `s.period = ? AND s.topic = ? AND NOT p.hidden${filter}`
-    const top = await this.db.all<PlayerRow & { points: number }>(
-      `SELECT p.player, p.name, p.avatar, p.country, p.region, p.city, s.points FROM ${from} WHERE ${where} ORDER BY s.points DESC LIMIT ${size}`,
-      period, topic, ...args)
-    const blocked = await this.blockedBy(player)
+    const [own, top, blocked] = await Promise.all([
+      this.db.first<{ points: number }>('SELECT points FROM scores WHERE period = ? AND topic = ? AND player = ?', period, topic, player),
+      this.db.all<PlayerRow & { points: number }>(
+        `SELECT p.player, p.name, p.avatar, p.country, p.region, p.city, s.points FROM ${from} WHERE ${where} ORDER BY s.points DESC LIMIT ${size}`,
+        period, topic, ...args),
+      this.blockedBy(player)])
+    const mine = own?.points
     // Equal points share a rank. Someone you blocked keeps theirs, without a name.
     const rows = await Promise.all(top.map(async r => ({
       rank: top.findIndex(x => x.points === r.points) + 1,
@@ -170,10 +172,9 @@ export class Rankings {
 
     const [filter, args] = this.filter(scope, place, player)
     type Best = { topic: string, player: string, name: string, avatar: number, points: number }
-    let best: Best[]
-    if (scope === 'world' || scope === 'country') {
+    const leading = async () => {
       // Steps from topic to topic in the index and reads only the top of each, however many people have played.
-      best = await this.db.all<Best>(`WITH RECURSIVE t(topic) AS (
+      if (scope === 'world' || scope === 'country') return this.db.all<Best>(`WITH RECURSIVE t(topic) AS (
           SELECT MIN(topic) FROM scores WHERE period = ?1
           UNION ALL SELECT (SELECT MIN(topic) FROM scores WHERE period = ?1 AND topic > t.topic) FROM t WHERE t.topic IS NOT NULL)
         SELECT t.topic, p.player, p.name, p.avatar, s.points FROM t
@@ -181,15 +182,16 @@ export class Rankings {
           WHERE s.period = ?1 AND s.topic = t.topic AND NOT p.hidden${filter.replace('?', '?2')} ORDER BY s.points DESC LIMIT 1)
         JOIN scores s ON s.period = ?1 AND s.topic = t.topic AND s.player = p.player
         WHERE t.topic IS NOT NULL AND t.topic != 'all'`, period, ...args)
-    } else {
       // Few people: start from them.
       const seen = new Set<string>()
-      best = (await this.db.all<Best>(`SELECT s.topic, p.player, p.name, p.avatar, s.points FROM players p CROSS JOIN scores s ON s.player = p.player
+      return (await this.db.all<Best>(`SELECT s.topic, p.player, p.name, p.avatar, s.points FROM players p CROSS JOIN scores s ON s.player = p.player
         WHERE s.period = ? AND s.topic != 'all' AND NOT p.hidden${filter} ORDER BY s.points DESC`, period, ...args))
         .filter(r => !seen.has(r.topic) && seen.add(r.topic))
     }
-    const mine = new Map((await this.db.all<{ topic: string, points: number }>('SELECT topic, points FROM scores WHERE player = ? AND period = ?', player, period)).map(r => [r.topic, r.points]))
-    const blocked = await this.blockedBy(player)
+    const [best, own, blocked] = await Promise.all([leading(),
+      this.db.all<{ topic: string, points: number }>('SELECT topic, points FROM scores WHERE player = ? AND period = ?', player, period),
+      this.blockedBy(player)])
+    const mine = new Map(own.map(r => [r.topic, r.points]))
     return { ...base, topics: best.map(r => ({
       topic: r.topic, ...(blocked.has(r.player) ? { name: 'Blocked player', avatar: 0 } : { name: shownName(r.name, r.player), avatar: r.avatar }),
       points: r.points, you: r.player === player, mine: mine.get(r.topic) ?? 0

@@ -99,13 +99,11 @@ struct ProfilePage: View {
         }
         .scrollIndicators(.hidden)
         .ignoresSafeArea(edges: .top)
+        .colourTop(profile.displayName, on: .of("Daily"), colour: 290, after: 356)
         .background(Theme.background.ignoresSafeArea())
-        .colourHeader(dark: false)
-        .navigationBarTitleDisplayMode(.inline)
-        .tint(Color(hex: "#15141a"))
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button("Settings", systemImage: "gearshape") { FX.play(.open); router.go(.settings) }.tint(Color(hex: "#15141a"))
+                Button("Settings", systemImage: "gearshape") { FX.play(.open); router.go(.settings) }.tint(.primary)
             }
         }
         .safeAreaInset(edge: .bottom) {
@@ -362,7 +360,7 @@ struct SettingsPage: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Settings").font(.system(size: 44, weight: .black)).tracking(-1.5).accessibilityAddTraits(.isHeader)
+                BigTitle("Settings")
                 heading("Play as")
                 HStack(spacing: 12) {
                     character(0, "Dash", "Quick off the mark")
@@ -433,10 +431,8 @@ struct SettingsPage: View {
             .frame(maxWidth: 620).frame(maxWidth: .infinity)
         }
         .scrollIndicators(.hidden)
+        .smallTitle("Settings")
         .background(Theme.background.ignoresSafeArea())
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(.hidden, for: .navigationBar)
-        .tint(Color.primary)
         .sheet(isPresented: $naming) { NameSheet() }
         .sheet(isPresented: $signIn) { SignInSheet() }
         .sheet(isPresented: $rules) { RulesSheet() }

@@ -1,4 +1,4 @@
-// The six poses added after the first 60 (061 to 066): the last unit of Name That Pose.
+// The six poses added after the first 60 (061 to 066): unit 7 of Name That Pose.
 // Notes are as in more.js: the floor is y = 0 and up is negative. Photographs in `seen` are for reference only and never published.
 import {side,front,fit} from './build.js'
 const flat=(x,y=-4)=>({ankle:[x,y],toe:[x+10.5,y+.5]})

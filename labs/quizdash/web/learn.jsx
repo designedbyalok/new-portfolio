@@ -2,8 +2,9 @@ import React,{useEffect,useLayoutEffect,useRef,useState} from 'react'
 import {carryOn,current,dueOn,nextInPath,wayInto,PASS} from '../public/learn.js'
 import {dayKey} from '../public/daily.js'
 import {asset} from '../public/lobby.js'
-import {findPath,findStep,findSubject,findUnit} from './lesson.js'
+import {findPath,findStep,findSubject,findUnit,reason} from './lesson.js'
 import topicCourses from '../content/learn/topics.json'
+import medals from '../content/learn/courses.json'
 import {PoseCut} from './pose'
 import {Symbol,Action,Close,Drawing,painted,Scenery,Footing,Theatre} from './ui'
 import {shape,topicArt} from './shapes'
@@ -12,26 +13,30 @@ import {LiveBird,birdFinale} from './live-bird.jsx'
 import {Confetti,Leave,Progress,QuestionStage,Segments} from './match'
 import {Empty} from './home'
 import {CourseMedal} from './awards'
+import {Trick} from './tricks.jsx'
 
 /**
  * How a path looks: its colours (from the palette in shapes.js), its drawing, and one picture for each unit.
+ * `image` is a course with a drawing of its own, in its own folder: public/art/<path>.
  * A drawing or picture is a topic's, or a yoga pose by number (it must be in `cut` in scripts/poses.ts). A path that isn't listed gets the plain look.
  */
 const looks={
-  poses:{family:'Lifestyle',art:'yoga-fitness',units:['007','017','022','033','045','057','063']},
+  poses:{family:'Lifestyle',art:'yoga-fitness',units:['007','017','022','033','045','057','063','070']},
   ai:{family:'Tech',art:'artificial-intelligence',units:['smartphones','odd-one-out','computer-science','math-computing','photography','languages','true-false-myths','cybersecurity']},
   logic:{family:'Gaming',art:'chess',units:['sherlock-holmes','computer-science','odd-one-out','chess','board-games','social-media']},
+  mind:{family:'Science',art:'psychology',units:['psychology','odd-one-out','money','sherlock-holmes','football','tea-coffee']},
   maths:{family:'Science',art:'math-computing',units:['math-computing','brands','money','tea-coffee','football','board-games']},
   money:{family:'Business',art:'money',units:['brands','money','history','currencies','weather','cybersecurity']},
   yoga:{family:'India',art:'yoga-fitness',units:['021','history','012','046','nature','medicine']},
   hatha:{family:'Challenges',art:'030',units:['books','fruits-spices','waterways','013','023','022']},
   texts:{family:'Arts',art:'indian-books',units:['books','indian-books','varanasi','ramayana-mahabharata','021','psychology','026','022']},
   body:{family:'Food',art:'human-body',units:['013','human-body','indian-food','biology','psychology','fruits-spices']},
+  big:{family:'Arts',image:'machine',units:[]},
   health:{family:'Science',art:'medicine',units:['medicine','nature','odd-one-out','030','021','chemistry']}}
 /** A path's own drawing, to stand behind the bird at Home. A figure's head would show above the bird's, so those get the yoga drawing. */
-export const pathBack=id=>{ const {art,family}=looks[id]??{art:'mixed',family:'Mixed'}; return topicArt(/^\d/.test(art)?'yoga-fitness':art,family) }
+export const pathBack=id=>{ const {art='mixed',family}=looks[id]??{family:'Mixed'}; return topicArt(/^\d/.test(art)?'yoga-fitness':art,family) }
 export const pathFamily=id=>looks[id]?.family??'Mixed'
-const PathArt=({id})=>{ const look=looks[id]; return look?/^\d/.test(look.art)?<PoseCut id={look.art}/>:<Drawing className="tileArt" html={topicArt(look.art,look.family)}/>:<Drawing className="tileArt" html={shape('Mixed')}/> }
+const PathArt=({id})=>{ const look=looks[id]; return look?.image?<img className="tileArt" src={asset(`art/${id}/${look.image}.webp`)} alt=""/>:look?/^\d/.test(look.art)?<PoseCut id={look.art}/>:<Drawing className="tileArt" html={topicArt(look.art,look.family)}/>:<Drawing className="tileArt" html={shape('Mixed')}/> }
 const UnitArt=({path,n})=>{ const art=looks[path]?.units[n]; return art?/^\d/.test(art)?<PoseCut id={art}/>:<Drawing className="tileArt" html={topicArt(art,pathFamily(path))}/>:n===0?<PathArt id={path}/>:null }
 /** A unit or a course in the list of challenges. Units are numbered: ai3 is the third in ai. */
 export const LearnPicture=({id,path})=><span className="cover drawn" style={painted(pathFamily(path))}>{id===path?<PathArt id={path}/>:<UnitArt path={path} n={id.slice(path.length)-1}/>}</span>
@@ -87,7 +92,7 @@ export function Learn({learn,progress}) {
       <div className="bento">{index.subjects.map((s,i)=>{
         // One course needs no page in between.
         const many=s.courses.length>1,path=!many&&findPath(index,s.courses[0].id),face=many?'poses':path.id
-        return <Action key={s.id} action={(many?'subject:':'path:')+(many?s.id:path.id)} href={many?subjectURL(s.id):pathURL(path.id)} className={'subjectTile'+(i===0?' wide':i===1?' tall':i%5===0||i===index.subjects.length-1&&i%2===0&&i>3?' long':'')} style={painted(many?'Lifestyle':pathFamily(face))}>
+        return <Action key={s.id} action={(many?'subject:':'path:')+(many?s.id:path.id)} href={many?subjectURL(s.id):pathURL(path.id)} className={'subjectTile'+(i===0?' wide':i===1?' tall':i===index.subjects.length-1&&i%2===0&&i>3?' long':i>3?' half':'')} style={painted(many?'Lifestyle':pathFamily(face))}>
           <b>{s.title}</b><small>{many?plural(s.courses.length,'course'):progressLine(path,progress)}</small>{s.id==='yoga'?<PoseCut id="007"/>:<PathArt id={face}/>}
         </Action>
       })}</div>
@@ -209,7 +214,7 @@ function Scene({s}) {
 }
 
 /** The reason, once a question is answered. It waits for the player: nothing here is timed. */
-function Why({s}) {
+export function Why({s}) {
   const button=useRef(null)
   useEffect(()=>{
     const card=button.current,answer=document.querySelector('.lesson .answers .right,.lesson .verdicts .right')
@@ -219,9 +224,9 @@ function Why({s}) {
     answer.style.scrollMarginBottom=card.offsetHeight+24+'px'
     answer.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})
   },[])
-  const {sources,why}=s.entry,last=!current(s.run)
+  const {sources}=s.entry,last=!current(s.run)
   return <section className={'why '+(s.right?'right':'missed')} ref={button}>
-    <div role="status"><h2><Symbol name={s.right?'CircleCheck':'X'} size={22}/>{s.right?'That’s right':'Not quite'}</h2><p>{why}</p></div>
+    <div role="status"><h2><Symbol name={s.right?'CircleCheck':'X'} size={22}/>{s.right?'That’s right':'Not quite'}</h2><p>{reason(s.entry,s.q,s.mine,s.right)}</p></div>
     {sources.length>0&&<p className="from">{sources.length===1?'Source: ':'Sources: '}{sources.map((x,i)=><React.Fragment key={x.url}>{i>0&&', '}<a href={x.url} target="_blank" rel="noreferrer">{x.name}</a></React.Fragment>)}</p>}
     <Action action="onward" className="pill primary">{last?'See how you did':'Continue'}</Action>
   </section>
@@ -252,7 +257,9 @@ function Honour({id}) {
 }
 
 /** Seven questions from what was just finished, for a friend to answer too. */
-const Dare=({id})=><Action action={'dare:'+id} glyph="Send" className="pill glass">Challenge a friend</Action>
+/** A course still being written has no medal and can't be sent to a friend: only a local preview shows one. */
+const published=id=>medals.some(c=>id.replace(/\d+$/,'')===c.id)
+const Dare=({id})=>published(id)&&<Action action={'dare:'+id} glyph="Send" className="pill glass">Challenge a friend</Action>
 
 /** The last check of a course: its medal, and what the course came to. */
 function Finished({s}) {
@@ -284,6 +291,7 @@ function End({s,index}) {
       <h1 className={good?'won':''}>{kind==='check'?passed?'Passed!':'Not yet':score===of?'Perfect!':good?'Nicely done':'Good try'}</h1>
       <p>{kind==='check'?`${score} of ${of} right${passed?'':`. You need ${PASS} to pass.`}`:kind==='review'?`${score} of ${of} right`:`${score} of ${of} right first time`}</p>
       {kind==='step'&&<div className="ideaCard"><small>The idea</small><p>{s.step.idea}</p></div>}
+      {kind==='step'&&s.step.try&&<div className="ideaCard tryIt"><small>Try it today</small><p>{s.step.try}</p></div>}
       {learned.length>0&&<p className="gained"><Symbol name="Star" size={18} fill/>{learned.length===1?`You’ve learned “${title(learned[0])}”`:`You’ve learned ${learned.length} ideas`}</p>}
       {kind==='step'?<p className="fine">{missed.length?'You’ll get a question on this again tomorrow.':'You’ll get a question on this again in a week.'}</p>
         :missed.length>0&&<div className="ideaCard goOver"><small>{kind==='check'?'Worth going over':'Back again tomorrow'}</small><ul>{missed.map(id=><li key={id}><Action action={'lesson:'+id} className="">{title(id)}<Symbol name="ChevronRight" size={18}/></Action></li>)}</ul></div>}
@@ -294,9 +302,9 @@ function End({s,index}) {
 }
 
 export function Lesson({lesson:s,learn,submit}) {
-  return <div className={'arena '+(['ask','why'].includes(s.stage)?'play':s.stage==='end'?'end':'waiting')}>{s.stage!=='end'&&<Scenery/>}
+  return <div className={'arena '+(['ask','why','trick'].includes(s.stage)?'play':s.stage==='end'?'end':'waiting')}>{s.stage!=='end'&&<Scenery/>}
     {s.stage==='loading'?<><Leave action="leave"/><main className="waiting" tabIndex="-1"><span className="spinner"/><h1>Getting your questions…</h1></main></>
     :s.stage==='failed'?<><Leave action="leave"/><main className="waiting" tabIndex="-1"><h1>Those questions didn’t load</h1><p role="alert">Check your connection, then try again.</p><div className="stack"><Action action="retryLesson" className="pill primary">Try again</Action></div></main></>
-    :s.stage==='scene'?<Scene s={s}/>:s.stage==='end'?s.course?<Finished s={s}/>:<End s={s} index={learn.index}/>:<Playing s={s} index={learn.index} submit={submit}/>}
+    :s.stage==='scene'?<Scene s={s}/>:s.stage==='trick'?<Trick key={s.step.id} s={s}/>:s.stage==='end'?s.course&&published(s.course.id)?<Finished s={s}/>:<End s={s} index={learn.index}/>:<Playing s={s} index={learn.index} submit={submit}/>}
   </div>
 }

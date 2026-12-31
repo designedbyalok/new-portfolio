@@ -5,7 +5,7 @@ import type { Bank } from './question-bank'
 import { Recall } from './recall'
 import { characters, pack, recolor, tidy, unpack } from '../public/looks.js'
 import { reactions } from '../public/reactions.js'
-import { PROTOCOL, MIN_PROTOCOL, AVATARS, REACT_MS, PARTY, TEAM, PARTY_AWAY_MS, type ExitKind } from './protocol'
+import { PROTOCOL, MIN_PROTOCOL, AVATARS, REACT_MS, PARTY, TEAM, PARTY_AWAY_MS, LAG_SPARE, LAG_MAX, TRIP_SPARE, TRIP_MAX, type ExitKind } from './protocol'
 import { limiter } from './session'
 
 type Send = (msg: unknown) => void
@@ -22,6 +22,8 @@ export interface Client {
   player?: Player
   close?: () => void
   limit?: ReturnType<typeof limiter>
+  /** How long a message there and back takes, once the client has asked for the time. */
+  rtt?: number
   /** A create waiting for topics to load, or a socket that closed meanwhile. */
   pending?: boolean
   gone?: boolean
@@ -66,8 +68,8 @@ interface Room {
   mode: 'random' | 'private' | 'bot' | 'party' | 'solo'
   /** Solo only: see Solo below. */
   solo?: Solo
-  /** When the open question was asked. */
-  asked?: number
+  /** When everyone's screen shows the current phase. */
+  at?: number
   /** Parties only. */
   teams?: boolean
   seats?: number
@@ -180,14 +182,28 @@ export class Arena {
     }
   }
 
+  /**
+   * Starts a phase at one moment for everyone, just after the slowest player should have heard of it.
+   * Nobody waits when there is nobody to keep in step with.
+   */
+  private begin(room: Room, phase: Room['phase'], ms: number) {
+    const trips = room.players.flatMap(p => p.client ?? []), known = trips.flatMap(c => c.rtt ?? [])
+    const lag = trips.length > 1 && known.length ? Math.min(LAG_MAX, Math.ceil(Math.max(...known) / 2) + LAG_SPARE) : 0
+    room.phase = phase
+    room.at = this.now() + lag
+    room.until = room.at + ms
+  }
+
+  /** How long an answer from this player may have been on its way. */
+  private trip(client?: Client) { return client?.rtt === undefined ? 0 : Math.min(TRIP_MAX, client.rtt + TRIP_SPARE) }
+
   private play(room: Room, questions: Dealt[]) {
     room.id = crypto.randomUUID()
     room.rounds = questions.map(q => ({ ...q, picks: room.players.map(() => null), winner: -1 }))
     for (const q of room.rounds) { room.seen.add(questionId(q)); room.seen.add(questionHash(q)) }
     for (const { client } of room.players) this.recall.add(client?.device, room.rounds.map(questionHash))
     room.turn = 0
-    room.phase = 'ready'
-    room.until = this.now() + 3200
+    this.begin(room, 'ready', 3200)
     for (const p of room.players) {
       p.again = false
       p.score = 0
@@ -207,6 +223,7 @@ export class Arena {
     players.forEach((p, me) => p.client?.send({
       type: 'state', v: PROTOCOL, id, phase, mode, size, topic, turn, players: summary, me,
       code: room.code, token: p.token, left: until - this.now(),
+      ...(phase !== 'waiting' && { at: room.at, until }),
       locked: visible ? q.picks.map(Boolean) : [],
       preload: phase==='ready' ? (room.solo ? Object.values(room.solo.pool).flat() : room.rounds).flatMap(q=>q.image ? [q.image] : []).sort() : undefined,
       choice: visible ? q.picks[me]?.choice : undefined,
@@ -274,6 +291,11 @@ export class Arena {
 
   private handle(client: Client, msg: any) {
     const fail = (kind: ExitKind, reason: string) => client.send({type:'exit', kind, reason, v:PROTOCOL})
+    if (msg.action === 'sync') {
+      if (!Number.isFinite(msg.t)) return
+      if (Number.isFinite(msg.rtt) && msg.rtt >= 0) client.rtt = msg.rtt
+      return client.send({ type: 'sync', t: msg.t, now: this.now() })
+    }
     if (client.pending) return
     // The web client ships with the server and sends no version. Apps must send v.
     if (msg.v !== undefined && !(Number.isInteger(msg.v) && msg.v >= MIN_PROTOCOL))
@@ -390,9 +412,11 @@ export class Arena {
       if (other?.client && other.v >= 4 && player.pid && !barred(client, other.client)) other.client.send({ type: 'friend', v: PROTOCOL, id: room.id })
       return
     }
-    if (msg.action === 'pick' && room.phase === 'play' && msg.turn === room.turn && this.now() < room.until) {
-      const q = room.rounds[room.turn]
-      const pick = readPick(q, msg, room.solo ? this.now() - room.asked! : clockOf(q) - (room.until - this.now()))
+    if (msg.action === 'pick' && room.phase === 'play' && msg.turn === room.turn) {
+      const q = room.rounds[room.turn], trip = this.trip(client), arrived = Math.max(0, this.now() - room.at!)
+      // Timed when it was given, not when it got here, within what the trip can explain.
+      const time = trip && Number.isFinite(msg.ms) ? Math.round(Math.min(arrived, Math.max(0, msg.ms, arrived - trip))) : arrived
+      const pick = time < room.until - room.at! ? readPick(q, msg, time) : null
       if (pick) this.pick(room, room.players.indexOf(player), pick)
     }
   }
@@ -547,7 +571,8 @@ export class Arena {
       if (q.winner >= 0) room.players[q.winner].score++
     }
     if (room.solo) soloStep(room.solo, isCorrect(q, q.picks[0]))
-    room.phase = 'reveal'
+    this.begin(room, 'reveal', 2200)
+    // The wait for the slowest player comes out of this pause, so a match takes no longer.
     room.until = this.now() + 2200
     this.update(room)
     if (room.mode === 'bot' && Math.random() < 0.3 && q.picks[0]) {
@@ -573,13 +598,14 @@ export class Arena {
         this.pick(room, 1, botPick(q, clockOf(q) - (room.until - now)))
       }
       if (now < room.until || room.loading) continue
+      // An answer given in the last moment may still be on its way.
+      if (room.phase === 'play' && now < room.until + Math.max(0, ...room.players.map((p, i) => room.rounds[room.turn].picks[i] ? 0 : this.trip(p.client)))) continue
       if (room.phase === 'waiting' || room.phase === 'end') {
         this.drop(room,'expired','Room expired.')
       } else if (room.phase === 'play') {
         this.reveal(room)
       } else if (room.phase === 'reveal' && room.turn === room.size - 1) {
-        room.phase = 'end'
-        room.until = now + 300000
+        this.begin(room, 'end', 300000)
         this.update(room)
         this.report(room)
         if (room.mode === 'bot') this.react(room, 1, 'played')
@@ -592,11 +618,9 @@ export class Arena {
           }
           room.turn++
         }
-        room.phase = 'play'
         const clock = clockOf(room.rounds[room.turn])
-        room.asked = now
-        room.until = now + (room.solo?.timed === false ? UNTIMED_MS : clock)
-        room.botAt = room.mode === 'bot' ? now + clock * (.19 + Math.random() * .37) : Infinity
+        this.begin(room, 'play', room.solo?.timed === false ? UNTIMED_MS : clock)
+        room.botAt = room.mode === 'bot' ? room.at! + clock * (.19 + Math.random() * .37) : Infinity
         this.update(room)
       }
     }

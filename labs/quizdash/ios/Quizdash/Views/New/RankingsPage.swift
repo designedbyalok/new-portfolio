@@ -48,10 +48,13 @@ struct RankingsPage: View {
         }
     }
 
+    /// The coloured part's height, which changes with the podium.
+    @State private var tall: CGFloat = 600
+
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
-                header
+                header.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { tall = $0 }
                 VStack(alignment: .leading, spacing: 4) { content }
                     .padding(.horizontal, Theme.gutter).padding(.top, 12).padding(.bottom, 24)
                     .frame(maxWidth: 760).frame(maxWidth: .infinity)
@@ -59,10 +62,8 @@ struct RankingsPage: View {
         }
         .scrollIndicators(.hidden)
         .ignoresSafeArea(edges: .top)
+        .colourTop("Rankings", on: paint, colour: max(0, tall - 100))
         .background(Theme.background.ignoresSafeArea())
-        .colourHeader(dark: paint.dark)
-        .navigationBarTitleDisplayMode(.inline)
-        .tint(paint.ink)
         .safeAreaInset(edge: .bottom) { if !blocked, board != nil || leaders != nil { standing } }
         .refreshable { await load() }
         .task(id: Query(scope: scope, period: period, topic: topic, byTopic: byTopic, place: place?.confirmed == true ? place?.place : nil, hidden: place?.hidden)) { await load() }

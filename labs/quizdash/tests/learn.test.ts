@@ -1,7 +1,7 @@
 import {test,expect} from 'bun:test'
 import {existsSync} from 'node:fs'
 import {readdir} from 'node:fs/promises'
-import {build,buildUnit,check,convert,drawings,group,source,PLAY,type LearnUnit,type RawPath} from '../scripts/learn'
+import {art,build,buildUnit,check,convert,drawings,group,source,PLAY,type LearnUnit,type RawPath} from '../scripts/learn'
 import {deal,isCorrect,normalize} from '../src/questions'
 
 const {paths,visible,subjects}=await source(),drawn=await drawings()
@@ -14,7 +14,7 @@ test('the whole library passes, hidden paths included',()=>{
 })
 
 test('published files match the library, with nothing left over from hidden paths',async()=>{
-  const files=build(paths,visible,drawn,subjects)
+  const files=build(paths,visible,drawn,subjects,await art(paths))
   expect((await readdir(folder)).sort()).toEqual(Object.keys(files).sort())
   for(const [name,body] of Object.entries(files)) expect(await Bun.file(folder+name).text()).toBe(body)
   expect(new Set(units(files).map(u=>u.path))).toEqual(new Set(visible))
