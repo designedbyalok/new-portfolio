@@ -1,0 +1,36 @@
+[
+  {
+    "kind": "choice",
+    "prompt": "When did Pluribus premiere its first two episodes?",
+    "options": [
+      "November 7, 2025",
+      "January 15, 2025",
+      "May 2, 2025",
+      "March 10, 2026"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "exact premiere date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "On what date did the season one finale air?",
+    "options": [
+      "December 26, 2025",
+      "December 5, 2025",
+      "January 9, 2026",
+      "November 28, 2025"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "finale was moved up to December 24, 2025; also a date lookup"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Pluribus was created by Vince Gilligan and set in Chicago.",
+    "answer": false,
+    "level": "easy",
+    "why": "repeat",
+    "note": "setting already asked in 5604"
+  }
+]

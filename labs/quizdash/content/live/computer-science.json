@@ -21,19 +21,19 @@
   "questions": [
     {
       "kind": "truefalse",
-      "prompt": "The logo for Snapchat is a Bell.",
+      "prompt": "The Snapchat logo is a bell.",
       "answer": false,
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "The programming language \"Python\" is based off a modified version of \"JavaScript\".",
+      "prompt": "The programming language Python is based on a modified version of JavaScript.",
       "answer": false,
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What is the code name for the mobile operating system Android 7.0?",
+      "prompt": "What is the code name of Android 7.0?",
       "options": [
         "Nougat",
         "Ice Cream Sandwich",
@@ -44,7 +44,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the domain name for the country Tuvalu?",
+      "prompt": "What is the internet country code for Tuvalu?",
       "options": [
         ".tv",
         ".tu",
@@ -55,18 +55,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "What language does Node.js use?",
+      "prompt": "Which programming language does Node.js run?",
       "options": [
         "JavaScript",
         "Java",
-        "Java Source",
-        "Joomla Source Code"
+        "Ruby",
+        "PHP"
       ],
       "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "The Windows 7 operating system has six main editions.",
+      "prompt": "Windows 7 was released in six main editions.",
       "answer": true,
       "level": "hard"
     },
@@ -82,14 +82,8 @@
       "level": "easy"
     },
     {
-      "kind": "truefalse",
-      "prompt": "Time on Computers is measured via the EPOX System.",
-      "answer": false,
-      "level": "medium"
-    },
-    {
       "kind": "choice",
-      "prompt": "What programming language was GitHub written in?",
+      "prompt": "Which programming language was GitHub originally written in?",
       "options": [
         "Ruby",
         "JavaScript",
@@ -100,7 +94,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "How fast is USB 3.1 Gen 2 theoretically?",
+      "prompt": "What is the top theoretical speed of USB 3.1 Gen 2?",
       "options": [
         "10 Gb/s",
         "5 Gb/s",
@@ -111,7 +105,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Laserjet and inkjet printers are both examples of what type of printer?",
+      "prompt": "Laser and inkjet printers are both examples of what type of printer?",
       "options": [
         "Non-impact printer",
         "Impact printer",
@@ -133,40 +127,40 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of the following is a personal computer made by the Japanese company Fujitsu?",
+      "prompt": "Which of these personal computers was made by the Japanese company Fujitsu?",
       "options": [
         "FM-7",
         "PC-9801",
-        "Xmillennium",
-        "MSX"
+        "PC-8801",
+        "MZ-80K"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "The teapot often seen in many 3D modeling applications is called what?",
+      "prompt": "What is the teapot often used as a test model in 3D graphics called?",
       "options": [
-        "Utah Teapot",
-        "Pixar Teapot",
-        "3D Teapot",
-        "Tennessee Teapot"
+        "Utah teapot",
+        "Pixar teapot",
+        "Stanford teapot",
+        "Tennessee teapot"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "On which computer hardware device is the BIOS chip located?",
+      "prompt": "On which part of a computer is the BIOS chip found?",
       "options": [
         "Motherboard",
-        "Hard Disk Drive",
-        "Central Processing Unit",
-        "Graphics Processing Unit"
+        "Hard disk drive",
+        "Central processing unit",
+        "Graphics card"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What is the name of the default theme that is installed with Windows XP?",
+      "prompt": "What is the default visual theme of Windows XP called?",
       "options": [
         "Luna",
         "Neptune",
@@ -177,7 +171,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which internet company began life as an online bookstore called 'Cadabra'?",
+      "prompt": "Which internet company was first registered under the name \"Cadabra\"?",
       "options": [
         "Amazon",
         "eBay",
@@ -188,7 +182,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What did the name of the Tor Anonymity Network orignially stand for?",
+      "prompt": "What did the name of the Tor anonymity network originally stand for?",
       "options": [
         "The Onion Router",
         "The Only Router",
@@ -210,18 +204,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "On which day did the World Wide Web go online?",
-      "options": [
-        "December 20, 1990",
-        "December 17, 1996",
-        "November 12, 1990",
-        "November 24, 1995"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What does the 'S' in the RSA encryption algorithm stand for?",
+      "prompt": "What does the \"S\" in the RSA encryption algorithm stand for?",
       "options": [
         "Shamir",
         "Secure",
@@ -232,7 +215,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What does AD stand for in relation to Windows Operating Systems?",
+      "prompt": "On Windows networks, what does AD stand for?",
       "options": [
         "Active Directory",
         "Alternative Drive",
@@ -243,18 +226,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which programming language was developed by Sun Microsystems in 1995?",
+      "prompt": "Which programming language did Sun Microsystems release in 1995?",
       "options": [
         "Java",
         "Python",
-        "Solaris OS",
+        "Perl",
         "C++"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What five letter word is the motto of the IBM Computer company?",
+      "prompt": "Which five-letter word is the famous motto of IBM?",
       "options": [
         "Think",
         "Click",
@@ -265,18 +248,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "What was the name given to Android 4.3?",
+      "prompt": "What is the code name of Android 4.3?",
       "options": [
         "Jelly Bean",
         "Lollipop",
-        "Nutella",
+        "Oreo",
         "Froyo"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "In CSS, which of these values CANNOT be used with the \"position\" property?",
+      "prompt": "In CSS, which of these values cannot be used with the \"position\" property?",
       "options": [
         "center",
         "static",
@@ -287,18 +270,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is known as \"the brain\" of the Computer?",
+      "prompt": "Which part is known as the \"brain\" of a computer?",
       "options": [
-        "Central Processing Unit",
+        "Central processing unit",
         "Motherboard",
-        "Graphics Processing Unit",
+        "Hard drive",
         "Keyboard"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What is the number of keys on a standard Windows Keyboard?",
+      "prompt": "How many keys are on a standard full-size US Windows keyboard?",
       "options": [
         "104",
         "64",
@@ -309,12 +292,12 @@
     },
     {
       "kind": "choice",
-      "prompt": "The name of technology company HP stands for what?",
+      "prompt": "What does the name of the technology company HP stand for?",
       "options": [
         "Hewlett-Packard",
-        "Howard Packmann",
-        "Husker-Pollosk",
-        "Hellman-Pohl"
+        "Harris-Parker",
+        "Hughes-Palmer",
+        "Hamilton-Price"
       ],
       "level": "easy"
     },
@@ -331,18 +314,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "When did the online streaming service \"Mixer\" launch?",
-      "options": [
-        "2016",
-        "2013",
-        "2009",
-        "2011"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What is the main CPU is the Sega Mega Drive / Sega Genesis?",
+      "prompt": "What is the main CPU in the Sega Mega Drive, also known as the Sega Genesis?",
       "options": [
         "Motorola 68000",
         "Zilog Z80",
@@ -353,7 +325,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "In computing terms, typically what does CLI stand for?",
+      "prompt": "In computing, what does CLI usually stand for?",
       "options": [
         "Command Line Interface",
         "Common Language Input",
@@ -364,18 +336,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "When was the programming language \"C#\" released?",
-      "options": [
-        "2000",
-        "1998",
-        "1999",
-        "2001"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Nvidia's headquarters are based in which Silicon Valley city?",
+      "prompt": "In which Silicon Valley city is Nvidia based?",
       "options": [
         "Santa Clara",
         "Palo Alto",
@@ -386,18 +347,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "How many cores does the Intel i7-6950X have?",
-      "options": [
-        "10",
-        "12",
-        "8",
-        "4"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "In \"Hexadecimal\", what color would be displayed from the color code? \"#00FF00\"?",
+      "prompt": "Which color does the hex code #00FF00 display?",
       "options": [
         "Green",
         "Red",
@@ -408,7 +358,7 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "In most programming languages, the operator ++ is equivalent to the statement \"+= 1\".",
+      "prompt": "In the C programming language, the ++ operator adds 1 to a variable.",
       "answer": true,
       "level": "easy"
     },
@@ -420,18 +370,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the most preferred image format used for logos in the Wikimedia database?",
+      "prompt": "Which image format does Wikipedia prefer for logos, because it scales without blurring?",
       "options": [
-        ".svg",
-        ".png",
-        ".jpeg",
-        ".gif"
+        "SVG",
+        "PNG",
+        "JPEG",
+        "GIF"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "If you were to code software in this language you'd only be able to type 0's and 1's.",
+      "prompt": "Which kind of code is written using only 0s and 1s?",
       "options": [
         "Binary",
         "JavaScript",
@@ -442,18 +392,18 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "\"HTML\" stands for Hypertext Markup Language.",
+      "prompt": "HTML stands for HyperText Markup Language.",
       "answer": true,
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "The C programming language was created by this American computer scientist.",
+      "prompt": "Who created the C programming language?",
       "options": [
         "Dennis Ritchie",
-        "Tim Berners Lee",
-        "al-Khwārizmī",
-        "Willis Ware"
+        "Tim Berners-Lee",
+        "Bjarne Stroustrup",
+        "Guido van Rossum"
       ],
       "level": "easy"
     },
@@ -470,7 +420,7 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "The NVidia GTX 1080 gets its name because it can only render at a 1920x1080 screen resolution.",
+      "prompt": "The Nvidia GTX 1080 gets its name because it can only render at a 1920x1080 screen resolution.",
       "answer": false,
       "level": "easy"
     },
@@ -482,11 +432,11 @@
     },
     {
       "kind": "choice",
-      "prompt": "When Gmail first launched, how much storage did it provide for your email?",
+      "prompt": "When Gmail launched in 2004, how much storage did it give each user?",
       "options": [
-        "1GB",
-        "512MB",
-        "5GB",
+        "1 GB",
+        "512 MB",
+        "5 GB",
         "Unlimited"
       ],
       "level": "medium"
@@ -499,18 +449,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "In any programming language, what is the most common way to iterate through an array?",
+      "prompt": "In programming, which of these is commonly used to go through every item in an array?",
       "options": [
-        "'For' loops",
-        "'If' Statements",
-        "'Do-while' loops",
-        "'While' loops"
+        "A for loop",
+        "An if statement",
+        "A return statement",
+        "A comment"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which company was established on April 1st, 1976 by Steve Jobs, Steve Wozniak and Ronald Wayne?",
+      "prompt": "Which company did Steve Jobs, Steve Wozniak and Ronald Wayne found in 1976?",
       "options": [
         "Apple",
         "Microsoft",
@@ -521,15 +471,15 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "The Windows ME operating system was released in the year 2000.",
+      "prompt": "Windows Me was released in the year 2000.",
       "answer": true,
       "level": "medium"
     },
     {
       "kind": "truefalse",
-      "prompt": "The Python programming language gets its name from the British comedy group \"Monty Python.\"",
+      "prompt": "The Python programming language gets its name from the British comedy group Monty Python.",
       "answer": true,
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
@@ -544,20 +494,20 @@
     },
     {
       "kind": "choice",
-      "prompt": "This mobile OS held the largest market share in 2012.",
+      "prompt": "Which smartphone operating system had the largest market share in 2012?",
       "options": [
         "Android",
         "iOS",
         "BlackBerry",
         "Symbian"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "The numbering system with a radix of 16 is more commonly referred to as",
+      "prompt": "What is the base-16 number system called?",
       "options": [
-        "Hexidecimal",
+        "Hexadecimal",
         "Binary",
         "Duodecimal",
         "Octal"
@@ -578,36 +528,36 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "JavaScript derives from a later version of Java",
+      "prompt": "JavaScript is a later version of Java.",
       "answer": false,
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "According to the International System of Units, how many bytes are in a kilobyte of RAM?",
+      "prompt": "Using the metric (SI) meaning of \"kilo\", how many bytes are in a kilobyte?",
       "options": [
-        "1000",
+        "1,000",
         "512",
-        "1024",
+        "1,024",
         "500"
       ],
       "level": "medium"
     },
     {
       "kind": "truefalse",
-      "prompt": "The first dual-core CPU was the Intel Pentium D.",
+      "prompt": "The first dual-core processor was the Intel Pentium D.",
       "answer": false,
       "level": "hard"
     },
     {
       "kind": "truefalse",
-      "prompt": "The common software-programming acronym \"I18N\" comes from the term \"Interlocalization\".",
+      "prompt": "The software term \"i18n\" is short for \"interlocalization\".",
       "answer": false,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which operating system was released first?",
+      "prompt": "Which of these operating systems was released first?",
       "options": [
         "Mac OS",
         "Windows",
@@ -618,70 +568,70 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "The very first recorded computer \"bug\" was a moth found inside a Harvard Mark II computer.",
+      "prompt": "A famous early computer \"bug\" was a real moth found inside the Harvard Mark II computer.",
       "answer": true,
       "level": "medium"
     },
     {
       "kind": "truefalse",
-      "prompt": "The last Windows operating system to be based on the Windows 9x kernel was Windows 98.",
+      "prompt": "Windows 98 was the last version of Windows based on the Windows 9x kernel.",
       "answer": false,
-      "level": "hard"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What does the term MIME stand for, in regards to computing?",
+      "prompt": "In computing, what does MIME stand for?",
       "options": [
         "Multipurpose Internet Mail Extensions",
-        "Mail Internet Mail Exchange",
-        "Multipurpose Interleave Mail Exchange",
-        "Mail Interleave Method Exchange"
+        "Managed Internet Message Exchange",
+        "Multiple Inbox Mail Encoding",
+        "Modular Interface for Mail Exchange"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Unix Time is defined as the number of seconds that have elapsed since when?",
+      "prompt": "Unix time counts the number of seconds since when?",
       "options": [
         "Midnight, January 1, 1970",
         "Midnight, July 4, 1976",
-        "Midnight on the creator of Unix's birthday",
-        "Midnight, July 4, 1980"
+        "Midnight, January 1, 1900",
+        "Midnight, January 1, 2000"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Generally, which component of a computer draws the most power?",
+      "prompt": "In a typical gaming PC, which component draws the most power?",
       "options": [
-        "Video Card",
-        "Hard Drive",
+        "Graphics card",
+        "Hard drive",
         "Processor",
-        "Power Supply"
+        "Memory"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "A Boolean value of \"0\" represents which of these words?",
+      "prompt": "In the C programming language, the number 0 counts as true.",
       "answer": false,
       "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "The 'Raspberry Pi' series of single-board computers were created in the United States.",
+      "prompt": "The Raspberry Pi series of single-board computers was created in the United States.",
       "answer": false,
       "level": "medium"
     },
     {
       "kind": "truefalse",
-      "prompt": "AMD created the first consumer 64-bit processor.",
+      "prompt": "AMD released a 64-bit x86 processor before Intel did.",
       "answer": true,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "In programming, what do you call functions with the same name but different implementations?",
+      "prompt": "In programming, what is it called when functions share a name but take different parameters?",
       "options": [
         "Overloading",
         "Overriding",
@@ -692,7 +642,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Whistler was the codename of this Microsoft Operating System.",
+      "prompt": "Whistler was the code name of which Microsoft operating system?",
       "options": [
         "Windows XP",
         "Windows 2000",
@@ -702,25 +652,19 @@
       "level": "medium"
     },
     {
-      "kind": "truefalse",
-      "prompt": "The first computer bug was formed by faulty wires.",
-      "answer": false,
-      "level": "medium"
-    },
-    {
       "kind": "choice",
-      "prompt": "What does \"LCD\" stand for?",
+      "prompt": "What does LCD stand for?",
       "options": [
         "Liquid Crystal Display",
-        "Language Control Design",
-        "Last Common Difference",
-        "Long Continuous Design"
+        "Light Color Display",
+        "Linear Color Diode",
+        "Low Current Device"
       ],
       "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "\"Windows NT\" is a monolithic kernel.",
+      "prompt": "Windows NT was designed with a purely monolithic kernel.",
       "answer": false,
       "level": "hard"
     },
@@ -732,24 +676,24 @@
     },
     {
       "kind": "choice",
-      "prompt": "What does RAID stand for?",
+      "prompt": "In data storage, what does RAID stand for?",
       "options": [
         "Redundant Array of Independent Disks",
         "Rapid Access for Indexed Devices",
-        "Range of Applications with Identical Designs",
-        "Randomized Abstract Identification Description"
+        "Remote Archive of Internal Data",
+        "Random Allocation of Identical Drives"
       ],
       "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "FLAC stands for \"Free Lossless Audio Condenser\"'",
+      "prompt": "FLAC stands for \"Free Lossless Audio Condenser\".",
       "answer": false,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "How many bits make up the significand portion of a single precision floating point number?",
+      "prompt": "How many bits store the fraction part of a single-precision floating-point number?",
       "options": [
         "23",
         "8",
@@ -760,7 +704,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "While Apple was formed in California, in which western state was Microsoft founded?",
+      "prompt": "Apple was founded in California. In which western state was Microsoft founded?",
       "options": [
         "New Mexico",
         "Washington",
@@ -771,7 +715,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which coding language was the #1 programming language in terms of usage on GitHub in 2015?",
+      "prompt": "Which was the most used programming language on GitHub in 2015?",
       "options": [
         "JavaScript",
         "C#",
@@ -782,10 +726,10 @@
     },
     {
       "kind": "choice",
-      "prompt": "What was Bitcoin's block size limit in 2010?",
+      "prompt": "What block size limit was set for Bitcoin in 2010?",
       "options": [
         "1 MB",
-        "1GB",
+        "1 GB",
         "1 KB",
         "1 TB"
       ],
@@ -793,46 +737,46 @@
     },
     {
       "kind": "choice",
-      "prompt": "What was the first Android version specifically optimized for tablets?",
+      "prompt": "Which was the first Android version designed specifically for tablets?",
       "options": [
         "Honeycomb",
         "Eclair",
         "Froyo",
-        "Marshmellow"
+        "Marshmallow"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What does the term GPU stand for?",
+      "prompt": "What does GPU stand for?",
       "options": [
         "Graphics Processing Unit",
-        "Gaming Processor Unit",
-        "Graphite Producing Unit",
-        "Graphical Proprietary Unit"
+        "General Power Unit",
+        "Gaming Performance Unit",
+        "Graphical Program Utility"
       ],
       "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "Android versions are named in alphabetical order.",
+      "prompt": "From Cupcake to Pie, Android's dessert code names ran in alphabetical order.",
       "answer": true,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What was the first commerically available computer processor?",
+      "prompt": "What was the first commercially available microprocessor?",
       "options": [
         "Intel 4004",
         "Intel 486SX",
-        "TMS 1000",
-        "AMD AM386"
+        "Zilog Z80",
+        "AMD Am386"
       ],
       "level": "medium"
     },
     {
       "kind": "truefalse",
-      "prompt": "The HTML5 standard was published in 2014.",
+      "prompt": "The W3C published HTML5 as a finished standard in 2014.",
       "answer": true,
       "level": "medium"
     },
@@ -841,9 +785,9 @@
       "prompt": "What does CPU stand for?",
       "options": [
         "Central Processing Unit",
-        "Central Process Unit",
         "Computer Personal Unit",
-        "Central Processor Unit"
+        "Core Program Utility",
+        "Central Power Unit"
       ],
       "level": "easy"
     },
@@ -852,20 +796,20 @@
       "prompt": "What does GHz stand for?",
       "options": [
         "Gigahertz",
-        "Gigahotz",
-        "Gigahetz",
-        "Gigahatz"
+        "Gigabytes",
+        "Gigahours",
+        "Gigawatts"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which of the following physical typologies are used with Ethernet Networks?",
+      "prompt": "Which physical layout, or topology, do most modern Ethernet networks use?",
       "options": [
         "Star",
         "Ring",
-        "Mesh",
-        "Hex"
+        "Bus",
+        "Mesh"
       ],
       "level": "medium"
     },
@@ -877,18 +821,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "What was the name of the security vulnerability found in Bash in 2014?",
+      "prompt": "What was the security flaw found in the Bash shell in 2014 called?",
       "options": [
         "Shellshock",
         "Heartbleed",
-        "Bashbug",
+        "Spectre",
         "Stagefright"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "How many Hz does the video standard PAL support?",
+      "prompt": "What refresh rate, in hertz, does the PAL television standard use?",
       "options": [
         "50",
         "59",
@@ -899,7 +843,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "America Online (AOL) started out as which of these online service providers?",
+      "prompt": "America Online (AOL) grew out of which earlier online service?",
       "options": [
         "Quantum Link",
         "CompuServe",
@@ -910,7 +854,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Who is the founder of Palantir?",
+      "prompt": "Who co-founded the data analysis company Palantir?",
       "options": [
         "Peter Thiel",
         "Mark Zuckerberg",
@@ -921,18 +865,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "The Harvard architecture for micro-controllers added which additional bus?",
+      "prompt": "In the Harvard computer architecture, what has its own bus separate from data?",
       "options": [
-        "Instruction",
-        "Address",
-        "Data",
-        "Control"
+        "Instructions",
+        "Graphics",
+        "Sound",
+        "Power"
       ],
-      "level": "hard"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which of these names was an actual codename for a cancelled Microsoft project?",
+      "prompt": "Which of these was the code name of a cancelled version of Windows?",
       "options": [
         "Neptune",
         "Enceladus",
@@ -943,29 +887,18 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "The T-Mobile Sidekick smartphone is a re-branded version of the Danger Hiptop.",
+      "prompt": "The T-Mobile Sidekick was a rebranded version of the Danger Hiptop.",
       "answer": true,
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "Who invented the \"Spanning Tree Protocol\"?",
+      "prompt": "Who invented the Spanning Tree Protocol?",
       "options": [
         "Radia Perlman",
         "Paul Vixie",
         "Vint Cerf",
-        "Michael Roberts"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What was the first company to use the term \"Golden Master\"?",
-      "options": [
-        "Apple",
-        "IBM",
-        "Microsoft",
-        "Google"
+        "Bob Metcalfe"
       ],
       "level": "hard"
     },
@@ -982,7 +915,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the name given to layer 4 of the Open Systems Interconnection (ISO) model?",
+      "prompt": "What is layer 4 of the OSI networking model called?",
       "options": [
         "Transport",
         "Session",
@@ -993,37 +926,37 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which RAID array type is associated with data mirroring?",
+      "prompt": "Which RAID level simply mirrors data across disks?",
       "options": [
         "RAID 1",
         "RAID 0",
-        "RAID 10",
+        "RAID 6",
         "RAID 5"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "The acronym \"RIP\" stands for which of these?",
+      "prompt": "In networking, what does RIP stand for?",
       "options": [
         "Routing Information Protocol",
-        "Runtime Instance Processes",
-        "Regular Interval Processes",
+        "Remote Interface Protocol",
+        "Regular Interval Ping",
         "Routine Inspection Protocol"
       ],
       "level": "medium"
     },
     {
       "kind": "truefalse",
-      "prompt": "The IBM PC used an Intel 8008 microprocessor clocked at 4.77 MHz and 8 kilobytes of memory.",
+      "prompt": "The original IBM PC used an Intel 8008 microprocessor.",
       "answer": false,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Dutch computer scientist Mark Overmars is known for creating which game development engine?",
+      "prompt": "Dutch computer scientist Mark Overmars created which game development engine?",
       "options": [
-        "Game Maker",
+        "GameMaker",
         "Stencyl",
         "Construct",
         "Torque 2D"
@@ -1038,12 +971,12 @@
     },
     {
       "kind": "choice",
-      "prompt": "What does the International System of Quantities refer 1024 bytes as?",
+      "prompt": "Under the international standard for binary units, what is 1,024 bytes called?",
       "options": [
         "Kibibyte",
-        "Kylobyte",
         "Kilobyte",
-        "Kelobyte"
+        "Mebibyte",
+        "Megabyte"
       ],
       "level": "medium"
     },
@@ -1059,25 +992,14 @@
       "level": "medium"
     },
     {
-      "kind": "choice",
-      "prompt": "Which of the following computer components can be built using only NAND gates?",
-      "options": [
-        "ALU",
-        "CPU",
-        "RAM",
-        "Register"
-      ],
-      "level": "hard"
-    },
-    {
       "kind": "truefalse",
-      "prompt": "MacOS is based on Linux.",
+      "prompt": "Apple's macOS is based on Linux.",
       "answer": false,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What vulnerability ranked #1 on the OWASP Top 10 in 2013?",
+      "prompt": "Which type of vulnerability ranked first in the OWASP Top 10 in 2013?",
       "options": [
         "Injection",
         "Broken Authentication",
@@ -1088,7 +1010,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What port does HTTP run on?",
+      "prompt": "Which port does HTTP use by default?",
       "options": [
         "80",
         "53",
@@ -1099,40 +1021,29 @@
     },
     {
       "kind": "choice",
-      "prompt": "What type of sound chip does the Super Nintendo Entertainment System (SNES) have?",
-      "options": [
-        "ADPCM Sampler",
-        "FM Synthesizer",
-        "Programmable Sound Generator (PSG)",
-        "PCM Sampler"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which data structure does FILO apply to?",
+      "prompt": "Which data structure works on a \"first in, last out\" basis?",
       "options": [
         "Stack",
         "Queue",
         "Heap",
         "Tree"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which of the following is the oldest of these computers by release date?",
+      "prompt": "Which of these computers was released first?",
       "options": [
         "TRS-80",
         "Commodore 64",
         "ZX Spectrum",
-        "Apple 3"
+        "Apple III"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Who is the original author of the realtime physics engine called PhysX?",
+      "prompt": "Which company originally developed the physics engine now called PhysX?",
       "options": [
         "NovodeX",
         "Ageia",
@@ -1143,68 +1054,29 @@
     },
     {
       "kind": "choice",
-      "prompt": "What internet protocol was documented in RFC 1459?",
-      "options": [
-        "IRC",
-        "HTTP",
-        "HTTPS",
-        "FTP"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Australia, Japan, and Southeast Asia are in which ITU Region?",
-      "options": [
-        "Region 3",
-        "Region 1",
-        "Region 2",
-        "Region 4"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "The Electron computer was released in Britain during 1983 for the home computing market, by which company?",
+      "prompt": "Which company released the Electron home computer in Britain in 1983?",
       "options": [
         "Acorn Computers",
         "Sinclair Research",
-        "Amstrad PLC",
-        "Commodore Business Machines"
+        "Amstrad",
+        "Commodore"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "The series of the Intel HD graphics generation succeeding that of the 5000 and 6000 series (Broadwell) is called:",
+      "prompt": "In Java, which keyword stops a variable from being reassigned?",
       "options": [
-        "HD Graphics 500",
-        "HD Graphics 700",
-        "HD Graphics 600",
-        "HD Graphics 7000"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "In the programming language Java, which of these keywords would you put on a variable to make sure it doesn't get modified?",
-      "options": [
-        "Final",
-        "Static",
-        "Private",
-        "Public"
+        "final",
+        "static",
+        "private",
+        "public"
       ],
       "level": "easy"
     },
     {
-      "kind": "truefalse",
-      "prompt": "It's not possible to format a write-protected DVD-R Hard Disk.",
-      "answer": true,
-      "level": "hard"
-    },
-    {
       "kind": "choice",
-      "prompt": "Which one of these is not an official development name for a Ubuntu release?",
+      "prompt": "Which of these is not the code name of an Ubuntu release?",
       "options": [
         "Mystic Mansion",
         "Trusty Tahr",
@@ -1215,24 +1087,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "On a standard American QWERTY keyboard, what symbol will you enter if you hold the shift key and press 1?",
+      "prompt": "On a US QWERTY keyboard, which symbol do you get by pressing Shift and 1?",
       "options": [
-        "Exclamation Mark",
-        "Dollar Sign",
-        "Percent Sign",
+        "Exclamation mark",
+        "Dollar sign",
+        "Percent sign",
         "Asterisk"
       ],
       "level": "easy"
     },
     {
-      "kind": "truefalse",
-      "prompt": "Early RAM was directly seated onto the motherboard and could not be easily removed.",
-      "answer": true,
-      "level": "hard"
-    },
-    {
       "kind": "choice",
-      "prompt": "All of the following programs are classified as raster graphics editors EXCEPT:",
+      "prompt": "Which of these programs is not a raster graphics editor?",
       "options": [
         "Inkscape",
         "Paint.NET",
@@ -1243,7 +1109,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of these people was NOT a founder of Apple Inc?",
+      "prompt": "Which of these people was not a founder of Apple?",
       "options": [
         "Jonathan Ive",
         "Steve Jobs",
@@ -1254,63 +1120,57 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which computer hardware device provides an interface for all other connected devices to communicate?",
+      "prompt": "Which part of a computer connects all the others so they can communicate?",
       "options": [
         "Motherboard",
-        "Central Processing Unit",
-        "Hard Disk Drive",
-        "Random Access Memory"
+        "Central processing unit",
+        "Hard disk drive",
+        "Random access memory"
       ],
       "level": "easy"
     },
     {
-      "kind": "truefalse",
-      "prompt": "A Mac is not a PC",
-      "answer": false,
-      "level": "medium"
-    },
-    {
       "kind": "choice",
-      "prompt": "The computer OEM manufacturer Clevo, known for its Sager notebook line, is based in which country?",
+      "prompt": "Clevo, which makes the laptops sold by Sager, is based where?",
       "options": [
         "Taiwan",
         "United States",
         "Germany",
-        "China (People's Republic of)"
+        "South Korea"
       ],
       "level": "hard"
     },
     {
       "kind": "truefalse",
-      "prompt": "To bypass US Munitions Export Laws, the creator of the PGP published all the source code in book form.",
+      "prompt": "To get around US export laws, the creator of PGP published its source code as a book.",
       "answer": true,
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "What is the correct term for the metal object in between the CPU and the CPU fan within a computer system?",
+      "prompt": "What is the metal part between a computer's CPU and its fan called?",
       "options": [
-        "Heat Sink",
-        "CPU Vent",
-        "Temperature Decipator",
-        "Heat Vent"
+        "Heat sink",
+        "Capacitor",
+        "Riser card",
+        "Chipset"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Originally used in PCM adapters, what frequency is the standard for sampling audio in the Compact Disc Digital Audio format?",
+      "prompt": "What is the standard audio sampling rate for compact discs?",
       "options": [
         "44.1 kHz",
-        "32.0 kHz",
-        "1.5 MHz",
-        "20.5 kHz"
+        "32 kHz",
+        "48 kHz",
+        "96 kHz"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "In the programming language \"Python\", which of these statements would display the string \"Hello World\" correctly?",
+      "prompt": "In Python, which of these would display the text Hello World?",
       "options": [
         "print(\"Hello World\")",
         "console.log(\"Hello World\")",
@@ -1321,24 +1181,24 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of these is the name for the failed key escrow device introduced by the National Security Agency in 1993?",
+      "prompt": "What was the NSA's failed 1993 encryption chip, with built-in government access, called?",
       "options": [
-        "Clipper Chip",
-        "Enigma Machine",
-        "Skipjack",
-        "Nautilus"
+        "Clipper chip",
+        "Enigma chip",
+        "Nautilus chip",
+        "Sentinel chip"
       ],
       "level": "medium"
     },
     {
       "kind": "truefalse",
-      "prompt": "Linus Sebastian is the creator of the Linux kernel, which went on to be used in Linux, Android, and Chrome OS.",
+      "prompt": "Linus Sebastian is the creator of the Linux kernel.",
       "answer": false,
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which of these is not a key value of Agile software development?",
+      "prompt": "Which of these is not one of the things the Agile Manifesto values most?",
       "options": [
         "Comprehensive documentation",
         "Individuals and interactions",
@@ -1349,51 +1209,51 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of these is not a layer in the OSI model for data communications?",
+      "prompt": "Which of these is not a layer in the OSI networking model?",
       "options": [
-        "Connection Layer",
-        "Application Layer",
-        "Transport Layer",
-        "Physical Layer"
+        "Connection layer",
+        "Application layer",
+        "Transport layer",
+        "Physical layer"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which kind of algorithm is Ron Rivest not famous for creating?",
+      "prompt": "Which of these is cryptographer Ron Rivest not known for creating?",
       "options": [
-        "Secret sharing scheme",
-        "Hashing algorithm",
-        "Asymmetric encryption",
-        "Stream cipher"
+        "A secret sharing scheme",
+        "A hashing algorithm",
+        "An asymmetric encryption system",
+        "A stream cipher"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "Which of the following is NOT a computer science algorithm?",
+      "prompt": "Which of these is not a well-known sorting algorithm?",
       "options": [
-        "Float Sort",
-        "Bubble Sort",
-        "Merge Sort",
-        "Quick Sort"
+        "Float sort",
+        "Bubble sort",
+        "Merge sort",
+        "Quicksort"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "The internet domain.fm is the country-code top-level domain for which Pacific Ocean island nation?",
+      "prompt": "The internet domain .fm belongs to which Pacific island nation?",
       "options": [
         "Micronesia",
         "Fiji",
         "Tuvalu",
         "Marshall Islands"
       ],
-      "level": "hard"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Lenovo acquired IBM's personal computer division, including the ThinkPad line of laptops and tablets, in what year?",
+      "prompt": "In what year did Lenovo take over IBM's personal computer business, including ThinkPad?",
       "options": [
         "2005",
         "1999",
@@ -1404,18 +1264,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of these was the name of a bug found in April 2014 in the publicly available OpenSSL cryptography library?",
+      "prompt": "Which bug in the OpenSSL cryptography library was revealed in April 2014?",
       "options": [
         "Heartbleed",
         "Shellshock",
-        "Corrupted Blood",
-        "Shellscript"
+        "Stagefright",
+        "Spectre"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Released in 2001, the first edition of Apple's Mac OS X operating system (version 10.0) was given what animal code name?",
+      "prompt": "What was the code name of Mac OS X 10.0, released in 2001?",
       "options": [
         "Cheetah",
         "Puma",
@@ -1426,18 +1286,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the name of the process that sends one qubit of information using two bits of classical information?",
+      "prompt": "Which process sends the state of one qubit using two bits of classical information?",
       "options": [
-        "Quantum Teleportation",
-        "Super Dense Coding",
-        "Quantum Entanglement",
-        "Quantum Programming"
+        "Quantum teleportation",
+        "Superdense coding",
+        "Quantum annealing",
+        "Quantum tunnelling"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "What is the codename of the eighth generation Intel Core micro-architecture launched in October 2017?",
+      "prompt": "What was the code name of Intel's eighth-generation desktop Core processors, launched in October 2017?",
       "options": [
         "Coffee Lake",
         "Sandy Bridge",

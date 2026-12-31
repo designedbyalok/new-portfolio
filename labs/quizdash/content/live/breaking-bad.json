@@ -36,7 +36,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What subject does Walt teach at the start?",
+      "prompt": "What subject does Walt teach at the start of the show?",
       "options": [
         "Chemistry",
         "Biology",
@@ -58,7 +58,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What alias does Walt choose?",
+      "prompt": "What alias does Walt use in the drug trade?",
       "options": [
         "Heisenberg",
         "Schrödinger",
@@ -69,7 +69,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which agency employs Hank Schrader?",
+      "prompt": "Which agency does Hank Schrader work for?",
       "options": [
         "DEA",
         "CIA",
@@ -102,7 +102,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What vehicle serves as Walt and Jesse’s first mobile lab?",
+      "prompt": "What vehicle serves as Walt and Jesse's first mobile lab?",
       "options": [
         "RV",
         "School bus",
@@ -113,7 +113,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which company did Walt help found with Elliott?",
+      "prompt": "Which company did Walt co-found with Elliott Schwartz?",
       "options": [
         "Gray Matter",
         "Madrigal",
@@ -124,7 +124,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "How does Hector Salamanca usually communicate?",
+      "prompt": "What does Hector Salamanca use to communicate?",
       "options": [
         "A bell",
         "A whistle",
@@ -135,7 +135,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the first name of Skyler’s sister?",
+      "prompt": "What is the first name of Skyler's sister?",
       "options": [
         "Marie",
         "Jane",
@@ -146,7 +146,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which color is especially associated with Marie?",
+      "prompt": "Which color is Marie famously devoted to?",
       "options": [
         "Purple",
         "Orange",
@@ -157,7 +157,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What name does Walter Jr. prefer to use at school?",
+      "prompt": "What name does Walter Jr. start going by?",
       "options": [
         "Flynn",
         "Finn",
@@ -168,7 +168,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which lawyer becomes Walt and Jesse’s fixer?",
+      "prompt": "Which lawyer becomes Walt and Jesse's fixer?",
       "options": [
         "Saul Goodman",
         "Howard Hamlin",
@@ -179,9 +179,9 @@
     },
     {
       "kind": "choice",
-      "prompt": "What does Walt throw onto the roof of his house?",
+      "prompt": "What does Walt famously throw onto the roof of his house?",
       "options": [
-        "Pizza",
+        "A pizza",
         "A hat",
         "A phone",
         "A sandwich"
@@ -190,9 +190,9 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is hidden above Gus’s underground lab at street level?",
+      "prompt": "What kind of business hides Gus's underground lab?",
       "options": [
-        "Industrial laundry",
+        "An industrial laundry",
         "A diner",
         "A tire shop",
         "A pharmacy"
@@ -212,7 +212,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Who is Jesse’s landlord and love interest in season two?",
+      "prompt": "Who is Jesse's landlord and love interest in season two?",
       "options": [
         "Jane Margolis",
         "Lydia Rodarte-Quayle",
@@ -234,29 +234,23 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which object is a recurring symbol after the plane collision?",
+      "prompt": "Which object falls into Walt's pool after the plane collision?",
       "options": [
-        "Pink teddy bear",
-        "Silver watch",
-        "Yellow umbrella",
-        "Red bicycle"
+        "A pink teddy bear",
+        "A silver watch",
+        "A yellow umbrella",
+        "A red bicycle"
       ],
       "level": "easy"
     },
     {
       "kind": "estimate",
-      "prompt": "How many seasons does Breaking Bad have?",
+      "prompt": "How many seasons does \"Breaking Bad\" have?",
       "answer": 5,
       "min": 1,
       "max": 20,
       "step": 1,
       "tolerance": 0,
-      "level": "easy"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "Breaking Bad is set in Albuquerque, New Mexico.",
-      "answer": true,
       "level": "easy"
     },
     {

@@ -1,0 +1,260 @@
+[
+  {
+    "kind": "choice",
+    "prompt": "The LS1 engine is how many cubic inches?",
+    "options": [
+      "346",
+      "350",
+      "355",
+      "360"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "engine displacement figure, one of four alike"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The LS2 engine is how many cubic inches?",
+    "options": [
+      "364",
+      "346",
+      "376",
+      "402"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "engine displacement figure, one of four alike"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many wheels does a unicycle have?",
+    "options": [
+      "1",
+      "4",
+      "3",
+      "6"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "unicycles are not cars"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The LS3 engine is how many cubic inches?",
+    "options": [
+      "376",
+      "346",
+      "364",
+      "427"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "engine displacement figure, one of four alike"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The snowmobile was invented by Canadian Joseph-Armand Bombardier in 1937.",
+    "answer": true,
+    "level": "medium",
+    "why": "off-topic",
+    "note": "snowmobile, and the invention claim is disputed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these car models are produced by Lamborghini?",
+    "options": [
+      "Aventador",
+      "Huayra",
+      "918",
+      "Chiron"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same fact as 25392"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Arriva is owned by the Deutsche Bahn.",
+    "answer": true,
+    "level": "medium",
+    "why": "dated",
+    "note": "Deutsche Bahn sold Arriva in 2024"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following vehicles featured a full glass roof at base model?",
+    "options": [
+      "Renault Avantime",
+      "Chevy Volt",
+      "Mercedes-Benz A-Class",
+      "Honda Odyssey"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "glass roof on the base model cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How much horsepower is produced by the SD40-2 Locomotive?",
+    "options": [
+      "3,000",
+      "3,200",
+      "2,578",
+      "2,190"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "locomotive power figure"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What UK Train does NOT go over 125MPH?",
+    "options": [
+      "Sprinter",
+      "Class 43",
+      "Javelin",
+      "Pendolino"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "trains, and the Class 43 also tops out at 125 mph in service"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following car models has been badge-engineered (rebadged) the most?",
+    "options": [
+      "Isuzu Trooper",
+      "Holden Monaro",
+      "Suzuki Swift",
+      "Chevy Camaro"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "small detail nobody could confirm"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following passenger jets is the longest?",
+    "options": [
+      "Boeing 747-8",
+      "Airbus A350-1000",
+      "Airbus A330-200",
+      "Boeing 787-10"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "passenger jets"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year did the Chevrolet LUV mini truck make its debut?",
+    "options": [
+      "1972",
+      "1982",
+      "1975",
+      "1973"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "debut year"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The British Rail Class 700, Class 707 and the Class 717 are part of what train family?",
+    "options": [
+      "Desiro City",
+      "Networker",
+      "Aventra",
+      "Electrostar"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "British train classes"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following countries has officially banned the civilian use of dash cams in cars?",
+    "options": [
+      "Austria",
+      "United States",
+      "Czechia",
+      "South Korea"
+    ],
+    "level": "medium",
+    "why": "dated",
+    "note": "dash cam law is changing and unclear"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The Japanese Shinkansen beat the French TGV's speed record for fastest electric rail train.",
+    "answer": false,
+    "level": "medium",
+    "why": "off-topic",
+    "note": "train speed records"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following FIA Rally cars was approved for use in the Group B class first?",
+    "options": [
+      "Porsche 911 Turbo",
+      "Audi Quattro A2",
+      "BMW M1",
+      "Lancia Rally 037"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "order of Group B approvals cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The difference between the lengths of a Boeing 777-300ER and an Airbus A350-1000 is closest to:",
+    "options": [
+      "0.1m",
+      "1m",
+      "10m",
+      "100m"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "passenger jet lengths"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following collision avoidance systems helps airplanes avoid colliding with each other?",
+    "options": [
+      "TCAS",
+      "GPWS",
+      "OCAS",
+      "TAWS"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "aircraft systems"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What nickname was given to Air Canada Flight 143 after it ran out of fuel and glided to safety in 1983?",
+    "options": [
+      "Gimli Glider",
+      "Gimli Microlight",
+      "Gimli Chaser",
+      "Gimli Superb"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "airline incident"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What kind of train was Stepney, a train on the Bluebell Railway notable for his appearance in \"The Railway Series\"?",
+    "options": [
+      "LB&SCR A1X",
+      "LB&SCR E2",
+      "LB&SCR J1",
+      "LB&SCR D1"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "steam locomotive class"
+  }
+]

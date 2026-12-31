@@ -29,24 +29,24 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "Juneau has no road connection to the rest of the North American highway system.",
+      "prompt": "Juneau, Alaska has no road connection to the rest of the North American highway system.",
       "answer": true,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "How tall is One World Trade Center, including its architectural spire?",
+      "prompt": "How tall is One World Trade Center in New York, including its spire?",
       "options": [
         "1,776 ft",
         "1,888 ft",
         "1,225 ft",
         "1,960 ft"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which year appears on Wisconsin’s state flag?",
+      "prompt": "Which year appears on Wisconsin's state flag?",
       "options": [
         "1848",
         "1634",
@@ -90,7 +90,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What US state is known as the Peach State?",
+      "prompt": "Which US state is known as the Peach State?",
       "options": [
         "Georgia",
         "Louisiana",
@@ -112,17 +112,6 @@
     },
     {
       "kind": "choice",
-      "prompt": "What was the 33rd US state admitted to the Union?",
-      "options": [
-        "Oregon",
-        "Idaho",
-        "Washington",
-        "California"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
       "prompt": "Which US state contains the Everglades?",
       "options": [
         "Florida",
@@ -134,11 +123,11 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the state animal of the U.S. state of Nevada?",
+      "prompt": "What is Nevada's state animal?",
       "options": [
         "Desert bighorn sheep",
-        "Bear",
-        "Wolf",
+        "Black bear",
+        "Gray wolf",
         "Gopher"
       ],
       "level": "medium"
@@ -156,7 +145,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the official state fruit of the U.S. state of Oregon?",
+      "prompt": "What is Oregon's official state fruit?",
       "options": [
         "Pear",
         "Raspberry",
@@ -167,12 +156,12 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which island is home to Honolulu?",
+      "prompt": "On which Hawaiian island is Honolulu?",
       "options": [
         "Oahu",
         "Maui",
         "Kauai",
-        "Hawaii"
+        "Molokai"
       ],
       "level": "easy"
     },
@@ -211,18 +200,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which U.S. state has adopted the Saguaro Cactus blossom for its official flower?",
+      "prompt": "Which US state has the saguaro cactus blossom as its state flower?",
       "options": [
         "Arizona",
         "Idaho",
         "New Mexico",
         "Wyoming"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which US state is nicknamed The Pine Tree State?",
+      "prompt": "Which US state is nicknamed the Pine Tree State?",
       "options": [
         "Maine",
         "New Hampshire",
@@ -244,12 +233,12 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the state flower of the U.S. state of Georgia?",
+      "prompt": "Which flower did Georgia adopt as its state flower in 1916?",
       "options": [
-        "Cherokee Rose",
+        "Cherokee rose",
         "Sunflower",
-        "Rafflesia",
-        "Black Orchid"
+        "Goldenrod",
+        "Bluebonnet"
       ],
       "level": "medium"
     },
@@ -266,25 +255,19 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "Route 66 in the United States spans the entire mainland of America, from California to New York.",
+      "prompt": "The historic Route 66 ran all the way from California to New York.",
       "answer": false,
       "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "In 2005 Oklahoma ranked 2nd in natural gas production in the United States.",
-      "answer": true,
-      "level": "hard"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "Pacific Grove, California has a strange law on the books about butterflies.",
+      "prompt": "Pacific Grove, California has a law against disturbing its visiting monarch butterflies.",
       "answer": true,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What is the official state beverage of the U.S. state of Oregon?",
+      "prompt": "What is Oregon's official state beverage?",
       "options": [
         "Milk",
         "Coffee",
@@ -295,18 +278,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What nickname has been given to the U.S. state of Maine?",
-      "options": [
-        "The Pine Tree State",
-        "The Green Mountain State",
-        "The Granite State",
-        "The Bay State"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What are the colors of the official state flag of the U.S. state of Missouri?",
+      "prompt": "What are the main colors of Missouri's state flag?",
       "options": [
         "Red, white and blue",
         "White and blue",
@@ -317,7 +289,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What does the name of the U.S. state of Utah mean in the Ute language?",
+      "prompt": "Utah is named after the Ute people. What is the name often said to mean?",
       "options": [
         "People of the mountains",
         "Spirits of the rivers",
@@ -328,18 +300,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the name of the popular coffee that is cultivated on the island of Hawaii?",
+      "prompt": "Which famous coffee is grown on the island of Hawaii?",
       "options": [
-        "Kona coffee",
-        "Hijaua coffee",
-        "Hai coffee",
-        "Masau coffee"
+        "Kona",
+        "Java",
+        "Blue Mountain",
+        "Sidamo"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "In what Texas city did the large national disaster, The Great Storm of 1900, occur?",
+      "prompt": "Which Texas city was devastated by the Great Storm of 1900?",
       "options": [
         "Galveston",
         "Houston",
@@ -350,18 +322,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the official state toy of the U.S. state of Mississippi?",
+      "prompt": "What is Mississippi's official state toy?",
       "options": [
         "Teddy bear",
-        "Mr. Radish Face",
-        "Barbie doll",
-        "Puzzle"
+        "Yo-yo",
+        "Slinky",
+        "Rag doll"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What is the state gemstone of the U.S. state of Arizona?",
+      "prompt": "What is Arizona's state gemstone?",
       "options": [
         "Turquoise",
         "Sapphire",
@@ -372,18 +344,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What does the name Texas mean?",
-      "options": [
-        "Friend",
-        "Beautiful",
-        "Large",
-        "Hot"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which U.S. state has been nicknamed The Peace Garden State?",
+      "prompt": "Which US state is nicknamed the Peace Garden State?",
       "options": [
         "North Dakota",
         "Colorado",
@@ -394,21 +355,21 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the official state beverage of the U.S. state of Massachusetts?",
+      "prompt": "What is the official state beverage of Massachusetts?",
       "options": [
         "Cranberry juice",
         "Lemonade",
-        "Cappuccino",
-        "Mineral water"
+        "Iced tea",
+        "Root beer"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which of these is a nickname given to the U.S. state of Nebraska?",
+      "prompt": "Which of these is a nickname of Nebraska?",
       "options": [
         "Beef State",
-        "Buffalo State",
+        "Badger State",
         "Treasure State",
         "Garden State"
       ],
@@ -416,7 +377,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which U.S. state has adopted the praying mantis for its state insect?",
+      "prompt": "Which US state has the praying mantis as its state insect?",
       "options": [
         "Connecticut",
         "Kansas",
@@ -429,50 +390,17 @@
       "kind": "truefalse",
       "prompt": "Chicago is known as the Windy City.",
       "answer": true,
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Titanics voyage across the Atlantic bound for New York City began where?",
-      "options": [
-        "Southampton, England",
-        "Cherbourg, France",
-        "Queenstown, Ireland",
-        "London, England"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What is the oldest port in the continental United States?",
-      "options": [
-        "St. Augustine",
-        "Tallahassee",
-        "New Port",
-        "Pensacola"
-      ],
-      "level": "hard"
+      "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "There are 52 stars on the United States flag.",
+      "prompt": "There are 52 stars on the flag of the United States.",
       "answer": false,
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What vegetable nickname has been given to the U.S. state of New Jersey?",
-      "options": [
-        "The Tomato State",
-        "The Pepper State",
-        "The Cabbage State",
-        "The Carrot State"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which of these US states is larger than California in terms of area?",
+      "prompt": "Which of these US states is larger than California by area?",
       "options": [
         "Texas",
         "New Mexico",
@@ -483,7 +411,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of these is the name of a small California town?",
+      "prompt": "Which of these is a real small town in northern California?",
       "options": [
         "Weed",
         "Dandelion",
@@ -494,29 +422,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "In what sport are the Arizona Diamondbacks team competing?",
-      "options": [
-        "Baseball",
-        "Ice hockey",
-        "Basketball",
-        "Rugby"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which of these United States citizens received the Nobel Prize for Peace in 2009?",
-      "options": [
-        "Barack Obama",
-        "Whoopi Goldberg",
-        "Angelina Jolie",
-        "Michael Jackson"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "The Latin state motto of the U.S. state of Maine is Dirigo. What does this mean?",
+      "prompt": "Maine's Latin state motto is \"Dirigo\". What does it mean?",
       "options": [
         "I lead",
         "I discover",
@@ -527,40 +433,29 @@
     },
     {
       "kind": "choice",
-      "prompt": "What are the colors of the official state flag of the U.S. state of Georgia?",
+      "prompt": "What are the main colors of Georgia's state flag?",
       "options": [
-        "Red, white, blue",
+        "Red, white and blue",
         "Blue and yellow",
-        "White, green, red",
+        "White, green and red",
         "Red and green"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which of these nicknames has been given to the U.S. state of Nevada?",
+      "prompt": "Which of these is a nickname of Nevada?",
       "options": [
         "Silver State",
         "Copper State",
         "Iron State",
         "Golden State"
       ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "When is the United States Flag flown at half-mast?",
-      "options": [
-        "in mourning and holiday observation",
-        "when a sports game begins",
-        "when it is sunny",
-        "after the 15th of the month"
-      ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What U.S. state is nicknamed Land of Infinite Variety?",
+      "prompt": "Which US state has been nicknamed the \"Land of Infinite Variety\"?",
       "options": [
         "South Dakota",
         "South Carolina",
@@ -571,29 +466,29 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the state animal of the U.S. state of Missouri?",
+      "prompt": "What is Missouri's state animal?",
       "options": [
         "Mule",
         "Goat",
-        "Goose",
+        "White-tailed deer",
         "Sheep"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What US state is situated to the East of the Bering Strait?",
+      "prompt": "Which US state lies just east of the Bering Strait?",
       "options": [
         "Alaska",
-        "New Mexico",
-        "Florida",
+        "Washington",
+        "Oregon",
         "Hawaii"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What is the state flower of the U.S. state of New Jersey?",
+      "prompt": "What is New Jersey's state flower?",
       "options": [
         "Violet",
         "Daisy",
@@ -604,18 +499,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What was the US state of Alabama named after?",
-      "options": [
-        "A tribe",
-        "A river",
-        "A herb",
-        "An explorer"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "The name of which US state means large creek in the Seneca language?",
+      "prompt": "Which US state's name comes from a Seneca word for a great river or large creek?",
       "options": [
         "Ohio",
         "Idaho",
@@ -626,7 +510,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "In terms of area, which US state is about the size of Israel?",
+      "prompt": "Which US state is closest in area to Israel?",
       "options": [
         "New Jersey",
         "Iowa",
@@ -637,25 +521,14 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the official state color of the U.S. state of South Carolina?",
+      "prompt": "What is South Carolina's official state color?",
       "options": [
-        "Indigo Blue",
-        "Deep Lavender",
-        "Golden Bronze",
-        "Fuchsia"
+        "Indigo blue",
+        "Deep lavender",
+        "Golden bronze",
+        "Forest green"
       ],
       "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which of these is a soccer team from the U.S. state of Virginia?",
-      "options": [
-        "Hampton Roads Piranhas",
-        "Richmond Renegades",
-        "Lynchburg Hillcats",
-        "Pulaski Mariners"
-      ],
-      "level": "hard"
     },
     {
       "kind": "truefalse",
@@ -664,69 +537,47 @@
       "level": "easy"
     },
     {
-      "kind": "choice",
-      "prompt": "What is the official state dance of the U.S. state of Pennsylvania?",
-      "options": [
-        "Polka",
-        "Clogging",
-        "Charleston",
-        "Square Dance"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Who is the author of the United States Bill of Rights?",
-      "options": [
-        "James Madison",
-        "George Washington",
-        "Thomas Jefferson",
-        "John Adams"
-      ],
-      "level": "medium"
-    },
-    {
       "kind": "truefalse",
-      "prompt": "Wyoming was the 1st U.S. state to give women the right to vote.",
+      "prompt": "Wyoming gave women the right to vote in 1869, before it had even become a state.",
       "answer": true,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What does the name of the US state of Mississippi mean?",
+      "prompt": "What does the name Mississippi mean?",
       "options": [
-        "Great River",
-        "Frothy River",
-        "Fast River",
-        "Black River"
+        "Great river",
+        "Frothy river",
+        "Fast river",
+        "Black river"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which of these nicknames has been given to the U.S. state of Illinois?",
+      "prompt": "Which of these is a nickname of Illinois?",
       "options": [
         "Corn State",
         "Rubber State",
         "Cotton State",
         "Paper State"
       ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What is the official state sport of the U.S. state of Alaska?",
-      "options": [
-        "Mushing",
-        "Ice hockey",
-        "Skiing",
-        "Ice skating"
-      ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What was the US state of Kansas named after?",
+      "prompt": "What is Alaska's official state sport?",
+      "options": [
+        "Dog mushing",
+        "Ice hockey",
+        "Skiing",
+        "Ice skating"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which natural feature is the state of Kansas named after?",
       "options": [
         "A river",
         "A lake",
@@ -743,7 +594,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What U.S. state is nicknamed The Volunteer State?",
+      "prompt": "Which US state is nicknamed the Volunteer State?",
       "options": [
         "Tennessee",
         "Delaware",
@@ -754,24 +605,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which was the tenth state to approve the United States Bill of Rights?",
-      "options": [
-        "Virginia",
-        "New York",
-        "Georgia",
-        "New Jersey"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "There is a floating wedding chapel in St. Petersburg, Florida.",
-      "answer": true,
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which colossal statue was given to the United States by France in 1886?",
+      "prompt": "Which colossal statue, a gift from France, was dedicated in New York Harbor in 1886?",
       "options": [
         "The Statue of Liberty",
         "Black Hawk Statue",
@@ -782,7 +616,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the state flower of the U.S. state of Indiana?",
+      "prompt": "What is Indiana's state flower?",
       "options": [
         "Peony",
         "Rose",
@@ -793,68 +627,51 @@
     },
     {
       "kind": "choice",
-      "prompt": "What United States Secretary of State received the Nobel Peace Prize in 1973?",
-      "options": [
-        "Henry Kissinger",
-        "William P. Rogers",
-        "Cyrus Vance",
-        "Christian Herter"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What design is depicted on the official flag of the US state of Alabama?",
+      "prompt": "What design appears on Alabama's state flag?",
       "options": [
         "Cross",
         "Star",
         "Bird",
         "Flower"
       ],
-      "level": "medium"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "Gatorade was named after the University of Florida Gators football team.",
-      "answer": true,
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What interesting nickname was given to the U.S. state of Florida?",
+      "prompt": "Which joking nickname does Florida have because so many people retire there?",
       "options": [
-        "Gods Waiting Room",
-        "Gods Guest Room",
-        "Gods Other Room",
-        "Gods Sleeping Room"
+        "God's Waiting Room",
+        "God's Guest Room",
+        "God's Back Porch",
+        "God's Rocking Chair"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which 350-meter tower in Las Vegas, Nevada, is actually a famous hotel and casino?",
+      "prompt": "Which 350-meter tower is part of a Las Vegas hotel and casino?",
       "options": [
-        "Stratosphere Tower",
-        "West Pearl Tower",
-        "Alma-Ata Tower",
-        "Inco Superstack"
+        "The Strat (Stratosphere Tower)",
+        "Space Needle",
+        "Reunion Tower",
+        "Tower of the Americas"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What is the state mammal of the U.S. state of Nebraska?",
+      "prompt": "What is Nebraska's state mammal?",
       "options": [
-        "Deer",
+        "White-tailed deer",
         "Beaver",
         "Raccoon",
-        "Bear"
+        "Black bear"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What is the official flower and one of the symbols of the US state of Mississippi?",
+      "prompt": "What is Mississippi's state flower?",
       "options": [
         "Magnolia",
         "Rose",
@@ -865,18 +682,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the official musical instrument of the U.S. state of Louisiana?",
+      "prompt": "What is Louisiana's official state musical instrument?",
       "options": [
         "Diatonic accordion",
         "Trombone",
         "Pipe organ",
         "Fiddle"
       ],
-      "level": "hard"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What does the name of the U.S. state of Texas literally mean in Caddo?",
+      "prompt": "The name Texas comes from a Caddo word. What does it mean?",
       "options": [
         "Friends",
         "Vast",
@@ -887,40 +704,29 @@
     },
     {
       "kind": "choice",
-      "prompt": "In what month is the famous Chicago International Film Festival held annually?",
-      "options": [
-        "October",
-        "March",
-        "August",
-        "January"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What does the name Arizona mean according to some historians?",
+      "prompt": "According to some historians, what does the name Arizona mean?",
       "options": [
         "Small spring",
-        "Birds nest",
+        "Bird's nest",
         "Desert land",
-        "Oasis"
+        "Red canyon"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which US state has an official piece of neckwear?",
+      "prompt": "Which of these states made the bolo tie its official neckwear?",
       "options": [
         "Arizona",
         "Connecticut",
         "Utah",
         "Massachusetts"
       ],
-      "level": "hard"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which of these famous TV hosts was born in the U.S. state of Indiana?",
+      "prompt": "Which of these TV hosts was born in Indiana?",
       "options": [
         "David Letterman",
         "Jimmy Kimmel",
@@ -931,18 +737,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Where did the Titanic depart from en route to New York City?",
-      "options": [
-        "Southhampton, England",
-        "Rotterdam, Netherlands",
-        "Brighton, England",
-        "Dublin, Ireland"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What nickname has been given to the U.S. state of Ohio?",
+      "prompt": "Which of these nicknames does Ohio use?",
       "options": [
         "Birthplace of Aviation",
         "Birthplace of Photography",
@@ -953,7 +748,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which U.S. state is known by the nickname The Gem State?",
+      "prompt": "Which US state is nicknamed the Gem State?",
       "options": [
         "Idaho",
         "Texas",
@@ -964,18 +759,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "What fruity nickname has been given to the U.S. state of Hawaii?",
+      "prompt": "Which fruity nickname has been given to Hawaii?",
       "options": [
         "Pineapple State",
         "Banana State",
         "Papaya State",
         "Avocado State"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What is the state flower and one of the symbols of the US state of Virginia?",
+      "prompt": "What is Virginia's state flower?",
       "options": [
         "Dogwood",
         "Magnolia",
@@ -997,7 +792,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which U.S. state is also known as The Beehive State?",
+      "prompt": "Which US state is known as the Beehive State?",
       "options": [
         "Utah",
         "Montana",
@@ -1008,51 +803,40 @@
     },
     {
       "kind": "choice",
-      "prompt": "What U.S. state has been nicknamed The Baked Bean State?",
+      "prompt": "Which US state has been nicknamed the Baked Bean State?",
       "options": [
         "Massachusetts",
         "Michigan",
         "Missouri",
         "Minnesota"
       ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which one is the second-oldest institution of higher education in the United States?",
-      "options": [
-        "William and Mary",
-        "Virginia",
-        "Yale",
-        "Trinity"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What is the official state beverage of the U.S. state of Ohio?",
-      "options": [
-        "Tomato juice",
-        "Orange juice",
-        "Black coffee",
-        "Red wine"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What multinational corporation was founded on April 1, 1976 in Cupertino, California?",
-      "options": [
-        "Apple Computer, Inc.",
-        "McDonalds Corporation",
-        "Google Inc.",
-        "Microsoft Corporation"
-      ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What is the state beverage of the U.S. state of Indiana?",
+      "prompt": "Which is the second-oldest college in the United States, after Harvard?",
+      "options": [
+        "William & Mary",
+        "University of Virginia",
+        "Yale",
+        "Princeton"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is Ohio's official state beverage?",
+      "options": [
+        "Tomato juice",
+        "Orange juice",
+        "Apple cider",
+        "Root beer"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What is Indiana's official state beverage?",
       "options": [
         "Water",
         "Milk",
@@ -1063,51 +847,51 @@
     },
     {
       "kind": "choice",
-      "prompt": "What animal nickname was given to the U.S. state of Wisconsin?",
+      "prompt": "Which animal nickname belongs to Wisconsin?",
       "options": [
         "Badger State",
         "Beaver State",
         "Skunk State",
         "Marmot State"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which of these sports teams is a baseball team from the U.S. state of Missouri?",
+      "prompt": "Which of these Missouri teams plays baseball?",
       "options": [
         "St. Louis Cardinals",
         "Kansas City Chiefs",
         "St. Louis Blues",
         "Springfield Lasers"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What is the state mammal of the US state of Kansas?",
+      "prompt": "What is the state animal of Kansas?",
       "options": [
         "Bison",
         "Mink",
         "Cougar",
-        "Weasel"
+        "Coyote"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which of the following is the major interstate highway running through Las Vegas?",
+      "prompt": "Which interstate highway runs through Las Vegas on its way from Los Angeles to Salt Lake City?",
       "options": [
         "I-15",
         "I-40",
         "I-10",
-        "I-215"
+        "I-80"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "The name of which American state means red people in the Choctaw language?",
+      "prompt": "Which US state's name comes from Choctaw words meaning \"red people\"?",
       "options": [
         "Oklahoma",
         "Ohio",
@@ -1118,7 +902,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "The southern region of what US state is known as Little Egypt?",
+      "prompt": "The southern part of which US state is known as Little Egypt?",
       "options": [
         "Illinois",
         "Virginia",
@@ -1129,7 +913,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which U.S. state was nicknamed Americas Dairyland?",
+      "prompt": "Which US state is nicknamed \"America's Dairyland\"?",
       "options": [
         "Wisconsin",
         "Vermont",
@@ -1140,21 +924,21 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of these nicknames refers to the U.S. state of Vermont?",
+      "prompt": "Which of these nicknames belongs to Vermont?",
       "options": [
         "Green Mountain State",
-        "Americas Dairyland",
-        "The Old Dominion",
+        "America's Dairyland",
+        "Old Dominion",
         "Equality State"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What is the state mammal of the U.S. state of Arizona?",
+      "prompt": "What is Arizona's state mammal?",
       "options": [
-        "Ring-tailed cat",
-        "American buffalo",
+        "Ringtail",
+        "American bison",
         "Black bear",
         "Raccoon"
       ],
@@ -1162,7 +946,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the official motto of the U.S. state of Georgia?",
+      "prompt": "What is Georgia's state motto?",
       "options": [
         "Wisdom, Justice, Moderation",
         "Out of Many, One",
@@ -1173,29 +957,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the meaning of the name of the U.S. state of Nevada in Spanish?",
+      "prompt": "What is Montana's state animal?",
       "options": [
-        "Snowfall",
-        "Valley",
-        "River mouth",
-        "Thick forest"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What is the state animal of the U.S. state of Montana?",
-      "options": [
-        "Grizzly Bear",
-        "American Buffalo",
-        "Wild Horse",
+        "Grizzly bear",
+        "American bison",
+        "Wild horse",
         "Cougar"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What common name is used to refer to the island of Hawaii?",
+      "prompt": "What is the island of Hawaii commonly called?",
       "options": [
         "The Big Island",
         "The Green Island",
@@ -1206,29 +979,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the official mammal of the US state of Alabama?",
+      "prompt": "What is Alabama's official state mammal?",
       "options": [
-        "Bear",
-        "Deer",
+        "Black bear",
+        "White-tailed deer",
         "Cougar",
-        "Wolf"
+        "Red wolf"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "The 1st Sunday after Labor Day in the United States and Canada is what special day?",
-      "options": [
-        "Grandparents Day",
-        "Secretaries Day",
-        "Mother-In-Law Day",
-        "Milkman Day"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which U.S. state has been nicknamed The Friendship State?",
+      "prompt": "Which US state has been nicknamed the Friendship State?",
       "options": [
         "Texas",
         "Vermont",
@@ -1239,62 +1001,29 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which U.S. state is nicknamed The Natural State?",
-      "options": [
-        "Arkansas",
-        "Alabama",
-        "Alaska",
-        "Arizona"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Labor Day in the United States falls on what Monday of the month?",
-      "options": [
-        "First",
-        "Second",
-        "Fourth",
-        "Third"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which of these nicknames was given to the city of Chicago, Illinois, USA?",
+      "prompt": "What did the poet Carl Sandburg call Chicago?",
       "options": [
         "Hog Butcher for the World",
-        "Buffalo Butcher for the World",
-        "Cow Butcher for the World",
-        "Chicken Butcher for the World"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What is the prevailing Christian denomination in the US state of Virginia?",
-      "options": [
-        "Baptist",
-        "Roman Catholic",
-        "Lutheran",
-        "Methodist"
+        "Bread Basket for the World",
+        "Steel Maker for the World",
+        "Cattle Driver for the World"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "The flag of which US state features a white American Bison on a blue field?",
+      "prompt": "Which US state's flag features a white bison on a blue field?",
       "options": [
         "Wyoming",
         "Nevada",
         "Texas",
         "South Dakota"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What is the state flower of the U.S. state of Missouri?",
+      "prompt": "What is Missouri's state flower?",
       "options": [
         "Hawthorn blossom",
         "Raspberry blossom",
@@ -1305,7 +1034,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of these famous American actresses was born in the U.S. state of Virginia?",
+      "prompt": "Which of these actresses was born in Virginia?",
       "options": [
         "Sandra Bullock",
         "Uma Thurman",
@@ -1316,7 +1045,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which U.S. state has been called The Land of the Midnight Sun?",
+      "prompt": "Which US state is called the Land of the Midnight Sun?",
       "options": [
         "Alaska",
         "New Hampshire",
@@ -1327,29 +1056,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "In what US state was American actress Debbie Reynolds born on April 1, 1932?",
-      "options": [
-        "Texas",
-        "Massachusetts",
-        "North Carolina",
-        "Ohio"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What design is depicted on the official state flag of the U.S. state of Arizona?",
+      "prompt": "What sits at the center of Arizona's state flag?",
       "options": [
         "Star",
-        "Sun",
-        "Cross",
+        "Eagle",
+        "Cactus",
         "Flower"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "In what city in Florida is the University of Miami located?",
+      "prompt": "In which Florida city is the University of Miami's main campus?",
       "options": [
         "Coral Gables",
         "Lakeland",
@@ -1360,7 +1078,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which US state ranks number ten in terms of area?",
+      "prompt": "Which US state ranks tenth by area?",
       "options": [
         "Wyoming",
         "Arkansas",
@@ -1371,7 +1089,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the state bird of the U.S. state of Wisconsin?",
+      "prompt": "What is Wisconsin's state bird?",
       "options": [
         "Robin",
         "Swallow",
@@ -1382,62 +1100,51 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the title of the state song of the U.S. state of Nevada?",
+      "prompt": "What is Nevada's state song?",
       "options": [
-        "Home Means Nevada",
-        "Sands of Nevada",
-        "Nevada",
-        "Battle Born"
+        "\"Home Means Nevada\"",
+        "\"Sands of Nevada\"",
+        "\"Silver State Forever\"",
+        "\"Battle Born\""
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which song was selected in 1929 as the official state song of Texas?",
+      "prompt": "Which song became the official state song of Texas in 1929?",
       "options": [
-        "Texas, Our Texas",
-        "The Yellow Rose of Texas",
-        "Dixie",
-        "The Eyes of Texas"
+        "\"Texas, Our Texas\"",
+        "\"The Yellow Rose of Texas\"",
+        "\"Deep in the Heart of Texas\"",
+        "\"The Eyes of Texas\""
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What design is depicted on the official state flag of the U.S. state of Indiana?",
+      "prompt": "What appears at the center of Indiana's state flag?",
       "options": [
         "Torch",
-        "Flower",
-        "Animal",
+        "Cardinal",
+        "Race car",
         "Sun"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which festival is held annually on Columbus Day Weekend in the U.S. state of Vermont?",
-      "options": [
-        "Apple Festival",
-        "Maple Festival",
-        "Peach Festival",
-        "Pumpkin Festival"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "This mountain, located in Siskiyou County, is the fifth highest in California.",
+      "prompt": "Which volcano in Siskiyou County is the fifth-highest peak in California?",
       "options": [
         "Mount Shasta",
-        "Yosimite",
-        "St. Helens",
-        "Rainier"
+        "Mount Whitney",
+        "Mount St. Helens",
+        "Mount Rainier"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Name the English captain who claimed California for Queen Elizabeth I in 1579.",
+      "prompt": "Which English captain claimed part of California for Queen Elizabeth I in 1579?",
       "options": [
         "Sir Francis Drake",
         "Arthur Phillip",
@@ -1448,18 +1155,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which event happened for the first time on 3 April 1973 on Lexington Avenue in New York City?",
-      "options": [
-        "The first cell phone call was made.",
-        "The first commercial sale of a microwave oven was done.",
-        "The first anabolic steroid was formed.",
-        "The first tablet computer was sold."
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Purple Passionflower is the official state wildflower of this U.S. state.",
+      "prompt": "Which US state has the purple passionflower as a state wildflower?",
       "options": [
         "Tennessee",
         "Texas",
@@ -1470,57 +1166,51 @@
     },
     {
       "kind": "choice",
-      "prompt": "It is the only US state that starts with two vowels. Dubuque is the states oldest city.",
+      "prompt": "Which US state, the only one whose name starts with two vowels, has Dubuque as its oldest city?",
       "options": [
         "Iowa",
         "Indiana",
         "Illinois",
         "Louisiana"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "The first school in the United States, called King Williams, opened its doors in this state.",
+      "prompt": "King William's School, one of America's earliest schools, opened in 1696 in which present-day state?",
       "options": [
         "Maryland",
-        "California",
+        "Massachusetts",
         "Virginia",
-        "Texas"
+        "Georgia"
       ],
       "level": "hard"
     },
     {
-      "kind": "truefalse",
-      "prompt": "In the United States, elections are held on the Tuesday after the 1st Monday in November.",
-      "answer": true,
-      "level": "medium"
-    },
-    {
       "kind": "choice",
-      "prompt": "What is the highest mountain peak in the United States?",
+      "prompt": "What is the highest mountain in the United States?",
       "options": [
-        "Mount McKinley",
-        "Mount Rushmore",
+        "Mount McKinley (Denali)",
+        "Mount Whitney",
         "Mount Hood",
-        "Mount St. Helens"
+        "Mount Rainier"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What is the name of the capital city of the U.S. state of Missouri?",
+      "prompt": "What is the capital of Missouri?",
       "options": [
         "Jefferson City",
-        "Lincoln",
+        "St. Louis",
         "Kansas City",
-        "Omaha"
+        "Springfield"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "The largest city in what US state hosts Summerfest, or The Worlds Largest Music Festival?",
+      "prompt": "The largest city in which US state hosts the music festival Summerfest?",
       "options": [
         "Wisconsin",
         "New Jersey",
@@ -1531,7 +1221,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Wheeling was the capital of this state from 1863 to 1870 and again from 1875 to 1885.",
+      "prompt": "Wheeling was twice the capital of which US state in the 1800s?",
       "options": [
         "West Virginia",
         "Iowa",
@@ -1542,33 +1232,22 @@
     },
     {
       "kind": "choice",
-      "prompt": "New Jersey remained the only U.S. state to lack which of the following?",
+      "prompt": "In 2020, New Jersey was the only US state that had never adopted an official what?",
       "options": [
         "State song",
-        "Ice hockey teams",
-        "Diners",
-        "State motto"
+        "State bird",
+        "State flower",
+        "State tree"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "The Etch a Sketch is the official state game of this U.S. state.",
-      "options": [
-        "Kansas",
-        "New York",
-        "Iowa",
-        "Georgia"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What is the name of the capital of the U.S. state of Kansas?",
+      "prompt": "What is the capital of Kansas?",
       "options": [
         "Topeka",
         "Kansas City",
-        "Louisville",
+        "Lawrence",
         "Wichita"
       ],
       "level": "easy"
@@ -1581,107 +1260,68 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "Utah was part of United States when the Mormons first settled there.",
+      "prompt": "Utah was already part of the United States when the Mormons first settled there in 1847.",
       "answer": false,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which was the first US state to declare Christmas a legal holiday?",
-      "options": [
-        "Alabama",
-        "Oklahoma",
-        "Mississippi",
-        "Arizona"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "The name of Chicago comes from the Miami-Illinois expression shikaakwa. What does it mean?",
+      "prompt": "Chicago's name comes from the Miami-Illinois word \"shikaakwa\". Which plant does it refer to?",
       "options": [
         "Wild onion",
         "Green apple",
-        "Sweet carrot",
-        "Lemon grass"
+        "Sweet corn",
+        "Prairie grass"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "This Oscar-winning movie was set and filmed in the U.S. state of Oregon.",
+      "prompt": "Which Oscar-winning movie was set and filmed in Oregon?",
       "options": [
-        "One Flew Over the Cuckoos Nest",
-        "Driving Miss Daisy",
-        "The Silence of the Lambs",
-        "Rain Man"
+        "\"One Flew Over the Cuckoo's Nest\"",
+        "\"Driving Miss Daisy\"",
+        "\"The Silence of the Lambs\"",
+        "\"Rain Man\""
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Brownsville, Texas is the twin city to this city.",
+      "prompt": "Which Mexican city lies across the Rio Grande from Brownsville, Texas?",
       "options": [
-        "Matamoros, Tamaulipas",
-        "Lake Louise, Louisiana",
-        "San Antonio, Texas",
-        "Fort Worth, Texas"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "The first licensed commercial radio station in the United States was KDKA in Pittsburgh.",
-      "answer": true,
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "One of the nicknames of the U.S. state of Georgia is derived from the name of this fruit.",
-      "options": [
-        "Peach",
-        "Apple",
-        "Strawberry",
-        "Blueberry"
+        "Matamoros",
+        "Nuevo Laredo",
+        "Ciudad Juárez",
+        "Tijuana"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What is the highest point in New York City?",
+      "prompt": "What is the highest natural point in New York City?",
       "options": [
-        "Todt Hill - Staten island",
-        "Towers Hill - Queens",
-        "Fieldston Hill - Bronx",
-        "Long Hill; Bennett Park - Manhattan"
+        "Todt Hill, Staten Island",
+        "Battle Hill, Brooklyn",
+        "Fieldston Hill, Bronx",
+        "Bennett Park, Manhattan"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Three of these California cities have two popular nicknames each. Which city has just one?",
+      "prompt": "Which Florida city is the oldest continuously inhabited European-founded city in the continental US?",
       "options": [
-        "Gilroy",
-        "Coachella",
-        "El Cajon",
-        "Fresno"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "This city in Florida is considered to be the oldest European settlement in North America.",
-      "options": [
-        "Saint Augustine",
-        "Saint Petersburg",
-        "Dade City",
-        "Saint Marks"
+        "St. Augustine",
+        "St. Petersburg",
+        "Tallahassee",
+        "Key West"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "According to one theory, the name of this US state comes from the French word for hurricane.",
+      "prompt": "According to one theory, which US state's name comes from the French word for hurricane?",
       "options": [
         "Oregon",
         "Arizona",
@@ -1692,7 +1332,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Nicknamed the Treasure State, this western US state is fourth largest in area.",
+      "prompt": "Which western state, the fourth largest in area, is nicknamed the Treasure State?",
       "options": [
         "Montana",
         "Nevada",
@@ -1703,18 +1343,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which town saw the first privately owned Nuclear Power Plant in the United States?",
+      "prompt": "Where in Pennsylvania did the first full-scale US commercial nuclear power plant open in 1957?",
       "options": [
         "Shippingport",
         "Saxton",
-        "Wellsboro",
+        "Limerick",
         "Three Mile Island"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "What is the largest US state in terms of area?",
+      "prompt": "What is the largest US state by area?",
       "options": [
         "Alaska",
         "Texas",
@@ -1725,18 +1365,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Who was the first person to sign the the United States Declaration of Independence?",
-      "options": [
-        "John Hancock",
-        "John Adams",
-        "Benjamin Franklin",
-        "Thomas Jefferson"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "The U.S. state of South Carolina used to be known by this nickname.",
+      "prompt": "Which nickname did South Carolina once use to promote its crops?",
       "options": [
         "Iodine Products State",
         "Chlorine Products State",
@@ -1747,29 +1376,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "On 11 October 1942, the United States defeated this country in the Battle of Esperance.",
-      "options": [
-        "Japan",
-        "Germany",
-        "Italy",
-        "France"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "The name of this volcano, located on the Alaska Peninsula, means new eruption.",
+      "prompt": "Which volcano on the Alaska Peninsula has a name meaning \"new eruption\"?",
       "options": [
         "Novarupta",
-        "Newatsa",
-        "Mount Rainier",
-        "Mount Hood"
+        "Mount Katmai",
+        "Mount Redoubt",
+        "Pavlof"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What is the largest city in the U.S. state of Maine?",
+      "prompt": "What is the largest city in Maine?",
       "options": [
         "Portland",
         "Lewiston",
@@ -1780,24 +1398,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "The Independence State is one of the nicknames of this U.S. state.",
+      "prompt": "Which US state has been nicknamed the Independence State?",
       "options": [
         "Pennsylvania",
-        "Virginia",
+        "Ohio",
         "New Hampshire",
         "West Virginia"
       ],
-      "level": "hard"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "California is the largest state in North America.",
-      "answer": false,
-      "level": "easy"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "This U.S. state was nicknamed Vacationland, and the nickname is used on license plates.",
+      "prompt": "Which US state has the nickname \"Vacationland\" on its license plates?",
       "options": [
         "Maine",
         "Hawaii",
@@ -1808,18 +1420,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "Florida is a Spanish adjective which means this.",
+      "prompt": "What does the Spanish word \"florida\" mean?",
       "options": [
         "Flowery",
         "Fragrant",
         "Sunny",
         "Sandy"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Many of the novels of this popular author are set in the U.S. state of Maine.",
+      "prompt": "Which popular author has set many novels in Maine?",
       "options": [
         "Stephen King",
         "Mark Twain",
@@ -1830,18 +1442,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "This city is located on the Baja California peninsula in Mexico.",
-      "options": [
-        "Cabo San Lucas",
-        "Los Angeles",
-        "San Jose",
-        "San Diego"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What U.S. state capital has served as a state capital for the longest period, without a break?",
+      "prompt": "Which US state capital has served without a break since the 1630s?",
       "options": [
         "Boston",
         "Annapolis",
@@ -1852,51 +1453,40 @@
     },
     {
       "kind": "choice",
-      "prompt": "The U.S. state of California is known by this fruity nickname.",
+      "prompt": "Which fruity nickname has been given to California?",
       "options": [
         "Grape State",
         "Pineapple State",
         "Peach State",
         "Banana State"
       ],
-      "level": "hard"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What is the state capital of the U.S. state of Wyoming?",
+      "prompt": "What is the capital of Wyoming?",
       "options": [
         "Cheyenne",
-        "Jefferson City",
-        "Columbus",
-        "Madison"
+        "Casper",
+        "Laramie",
+        "Billings"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which of these Scottish bands was named after a character from Wim Wenders movie Paris, Texas?",
-      "options": [
-        "Travis",
-        "Franz Ferdinand",
-        "Fish",
-        "Belle Sebastian"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "The worlds first rodeo was held in what Texas city on July 4, 1883?",
+      "prompt": "Which Texas town claims to have held the world's first rodeo, in 1883?",
       "options": [
         "Pecos",
-        "Webster",
-        "Houston",
-        "Arlington"
+        "Amarillo",
+        "Abilene",
+        "Fort Worth"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "This state, that is home of Mount Whitney, is the third biggest state in the US.",
+      "prompt": "Which state, the third largest in the US, is home to Mount Whitney?",
       "options": [
         "California",
         "Texas",
@@ -1907,7 +1497,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "The Appalachian Dulcimer is the official state musical instrument of this U.S. state.",
+      "prompt": "Which US state has the Appalachian dulcimer as its state musical instrument?",
       "options": [
         "Kentucky",
         "Iowa",
@@ -1918,123 +1508,101 @@
     },
     {
       "kind": "choice",
-      "prompt": "Where is the United States' official national Christmas tree located?",
+      "prompt": "In which national park is the General Grant sequoia, known as the \"Nation's Christmas Tree\"?",
       "options": [
-        "Kings Canyon National Park in California",
-        "Sequoia National Park in California",
-        "Big Bend National Park in Texas",
-        "Gettysburg National Park in Pennsylvania"
+        "Kings Canyon, California",
+        "Redwood, California",
+        "Big Bend, Texas",
+        "Olympic, Washington"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "This sporty nickname is used to refer to the U.S. state of Minnesota.",
+      "prompt": "Which sporty nickname is used for Minnesota?",
       "options": [
         "State of Hockey",
         "State of Baseball",
         "State of Bowling",
         "State of Rugby"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "The 3rd Monday in April is Patriots Day - a legal holiday in this state.",
+      "prompt": "In which of these states is Patriots' Day, the third Monday in April, a legal holiday?",
       "options": [
         "Massachusetts",
         "California",
         "Washington",
         "Oregon"
       ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "In what U.S. state is it illegal to dye baby chicks or ducklings blue and offer them for sale?",
-      "options": [
-        "Kentucky",
-        "Tennessee",
-        "Arkansas",
-        "Mississippi"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which of these movies was set in Chicago, Illinois, USA?",
-      "options": [
-        "My Best Friends Wedding",
-        "Dead Man Walking",
-        "Speed",
-        "Diamonds Are Forever"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Birmingham is the most populous city of which country or US state?",
-      "options": [
-        "Alabama",
-        "Austria",
-        "the UK",
-        "Utah"
-      ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "In this state there are two towns, named Green Level.",
+      "prompt": "Which US state has a well-known law against selling baby chicks or ducklings that have been dyed?",
       "options": [
-        "North Carolina",
-        "Nebraska",
+        "Kentucky",
+        "Oregon",
         "Nevada",
-        "Kansas"
+        "Idaho"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "What US state borders the states of Virginia, Kentucky, Ohio, Pennsylvania and Maryland?",
+      "prompt": "Which of these movies is set in Chicago?",
+      "options": [
+        "\"My Best Friend's Wedding\"",
+        "\"Dead Man Walking\"",
+        "\"Speed\"",
+        "\"Diamonds Are Forever\""
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which US state borders Virginia, Kentucky, Ohio, Pennsylvania and Maryland?",
       "options": [
         "West Virginia",
         "Tennessee",
-        "Virginia",
+        "Delaware",
         "North Carolina"
       ],
       "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "South Beach is a neighborhood in the city of Miami Beach, Florida, United States.",
+      "prompt": "South Beach is a neighborhood in the city of Miami Beach, Florida.",
       "answer": true,
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "This is the only US state to have two Ivy League colleges.",
+      "prompt": "Which is the only US state with two Ivy League universities?",
       "options": [
         "New York",
         "New Jersey",
         "Massachusetts",
         "Rhode Island"
       ],
-      "level": "hard"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which of these statements best describes the United States Navy Memorial?",
+      "prompt": "What covers the plaza of the United States Navy Memorial in Washington, D.C.?",
       "options": [
-        "a 100-foot diameter granite map of the world",
-        "a 100-foot long steel ship",
-        "a 100-foot diameter marble globe",
-        "a 100-foot diameter pentagon"
+        "A giant granite map of the world",
+        "A full-size steel ship",
+        "A giant marble anchor",
+        "A pool shaped like a pentagon"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "This US state, nicknamed The Sunshine State, is famous with its beaches and theme parks.",
+      "prompt": "Which US state, famous for beaches and theme parks, is nicknamed the Sunshine State?",
       "options": [
         "Florida",
         "Texas",
@@ -2045,18 +1613,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "This state, with a capital of Jaipur, is the largest state in India.",
-      "options": [
-        "Rajasthan",
-        "Madhya Pradesh",
-        "Andhra Pradesh",
-        "Karnataka"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What was the largest ancestry group in Hawaii according to 2000 estimates?",
+      "prompt": "Which was the largest ancestry group in Hawaii in the 2000 census?",
       "options": [
         "Asian",
         "Irish",
@@ -2067,35 +1624,24 @@
     },
     {
       "kind": "choice",
-      "prompt": "Albuquerque is the largest city of which U.S. state?",
+      "prompt": "Albuquerque is the largest city in which US state?",
       "options": [
         "New Mexico",
-        "Ohio",
-        "Kansas",
+        "Arizona",
+        "Colorado",
         "Oklahoma"
       ],
       "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "Walter E. Disney was born in Florida.",
+      "prompt": "Walt Disney was born in Florida.",
       "answer": false,
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "In terms of yearly undrgraduate tuition the most expensive college in the USA is in this state.",
-      "options": [
-        "Georgia",
-        "Massachusetts",
-        "New York",
-        "Connecticut"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "This spicy nickname has been given to the U.S. state of Connecticut.",
+      "prompt": "Which spicy nickname has been given to Connecticut?",
       "options": [
         "Nutmeg State",
         "Oregano State",
@@ -2106,40 +1652,40 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of the following is quite easy to obtain in the U.S. state of Nevada by law?",
+      "prompt": "Nevada became famous in the 1930s for laws that made what quick and easy to get?",
       "options": [
         "Divorce",
         "Adoption",
-        "Drugs",
-        "Exotic pets"
+        "Citizenship",
+        "A pilot's license"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What type of food is the Filipino meal Halo-halo, also very popular on the island of Hawaii?",
+      "prompt": "What kind of food is halo-halo, a Filipino favorite that is also popular in Hawaii?",
       "options": [
         "Dessert",
         "Chicken with vegetables",
         "Appetizer",
         "Soup"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What 1994 Academy Award-winning movie was set in the U.S. state of Montana?",
+      "prompt": "Which 1994 film, an Academy Award winner, is set in Montana?",
       "options": [
         "Legends of the Fall",
         "Pulp Fiction",
         "The Shawshank Redemption",
         "Four Weddings and a Funeral"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "How many U.S. state capitals share the same first letter with their state?",
+      "prompt": "How many U.S. state capitals start with the same letter as their state?",
       "options": [
         "4",
         "5",
@@ -2149,14 +1695,8 @@
       "level": "hard"
     },
     {
-      "kind": "truefalse",
-      "prompt": "In the United States, Fathers Day is celebrated on the 2nd Sunday of June.",
-      "answer": false,
-      "level": "easy"
-    },
-    {
       "kind": "choice",
-      "prompt": "The juice of what fruit is used in the preparation of the very popular cocktail Blue Hawaii?",
+      "prompt": "Which fruit's juice goes into a Blue Hawaii cocktail?",
       "options": [
         "Pineapple",
         "Watermelon",
@@ -2167,7 +1707,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "The National Peanut Festival is held annually in Alabama, United States during which season?",
+      "prompt": "In which season is the National Peanut Festival held in Dothan, Alabama?",
       "options": [
         "Fall",
         "Winter",
@@ -2178,7 +1718,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "This city, located in Colorado, is the highest city in the United States.",
+      "prompt": "Which Colorado city is the highest incorporated city in the United States?",
       "options": [
         "Leadville",
         "Vail",
@@ -2189,7 +1729,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "The Montgomery Biscuits team from Alabama, United States, compete in this sport.",
+      "prompt": "Which sport do Alabama's Montgomery Biscuits play?",
       "options": [
         "Baseball",
         "Ice hockey",
@@ -2200,14 +1740,14 @@
     },
     {
       "kind": "choice",
-      "prompt": "Blue crabs are the official state food of this U.S. state.",
+      "prompt": "The blue crab is an official symbol of which U.S. state?",
       "options": [
         "Maryland",
         "Massachusetts",
         "Maine",
         "Missouri"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
@@ -2222,9 +1762,9 @@
     },
     {
       "kind": "choice",
-      "prompt": "Name the official state flower of the U.S. state of Vermont.",
+      "prompt": "What is the state flower of Vermont?",
       "options": [
-        "Clover",
+        "Red clover",
         "Peony",
         "Dandelion",
         "Forget-me-not"
@@ -2233,7 +1773,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "This state, which houses one of the largest cities in the world, has Albany as its capital.",
+      "prompt": "Albany is the capital of which U.S. state?",
       "options": [
         "New York",
         "New Mexico",
@@ -2244,79 +1784,68 @@
     },
     {
       "kind": "choice",
-      "prompt": "What interesting nickname was given to the U.S. state of Delaware?",
+      "prompt": "Which old nickname was given to Delaware because of its small size?",
       "options": [
-        "Uncle Sams Pocket Handkerchief",
-        "Uncle Sams Pocket Watch",
-        "Uncle Sams Top Hat",
-        "Uncle Sams Tidy Whities"
+        "Uncle Sam's Pocket Handkerchief",
+        "Uncle Sam's Pocket Watch",
+        "Uncle Sam's Top Hat",
+        "Uncle Sam's Shirt Button"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "Florida became this number state to enter the union on March 3, 1845.",
+      "prompt": "Florida joined the Union in 1845 as which number state?",
       "options": [
         "27th",
         "34th",
         "24th",
-        "31th"
+        "31st"
       ],
       "level": "medium"
     },
     {
       "kind": "truefalse",
-      "prompt": "Czar Alexander II of Russia agreed to sell Alaska to the U.S. for two cents an acre.",
+      "prompt": "Russia sold Alaska to the United States for about two cents an acre.",
       "answer": true,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "This city is the oldest one in the US and is located in Florida.",
+      "prompt": "What does Arizona's state motto, \"Ditat Deus\", mean in English?",
       "options": [
-        "St. Augustine",
-        "Lakeland",
-        "Immokalee",
-        "Poinciana"
+        "God enriches",
+        "By valor and arms",
+        "The desert provides",
+        "It grows as it goes"
       ],
-      "level": "easy"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What is the state motto of Arizona?",
-      "options": [
-        "God Enriches",
-        "By Valor and Arms",
-        "The Welfare of the People Shall Be The Supreme Law",
-        "It Grows as it Goes"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What is the name of the capital and largest city in the U.S. state of Indiana?",
+      "prompt": "What is the capital and largest city of Indiana?",
       "options": [
         "Indianapolis",
         "Columbus",
         "Lansing",
         "Des Moines"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What do the stars on the flag of the United States of America represent?",
+      "prompt": "What do the stars on the United States flag represent?",
       "options": [
         "The number of states",
         "The number of presidents",
-        "The number of years to achieve freedom",
-        "They dont represent anything"
+        "The number of years to win independence",
+        "The number of signers of the Constitution"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What interesting nickname was coined for the U.S. state of Missouri?",
+      "prompt": "What is Missouri's famous nickname?",
       "options": [
         "Show-Me State",
         "Smell-Me State",
@@ -2327,13 +1856,13 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "The Canadian city Winnipeg is located 250 miles north of New York City.",
+      "prompt": "The Canadian city of Winnipeg is about 250 miles north of New York City.",
       "answer": false,
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "The American Holly is the official state tree of this U.S. state.",
+      "prompt": "The American holly is the state tree of which U.S. state?",
       "options": [
         "Delaware",
         "Illinois",
@@ -2344,18 +1873,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the state capital of the U.S. state of Iowa?",
+      "prompt": "What is the capital of Iowa?",
       "options": [
         "Des Moines",
         "Helena",
         "Providence",
         "Baton Rouge"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Nicknamed the Ocean State, it is the smallest US state.",
+      "prompt": "Which state, the smallest in the U.S., is nicknamed the Ocean State?",
       "options": [
         "Rhode Island",
         "Hawaii",
@@ -2366,7 +1895,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the official state flower and symbol of the US state of Kansas?",
+      "prompt": "What is the state flower of Kansas?",
       "options": [
         "Sunflower",
         "Forget-me-not",
@@ -2377,7 +1906,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What U.S. state capital was founded in 1868 near the Salt River?",
+      "prompt": "Which U.S. state capital was founded in 1868 near the Salt River?",
       "options": [
         "Phoenix",
         "Sacramento",
@@ -2388,7 +1917,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which port in Texas is the largest in the USA in terms of international commerce?",
+      "prompt": "Which is the busiest port in Texas by cargo tonnage?",
       "options": [
         "Port of Houston",
         "Port Arthur",
@@ -2399,13 +1928,13 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "The Alaska state flag was designed by a 13-year-old.",
+      "prompt": "Alaska's state flag was designed by a 13-year-old.",
       "answer": true,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which of these describes best the spring season in the U.S. state of Vermont?",
+      "prompt": "What do people in Vermont call the time when winter turns to spring?",
       "options": [
         "Mud season",
         "Tornado season",
@@ -2416,40 +1945,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "How many U.S. state capitals have the word city included in their name?",
+      "prompt": "How many U.S. state capitals have the word \"City\" in their name?",
       "options": [
         "4",
         "5",
         "6",
         "3"
       ],
-      "level": "hard"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Who wrote the The Star-Spangled Banner, the national anthem of the United States of America?",
-      "options": [
-        "Francis Scott Key",
-        "Benjamin Frankllin",
-        "John Hancock",
-        "George Washington"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "The Trans-Alaska pipeline provided what percent of domestic oil for the US when completed?",
-      "options": [
-        "25%",
-        "33%",
-        "15%",
-        "50%"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "In what US state is the Fourpeaked Volcano, also known as Fourpeaked Mountain, situated?",
+      "prompt": "In which U.S. state is the Fourpeaked volcano?",
       "options": [
         "Alaska",
         "Colorado",
@@ -2460,7 +1967,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What tree fruit is chosen as one of the official symbols of the US state of Alabama?",
+      "prompt": "What is the state tree fruit of Alabama?",
       "options": [
         "Peach",
         "Pomegranate",
@@ -2471,7 +1978,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What rare findings have been made in the Hell Creek Formation in the U.S. state of Montana?",
+      "prompt": "What is Montana's Hell Creek Formation famous for?",
       "options": [
         "Dinosaur fossils",
         "Mummies",
@@ -2482,96 +1989,52 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "Alaska is also called Golden West.",
+      "prompt": "Alaska's best-known nickname is \"The Golden West\".",
       "answer": false,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which historical figure is referred to as the Father of Texas?",
+      "prompt": "Who is known as the \"Father of Texas\"?",
       "options": [
         "Stephen F. Austin",
-        "John Rip Ford",
+        "John \"Rip\" Ford",
         "Sam Houston",
-        "George H.W. Bush"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "The United States Marine Corps motto, Semper Fidelis means what in Latin?",
-      "options": [
-        "Always Faithful",
-        "Always and Forever",
-        "Always Precise",
-        "Always Together"
+        "George H. W. Bush"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "In what U.S. state is the famous Bridalveil Fall located?",
+      "prompt": "In which U.S. state is the famous Bridalveil Fall?",
       "options": [
         "California",
         "Florida",
-        "Colorado",
+        "Wyoming",
         "Hawaii"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which of these was the first oil well in Texas?",
+      "prompt": "Which 1901 gusher near Beaumont set off the Texas oil boom?",
       "options": [
         "Spindletop",
-        "Midland",
-        "Texas City",
-        "Plano"
+        "Santa Rita",
+        "Eagle Ford",
+        "Permian Basin"
       ],
       "level": "medium"
     },
     {
       "kind": "truefalse",
-      "prompt": "Arizona became the 48th state on February 14, 1912.",
+      "prompt": "Arizona became the 48th U.S. state in 1912.",
       "answer": true,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "In which US state was Fathers Day first celebrated?",
-      "options": [
-        "West Virginia",
-        "Utah",
-        "New York",
-        "Washington"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Francis Drake was 66 years old at his inauguration and the oldest governor of this state.",
-      "options": [
-        "Iowa",
-        "Nevada",
-        "Ohio",
-        "Minnesota"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What day is Flag Day celebrated on in the United States?",
-      "options": [
-        "14 June",
-        "20 June",
-        "26 June",
-        "6 June"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Dixie State College is located in this state.",
+      "prompt": "Dixie State College, later renamed, was in which U.S. state?",
       "options": [
         "Utah",
         "Mississippi",
@@ -2582,7 +2045,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "This sweet nickname has been given to the U.S. state of Louisiana.",
+      "prompt": "Which sweet nickname has been given to Louisiana?",
       "options": [
         "Sugar State",
         "Chocolate State",
@@ -2592,25 +2055,14 @@
       "level": "medium"
     },
     {
-      "kind": "choice",
-      "prompt": "Which amendment of the United States Bill of Rights prohibits cruel and unusual punishment?",
-      "options": [
-        "Eight",
-        "Fourth",
-        "Ninth",
-        "Third"
-      ],
-      "level": "medium"
-    },
-    {
       "kind": "truefalse",
-      "prompt": "There are living creatures beneath and inside the ice of glaciers in Alaska.",
+      "prompt": "Living creatures can be found inside the ice of some Alaskan glaciers.",
       "answer": true,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which of these nicknames refers to the U.S. state of Idaho?",
+      "prompt": "What is Idaho's nickname?",
       "options": [
         "Gem State",
         "Emerald State",
@@ -2620,14 +2072,8 @@
       "level": "medium"
     },
     {
-      "kind": "truefalse",
-      "prompt": "More than 300,000 marchers participated in the 2006 St. Patricks Day Parade in New York City.",
-      "answer": false,
-      "level": "hard"
-    },
-    {
       "kind": "choice",
-      "prompt": "In what California city is Knotts Berry Farm located?",
+      "prompt": "In which California city is Knott's Berry Farm?",
       "options": [
         "Buena Park",
         "Anaheim",
@@ -2638,7 +2084,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which U.S. state is nicknamed The Cowboy State?",
+      "prompt": "Which U.S. state is nicknamed the Cowboy State?",
       "options": [
         "Wyoming",
         "Texas",
@@ -2649,7 +2095,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the state animal of the U.S. state of Maine?",
+      "prompt": "What is the state animal of Maine?",
       "options": [
         "Moose",
         "Grizzly bear",
@@ -2660,7 +2106,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the name of the capital city of the U.S. state of Oregon?",
+      "prompt": "What is the capital of Oregon?",
       "options": [
         "Salem",
         "Portland",
@@ -2671,18 +2117,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "In what decade were the first commercial Valentines cards produced in the United States?",
-      "options": [
-        "1840s",
-        "1920s",
-        "1870s",
-        "1930s"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "In 1915 the boll weevil devastated the cotton crop in this state.",
+      "prompt": "Which state has a monument to the boll weevil, the insect that ravaged its cotton from about 1915?",
       "options": [
         "Alabama",
         "Arkansas",
@@ -2692,14 +2127,8 @@
       "level": "medium"
     },
     {
-      "kind": "truefalse",
-      "prompt": "The 2nd Friday of September is designated as POW/MIA Recognition Day in the United States.",
-      "answer": false,
-      "level": "hard"
-    },
-    {
       "kind": "choice",
-      "prompt": "Texas has more counties than any other US state. How many are there?",
+      "prompt": "Texas has more counties than any other U.S. state. How many does it have?",
       "options": [
         "254",
         "371",
@@ -2710,7 +2139,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "How many U.S. state capitals have two words in their name?",
+      "prompt": "How many U.S. state capitals have exactly two words in their name?",
       "options": [
         "8",
         "7",
@@ -2721,7 +2150,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Richmond is the capital of this state where many US presidents were born.",
+      "prompt": "Richmond is the capital of which state, the birthplace of eight U.S. presidents?",
       "options": [
         "Virginia",
         "Maryland",
@@ -2732,7 +2161,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the official state snack food of the U.S. state of Illinois?",
+      "prompt": "What is the official state snack food of Illinois?",
       "options": [
         "Popcorn",
         "Biscuits",
@@ -2743,35 +2172,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "Big Tex, the 16-meter tall icon of the State Fair of Texas, wears what brand of denim jeans?",
-      "options": [
-        "Lee jeans",
-        "Calvin Klein jeans",
-        "Masons jeans",
-        "Wrangler jeans"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "How many different flags have flown over Texas?",
+      "prompt": "How many different nations' flags are said to have flown over Texas?",
       "options": [
         "6",
         "3",
         "10",
         "4"
       ],
-      "level": "medium"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "The Dutch were those who brought the Christmas tree tradition to the United States.",
-      "answer": false,
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What is the state animal of the U.S. state of New Jersey?",
+      "prompt": "What is the state animal of New Jersey?",
       "options": [
         "Horse",
         "Squirrel",
@@ -2782,15 +2194,9 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "Only part of The Las Vegas Strip is located within Las Vegas.",
+      "prompt": "Most of the Las Vegas Strip lies outside the Las Vegas city limits.",
       "answer": true,
       "level": "medium"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "Construction of the Alaska Railroad began in 1914.",
-      "answer": false,
-      "level": "hard"
     },
     {
       "kind": "choice",
@@ -2798,8 +2204,8 @@
       "options": [
         "Atlantic",
         "Indian",
-        "Baltic",
-        "Northern"
+        "Pacific",
+        "Arctic"
       ],
       "level": "easy"
     },
@@ -2815,25 +2221,14 @@
       "level": "easy"
     },
     {
-      "kind": "choice",
-      "prompt": "What California city is subject to earthquakes due to its location in the Pacific Ring of Fire?",
-      "options": [
-        "Los Angeles",
-        "Costa Mesa",
-        "Redding",
-        "Avalon"
-      ],
-      "level": "medium"
-    },
-    {
       "kind": "truefalse",
-      "prompt": "There is no U.S. state capital that starts with the letter F.",
+      "prompt": "No U.S. state capital starts with the letter F.",
       "answer": false,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What is the official one-word state motto of the U.S. state of Wisconsin?",
+      "prompt": "What is Wisconsin's one-word state motto?",
       "options": [
         "Forward",
         "Progress",
@@ -2844,7 +2239,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the official state gemstone of the U.S. state of Arkansas?",
+      "prompt": "What is the state gemstone of Arkansas?",
       "options": [
         "Diamond",
         "Jade",
@@ -2854,33 +2249,10 @@
       "level": "medium"
     },
     {
-      "kind": "choice",
-      "prompt": "This happened for the first time in 1913 in the United States and in 2001 in Argentina.",
-      "options": [
-        "Direct election of senators",
-        "Professional baseball played",
-        "Income tax collected",
-        "Fluoride added to water supply"
-      ],
-      "level": "hard"
-    },
-    {
       "kind": "truefalse",
-      "prompt": "Connecticut was the first U.S. state to recognize Christmas as an official holiday.",
-      "answer": false,
-      "level": "hard"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "Miami University is in Florida.",
+      "prompt": "Miami University is in the state of Florida.",
       "answer": false,
       "level": "medium"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "June is Lane Courtesy Month in the United States.",
-      "answer": true,
-      "level": "hard"
     },
     {
       "kind": "choice",
@@ -2894,28 +2266,22 @@
       "level": "medium"
     },
     {
-      "kind": "truefalse",
-      "prompt": "In the United States, June is National Safety Month.",
-      "answer": true,
-      "level": "hard"
-    },
-    {
       "kind": "choice",
-      "prompt": "What is the state bird and symbol of the US state of Virginia?",
+      "prompt": "What is the state bird of Virginia?",
       "options": [
         "Cardinal",
         "Mockingbird",
-        "Blue Jay",
+        "Blue jay",
         "Hummingbird"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What was he island of Hawaii named after?",
+      "prompt": "According to legend, what was the island of Hawaii named after?",
       "options": [
         "Its discoverer",
-        "A herb",
+        "An herb",
         "An animal",
         "A ship"
       ],
@@ -2923,7 +2289,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What nickname has been given to the U.S. state of Arizona?",
+      "prompt": "Which of these is a nickname of Arizona?",
       "options": [
         "The Copper State",
         "The Iron State",
@@ -2934,18 +2300,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Sears was founded in 1886 in Chicago, Illinois. Which of these Sears stores is the largest?",
-      "options": [
-        "Toronto, Canada",
-        "Schaumburg, Illinois",
-        "Bloomington, Minnesota",
-        "Santa Clara, California"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which of these celebrities was born in the US state of Mississippi?",
+      "prompt": "Which of these celebrities was born in Mississippi?",
       "options": [
         "Oprah Winfrey",
         "Dustin Hoffman",
@@ -2956,7 +2311,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which area code has been variously described as The Donut around Los Angeles?",
+      "prompt": "Which area code formed a ring around downtown Los Angeles when it was created in 1998?",
       "options": [
         "323",
         "909",
@@ -2967,21 +2322,21 @@
     },
     {
       "kind": "choice",
-      "prompt": "What are the sate colors of California?",
+      "prompt": "What are the state colors of California?",
       "options": [
-        "blue and gold",
-        "green and white",
-        "red and gold",
-        "pink and grey"
+        "Blue and gold",
+        "Green and white",
+        "Red and gold",
+        "Pink and gray"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which US state is Washington University located in?",
+      "prompt": "In which U.S. state is Washington University?",
       "options": [
         "Missouri",
-        "Washington,D.C.",
+        "Oregon",
         "Virginia",
         "Washington"
       ],
@@ -2989,7 +2344,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which was the first US state to recognize Memorial Day as an official holiday?",
+      "prompt": "Which U.S. state was the first to make Memorial Day an official holiday, in 1873?",
       "options": [
         "New York",
         "New Jersey",
@@ -3007,11 +2362,11 @@
         "Spruce",
         "Oak"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What kind of sand is common for the beaches of the Hawaii island?",
+      "prompt": "What kind of sand, made from lava, is found on some beaches on the island of Hawaii?",
       "options": [
         "Black sand",
         "Quicksand",
@@ -3022,29 +2377,29 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the nickname of the U.S. state of New Jersey?",
+      "prompt": "What is New Jersey's nickname?",
       "options": [
         "Garden State",
         "Valley State",
         "Park State",
-        "Forrest State"
+        "Forest State"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What interesting reptile nickname has been given to the U.S. state of Alabama?",
+      "prompt": "Which reptile gave Alabama one of its old nicknames?",
       "options": [
-        "Lizard State",
-        "Alligator State",
-        "Snake State",
-        "Tortoise State"
+        "Lizard",
+        "Alligator",
+        "Snake",
+        "Tortoise"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "Which of these actresses was born in the US state of Alabama?",
+      "prompt": "Which of these actresses was born in Alabama?",
       "options": [
         "Courteney Cox",
         "Reese Witherspoon",
@@ -3055,10 +2410,10 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the state motto of Texas, also called The Lone Star State?",
+      "prompt": "What is the state motto of Texas?",
       "options": [
         "Friendship",
-        "Wisdom, justice, and moderation",
+        "Wisdom, justice and moderation",
         "Liberty and prosperity",
         "Eureka"
       ],
@@ -3066,7 +2421,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the state mammal of the U.S. state of Vermont?",
+      "prompt": "What is the state animal of Vermont?",
       "options": [
         "Horse",
         "Fox",
@@ -3077,7 +2432,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What Hollywood actor starred in the 1993 movie Arizona Dream, filmed in Douglas, Arizona?",
+      "prompt": "Which actor starred in the 1993 film \"Arizona Dream\", partly filmed in Douglas, Arizona?",
       "options": [
         "Johnny Depp",
         "Matt Damon",
@@ -3088,18 +2443,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "Who discovered Florida?",
+      "prompt": "Which Spanish explorer landed in Florida in 1513 and gave it its name?",
       "options": [
         "Juan Ponce de León",
         "Álvar Núñez Cabeza de Vaca",
         "Diego Columbus",
         "Christopher Columbus"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which one of these American entertainers was not born in Texas?",
+      "prompt": "Which of these entertainers was NOT born in Texas?",
       "options": [
         "Tommy Lee",
         "Meat Loaf",
@@ -3110,9 +2465,9 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of the following celebrities was not born in Hawaii?",
+      "prompt": "Which of these celebrities was NOT born in Hawaii?",
       "options": [
-        "Dwayne The Rock Johnson",
+        "Dwayne \"The Rock\" Johnson",
         "Bette Midler",
         "Nicole Kidman",
         "Barack Obama"
@@ -3121,7 +2476,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of the following movies was not filmed in Hawaii?",
+      "prompt": "Which of these movies was NOT filmed in Hawaii?",
       "options": [
         "Wedding Crashers",
         "Raiders of the Lost Ark",
@@ -3132,18 +2487,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of these volcanoes is not located on the island of Hawaii?",
+      "prompt": "Which of these volcanoes is NOT on the island of Hawaii?",
       "options": [
         "Menengai",
         "Kilauea",
         "Kohala",
         "Hualalai"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What is the least populated U.S. state capital according to the 2000 census?",
+      "prompt": "Which U.S. state capital has the smallest population?",
       "options": [
         "Montpelier",
         "Honolulu",
@@ -3154,32 +2509,32 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which one of these volcanoes is not situated in the State of California?",
+      "prompt": "Which of these volcanoes is NOT in California?",
       "options": [
-        "La Palma",
+        "Cumbre Vieja, La Palma",
         "Mammoth Mountain",
         "Mount Shasta",
         "Lassen Peak"
       ],
-      "level": "easy"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which of these states does not border California?",
+      "prompt": "Which of these states does NOT border California?",
       "options": [
         "Idaho",
         "Oregon",
         "Arizona",
         "Nevada"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which EU country or US state is not entirely situated on (an) island(s)?",
+      "prompt": "Which of these is NOT entirely on islands?",
       "options": [
         "Rhode Island",
-        "UK",
+        "Malta",
         "Hawaii",
         "Cyprus"
       ],
@@ -3187,7 +2542,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of these authors was not born in California?",
+      "prompt": "Which of these authors was NOT born in California?",
       "options": [
         "Mark Twain",
         "Robert Frost",
@@ -3198,7 +2553,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of these celebrities was not born in the U.S. state of Arizona?",
+      "prompt": "Which of these celebrities was NOT born in Arizona?",
       "options": [
         "Steven Spielberg",
         "Jordin Sparks",
@@ -3209,52 +2564,41 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "Hawaii is not considered a part of North America.",
+      "prompt": "Geographically, Hawaii is not part of the North American continent.",
       "answer": true,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "TV shows like Dateline NBC, SNL, and the Today have been filmed in this famous New York City building.",
+      "prompt": "In which New York City building is \"Saturday Night Live\" made?",
       "options": [
-        "NBC building",
-        "Grand Central station",
-        "ABC building",
-        "ESPN"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "In Canada, Thanksgiving Day is celebrated on the second Monday in October. What holiday is celebrated on that same day in the United States?",
-      "options": [
-        "Columbus Day",
-        "Boxing Day",
-        "Veterans Day",
-        "Memorial Day"
+        "30 Rockefeller Plaza (the NBC building)",
+        "Grand Central Terminal",
+        "Chrysler Building",
+        "Empire State Building"
       ],
       "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "McConnell Air Force Base is a United States Air Force base located in Sedgwick County, near Wichita, Kansas.",
+      "prompt": "McConnell Air Force Base is near Wichita, Kansas.",
       "answer": true,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Each year the celebrations of Independence Day in Coney Island, Brooklyn, New York City include this unusual contest.",
+      "prompt": "Which eating contest is held at Coney Island, New York, every Fourth of July?",
       "options": [
-        "Hot Dog Eating Contest",
-        "Ice Cream Eating Contest",
-        "Hamburger Eating Contest",
-        "Pancake Eating Contest"
+        "Hot dogs",
+        "Ice cream",
+        "Hamburgers",
+        "Pancakes"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "California joined the Union and became one of the United States on September 9, 1850. Which was the next state to join the Union?",
+      "prompt": "California became a state in 1850. Which state was the next to join the Union?",
       "options": [
         "Minnesota",
         "Wisconsin",
@@ -3265,7 +2609,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "The city of Gainsville has a law requiring chicken to be eaten only with the hands. What U.S. state is Gainsville located in?",
+      "prompt": "A law in Gainesville says fried chicken must be eaten with the hands. Which state is this Gainesville in?",
       "options": [
         "Georgia",
         "Alabama",
@@ -3276,29 +2620,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "This popular annual parade, which originated in 1890, takes place on New Year's Day in Pasadena, California.",
+      "prompt": "Which parade takes place in Pasadena, California, around New Year's Day?",
       "options": [
         "Tournament of Roses",
-        "Pride Parade",
-        "Light Magic",
+        "Mardi Gras Parade",
+        "Mummers Parade",
         "Torchlight Parade"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "In June 1776, this statesman from Virginia proposed a resolution of independence which led to the United States Declaration of Independence.",
-      "options": [
-        "Richard Henry Lee",
-        "John Jay",
-        "John Witherspoon",
-        "Benjamin Franklin"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Тhe first Thanksgiving celebration is said to have taken place in the autumn of 1619 in this US state.",
+      "prompt": "Which U.S. state claims a Thanksgiving held in 1619, before the Pilgrims arrived?",
       "options": [
         "Virginia",
         "Florida",
@@ -3309,24 +2642,24 @@
     },
     {
       "kind": "choice",
-      "prompt": "The official state motto of the U.S. state of Montana is Oro y Plata. What does this mean in Spanish?",
+      "prompt": "Montana's state motto is \"Oro y Plata\". What does it mean in Spanish?",
       "options": [
         "Gold and silver",
         "Yesterday and tomorrow",
         "Day and night",
         "Sun and moon"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "The Baychimo, which turned into a notable ghost ship along the Alaska coast, was built in Sweden.",
+      "prompt": "The Baychimo, a ghost ship seen for decades off Alaska, was built in Sweden.",
       "answer": true,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "During the summer, what time is it in Los Angeles, CA, when it is 3 PM local time in Paris, France?",
+      "prompt": "In summer, what time is it in Los Angeles when it is 3 PM in Paris?",
       "options": [
         "6 AM",
         "5 PM",
@@ -3337,13 +2670,13 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "Canada, the United States and China are three countries whose total area is approximately 12 million sq km.",
+      "prompt": "Canada, the United States and China have a combined area of about 12 million square kilometers.",
       "answer": false,
-      "level": "hard"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "If you drew a line directly east from Tokyo, across the Pacific and through the United States you would pass very near this US city.",
+      "prompt": "If you travelled due east from Tokyo and crossed the United States, which city would you pass closest to?",
       "options": [
         "Raleigh",
         "Atlanta",
@@ -3354,7 +2687,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the only U.S. state capital that isnt the county seat of the county in which it is located?",
+      "prompt": "Which U.S. state capital is not the seat of the county it is in?",
       "options": [
         "Lansing",
         "Saint Paul",
@@ -3365,7 +2698,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Stone Mountain, one of the largest single masses of exposed granite in the world, is located in this state.",
+      "prompt": "In which U.S. state is Stone Mountain, a huge dome of exposed granite?",
       "options": [
         "Georgia",
         "Kentucky",
@@ -3376,7 +2709,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of the following states has an official motto In God we trust, which is also the official motto of the United States of America?",
+      "prompt": "Which of these states shares its motto, \"In God We Trust\", with the United States?",
       "options": [
         "Florida",
         "Georgia",
@@ -3387,7 +2720,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Roscoe, Bonesteel, Box Elder, Eaglebutte, Red Butte, Crooks are the names of cities in this state.",
+      "prompt": "Roscoe, Bonesteel, Box Elder and Eagle Butte are all in which U.S. state?",
       "options": [
         "South Dakota",
         "Pennsylvania",
@@ -3398,7 +2731,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "The U.S. state of Oregon has been nicknamed after this animal, which is the official state animal.",
+      "prompt": "Which animal gives Oregon its nickname?",
       "options": [
         "Beaver",
         "Raccoon",
@@ -3409,73 +2742,29 @@
     },
     {
       "kind": "choice",
-      "prompt": "In what year was the position of Postmaster General removed from the cabinet and placed in the United States Postal Department itself?",
-      "options": [
-        "1971",
-        "1956",
-        "1900",
-        "1960"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What type of house was built using raw logs, particularly in the early years of United States and Canada?",
-      "options": [
-        "Log cabin",
-        "Mansion",
-        "Raw house",
-        "Detached house"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "The mother of which popular American singer was killed in a plane crash in California on January 6, 1977?",
-      "options": [
-        "Frank Sinatra",
-        "Elvis Presley",
-        "Tom Jones",
-        "Buddy Holly"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "In 1953, television first came to Alaska. What were the call letters of the first broadcasting television station in Alaska?",
-      "options": [
-        "KENI",
-        "KTVA",
-        "KYES",
-        "KTUU"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "This active volcano, whose name means long mountain in Hawaiian, is one of the five peaks that form the Island of Hawaii.",
+      "prompt": "Which active volcano on the island of Hawaii has a name meaning \"long mountain\"?",
       "options": [
         "Mauna Loa",
         "Cotopaxi",
-        "Mount Kea",
+        "Mauna Kea",
         "Hekla"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "This famous exclamation, which has been attributed to ancient scientist Archimedes, is the official state motto of California.",
+      "prompt": "Which exclamation, linked to Archimedes, is California's state motto?",
       "options": [
         "Eureka",
         "Excelsior!",
         "Virtute et armis",
         "Ad astra per aspera"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "In 2008, Chile established a partnership on trade, environment and agriculture with what US state?",
+      "prompt": "Which U.S. state launched a partnership with Chile in 2008 on trade, the environment and agriculture?",
       "options": [
         "California",
         "Ohio",
@@ -3486,29 +2775,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What company had the first service uniform registered with the United States Patent Trademark Office?",
-      "options": [
-        "Playboy Enterprises",
-        "United States Postal Workers",
-        "Texico",
-        "United Postal Service"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "The freedom of speech, religion, petition and assembly are outlined in this amendment of the United States Bill of Rights.",
-      "options": [
-        "First",
-        "Second",
-        "Ninth",
-        "Fifth"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Out in the Mojave desert, Las Vegas is far from any other metropolitan areas. Which is the closest?",
+      "prompt": "Which of these big cities is closest to Las Vegas?",
       "options": [
         "Los Angeles",
         "Phoenix",
@@ -3519,29 +2786,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "This U.S. state capital is located on a land that was once a Native American village called Standing Peachtree.",
+      "prompt": "Which state capital stands near the site of a Native American village called Standing Peachtree?",
       "options": [
         "Atlanta",
         "Springfield",
         "Olympia",
         "Columbia"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "How many were The Old Three Hundred, the families which settled in south Texas and formed the first Anglo-American colony there?",
-      "options": [
-        "297",
-        "269",
-        "300",
-        "290"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "The U.S. state of Vermont has been the leading producer in the country of which of the following?",
+      "prompt": "Vermont is the leading U.S. producer of what?",
       "options": [
         "Maple syrup",
         "Toothpicks",
@@ -3552,7 +2808,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "The Big Smoky Valley, that runs between the Toiyabe Range and the Toquima Range, is located in which US state?",
+      "prompt": "In which U.S. state is the Big Smoky Valley, between the Toiyabe and Toquima ranges?",
       "options": [
         "Nevada",
         "Minnesota",
@@ -3563,68 +2819,57 @@
     },
     {
       "kind": "choice",
-      "prompt": "Although it is the most populous of all American cities, where did New York City rank in 2005 compared to other big cities in the world?",
-      "options": [
-        "Thirteenth",
-        "Ninth",
-        "Sixth",
-        "Second"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "This US state, known as the Equality State, is home of Devils Tower, featured in the movie Close Encounters of the Third Kind.",
+      "prompt": "In which state is Devils Tower, featured in \"Close Encounters of the Third Kind\"?",
       "options": [
         "Wyoming",
         "North Dakota",
         "Idaho",
         "Washington"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "The Latin motto of the US state of Kansas is Ad astra per aspera. What does this mean in English?",
+      "prompt": "What does the Kansas state motto, \"Ad astra per aspera\", mean in English?",
       "options": [
         "To the stars through difficulties",
-        "We reach for the stars.",
+        "We reach for the stars",
         "To the stars as we dream",
-        "The stars await us."
+        "The stars await us"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "It is the most massive living thing on Earth and grows in a grove in the Sierra Nevada mountains of California.",
+      "prompt": "Which giant sequoia in California is the largest tree on Earth by volume?",
       "options": [
-        "The General Sherman tree",
+        "General Sherman",
         "General Grant",
-        "The Church Oak",
-        "Tree of Tenere"
+        "Grizzly Giant",
+        "The President"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "The official motto of this state in the Pacific Northwest of the United States comes from Chinook Jargon.",
+      "prompt": "Which state's motto, \"Al-ki\", comes from Chinook Jargon?",
       "options": [
         "Washington",
-        "Wisconsin",
-        "Pennsylvania",
-        "New York"
+        "Idaho",
+        "Montana",
+        "Oregon"
       ],
       "level": "medium"
     },
     {
       "kind": "truefalse",
-      "prompt": "Vitus Bering and naturalist George Stellar were the first white people to set foot in Alaska in 1735.",
+      "prompt": "Vitus Bering and naturalist Georg Steller reached Alaska in 1735.",
       "answer": false,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "The name of the U.S. state of Nebraska is believed to have originated from a phrase meaning which of the following?",
+      "prompt": "The name Nebraska is believed to come from Native American words meaning what?",
       "options": [
         "Flat water",
         "Green forest",
@@ -3635,10 +2880,10 @@
     },
     {
       "kind": "choice",
-      "prompt": "This major street in New York City forms the main spine of Chinatown, and separates it from Little Italy.",
+      "prompt": "Which street traditionally separates Chinatown from Little Italy in New York City?",
       "options": [
         "Canal Street",
-        "82 Street",
+        "Houston Street",
         "Mott Street",
         "Mulberry Street"
       ],
@@ -3646,30 +2891,24 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "Pittsburgh is widely believed to be right behind San Francisco as the steepest city in the United States.",
-      "answer": true,
-      "level": "medium"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "The Sonoma Valley in California is famous in the USA for its long-lived and high quality wine industry.",
+      "prompt": "California's Sonoma Valley is famous for its wine.",
       "answer": true,
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "After gaining its independence from Mexico, the Republic of Texas existed for what period of time?",
+      "prompt": "When did the Republic of Texas exist as an independent country?",
       "options": [
-        "From 1836 to 1845",
-        "From 1760 to 1772",
-        "From 1813 to 1840",
-        "From 1814 to 1845"
+        "1836 to 1845",
+        "1760 to 1772",
+        "1813 to 1840",
+        "1814 to 1845"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "The area code for Las Vegas is 702. This was the code for all of Nevada until 1996. What is now the area code for the rest of the state?",
+      "prompt": "Las Vegas kept area code 702 in 1998. Which code went to most of the rest of Nevada?",
       "options": [
         "775",
         "707",
@@ -3680,51 +2919,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "Clara Shortidge Foltz was the first woman to be admitted to practice law in the State of California. This happened in what year?",
-      "options": [
-        "1878",
-        "1872",
-        "1884",
-        "1886"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What was the Black Panthers response when California passed the Mulford Act, a bill designed to ban the display of loaded weapons in 1967.",
-      "options": [
-        "They held an armed march in Sacramento",
-        "They changed their name and ceased to function",
-        "They held a sit-in at the Capital building",
-        "They shot six police officers"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Las Vegas is situated in a high desert valley roughly 2,500 feet above sea level. What provides its main source of water?",
+      "prompt": "Which river provides most of the water supply for Las Vegas?",
       "options": [
         "Colorado River",
-        "Lake Havasu",
-        "Lake Mojave",
-        "Wells"
+        "Truckee River",
+        "Rio Grande",
+        "Snake River"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "On what day does the U.S. state of Indiana celebrate its admission to the Union, a holiday called Indiana Day?",
-      "options": [
-        "December 11",
-        "February 25",
-        "July 13",
-        "September 19"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "In which US state would you find these cities: Alexis, Alhambra, Amboy, Argenta, Ashley, Zeigler, Zion, Wauconda?",
+      "prompt": "In which U.S. state are the towns of Zion, Zeigler, Wauconda and Alhambra?",
       "options": [
         "Illinois",
         "New Jersey",
@@ -3735,29 +2941,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "This state, officially nicknamed The Golden State, is situated in the southern half of the west coast of the USA.",
+      "prompt": "Which U.S. state is nicknamed the Golden State?",
       "options": [
         "California",
         "Florida",
         "Utah",
-        "Miami"
+        "Oregon"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "One of the remnants of this states former status as a possession of France is the fact that it was named after a French king.",
-      "options": [
-        "Louisiana",
-        "Oklahoma",
-        "Florida",
-        "Georgia"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What town is the largest settlement on the island of Hawaii and the the second largest settlement in the state of Hawaii?",
+      "prompt": "What is the largest town on the island of Hawaii?",
       "options": [
         "Hilo",
         "Honolulu",
@@ -3767,47 +2962,19 @@
       "level": "medium"
     },
     {
-      "kind": "truefalse",
-      "prompt": "In July 2005, Hersheys announced that they would acquire California-based boutique chocolate-maker Scharffen Berger.",
-      "answer": true,
-      "level": "hard"
-    },
-    {
       "kind": "choice",
-      "prompt": "This state, located in the mid-Atlantic region of the USA, has a capital called Trenton and is usually nicknamed The Garden State.",
-      "options": [
-        "New Jersey",
-        "Wyoming",
-        "Rhode Island",
-        "Maine"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "How large is the largest United States flag and largest flag in the world, as designated by the Guinness Book of Records in 1998?",
-      "options": [
-        "505 feet by 255 feet",
-        "197 feet by 257 feet",
-        "100 feet by 400 feet",
-        "434 feet by 211 feet"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What US state hosts the Sundance Film Festival, which is a showcase for the work of American and international independent filmmakers?",
+      "prompt": "Which U.S. state was home to the Sundance Film Festival for more than 40 years?",
       "options": [
         "Utah",
         "Ohio",
         "Oregon",
         "California"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "According to the most popular theory, the U.S. state of Maine was named after which of the following.",
+      "prompt": "According to one popular theory, what was the U.S. state of Maine named after?",
       "options": [
         "A French province",
         "A small town",
@@ -3818,7 +2985,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the meaning of the phrase Nani Mau, the name of the beautiful and enormous botanical gardens on the island of Hawaii?",
+      "prompt": "What does \"Nani Mau\", the name of a botanical garden in Hilo, Hawaii, mean?",
       "options": [
         "Forever beautiful",
         "Garden of the gods",
@@ -3829,18 +2996,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "What Brazilian architect designed public buildings in the city of Brasilia as well as the the United Nations Headquarters in New York City?",
+      "prompt": "Which Brazilian architect helped design the United Nations Headquarters in New York City?",
       "options": [
         "Oscar Niemeyer",
         "Aldo Rossi",
-        "Antonio Gaudi",
-        "Kevin Roshe"
+        "Antoni Gaudí",
+        "Kevin Roche"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "The largest lake in this state is Lake Okeechobee. The state is also home to one of the two naturally round lakes in the world.",
+      "prompt": "Lake Okeechobee is the largest lake in which U.S. state?",
       "options": [
         "Florida",
         "Hawaii",
@@ -3851,51 +3018,29 @@
     },
     {
       "kind": "choice",
-      "prompt": "As the second largest automobile producer of 2006 for the United States, Toyota surpassed which company in the third place?",
-      "options": [
-        "Ford Motor Corporation",
-        "Chrysler Motor Corporation",
-        "American Motor Company",
-        "Honda Motor Corporation"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which amendment of the United States Bill of Rights protects the individual from unreasonable search and seizures?",
-      "options": [
-        "Fourth",
-        "First",
-        "Second",
-        "Third"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What was the dominant type of Native American living structure in the Eastern United States and Canada?",
+      "prompt": "Which dome-shaped home was common among Native peoples of the northeastern United States?",
       "options": [
         "The wigwam",
         "The tipi",
-        "The mandan",
+        "The pueblo",
         "The hogan"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What Las Vegas building, completed in 1996, offers two observation decks, a revolving restaurant, and thrill rides?",
+      "prompt": "Which Las Vegas tower opened in 1996 with observation decks, a revolving restaurant and thrill rides?",
       "options": [
         "Stratosphere",
         "MGM Grand",
         "Bellagio",
-        "Vegas World"
+        "Luxor"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "The word rhode in the name of the U.S. state of Rhode Island has which of the following meanings?",
+      "prompt": "One theory says Rhode Island got its name from Dutch words for what kind of island?",
       "options": [
         "Red",
         "Rust",
@@ -3906,62 +3051,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which amendment of the United States Bill of Rights gives the defendant the right to be judged by jury?",
-      "options": [
-        "Seventh",
-        "Fifth",
-        "Eighth",
-        "Second"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "The phrase gimme some skin, a version of the gimme five salute, is thought to have originated in this New York City neighborhood.",
-      "options": [
-        "Harlem",
-        "Jackson Heights",
-        "Bronx",
-        "Brooklyn"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Arrow down. Who according to Newsweeks CW 2008 is ill-informed, inarticulate shopaholic that has an ego bigger than Alaska?",
-      "options": [
-        "Sarah Palin",
-        "Condi Rice",
-        "Nancy Pelosi",
-        "Tina Fey"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "In what month are the Virginia State Fair and the Neptune Festival held annually in the U.S. state of Virginia?",
-      "options": [
-        "September",
-        "March",
-        "August",
-        "July"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Among the not so glorious firsts from Connecticut was the first traitor of the United States. What was his name?",
+      "prompt": "Which notorious traitor of the Revolutionary War was born in Connecticut?",
       "options": [
         "Benedict Arnold",
         "Nathan Hale",
-        "Major Andre",
+        "John André",
         "Aaron Burr"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "You get on your motorbike in Chicago and travel west down the famous Route 66. Which US state will you NOT visit?",
+      "prompt": "You ride the historic Route 66 west from Chicago to its end. Which state will you NOT pass through?",
       "options": [
         "Colorado",
         "California",

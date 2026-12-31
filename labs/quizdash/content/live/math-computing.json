@@ -69,17 +69,6 @@
       "level": "easy"
     },
     {
-      "kind": "choice",
-      "prompt": "In Roman Numerals, what does XL equate to?",
-      "options": [
-        "40",
-        "60",
-        "15",
-        "90"
-      ],
-      "level": "easy"
-    },
-    {
       "kind": "truefalse",
       "prompt": "A scalene triangle has two sides of equal length.",
       "answer": false,
@@ -145,7 +134,7 @@
         "1,000",
         "1,000,000"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
@@ -163,9 +152,9 @@
       "prompt": "Which shape describes the repeating graphs of sine and cosine?",
       "options": [
         "Waves",
-        "A Parabola",
-        "A Straight Line",
-        "Zig-Zags"
+        "Parabolas",
+        "Straight lines",
+        "Zigzags"
       ],
       "level": "easy"
     },
@@ -193,7 +182,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the approximate value of mathematical constant e?",
+      "prompt": "What is the approximate value of the mathematical constant e?",
       "options": [
         "2.72",
         "3.14",
@@ -204,18 +193,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "How many zeptometres are inside one femtometre?",
+      "prompt": "How many zeptometres are in one femtometre?",
       "options": [
         "1,000,000",
         "10",
         "1,000,000,000",
-        "1000"
+        "1,000"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "The decimal number 31 in hexadecimal would be what?",
+      "prompt": "What is the decimal number 31 in hexadecimal?",
       "options": [
         "1F",
         "3D",
@@ -226,7 +215,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What are the first 6 digits of the number \"Pi\"?",
+      "prompt": "What are the first six digits of pi?",
       "options": [
         "3.14159",
         "3.14169",
@@ -248,7 +237,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which probability distribution is continuous?",
+      "prompt": "Which of these probability distributions is continuous?",
       "options": [
         "Normal",
         "Binomial",
@@ -270,12 +259,12 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which curve did Descartes use to challenge Fermat to find a tangent?",
+      "prompt": "Descartes challenged Fermat to find the tangent to which curve?",
       "options": [
-        "Folium of Descartes",
-        "Elliptic Paraboloid of Descartes",
-        "Cartesian Coordinates",
-        "Descarte's Helicoid"
+        "The folium",
+        "The catenary",
+        "The cardioid",
+        "The helix"
       ],
       "level": "medium"
     },
@@ -312,15 +301,15 @@
       "prompt": "In networking, what does OSPF stand for?",
       "options": [
         "Open Shortest Path First",
-        "Order State Part First",
-        "Order Sense Ping Find",
-        "Open Signal Path Finder"
+        "Open Signal Path Finder",
+        "Ordered Server Packet Flow",
+        "Optimal System Path Filter"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "On Twitter, what was the original character limit for a Tweet?",
+      "prompt": "What was the original character limit for a tweet on Twitter?",
       "options": [
         "140",
         "120",
@@ -341,19 +330,13 @@
       "level": "easy"
     },
     {
-      "kind": "truefalse",
-      "prompt": "Python originated as a modified version of JavaScript.",
-      "answer": false,
-      "level": "easy"
-    },
-    {
       "kind": "choice",
-      "prompt": "HTML is what type of language?",
+      "prompt": "What type of language is HTML?",
       "options": [
-        "Markup Language",
-        "Macro Language",
-        "Programming Language",
-        "Scripting Language"
+        "Markup language",
+        "Macro language",
+        "Assembly language",
+        "Query language"
       ],
       "level": "easy"
     },
@@ -362,9 +345,9 @@
       "prompt": "In web design, what does CSS stand for?",
       "options": [
         "Cascading Style Sheets",
-        "Counter Strike: Source",
-        "Corrective Style Sheet",
-        "Computer Style Sheet"
+        "Coded Site Structure",
+        "Creative Style System",
+        "Computer Screen Styles"
       ],
       "level": "easy"
     },
@@ -381,12 +364,12 @@
     },
     {
       "kind": "choice",
-      "prompt": "What does the computer software acronym JVM stand for?",
+      "prompt": "In computing, what does JVM stand for?",
       "options": [
         "Java Virtual Machine",
         "Java Vendor Machine",
         "Java Visual Machine",
-        "Just Virtual Machine"
+        "Java Version Manager"
       ],
       "level": "easy"
     },
@@ -403,12 +386,12 @@
     },
     {
       "kind": "choice",
-      "prompt": "What does LTS stand for in the software market?",
+      "prompt": "In software releases, what does LTS stand for?",
       "options": [
-        "Long Term Support",
-        "Long Taco Service",
-        "Ludicrous Transfer Speed",
-        "Ludicrous Turbo Speed"
+        "Long-Term Support",
+        "Limited Trial Software",
+        "Latest Tested System",
+        "Licensed Tool Suite"
       ],
       "level": "easy"
     },
@@ -417,9 +400,9 @@
       "prompt": "In computing, what does LAN stand for?",
       "options": [
         "Local Area Network",
-        "Long Antenna Node",
-        "Light Access Node",
-        "Land Address Navigation"
+        "Linked Access Node",
+        "Long Antenna Network",
+        "Logical Address Number"
       ],
       "level": "easy"
     },
@@ -427,17 +410,6 @@
       "kind": "truefalse",
       "prompt": "The first web browser was created at CERN.",
       "answer": true,
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which comedy troupe inspired the name Python?",
-      "options": [
-        "Monty Python",
-        "The Kids in the Hall",
-        "The Goodies",
-        "The Three Stooges"
-      ],
       "level": "easy"
     },
     {
@@ -453,22 +425,22 @@
     },
     {
       "kind": "choice",
-      "prompt": "About how many Apple I computers were sold?",
+      "prompt": "About how many Apple I computers were made?",
       "options": [
         "200",
-        "100",
-        "500",
-        "1000"
+        "2,000",
+        "10,000",
+        "50,000"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What does the acronym CDN stand for in terms of networking?",
+      "prompt": "In networking, what does CDN stand for?",
       "options": [
         "Content Delivery Network",
-        "Content Distribution Network",
-        "Computational Data Network",
+        "Central Domain Name",
+        "Computational Data Node",
         "Compressed Data Network"
       ],
       "level": "medium"
@@ -496,25 +468,14 @@
       "level": "easy"
     },
     {
-      "kind": "choice",
-      "prompt": "How many bytes are in a single Kibibyte?",
-      "options": [
-        "1024",
-        "2400",
-        "1000",
-        "1240"
-      ],
-      "level": "easy"
-    },
-    {
       "kind": "truefalse",
-      "prompt": "Two days ago my son was three years old and next year he will be 6. This could be a correct statement.",
+      "prompt": "\"Two days ago my son was 3, and next year he will turn 6.\" This could be a correct statement.",
       "answer": true,
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "What number comes next in the row - 31, 28, 31, 30,?",
+      "prompt": "What number comes next: 31, 28, 31, 30, ...?",
       "options": [
         "31",
         "32",
@@ -547,7 +508,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the largest number you can write out with numbers 1, 2, and 3?",
+      "prompt": "Using the digits 1, 2 and 3 once each, with powers allowed, what is the largest number you can write?",
       "options": [
         "10,460,353,203",
         "6",
@@ -558,13 +519,13 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "You can put something between the digits 2 and 3 so that the resultant number is bigger than 2 and smaller than 3.",
+      "prompt": "You can put a symbol between the digits 2 and 3 to make a number bigger than 2 and smaller than 3.",
       "answer": true,
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "A row consists of 10 letters. The first six are - Z, O, T, T, F, F. Which is the tenth letter?",
+      "prompt": "A series of ten letters begins Z, O, T, T, F, F. What is the tenth letter?",
       "options": [
         "N",
         "T",
@@ -575,79 +536,13 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "Sometimes we see 10 but say 22, see 4 but say 16.",
+      "prompt": "When a 12-hour clock shows 10, the time can be 22:00.",
       "answer": true,
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "On the on-ramp to the freeway, I was behind an auto with the following plate: 4IS. What is the likely profession of the driver of this car?",
-      "options": [
-        "Optometrist",
-        "Zoologist",
-        "Biologist",
-        "Geologist"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "I always go up and down the stairs without moving.",
-      "options": [
-        "A rug",
-        "A scarf",
-        "A curtain",
-        "A towel"
-      ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "If the mother of a boy spanks him and then his father comes and does the same, who hurts the most?",
-      "options": [
-        "The boy",
-        "The boys brother",
-        "The mother",
-        "The father"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which letter behaves as a selfish friend?",
-      "options": [
-        "P",
-        "S",
-        "A",
-        "D"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "You always wear these flowers.",
-      "options": [
-        "Tulips",
-        "Roses",
-        "Daises",
-        "Poppies"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "12 candles were alight. The wind blew out 5 of them. How many candles were left?",
-      "options": [
-        "12",
-        "0",
-        "7",
-        "5"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "A team of two horses ran for 3 miles. How many miles did each of the horses run?",
+      "prompt": "A team of two horses ran 3 miles together. How many miles did each horse run?",
       "options": [
         "3",
         "1.5",
@@ -669,7 +564,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Four glasses and a jug weigh as mush as 17 iron balls do. The jug weighs as much as a glass and 7 balls. How many balls does the jug weigh?",
+      "prompt": "Four glasses and a jug weigh as much as 17 balls. The jug weighs as much as a glass and 7 balls. How many balls does the jug weigh?",
       "options": [
         "9",
         "8",
@@ -680,43 +575,43 @@
     },
     {
       "kind": "choice",
-      "prompt": "Three cats can eat 3 mice in 1.5 hours. How long will it take 10 cats to eat 20 mice?",
+      "prompt": "Three cats can eat 3 mice in 1.5 hours. How long will 10 cats take to eat 20 mice?",
       "options": [
         "3 hours",
         "10 hours",
         "6 hours",
-        "1.5 hour"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "One watermelon weighs 10kg (22 lbs) plus the half of its own weight. How much does it weigh?",
-      "options": [
-        "20kg (44 lbs)",
-        "10kg (22 lbs)",
-        "25kg (55 lbs)",
-        "5kg (11 lbs)"
+        "1.5 hours"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Two dice are randomly thrown. What is the possibility that the number, formed by the two digits that come form the dice, is a prime?",
+      "prompt": "A watermelon weighs 10 kg plus half its own weight. How much does it weigh?",
       "options": [
-        "5:12",
-        "5:18",
-        "19:36",
-        "35:36"
+        "20 kg",
+        "10 kg",
+        "25 kg",
+        "15 kg"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Two dice are rolled. What is the probability that their total is a prime number?",
+      "options": [
+        "5 in 12",
+        "5 in 18",
+        "19 in 36",
+        "35 in 36"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "4, 7, 12, 19, 28, 39,??",
+      "prompt": "What number comes next: 4, 7, 12, 19, 28, 39, ...?",
       "options": [
         "52",
-        "11",
+        "50",
         "67",
         "78"
       ],
@@ -724,189 +619,12 @@
     },
     {
       "kind": "choice",
-      "prompt": "In what country can your spouse be jailed along with you if you are caught drinking and driving?",
+      "prompt": "Which is heavier, a pound of bricks or a pound of feathers?",
       "options": [
-        "Malaysia",
-        "Pakistan",
-        "Germany",
-        "India"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Approximately how much money does the taxpayer spend on a prisoner serving a life sentence in California?",
-      "options": [
-        "1,550,000",
-        "750,000",
-        "500,000",
-        "100,000"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What creature is responsible for the most human deaths?",
-      "options": [
-        "The mosquito",
-        "The brown recluse spider",
-        "The hippo",
-        "The great white shark"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What is the largest county in the US?",
-      "options": [
-        "San Bernadino, CA",
-        "Bernalillo, NM",
-        "Maricopa, AZ",
-        "Dade, FL"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "I have four legs in the morning, two legs in the afternoon and three legs in the evening. What am I?",
-      "options": [
-        "A human",
-        "A tortoise",
-        "A sloth",
-        "A raven"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "This is the smartest letter.",
-      "options": [
-        "Y",
-        "A",
-        "C",
-        "W"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which is the month that allows women to talk the least?",
-      "options": [
-        "February",
-        "December",
-        "August",
-        "March"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "This is what you can see once in a minute, twice in a moment, but never in a thousand years.",
-      "options": [
-        "The letter M",
-        "The sun",
-        "An eclipse",
-        "A Solstice"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "With a red beard, gray mustache and black sideburns, the man had a distinct HIRSUTE quality. What does hirsute mean?",
-      "options": [
-        "hairy, shaggy, covered in hair",
-        "mysterious, always in disguise",
-        "eccentric",
-        "multicolored"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Stacy was extremely annoyed by Jills PECCADILLO. Jill constantly ate food with her mouth open. What does the word peccadillo mean?",
-      "options": [
-        "a petty fault",
-        "chewing loudly",
-        "vegetarian",
-        "disgusting manners"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "DERIDE means to laugh at someone with contempt.",
-      "answer": true,
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "When Jack and Jill went to see The Notebook, Jill was surprised at Jacks obvious display of his LACHRYMOSITY. What was Jack doing?",
-      "options": [
-        "crying",
-        "talking loudly",
-        "laughing",
-        "sleeping"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "A CHORTLE is an tool used to cut pastry dough.",
-      "answer": false,
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "The rancid meat attracted flies and maggots and wafting from it was a FETID odor. What is the meaning of fetid?",
-      "options": [
-        "stinking",
-        "chemical",
-        "sweet",
-        "food"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "The king required FEALTY from all his vassals. What does the word fealty mean?",
-      "options": [
-        "allegiance",
-        "food",
-        "payment, rent",
-        "livestock"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "The vegetable rhubarb is delicious but its leaves are poisonous. What did rhubarb originally mean?",
-      "options": [
-        "root of the barbarian",
-        "edible poison",
-        "beware",
-        "poisoned ruby"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What modern slang term once meant a carnival worker who performed disgusting tasks such as biting off the heads of live chickens?",
-      "options": [
-        "Geek",
-        "Nerd",
-        "Dork",
-        "Freak"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What is heavier a pound of bricks or a pound of feathers?",
-      "options": [
-        "Their weight is equal",
-        "There is no way to tell",
+        "They weigh the same",
+        "The bricks",
         "The feathers",
-        "The bricks"
+        "There is no way to tell"
       ],
       "level": "easy"
     },
@@ -923,17 +641,6 @@
     },
     {
       "kind": "choice",
-      "prompt": "There is a branch with 10 birds on it. I shot 2 of them and then 1 more. How many birds are left on the branch?",
-      "options": [
-        "0",
-        "2",
-        "8",
-        "7"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
       "prompt": "Joe had 29 pairs of socks. How many socks did he have?",
       "options": [
         "58",
@@ -945,7 +652,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "One iPod can hold 950 songs and 3 movies. How many iPods of this model would one person have to buy to have 27 movies and 8550 songs?",
+      "prompt": "One iPod holds 950 songs and 3 movies. How many iPods would you need for 8,550 songs and 27 movies?",
       "options": [
         "9",
         "8",
@@ -956,7 +663,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "In an office building, there are 350 windows and half as many doors. How many doors are there in 3 office buildings?",
+      "prompt": "An office building has 350 windows and half as many doors. How many doors are there in three such buildings?",
       "options": [
         "525",
         "500",
@@ -967,7 +674,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "A monster had double the amount of eyes he had ears, triple the amount of ears he had legs, and had six legs. How many eyes did he have?",
+      "prompt": "A monster has six legs, three times as many ears as legs, and twice as many eyes as ears. How many eyes does it have?",
       "options": [
         "36",
         "34",
@@ -978,135 +685,62 @@
     },
     {
       "kind": "choice",
-      "prompt": "If I had $654,987, how much change is that?",
+      "prompt": "How many cents are there in $654,987?",
       "options": [
-        "65,498,700 cents",
-        "66,345,200 cents",
-        "65,783,500 cents",
-        "65,577,200 cents"
+        "65,498,700",
+        "6,549,870",
+        "654,987,000",
+        "65,498"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Five years ago the sum of the age of a sister and a brother was 8. What will be the same sum in 5 years?",
+      "prompt": "Five years ago, a brother's and sister's ages added up to 8. What will their ages add up to five years from now?",
       "options": [
         "28",
-        "It will not change.",
+        "8",
         "18",
         "13"
       ],
       "level": "medium"
     },
     {
-      "kind": "truefalse",
-      "prompt": "In a room, there can be two mothers and two daughters, three women in total.",
-      "answer": true,
-      "level": "easy"
-    },
-    {
       "kind": "choice",
-      "prompt": "A woman once said about a man, I am not his wife but this mans mother is the mother-in-law of my mother. What were the man and the woman?",
+      "prompt": "A woman says of a man: \"His mother is my mother's mother-in-law.\" How could she be related to him?",
       "options": [
-        "A daughter and a father",
-        "A daughter and a grandfather",
-        "A brother and a sister",
-        "A mother and a son"
+        "She is his daughter",
+        "She is his granddaughter",
+        "She is his sister",
+        "She is his mother"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Marsha dug her FUNEREAL attire out of the closet. It consisted of a black dress and a black overcoat. What does funereal mean?",
+      "prompt": "Two fathers and two sons find three apples, and each gets a whole one. How is that possible?",
       "options": [
-        "having to do with a funeral",
-        "monotoned",
-        "frumpy",
-        "oversized"
+        "They are a boy, his father and his grandfather",
+        "The sons are cousins",
+        "One of them had a hidden apple",
+        "The sons are twins"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "The newly blooming lavender was a HARBINGER of spring. It was beautiful and fragrant. What does harbinger mean?",
-      "options": [
-        "a sign of things to come",
-        "an ode",
-        "rebirth",
-        "pleasant to the senses"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "It wasnt accidental it was pure KISMET that Joey fell in love with Laura. What does kismet mean?",
-      "options": [
-        "fate, destiny",
-        "contrived, forced",
-        "planned",
-        "a happy accident"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "A QUAGMIRE is a difficult or precarious situation.",
-      "answer": true,
-      "level": "easy"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "To ESCHEW something means to be attracted to it.",
-      "answer": false,
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "After a long walk, two sons and two fathers find three apples. Each of them has an apple and they all go their way. How is that possible?",
-      "options": [
-        "they were a boy, his father and his grandfather",
-        "the sons were cousins",
-        "one of them had a hidden apple",
-        "the sons were twins"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "The name of what is coded in the following: 86,smopuim?",
-      "options": [
-        "the name of a software product",
-        "it does not mean anything",
-        "a NASA aircraft",
-        "a secret CIA project"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What number multiplied by 10 equals the square of the same number, times 5?",
+      "prompt": "Ten times a number equals five times its square. What is the number?",
       "options": [
         "2",
         "4",
         "5",
         "10"
       ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which term refers to a king or prince in India?",
-      "options": [
-        "raja",
-        "haraj",
-        "majah",
-        "namaste"
-      ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "A fish costs a dollar and half a fish. How much do 5 fish cost?",
+      "prompt": "A fish costs a dollar plus half the price of a fish. How much do five fish cost?",
       "options": [
         "$10",
         "$20",
@@ -1128,101 +762,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "This is a gun dog breed which is subdivided into Springer, Cocker, Cavalier King Charles, etc.",
-      "options": [
-        "Spaniel",
-        "Collie",
-        "Labrador",
-        "Alsatian"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What family of animals has species called Oryx, Duiker, Dik-dik and Impala?",
-      "options": [
-        "Antelope",
-        "Llamas",
-        "Deer",
-        "Buffalo"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What is the only venomous snake native to the British Isles?",
-      "options": [
-        "Adder",
-        "Fox Snake",
-        "Bog Viper",
-        "Pembrokeshire Whip-snake"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "This majestic bird can be golden, bald and tawny. One of the species is a symbol of the United States of America.",
-      "options": [
-        "Eagle",
-        "Cuckoo",
-        "Vulture",
-        "Owl"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What is the name of the white crystalline sugar found in wood and straw?",
-      "options": [
-        "Xylose",
-        "Xylene",
-        "Xylem",
-        "Xenon"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What X-word means a colourless, flammable liquid ingredient used to make synthetic resins, dyes and insecticides?",
-      "options": [
-        "Xylene",
-        "Xylose",
-        "Xylem",
-        "Xenon"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What plant tissue conducts water and mineral salts from its roots to other parts of the plant and also provides mechanical support?",
-      "options": [
-        "Xylem",
-        "Xylose",
-        "Xylene",
-        "Xebec"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which word refers to a colourless, odourless gaseous element that occurs in trace amounts in air?",
-      "options": [
-        "Xenon",
-        "Xylose",
-        "Xanthene",
-        "Xylene"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "Cold is faster than hot.",
-      "answer": false,
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Its quarter past three. Of how many degrees is the angle formed by the hands of the clock at this moment?",
+      "prompt": "What is the angle, in degrees, between the hands of a clock at quarter past three?",
       "options": [
         "7.5",
         "180",
@@ -1233,7 +773,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Charlie asked Margaret how old she was and she answered him: In two years I will be twice as old as I was five years ago. How old is she?",
+      "prompt": "Margaret says: \"In two years I will be twice as old as I was five years ago.\" How old is she?",
       "options": [
         "12",
         "6",
@@ -1244,18 +784,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "A mother has 6 daughters and each of them has a brother. How many children are there?",
-      "options": [
-        "7",
-        "6",
-        "12",
-        "10"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What is the next letter in the sequence O, T, T, F, F, S, S, E,?",
+      "prompt": "What letter comes next in this sequence: O, T, T, F, F, S, S, E?",
       "options": [
         "N",
         "O",
@@ -1266,58 +795,14 @@
     },
     {
       "kind": "choice",
-      "prompt": "This dessert was created for and named after a famous ballet dancer in 1926.",
-      "options": [
-        "Pavlova",
-        "Sara Lee Gateaux",
-        "Tiramisu",
-        "Rocky Road"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What food can be Chinese, Jerusalem and Globe?",
-      "options": [
-        "Artichoke",
-        "Curry",
-        "Cracker",
-        "Pork"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "This food is one of the most versatile and convenient. You can boil it, fry it, poach it, scramble it, use it in baking. What is it?",
-      "options": [
-        "Egg",
-        "Sugar",
-        "Fish",
-        "Wheat"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "If there are three pineapples and you take two, how many will you have?",
+      "prompt": "There are three pineapples and you take two. How many do you have?",
       "options": [
         "2",
         "1",
         "0",
         "3"
       ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What letter should be added the group of letters P, N, N, E, S, O, R, H, E, T, and I to form a twelve-letter word that is related to blood?",
-      "options": [
-        "Y",
-        "P",
-        "S",
-        "A"
-      ],
-      "level": "hard"
+      "level": "easy"
     },
     {
       "kind": "choice",

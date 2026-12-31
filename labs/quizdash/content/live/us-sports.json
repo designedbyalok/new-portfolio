@@ -22,18 +22,18 @@
   "questions": [
     {
       "kind": "choice",
-      "prompt": "Who won the 2016 World Series in seven games?",
+      "prompt": "Which team won the 2016 World Series in seven games?",
       "options": [
         "Chicago Cubs",
-        "Oakland Athletics",
+        "Los Angeles Dodgers",
         "Atlanta Braves",
-        "Colorado Rockies"
+        "New York Mets"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "When keeping a baseball boxscore, which number signifies the shortstop?",
+      "prompt": "When scoring a baseball game, which number stands for the shortstop?",
       "options": [
         "6",
         "4",
@@ -44,7 +44,7 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "Baseball player Reggie Jackson was nicknamed Mr. October.",
+      "prompt": "Baseball player Reggie Jackson was nicknamed \"Mr. October\".",
       "answer": true,
       "level": "easy"
     },
@@ -53,26 +53,26 @@
       "prompt": "Which team swept St. Louis to win the 2004 World Series?",
       "options": [
         "Boston Red Sox",
-        "San Diego Padres",
-        "New York Mets",
-        "Colorado Rockies"
+        "New York Yankees",
+        "Chicago White Sox",
+        "Anaheim Angels"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "How many home runs did Hank Aaron hit in his career?",
+      "prompt": "How many home runs did Hank Aaron hit in his MLB career?",
       "options": [
         "755",
-        "609",
-        "625",
-        "750"
+        "660",
+        "714",
+        "762"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which pitcher recorded 511 wins while pitching in the big leagues?",
+      "prompt": "Which pitcher won 511 games in the major leagues?",
       "options": [
         "Cy Young",
         "Jack Chesbro",
@@ -83,7 +83,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Who managed the 2002 World Series champion Angels?",
+      "prompt": "Who managed the Anaheim Angels to the 2002 World Series title?",
       "options": [
         "Mike Scioscia",
         "Joe Torre",
@@ -100,12 +100,12 @@
     },
     {
       "kind": "choice",
-      "prompt": "Who beat the Yankees in the 2003 World Series?",
+      "prompt": "Which team beat the Yankees in the 2003 World Series?",
       "options": [
         "Florida Marlins",
-        "Oakland Athletics",
-        "Baltimore Orioles",
-        "Toronto Blue Jays"
+        "Atlanta Braves",
+        "Arizona Diamondbacks",
+        "Chicago Cubs"
       ],
       "level": "medium"
     },
@@ -122,7 +122,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "When keeping a box score of a baseball game, what is the number of the catcher?",
+      "prompt": "When scoring a baseball game, which number stands for the catcher?",
       "options": [
         "2",
         "1",
@@ -133,11 +133,11 @@
     },
     {
       "kind": "choice",
-      "prompt": "Who did the White Sox sweep in the 2005 World Series?",
+      "prompt": "Which team did the Chicago White Sox sweep in the 2005 World Series?",
       "options": [
         "Houston Astros",
-        "Baltimore Orioles",
-        "Oakland Athletics",
+        "San Diego Padres",
+        "Atlanta Braves",
         "St. Louis Cardinals"
       ],
       "level": "medium"
@@ -158,9 +158,9 @@
       "prompt": "Which team beat the Giants in the 1989 World Series?",
       "options": [
         "Oakland Athletics",
-        "Chicago White Sox",
-        "Colorado Rockies",
-        "Los Angeles Dodgers"
+        "Toronto Blue Jays",
+        "Boston Red Sox",
+        "Kansas City Royals"
       ],
       "level": "medium"
     },
@@ -177,22 +177,22 @@
     },
     {
       "kind": "choice",
-      "prompt": "Who won the 2019 World Series against Houston?",
+      "prompt": "Which team beat Houston in the 2019 World Series?",
       "options": [
         "Washington Nationals",
-        "Toronto Blue Jays",
-        "Chicago White Sox",
-        "Colorado Rockies"
+        "Los Angeles Dodgers",
+        "Atlanta Braves",
+        "St. Louis Cardinals"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which team defeated the Mets in the 2015 World Series?",
+      "prompt": "Which team beat the Mets in the 2015 World Series?",
       "options": [
         "Kansas City Royals",
-        "Los Angeles Dodgers",
-        "Chicago White Sox",
+        "Houston Astros",
+        "Texas Rangers",
         "Toronto Blue Jays"
       ],
       "level": "easy"
@@ -202,8 +202,8 @@
       "prompt": "Which team beat Tampa Bay in the 2008 World Series?",
       "options": [
         "Philadelphia Phillies",
-        "San Diego Padres",
-        "Seattle Mariners",
+        "Chicago Cubs",
+        "Milwaukee Brewers",
         "Los Angeles Dodgers"
       ],
       "level": "medium"
@@ -221,7 +221,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What was the nickname of pitcher Mordecai Brown?",
+      "prompt": "What was the nickname of Hall of Fame pitcher Mordecai Brown?",
       "options": [
         "Three Finger",
         "Two Finger",
@@ -235,15 +235,15 @@
       "prompt": "Which team beat the Yankees in the 2001 World Series?",
       "options": [
         "Arizona Diamondbacks",
-        "Detroit Tigers",
+        "New York Mets",
         "Atlanta Braves",
-        "Baltimore Orioles"
+        "St. Louis Cardinals"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which team was the 2014-2015 NBA Champions?",
+      "prompt": "Which team won the NBA championship in 2015?",
       "options": [
         "Golden State Warriors",
         "Cleveland Cavaliers",
@@ -258,7 +258,7 @@
       "options": [
         "25",
         "19",
-        "69",
+        "12",
         "41"
       ],
       "level": "medium"
@@ -274,23 +274,11 @@
       "prompt": "Which team beat Golden State in the 2019 NBA Finals?",
       "options": [
         "Toronto Raptors",
-        "Dallas Mavericks",
+        "Milwaukee Bucks",
         "Boston Celtics",
-        "Denver Nuggets"
+        "Philadelphia 76ers"
       ],
       "level": "easy"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "John Havlicek was inducted into the Naismith Memorial Basketball Hall of Fame in 1984.",
-      "answer": true,
-      "level": "hard"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "The Naismith Memorial Basketball Hall of Fame was established in 1939.",
-      "answer": false,
-      "level": "hard"
     },
     {
       "kind": "truefalse",
@@ -303,15 +291,15 @@
       "prompt": "Who served as NBA commissioner from 1984 to 2014?",
       "options": [
         "David Stern",
-        "Pete Rozelle",
-        "Marques Haynes",
-        "Rick Barry"
+        "Adam Silver",
+        "Larry O'Brien",
+        "Walter Kennedy"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Who won the NBA Championship in 1995?",
+      "prompt": "Which team won the NBA championship in 1995?",
       "options": [
         "Houston Rockets",
         "Utah Jazz",
@@ -333,18 +321,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which team won the 2011 NBA Finals against Miami?",
+      "prompt": "Which team beat Miami in the 2011 NBA Finals?",
       "options": [
         "Dallas Mavericks",
-        "Chicago Bulls",
-        "Boston Celtics",
-        "Denver Nuggets"
+        "Los Angeles Lakers",
+        "San Antonio Spurs",
+        "Oklahoma City Thunder"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "NBA player Eddie Jones played college basketball at what school?",
+      "prompt": "Where did NBA guard Eddie Jones play college basketball?",
       "options": [
         "Temple",
         "Houston",
@@ -355,51 +343,51 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which NBA team moved from Kansas City to Sacramento in 1985?",
+      "prompt": "Which NBA team moved from Kansas City to California in 1985?",
       "options": [
         "Sacramento Kings",
-        "Atlanta Hawks",
-        "Portland Trail Blazers",
-        "San Antonio Spurs"
+        "Golden State Warriors",
+        "Los Angeles Clippers",
+        "Los Angeles Lakers"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Where did Ben Wallace, signed by the Chicago Bulls in 2006, play college basketball?",
+      "prompt": "Where did four-time NBA Defensive Player of the Year Ben Wallace finish his college career?",
       "options": [
         "Virginia Union",
         "Virginia Commonwealth",
-        "UNC-Wilmington",
+        "UNC Wilmington",
         "Iona"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "What school did NBA player Tim Duncan attend?",
+      "prompt": "Where did Tim Duncan play college basketball?",
       "options": [
         "Wake Forest",
         "Virginia",
         "Georgia Tech",
-        "UNC"
+        "North Carolina"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which team defeated Miami in the 2023 NBA Finals?",
+      "prompt": "Which team beat Miami in the 2023 NBA Finals?",
       "options": [
         "Denver Nuggets",
-        "Chicago Bulls",
-        "Boston Celtics",
-        "Dallas Mavericks"
+        "Los Angeles Lakers",
+        "Golden State Warriors",
+        "Phoenix Suns"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Who were the NBA Champions in 1990?",
+      "prompt": "Which team won the NBA championship in 1990?",
       "options": [
         "Detroit Pistons",
         "Portland Trail Blazers",
@@ -413,9 +401,9 @@
       "prompt": "Which team beat Phoenix in the 2021 NBA Finals?",
       "options": [
         "Milwaukee Bucks",
-        "Chicago Bulls",
+        "Brooklyn Nets",
         "Boston Celtics",
-        "Denver Nuggets"
+        "Atlanta Hawks"
       ],
       "level": "easy"
     },
@@ -425,8 +413,8 @@
       "options": [
         "Muggsy Bogues",
         "Spud Webb",
-        "Larry Bird",
-        "Eddie Griffin"
+        "Earl Boykins",
+        "Nate Robinson"
       ],
       "level": "easy"
     },
@@ -449,16 +437,16 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "The football player known as Deacon Jones was named Deacon at birth.",
+      "prompt": "NFL star Deacon Jones was named Deacon at birth.",
       "answer": false,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which team came back from a 28–3 deficit to win Super Bowl LI?",
+      "prompt": "Which team came back from 28-3 down to win Super Bowl LI?",
       "options": [
         "New England Patriots",
-        "Atlanta Falcons",
+        "Pittsburgh Steelers",
         "Philadelphia Eagles",
         "Denver Broncos"
       ],
@@ -488,7 +476,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Who won Super Bowl XLVIII by a score of 43–8?",
+      "prompt": "Which team won Super Bowl XLVIII by a score of 43-8?",
       "options": [
         "Seattle Seahawks",
         "Denver Broncos",
@@ -499,29 +487,29 @@
     },
     {
       "kind": "choice",
-      "prompt": "What team did the Minnesota Vikings lose to in Super Bowl VIII?",
+      "prompt": "Which team beat the Minnesota Vikings in Super Bowl VIII?",
       "options": [
         "Miami Dolphins",
-        "Dallas Cowboys",
+        "Baltimore Colts",
         "Pittsburgh Steelers",
-        "Green Bay Packers"
+        "Oakland Raiders"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What was the final score of Super Bowl XLII in February 2008, with the Giants listed first?",
+      "prompt": "By what score did the Giants upset the unbeaten Patriots in Super Bowl XLII?",
       "options": [
         "17-14",
         "21-17",
-        "32-28",
-        "42-24"
+        "20-19",
+        "24-21"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which team finished the 2007 NFL season with a 1–15 record?",
+      "prompt": "Which team finished the 2007 NFL season with a 1-15 record?",
       "options": [
         "Miami Dolphins",
         "Atlanta Falcons",
@@ -532,12 +520,12 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which Florida team beat Kansas City in Super Bowl LV?",
+      "prompt": "Which team beat Kansas City in Super Bowl LV?",
       "options": [
         "Tampa Bay Buccaneers",
-        "Miami Dolphins",
-        "Jacksonville Jaguars",
-        "Orlando Guardians"
+        "San Francisco 49ers",
+        "Los Angeles Rams",
+        "Green Bay Packers"
       ],
       "level": "easy"
     },
@@ -554,32 +542,32 @@
     },
     {
       "kind": "choice",
-      "prompt": "Who was named MVP of Super Bowl VII in January 1973?",
+      "prompt": "Which Miami Dolphin was named MVP of Super Bowl VII?",
       "options": [
         "Jake Scott",
-        "RB Larry Csonka",
-        "WR Paul Warfield",
-        "RB Mercury Morris"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Who defeated New England in Super Bowl XXXI?",
-      "options": [
-        "Green Bay Packers",
-        "Dallas Cowboys",
-        "Cleveland Browns",
-        "Denver Broncos"
+        "Larry Csonka",
+        "Paul Warfield",
+        "Mercury Morris"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Who was the MVP of Super Bowl XXI?",
+      "prompt": "Which team beat New England in Super Bowl XXXI?",
+      "options": [
+        "Green Bay Packers",
+        "Dallas Cowboys",
+        "San Francisco 49ers",
+        "Carolina Panthers"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which New York Giant was named MVP of Super Bowl XXI?",
       "options": [
         "Phil Simms",
-        "Otis Anderson",
+        "Ottis Anderson",
         "Mark Bavaro",
         "Joe Morris"
       ],
@@ -587,22 +575,22 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which team did the Dallas Cowboys beat to win Super Bowl XXX?",
+      "prompt": "Which team did the Dallas Cowboys beat in Super Bowl XXX?",
       "options": [
-        "Steelers",
-        "Bears",
-        "Packers",
-        "Jets"
+        "Pittsburgh Steelers",
+        "Buffalo Bills",
+        "San Diego Chargers",
+        "Denver Broncos"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which LSU quarterback started the 2005 Peach Bowl against Miami?",
+      "prompt": "Which quarterback started for LSU against Miami in the 2005 Peach Bowl?",
       "options": [
         "Matt Flynn",
-        "Craig Davis",
-        "Jeremy Bunting",
+        "Marcus Randall",
+        "Ryan Perrilloux",
         "JaMarcus Russell"
       ],
       "level": "hard"

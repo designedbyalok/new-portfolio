@@ -26,7 +26,7 @@
   "questions": [
     {
       "kind": "choice",
-      "prompt": "In which year did Seinfeld premiere on NBC?",
+      "prompt": "In which year did \"Seinfeld\" premiere on NBC?",
       "options": [
         "1989",
         "1987",
@@ -103,7 +103,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What fake company does George pretend to work for?",
+      "prompt": "Which made-up company does George use to keep his unemployment benefits?",
       "options": [
         "Vandelay Industries",
         "Kramerica Industries",
@@ -114,12 +114,12 @@
     },
     {
       "kind": "choice",
-      "prompt": "What kind of business does Kramerica Industries supposedly run?",
+      "prompt": "Which invention does Kramerica Industries work on?",
       "options": [
-        "An oil tanker bladder idea",
-        "A coffee chain",
-        "A shoe store",
-        "A taxi fleet"
+        "A bladder system for oil tankers",
+        "A self-cleaning shoe",
+        "A driverless taxi",
+        "A talking toaster"
       ],
       "level": "medium"
     },
@@ -147,23 +147,23 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the name of Elaine's eccentric boss at J. Peterman?",
+      "prompt": "What is the first name of Elaine's eccentric boss, J. Peterman?",
       "options": [
-        "Jacopo Peterman",
-        "Justin Pitt",
-        "J. Jonah Jameson",
-        "Arthur Wilhelm"
+        "Jacopo",
+        "Julius",
+        "Jerome",
+        "Jasper"
       ],
-      "level": "easy"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which brand of candy falls into the operating room?",
+      "prompt": "Which candy falls into a patient during surgery?",
       "options": [
         "Junior Mints",
         "Milk Duds",
         "Skittles",
-        "M&Ms"
+        "M&M's"
       ],
       "level": "easy"
     },
@@ -191,7 +191,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the surname of George Costanza's fiancee Susan?",
+      "prompt": "What is the surname of George's fiancée, Susan?",
       "options": [
         "Ross",
         "Benes",
@@ -202,7 +202,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the nickname of Jerry's rival comedian?",
+      "prompt": "Which hack comedian keeps pestering Jerry?",
       "options": [
         "Kenny Bania",
         "Tim Whatley",
@@ -224,18 +224,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which character plays Jerry's dentist Tim Whatley?",
+      "prompt": "Who plays Jerry's dentist, Tim Whatley?",
       "options": [
         "Bryan Cranston",
         "Patrick Warburton",
         "Bob Odenkirk",
         "Steve Carell"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Where is the series finale courtroom scene set?",
+      "prompt": "In which state are Jerry, George, Elaine and Kramer put on trial in the series finale?",
       "options": [
         "Massachusetts",
         "New Jersey",
@@ -246,7 +246,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the name of the bakery where Jerry loses a marble rye?",
+      "prompt": "Which bakery sold the marble rye that Jerry snatches from an old woman?",
       "options": [
         "Schnitzer's",
         "Zabar's",
@@ -268,69 +268,36 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "Jerry Seinfeld's father Morty lives in Florida in the series.",
+      "prompt": "In the series, Jerry's father Morty lives in Florida.",
       "answer": true,
       "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "Seinfeld aired its series finale in May 1998.",
+      "prompt": "\"Seinfeld\" aired its series finale in May 1998.",
       "answer": true,
       "level": "easy"
     },
     {
-      "kind": "choice",
-      "prompt": "How much did Larry David get for the sale of the syndication rights for his role of co-creator of Seinfeld?",
-      "options": [
-        "$200 million",
-        "$10 million",
-        "$100 million",
-        "$50 million"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "How many times was Larry David nominated for an Emmy award for his work on the Seinfeld series?",
-      "options": [
-        "12",
-        "6",
-        "19",
-        "7"
-      ],
-      "level": "hard"
-    },
-    {
       "kind": "truefalse",
-      "prompt": "Britney Spears first husband, to whom she was married for a short time, had the same name as one of the actors on Seinfeld.",
+      "prompt": "Britney Spears's first husband had the same name as one of the main actors on \"Seinfeld\".",
       "answer": true,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which statement about the birth of actor Jerry Seinfeld is true?",
+      "prompt": "What puts Jerry off Beth, played by Debra Messing, in \"The Yada Yada\"?",
       "options": [
-        "He was born on 29 April 1954 in Brooklyn, New York",
-        "He was born on 29 April 1954 in The Bronx, New York",
-        "He was born on 29 April 1954 in Flushing, New York",
-        "He was born on 29 April 1954 in Massepequa, Long Island"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "On the TV series Seinfeld\" Jerry was very smitten with the character played by actress Debra Messing. What stood in Jerrys way?",
-      "options": [
-        "She was married and anti-Semitic.",
-        "She was divorced three times.",
-        "She was not a very neat person.",
-        "She wanted Jerry to change his job."
+        "She turns out to be anti-Semitic",
+        "She has been divorced three times",
+        "She is extremely untidy",
+        "She wants him to change jobs"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Jane Leeves, who is famous for her roles on Frasier and Seinfeld, first worked for which comedian?",
+      "prompt": "Jane Leeves, who played Marla on \"Seinfeld\", first found TV work with which comedian?",
       "options": [
         "Benny Hill",
         "Tom Hendra",
@@ -341,7 +308,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "This standup comedian became famous as the large Massachusetts man attacked by a mugger in the next to last episode of Seinfeld.",
+      "prompt": "Which comedian played the man whose mugging the friends watch in the \"Seinfeld\" finale?",
       "options": [
         "John Pinette",
         "Eric Bana",
@@ -352,7 +319,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What are the names of George Costanzas parents on the TV show Seinfeld?",
+      "prompt": "What are the names of George Costanza's parents?",
       "options": [
         "Frank and Estelle",
         "Fred and Jean",
@@ -363,7 +330,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "He was the luckless lawyer for Cosmo Kramer in Seinfeld.",
+      "prompt": "What is the name of Kramer's fast-talking lawyer?",
       "options": [
         "Jackie Chiles",
         "Jimmy Lee Cofield",
@@ -374,18 +341,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What movie title was translated in China as I Am That Guy From Seinfeld So Its Acceptable for Straight People to Enjoy This Gay Movie?",
-      "options": [
-        "Love! Valour! Compassion!",
-        "The Brothers Sinclair",
-        "Friends and Family",
-        "Homo Heights"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "In the Seinfeld episode The Seven, this character revealed that he wanted to name his first child Seven.",
+      "prompt": "Which character wants to name his first child Seven?",
       "options": [
         "George Costanza",
         "George Steinbrenner",

@@ -1,0 +1,421 @@
+[
+  {
+    "kind": "choice",
+    "prompt": "How old was Lyndon B. Johnson when he assumed the role of President of the United States?",
+    "options": [
+      "55",
+      "50",
+      "60",
+      "54"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "exact age at taking office"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What U.S. president was born in Westmoreland County, VA on April 28, 1758?",
+    "options": [
+      "James Monroe",
+      "Thomas Jefferson",
+      "George Washington",
+      "James Madison"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "exact birth date and county"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What did Susan Sarandon announce she would do if John McCain were elected President of the United States?",
+    "options": [
+      "She would move out of the country.",
+      "She would retire.",
+      "She would become a vegetarian.",
+      "She would shave her head."
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "celebrity gossip, claim unsupported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The 23rd US President was in office during this period.",
+    "options": [
+      "1889 - 1893",
+      "1909 - 1913",
+      "1837 - 1841",
+      "1877 - 1881"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "term dates; 15813 asks the 23rd president"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This US President, who was awarded the Nobel Peace Prize in 2002, graduated from the United States Naval Academy in 1946.",
+    "options": [
+      "James Carter",
+      "Dwight Eisenhower",
+      "Lyndon Johnson",
+      "Gerald Ford"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 15735"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who was the first U.S. President born in the USA?",
+    "options": [
+      "Van Buren",
+      "Madison",
+      "John Adams",
+      "Washington"
+    ],
+    "level": "medium",
+    "why": "repeat",
+    "note": "same as 15726"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This President was accused of fathering a child in a cloak room of the White House.",
+    "options": [
+      "Harding",
+      "Grant",
+      "Jefferson",
+      "Van Buren"
+    ],
+    "level": "medium",
+    "why": "sensitive",
+    "note": "sexual allegation about a real person"
+  },
+  {
+    "kind": "choice",
+    "prompt": "He was the first child born in the White House in Washington, D.C.",
+    "options": [
+      "James Madison Randolph",
+      "James Franklin Jefferson",
+      "James Lee Washington",
+      "James Quincy Adams"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "disputed; an enslaved child was born there earlier"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following political figures was the first to fight a war as President of the United States?",
+    "options": [
+      "Thomas Jefferson",
+      "James Monroe",
+      "Andrew Jackson",
+      "George Washington"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "Washington was president in the Northwest Indian War"
+  },
+  {
+    "kind": "choice",
+    "prompt": "He was the first US President to serve more that 8 years. His last words were: I have a terrific headache.",
+    "options": [
+      "Franklin Delano Roosevelt",
+      "William T. Sherman",
+      "John Hammonds",
+      "Millard Filmore"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 15725"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who was the first US President to have admittedly slept with a loaded gun under his pillow?",
+    "options": [
+      "Franklin D. Roosevelt",
+      "Ronald Reagan",
+      "Woodrow Wilson",
+      "Harry S. Truman"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "claim cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which US General became the Thirty-Fourth US President?",
+    "options": [
+      "Dwight D. Eisenhower",
+      "Calvin Coolidge",
+      "Douglas MacArthur",
+      "George S. Patton"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 15871"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What U.S. President led the nation in World War One?",
+    "options": [
+      "Thomas Woodrow Wilson",
+      "Herbert Clark Hoover",
+      "John Calvin Coolidge",
+      "Theodore Roosevelt"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 15778"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What U.S. President was a commanding Union General in the Civil War?",
+    "options": [
+      "Ulysses Simpson Grant",
+      "Benjamin Harrison",
+      "Andrew Johnson",
+      "James Abram Garfield"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 15790"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What U.S. President was first to use atomic weapons (1945)?",
+    "options": [
+      "Harry Truman",
+      "Gerald Rudolph Ford",
+      "James Earl Carter",
+      "Ronald Wilson Reagan"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 15828"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What U.S. President faced impeachment in 1868 for steadfastly opposing Radicals in Congress?",
+    "options": [
+      "Andrew Johnson",
+      "Ulysses Simpson Grant",
+      "James Abram Garfield",
+      "James Buchanan"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 15804"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who was U.S. President during the fall of the Berlin Wall, and witnessed the end of the Cold War?",
+    "options": [
+      "George Herbert Walker Bush",
+      "William Jefferson Clinton",
+      "Richard Milhous Nixon",
+      "Gerald Rudolph Ford"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 15731"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which U.S. President was the first to formally commit American military troops to the war between North and South Vietnam?",
+    "options": [
+      "John F. Kennedy",
+      "Harry S. Truman",
+      "Lyndon B. Johnson",
+      "Richard M. Nixon"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "depends on advisers or combat troops"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Richard Nixon was not the first U.S. President to resign from office.",
+    "answer": false,
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 15796, and a double negative"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who was the first U.S. president to serve over 12 years?",
+    "options": [
+      "Franklin D. Roosevelt",
+      "Grover Cleveland",
+      "Theodore Roosevelt",
+      "George Washington"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 15725"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which U.S. president published more than 16 books during his life?",
+    "options": [
+      "Herbert Hoover",
+      "Franklin D. Roosevelt",
+      "Dwight D. Eisenhower",
+      "James E. Carter"
+    ],
+    "level": "hard",
+    "why": "two-right",
+    "note": "Carter wrote more than 30 books"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who was the only 20th century US President who was not elected as President or Vice-President by the people of the United States?",
+    "options": [
+      "Gerald Ford",
+      "Lyndon Johnson",
+      "William H. Taft",
+      "Richard Nixon"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 15802"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who was the only US President in the 20th century who served as a US Army general before he became President?",
+    "options": [
+      "Dwight Eisenhower",
+      "James Carter",
+      "Herbert Hoover",
+      "Theodore Roosevelt"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 15871"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What US President served more than two terms?",
+    "options": [
+      "Franklin D. Roosevelt",
+      "Theodore Roosevelt",
+      "Thomas Jefferson",
+      "Grover Cleveland"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 15725"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these was physically the heaviest US President weighing over 300 pounds?",
+    "options": [
+      "William Howard Taft",
+      "John Tyler",
+      "Zachary Taylor",
+      "John Quincy Adams"
+    ],
+    "level": "easy",
+    "why": "sensitive",
+    "note": "about a person's body weight"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who is the first US President to remain a lifelong bachelor?",
+    "options": [
+      "James Buchanan",
+      "Calvin Coolidge",
+      "William McKinley",
+      "Benjamin Harrison"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 15752"
+  },
+  {
+    "kind": "choice",
+    "prompt": "George W. Bush, who became U.S. President in 2001, was born in which city?",
+    "options": [
+      "New Haven, Connecticut, USA",
+      "Midland, USA",
+      "Houston, Texas, USA",
+      "Washington DC, USA"
+    ],
+    "level": "medium",
+    "why": "repeat",
+    "note": "same as 15744"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In 2004, George W. Bush was reelected as which U.S. President in succession?",
+    "options": [
+      "The 43rd president",
+      "The 40th president",
+      "The 53rd president",
+      "The 33rd president"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same fact as 15810"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what month was the 26th President of the United States Theodore Roosevelt born?",
+    "options": [
+      "October",
+      "April",
+      "January",
+      "June"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth month"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The 26th President of the United States, Theodore Roosevelt was very interested in mathematics during his childhood.",
+    "answer": false,
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "childhood interest cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which late President of the United States said the following, The world is more like it is now then it ever has before.?",
+    "options": [
+      "Dwight D. Eisenhower",
+      "Franklin D. Roosevelt",
+      "Woodrow Wilson",
+      "Richard Nixon"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "garbled quote, doubtful attribution"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Name the First Lady who reportedly allowed her cows to graze on the White House lawn?",
+    "options": [
+      "Eliza McCaudle Johnson",
+      "Julia Dent Grant",
+      "Mary Todd Lincoln",
+      "Jane Pierce"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "the cows were daughter Martha Patterson's"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This 9th U.S. President served a term of only 31 days.",
+    "options": [
+      "William Harrison",
+      "James Garfield",
+      "Zachary Taylor",
+      "Benjamin Harrison"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 15727"
+  }
+]

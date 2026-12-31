@@ -29,11 +29,11 @@
       "prompt": "Where were the 1994 Winter Olympics held?",
       "options": [
         "Lillehammer",
-        "Tokyo",
-        "Beijing",
-        "Barcelona"
+        "Nagano",
+        "Albertville",
+        "Calgary"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
@@ -59,7 +59,7 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "The Olympic Games are held every 5 years.",
+      "prompt": "The Summer Olympic Games are normally held every five years.",
       "answer": false,
       "level": "easy"
     },
@@ -98,23 +98,23 @@
     },
     {
       "kind": "choice",
-      "prompt": "In which city did the 2006 Winter Olympics open?",
+      "prompt": "Which city hosted the 2006 Winter Olympics?",
       "options": [
         "Turin",
         "Athens",
         "Stockholm",
         "Barcelona"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which city hosted the Winter Olympics in 1972?",
+      "prompt": "Which city hosted the 1972 Winter Olympics?",
       "options": [
         "Sapporo",
-        "London",
-        "Stockholm",
-        "Los Angeles"
+        "Innsbruck",
+        "Grenoble",
+        "Lake Placid"
       ],
       "level": "medium"
     },
@@ -131,7 +131,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Who won the mens tennis competition at the Olympic Games in 2008?",
+      "prompt": "Who won the men's singles tennis gold at the 2008 Olympics?",
       "options": [
         "Rafael Nadal (Spain)",
         "Novak Djokovic (Serbia)",
@@ -153,18 +153,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "Who won the men’s individual all-around gymnastics title at Athens 2004?",
+      "prompt": "Who won the men's individual all-around gymnastics title at Athens 2004?",
       "options": [
         "Paul Hamm",
         "Koji Gushiken",
         "Yang Wei",
         "Li Xiaopeng"
       ],
-      "level": "hard"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which city held the 1992 Summer Olympics?",
+      "prompt": "Which city hosted the 1992 Summer Olympics?",
       "options": [
         "Barcelona",
         "Oslo",
@@ -197,12 +197,12 @@
     },
     {
       "kind": "choice",
-      "prompt": "In which year did Eric Lemming win the men’s javelin at the London Olympics?",
+      "prompt": "In which year did Eric Lemming win the men's javelin at the London Olympics?",
       "options": [
         "1908",
-        "1896",
-        "1961",
-        "1940"
+        "1948",
+        "1936",
+        "1924"
       ],
       "level": "medium"
     },
@@ -230,7 +230,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which city hosted the first women’s Olympic marathon in 1984?",
+      "prompt": "Which city hosted the first women's Olympic marathon in 1984?",
       "options": [
         "Los Angeles",
         "Rome",
@@ -252,7 +252,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "In what country were the 2014 Winter Olympics held in the town of Sochi?",
+      "prompt": "In which country is Sochi, host of the 2014 Winter Olympics?",
       "options": [
         "Russia",
         "South Korea",
@@ -263,37 +263,31 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "At the ancient Olympic Games, the winners were rewarded with gold.",
+      "prompt": "Winners at the ancient Olympic Games were awarded gold medals.",
       "answer": false,
       "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "Plato, the famous philosopher, participated in the Olympics.",
-      "answer": true,
-      "level": "hard"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "The five colors on the Olympic represent five of the continents.",
+      "prompt": "Each color of the Olympic rings officially stands for one particular continent.",
       "answer": false,
       "level": "medium"
     },
     {
       "kind": "truefalse",
-      "prompt": "The marathon is one of the Olympic events inherited from the ancient Olympic Games.",
+      "prompt": "The marathon was an event at the ancient Olympic Games.",
       "answer": false,
       "level": "medium"
     },
     {
       "kind": "truefalse",
-      "prompt": "The US hockey team won their first Olympic gold medal at the 1980 Winter Olympics.",
+      "prompt": "The US men's hockey team won its first Olympic gold medal at the 1980 Winter Olympics.",
       "answer": false,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Who was the first Olympian to run the 100 meters in under 10 seconds?",
+      "prompt": "Who was the first man to win the Olympic 100 meters in under 10 seconds?",
       "options": [
         "Jim Hines",
         "Michael Johnson",
@@ -303,97 +297,91 @@
       "level": "medium"
     },
     {
-      "kind": "truefalse",
-      "prompt": "The first modern Olympic Games were held in 1896 in London.",
-      "answer": false,
-      "level": "easy"
-    },
-    {
       "kind": "choice",
-      "prompt": "Which of these former gymnasts is the most decorated male gymnast in the Olympics?",
+      "prompt": "Which of these gymnasts won the most Olympic medals?",
       "options": [
-        "Sawao Kato (japan)",
+        "Sawao Kato (Japan)",
         "Alexander Dityatin (USSR)",
         "Kurt Thomas (USA)",
-        "Xiaopeng Li (China)"
+        "Li Xiaopeng (China)"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "Who was the first male athlete to win the decathlon and pentathlon at Olympics Games?",
+      "prompt": "Who won both the decathlon and the pentathlon at the 1912 Olympics?",
       "options": [
         "Jim Thorpe",
         "Rafer Johnson",
-        "Michael Johnson",
+        "Bob Mathias",
         "Ray Ewry"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Who was the first Soviet Union pair to win the Winter Olympics?",
+      "prompt": "Who were the first Soviet pair to win Olympic gold in figure skating?",
       "options": [
-        "The Protopopovs",
-        "Mishkatanuk Dmitriev",
-        "Gordeeva Grinkov",
-        "Rodnina Zaitsev"
+        "Belousova and Protopopov",
+        "Mishkutionok and Dmitriev",
+        "Gordeeva and Grinkov",
+        "Rodnina and Zaitsev"
       ],
-      "level": "hard"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Who was the first woman to run 100 meters in under 11 seconds in the Olympics?",
+      "prompt": "Who was the first woman to run 100 meters in under 11 seconds at the Olympics?",
       "options": [
         "Evelyn Ashford",
-        "Margaret Abbott",
-        "Asaffa Powell",
-        "Ingrid Swednersen"
+        "Wilma Rudolph",
+        "Wyomia Tyus",
+        "Gail Devers"
       ],
-      "level": "hard"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Who was the first man to win gold medals in three straight Olympic Games?",
+      "prompt": "Which jumper won gold medals at three straight Olympics from 1900 to 1908?",
       "options": [
         "Ray Ewry",
         "Jim Thorpe",
-        "Rafer Johnson",
-        "Michael Johnson"
+        "Alvin Kraenzlein",
+        "Archie Hahn"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "Who won the first event in the first modern Olympics in 1896?",
+      "prompt": "Who became the first champion of the modern Olympics by winning the triple jump in 1896?",
       "options": [
-        "James B. Connolly",
-        "Rafer Johnson",
-        "Pierre de Coubertin",
-        "Jim Thorpe"
+        "James Connolly",
+        "Spyridon Louis",
+        "Thomas Burke",
+        "Robert Garrett"
       ],
       "level": "hard"
     },
     {
       "kind": "truefalse",
-      "prompt": "Michael Phelps first competed in Olympic Games in 2004.",
+      "prompt": "Michael Phelps first competed at the Olympic Games in 2004.",
       "answer": false,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which of the following was the first Olympic Games mascot?",
+      "prompt": "What was Shuss, the first Olympic mascot, who appeared at Grenoble in 1968?",
       "options": [
-        "a cartoon character",
-        "a panda",
-        "an eagle",
-        "a kangaroo"
+        "A cartoon skier",
+        "A panda",
+        "An eagle",
+        "A kangaroo"
       ],
-      "level": "hard"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which country won the most medals at the 2012 Summer Olympic Games?",
+      "prompt": "Which country won the most medals at the 2012 Summer Olympics?",
       "options": [
         "USA",
         "China",
@@ -404,19 +392,19 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "Tennis is an Olympic Sport.",
+      "prompt": "Tennis is an Olympic sport.",
       "answer": true,
       "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "Larry Bird never played in the Olympic games.",
+      "prompt": "Larry Bird never played in the Olympic Games.",
       "answer": false,
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which of the following gymnasts was not on the 2004 US Olympic Gymnastics team?",
+      "prompt": "Which of these gymnasts was NOT on the 2004 US Olympic team?",
       "options": [
         "Shannon Miller",
         "Paul Hamm",
@@ -427,18 +415,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "The Beijing 2008 Olympic Games have been scheduled to include 28 sports and how many separate events?",
-      "options": [
-        "301-350",
-        "151-200",
-        "201-250",
-        "251-300"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which country took all medals in the 100m womens sprint race at the Beijing Olympic Games?",
+      "prompt": "Runners from which country won every medal in the women's 100 m at the 2008 Beijing Olympics?",
       "options": [
         "Jamaica",
         "China",
@@ -449,7 +426,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "According to the official classification, which country won the medal count at the Olympic Games held in Beijing?",
+      "prompt": "Which country won the most gold medals at the 2008 Beijing Olympics?",
       "options": [
         "China",
         "Russia",
@@ -460,84 +437,73 @@
     },
     {
       "kind": "choice",
-      "prompt": "Athletes from which country took all gold medals in table tennis in the Olympic Games in 2000, 2004 and 2008?",
+      "prompt": "Which country won every table tennis gold medal at the 2000 and 2008 Olympics?",
       "options": [
         "China",
-        "USA",
-        "Poland",
+        "South Korea",
+        "Sweden",
         "Singapore"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which National Olympic Committee organized Equestrian events during the 2008 Olympic Games?",
+      "prompt": "Where were the equestrian events of the 2008 Beijing Olympics held?",
       "options": [
-        "NOC of Hong-Kong",
-        "NOC of Singapur",
-        "NOC of China",
-        "NOC of Taiwan"
+        "Hong Kong",
+        "Singapore",
+        "Shanghai",
+        "Taipei"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What team led the Parade of Nations at the 2012 Summer Olympic Games Opening Ceremony?",
+      "prompt": "Which team led the Parade of Nations at the 2012 Summer Olympics opening ceremony?",
       "options": [
-        "the team of Greece",
-        "the team of Afghanistan",
-        "the team of Great Britain",
-        "the team of China"
+        "Greece",
+        "Afghanistan",
+        "Great Britain",
+        "China"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What name was given to the London 2012 Olympic Games Opening Ceremony that took place on 27 July 2012?",
+      "prompt": "What was the title of the London 2012 Olympics opening ceremony?",
       "options": [
         "Isles of Wonder",
         "Beautiful Olympics",
         "Games of Courage",
         "Isles of Inspiration"
       ],
-      "level": "hard"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What country hosted the 1992 Summer Olympic Games, officially called the Games of the XXV Olympiad?",
-      "options": [
-        "Spain",
-        "Brazil",
-        "South Korea",
-        "United Kingdom"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What country hosted the 1948 Summer Olympics, officially known as the Games of the XIV Olympiad?",
+      "prompt": "Which country hosted the 1948 Summer Olympics?",
       "options": [
         "United Kingdom",
-        "Brazil",
-        "China",
+        "Finland",
+        "Australia",
         "United States"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "In which city did a 2002 figure skating judging scandal result in the awarding of two Olympic gold medals?",
+      "prompt": "At which city's Winter Olympics did a judging scandal lead to two pairs skating gold medals being awarded?",
       "options": [
         "Salt Lake City",
         "Lillehammer",
         "Calgary",
         "Innsbruck"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "How many Detroit Red Wings players won gold medals in mens hockey in the 2006 Winter Olympics?",
+      "prompt": "How many Detroit Red Wings players won gold with Sweden's men's hockey team at the 2006 Winter Olympics?",
       "options": [
         "5",
         "3",
@@ -548,7 +514,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What was the nickname of the American mens basketball team at the Olympic Games held in Beijing?",
+      "prompt": "What was the nickname of the US men's basketball team at the 2008 Beijing Olympics?",
       "options": [
         "Redeem Team",
         "Ming Team",
@@ -559,18 +525,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "In what 2012 Summer Olympics athletics competition did the gold, silver and bronze medals go to Jamaica?",
+      "prompt": "In which event did Jamaica win gold, silver and bronze at the 2012 Olympics?",
       "options": [
-        "Mens 200 metres",
-        "Womens 400 metres",
-        "Mens 100 metres",
-        "Womens 100 metres"
+        "Men's 200 meters",
+        "Women's 400 meters",
+        "Men's 100 meters",
+        "Women's 100 meters"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "In the 2008 Olympic Games, Michael Phelps swam in 8 events. How many world records did Phelps and/or his team set?",
+      "prompt": "Michael Phelps won eight events at the 2008 Olympics. In how many of them was a world record set?",
       "options": [
         "7",
         "6",
@@ -581,40 +547,40 @@
     },
     {
       "kind": "choice",
-      "prompt": "In the 2004 Athens Summer Olympic Games, how many gold and bronze medals did Michael Phelps win?",
+      "prompt": "How many gold and bronze medals did Michael Phelps win at the 2004 Athens Olympics?",
       "options": [
         "6 gold, 2 bronze",
         "5 gold, 3 bronze",
         "6 gold, 1 bronze",
         "5 gold, 2 bronze"
       ],
-      "level": "hard"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What member of the British royal family won a silver medal in the 2012 Summer Olympics?",
+      "prompt": "Which member of the British royal family won a silver medal at the 2012 Olympics?",
       "options": [
         "Zara Phillips",
         "Prince Edward",
         "Prince William",
         "Prince Harry"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What two teams competed in the finals of the mens football (soccer) tournament at the Beijing Olympics?",
+      "prompt": "Which two teams played in the men's football final at the 2008 Beijing Olympics?",
       "options": [
-        "Argentina-Nigeria",
-        "USA-China",
-        "Brazil-Argentina",
-        "USA-Brazil"
+        "Argentina and Nigeria",
+        "USA and China",
+        "Brazil and Argentina",
+        "Brazil and Belgium"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which city hosted the first Olympics not held in a leap year?",
+      "prompt": "Which city hosted the first modern Olympics not held in a leap year?",
       "options": [
         "Paris",
         "Nagano",
@@ -625,18 +591,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which were the first modern Olympic Games to be subject to a boycott by more than one country?",
+      "prompt": "Which were the first Olympic Games to be boycotted by several countries?",
       "options": [
-        "1956, Melbourne",
-        "1980, Moscow",
-        "1936, Berlin",
-        "1920, Antwerp"
+        "Melbourne 1956",
+        "Moscow 1980",
+        "Mexico City 1968",
+        "Antwerp 1920"
       ],
-      "level": "hard"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Who was the first US female gymnast to win the all around gold at a fully-attended Olympics?",
+      "prompt": "Who was the first American woman to win all-around gymnastics gold at an Olympics without a major boycott?",
       "options": [
         "Carly Patterson",
         "Shawn Johnson",
@@ -647,7 +613,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which city has been chosen to host the 2012 Olympics, thus becoming the first three-time Olympic host city?",
+      "prompt": "Which city became the first to host the Olympics three times, in 2012?",
       "options": [
         "London",
         "Paris",
@@ -658,10 +624,10 @@
     },
     {
       "kind": "choice",
-      "prompt": "In what city did the same skier win all three Olympic alpine events for the first time in history, in 1956?",
+      "prompt": "In which town did Toni Sailer win all three alpine skiing events at the 1956 Winter Olympics?",
       "options": [
-        "Cortina DAmpezzo",
-        "Torino",
+        "Cortina d'Ampezzo",
+        "Turin",
         "Oslo",
         "Grenoble"
       ],
@@ -669,51 +635,51 @@
     },
     {
       "kind": "choice",
-      "prompt": "Margret Abbott was the first female American to win an Olympic event. What was her event?",
+      "prompt": "Margaret Abbott was the first American woman to win an Olympic event. What was her sport?",
       "options": [
         "Golf",
-        "100 meters",
+        "Croquet",
         "Tennis",
-        "diving"
+        "Diving"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What was the first year Olympians marched into the stadium behind their countrys flag?",
+      "prompt": "At which of these Olympics did athletes first march into the stadium behind their national flags?",
       "options": [
-        "1908-London",
-        "1900-Paris",
-        "1944-Chicago",
-        "1936-Berlin"
+        "London 1908",
+        "Paris 1900",
+        "St. Louis 1904",
+        "Berlin 1936"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which country was the first to beat the US basketball Dream Team at the Olympic Games?",
+      "prompt": "Which country beat the US men's basketball team in its opening game at the 2004 Olympics?",
       "options": [
         "Puerto Rico",
         "Argentina",
-        "Soviet Union",
+        "Lithuania",
         "Spain"
       ],
-      "level": "hard"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "On the first day of the 2008 Olympic Games, three American women took all medals in which event?",
+      "prompt": "In which event did three American women win all the medals on the first day of the 2008 Olympics?",
       "options": [
-        "Fencing - sabre",
-        "Shooting - 10m air rifle",
-        "Swimming - 400m freestyle",
+        "Fencing - saber",
+        "Shooting - 10 m air rifle",
+        "Swimming - 400 m freestyle",
         "Cycling - road race"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "In what year did Kobe Bryant first become a member of the USA Mens Senior Olympics Team?",
+      "prompt": "At which Olympics did Kobe Bryant first play for the US men's basketball team?",
       "options": [
         "2008",
         "2004",
@@ -724,18 +690,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "The 1960 Summer Olympics, the first to be fully covered by television, were held in which city?",
+      "prompt": "Which city hosted the 1960 Summer Olympics, the first to be widely televised?",
       "options": [
         "Rome",
-        "Grenoble",
+        "Helsinki",
         "Tokyo",
-        "Innsbruck"
+        "Melbourne"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Where were the winter Olympics held in 1960, the first time the host country won the gold medal in ice hockey?",
+      "prompt": "Where were the 1960 Winter Olympics, at which the US won its first ice hockey gold, held?",
       "options": [
         "Squaw Valley",
         "Oslo",
@@ -746,10 +712,10 @@
     },
     {
       "kind": "choice",
-      "prompt": "Athletes representing which discipline were the first to compete during the 2008 Olympic Games?",
+      "prompt": "Which sport's athletes were the first to compete at the 2008 Olympics, before the opening ceremony?",
       "options": [
-        "Football / Soccer",
-        "Field Track",
+        "Football (soccer)",
+        "Athletics",
         "Gymnastics",
         "Swimming"
       ],
@@ -757,51 +723,40 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of these disciplines was included for the first time in the Olympic program at the 2012 Summer Olympics?",
+      "prompt": "Which of these made its Olympic debut at the 2012 Summer Games?",
       "options": [
-        "womens boxing",
-        "womens weightlifting",
-        "mens rhythmic gymnastics",
-        "womens judo"
+        "Women's boxing",
+        "Women's weightlifting",
+        "Men's rhythmic gymnastics",
+        "Women's judo"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Of the following countries, which one did NOT host both the winter and summer Olympics in the same year?",
+      "prompt": "Which of these countries has never hosted the Winter and Summer Olympics in the same year?",
       "options": [
         "Japan",
         "France",
         "Germany",
         "United States"
       ],
-      "level": "hard"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Several countries had only one representative at the 2008 Olympic Games. Which is not one of them?",
-      "options": [
-        "Timor-Leste",
-        "Grenada",
-        "Haiti",
-        "Nauru"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "This swimmer won three silver medals at the 2008 Olympics at the age of 40.",
+      "prompt": "Which swimmer won three silver medals at the 2008 Olympics at the age of 41?",
       "options": [
         "Dara Torres",
-        "Ian Thorpe",
-        "Janice Forde",
-        "Jeanne Llwellyn"
+        "Natalie Coughlin",
+        "Jenny Thompson",
+        "Amanda Beard"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "The 1896 Summer Olympics, or the Games of the I Olympiad, were hosted by this European country.",
+      "prompt": "Which country hosted the first modern Olympics in 1896?",
       "options": [
         "Greece",
         "Germany",
@@ -818,29 +773,29 @@
     },
     {
       "kind": "choice",
-      "prompt": "Who was the first Olympian to win gold in the same event in four straight Olympics.",
+      "prompt": "Who was the first track and field athlete to win gold in the same event at four straight Olympics?",
       "options": [
         "Al Oerter",
         "Michael Johnson",
-        "Jim Thorpe",
+        "Edwin Moses",
         "Rafer Johnson"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "In 1984, who became the first American ever to win the all-around title at the Olympics?",
+      "prompt": "Who became the first American woman to win the Olympic all-around gymnastics title, in 1984?",
       "options": [
         "Mary Lou Retton",
-        "Paul Hamm",
-        "Bret Conor",
+        "Shannon Miller",
+        "Cathy Rigby",
         "Carly Patterson"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Who was the first man to win 8 gold medals at a single Olympics?",
+      "prompt": "Who was the first athlete to win eight gold medals at a single Olympics?",
       "options": [
         "Michael Phelps (USA, swimming)",
         "Carl Lewis (USA, track and field)",
@@ -851,20 +806,20 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of the following occurred in the 1984 Winter Olympics?",
+      "prompt": "Which of these happened at the 1984 Winter Olympics?",
       "options": [
-        "Two brothers came in 1-2 in the Alpine Slalom.",
-        "The USA won no gold medals.",
-        "American figure skaters came in 1-2.",
-        "Russia lead with 112 gold medals."
+        "Two brothers finished first and second in the slalom",
+        "The USA won no gold medals",
+        "Americans won every figure skating event",
+        "The Soviet Union boycotted the Games"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "This country was the host of the 1932 Summer Olympics, or the Games of the X Olympiad.",
+      "prompt": "Which country hosted the 1932 Summer Olympics?",
       "options": [
-        "The United States",
+        "United States",
         "Australia",
         "Belgium",
         "Japan"
@@ -873,51 +828,40 @@
     },
     {
       "kind": "choice",
-      "prompt": "Complete, live color TV broadcasts of the Olympics were featured first in this Olympic year.",
-      "options": [
-        "1960",
-        "1956",
-        "1936",
-        "1968"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Who won the first gold medal of the 2008 Olympics in Beijing?",
+      "prompt": "Who won the first gold medal of the 2008 Beijing Olympics?",
       "options": [
         "Katerina Emmons (Czech Republic, shooting)",
-        "Samuel Sanchez (Spain, cycling)",
+        "Samuel Sánchez (Spain, cycling)",
         "Michael Phelps (USA, swimming)",
-        "Xexia Chen (China, weightlifting)"
+        "Chen Xiexia (China, weightlifting)"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "This Olympic great was one of Robert F. Kennedys personal bodyguards.",
+      "prompt": "Which Olympic decathlon champion helped guard Robert F. Kennedy during his 1968 campaign?",
       "options": [
         "Rafer Johnson",
-        "Rosey Grier",
-        "Al Oerter",
-        "Ray Ewry"
+        "Bob Mathias",
+        "Bill Toomey",
+        "Milt Campbell"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Who became the fastest man by setting a world record of 9.69s at the 2008 Olympics 100m run?",
+      "prompt": "Who set a 100 m world record of 9.69 seconds at the 2008 Olympics?",
       "options": [
         "Usain Bolt (Jamaica)",
         "Asafa Powell (Jamaica)",
-        "Richard Thompson (Trinidad Tobago)",
+        "Richard Thompson (Trinidad and Tobago)",
         "Walter Dix (USA)"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which of the following female swimmers did not set a world record at the 2012 Summer Olympics?",
+      "prompt": "Which of these swimmers did NOT set a world record at the 2012 Summer Olympics?",
       "options": [
         "Elizabeth Beisel",
         "Missy Franklin",
@@ -928,7 +872,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "This Russian figure skater never won a major title before becoming Olympic Champion in 1994.",
+      "prompt": "Which Russian won the men's figure skating gold at the 1994 Olympics without having won a world title?",
       "options": [
         "Alexei Urmanov",
         "Ilia Kulik",
@@ -941,85 +885,85 @@
       "kind": "truefalse",
       "prompt": "Golf has never been played at the Olympic Games.",
       "answer": false,
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "In the 100 m butterfly at the 2008 Olympic Games, Michael Phelps beat Milorad Čavić by this much.",
+      "prompt": "By how much did Michael Phelps beat Milorad Čavić in the 100 m butterfly at the 2008 Olympics?",
       "options": [
-        "1/100th of a second",
-        "2/10ths of a second",
-        "1/10th of a second",
-        "2/100ths of a second"
+        "1/100 of a second",
+        "2/10 of a second",
+        "1/10 of a second",
+        "5/100 of a second"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "During the mens 200m sprint at the Beijing Olympic Games, the second and third athletes were disqualified. What for?",
+      "prompt": "Why were the second and third finishers disqualified in the men's 200 m final at the 2008 Olympics?",
       "options": [
-        "For running outside of their tracks",
-        "For false-start",
+        "For running outside their lanes",
+        "For false starts",
         "For doping",
-        "For their public support of Tibet"
+        "For making a political protest"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Who was the last hockey player to be cut from the 1980 USA Olympic team by coach Herb Brooks, and what college team did he play for?",
+      "prompt": "Who was the last player cut from the 1980 US Olympic hockey team, and which college had he played for?",
       "options": [
-        "Ralph Cox - UNH",
-        "Ralph Ocallahan - UNH",
-        "Ralph Ocallahan - BU",
-        "Ralph Cox - BU"
+        "Ralph Cox - New Hampshire",
+        "Jack O'Callahan - New Hampshire",
+        "Jack O'Callahan - Boston University",
+        "Ralph Cox - Boston University"
       ],
       "level": "hard"
     },
     {
       "kind": "truefalse",
-      "prompt": "The Romanian gymnastics team won the all around team gold at the 1976 Olympic Games in Montreal, Canada.",
+      "prompt": "Romania won the women's team gymnastics gold at the 1976 Montreal Olympics.",
       "answer": false,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "She was only 4 ft 8.5 inches (1.43 m) tall but won a gold medal in the 1996 Olympics vaulting with a wrenched ankle. What was her name?",
+      "prompt": "Which American gymnast vaulted on an injured ankle as her team won gold at the 1996 Olympics?",
       "options": [
         "Kerri Strug",
-        "Betty Okino",
-        "Wendy Bruce",
+        "Shannon Miller",
+        "Dominique Dawes",
         "Dominique Moceanu"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What city was awarded the 1920 Olympics to honor the suffering that had been inflicted on the Belgian people during World War I?",
+      "prompt": "Which city was awarded the 1920 Olympics in honor of what the Belgian people suffered in World War I?",
       "options": [
         "Antwerp",
         "Charleroi",
-        "Gent",
+        "Ghent",
         "Brussels"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Mens Gymnastics at Beijing Olympic Games was dominated by Chinese athletes. Who was the only gold medalist from a different country?",
+      "prompt": "Who was the only man from outside China to win an artistic gymnastics gold at the 2008 Olympics?",
       "options": [
         "Leszek Blanik (Poland, vault)",
-        "Shawn Johnson (USA, Beam)",
+        "Jonathan Horton (USA, high bar)",
         "Gervasio Deferr (Spain, floor)",
-        "USA (team all-around)"
+        "Fabian Hambüchen (Germany, high bar)"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "The Olympic motto Citius, Altius, Fortius embodies the spirit of the Olympic movement. What is the English translation of these Latin words?",
+      "prompt": "What does the Olympic motto \"Citius, Altius, Fortius\" mean in English?",
       "options": [
-        "Swifter, Higher, Stronger",
+        "Faster, Higher, Stronger",
         "Quicker, Shorter, Better",
         "Faster, Taller, Tougher",
         "Bigger, Better, Cleaner"
@@ -1028,13 +972,13 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "An American who won an Olympic gold medal in karate portrayed Oddjob in the James Bond movie Goldfinger.",
+      "prompt": "Harold Sakata, who played Oddjob in \"Goldfinger\", won an Olympic gold medal in karate.",
       "answer": false,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Danny Boyle, the artistic director of 2012 Summer Olympics Opening Ceremony, won an Academy Award for which of the following movies?",
+      "prompt": "Danny Boyle directed the London 2012 opening ceremony. For which film did he win an Oscar?",
       "options": [
         "Slumdog Millionaire",
         "Shallow Grave",
@@ -1045,40 +989,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "During these Summer Olympics, 11 members of the Israeli team were taken hostage and later killed by Palestinian terrorists.",
-      "options": [
-        "Munich 1972",
-        "Barcelona 1992",
-        "Montreal 1976",
-        "Los Angeles 1984"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "The 1980 Summer Olympics, officially known as the Games of the XXII Olympiad, were held in this country.",
-      "options": [
-        "The Soviet Union",
-        "Australia",
-        "Finland",
-        "Italy"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Athletics is called the queen of all sports. Who won the first gold in athletics during the 2008 Olympic Games?",
+      "prompt": "Who won the first athletics gold medal of the 2008 Olympics?",
       "options": [
         "Tomasz Majewski (Poland, shot put)",
-        "Tirunesh Dibaba (Ethiopia, 10km)",
-        "Nicoleta Grasu (Romania, discus)",
-        "Hyleas Fountain (USA, heptathlon)"
+        "Tirunesh Dibaba (Ethiopia, 10,000 m)",
+        "Usain Bolt (Jamaica, 100 m)",
+        "Kenenisa Bekele (Ethiopia, 10,000 m)"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "Which previous Olympic city hosted the equestrian events of 1956, five months before the rest of the games took place in Melbourne?",
+      "prompt": "Which city hosted the equestrian events of the 1956 Olympics, five months before the Melbourne Games?",
       "options": [
         "Stockholm",
         "St. Louis",
@@ -1089,7 +1011,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Afghanistan, a poor war-torn country, managed to win a medal at the 2008 Summer Olympics. Which discipline was it in?",
+      "prompt": "In which sport did Afghanistan win its first Olympic medal, in 2008?",
       "options": [
         "Taekwondo",
         "Weightlifting",
@@ -1100,29 +1022,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "How many countries were represented by athletes of Chinese origin at the 2008 Olympic Games table tennis competitions?",
-      "options": [
-        "21",
-        "13",
-        "2",
-        "7"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "In the 2004 Olympic Games, Michael Phelps set a number of world records, Olympic records, and American records. How many of each did he set?",
-      "options": [
-        "2 WR, 3 OR, and 2 AR",
-        "4 WR, 1 OR, and 2 AR",
-        "1 WR, 4 OR, and 2 AR",
-        "3 WR, 2 OR, and 2 AR"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What 1968 Olympic citys altitude was responsible for many track and field records being broken because of the rarefied air?",
+      "prompt": "Which 1968 Olympic host city's thin air helped athletes break many track and field records?",
       "options": [
         "Mexico City",
         "Helsinki",
@@ -1133,18 +1033,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "What song was used at the climax of the 2012 Summer Olympics opening ceremony, immediately following the lighting of the cauldron?",
+      "prompt": "Which song was played as the cauldron was lit at the London 2012 opening ceremony?",
       "options": [
-        "Eclipse by Pink Floyd",
-        "Another Brick in the Wall by Pink Floyd",
-        "Beautiful Day by U2",
-        "Rolling in the Deep by Adele"
+        "\"Eclipse\" by Pink Floyd",
+        "\"Another Brick in the Wall\" by Pink Floyd",
+        "\"Beautiful Day\" by U2",
+        "\"Rolling in the Deep\" by Adele"
       ],
-      "level": "hard"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which citys retractable dome stadium wasnt completed in time for the 1976 Olympics due to a construction strike?",
+      "prompt": "Which city's Olympic Stadium roof wasn't finished in time for the 1976 Games?",
       "options": [
         "Montreal",
         "Munich",
@@ -1155,95 +1055,73 @@
     },
     {
       "kind": "choice",
-      "prompt": "Snowboarding, an increasingly common extreme sport, became an official Olympic Games sport at which Winter Olympic Games?",
+      "prompt": "At which Winter Olympics did snowboarding make its debut?",
       "options": [
-        "1998 Winter Olympics (Japan)",
-        "2002 Winter Olympics (USA)",
-        "1984 Winter Olympics (Norway)",
-        "1992 Winter Olympics (France)"
+        "Nagano 1998",
+        "Salt Lake City 2002",
+        "Lillehammer 1994",
+        "Albertville 1992"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which of these gymnastics disciplines, contested at the 2012 Olympic Games, was the last to be recognised as an Olympic discipline?",
+      "prompt": "Which of these gymnastics disciplines was the last to join the Olympics?",
       "options": [
-        "trampolining",
-        "rhythmic gymnastics",
-        "artistic gymnastics",
-        "They all became Olympic disciplines in the same year."
+        "Trampoline",
+        "Rhythmic gymnastics",
+        "Artistic gymnastics",
+        "All joined in the same year"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "This country hosted the 1924 Summer Olympics, officially known as the Games of the VIII Olympiad.",
-      "options": [
-        "France",
-        "Canada",
-        "Greece",
-        "Japan"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "At the 2008 Olympic Games, the gold and silver medalists in womens all round competition in gymnastics represented this country.",
+      "prompt": "Which country's gymnasts won gold and silver in the women's all-around at the 2008 Olympics?",
       "options": [
         "USA",
         "China",
         "Russia",
         "Romania"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "During the 2008 Olympics, the 12-years old record of Michael Johnson in 200m run was broken. What was the new time?",
+      "prompt": "Usain Bolt broke Michael Johnson's 200 m world record at the 2008 Olympics. What was his time?",
       "options": [
-        "19.30s",
-        "9.69s",
-        "15.60s",
-        "19.80s"
+        "19.30 seconds",
+        "9.69 seconds",
+        "18.90 seconds",
+        "19.80 seconds"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "The now-commonplace triple Axel-triple toe loop combination was first done by which Olympic champion?",
+      "prompt": "Which team won Olympic gold in 2004 and world titles in 2002 and 2006?",
       "options": [
-        "Viktor Petrenko",
-        "Alexei Yagudin",
-        "Dick Button",
-        "Robin Cousins"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which team won every competition they could between 2003-2007, including an Olympic Gold, 2 World Championships and 6 World League cups?",
-      "options": [
-        "Brazil, volleyball - men",
-        "Germany, soccer - men",
-        "USA, basketball - men",
-        "South Korea, soccer- women"
+        "Brazil, men's volleyball",
+        "Germany, men's football",
+        "USA, men's basketball",
+        "South Korea, women's football"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "In what city and year did Muhammad Ali win the Olympic gold medal for the United States of America in the boxing light heavyweight division?",
+      "prompt": "At which Olympics did Muhammad Ali, then Cassius Clay, win the light heavyweight boxing gold medal?",
       "options": [
         "Rome 1960",
         "Tokyo 1964",
         "Melbourne 1956",
         "Mexico City 1968"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Dating back to 776 B.C., the ancient Olympic Games were held in the valley of Olympia in southwestern Greece, to honor this god.",
+      "prompt": "Which god did the ancient Olympic Games at Olympia honor?",
       "options": [
         "Zeus",
         "Poseidon",
@@ -1254,63 +1132,46 @@
     },
     {
       "kind": "choice",
-      "prompt": "The first official Winter Olympic games, initially called 'The International Winter Sports Week, were held in 1924 in this Alpine town.",
+      "prompt": "Which Alpine town hosted the first Winter Olympics in 1924?",
       "options": [
         "Chamonix",
         "Bormio",
         "Davos",
-        "Kitzbuhel"
+        "Kitzbühel"
       ],
       "level": "medium"
     },
     {
       "kind": "truefalse",
-      "prompt": "The International Olympic Committee was founded on the initiative of a German pedagogue and historian.",
+      "prompt": "The International Olympic Committee was founded on the initiative of a German educator and historian.",
       "answer": false,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "The 1988 Summer Olympics, officially called Games of the XXIV Olympiad, were hosted by this Asian country.",
-      "options": [
-        "South Korea",
-        "Japan",
-        "India",
-        "China"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which mens national team is NOT correctly matched with the sport in which they won a gold medal in the 2012 Summer Olympics?",
+      "prompt": "Which men's team did NOT win gold in the sport shown at the 2012 Summer Olympics?",
       "options": [
         "Brazil - indoor volleyball",
-        "France - Handball",
-        "The USA - basketball",
-        "Football - Mexico"
+        "France - handball",
+        "USA - basketball",
+        "Mexico - football"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What was the name of the song that actor Jackie Chan recorded for the 2008 Summer Olympics?",
+      "prompt": "Which song did Jackie Chan record for the one-year countdown to the 2008 Beijing Olympics?",
       "options": [
-        "We Are Ready",
-        "The Spirit",
-        "We Are The Champions",
-        "The Time Has Come"
+        "\"We Are Ready\"",
+        "\"The Spirit\"",
+        "\"We Are the Champions\"",
+        "\"The Time Has Come\""
       ],
-      "level": "hard"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "Sydney hosted the Olympic Games in the year 1998.",
-      "answer": false,
-      "level": "easy"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What year did the United States boycott the International Olympic Games?",
+      "prompt": "In what year did the United States boycott the Summer Olympics?",
       "options": [
         "1980",
         "1972",
@@ -1321,29 +1182,18 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "The standing long jump and the standing high jump were once Olympic sports.",
+      "prompt": "The standing long jump and standing high jump were once Olympic events.",
       "answer": true,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What does an Olympic fencing hopeful do at noon each day after he leaves the office?",
+      "prompt": "In which sport were the most world records set at the 2012 Summer Olympics?",
       "options": [
-        "goes out to lunge",
-        "goes out to lunch",
-        "nothing hes just epee hes free for an hour",
-        "tries to foil the rest of the workers"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "In what sport was the largest number of records set at the 2012 Summer Olympics?",
-      "options": [
-        "swimming",
-        "cycling",
-        "athletics",
-        "weightlifting"
+        "Swimming",
+        "Rowing",
+        "Athletics",
+        "Archery"
       ],
       "level": "easy"
     },
@@ -1360,46 +1210,35 @@
     },
     {
       "kind": "choice",
-      "prompt": "During which Olympics were swimming goggles first used?",
+      "prompt": "At which Olympics were swimmers first allowed to wear goggles?",
       "options": [
-        "1976 Montreal",
-        "1984 Los Angeles",
-        "1980 Moscow",
-        "1906 Athens"
+        "Montreal 1976",
+        "Los Angeles 1984",
+        "Moscow 1980",
+        "London 1948"
       ],
       "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Who is the first swimmer in history to have won eight gold medals in a single Olympics?",
-      "options": [
-        "Michael Phelps",
-        "Ian Thorpe",
-        "Matt Biondi",
-        "Johnny Weissmuller"
-      ],
-      "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "Pavarottis last performance on stage was at the 2006 Winter Olympics in Turin.",
+      "prompt": "Luciano Pavarotti's last major public performance was at the 2006 Winter Olympics in Turin.",
       "answer": true,
-      "level": "hard"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "This sports official, who served as the seventh President of the International Olympic Committee, died in April 2010.",
+      "prompt": "Which president of the International Olympic Committee, in office from 1980 to 2001, died in April 2010?",
       "options": [
         "Juan Antonio Samaranch",
-        "Michael Morris",
+        "Lord Killanin",
         "Jacques Rogge",
-        "Pierre de Coubertin"
+        "Avery Brundage"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Where was Olympic track star Usain Bolt born?",
+      "prompt": "In which country was sprinter Usain Bolt born?",
       "options": [
         "Jamaica",
         "Brazil",
@@ -1410,23 +1249,23 @@
     },
     {
       "kind": "choice",
-      "prompt": "This heavy athlete, nicknamed The Iranian Hercules, lifted 263.5 kg (589.9 lb) at the 2000 Summer Olympics.",
+      "prompt": "Which weightlifter, nicknamed \"The Iranian Hercules\", won Olympic gold in 2000 and 2004?",
       "options": [
-        "Hossein Rezza Zadeh",
-        "Mohamad Khatami",
-        "Hossein Barkhah",
-        "Hossein Tavakoli"
+        "Hossein Rezazadeh",
+        "Behdad Salimi",
+        "Kianoush Rostami",
+        "Hossein Tavakkoli"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which Dutch speed skater, postman by profession, set a world record at the 1976 Winter Olympics?",
+      "prompt": "Which Dutch speed skater, a postman by profession, won the 10,000 m at the 1976 Winter Olympics?",
       "options": [
-        "Piete Kleine",
+        "Piet Kleine",
         "Sten Stensen",
         "Hans van Helden",
-        "Dan Immerfall"
+        "Ard Schenk"
       ],
       "level": "medium"
     },

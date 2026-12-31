@@ -1,0 +1,4688 @@
+[
+  {
+    "kind": "choice",
+    "prompt": "In what year was the movie \"Police Academy\" released?",
+    "options": [
+      "1984",
+      "1986",
+      "1985",
+      "1983"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "release year only, adjacent years as options"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year did the movie \"Napoleon Dynamite\" come out?",
+    "options": [
+      "2004",
+      "2002",
+      "2003",
+      "2005"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "release year only, adjacent years as options"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The color of the pills in the Matrix were Blue and Yellow.",
+    "answer": false,
+    "level": "easy",
+    "why": "repeat",
+    "note": "Matrix pill colors already asked in 5842"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which year was the first official Youtube Rewind released?",
+    "options": [
+      "2010",
+      "2012",
+      "2011",
+      "2013"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "YouTube Rewind is not a movie"
+  },
+  {
+    "kind": "choice",
+    "prompt": "After India, which country produces the second most movies per year?",
+    "options": [
+      "Nigeria",
+      "United States",
+      "China",
+      "France"
+    ],
+    "level": "medium",
+    "why": "dated",
+    "note": "annual film output changes"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the \"Jurassic Park\" universe, what was the first dinosaur cloned by InGen in 1986?",
+    "options": [
+      "Velociraptor",
+      "Triceratops",
+      "Troodon",
+      "Brachiosaurus"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "sources disagree; Triceratops is also named as the first clone"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the \"Jurassic Park\" universe, when did \"Jurassic Park: San Diego\" begin construction?",
+    "options": [
+      "1985",
+      "1988",
+      "1986",
+      "1993"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "in-universe construction year"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "\"Minions\" was released on the June 10th, 2015.",
+    "answer": false,
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact release date"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "\"Foodfight!\" earned less than $80,000 at box office.",
+    "answer": true,
+    "level": "medium",
+    "why": "wrong",
+    "note": "Box Office Mojo and The Numbers give about $120,000"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the movie \"Cast Away\" the main protagonist's best friend while on the island is named",
+    "options": [
+      "Wilson",
+      "Carson",
+      "Jackson",
+      "Willy"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "Wilson already asked in 5865"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This trope refers to minor characters that are killed off to show how a monster works.",
+    "options": [
+      "Red Shirt",
+      "Minions",
+      "Expendables",
+      "Cannon Fodder"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "cannon fodder also fits"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In the original script of \"The Matrix\", the machines used humans as additional computing power instead of batteries.",
+    "answer": true,
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "popular claim about the script, not supportable"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In Youtuber Jerma985's 2014 film \"Rat Movie: Mystery of the Mayan Treasure,\" who is the man who tries to steal the Mayan Treasure?",
+    "options": [
+      "Dick Dastardly Richards",
+      "Gabe \"The Glue Man\" Degrossi",
+      "Bootleg Duck Dynasty Byeah Batman",
+      "Demon Lord Zeraxos"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "obscure YouTube short, not a film fans would know"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Ewan McGregor did not know the name of the second prequel film of Star Wars during and after filming.",
+    "answer": true,
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "vague claim, cannot support it"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the film \"Harry Potter and the Order of The Phoenix\", why was Harry Potter's scream, after Sirius Black died, muted?",
+    "options": [
+      "Too Agonizing",
+      "Too Loud",
+      "Too Harsh",
+      "Too Violent"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "options all mean much the same"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which statement is true about John Larroquette?",
+    "options": [
+      "He has been a member of the Democratic Party.",
+      "He is an avid Chicago Bears fan.",
+      "He has served in the U.S. National Guard.",
+      "He has been a member of the National Rifle Association."
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "obscure personal detail about an actor"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the movie Norbit, Rasputias dance teacher regards himself as which of the following?",
+    "options": [
+      "Power Tap Guru",
+      "Pope of Pop",
+      "Tap Dancing Master",
+      "Jesus of Dance"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "cannot confirm the line"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What was the budget for the movie The Shawshank Redemption?",
+    "options": [
+      "$ 25,000,000",
+      "$3,000,000",
+      "$ 100,000",
+      "$ 10,000,000"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "film budget"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What planet is Chief Engineer Philo from in the Weird Al Yankovic movie UHF?",
+    "options": [
+      "Zarcon",
+      "Zirdon",
+      "Zircon",
+      "Zardon"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "four near-identical spellings"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "According to the movie Lean on Me, Eastside High was built on a cemetery.",
+    "answer": true,
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "searched, could not confirm the cemetery line"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many youthful offenders were housed at the Wilkinson Home for boys in the film Sleepers?",
+    "options": [
+      "780",
+      "725",
+      "673",
+      "537"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact number of inmates"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In 2006 Chris Gardner started working for what firm?",
+    "options": [
+      "No firm",
+      "Martin, Penny and Forbes",
+      "His own firm",
+      "Goldman Sachs"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "unclear question, doubtful answer"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What season is it when Bambis mother is shot by the poachers in the movie Bambi?",
+    "options": [
+      "winter",
+      "spring",
+      "fall",
+      "summer"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "end of winter with new spring grass"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year did the movie Adventures in Babysitting premiere?",
+    "options": [
+      "1987",
+      "1985",
+      "1986",
+      "1988"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "release year only"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What size are Carters bowling shoes in the movie Princess Protection Program?",
+    "options": [
+      "7/8",
+      "8/9",
+      "6/7",
+      "5/6"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "bowling shoe size"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what year is the movie Appaloosa set?",
+    "options": [
+      "1882",
+      "1885",
+      "1865",
+      "1901"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "year a film is set"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How much money does Nick Fisher owe Slim Hopkins/The Boss in Lucky Number Slevin?",
+    "options": [
+      "$96,000",
+      "$68,000",
+      "$82,000",
+      "$104,000"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact sum of money"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Aaliyahs character refers to Anthony Andersons character by what name in Romeo Must Die?",
+    "options": [
+      "Moron",
+      "Pinhead",
+      "Dorkster",
+      "Jerk"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "minor line of dialogue"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In 2007 Angelina Jolie received this award from the International Rescue Committee.",
+    "options": [
+      "Freedom Award",
+      "Peace Award",
+      "Award for Raising Awareness",
+      "White Dove Award"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "obscure award"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who kills Carmen Brown in Carmen: A Hip Hopera?",
+    "options": [
+      "Lieutenant Miller",
+      "She dies in a car crash",
+      "Blaze",
+      "Her ex-boyfriend"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "small detail nobody could confirm"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who is the driver of the limo Rosa enters in the movie 21?",
+    "options": [
+      "An accomplice of Williams",
+      "Ben Campbell",
+      "Tom Cruise",
+      "A random limo driver"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "Two searches found the limo but no source for who drives it."
+  },
+  {
+    "kind": "choice",
+    "prompt": "When Fred and Stacey meet in the movie Valley Girl, what does Fred say his favorite color is?",
+    "options": [
+      "Magenta",
+      "Fuchsia",
+      "Melon",
+      "Maroon"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "minor line of dialogue"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How long was Mel Brooks married to his second wife?",
+    "options": [
+      "1964 - 2005",
+      "1964 - 2000",
+      "1964-1965",
+      "1964 - 2009"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "marriage dates"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What does Aunt Sally leave to Paulina after her death in The Fighting Temptations 2003 movie?",
+    "options": [
+      "A collection of church hats",
+      "$10,000",
+      "Her plus-size dresses and skirts",
+      "The church choir"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "minor plot detail, cannot confirm"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The movie Jeepers Creepers was released in 2002.",
+    "answer": false,
+    "level": "medium",
+    "why": "lookup",
+    "note": "release year off by one"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "It is said that Johnny Crawford used to take his horse with him on personal tours.",
+    "answer": true,
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "hearsay about an actor"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what year and season did John and Tom kill Nokes in the movie Sleepers?",
+    "options": [
+      "Fall 1981",
+      "Summer 1982",
+      "Summer 1981",
+      "Fall 1982"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "season and year of a scene"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When was the movie Whats Love Got To Do With It released?",
+    "options": [
+      "1993",
+      "1996",
+      "1995",
+      "1990"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "release year only"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many films did Mel Brooks write and direct from 1968 to 1995?",
+    "options": [
+      "11",
+      "7",
+      "15",
+      "19"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "count of films"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The movie The Goonies grossed $150,415,432 in 1985?",
+    "answer": false,
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact box office figure"
+  },
+  {
+    "kind": "choice",
+    "prompt": "We learn from the film The Crow that Sarah likes her eggs done how?",
+    "options": [
+      "Over easy",
+      "Hard-boiled",
+      "Scrambled",
+      "Sunny side up"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "minor detail"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the length of the 2007 film adaptation of the graphic novel 300?",
+    "options": [
+      "117 minutes",
+      "111 minutes",
+      "125 minutes",
+      "100 minutes"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "running time"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Besides screaming, what were villain Skanks last words in The Crow?",
+    "options": [
+      "Skanks dead!",
+      "Fire it up!",
+      "Abash the devil stood, and felt how awful goodness is.",
+      "Ill kill you!!!"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "minor line of dialogue"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is James Bonds favourite cigarette brand?",
+    "options": [
+      "Morland Specials",
+      "Pall Mall",
+      "Gladstone",
+      "Marlborough"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "About Ian Fleming's novels, not movies."
+  },
+  {
+    "kind": "choice",
+    "prompt": "What character did Dax Shepard play in the movie Cheaper by the Dozen?",
+    "options": [
+      "Camera Crew Member",
+      "Tom Baker",
+      "Jake Baker",
+      "Reporter"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "bit part"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In the movie Talladega Nights, Ricky drives his car into a buggy and a policeman.",
+    "answer": true,
+    "level": "hard",
+    "why": "lookup",
+    "note": "minor scene, cannot confirm"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Thomas Lennon appeared in the 2001 comedy Out Cold.",
+    "answer": true,
+    "level": "hard",
+    "why": "lookup",
+    "note": "minor credit"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Darth Vader has children.",
+    "answer": true,
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 6029"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the correct order of the premier years of the Blade movies?",
+    "options": [
+      "1998, 2002, 2004",
+      "1999, 2003, 2005",
+      "1997, 2001, 2003",
+      "1996, 1999, 2004"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "list of release years"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What title was initially considered for the Greys Anatomy TV series?",
+    "options": [
+      "Complications",
+      "Shes Meredith",
+      "Flesh And Bones",
+      "The Human Heart"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "television, not film"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who said Huh? Sorry in the film The Goonies?",
+    "options": [
+      "Brand",
+      "Data",
+      "Mikey",
+      "Mouth"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "minor line of dialogue"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the movie I Am Sam, when is Sam and Lucys IHOP night?",
+    "options": [
+      "every Wednesday",
+      "every Tuesday",
+      "every Saturday",
+      "every Friday"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "Searches confirm the IHOP visits but not the weekday."
+  },
+  {
+    "kind": "choice",
+    "prompt": "What character did Sean Connery voice in the 1993 animated movie The Thief and the Cobbler?",
+    "options": [
+      "Tack the Cobbler",
+      "Zigzag the Grand Vizier",
+      "King Nod",
+      "The Thief"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "other actors are credited as Tack in the released versions"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What character from the movie The Goonies said Here, grab the rock?",
+    "options": [
+      "Brand",
+      "Mouth",
+      "Chunk",
+      "Mikey"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "minor line of dialogue"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year did the great movie A Few Good Men first hit the theatres?",
+    "options": [
+      "1992",
+      "1990",
+      "1991",
+      "1994"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "release year only"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What was the full name of Demi Moores character in the film St. Elmos Fire?",
+    "options": [
+      "Jules Jacoby",
+      "Jules Johnson",
+      "Jules Johannsen",
+      "Jules Jackson"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "screenplay name is Van Patten, never said in the film"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what year and season did the boys lives change forever in the movie Sleepers?",
+    "options": [
+      "Summer 1967",
+      "Fall 1968",
+      "Summer 1968",
+      "Fall 1967"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "season and year of a scene"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What was the address of the museum in which Mickeys dad works in the movie The Goonies?",
+    "options": [
+      "441 -8th Street",
+      "448 -8th Street",
+      "444 -8th Street",
+      "442 -8th Street"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "street address"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What did Andy say was pretty gross in the movie The Breakfast Club?",
+    "options": [
+      "Claire dehydrating",
+      "Benders feet",
+      "Allisons hand-eating",
+      "Brian crying"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "minor line of dialogue"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who performed the song Highway Junkie for the Black Dog soundtrack?",
+    "options": [
+      "Gary Allan",
+      "Travis Tritt",
+      "Rambler",
+      "Blake Shelton"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "obscure soundtrack credit, cannot confirm"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Of what descent is Drew Barrymores father, John Drew Barrymore?",
+    "options": [
+      "Irish",
+      "Danish",
+      "Russian",
+      "Jewish"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "ancestry of an actor's father"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What are the names of seven Goonies in the movie The Goonies?",
+    "options": [
+      "Data, Chunk, Stef, Mouth, Andy, Brand, Mikey",
+      "Brad, Mikey, Mouth, Data, Andy, Stef, Chunk",
+      "Mouth, Data, Sadi, Andy, Chunk, Brad, Mikey",
+      "Mikey, Mouth, Data, Andy, Chunk, Sandy, Brad"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "four near-identical lists of names"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What Goonie character said Here he comes?",
+    "options": [
+      "Mama",
+      "Brand",
+      "Mrs. Walsh",
+      "Guard"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "minor line of dialogue"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The movie Kramer vs Kramer was released in 1978.",
+    "answer": false,
+    "level": "medium",
+    "why": "lookup",
+    "note": "release year off by one"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Thomas Lennon dropped out of high school.",
+    "answer": false,
+    "level": "hard",
+    "why": "lookup",
+    "note": "personal detail about an actor"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year did the movie Sixteen Candles come out in the movie theatres in the United States?",
+    "options": [
+      "1984",
+      "1982",
+      "1983",
+      "1985"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "release year only"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Leonardo Da Vinci made a series of still pictures that showed motion, when flipped.",
+    "answer": true,
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "claim cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many times did Robert Altman get married?",
+    "options": [
+      "3",
+      "2",
+      "1",
+      "4"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "number of marriages"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When did the all-time favorite movie Pretty in Pink come out?",
+    "options": [
+      "Feb 1986",
+      "Dec 1988",
+      "March 1988",
+      "April 1986"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "release month"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year did Eve of Destruction hit the screen?",
+    "options": [
+      "1991",
+      "1998",
+      "1984",
+      "1987"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "release year only"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year did the movie The Trial of Billy Jack come out?",
+    "options": [
+      "1974",
+      "1975",
+      "1972",
+      "1973"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "release year only"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year was the movie Lucky Number Slevin released to theaters?",
+    "options": [
+      "2006",
+      "2004",
+      "2005",
+      "2007"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "release year only"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the fastest pace song in the movie tenacious D?",
+    "options": [
+      "Car Chase City",
+      "Tribute",
+      "Papagenu",
+      "Hes My Sassafrass"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "fastest song is not checkable"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In the movie Say Anything, Lloyds nickname for his nephew is Little J.",
+    "answer": false,
+    "level": "hard",
+    "why": "lookup",
+    "note": "minor nickname, cannot confirm"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How long was the opening scene of the movie Scream?",
+    "options": [
+      "12 mins",
+      "11 mins",
+      "10 mins",
+      "9 mins"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "length of a scene in minutes"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In Ron Whites life, who is Sluggo?",
+    "options": [
+      "his bulldog",
+      "his best friend from grade school",
+      "his shop teacher from high school",
+      "his grandmothers neighbor"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "comedian's pet, not film"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What food does Chuck Noland find in one of the boxes from the crashed plane in Cast Away?",
+    "options": [
+      "Chocolates",
+      "Jelly beans",
+      "Almonds",
+      "Protein supplements"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "no food found in the packages that can be confirmed"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In Sin City, Jackie Boy shoots himself.",
+    "answer": true,
+    "level": "hard",
+    "why": "wrong",
+    "note": "his jammed gun wounds him, but Miho kills him"
+  },
+  {
+    "kind": "choice",
+    "prompt": "On what date was the movie Lean on Me released?",
+    "options": [
+      "March 3, 1989",
+      "April 3, 1989",
+      "February 3, 1989",
+      "May 3, 1989"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact release date"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In the movie Princess Protection Program, Rosie has to count worms.",
+    "answer": true,
+    "level": "medium",
+    "why": "lookup",
+    "note": "minor scene, cannot confirm"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the first question Troy Bolton asks in the movie High School Musical?",
+    "options": [
+      "Do I go Left?",
+      "Do I go Right?",
+      "Do I have to shoot?",
+      "One more time mom?, Please!"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "minor line of dialogue"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Indiana Jones from the movie of the same name could write and speak this number of languages.",
+    "options": [
+      "27",
+      "11",
+      "2",
+      "6"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "number not stated in the films"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What happened to the Allspark after the movie Transformers came out?",
+    "options": [
+      "It was sold on eBay.",
+      "It was kept for sequels.",
+      "It was lost.",
+      "It was given to a friend."
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "claim cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What was Batmans original name, when he first appeared in DC comics?",
+    "options": [
+      "The Bat-man",
+      "Batman",
+      "Dark Avenger",
+      "The Dark Knight"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "About Batman's 1939 comics debut, not movies."
+  },
+  {
+    "kind": "choice",
+    "prompt": "How old was Stella Adler when she made her acting debut?",
+    "options": [
+      "4",
+      "11",
+      "14",
+      "1"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "age at a stage debut"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In Point Break, during the final escape, Bodhi wants the pilot to fly to what Mexican town?",
+    "options": [
+      "San Felipe",
+      "San Felix",
+      "San Fernando",
+      "San Francisco"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "Search only confirms that the plane is bound for Mexico, not the town."
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the movie Wedding Crashers, who claimed to be first-team All-State and in which sport?",
+    "options": [
+      "Jeremy, Football",
+      "Zach, Football",
+      "Todd, Hunting",
+      "John, Hunting"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "minor line, awkward options"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The budget for the film The Blair Witch Project was only $50,000.",
+    "answer": false,
+    "level": "hard",
+    "why": "wrong",
+    "note": "budget estimates vary around this figure"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When was Denzel Washington born?",
+    "options": [
+      "December 28, 1954",
+      "September 24, 1952",
+      "December 15, 1956",
+      "March 7, 1958"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "date of birth"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Johnny Crawford was born in Las Vegas, Nevada.",
+    "answer": false,
+    "level": "hard",
+    "why": "lookup",
+    "note": "birthplace of a minor actor"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what year was the film Steel Magnolias released?",
+    "options": [
+      "1989",
+      "1987",
+      "1988",
+      "1990"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "release year only"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which pop legend featured zombies in the video for his song Thriller?",
+    "options": [
+      "Michael Jackson",
+      "Bruce Springsteen",
+      "Phil Collins",
+      "Justin Timberlake"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "music video, not film"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In the movie Princess Protection Program, Carter has a crush on Donny.",
+    "answer": true,
+    "level": "hard",
+    "why": "lookup",
+    "note": "minor plot detail"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Reviews for the movie Eight Below were in general positive.",
+    "answer": true,
+    "level": "medium",
+    "why": "lookup",
+    "note": "general tone of reviews"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In the movie The Goonies Andi says Oh, I stubbed my toe.",
+    "answer": false,
+    "level": "hard",
+    "why": "lookup",
+    "note": "minor line of dialogue"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is Rick Chance daredevil hobby/sport?",
+    "options": [
+      "Bungee(Base) Jumping",
+      "Motorcycle riding",
+      "Cock Fighting",
+      "Jet-skiing"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "no film named, character unclear"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Name the two characters speaking in the audio soundbite from the movie Airplane!.",
+    "options": [
+      "Dr. Rumak and Elaine",
+      "Randy and Steve McCroskey",
+      "Ted Striker and Randy",
+      "Steve McCroskey and Elaine"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "needs an audio clip"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which song did Randy Travis perform for the Black Dog soundtrack?",
+    "options": [
+      "My Greatest Fear",
+      "Road Man",
+      "Nowhere Road",
+      "I Wanna Remember This"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "soundtrack listing of a minor film"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In the first Saw movie, the character named Mark, committed workmans comp fraud.",
+    "answer": true,
+    "level": "hard",
+    "why": "wrong",
+    "note": "compensation fraud claim not supported by a search"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what year was the movie Mirrors with Kiefer Sutherland released?",
+    "options": [
+      "2008",
+      "2001",
+      "2007",
+      "2005"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "release year of a minor film"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which comic book publisher did King Kong and Godzilla share?",
+    "options": [
+      "Dark Horse",
+      "DC",
+      "Manga",
+      "Marvel"
+    ],
+    "level": "hard",
+    "why": "two-right",
+    "note": "DC has also published both characters"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What color did Tommy paint Oliver Wendell Holmes in Johnny Dangerously?",
+    "options": [
+      "Purple",
+      "Black",
+      "Green",
+      "Red"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "scene detail not confirmed by a search"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What color was the tape on the arrow that Leroy caught in The Last Dragon?",
+    "options": [
+      "blue",
+      "red",
+      "yellow",
+      "green"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "tape color, trivial and unconfirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What did Tami call her orange car in the film Another Cinderella Story?",
+    "options": [
+      "great pumpkin",
+      "beautiful convertible",
+      "old thing",
+      "square orange"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "tiny scene detail, unconfirmed"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The horror movie Killer Klowns from Outer Space came out in 1984.",
+    "answer": false,
+    "level": "medium",
+    "why": "lookup",
+    "note": "release year only"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What country did the hot dog vendor in the movie Sleepers come from?",
+    "options": [
+      "Greece",
+      "Italy",
+      "Ireland",
+      "France"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "scene detail that could not be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Brooke from the movie The Break-Up has two dates but they both go wrong. What happens?",
+    "options": [
+      "One tries to get her drunk and the other likes Gary.",
+      "They both turn out to be gays.",
+      "They both are Garys brothers.",
+      "One has a wig on and the other is her sisters husband."
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "confused plot detail with poor options"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What date was The Crow movie released?",
+    "options": [
+      "May 13, 1994",
+      "January 13, 1994",
+      "October 15, 1994",
+      "June 6, 1994"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact release date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Where was most of the filming of the 2009 movie The Ugly Truth done?",
+    "options": [
+      "California",
+      "New York",
+      "Florida",
+      "Paris"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "filming location nobody would ask about"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Denzel Washingtons parents divorced when he was five years old.",
+    "answer": false,
+    "level": "hard",
+    "why": "lookup",
+    "note": "private family detail"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which one of the following happened to Tiny, a character from the movie House of 1000 Corpses?",
+    "options": [
+      "His dad set the house on fire.",
+      "His dad ran away.",
+      "His dad killed him.",
+      "His dad beat him."
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "small detail nobody could confirm"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Alfred Hitchcock was born in Leytonstone, London in what year?",
+    "options": [
+      "1899",
+      "1911",
+      "1917",
+      "1889"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "birth year"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the correct order of the years of release of the Alien movies?",
+    "options": [
+      "1979, 1986, 1992, 1997, 2004",
+      "1978, 1986, 1995, 1997, 2004",
+      "1978, 1984, 1991, 1996, 2003",
+      "1977, 1986, 1993, 1997, 2002"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "a list of release years"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What film company produced the 2007 film Zodiac?",
+    "options": [
+      "Warner Brothers",
+      "Touchstone",
+      "Universal",
+      "New Line"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "production company; more than one studio made it"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The Disney Channel movie Princess Protection Program premiered in the US on July 27, 2009.",
+    "answer": false,
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact premiere date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In Carmen: A Hip Hopera, what do the tarot cards of the fortune teller read for Carmen?",
+    "options": [
+      "Death",
+      "Happiness",
+      "Tears",
+      "Fame"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "small detail nobody could confirm"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What statement is true about the sword duel between Drake and Blade in Blade Trinity?",
+    "options": [
+      "Dominic Purcell (Drake) did all his stunts.",
+      "The swords were fake.",
+      "It was originally left out of the movie.",
+      "Its all digital."
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "production claim that cannot be supported"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In the comedy movie Norbit, the Latimores open a strip joint.",
+    "answer": true,
+    "level": "hard",
+    "why": "wrong",
+    "note": "they plan the club; opening it is not confirmed"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In the movie Wedding Crashers, Todd made a painting of John holding a leaf over his privates.",
+    "answer": false,
+    "level": "hard",
+    "why": "sensitive",
+    "note": "question about a nude painting"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Even the Batmobile gets hit by drunk drivers.",
+    "answer": true,
+    "level": "easy",
+    "why": "unanswerable",
+    "note": "no film or event named"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the 2006 movie Babel, what happened to Chiekos mother?",
+    "options": [
+      "She jumped off her balcony.",
+      "She died of cancer at age 37.",
+      "She shot herself.",
+      "She was killed by her husband."
+    ],
+    "level": "medium",
+    "why": "sensitive",
+    "note": "about suicide"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many episodes of The Magnificent Seven series were made?",
+    "options": [
+      "23",
+      "20",
+      "30",
+      "25"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "episode count"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In 2003, Dax Shepard was nominated for which of these awards?",
+    "options": [
+      "Teen Choice Award",
+      "American Comedy Award",
+      "Emmy",
+      "Oscar"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "minor award nomination"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what year was the movie Next Friday released?",
+    "options": [
+      "2000",
+      "2002",
+      "1999",
+      "2001"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "release year only"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which countrys diamonds were the first ones banned as conflict (or blood) diamonds by the UN?",
+    "options": [
+      "Angolas",
+      "South Africas",
+      "Mozambiques",
+      "Sierra Leones"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "UN sanctions, not movies"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year did British film maker Alfred Hitchcock pass away?",
+    "options": [
+      "1980",
+      "1977",
+      "1975",
+      "1984"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "year of death"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year did the film What About Bob? come out?",
+    "options": [
+      "1991",
+      "1987",
+      "1989",
+      "1993"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "release year only"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year did Scarlett Johansson make her film debut?",
+    "options": [
+      "1994",
+      "1988",
+      "1998",
+      "1984"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "debut year"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what year did the movie Cocktail premiere?",
+    "options": [
+      "1988",
+      "1986",
+      "1987",
+      "1989"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "release year only"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Patty Loveless performed the song On Down Line for the Black Dog soundtrack?",
+    "answer": true,
+    "level": "hard",
+    "why": "lookup",
+    "note": "soundtrack listing of a minor film"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what country was the movie Zodiac filmed?",
+    "options": [
+      "USA",
+      "Australia",
+      "New Zealand",
+      "Canada"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "filming country, dull and obvious"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In Arsenic and Old Lace, what tune is Elaine whistling for Mortimer to come and get her?",
+    "options": [
+      "Here Comes the Bride",
+      "Happy Birthday",
+      "Hi, Ho, Hi, Ho, its off to work we go",
+      "Sixteen Tons"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "small detail nobody could confirm"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who is the author of the musical theme of the movie?",
+    "options": [
+      "Paul Anka",
+      "Phillip Glass",
+      "Maurice Jarre",
+      "John Williams"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "the movie is not named"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year was the musical romantic comedy Another Cinderella Story released?",
+    "options": [
+      "2008",
+      "2005",
+      "2009",
+      "2000"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "release year only"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many children does Ron White have from his first wife?",
+    "options": [
+      "1",
+      "3",
+      "0",
+      "2"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "a comedian's private family life"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Why did Richard Gere almost get arrested in India in 2007?",
+    "options": [
+      "For behaving improperly",
+      "For swearing on TV",
+      "For wearing shorts in public",
+      "For asking where he could have a beef steak"
+    ],
+    "level": "medium",
+    "why": "sensitive",
+    "note": "legal allegation about a real person"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the Weird Al Yankovic movie UHF, what hand did Uncle Harvey win the TV station with?",
+    "options": [
+      "One pair of 7s",
+      "Full house",
+      "Two pair, aces high",
+      "One pair of 9s"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "a search suggests a pair of sixes, not sevens"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Star Wars character General Grievous is always accompanied by 2 magna guards.",
+    "answer": false,
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "vague \"always\" claim"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Where does Chers character, Loretta Castorini, work in the 1987 romantic comedy Moonstruck?",
+    "options": [
+      "In a funeral parlor",
+      "In a pastry shop",
+      "In a beauty salon",
+      "In a flower shop"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "she keeps books for several businesses"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Johnny graduated from Hollywood High School in 1964.",
+    "answer": true,
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "no surname given"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What role in the movie Dirty Dancing was the first to be cast?",
+    "options": [
+      "Penny",
+      "Baby",
+      "Dr. Houseman (Babys Dad)",
+      "Johnny"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "casting order cannot be confirmed"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "John Larroquette ha appeared in both The Practice and Boston Legal as lawyer Carl Sack.",
+    "answer": false,
+    "level": "hard",
+    "why": "off-topic",
+    "note": "TV casting detail, not movies"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the movie Valley Girl, what color do Julie and Tommy wear to the prom?",
+    "options": [
+      "Pink",
+      "Baby blue",
+      "Red",
+      "Yellow"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "prom outfit color, unconfirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "According to Virgil Cole, in the 2008 movie Appaloosa, who or what likes a dead buffalo?",
+    "options": [
+      "Everything that eats meat",
+      "Cattlemen",
+      "Vultures",
+      "Coyotes"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "obscure line that cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year was the movie Billy Jack Goes to Washington released?",
+    "options": [
+      "1977",
+      "1979",
+      "1976",
+      "1978"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "release year only"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How much per gallon was gasoline in 1955, as seen in the movie Back to the Future?",
+    "options": [
+      "19.5¢",
+      "22¢",
+      "15.5¢",
+      "29¢"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "a price on a sign"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who claims to be a virgin in the movie Wedding Crashers?",
+    "options": [
+      "Gloria Cleary",
+      "Christina Cleary",
+      "Kathleen Cleary",
+      "Clair Cleary"
+    ],
+    "level": "medium",
+    "why": "sensitive",
+    "note": "sexual content"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What type of food does Donkey from the Shrek movies like most?",
+    "options": [
+      "Sweets",
+      "Pizza",
+      "Thistle",
+      "Onions"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "no clear favorite food can be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "John Larroquette has won many acting awards. How many CONSECUTIVE Emmys did he win?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "3"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "TV awards count, not movies"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Angelina Jolie Voight was born on June 4, 1975 in this city.",
+    "options": [
+      "Los Angeles, California, USA",
+      "New York City, New York, USA",
+      "Chicago, Illinois, USA",
+      "Paris, France"
+    ],
+    "level": "medium",
+    "why": "repeat",
+    "note": "same fact as 24693"
+  },
+  {
+    "kind": "choice",
+    "prompt": "A song by what famous rapper was featured in the soundtrack of the G-Force 2009 movie?",
+    "options": [
+      "Flo Rida",
+      "Eminem",
+      "Lloyd Banks",
+      "The Game"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "small detail nobody could confirm"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which character from the Star Wars saga first used the words May the Force be with you?",
+    "options": [
+      "Obi-Wan Kenobi",
+      "Princess Leia Organa",
+      "Darth Vader",
+      "Luke Skywalker"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "General Dodonna says it earlier in the 1977 film"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In which Bourne movie/movies is there a shootout in Moscow?",
+    "options": [
+      "The Bourne Ultimatum and Bourne Supremacy",
+      "The Bourne Identity and The Bourne Ultimatum",
+      "The Bourne Supremacy",
+      "The Bourne Chase"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "two Bourne films have Moscow action"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In the movie Tenacious D, the initials JB stand for Jack Black.",
+    "answer": false,
+    "level": "medium",
+    "why": "wrong",
+    "note": "the stated answer cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Whose face appears at the very end of the film, after the credits roll?",
+    "options": [
+      "Rick Chance",
+      "Eric Masters",
+      "Ruth Lanier",
+      "Jimmy Harts"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "the film is not named"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What was Escobars last line of dialogue in the movie Chinatown?",
+    "options": [
+      "Just get him the hell out of here",
+      "Forget it Jake, its Chinatown",
+      "I dont care",
+      "Halt!!"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "last line of a minor role, unconfirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "After his fight with Apollo Creed in Rocky IV, what was Ivan Drago re-nicknamed?",
+    "options": [
+      "Death From Above",
+      "Death From Below",
+      "Death From Communism",
+      "Death From Russia"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "nickname cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What type of character does Beyonce play in the 2001 movie Carmen: A Hip Hopera?",
+    "options": [
+      "Aspiring actress",
+      "Aspiring singer",
+      "Model",
+      "Waitress"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "small detail nobody could confirm"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The Blue Senate Guards, that first appear in Star Wars: Episode 1, are armed with what?",
+    "options": [
+      "Blaster Rifles",
+      "Force Pikes",
+      "Swords",
+      "Grenade Launchers"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "background prop detail, unconfirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many Grammys did Tina Turner win in 1985 for the song Whats Love Got To Do With It?",
+    "options": [
+      "3",
+      "2",
+      "4",
+      "1"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "her own wins and the song's wins differ"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In the movie Dead Presidents, Cutty was Kirbys nephew.",
+    "answer": false,
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "family link could not be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What does Smokeys license plate say in the movie Friday?",
+    "options": [
+      "FCK IT",
+      "Weed",
+      "Friday",
+      "PUF GIVE"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "crude prop detail, unconfirmed"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The AAT appears in two Star Wars movies.",
+    "answer": false,
+    "level": "hard",
+    "why": "lookup",
+    "note": "vehicle appearance count, open to argument"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In the Star Wars saga, there is a Tusken Raider who is a Jedi master.",
+    "answer": false,
+    "level": "medium",
+    "why": "wrong",
+    "note": "Star Wars comics do have a Tusken-raised Jedi"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "On The Rifleman series, Johnny Crawford's characters name was Matt.",
+    "answer": false,
+    "level": "medium",
+    "why": "off-topic",
+    "note": "TV series character, not movies"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The Descent starring Shauna Macdonald was released in what year?",
+    "options": [
+      "2005",
+      "2008",
+      "2001",
+      "2003"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "release year only"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What was Cleon doing after the war in the movie Dead Presidents?",
+    "options": [
+      "preaching",
+      "pimping",
+      "bagging grocery",
+      "drugs"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "small detail nobody could confirm"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Where was the 2000 comedy Big Mommas House, starring Martin Lawrence, filmed?",
+    "options": [
+      "California, USA",
+      "Paris, France",
+      "Dusseldorf, Germany",
+      "Sidney, Australia"
+    ],
+    "level": "easy",
+    "why": "lookup",
+    "note": "filming location, obvious from the options"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In Johnny Dangerously, what did Johnny give his mother for her 29th birthday?",
+    "options": [
+      "an ashtray",
+      "a cartoon of cigarettes",
+      "an iron",
+      "a sweater"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "scene detail that could not be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year did the movie Guns of the Magnificent Seven hit the screen?",
+    "options": [
+      "1969",
+      "1968",
+      "1967",
+      "1966"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "release year of a minor sequel"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What movie won 3 Razzies in 2003?",
+    "options": [
+      "Gigli",
+      "Over the Top",
+      "Rambo Part IV: The Testimony",
+      "Glitter"
+    ],
+    "level": "easy",
+    "why": "wrong",
+    "note": "Gigli won more than three Razzies"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When was Tina Turner born?",
+    "options": [
+      "26 November 1939",
+      "19 November 1926",
+      "1 November 1940",
+      "30 November 1944"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact birth date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What 2009 song was featured in the trailer and TV spots of the comedy movie The Ugly Truth?",
+    "options": [
+      "Right Round by Flo Rida",
+      "So Fine by Sean Paul",
+      "Warning/Tornado by Rihanna",
+      "Work by Ciara ft. Missy Elliott"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "song in a TV spot"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year did Alfred Hitchcock become a US citizen?",
+    "options": [
+      "1956",
+      "He never became a citizen",
+      "1946",
+      "1965"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "he became a citizen in 1955"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year was the movie Return of the Magnificent Seven released?",
+    "options": [
+      "1966",
+      "1960",
+      "1964",
+      "1965"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "release year of a sequel"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year did the movie Benny and Joon come out?",
+    "options": [
+      "1993",
+      "1990",
+      "1996",
+      "1987"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "release year only"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How old was Drew Barrymore when she got engaged for the first time?",
+    "options": [
+      "Sixteen",
+      "Eighteen",
+      "Seventeen",
+      "Fourteen"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "private life detail"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year was Roy Del Ruths movie The Alligator People released?",
+    "options": [
+      "1959",
+      "1955",
+      "1957",
+      "1956"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "release year of an obscure film"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What was the last name of Benjamin and his family in the 1967 movie The Graduate?",
+    "options": [
+      "Braddock",
+      "Bradley",
+      "Hoffman",
+      "Robinson"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 6946"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Rory Calhoun was the star of The Texan, a weekly western series that ran on CBS.",
+    "answer": true,
+    "level": "medium",
+    "why": "off-topic",
+    "note": "TV western series"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the movie Norbit, who is Rasputias oldest brother?",
+    "options": [
+      "Big Black Jack",
+      "Blue",
+      "Earl",
+      "Freddie"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "which brother is oldest cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The use of puppets for animation was first developed in this country.",
+    "options": [
+      "Russia",
+      "Spain",
+      "Italy",
+      "Belgium"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "first puppet animation in Russia is disputed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How do you say, This is a robbery in Spanish?",
+    "options": [
+      "Este es un robo",
+      "Robo un es este",
+      "Este robo es un",
+      "Este es robo un"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "a Spanish language question"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the film High School Musical, Ms. Darbus tells a seamstress to add what?",
+    "options": [
+      "gold",
+      "shimmer",
+      "ribbon",
+      "glitter"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "tiny line, not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Back to the Future is classified as what kind of movie?",
+    "options": [
+      "Sci-fi comedy",
+      "Sci-fi",
+      "Drama",
+      "Action"
+    ],
+    "level": "easy",
+    "why": "two-right",
+    "note": "sci-fi is also right"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Johnny Crawford released an album in 1995.",
+    "answer": true,
+    "level": "hard",
+    "why": "off-topic",
+    "note": "music release date of a TV actor"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Where did Kirby put his fake leg after fighting Scooter in the movie Dead Presidents?",
+    "options": [
+      "on the dashboard",
+      "in the backseat",
+      "in the trunk",
+      "back on his body"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "tiny scene detail, not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is Alan Rickmans birth date?",
+    "options": [
+      "February 21, 1946",
+      "February 22, 1946",
+      "January 21, 1946",
+      "February 21, 1945"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact birth date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What excuse did Ferguson use when he was crying on the stand in the movie Sleepers?",
+    "options": [
+      "I was drinking then.",
+      "I hated the boys.",
+      "Nokes made me do it.",
+      "It was part of the job."
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "tiny scene detail, not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What scary thing happens to Carmen when she gets out of the bathtub in Carmen: A Hip Hopera?",
+    "options": [
+      "A stereo falls into the bathtub",
+      "She receives a threatening phone call",
+      "She slips and hits her head",
+      "She sees blood on the floor"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "tiny scene detail, not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Where was Leroys master going to visit his mother in the movie The Last Dragon?",
+    "options": [
+      "Miami",
+      "New york",
+      "Seattle",
+      "San Diego"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "could not confirm Miami"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is Mr. Jones eating in the movie Friday when he catches Craig in the refrigerator?",
+    "options": [
+      "Grapes",
+      "Pig Feet",
+      "A Hot Dog",
+      "Nothing"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "could not confirm; the scene is about pig feet"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What did Bernhard Zondek and Selmar Ascheim have to do with the movie Rabbit Test?",
+    "options": [
+      "They were the doctors who invented the rabbit test.",
+      "They did the rewriting.",
+      "They wrote the songs.",
+      "They put up the financing."
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "they devised the earlier mouse test, not the rabbit test"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is Dax Shepards middle name?",
+    "options": [
+      "Randall",
+      "Max",
+      "Lance",
+      "Dustin"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "middle name"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who told Vadas dad, Harry, about Thomas J.s death in the movie My Girl?",
+    "options": [
+      "a police officer",
+      "Thomas mother",
+      "a nurse",
+      "Shelley"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "tiny scene detail, search did not confirm"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Brandon Lee was killed during the shooting of the film The Crow while doing what scene?",
+    "options": [
+      "a flashback scene",
+      "a guns blazing scene",
+      "a police chase scene",
+      "a roof stunt"
+    ],
+    "level": "hard",
+    "why": "sensitive",
+    "note": "a real on-set death"
+  },
+  {
+    "kind": "choice",
+    "prompt": "I am someone else when Im with you, someone more like myself. (2001)",
+    "options": [
+      "Original Sin",
+      "Sunrise: A Song of Two Humans",
+      "Trouble in Paradise",
+      "In America"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "bare quote with no question"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Colin Farrell turned down the role of Hannibal King in Blade Trinity.",
+    "answer": true,
+    "level": "hard",
+    "why": "wrong",
+    "note": "casting rumor I cannot support"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The Benchwarmers from the self-titled movie play with how many Little League teams?",
+    "options": [
+      "9",
+      "4",
+      "13",
+      "6"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "a count nobody would recall"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Why doesnt the IRA hitman shoot Dwight in the film Sin City?",
+    "options": [
+      "He wants to blow him up.",
+      "Hes Dwights friend from prison.",
+      "His gun gets wet in the sewer.",
+      "Dwight falls on his head."
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "scene detail, search did not confirm"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The timeline in the story takes place between which 2 significant Holidays? (roughly)",
+    "options": [
+      "Between Christmas and New Years",
+      "Between Easter Sunday and Memorial Day",
+      "Between the 4th of July and Labor day",
+      "Between Secretarys Day and Bosses Day"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "no film named"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who said the words There's your gawd-damned dinner!!?",
+    "options": [
+      "Nick Nolte in 48 Hours",
+      "Kevin Spacey in Seven",
+      "Mel Brooks in To Be Or Not To Be",
+      "Danny Devito in Ruthless People"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "cannot support the quote's source"
+  },
+  {
+    "kind": "choice",
+    "prompt": "He is best known for the role of Capt. Cragen on Law and Order: SVU.",
+    "options": [
+      "Dann Florek",
+      "Ice-T",
+      "Richard Belzer",
+      "Gavin McCloud"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "TV series"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Where was the movie Over Her Dead Body filmed?",
+    "options": [
+      "Los Angeles",
+      "New York",
+      "Sydney",
+      "San Francisco"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "filming location of a minor film"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What was the name of the wagon cook in the western series Rawhide?",
+    "options": [
+      "Wishbone",
+      "Pete",
+      "Rowdy",
+      "Charley Grub"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "TV western series"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many make up artists worked on the film Planet of the Apes?",
+    "options": [
+      "more than 80",
+      "more than 25",
+      "more than 37",
+      "more than 50"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "production count"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The movie The Lost Boys was released July 31, 1987.",
+    "answer": true,
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact release date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what year did Hanna-Barbera produce a Godzilla cartoon series?",
+    "options": [
+      "1978",
+      "1974",
+      "1964",
+      "1968"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "TV cartoon year"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year was the soundtrack for the movie Black Dog released?",
+    "options": [
+      "1998",
+      "1997",
+      "1999",
+      "1996"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "soundtrack year"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In the movie Princess Protection Program, Rosie received a necklace from her mother.",
+    "answer": true,
+    "level": "hard",
+    "why": "lookup",
+    "note": "tiny scene detail, not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the address of the Goonies House?",
+    "options": [
+      "368 -38th Street",
+      "361 -38th Street",
+      "366 -38th Street",
+      "363 -38th Street"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "street address"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Daniel Radcliffe was offered the lead role in Eragon.",
+    "answer": false,
+    "level": "hard",
+    "why": "wrong",
+    "note": "casting claim I cannot confirm either way"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which statement is true about John Larroquettes birth?",
+    "options": [
+      "He was born 11/25/1947 in New Orleans",
+      "He was born 11/23/1952 in Boston",
+      "He was born 11/24/1957 in Chicago",
+      "He was born 11/26/1962 in Providence"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "exact birth date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is one of the film companies that produced the film Over Her Dead Body?",
+    "options": [
+      "Gold Circle Films",
+      "Bowlfry Films",
+      "Little Fish Films",
+      "Silver Lightbulb Films"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "production company"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When was the animated feature Aladdin released?",
+    "options": [
+      "November 25, 1992",
+      "June 10, 1993",
+      "September 24, 1992",
+      "April 14, 1991"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact release date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who said: Youre gonna need a bigger boat.?",
+    "options": [
+      "Roy Scheider in Jaws",
+      "Dennis Quaid in Jaws III",
+      "Richard Dreyfuss in Jaws",
+      "Nick Nolte in The Deep"
+    ],
+    "level": "medium",
+    "why": "repeat",
+    "note": "same quote and film as 6435"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What disorder does Sam Dawson have in the film I Am Sam?",
+    "options": [
+      "Autistic Disorder",
+      "Attention Deficit Disorder",
+      "Bipolar Disorder",
+      "Schizophrenia"
+    ],
+    "level": "easy",
+    "why": "wrong",
+    "note": "Sam has an intellectual disability; the diagnosis is not settled"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Thomas Lennon has stated that his favorite movie of all time is which one of these?",
+    "options": [
+      "Brazil",
+      "Out Cold",
+      "Tommy Boy",
+      "The Pacifier"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "a personal favorite I cannot support"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When was Over Her Dead Body released on DVD in the United States of America?",
+    "options": [
+      "May 6th 2008",
+      "April 30th 2008",
+      "January 29th 2008",
+      "February 3rd 2008"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact DVD date"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In the movie Next Friday, Craig Jones compares someone to Left Eye from TLC.",
+    "answer": true,
+    "level": "hard",
+    "why": "lookup",
+    "note": "passing joke, not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When was Butterfly McQueen born?",
+    "options": [
+      "1/ 7/ 1911",
+      "1/7/1921",
+      "1/7/1926",
+      "1/7/1930"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact birth date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The store in the movie The Goonies is located at what intersection?",
+    "options": [
+      "37th Street and Highway 30",
+      "27th Street and Leif Erickson Dr.",
+      "48th Street and Highway 40",
+      "29th Street and Highway 30"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "street address"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What California city is the setting for the 1953 Science Fiction classic Phantom from Space?",
+    "options": [
+      "Santa Monica",
+      "San Diego",
+      "L.A.",
+      "Sacramento"
+    ],
+    "level": "hard",
+    "why": "two-right",
+    "note": "Santa Monica and Los Angeles overlap"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many languages does Rosie, the protagonist of Princess Protection Program, speak?",
+    "options": [
+      "6",
+      "2",
+      "8",
+      "3"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "a count nobody would recall"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What was the name of the school bus driver in the movie Princess Protection Program?",
+    "options": [
+      "Helen",
+      "Alyssa",
+      "Gwen",
+      "Helga"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "very minor character, not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "According to the Smallville series, Superman has the strength of how many men?",
+    "options": [
+      "10 men",
+      "1,000 men",
+      "100,000,000",
+      "100 men"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "TV series"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the name of the foreign exchange student in the classic 80s movie Sixteen Candles?",
+    "options": [
+      "Long Duc Dong",
+      "One Hung Low",
+      "Egg Foo Yeung",
+      "Sum Guy Tony Wang"
+    ],
+    "level": "medium",
+    "why": "sensitive",
+    "note": "mocking ethnic joke names"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In the Disney movie Princess Protection Program, Rosies first job was in a smoothie shop.",
+    "answer": false,
+    "level": "hard",
+    "why": "lookup",
+    "note": "tiny plot detail, not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many songs are there on the original Black Dog soundtrack?",
+    "options": [
+      "11",
+      "12",
+      "10",
+      "13"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "track count"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who said You got it in the movie The Goonies?",
+    "options": [
+      "Andi",
+      "Mikey",
+      "Mouth",
+      "Stef"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "line too common to place"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What was the robot repairing on the outside of the ship in the movie WALL-E?",
+    "options": [
+      "a light",
+      "a door",
+      "the deck",
+      "He wasnt fixing anything, he was on a break."
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "tiny scene detail, not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How much did the first two Batmobiles from Batman Returns sell for?",
+    "options": [
+      "$550,000",
+      "$350,000",
+      "$450,000",
+      "$600,000"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "auction price"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In Epic Movie, Edward and Jack Swallows first meet in the beavers house.",
+    "answer": false,
+    "level": "hard",
+    "why": "lookup",
+    "note": "tiny scene detail, not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is Maggies nickname in the 1958 movie Cat on a Hot Tin Roof?",
+    "options": [
+      "The Cat",
+      "The Bunny",
+      "The Tigress",
+      "The Swallow"
+    ],
+    "level": "easy",
+    "why": "unanswerable",
+    "note": "the film title gives the answer"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year was the film Dog Day Afternoon released?",
+    "options": [
+      "1975",
+      "1977",
+      "1976",
+      "1974"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "release year among adjacent years"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The movie The Pursuit of Happyness was released in 2008.",
+    "answer": false,
+    "level": "medium",
+    "why": "lookup",
+    "note": "release year true/false"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who sings the song Tell Me Something I Don't Know in the movie Another Cinderella Story?",
+    "options": [
+      "Mary",
+      "Joey and Mary",
+      "Joey",
+      "Tami"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "could not confirm which character sings it on screen"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The horror movie Dr. Jekyll Sister Hyde was released in 1971.",
+    "answer": true,
+    "level": "hard",
+    "why": "lookup",
+    "note": "release year true/false"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When did the movie Say Anything premiere?",
+    "options": [
+      "1989",
+      "1987",
+      "1990",
+      "1988"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "release year among adjacent years"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What does John call Jeremy before they go to the Cleary wedding in the movie Wedding Crashers?",
+    "options": [
+      "Count Chocula",
+      "Frankenstein",
+      "Captain Hook",
+      "Teddy Bear"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "throwaway line, could not confirm"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who is the Clone Commander of the 501st legion in the Star Wars movies?",
+    "options": [
+      "Cody",
+      "Joe",
+      "Bob",
+      "Collin"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "Cody led the 212th, not the 501st"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When and where was Ron White born?",
+    "options": [
+      "December 18, 1956 in Fritch, Texas",
+      "November 20, 1960 in Oklahoma City, Oklahoma",
+      "September 4, 1958 in Kansas City, Kansas",
+      "October 18, 1955 in Amarillo, Texas"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth date and place"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The movie Dont Tell Mom the Babysitters Dead was released on June 7, 1991.",
+    "answer": true,
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact release date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What was the first movie in which Butterfly McQueen appeared?",
+    "options": [
+      "The Women",
+      "Duel in the Sun",
+      "Serenade in Black and Blue",
+      "Gone With the Wind"
+    ],
+    "level": "hard",
+    "why": "two-right",
+    "note": "The Women released first, Gone With the Wind usually called the debut"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What Imperial machines are launched into space at the beginning of Episode V?",
+    "options": [
+      "Probe Droid",
+      "X-Wing Fighter",
+      "Tie Intercepter",
+      "Tie Fighter"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same fact as 6548"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Nicholas Cage co-wrote parts of the script of the 2007 film Ghost Rider.",
+    "answer": true,
+    "level": "medium",
+    "why": "wrong",
+    "note": "no credit; claim cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What educational, non-fiction full length animated film was released in 1957?",
+    "options": [
+      "Hemo the Magnificent",
+      "Inside the Atom",
+      "Young Abe",
+      "George Washington and the Revolution"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "obscure, and it was a TV film mixing live action"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many songs did Corey write about her ex-boyfriend Joe in the movie Say Anything?",
+    "options": [
+      "65",
+      "60",
+      "55",
+      "50"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "a count, not confirmed by search"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what year did Attack of the Giant Leeches hit the movie screens?",
+    "options": [
+      "1959",
+      "1955",
+      "1953",
+      "1952"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "year of an obscure film"
+  },
+  {
+    "kind": "choice",
+    "prompt": "On what planet does Episode V: The Empire Strikes Back begin?",
+    "options": [
+      "Hoth",
+      "Tatooine",
+      "Endor",
+      "Coruscant"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same fact as 9894"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the length of the 2007 movie Ghost Rider?",
+    "options": [
+      "114 minutes",
+      "122 minutes",
+      "91 minutes",
+      "100 minutes"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "running time"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what year did the popular 80s movie Valley Girl premiere?",
+    "options": [
+      "1983",
+      "1981",
+      "1984",
+      "1982"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "release year among adjacent years"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many people are killed in the movie The Wild Bunch?",
+    "options": [
+      "145",
+      "45",
+      "345",
+      "245"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "body count"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which family of performers and musicians contributed the most to the Top 100 AFI films?",
+    "options": [
+      "The Coppolas",
+      "The Fondas",
+      "The Hustons",
+      "The Douglases"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "claim cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the animated family movie Meet the Robinsons, what color were the gym teachers shorts?",
+    "options": [
+      "green",
+      "red",
+      "blue",
+      "pink"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "color of a minor character's shorts"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what year was the movie The Wild Bunch released?",
+    "options": [
+      "1969",
+      "1967",
+      "1971",
+      "1968"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "release year among adjacent years"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What color is Carters prom dress in the movie Princess Protection Program?",
+    "options": [
+      "blue",
+      "yellow",
+      "pink",
+      "green"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "color of a dress"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the movie Dirty Dancing, Lisa says there is a pretty view from where?",
+    "options": [
+      "The 1st Tee",
+      "The 2nd Tee",
+      "The 3rd Tee",
+      "The 9th Tee"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "throwaway line, could not confirm"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What disorder does Sams best friend Ifty have in the movie I am Sam?",
+    "options": [
+      "Attention Deficit Disorder",
+      "Dependent Personality Disorder",
+      "Bipolar Disorder",
+      "Autistic Disorder"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "could not confirm the diagnosis given"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year was the movie Miracle released?",
+    "options": [
+      "2004",
+      "2003",
+      "2002",
+      "2005"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "release year among adjacent years"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who said We're gonna get us some farm girls.?",
+    "options": [
+      "George Kennedy in Cool Hand Luke",
+      "Kevin Bacon in Footloose",
+      "Burt Reynolds in Semi-Tough",
+      "Gene Hackman in Bonnie and Clyde"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "quote not found by search"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How does Cody Jarrett die in the 1949 crime movie White Heat?",
+    "options": [
+      "He kills himself.",
+      "He is shot dead.",
+      "In a car accident.",
+      "His mother stabs him to death."
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "he is shot and also blows himself up"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Its not necessary to posses a point to have a point. is a quote from what 2006 movie?",
+    "options": [
+      "The Point",
+      "Animal House",
+      "Casablanca",
+      "We Are Marshall"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "quote cannot be supported; other options are not 2006 films"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What kind of words does Rosie never use in the movie Princess Protection Program?",
+    "options": [
+      "contractions",
+      "four-letter word",
+      "compounds",
+      "proper nouns"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "could not confirm by search"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these lists does NOT contain only primary Batman villains?",
+    "options": [
+      "Catwoman, The Joker, Melody, Two-Face, Mr. Freeze",
+      "Mr. Freeze, The Joker, Clayface, Bane, Scarecrow",
+      "Poison Ivy, Bane, The Joker, The Riddler, Ventriloquist",
+      "Penguin, Poison Ivy, Mad Hatter, Ras Al Ghul, Clayface"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "lists of names, confusing to read against the clock"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following tracks is not on the soundtrack of Team America: World Police?",
+    "options": [
+      "Freedom Isnt Here",
+      "Everyone Has AIDS",
+      "America F**k Yeah",
+      "Only a Woman"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "trick on an altered song title"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The word zombie is never used in any of the Resident Evil movies.",
+    "answer": true,
+    "level": "medium",
+    "why": "wrong",
+    "note": "claim about the whole series cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which character from The World Is Not Enough double-crosses Elektra King?",
+    "options": [
+      "Davidov",
+      "Fomashen",
+      "Kyrialevski",
+      "Ubrolin"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "Davidov works for Elektra; double-cross not supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these actors is not in the movie Over Her Dead Body?",
+    "options": [
+      "Sarah Hills",
+      "Kali Rocha",
+      "Eva Longoria",
+      "Jason Biggs"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "answer is an unknown name"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these actors was not considered for the part of Brom the warrior in the movie Eragon?",
+    "options": [
+      "Sean Connery",
+      "Jeremy Irons",
+      "Ian McKellan",
+      "Patrick Stewart"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "casting claims cannot be confirmed"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Johnny Crawford never received an Emmy nomination.",
+    "answer": false,
+    "level": "hard",
+    "why": "off-topic",
+    "note": "TV actor and TV award"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the movie Dodgeball, which team did not play in the dodgeball tournament in Las Vegas?",
+    "options": [
+      "Go Balls Deep",
+      "Skillz that Killz",
+      "The Kamikazes",
+      "The Lumberjacks"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "odd one out could not be confirmed by search"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these actors was not a student of Stella Adler?",
+    "options": [
+      "Eli Wallach",
+      "Warren Beatty",
+      "Robert DeNiro",
+      "Martin Sheen"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "no source says Wallach never studied with Adler"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following is not a type of vehicle considered to be in the movie Transformers?",
+    "options": [
+      "747",
+      "Fighter Jet",
+      "Ambulance",
+      "Aircraft Carrier"
+    ],
+    "level": "easy",
+    "why": "two-right",
+    "note": "neither a 747 nor an aircraft carrier is a Transformer"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following was NOT used to kill the snakes in the movie Snakes on a Plane?",
+    "options": [
+      "Gun",
+      "Axe",
+      "Microwave",
+      "Spear Gun"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "a snake is shot with a gun near the end"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Nadia Wayans did not appear in the1988 movie Im Gonna Get You Sucka with her siblings.",
+    "answer": false,
+    "level": "medium",
+    "why": "wrong",
+    "note": "her appearance could not be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What color dress was Rosie wearing when her crown was shot off her head in the movie Princess Protection Program?",
+    "options": [
+      "yellow",
+      "red",
+      "lavender",
+      "lime green"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "color of a dress"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What was the name of the Korean gangster that both Kirby and Billy worked for in St. Elmos Fire?",
+    "options": [
+      "Kim Sung Ho",
+      "Him Kung So",
+      "Sim Hung Ko",
+      "Kung Sim Ho"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "minor name; wrong options make fun of Korean names"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Eric Dravens war paint in The Crow is stylized to look like the mask he and Shelly used to play with together.",
+    "answer": false,
+    "level": "hard",
+    "why": "wrong",
+    "note": "a mask does appear in the film; answer doubtful"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these songs does Lilly start singing to the inmates of the prison in the 2003 movie The Fighting Temptations?",
+    "options": [
+      "Swing Low, Sweet Chariot",
+      "Amazing Grace",
+      "His Eye Is on the Sparrow",
+      "Oh Happy Day"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "could not confirm the song"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the 1985 movie Weird Science, what color is the underwear Lisa is wearing when she first appears to Gary and Wyatt?",
+    "options": [
+      "Blue",
+      "Yellow",
+      "Pink",
+      "Red"
+    ],
+    "level": "hard",
+    "why": "sensitive",
+    "note": "color of a character's underwear"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What score did the students of Eastside High get on the Practice Basic Skills Test in the film Lean on Me?",
+    "options": [
+      "35%",
+      "50%",
+      "40%",
+      "25.2%"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "a test score, not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "To celebrate the 50th anniversary of the movie The Wizard of Oz, a real pair of ruby slippers were made. What is the cost of the slippers?",
+    "options": [
+      "3 million dollars",
+      "1 million dollars",
+      "10 million dollars",
+      "5 million dollars"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "a price"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the movie Facing the Giants, what player transferred to Shiloh after being kicked out of Westview High School?",
+    "options": [
+      "Matt Prater",
+      "Brock Kelley",
+      "Brady Owens",
+      "David Childers"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "could not confirm which player transferred"
+  },
+  {
+    "kind": "choice",
+    "prompt": "You have another Question. Sure, I got one question for you. Its can you deal with that is taken from what film?",
+    "options": [
+      "Meet the Parents",
+      "Meet the Fockers",
+      "Bad Boys",
+      "Napoleon Dynamite"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "garbled quote, source cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When did the first episode of the unforgettable Mr. Bean premiere on ITV channel (changed to Channel 3 soon after)?",
+    "options": [
+      "January 1, 1990",
+      "May 1, 1990",
+      "September 1, 1992",
+      "February 13, 1989"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "exact date of a TV episode"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Lawyer Bob Grimes was able to get a client off the hook because of a faulty search warrant. He says the warrant lists the house as being:",
+    "options": [
+      "Brown, when in fact its beige and yellow.",
+      "Orange, when in fact its Brown and Ecru.",
+      "Peach, when in fact its Chartreuse and off white.",
+      "Grey, when in fact its Maroon and Tan."
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "no film named"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Jack Ryan, one of the main characters in The Hunt for Red October, was a graduate from the U.S. Naval Academy. What year did he graduate?",
+    "options": [
+      "1972",
+      "1974",
+      "1968",
+      "1970"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "a character's graduation year"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the difference between the Three Blind Mice from the Shrek movies and the fairy-tale characters they were based on?",
+    "options": [
+      "In the movies they have tails.",
+      "In the movies they are not sad.",
+      "In the movies they dont look alike.",
+      "In the movies one of them can see."
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "claimed difference cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What kind of lunch meat did Allison fling onto the statue in The Breakfast Club, before making her Capn Crunch and pixy stick sandwich?",
+    "options": [
+      "pimiento loaf",
+      "bologna",
+      "ham",
+      "salami"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "search suggests bologna; not settled"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the film St. Elmos Fire, for her marriage with Howie, Wendy received from her dad a car made by what company?",
+    "options": [
+      "Chrysler",
+      "Ford",
+      "Chevrolet",
+      "Toyota"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "minor detail, could not confirm"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How does John explain the scars on his hand when asked by the little girl in the 2004 action thriller movie Man on Fire?",
+    "options": [
+      "He says it was a birth defect.",
+      "He says a shark bit him.",
+      "He does not answer and remains silent.",
+      "He tells her he has no idea."
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "could not confirm the scene"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many days are the crew members home from their latest trip, before they set out on their ill fated trip in The Perfect Storm?",
+    "options": [
+      "2",
+      "3",
+      "5",
+      "4"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "a count of days"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What was the name of the fishing vessel used in the attempts to catch the great white shark in the movie Jaws?",
+    "options": [
+      "The Orca",
+      "Shark Catcher",
+      "The Pacific Princess",
+      "The SS Minnow"
+    ],
+    "level": "medium",
+    "why": "repeat",
+    "note": "same as 7396"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many law enforcement officers were killed at the motel in Northern California in the movie Eve of Destruction?",
+    "options": [
+      "5",
+      "7",
+      "1",
+      "11"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "body count"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the 1994 comedy Dumb and Dumber, how many times do Lloyd and Harry say yeah while singing to Mental in the car?",
+    "options": [
+      "5",
+      "8",
+      "0",
+      "1"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "a count of a word"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Norman Bates is a popular book and film villain. Whose personality does he assume as a result from a dissociative identity disorder?",
+    "options": [
+      "His mothers",
+      "His dead wifes",
+      "Marilyn Monroes",
+      "Sigmund Freuds"
+    ],
+    "level": "medium",
+    "why": "repeat",
+    "note": "same as 7966"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Brad Pitt was offered the lead role in this Tim Burton movie that was criticized for its violence and bloodshed.",
+    "options": [
+      "Sleepy Hollow",
+      "In Dreams",
+      "Ed Wood",
+      "Sweeney Todd: The Demon Barber of Fleet Street"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "casting claim cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the movie 48 Hrs., Ganz escapes from prison with the help of his friend Billy Bear. Where does he go after he escapes?",
+    "options": [
+      "A hotel in the area",
+      "San Francisco Giants game",
+      "Chicago Cubs game",
+      "Disneyland"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "could not confirm where he goes"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Chris friend Brenda threatens to spike her stepmother's drink with what toxin in the comedy Adventures in Babysitting?",
+    "options": [
+      "Drano",
+      "Windex",
+      "Pine Sol",
+      "Clorox"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "line not found in two searches"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In which California community was the first of the Zodiac murders committed according to the 2007 movie of the same name?",
+    "options": [
+      "Vallejo",
+      "Long Beach",
+      "Southgate",
+      "Walnut Groves"
+    ],
+    "level": "medium",
+    "why": "sensitive",
+    "note": "real murders, and the first site is disputed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "After the car accident in the film Fight Club, the car is on its roof and Tyler Durden climbs out of which car door?",
+    "options": [
+      "passenger side",
+      "rear passenger side",
+      "rear driver side",
+      "driver side"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "small detail nobody could confirm"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the movie St. Elmos Fire, during the night Billy fights Felicias husband, his shirt is covered with images of what creature?",
+    "options": [
+      "bats",
+      "dinosaurs",
+      "turtles",
+      "lizards"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "small detail nobody could confirm"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Where was Billy from the movie St. Elmos Fire working, when Jules locked herself in her apartment?",
+    "options": [
+      "a gas station",
+      "a hair salon",
+      "a car wash",
+      "a fast food restaurant"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "small detail nobody could confirm"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the movie Friday the 13th, when Alice and Bill went to check the generator, it was raining. What color were their raincoats?",
+    "options": [
+      "red and yellow",
+      "green and yellow",
+      "blue and yellow",
+      "red and green"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "raincoat colours"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The trademarks of Stallone- sarcastic smile, lazy eyes, and slurred speech, are the result of paralysis of the right side of his face.",
+    "answer": false,
+    "level": "medium",
+    "why": "sensitive",
+    "note": "an actor's facial paralysis"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Hey, you stay away from the frozen foods section. Your boobsll harden is a bit of dialog from which movie?",
+    "options": [
+      "Big Daddy",
+      "Super Troopers",
+      "Half Baked",
+      "How High"
+    ],
+    "level": "medium",
+    "why": "sensitive",
+    "note": "crude line about a woman's body"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the movie Dont Be a Menace to South Central While Drinking Your Juice in the Hood, what does Loc Dog have sticking out of his top braid?",
+    "options": [
+      "an antenna",
+      "a bag",
+      "pen",
+      "a pacifier"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "several objects appear in his hair"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The Delinquents, released in 1957, was Robert Altmans first feature film. How long did it take to film it in Kansas City?",
+    "options": [
+      "two weeks",
+      "two months",
+      "nine months",
+      "half a year"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "sources say two, three or nearly four weeks"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Several westerns have been made about this famous family of brothers that rode into history on both sides of the law.",
+    "options": [
+      "Earp",
+      "James",
+      "Dalton",
+      "Kidd"
+    ],
+    "level": "easy",
+    "why": "two-right",
+    "note": "the Daltons were also lawmen turned outlaws"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What type of cigarettes does Kevin give Billy in St. Elmos Fire, when he boards the bus to leave D.C?",
+    "options": [
+      "Newport",
+      "Marlboro",
+      "Camel",
+      "Salem"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "cigarette brand"
+  },
+  {
+    "kind": "choice",
+    "prompt": "For her role in the movie Sweet Home Alabama, Reese Witherspoon won the Teen Choice Awards for what category?",
+    "options": [
+      "Choice liplock",
+      "Choice actress",
+      "Choice hottie-female",
+      "Choice hissy fit"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "Teen Choice Award category"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In the movie Wedding Crashers, Todd tied down Jeremy to the bed and was trying to attack him when Secretary Cleary came in the room.",
+    "answer": false,
+    "level": "medium",
+    "why": "sensitive",
+    "note": "makes a joke of an assault"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Robert DeNiro and Danny DeVito were first considered for the roles of burglars Harry and Marv in the hilarious movie Home Alone.",
+    "answer": true,
+    "level": "medium",
+    "why": "wrong",
+    "note": "sources link both actors to Harry and dispute De Niro"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the movie Dog Day Afternoon, the manager of the bank apologised to his girls. Why did he do this?",
+    "options": [
+      "Because he swore",
+      "Because he told them off for smoking in the bank",
+      "Because he couldnt disarm Sonny",
+      "Because he was unable to call the police"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "minor line of dialogue, not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What cinematic parent-child combination has had the most visible screen success in the Top 100 List?",
+    "options": [
+      "The Hustons - Walter, John, and Angelica",
+      "The Fondas- Henry, Jane and Peter",
+      "The Tracys - Spencer Dick",
+      "The Barrymores - all of em!"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "vague list, no clear measure"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the movie Friday the 13th, when Alice discovers a snake in the cabin and yells for Bill, what does Bill stop doing to come help her?",
+    "options": [
+      "chopping weeds",
+      "swimming",
+      "chopping wood",
+      "painting"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "tiny scene detail, two similar options"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The movie Dog Day Afternoon was based on the events of an actual bank robbery. When did the real robbery take place?",
+    "options": [
+      "August 1972",
+      "October 1972",
+      "June 1973",
+      "June 1972"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "month of a robbery"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the movie 2001 Maniacs, at the BBQ, Anderson and the mayor fight. What happens when Anderson lifts the mayors eye patch?",
+    "options": [
+      "Maggots falls from his eye socket.",
+      "There is nothing wrong with the covered eye.",
+      "A bullet falls from his eye socket.",
+      "His eye falls out."
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "obscure scene detail, not confirmed"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The lines Wildcats everywhere, raise your hands up in the air are from the song Were All in This Together.",
+    "answer": false,
+    "level": "medium",
+    "why": "wrong",
+    "note": "the lines are in fact from that song"
+  },
+  {
+    "kind": "choice",
+    "prompt": "For what did Brooks thank the player he cut just before the start of the Olympics in the movie Miracle?",
+    "options": [
+      "For giving him his very best",
+      "For giving him a lift to practice",
+      "For making his decision easier",
+      "For taking the decision like a man"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "line of dialogue not confirmed by search"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The movie Rat Race was inspired by Its a Mad, Mad, Mad, Mad World and had the same basic plot. What year did Rat Race come out?",
+    "options": [
+      "2001",
+      "1999",
+      "2000",
+      "2002"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "release year"
+  },
+  {
+    "kind": "choice",
+    "prompt": "At the beginning of the movie The Graduate, Benjamin returns home from this Northeast university.",
+    "options": [
+      "It was never mentioned in the movie.",
+      "Rutgers",
+      "Harvard",
+      "Yale"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "trick answer, not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "A record by what performer was playing right before Anthony got his revenge in the film Dead Presidents?",
+    "options": [
+      "James Brown",
+      "Issac Hayes",
+      "Curtis Mayfield",
+      "Stevie Wonder"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "background record, not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Silas the Monk, the loyal servant of the Lord, repeated what phrase in the movie The Da Vinci Code?",
+    "options": [
+      "I am a ghost",
+      "I am nobody",
+      "I am holy",
+      "I am Silas"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "quote not found by search"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What was the first question that Bruce asked God at the beginning of the movie 'Bruce Almighty'?",
+    "options": [
+      "God, why do you hate me?",
+      "Are you there at all, Lord?",
+      "Are you kidding me?",
+      "Hello, God, do you copy me?"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "exact line not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the movie Dog Day Afternoon, Sonnys partner got a bit upset when a reporter made this statement.",
+    "options": [
+      "2 homosexuals were holding up the bank.",
+      "2 crazed gunmen were holding up the bank.",
+      "2 idiots were holding up the bank.",
+      "2 Vietnam veterans were holding up the bank."
+    ],
+    "level": "medium",
+    "why": "sensitive",
+    "note": "treats sexuality as an insult"
+  },
+  {
+    "kind": "choice",
+    "prompt": "If it wasnt for the star getting her revenge at the end of this 2003 movie it would have been completely depressing.",
+    "options": [
+      "Kill Bill Vol 1",
+      "Kill Bill Vol 2",
+      "Jumanji",
+      "Charlies Angels"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "an opinion, not a question"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What does King Julien the Lemur wish he could do in the 2008 animated movie Madagascar: Escape 2 Africa?",
+    "options": [
+      "Whistle",
+      "Dance",
+      "Sing",
+      "Fly"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "line not found by search"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In the original Disney script Bambi was supposed to be shot by the hunters instead of the mother.",
+    "answer": true,
+    "level": "medium",
+    "why": "wrong",
+    "note": "claim about an early script not supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This 2007 horror movie is based on the self-titled comic book miniseries and is set in Barrow, Alaska.",
+    "options": [
+      "30 Days of Night",
+      "I Am Legend",
+      "Night Watch",
+      "Twilight"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 7718"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In the movie Wedding Crashers, when Jeremy called out hot route, John ran the hot route and tackled Clair when she caught the interception.",
+    "answer": false,
+    "level": "medium",
+    "why": "lookup",
+    "note": "muddled scene detail"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many terabytes did ILM use for the making of the special effects in Transformers 2, compared to the 15 terabytes for the previous movie?",
+    "options": [
+      "140 terabytes",
+      "95 terabytes",
+      "50 terabytes",
+      "30 terabytes"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "terabytes of effects data"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In 3:10 to Yuma, how much money does Charlie Prince offer to anyone who shoots any member of the posse?",
+    "options": [
+      "200 dollars",
+      "1000 dollars",
+      "100 dollars",
+      "500 dollars"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "sum of money, not confirmed by search"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which movie star said the following words: I had to break up with him because he had an incurable disease. I didnt know it was stupidity!?",
+    "options": [
+      "Sandra Bullock in Miss Congeniality",
+      "Meg Ryan in Youve got mail!",
+      "Susan Sarandon in Thelma and Louise",
+      "Michelle Pfeiffer in Grease 2"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "quote not confirmed"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Stallone has been awarded the Lifetime Achievement Award by the USA Academy of Science Fiction, Horror and Fantasy Films.",
+    "answer": true,
+    "level": "medium",
+    "why": "lookup",
+    "note": "minor award, not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who informs Hoover that the guys from Delta missed all the questions on their exam in the movie Animal House?",
+    "options": [
+      "The boys from the Jewish House",
+      "Neidermeyer and Marmalarde",
+      "The boys from the Omega House",
+      "Dean Wormers secretary"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "minor plot detail, not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What fact about Gaylord does little Jack find very amusing in the 2004 comedy movie Meet the Fockers?",
+    "options": [
+      "That he is a nurse",
+      "That he came out in 9th place in some competition",
+      "His name",
+      "His big ears"
+    ],
+    "level": "easy",
+    "why": "wrong",
+    "note": "not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When Billy Ray is begging for money on the street in the movie Trading Places, he has a sign around his neck. What does the sign say?",
+    "options": [
+      "A grateful war veteran thanks you. Merry Christmas",
+      "I will work for food",
+      "I am not going to lie. I want money for a beer",
+      "I am down on my luck, how bout forking over a buck"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "wording of a sign, not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the movie The Crow, the wedding ring Eric was looking for was hidden where in Gideons pawn shop?",
+    "options": [
+      "In the metal box underneath the shelf",
+      "In the back room",
+      "In a pouch on the wall",
+      "In a secret niche in the floor"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "where a box was kept"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Keep Their Heads Ringin is playing on the car radio when Smokey and Craig drive to the store in the film Friday.",
+    "answer": true,
+    "level": "hard",
+    "why": "wrong",
+    "note": "scene not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the movie Operation Petticoat the captains journal of Lt. Cmdr. Matt T. Sherman begins on what date?",
+    "options": [
+      "December 10, 1941",
+      "December 25, 1941",
+      "December 31, 1941",
+      "December 7, 1941"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact date in a journal"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Ok Im ending it with an easier question. What was unique about the day she killed everyone in 1979?",
+    "options": [
+      "Jasons birthday",
+      "friday the 13th",
+      "the day Jason drowned",
+      "her birthday"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "no film named"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What weapon was used to shoot the crown off Rosies head in the movie Princess Protection Program?",
+    "options": [
+      "sword",
+      "knife",
+      "shot gun",
+      "rifle"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "\"shot\" with a sword makes no sense, not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The second Another Cinderella Story music video starts with this character relaxing on a bus bench.",
+    "options": [
+      "Joey",
+      "Dustin",
+      "Britt",
+      "Natalia"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "opening of a music video"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Where did JB and KG stop to eat in the movie Tenacious D, while they were on their way to the Rock Roll History Museum?",
+    "options": [
+      "The Halfway House Cafe",
+      "The Blackheart Cafe",
+      "The Random House Diner",
+      "The Herron Diner"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "name of a diner, not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What 1987 movie is this quote from: They can get to anyone, they can kill anybody. You want them to know who you are? Do you??",
+    "options": [
+      "The Believers",
+      "Dark Tower",
+      "Hellraiser",
+      "The Wind"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "quote not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Billy Zane from Titanic got a secondary role in Back to the Future as one of Biffs thugs for this reason.",
+    "options": [
+      "The production personal liked his Jetsons t-shirt.",
+      "He was willing to work for free.",
+      "His father owns Universal Studios.",
+      "His uncle is Bob Gale."
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "casting story not supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many of the AFI Top Ten American films are also listed among the top 100 titles rented by Netflix subscribers?",
+    "options": [
+      "0",
+      "10",
+      "5",
+      "2"
+    ],
+    "level": "hard",
+    "why": "dated",
+    "note": "Netflix rental list"
+  },
+  {
+    "kind": "choice",
+    "prompt": "On the film The Break-Up, when do Gary and Brooke's friends conclude their relationship is over?",
+    "options": [
+      "At the games night",
+      "At the couple bowling night",
+      "At the baseball game",
+      "At an art gallery"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "vague scene detail"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Just before Bill gets killed in Friday the 13th, he is walking along the lake and whistling. What is the number on the jersey he is wearing?",
+    "options": [
+      "88",
+      "81",
+      "86",
+      "94"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "number on a jersey"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Actors Anthony Michael-Hall and Molly Ringwald were dating during the filming of the 1985 classic comedy movie The Breakfast Club.",
+    "answer": true,
+    "level": "hard",
+    "why": "wrong",
+    "note": "timing of the relationship not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who did Lilly want to marry back when she was a little girl in the 2003 movie The Fighting Temptations?",
+    "options": [
+      "Michael Jackson",
+      "Darrin",
+      "Michael Jordan",
+      "Stevie Wonder"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "passing line, not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many children are left fatherless when The Andrea Gail sinks, and all crew members are lost at sea at the end of The Perfect Storm?",
+    "options": [
+      "3",
+      "0",
+      "2",
+      "5"
+    ],
+    "level": "hard",
+    "why": "sensitive",
+    "note": "counts the children of real men who died"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How does Paulinas grandson describe Paulinas house to Darrin in the 2003 comedy The Fighting Temptations?",
+    "options": [
+      "As a no-point-of-living-at-all house",
+      "As the-paradise-on-earth house",
+      "As a nice place which can use some grandma cleaning",
+      "As the house of the Devil herself"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "passing line, not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who delivered these words: \"So you'd better grow eyes in the back of your head cause you won't see it coming?",
+    "options": [
+      "Matt Dillon in My Bodyguard",
+      "John Travolta in Pulp Fiction",
+      "Christopher Lee in The Man With the Golden Gun",
+      "Keifer Sutherland in Stand By Me"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "quote not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Judd Apatow and Paul Feig created this American comedy series, which contained only 18 episodes.",
+    "options": [
+      "Freaks and Geeks",
+      "Californication",
+      "Ed",
+      "Nip/Tuck"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "a TV series"
+  },
+  {
+    "kind": "choice",
+    "prompt": "According to Wizard magazine, where did Freddy Krueger rate on the list of all time greatest movie villains?",
+    "options": [
+      "14th",
+      "9th",
+      "3rd",
+      "1st"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "place on a magazine list"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In the film Sleepers, Father Robert Carillo revealed to Shakes that he, too, had spent time at the Wilkinson Home for boys.",
+    "answer": true,
+    "level": "medium",
+    "why": "wrong",
+    "note": "Wilkinson not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What did Skip say in the movie Dead Presidents when he was told his girlfriend was looking for him?",
+    "options": [
+      "Im at where Im at, and I be where I be",
+      "What for",
+      "Tell her Im over here",
+      "So?"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "passing line, not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "People can be voluntarily euthanised in the world depicted in Soylent Green. How is euthanasia referred to in the movie?",
+    "options": [
+      "Going home",
+      "Going to the sleep",
+      "Going into the field",
+      "Returning"
+    ],
+    "level": "medium",
+    "why": "sensitive",
+    "note": "euthanasia"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which member of the Wayans family composed the original music for the television series My Wife and Kids?",
+    "options": [
+      "Dwayne",
+      "Nadia",
+      "Kim",
+      "Damon"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "music for a TV series"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What brand is the little red two-door car, that Eve uses to travel to northern California in the film Eve of Destruction.",
+    "options": [
+      "Ford Mustang",
+      "Chevy Nova",
+      "Dodge Charger",
+      "Chevy Camaro"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "car in a little-known film, not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What was the name of the motel where Tina Turner stayed after she left Ike Turner in the hotel room?",
+    "options": [
+      "The Ramada Inn",
+      "Super 8",
+      "Days Inn",
+      "Motel 6"
+    ],
+    "level": "medium",
+    "why": "sensitive",
+    "note": "a real person's escape from abuse"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the song playing in the Background, when Chance first meets up with his informant Ruth Lanier?",
+    "options": [
+      "Lullaby - Wang Chung",
+      "Black/Red/Black - Wang Chung",
+      "L.A. - Gil Scott Heron",
+      "Every Other City - author unknown"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "background song, film not named"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What does Bessie from The Fighting Temptations movie want to buy when she becomes rich and famous?",
+    "options": [
+      "A Benz",
+      "A house with an outdoor swimming pool",
+      "A Chinese restaurant",
+      "100 pounds of chocolate"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "passing line, not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What place did the 2008 movie Iron Man have on the list of all time best opening weekends when it first came out?",
+    "options": [
+      "10th",
+      "11th",
+      "9th",
+      "8th"
+    ],
+    "level": "hard",
+    "why": "dated",
+    "note": "rank of an opening weekend"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Peter La Fleurs dodgeball team in the movie Dodgeball celebrated their regional qualifier victory at this restaurant/bar.",
+    "options": [
+      "The Dirty Sanchez",
+      "The Brown Derby",
+      "The Sack O Suds",
+      "The Rusty Trombone"
+    ],
+    "level": "hard",
+    "why": "sensitive",
+    "note": "sexual slang"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the movie Napoleon Dynamite, what is the name of the girl Pedro is going to build a cake for?",
+    "options": [
+      "Summer Wheatley",
+      "Wendy Wheatley",
+      "Summer Winston",
+      "Wendy Winston"
+    ],
+    "level": "medium",
+    "why": "repeat",
+    "note": "same fact as 7494"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the name of the fancy Carmen: A Hip Hopera club where Carmen meets Blaze for the first time?",
+    "options": [
+      "The Spot",
+      "Blazer",
+      "Lous",
+      "Cherrys"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "club name in a TV film, could not be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What was the number of the bowling lane Rosie bowled in in the movie Princess Protection Program?",
+    "options": [
+      "18",
+      "6",
+      "4",
+      "15"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "bowling lane number"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many times was the phrase \"It's good to be the king said in the movie History of the World, Part I?",
+    "options": [
+      "4",
+      "3",
+      "6",
+      "2"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "count of a repeated line"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What adjectives best describe Robert De Niros character Jake LaMotta in the 1980 movie Raging Bull?",
+    "options": [
+      "Aggressive",
+      "Kind-hearted and sympathetic",
+      "Quiet and diffident",
+      "Wise and prudent"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "Jake LaMotta in Raging Bull is asked better in 8243"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "There actually was a pink submarine in WWII, like the one featured in the movie Operation Petticoat.",
+    "answer": true,
+    "level": "medium",
+    "why": "wrong",
+    "note": "the real submarine had red lead primer; a pink one is not supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many times does Heath Ledger ask the question, Did I ever tell you how I got these scars? in The Dark Knight?",
+    "options": [
+      "3",
+      "2",
+      "5",
+      "4"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "count of a repeated line, wording also misquoted"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the movie Ghost, Molly and Carl were going through a box of Sams things. What goofy item did Molly want to keep that belonged to Sam?",
+    "options": [
+      "Rolaids",
+      "Gum",
+      "Mints",
+      "Toothpaste"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "Rolaids detail could not be confirmed by search"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In the movie Facing the Giants, Grant Taylors car battery dies every time on his way home from work.",
+    "answer": true,
+    "level": "hard",
+    "why": "wrong",
+    "note": "his car is unreliable, but a dead battery every time cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Robert Altman was born on February 20th, 1925 in Kansas City, Missouri. What was the occupation of his father B.C. (Bernard Clement)?",
+    "options": [
+      "an insurance salesman",
+      "a policeman",
+      "a real estate agent",
+      "a pilot"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "job of a director's father"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The 2006 movie Little Miss Sunshine was co-produced by Marc Turtletaub. Which company did he found before becoming a movie producer?",
+    "options": [
+      "The Money Store",
+      "Wentworth Financial",
+      "Geek Squad",
+      "Ask Jeeves, Inc."
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "The Money Store was founded by his father, Alan Turtletaub"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following is not used by Sam and the Frog Brothers to kill vampires in the film The Lost Boys?",
+    "options": [
+      "water balloons filled with holy water",
+      "bows and arrows",
+      "a bathtub of garlic",
+      "wooden stakes"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "odd one out could not be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which movie featured the line I had a partner, I would have taken a bullet for him. You Im having a hard time not shooting?",
+    "options": [
+      "National Security",
+      "Bad Boys II",
+      "Bad Boys",
+      "Bluestreak"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "quote could not be confirmed by search"
+  },
+  {
+    "kind": "choice",
+    "prompt": "As depicted in the Soylent Green science fiction movie, what was not a reason for the food crisis in 2022?",
+    "options": [
+      "Volcanic explosions",
+      "Global warming",
+      "Yellow smog",
+      "Plant and animal species destroying"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "odd one out could not be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many different types of animals were used in the movie Eight Below (not including the dogs)?",
+    "options": [
+      "3",
+      "1",
+      "4",
+      "10"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "count of animals used"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which is a world landmark that was NOT destroyed by George in his Rambo daydream sequence from the Weird Al Yankovic movie UHF?",
+    "options": [
+      "Leaning Tower of Pisa",
+      "Hollywood Sign",
+      "Colosseum",
+      "Eiffel tower"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "obscure detail of a daydream scene, not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The blade or pyramid is a symbol used heavily throughout the movie The Da Vinci Code. Which of these does it NOT represent?",
+    "options": [
+      "Royalty",
+      "Fire",
+      "Masculinity",
+      "The Christian Trinity"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "more than one option is not what the blade stands for"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which animal is NOT heard amongst the jungle noises in the opening Indiana Jones daydream sequence from the movie UHF?",
+    "options": [
+      "Horse",
+      "Cat",
+      "Cow",
+      "Dog"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "depends on background sounds in a scene"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Jason Bournes girlfriend from the first two Bourne movies starring Matt Damon, does not appear in The Bourne Ultimatum.",
+    "answer": true,
+    "level": "medium",
+    "why": "wrong",
+    "note": "Marie does appear in Ultimatum, in a flashback"
+  }
+]
