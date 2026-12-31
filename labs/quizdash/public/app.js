@@ -800,8 +800,11 @@ const actions = {
       S.profile = {...S.profile,name}
       if(username!==was) S.social = {...S.social,...await api('POST','friends/me',{...me(),username})}
       persist()
+      // So the rankings and friends see it now, not after the next game.
+      if(hasDevice()) await api('PUT','rankings/me',me()).then(()=>answers.clear(),()=>{})
       sheet.close()
       draw()
+      if(S.view.name==='rankings') loadBoard()
       toast('Saved')
     }})
   },

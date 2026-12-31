@@ -71,7 +71,7 @@ html:not(.e2e):is([data-tint],[data-view=topics],[data-view=learn]) #root{paddin
 /* The hill the bird stands on: a crayon edge cut out of the page's own colour, so it suits every page. */
 .hill{--wide:max(100vw,560px);--edge:calc(var(--wide)*var(--k));position:absolute;z-index:0;left:0;right:0;bottom:0;pointer-events:none;-webkit-mask:var(--hill) 50% 0/var(--wide) auto no-repeat,linear-gradient(#000 0 0) 0 100%/100% calc(100% - var(--edge)) no-repeat;mask:var(--hill) 50% 0/var(--wide) auto no-repeat,linear-gradient(#000 0 0) 0 100%/100% calc(100% - var(--edge)) no-repeat}
 .hill.back{--k:.2;background:color-mix(in oklab,var(--bg1) 88%,#fff)} .hill.front{--k:.14;background:color-mix(in oklab,var(--bg1) 90%,#000);background:oklch(from var(--bg1) calc(l*.91) calc(c*1.04) calc(h - 5))}
-.start>.hill.back{height:calc(var(--floor) + var(--foot) + var(--edge)*.5 + 76px)} .start>.hill.front{height:calc(var(--floor) + var(--foot) + var(--edge)*.6 + 46px)}
+.start>.hill{bottom:calc(-1*var(--e2e-bottom))} .start>.hill.back{height:calc(var(--floor) + var(--foot) + var(--e2e-bottom) + var(--edge)*.5 + 76px)} .start>.hill.front{height:calc(var(--floor) + var(--foot) + var(--e2e-bottom) + var(--edge)*.6 + 46px)}
 .stage>.hill.back{height:calc(30% + var(--edge)*.5)} .stage>.hill.front{height:calc(20% + var(--edge)*.55)}
 .nest{position:absolute;z-index:2;display:block;left:0;right:0;width:100%;top:calc(66px + var(--safe-t));bottom:calc(var(--floor) + var(--foot) - 10px)}
 .nest .liveBird{display:block!important;position:absolute!important;inset:0!important;width:auto!important;height:auto!important;max-height:none!important;margin:0!important;-webkit-mask-image:none!important;mask-image:none!important}
@@ -443,7 +443,7 @@ dialog .weekCard :is(p,small){color:#6c6b75!important}
 .ropes{--turn:-3.4deg} .lip{background:var(--edge)} .ropes>.felt{inset:9px -9px;overflow:hidden;background:var(--band)}
 .felt>*{position:absolute;pointer-events:none}
 /* Two birds. Behind them: rays that turn slowly, a crowd that bounces in two rows, and the ring's ropes. */
-.rays{left:50%;top:50%;width:max(150%,620px);aspect-ratio:1;translate:-50% -50%;background:color-mix(in oklab,var(--band) 62%,#fff);-webkit-mask:var(--rays) 50%/contain no-repeat;mask:var(--rays) 50%/contain no-repeat;animation:raysTurn 40s linear infinite} @keyframes raysTurn{to{transform:rotate(360deg)}}
+.rays{pointer-events:none;left:50%;top:50%;width:max(150%,620px);aspect-ratio:1;translate:-50% -50%;background:color-mix(in oklab,var(--band) 62%,#fff);-webkit-mask:var(--rays) 50%/contain no-repeat;mask:var(--rays) 50%/contain no-repeat;animation:raysTurn 40s linear infinite} @keyframes raysTurn{to{transform:rotate(360deg)}}
 .crowd{left:-20px;right:-20px;bottom:12%;height:44%;rotate:var(--turn);background:color-mix(in oklab,var(--band) 80%,#1a1030);-webkit-mask:var(--crowd) 0 0/auto 100% repeat-x;mask:var(--crowd) 0 0/auto 100% repeat-x;animation:cheer .42s ease-in-out infinite alternate} .crowd.far{bottom:27%;height:38%;background:color-mix(in oklab,var(--band) 90%,#1a1030);-webkit-mask-position:90px 0;mask-position:90px 0;animation-delay:-.42s} @keyframes cheer{to{transform:translateY(-7px)}}
 .felt::after{content:"";position:absolute;inset:auto -20px -20px;height:32%;rotate:var(--turn);background:color-mix(in oklab,var(--band) 80%,#1a1030)}
 .rope{z-index:1;left:-20px;right:-20px;bottom:7%;height:38%;rotate:var(--turn);background:var(--ropes) 0 0/auto 100% repeat-x}
@@ -639,7 +639,7 @@ main.soloReady h1{font-size:clamp(44px,13vw,64px);line-height:1;font-weight:880;
 .searching .find input::-webkit-search-cancel-button{filter:grayscale(1)}
 /* ---------- The opening, and Dash's house ---------- */
 .piece{position:absolute;max-width:none;height:auto;left:calc(var(--x)*var(--k));top:calc(var(--y)*var(--k));width:calc(var(--w)*var(--k))} .dashWorld .near,.dashWorld .dash{--k:var(--o)}
-.dashWorld{--k:calc(100vw/402);--o:var(--k);--g:calc(100% - max(44%,var(--floor) + var(--foot) + 54px));position:absolute;z-index:0;inset:0;overflow:hidden;pointer-events:none;background:#ffb81f} .horizon{position:absolute;left:50%;top:var(--g)}
+.dashWorld{--k:calc(100vw/402);--o:var(--k);--g:calc(100% - var(--e2e-bottom) - max((100% - var(--e2e-top) - var(--e2e-bottom))*.44,var(--floor) + var(--foot) + 54px));position:absolute;z-index:0;inset:calc(-1*var(--e2e-top)) 0 calc(-1*var(--e2e-bottom));overflow:hidden;pointer-events:none;background:#ffb81f} .horizon{position:absolute;left:50%;top:var(--g)}
 .dashWorld .sky{left:0;top:calc(-120*var(--k));width:max(880*var(--k),190vh,125vw);translate:-50% -50%;animation:turnAll 51s steps(612) infinite,burst .75s var(--spring) backwards} @keyframes burst{from{scale:.04}} @keyframes turnAll{to{rotate:360deg}}
 .aloft{animation:show .3s .25s ease-out backwards} .twinkle{animation:twinkle 1.6s steps(6) infinite alternate} @keyframes twinkle{from{scale:.82}to{scale:1.18}}
 .drift{left:0;animation:drift 34s -4s steps(400) infinite} .drift.late{animation-duration:44s;animation-delay:-24s} @keyframes drift{from{translate:calc(-50vw - 130*var(--k))}to{translate:50vw}}

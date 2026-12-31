@@ -5,6 +5,7 @@ import { tidy } from '../public/looks.js'
 import { mergeDaily } from '../public/daily.js'
 import { issue, SESSION_DAYS, type Session } from './session'
 import type { Db } from './challenges'
+import { boardName } from './names'
 import { Rankings } from './rankings'
 import { Friends } from './friends'
 import { LearnSync } from './learn-sync'
@@ -109,10 +110,18 @@ export class Accounts {
         id, sub, name, avatar, '{}', now, now)
       user = (await this.db.first<UserRow>('SELECT * FROM users WHERE apple_sub = ?', sub))!
     }
+    // An account made without a name takes the one Google, Apple or the phone knows now.
+    const known = String(body?.name ?? '').trim().slice(0, 18)
+    if (user.name === 'Player' && known && known !== 'Player') {
+      await this.db.run("UPDATE users SET name = ? WHERE id = ? AND name = 'Player'", known, user.id)
+      user = { ...user, name: known }
+      await this.introduce(user.id, known, user.avatar)
+    }
     if (guest && !guest.device.startsWith('u_')) {
       await this.db.run('UPDATE attempts SET device = ? WHERE device = ?', userDevice(user.id), guest.device)
       await new Rankings(this.db, this.now).merge(guest.device, userDevice(user.id))
       await Friends.merge(this.db, guest.device, userDevice(user.id))
+      if (user.name !== 'Player') await this.introduce(user.id, user.name, user.avatar)
     }
     const session = await issue(this.secret, now, userDevice(user.id))
     return { token: session.token, exp: session.exp, user: publicUser(user) }
@@ -123,6 +132,12 @@ export class Accounts {
     const user = await this.user(device)
     const session = await issue(this.secret, this.now(), userDevice(user.id))
     return { token: session.token, exp: session.exp, user: publicUser(user) }
+  }
+
+  /** Shows a new name or bird on the rankings and to friends at once, not after the next game. Writes only what changed. */
+  private introduce(id: string, name: string, avatar: number) {
+    const shown = boardName(name)
+    return this.db.run('UPDATE players SET name = ?1, avatar = ?2 WHERE player = ?3 AND (name != ?1 OR avatar != ?2)', shown, avatar, userDevice(id))
   }
 
   async me(device: string) {
@@ -136,6 +151,7 @@ export class Accounts {
     const profile = body?.profile === undefined ? user.profile : JSON.stringify(mergeProgress(JSON.parse(user.profile),body.profile))
     if (profile.length > 32_000) throw new AccountError(413, 'invalid', 'Profile too large.')
     await this.db.run('UPDATE users SET name = ?, avatar = ?, profile = ?, updated_at = ? WHERE id = ?', name, avatar, profile, this.now(), user.id)
+    if (body?.name !== undefined) await this.introduce(user.id, name, avatar)
     return this.me(device)
   }
 

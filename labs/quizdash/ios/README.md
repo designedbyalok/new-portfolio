@@ -12,7 +12,7 @@ A native SwiftUI client for the Quizdash server in the folder above. It speaks t
 
 2. Open `Quizdash.xcodeproj` in Xcode, pick an iPhone simulator and run the `Quizdash` scheme. Debug builds connect to `http://localhost:3220`. Release builds connect to `https://quizdash.designedbyalok.com`. Local and live player databases are separate.
 
-To run on a physical device, set your team under Signing & Capabilities and point `QD_SERVER_URL` (Debug) at your Mac's LAN address.
+To run on a physical device, set your team under Signing & Capabilities. Phone builds use the live site in Debug and Release, so installing a new build keeps you signed in. To test against your Mac instead, pass `QD_SERVER_URL=http://<your Mac>:3220` to `xcodebuild`. That is a separate server with its own accounts, so you will be signed out in that build and signed in again in the next normal one.
 
 ## Invite links and the App Clip
 

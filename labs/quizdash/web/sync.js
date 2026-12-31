@@ -27,7 +27,8 @@ export async function restore(guest){
   user=account
   scope(account.id)
   const local=read()
-  const profile={...local,name:account.name,avatar:account.avatar}
+  // "Player" only means the account has no name yet.
+  const profile={...local,name:account.name==='Player'?[guest?.name,local.name].find(n=>n&&n!=='Player')??'':account.name,avatar:account.avatar}
   for(const source of [guest,account.profile]) {
     if(!source)continue
     for(const [id,stats] of Object.entries(source.stats??{}))

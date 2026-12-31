@@ -279,6 +279,8 @@ private struct AddFriendSheet: View {
     @State private var search = ""
     @State private var problem: String?
     @State private var busy = false
+    @State private var naming = false
+    private var wanted: String { search.replacingOccurrences(of: "@", with: "").trimmingCharacters(in: .whitespaces) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -293,27 +295,41 @@ private struct AddFriendSheet: View {
                     Label("Share your link", systemImage: "square.and.arrow.up").font(.headline).foregroundStyle(Theme.onAccent)
                         .frame(maxWidth: .infinity, minHeight: 54).background(Theme.accent, in: .capsule)
                 }
+            } else if friends.failure != nil {
+                Button { Task { await friends.refresh(linked: true) } } label: {
+                    Label("Load your link again", systemImage: "arrow.clockwise").font(.headline)
+                        .frame(maxWidth: .infinity, minHeight: 54).background(Theme.fill, in: .capsule)
+                }
+                .buttonStyle(PressScale())
+            } else {
+                ProgressView().frame(maxWidth: .infinity, minHeight: 54).background(Theme.fill, in: .capsule).accessibilityLabel("Loading your link")
             }
             HStack(spacing: 6) {
                 Text("@").foregroundStyle(.secondary).accessibilityHidden(true)
                 TextField("Find by username", text: $search)
                     .textInputAutocapitalization(.never).autocorrectionDisabled().submitLabel(.search).onSubmit(find)
-                Button("Find", action: find).font(.headline).disabled(search.count < 3 || busy)
+                Button("Find", action: find).font(.headline).disabled(wanted.count < 3 || busy)
             }
             .padding(.horizontal, 16).frame(minHeight: 54)
             .background(Theme.fill, in: .capsule)
             if let problem { Text(problem).font(.subheadline).foregroundStyle(Theme.loss) }
             if let name = friends.list?.username {
                 Text("Friends can find you as \(Text("@" + name).bold()).").font(.subheadline).foregroundStyle(.secondary)
+            } else if friends.list != nil {
+                Button("Choose a username so friends can find you") { FX.play(.open); naming = true }
+                    .font(.subheadline.weight(.semibold)).frame(minHeight: 44)
             }
             Spacer(minLength: 0)
         }
         .padding(20)
         .fittedSheet(380)
+        .task { if friends.link == nil { await friends.refresh(linked: true) } }
+        .sheet(isPresented: $naming) { NameSheet() }
     }
 
     private func find() {
-        let name = search
+        let name = wanted
+        guard name.count >= 3, !busy else { return }
         busy = true
         problem = nil
         Task {
