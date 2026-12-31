@@ -8,7 +8,7 @@ export const catalog = [
     "cover": "art/breaking-bad.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 253,
+    "count": 258,
     "visual": false
   },
   {
@@ -19,7 +19,7 @@ export const catalog = [
     "cover": "art/game-of-thrones.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 268,
+    "count": 269,
     "visual": false
   },
   {
@@ -30,7 +30,7 @@ export const catalog = [
     "cover": "art/ted-lasso.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 202,
+    "count": 206,
     "visual": false
   },
   {
@@ -39,7 +39,7 @@ export const catalog = [
     "category": "World",
     "color": "#ff737e",
     "cover": "art/flags.webp",
-    "count": 238,
+    "count": 256,
     "visual": true
   },
   {
@@ -48,7 +48,7 @@ export const catalog = [
     "category": "World",
     "color": "#ffae79",
     "cover": "art/capitals.webp",
-    "count": 239,
+    "count": 253,
     "visual": false
   },
   {
@@ -57,7 +57,7 @@ export const catalog = [
     "category": "Politics",
     "color": "#6bc5ee",
     "cover": "art/world-politics.webp",
-    "count": 282,
+    "count": 325,
     "visual": false
   },
   {
@@ -75,7 +75,7 @@ export const catalog = [
     "category": "Music",
     "color": "#f296d4",
     "cover": "art/albums.webp",
-    "count": 211,
+    "count": 213,
     "visual": false
   },
   {
@@ -84,7 +84,7 @@ export const catalog = [
     "category": "Movies",
     "color": "#b0b6ee",
     "cover": "art/directors.webp",
-    "count": 303,
+    "count": 334,
     "visual": false
   },
   {
@@ -93,7 +93,7 @@ export const catalog = [
     "category": "Sports",
     "color": "#8acfa2",
     "cover": "art/football.webp",
-    "count": 237,
+    "count": 256,
     "visual": false
   },
   {
@@ -102,7 +102,7 @@ export const catalog = [
     "category": "Science",
     "color": "#71ddee",
     "cover": "art/elements.webp",
-    "count": 233,
+    "count": 243,
     "visual": false
   },
   {
@@ -111,7 +111,7 @@ export const catalog = [
     "category": "Sports",
     "color": "#ef926f",
     "cover": "art/cricket.webp",
-    "count": 245,
+    "count": 253,
     "visual": false
   },
   {
@@ -123,7 +123,7 @@ export const catalog = [
     "keywords": [
       "Rivers and lakes"
     ],
-    "count": 2243,
+    "count": 2293,
     "visual": false
   },
   {
@@ -132,7 +132,7 @@ export const catalog = [
     "category": "Movies",
     "color": "#ff686f",
     "cover": "art/movies.webp",
-    "count": 1908,
+    "count": 2327,
     "visual": false
   },
   {
@@ -144,7 +144,7 @@ export const catalog = [
     "keywords": [
       "Tennis"
     ],
-    "count": 1743,
+    "count": 1783,
     "visual": false
   },
   {
@@ -156,7 +156,7 @@ export const catalog = [
     "keywords": [
       "The human body"
     ],
-    "count": 1385,
+    "count": 1393,
     "visual": false
   },
   {
@@ -165,7 +165,7 @@ export const catalog = [
     "category": "Music",
     "color": "#bb8aff",
     "cover": "art/music.webp",
-    "count": 2404,
+    "count": 2611,
     "visual": false
   },
   {
@@ -177,7 +177,7 @@ export const catalog = [
     "keywords": [
       "The world wars"
     ],
-    "count": 978,
+    "count": 1194,
     "visual": false
   },
   {
@@ -189,7 +189,7 @@ export const catalog = [
     "keywords": [
       "Board games"
     ],
-    "count": 1042,
+    "count": 1203,
     "visual": false
   },
   {
@@ -201,7 +201,7 @@ export const catalog = [
     "keywords": [
       "Ocean life"
     ],
-    "count": 755,
+    "count": 809,
     "visual": false
   },
   {
@@ -210,7 +210,7 @@ export const catalog = [
     "category": "Science",
     "color": "#f2a24f",
     "cover": "art/space.webp",
-    "count": 221,
+    "count": 272,
     "visual": false
   },
   {
@@ -219,7 +219,7 @@ export const catalog = [
     "category": "Music",
     "color": "#ac95ff",
     "cover": "art/music-1980.webp",
-    "count": 298,
+    "count": 355,
     "visual": false
   },
   {
@@ -228,7 +228,7 @@ export const catalog = [
     "category": "Music",
     "color": "#7bb8ff",
     "cover": "art/music-1990.webp",
-    "count": 285,
+    "count": 336,
     "visual": false
   },
   {
@@ -237,7 +237,7 @@ export const catalog = [
     "category": "Music",
     "color": "#cc8afa",
     "cover": "art/music-2000.webp",
-    "count": 176,
+    "count": 247,
     "visual": false
   },
   {
@@ -290,7 +290,7 @@ export const catalog = [
       "wildlife",
       "african countries"
     ],
-    "count": 257,
+    "count": 280,
     "visual": false
   },
   {
@@ -308,7 +308,7 @@ export const catalog = [
       "garba",
       "uttarayan"
     ],
-    "count": 236,
+    "count": 238,
     "visual": false
   },
   {
@@ -317,7 +317,7 @@ export const catalog = [
     "category": "Sports",
     "color": "#e69360",
     "cover": "art/gridiron.webp",
-    "count": 288,
+    "count": 354,
     "visual": false
   },
   {
@@ -353,7 +353,7 @@ export const catalog = [
       "hieroglyphs",
       "cleopatra"
     ],
-    "count": 239,
+    "count": 249,
     "visual": false
   },
   {
@@ -389,7 +389,7 @@ export const catalog = [
       "vizag",
       "warangal"
     ],
-    "count": 244,
+    "count": 245,
     "visual": false
   },
   {
@@ -423,7 +423,7 @@ export const catalog = [
       "nature",
       "zoo"
     ],
-    "count": 451,
+    "count": 530,
     "visual": false
   },
   {
@@ -434,7 +434,7 @@ export const catalog = [
     "cover": "art/anime.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 213,
+    "count": 236,
     "visual": false
   },
   {
@@ -469,7 +469,7 @@ export const catalog = [
       "steve jobs",
       "macos"
     ],
-    "count": 311,
+    "count": 314,
     "visual": false
   },
   {
@@ -487,7 +487,7 @@ export const catalog = [
       "bridges",
       "design"
     ],
-    "count": 236,
+    "count": 261,
     "visual": false
   },
   {
@@ -500,7 +500,7 @@ export const catalog = [
       "Art history",
       "Mythology"
     ],
-    "count": 262,
+    "count": 273,
     "visual": false
   },
   {
@@ -536,7 +536,7 @@ export const catalog = [
       "neighbours",
       "geography"
     ],
-    "count": 329,
+    "count": 360,
     "visual": false
   },
   {
@@ -553,7 +553,7 @@ export const catalog = [
       "sprint",
       "track and field"
     ],
-    "count": 266,
+    "count": 272,
     "visual": false
   },
   {
@@ -570,7 +570,7 @@ export const catalog = [
       "thomas cup",
       "racket"
     ],
-    "count": 251,
+    "count": 252,
     "visual": false
   },
   {
@@ -597,7 +597,7 @@ export const catalog = [
     "category": "Sports",
     "color": "#f28496",
     "cover": "art/baseball.webp",
-    "count": 230,
+    "count": 339,
     "visual": false
   },
   {
@@ -606,7 +606,7 @@ export const catalog = [
     "category": "Sports",
     "color": "#ff9156",
     "cover": "art/basketball.webp",
-    "count": 232,
+    "count": 288,
     "visual": false
   },
   {
@@ -624,7 +624,7 @@ export const catalog = [
       "namma metro",
       "silicon valley"
     ],
-    "count": 265,
+    "count": 266,
     "visual": false
   },
   {
@@ -642,7 +642,7 @@ export const catalog = [
       "chhath",
       "nalanda"
     ],
-    "count": 239,
+    "count": 241,
     "visual": false
   },
   {
@@ -659,7 +659,7 @@ export const catalog = [
       "evolution",
       "microbes"
     ],
-    "count": 320,
+    "count": 344,
     "visual": false
   },
   {
@@ -676,7 +676,7 @@ export const catalog = [
       "owl",
       "migration"
     ],
-    "count": 238,
+    "count": 270,
     "visual": false
   },
   {
@@ -685,7 +685,7 @@ export const catalog = [
     "category": "Gaming",
     "color": "#56caff",
     "cover": "art/blizzard-games.webp",
-    "count": 240,
+    "count": 251,
     "visual": false
   },
   {
@@ -694,7 +694,7 @@ export const catalog = [
     "category": "Gaming",
     "color": "#c296ff",
     "cover": "art/board-games.webp",
-    "count": 223,
+    "count": 237,
     "visual": false
   },
   {
@@ -705,7 +705,7 @@ export const catalog = [
     "cover": "art/bojack-horseman.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 207,
+    "count": 208,
     "visual": false
   },
   {
@@ -715,7 +715,7 @@ export const catalog = [
     "color": "#ff8f3f",
     "cover": "art/bollywood.webp",
     "landscape": true,
-    "count": 9423,
+    "count": 9492,
     "visual": false
   },
   {
@@ -732,7 +732,7 @@ export const catalog = [
       "comedy",
       "romance"
     ],
-    "count": 469,
+    "count": 499,
     "visual": false
   },
   {
@@ -767,7 +767,7 @@ export const catalog = [
       "classic hindi films",
       "retro"
     ],
-    "count": 323,
+    "count": 413,
     "visual": false
   },
   {
@@ -784,7 +784,7 @@ export const catalog = [
       "singers",
       "films"
     ],
-    "count": 466,
+    "count": 493,
     "visual": false
   },
   {
@@ -799,7 +799,7 @@ export const catalog = [
       "Star Wars films",
       "James Bond films"
     ],
-    "count": 248,
+    "count": 257,
     "visual": false
   },
   {
@@ -817,7 +817,7 @@ export const catalog = [
       "classics",
       "reading"
     ],
-    "count": 461,
+    "count": 539,
     "visual": false
   },
   {
@@ -834,7 +834,7 @@ export const catalog = [
       "tyson",
       "ali"
     ],
-    "count": 265,
+    "count": 277,
     "visual": false
   },
   {
@@ -845,7 +845,7 @@ export const catalog = [
     "cover": "art/brooklyn-nine-nine.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 205,
+    "count": 208,
     "visual": false
   },
   {
@@ -863,7 +863,7 @@ export const catalog = [
       "dslr",
       "leica"
     ],
-    "count": 243,
+    "count": 245,
     "visual": false
   },
   {
@@ -890,7 +890,7 @@ export const catalog = [
     "category": "Lifestyle",
     "color": "#ff85a3",
     "cover": "art/cars.webp",
-    "count": 223,
+    "count": 267,
     "visual": false
   },
   {
@@ -919,7 +919,7 @@ export const catalog = [
     "cover": "art/cartoons.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 243,
+    "count": 355,
     "visual": false
   },
   {
@@ -936,7 +936,7 @@ export const catalog = [
       "motu patlu",
       "oggy"
     ],
-    "count": 385,
+    "count": 388,
     "visual": false
   },
   {
@@ -945,7 +945,7 @@ export const catalog = [
     "category": "Science",
     "color": "#ffad48",
     "cover": "art/big-cats.webp",
-    "count": 223,
+    "count": 232,
     "visual": false
   },
   {
@@ -954,7 +954,7 @@ export const catalog = [
     "category": "Lifestyle",
     "color": "#90caff",
     "cover": "art/celebrities.webp",
-    "count": 1531,
+    "count": 1585,
     "visual": false
   },
   {
@@ -971,7 +971,7 @@ export const catalog = [
       "metals",
       "science"
     ],
-    "count": 320,
+    "count": 334,
     "visual": false
   },
   {
@@ -1006,7 +1006,7 @@ export const catalog = [
       "checkmate",
       "shatranj"
     ],
-    "count": 325,
+    "count": 327,
     "visual": false
   },
   {
@@ -1024,7 +1024,7 @@ export const catalog = [
       "enid blyton",
       "fairy tales"
     ],
-    "count": 284,
+    "count": 312,
     "visual": false
   },
   {
@@ -1051,7 +1051,7 @@ export const catalog = [
     "category": "Arts",
     "color": "#a5e281",
     "cover": "art/comics.webp",
-    "count": 231,
+    "count": 255,
     "visual": false
   },
   {
@@ -1068,7 +1068,7 @@ export const catalog = [
       "startups",
       "brands"
     ],
-    "count": 363,
+    "count": 374,
     "visual": false
   },
   {
@@ -1077,7 +1077,7 @@ export const catalog = [
     "category": "Science",
     "color": "#70a4ff",
     "cover": "art/computer-science.webp",
-    "count": 259,
+    "count": 273,
     "visual": false
   },
   {
@@ -1094,7 +1094,7 @@ export const catalog = [
       "email",
       "retro tech"
     ],
-    "count": 360,
+    "count": 375,
     "visual": false
   },
   {
@@ -1112,7 +1112,7 @@ export const catalog = [
       "slang",
       "dls"
     ],
-    "count": 294,
+    "count": 295,
     "visual": false
   },
   {
@@ -1129,7 +1129,7 @@ export const catalog = [
       "kapil dev",
       "1983"
     ],
-    "count": 395,
+    "count": 398,
     "visual": false
   },
   {
@@ -1146,7 +1146,7 @@ export const catalog = [
       "peaky blinders",
       "squid game"
     ],
-    "count": 321,
+    "count": 347,
     "visual": false
   },
   {
@@ -1163,7 +1163,7 @@ export const catalog = [
       "coins",
       "euro"
     ],
-    "count": 242,
+    "count": 276,
     "visual": false
   },
   {
@@ -1180,7 +1180,7 @@ export const catalog = [
       "upi scam",
       "encryption"
     ],
-    "count": 250,
+    "count": 252,
     "visual": false
   },
   {
@@ -1197,7 +1197,7 @@ export const catalog = [
       "gotham",
       "justice league"
     ],
-    "count": 328,
+    "count": 345,
     "visual": false
   },
   {
@@ -1250,7 +1250,7 @@ export const catalog = [
       "raptor",
       "extinction"
     ],
-    "count": 247,
+    "count": 269,
     "visual": false
   },
   {
@@ -1268,7 +1268,7 @@ export const catalog = [
       "princess",
       "toy story"
     ],
-    "count": 367,
+    "count": 407,
     "visual": false
   },
   {
@@ -1286,7 +1286,7 @@ export const catalog = [
       "breeds",
       "puppy"
     ],
-    "count": 233,
+    "count": 261,
     "visual": false
   },
   {
@@ -1303,7 +1303,7 @@ export const catalog = [
       "dbz",
       "anime"
     ],
-    "count": 242,
+    "count": 247,
     "visual": false
   },
   {
@@ -1321,7 +1321,7 @@ export const catalog = [
       "battery",
       "charging"
     ],
-    "count": 296,
+    "count": 297,
     "visual": false
   },
   {
@@ -1339,7 +1339,7 @@ export const catalog = [
       "flags",
       "landmarks"
     ],
-    "count": 325,
+    "count": 388,
     "visual": false
   },
   {
@@ -1374,7 +1374,7 @@ export const catalog = [
       "voyages",
       "emperors"
     ],
-    "count": 343,
+    "count": 360,
     "visual": false
   },
   {
@@ -1391,7 +1391,7 @@ export const catalog = [
       "fabrics",
       "style"
     ],
-    "count": 251,
+    "count": 288,
     "visual": false
   },
   {
@@ -1443,7 +1443,7 @@ export const catalog = [
       "india first",
       "world record"
     ],
-    "count": 357,
+    "count": 373,
     "visual": false
   },
   {
@@ -1478,7 +1478,7 @@ export const catalog = [
       "maradona",
       "chhetri"
     ],
-    "count": 322,
+    "count": 329,
     "visual": false
   },
   {
@@ -1495,7 +1495,7 @@ export const catalog = [
       "pele",
       "maradona"
     ],
-    "count": 384,
+    "count": 387,
     "visual": false
   },
   {
@@ -1513,7 +1513,7 @@ export const catalog = [
       "ferrari",
       "cars"
     ],
-    "count": 399,
+    "count": 403,
     "visual": false
   },
   {
@@ -1524,7 +1524,7 @@ export const catalog = [
     "cover": "art/friends.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 261,
+    "count": 278,
     "visual": false
   },
   {
@@ -1541,7 +1541,7 @@ export const catalog = [
       "masala",
       "sabzi"
     ],
-    "count": 339,
+    "count": 350,
     "visual": false
   },
   {
@@ -1558,7 +1558,7 @@ export const catalog = [
       "smartwatch",
       "gopro"
     ],
-    "count": 390,
+    "count": 401,
     "visual": false
   },
   {
@@ -1592,7 +1592,7 @@ export const catalog = [
       "facts",
       "pub quiz"
     ],
-    "count": 648,
+    "count": 754,
     "visual": false
   },
   {
@@ -1645,7 +1645,7 @@ export const catalog = [
       "los santos",
       "cheats"
     ],
-    "count": 251,
+    "count": 256,
     "visual": false
   },
   {
@@ -1662,7 +1662,7 @@ export const catalog = [
       "raman",
       "genius"
     ],
-    "count": 304,
+    "count": 320,
     "visual": false
   },
   {
@@ -1680,7 +1680,7 @@ export const catalog = [
       "gladiators",
       "philosophers"
     ],
-    "count": 319,
+    "count": 356,
     "visual": false
   },
   {
@@ -1698,7 +1698,7 @@ export const catalog = [
       "surat",
       "vadodara"
     ],
-    "count": 241,
+    "count": 242,
     "visual": false
   },
   {
@@ -1716,7 +1716,7 @@ export const catalog = [
       "rowling",
       "voldemort"
     ],
-    "count": 402,
+    "count": 407,
     "visual": false
   },
   {
@@ -1734,7 +1734,7 @@ export const catalog = [
       "dharamshala",
       "kullu"
     ],
-    "count": 242,
+    "count": 244,
     "visual": false
   },
   {
@@ -1751,7 +1751,7 @@ export const catalog = [
       "desi hip hop",
       "beats"
     ],
-    "count": 238,
+    "count": 282,
     "visual": false
   },
   {
@@ -1761,7 +1761,7 @@ export const catalog = [
     "color": "#f6c453",
     "cover": "art/hollywood.webp",
     "landscape": true,
-    "count": 261,
+    "count": 429,
     "visual": false
   },
   {
@@ -1779,7 +1779,7 @@ export const catalog = [
       "telangana",
       "golconda"
     ],
-    "count": 243,
+    "count": 245,
     "visual": false
   },
   {
@@ -1814,7 +1814,7 @@ export const catalog = [
       "satyagraha",
       "azadi"
     ],
-    "count": 351,
+    "count": 352,
     "visual": false
   },
   {
@@ -1831,7 +1831,7 @@ export const catalog = [
       "mascots",
       "advertising"
     ],
-    "count": 386,
+    "count": 387,
     "visual": false
   },
   {
@@ -1840,7 +1840,7 @@ export const catalog = [
     "category": "Arts",
     "color": "#c084fc",
     "cover": "art/indian-books.webp",
-    "count": 205,
+    "count": 209,
     "visual": false
   },
   {
@@ -1876,7 +1876,7 @@ export const catalog = [
     "category": "Movies",
     "color": "#ff7a59",
     "cover": "art/indian-cinema.webp",
-    "count": 5885,
+    "count": 5888,
     "visual": false
   },
   {
@@ -1937,7 +1937,7 @@ export const catalog = [
       "roti",
       "desi khana"
     ],
-    "count": 462,
+    "count": 463,
     "visual": false
   },
   {
@@ -1946,7 +1946,7 @@ export const catalog = [
     "category": "World",
     "color": "#3cb8a9",
     "cover": "art/indian-geography.webp",
-    "count": 203,
+    "count": 233,
     "visual": false
   },
   {
@@ -1972,7 +1972,7 @@ export const catalog = [
     "category": "World",
     "color": "#e8b86d",
     "cover": "art/indian-history.webp",
-    "count": 238,
+    "count": 240,
     "visual": false
   },
   {
@@ -2033,7 +2033,7 @@ export const catalog = [
       "stations",
       "toy train"
     ],
-    "count": 266,
+    "count": 267,
     "visual": false
   },
   {
@@ -2042,7 +2042,7 @@ export const catalog = [
     "category": "TV shows",
     "color": "#7c6bf2",
     "cover": "art/indian-shows.webp",
-    "count": 1398,
+    "count": 1399,
     "visual": false
   },
   {
@@ -2051,7 +2051,7 @@ export const catalog = [
     "category": "Sports",
     "color": "#34d399",
     "cover": "art/indian-sports.webp",
-    "count": 256,
+    "count": 258,
     "visual": false
   },
   {
@@ -2068,7 +2068,7 @@ export const catalog = [
       "flipkart",
       "zomato"
     ],
-    "count": 238,
+    "count": 241,
     "visual": false
   },
   {
@@ -2102,7 +2102,7 @@ export const catalog = [
       "90s pop",
       "bands"
     ],
-    "count": 239,
+    "count": 241,
     "visual": false
   },
   {
@@ -2119,7 +2119,7 @@ export const catalog = [
       "gadgets",
       "history"
     ],
-    "count": 464,
+    "count": 494,
     "visual": false
   },
   {
@@ -2189,7 +2189,7 @@ export const catalog = [
       "amber fort",
       "jlf"
     ],
-    "count": 245,
+    "count": 247,
     "visual": false
   },
   {
@@ -2207,7 +2207,7 @@ export const catalog = [
       "ian fleming",
       "mi6"
     ],
-    "count": 256,
+    "count": 268,
     "visual": false
   },
   {
@@ -2243,7 +2243,7 @@ export const catalog = [
       "samurai",
       "sushi"
     ],
-    "count": 274,
+    "count": 308,
     "visual": false
   },
   {
@@ -2260,7 +2260,7 @@ export const catalog = [
       "oppa",
       "hallyu"
     ],
-    "count": 250,
+    "count": 252,
     "visual": false
   },
   {
@@ -2278,7 +2278,7 @@ export const catalog = [
       "army",
       "idols"
     ],
-    "count": 239,
+    "count": 240,
     "visual": false
   },
   {
@@ -2296,7 +2296,7 @@ export const catalog = [
       "gilli danda",
       "kushti"
     ],
-    "count": 238,
+    "count": 240,
     "visual": false
   },
   {
@@ -2314,7 +2314,7 @@ export const catalog = [
       "kannada",
       "yakshagana"
     ],
-    "count": 246,
+    "count": 247,
     "visual": false
   },
   {
@@ -2350,7 +2350,7 @@ export const catalog = [
       "mattancherry",
       "kerala"
     ],
-    "count": 249,
+    "count": 251,
     "visual": false
   },
   {
@@ -2368,7 +2368,7 @@ export const catalog = [
       "howrah",
       "bengali"
     ],
-    "count": 242,
+    "count": 246,
     "visual": false
   },
   {
@@ -2386,7 +2386,7 @@ export const catalog = [
       "kargil",
       "zanskar"
     ],
-    "count": 240,
+    "count": 241,
     "visual": false
   },
   {
@@ -2403,7 +2403,7 @@ export const catalog = [
       "hello",
       "translation"
     ],
-    "count": 249,
+    "count": 300,
     "visual": false
   },
   {
@@ -2421,7 +2421,7 @@ export const catalog = [
       "old hindi songs",
       "playback singers"
     ],
-    "count": 313,
+    "count": 318,
     "visual": false
   },
   {
@@ -2438,7 +2438,7 @@ export const catalog = [
       "ninjago",
       "toys"
     ],
-    "count": 291,
+    "count": 293,
     "visual": false
   },
   {
@@ -2455,7 +2455,7 @@ export const catalog = [
       "badge",
       "mascot"
     ],
-    "count": 328,
+    "count": 338,
     "visual": false
   },
   {
@@ -2473,7 +2473,7 @@ export const catalog = [
       "gandalf",
       "frodo"
     ],
-    "count": 276,
+    "count": 277,
     "visual": false
   },
   {
@@ -2491,7 +2491,7 @@ export const catalog = [
       "chikankari",
       "kebab"
     ],
-    "count": 271,
+    "count": 273,
     "visual": false
   },
   {
@@ -2509,7 +2509,7 @@ export const catalog = [
       "ujjain",
       "chhattisgarh"
     ],
-    "count": 258,
+    "count": 259,
     "visual": false
   },
   {
@@ -2544,7 +2544,7 @@ export const catalog = [
       "thanos",
       "x-men"
     ],
-    "count": 473,
+    "count": 484,
     "visual": false
   },
   {
@@ -2557,7 +2557,7 @@ export const catalog = [
       "Math puzzles",
       "Computers"
     ],
-    "count": 242,
+    "count": 269,
     "visual": false
   },
   {
@@ -2574,7 +2574,7 @@ export const catalog = [
       "vitamin",
       "disease"
     ],
-    "count": 241,
+    "count": 298,
     "visual": false
   },
   {
@@ -2591,7 +2591,7 @@ export const catalog = [
       "satya nadella",
       "clippy"
     ],
-    "count": 251,
+    "count": 253,
     "visual": false
   },
   {
@@ -2608,7 +2608,7 @@ export const catalog = [
       "crafting",
       "sandbox game"
     ],
-    "count": 240,
+    "count": 246,
     "visual": false
   },
   {
@@ -2625,7 +2625,7 @@ export const catalog = [
       "among us",
       "snake"
     ],
-    "count": 236,
+    "count": 244,
     "visual": false
   },
   {
@@ -2636,7 +2636,7 @@ export const catalog = [
     "cover": "art/modern-family.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 265,
+    "count": 266,
     "visual": false
   },
   {
@@ -2653,7 +2653,7 @@ export const catalog = [
       "currency",
       "crypto"
     ],
-    "count": 320,
+    "count": 344,
     "visual": false
   },
   {
@@ -2670,7 +2670,7 @@ export const catalog = [
       "tokyo",
       "bella ciao"
     ],
-    "count": 238,
+    "count": 240,
     "visual": false
   },
   {
@@ -2705,7 +2705,7 @@ export const catalog = [
       "nascar",
       "dakar"
     ],
-    "count": 267,
+    "count": 277,
     "visual": false
   },
   {
@@ -2723,7 +2723,7 @@ export const catalog = [
       "scooter",
       "pulsar"
     ],
-    "count": 319,
+    "count": 323,
     "visual": false
   },
   {
@@ -2732,7 +2732,7 @@ export const catalog = [
     "category": "Movies",
     "color": "#ff729e",
     "cover": "art/film-cast.webp",
-    "count": 906,
+    "count": 1053,
     "visual": false
   },
   {
@@ -2785,7 +2785,7 @@ export const catalog = [
       "orchestra",
       "music"
     ],
-    "count": 244,
+    "count": 268,
     "visual": false
   },
   {
@@ -2794,7 +2794,7 @@ export const catalog = [
     "category": "World",
     "color": "#ffa943",
     "cover": "art/mythology.webp",
-    "count": 281,
+    "count": 315,
     "visual": false
   },
   {
@@ -2811,7 +2811,7 @@ export const catalog = [
       "busted",
       "fake or fact"
     ],
-    "count": 388,
+    "count": 396,
     "visual": false
   },
   {
@@ -2843,7 +2843,7 @@ export const catalog = [
       "hokage",
       "boruto"
     ],
-    "count": 269,
+    "count": 284,
     "visual": false
   },
   {
@@ -2863,7 +2863,7 @@ export const catalog = [
     "category": "Gaming",
     "color": "#a486ff",
     "cover": "art/nintendo.webp",
-    "count": 205,
+    "count": 248,
     "visual": false
   },
   {
@@ -2880,7 +2880,7 @@ export const catalog = [
       "oppenheimer",
       "tenet"
     ],
-    "count": 283,
+    "count": 285,
     "visual": false
   },
   {
@@ -2916,7 +2916,7 @@ export const catalog = [
       "reef",
       "ships"
     ],
-    "count": 316,
+    "count": 354,
     "visual": false
   },
   {
@@ -2933,7 +2933,7 @@ export const catalog = [
       "puzzle",
       "logic"
     ],
-    "count": 388,
+    "count": 394,
     "visual": false
   },
   {
@@ -2951,7 +2951,7 @@ export const catalog = [
       "jagannath",
       "odia"
     ],
-    "count": 240,
+    "count": 241,
     "visual": false
   },
   {
@@ -2968,7 +2968,7 @@ export const catalog = [
       "anime",
       "devil fruit"
     ],
-    "count": 248,
+    "count": 250,
     "visual": false
   },
   {
@@ -2985,7 +2985,7 @@ export const catalog = [
       "portrait",
       "film"
     ],
-    "count": 324,
+    "count": 327,
     "visual": false
   },
   {
@@ -3002,7 +3002,7 @@ export const catalog = [
       "light",
       "electricity"
     ],
-    "count": 314,
+    "count": 338,
     "visual": false
   },
   {
@@ -3019,7 +3019,7 @@ export const catalog = [
       "god of war",
       "uncharted"
     ],
-    "count": 318,
+    "count": 320,
     "visual": false
   },
   {
@@ -3030,7 +3030,7 @@ export const catalog = [
     "cover": "art/pluribus.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 122,
+    "count": 126,
     "visual": false
   },
   {
@@ -3039,7 +3039,7 @@ export const catalog = [
     "category": "Gaming",
     "color": "#f881a6",
     "cover": "art/pokemon.webp",
-    "count": 248,
+    "count": 252,
     "visual": false
   },
   {
@@ -3057,7 +3057,7 @@ export const catalog = [
       "michael jackson",
       "ed sheeran"
     ],
-    "count": 382,
+    "count": 408,
     "visual": false
   },
   {
@@ -3074,7 +3074,7 @@ export const catalog = [
       "clubs",
       "managers"
     ],
-    "count": 419,
+    "count": 420,
     "visual": false
   },
   {
@@ -3087,7 +3087,7 @@ export const catalog = [
       "World leaders",
       "US presidents"
     ],
-    "count": 238,
+    "count": 252,
     "visual": false
   },
   {
@@ -3104,7 +3104,7 @@ export const catalog = [
       "javascript",
       "developer"
     ],
-    "count": 394,
+    "count": 398,
     "visual": false
   },
   {
@@ -3121,7 +3121,7 @@ export const catalog = [
       "phobias",
       "dreams"
     ],
-    "count": 248,
+    "count": 261,
     "visual": false
   },
   {
@@ -3138,7 +3138,7 @@ export const catalog = [
       "counter-strike",
       "fortnite"
     ],
-    "count": 317,
+    "count": 334,
     "visual": false
   },
   {
@@ -3156,7 +3156,7 @@ export const catalog = [
       "ganeshotsav",
       "sinhagad"
     ],
-    "count": 242,
+    "count": 244,
     "visual": false
   },
   {
@@ -3174,7 +3174,7 @@ export const catalog = [
       "lohri",
       "phulkari"
     ],
-    "count": 243,
+    "count": 246,
     "visual": false
   },
   {
@@ -3192,7 +3192,7 @@ export const catalog = [
       "forts",
       "desert"
     ],
-    "count": 361,
+    "count": 362,
     "visual": false
   },
   {
@@ -3227,7 +3227,7 @@ export const catalog = [
       "road rash",
       "cyber cafe"
     ],
-    "count": 317,
+    "count": 333,
     "visual": false
   },
   {
@@ -3238,7 +3238,7 @@ export const catalog = [
     "cover": "art/rick-and-morty.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 221,
+    "count": 224,
     "visual": false
   },
   {
@@ -3247,7 +3247,7 @@ export const catalog = [
     "category": "World",
     "color": "#47caff",
     "cover": "art/waterways.webp",
-    "count": 239,
+    "count": 273,
     "visual": false
   },
   {
@@ -3260,7 +3260,7 @@ export const catalog = [
       "Rock bands",
       "The Beatles"
     ],
-    "count": 284,
+    "count": 329,
     "visual": false
   },
   {
@@ -3269,7 +3269,7 @@ export const catalog = [
     "category": "Music",
     "color": "#ff729e",
     "cover": "art/rock.webp",
-    "count": 250,
+    "count": 326,
     "visual": false
   },
   {
@@ -3280,7 +3280,7 @@ export const catalog = [
     "cover": "art/seinfeld.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 244,
+    "count": 264,
     "visual": false
   },
   {
@@ -3291,7 +3291,7 @@ export const catalog = [
     "cover": "art/severance.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 180,
+    "count": 185,
     "visual": false
   },
   {
@@ -3309,7 +3309,7 @@ export const catalog = [
       "ddlj",
       "kkr"
     ],
-    "count": 320,
+    "count": 322,
     "visual": false
   },
   {
@@ -3327,7 +3327,7 @@ export const catalog = [
       "globe",
       "bard"
     ],
-    "count": 251,
+    "count": 260,
     "visual": false
   },
   {
@@ -3345,7 +3345,7 @@ export const catalog = [
       "conan doyle",
       "detective"
     ],
-    "count": 243,
+    "count": 247,
     "visual": false
   },
   {
@@ -3391,7 +3391,7 @@ export const catalog = [
     "cover": "art/shrinking.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 146,
+    "count": 149,
     "visual": false
   },
   {
@@ -3402,7 +3402,7 @@ export const catalog = [
     "cover": "art/silo.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 174,
+    "count": 177,
     "visual": false
   },
   {
@@ -3418,7 +3418,7 @@ export const catalog = [
       "Friends",
       "The Office US"
     ],
-    "count": 253,
+    "count": 412,
     "visual": false
   },
   {
@@ -3435,7 +3435,7 @@ export const catalog = [
       "jingles",
       "brands"
     ],
-    "count": 241,
+    "count": 279,
     "visual": false
   },
   {
@@ -3452,7 +3452,7 @@ export const catalog = [
       "oneplus",
       "xiaomi"
     ],
-    "count": 368,
+    "count": 371,
     "visual": false
   },
   {
@@ -3469,7 +3469,7 @@ export const catalog = [
       "titan",
       "casio"
     ],
-    "count": 240,
+    "count": 244,
     "visual": false
   },
   {
@@ -3486,7 +3486,7 @@ export const catalog = [
       "reels",
       "viral"
     ],
-    "count": 316,
+    "count": 324,
     "visual": false
   },
   {
@@ -3503,7 +3503,7 @@ export const catalog = [
       "telugu",
       "tamil"
     ],
-    "count": 482,
+    "count": 486,
     "visual": false
   },
   {
@@ -3521,7 +3521,7 @@ export const catalog = [
       "spacex",
       "astronaut"
     ],
-    "count": 318,
+    "count": 336,
     "visual": false
   },
   {
@@ -3538,7 +3538,7 @@ export const catalog = [
       "wwe",
       "racing"
     ],
-    "count": 245,
+    "count": 249,
     "visual": false
   },
   {
@@ -3548,7 +3548,7 @@ export const catalog = [
     "color": "#ff6b6b",
     "cover": "art/stand-up-comedy.webp",
     "landscape": true,
-    "count": 236,
+    "count": 251,
     "visual": false
   },
   {
@@ -3559,7 +3559,7 @@ export const catalog = [
     "cover": "art/star-wars.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 296,
+    "count": 314,
     "visual": false
   },
   {
@@ -3576,7 +3576,7 @@ export const catalog = [
       "vecna",
       "upside down"
     ],
-    "count": 247,
+    "count": 250,
     "visual": false
   },
   {
@@ -3612,7 +3612,7 @@ export const catalog = [
       "hypercar",
       "porsche"
     ],
-    "count": 253,
+    "count": 261,
     "visual": false
   },
   {
@@ -3629,7 +3629,7 @@ export const catalog = [
       "cake",
       "sweets"
     ],
-    "count": 317,
+    "count": 329,
     "visual": false
   },
   {
@@ -3646,7 +3646,7 @@ export const catalog = [
       "popatlal",
       "tapu sena"
     ],
-    "count": 227,
+    "count": 229,
     "visual": false
   },
   {
@@ -3681,7 +3681,7 @@ export const catalog = [
       "espresso",
       "filter coffee"
     ],
-    "count": 250,
+    "count": 253,
     "visual": false
   },
   {
@@ -3733,7 +3733,7 @@ export const catalog = [
       "nadal",
       "sania mirza"
     ],
-    "count": 330,
+    "count": 335,
     "visual": false
   },
   {
@@ -3742,7 +3742,7 @@ export const catalog = [
     "category": "Music",
     "color": "#fb84a5",
     "cover": "art/beatles.webp",
-    "count": 244,
+    "count": 262,
     "visual": false
   },
   {
@@ -3753,7 +3753,7 @@ export const catalog = [
     "cover": "art/big-bang-theory.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 257,
+    "count": 259,
     "visual": false
   },
   {
@@ -3762,7 +3762,7 @@ export const catalog = [
     "category": "Science",
     "color": "#fa6f94",
     "cover": "art/human-body.webp",
-    "count": 246,
+    "count": 274,
     "visual": false
   },
   {
@@ -3773,7 +3773,7 @@ export const catalog = [
     "cover": "art/office-us.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 246,
+    "count": 256,
     "visual": false
   },
   {
@@ -3782,7 +3782,7 @@ export const catalog = [
     "category": "Sports",
     "color": "#ffa24a",
     "cover": "art/olympics.webp",
-    "count": 294,
+    "count": 319,
     "visual": false
   },
   {
@@ -3791,7 +3791,7 @@ export const catalog = [
     "category": "Movies",
     "color": "#ffbf54",
     "cover": "art/oscars.webp",
-    "count": 296,
+    "count": 330,
     "visual": false
   },
   {
@@ -3802,7 +3802,7 @@ export const catalog = [
     "cover": "art/simpsons.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 281,
+    "count": 296,
     "visual": false
   },
   {
@@ -3811,7 +3811,7 @@ export const catalog = [
     "category": "World",
     "color": "#a7ce8a",
     "cover": "art/world-wars.webp",
-    "count": 239,
+    "count": 296,
     "visual": false
   },
   {
@@ -3828,7 +3828,7 @@ export const catalog = [
       "carrom",
       "barbie"
     ],
-    "count": 321,
+    "count": 330,
     "visual": false
   },
   {
@@ -3845,7 +3845,7 @@ export const catalog = [
       "visa",
       "tourism"
     ],
-    "count": 382,
+    "count": 433,
     "visual": false
   },
   {
@@ -3877,7 +3877,7 @@ export const catalog = [
       "TV rewind",
       "The Simpsons"
     ],
-    "count": 3314,
+    "count": 3842,
     "visual": false
   },
   {
@@ -3904,7 +3904,7 @@ export const catalog = [
     "category": "World",
     "color": "#4bd7bf",
     "cover": "art/usa.webp",
-    "count": 337,
+    "count": 489,
     "visual": false
   },
   {
@@ -3913,7 +3913,7 @@ export const catalog = [
     "category": "Politics",
     "color": "#9ab9f5",
     "cover": "art/presidents.webp",
-    "count": 182,
+    "count": 279,
     "visual": false
   },
   {
@@ -3927,7 +3927,7 @@ export const catalog = [
       "Basketball",
       "American football"
     ],
-    "count": 254,
+    "count": 316,
     "visual": false
   },
   {
@@ -3981,7 +3981,7 @@ export const catalog = [
       "sarnath",
       "bhu"
     ],
-    "count": 251,
+    "count": 252,
     "visual": false
   },
   {
@@ -3998,7 +3998,7 @@ export const catalog = [
       "volcano",
       "clouds"
     ],
-    "count": 239,
+    "count": 266,
     "visual": false
   },
   {
@@ -4033,7 +4033,7 @@ export const catalog = [
       "bengali",
       "baul"
     ],
-    "count": 266,
+    "count": 268,
     "visual": false
   },
   {
@@ -4050,7 +4050,7 @@ export const catalog = [
       "spelling",
       "etymology"
     ],
-    "count": 378,
+    "count": 449,
     "visual": false
   },
   {
@@ -4067,7 +4067,7 @@ export const catalog = [
       "products",
       "shopping"
     ],
-    "count": 383,
+    "count": 415,
     "visual": false
   },
   {
@@ -4084,7 +4084,7 @@ export const catalog = [
       "dishes",
       "cooking"
     ],
-    "count": 389,
+    "count": 426,
     "visual": false
   },
   {
@@ -4102,7 +4102,7 @@ export const catalog = [
       "monuments",
       "travel"
     ],
-    "count": 316,
+    "count": 349,
     "visual": false
   },
   {
@@ -4111,7 +4111,7 @@ export const catalog = [
     "category": "Politics",
     "color": "#7edfa3",
     "cover": "art/world-leaders.webp",
-    "count": 208,
+    "count": 229,
     "visual": false
   },
   {
@@ -4128,7 +4128,7 @@ export const catalog = [
       "g20",
       "saarc"
     ],
-    "count": 251,
+    "count": 265,
     "visual": false
   },
   {
@@ -4146,7 +4146,7 @@ export const catalog = [
       "john cena",
       "khali"
     ],
-    "count": 354,
+    "count": 386,
     "visual": false
   },
   {
@@ -4163,7 +4163,7 @@ export const catalog = [
       "workout",
       "pranayama"
     ],
-    "count": 254,
+    "count": 269,
     "visual": false
   }
 ]
