@@ -89,7 +89,7 @@ struct Look: Hashable {
         guard let need = item?.need else { return Goal(have: 0, need: 0) }
         if let days = need.days { return Goal(have: earned["days.\(days)"] != nil ? days : min(days, daily?.count ?? 0), need: days) }
         let xp = stats.reduce(0) { sum, s in
-            let counts = need.topic.map { $0 == s.key } ?? need.category.map { $0 == categories[s.key] } ?? true
+            let counts = need.topic.map { $0 == s.key } ?? need.category.map { $0 == categories[s.key] || $0 == "Business" && s.key == "logos" /* its category until Logos became one */ } ?? true
             return counts ? sum + s.value.xp : sum
         }
         return Goal(have: min(xp, need.xp ?? 0), need: need.xp ?? 0)

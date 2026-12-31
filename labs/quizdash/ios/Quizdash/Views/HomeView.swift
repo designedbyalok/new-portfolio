@@ -22,6 +22,7 @@ struct RouteView: View {
         case .account: AccountView()
         case .profile: ProfilePage()
         case .settings: SettingsPage()
+        case .credits: CreditsPage()
         #if !APPCLIP
         case .subject(let id): SubjectPage(id: id)
         case .course(let id): CoursePage(id: id)

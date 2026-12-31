@@ -318,7 +318,6 @@ html:not(.e2e):has(.trail) #root{padding-block:0}
 .friendsHead{display:flex;align-items:center;justify-content:space-between;min-height:48px;margin-bottom:0} .friends main>.friendsHead h1{margin:0;font-size:40px;line-height:1;font-weight:850;letter-spacing:-.05em} .friendsHead .round{width:48px;height:48px}
 .ways{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:4px} .friends .ways .catTile,.friends .ways .catTile:first-child{grid-column:auto;height:106px;--round:26px} .ways .catTile b{left:14px;top:12px;font-size:17px;white-space:nowrap} .friends .ways .catTile>span,.friends .ways .catTile:first-child>span{width:84px;height:84px;right:-8px;bottom:-16px} .ways .catTile[data-badge]::after{top:auto;right:auto;left:12px;bottom:12px}
 @media(min-width:700px){.friends main>.friendsHead h1{font-size:52px}.friends .ways .catTile,.friends .ways .catTile:first-child{height:132px}.ways .catTile b{font-size:20px}.friends .ways .catTile>span,.friends .ways .catTile:first-child>span{width:112px;height:112px}}
-.credit{margin:20px 4px 0;font-size:13px;line-height:1.45;color:var(--muted)} .credit a{color:inherit}
 /* Thumbnail cards: iOS corners of --round. Safari has no corner-shape, so there the same curve is cut out. */
 :is(.cover,.catTile){border-radius:calc(var(--round)*var(--smooth));corner-shape:var(--corner)}
 @supports (not (corner-shape:superellipse(1.44))) and (clip-path:shape(from 0 0,line to 1px 1px)){

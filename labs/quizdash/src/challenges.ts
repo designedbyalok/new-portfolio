@@ -6,6 +6,7 @@ import { tidy } from '../public/looks.js'
 import { clockOf, questionHash, seenHashes, visible, readPick, isCorrect, points, faster, CLASSIC, ALL_KINDS, type Dealt, type Pick } from './questions'
 import { difficultyChoice } from './difficulty'
 import type { Bank } from './question-bank'
+import { HIDDEN, isLogoPicture, platformOf, showsTopic, type Platform } from './logo-pictures'
 import type { Rankings } from './rankings'
 import { Friends, blockedSQL } from './friends'
 import type { Seal, Unseal } from './ids'
@@ -68,7 +69,11 @@ export class Challenges {
     }
   }
 
-  async create(device: string, body: any) {
+  private allow(platform: Platform, topic: string) {
+    if (!showsTopic(platform, topic)) throw new ChallengeError(403, 'unavailable', HIDDEN)
+  }
+
+  async create(device: string, body: any, platform: Platform = 'web') {
     const { mode, size } = body ?? {}
     // A unit or course from Learn, instead of a match topic. Only for friends: nobody is waiting on one.
     const lesson = findLesson(body?.learn), topic = lesson ? topicOf(lesson.id) : body?.topic
@@ -77,6 +82,7 @@ export class Challenges {
       body?.learn !== undefined || !['friend', 'open'].includes(mode) || !SIZES.includes(size) || typeof topic !== 'string' ||
       !(topic === 'mixed' || await this.fromBank(bank => bank.has(topic))))
       throw new ChallengeError(400, 'invalid', 'Choose a topic and match length.')
+    this.allow(platform, topic)
     const now = this.now()
     const made = await this.db.first<{ n: number }>(
       'SELECT COUNT(*) AS n FROM attempts WHERE device = ? AND seat = 0 AND started_at > ?', device, now - 86400000)
@@ -126,8 +132,9 @@ export class Challenges {
     return rows.flatMap(r => (JSON.parse(r.deck) as Entry[]).map(questionHash))
   }
 
-  async join(device: string, id: string, body: any) {
+  async join(device: string, id: string, body: any, platform: Platform = 'web') {
     const { challenge, attempts, invite } = await this.load(id)
+    this.allow(platform, challenge.topic)
     const mine = attempts.find(a => a.device === device)
     if (mine) return { id, seat: mine.seat }
     if (challenge.expires_at <= this.now()) throw new ChallengeError(410, 'expired', 'This challenge has expired.')
@@ -150,8 +157,9 @@ export class Challenges {
   }
 
   /** The current question, or the next one. A question whose time ran out is recorded as unanswered. */
-  async next(device: string, id: string, country?: string | null): Promise<any> {
+  async next(device: string, id: string, country?: string | null, platform: Platform = 'web'): Promise<any> {
     const { challenge, attempt } = await this.mine(device, id)
+    this.allow(platform, challenge.topic)
     const questions: Entry[] = JSON.parse(challenge.deck)
     const picks: Pick[] = JSON.parse(attempt.picks)
     let turn = attempt.turn
@@ -170,7 +178,7 @@ export class Challenges {
       return { done: true, turn, size: challenge.size }
     }
     // Another tab asked at the same moment; its clock is the one that counts.
-    if (!await this.save(attempt, turn, picks, now, null)) return this.next(device, id, country)
+    if (!await this.save(attempt, turn, picks, now, null)) return this.next(device, id, country, platform)
     return { done: false, turn, size: challenge.size, left: clockOf(questions[turn]), question: visible(questions[turn]) }
   }
 
@@ -238,9 +246,11 @@ export class Challenges {
     } catch (error) { console.error('Challenge ranking:', error) }
   }
 
-  async summary(device: string, id: string) {
+  async summary(device: string, id: string, platform: Platform = 'web') {
     const { challenge, attempts, invite } = await this.load(id)
     const summary = this.describe(device, challenge, attempts, true, invite)
+    // Played on a platform that shows logos and looked back at on one that doesn't.
+    for (const round of summary.rounds ?? []) if (isLogoPicture(round.image) && !showsTopic(platform, round.topic)) round.image = undefined
     if (this.ids) for (const p of summary.players)
       if (p.seat !== summary.you) p.pid = await this.ids.seal(attempts.find(a => a.seat === p.seat)!.device)
     return summary
@@ -348,18 +358,18 @@ export async function route(req: Request, path: string, device: string, challeng
     Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } })
   try {
     const body = req.method === 'POST' ? await readBody(req) : undefined
-    const [, , , id, action] = path.split('/')
+    const [, , , id, action] = path.split('/'), platform = platformOf(req)
     if (!id) {
       if (req.method === 'GET') return json(await challenges.list(device))
-      if (req.method === 'POST') return json(await challenges.create(device, body))
+      if (req.method === 'POST') return json(await challenges.create(device, body, platform))
     } else if (!action && req.method === 'GET') {
-      return json(await challenges.summary(device, id))
+      return json(await challenges.summary(device, id, platform))
     } else if (req.method === 'POST' && action === 'join') {
-      return json(await challenges.join(device, id, body))
+      return json(await challenges.join(device, id, body, platform))
     } else if (req.method === 'POST' && action === 'decline') {
       return json(await challenges.decline(device, id))
     } else if (req.method === 'POST' && action === 'next') {
-      return json(await challenges.next(device, id, country))
+      return json(await challenges.next(device, id, country, platform))
     } else if (req.method === 'POST' && action === 'answer') {
       return json(await challenges.answer(device, id, body, country))
     }

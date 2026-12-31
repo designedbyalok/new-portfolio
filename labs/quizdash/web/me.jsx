@@ -180,9 +180,8 @@ export function Settings({profile,user,social,look}) {
     <div className="setGroup">
       <Row action="rules" glyph="CircleHelp" c="#7a3be8" name="How to play" aria-haspopup="dialog"/>
       <Row href="/privacy/" glyph="Lock" c="#5d6472" name="Privacy policy"/>
+      <Row href="/credits/" glyph="Paintbrush" c="#e0457b" name="Credits"/>
     </div>
-    {/* Wording required by TMDB's terms. */}
-    <p className="credit">Film and show posters from <a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
   </main></div>
 }
 

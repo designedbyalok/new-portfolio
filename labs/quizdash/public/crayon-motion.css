@@ -431,6 +431,44 @@
 .live.live .crayon .k-lifestyle-tpforea{animation:cr-lifestyle-tpforea 5.6s steps(9) infinite}
 .live.live .crayon .k-lifestyle-tpforeb{animation:cr-lifestyle-tpforeb 5.6s steps(9) infinite}
 .live.live .crayon .k-lifestyle-tpsway{animation:cr-lifestyle-tpsway 5.6s steps(3) infinite}
+.crayon :is(.k-logos-badge){transform-box:view-box}
+.live.live .crayon .k-logos-jig{animation:cr-logos-jig .4s steps(2) 5 alternate}
+.live.live .crayon .k-logos-badge{animation:cr-logos-badge 2.4s steps(10) infinite}
+.crayon .k-logos-typing{stroke-dashoffset:0}
+.live.live .crayon .k-logos-typing{animation:cr-logos-typing 3s steps(12) infinite}
+.live.live .crayon .k-logos-settle{animation:cr-logos-settle 3s steps(12) infinite}
+.live.live .crayon .k-logos-glowing{animation:cr-logos-glowing 2.4s steps(10) infinite}
+.live.live .crayon .k-logos-steamy{animation:cr-logos-steamy 2.4s steps(12) infinite}
+.live.live .crayon .k-logos-sweep{animation:cr-logos-sweep 3s steps(20) infinite}
+.live.live .crayon .k-logos-toss{animation:cr-logos-toss 3s steps(9) infinite}
+.live.live .crayon .k-logos-drip{animation:cr-logos-drip 3s steps(12) infinite}
+.live.live .crayon .k-logos-beam{animation:cr-logos-beam 2.4s steps(1) infinite}
+.live.live .crayon .k-logos-gleam{animation:cr-logos-gleam 2.4s steps(8) infinite}
+.live.live .crayon .k-logos-dangle{animation:cr-logos-dangle 2.8s steps(6) infinite}
+.live.live .crayon .k-logos-push{animation:cr-logos-push 2.4s steps(5) infinite}
+.live.live .crayon .k-logos-shutter{animation:cr-logos-shutter 4s steps(12) infinite}
+.live.live .crayon .k-logos-scan{animation:cr-logos-scan 3s steps(24) infinite}
+.live.live .crayon .k-logos-micro{animation:cr-logos-micro 2.4s steps(6) infinite}
+.live.live .crayon .k-logos-climb{animation:cr-logos-climb 4s steps(12) infinite}
+.live.live .crayon .k-logos-drift{animation:cr-logos-drift 4s steps(16) infinite}
+@keyframes cr-logos-jig{from{transform:none}to{transform:rotate(5deg)}}
+@keyframes cr-logos-badge{0%,40%,100%{transform:none}12%{transform:scale(1.5)}24%{transform:scale(.9)}}
+@keyframes cr-logos-typing{0%,55%,100%{stroke-dashoffset:0}60%{stroke-dashoffset:100}90%{stroke-dashoffset:0}}
+@keyframes cr-logos-settle{0%,45%,100%{transform:none}15%{transform:translateY(-7px)}30%{transform:translateY(1px)}}
+@keyframes cr-logos-glowing{0%,100%{transform:none}50%{transform:scale(1.35)}}
+@keyframes cr-logos-steamy{0%,100%{transform:none}50%{transform:translateY(-4px) scaleX(.85)}}
+@keyframes cr-logos-sweep{0%{transform:none}55%,100%{transform:translateX(150px)}}
+@keyframes cr-logos-toss{0%,50%,100%{transform:none}12%{transform:translateY(-16px) scaleX(.2)}25%{transform:translateY(-24px)}38%{transform:translateY(-12px) scaleX(.2)}}
+@keyframes cr-logos-drip{0%,100%{transform:none}55%,70%{transform:scaleY(1.35)}}
+@keyframes cr-logos-beam{0%,30%,60%,100%{transform:none}15%,45%{transform:scale(1.55)}}
+@keyframes cr-logos-gleam{0%,60%,100%{transform:none}30%{transform:scale(1.1)}}
+@keyframes cr-logos-dangle{0%,100%{transform:none}25%{transform:rotate(9deg)}75%{transform:rotate(-7deg)}}
+@keyframes cr-logos-push{0%,25%,100%{transform:none}12%{transform:translateY(1.500px) scale(.84)}}
+@keyframes cr-logos-shutter{0%,70%,100%{transform:none}35%,45%{transform:translateY(-9px)}}
+@keyframes cr-logos-scan{0%{transform:none}80%,100%{transform:translateY(78px)}}
+@keyframes cr-logos-micro{0%,60%,100%{transform:none}20%{transform:rotate(4deg)}40%{transform:rotate(-4deg)}}
+@keyframes cr-logos-climb{0%,100%{transform:none}50%{transform:translate(4px,-6px) rotate(-3deg)}}
+@keyframes cr-logos-drift{0%,100%{transform:none}50%{transform:translateX(-9px)}}
 .crayon .k-moviescollections-shout{opacity:0}
 .crayon .k-moviescollections-bob,.crayon .k-moviescollections-floata,.crayon .k-moviescollections-floatb,.crayon .k-moviescollections-floatc,.crayon .k-moviescollections-glow,.crayon .k-moviescollections-shout{transform-box:fill-box;transform-origin:center}
 .live.live .crayon .k-moviescollections-blast{animation:cr-moviescollections-blast 1.6s steps(3) infinite}

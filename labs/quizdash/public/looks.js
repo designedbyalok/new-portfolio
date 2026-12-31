@@ -158,7 +158,8 @@ export function progressTo(item,{stats={},earned={},daily}={},categoryOf) {
   }
   let have = 0
   for(const [topic,{xp=0}] of Object.entries(stats))
-    if(need.topic?topic===need.topic:!need.category||categoryOf(topic)===need.category) have += xp
+    // Logos was a Business topic until it became a category. Its XP still counts there, so nobody loses a title.
+    if(need.topic?topic===need.topic:!need.category||categoryOf(topic)===need.category||need.category==='Business'&&topic==='logos') have += xp
   return {have:Math.min(have,need.xp),need:need.xp,done:have>=need.xp}
 }
 /** Every earned item that isn't free, as 'head.3' and so on. */

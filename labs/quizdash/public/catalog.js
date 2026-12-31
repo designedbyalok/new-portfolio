@@ -438,6 +438,23 @@ export const catalog = [
     "visual": false
   },
   {
+    "id": "app-logos",
+    "title": "App logos",
+    "category": "Logos",
+    "color": "#7a5cf0",
+    "cover": "art/logos.webp",
+    "keywords": [
+      "logo",
+      "logos",
+      "brand",
+      "picture quiz",
+      "app",
+      "logos"
+    ],
+    "count": 512,
+    "visual": true
+  },
+  {
     "id": "apple-mac",
     "title": "Apple and the Mac",
     "category": "Tech",
@@ -555,6 +572,24 @@ export const catalog = [
     ],
     "count": 251,
     "visual": false
+  },
+  {
+    "id": "bank-logos",
+    "title": "Bank and money logos",
+    "category": "Logos",
+    "color": "#08803f",
+    "cover": "art/logos.webp",
+    "keywords": [
+      "logo",
+      "logos",
+      "brand",
+      "picture quiz",
+      "bank",
+      "money",
+      "logos"
+    ],
+    "count": 137,
+    "visual": true
   },
   {
     "id": "baseball",
@@ -832,6 +867,24 @@ export const catalog = [
     "visual": false
   },
   {
+    "id": "car-logos",
+    "title": "Car and bike logos",
+    "category": "Logos",
+    "color": "#4aa8f0",
+    "cover": "art/logos.webp",
+    "keywords": [
+      "logo",
+      "logos",
+      "brand",
+      "picture quiz",
+      "car",
+      "bike",
+      "logos"
+    ],
+    "count": 119,
+    "visual": true
+  },
+  {
     "id": "cars",
     "title": "Cars",
     "category": "Lifestyle",
@@ -973,6 +1026,24 @@ export const catalog = [
     ],
     "count": 284,
     "visual": false
+  },
+  {
+    "id": "code-logos",
+    "title": "Code and developer logos",
+    "category": "Logos",
+    "color": "#4b3fe0",
+    "cover": "art/logos.webp",
+    "keywords": [
+      "logo",
+      "logos",
+      "brand",
+      "picture quiz",
+      "code",
+      "developer",
+      "logos"
+    ],
+    "count": 536,
+    "visual": true
   },
   {
     "id": "comics",
@@ -1272,6 +1343,24 @@ export const catalog = [
     "visual": false
   },
   {
+    "id": "brand-logos",
+    "title": "Everyday brand logos",
+    "category": "Logos",
+    "color": "#b9dd3f",
+    "cover": "art/logos.webp",
+    "keywords": [
+      "logo",
+      "logos",
+      "brand",
+      "picture quiz",
+      "everyday",
+      "brand",
+      "logos"
+    ],
+    "count": 217,
+    "visual": true
+  },
+  {
     "id": "explorers-kings",
     "title": "Explorers and rulers",
     "category": "World",
@@ -1306,6 +1395,24 @@ export const catalog = [
     "visual": false
   },
   {
+    "id": "fashion-logos",
+    "title": "Fashion and sport logos",
+    "category": "Logos",
+    "color": "#ff7fb0",
+    "cover": "art/logos.webp",
+    "keywords": [
+      "logo",
+      "logos",
+      "brand",
+      "picture quiz",
+      "fashion",
+      "sport",
+      "logos"
+    ],
+    "count": 254,
+    "visual": true
+  },
+  {
     "id": "hockey",
     "title": "Field hockey",
     "category": "Sports",
@@ -1338,6 +1445,24 @@ export const catalog = [
     ],
     "count": 357,
     "visual": false
+  },
+  {
+    "id": "food-logos",
+    "title": "Food and drink logos",
+    "category": "Logos",
+    "color": "#e8432f",
+    "cover": "art/logos.webp",
+    "keywords": [
+      "logo",
+      "logos",
+      "brand",
+      "picture quiz",
+      "food",
+      "drink",
+      "logos"
+    ],
+    "count": 133,
+    "visual": true
   },
   {
     "id": "football-legends",
@@ -1435,6 +1560,23 @@ export const catalog = [
     ],
     "count": 390,
     "visual": false
+  },
+  {
+    "id": "game-logos",
+    "title": "Gaming logos",
+    "category": "Logos",
+    "color": "#ff7a59",
+    "cover": "art/logos.webp",
+    "keywords": [
+      "logo",
+      "logos",
+      "brand",
+      "picture quiz",
+      "gaming",
+      "logos"
+    ],
+    "count": 103,
+    "visual": true
   },
   {
     "id": "general-knowledge",
@@ -1700,6 +1842,24 @@ export const catalog = [
     "cover": "art/indian-books.webp",
     "count": 205,
     "visual": false
+  },
+  {
+    "id": "indian-logos",
+    "title": "Indian brand logos",
+    "category": "Logos",
+    "color": "#ff8f1f",
+    "cover": "art/logos.webp",
+    "keywords": [
+      "logo",
+      "logos",
+      "brand",
+      "picture quiz",
+      "indian",
+      "brand",
+      "logos"
+    ],
+    "count": 114,
+    "visual": true
   },
   {
     "id": "indian-celebrities",
@@ -2284,7 +2444,7 @@ export const catalog = [
   {
     "id": "logos",
     "title": "Logos",
-    "category": "Business",
+    "category": "Logos",
     "color": "#f08a3c",
     "cover": "art/logos.webp",
     "keywords": [
@@ -3207,6 +3367,23 @@ export const catalog = [
     "visual": false
   },
   {
+    "id": "shop-logos",
+    "title": "Shop logos",
+    "category": "Logos",
+    "color": "#1fc8b4",
+    "cover": "art/logos.webp",
+    "keywords": [
+      "logo",
+      "logos",
+      "brand",
+      "picture quiz",
+      "shop",
+      "logos"
+    ],
+    "count": 235,
+    "visual": true
+  },
+  {
     "id": "shrinking",
     "title": "Shrinking",
     "category": "TV shows",
@@ -3525,6 +3702,24 @@ export const catalog = [
     "visual": false
   },
   {
+    "id": "tech-logos",
+    "title": "Tech company logos",
+    "category": "Logos",
+    "color": "#9ccdf0",
+    "cover": "art/logos.webp",
+    "keywords": [
+      "logo",
+      "logos",
+      "brand",
+      "picture quiz",
+      "tech",
+      "company",
+      "logos"
+    ],
+    "count": 205,
+    "visual": true
+  },
+  {
     "id": "tennis",
     "title": "Tennis",
     "category": "Sports",
@@ -3654,6 +3849,23 @@ export const catalog = [
     "visual": false
   },
   {
+    "id": "travel-logos",
+    "title": "Travel logos",
+    "category": "Logos",
+    "color": "#1f6bff",
+    "cover": "art/logos.webp",
+    "keywords": [
+      "logo",
+      "logos",
+      "brand",
+      "picture quiz",
+      "travel",
+      "logos"
+    ],
+    "count": 149,
+    "visual": true
+  },
+  {
     "id": "tv-rewind",
     "title": "TV rewind",
     "category": "TV shows",
@@ -3667,6 +3879,24 @@ export const catalog = [
     ],
     "count": 3314,
     "visual": false
+  },
+  {
+    "id": "media-logos",
+    "title": "TV, music and news logos",
+    "category": "Logos",
+    "color": "#8f2b74",
+    "cover": "art/logos.webp",
+    "keywords": [
+      "logo",
+      "logos",
+      "brand",
+      "picture quiz",
+      "tv",
+      "music",
+      "news"
+    ],
+    "count": 121,
+    "visual": true
   },
   {
     "id": "usa",

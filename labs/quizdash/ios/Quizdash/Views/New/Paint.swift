@@ -50,6 +50,7 @@ struct Paint: Hashable {
         "Comedy": ["#ff6f4f", "#3d0c00", "#ffe0d6", "#ffd23f", "#5e1500"],
         "Arts": ["#f3b4d0", "#46102b", "#5cb8ff", "#ff5d49", "#46102b"],
         "Lifestyle": ["#45b8f5", "#00263d", "#d8f2ff", "#ffd23f", "#003e63"],
+        "Logos": ["#e0457b", "#fff", "#ffd0df", "#ffd23f", "#5a0a2b"],
         "Daily": ["#ffb81f", "#3b2200", "#fff3cf", "#ffdf7a", "#7a4300"],
         "Mixed": ["#7a3be8", "#fff", "#d8c4ff", "#ffd23f", "#33107a"],
         "Challenges": ["#0f8f9c", "#fff", "#c9f5f7", "#ffd23f", "#04474f"],

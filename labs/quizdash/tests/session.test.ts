@@ -1,3 +1,4 @@
+import {showsTopic} from '../src/logo-pictures'
 import {bank} from './bank'
 import { expect, test } from 'bun:test'
 import { issue, verify, authorize, limiter, deviceSockets } from '../src/session'
@@ -90,7 +91,7 @@ test('app catalog has no answers and a content-based version', async()=>{
   const a = appCatalog(packs), b = appCatalog(await library())
   expect(a.version).toBe(b.version)
   expect(a.protocol).toBe(PROTOCOL)
-  expect(a.quizzes.map(q=>q.id)).toEqual(packs.map(p=>p.id))
+  expect(a.quizzes.map(q=>q.id)).toEqual(packs.filter(p=>showsTopic('ios',p.id)).map(p=>p.id))
   expect(JSON.stringify(a)).not.toContain('"questions"')
   for (const q of a.quizzes) expect(q.count).toBeGreaterThanOrEqual(20)
   const file = await Bun.file(import.meta.dir+'/../public/content/v1/catalog.json').json()

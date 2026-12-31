@@ -422,10 +422,8 @@ struct SettingsPage: View {
                 group {
                     row("questionmark.circle.fill", "#7a3be8", "How to play") { rules = true }
                     Link(destination: Config.publicSite.appending(path: "privacy/")) { line("lock.fill", "#5d6472", "Privacy policy", value: nil, symbol: "arrow.up.right") }
+                    row("heart.fill", "#e0457b", "Credits") { router.go(.credits) }
                 }
-                // Wording required by TMDB's terms.
-                Text("Film and show posters from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.")
-                    .font(.footnote).foregroundStyle(.secondary).padding(.top, 16)
             }
             .padding(.horizontal, Theme.gutter).padding(.bottom, 30)
             .frame(maxWidth: 620).frame(maxWidth: .infinity)
@@ -536,5 +534,41 @@ private struct RulesSheet: View {
                 Text(text).font(.subheadline).foregroundStyle(.secondary)
             }
         }
+    }
+}
+
+/// Where the posters and logos come from. The full list of logo pictures is on the website.
+struct CreditsPage: View {
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 8) {
+                BigTitle("Credits")
+                // Wording required by TMDB's terms.
+                section("Films and shows", "Film and show posters from [TMDB](https://www.themoviedb.org/). This product uses the TMDB API but is not endorsed or certified by TMDB.")
+                // Draft wording, for a lawyer to settle.
+                section("Logos", "Logos and brand names belong to their owners. They appear in Quizdash only as quiz questions. Quizdash is not connected with or endorsed by these brands.\n\nTo ask for a logo to be removed, write to [designedbyalok@gmail.com](mailto:designedbyalok@gmail.com).")
+                Link(destination: Config.publicSite.appending(path: "credits/")) {
+                    HStack {
+                        Text("Logo pictures and licences").font(.system(size: 17, weight: .semibold))
+                        Spacer(minLength: 8)
+                        Image(systemName: "arrow.up.right").font(.footnote.weight(.bold)).foregroundStyle(.secondary)
+                    }
+                    .foregroundStyle(Color.primary)
+                    .padding(.horizontal, 16).frame(minHeight: 58)
+                    .background(Theme.fill, in: .card(24)).contentShape(.card(24))
+                }
+                .padding(.top, 12)
+            }
+            .padding(.horizontal, Theme.gutter).padding(.bottom, 30)
+            .frame(maxWidth: 620).frame(maxWidth: .infinity)
+        }
+        .scrollIndicators(.hidden)
+        .smallTitle("Credits")
+        .background(Theme.background.ignoresSafeArea())
+    }
+
+    @ViewBuilder private func section(_ name: LocalizedStringKey, _ text: LocalizedStringKey) -> some View {
+        Text(name).font(.system(size: 20, weight: .heavy)).tracking(-0.5).padding(.top, 18).accessibilityAddTraits(.isHeader)
+        Text(text).font(.body).foregroundStyle(.secondary)
     }
 }

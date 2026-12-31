@@ -18,7 +18,7 @@ export const overall = profile => level(Object.values(profile.stats).reduce((n,s
 const categoryURL = name => '/?category='+encodeURIComponent(name)
 const groups = grouped(topics)
 // The order on the Topics page, so neighbours never share a colour. A new category goes to the end.
-const order = ['World','Movies','Sports','Music','India','Science','TV shows','Gaming','Food','Tech','Arts','Politics','Comedy','Business','Lifestyle']
+const order = ['World','Movies','Sports','Music','India','Science','TV shows','Gaming','Food','Tech','Arts','Politics','Comedy','Business','Lifestyle','Logos']
 export const families = [...order.filter(n=>groups.some(g=>g.title===n)),...groups.map(g=>g.title).filter(n=>!order.includes(n))]
 const xpOf = (profile,id) => profile.stats[id]?.xp??0
 
