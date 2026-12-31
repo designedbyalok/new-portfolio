@@ -2,6 +2,7 @@ import { clockOf, questionId, questionHash, seenHashes, visible as shown, readPi
 import { answersOf, type Answer } from './question-stats'
 import { difficultyChoice, type Difficulty, type DifficultyChoice } from './difficulty'
 import type { Bank } from './question-bank'
+import { HIDDEN, showsTopic, type Platform } from './logo-pictures'
 import { Recall } from './recall'
 import { characters, pack, recolor, tidy, unpack } from '../public/looks.js'
 import { reactions } from '../public/reactions.js'
@@ -15,6 +16,8 @@ export interface Client {
   device?: string
   /** Two letters, from the connection. */
   country?: string
+  /** Website or app, from the connection. */
+  platform?: Platform
   /** How other clients refer to this player, see src/ids.ts. */
   pid?: string
   /** Players they should not meet: blocked by either side. */
@@ -295,6 +298,7 @@ export class Arena {
       }
       if (msg.action === 'join') {
         const room = this.rooms.get(msg.code)
+        if (room && !showsTopic(client.platform ?? 'web', room.topic)) return fail('unavailable', HIDDEN)
         if (room?.mode === 'party') {
           if (version < 5) return fail('update', 'This is a party. Update Quizdash to join it.')
           if (client.device && room.removed?.has(client.device)) return fail('removed', 'The host removed you from this party.')
@@ -329,6 +333,7 @@ export class Arena {
           fail('busy', 'Questions are not loading right now. Please try again.')
         }))
       }
+      if (known && !showsTopic(client.platform ?? 'web', topic)) return fail('unavailable', HIDDEN)
       const difficulty = difficultyChoice(msg.difficulty)
       if (!['random','private','bot','party','solo'].includes(mode) || ![5,7,10].includes(size) || !known) return fail('invalid', 'Choose a topic and match length.')
       if (mode === 'random') {

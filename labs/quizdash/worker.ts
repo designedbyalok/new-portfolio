@@ -11,6 +11,7 @@ import { Accounts, routeAccounts } from './src/accounts'
 import { verify } from './src/session'
 import { QuestionBank } from './src/question-bank'
 import { Recall } from './src/recall'
+import { platformOf } from './src/logo-pictures'
 import { Rankings, routeRankings, placesResponse, type Place } from './src/rankings'
 import { DailyQuiz, routeDaily } from './src/daily-quiz'
 import { Friends, routeFriends } from './src/friends'
@@ -148,6 +149,7 @@ export class QuizArena extends DurableObject<Env> {
     const client: Client = {
       device,
       country: req.headers.get(COUNTRY_HEADER) || undefined,
+      platform: platformOf(req),
       pid: req.headers.get(PID_HEADER) ?? undefined,
       barred: req.headers.get(BARRED_HEADER)?.split(','),
       send: msg => { if (socket.readyState === 1) socket.send(JSON.stringify(msg)) },

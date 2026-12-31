@@ -24,8 +24,11 @@ struct TileArt<Otherwise: View>: View {
         }
     }
 }
-/// The illustration with this name.
-func tileImage(_ name: String) -> UIImage? { Bundled.image(named: name == "mixed" ? "tile-ui-mixed.webp" : "tile-\(name).webp") }
+/// The illustration with this name. The picture logo topics share their category's until each is drawn.
+func tileImage(_ name: String) -> UIImage? {
+    Bundled.image(named: name == "mixed" ? "tile-ui-mixed.webp" : "tile-\(name).webp")
+        ?? (name.hasSuffix("-logos") ? Bundled.image(named: "tile-category-logos.webp") : nil)
+}
 /// The poster of a topic that is one show, film or person.
 func posterImage(_ topic: String) -> UIImage? { Bundled.image(named: "poster-\(topic).jpg") ?? Bundled.image(named: "mix-\(topic).jpg") }
 extension TileArt where Otherwise == EmptyView {
@@ -70,7 +73,7 @@ struct ColourTile: View {
 }
 
 /// The order on Topics, so neighbours never share a colour. A new category goes to the end.
-private let categoryOrder = ["World", "Movies", "Sports", "Music", "India", "Science", "TV shows", "Gaming", "Food", "Tech", "Arts", "Politics", "Comedy", "Business", "Lifestyle"]
+private let categoryOrder = ["World", "Movies", "Sports", "Music", "India", "Science", "TV shows", "Gaming", "Food", "Tech", "Arts", "Politics", "Comedy", "Business", "Lifestyle", "Logos"]
 
 extension TopicGroup {
     /// Every category in the order Topics shows them.

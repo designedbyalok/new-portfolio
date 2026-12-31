@@ -4,8 +4,9 @@ import {familyOf} from '../web/ui'
 import {Action} from '../web/ui'
 import {createElement as el} from 'react'
 import {renderToStaticMarkup,renderToString} from 'react-dom/server'
-import {mkdir,writeFile} from 'node:fs/promises'
+import {mkdir,readdir,rm,writeFile} from 'node:fs/promises'
 import {packs} from '../src/packs'
+import {isLogoTopic} from '../src/logo-pictures'
 import {asset,esc} from '../public/lobby.js'
 import type {Pack} from './library'
 import credits from '../content/published-covers.json'
@@ -149,6 +150,8 @@ await writeFile(dir+'/index.html',`${documentHead(gameTitle,description,origin+'
   <script src="/splash.js"></script>
 </body>
 </html>`)
+// A logo topic that was switched off or taken out must not leave its page behind.
+for(const id of await readdir(dir+'/quiz'))if(isLogoTopic(id)&&!topics.includes(id))await rm(dir+'/quiz/'+id+'/index.html',{force:true})
 await writeFile(dir+'/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${['/',...topics.map(path)].map(route=>`  <url><loc>${origin}${route}</loc></url>`).join('\n')}

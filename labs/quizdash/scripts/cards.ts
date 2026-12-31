@@ -69,7 +69,8 @@ h1{font-weight:850;letter-spacing:-.055em;line-height:.98;margin-top:10px;text-w
 .title{position:absolute;left:50%;top:84px;translate:-50% 0;display:grid;justify-items:center;gap:10px;background:#15141a;padding:24px 44px 26px;border-radius:38px;rotate:-2deg}.title .word{font-size:92px}.title small{font-size:29px;font-weight:650;letter-spacing:-.02em;color:#ffd23f}`
 
 const cache=join(homedir(),'Library/Caches/ms-playwright'),glob=new Bun.Glob('chromium_headless_shell-*/*/*headless*shell')
-const browser=(await Array.fromAsync(glob.scan({cwd:cache,absolute:true}))).sort().at(-1)
+// CHROMIUM names another headless Chromium when Playwright's is not installed.
+const browser=process.env.CHROMIUM??(await Array.fromAsync(glob.scan({cwd:cache,absolute:true}))).sort().at(-1)
 if(!browser)throw new Error('No headless Chromium in '+cache)
 const only=process.argv.slice(2),all=['game',...topics].filter(id=>!only.length||only.includes(id))
 async function sheet(ids:string[],n:number) {

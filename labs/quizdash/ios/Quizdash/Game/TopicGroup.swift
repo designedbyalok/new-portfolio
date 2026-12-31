@@ -31,7 +31,8 @@ struct TopicGroup: Identifiable, Hashable {
         "Food": "indian-food",
         "Comedy": "indian-comedians",
         "Arts": "comics",
-        "Lifestyle": "cars"
+        "Lifestyle": "cars",
+        "Logos": "logos"
     ]
     var color: String { quizzes.first { $0.id == Self.tones[title] }?.color ?? quizzes.first?.color ?? "#ffb530" }
 
@@ -46,7 +47,8 @@ struct TopicGroup: Identifiable, Hashable {
         ("Politics", "Leaders and how countries are run", ["world-politics"]),
         ("Science", "Space, nature and how things work", ["science", "nature"]),
         ("Tech", "Phones, gadgets, code and who invented what", ["gadgets", "inventions"]),
-        ("Business", "Brands, founders, logos and slogans", ["brands", "companies-ceos"]),
+        ("Business", "Brands, founders, money and slogans", ["brands", "companies-ceos"]),
+        ("Logos", "Cars, apps, food, fashion and more: name the brand", ["logos", "indian-logos", "car-logos"]),
         ("Food", "Street food, sweets and world kitchens", ["indian-food", "world-food"]),
         ("Comedy", "Stand-up and the people on stage", []),
         ("Arts", "Books, words, cameras and drawn worlds", []),

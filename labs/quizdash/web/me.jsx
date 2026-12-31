@@ -183,6 +183,8 @@ export function Settings({profile,user,social,look}) {
     </div>
     {/* Wording required by TMDB's terms. */}
     <p className="credit">Film and show posters from <a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    {/* Draft wording, for a lawyer to settle. It still needs an address for take-down requests. */}
+    <p className="credit">Logos and brand names belong to their owners. They appear in Quizdash only as quiz questions. Quizdash is not connected with or endorsed by these brands.</p>
   </main></div>
 }
 

@@ -14,6 +14,7 @@ import { Challenges, route } from './src/challenges'
 import {identity,identityRoute} from './src/identity'
 import { Accounts, routeAccounts } from './src/accounts'
 import { Recall } from './src/recall'
+import { platformOf } from './src/logo-pictures'
 import { verify } from './src/session'
 import { sqlite, sqliteTarget } from './src/sqlite'
 import { QuestionBank, setSpecialsForTesting } from './src/question-bank'
@@ -98,7 +99,7 @@ export function serve(port = Number(process.env.PORT || 3220), secret = process.
         if (!access.ok) return new Response(null, {status:access.status})
         if (!devices.open(access.device)) return new Response(null, {status:429})
         const social = access.device ? { pid: await ids.seal(access.device), barred: await Friends.barred(db, access.device) } : {}
-        if (srv.upgrade(req, {data:{send: () => {}, device:access.device, country:near.country ?? undefined, limit:limiter(), ...social}, headers:subprotocol(req)})) return
+        if (srv.upgrade(req, {data:{send: () => {}, device:access.device, country:near.country ?? undefined, platform:platformOf(req), limit:limiter(), ...social}, headers:subprotocol(req)})) return
         devices.close(access.device)
         return new Response('WebSocket required',{status:426})
       }

@@ -420,6 +420,9 @@ struct SettingsPage: View {
                 // Wording required by TMDB's terms.
                 Text("Film and show posters from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.")
                     .font(.footnote).foregroundStyle(.secondary).padding(.top, 16)
+                // Draft wording, for a lawyer to settle. It still needs an address for take-down requests.
+                Text("Logos and brand names belong to their owners. They appear in Quizdash only as quiz questions. Quizdash is not connected with or endorsed by these brands.")
+                    .font(.footnote).foregroundStyle(.secondary).padding(.top, 10)
             }
             .padding(.horizontal, Theme.gutter).padding(.bottom, 30)
             .frame(maxWidth: 620).frame(maxWidth: .infinity)
