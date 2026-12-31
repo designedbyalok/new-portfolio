@@ -130,7 +130,7 @@ struct TopicsHome: View {
     }
 
     private func card(_ group: TopicGroup) -> some View {
-        Button { FX.play(.open); router.go(.group(group)) } label: {
+        Button { FX.play(.group); router.go(.group(group)) } label: {
             ColourTile(title: group.title.titleCased, paint: .of(group.title), art: group.tile)
         }
         .buttonStyle(PressScale())
@@ -150,7 +150,7 @@ struct TopicRows: View {
         LazyVStack(spacing: 8) {
             ForEach(quizzes) { quiz in
                 let level = profile.level(quiz.id), played = level.number > 1 || level.progress > 0
-                Button { FX.play(.open); opened(quiz); router.go(.topic(quiz, size: 7, source: "row")) } label: {
+                Button { FX.play(FX.topic(quiz.id)); opened(quiz); router.go(.topic(quiz, size: 7, source: "row")) } label: {
                     HStack(spacing: 14) {
                         Paint.of(quiz).bg
                             .frame(width: 56, height: 56)

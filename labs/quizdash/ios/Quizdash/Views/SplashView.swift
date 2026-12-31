@@ -58,8 +58,11 @@ struct SplashView: View {
             // A frame for the picture to be put up before it moves.
             try? await Task.sleep(for: .milliseconds(40))
             up = true
+            FX.prepare()
             try? await Task.sleep(for: .seconds(0.42))
             dash = true
+            // Timed to Dash, then to the letters. Not if a link has already moved you on, or you tapped to skip.
+            if !Task.isCancelled && !lifted { FX.play(.launch) }
             try? await Task.sleep(for: .seconds(0.2))
             named = true
             try? await Task.sleep(for: .seconds(0.55))

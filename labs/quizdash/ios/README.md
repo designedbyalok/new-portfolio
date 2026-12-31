@@ -109,9 +109,9 @@ References from Mobbin: Apple Games (browse, category cards, game pages), Liven 
   - Three sound packs (Classic, Arcade, Soft) with previews.
   - A Randomize button.
 - The default Dash icon uses `../public/art/sunny.webp`. The alternate icons use `../brand/dash.png`. Run `node brand/icon.mjs` from the game root to export light, dark, tinted and alternate versions.
-- Sign in from the welcome screen or Profile. Google uses the system browser and returns to `quizdash://signin`. Email verification and password recovery use a six-digit code. Both platforms share the Google and verified email profile. Sign in with Apple remains a separate identity on iOS. The shared awards come from `brand/awards.json`. Classic audio includes three locally bundled ElevenLabs clips.
+- Sign in from the welcome screen or Profile. Google uses the system browser and returns to `quizdash://signin`. Email verification and password recovery use a six-digit code. Both platforms share the Google and verified email profile. Sign in with Apple remains a separate identity on iOS. The shared awards come from `brand/awards.json`. Classic audio includes locally bundled ElevenLabs clips for the match (start, right, wrong, win, award, the rival landing and both birds swinging) and for the way into each part of the app: launch, the four tabs, a category, a topic (five keys, one per topic), starting a game, the Daily Quiz, Learn, profile, awards, rankings, your streak, your bird and its wardrobe. The two face-off clips layer a recorded hit over a synthesized swoosh. Taps are recorded too; the small cues inside a match are still synthesized.
 
-- **Sound and haptics:** `FX.play(cue)` plays a synthesized stereo sound (`Game/SoundBoard.swift`) and a matching Core Haptics pattern (`Game/Haptics.swift`) together, with the same rhythm.
+- **Sound and haptics:** `FX.play(cue)` plays a recorded clip or a synthesized stereo sound (`Game/SoundBoard.swift`) and a matching Core Haptics pattern (`Game/Haptics.swift`) together, with the same rhythm.
   - Cues: opponent found, the versus bolt, a whoosh between questions, go, lock-in, opponent locked in, ticks that get stronger at 3-2-1, right, a score point, close, wrong, timeout, streaks, win, lose, draw and level up.
   - Sounds and haptics each have a switch in Customize. Sounds follow the Ring/Silent switch.
 

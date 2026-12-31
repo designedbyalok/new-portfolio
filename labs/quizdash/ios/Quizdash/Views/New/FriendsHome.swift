@@ -23,7 +23,7 @@ struct FriendsHome: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 BigTitle("Friends")
-                Button { FX.play(.open); router.go(.rankings("all")) } label: { TopPlayersCard(board: leaders, failed: leadersFailed) }
+                Button { FX.play(.rankings); router.go(.rankings("all")) } label: { TopPlayersCard(board: leaders, failed: leadersFailed) }
                     .buttonStyle(PressScale())
                 HStack(spacing: 12) {
                     way("Party", "Party") { game.start(.party, topic: "mixed", size: 7, difficulty: "climb") }

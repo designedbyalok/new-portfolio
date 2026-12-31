@@ -255,7 +255,7 @@ struct RankingsPage: View {
                 Spacer(minLength: 0)
             } else {
                 Button {
-                    FX.play(.tap)
+                    FX.play(daily ? .daily : .begin)
                     if daily { router.challenge = .daily } else { game.start(.random, topic: topic == "all" || byTopic ? "mixed" : topic, size: 7) }
                 } label: {
                     Text(daily ? "Play the Daily Quiz" : "Play to join").font(.headline).foregroundStyle(Color(uiColor: .systemBackground))
@@ -319,7 +319,7 @@ struct RankingsPage: View {
     // MARK: Data
 
     private func open(_ row: RankingRow) {
-        FX.play(.tap)
+        FX.play(row.you ? .profile : .tap)
         if row.you { router.go(.profile); return }
         #if !APPCLIP
         if let pid = row.pid { shown = Person(pid: pid, name: row.name, avatar: row.avatar) }

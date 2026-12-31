@@ -307,7 +307,7 @@ private struct ContinueCard: View {
     var body: some View {
         let level = Level(xp: xp)
         Button {
-            FX.play(.open)
+            FX.play(FX.topic(quiz.id))
             router.go(.topic(quiz, size: 7, source: "recent"))
         } label: {
             HStack(spacing: 14) {
@@ -342,7 +342,7 @@ struct TopicLink: View {
     var body: some View {
         let level = profile.level(quiz.id).number
         Button {
-            FX.play(.open)
+            FX.play(FX.topic(quiz.id))
             router.go(.topic(quiz, size: 7, source: source))
         } label: {
             VStack(alignment: .leading, spacing: 8) {

@@ -41,7 +41,7 @@ struct TopicPage: View {
                 .padding(.top, 22).padding(.bottom, 26)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("Level \(level.number), \(level.progress) of 100 XP")
-                Button { FX.play(.tap); game.start(.random, topic: quiz.id, size: size, difficulty: difficulty.rawValue) } label: {
+                Button { FX.play(.begin); game.start(.random, topic: quiz.id, size: size, difficulty: difficulty.rawValue) } label: {
                     VStack(spacing: 1) {
                         Text("Play").font(.system(size: 22, weight: .heavy))
                         Text("\(size) questions · \(difficulty.title)").font(.subheadline.weight(.semibold)).opacity(0.7)
@@ -53,7 +53,7 @@ struct TopicPage: View {
                 }
                 .buttonStyle(PressScale())
                 HStack(spacing: 10) {
-                    Button { FX.play(.tap); game.startSolo(topic: quiz.id, size: size) } label: {
+                    Button { FX.play(.begin); game.startSolo(topic: quiz.id, size: size) } label: {
                         Label("Solo", systemImage: "person")
                             .font(.system(size: 17, weight: .bold))
                             .frame(maxWidth: .infinity, minHeight: 52)
@@ -110,7 +110,7 @@ private struct LearnRow: View {
 
     var body: some View {
         if let (route, note) = target {
-            Button { FX.play(.open); router.go(route) } label: {
+            Button { FX.play(.course); router.go(route) } label: {
                 HStack(spacing: 14) {
                     Image(systemName: "graduationcap").font(.system(size: 20, weight: .semibold)).accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 1) {

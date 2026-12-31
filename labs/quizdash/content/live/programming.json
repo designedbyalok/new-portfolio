@@ -4267,6 +4267,50 @@
       "prompt": "A null value and an empty string mean exactly the same thing in most databases.",
       "answer": false,
       "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "C# and the .NET platform both come from which company?",
+      "options": [
+        "Microsoft",
+        "Apple",
+        "Google",
+        "Oracle"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "What do you get in Python if you add the lists [1, 2] + [3]?",
+      "options": [
+        "[1, 2, 3]",
+        "[1, 5]",
+        "[4, 5]",
+        "6"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which programming language is named after a Frenchman who built an early calculating machine?",
+      "options": [
+        "Pascal",
+        "Ada",
+        "Haskell",
+        "Erlang"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In Python, which keyword makes a function hand back a value, pause, then carry on later?",
+      "options": [
+        "yield",
+        "return",
+        "break",
+        "pass"
+      ],
+      "level": "medium"
     }
   ]
 }

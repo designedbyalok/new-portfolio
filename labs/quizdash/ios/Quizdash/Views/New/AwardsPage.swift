@@ -301,7 +301,7 @@ struct AwardsPage: View {
     }
 
     private func nextUp(_ a: AwardInfo) -> some View {
-        Button { FX.play(.open); shown = a } label: {
+        Button { FX.play(.award(a.done)); shown = a } label: {
             HStack(spacing: 14) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text("Next award").font(.system(size: 14, weight: .semibold)).foregroundStyle(.secondary)
@@ -339,7 +339,7 @@ struct AwardsPage: View {
     }
 
     private func tile(_ a: AwardInfo) -> some View {
-        Button { FX.play(.open); shown = a } label: {
+        Button { FX.play(.award(a.done)); shown = a } label: {
             VStack(spacing: 2) {
                 MedalView(look: a.look, share: a.share, tone: a.color).frame(maxWidth: 88)
                     .shadow(color: .black.opacity(0.13), radius: 4, y: 5).padding(.bottom, 12)
