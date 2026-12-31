@@ -9,6 +9,8 @@ import {packs} from '../src/packs'
 import {isLogoTopic} from '../src/logo-pictures'
 import {asset,esc} from '../public/lobby.js'
 import type {Pack} from './library'
+import {creditsPage} from './credits'
+import logoCredits from '../content/logo-credits.json'
 import credits from '../content/published-covers.json'
 /** The crayon grain for drawings that are made in the page (birds, clothes), used from CSS as filter:url(#crayon-small) or url(#crayon-large). */
 const crayonTexture=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${[['crayon-small',.08,2.6,.42,1.9,.4,-7.6],['crayon-large',.022,5,.2,2.6,.3,-7.6]].map(([id,a,b,c,d,h,cut])=>`<filter id="${id}" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="${a}" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="${b}" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="${c}" numOctaves="2" seed="4" result="g"/><feDisplacementMap in="d" in2="g" scale="${d}" xChannelSelector="G" yChannelSelector="R" result="e"/><feTurbulence type="fractalNoise" baseFrequency="${h}" numOctaves="2" seed="5"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 10 ${cut}" result="h"/><feComposite in="e" in2="h" operator="out"/></filter>`).join('')}</defs></svg>`
@@ -150,6 +152,9 @@ await writeFile(dir+'/index.html',`${documentHead(gameTitle,description,origin+'
   <script src="/splash.js"></script>
 </body>
 </html>`)
+// Every logo picture that needs a credit, whichever platform shows it. Opened from the profile on web and iPhone.
+await mkdir(dir+'/credits',{recursive:true})
+await writeFile(dir+'/credits/index.html',creditsPage(logoCredits,await Promise.all((await Array.fromAsync(new Bun.Glob('*-logos.json').scan(import.meta.dir+'/../content/live'))).map(f=>Bun.file(import.meta.dir+'/../content/live/'+f).json()))))
 // A logo topic that was switched off or taken out must not leave its page behind.
 for(const id of await readdir(dir+'/quiz'))if(isLogoTopic(id)&&!topics.includes(id))await rm(dir+'/quiz/'+id+'/index.html',{force:true})
 await writeFile(dir+'/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>

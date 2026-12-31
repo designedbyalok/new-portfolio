@@ -424,6 +424,7 @@ struct SettingsPage: View {
                 group {
                     row("questionmark.circle.fill", "#7a3be8", "How to play") { rules = true }
                     Link(destination: Config.publicSite.appending(path: "privacy/")) { line("lock.fill", "#5d6472", "Privacy policy", value: nil, symbol: "arrow.up.right") }
+                    Link(destination: Config.publicSite.appending(path: "credits/")) { line("photo.fill", "#e0457b", "Logo picture credits", value: nil, symbol: "arrow.up.right") }
                 }
                 // Wording required by TMDB's terms.
                 Text("Film and show posters from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.")

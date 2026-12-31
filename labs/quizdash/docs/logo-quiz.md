@@ -31,11 +31,10 @@ Each topic has its own crayon cover in `crayons/logos.html`, with no real brand 
 
 `scripts/fetch-logos.mjs` fetches them and explains its steps at the top. Every picture is looked at before it is merged. Never draw, trace or recolour a logo to fill a gap: leave the question out.
 
-`content/logo-credits.json` lists the licence and source of every picture that needs a credit, and `content/logo-marks.json` the verdict on each fetched picture.
+`content/logo-credits.json` lists the licence and source of every picture whose source names one. `scripts/credits.ts` turns it into the page at `/credits/`, linked from the settings on web and iPhone. When a logo is taken out, take its credit out too. `content/logo-marks.json` holds the verdict on each fetched picture.
 
 ## Before it goes out
 
 - An address for take-down requests in the notice (`web/me.jsx`, `ProfilePage.swift`), and a lawyer's look at the wording.
-- A page that shows the credits.
 - A yes from Alok for the live question import, the deploy and the App Store submission, each on its own.
 - No brand logo in the app icon, store screenshots, topic covers, share pictures or ads.
