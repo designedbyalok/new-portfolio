@@ -30,7 +30,7 @@ struct MatchView: View {
                         if inQuestion, let s = game.state, !s.isParty, !s.isSolo { ScorePip(state: s, index: s.opponent, trailing: true) }
                     }
                 }
-                GameBar(needsRoom: island == nil, close: { if inQuestion { FX.play(.tap); ask = leaving } else { game.leave() } }) {
+                GameBar(needsRoom: island == nil, close: { if inQuestion { ask = leaving } else { game.leave() } }) {
                     if let state = game.state, state.isBout || [.waiting, .ready].contains(state.phase) {
                         MatchTag(topic: state.topic, size: state.size)
                     } else if inQuestion, let state = game.state {

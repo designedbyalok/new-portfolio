@@ -285,7 +285,7 @@ private struct Finished: View {
                         Label("Send challenge", systemImage: "paperplane.fill")
                     }
                     .prominentCapsule()
-                } else { PrimaryButton(title: "Done") { FX.play(.tap); dismiss() } }
+                } else { PrimaryButton(title: "Done") { dismiss() } }
             }
             .padding(.bottom, Theme.xs)
         }

@@ -294,7 +294,7 @@ struct PrimaryButton: View {
     let action: () -> Void
 
     var body: some View {
-        Button(action: action) { label }
+        Button { FX.play(.tap); action() } label: { label }
             .buttonStyle(GlowButtonStyle())
     }
 
@@ -317,7 +317,7 @@ struct SecondaryButton: View {
     let action: () -> Void
 
     var body: some View {
-        Button(action: action) {
+        Button { FX.play(.tap); action() } label: {
             label
                 .font(.headline)
                 .fontDesign(.rounded)
@@ -340,7 +340,7 @@ struct CloseButton: View {
     let action: () -> Void
 
     var body: some View {
-        Button(action: action) {
+        Button { FX.play(.back); action() } label: {
             Image(systemName: "xmark")
                 .font(.title3.weight(.medium))
                 .dynamicTypeSize(...DynamicTypeSize.xxxLarge)

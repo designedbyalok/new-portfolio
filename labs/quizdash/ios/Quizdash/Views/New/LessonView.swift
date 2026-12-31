@@ -82,7 +82,7 @@ private struct SceneStage: View {
             Text(title).font(.headline).opacity(0.85)
             Text(scene).font(.system(size: 27, weight: .heavy)).tracking(-0.7).minimumScaleFactor(0.6).layoutPriority(1).accessibilityAddTraits(.isHeader)
             Spacer(minLength: 12)
-            PrimaryButton(title: "Start") { FX.play(.tap); learn.next() }
+            PrimaryButton(title: "Start") { learn.next() }
         }
         .multilineTextAlignment(.center).frame(maxHeight: .infinity).padding(.bottom, Theme.m)
     }
@@ -228,7 +228,7 @@ private struct CourseEnd: View {
         .floatingBar {
             VStack(spacing: 10) {
                 DareButton(lesson: LessonRef(id: course.id, path: course.id, title: course.title), asked: asked, close: close)
-                PrimaryButton(title: "See other subjects") { FX.play(.tap); router.path = []; router.tab = .learn; close() }
+                PrimaryButton(title: "See other subjects") { router.path = []; router.tab = .learn; close() }
             }
             .padding(.bottom, Theme.xs)
         }
@@ -239,7 +239,9 @@ private struct CourseEnd: View {
             withAnimation(.easeOut(duration: 0.7)) { lowered = true }
             act = BirdAct(turn: 1, mood: "happy", move: "dance")
             do {
-                try await Task.sleep(for: .seconds(2.5))
+                try await Task.sleep(for: .seconds(0.65))
+                FX.play(.medal)
+                try await Task.sleep(for: .seconds(1.85))
                 withAnimation(.easeInOut(duration: 0.9)) { aside = true }
                 try await Task.sleep(for: .seconds(2.6))
                 for turn in 2...4 {
@@ -386,7 +388,7 @@ private struct LessonEnd: View {
         }
         else if let id = end.next, id != "check" { button("Next: \(title(id))", .step(id)) }
         else if end.next != nil, let unit = lesson.unit { button(lesson.kind == .check ? "Try the check again" : "Take the unit check", .check(unit)) }
-        else { PrimaryButton(title: "Done") { FX.play(.tap); close() } }
+        else { PrimaryButton(title: "Done") { close() } }
     }
     private func button(_ title: String, _ launch: LearnLaunch) -> some View {
         Button { FX.play(.open); play(launch) } label: { Text(title).lineLimit(1).minimumScaleFactor(0.7).padding(.horizontal, 12) }.buttonStyle(GlowButtonStyle())

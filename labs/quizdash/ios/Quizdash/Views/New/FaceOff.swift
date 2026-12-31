@@ -82,7 +82,11 @@ struct FaceOff: View {
         .task(id: [look ?? -1, karate ? 1 : 0]) {
             if let look { pieces = await BirdPortrait.pieces(look, red: mine, karate: karate) }
             guard !Task.isCancelled else { return }
-            if !mine { arrived = .now }
+            if !mine {
+                // The thud in this cue lands with the hit drawn on the rival's arrival.
+                if look != nil, deadline != nil, arrived == nil { FX.play(.bolt) }
+                arrived = .now
+            }
             withAnimation(reduceMotion ? nil : .spring(duration: deadline != nil && !mine ? 0.42 : 0.5, bounce: 0.28)) { here = true }
         }
         .onChange(of: deadline != nil, initial: true) { _, ready in

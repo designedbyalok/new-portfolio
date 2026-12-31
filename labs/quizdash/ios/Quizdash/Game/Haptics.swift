@@ -26,7 +26,7 @@ nonisolated final class Haptics: @unchecked Sendable {
 
     func play(_ cue: Cue) {
         guard supported, UserDefaults.standard.object(forKey: Self.settingKey) as? Bool ?? true,
-              let engine, let pattern = try? CHHapticPattern(events: Self.events(cue), parameters: []) else { return }
+              let engine, let pattern = try? CHHapticPattern(events: SoundBoard.isClip(cue) ? Self.clipEvents(cue) : Self.events(cue), parameters: []) else { return }
         try? engine.start()
         try? engine.makePlayer(with: pattern).start(atTime: CHHapticTimeImmediate)
     }
@@ -47,6 +47,16 @@ nonisolated final class Haptics: @unchecked Sendable {
         ], relativeTime: time, duration: duration)
     }
 
+    /// For the recorded clips, timed to their own peaks. A new clip needs new times here.
+    private static func clipEvents(_ cue: Cue) -> [CHHapticEvent] {
+        switch cue {
+        case .ready: return [tap(0.03, 0.7, 0.5), tap(0.19, 0.85, 0.7)]
+        case .win: return [tap(0.04, 0.55, 0.6), tap(0.13, 1.0, 0.9), hum(0.13, 0.5, 0.45, 0.6), tap(0.34, 0.6, 0.8)]
+        case .level: return [tap(0.02, 0.55, 0.9), tap(0.09, 1.0, 1.0), hum(0.09, 0.35, 0.4, 0.9)]
+        default: return events(cue)
+        }
+    }
+
     private static func events(_ cue: Cue) -> [CHHapticEvent] {
         switch cue {
         case .tap: return [tap(0, 0.45, 0.7)]
@@ -59,7 +69,21 @@ nonisolated final class Haptics: @unchecked Sendable {
         case .close: return [tap(0, 0.55, 0.6), tap(0.08, 0.5, 0.7)]
         case .wrong: return [tap(0, 0.9, 0.1), tap(0.11, 0.6, 0.05)]
         case .timeout: return [hum(0, 0.35, 0.45, 0.1)]
-        case .tick(let left): return [tap(0, 0.35 + 0.2 * Double(3 - min(left, 3)), 0.85)]
+        case .tick(let left):
+            // A heartbeat that gets stronger and tighter, with a second beat in the last second.
+            let near = Double(3 - min(max(left, 1), 3)), strong = 0.45 + 0.2 * near, gap = 0.18 - 0.03 * near
+            let beat = [tap(0, strong, 0.4), tap(gap, strong * 0.6, 0.2)]
+            return left == 1 ? beat + [tap(0.5, strong, 0.4), tap(0.5 + gap, strong * 0.6, 0.2)] : beat
+        case .count(let left): return [tap(0, 0.5 + 0.17 * Double(3 - min(max(left, 1), 3)), 0.45)]
+        case .strike: return [hum(0, 0.11, 0.3, 0.4), tap(0.12, 1.0, 0.35), hum(0.12, 0.2, 0.6, 0.1)]
+        case .double: return [tap(0, 0.6, 0.7), tap(0.09, 0.8, 0.8), tap(0.18, 1.0, 1.0), hum(0.18, 0.2, 0.4, 0.8)]
+        case .medal: return [tap(0, 1.0, 0.3), hum(0.01, 0.16, 0.4, 0.1), tap(0.22, 0.3, 0.6)]
+        case .notch: return [tap(0, 0.35, 0.8)]
+        case .place: return [tap(0, 0.55, 0.6)]
+        case .armed: return [tap(0, 0.8, 0.9)]
+        case .disarmed: return [tap(0, 0.35, 0.4)]
+        // Quick light ticks that slow down, as the XP bar fills.
+        case .tally: return (0..<9).map { i in tap(0.6 * pow(Double(i) / 8, 1.5), 0.3 + 0.03 * Double(i), 0.8) }
         case .go: return [tap(0, 1.0, 0.6), hum(0.01, 0.12, 0.35, 0.5)]
         case .ready: return [tap(0, 0.5, 0.5), tap(0.11, 0.6, 0.6), tap(0.22, 0.75, 0.7)]
         case .queue: return [tap(0, 0.3, 0.4), tap(0.1, 0.35, 0.5)]

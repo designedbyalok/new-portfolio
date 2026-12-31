@@ -141,7 +141,12 @@ struct TrueFalseInput: View {
 
     private var swipe: some Gesture {
         DragGesture()
-            .onChanged { drag = $0.translation }
+            .onChanged { value in
+                // Where letting go would count as an answer, felt each time the card crosses it.
+                let was = abs(drag.width) * 1.2 > threshold, now = abs(value.translation.width) * 1.2 > threshold
+                if was != now { FX.feel(now ? .armed : .disarmed) }
+                drag = value.translation
+            }
             .onEnded { value in
                 let x = value.translation.width + value.predictedEndTranslation.width * 0.2
                 if x > threshold { choose(0) } else if x < -threshold { choose(1) } else { drag = .zero }
@@ -231,7 +236,7 @@ struct EstimateInput: View {
                     .opacity(enabled && !waiting ? 1 : 0.6)
             }
         }
-        .sensoryFeedback(.selection, trigger: Int((shown - low) / max(step, (high - low) / 40)))
+        .onChange(of: Int((shown - low) / max(step, (high - low) / 40))) { FX.feel(.notch) }
     }
 
     private var chosenValue: Double? { if case .value(let v)? = chosen { v } else { nil } }
@@ -342,7 +347,7 @@ struct OrderInput: View {
         }
         .animation(.spring(duration: 0.45, bounce: 0.3), value: rows)
         .animation(.snappy, value: sequence)
-        .sensoryFeedback(.impact(weight: .light), trigger: sequence.count)
+        .onChange(of: sequence.count) { FX.feel(.place) }
     }
 
     /// Before reveal: the shuffled options. After: the correct order.

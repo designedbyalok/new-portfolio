@@ -9,6 +9,12 @@ nonisolated enum Cue: Equatable {
     case tick(Int)      // seconds left: 3, 2, 1
     case streak(Int)    // correct answers in a row
     case opponentLocked, win, lose, draw, level
+    case count(Int)     // before a game: 3, 2, 1
+    case strike         // both birds swing
+    case double         // the last question, worth twice
+    case medal          // a course medal reaches the end of its cord
+    // Felt, not heard: use `FX.feel`.
+    case notch, place, armed, disarmed, tally
 }
 
 enum FX {
@@ -16,6 +22,8 @@ enum FX {
         SoundBoard.shared.play(cue)
         Haptics.shared.play(cue)
     }
+    /// The haptic alone, for things under your finger that would be noisy with a sound.
+    static func feel(_ cue: Cue) { Haptics.shared.play(cue) }
 }
 
 /// Synthesized stereo sound design, built from the web game's cues (public/audio.js):
@@ -114,6 +122,20 @@ nonisolated final class SoundBoard: @unchecked Sendable {
             return [Note(hz: 440, length: 0.22, volume: 0.05), Note(hz: 392, length: 0.22, delay: 0.16, volume: 0.05), Note(hz: 349, length: 0.5, delay: 0.32, volume: 0.05, hz2: 330)]
         case .draw:
             return [Note(hz: 523, length: 0.18), Note(hz: 659, length: 0.18, delay: 0.14), Note(hz: 523, length: 0.4, delay: 0.28)]
+        case .count(let left):
+            let hz = [1, 2, 3].contains(left) ? [1, 784.0, 659, 523][left] : 523
+            return [Note(hz: 2600, length: 0.014, volume: 0.045, noise: true), Note(hz: hz, length: 0.14, volume: 0.065), Note(hz: hz / 2, length: 0.18, volume: 0.05)]
+        case .strike:
+            // The swing takes about an eighth of a second to land.
+            return [Note(hz: 700, length: 0.13, volume: 0.05, hz2: 6500, noise: true),
+                    Note(hz: 120, length: 0.3, delay: 0.12, volume: 0.13, hz2: 48), Note(hz: 1900, length: 0.06, delay: 0.12, volume: 0.06, noise: true)]
+        case .double:
+            return [Note(hz: 900, length: 0.28, volume: 0.03, hz2: 8000, noise: true),
+                    Note(hz: 784, length: 0.1, pan: -0.3), Note(hz: 1175, length: 0.1, delay: 0.09), Note(hz: 1568, length: 0.34, delay: 0.18, pan: 0.3)]
+        case .medal:
+            return [Note(hz: 140, length: 0.22, volume: 0.1, hz2: 70), Note(hz: 2637, length: 0.5, volume: 0.022, pan: -0.2), Note(hz: 3520, length: 0.4, delay: 0.03, volume: 0.014, pan: 0.2)]
+        case .notch, .place, .armed, .disarmed, .tally:
+            return []
         case .level:
             return [1319.0, 1568, 1760, 2093, 2637].enumerated().map { i, hz in
                 Note(hz: hz, length: 0.22, delay: Double(i) * 0.07, volume: 0.05, pan: -0.6 + Double(i) * 0.3)
@@ -212,14 +234,19 @@ nonisolated final class SoundBoard: @unchecked Sendable {
 
     private let samples = OSAllocatedUnfairLock(uncheckedState: [String: AVAudioPlayer]())
 
-    private func sample(_ cue: Cue) -> Bool {
-        let name: String
+    private static func clip(_ cue: Cue) -> String? {
         switch cue {
-        case .win: name = "win"
-        case .level: name = "level"
-        case .ready: name = "ready"
-        default: return false
+        case .win: "win"
+        case .level: "level"
+        case .ready: "ready"
+        default: nil
         }
+    }
+    /// Whether this cue is a recorded clip in the pack that is on. Its haptic follows the clip, not the notes.
+    static func isClip(_ cue: Cue) -> Bool { clip(cue) != nil && pack == .classic }
+
+    private func sample(_ cue: Cue) -> Bool {
+        guard let name = Self.clip(cue) else { return false }
         return samples.withLockUnchecked { clips in
             if clips[name] == nil, let url = Bundle.main.url(forResource: name, withExtension: "mp3") {
                 clips[name] = try? AVAudioPlayer(contentsOf: url)
@@ -231,7 +258,7 @@ nonisolated final class SoundBoard: @unchecked Sendable {
         }
     }
 
-    private var pack: Pack { Pack(rawValue: UserDefaults.standard.string(forKey: Self.packKey) ?? "") ?? .classic }
+    private static var pack: Pack { Pack(rawValue: UserDefaults.standard.string(forKey: packKey) ?? "") ?? .classic }
 
     func play(_ cue: Cue) {
         guard UserDefaults.standard.object(forKey: Self.settingKey) as? Bool ?? true else { return }
@@ -240,7 +267,7 @@ nonisolated final class SoundBoard: @unchecked Sendable {
             try? AVAudioSession.sharedInstance().setActive(true)
             try? engine.start()
         }
-        let pack = pack
+        let pack = Self.pack
         if pack == .classic && sample(cue) { return }
         let notes = Self.notes(cue)
         mix.withLock { m in

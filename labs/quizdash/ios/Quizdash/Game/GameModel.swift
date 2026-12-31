@@ -108,6 +108,7 @@ final class GameModel {
         send(ClientMessage(action: "leave"))
         socket.close()
         heartbeat?.cancel()
+        ticks?.cancel()
         state = nil
         flashes = [:]
         request = nil
@@ -263,18 +264,35 @@ final class GameModel {
         }
     }
 
+    /// The beats before the first question, on the same moments as the number on screen and the birds' moves (FaceOff.beat).
+    private func countIn(_ state: MatchState) {
+        ticks?.cancel()
+        let deadline = self.deadline
+        ticks = Task {
+            for left in [2.0, 1.0, 0.4] {
+                let wait = deadline.timeIntervalSinceNow - left
+                // Joined late: what has passed stays silent.
+                guard wait > -0.1 else { continue }
+                try? await Task.sleep(for: .seconds(max(0, wait)))
+                guard !Task.isCancelled, self.state?.id == state.id, self.state?.phase == .ready else { return }
+                if left >= 1 { FX.play(.count(Int(left))) } else if state.isBout { FX.play(.strike) }
+            }
+        }
+    }
+
     /// Sound and haptics for each moment of the match.
     private func cue(_ state: MatchState) {
         switch state.phase {
         case .waiting:
             FX.play(.queue)
         case .ready:
-            // Opponent found, then the bolt lands between the two players as they slide in.
-            FX.play(.found)
-            after(0.3) { FX.play(.bolt) }
+            // Two players: the hit comes from FaceOff, as the rival lands. Alone or in a party nobody fights.
+            FX.play(state.isBout ? .found : .ready)
+            countIn(state)
         case .play:
             if state.turn > 0 { FX.play(.whoosh) }
-            after(state.turn > 0 ? 0.12 : 0) { FX.play(.go) }
+            let double = state.turn == state.size - 1 && (state.scored || state.isSolo || state.isParty)
+            after(state.turn > 0 ? 0.12 : 0) { FX.play(double ? .double : .go) }
             countdown(turn: state.turn)
         case .reveal:
             guard let q = state.results.last else { return }
@@ -293,6 +311,7 @@ final class GameModel {
             let mine = two.players[two.me].score, theirs = state.isSolo ? state.best / 2 : two.players[1 - two.me].score
             FX.play(mine > theirs ? .win : mine < theirs ? .lose : .draw)
             if lastRecord?.awards?.isEmpty == false || lastRecord?.items?.isEmpty == false || lastRecord?.upgrades.isEmpty == false { after(1.1) { FX.play(.level) } }
+            else if let xp = lastRecord?.xp, xp > 0 { after(0.95) { FX.feel(.tally) } }
         }
     }
 

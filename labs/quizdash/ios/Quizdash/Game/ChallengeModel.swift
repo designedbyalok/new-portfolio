@@ -144,7 +144,12 @@ final class ChallengeModel {
         stage = .countdown
         FX.play(.ready)
         deadline = .now.addingTimeInterval(3)
-        try? await Task.sleep(for: .seconds(3))
+        for left in [2, 1] {
+            try? await Task.sleep(for: .seconds(max(0, deadline.timeIntervalSinceNow - Double(left))))
+            guard stage == .countdown else { return }
+            FX.play(.count(left))
+        }
+        try? await Task.sleep(for: .seconds(max(0, deadline.timeIntervalSinceNow)))
         await advance()
     }
 
@@ -161,7 +166,7 @@ final class ChallengeModel {
             deadline = .now.addingTimeInterval((next.left ?? 10000) / 1000)
             if next.turn > 0 { FX.play(.whoosh) }
             stage = .question
-            FX.play(.go)
+            FX.play(next.turn == next.size - 1 ? .double : .go)
             watchClock(for: next.turn)
         } catch {
             stage = .failed(error.plain)
@@ -208,8 +213,18 @@ final class ChallengeModel {
             } else {
                 FX.play(.draw)
             }
+            celebrate()
         } catch {
             stage = .failed(error.plain)
+        }
+    }
+
+    /// A medal or something new to wear, once the result has been heard.
+    private func celebrate() {
+        guard !extras.awards.isEmpty || !extras.items.isEmpty else { return }
+        Task {
+            try? await Task.sleep(for: .seconds(1.1))
+            FX.play(.level)
         }
     }
 
@@ -226,6 +241,7 @@ final class ChallengeModel {
             UserDefaults.standard.set("\(daily.day) \(daily.score ?? 0)", forKey: DailyQuiz.key)
             stage = .finished
             FX.play(.draw)
+            celebrate()
         } catch {
             stage = .failed(error.plain)
         }
