@@ -116,6 +116,17 @@ const abacus=()=>{const rows=[[2,4,'#e2362f','#f2574c'],[4,2,G,GL],[1,5,'#2b3a86
   +rows.map(([l,r,c,k],i)=>{const y=-33+i*22,b=x=>part(ell(x,y,8,9.5),c,{ink:1.3,wax:k,hatch:'r'})+st(`M${x-4} ${y-4}q2 -3 4 -3`,'#ffffff',1.7);return st(`M-66 ${y}H66`,'#59616d',3)+st(`M-66 ${y-1}H66`,'#c3cad3',1)+range(l,j=>b(-56+j*15.5))+range(r,j=>b(56-j*15.5))}).join('')
   +ink(box(-66,-46,132,92),1.4,{twice:false})
   +[[-73,-53],[73,-53],[-73,53],[73,53]].map(([x,y])=>part(ell(x,y,4),G,{ink:1})+ink(`M${x-2} ${y+1.5}l4 -3`,.8,{twice:false})).join('')+ink('M-40 -54h40M10 53h42M-74 -20v30',.8,{twice:false,c:'#5b2f1a'})}
+/** An old brass oil lamp, lit: a course about looking harder at big questions. */
+const lamp=()=>{const B='#e0a02a',L='#ffd566',D='#a8660f'
+  return fill(ell(-58,-40,34,38),'#fff3b8',.75)+fill(ell(-58,-38,22,28),'#ffe28a',.9)
+  +ground(66,64,'#8c5a34')
+  +part('M-26 60Q-20 46 -10 40L22 40Q32 46 38 60Z',D,{ink:2,wax:B,hatch:'r'})
+  +ink('M54 8C92 -14 92 40 50 30',9,{twice:false})+st('M54 8C92 -14 92 40 50 30',B,6)+st('M60 6C80 -4 84 14 74 24',L,2)
+  +part('M-78 2C-62 2 -52 -14 -26 -16L34 -16C56 -14 64 2 60 16C54 36 30 44 6 44C-24 44 -40 30 -52 18C-62 10 -72 12 -80 8Z',B,{ink:2.5,wax:L,hatch:[.5,.55,1,1],on:st('M-20 -8Q8 -12 36 -8',L,4)+range(9,i=>fill(ell(-24+i*9,16+Math.sin(i/8*Math.PI)*6,2.6),'#8a4b0c'))+ink('M-44 6Q8 14 60 4M-34 28Q8 38 48 28',1.2,{twice:false,c:'#8a4b0c'})})
+  +part('M-18 -16Q-14 -34 6 -36Q28 -34 32 -16Z',D,{ink:2,wax:B,hatch:'r',on:st('M-8 -22Q-4 -30 6 -31',L,3)})
+  +part(ell(7,-42,7,7),G,{ink:1.7,wax:GL})+part(ell(-74,4,8,4.5),'#5b2f1a',{ink:1.5})
+  +part('M-74 4C-90 -14 -78 -28 -72 -52C-58 -36 -54 -12 -66 4Z','#ff7a1f',{ink:1.8,wax:'#ff9d3d'})+part('M-72 2C-80 -10 -73 -18 -70 -32C-62 -20 -61 -8 -67 2Z','#ffe05a',{ink:0})
+  +st('M-34 -8Q-22 -13 -10 -13','#fff6cf',3.4)}
 export const looks={
   yoga:[{ribbon:['#ff8a1f','#d9620c'],field:['#8fd3d6','#a9e2e2']},mat,.98,0,2],
   poses:[{ribbon:['#138a86','#0b5f63'],field:['#ffd9a0','#ffe6bf']},crow,1,0,4],
@@ -127,5 +138,6 @@ export const looks={
   ai:[{ribbon:['#3f5fd8','#24368f'],field:['#a8dcf5','#c4e9fa']},robot,.94,0,2],
   logic:[{ribbon:['#d9343a','#a81f22'],field:['#4fae7c','#68c092']},knight,.92,6,6],
   maths:[{ribbon:['#e8a400','#b87400'],field:['#7fd0c9','#9bdfd8']},abacus,.96,0,-2],
-  mind:[{ribbon:['#ff6b57','#cc4030'],field:['#a5e6dc','#c4f2ea']},brain,.94,0,2]}
+  mind:[{ribbon:['#ff6b57','#cc4030'],field:['#a5e6dc','#c4f2ea']},brain,.94,0,2],
+  big:[{ribbon:['#7b4fd0','#54309c'],field:['#ffc9a8','#ffdcc4']},lamp,.96,2,4]}
 export const draw=id=>{const [look,inside,k,x,y]=looks[id];return medal(look,put(k,x,y,inside()))}

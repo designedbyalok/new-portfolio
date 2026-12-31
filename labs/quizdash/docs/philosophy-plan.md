@@ -1,5 +1,7 @@
 # Philosophy: a full subject for Learn
 
+**Published on 31 December 2026, at Alok's request:** units 1 to 3 and the sample lesson of *Big Questions*, now in `content/learn/big.json`. Notes below that call them hidden, or name `drafts.json`, are from before that.
+
 Planned on 31 December 2026. Nothing here is written, drawn or in the app yet.
 
 ## 1. Where we stand

@@ -116,7 +116,7 @@ export const startStep = step => run('step',step.id,step.play.map(q=>({idea:step
 
 /** A question for a check or review: from the reserve if one is unused, then one only seen in the step, then the one asked longest ago. */
 function ask(step,used,random,fits) {
-  const rank = q => used.includes(q.id)?2+used.indexOf(q.id):step.reserve.includes(q)?0:1
+  const rank = q => used.includes(q.id)?2+used.lastIndexOf(q.id):step.reserve.includes(q)?0:1
   return shuffled([...step.reserve,...step.play].filter(fits),random).sort((a,b)=>rank(a)-rank(b))[0].id
 }
 /** `steps`: every step named in `ids`, by id. The same idea can be asked twice, never the same question. */

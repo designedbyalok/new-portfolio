@@ -1,4 +1,4 @@
-// Unit 1 of Big Questions, Asking Better Questions. Writes its lessons into content/learn/drafts.json:
+// Unit 1 of Big Questions, Asking Better Questions. Writes its lessons into content/learn/big.json:
 //   bun prototypes/learn-mind/course/philosophy/unit1.ts
 // The right option comes first; the app mixes them. Every link below was opened and read on 31 December 2026.
 const src={
@@ -149,7 +149,7 @@ const lessons=[
   c(H,'How could Zoya’s side best mend “need comes first” after Meera’s question about a stranger?',['Need comes first among those sharing a meal','Need shouldn’t ever matter when people share','Strangers are never as hungry as friends are','Whoever argues best should get the samosa'],['That gives up the whole reason to escape one case.','That’s simply false, and it dodges the question.','That’s a new rule that has nothing to do with need.'],'It keeps what was right about need and says where it applies. Someone could still ask why friends come before strangers.','counter'),
  ]},
 ]
-const file=import.meta.dir+'/../../../../content/learn/drafts.json',d=await Bun.file(file).json(),big=d.paths.find((p:any)=>p.id==='big')
+const file=import.meta.dir+'/../../../../content/learn/big.json',d=await Bun.file(file).json(),big=d
 const unit={id:'big1',number:1,title:'Asking Better Questions',steps:lessons.map((l,i)=>{
   const id=`big1.${i+1}`,[text,...k]=l.study as [string,...K[]]
   const q=(x:Q,n:number)=>{const qid=`${id}.${n}`,{kind,level,...rest}=x;return {id:qid,kind,level,...rest,...(kind==='picture'&&{image:`art/big/q/${qid}.webp`})}}

@@ -1,4 +1,4 @@
-// What the units of Big Questions share: short ways to write a question, the writing rules, and saving into content/learn/drafts.json.
+// What the units of Big Questions share: short ways to write a question, the writing rules, and saving into content/learn/big.json.
 export type Q={kind:string,level:string,prompt:string,why:string,sources:{name:string,url:string}[],options?:string[],answer?:number|boolean,wrong?:string[],picture?:string,items?:string[],ends?:string[]}
 export type Lesson<K>={title:string,idea:string,scene:string,opening:string,explain:string,study:[string,...K[]],try:string,play:Q[],reserve:Q[]}
 /** The right option comes first; the app mixes them. */
@@ -24,7 +24,7 @@ export const save=async<K extends string>(number:number,title:string,lessons:Les
     for(const q of [...s.play,...s.reserve] as any[]){cap(q.id,'prompt',q.prompt,140);cap(q.id,'why',q.why,190);if(q.options){choices++;if(q.options.length!==4||q.wrong.length!==3)say(q.id,'options');q.options.forEach((o:string)=>cap(q.id,'option',o,48));const L=q.options.map((o:string)=>o.length);if(L[0]>Math.max(...L.slice(1))){longest++;console.log('longest',q.id,L.join(' '))}q.wrong.forEach((w:string)=>cap(q.id,'wrong',w,110))}}}
   console.log(`right option longest in ${longest} of ${choices}`);if(longest/choices>.27)say(id,'the right option is the longest too often')
   if(bad.length){console.log(bad.join('\n'));process.exit(1)}
-  const file=import.meta.dir+'/../../../../content/learn/drafts.json',d=await Bun.file(file).json(),big=d.paths.find((p:any)=>p.id==='big')
+  const file=import.meta.dir+'/../../../../content/learn/big.json',d=await Bun.file(file).json(),big=d
   big.units=[...big.units.filter((u:any)=>u.id!==id),unit].sort((a:any,b:any)=>a.number-b.number)
   await Bun.write(file,JSON.stringify(d,null,1)+'\n');console.log('Written')
 }

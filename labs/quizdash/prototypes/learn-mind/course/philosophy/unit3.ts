@@ -1,4 +1,4 @@
-// Unit 3 of Big Questions, What Is Real? Writes its lessons into content/learn/drafts.json:
+// Unit 3 of Big Questions, What Is Real? Writes its lessons into content/learn/big.json:
 //   bun prototypes/learn-mind/course/philosophy/unit3.ts
 // Every link below was opened on 31 December 2026. The long entries and books were read in part.
 import {writer,save,type Lesson} from './kit.ts'

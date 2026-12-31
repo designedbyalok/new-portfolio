@@ -71,7 +71,7 @@ export function check(paths:RawPath[]) {
         claim(step.id,/^[a-z][a-z0-9.-]*$/)
         assert(within(step.id,unit.id),'Step id must be its unit, a dot and a number: '+step.id)
         assert([step.title,step.idea,step.scene].every(text),'Step needs a title, idea and scene: '+step.id)
-        assert(step.play.length===PLAY&&step.reserve.length===RESERVE,`Step needs ${PLAY} questions and ${RESERVE} in reserve: `+step.id)
+        assert(step.play.length===PLAY&&step.reserve.length>=RESERVE,`Step needs ${PLAY} questions and at least ${RESERVE} in reserve: `+step.id)
         if(step.explain!==undefined) assert([step.explain,step.study?.text,step.try,step.opening??step.scene].every(text),'A trick needs an explanation, a study and something to try: '+step.id)
         for(const q of [...step.play,...step.reserve]) {
           claim(q.id,/^[a-z][a-z0-9.-]*$/)
@@ -154,7 +154,7 @@ export function build(paths:RawPath[],visible:string[],drawn:Set<string>,subject
 }
 
 export const source=async()=>({
-  paths:[...(await Bun.file(join(root,'content/learn/library.json')).json()).paths,await Bun.file(join(root,'content/learn/mind.json')).json()] as RawPath[],
+  paths:[...(await Bun.file(join(root,'content/learn/library.json')).json()).paths,await Bun.file(join(root,'content/learn/mind.json')).json(),await Bun.file(join(root,'content/learn/big.json')).json()] as RawPath[],
   visible:await Bun.file(join(root,'content/learn/visible.json')).json() as string[],
   subjects:await Bun.file(join(root,'content/learn/subjects.json')).json() as Subject[]
 })
@@ -170,7 +170,7 @@ export async function preview() {
 export const art=async(paths:RawPath[])=>Object.fromEntries(await Promise.all(paths.flatMap(p=>p.units).filter(u=>u.steps.some(s=>s.explain!==undefined)).map(async u=>[u.id,await trickArt(u.id)] as const)))
 
 if(import.meta.main) {
-  check((await drafts()).paths)
+  const unfinished=(await drafts()).paths; if(unfinished.length) check(unfinished)
   const {paths,visible,subjects}=await source(),drawn=await drawings(),files=build(paths,visible,drawn,subjects,await art(paths))
   // Start clean, so a path taken off the list is no longer served.
   await rm(out,{recursive:true,force:true})

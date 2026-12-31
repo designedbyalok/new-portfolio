@@ -42,6 +42,8 @@ if(import.meta.main) {
   for(const file of new Bun.Glob('*.webp').scanSync(join(poses,'cut')))await Bun.write(join(app,'Art/pose-cut-'+file),Bun.file(join(poses,'cut',file)))
   // The three on the course's card: keep in step with poseStrip in web/learn.jsx.
   for(const id of ['017','034','041'])await Bun.write(join(app,`Art/pose-${id}.webp`),Bun.file(join(poses,id+'.webp')))
+  // A course with a drawing of its own (`image` in web/learn.jsx), under the name LearnLook gives it.
+  await Bun.write(join(app,'Art/tile-course-big.webp'),Bun.file(join(root,'public/art/big/machine.webp')))
   await Bun.write(join(app,'Art/dash-3d.webp'),Bun.file(join(root,'public/art/dash-3d.webp')))
   console.log('Wrote the Learn rules, course list and pictures for the iPhone app')
 }

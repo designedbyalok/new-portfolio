@@ -1,6 +1,6 @@
 // Exports the medals for finishing a Learn course, from crayons/detailed/medals.js: bun scripts/medals.ts [id ...], then bun scripts/art.ts and bun scripts/site.ts
 //   public/art/medal-course-<id>.webp   and the same picture in the iPhone app
-// Blender's Grease Pencil draws them (crayons/detailed/blender, from the crayons skill). A figure from the yoga poses is laid on top. Needs Blender and Playwright's headless Chromium.
+// Blender's Grease Pencil draws them (crayons/detailed/blender, from the crayons skill). A figure from the yoga poses is laid on top. Needs Blender, and Playwright's headless Chromium for the ones with a figure.
 import {mkdir,rm} from 'node:fs/promises'
 import {homedir,tmpdir} from 'node:os'
 import {join} from 'node:path'
@@ -11,7 +11,7 @@ import {draw,looks} from '../crayons/detailed/medals.js'
 
 const root=join(import.meta.dir,'..'),SIZE=800,DETAIL=2,all=Object.keys(looks),ids=process.argv.length>2?process.argv.slice(2):all
 const work=join(tmpdir(),'quizdash-medals'),blender=Bun.which('blender')??'/Applications/Blender.app/Contents/MacOS/Blender'
-const chromium=(await Array.fromAsync(new Bun.Glob('chromium_headless_shell-*/*/*headless*shell').scan({cwd:join(homedir(),'Library/Caches/ms-playwright'),absolute:true}))).sort().at(-1)
+const chromium=(await Array.fromAsync(new Bun.Glob('chromium_headless_shell-*/*/*headless*shell').scan({cwd:join(homedir(),'Library/Caches/ms-playwright'),absolute:true})).catch(()=>[] as string[])).sort().at(-1)
 await rm(work,{recursive:true,force:true}); await mkdir(work,{recursive:true})
 setDetail(DETAIL)
 /** The figure on a medal, with the same dark line round it as everything else. */

@@ -71,26 +71,25 @@ test('every lesson with a trick of its own is introduced by Dash first',()=>{
   for(const u of mind.units) for(const s of u.steps) expect([s.id,Boolean(s.opening)]).toEqual([s.id,true])
 })
 
-// ---- courses still being written: content/learn/drafts.json ----
+// ---- Big Questions, the first Philosophy course ----
 test('a draft course passes every check and is never published',async()=>{
-  const {check,drafts,preview,source}=await import('../scripts/learn'),{paths:draft}=await drafts(),{paths,visible}=await source()
+  const {check,drafts,source}=await import('../scripts/learn'),{paths:draft}=await drafts(),{paths,visible}=await source()
   check([...paths,...draft])
   for(const p of draft) {
     expect(visible).not.toContain(p.id)
     for(const u of p.units) expect(existsSync(`${root}/content/learn/v1/${u.id}.json`)).toBe(false)
   }
-  expect(await Bun.file(root+'/content/learn/v1/index.json').text()).not.toContain('"id":"big"')
-  const files=await preview(),index=JSON.parse(files['index.json']!)
-  expect(index.paths.at(-1).id).toBe('big')
-  // Every picture it needs is there, and no question had to be swapped for a missing one.
-  for(const u of draft[0]!.units) {
-    const unit=JSON.parse(files[u.id+'.json']!)
+})
+test('Big Questions has every picture it needs, and an opening for every lesson',async()=>{
+  const big=(await source()).paths.find(p=>p.id==='big')!
+  for(const u of big.units) {
+    const unit=await Bun.file(`${root}/content/learn/v1/${u.id}.json`).json(),drawn=unit.art as string[]
+    // No question had to be swapped for a missing picture.
     expect(unit.steps.map((s:any)=>s.play.map((q:any)=>q.id))).toEqual(u.steps.map(s=>s.play.map(q=>q.id)))
-    const code=await Bun.file(`${import.meta.dir}/../web/tricks/${u.id}.js`).text(),drawn=JSON.parse(files[u.id+'.json']!).art as string[]
+    const code=await Bun.file(`${import.meta.dir}/../web/tricks/${u.id}.js`).text()
     const named=[...code.matchAll(/(?:pic|view)\('([a-z0-9/]+)'/g)].map(m=>m[1]!)
     expect(named.length).toBeGreaterThan(1)
     for(const n of named) { expect([n,existsSync(`${root}/art/big/${n}.webp`)]).toEqual([n,true]); expect(drawn).toContain(`art/big/${n}.webp`) }
-    // Each written lesson has an opening of its own.
     for(const s of u.steps) expect(code).toContain(`'${s.id}':()=>[`)
   }
 })

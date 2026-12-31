@@ -722,6 +722,7 @@ export const art = {
  "medal-400": "0aa07997",
  "medal-900": "a93d61fa",
  "medal-course-ai": "ad731f43",
+ "medal-course-big": "ea163d1b",
  "medal-course-body": "c2e02fe4",
  "medal-course-hatha": "9826433d",
  "medal-course-health": "0baa1d39",

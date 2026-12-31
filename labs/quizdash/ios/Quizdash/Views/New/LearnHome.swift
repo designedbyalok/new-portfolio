@@ -13,6 +13,7 @@ struct LearnLook {
         "ai": .init(family: "Tech", art: "artificial-intelligence", units: ["smartphones", "odd-one-out", "computer-science", "math-computing", "photography", "languages", "true-false-myths", "cybersecurity"]),
         "logic": .init(family: "Gaming", art: "chess", units: ["sherlock-holmes", "computer-science", "odd-one-out", "chess", "board-games", "social-media"]),
         "mind": .init(family: "Science", art: "psychology", units: ["psychology", "odd-one-out", "money", "sherlock-holmes", "football", "tea-coffee"]),
+        "big": .init(family: "Arts", art: "course-big", units: ["tea-coffee", "true-false-myths", "waterways", "psychology", "odd-one-out", "books", "chess", "psychology"]),
         "maths": .init(family: "Science", art: "math-computing", units: ["math-computing", "brands", "money", "tea-coffee", "football", "board-games"]),
         "money": .init(family: "Business", art: "money", units: ["brands", "money", "history", "currencies", "weather", "cybersecurity"]),
         "yoga": .init(family: "India", art: "yoga-fitness", units: ["021", "history", "012", "046", "nature", "medicine"]),

@@ -31,7 +31,7 @@ const looks={
   hatha:{family:'Challenges',art:'030',units:['books','fruits-spices','waterways','013','023','022']},
   texts:{family:'Arts',art:'indian-books',units:['books','indian-books','varanasi','ramayana-mahabharata','021','psychology','026','022']},
   body:{family:'Food',art:'human-body',units:['013','human-body','indian-food','biology','psychology','fruits-spices']},
-  big:{family:'Arts',image:'machine',units:[]},
+  big:{family:'Arts',image:'machine',units:['tea-coffee','true-false-myths','waterways','psychology','odd-one-out','books','chess','psychology']},
   health:{family:'Science',art:'medicine',units:['medicine','nature','odd-one-out','030','021','chemistry']}}
 /** A path's own drawing, to stand behind the bird at Home. A figure's head would show above the bird's, so those get the yoga drawing. */
 export const pathBack=id=>{ const {art='mixed',family}=looks[id]??{family:'Mixed'}; return topicArt(/^\d/.test(art)?'yoga-fitness':art,family) }
