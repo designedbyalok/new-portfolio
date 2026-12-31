@@ -12,7 +12,8 @@ export const DAILY_SIZE = 7
 type Play = { day: string, player: string, name: string, avatar: number, turn: number, sent_at: number | null, picks: string, points: number | null, finished_at: number | null }
 
 export class DailyQuiz {
-  constructor(private db: Db, private bank: Bank, private rankings: Rankings, private now = Date.now) {}
+  /** `decks` keeps the days already read. A day's questions never change, so they are read once, not on every answer. */
+  constructor(private db: Db, private bank: Bank, private rankings: Rankings, private now = Date.now, private decks = new Map<string, Dealt[]>()) {}
 
   private play(day: string, player: string) {
     return this.db.first<Play>('SELECT * FROM daily_plays WHERE day = ? AND player = ?', day, player)
@@ -20,6 +21,8 @@ export class DailyQuiz {
 
   /** Today's questions. Whoever asks first deals them for everyone. */
   private async deck(day: string): Promise<Dealt[]> {
+    const known = this.decks.get(day)
+    if (known) return known
     const saved = () => this.db.first<{ deck: string }>('SELECT deck FROM daily_quizzes WHERE day = ?', day)
     let row = await saved()
     if (!row) {
@@ -33,7 +36,10 @@ export class DailyQuiz {
       await this.db.run('INSERT OR IGNORE INTO daily_quizzes (day, deck) VALUES (?, ?)', day, JSON.stringify(deck))
       row = await saved()
     }
-    return JSON.parse(row!.deck)
+    if (this.decks.size > 2) this.decks.clear()
+    const deck: Dealt[] = JSON.parse(row!.deck)
+    this.decks.set(day, deck)
+    return deck
   }
 
   /** A play that started before midnight can finish after it. */
@@ -116,12 +122,12 @@ export class DailyQuiz {
       turn, JSON.stringify(picks), total, done ? this.now() : null, play.day, play.player, play.turn, play.sent_at)
     if (changes && done) {
       // The quiz is finished either way, so a ranking failure must not lose the player's result.
-      try { await this.rankings.record('daily', [{ player: play.player, name: play.name, avatar: play.avatar, points: total!, country }], play.day) }
-      catch (error) { console.error('Daily Quiz ranking:', error) }
-      try { await recordAnswers(this.db, answersOf(deck, picks)) }
-      catch (error) { console.error('Question stats:', error) }
-      try { await Friends.played(this.db, [play.player], this.now()) }
-      catch (error) { console.error('Friend streaks:', error) }
+      await Promise.all([
+        this.rankings.record('daily', [{ player: play.player, name: play.name, avatar: play.avatar, points: total!, country }], play.day)
+          .catch(error => console.error('Daily Quiz ranking:', error)),
+        recordAnswers(this.db, answersOf(deck, picks)).catch(error => console.error('Question stats:', error)),
+        Friends.played(this.db, [play.player], this.now()).catch(error => console.error('Friend streaks:', error))
+      ])
     }
     return changes > 0
   }

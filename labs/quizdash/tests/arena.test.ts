@@ -389,7 +389,7 @@ describe('protocol 3', () => {
     a.act('react', { reaction: 'played' })
     a.act('react', { reaction: 'laugh' })
     for (const reaction of ['toString', '<b>', 7, undefined]) { step(1300); a.act('react', { reaction }) }
-    expect(b.reactions).toEqual([{ type: 'react', v: 5, id: a.state.id, from: 0, reaction: 'played' }])
+    expect(b.reactions).toEqual([{ type: 'react', v: 6, id: a.state.id, from: 0, reaction: 'played' }])
     expect(a.reactions).toHaveLength(0)
     a.act('react', { reaction: 'laugh' })
     a.act('react', { reaction: 'laugh', id: 'old-match' })

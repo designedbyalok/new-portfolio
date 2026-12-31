@@ -17,6 +17,7 @@ function reject(status=401,message='Sign in to sync your progress.') {
 function redirect(url:string) {
   return new Response(null,{status:302,headers:{...headers,Location:url}})
 }
+const firstName=(name?:string)=>String(name??'').trim().split(/\s+/)[0]!.slice(0,18)||'Player'
 const validChallenge=/^[0-9a-f]{64}$/
 async function digest(value:string) {
   const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value))
@@ -39,7 +40,9 @@ export async function identity(req:Request, database:any, secret:string, account
   const google=config.GOOGLE_CLIENT_ID && config.GOOGLE_CLIENT_SECRET
   const auth=betterAuth({database,secret,baseURL:origin,appName:'Quizdash',
     socialProviders:google?{google:{clientId:config.GOOGLE_CLIENT_ID!,clientSecret:config.GOOGLE_CLIENT_SECRET!,
-      prompt:'select_account',requireEmailVerification:true}}:{},
+      prompt:'select_account',requireEmailVerification:true,
+      // Everyone they play sees this, so it is the first name only.
+      mapProfileToUser:p=>({name:firstName(p.given_name||p.name)})}}:{},
     account:{accountLinking:{requireLocalEmailVerified:true},encryptOAuthTokens:true},
     emailAndPassword:{enabled:true,minPasswordLength:10,maxPasswordLength:128,requireEmailVerification:true,
       revokeSessionsOnPasswordReset:true,onPasswordReset:({user})=>accounts.resetSessions(user.id)},

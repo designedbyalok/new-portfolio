@@ -174,3 +174,12 @@ test('a player\'s next challenges do not repeat questions they have had', async 
   for (let i = 0; i < 3; i++) all.push(...await hashes((await make(live)).id))
   expect(new Set(all).size).toBe(31)
 })
+
+test('two answers sent at once: only the first counts', async () => {
+  const { ch } = setup()
+  const { id } = await ch.create('ada', { mode: 'friend', topic: 'flags', size: 5, name: 'Ada' })
+  await ch.next('ada', id)
+  const both = await Promise.allSettled([0, 1].map(choice => ch.answer('ada', id, { turn: 0, choice })))
+  expect(both.map(r => r.status).sort()).toEqual(['fulfilled', 'rejected'])
+  expect((await ch.next('ada', id)).turn).toBe(1)
+})

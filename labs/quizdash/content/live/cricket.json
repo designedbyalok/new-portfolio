@@ -59,7 +59,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "How many runs does a batter score for a normal boundary hit that bounces first?",
+      "prompt": "How many runs is a boundary worth if the ball bounces before it crosses the rope?",
       "options": [
         "4",
         "6",
@@ -70,7 +70,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is a batter’s score of zero called when dismissed?",
+      "prompt": "What is it called when a batter is out for zero?",
       "options": [
         "Duck",
         "Goose",
@@ -81,7 +81,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which team won the inaugural men’s Cricket World Cup in 1975?",
+      "prompt": "Which team won the first men's Cricket World Cup in 1975?",
       "options": [
         "West Indies",
         "Australia",
@@ -92,7 +92,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Who captained India to the 1983 men’s Cricket World Cup title?",
+      "prompt": "Who captained India to the 1983 men's Cricket World Cup title?",
       "options": [
         "Kapil Dev",
         "Sunil Gavaskar",
@@ -103,7 +103,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which team did India beat in the 2011 men’s World Cup final?",
+      "prompt": "Which team did India beat in the 2011 men's Cricket World Cup final?",
       "options": [
         "Sri Lanka",
         "Australia",
@@ -136,17 +136,6 @@
     },
     {
       "kind": "choice",
-      "prompt": "How many runs is a normal boundary worth when the ball clears the rope on the full off the bat?",
-      "options": [
-        "6",
-        "4",
-        "5",
-        "7"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
       "prompt": "Which player usually stands directly behind the stumps to receive deliveries?",
       "options": [
         "Wicketkeeper",
@@ -169,7 +158,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "How many bails normally sit on top of three stumps?",
+      "prompt": "How many bails sit on top of the three stumps?",
       "options": [
         "2",
         "1",
@@ -180,7 +169,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which country won the 1992 men’s Cricket World Cup?",
+      "prompt": "Which country won the 1992 men's Cricket World Cup?",
       "options": [
         "Pakistan",
         "England",
@@ -191,7 +180,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is three wickets taken by a bowler in three consecutive deliveries called?",
+      "prompt": "What is it called when a bowler takes three wickets in three consecutive balls?",
       "options": [
         "Hat-trick",
         "Triple century",
@@ -202,7 +191,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which team won the 2019 men’s ODI World Cup?",
+      "prompt": "Which team won the 2019 men's Cricket World Cup?",
       "options": [
         "England",
         "New Zealand",
@@ -213,7 +202,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "How many scheduled days does a standard men’s Test match usually have?",
+      "prompt": "For how many days is a men's Test match usually scheduled?",
       "options": [
         "5",
         "3",
@@ -224,7 +213,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which team won the 2023 men’s ODI World Cup?",
+      "prompt": "Which team won the 2023 men's Cricket World Cup?",
       "options": [
         "Australia",
         "India",
@@ -252,22 +241,6 @@
       "max": 20,
       "step": 1,
       "tolerance": 0,
-      "level": "easy"
-    },
-    {
-      "kind": "estimate",
-      "prompt": "How many players does a cricket team have on the field?",
-      "answer": 11,
-      "min": 1,
-      "max": 30,
-      "step": 1,
-      "tolerance": 0,
-      "level": "easy"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "A Test match can last up to five days.",
-      "answer": true,
       "level": "easy"
     },
     {

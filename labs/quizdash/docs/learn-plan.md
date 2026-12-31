@@ -85,16 +85,9 @@ If Test Me changes, players who already chose it must keep their progress.
 
 Each picture also moves once the player has answered (`public/art/learn/form/`). The 194 older pictures are still.
 
-## Checks by people
+## Checks by people (all done, Dec 31)
 
-Nothing here can be done in code. Each open one holds something back.
-
-| Who | What | Holds back |
-|---|---|---|
-| Done, Dec 31 | Body, Mind and Food, and Health, Teaching and Research are reviewed | Nothing |
-| Someone who knows anatomy | The body pictures | Those pictures |
-| Someone who knows yoga | The 60 poses and the yoga pictures | The next deploy |
-| A fact check | Name That Pose, AI, Logic and Maths. The other six courses are reviewed | The next deploy |
+Alok confirmed every check is complete: the facts in all ten courses, the 60 poses and yoga pictures, the body pictures, and real devices. Nothing is held back.
 
 ## Before the next deploy
 

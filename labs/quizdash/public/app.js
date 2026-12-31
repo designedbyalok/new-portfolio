@@ -24,6 +24,7 @@ import {createLesson,loadIndex,findPath,findSubject,subjectOf,findUnit} from '..
 import {track,openGift} from './goals.js'
 import {createDuel,listChallenges} from '../web/duel.js'
 import {api,hasDevice,tokenSoon} from '../web/session.js'
+import {matchClock} from './clock.js'
 import {dayKey,quizDay,shieldNews} from './daily.js'
 import {zoom,flow,slide,settle} from './zoom.js'
 
@@ -39,6 +40,9 @@ function quizToday() { try { const q=JSON.parse(localStorage.getItem('quizdash.q
 const stored = key => { try { return JSON.parse(localStorage.getItem(key)) } catch { return null } }
 const S = {...blank(), profile:read(), quiz:quizToday(), today:quizDay(), likes:stored('quizdash.likes')??[], recent:(stored('quizdash.recent')??[]).filter(id=>topics.includes(id))}
 let render, duel, lesson, socket, reconnecting, retry, toastTimer, cues=[]
+/** The match server's clock, and the state waiting for its moment. */
+const clock = matchClock()
+let held
 const sound = id => { if(S.profile.sound) chime(id) }
 const displayName = () => S.profile.name || 'Player'
 const persist = () => { push(S.profile,toast); if(!save(S.profile)) toast('Browser storage is unavailable. Progress is temporary.') }
@@ -51,7 +55,7 @@ function toast(message) {
 
 const names = {topic:v=>title(v.id), category:v=>titled(v.id), topics:()=>'Topics', learn:()=>'Learn', subject:v=>findSubject(S.learn.index,v.id)?.title??'Learn', path:v=>findPath(S.learn.index,v.id)?.title??'Learn', unit:v=>findUnit(S.learn.index,v.id)?.unit.title??'Learn', history:()=>'Match history', awards:()=>'Awards', challenges:()=>'Challenges', rankings:()=>'Rankings', friends:()=>'Friends', player:()=>S.person?.name??'Player', profile:()=>'Profile', bird:()=>'Your bird', settings:()=>'Settings', welcome:()=>'Welcome'}
 const homeTitle = document.title
-const tabs = ['home','learn','topics','friends']
+const tabs = ['home','topics','learn','friends']
 const learnViews = ['learn','subject','path','unit']
 /** Fills the page with a category's colour, or clears it for the plain pages. */
 function paintPage() {
@@ -401,6 +405,8 @@ function askToLeave() {
 }
 
 // The colour at the top of a category gives way to the page once you scroll past it.
+// And once anything has moved, it blurs away under the status bar.
+document.addEventListener('scroll',()=>page.toggleAttribute('data-moved',scrollTop()>2),{capture:true,passive:true})
 document.addEventListener('scroll',()=>page.toggleAttribute('data-past',scrollTop()>($('.catHead,.me .stage')?.offsetHeight??1e9)-60),{capture:true,passive:true})
 
 // ---------- Live matches ----------
@@ -409,7 +415,7 @@ document.addEventListener('scroll',()=>page.toggleAttribute('data-past',scrollTo
 const busy = () => ['play','reveal'].includes(S.game?.phase) || S.lesson?.run?.at>0 && S.lesson.stage!=='end'
 const send = data => {
   if(socket?.readyState !== WebSocket.OPEN) return false
-  socket.send(JSON.stringify({v:5,id:S.game?.id,...data}))
+  socket.send(JSON.stringify({v:6,id:S.game?.id,...data}))
   return true
 }
 const clearCues = () => { for(const t of cues) clearTimeout(t); cues=[] }
@@ -430,6 +436,7 @@ function enterMatch() {
 function endMatch() {
   noPrizes()
   clearTimeout(retry)
+  clearTimeout(held)
   clearCues()
   send({action:'leave'})
   const old = socket
@@ -463,15 +470,27 @@ function connect(request) {
   const opening = socket = {readyState:-1,close(){}}
   tokenSoon().then(token=>{ if(socket===opening) open(request,token) })
 }
+/** Asks the server for the time a few times in a row. The quickest answer is the one that counts. */
+const sync = (ws,times) => { for(let i=0;i<times;i++) setTimeout(()=>{ if(ws===socket) send(clock.ask()) },i*90) }
 function open(request,token) {
+  clock.reset()
   const ws = new WebSocket(location.origin.replace(/^http/,'ws')+'/ws',token?['quizdash',token]:[])
   socket = ws
   const timeout = setTimeout(()=>{ if(socket===ws) ws.close() },6000)
-  ws.onopen = () => { if(socket===ws) send({...request,name:displayName(),avatar:S.profile.avatar}) }
+  ws.onopen = () => { if(socket===ws) { send({...request,name:displayName(),avatar:S.profile.avatar}); sync(ws,5) } }
   ws.onmessage = event => {
     if(ws !== socket) return
     clearTimeout(timeout)
-    const next = JSON.parse(event.data), old = S.game
+    const next = JSON.parse(event.data)
+    if(next.type === 'sync') return clock.hear(next)
+    // Every state is complete, so a newer one replaces one still waiting for its moment.
+    if(next.type !== 'react' && next.type !== 'friend') clearTimeout(held)
+    const wait = next.type==='state' && next.at && clock.ready ? clock.local(next.at)-performance.now() : 0
+    if(wait>2) held = setTimeout(()=>{ if(ws===socket) hear(next) },wait)
+    else hear(next)
+  }
+  const hear = next => {
+    const old = S.game
     if(next.type === 'exit') {
       if(old?.phase==='end') {
         S.game = {...old,closed:true}
@@ -494,6 +513,7 @@ function open(request,token) {
       return
     }
     if(next.type !== 'state') return
+    const back = reconnecting
     reconnecting = null
     // Give identical birds contrasting colors in the local player's view.
     if(next.players.length===2 && next.players[0].avatar%AVATARS===next.players[1].avatar%AVATARS && unpack(next.players[0].avatar).kind===unpack(next.players[1].avatar).kind) {
@@ -506,12 +526,16 @@ function open(request,token) {
     if(next.phase==='end' && next.players[1-next.me]?.again && !old?.players[1-next.me]?.again) sound('ready')
     S.game = next
     S.connecting = false
-    S.deadline = performance.now()+Math.max(0,next.left)
+    S.deadline = next.until && clock.ready ? clock.local(next.until) : performance.now()+Math.max(0,next.left)
+    // The connection dropped with an answer on its way.
+    if(!change && back && S.pending && next.phase==='play' && !next.answered) send({action:'pick',...S.pending,turn:next.turn,ms:S.tapped})
     if(change) {
       S.pending = null
+      S.seen = performance.now()
       if(next.phase!=='reveal') S.tray = false
       clearCues()
       if(next.phase==='ready') {
+        sync(ws,3)
         sheet.close()
         for(const path of next.preload??[]) { const image=new Image(); image.src=asset(path) }
         sound('ready')
@@ -555,17 +579,16 @@ function open(request,token) {
       S.game = {...S.game,closed:true}
       return draw()
     }
+    const first = !reconnecting
     reconnecting ??= Date.now()
     if(S.game?.phase==='end' && Date.now()-reconnecting>12000) { S.game={...S.game,closed:true}; return draw() }
     if(!S.game || Date.now()-reconnecting>12000) { leave(); return void setTimeout(()=>{ if(!inMatch(S)&&!sheet.open) ask({face:'sad',paint:'Offline',title:'Match ended',note:'The connection was lost. Please try again.'}) },500) }
     toast('Connection lost. Rejoining…')
-    retry = setTimeout(()=>{
-      S.pending = null
-      connect({action:'resume',code:S.game.code,token:S.game.token})
-    },900)
+    // Most drops are a change of network, so the first try comes at once.
+    retry = setTimeout(()=>connect({action:'resume',code:S.game.code,token:S.game.token}),first?150:900)
   }
 }
-setInterval(()=>{ if(S.game && !reconnecting) send({action:'ping'}) },25000)
+setInterval(()=>{ if(S.game && !reconnecting) send(clock.ask()) },25000)
 function start(mode,topic=S.view.id,size=S.size) {
   // Solo carries on from the level you reached on this topic.
   const solo = mode==='solo' && {level:S.profile.solo?.[topic]?.level,timed:S.profile.soloClock!==false}
@@ -576,7 +599,10 @@ function submit(pick) {
   if(duel) return duel.submit(pick)
   const {game} = S
   if(game?.phase!=='play' || S.pending || game.answered || performance.now()>=S.deadline) return
-  if(!send({action:'pick',...pick,turn:game.turn})) return
+  // From when this player saw the question, if it got here late.
+  const ms = game.at && clock.ready ? Math.max(0,Math.round(performance.now()-Math.max(S.seen,clock.local(game.at)))) : undefined
+  if(!send({action:'pick',...pick,turn:game.turn,ms})) return
+  S.tapped = ms
   S.pending = pick
   sound('lock')
   navigator.vibrate?.(15)
@@ -666,7 +692,7 @@ const learned = () => ({...blankLearn(),...S.profile.learn})
 function startLesson(launch) {
   enterMatch()
   lesson = createLesson(launch,{
-    index:S.learn.index, progress:learned, day:()=>dayKey(), sound,
+    index:S.learn.index, progress:learned, day:()=>dayKey(), sound, tricks:true,
     save(progress) {
       S.profile = read()
       S.profile.learn = progress
@@ -800,8 +826,11 @@ const actions = {
       S.profile = {...S.profile,name}
       if(username!==was) S.social = {...S.social,...await api('POST','friends/me',{...me(),username})}
       persist()
+      // So the rankings and friends see it now, not after the next game.
+      if(hasDevice()) await api('PUT','rankings/me',me()).then(()=>answers.clear(),()=>{})
       sheet.close()
       draw()
+      if(S.view.name==='rankings') loadBoard()
       toast('Saved')
     }})
   },

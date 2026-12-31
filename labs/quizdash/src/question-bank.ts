@@ -2,6 +2,7 @@
 // read for a match depend on its length, not on how many questions exist.
 // See docs/question-database.md.
 import { climbBand, type Difficulty, type DifficultyChoice } from './difficulty'
+import { inMixed } from './logo-pictures'
 import { CLASSIC, deal, normalize, questionHash, questionId, shape, shuffled,
   type Dealt, type Kind, type Question, type Topic } from './questions'
 
@@ -204,7 +205,7 @@ export class QuestionBank implements Bank {
         if (!rows.length) throw new Error('The question tables are empty')
         const categories = new Map<string, string[]>()
         // Keep spoiler-heavy quizzes opt-in and avoid weighting large categories more.
-        for (const t of rows) if (!t.spoilers) categories.set(t.category, [...categories.get(t.category) ?? [], t.id])
+        for (const t of rows) if (!t.spoilers && inMixed(t.id)) categories.set(t.category, [...categories.get(t.category) ?? [], t.id])
         return this.catalog = { at: this.now(), topics: new Map(rows.map(t => [t.id, t])), categories: [...categories.values()] }
       })
     const pending = this.coalesce ? this.loading ??= read().finally(() => { this.loading = undefined }) : read()

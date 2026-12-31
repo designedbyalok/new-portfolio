@@ -75,12 +75,13 @@ function TopicLeaders({list}) {
   })}</ul></section>)
 }
 
-export function Rankings({board,social}) {
+export function Rankings({board,social,profile}) {
   const {scope,period,topic,data,failed,place}=board,daily=topic==='daily',split=board.by==='topics'
   const waiting=place&&(scope==='city'&&!place.city||scope==='state'&&!place.region||scope==='country'&&!place.country)
   const alone=scope==='friends'&&social&&!social.friends.length
   const blocked=failed||place?.hidden||alone||waiting,rows=split?data?.topics:data?.rows
   // By topic folds the podium away but keeps it, so it can open again.
+  const unnamed=!profile?.name?.trim()&&rows?.find?.(r=>r.you)?.name?.replace(' ','\u00a0')
   const players=split?board.kept:data,you=players?.you,tab=board.tab??board.by,busy=board.loading&&(split?data?.topics:data?.rows)&&!data.brief
   return <div className={"cat rankPage"+(split?" byTopic":"")+(busy?" busy":"")+(board.turned?" turned":"")}><Close back="back"/><main tabIndex="-1">
     <header className="catHead rankHead" data-hero="rankings"><div className="column">
@@ -101,6 +102,7 @@ export function Rankings({board,social}) {
       :!rows?<p className="fine" role="status">Loading…</p>
       :split?<><TopicLeaders list={rows}/>{rows.length>0&&<p className="fine">{data.ends?`Starts again in ${resets(data.ends)}. `:''}Topics nobody has scored on yet aren’t listed.</p>}</>
       :data.brief?null:<>{rows.length>3&&<ol key={board.seq??0} className="ranks" start="4">{rows.slice(3).map((r,i)=><Row key={i} r={r} i={i}/>)}</ol>}
+        {unnamed&&!split&&<div className="placeCard"><h2>{`Others see you as ${unnamed}`}</h2><div className="stack"><Action action="name" className="pill primary" aria-haspopup="dialog">Add your name</Action></div></div>}
         <p className="fine">{data.ends?`Starts again in ${resets(data.ends)}. `:''}Points come from live matches, finished challenges and the Daily Quiz. Practice doesn’t count.</p></>}
     </div>
   </main>

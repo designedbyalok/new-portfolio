@@ -30,22 +30,37 @@ export function findStep(index,id) {
   for(const path of index?.paths??[]) for(const unit of path.units) { const step = unit.steps.find(s=>s.id===id); if(step) return {path,unit,step} }
 }
 
+/** The answers are lettered A to D, so when they name things lettered in a picture (Tray A, Tray B), each goes beside its own letter. */
+function lettered(q) {
+  const named = q.options.map(option=>option.match(/^\w+ ([A-D])(?:,|$)/)?.[1]), letters = named.filter(Boolean).sort().join('')
+  if(letters.length<2||!'ABCD'.startsWith(letters)) return q
+  const rest = q.options.filter((_,i)=>!named[i]), options = [...letters].map(letter=>q.options[named.indexOf(letter)]).concat(rest)
+  return {...q,options,key:options.indexOf(q.options[q.key])}
+}
 /** Shuffled for the screen. An ordering question never arrives already solved. */
 export function dealt(path,entry) {
   for(;;) {
     // Only Learn has films for its drawings, so the match rules don't know about them.
     const q = {...deal(normalize(path,entry)),...(entry.film&&{film:true})}
+    if(q.kind==='choice') return lettered(q)
     if(q.kind!=='order'||q.key.some((v,i)=>v!==i)) return q
   }
 }
 
+/** Why the answer is what it is. Some courses also say why the option picked is wrong: options are shuffled, and those reasons follow the order they were written in. */
+export function reason(entry,q,mine,right) {
+  const slip = !right&&entry.wrong?.[entry.options.indexOf(q.options[mine?.choice])-1]
+  return (slip?slip+' ':'')+entry.why
+}
+
 /**
  * `launch` is {step:id}, {check:unit id} or {reviews:true}.
- * Stages: loading, failed, scene, ask, why (answered, with the reason), end.
+ * Stages: loading, failed, scene, trick, ask, why (answered, with the reason), end.
+ * `tricks` is for an app that can play them (web/tricks). Without it, a course taught through tricks is played like any other.
  */
-export function createLesson(launch,{index,progress,day,save,sound,change}) {
+export function createLesson(launch,{index,progress,day,save,sound,change,tricks=false}) {
   const s = {kind:launch.step?'step':launch.check?'check':'review',launch,stage:'loading'}
-  let gone = false, byId = {}
+  let gone = false, byId = {}, forward
   const set = next => { if(!gone) { Object.assign(s,next); change() } }
 
   function ask() {
@@ -55,6 +70,7 @@ export function createLesson(launch,{index,progress,day,save,sound,change}) {
   }
   function end() {
     const today = day(), before = progress(), result = finish(before,s.run,today)
+    if(s.halved) { result.score /= 2; result.of /= 2 }
     // Written before the screen changes, so closing the tab here loses nothing.
     save(result.progress)
     const unit = s.unit&&findUnit(index,s.unit.id).unit, next = unit&&nextIn(unit,result.progress,wayInto(result.progress,s.path))
@@ -64,9 +80,22 @@ export function createLesson(launch,{index,progress,day,save,sound,change}) {
     const path = findPath(index,s.path), all = path?.units.map(u=>u.id)
     const course = result.passed&&finishedOn(all,result.progress)&&!finishedOn(all,before)?{id:path.id,title:path.title,...courseTotals(path,result.progress)}:undefined
     // So a challenge sent from here asks a friend something the player hasn't just answered.
-    const asked = [...new Set(s.run.queue.map(item=>questionHash(byId[item.q])))]
+    const asked = [...new Set(s.run.queue.flatMap(item=>byId[item.q]?questionHash(byId[item.q]):[]))]
     set({stage:'end',asked,result,course,next:result.passed?null:next,onward,left:dueOn(index,result.progress,today).length})
     sound(result.passed||result.score===result.of?'win':'end')
+  }
+  /** The trick has its own screens. It says how to go on after a question, and at the end how each of its scored parts went. */
+  function trick() {
+    set({stage:'trick',sound,going:next=>{ forward = next },failed:()=>set({stage:'failed'}),played(used) {
+      forward = null
+      const parts = Object.entries(used), once = {queue:parts.map(([q])=>({idea:launch.step,q})),marks:parts.map(([,right])=>right)}
+      // A trick asks fewer than a step's six, where two wrong bring the idea back tomorrow. Here half wrong does.
+      const wrong = once.marks.filter(right=>!right).length
+      s.halved = wrong===1&&parts.length===2
+      const queue = s.halved?[...once.queue,...once.queue]:once.queue, marks = s.halved?[...once.marks,...once.marks]:once.marks
+      s.run = {kind:'step',id:launch.step,queue,marks,at:queue.length}
+      end()
+    }})
   }
   return {
     state:s,
@@ -96,7 +125,11 @@ export function createLesson(launch,{index,progress,day,save,sound,change}) {
         s.step = steps[launch.step]
         s.run = s.kind==='step'?startStep(s.step):s.kind==='check'?startCheck(launch.check,plan,steps,now):startReview(plan,steps,now)
         s.pictures = [...new Set(s.run.queue.flatMap(item=>byId[item.q].image??[]))]
-        if(s.kind==='step'&&wayInto(now,s.path)==='new') set({stage:'scene'})
+        if(s.kind==='step'&&wayInto(now,s.path)==='new') {
+          s.tricky = tricks&&!!s.step.explain
+          if(s.tricky&&s.step.opening) s.step = {...s.step,scene:s.step.opening}
+          set({stage:'scene'})
+        }
         else ask()
       } catch(error) { console.error('Learn:',error); set({stage:'failed'}) }
     },
@@ -107,7 +140,8 @@ export function createLesson(launch,{index,progress,day,save,sound,change}) {
       sound(right?'right':'wrong')
     },
     next() {
-      if(s.stage==='scene') ask()
+      if(s.stage==='trick') forward?.()
+      else if(s.stage==='scene') s.tricky?trick():ask()
       else if(s.stage==='why') current(s.run)?ask():end()
     },
     stop() { gone = true }

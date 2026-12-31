@@ -1,10 +1,13 @@
 import {test, expect} from 'bun:test'
-import {topics} from './bank'
+import {topics as all} from './bank'
+import {existsSync} from 'node:fs'
 import {join} from 'node:path'
+import {showsTopic} from '../src/logo-pictures'
 import {art} from '../public/art.js'
 import {asset} from '../public/lobby.js'
 import {fingerprints} from '../scripts/art'
 
+const topics = all.filter(id=>showsTopic('web',id))
 const domain = 'https://quizdash.designedbyalok.com'
 const files = join(import.meta.dir,'../public')
 async function get(path:string) {
@@ -16,6 +19,10 @@ async function get(path:string) {
   }
   return Bun.file(join(files,path,path.endsWith('/')?'index.html':'')).text()
 }
+
+test('a topic the web does not show has no page',()=>{
+  for(const id of all) expect([id,existsSync(join(files,'quiz',id,'index.html'))]).toEqual([id,showsTopic('web',id)])
+})
 
 test('sitemap, titles, topic links, structured data and share image',async()=>{
   const paths = ['/',...topics.map(k=>'/quiz/'+k+'/')]

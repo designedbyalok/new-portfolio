@@ -12,6 +12,7 @@ struct QuizdashApp: App {
     @State private var challenges = ChallengeList()
     @State private var account: AccountStore
     @State private var friends: FriendStore
+    @Environment(\.scenePhase) private var phase
     #if !APPCLIP
     @State private var learn: LearnStore
     #endif
@@ -49,6 +50,10 @@ struct QuizdashApp: App {
                 .id(router.themeVersion)
                 .task { await catalog.refresh() }
                 .task { await account.refresh() }
+                .onChange(of: phase) { was, now in
+                    if now == .background { account.flush() }
+                    if now == .active, was != .active { Task { await account.resume() } }
+                }
                 // Custom scheme links, and Universal Links delivered as URLs.
                 .onOpenURL { router.open($0, catalog: catalog, game: game) }
                 // Universal Links and App Clip invocations from Safari, Messages and QR codes.
@@ -80,6 +85,7 @@ private struct RootView: View {
     #if !APPCLIP
     @Environment(LearnStore.self) private var learn
     #endif
+    @State private var birdReady = false
     @State private var homeReady = false
     /// A new player goes from the splash directly to the welcome. An invite skips it and opens the game.
     private var welcome: Bool { !onboarded && !game.isPresented && router.path.isEmpty && router.challenge == nil }
@@ -92,15 +98,15 @@ private struct RootView: View {
             ClipHomeView()
             #else
             // One home screen with the profile drawer behind it.
-            // The splash draws first; Home is built behind it while the picture holds still.
+            // The splash plays first, alone; the bird and then Home are built behind it once everything has landed.
             ZStack {
                 if homeReady && welcome { OnboardingView().transition(.opacity).zIndex(1) } else if homeReady { AppShell() } else {
                     // The bird is made here, out of sight, so it is already there when the splash lifts.
-                    BirdView(look: profile.avatar, act: BirdAct(mood: "happy", move: nil)).frame(width: 200, height: 220)
+                    if birdReady { BirdView(look: profile.avatar, act: BirdAct(mood: "happy", move: nil)).frame(width: 200, height: 220) }
                     Color("LaunchBackground").ignoresSafeArea()
                 }
             }
-            .overlay { if router.splash { SplashView(welcoming: welcome, settled: { homeReady = true }) { router.splash = false } } }
+            .overlay { if router.splash { SplashView(welcoming: welcome, landed: { birdReady = true }, settled: { homeReady = true }) { router.splash = false } } }
             .modifier(MatchNotice())
             .task { await challenges.refresh() }
             .task { await friends.refresh() }

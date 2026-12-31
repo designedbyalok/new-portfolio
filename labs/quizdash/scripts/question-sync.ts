@@ -6,7 +6,7 @@ import { normalize, questionHash, readingWords } from '../src/questions'
 export interface Target {
   query<T = any>(sql: string): Promise<T[]>
   /** Runs the statements in order. Returns rows written when the database reports it. */
-  exec(statements: string[]): Promise<number | undefined>
+  exec(statements: string[], rows?: number): Promise<number | undefined>
 }
 export interface SyncOptions { dryRun?: boolean, maxWrites?: number, allowMassRemoval?: boolean, log?: (line: string) => void,
   /** Limits for one exec call. */
@@ -203,7 +203,7 @@ export async function sync(db: Target, packs: Pack[], options: SyncOptions = {})
   if (!dryRun) for (const chunk of chunks(result.steps, limit)) {
     const writes = chunk.reduce((n, s) => n + s.writes, 0)
     if (planned + writes > maxWrites) break
-    const rows = await db.exec(chunk.map(s => s.sql))
+    const rows = await db.exec(chunk.map(s => s.sql), writes)
     planned += writes
     if (rows === undefined) reported = false
     else written += rows

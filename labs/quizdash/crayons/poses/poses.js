@@ -3,6 +3,7 @@
 // `floor` is where the ground is, `scale` and `at` place the body on the 160 x 120 picture.
 import {more} from './more.js'
 import {fresh} from './new.js'
+import {fresh as next} from './next.js'
 const commons=name=>'https://commons.wikimedia.org/wiki/File:'+name
 const front=[8,5.700,7.900,8.700], side=[6.8,5.700,6.600,5.400]
 const stand={order:['armL','armR','legR','legL','trunk','band','head'],
@@ -67,4 +68,4 @@ const first={
     trunk:{hips:[0,0],mid:[-16.500,-.5],neck:[-19,-25.500],w:side,straps:'side'},head:{at:[-21.500,-35],look:-1,tilt:10}}]},
 }
 /** All of them, by the number in the picture's file name. */
-export const poses=Object.fromEntries(Object.entries({...first,...more,...fresh}).sort(([a],[b])=>a-b))
+export const poses=Object.fromEntries(Object.entries({...first,...more,...fresh,...next}).sort(([a],[b])=>a-b))

@@ -16,6 +16,14 @@ export function boardName(name: unknown) {
   return rude(shown) ? 'Player' : shown
 }
 
+/** Someone without a name, or with a rude one, still has to be told apart, so they get a number that is always theirs. */
+export function shownName(name: string | null | undefined, player: string) {
+  if (name && name !== 'Player') return name
+  let n = 7
+  for (const c of player) n = (Math.imul(n, 31) + c.charCodeAt(0)) >>> 0
+  return 'Player ' + (1000 + n % 9000)
+}
+
 // Names that would look like they come from us.
 const reserved = ['admin', 'administrator', 'dash', 'help', 'mod', 'moderator', 'official', 'player', 'quizdash', 'root', 'staff', 'support', 'system', 'team']
 /** A username as it is stored, or null when it cannot be used. Letters, digits and underscores, starting with a letter. */

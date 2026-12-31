@@ -5,7 +5,7 @@ import {join} from 'node:path'
 
 const art=join(import.meta.dir,'../public/art')
 export async function fingerprints() {
-  const files=(await readdir(art,{recursive:true})).filter(f=>f.endsWith('.webp')).sort()
+  const files=(await readdir(art,{recursive:true})).filter(f=>f.endsWith('.webp')&&!/-logos[\\/]/.test(f)).sort() // the logo pictures would add about 75 KB to every page load
   return Object.fromEntries(await Promise.all(files.map(async f=>
     [f.slice(0,-5),new Bun.CryptoHasher('sha256').update(await Bun.file(join(art,f)).bytes()).digest('hex').slice(0,8)] as const)))
 }

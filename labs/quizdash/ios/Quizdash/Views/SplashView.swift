@@ -8,9 +8,13 @@ struct SplashView: View {
     static let ground: CGFloat = 0.54
     /// The welcome comes next.
     var welcoming = false
-    /// The picture has landed: a good moment for heavy work behind it.
+    /// Everything has landed: the bird can be made behind the picture.
+    let landed: () -> Void
+    /// Then Home can be.
     let settled: () -> Void
     let done: () -> Void
+    /// The pictures are unpacked and in place.
+    @State private var drawn = false
     @State private var up = false
     @State private var dash = false
     @State private var named = false
@@ -22,7 +26,7 @@ struct SplashView: View {
             let ground = g.size.height * Self.ground, size = min(76, g.size.width * 0.185)
             ZStack {
                 Color("LaunchBackground")
-                DashWorld(up: up, ground: ground, dash: dash)
+                if drawn { DashWorld(up: up, ground: ground, dash: dash) }
                 HStack(spacing: 0) {
                     ForEach(Array("Quizdash".enumerated()), id: \.offset) { i, letter in
                         Text(String(letter))
@@ -47,7 +51,12 @@ struct SplashView: View {
         .contentShape(.rect)
         .onTapGesture { finish() }
         .accessibilityHidden(true)
+        .onDisappear { WorldClock.shared.run(true) }
         .task {
+            await Bundled.prepare(DashWorld.pictures)
+            drawn = true
+            // A frame for the picture to be put up before it moves.
+            try? await Task.sleep(for: .milliseconds(40))
             up = true
             FX.prepare()
             try? await Task.sleep(for: .seconds(0.42))
@@ -56,10 +65,15 @@ struct SplashView: View {
             if !Task.isCancelled && !lifted { FX.play(.launch) }
             try? await Task.sleep(for: .seconds(0.2))
             named = true
-            try? await Task.sleep(for: .seconds(0.95))
+            try? await Task.sleep(for: .seconds(0.55))
+            if !lifted && !Task.isCancelled { WorldClock.shared.run(false) }
+            try? await Task.sleep(for: .seconds(WorldClock.ease))
+            landed()
+            try? await Task.sleep(for: .seconds(0.15))
             settled()
-            // Counts from when Home is up, so the opening never stutters.
-            try? await Task.sleep(for: .seconds(0.9))
+            // Counts from when Home is up, and gives the bird a little longer if it needs it.
+            try? await Task.sleep(for: .seconds(0.75))
+            for _ in 0..<16 where !BirdStage.shared.ready { try? await Task.sleep(for: .milliseconds(50)) }
             finish()
         }
     }
@@ -67,6 +81,7 @@ struct SplashView: View {
     private func finish() {
         guard !lifted else { return }
         settled()
+        WorldClock.shared.run(true)
         withAnimation(reduceMotion || welcoming ? .easeOut(duration: 0.4) : .easeIn(duration: 0.36)) { lifted = true } completion: { done() }
     }
 }

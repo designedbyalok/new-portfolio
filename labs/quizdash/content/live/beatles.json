@@ -43,7 +43,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "On the cover of 'Abbey Road,' which of the Beatles is not wearing shoes?",
+      "prompt": "On the cover of \"Abbey Road\", which Beatle is not wearing shoes?",
       "options": [
         "Paul McCartney",
         "Ringo Starr",
@@ -54,7 +54,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of these songs is NOT in The Beatles' album \"Sgt. Pepper's Lonely Hearts Club Band\"?",
+      "prompt": "Which of these songs is not on The Beatles' album \"Sgt. Pepper's Lonely Hearts Club Band\"?",
       "options": [
         "Strawberry Fields Forever",
         "Getting Better",
@@ -65,7 +65,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the title of The Beatles 1968 song named after a woman?",
+      "prompt": "Which of these is a 1968 Beatles song?",
       "options": [
         "Lady Madonna",
         "Lady Marilyn",
@@ -76,7 +76,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "In 1965, The Beatles performed in New York City, at what venue?",
+      "prompt": "At which New York venue did The Beatles play to more than 55,000 fans in 1965?",
       "options": [
         "Shea Stadium",
         "The Beacon Theatre",
@@ -87,24 +87,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "What album was released by John Lennon and Yoko Ono in 1968?",
+      "prompt": "Which album did John Lennon and Yoko Ono release in 1968?",
       "options": [
-        "Unfinished Music No.1: Two Virgins",
+        "Unfinished Music No. 1: Two Virgins",
         "Imagine",
         "Wedding Album",
-        "John Lennon/ Plastic Ono Band"
+        "John Lennon/Plastic Ono Band"
       ],
       "level": "medium"
     },
     {
-      "kind": "truefalse",
-      "prompt": "In the autumn of 2005, Jesse McCartney toured Australia.",
-      "answer": true,
-      "level": "hard"
-    },
-    {
       "kind": "choice",
-      "prompt": "Which member of The Beatles sang the lead vocals on their song Yellow Submarine?",
+      "prompt": "Which Beatle sang lead vocals on \"Yellow Submarine\"?",
       "options": [
         "Ringo Starr",
         "John Lennon",
@@ -115,7 +109,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Who was the manager of the popular rock group The Beatles?",
+      "prompt": "Who was The Beatles' manager until 1967?",
       "options": [
         "Brian Epstein",
         "Berry Gordy",
@@ -125,14 +119,8 @@
       "level": "easy"
     },
     {
-      "kind": "truefalse",
-      "prompt": "The Beatles had a song called Scrambled Eggs.",
-      "answer": true,
-      "level": "medium"
-    },
-    {
       "kind": "choice",
-      "prompt": "Which members of the Beatles were left-handed?",
+      "prompt": "Which two members of The Beatles were left-handed?",
       "options": [
         "Paul McCartney and Ringo Starr",
         "Ringo Starr and John Lennon",
@@ -143,18 +131,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "Who was the original drummer of the popular rock group The Beatles?",
+      "prompt": "Who was The Beatles' drummer before Ringo Starr?",
       "options": [
         "Pete Best",
-        "Stu Sutcliffe",
-        "Ringo Starr",
+        "Stuart Sutcliffe",
+        "Keith Moon",
         "John Densmore"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which member of the Beatles formed the band Wings after the breakup of the Beatles?",
+      "prompt": "Which Beatle formed the band Wings after The Beatles broke up?",
       "options": [
         "Paul McCartney",
         "Ringo Starr",
@@ -165,40 +153,40 @@
     },
     {
       "kind": "choice",
-      "prompt": "What year were The Beatles formed?",
+      "prompt": "In which year were The Beatles formed?",
       "options": [
-        "1959",
-        "1958",
+        "1960",
+        "1956",
         "1963",
-        "1962"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What song by The Beatles was a #1 hit on the U.S. charts in 1968?",
-      "options": [
-        "Hey Jude",
-        "Long And Winding Road",
-        "Paperback Writer",
-        "Satisfaction"
+        "1965"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which member of the Beatles sang the song Act Naturally in 1965?",
+      "prompt": "Which Beatles song was a US number one in 1968?",
       "options": [
-        "Ringo",
-        "John",
-        "Paul",
-        "George"
+        "Hey Jude",
+        "The Long and Winding Road",
+        "Paperback Writer",
+        "Yesterday"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which member of The Beatles wrote the popular song All You Need Is Love?",
+      "prompt": "Which Beatle sang lead on their 1965 cover of \"Act Naturally\"?",
+      "options": [
+        "Ringo Starr",
+        "John Lennon",
+        "Paul McCartney",
+        "George Harrison"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which member of The Beatles wrote \"All You Need Is Love\"?",
       "options": [
         "John Lennon",
         "George Harrison",
@@ -209,62 +197,29 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of these was a song by the Beatles?",
-      "options": [
-        "Your Mother Should Know",
-        "Mama Said Knock You Out",
-        "Mama Cant Buy You Love",
-        "Mother of the Bride"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What bird song did Paul McCartney and Wings release in 1974?",
+      "prompt": "Which bird gives its name to a song on the Wings album \"Band on the Run\"?",
       "options": [
         "Bluebird",
-        "White Bird",
-        "Blue Jay",
-        "Blackbird"
+        "Blackbird",
+        "Blue jay",
+        "Nightingale"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "How many albums did John Lennon record after his separation from The Beatles?",
+      "prompt": "What was The Beatles' last US number one single?",
       "options": [
-        "fourteen",
-        "ten",
-        "five",
-        "nine"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "In 2004 Jesse McCartney started dating a girl whose first name is what?",
-      "options": [
-        "Katie",
-        "Syndey",
-        "Ashley",
-        "Elizabeth"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What was the last # 1song by The Beatles to hit the U.S charts?",
-      "options": [
-        "Long And Winding Road",
+        "The Long and Winding Road",
         "Hey Jude",
         "Get Back",
-        "Ticket To Ride"
+        "Ticket to Ride"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which member of the Beatles attended the Liverpool College of Art before joining the band?",
+      "prompt": "Which member of The Beatles studied at the Liverpool College of Art?",
       "options": [
         "John Lennon",
         "Ringo Starr",
@@ -277,49 +232,49 @@
       "kind": "choice",
       "prompt": "Which supergroup featured George Harrison, Jeff Lynne, Roy Orbison, Bob Dylan and Tom Petty?",
       "options": [
-        "The Travelin Wilburys",
-        "Mermaid Ave.",
-        "The Nasal Songwriters Summit",
-        "CSNY"
+        "Traveling Wilburys",
+        "The Highwaymen",
+        "Blind Faith",
+        "Crosby, Stills, Nash & Young"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which song by the Beatles, released in 1969, was covered by Aerosmith in 1978 and by Michael Jackson in 1988?",
+      "prompt": "Which 1969 Beatles song was later covered by both Aerosmith and Michael Jackson?",
       "options": [
         "Come Together",
         "Let It Be",
-        "Help",
-        "Lucy In The Sky With Diamonds"
+        "Help!",
+        "Lucy in the Sky with Diamonds"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What album by The Beatles includes the songs Come Together and Maxwells Silver Hammer?",
+      "prompt": "Which Beatles album includes \"Come Together\" and \"Maxwell's Silver Hammer\"?",
       "options": [
         "Abbey Road",
         "Let It Be",
-        "Meet The Beatles",
+        "Meet the Beatles!",
         "The White Album"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What did Paul McCartney have in mind when he wrote the song Blackbird for The Beatles?",
+      "prompt": "Who does Paul McCartney say he had in mind when he wrote \"Blackbird\"?",
       "options": [
-        "A black woman",
-        "A crow",
-        "A blackbird",
-        "Poultry"
+        "A Black woman in the civil rights era",
+        "His mother, Mary",
+        "His first wife, Linda",
+        "His aunt in Liverpool"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What name containing an animal was considered initially when choosing a name for The Beatles?",
+      "prompt": "Which name did John, Paul and George perform under before they became The Beatles?",
       "options": [
         "Johnny and the Moondogs",
         "The Green Wolves",
@@ -330,29 +285,29 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the name of the 1970 documentary movie about The Beatles that received an Academy Award?",
+      "prompt": "Which 1970 documentary film about The Beatles won an Academy Award for its music?",
       "options": [
         "Let It Be",
         "The Beatles",
         "The Fab Four",
         "Yellow Submarine"
       ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "In the \"Paul is dead\" legend, what is \"A Day in the Life\" supposed to reveal?",
+      "options": [
+        "How Paul died",
+        "How old Paul was when he died",
+        "Who took Paul's place in the band",
+        "Why Paul's death was kept secret"
+      ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "The song A Day in the Life, from the Beatles Sgt. Peppers album, contains a Paul McCartney death clue that supposedly reveals what?",
-      "options": [
-        "The manner of Pauls death",
-        "Pauls age when he died",
-        "Who took Pauls place in the band",
-        "Why Pauls death was kept a secret"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What is the name of the aunt with whom Lennon lived as a youth?",
+      "prompt": "What was the name of the aunt who raised John Lennon?",
       "options": [
         "Mimi",
         "Julia",
@@ -363,40 +318,40 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the name of the famous building in New York in which John Lennon lived until his death?",
+      "prompt": "In which famous New York building did John Lennon live?",
       "options": [
-        "Dakota Building",
-        "Nebraska Building",
-        "Wyoming Building",
-        "Nevada Building"
+        "The Dakota",
+        "The Chrysler Building",
+        "The Plaza",
+        "The Flatiron Building"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Paul McCartney wrote this Beatles tune reportedly about a real life event involving a member of the Moody Blues.",
+      "prompt": "Which Beatles song was inspired by a fan climbing into Paul McCartney's house?",
       "options": [
-        "She Came in Through the Bathroom Window",
-        "I Want You (Shes So Heavy)",
+        "She Came In Through the Bathroom Window",
+        "I Want You (She's So Heavy)",
         "You Never Give Me Your Money",
-        "Why Dont We Do It in the Road"
+        "Why Don't We Do It in the Road?"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "This Beatles song is from the Yellow Submarine album (1969) and written by John Lennon.",
+      "prompt": "Which John Lennon song is on The Beatles' 1969 album \"Yellow Submarine\"?",
       "options": [
         "Hey Bulldog",
         "Honey Pie",
         "Lady Madonna",
-        "Its All Too Much"
+        "It's All Too Much"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "This psychedelic song by George Harrison was originally meant to be included on the Sgt. Peppers Lonely Hearts Club Band album.",
+      "prompt": "Which George Harrison song was recorded for \"Sgt. Pepper's Lonely Hearts Club Band\" but left off the album?",
       "options": [
         "Only a Northern Song",
         "Tomorrow Never Knows",
@@ -407,7 +362,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "This White Album tune is about an old fairy tale that John Lennon remembered from his youth.",
+      "prompt": "Which John Lennon song on the White Album echoes the nursery rhyme \"Sing a Song of Sixpence\"?",
       "options": [
         "Cry Baby Cry",
         "Rocky Raccoon",
@@ -418,68 +373,68 @@
     },
     {
       "kind": "choice",
-      "prompt": "This Harrison tune was performed on the Beatles very last concert in Candlestick Park on August 29, 1966.",
+      "prompt": "Which George Harrison song did The Beatles play at their final concert, at Candlestick Park in 1966?",
       "options": [
         "If I Needed Someone",
-        "Dont Bother Me",
-        "Do You Want to Know a Secret",
+        "Don't Bother Me",
+        "Think for Yourself",
         "Taxman"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "This 1968 song, recorded by the Beatles, was written by Paul McCartney, who wanted to cheer up Lennons son, Julian.",
+      "prompt": "Which 1968 Beatles song did Paul McCartney write to cheer up John Lennon's son Julian?",
       "options": [
         "Hey Jude",
         "Lucy in the Sky with Diamonds",
         "While My Guitar Gently Weeps",
-        "Happy Birthday"
+        "Good Night"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What Beatles single, that ran seven minutes, was the first to be released on the Beatles new Apple label?",
+      "prompt": "Which seven-minute song was The Beatles' first single on their own Apple label?",
       "options": [
-        "Hey, Jude",
+        "Hey Jude",
         "Let It Be",
-        "Revolution",
+        "Get Back",
         "The Long and Winding Road"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "The Beatles first #1 hit on the US Billboard charts was I Want to Hold Your Hand. What was their second #1 hit?",
+      "prompt": "\"I Want to Hold Your Hand\" was The Beatles' first US number one. What was their second?",
       "options": [
         "She Loves You",
         "Hey Jude",
-        "Cant Buy Me Love",
+        "Can't Buy Me Love",
         "Yesterday"
       ],
       "level": "medium"
     },
     {
       "kind": "truefalse",
-      "prompt": "The original name of the Beatles song, Eleanor Rigby, was Miss Daisy Hawkins.",
+      "prompt": "In an early version of The Beatles' \"Eleanor Rigby\", the character was called Miss Daisy Hawkins.",
       "answer": true,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "In 1967, John Lennon of the Beatles bought an island called Dorinish which was located in what part of the world?",
+      "prompt": "In 1967, John Lennon bought the island of Dorinish. Which country is it part of?",
       "options": [
         "Ireland",
-        "Mediterranean Sea",
-        "Sea of Japan",
-        "Caribbean Sea"
+        "Greece",
+        "Scotland",
+        "Jamaica"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which one of the Beatles said this: \"I resent performing for frisking idiots who dont know anything.\"?",
+      "prompt": "Which Beatle said he resented performing for \"idiots who don't know anything\"?",
       "options": [
         "John Lennon",
         "Ringo Starr",
@@ -487,17 +442,6 @@
         "Paul McCartney"
       ],
       "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Mark David Chapman, shot John Lennon on December 8, 1980, dropped the revolver and started reading this book.",
-      "options": [
-        "Catcher in the Rye",
-        "The Great Gatsby",
-        "Crime and Punishment",
-        "The Adventures of Sherlock Holmes"
-      ],
-      "level": "easy"
     },
     {
       "kind": "choice",

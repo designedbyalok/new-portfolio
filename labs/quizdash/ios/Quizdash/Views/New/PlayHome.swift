@@ -94,7 +94,6 @@ struct PlayHome: View {
         let pick = picks[min(at, picks.count - 1)]
         let paint = pick.paint
         VStack(spacing: 0) {
-            TopKeys(paint: paint, today: $today)
             BirdView(look: profile.avatar, act: act, whole: "tall", active: active) { greet() }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .accessibilityLabel("Your bird")
@@ -110,6 +109,7 @@ struct PlayHome: View {
             show((min(at, picks.count - 1) + (drag.translation.width < 0 ? 1 : -1) + picks.count) % picks.count, of: picks.count)
         })
         .environment(\.colorScheme, paint.dark ? .dark : .light)
+        .toolbar { if active { TopKeys(paint: paint, today: $today) } }
         // Attached outside the page's own colours, so the sheet follows the app's.
         .sheet(isPresented: $today) { TodaySheet() }
     }
@@ -156,45 +156,63 @@ struct PlayHome: View {
     }
 }
 
-/// Your profile and your streak, at the top of home.
-private struct TopKeys: View {
+/// Your profile and your streak, in the bar at the top of home.
+private struct TopKeys: ToolbarContent {
+    let paint: Paint
+    @Binding var today: Bool
+
+    var body: some ToolbarContent {
+        if #available(iOS 26.0, *) {
+            // They keep the page's own soft colour, not glass.
+            ToolbarItem(placement: .topBarLeading) { ProfileKey(paint: paint) }.sharedBackgroundVisibility(.hidden)
+            ToolbarItem(placement: .topBarTrailing) { StreakKey(paint: paint, today: $today) }.sharedBackgroundVisibility(.hidden)
+        } else {
+            ToolbarItem(placement: .topBarLeading) { ProfileKey(paint: paint) }
+            ToolbarItem(placement: .topBarTrailing) { StreakKey(paint: paint, today: $today) }
+        }
+    }
+}
+
+private struct ProfileKey: View {
     @Environment(ProfileStore.self) private var profile
     @Environment(Router.self) private var router
+    let paint: Paint
+
+    var body: some View {
+        Button { FX.play(.profile); router.go(.profile) } label: {
+            AvatarView(index: profile.avatar, size: 36).padding(4).background(paint.soft, in: .circle)
+        }
+        .buttonStyle(PressScale())
+        .accessibilityLabel("Profile, \(profile.displayName), level \(profile.overall.number)")
+    }
+}
+
+private struct StreakKey: View {
+    @Environment(ProfileStore.self) private var profile
     let paint: Paint
     @Binding var today: Bool
 
     var body: some View {
         let days = Daily.running(profile.daily)
         let shielded = days > 0 && !Daily.doneToday(profile.daily) && days > (profile.daily?.count ?? 0)
-        HStack {
-            Button { FX.play(.profile); router.go(.profile) } label: {
-                AvatarView(index: profile.avatar, size: 40)
-                    .padding(5)
-                    .background(paint.soft, in: .circle)
+        Button { FX.play(.flame); today = true } label: {
+            HStack(spacing: 6) {
+                // A shield is holding the run until you play.
+                Image(systemName: shielded ? "shield.fill" : "flame.fill").font(.system(size: 20, weight: .bold))
+                Text(days, format: .number).font(.system(size: 19, weight: .heavy, design: .rounded)).monospacedDigit()
             }
-            .buttonStyle(PressScale())
-            .accessibilityLabel("Profile, \(profile.displayName), level \(profile.overall.number)")
-            Spacer()
-            Button { FX.play(.flame); today = true } label: {
-                HStack(spacing: 6) {
-                    // A shield is holding the run until you play.
-                    Image(systemName: shielded ? "shield.fill" : "flame.fill").font(.system(size: 20, weight: .bold))
-                    Text(days, format: .number).font(.system(size: 19, weight: .heavy, design: .rounded)).monospacedDigit()
-                }
-                .padding(.horizontal, 16)
-                .frame(minHeight: 50)
-                .background(paint.soft, in: .capsule)
-                .overlay(alignment: .topTrailing) {
-                    // A gift is waiting.
-                    if profile.ready > 0 { Circle().fill(.white).frame(width: 12, height: 12).offset(x: 1, y: -1) }
-                }
-                .contentShape(.capsule)
+            .padding(.horizontal, 14)
+            .frame(minHeight: 44)
+            .background(paint.soft, in: .capsule)
+            .overlay(alignment: .topTrailing) {
+                // A gift is waiting.
+                if profile.ready > 0 { Circle().fill(.white).frame(width: 12, height: 12).offset(x: 1, y: -1) }
             }
-            .buttonStyle(PressScale())
-            .accessibilityLabel((days > 0 ? "\(days)-day streak" : "No streak yet") + ". Today’s goals" + (profile.ready > 0 ? ". A gift is waiting" : ""))
+            .contentShape(.capsule)
         }
-        .padding(.horizontal, Theme.gutter)
-        .padding(.top, 6)
+        .buttonStyle(PressScale())
+        .accessibilityLabel((days > 0 ? "\(days)-day streak" : "No streak yet") + ". Today’s goals" + (profile.ready > 0 ? ". A gift is waiting" : ""))
+        .foregroundStyle(paint.ink)
     }
 }
 

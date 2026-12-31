@@ -8,16 +8,20 @@ html.e2e #root{
   padding:var(--e2e-top) 0 var(--e2e-bottom);
   -webkit-mask-image:linear-gradient(#0000 50px,#000 var(--e2e-top));mask-image:linear-gradient(#0000 50px,#000 var(--e2e-top));
 }
-/* These fill the glass from edge to edge, so nothing fades at the top. A category does once you scroll past its colour. */
-html.e2e[data-tint]:not([data-past]) #root{-webkit-mask-image:none;mask-image:none}
+/* These fill the glass from edge to edge, so nothing fades at the top until you scroll. */
+html.e2e[data-tint]:not([data-moved]) #root{-webkit-mask-image:none;mask-image:none}
 html.e2e[data-view=home] #root{overflow:hidden}
 html.e2e .start{overflow:visible}
 /* The mask stops backdrop blur inside #root, so glass there is a little more solid. */
 /* Safari hides whatever is behind its toolbar with a flat colour, sampled once, when a pinned bar touches it.
    So the bar and its colour stop just short, and an ordinary, unpinned panel carries it on behind the glass. */
 html.e2e .dock{bottom:var(--pb);margin-inline:0;margin-bottom:0;padding-inline:0;padding-bottom:0;background:none}
-html.e2e .dock::before{content:'';position:absolute;z-index:-1;inset:0 calc(-1*var(--side));background:linear-gradient(transparent,var(--night) 26px);pointer-events:none}
-html.e2e:has(.arena .dock) body::after{content:'';position:absolute;z-index:1;left:0;right:0;top:calc(var(--e2e-height) - 13px);height:calc(var(--e2e-bottom) + 13px);background:var(--bg1);pointer-events:none}
+html.e2e .dock::before{content:'';position:absolute;z-index:-1;inset:0 calc(-1*var(--side)) -6px;background:linear-gradient(transparent,var(--night) 26px);pointer-events:none}
+html.e2e:has(.arena .dock) body::after{content:'';position:absolute;z-index:1;left:0;right:0;top:calc(var(--e2e-height) - 8px);height:calc(var(--e2e-bottom) + 8px);background:var(--bg1);pointer-events:none}
+/* Where the hills are showing, the panel is ground, like --night in home.css. */
+html.e2e:has(.arena :is(.liveBird.ready,.honour)+.footing) body::after{background:oklch(from var(--bg1) calc(l*.91) calc(c*1.04) calc(h - 5))}
+/* That page clips its scenery at its own edge, so its edge moves up behind the clock. */
+html.e2e .arena:has(:is(.liveBird.ready,.honour)+.footing){margin-top:calc(-1*var(--e2e-top));padding-top:calc(8px + var(--safe-t) + var(--e2e-top));min-height:calc(var(--e2e-height) + var(--e2e-top))}
 /* A modal is in the top layer, so it is placed from the top of the document:
    100px is PARK in edge-to-edge.js. */
 html.e2e #sheet{
@@ -35,3 +39,11 @@ html:not(.e2e).e2e-typing #sheet{position:fixed;inset:auto 0 var(--e2e-keyboard)
 .e2e-typing #sheet{padding-top:14px}
 .e2e-typing #sheet form{gap:10px}
 .e2e-typing :is(#join p,#settings p,.faces,.setting){display:none}
+/* Signing in: the house and the small print make way, so the title, the fields and the button all show.
+   The room at the end is for the small address pill Safari floats above its keyboard. */
+.e2e-typing .door :is(.dashHouse,.doorPanel>p,form>.link){display:none}
+.e2e-typing .doorPanel{margin-top:0;padding-top:20px;background:none}
+.e2e-typing .doorPanel h2{padding-right:48px;font-size:26px;line-height:44px;margin-bottom:10px}
+.e2e-typing .doorBack~.doorPanel h2{padding-left:48px}
+.e2e-typing .doorSheet .sheetHead .round,.e2e-typing .doorSheet .doorBack.round,.e2e-typing #sheet .doorBack.round{background:color-mix(in srgb,var(--fg) 8%,transparent);color:var(--fg)}
+.e2e-typing .door form{padding-bottom:24px}

@@ -47,6 +47,11 @@ export const shelves={
   Arts:[
     ['Books and Words','cards','books childrens-books indian-books shakespeare sherlock-holmes english-words'],
     ['Art and Design','list','indian-arts comics architecture photography cameras design-fonts']],
+  // Only the topics that are live: some still wait for pictures, and logo pictures can be switched off (src/logo-pictures.ts).
+  Logos:[
+    ['All About Logos','cards','logos indian-logos brand-logos'],
+    ['On the Street','squares','car-logos food-logos shop-logos fashion-logos bank-logos travel-logos'],
+    ['On Your Screen','list','app-logos media-logos game-logos tech-logos code-logos']].map(([head,look,ids])=>[head,look,ids.split(' ').filter(id=>info[id]).join(' ')]).filter(([,,ids])=>ids),
   Lifestyle:[
     ['On the Move','cards','cars indian-cars supercars motorcycles travel'],
     ['Fame and Fashion','list','celebrities indian-celebrities fashion sneakers-watches'],

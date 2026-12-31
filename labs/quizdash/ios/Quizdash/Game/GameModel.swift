@@ -8,7 +8,7 @@ final class GameModel {
     private(set) var state: MatchState?
     private(set) var connecting = false
     private(set) var reconnecting = false
-    /// Local end of the current phase, from the server's `left`.
+    /// Local end of the current phase.
     private(set) var deadline = Date()
     /// Choice tapped but not yet confirmed by the server, so the button reacts instantly.
     private(set) var pending: Answer?
@@ -33,6 +33,14 @@ final class GameModel {
     @ObservationIgnored private var heartbeat: Task<Void, Never>?
     @ObservationIgnored private var ticks: Task<Void, Never>?
     @ObservationIgnored private var reactedAt = Date.distantPast
+    @ObservationIgnored private var clock = MatchClock()
+    /// The state waiting for its moment.
+    @ObservationIgnored private var held: Task<Void, Never>?
+    @ObservationIgnored private var syncing: Task<Void, Never>?
+    /// When the pending answer was given, from the start of the question.
+    @ObservationIgnored private var tapped: Double?
+    /// When the current phase came on screen, on this phone's clock.
+    @ObservationIgnored private var seen = 0.0
 
     init(profile: ProfileStore) {
         self.profile = profile
@@ -94,8 +102,14 @@ final class GameModel {
     func submit(_ answer: Answer) {
         guard let state, state.phase == .play, state.answered != true, state.choice == nil, pending == nil else { return }
         pending = answer
+        // From when this player saw the question, if it got here late.
+        tapped = state.at.flatMap(clock.local).map { max(0, (MatchClock.now - max(seen, $0)).rounded()) }
         FX.play(.lock)
-        var message = ClientMessage(action: "pick", turn: state.turn)
+        send(answer, turn: state.turn)
+    }
+
+    private func send(_ answer: Answer, turn: Int) {
+        var message = ClientMessage(action: "pick", turn: turn, ms: tapped)
         switch answer {
         case .choice(let i): message.choice = i
         case .value(let v): message.value = v
@@ -108,6 +122,8 @@ final class GameModel {
         send(ClientMessage(action: "leave"))
         socket.close()
         heartbeat?.cancel()
+        held?.cancel()
+        syncing?.cancel()
         ticks?.cancel()
         state = nil
         flashes = [:]
@@ -128,6 +144,7 @@ final class GameModel {
         message.name = profile.displayName
         message.avatar = profile.avatar
         request = message
+        held?.cancel()
         state = nil
         flashes = [:]
         lastRecord = nil
@@ -145,6 +162,9 @@ final class GameModel {
                 guard request != nil else { return }
                 socket.connect(token: token)
                 if let request { socket.send(request) }
+                // A new connection may take another route, and the phone may have slept.
+                clock = MatchClock()
+                sync(5)
                 startHeartbeat()
             } catch {
                 leave(notice: "Couldn't reach Quizdash. Check your connection and try again.")
@@ -164,7 +184,19 @@ final class GameModel {
         heartbeat = Task {
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(25))
-                if !Task.isCancelled, state != nil, !reconnecting { send(ClientMessage(action: "ping")) }
+                if !Task.isCancelled, state != nil, !reconnecting { send(clock.ask) }
+            }
+        }
+    }
+
+    /// Asks the server for the time a few times in a row. The quickest answer is the one that counts.
+    private func sync(_ times: Int) {
+        syncing?.cancel()
+        syncing = Task {
+            for _ in 0..<times {
+                send(clock.ask)
+                try? await Task.sleep(for: .milliseconds(90))
+                if Task.isCancelled { return }
             }
         }
     }
@@ -189,12 +221,13 @@ final class GameModel {
         let since = droppedAt ?? .now
         droppedAt = since
         guard Date.now.timeIntervalSince(since) < 12 else { return leave(notice: "Connection lost. Please try again.") }
+        // Most drops are a change of network, so the first try comes at once.
+        let first = !reconnecting
         reconnecting = true
         request = ClientMessage(action: "resume", code: state.code, token: state.token)
         Task {
-            try? await Task.sleep(for: .milliseconds(900))
+            try? await Task.sleep(for: .milliseconds(first ? 150 : 900))
             guard self.request != nil else { return }
-            pending = nil
             connect()
         }
     }
@@ -207,8 +240,27 @@ final class GameModel {
 
     // MARK: Server messages
 
+    /// Every state is complete, so a newer one replaces one still waiting for its moment.
     private func receive(_ message: ServerMessage) {
         switch message {
+        case .sync(let asked, let now): return clock.hear(asked: asked, server: now)
+        case .state(let next):
+            held?.cancel()
+            guard let at = next.at.flatMap(clock.local), at - MatchClock.now > 2 else { break }
+            held = Task {
+                try? await Task.sleep(for: .milliseconds(at - MatchClock.now), tolerance: .milliseconds(1))
+                if !Task.isCancelled { show(message) }
+            }
+            return
+        case .exit: held?.cancel()
+        default: break
+        }
+        show(message)
+    }
+
+    private func show(_ message: ServerMessage) {
+        switch message {
+        case .sync: break
         case .exit(_, let reason):
             if state?.phase == .end {
                 markClosed()
@@ -224,11 +276,12 @@ final class GameModel {
             friendHint = nil
             after(0.05) { if id == self.state?.id { self.friendHint = id } }
         case .state(let next):
+            let back = reconnecting
             connecting = false
             reconnecting = false
             droppedAt = nil
             let changed = state == nil || state?.id != next.id || state?.phase != next.phase || state?.turn != next.turn
-            if changed { pending = nil }
+            if changed { pending = nil; seen = MatchClock.now }
             // A soft tap when the opponent locks in, so you feel the pressure.
             if !changed, next.phase == .play, next.isParty, let before = state {
                 let others = { (s: MatchState) in s.locked.enumerated().count { $0.offset != s.me && $0.element } }
@@ -241,7 +294,10 @@ final class GameModel {
             if next.isParty, next.phase == .waiting, let before = state, next.players.count > before.players.count { FX.play(.found) }
             if !next.isParty, !next.isSolo, next.phase == .end, next.players[next.opponent].again == true, state?.players[next.opponent].again != true { FX.play(.found) }
             state = next
-            deadline = Date.now.addingTimeInterval(max(0, next.left) / 1000)
+            deadline = next.until.flatMap(clock.local).map { Date(timeIntervalSince1970: $0 / 1000) } ?? .now.addingTimeInterval(max(0, next.left) / 1000)
+            // The connection dropped with an answer on its way.
+            if !changed, back, let pending, next.phase == .play, next.answered != true { send(pending, turn: next.turn) }
+            if changed && next.phase == .ready { sync(3) }
             if changed && next.phase == .ready { warm(next.preload ?? []) }
             if changed && next.phase == .end {
                 lastRecord = profile.record(next)

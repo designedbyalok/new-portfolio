@@ -125,7 +125,7 @@ Seen questions stay as they are: the client sends compact hashes. A server-side 
 2. Read the current rows.
 3. Plan per topic: unchanged rows stay put, edits update in place, new questions fill freed positions or append, and leftover gaps are filled from the end.
 4. Apply in small ordered chunks. A topic's count is only raised after its rows exist and lowered before rows are deleted, so a stopped import never points at a missing row. Running it again finishes the job.
-5. `--max-writes` (default 60,000) stops before the daily allowance is spent. Removing more than 5% of rows needs `--allow-mass-removal`, which protects against running from the wrong branch.
+5. `--max-writes` (default 60,000) is a budget for the whole UTC day on the live database, across runs, kept in `.wrangler/question-writes.json` on this computer. It used to count each run, and two runs on 30 December 2026 went past Cloudflare's 100,000 limit. Every live run, dry runs included, also reads each stored question (about 115,000 of 5 million free reads a day). Removing more than 5% of rows needs `--allow-mass-removal`, which protects against running from the wrong branch.
 
 Changed questions reach running matches without a deploy. Topic lists, covers and counts shown in the web and iOS apps still come from the built catalog, so a new topic is visible only after the usual build and deploy.
 

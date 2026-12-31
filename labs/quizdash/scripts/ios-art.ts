@@ -43,5 +43,5 @@ await Bun.write(live+'crayon-motion.css',Bun.file(import.meta.dir+'/../public/cr
 import {mkdir} from 'node:fs/promises'
 const pub=import.meta.dir+'/../public/',nest=import.meta.dir+'/../ios/Quizdash/Resources/Bird/'
 await mkdir(nest,{recursive:true})
-for(const file of ['bird.html','bird-embed.js','looks.js','live-bird.js','live-bird.qdb','dash/face.glb','dash/down.bin'])await Bun.write(nest+file.split('/').pop(),Bun.file(pub+file))
+for(const file of ['bird.html','bird-embed.js','looks.js','live-bird.js','live-bird.qdb','dash/face.glb','dash/down.bin','dash/dash.body','dash/zip.body'])await Bun.write(nest+file.split('/').pop(),Bun.file(pub+file))
 console.log('Wrote BirdArt.swift, bird-portrait.js and the live bird')

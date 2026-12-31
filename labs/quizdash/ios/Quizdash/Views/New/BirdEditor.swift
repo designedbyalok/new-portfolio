@@ -212,7 +212,7 @@ struct BirdEditorPage: View {
         }
         .ignoresSafeArea(edges: .top)
         .background(Theme.background.ignoresSafeArea())
-        .colourHeader(dark: false)
+        .toolbarBackground(.hidden, for: .navigationBar).toolbarColorScheme(.light, for: .navigationBar)
         .navigationBarTitleDisplayMode(.inline)
         .tint(Color(hex: "#15141a"))
         .toolbar {

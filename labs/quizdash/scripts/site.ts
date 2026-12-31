@@ -4,10 +4,13 @@ import {familyOf} from '../web/ui'
 import {Action} from '../web/ui'
 import {createElement as el} from 'react'
 import {renderToStaticMarkup,renderToString} from 'react-dom/server'
-import {mkdir,writeFile} from 'node:fs/promises'
+import {mkdir,readdir,rm,writeFile} from 'node:fs/promises'
 import {packs} from '../src/packs'
+import {isLogoTopic} from '../src/logo-pictures'
 import {asset,esc} from '../public/lobby.js'
 import type {Pack} from './library'
+import {creditsPage} from './credits'
+import logoCredits from '../content/logo-credits.json'
 import credits from '../content/published-covers.json'
 /** The crayon grain for drawings that are made in the page (birds, clothes), used from CSS as filter:url(#crayon-small) or url(#crayon-large). */
 const crayonTexture=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${[['crayon-small',.08,2.6,.42,1.9,.4,-7.6],['crayon-large',.022,5,.2,2.6,.3,-7.6]].map(([id,a,b,c,d,h,cut])=>`<filter id="${id}" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="${a}" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="${b}" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="${c}" numOctaves="2" seed="4" result="g"/><feDisplacementMap in="d" in2="g" scale="${d}" xChannelSelector="G" yChannelSelector="R" result="e"/><feTurbulence type="fractalNoise" baseFrequency="${h}" numOctaves="2" seed="5"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 10 ${cut}" result="h"/><feComposite in="e" in2="h" operator="out"/></filter>`).join('')}</defs></svg>`
@@ -15,6 +18,8 @@ const topics=packs.map(p=>p.id)
 
 const origin='https://quizdash.designedbyalok.com'
 const dir=import.meta.dir+'/../public'
+/** A style sheet's address changes with its contents, so browsers can keep it (see _headers) and still get every change. */
+const sheets=Object.fromEntries(await Promise.all(['styles','crayon','game','home','edge-to-edge','parked'].map(async k=>[k,`<link rel="stylesheet" href="/${k}.css?v=${Bun.hash(await Bun.file(dir+`/${k}.css`).text()).toString(36)}">`])))
 const name = (k:string)=>packs.find(p=>p.id===k)!.title
 function sources(pack:Pack){
   if(!pack.sources?.length)return ''
@@ -71,8 +76,8 @@ function documentHead(title:string,desc:string,url:string) {
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="preload" as="font" href="/geist.woff2" type="font/woff2" crossorigin>
   <script src="/appearance.js"></script>
-  <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/crayon.css">
+  ${sheets['styles']}
+  ${sheets['crayon']}
   <script type="application/ld+json">${JSON.stringify(data)}</script>`
 }
 const brand=`<a class="brand" href="/"><img src="${asset('art/sunny.webp')}" width="34" height="34" alt="">Quizdash</a>`
@@ -106,7 +111,7 @@ for (const pack of packs as Pack[]) {
 }
 
 // The four places in the game. A match, a topic or a lesson has no tabs.
-const dock=[['home','Play','Play'],['learn','BookOpen','Learn'],['topics','Search','Topics'],['friends','Users','Friends']]
+const dock=[['home','Play','Play'],['topics','Search','Topics'],['learn','BookOpen','Learn'],['friends','Users','Friends']]
   .map(([to,glyph,label])=>renderToStaticMarkup(el(Action,{action:'tab:'+to,glyph,size:23,className:''} as any,el('span',null,label)))).join('')
 const first=blank(),colours=paint(tint(first)!)
 
@@ -122,17 +127,22 @@ for(const who of ['Dash','Zip'])await Bun.write(dir+'/dash/'+who.toLowerCase()+'
 const bird=await Bun.build({entrypoints:[dir+'/../web/live-bird.js'],target:'browser',format:'esm',minify:true})
 if(!bird.success)throw new AggregateError(bird.logs)
 await Bun.write(dir+'/live-bird.js',bird.outputs[0])
+// So are the lessons that start with a trick.
+const tricks=await Bun.build({entrypoints:[dir+'/../web/tricks/index.js'],target:'browser',format:'esm',minify:true})
+if(!tricks.success)throw new AggregateError(tricks.logs)
+await Bun.write(dir+'/tricks.js',tricks.outputs[0]!)
+const trickStyles=Bun.hash(await Bun.file(dir+'/tricks.css').text()).toString(36)
 const pack=Bun.hash(await Bun.file(dir+'/live-bird.qdb').arrayBuffer()).toString(36)
-const result=await Bun.build({entrypoints:[dir+'/app.js'],target:'browser',minify:true,external:['/live-bird.js*'],define:{'process.env.NODE_ENV':'"production"','process.env.LIVE_BIRD':JSON.stringify('/live-bird.js?v='+bird.outputs[0].hash),'process.env.LIVE_BIRD_PACK':JSON.stringify('/live-bird.qdb?v='+pack)}})
+const result=await Bun.build({entrypoints:[dir+'/app.js'],target:'browser',minify:true,external:['/live-bird.js*','/tricks.js*'],define:{'process.env.NODE_ENV':'"production"','process.env.TRICKS':JSON.stringify('/tricks.js?v='+tricks.outputs[0]!.hash),'process.env.TRICKS_CSS':JSON.stringify('/tricks.css?v='+trickStyles),'process.env.LIVE_BIRD':JSON.stringify('/live-bird.js?v='+bird.outputs[0].hash),'process.env.LIVE_BIRD_PACK':JSON.stringify('/live-bird.qdb?v='+pack)}})
 if(!result.success)throw new AggregateError(result.logs)
 const bundle=result.outputs[0]
 await Bun.write(dir+'/client.js',bundle)
 await writeFile(dir+'/index.html',`${documentHead(gameTitle,description,origin+'/').replace('<html lang="en">',`<html lang="en" data-view="home" data-tint style="${colours}">`)}
-  <link rel="stylesheet" href="/game.css">
-  <link rel="stylesheet" href="/home.css">
-  <link rel="stylesheet" href="/crayon.css">
-  <link rel="stylesheet" href="/edge-to-edge.css">
-  <link rel="stylesheet" href="/parked.css">
+  ${sheets['game']}
+  ${sheets['home']}
+  ${sheets['crayon']}
+  ${sheets['edge-to-edge']}
+  ${sheets['parked']}
   <script src="/edge-to-edge.js"></script>
   <script type="module" src="/client.js?v=${bundle.hash}"></script>
 </head>
@@ -149,6 +159,11 @@ await writeFile(dir+'/index.html',`${documentHead(gameTitle,description,origin+'
   <script src="/splash.js"></script>
 </body>
 </html>`)
+// Every logo picture that needs a credit, whichever platform shows it. Opened from the profile on web and iPhone.
+await mkdir(dir+'/credits',{recursive:true})
+await writeFile(dir+'/credits/index.html',creditsPage(logoCredits,await Promise.all((await Array.fromAsync(new Bun.Glob('*-logos.json').scan(import.meta.dir+'/../content/live'))).map(f=>Bun.file(import.meta.dir+'/../content/live/'+f).json()))))
+// A logo topic that was switched off or taken out must not leave its page behind.
+for(const id of await readdir(dir+'/quiz'))if(isLogoTopic(id)&&!topics.includes(id))await rm(dir+'/quiz/'+id+'/index.html',{force:true})
 await writeFile(dir+'/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${['/',...topics.map(path)].map(route=>`  <url><loc>${origin}${route}</loc></url>`).join('\n')}

@@ -1,4 +1,4 @@
-# Quizdash protocol, version 5
+# Quizdash protocol, version 6
 
 This is the contract between the Quizdash server and its clients: the web page in `public/`, and the iOS and Android apps. The constants live in `src/protocol.ts`. The server is the only judge of time, answers and scores. A client renders the latest state it receives.
 
@@ -8,7 +8,7 @@ The backend must fit Cloudflare's Workers Free plan. Keep these properties when 
 
 - All matches share one arena Durable Object. One object can be awake for at most 24 hours a day, which stays under the daily duration limit. Do not create an object per match.
 - Static files cost no Worker code. The catalog, art and pages are served as assets, and apps cache them.
-- Each incoming WebSocket message counts toward the daily Durable Object request limit. A match needs about 10 to 25 messages. Do not add client heartbeats more often than every 25 seconds.
+- Each incoming WebSocket message counts toward the daily Durable Object request limit. A match needs about 20 to 35 messages, 8 of them for [the clock](#one-clock). Do not add client heartbeats more often than every 25 seconds.
 - Auth checks run in the Worker before the arena, so rejected sockets cost no Durable Object request.
 
 ## 1. Content
@@ -52,7 +52,7 @@ Browsers connect from the same origin. Apps use a device session instead.
 
 ## 3. Match socket
 
-Open `wss://quizdash.designedbyalok.com/ws` with the header `Authorization: Bearer <token>`. Every message is one JSON object, at most 1024 bytes. Apps must include `"v": 5` in every message they send. A client that sends `"v": 1`, or no `v`, is a version 1 client: rooms with one only deal multiple-choice questions.
+Open `wss://quizdash.designedbyalok.com/ws` with the header `Authorization: Bearer <token>`. Every message is one JSON object, at most 1024 bytes. Apps must include `"v": 6` in every message they send. A client that sends `"v": 1`, or no `v`, is a version 1 client: rooms with one only deal multiple-choice questions.
 
 ### Client messages
 
@@ -64,13 +64,27 @@ The first message on a socket must be `create`, `join` or `resume`.
 | `join` | `code`, optional `topic`, `name`, `avatar`, optional `seen` | Join a private room. The match starts immediately |
 | `resume` | `code`, `token` (the room token from the last state, not the session token) | Reclaim a seat within 15 seconds of a dropped socket |
 | `practice` | `id` | While waiting in the random queue, play Dash instead |
-| `pick` | `id`, `turn`, and the field for the question's `kind` (see [Question kinds](#question-kinds)) | Answer the current question. Only the first pick counts |
+| `sync` | `t`, optional `rtt` | Ask for the server's time. See [One clock](#one-clock) |
+| `pick` | `id`, `turn`, optional `ms` (see [One clock](#one-clock)), and the field for the question's `kind` (see [Question kinds](#question-kinds)) | Answer the current question. Only the first pick counts |
 | `react` | `id`, `reaction` | Flash a ready-made message on the other player's screen. See [Reactions](#reactions) |
 | `friend` | `id` | In `end` only, after a successful `POST /api/friends` about the other player: tells their app to look again |
 | `again` | `id` | Request or accept a rematch. Both human players must agree. |
 | `cancelAgain` | `id` | Withdraw your pending request while viewing the result. |
 | `leave` | | Leave the room. A live match ends for the opponent |
-| `ping` | | Keep the socket open. At most every 25 seconds |
+| `ping` | | Keep the socket open. At most every 25 seconds. Version 6 clients send `sync` instead |
+
+### One clock
+
+Everyone in a match sees each screen at the same moment, and an answer counts from when it was given, however slow the connection.
+
+1. After connecting, send `sync` with `t`, the device's own time in milliseconds, five times, 90 ms apart. Send three more when `ready` arrives, and one every 25 seconds after that. The reply is `{ "type": "sync", "t": <the same t>, "now": <server time> }`.
+2. From the quickest of the last eight replies, work out how far ahead the server's clock is: `now - (sent + received) / 2`. Send the usual round trip as `rtt` with each `sync`.
+3. When a `state` arrives with `at` in the future, keep it and show it at that moment. A newer `state` replaces one still waiting. Count down to `until`.
+4. Send `ms` with each `pick`: how long after `at` the answer was given, or after the question appeared if it came late.
+
+The server starts each phase half the slowest player's round trip plus 30 ms ahead, and never more than 250 ms. It believes `ms` only as far as the connection explains, which is `rtt` plus 60 ms and never more than 400 ms, so a dishonest client gains a point at most. A question stays open that much longer for answers on their way. A client that never sends `sync` is shown everything at once and is timed by arrival, as before.
+
+`public/clock.js` and `MatchClock` in `MatchSocket.swift` are the two copies.
 
 ### Avatars
 
@@ -102,7 +116,8 @@ One number holds a player's Dash, everything it wears and the player's title:
 | `me` | This client's index in `players` |
 | `players` | `name`, `avatar`, `score`, `bot`, `again` (wants a rematch), `away` (disconnected), `pid` (names them to the [friends](#8-friends) API; missing for Dash and for browsers without a session) |
 | `turn` | Current question, from 0 |
-| `left` | Milliseconds until the phase ends. Count down locally from the time the message arrives |
+| `left` | Milliseconds until the phase ends. Count down locally from the time the message arrives, unless the client keeps [one clock](#one-clock) |
+| `at`, `until` | When every player's screen shows this phase, and when the phase ends, on the server's clock. Missing in `waiting` |
 | `preload` | In `ready` only: image paths used in this match. Download them during the countdown |
 | `question` | In `play` and `reveal`: `topic`, `kind`, `prompt`, `options`, `image` and `alt` for picture questions, and `min`, `max`, `step`, `unit` and `labels` where the kind uses them. `clock` is how long the question stays open in milliseconds, 10000 to 35000; without it, assume 10000. The answer is not included |
 | `locked` | In `play` and `reveal`: which players have answered |

@@ -1,0 +1,617 @@
+[
+  {
+    "kind": "choice",
+    "prompt": "In Roman Numerals, what does XL equate to?",
+    "options": [
+      "40",
+      "60",
+      "15",
+      "90"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same question kept elsewhere"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Python originated as a modified version of JavaScript.",
+    "answer": false,
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 18921"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which comedy troupe inspired the name Python?",
+    "options": [
+      "Monty Python",
+      "The Kids in the Hall",
+      "The Goodies",
+      "The Three Stooges"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 18971, and the answer contains Python"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many bytes are in a single Kibibyte?",
+    "options": [
+      "1024",
+      "2400",
+      "1000",
+      "1240"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 19027"
+  },
+  {
+    "kind": "choice",
+    "prompt": "On the on-ramp to the freeway, I was behind an auto with the following plate: 4IS. What is the likely profession of the driver of this car?",
+    "options": [
+      "Optometrist",
+      "Zoologist",
+      "Biologist",
+      "Geologist"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "word riddle"
+  },
+  {
+    "kind": "choice",
+    "prompt": "I always go up and down the stairs without moving.",
+    "options": [
+      "A rug",
+      "A scarf",
+      "A curtain",
+      "A towel"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "word riddle"
+  },
+  {
+    "kind": "choice",
+    "prompt": "If the mother of a boy spanks him and then his father comes and does the same, who hurts the most?",
+    "options": [
+      "The boy",
+      "The boys brother",
+      "The mother",
+      "The father"
+    ],
+    "level": "easy",
+    "why": "sensitive",
+    "note": "hitting a child"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which letter behaves as a selfish friend?",
+    "options": [
+      "P",
+      "S",
+      "A",
+      "D"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "word riddle"
+  },
+  {
+    "kind": "choice",
+    "prompt": "You always wear these flowers.",
+    "options": [
+      "Tulips",
+      "Roses",
+      "Daises",
+      "Poppies"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "word riddle"
+  },
+  {
+    "kind": "choice",
+    "prompt": "12 candles were alight. The wind blew out 5 of them. How many candles were left?",
+    "options": [
+      "12",
+      "0",
+      "7",
+      "5"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "7, 5 and 12 can all be argued"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what country can your spouse be jailed along with you if you are caught drinking and driving?",
+    "options": [
+      "Malaysia",
+      "Pakistan",
+      "Germany",
+      "India"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "drink-driving law"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Approximately how much money does the taxpayer spend on a prisoner serving a life sentence in California?",
+    "options": [
+      "1,550,000",
+      "750,000",
+      "500,000",
+      "100,000"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "prison costs, also dated"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What creature is responsible for the most human deaths?",
+    "options": [
+      "The mosquito",
+      "The brown recluse spider",
+      "The hippo",
+      "The great white shark"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "deadly animals"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the largest county in the US?",
+    "options": [
+      "San Bernadino, CA",
+      "Bernalillo, NM",
+      "Maricopa, AZ",
+      "Dade, FL"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "US geography"
+  },
+  {
+    "kind": "choice",
+    "prompt": "I have four legs in the morning, two legs in the afternoon and three legs in the evening. What am I?",
+    "options": [
+      "A human",
+      "A tortoise",
+      "A sloth",
+      "A raven"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "riddle of the Sphinx"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This is the smartest letter.",
+    "options": [
+      "Y",
+      "A",
+      "C",
+      "W"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "word riddle"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which is the month that allows women to talk the least?",
+    "options": [
+      "February",
+      "December",
+      "August",
+      "March"
+    ],
+    "level": "easy",
+    "why": "sensitive",
+    "note": "demeaning joke about women"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This is what you can see once in a minute, twice in a moment, but never in a thousand years.",
+    "options": [
+      "The letter M",
+      "The sun",
+      "An eclipse",
+      "A Solstice"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "word riddle"
+  },
+  {
+    "kind": "choice",
+    "prompt": "With a red beard, gray mustache and black sideburns, the man had a distinct HIRSUTE quality. What does hirsute mean?",
+    "options": [
+      "hairy, shaggy, covered in hair",
+      "mysterious, always in disguise",
+      "eccentric",
+      "multicolored"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "vocabulary"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Stacy was extremely annoyed by Jills PECCADILLO. Jill constantly ate food with her mouth open. What does the word peccadillo mean?",
+    "options": [
+      "a petty fault",
+      "chewing loudly",
+      "vegetarian",
+      "disgusting manners"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "vocabulary"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "DERIDE means to laugh at someone with contempt.",
+    "answer": true,
+    "level": "easy",
+    "why": "off-topic",
+    "note": "vocabulary"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When Jack and Jill went to see The Notebook, Jill was surprised at Jacks obvious display of his LACHRYMOSITY. What was Jack doing?",
+    "options": [
+      "crying",
+      "talking loudly",
+      "laughing",
+      "sleeping"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "vocabulary"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "A CHORTLE is an tool used to cut pastry dough.",
+    "answer": false,
+    "level": "easy",
+    "why": "off-topic",
+    "note": "vocabulary"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The rancid meat attracted flies and maggots and wafting from it was a FETID odor. What is the meaning of fetid?",
+    "options": [
+      "stinking",
+      "chemical",
+      "sweet",
+      "food"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "vocabulary"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The king required FEALTY from all his vassals. What does the word fealty mean?",
+    "options": [
+      "allegiance",
+      "food",
+      "payment, rent",
+      "livestock"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "vocabulary"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The vegetable rhubarb is delicious but its leaves are poisonous. What did rhubarb originally mean?",
+    "options": [
+      "root of the barbarian",
+      "edible poison",
+      "beware",
+      "poisoned ruby"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "word origin"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What modern slang term once meant a carnival worker who performed disgusting tasks such as biting off the heads of live chickens?",
+    "options": [
+      "Geek",
+      "Nerd",
+      "Dork",
+      "Freak"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "word origin"
+  },
+  {
+    "kind": "choice",
+    "prompt": "There is a branch with 10 birds on it. I shot 2 of them and then 1 more. How many birds are left on the branch?",
+    "options": [
+      "0",
+      "2",
+      "8",
+      "7"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "7 is the plain arithmetic answer"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In a room, there can be two mothers and two daughters, three women in total.",
+    "answer": true,
+    "level": "easy",
+    "why": "repeat",
+    "note": "same three-generations trick as 19168"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Marsha dug her FUNEREAL attire out of the closet. It consisted of a black dress and a black overcoat. What does funereal mean?",
+    "options": [
+      "having to do with a funeral",
+      "monotoned",
+      "frumpy",
+      "oversized"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "vocabulary"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The newly blooming lavender was a HARBINGER of spring. It was beautiful and fragrant. What does harbinger mean?",
+    "options": [
+      "a sign of things to come",
+      "an ode",
+      "rebirth",
+      "pleasant to the senses"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "vocabulary"
+  },
+  {
+    "kind": "choice",
+    "prompt": "It wasnt accidental it was pure KISMET that Joey fell in love with Laura. What does kismet mean?",
+    "options": [
+      "fate, destiny",
+      "contrived, forced",
+      "planned",
+      "a happy accident"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "vocabulary"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "A QUAGMIRE is a difficult or precarious situation.",
+    "answer": true,
+    "level": "easy",
+    "why": "off-topic",
+    "note": "vocabulary"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "To ESCHEW something means to be attracted to it.",
+    "answer": false,
+    "level": "medium",
+    "why": "off-topic",
+    "note": "vocabulary"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The name of what is coded in the following: 86,smopuim?",
+    "options": [
+      "the name of a software product",
+      "it does not mean anything",
+      "a NASA aircraft",
+      "a secret CIA project"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "meaningless code"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which term refers to a king or prince in India?",
+    "options": [
+      "raja",
+      "haraj",
+      "majah",
+      "namaste"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "vocabulary"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This is a gun dog breed which is subdivided into Springer, Cocker, Cavalier King Charles, etc.",
+    "options": [
+      "Spaniel",
+      "Collie",
+      "Labrador",
+      "Alsatian"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "dog breeds"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What family of animals has species called Oryx, Duiker, Dik-dik and Impala?",
+    "options": [
+      "Antelope",
+      "Llamas",
+      "Deer",
+      "Buffalo"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "animals"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the only venomous snake native to the British Isles?",
+    "options": [
+      "Adder",
+      "Fox Snake",
+      "Bog Viper",
+      "Pembrokeshire Whip-snake"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "animals"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This majestic bird can be golden, bald and tawny. One of the species is a symbol of the United States of America.",
+    "options": [
+      "Eagle",
+      "Cuckoo",
+      "Vulture",
+      "Owl"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "animals"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the name of the white crystalline sugar found in wood and straw?",
+    "options": [
+      "Xylose",
+      "Xylene",
+      "Xylem",
+      "Xenon"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "chemistry vocabulary"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What X-word means a colourless, flammable liquid ingredient used to make synthetic resins, dyes and insecticides?",
+    "options": [
+      "Xylene",
+      "Xylose",
+      "Xylem",
+      "Xenon"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "chemistry vocabulary"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What plant tissue conducts water and mineral salts from its roots to other parts of the plant and also provides mechanical support?",
+    "options": [
+      "Xylem",
+      "Xylose",
+      "Xylene",
+      "Xebec"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "botany"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which word refers to a colourless, odourless gaseous element that occurs in trace amounts in air?",
+    "options": [
+      "Xenon",
+      "Xylose",
+      "Xanthene",
+      "Xylene"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "chemistry"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Cold is faster than hot.",
+    "answer": false,
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "half a joke, no clear meaning"
+  },
+  {
+    "kind": "choice",
+    "prompt": "A mother has 6 daughters and each of them has a brother. How many children are there?",
+    "options": [
+      "7",
+      "6",
+      "12",
+      "10"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same puzzle as 19173"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This dessert was created for and named after a famous ballet dancer in 1926.",
+    "options": [
+      "Pavlova",
+      "Sara Lee Gateaux",
+      "Tiramisu",
+      "Rocky Road"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "food"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What food can be Chinese, Jerusalem and Globe?",
+    "options": [
+      "Artichoke",
+      "Curry",
+      "Cracker",
+      "Pork"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "food"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This food is one of the most versatile and convenient. You can boil it, fry it, poach it, scramble it, use it in baking. What is it?",
+    "options": [
+      "Egg",
+      "Sugar",
+      "Fish",
+      "Wheat"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "food"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What letter should be added the group of letters P, N, N, E, S, O, R, H, E, T, and I to form a twelve-letter word that is related to blood?",
+    "options": [
+      "Y",
+      "P",
+      "S",
+      "A"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "anagram of a medical word"
+  }
+]

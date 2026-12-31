@@ -27,18 +27,25 @@ final class AccountStore {
 
     @ObservationIgnored private let profile: ProfileStore
     @ObservationIgnored private var pushTask: Task<Void, Never>?
+    @ObservationIgnored private var refreshedAt = Date.distantPast
+    @ObservationIgnored private var refreshing = false
     @ObservationIgnored private let cacheKey = "account"
 
     init(profile: ProfileStore) {
         self.profile = profile
-        if SessionStore.shared.signedIn,
+        // The copy on this phone may be from another server, or gone after the app was deleted. The session
+        // decides who is signed in, and `refresh` brings back the rest.
+        if let id = SessionStore.shared.accountID,
            let data = UserDefaults.standard.data(forKey: cacheKey),
-           let cached = try? JSONDecoder().decode(Account.self, from: data) {
+           let cached = try? JSONDecoder().decode(Account.self, from: data), cached.id == id {
             account = cached
             profile.select(cached.id)
         }
         // Push progress a moment after it changes, while signed in.
         profile.onChange = { [weak self] in self?.schedulePush() }
+        SessionStore.shared.onEnded = { [weak self] in
+            if let self, signedIn { signOut() }
+        }
     }
 
     var signedIn: Bool { account != nil }
@@ -171,9 +178,31 @@ final class AccountStore {
         }
     }
 
+    /// Brings the account up to date. Also signs back in after a reinstall, when only the session is left.
     func refresh() async {
-        guard let id = account?.id, let remote: Account = try? await call("GET", "api/me"), account?.id == id, remote.id == id else { return }
+        // Opening the app asks twice: once for the launch and once for coming to the front.
+        guard !refreshing else { return }
+        refreshing = true
+        defer { refreshing = false }
+        guard let id = SessionStore.shared.accountID, let remote: Account = try? await call("GET", "api/me"),
+              SessionStore.shared.accountID == id, remote.id == id else { return }
+        refreshedAt = .now
         merge(remote)
+    }
+
+    /// The app came to the front: fetch what other devices did, at most every five minutes, and send what is waiting.
+    func resume() async {
+        if account == nil || Date.now.timeIntervalSince(refreshedAt) > 300 { await refresh() } else { schedulePush() }
+    }
+
+    /// The app is leaving the screen: send what is waiting now, because iOS may close it.
+    func flush() {
+        guard waiting else { return }
+        pushTask?.cancel()
+        var id = UIBackgroundTaskIdentifier.invalid
+        let finish: @MainActor @Sendable () -> Void = { UIApplication.shared.endBackgroundTask(id); id = .invalid }
+        id = UIApplication.shared.beginBackgroundTask(expirationHandler: finish)
+        pushTask = Task { await push(); finish() }
     }
 
     func signOut() {
@@ -223,39 +252,63 @@ final class AccountStore {
     /// Keeps the higher XP per topic and the union of saved topics, so nothing is lost
     /// when an account meets a device that already has progress.
     private func merge(_ remote: Account) {
+        let before = account?.id == remote.id ? account : nil
         profile.select(remote.id)
+        // The name and look on the account win, unless they were changed here since the last sync. A new
+        // account has neither yet, so it takes this phone's.
+        let used = !(remote.profile.stats ?? [:]).isEmpty || !(remote.profile.earned ?? [:]).isEmpty
+        // "Player" only means the account has no name yet.
+        let named = remote.name != "Player"
+        if named, before.map({ $0.name == profile.displayName }) ?? used, remote.name != profile.displayName { profile.name = remote.name }
+        if before.map({ $0.avatar == profile.avatar }) ?? used, remote.avatar != profile.avatar { profile.avatar = remote.avatar }
         account = remote
         if let data = try? JSONEncoder().encode(remote) { UserDefaults.standard.set(data, forKey: cacheKey) }
         profile.merge(stats: remote.profile.stats ?? [:], saved: Set(remote.profile.saved ?? []), earned: remote.profile.earned ?? [:], daily: remote.profile.daily)
-        if profile.name.isEmpty { profile.name = remote.name }
+        if named, profile.unnamed { profile.name = remote.name }
     }
 
     private func schedulePush() {
-        guard signedIn else { return }
+        guard waiting else { return }
         pushTask?.cancel()
         pushTask = Task {
-            try? await Task.sleep(for: .seconds(2))
-            guard !Task.isCancelled else { return }
-            await push()
+            // Tries again when the connection drops. After that, the next change or the next time the app opens does.
+            for delay in [2, 15, 60] {
+                try? await Task.sleep(for: .seconds(delay))
+                guard !Task.isCancelled else { return }
+                if await push() { return }
+            }
         }
     }
 
-    private func push() async {
-        guard signedIn else { return }
-        let stats = (try? JSONSerialization.jsonObject(with: JSONEncoder().encode(profile.stats))) ?? [:]
-        var progress: [String: Any] = ["stats": stats, "saved": Array(profile.saved), "earned": profile.earned]
-        if let daily = profile.daily { progress["daily"] = ["day": daily.day, "count": daily.count] }
+    /// What the account should hold. The server only takes whole milliseconds for the dates of awards.
+    private var progress: Account.Profile {
+        Account.Profile(stats: profile.stats, saved: profile.saved.sorted(), earned: profile.earned.mapValues { $0.rounded(.down) }, daily: profile.daily)
+    }
+
+    /// Whether this phone has something the account doesn't.
+    private var waiting: Bool {
+        guard let account else { return false }
+        let mine = progress, theirs = account.profile
+        return account.name != profile.displayName || account.avatar != profile.avatar || mine.daily != theirs.daily
+            || mine.stats != (theirs.stats ?? [:]) || mine.earned != (theirs.earned ?? [:]) || Set(mine.saved ?? []) != Set(theirs.saved ?? [])
+    }
+
+    /// False when it didn't reach the account.
+    @discardableResult private func push() async -> Bool {
+        guard signedIn, let progress = try? JSONSerialization.jsonObject(with: JSONEncoder().encode(progress)) else { return true }
         let body: [String: Any] = ["name": profile.displayName, "avatar": profile.avatar, "profile": progress]
-        if let updated: Account = try? await call("PUT", "api/me", body), account?.id == updated.id, !Task.isCancelled {
+        guard let updated: Account = try? await call("PUT", "api/me", body) else { return !signedIn }
+        if account?.id == updated.id, !Task.isCancelled {
             account = updated
             if let data = try? JSONEncoder().encode(updated) { UserDefaults.standard.set(data, forKey: cacheKey) }
         }
+        return true
     }
 
     private func call<T: Decodable>(_ method: String, _ path: String, _ body: [String: Any]? = nil) async throws -> T? {
         let (status, data) = try await send(method, path, body)
         if status == 204 { return nil }
-        if status == 401, path == "api/me" { signOut() }
+        if path == "api/me", SessionStore.isOver(status, data) { await SessionStore.shared.recheck() }
         guard status == 200 else { throw URLError(.badServerResponse) }
         return try JSONDecoder().decode(T.self, from: data)
     }
@@ -272,7 +325,7 @@ final class AccountStore {
         }
         var (data, response) = try await URLSession.shared.data(for: request)
         // If a preview restart invalidated a guest token, reissue it once.
-        if !signedIn, (response as? HTTPURLResponse)?.statusCode == 401,
+        if !SessionStore.shared.signedIn, (response as? HTTPURLResponse)?.statusCode == 401,
            let reason = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
            reason["code"] as? String == "INVALID_DEVICE_SESSION" {
             SessionStore.shared.invalidate()

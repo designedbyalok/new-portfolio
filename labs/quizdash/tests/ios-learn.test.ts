@@ -1,13 +1,15 @@
 import {test,expect} from 'bun:test'
 import vm from 'node:vm'
 import {join} from 'node:path'
-import {rules} from '../scripts/ios-learn'
+import {colours,rules,tricks} from '../scripts/ios-learn'
+import {dealt} from '../web/lesson.js'
+import {trickPictures} from '../scripts/trick-art'
 import {blankLearn,mergePath,sameProgress} from '../public/learn.js'
 
 const root=join(import.meta.dir,'..'),index=await Bun.file(join(root,'public/content/learn/v1/index.json')).text(),code=await rules()
 /** The app's side, as LearnStore.swift does it. `offline` serves only the units already kept. */
 function phone({progress=blankLearn() as any,kept=[] as string[],account=''}={}) {
-  const p:any={progress,kept,account,offline:false,cloud:{},shown:[],finished:0,asks:[]}
+  const p:any={progress,kept,account,offline:false,cloud:{},shown:[],finished:0,asks:[],told:[]}
   const native={
     player:()=>p.account,day:()=>p.day??'2027-01-10',progress:()=>JSON.stringify(p.progress),kept:()=>JSON.stringify(p.kept),sound(){},
     async load(file:string,done:any) {
@@ -22,7 +24,7 @@ function phone({progress=blankLearn() as any,kept=[] as string[],account=''}={})
       if(method==='GET')return done(JSON.stringify({paths:p.cloud}))
       done(JSON.stringify(p.cloud[path.slice(1)]=mergePath(p.cloud[path.slice(1)],JSON.parse(body))))
     },
-    save(text:string,finished:boolean){ p.progress=JSON.parse(text); if(finished)p.finished++ },show(text:string){ p.shown.push(JSON.parse(text)) }
+    save(text:string,finished:boolean){ p.progress=JSON.parse(text); if(finished)p.finished++ },show(text:string){ p.shown.push(JSON.parse(text)) },trick(word:string){ p.told.push(word) }
   }
   const world:any=vm.createContext({native}); vm.runInContext(code,world); world.learn.index(index)
   p.learn=world.learn
@@ -58,6 +60,32 @@ test('the app carries the current rules and course list',async()=>{
   // Run bun scripts/ios-learn.ts when this fails.
   expect(await Bun.file(join(root,'ios/Quizdash/Resources/learn-rules.js')).text()).toBe(code)
   expect(await Bun.file(join(root,'ios/Quizdash/Resources/learn-index.json')).text()).toBe(index)
+  expect(await Bun.file(join(root,'ios/Quizdash/Resources/learn-trick.html')).text()).toBe(await tricks())
+  expect(await Bun.file(join(root,'ios/Quizdash/Resources/learn-colours.json')).text()).toBe(colours())
+})
+test('a trick runs in its page, asks its questions in the app, and ends like any lesson',async()=>{
+  const p=phone(),say=(x:any)=>p.learn.trick(JSON.stringify(x))
+  p.learn.open('{"step":"mind2.1"}'); expect((await p.until('scene')).trick).toEqual({step:'mind2.1',marks:[]})
+  p.learn.next(); expect(p.now()).toMatchObject({stage:'trick',title:expect.any(String),trick:{step:'mind2.1',marks:[]}}); expect(p.now().count).toBeUndefined()
+  const step=JSON.parse(p.learn.step()),q=step.play[1]
+  say({screen:true,marks:['on','ahead','ahead']}); expect(p.now()).toMatchObject({stage:'trick',trick:{marks:['on','ahead','ahead']}})
+  say({screen:true,marks:['right','on','ahead'],ask:{id:q.id,caption:'Question 1 of 2',turn:1}})
+  expect(p.now()).toMatchObject({stage:'ask',about:'mind2.1',question:{prompt:q.prompt},trick:{caption:'Question 1 of 2',turn:1}}); expect(p.now().key).toBeUndefined()
+  const key=answers(p.now().question),wrong=p.now().question.options.findIndex((_:any,i:number)=>i!==key.choice)
+  p.learn.submit(JSON.stringify({choice:wrong})); expect(p.now()).toMatchObject({stage:'why',right:false,mine:{choice:wrong}}); expect(p.told).toEqual(['wrong'])
+  // The course says why the option picked is wrong, then what is right.
+  if(q.wrong)expect(p.now().why).toBe(q.wrong[q.options.indexOf(p.now().question.options[wrong])-1]+' '+q.why)
+  p.learn.submit(JSON.stringify(key)); expect(p.now().right).toBe(false)
+  p.learn.next(); expect(p.told).toEqual(['wrong','next']); expect(p.finished).toBe(0)
+  say({used:{[q.id]:false,[step.play[2].id]:true}})
+  expect(p.now()).toMatchObject({stage:'end',end:{score:1,of:2,next:'mind2.2'}}); expect(p.now().trick).toBeUndefined(); expect(p.finished).toBe(1)
+  expect(p.progress.ideas['mind2.1']).toBeTruthy()
+})
+test('every picture in the tricks is kept with a unit that shows it',async()=>{
+  const units=JSON.parse(index).paths.find((x:any)=>x.id==='mind').units,kept=new Set<string>()
+  for(const u of units)for(const file of (await Bun.file(join(root,`public/content/learn/v1/${u.id}.json`)).json()).art)kept.add(file)
+  expect((await trickPictures()).map(name=>`art/mind/${name}.webp`).filter(file=>!kept.has(file))).toEqual([])
+  for(const file of kept)expect([file,await Bun.file(join(root,'public',file)).exists()]).toEqual([file,true])
 })
 test('a step plays from scene to end, asks missed questions again and moves on',async()=>{
   const p=phone(),end=await p.play({step:'poses1.1'},n=>n!==1)
@@ -67,6 +95,15 @@ test('a step plays from scene to end, asks missed questions again and moves on',
   expect(p.overview()).toMatchObject({due:0,first:{path:'poses',unit:'poses1',next:'poses1.2',begun:true},home:{path:'poses',unit:'poses1',next:'poses1.2'}})
   expect(phone().overview().home).toBeUndefined()
   expect(phone().overview().topics).toEqual(await Bun.file(join(root,'content/learn/topics.json')).json())
+})
+test('answers that name lettered things sit beside their letters',()=>{
+  const at=(options:string[],answer='Tray A')=>{ const q=dealt('mind',{id:'x',kind:'choice',level:'easy',prompt:'Which?',options:[answer,...options.filter(o=>o!==answer)],why:'',sources:[]} as any) as any; expect(q.options[q.key]).toBe(answer); return q.options }
+  for(let i=0;i<20;i++) {
+    expect(at(['Tray A','Tray B','Tray C','Tray D'],'Tray C')).toEqual(['Tray A','Tray B','Tray C','Tray D'])
+    expect(at(['Tray A','Tray B','Both','Neither'],'Tray B').slice(0,2)).toEqual(['Tray A','Tray B'])
+  }
+  // Vitamins are only names, so they stay shuffled.
+  expect(new Set(Array.from({length:60},()=>at(['Vitamin A','Vitamin C','Vitamin B1','Vitamin B2'],'Vitamin C')[0])).size).toBeGreaterThan(1)
 })
 test('a moving drawing reaches the phone with its film, and a still one without',async()=>{
   const pictures=async(step:string)=>{ const p=phone(); await p.play({step}); return [...new Set(p.shown.filter((s:any)=>s.question?.image).map((s:any)=>s.question.image+' '+!!s.question.film))] }

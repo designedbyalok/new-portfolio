@@ -2,11 +2,11 @@ import SwiftUI
 
 /// The places the app opens to. The App Clip has no Learn.
 enum AppTab: String, CaseIterable, Identifiable {
-    case play
+    case play, topics
     #if !APPCLIP
     case learn
     #endif
-    case topics, friends
+    case friends
     var id: String { rawValue }
     var title: LocalizedStringResource {
         switch self {
@@ -30,12 +30,14 @@ enum AppTab: String, CaseIterable, Identifiable {
     }
 }
 
-/// Play, Learn, Topics and Friends, with a floating dock to move between them.
+/// Play, Topics, Learn and Friends, with a floating dock to move between them.
 /// Everything else is a page you step into, with a back arrow at its top left.
 struct AppShell: View {
     @Environment(Router.self) private var router
     @Namespace private var zoom
     @State private var query = ""
+    /// The height of the status bar.
+    @State private var clock: CGFloat = 59
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -44,7 +46,10 @@ struct AppShell: View {
         NavigationStack(path: $router.path) {
             ZStack {
                 // Home stays in place behind the other tabs, so its bird never has to load again.
+                // It starts below the bar's own row.
                 PlayHome(active: tab == .play)
+                    .padding(.top, clock + TopBar.height)
+                    .ignoresSafeArea(.container, edges: .top)
                     .opacity(tab == .play ? 1 : 0)
                     .allowsHitTesting(tab == .play)
                     .accessibilityHidden(tab != .play)
@@ -56,7 +61,7 @@ struct AppShell: View {
                 #endif
                 case .topics:
                     // Topics stays behind search, so closing it puts you back where you were.
-                    TopicsHome { search(true) }.background(Theme.background.ignoresSafeArea())
+                    TopicsHome(covered: router.searching) { search(true) }.background(Theme.background.ignoresSafeArea())
                         .ignoresSafeArea(.keyboard).accessibilityHidden(router.searching)
                     if router.searching { SearchPage(query: query).transition(.opacity) }
                 case .friends:
@@ -78,9 +83,12 @@ struct AppShell: View {
                         .transition(reduceMotion ? .opacity : .scale(scale: 0.85, anchor: .bottom).combined(with: .opacity))
                 }
             }
-            .toolbar(.hidden, for: .navigationBar)
+            .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(for: Route.self) { RouteView(route: $0, zoom: zoom) }
         }
+        .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.top } action: { clock = $0 }
+        // Starting the sound takes a moment, so it is done before the first tap needs it.
+        .task { FX.prepare() }
     }
 
     private func search(_ on: Bool) {
@@ -116,14 +124,15 @@ private struct Dock: View {
                 .frame(maxWidth: 340)
                 .glassEffect(.regular.interactive(), in: .capsule)
         } else {
-            painted.padding(5).frame(maxWidth: 340).glassCapsule()
+            painted.animation(.spring(duration: 0.35, bounce: 0.25), value: tab).padding(5).frame(maxWidth: 340).glassCapsule()
         }
     }
 
     private func pick(_ item: AppTab) {
         guard item != tab else { return }
         FX.play(.tab(AppTab.allCases.firstIndex(of: item) ?? 0))
-        withAnimation(.spring(duration: 0.35, bounce: 0.25)) { tab = item }
+        // The page changes at once, like any iPhone tab. Only the drop slides.
+        tab = item
     }
 
     /// Before Liquid Glass: a drop that slides between the tabs.

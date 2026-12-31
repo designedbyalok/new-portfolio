@@ -136,7 +136,8 @@ enum ChallengeAPI {
             guard let (data, response) = try? await URLSession.shared.data(for: request) else { throw ChallengeError.network }
             let status = (response as? HTTPURLResponse)?.statusCode ?? 0
             if status == 401 && attempt == 0 {
-                SessionStore.shared.invalidate()
+                // Never drops the account for one refused request.
+                await SessionStore.shared.recheck()
                 continue
             }
             guard status == 200 else { throw (try? JSONDecoder().decode(ChallengeError.self, from: data)) ?? .network }

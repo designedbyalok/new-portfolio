@@ -3,7 +3,7 @@
 import { tidy } from '../public/looks.js'
 import type { Db, Statement } from './challenges'
 import type { Seal, Unseal } from './ids'
-import { boardName, tidyUsername } from './names'
+import { boardName, shownName, tidyUsername } from './names'
 import { dayOf, weekOf, type Place } from './rankings'
 
 export const MAX_FRIENDS = 200
@@ -56,7 +56,7 @@ export class Friends {
   }
 
   private async card(c: Card) {
-    return { pid: await this.seal(c.player), name: c.name ?? 'Player', avatar: c.avatar ?? 0, username: c.username }
+    return { pid: await this.seal(c.player), name: shownName(c.name, c.player), avatar: c.avatar ?? 0, username: c.username }
   }
 
   /** A run stands until a whole day passes without both of them. */
@@ -138,19 +138,20 @@ export class Friends {
 
   async relation(player: string, other: string): Promise<Relation> {
     if (player === other) return 'you'
-    if (await this.db.first('SELECT 1 AS yes FROM blocks WHERE player = ? AND blocked = ?', player, other)) return 'blocked'
-    const rows = await this.db.all<{ player: string }>(
-      'SELECT player FROM friends WHERE (player = ?1 AND friend = ?2) OR (player = ?2 AND friend = ?1)', player, other)
+    const [blocked, rows] = await Promise.all([
+      this.db.first('SELECT 1 AS yes FROM blocks WHERE player = ? AND blocked = ?', player, other),
+      this.db.all<{ player: string }>('SELECT player FROM friends WHERE (player = ?1 AND friend = ?2) OR (player = ?2 AND friend = ?1)', player, other)])
+    if (blocked) return 'blocked'
     const mine = rows.some(r => r.player === player), theirs = rows.some(r => r.player === other)
     return mine && theirs ? 'friend' : mine ? 'asked' : theirs ? 'asking' : 'none'
   }
 
   /** One player, as someone else sees them. */
   async view(player: string, other: string) {
-    const row = await this.db.first<Card>(
+    const [row, relation] = await Promise.all([this.db.first<Card>(
       `SELECT ?1 AS player, (SELECT name FROM players WHERE player = ?1) AS name, (SELECT avatar FROM players WHERE player = ?1) AS avatar,
-        (SELECT username FROM profiles WHERE player = ?1) AS username`, other)
-    const relation = await this.relation(player, other), card = { ...await this.card(row!), relation }
+        (SELECT username FROM profiles WHERE player = ?1) AS username`, other), this.relation(player, other)])
+    const card = { ...await this.card(row!), relation }
     if (relation !== 'friend') return card
     const both = await this.db.first<Kept & { mine: string | null }>(`SELECT streak, streak_day, (SELECT played FROM profiles WHERE player = ?2) AS played,
       (SELECT played FROM profiles WHERE player = ?1) AS mine FROM friends WHERE player = ?1 AND friend = ?2`, player, other)

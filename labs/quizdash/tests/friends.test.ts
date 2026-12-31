@@ -262,7 +262,7 @@ test('routes answer in JSON and refuse what they do not know', async () => {
     return [res.status, await res.json()] as [number, any]
   }
   expect((await call('GET', ''))[1]).toMatchObject({ username: null, friends: [], asking: [], asked: [], blocked: [] })
-  expect((await call('GET', '/player?pid=' + await ids.seal('lin')))[1]).toMatchObject({ name: 'Player', relation: 'none' })
+  expect((await call('GET', '/player?pid=' + await ids.seal('lin')))[1]).toMatchObject({ name: expect.stringMatching(/^Player \d{4}$/), relation: 'none' })
   expect((await call('POST', '', { pid: await ids.seal('lin') }))[1].relation).toBe('asked')
   expect(await call('POST', '', '{')).toEqual([400, { error: 'invalid', message: 'Invalid JSON.' }])
   expect((await call('POST', '/remove', {}))[0]).toBe(404)

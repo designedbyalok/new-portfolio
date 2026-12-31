@@ -254,6 +254,27 @@ test('signing in moves points once and never gives a second Daily Quiz; deleting
   expect(await db.all('SELECT * FROM players')).toEqual([])
 })
 
+test('players without a name are told apart, and a new name shows at once', async () => {
+  const { db, rankings, clock } = setup()
+  const accounts = new Accounts(db, 'secret', undefined, clock)
+  const { user } = await accounts.identify('sub', {})
+  const account = 'u_' + user.id
+  await rankings.record('flags', [{ ...player('one', 62), name: 'Player' }, { ...player('two', 24), name: '' }, { ...player(account, 10), name: 'Player' }])
+  const shown = async () => (await rankings.board('one', pune, { scope: 'world' })).rows.map(r => r.name)
+  const before = await shown()
+  for (const name of before) expect(name).toMatch(/^Player \d{4}$/)
+  expect(new Set(before.slice(0, 2)).size).toBe(2)
+  expect(await shown()).toEqual(before)
+  await rankings.setPlace('one', pune, { name: 'Mina', avatar: 3 })
+  await accounts.update(account, { name: 'Alok' })
+  expect(await shown()).toEqual(['Mina', before[1], 'Alok'])
+  expect((await rankings.leaders('two', pune, { scope: 'world' })).topics[0].name).toBe('Mina')
+  // Signing in to a named account keeps the account's name, not the guest's.
+  await rankings.record('flags', [{ ...player('guest', 5), name: 'Player' }])
+  await accounts.identify('sub', {}, { device: 'guest', exp: start + 1e6 })
+  expect((await shown())[2]).toBe('Alok')
+})
+
 test('a browser identifies its player through the socket subprotocol, and an old token still plays', async () => {
   const { token, device } = await issue('secret')
   const req = (protocol: string, origin = 'https://q.example') => new Request('https://q.example/ws', { headers: { Origin: origin, 'Sec-WebSocket-Protocol': protocol } })

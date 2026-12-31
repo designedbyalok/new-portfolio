@@ -45,7 +45,7 @@ struct ProfilePage: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Button { FX.play(.open); naming = true } label: {
                         HStack(spacing: 10) {
-                            Text(profile.name.trimmingCharacters(in: .whitespaces).isEmpty ? "Add your name" : profile.displayName)
+                            Text(profile.unnamed ? "Add your name" : profile.displayName)
                                 .font(.system(size: 36, weight: .heavy)).tracking(-1.6).lineLimit(2).multilineTextAlignment(.leading)
                             Image(systemName: "pencil").font(.system(size: 18, weight: .bold)).foregroundStyle(.secondary)
                         }
@@ -99,13 +99,11 @@ struct ProfilePage: View {
         }
         .scrollIndicators(.hidden)
         .ignoresSafeArea(edges: .top)
+        .colourTop(profile.displayName, on: .of("Daily"), colour: 290, after: 356)
         .background(Theme.background.ignoresSafeArea())
-        .colourHeader(dark: false)
-        .navigationBarTitleDisplayMode(.inline)
-        .tint(Color(hex: "#15141a"))
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button("Settings", systemImage: "gearshape") { FX.play(.open); router.go(.settings) }.tint(Color(hex: "#15141a"))
+                Button("Settings", systemImage: "gearshape") { FX.play(.open); router.go(.settings) }.tint(.primary)
             }
         }
         .safeAreaInset(edge: .bottom) {
@@ -303,11 +301,18 @@ struct NameSheet: View {
         .padding(20)
         .fittedSheet(430)
         .onAppear {
-            name = profile.name
+            name = profile.unnamed ? "" : profile.name
             #if !APPCLIP
             username = friends.list?.username ?? ""
             #endif
         }
+        #if !APPCLIP
+        .task {
+            guard friends.list == nil else { return }
+            await friends.refresh()
+            if username.isEmpty { username = friends.list?.username ?? "" }
+        }
+        #endif
     }
 
     private func field(_ label: String, _ hint: String, _ text: Binding<String>) -> some View {
@@ -330,6 +335,7 @@ struct NameSheet: View {
                 do { try await friends.rename(wanted) } catch { problem = error.plain; return }
             }
             #endif
+            _ = try? await RankingAPI.introduce(name: profile.displayName, avatar: profile.avatar)
             dismiss()
         }
     }
@@ -354,7 +360,7 @@ struct SettingsPage: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Settings").font(.system(size: 44, weight: .black)).tracking(-1.5).accessibilityAddTraits(.isHeader)
+                BigTitle("Settings")
                 heading("Play as")
                 HStack(spacing: 12) {
                     character(0, "Dash", "Quick off the mark")
@@ -416,19 +422,15 @@ struct SettingsPage: View {
                 group {
                     row("questionmark.circle.fill", "#7a3be8", "How to play") { rules = true }
                     Link(destination: Config.publicSite.appending(path: "privacy/")) { line("lock.fill", "#5d6472", "Privacy policy", value: nil, symbol: "arrow.up.right") }
+                    row("heart.fill", "#e0457b", "Credits") { router.go(.credits) }
                 }
-                // Wording required by TMDB's terms.
-                Text("Film and show posters from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.")
-                    .font(.footnote).foregroundStyle(.secondary).padding(.top, 16)
             }
             .padding(.horizontal, Theme.gutter).padding(.bottom, 30)
             .frame(maxWidth: 620).frame(maxWidth: .infinity)
         }
         .scrollIndicators(.hidden)
+        .smallTitle("Settings")
         .background(Theme.background.ignoresSafeArea())
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(.hidden, for: .navigationBar)
-        .tint(Color.primary)
         .sheet(isPresented: $naming) { NameSheet() }
         .sheet(isPresented: $signIn) { SignInSheet() }
         .sheet(isPresented: $rules) { RulesSheet() }
@@ -532,5 +534,41 @@ private struct RulesSheet: View {
                 Text(text).font(.subheadline).foregroundStyle(.secondary)
             }
         }
+    }
+}
+
+/// Where the posters and logos come from. The full list of logo pictures is on the website.
+struct CreditsPage: View {
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 8) {
+                BigTitle("Credits")
+                // Wording required by TMDB's terms.
+                section("Films and shows", "Film and show posters from [TMDB](https://www.themoviedb.org/). This product uses the TMDB API but is not endorsed or certified by TMDB.")
+                // Draft wording, for a lawyer to settle.
+                section("Logos", "Logos and brand names belong to their owners. They appear in Quizdash only as quiz questions. Quizdash is not connected with or endorsed by these brands.\n\nTo ask for a logo to be removed, write to [designedbyalok@gmail.com](mailto:designedbyalok@gmail.com).")
+                Link(destination: Config.publicSite.appending(path: "credits/")) {
+                    HStack {
+                        Text("Logo pictures and licences").font(.system(size: 17, weight: .semibold))
+                        Spacer(minLength: 8)
+                        Image(systemName: "arrow.up.right").font(.footnote.weight(.bold)).foregroundStyle(.secondary)
+                    }
+                    .foregroundStyle(Color.primary)
+                    .padding(.horizontal, 16).frame(minHeight: 58)
+                    .background(Theme.fill, in: .card(24)).contentShape(.card(24))
+                }
+                .padding(.top, 12)
+            }
+            .padding(.horizontal, Theme.gutter).padding(.bottom, 30)
+            .frame(maxWidth: 620).frame(maxWidth: .infinity)
+        }
+        .scrollIndicators(.hidden)
+        .smallTitle("Credits")
+        .background(Theme.background.ignoresSafeArea())
+    }
+
+    @ViewBuilder private func section(_ name: LocalizedStringKey, _ text: LocalizedStringKey) -> some View {
+        Text(name).font(.system(size: 20, weight: .heavy)).tracking(-0.5).padding(.top, 18).accessibilityAddTraits(.isHeader)
+        Text(text).font(.body).foregroundStyle(.secondary)
     }
 }

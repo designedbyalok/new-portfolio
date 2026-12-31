@@ -12,7 +12,7 @@ A native SwiftUI client for the Quizdash server in the folder above. It speaks t
 
 2. Open `Quizdash.xcodeproj` in Xcode, pick an iPhone simulator and run the `Quizdash` scheme. Debug builds connect to `http://localhost:3220`. Release builds connect to `https://quizdash.designedbyalok.com`. Local and live player databases are separate.
 
-To run on a physical device, set your team under Signing & Capabilities and point `QD_SERVER_URL` (Debug) at your Mac's LAN address.
+To run on a physical device, set your team under Signing & Capabilities. Phone builds use the live site in Debug and Release, so installing a new build keeps you signed in. To test against your Mac instead, pass `QD_SERVER_URL=http://<your Mac>:3220` to `xcodebuild`. That is a separate server with its own accounts, so you will be signed out in that build and signed in again in the next normal one.
 
 ## Invite links and the App Clip
 
@@ -58,7 +58,8 @@ The Learn tab has the same subjects, courses, steps, unit checks and reviews as 
 
 - **Rules:** the app runs the web's own code (`public/learn.js` and `web/lesson.js`) in JavaScriptCore, so the two never differ. `web/ios-learn.js` is the way in, and `Game/LearnStore.swift` calls it.
 - **After a change** to those files or the library, run `bun run build:learn`, then `bun scripts/ios-learn.ts`, which writes `learn-rules.js`, `learn-index.json` and the pictures into `Resources`. `tests/ios-learn.test.ts` checks the script the app runs.
-- **Offline:** opening any lesson keeps its whole unit on the phone, questions and pictures (`Net/LearnFiles.swift`). The course list ships with the app. A unit never opened needs the internet once, and says so. The films of poses and moving drawings follow in the background.
+- **Tricks:** a psychology lesson opens with a trick (`web/tricks`). `Views/New/TrickView.swift` plays the web's own screens in `learn-trick.html`, one file that `scripts/ios-learn.ts` packs with the site's styles and the phone's font. The app draws the rest: the bar, the hills, the questions, the reasons and the end. The page says what it is doing through `web/ios-trick.js`. After a change to `web/tricks` or the site's styles, run `bun scripts/ios-learn.ts` again. A half-played trick is kept in the page's own storage. To play every trick automatically, start `prototypes/learn-mind/server.ts`, open `localhost:3246/phone` at 402 by 750 and call `run(['mind1','mind2','mind3','mind4','mind5','mind6'])`.
+- **Offline:** opening any lesson keeps its whole unit on the phone, questions and pictures, including the ones in its tricks (`Net/LearnFiles.swift`, listed by `scripts/trick-art.ts`). The course list ships with the app. A unit never opened needs the internet once, and says so. The films of poses and moving drawings follow in the background.
 - **Progress** is stored with the profile and shared with the account through `/api/learn`, as on the web.
 - **Looks:** colours and pictures for each course are in `LearnLook` in `Views/New/LearnHome.swift`. Keep them in step with `looks` in `web/learn.jsx`.
 

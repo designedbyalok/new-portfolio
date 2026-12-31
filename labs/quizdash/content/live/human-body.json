@@ -22,7 +22,7 @@
   "questions": [
     {
       "kind": "choice",
-      "prompt": "How many hours does one human circadian cycle take, approximately?",
+      "prompt": "About how many hours does one human circadian cycle last?",
       "options": [
         "24",
         "8",
@@ -33,11 +33,11 @@
     },
     {
       "kind": "choice",
-      "prompt": "What are the long, contractile structures inside a skeletal muscle fiber called?",
+      "prompt": "What are the long, contractile strands inside a skeletal muscle fiber called?",
       "options": [
         "Myofibrils",
         "Epimysium",
-        "Myofiaments",
+        "Fascicles",
         "Myocardium"
       ],
       "level": "medium"
@@ -49,13 +49,13 @@
         "Phalanges",
         "Tarsals",
         "Carpals",
-        "Vertabrae"
+        "Vertebrae"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "The element involved in making human blood red is which of the following?",
+      "prompt": "Which element helps give human blood its red color?",
       "options": [
         "Iron",
         "Copper",
@@ -66,7 +66,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Rhinoplasty is a surgical procedure on what part of the human body?",
+      "prompt": "Rhinoplasty is surgery on which part of the body?",
       "options": [
         "Nose",
         "Ears",
@@ -77,7 +77,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "The medical condition osteoporosis affects which part of the body?",
+      "prompt": "Osteoporosis affects which part of the body?",
       "options": [
         "Bones",
         "Skin",
@@ -88,7 +88,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "The medial meniscus forms which part of what joint in the human body?",
+      "prompt": "The medial meniscus is part of which joint?",
       "options": [
         "Knee",
         "Elbow",
@@ -99,7 +99,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "The \"Tibia\" is found in which part of the body?",
+      "prompt": "In which part of the body is the tibia?",
       "options": [
         "Leg",
         "Arm",
@@ -114,14 +114,14 @@
       "options": [
         "Capillaries",
         "Arterioles",
-        "Veinules",
-        "Lymphatics"
+        "Venules",
+        "Arteries"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Where in the human body is the Pineal Gland located?",
+      "prompt": "Where in the human body is the pineal gland?",
       "options": [
         "Brain",
         "Groin",
@@ -143,12 +143,12 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which one of these is scientific term for \"Brain Freeze\"?",
+      "prompt": "What is the scientific term for \"brain freeze\"?",
       "options": [
-        "Sphenopalatine Ganglioneuralgia",
-        "Hyacinthoides Italica",
-        "Amaranthus Retroflexus",
-        "Amblyomma Americanum"
+        "Sphenopalatine ganglioneuralgia",
+        "Temporal arteritis",
+        "Occipital neuralgia",
+        "Bell's palsy"
       ],
       "level": "medium"
     },
@@ -165,69 +165,57 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "The zygomatic processes form the cheek bones.",
+      "prompt": "The zygomatic bones are better known as the cheekbones.",
       "answer": true,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "If compared to a camera, what part of the human eye is its aperture?",
+      "prompt": "If the human eye were a camera, which part would be the aperture that light passes through?",
       "options": [
         "Pupil",
-        "Iris",
-        "The cones",
+        "Retina",
+        "Cones",
         "Optic nerve"
       ],
       "level": "easy"
     },
     {
-      "kind": "truefalse",
-      "prompt": "Mercury is the densest major body in the solar system.",
-      "answer": false,
-      "level": "medium"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "It is said that the average person has about six pounds of skin.",
-      "answer": true,
-      "level": "medium"
-    },
-    {
       "kind": "choice",
-      "prompt": "Which skeletal muscle extends the foot, and is used to stand on tiptoes?",
+      "prompt": "Which muscle points the foot downward and helps you stand on tiptoe?",
       "options": [
         "Gastrocnemius",
         "Hamstrings",
-        "Soleus",
+        "Quadriceps",
         "Tibialis anterior"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "The term arthro is of Greek origin. It refers to which part of the body?",
+      "prompt": "The medical prefix \"arthro-\" comes from Greek. Which part of the body does it refer to?",
       "options": [
         "Joint",
         "Head",
         "Skin",
         "Bone"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "In what part of the human body are the cords of Billroth located?",
+      "prompt": "In which organ are the cords of Billroth found?",
       "options": [
         "Spleen",
         "Diaphragm",
         "Heart",
         "Larynx"
       ],
-      "level": "medium"
+      "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "Bones in the wrists are called by what name?",
+      "prompt": "What are the bones of the wrist called?",
       "options": [
         "Carpals",
         "Tarsals",
@@ -238,18 +226,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of these medical terms refers to air passages in the lungs?",
+      "prompt": "What are the main air passages into the lungs called?",
       "options": [
         "Bronchial tubes",
-        "Neurons",
-        "Axons",
-        "Terminals"
+        "Eustachian tubes",
+        "Fallopian tubes",
+        "Capillaries"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What system of the human body provides a site for blood cell formation?",
+      "prompt": "Which body system is the main site of blood cell formation?",
       "options": [
         "Skeletal",
         "Cardiovascular",
@@ -260,10 +248,10 @@
     },
     {
       "kind": "choice",
-      "prompt": "What word denotes the ability of the muscle to transmit impulses?",
+      "prompt": "What is a muscle's ability to transmit electrical impulses called?",
       "options": [
         "Conductivity",
-        "Irritability",
+        "Contractility",
         "Extensibility",
         "Elasticity"
       ],
@@ -271,34 +259,12 @@
     },
     {
       "kind": "choice",
-      "prompt": "There are 3 types of muscle in the human body. What are they?",
+      "prompt": "What are the three types of muscle in the human body?",
       "options": [
-        "Cardiac, Skeletal, Smooth",
-        "Voluntary, Involuntary, Nervous",
-        "Voluntary, Involuntary, Skeletal",
-        "Aerobic, Anaerobic, Nervous"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What is is average growth rate of normal hair follicles on the human scalp?",
-      "options": [
-        "400 µm per day",
-        "1 mm per day",
-        "100 µm per day",
-        "800 µm per day"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What part of your body becomes a connection method when colored?",
-      "options": [
-        "Bluetooth",
-        "Green tongue",
-        "Blond hair",
-        "Red-eye"
+        "Cardiac, skeletal and smooth",
+        "Voluntary, involuntary and nervous",
+        "Rough, smooth and elastic",
+        "Aerobic, anaerobic and nervous"
       ],
       "level": "easy"
     },

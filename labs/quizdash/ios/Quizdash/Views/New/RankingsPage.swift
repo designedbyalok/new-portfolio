@@ -19,6 +19,7 @@ struct RankingsPage: View {
     @State private var choosing: Choice?
     @State private var editing = false
     @State private var saving = false
+    @State private var naming = false
     #if !APPCLIP
     @State private var shown: Person?
     #endif
@@ -47,10 +48,13 @@ struct RankingsPage: View {
         }
     }
 
+    /// The coloured part's height, which changes with the podium.
+    @State private var tall: CGFloat = 600
+
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
-                header
+                header.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { tall = $0 }
                 VStack(alignment: .leading, spacing: 4) { content }
                     .padding(.horizontal, Theme.gutter).padding(.top, 12).padding(.bottom, 24)
                     .frame(maxWidth: 760).frame(maxWidth: .infinity)
@@ -58,10 +62,8 @@ struct RankingsPage: View {
         }
         .scrollIndicators(.hidden)
         .ignoresSafeArea(edges: .top)
+        .colourTop("Rankings", on: paint, colour: max(0, tall - 100))
         .background(Theme.background.ignoresSafeArea())
-        .colourHeader(dark: paint.dark)
-        .navigationBarTitleDisplayMode(.inline)
-        .tint(paint.ink)
         .safeAreaInset(edge: .bottom) { if !blocked, board != nil || leaders != nil { standing } }
         .refreshable { await load() }
         .task(id: Query(scope: scope, period: period, topic: topic, byTopic: byTopic, place: place?.confirmed == true ? place?.place : nil, hidden: place?.hidden)) { await load() }
@@ -70,6 +72,7 @@ struct RankingsPage: View {
         #if !APPCLIP
         .sheet(item: $shown, onDismiss: { Task { await load() } }) { PlayerSheet(person: $0) }
         #endif
+        .sheet(isPresented: $naming, onDismiss: { Task { await load() } }) { NameSheet() }
         .sheet(isPresented: $editing) {
             if let place { PlaceSheet(current: place) { self.place = $0; board = nil } }
         }
@@ -189,6 +192,15 @@ struct RankingsPage: View {
                 Button { open(row) } label: { RankLine(row: row) }
                     .buttonStyle(PressScale())
                     .disabled(row.pid == nil && !row.you)
+            }
+            if profile.unnamed, let mine = board.rows.first(where: \.you) {
+                VStack(spacing: 14) {
+                    Text("Others see you as \(mine.name)").font(.system(size: 20, weight: .heavy)).tracking(-0.4)
+                    action("Add your name") { naming = true }
+                }
+                .multilineTextAlignment(.center)
+                .padding(20).frame(maxWidth: .infinity)
+                .background(Theme.fill, in: .card(28)).padding(.top, 12)
             }
             fine("\(board.ends.map { "Starts again in \(DailyQuiz.remaining(until: $0)). " } ?? "")Points come from live matches, finished challenges and the Daily Quiz. Practice doesn’t count.")
         } else { loading }

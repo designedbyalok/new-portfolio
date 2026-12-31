@@ -13,7 +13,7 @@ import {still,frames,texture,SKY,W,H} from '../crayons/poses/draw.js'
 
 const out=join(import.meta.dir,'../public/art/yoga-poses'),FRAME=640,REST=960
 /** The poses that stand on a coloured page: the units of Name That Pose, the head of Yoga, and the other yoga courses in web/learn.jsx. */
-export const cut=['007','017','022','033','045','057','019','012','013','021','023','026','030','046','063']
+export const cut=['007','017','022','033','045','057','019','012','013','021','023','026','030','046','063','070']
 const browser=(await Array.fromAsync(new Bun.Glob('chromium_headless_shell-*/*/*headless*shell').scan({cwd:join(homedir(),'Library/Caches/ms-playwright'),absolute:true}))).sort().at(-1)
 if(!browser)throw new Error('No headless Chromium')
 const tall=(w:number)=>w*H/W

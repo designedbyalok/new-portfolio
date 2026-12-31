@@ -29,7 +29,7 @@ const medal=({ribbon:[c,d],field:[f,g]},inside)=>
   +inside
 const put=(k,x,y,svg)=>`<g transform="translate(${CX+x} ${CY+y}) scale(${k})">${svg}</g>`
 const ground=(w,y,c)=>part(ell(0,y,w,7),c,{ink:0})
-// ---- The ten pictures, drawn round 0,0 and about 170 across ----
+// ---- The pictures, drawn round 0,0 and about 170 across ----
 const mat=()=>ground(82,60,'#3f7f86')
   +part('M-46 -24L62 -40Q84 -30 82 2Q80 34 62 40L-42 56Z','#7a3fb0',{ink:2.4,wax:'#9a63cf',on:range(6,i=>ink(`M-40 ${-12+i*11}L78 ${-29+i*11}`,.5,{twice:false,c:'#c9a5ea'}))+fill('M-44 34L70 16L70 46L-42 60Z','#5a2790',.7),hatch:'b'})
   +part(ell(-44,16,30,40),'#a874d8',{ink:2.2,wax:'#bd92e6'})+ink('M-44 48C-66 46 -68 -8 -44 -14C-24 -14 -20 36 -42 38C-60 36 -58 2 -44 -2C-32 -2 -32 26 -42 26C-50 24 -49 10 -43 10',2.2,{twice:false,c:'#4d1f80'})
@@ -96,6 +96,20 @@ const knight=()=>{const cr='#f7e6c4',cd='#dcbd8a'
   +part('M-26 -80L-22 -96L-6 -82Q-16 -82 -26 -80Z',cd,{ink:1.6})
   +part(ell(-30,-50,6,5.4),INK,{ink:1})+fill(ell(-32,-51.6,1.8),'#ffffff')+ink('M-40 -58Q-32 -64 -20 -58',2)
   +fill(ell(-65,-12,3,2.2),INK)+ink('M-66 0Q-54 -3 -47 -9',1.8)+ink('M-16 -10Q-1 -18 2 -38',1.8)+ink('M-26 -36q-5 12 -15 17',1.1)+st('M-24 38Q-22 14 -8 0','#ffffff',4)}
+/** A brain under a magnifying glass: a course about catching your own mind at work. */
+const brain=()=>{const P='#f58aa8',L='#ffb3c6',D='#c94a74',fold=(d,w=3)=>st(d,D,w)
+  return part('M14 30L34 30Q34 54 42 72L26 77Q18 54 10 36Z','#f0b48c',{ink:1.8,wax:'#ffd0ad',hatch:'r'})
+  +part('M26 26C44 18 72 22 72 38C70 56 42 58 30 46C24 40 22 32 26 26Z','#e0658c',{ink:1.9,wax:P,hatch:'b',on:range(5,i=>ink(`M${30+i*2} ${29+i*5}Q50 ${24+i*5} 72 ${31+i*5}`,1.1,{twice:false,c:'#9c2f58'}))})
+  +part('M-74 12C-90 -8 -80 -36 -60 -41C-54 -64 -28 -72 -11 -64C4 -77 33 -73 43 -58C66 -56 80 -36 74 -15C86 4 76 27 57 30C40 38 12 38 -6 34C-28 48 -66 38 -74 12Z',P,{ink:2.4,wax:L,hatch:[.45,.62,1,1]})
+  +fold('M-11 -63C-18 -48 -4 -40 -10 -26C-16 -12 0 -4 -6 10',3.6)+fold('M-60 -40C-46 -44 -36 -34 -42 -22')+fold('M-74 -10C-60 -18 -46 -8 -52 4C-56 12 -50 20 -42 18')
+  +fold('M-34 -60C-30 -48 -38 -44 -30 -34C-24 -28 -28 -18 -22 -12')+fold('M43 -57C32 -56 26 -46 34 -38C40 -32 36 -24 28 -24')+fold('M10 -68C12 -56 20 -54 14 -42C8 -34 16 -26 10 -16')
+  +fold('M73 -16C62 -22 50 -16 54 -6C56 2 48 8 40 4')+fold('M-30 36C-34 24 -24 16 -14 22C-4 28 6 22 4 12')+fold('M22 34C18 24 26 16 36 20')
+  +st('M-66 -20C-62 -30 -56 -34 -48 -36','#ffe3ea',4)+st('M-26 -62Q-20 -66 -14 -62','#ffe3ea',3.4)+st('M20 -66Q30 -66 36 -60','#ffe3ea',3.4)
+  // the glass, with the folds behind it drawn larger
+  +ink('M-46 40L-74 72',11,{twice:false})+st('M-46 40L-74 72','#8a4a2c',9)+st('M-50 41L-72 66','#c07a48',2.4)
+  +part(ell(-22,12,36),G,{ink:2.3,wax:GL,hatch:'r'})
+  +part(ell(-22,12,28.5),'#c9f0fb',{ink:1.5,wax:'#e6f9ff',on:st('M-50 2C-34 -10 -22 2 -28 14C-34 26 -18 34 -8 26',D,6.5)+st('M-22 -18C-12 -12 -16 0 -6 2C2 4 0 14 10 14',D,6.5)})
+  +st('M-42 4Q-38 -8 -27 -11','#ffffff',4)}
 const abacus=()=>{const rows=[[2,4,'#e2362f','#f2574c'],[4,2,G,GL],[1,5,'#2b3a86','#5063b8'],[3,3,'#ff9422','#ffb35c']]
   return ground(84,64,'#8c5a34')
   +part(rr(-80,-60,160,120,6),'#8a4a2c',{ink:2.4,wax:'#a8663a',hatch:'r'})+part(box(-66,-46,132,92),'#fff1d6',{ink:1.6,wax:'#f3dfb8'})
@@ -112,5 +126,6 @@ export const looks={
   money:[{ribbon:['#0b8040','#075a2c'],field:['#a9e0b0','#c3edc6']},pig,.98,-2,8],
   ai:[{ribbon:['#3f5fd8','#24368f'],field:['#a8dcf5','#c4e9fa']},robot,.94,0,2],
   logic:[{ribbon:['#d9343a','#a81f22'],field:['#4fae7c','#68c092']},knight,.92,6,6],
-  maths:[{ribbon:['#e8a400','#b87400'],field:['#7fd0c9','#9bdfd8']},abacus,.96,0,-2]}
+  maths:[{ribbon:['#e8a400','#b87400'],field:['#7fd0c9','#9bdfd8']},abacus,.96,0,-2],
+  mind:[{ribbon:['#ff6b57','#cc4030'],field:['#a5e6dc','#c4f2ea']},brain,.94,0,2]}
 export const draw=id=>{const [look,inside,k,x,y]=looks[id];return medal(look,put(k,x,y,inside()))}

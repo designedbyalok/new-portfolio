@@ -11,6 +11,7 @@ import { Accounts, routeAccounts } from './src/accounts'
 import { verify } from './src/session'
 import { QuestionBank } from './src/question-bank'
 import { Recall } from './src/recall'
+import { platformOf } from './src/logo-pictures'
 import { Rankings, routeRankings, placesResponse, type Place } from './src/rankings'
 import { DailyQuiz, routeDaily } from './src/daily-quiz'
 import { Friends, routeFriends } from './src/friends'
@@ -41,6 +42,9 @@ const questionDb = (env: Env) => env.DB ? d1(env.DB) : {
 // request. Requests must not wait on each other's queries, so nothing in flight is shared.
 let shared: QuestionBank | undefined
 const challengeBank = (env: Env) => shared ??= new QuestionBank(questionDb(env), Date.now, undefined, false)
+
+/** The Daily Quiz's questions, kept while this copy of the Worker runs. */
+const dailyDecks = new Map()
 
 /** A Learn unit, from the site's own files. */
 const readUnit = (env: Env, site: URL) => async (id: string) => {
@@ -92,21 +96,26 @@ export default {
       if (url.pathname.startsWith('/api/friends')) return routeFriends(req, access.device, new Friends(d1(env.DB), ids.seal, ids.unseal))
       const rankings = new Rankings(d1(env.DB), undefined, ids.seal)
       return url.pathname.startsWith('/api/daily')
-        ? routeDaily(req, access.device, near(req).country, new DailyQuiz(d1(env.DB), challengeBank(env), rankings))
+        ? routeDaily(req, access.device, near(req).country, new DailyQuiz(d1(env.DB), challengeBank(env), rankings, undefined, dailyDecks))
         : routeRankings(req, access.device, near(req), rankings)
     }
     if (url.pathname !== '/ws') return env.ASSETS.fetch(req)
     if (req.headers.get('Upgrade') !== 'websocket') return new Response(null, {status:426})
     // Checked here, before the arena, so rejected sockets cost no Durable Object request.
-    const access = await authorize(req, env.SESSION_SECRET,false,accounts)
+    // Blocks are read here so the arena never waits on the database, and at the same time as the account, so the match opens
+    // sooner. A failure only means blocks are not applied to this match.
+    let blocks: Promise<string[]> | undefined
+    const access = await authorize(req, env.SESSION_SECRET,false,accounts && {active: session => {
+      if (session) blocks = Friends.barred(d1(env.DB), session.device).catch(error => { console.error('Blocks:', error); return [] })
+      return accounts.active(session)
+    }})
     if (!access.ok) return new Response(null, {status:access.status})
     const forward = new Request(req)
     for (const name of [DEVICE_HEADER, PID_HEADER, BARRED_HEADER]) forward.headers.delete(name)
     if (access.device) {
       forward.headers.set(DEVICE_HEADER, access.device)
       forward.headers.set(PID_HEADER, await ids.seal(access.device))
-      // Read here so the arena never waits on the database. A failure only means blocks are not applied to this match.
-      const barred = env.DB ? await Friends.barred(d1(env.DB), access.device).catch(error => { console.error('Blocks:', error); return [] }) : []
+      const barred = await blocks ?? []
       if (barred.length) forward.headers.set(BARRED_HEADER, barred.join(','))
     }
     forward.headers.set(COUNTRY_HEADER, near(req).country ?? '')
@@ -148,6 +157,7 @@ export class QuizArena extends DurableObject<Env> {
     const client: Client = {
       device,
       country: req.headers.get(COUNTRY_HEADER) || undefined,
+      platform: platformOf(req),
       pid: req.headers.get(PID_HEADER) ?? undefined,
       barred: req.headers.get(BARRED_HEADER)?.split(','),
       send: msg => { if (socket.readyState === 1) socket.send(JSON.stringify(msg)) },

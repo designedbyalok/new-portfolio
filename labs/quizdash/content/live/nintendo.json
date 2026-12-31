@@ -42,7 +42,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Who is the creator of the Super Smash Bros. Series?",
+      "prompt": "Who created the Super Smash Bros. series?",
       "options": [
         "Masahiro Sakurai",
         "Reggie Fils-Aimé",
@@ -86,7 +86,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What was the code name for the \"Nintendo Gamecube\"?",
+      "prompt": "What was the code name for the Nintendo GameCube during development?",
       "options": [
         "Dolphin",
         "Nitro",
@@ -122,7 +122,7 @@
       "prompt": "Which island does Mario visit in Super Mario Sunshine?",
       "options": [
         "Isle Delfino",
-        "Yoshi’s Island",
+        "Yoshi's Island",
         "Donkey Kong Island",
         "Koholint Island"
       ],
@@ -130,7 +130,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What does Luigi use to capture ghosts in the original Luigi’s Mansion?",
+      "prompt": "What does Luigi use to capture ghosts in the original Luigi's Mansion?",
       "options": [
         "Poltergust 3000",
         "F.L.U.D.D.",
@@ -141,7 +141,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What treasures does Mario collect to open the Thousand-Year Door?",
+      "prompt": "In the second Paper Mario game, what does Mario collect to open the Thousand-Year Door?",
       "options": [
         "Crystal Stars",
         "Chaos Emeralds",
@@ -152,7 +152,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the name of Mario’s hat companion in Super Mario Odyssey?",
+      "prompt": "What is the name of Mario's hat companion in Super Mario Odyssey?",
       "options": [
         "Cappy",
         "Tippy",
@@ -185,7 +185,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the name of Link’s home in the sky in Skyward Sword?",
+      "prompt": "What is the name of Link's home in the sky in Skyward Sword?",
       "options": [
         "Skyloft",
         "Clock Town",
@@ -240,7 +240,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which talking boat carries Link across the Great Sea?",
+      "prompt": "Which talking boat carries Link across the Great Sea in The Wind Waker?",
       "options": [
         "King of Red Lions",
         "Linebeck",
@@ -257,13 +257,13 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "In the Super Mario series, the character Pauline is a Princess like Princess Peach.",
+      "prompt": "In the Super Mario series, Pauline is a princess like Princess Peach.",
       "answer": false,
       "level": "medium"
     },
     {
       "kind": "truefalse",
-      "prompt": "Resident Evil 4 was originally meant to be a Nintendo GameCube exclusive.",
+      "prompt": "Resident Evil 4 was originally announced as a Nintendo GameCube exclusive.",
       "answer": true,
       "level": "medium"
     },
@@ -271,17 +271,17 @@
       "kind": "truefalse",
       "prompt": "Nintendo started out as a playing card manufacturer.",
       "answer": true,
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "Super Mario Bros. was released in 1990.",
+      "prompt": "Super Mario Bros. was first released in 1990.",
       "answer": false,
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "How many voice channels does the Super Nintendo Entertainment System support?",
+      "prompt": "How many sound channels does the Super Nintendo's audio chip have?",
       "options": [
         "8",
         "6",
@@ -292,7 +292,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "How many partners can you obtain in Paper Mario: The Thousand-Year Door?",
+      "prompt": "How many partners can join Mario in Paper Mario: The Thousand-Year Door, including the optional one?",
       "options": [
         "7",
         "6",
@@ -303,18 +303,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of the following Zelda games did not feature Ganon as a final boss?",
+      "prompt": "Which of these Zelda games does NOT feature Ganon as a final boss?",
       "options": [
         "Majora's Mask",
         "Ocarina of Time",
-        "Skyward Sword",
+        "A Link to the Past",
         "Breath of the Wild"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "How many voice channels does the Nintendo Entertainment System support natively?",
+      "prompt": "How many sound channels does the Nintendo Entertainment System have built in?",
       "options": [
         "5",
         "4",
@@ -325,10 +325,10 @@
     },
     {
       "kind": "choice",
-      "prompt": "What animal is on Link's pajamas in The Legend of Zelda: The Wind Waker?",
+      "prompt": "What animal is on the blue shirt Link wears at the start of The Wind Waker?",
       "options": [
-        "Crawfish",
         "Lobster",
+        "Crab",
         "Salmon",
         "Swordfish"
       ],
@@ -336,18 +336,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "How many trophies are there in \"Super Smash Bros. for Nintendo 3DS\"?",
-      "options": [
-        "685",
-        "1360",
-        "716",
-        "1155"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which game was the first time Mario was voiced by Charles Martinet?",
+      "prompt": "In which of these games did Charles Martinet first voice Mario?",
       "options": [
         "Mario's Game Gallery",
         "Super Mario 64",
@@ -358,24 +347,24 @@
     },
     {
       "kind": "choice",
-      "prompt": "In the Super Mario Bros. Series, what is Yoshi's scientific name?",
+      "prompt": "What is Yoshi's scientific name in the Super Mario series?",
       "options": [
         "T. Yoshisaur Munchakoopas",
-        "Yoshi",
         "T. Yoshisotop Munchakoopas",
-        "Yossy"
+        "Yoshisaurus Rex",
+        "Dinosaurus Yoshius"
       ],
       "level": "medium"
     },
     {
       "kind": "truefalse",
-      "prompt": "Super Mario and Paarthurnax (Skyrim) are voiced by the same actor.",
+      "prompt": "Charles Martinet voiced both Mario and the dragon Paarthurnax in Skyrim.",
       "answer": true,
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "Lanky, Funky, and Chunky are all characters featured in which series owned by Nintendo?",
+      "prompt": "Lanky, Funky and Chunky are all characters in which Nintendo series?",
       "options": [
         "Donkey Kong",
         "Mario",
@@ -386,7 +375,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which character was introduced to the Super Smash Bros franchise in Super Smash Bros Melee?",
+      "prompt": "Which of these fighters joined the Super Smash Bros. series in Super Smash Bros. Melee?",
       "options": [
         "Sheik",
         "Samus",
@@ -397,7 +386,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of these is not a DLC vehicle in \"Mario Kart 8\"?",
+      "prompt": "Which of these vehicles was NOT added to the Wii U's Mario Kart 8 as DLC?",
       "options": [
         "Wild Wiggler",
         "Bone Rattler",
@@ -414,12 +403,12 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of the following games was not a launch title for the Nintendo Gamecube?",
+      "prompt": "Which of these games was NOT a North American launch title for the Nintendo GameCube?",
       "options": [
         "Super Mario Sunshine",
         "Luigi's Mansion",
         "Star Wars Rogue Squadron II",
-        "Disney's Tarzan Untamed"
+        "Tarzan Untamed"
       ],
       "level": "medium"
     },
@@ -436,7 +425,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of these stages is not playable in \"Super Smash Bros. for Wii U\"?",
+      "prompt": "Which of these stages is NOT in Super Smash Bros. for Wii U?",
       "options": [
         "Fountain of Dreams",
         "Bridge of Eldin",
@@ -447,18 +436,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of these characters was NOT planned to be playable for Super Smash Bros. 64?",
+      "prompt": "Which villain was planned for the first Super Smash Bros., was cut, and then became playable in Melee?",
       "options": [
-        "Peach",
         "Bowser",
-        "Mewtwo",
-        "King Dedede"
+        "Wario",
+        "Ridley",
+        "King K. Rool"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which of the following Mario Kart 8 Deluxe items will NOT make you invincible?",
+      "prompt": "Which of these Mario Kart 8 Deluxe items does NOT protect you from being hit?",
       "options": [
         "Golden Mushroom",
         "Star",
@@ -469,41 +458,41 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of the following characters were considered for inclusion in Super Smash Bros. Melee?",
+      "prompt": "Which character was once planned to replace Ness in Super Smash Bros. Melee?",
       "options": [
         "Lucas",
         "Mega Man",
-        "Meta Knight",
+        "Pit",
         "Diddy Kong"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "In which game did the character \"Mario\" make his first appearance?",
+      "prompt": "In which game did Mario make his first appearance?",
       "options": [
         "Donkey Kong",
         "Super Mario Bros.",
         "Super Mario Land",
         "Mario Bros."
       ],
+      "level": "easy"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "In early plans for Super Mario Bros., Mario was meant to shoot bullets.",
+      "answer": true,
+      "level": "hard"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Reznor, the fireball-spitting rhino boss in Super Mario World, is named after the singer of Nine Inch Nails.",
+      "answer": true,
       "level": "medium"
     },
     {
-      "kind": "truefalse",
-      "prompt": "During pre-production of \"Super Mario Bros.\", Mario originally was meant to shoot bullets.",
-      "answer": true,
-      "level": "hard"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "In \"Super Mario World\", the rhino mini-boss, Reznor, is named after the lead singer of the band \"Nine Inch Nails\".",
-      "answer": true,
-      "level": "hard"
-    },
-    {
       "kind": "choice",
-      "prompt": "One of the Nintendo Entertainment System voice channels supports playback of sound samples. Which one?",
+      "prompt": "Which of the Nintendo Entertainment System's sound channels plays back recorded samples?",
       "options": [
         "DMC",
         "Noise",
@@ -514,18 +503,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "In the Mario Kart and Smash Bros. Games, Princess Rosalina is considered what weight class?",
+      "prompt": "Which weight class is Rosalina in Mario Kart Wii?",
       "options": [
         "Heavy",
         "Medium",
         "Light",
-        "Light-Medium"
+        "Feather"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "In \"The Legend of Zelda: Ocarina of Time,\" what is the maximum amount of rupees that Link can carry?",
+      "prompt": "In The Legend of Zelda: Ocarina of Time, what is the most rupees Link can carry?",
       "options": [
         "500",
         "999",
@@ -536,7 +525,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "How many different notes is the tune, \"Song of Healing\", comprised of in \"The Legend of Zelda: Majora's Mask\"?",
+      "prompt": "How many different notes are used in the \"Song of Healing\" in Majora's Mask?",
       "options": [
         "3",
         "4",
@@ -547,51 +536,40 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which Game Boy from the Game Boy series of portable video game consoles was released first?",
+      "prompt": "Which of these Game Boy models was released first?",
       "options": [
         "Game Boy Color",
         "Game Boy Advance",
         "Game Boy Micro",
         "Game Boy Advance SP"
       ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "During development of Super Mario World, what was Yoshi's saddle originally meant to be?",
+      "options": [
+        "A shell",
+        "A pillow",
+        "A backpack",
+        "A spike"
+      ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "During development of \"Super Mario World\", Yoshi's hard saddle was originally which of these?",
+      "prompt": "Which Super Smash Bros. game was the first to include Luigi as a playable character?",
       "options": [
-        "A shell",
-        "A slide of Gelatin",
-        "A poffin",
-        "A spike"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "In the Super Smash Bros. series, which game first featured Luigi as a playable character?",
-      "options": [
-        "Super Smash Bros.",
+        "Super Smash Bros. (Nintendo 64)",
         "Super Smash Bros. Melee",
         "Super Smash Bros. Brawl",
         "Super Smash Bros. for Wii U"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "In the original \"Super Mario Bros.\", what is the acceleration of Mario if he was in free fall?",
-      "options": [
-        "91.28 m/s^2",
-        "110 m/s^2",
-        "9.42 m/s^2",
-        "4.4 m/s^2"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Before Super Smash Bros. contained Nintendo characters, what was it known as internally?",
+      "prompt": "What was the Super Smash Bros. prototype called before it used Nintendo characters?",
       "options": [
         "Dragon King: The Fighting Game",
         "Contest of Champions",
@@ -602,7 +580,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "In the game Paper Mario for the Nintendo 64 the first partner you meet is a Goomba, what is its name?",
+      "prompt": "What is the name of Mario's first partner, a Goomba, in Paper Mario for the Nintendo 64?",
       "options": [
         "Goombario",
         "Goombella",
@@ -613,7 +591,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of the following Copy Abilities was only featured in \"Kirby & The Amazing Mirror\"?",
+      "prompt": "Which of these Copy Abilities has only been usable in Kirby & The Amazing Mirror?",
       "options": [
         "Mini",
         "Magic",
@@ -624,7 +602,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which one of these characters is NOT a playable fighter in Super Smash Bros. Ultimate?",
+      "prompt": "Which of these characters is NOT a playable fighter in \"Super Smash Bros. Ultimate\"?",
       "options": [
         "Kumatora",
         "King K. Rool",
@@ -635,7 +613,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "How many playable characters are there in Super Smash Bros. for Nintendo 3DS and Wii U?",
+      "prompt": "Counting DLC, how many playable characters are in \"Super Smash Bros. for Nintendo 3DS and Wii U\"?",
       "options": [
         "58",
         "48",
@@ -646,29 +624,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which unlockable character in Super Smash Bros. For Wii U and 3DS does not have to be fought to be unlocked?",
-      "options": [
-        "Mii Fighters",
-        "Ness",
-        "R.O.B.",
-        "Mewtwo"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "In \"Super Mario World 2: Yoshi's Island\", which of these colors is NOT represented by a Yoshi?",
+      "prompt": "In \"Super Mario World 2: Yoshi's Island\", which of these colors is NOT one of the playable Yoshis?",
       "options": [
         "White",
         "Purple",
         "Brown",
         "Red"
       ],
-      "level": "hard"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "In Super Smash Bros. Ultimate, which of the following pair of characters are NOT considered \"Echo Fighters\"?",
+      "prompt": "In \"Super Smash Bros. Ultimate\", which of these pairs does NOT include an Echo Fighter?",
       "options": [
         "Link & Young Link",
         "Marth & Lucina",
@@ -679,31 +646,20 @@
     },
     {
       "kind": "choice",
-      "prompt": "Prior to his appearance in Super Smash Bros. Ultimate, What was King K. Rool's last appearance in any game?",
+      "prompt": "Before \"Super Smash Bros. Ultimate\", in which game was King K. Rool last a playable character?",
       "options": [
         "Mario Super Sluggers",
         "Donkey Kong 64",
         "Donkey Kong Country 3",
-        "Donkey Kong: King Of Swing"
+        "DK: King of Swing"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "Which of these characters was considered, but ultimately not included, for Super Smash Bros. Melee?",
+      "prompt": "Which track opens the Flower Cup in \"Super Mario Kart\"?",
       "options": [
-        "James Bond",
-        "Diddy Kong",
-        "Mega Man",
-        "Wave Racer"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "In the Flower cup, in the game Super Mario Kart, on which track do you start?",
-      "options": [
-        "Choco Island",
+        "Choco Island 1",
         "Donut Plains 2",
         "Koopa Beach 1",
         "Mario Circuit 1"
@@ -712,46 +668,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of these items is always in Links arsenal in the Legend of Zelda games?",
+      "prompt": "What does the Fire Flower let Mario do?",
       "options": [
-        "Boomerang",
-        "Wand of Gamelon",
-        "Hookshot",
-        "Magic cape"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What does the Fire Flower do to Mario in the Mario video games?",
-      "options": [
-        "Allows him to throw fire balls.",
-        "Allows him to breath fire.",
-        "Nothing",
-        "It makes him angry."
+        "Throw fireballs",
+        "Breathe fire",
+        "Walk on lava",
+        "Fly like a rocket"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "How many rooms are there in the Great Maze in Super Smash Bros. Brawl?",
-      "options": [
-        "40",
-        "There is no great maze.",
-        "126",
-        "999999"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "The final boss of Metroid Other M on hard mode is Phantoon.",
-      "answer": false,
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What is Marios nationality according to Nintendo video games?",
+      "prompt": "What is Mario's nationality in Nintendo's video games?",
       "options": [
         "Italian",
         "American",
@@ -762,51 +690,40 @@
     },
     {
       "kind": "choice",
-      "prompt": "What does Sarias Song do in Legend of Zelda Ocarina of Time?",
+      "prompt": "What does Saria's Song do in \"The Legend of Zelda: Ocarina of Time\"?",
       "options": [
-        "Enables you to talk to Saria",
-        "Enables you to fly",
-        "Teleports you to the Hyrule Castle",
-        "Teleports you anywhere"
+        "Allows you to talk to Saria",
+        "Allows you to fly",
+        "Teleports you to Hyrule Castle",
+        "Turns day into night"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Who is the boss at the end of world 5 in the game Super Mario 2?",
+      "prompt": "Who is the boss at the end of World 5 in \"Super Mario Bros. 2\"?",
       "options": [
         "Clawgrip",
-        "Birdo",
-        "Tryclide",
-        "Bowser"
+        "Mouser",
+        "Tryclyde",
+        "Fryguy"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "How many Super Smash Bros Brawl characters have 2+ characters in their team?",
+      "prompt": "What does Mario swing for his offensive Power Shot in \"Mario Power Tennis\"?",
       "options": [
-        "5",
-        "6",
-        "4",
-        "3"
+        "A hammer",
+        "A fiery racket",
+        "A star",
+        "A frying pan"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "What does Mario use for his power shot in the game Mario Power Tennis?",
-      "options": [
-        "a hammer",
-        "a fiery racket",
-        "a star",
-        "a fire fist"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "In the Zelda series of games, what is the name of the tribe Gannondorf comes from?",
+      "prompt": "In the \"Zelda\" series, which tribe does Ganondorf come from?",
       "options": [
         "Gerudo",
         "Zora",
@@ -817,87 +734,43 @@
     },
     {
       "kind": "choice",
-      "prompt": "In the Mario video games, Bowser is the king of what?",
+      "prompt": "In the Mario games, Bowser is the king of what?",
       "options": [
-        "Koopas",
-        "Bowsers",
+        "The Koopas",
+        "The Boos",
         "The Jungle",
-        "Mushroom Kingdom"
+        "The Mushroom Kingdom"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "How many characters are there at the beginning of Super Smash Bros Brawl?",
+      "prompt": "In the \"Metroid\" series, what is Samus's profession?",
       "options": [
-        "20",
-        "19",
-        "15",
-        "21"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What is Nightmares main weapon in the Metroid series?",
-      "options": [
-        "Multi-laser system",
-        "Gravity Manipultain Device",
-        "Phazon Cannons",
-        "The ability to create hallucinations"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "In the Metroid video game, what is Samus profession?",
-      "options": [
-        "Bounty Hunter",
-        "Professional Collector",
-        "Soldier",
-        "Pirate"
+        "Bounty hunter",
+        "Professional collector",
+        "Smuggler",
+        "Space pirate"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which character in Super Smash Bros. Melee could jump more than once in midair?",
+      "prompt": "Which of these \"Super Smash Bros. Melee\" fighters can jump more than once in midair?",
       "options": [
         "Kirby",
         "Peach",
-        "Meta Knight",
+        "Bowser",
         "Yoshi"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What is Links fathers name according to the Zelda series of games?",
-      "options": [
-        "It has never been revealed.",
-        "Gerald",
-        "Sam",
-        "Lance"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "How many bosses are there in Subspace Emissary in Super Smash Bros Brawl?",
-      "options": [
-        "8",
-        "10",
-        "9",
-        "5"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which of these was a name that game character, Mario, was once called?",
+      "prompt": "What was Mario called before he was named Mario?",
       "options": [
         "Jumpman",
-        "Koopa",
+        "Hammerman",
         "Plumberio",
         "Luigi"
       ],
@@ -905,18 +778,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "Who is the Deleter in the Metroid series?",
+      "prompt": "Who turns out to be the Deleter in \"Metroid: Other M\"?",
       "options": [
         "James Pierce",
         "Lyle Smithsonian",
         "Adam Malkovich",
-        "K.G Misawa"
+        "K.G. Misawa"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "What is the currency used in the Legend of Zelda video game series?",
+      "prompt": "What currency does Link collect in most \"Legend of Zelda\" games?",
       "options": [
         "Rupees",
         "Coins",
@@ -927,29 +800,29 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is Marios occupation in the Mario series of games?",
+      "prompt": "What is Mario's best-known occupation?",
       "options": [
-        "plumber",
-        "engineer",
-        "doctor",
-        "electrician"
+        "Plumber",
+        "Engineer",
+        "Firefighter",
+        "Electrician"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "In the game Super Mario 1, which level in world 7 is a water level?",
+      "prompt": "In the original \"Super Mario Bros.\", which level in World 7 is underwater?",
       "options": [
         "7-2",
         "7-1",
         "7-4",
         "7-3"
       ],
-      "level": "hard"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "In the Mario games, what animal is a paratroopa?",
+      "prompt": "In the Mario games, what kind of animal is a Paratroopa?",
       "options": [
         "A turtle",
         "A bird",
@@ -960,29 +833,29 @@
     },
     {
       "kind": "choice",
-      "prompt": "Who are the people that save the gang from Tabuu in Super Smash Bros. Brawl?",
+      "prompt": "Which fighters save everyone else from Tabuu in the Subspace Emissary of \"Super Smash Bros. Brawl\"?",
       "options": [
-        "Ness, King Dedede, Luigi, Kirby",
-        "Mario, Luigi, Pit, Bowser",
-        "Nobody saves them.",
-        "R.O.B., Lucario, Snake"
+        "Ness, King Dedede, Luigi and Kirby",
+        "Mario, Link, Pit and Yoshi",
+        "Fox, Falco, Diddy Kong and Peach",
+        "R.O.B., Lucario, Snake and Meta Knight"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "In the game Super Mario Sunshine, where is Bowser when you fight him at the end?",
+      "prompt": "Where is Bowser when you fight him at the end of \"Super Mario Sunshine\"?",
       "options": [
-        "in a hot tub",
-        "in his castle",
-        "in a volcano",
-        "in the windmill with Petey Piranha"
+        "In a giant hot tub",
+        "In his castle",
+        "On a pirate ship",
+        "In a windmill"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Who created the theme song of the Super Mario Brothers game?",
+      "prompt": "Who composed the theme music of \"Super Mario Bros.\"?",
       "options": [
         "Koji Kondo",
         "Nobuo Uematsu",
@@ -993,62 +866,51 @@
     },
     {
       "kind": "choice",
-      "prompt": "Where does the popular video game character Mario live?",
+      "prompt": "Where does Mario live?",
       "options": [
         "The Mushroom Kingdom",
         "The Koopa Kingdom",
-        "The Kingdom of Sarasaland",
-        "Yoshi Island"
+        "Sarasaland",
+        "Hyrule"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What type of character is Samus from the Metroid video game?",
+      "prompt": "What is hidden under Samus Aran's armor in the \"Metroid\" games?",
       "options": [
-        "Human Female",
-        "Chozo Male",
-        "Human Male",
-        "Luminoth Female"
+        "A human woman",
+        "A Chozo male",
+        "A human man",
+        "A Luminoth female"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "In Super Mario World, you start the game on which island?",
+      "prompt": "On which island do you start in \"Super Mario World\"?",
       "options": [
-        "Yoshis Island",
-        "Toads Island",
-        "Peachs Island",
-        "Bowsers Island"
+        "Yoshi's Island",
+        "Toad's Island",
+        "Peach's Island",
+        "Bowser's Island"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What do Steamlords keep as pets in the Metroid series of games?",
-      "options": [
-        "Vaporwing",
-        "Steambot",
-        "Warp Hound",
-        "Steamspider"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What is the name of the owner of lon-lon ranch in the Zelda series of games?",
+      "prompt": "Who owns Lon Lon Ranch in \"The Legend of Zelda: Ocarina of Time\"?",
       "options": [
         "Talon",
         "Zelda",
         "Ingo",
-        "Minda"
+        "Impa"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What creature passes on the X Parasite to Samus in the Metroid series?",
+      "prompt": "Which creature passes the X Parasite to Samus in \"Metroid Fusion\"?",
       "options": [
         "Hornoad",
         "Metroid",
@@ -1059,54 +921,43 @@
     },
     {
       "kind": "choice",
-      "prompt": "When first created, Mario game character, Birdo, was what?",
-      "options": [
-        "A boy",
-        "A dog",
-        "A girl",
-        "A bird"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Chronologically what is the last boss Samus has faced in the Metroid series?",
+      "prompt": "Which boss does Samus fight last in \"Metroid Fusion\"?",
       "options": [
         "Omega Metroid",
         "Queen Metroid",
         "Mother Brain",
         "Aurora Unit 313"
       ],
-      "level": "hard"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What is the name of the land where most of the Legend of Zelda games take place?",
+      "prompt": "In which land do most of the \"Legend of Zelda\" games take place?",
       "options": [
         "Hyrule",
-        "Hylia",
-        "Sacred Realm",
-        "Termania"
+        "Holodrum",
+        "Koholint",
+        "Termina"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Where is the first warp whistle located in the game Super Mario 3?",
+      "prompt": "In which level is the earliest warp whistle hidden in \"Super Mario Bros. 3\"?",
       "options": [
-        "world 1-3",
-        "world 1 fortress",
-        "world 2-5",
-        "world 1-4"
+        "World 1-3",
+        "World 1 fortress",
+        "World 2-5",
+        "World 1-4"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Who is the last boss in video game Paper Mario 2?",
+      "prompt": "Who is the final boss of \"Paper Mario: The Thousand-Year Door\"?",
       "options": [
-        "Shadow Queen",
-        "Gloom Tail",
+        "The Shadow Queen",
+        "Gloomtail",
         "Bowser",
         "Cackletta"
       ],
@@ -1114,18 +965,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the most basic court in Mario Power Tennis?",
-      "options": [
-        "Peach Dome",
-        "Mario Mansion",
-        "Peach Palace",
-        "Mario Yard"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which of these is not a playable character in the video game Mario Party 4?",
+      "prompt": "Which of these characters is NOT playable in \"Mario Party 4\"?",
       "options": [
         "Toad",
         "Peach",
@@ -1136,7 +976,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of these is not an upgrade Samus receives in the Metroid game series?",
+      "prompt": "Which of these is NOT an upgrade Samus finds in the \"Metroid\" series?",
       "options": [
         "Grenade Launcher",
         "Morph Ball",
@@ -1147,7 +987,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What character from Super Smash Bros. Brawl was not in Super Smash Bros. Melee?",
+      "prompt": "Which of these \"Super Smash Bros. Brawl\" fighters was not in \"Super Smash Bros. Melee\"?",
       "options": [
         "Ike",
         "Pikachu",
@@ -1158,7 +998,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of these is not a race featured in the Legend of Zelda video games?",
+      "prompt": "Which of these is NOT a race in the \"Legend of Zelda\" games?",
       "options": [
         "Hobbit",
         "Zora",
@@ -1169,18 +1009,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of the following characters is NOT a sidekick in Super Mario Strikers?",
+      "prompt": "Which of these is NOT a sidekick in \"Super Mario Strikers\"?",
       "options": [
         "Paratroopa",
         "Birdo",
         "Toad",
-        "Hammer bros."
+        "Hammer Bro"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which character in Super Smash Bros. Melee does not have a saving Up B button move?",
+      "prompt": "Which \"Super Smash Bros. Melee\" fighter's up-B move does not work as a recovery?",
       "options": [
         "Yoshi",
         "Bowser",
@@ -1191,29 +1031,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which one of the Legend of Zelda games does not feature the same Link as the others?",
-      "options": [
-        "Wind Waker",
-        "Ocarina of Time",
-        "Links Awakening",
-        "Majoras Mask"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "In the Legend of Zelda series of games Link has not worn a tunic in what colour?",
-      "options": [
-        "yellow",
-        "blue",
-        "red",
-        "green"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which character in Super Smash Bros. Melee did not have a grapple ability?",
+      "prompt": "Which of these \"Super Smash Bros. Melee\" fighters has no grapple or hookshot-style grab?",
       "options": [
         "Zelda",
         "Young Link",
@@ -1224,18 +1042,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of these games was not released by Nintendo?",
+      "prompt": "Which of these games was NOT published by Nintendo?",
       "options": [
-        "Assassins Creed",
-        "Warioware",
-        "Mario Galaxy",
+        "Assassin's Creed",
+        "WarioWare",
+        "Super Mario Galaxy",
         "Star Fox"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What is the name of the damsel you have to save in the classic arcade game Donkey Kong?",
+      "prompt": "Which damsel do you rescue in the classic arcade game \"Donkey Kong\"?",
       "options": [
         "Pauline",
         "Peach",
@@ -1246,10 +1064,10 @@
     },
     {
       "kind": "choice",
-      "prompt": "Link, one of the main characters in the Zelda series of games, is a member of what race?",
+      "prompt": "To which race does Link belong in most \"Legend of Zelda\" games?",
       "options": [
-        "Hylians",
-        "Kokiri",
+        "Hylian",
+        "Gerudo",
         "Zora",
         "Goron"
       ],
@@ -1257,32 +1075,21 @@
     },
     {
       "kind": "choice",
-      "prompt": "In The Legend of Zelda: Ocarina of Time, how many items do you get that are improved later in the game?",
+      "prompt": "In which Zelda game does Link turn into a bunny if he enters the Dark World without the Moon Pearl?",
       "options": [
-        "four",
-        "one",
-        "six",
-        "three"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "In which Zelda game does Link turn into a bunny when he goes into the dark world without a pearl?",
-      "options": [
-        "Link to the Past",
+        "A Link to the Past",
         "Twilight Princess",
         "Ocarina of Time",
-        "Links Awakening"
+        "Link's Awakening"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What is the name of the suit Samus starts out with in almost every Metroid video game?",
+      "prompt": "What is the name of Samus's basic suit, before any suit upgrades, in the \"Metroid\" games?",
       "options": [
-        "Varia Suit",
         "Power Suit",
+        "Varia Suit",
         "Gravity Suit",
         "Phazon Suit"
       ],
@@ -1290,18 +1097,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which character in Super Smash Bros. Melee is the final boss of the normal game (Classic Mode)?",
+      "prompt": "Who is the usual final boss of Classic Mode in \"Super Smash Bros. Melee\"?",
       "options": [
         "Master Hand",
-        "Poorly Coordinated Hand",
-        "Crazy Hand",
-        "Power Hand"
+        "Giga Bowser",
+        "Metal Mario",
+        "Tabuu"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "In Mario Superstar Baseball what do you have to you use to unleash your characters super pitch?",
+      "prompt": "In \"Mario Superstar Baseball\", what do you spend to unleash a character's special pitch?",
       "options": [
         "A star",
         "A heart",
@@ -1312,42 +1119,20 @@
     },
     {
       "kind": "choice",
-      "prompt": "How many golden skulltulas could you get as child Link out of the whole game The Legend of Zelda: Ocarina of Time?",
-      "options": [
-        "35",
-        "10",
-        "20",
-        "30"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Zelda, featured in The Legend of Zelda series of video games, is what kind of character?",
+      "prompt": "Who is Zelda in \"The Legend of Zelda\"?",
       "options": [
         "The princess",
         "The main villain",
-        "The old lady",
+        "The hero's horse",
         "The elfin hero"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "How many heart pieces can you get as adult Link in the game The Legend of Zelda: Ocarina of Time?",
+      "prompt": "Which \"Super Smash Bros. Melee\" fighter can be unlocked by beating the game with every other character?",
       "options": [
-        "24",
-        "5",
-        "20",
-        "10"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which character in Super Smash Bros. Melee can be unlocked by beating the game with every character?",
-      "options": [
-        "Mr. Game and Watch",
+        "Mr. Game & Watch",
         "Luigi",
         "Falco",
         "Roy"
@@ -1356,40 +1141,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "In The Legend of Zelda: Ocarina of Time, how many items do you trade to get the Biggorons sword?",
-      "options": [
-        "9",
-        "11",
-        "7",
-        "10"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "In the game Super Mario Kart, how many coins do you receive for placing 1st in a single race?",
-      "options": [
-        "9",
-        "15",
-        "10",
-        "12"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which character in Super Smash Bros. Melee is unlocked by beating the game with a character from the same game?",
+      "prompt": "Which \"Super Smash Bros. Melee\" fighter can be unlocked by beating the game with Marth?",
       "options": [
         "Roy",
         "Falco",
         "Mewtwo",
-        "Captain Falcon"
+        "Luigi"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which character in Super Smash Bros. Melee had the ability to pick up other characters and walk with them?",
+      "prompt": "Which \"Super Smash Bros. Melee\" fighter can pick up opponents and carry them around?",
       "options": [
         "Donkey Kong",
         "Ganondorf",
@@ -1400,47 +1163,47 @@
     },
     {
       "kind": "choice",
-      "prompt": "In The Legend of Zelda: Majoras Mask, how many days do you have until the moon crashes down on Temina?",
+      "prompt": "In \"The Legend of Zelda: Majora's Mask\", how many days do you have before the moon crashes into Termina?",
       "options": [
-        "three",
-        "one",
-        "nine",
-        "six"
+        "Three",
+        "One",
+        "Nine",
+        "Six"
       ],
       "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "Super Mario Bros. was the first video game ever created.",
+      "prompt": "\"Super Mario Bros.\" was the first video game ever created.",
       "answer": false,
       "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "Nintendo's Luigi was originally just called Green Mario?",
+      "prompt": "In the 1983 arcade game \"Mario Bros.\", Luigi was simply called Green Mario.",
       "answer": false,
       "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "Luigi is taller than Mario?",
+      "prompt": "Luigi is taller than Mario.",
       "answer": true,
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "From where does the Nintendo video game character Mario derive his name?",
+      "prompt": "Who or what was Nintendo's Mario named after?",
       "options": [
-        "The landlord of the American headquarters",
-        "Shigeru Miyamoto's father in law",
+        "The landlord of Nintendo's American warehouse",
+        "Shigeru Miyamoto's father-in-law",
         "Satoru Iwata's plumber",
-        "The date (Mar 10) that Donkey Kong was released."
+        "The date Mar 10, when Donkey Kong was released"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "The character Wario was first introduced in which game of the Mario video game franchise?",
+      "prompt": "In which game did Wario make his debut?",
       "options": [
         "Super Mario Land 2: 6 Golden Coins (1992)",
         "Super Mario Bros. 3 (1988)",
@@ -1451,21 +1214,21 @@
     },
     {
       "kind": "choice",
-      "prompt": "The '64' in the Nintendo-64 console refers to what?",
+      "prompt": "What does the \"64\" in Nintendo 64 refer to?",
       "options": [
-        "The bits in the CPU architecture",
-        "The number of megabytes of RAM",
-        "Capacity of the ROM Cartridges in megabytes",
-        "Clock speed of the CPU in Hertz"
+        "Its 64-bit processor",
+        "Its megabytes of RAM",
+        "Its cartridge size in megabytes",
+        "The number of launch games"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What was the first Super Mario game ever released in North America for the 3DS?",
+      "prompt": "Which of these Mario games was released first in North America for the Nintendo 3DS?",
       "options": [
         "Super Mario 3D Land",
-        "Super Mario Maker",
+        "Super Mario Maker for Nintendo 3DS",
         "New Super Mario Bros. 2",
         "Mario Kart 7"
       ],
@@ -1473,9 +1236,9 @@
     },
     {
       "kind": "choice",
-      "prompt": "In the Super Mario Bros. series, what game is the \"Carrot\" power-up from?",
+      "prompt": "Which Mario game introduced the Carrot power-up?",
       "options": [
-        "Super Mario Land 2: The 6 Golden Coins",
+        "Super Mario Land 2: 6 Golden Coins",
         "Super Mario World",
         "Super Mario Land",
         "Super Mario 3D Land"
@@ -1484,12 +1247,12 @@
     },
     {
       "kind": "choice",
-      "prompt": "In \"Super Mario Sunshine\", how do you unlock the \"Corona Mountain\" level?",
+      "prompt": "In \"Super Mario Sunshine\", how do you unlock Corona Mountain?",
       "options": [
-        "By clearing every 7th episode",
+        "By clearing the seventh episode of every area",
         "By obtaining 70 Shines",
-        "By clearing every episode involving a \"Secret\"",
-        "By unlocking every nozzle F.L.U.D.D can use"
+        "By clearing every secret course",
+        "By unlocking every F.L.U.D.D. nozzle"
       ],
       "level": "hard"
     },
@@ -1506,7 +1269,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "In the Super Smash Bros. series, which character was the first one to return to the series after being absent from a previous game?",
+      "prompt": "Who was the first \"Super Smash Bros.\" fighter to return after missing a previous game?",
       "options": [
         "Dr. Mario",
         "Mewtwo",
@@ -1517,7 +1280,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "In the Nintendo DS game 'Ghost Trick: Phantom Detective', what is the name of the hitman seen at the start of the game?",
+      "prompt": "In the Nintendo DS game \"Ghost Trick: Phantom Detective\", which hitman appears at the start?",
       "options": [
         "Nearsighted Jeego",
         "One Step Ahead Tengo",
@@ -1534,7 +1297,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which of these is the only fighter in the game \"Super Smash Bros. Melee\" capable of dealing damage with their taunt animation?",
+      "prompt": "Which \"Super Smash Bros. Melee\" fighter can deal damage with a taunt?",
       "options": [
         "Luigi",
         "Mr. Game & Watch",
@@ -1545,7 +1308,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "In the beta version of the 1986 game \"The Legend of Zelda\", players have the choice between a sword and what other item?",
+      "prompt": "In an early version of \"The Legend of Zelda\" (1986), players could choose between a sword and what other item?",
       "options": [
         "Boomerang",
         "Spear",
@@ -1556,40 +1319,29 @@
     },
     {
       "kind": "choice",
-      "prompt": "If you play the Super Mario RPG and nap in a rented hotel room, you will wake up next to what familiar looking character?",
+      "prompt": "In \"Super Mario RPG\", which Nintendo hero can be found asleep in the Rose Town inn?",
       "options": [
         "Link",
         "Wario",
-        "Q*bert",
-        "Solid Snake"
+        "Kirby",
+        "Fox McCloud"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "In the Gamecube Version of \"Resident Evil\" what text document is open on the monitor of the computer in the Visual Data Room?",
+      "prompt": "Which of these Zelda games was released in North America before Japan?",
       "options": [
-        "A GDC Document",
-        "Text Document on Herbs",
-        "Nothing",
-        "Document on B.O.Ws"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which of the following games in the The Legend of Zelda franchise was released in North America before Japan?",
-      "options": [
-        "The Legend of Zelda: Twilight Princess",
+        "Twilight Princess",
         "Zelda II: The Adventure of Link",
-        "The Legend of Zelda: Four Swords Adventures",
-        "The Legend of Zelda: Majora's Mask"
+        "Four Swords Adventures",
+        "Majora's Mask"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "Given that all party members are maxed, who is the fastest party member in Super Mario RPG: Legend of The Seven Stars?",
+      "prompt": "Before equipment, which party member has the highest speed in \"Super Mario RPG: Legend of the Seven Stars\"?",
       "options": [
         "Geno",
         "Mario",
@@ -1600,18 +1352,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "GoldenEye 007 on the Nintendo 64 was planned to allow you to play as all previous Bond actors, with the exception of who?",
-      "options": [
-        "George Lazenby",
-        "Roger Moore",
-        "Sean Connery",
-        "Timothy Dalton"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What was the name of the game created by Masahiro Sakurai and Satoru Iwata that would eventually evolve into \"Super Smash Bros.\"?",
+      "prompt": "What was the prototype that Masahiro Sakurai and Satoru Iwata turned into \"Super Smash Bros.\" called?",
       "options": [
         "Dragon King: The Fighting Game",
         "Nintendo Legends: Fight!",
@@ -1621,25 +1362,8 @@
       "level": "medium"
     },
     {
-      "kind": "truefalse",
-      "prompt": "Rebecca Chambers does not appear in any Resident Evil except for the original Resident Evil and the Gamecube remake.",
-      "answer": false,
-      "level": "hard"
-    },
-    {
       "kind": "choice",
-      "prompt": "In Super Smash Bros. for Nintendo 3DS and Nintendo Wii U, who was the sixth fighter to be added to the game post-launch?",
-      "options": [
-        "Corrin",
-        "Cloud",
-        "Bayonnetta",
-        "Ryu"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which of these characters was almost added into Super Smash Bros. Melee, but not included as the game was too far in development?",
+      "prompt": "Which character was requested for \"Super Smash Bros. Melee\" but left out because development was too far along?",
       "options": [
         "Solid Snake",
         "Pit",
@@ -1650,90 +1374,50 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "Kraid is the only one of his species encountered in the Metroid game.",
-      "answer": false,
-      "level": "medium"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "In the game Super Mario Kart, for the Super Nintendo, it is possible to fall off the track.",
+      "prompt": "In \"Super Mario Kart\" for the Super Nintendo, it is possible to fall off the track.",
       "answer": true,
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What is the name of the Italian plumber, thats also the mascot of Nintendo?",
+      "prompt": "Which Italian plumber is Nintendo's mascot?",
       "options": [
         "Mario",
         "Luigi",
         "Donkey Kong",
-        "Sonic"
+        "Wario"
       ],
       "level": "easy"
     },
     {
-      "kind": "choice",
-      "prompt": "In 2007, this game was named by IGN the 3rd best GameCube game of all time.",
-      "options": [
-        "Super Smash Bros Melee",
-        "Pikmin",
-        "Resident Evil 4",
-        "Nicktoons Unite"
-      ],
-      "level": "medium"
-    },
-    {
       "kind": "truefalse",
-      "prompt": "In Legend of Zelda Ocarina of Time, once you pull out the Master Sword you will become older.",
+      "prompt": "In \"The Legend of Zelda: Ocarina of Time\", pulling out the Master Sword turns Link into an adult.",
       "answer": true,
       "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "In the Metroid series, the Vorashs weak point is its eyes.",
-      "answer": false,
-      "level": "hard"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "In Mario Kart, characters are classified as either heavy or light.",
+      "prompt": "In \"Mario Kart 64\", the racers come in just two weight classes: light and heavy.",
       "answer": false,
       "level": "medium"
     },
     {
-      "kind": "truefalse",
-      "prompt": "King Worm can be fought after Mother Brainin Metroid Zero Mission.",
-      "answer": true,
-      "level": "hard"
-    },
-    {
       "kind": "choice",
-      "prompt": "Which of the following game series featured the most Super Smash Bros. Melee characters?",
+      "prompt": "What does the mushroom do for a racer in \"Super Mario Kart\"?",
       "options": [
-        "Mario",
-        "Zelda",
-        "Star Fox",
-        "Pokemon"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "In the game Super Mario Kart, what does the mushroom item do to the racer?",
-      "options": [
-        "gives the racer a short burst of speed",
-        "poisons the racer so they cant steer correctly",
-        "makes the racer large to run over other racers",
-        "slows the racer so they dont go as fast"
+        "Gives a short burst of speed",
+        "Makes the steering go wrong",
+        "Makes the racer giant",
+        "Makes the racer invisible"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What is the name of Samus enemies common to nearly every Metroid video game",
+      "prompt": "Which enemies does Samus face in nearly every \"Metroid\" game?",
       "options": [
         "Space Pirates",
-        "The Federation",
+        "The Galactic Federation",
         "The Chozo",
         "X Parasites"
       ],
@@ -1741,13 +1425,13 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "In Legend of Zelda Majoras Mask you are transformed into a Zora by Ganondorf.",
+      "prompt": "In \"The Legend of Zelda: Majora's Mask\", Ganondorf turns Link into a Zora.",
       "answer": false,
       "level": "medium"
     },
     {
       "kind": "truefalse",
-      "prompt": "In Super Mario Kart, the green shell is a heat-seeking missile.",
+      "prompt": "In \"Super Mario Kart\", the green shell homes in on the racer ahead.",
       "answer": false,
       "level": "easy"
     },
@@ -1759,19 +1443,13 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "Sonic the Hedgehog is the protagonist of a video game, released by Nintendo.",
+      "prompt": "Sonic the Hedgehog was created by Nintendo.",
       "answer": false,
       "level": "easy"
     },
     {
-      "kind": "truefalse",
-      "prompt": "In Mario Power Tennis, Bowsers racket has spikes on it.",
-      "answer": true,
-      "level": "hard"
-    },
-    {
       "kind": "choice",
-      "prompt": "In the Legend of Zelda: Twilight Princess, what is the name of the first sword you get?",
+      "prompt": "What is the first sword you get in \"The Legend of Zelda: Twilight Princess\"?",
       "options": [
         "Wooden sword",
         "Ordon sword",
@@ -1782,48 +1460,48 @@
     },
     {
       "kind": "choice",
-      "prompt": "Where can you find the Spiritual Gem of Water in Legend of Zelda and the Ocarina of Time?",
+      "prompt": "Where should you head to win the Spiritual Stone of Water in \"The Legend of Zelda: Ocarina of Time\"?",
       "options": [
-        "Zoras Domain",
-        "Deku Tree",
-        "Death Moutain",
-        "Sky World"
+        "Zora's Domain",
+        "The Great Deku Tree",
+        "Death Mountain",
+        "Lon Lon Ranch"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What special abilities are unique to Metroids in the video game series Metroid?",
+      "prompt": "What are the creatures called Metroids known for doing to their victims?",
       "options": [
-        "They can suck out your life energy.",
-        "They can kill by physical contact.",
-        "They can create lifelike illusions.",
-        "They can kill by eye contact."
+        "Sucking out their life energy",
+        "Turning them to stone",
+        "Trapping them in illusions",
+        "Killing them with a look"
       ],
       "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "The feather item in the game Super Mario Kart helps the racer by jumping.",
+      "prompt": "In \"Super Mario Kart\", the feather item makes the racer jump high into the air.",
       "answer": true,
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which Super Smash Bros. Melee character can be unlocked by defeating the 10-minute melee?",
+      "prompt": "Which \"Super Smash Bros. Melee\" fighter can be unlocked by clearing 100-Man Melee?",
       "options": [
         "Falco",
         "Jigglypuff",
         "Roy",
-        "Mr. Game and Watch"
+        "Mr. Game & Watch"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "Which monster made its first appearance in the game The Legend of Zelda: Majoras Mask?",
+      "prompt": "Which enemy made its first appearance in \"The Legend of Zelda: Majora's Mask\"?",
       "options": [
-        "Chu-Chu",
+        "Chuchu",
         "Armos",
         "Keese",
         "Octorok"
@@ -1832,35 +1510,35 @@
     },
     {
       "kind": "choice",
-      "prompt": "All of the following cups are in the game Super Mario Kart, except which one of these?",
+      "prompt": "Which of these cups is NOT in the original \"Super Mario Kart\"?",
       "options": [
-        "Lightning cup",
-        "Star cup",
-        "Mushroom cup",
-        "Special cup"
+        "Lightning Cup",
+        "Star Cup",
+        "Mushroom Cup",
+        "Special Cup"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which of these is not a stage in the first game of Banjo and Kazooie for Nintendo 64?",
+      "prompt": "Which of these is NOT a world in the original \"Banjo-Kazooie\"?",
       "options": [
         "Cloud Cuckooland",
-        "Gobis Valley",
-        "Mumbos Mountain",
+        "Gobi's Valley",
+        "Mumbo's Mountain",
         "Freezeezy Peak"
       ],
       "level": "medium"
     },
     {
       "kind": "truefalse",
-      "prompt": "In the Mario series of video games, Mario never uses any weapons.",
+      "prompt": "Mario has never used a weapon in any of his games.",
       "answer": false,
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What word is always attached to the names of the shots that come from Samus arm-mounted gun in the Metroid video game?",
+      "prompt": "Which word ends the names of most of the shots from Samus's arm cannon, such as Ice and Wave?",
       "options": [
         "Beam",
         "Rocket",
@@ -1871,10 +1549,10 @@
     },
     {
       "kind": "choice",
-      "prompt": "In the Metroid video game series, what species created the suit and most of the upgrades available to Samus?",
+      "prompt": "In the \"Metroid\" series, which species created Samus's suit?",
       "options": [
         "The Chozo",
-        "The Lords of Science",
+        "The Space Pirates",
         "The Luminoth",
         "The X"
       ],
@@ -1882,63 +1560,63 @@
     },
     {
       "kind": "choice",
-      "prompt": "On the Nintendo 64 version of Mario Kart, Wario replaced which of the following playable characters from the Super NES version?",
+      "prompt": "Which \"Super Mario Kart\" racer was missing from \"Mario Kart 64\", where Wario joined the lineup?",
       "options": [
         "Koopa Troopa",
         "Princess Peach",
-        "Donkey Kong",
+        "Bowser",
         "Yoshi"
       ],
       "level": "medium"
     },
     {
       "kind": "truefalse",
-      "prompt": "In the video game The Legend of Zelda: Ocarina of Time, Link wore tunics in three colors. They were green, red and yellow.",
+      "prompt": "In \"The Legend of Zelda: Ocarina of Time\", Link's three tunics are green, red and yellow.",
       "answer": false,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "In the video game The Legend of Zelda: Ocarina of Time, what are the two places where you can get the hylian shield?",
+      "prompt": "In \"The Legend of Zelda: Ocarina of Time\", which two places can give you the Hylian Shield?",
       "options": [
-        "Kakariko Graveyard and Hyrule town market.",
-        "lake Hylia and Hyrule castle.",
-        "Haunted Wasteland and Zoras domain.",
-        "Goron city and Kokiri forest."
+        "Kakariko Graveyard and Hyrule Castle Town market",
+        "Lake Hylia and Hyrule Castle",
+        "Haunted Wasteland and Zora's Domain",
+        "Goron City and Kokiri Forest"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "In Mario Kart: Double Dash, what is the last thing you unlock by getting gold in the all cup tour in mirror mode?",
+      "prompt": "Which kart do you unlock by winning the All-Cup Tour in Mirror Mode in \"Mario Kart: Double Dash!!\"?",
       "options": [
-        "Parade car",
-        "Bullet car",
-        "Super Mario car",
-        "Ganondorf car"
+        "Parade Kart",
+        "Bullet Blaster",
+        "Barrel Train",
+        "Turbo Yoshi"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "In Metroid Prime 3: Corruption Samus fights Meta Ridley while falling down which of the following?",
+      "prompt": "In \"Metroid Prime 3: Corruption\", Samus fights Meta Ridley while falling down what?",
       "options": [
-        "Generator Shaft",
-        "Elevator Shaft",
-        "Ventilation System",
-        "Garbage Disposal"
+        "A generator shaft",
+        "An elevator shaft",
+        "A ventilation duct",
+        "A garbage chute"
       ],
       "level": "hard"
     },
     {
       "kind": "truefalse",
-      "prompt": "There is at least one game of the Zelda series of games, released from 1986 to 2006, in which Zelda and Link get married.",
+      "prompt": "Link and Zelda get married at the end of the original 1986 \"The Legend of Zelda\".",
       "answer": false,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which of these is not an ability available to Samus while in Morph Ball Mode of the Metroid video game?",
+      "prompt": "Which of these is NOT an ability Samus can use in Morph Ball form?",
       "options": [
         "Phazon Bomb",
         "Bomb",
@@ -1949,25 +1627,14 @@
     },
     {
       "kind": "choice",
-      "prompt": "All of the following are items used in the game Super Mario Kart, for the Super NES, except which one of the following?",
+      "prompt": "Which of these does NOT appear in the original \"Super Mario Kart\" for the Super NES?",
       "options": [
-        "blue shell",
-        "coins",
-        "banana peel",
-        "ghost"
+        "Blue shell",
+        "Coins",
+        "Banana peel",
+        "Ghost"
       ],
       "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "How many hidden fairy fountains are there in the game The Legend of Zelda: Ocarina of Time, not counting the great fairies?",
-      "options": [
-        "6",
-        "3",
-        "5",
-        "2"
-      ],
-      "level": "hard"
     },
     {
       "kind": "truefalse",
@@ -1977,7 +1644,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which one of the following is not a Nintendo handheld device?",
+      "prompt": "Which of these is NOT a real Nintendo handheld?",
       "options": [
         "Nintendo UP",
         "Game Boy Advance",

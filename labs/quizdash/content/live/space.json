@@ -49,7 +49,7 @@
         "Polaris",
         "Vega"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
@@ -60,7 +60,7 @@
         "Jupiter",
         "Mercury"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
@@ -108,7 +108,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the name of Saturn’s largest moon?",
+      "prompt": "What is the name of Saturn's largest moon?",
       "options": [
         "Titan",
         "Europa",
@@ -159,7 +159,7 @@
         "6",
         "8"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
@@ -179,18 +179,7 @@
         "Main asteroid belt",
         "Kuiper belt",
         "Oort cloud",
-        "Saturn’s rings"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "About how long does sunlight take to reach Earth?",
-      "options": [
-        "8 minutes",
-        "8 seconds",
-        "8 hours",
-        "8 days"
+        "Saturn's rings"
       ],
       "level": "easy"
     },
@@ -220,16 +209,16 @@
       "kind": "choice",
       "prompt": "What causes a solar eclipse on Earth?",
       "options": [
-        "Moon blocks the Sun",
+        "The Moon blocks the Sun",
         "Earth blocks the Moon",
         "Mars blocks the Sun",
-        "Sun blocks the Moon"
+        "The Sun blocks the Moon"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which planet is most distant from the Sun?",
+      "prompt": "Which planet is farthest from the Sun?",
       "options": [
         "Neptune",
         "Uranus",
@@ -250,7 +239,7 @@
     },
     {
       "kind": "order",
-      "prompt": "Order these planets from closest to the Sun",
+      "prompt": "Put these planets in order, starting with the closest to the Sun.",
       "items": [
         "Mars",
         "Jupiter",
@@ -271,7 +260,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "How many planets make up our Solar System?",
+      "prompt": "How many planets are in our Solar System?",
       "options": [
         "8",
         "7",
@@ -311,7 +300,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which planet in the Solar System is the closest to the Sun?",
+      "prompt": "Which planet is closest to the Sun?",
       "options": [
         "Mercury",
         "Earth",
@@ -377,7 +366,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which planet of the Solar System is nicknamed the Blue Planet?",
+      "prompt": "Which planet is nicknamed the Blue Planet?",
       "options": [
         "Earth",
         "Neptune",
@@ -410,7 +399,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which space shuttle carried Hubble into orbit in 1990?",
+      "prompt": "Which space shuttle carried the Hubble Space Telescope into orbit in 1990?",
       "options": [
         "Discovery",
         "Endeavour",
@@ -421,13 +410,13 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "The Sun is considered a star.",
+      "prompt": "The Sun is a star.",
       "answer": true,
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Gannymede is the largest moon of which planet?",
+      "prompt": "Ganymede is the largest moon of which planet?",
       "options": [
         "Jupiter",
         "Uranus",
@@ -438,19 +427,13 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "A solar eclipse is when Earth casts a shadow on the Moon.",
-      "answer": false,
-      "level": "easy"
-    },
-    {
-      "kind": "truefalse",
       "prompt": "Mercury has a moon called Celsius.",
       "answer": false,
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which planet was named after the ancient Romans' king of the gods?",
+      "prompt": "Which planet is named after the Roman king of the gods?",
       "options": [
         "Jupiter",
         "Mars",
@@ -461,47 +444,41 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "There are many different theories of how the Milky Way galaxy was born.",
+      "prompt": "Saturn has more than 80 known moons.",
       "answer": true,
-      "level": "easy"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "Saturn has more then 80 known moons.",
-      "answer": false,
-      "level": "hard"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which planet in the Solar System is sometimes referred to as Earths sister planet?",
+      "prompt": "Which planet is often called Earth's sister planet?",
       "options": [
         "Venus",
         "Mercury",
         "Mars",
-        "Pluto"
+        "Jupiter"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Venus is the third brightest object in the sky after the Sun and what other object?",
+      "prompt": "Venus is the third-brightest natural object in our sky, after the Sun and what else?",
       "options": [
         "The Moon",
-        "Proxima Centuri",
-        "Aldeberan",
+        "Proxima Centauri",
+        "Aldebaran",
         "Sirius"
       ],
       "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "Neptune has rings around it just like Saturn.",
+      "prompt": "Like Saturn, Neptune has rings.",
       "answer": true,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which of these names refers to a large group of asteroids in Jupiters orbit?",
+      "prompt": "What are the large groups of asteroids that share Jupiter's orbit called?",
       "options": [
         "The Trojan asteroids",
         "The Hellenic asteroids",
@@ -512,25 +489,13 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "There are more than 500,000 craters on the moon that can be seen from Earth.",
+      "prompt": "From Earth, we always see nearly the same side of the Moon.",
       "answer": true,
-      "level": "hard"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "Venus has no natural satellite or moon.",
-      "answer": true,
-      "level": "medium"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "You always get to see the same half of the moon.",
-      "answer": true,
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "How many years does it take for the planet Uranus to orbit the Sun once?",
+      "prompt": "About how many Earth years does Uranus take to orbit the Sun?",
       "options": [
         "84",
         "104",
@@ -541,18 +506,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "2007 marked what approximate number of people living on our planet?",
-      "options": [
-        "6,600,000,000",
-        "60,000,000,000",
-        "660,000,000,000",
-        "6,600,000,000,000"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "How long does it take Neptune to orbit the Sun once?",
+      "prompt": "About how long does Neptune take to orbit the Sun?",
       "options": [
         "165 years",
         "211 years",
@@ -563,29 +517,29 @@
     },
     {
       "kind": "choice",
-      "prompt": "How long is one day on the planet Neptune?",
+      "prompt": "How long is one day on Neptune?",
       "options": [
         "Just over 16 hours",
         "Just over 23 hours",
-        "Just under 17 hours",
-        "Just under 10 hours"
+        "Just under 10 hours",
+        "Just over 30 hours"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "Saturn is the Roman name of which Greek deity?",
+      "prompt": "Which Greek god is the counterpart of the Roman god Saturn?",
       "options": [
         "Kronos",
-        "Styx",
-        "Ourobouros",
+        "Hermes",
+        "Ares",
         "Pan"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "How long is one day on planet Earth?",
+      "prompt": "How long is one day on Earth?",
       "options": [
         "About 24 hours",
         "About 26 hours",
@@ -596,7 +550,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What element is the atmosphere of Jupiter mostly comprised of?",
+      "prompt": "Which gas makes up most of Jupiter's atmosphere?",
       "options": [
         "Hydrogen",
         "Neon",
@@ -607,18 +561,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "The North Star, Polaris, is located within which constellation?",
+      "prompt": "Which constellation contains Polaris, the North Star?",
       "options": [
         "Ursa Minor",
         "Ursa Major",
-        "Canis Lupus",
+        "Canis Major",
         "Canis Minor"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "The planet Jupiter orbits the Sun at an average distance of how many kilometers?",
+      "prompt": "About how many kilometers is Jupiter from the Sun, on average?",
       "options": [
         "778,000,000",
         "77,800,000",
@@ -629,20 +583,20 @@
     },
     {
       "kind": "choice",
-      "prompt": "What celestial formations are considered to be the birthplaces of stars?",
+      "prompt": "Which objects in space are known as the birthplaces of stars?",
       "options": [
         "Nebulae",
-        "Galactic halos",
-        "Spiral galaxies",
-        "Galaxy cluster clouds"
+        "Black holes",
+        "Asteroid belts",
+        "Comets"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "The atmosphere of Mars is mostly composed of what element?",
+      "prompt": "Which gas makes up most of the atmosphere of Mars?",
       "options": [
-        "Carbon Dioxide",
+        "Carbon dioxide",
         "Methane",
         "Oxygen",
         "Hydrogen"
@@ -651,29 +605,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "What Australian pop duo performed the 1990s hit To the Moon and Back?",
-      "options": [
-        "Savage Garden",
-        "The Seekers",
-        "Soundgarden",
-        "INXS"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Mars lower density and size gives it a mass about how much that of Earth?",
+      "prompt": "Roughly what fraction of Earth's mass does Mars have?",
       "options": [
         "1/10",
-        "1/6",
-        "1/8",
+        "1/4",
+        "1/3",
         "1/2"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "The atmosphere of Saturn consists mainly of what element?",
+      "prompt": "Which gas makes up most of Saturn's atmosphere?",
       "options": [
         "Hydrogen",
         "Ozone",
@@ -684,29 +627,29 @@
     },
     {
       "kind": "choice",
-      "prompt": "In about how many years does the planet Saturn finish one revolution around the Sun?",
+      "prompt": "About how long does Saturn take to orbit the Sun?",
       "options": [
         "29 1/2 years",
-        "30 years",
-        "29 years",
-        "28 1/2 years"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "How many Earth years does it take for Jupiter to complete one orbit around the Sun?",
-      "options": [
-        "11.8 years",
-        "10.5 years",
-        "22.4 years",
-        "5.5 years"
+        "12 years",
+        "84 years",
+        "165 years"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "How long is one day on the planet Jupiter?",
+      "prompt": "About how many Earth years does Jupiter take to orbit the Sun?",
+      "options": [
+        "12 years",
+        "2 years",
+        "30 years",
+        "5 years"
+      ],
+      "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How long is one day on Jupiter?",
       "options": [
         "Just under 10 hours",
         "Just over 12 hours",
@@ -717,51 +660,29 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is a fast-spinning neutron star that emits pulses of radio waves called?",
+      "prompt": "What is a fast-spinning neutron star that sends out regular pulses of radio waves called?",
       "options": [
         "Pulsar",
-        "Millisecondar",
-        "White Dwarf",
-        "Magnetar"
+        "Quasar",
+        "White dwarf",
+        "Red giant"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What makes almost 99% of the visible universe?",
+      "prompt": "Which state of matter makes up almost 99% of the visible universe?",
       "options": [
         "Plasma",
-        "Nitrogen",
-        "Quasars",
-        "Solids"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "How long does it take Saturn to complete one orbit around the Sun?",
-      "options": [
-        "just under 30 years",
-        "just over 20 years",
-        "18 years exactly",
-        "about 15 years"
+        "Gas",
+        "Liquid",
+        "Solid"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What is the diameter of planet Mercury?",
-      "options": [
-        "4,878 km / 3 031 miles",
-        "10,787 km / 6,702 miles",
-        "983 km / 610 miles",
-        "3,576 km / 2 222 miles"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "How long does it take Mars to complete one revolution around the sun?",
+      "prompt": "How many Earth days does Mars take to orbit the Sun once?",
       "options": [
         "687 days",
         "225 days",
@@ -772,32 +693,21 @@
     },
     {
       "kind": "choice",
-      "prompt": "At how many approximate degrees does Venus appear from the sun?",
-      "options": [
-        "46",
-        "78",
-        "35",
-        "55"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Saturn is the Roman name of the Greek Titan Cronus. Who is Cronus son?",
+      "prompt": "Saturn is the Roman name for the Greek Titan Cronus. Which god was Cronus's son?",
       "options": [
         "Zeus",
-        "Neptune",
         "Apollo",
-        "Hera"
+        "Ares",
+        "Hermes"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What did alchemists associate the planets with?",
+      "prompt": "What did alchemists link with the planets?",
       "options": [
         "Metals",
-        "Women",
+        "Flowers",
         "Animals",
         "Dreams"
       ],
@@ -805,40 +715,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "The Sun contains about what percentage of the entire solar systems mass?",
-      "options": [
-        "98%",
-        "28%",
-        "78%",
-        "58%"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "How do the Korean, the Japanese and the Chinese call Jupiter?",
+      "prompt": "What does the name for Jupiter mean in Chinese, Japanese and Korean?",
       "options": [
         "Wood star",
-        "Iron fist",
-        "Ice cube",
-        "Fire ball"
+        "Fire star",
+        "Water star",
+        "Metal star"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "How large can Jupiter appear in the Earths sky?",
-      "options": [
-        "50 arcseconds",
-        "35 arcseconds",
-        "55 arcseconds",
-        "40 arcseconds"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which planet of the Solar System has been nicknamed The Red Planet?",
+      "prompt": "Which planet is nicknamed the Red Planet?",
       "options": [
         "Mars",
         "Mercury",
@@ -849,58 +737,36 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the closest point to the sun in the Earths orbit called?",
+      "prompt": "What is the point in Earth's orbit closest to the Sun called?",
       "options": [
         "Perihelion",
         "Aphelion",
-        "Summer Solstice",
-        "Autumnal Equinox"
+        "Summer solstice",
+        "Autumnal equinox"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "When was the Hubble Space Telescope put into orbit by the Space Shuttle?",
+      "prompt": "In what year did a space shuttle put the Hubble Space Telescope into orbit?",
       "options": [
         "1990",
-        "1991",
-        "1992",
-        "1993"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Jupiter, the fifth planet from the Sun, has atmosphere composed of what gases?",
-      "options": [
-        "Hydrogen and helium",
-        "Oxygen and hydrogen",
-        "Hydrogen and nitrogen",
-        "Oxygen and nitrogen"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What is Venus maximum elongation?",
-      "options": [
-        "47.8 Degrees",
-        "48.7 Degrees",
-        "24.5 Degrees",
-        "177.8 Degrees"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What are the two twin stars in the constellation Gemini?",
-      "options": [
-        "Castor Pollux",
-        "Spica Arcturus",
-        "Voltron Yularis",
-        "Merak Dubhe"
+        "1981",
+        "1986",
+        "1998"
       ],
       "level": "medium"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which two stars are the twins of the constellation Gemini?",
+      "options": [
+        "Castor and Pollux",
+        "Spica and Arcturus",
+        "Rigel and Betelgeuse",
+        "Merak and Dubhe"
+      ],
+      "level": "easy"
     },
     {
       "kind": "choice",
@@ -915,128 +781,95 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which Solar System celestial bodys revolution around the Sun takes 248 years?",
+      "prompt": "Which body in the Solar System takes 248 years to orbit the Sun?",
       "options": [
         "Pluto",
         "Saturn",
         "Neptune",
         "Uranus"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "By what name was the closest planet to the Sun called by the Greeks?",
+      "prompt": "Which god's name did the ancient Greeks give to the planet Mercury?",
       "options": [
         "Hermes",
-        "Kokhav Hamah",
-        "Hermaon",
-        "Mercury"
+        "Ares",
+        "Zeus",
+        "Cronus"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Mars takes about how many Earth days to travel once around the Sun?",
-      "options": [
-        "687",
-        "243",
-        "466",
-        "890"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Venus travels around the Sun at an average distance of how many miles?",
+      "prompt": "About how far is Venus from the Sun on average?",
       "options": [
         "67 million miles",
         "120 million miles",
         "1.2 billion miles",
         "38 million miles"
       ],
-      "level": "hard"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "How long does it take for the planet Earth to orbit the Sun once?",
+      "prompt": "About how long does Earth take to orbit the Sun once?",
       "options": [
-        "365 Days",
-        "2 Years",
-        "8 Months",
-        "24 Hours"
+        "365 days",
+        "2 years",
+        "8 months",
+        "24 hours"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What was the star at the center of the Solar System called by the Romans?",
+      "prompt": "What did the ancient Romans call the Sun?",
       "options": [
         "Sol",
         "Helios",
-        "Aredid",
-        "Sun"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What type of weather pattern on Mars can obscure the surface from view?",
-      "options": [
-        "Dust Storms",
-        "Thunder Storms",
-        "Hurricanes",
-        "Snow Storms"
+        "Ra",
+        "Luna"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "The Moon is changing its position it relation to the Earth. In what way?",
+      "prompt": "What type of weather on Mars can hide the planet's surface from view?",
+      "options": [
+        "Dust storms",
+        "Thunderstorms",
+        "Hurricanes",
+        "Snowstorms"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "How is the Moon's position relative to Earth slowly changing?",
       "options": [
         "Moving away",
         "Getting closer",
-        "Moving along the Earths Y axis",
-        "Moving along the Earths X axis"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which planet has an apparent magnitude of -2.8 to -1.6?",
-      "options": [
-        "Jupiter",
-        "Venus",
-        "Mercury",
-        "Mars"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What valley in California is referenced in Jack Londons novel The Valley of the Moon?",
-      "options": [
-        "Sonoma Valley",
-        "Death Valley",
-        "Sierra Valley",
-        "Deep Springs Valley"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "The planet Mars is named after which of the following?",
-      "options": [
-        "Roman God of War",
-        "A Candy Bar",
-        "Roman God of Peace",
-        "Greek God of the Sea"
+        "Moving over the North Pole",
+        "Moving over the South Pole"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What is the name of the spacecraft that entered Saturns orbit in 2004?",
+      "prompt": "Who is the planet Mars named after?",
+      "options": [
+        "The Roman god of war",
+        "The Roman god of fire",
+        "The Roman god of wine",
+        "The Greek god of the sea"
+      ],
+      "level": "easy"
+    },
+    {
+      "kind": "choice",
+      "prompt": "Which spacecraft entered orbit around Saturn in 2004?",
       "options": [
         "Cassini",
         "Pioneer 11",
@@ -1047,40 +880,29 @@
     },
     {
       "kind": "choice",
-      "prompt": "Why did the U.S.A. launch the Galileo space probe?",
+      "prompt": "What was NASA's Galileo space probe sent to explore?",
       "options": [
-        "to explore Jupiter",
-        "to explore Pluto",
-        "to explore Mercury",
-        "to explore the sun"
+        "Jupiter",
+        "Pluto",
+        "Mercury",
+        "The Sun"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What is the nearest star to the Sun?",
+      "prompt": "What is the study of Mars called?",
       "options": [
-        "Proxima Centuori",
-        "Deneb",
-        "Vega",
-        "Polaris"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which of these is the study of Mars?",
-      "options": [
-        "areology",
-        "ombrology",
-        "marsology",
-        "astrolgelogy"
+        "Areology",
+        "Selenology",
+        "Ombrology",
+        "Heliology"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "How long does it take for the planet Mercury to orbit the Sun once?",
+      "prompt": "How long does Mercury take to orbit the Sun once?",
       "options": [
         "88 days",
         "2 years",
@@ -1091,18 +913,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the name of the star cluster that is also known as \"The Seven Sisters\"?",
+      "prompt": "Which star cluster is also known as the Seven Sisters?",
       "options": [
         "Pleiades",
-        "Bennekryse",
-        "Arcturus",
-        "Altair"
+        "Hyades",
+        "Beehive Cluster",
+        "Ptolemy Cluster"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "In astrology Saturn is believed to be the planetary ruler of which sign?",
+      "prompt": "In astrology, Saturn is the ruling planet of which sign?",
       "options": [
         "Capricorn",
         "Pisces",
@@ -1124,17 +946,6 @@
     },
     {
       "kind": "choice",
-      "prompt": "How many natural satellites does Jupiter have?",
-      "options": [
-        "63",
-        "18",
-        "56",
-        "60"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
       "prompt": "What was the first spacecraft to fly by Jupiter?",
       "options": [
         "Pioneer 10",
@@ -1143,17 +954,6 @@
         "Voyager 2"
       ],
       "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Paul MacCready designed the first working solar plane. What was its name?",
-      "options": [
-        "Gossamer Penguin",
-        "Solar Challenger",
-        "DaVinci Solar Wind",
-        "Solar Impulse"
-      ],
-      "level": "hard"
     },
     {
       "kind": "choice",
@@ -1168,73 +968,51 @@
     },
     {
       "kind": "choice",
-      "prompt": "Who was the first US Senator to fly on the Space Shuttle?",
+      "prompt": "Who was the first sitting US senator to fly on the Space Shuttle?",
       "options": [
         "Jake Garn",
-        "Bill Bradley",
-        "Tom McMillan",
+        "Bill Nelson",
+        "Harrison Schmitt",
         "John Glenn"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "What is the weight of the smallest known bird egg on the planet?",
-      "options": [
-        "0,5 grams",
-        "2,5 grams",
-        "5 grams",
-        "1 gram"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "What was the name of the first interplanetary probe to study Venus?",
+      "prompt": "Which probe was the first to send back data from a flyby of Venus?",
       "options": [
         "Mariner 2",
         "Mariner 1",
-        "Verona 1",
-        "Verona 2"
+        "Venera 1",
+        "Venera 2"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What was the name of the first monkey to go in outer space?",
+      "prompt": "What was the name of the first monkey in space, launched in 1949?",
       "options": [
-        "Albert I",
+        "Albert II",
         "Gordo",
         "Sam",
-        "Bonny"
+        "Miss Baker"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "When was the Moon formed?",
+      "prompt": "About how long ago did the Moon form?",
       "options": [
-        "About 4.5 billion years ago",
-        "About 5.7 billion years ago",
-        "About 300,000 years ago",
-        "About 1 billion years ago"
+        "4.5 billion years ago",
+        "1 billion years ago",
+        "65 million years ago",
+        "300,000 years ago"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "How oblate is Saturn?",
-      "options": [
-        ".1",
-        ".07",
-        ".11",
-        ".08"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Venus is largest when it is at which phase?",
+      "prompt": "In which phase does Venus look largest from Earth?",
       "options": [
         "Crescent",
         "Half",
@@ -1245,95 +1023,95 @@
     },
     {
       "kind": "choice",
-      "prompt": "Who was the first person to orbit the Earth?",
+      "prompt": "Who was the first person to orbit Earth?",
       "options": [
         "Yuri Gagarin",
-        "Georgi Dobrovolski",
+        "Alexei Leonov",
         "Neil Armstrong",
-        "Kerim Kerimov"
+        "John Glenn"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "During first quarter moon, what time does the moon rise?",
+      "prompt": "Around what time of day does a first quarter Moon rise?",
       "options": [
-        "noon",
-        "dawn",
-        "midnight",
-        "sunset"
+        "Noon",
+        "Dawn",
+        "Midnight",
+        "Sunset"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "What was the name of the first space station?",
+      "prompt": "What was the world's first space station?",
       "options": [
-        "Salyut",
-        "MIR",
-        "Soyuz",
-        "Skylab 1"
+        "Salyut 1",
+        "Mir",
+        "Skylab",
+        "Tiangong-1"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What was the first privately financed craft to go into outer space?",
+      "prompt": "What was the first privately funded craft to carry a person into space?",
       "options": [
         "SpaceShipOne",
-        "The SpaceX Dragon",
-        "MIR",
-        "SpaceHab"
+        "SpaceX Dragon",
+        "New Shepard",
+        "VSS Unity"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What astronomer was the first to see canali on the surface of Mars?",
+      "prompt": "Which astronomer mapped \"canali\" on the surface of Mars in 1877?",
       "options": [
-        "Giovanni Shiaparelli",
-        "Sir Isaac Newton",
-        "Galileo",
+        "Giovanni Schiaparelli",
+        "Isaac Newton",
+        "Galileo Galilei",
         "Percival Lowell"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What was the first spacecraft to study the planet Mercury?",
+      "prompt": "What was the first spacecraft to visit Mercury?",
       "options": [
         "Mariner 10",
         "Voyager 2",
-        "Mariner 11",
+        "MESSENGER",
         "Mariner 9"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which is the largest of the so-called terrestrial planets of the Solar System?",
+      "prompt": "Which is the largest of the Solar System's rocky planets?",
       "options": [
         "Earth",
         "Mars",
         "Venus",
-        "Jupiter"
+        "Mercury"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What was the name of the first spacecraft to study Mars?",
+      "prompt": "Which spacecraft made the first successful flyby of Mars, in 1965?",
       "options": [
         "Mariner 4",
         "Viking 1",
         "Mars 2",
         "Viking 2"
       ],
-      "level": "hard"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What is the name of the first spacecraft to study the planet Uranus?",
+      "prompt": "What was the first spacecraft to visit Uranus?",
       "options": [
         "Voyager 2",
         "Pioneer 11",
@@ -1344,18 +1122,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the name of the dog, that became the first earthling to enter orbit?",
+      "prompt": "What was the name of the first dog to orbit Earth?",
       "options": [
         "Laika",
         "Lisichka",
-        "Rover",
+        "Strelka",
         "Belka"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which of the following Solar System planets was not named after a Greek or Roman God?",
+      "prompt": "Which of these planets is not named after a Greek or Roman god?",
       "options": [
         "Earth",
         "Mercury",
@@ -1366,95 +1144,73 @@
     },
     {
       "kind": "choice",
-      "prompt": "During which lunar phase is the moon least visible?",
+      "prompt": "In which of these phases is the smallest part of the Moon lit up?",
       "options": [
-        "Waxing Crescent",
-        "First Quarter",
-        "Full Moon",
-        "Waxing Gibbous"
+        "Waxing crescent",
+        "First quarter",
+        "Full moon",
+        "Waxing gibbous"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which one is not a name of a Galilean moon revolving around Jupiter?",
+      "prompt": "Which of these is not one of Jupiter's Galilean moons?",
       "options": [
         "Athena",
         "Io",
         "Europa",
         "Callisto"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "The National Aeronautics and Space Administration was established on July 29, 1958 under which U.S. President?",
+      "prompt": "Under which US president was NASA established in 1958?",
       "options": [
-        "Dwight Eisenhower",
-        "Harry Truman",
-        "John Kennedy",
-        "Lyndon Johnson"
+        "Dwight D. Eisenhower",
+        "Harry S. Truman",
+        "John F. Kennedy",
+        "Lyndon B. Johnson"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "The planet Jupiter was named after the chief God in Roman Mythology. What is the name of his Greek counterpart?",
+      "prompt": "Jupiter is named after the chief Roman god. Who was his Greek counterpart?",
       "options": [
         "Zeus",
         "Apollo",
         "Ares",
-        "Hara"
+        "Hermes"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Where can an asteroid belt, a region of greatest concentration of orbiting asteroids, be found nearest to Earth?",
-      "options": [
-        "Between Mars and Jupiter",
-        "Between Jupiter and Saturn",
-        "Between Uranus and Neptune",
-        "Beyond Pluto"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Rain forests are home to approximately what percentage of all the living animal and plant species on the planet?",
-      "options": [
-        "65%",
-        "12%",
-        "24%",
-        "80%"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which of the following is the brightest star in the winter night sky of the northern hemisphere?",
+      "prompt": "Which is the brightest star in the night sky?",
       "options": [
         "Sirius",
         "Procyon",
-        "Strebe",
-        "Aldeberan"
+        "Rigel",
+        "Aldebaran"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "How many moons, revolving around Jupiter, did Galileo Galilei discover in the 17th century?",
+      "prompt": "How many moons of Jupiter did Galileo Galilei discover?",
       "options": [
         "4",
         "9",
         "1",
         "2"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "The constant anticyclonic storm on Jupiter which can be seen through telescopes from Earth is called by what name?",
+      "prompt": "What is the giant, long-lasting storm on Jupiter called?",
       "options": [
         "The Great Red Spot",
         "The Green Belt",
@@ -1465,20 +1221,20 @@
     },
     {
       "kind": "choice",
-      "prompt": "In what year did 23-year-old American Clyde Tombough discover Pluto, or Planet X, as it was termed then?",
+      "prompt": "In what year did Clyde Tombaugh discover Pluto?",
       "options": [
         "1930",
-        "1878",
+        "1846",
         "1910",
-        "1754"
+        "1958"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Venus has the densest atmosphere of the Solar System. What gaseous element comprises the bulk of the atmosphere?",
+      "prompt": "Which gas makes up most of the atmosphere of Venus?",
       "options": [
-        "Carbon Dioxide",
+        "Carbon dioxide",
         "Oxygen",
         "Neon",
         "Helium"
@@ -1487,7 +1243,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Contrary to this celestial bodys true nature, the term asteroid means what according to its greek origins?",
+      "prompt": "What does the word \"asteroid\" mean in its original Greek?",
       "options": [
         "Star-like",
         "Cone-shaped",
@@ -1498,31 +1254,31 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which two planets of the Solar System, characterized by a low magnetic field, have no moons at all?",
+      "prompt": "Which two planets in the Solar System have no moons?",
       "options": [
         "Mercury and Venus",
         "Mercury and Mars",
         "Venus and Jupiter",
         "Venus and Mars"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What is the name of the six-wheeled robotic vehicle of the Pathfinder Mission on Mars?",
+      "prompt": "What was the rover on NASA's 1997 Mars Pathfinder mission called?",
       "options": [
         "Sojourner",
-        "Viking",
-        "Mariner",
-        "Pathfinder"
+        "Spirit",
+        "Opportunity",
+        "Curiosity"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What is the distinctive feature of the sixth planet of the Solar System (counted from the Sun)?",
+      "prompt": "What is the sixth planet from the Sun best known for?",
       "options": [
-        "Its equatorial rings",
+        "Its rings",
         "Its gigantic craters",
         "Its active volcanoes",
         "Its silver coloring"
@@ -1531,7 +1287,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "The four Jovian planets in the Solar system are Jupiter, Saturn, Neptune and which other planet?",
+      "prompt": "The four giant planets of the Solar System are Jupiter, Saturn, Neptune and which other?",
       "options": [
         "Uranus",
         "Mars",
@@ -1542,51 +1298,40 @@
     },
     {
       "kind": "choice",
-      "prompt": "NASAs Chandra space observatory launched on July 23, 1999 uses what type of telescopes?",
+      "prompt": "What type of telescope is NASA's Chandra space observatory?",
       "options": [
-        "X-ray telescopes",
-        "Optical telescopes",
-        "Infrared telescopes",
-        "Radio telescopes"
+        "X-ray telescope",
+        "Optical telescope",
+        "Infrared telescope",
+        "Radio telescope"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which one of these scientists conducted the Gold Foil Experiment which concluded that atoms are mostly made of empty space?",
-      "options": [
-        "Ernest Rutherford",
-        "Joseph John Thomson",
-        "Archimedes",
-        "Niels Henrik David Bohr"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Which major extinction event was caused by an asteroid collision and eliminated the majority of non-avian dinosaurs?",
+      "prompt": "Which extinction event, linked to an asteroid impact, wiped out the non-avian dinosaurs?",
       "options": [
         "Cretaceous-Paleogene",
-        "Triassic–Jurassic",
-        "Permian–Triassic",
-        "Ordovician–Silurian"
+        "Triassic-Jurassic",
+        "Permian-Triassic",
+        "Ordovician-Silurian"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Name the first four planets of the Solar System in order of their distance from the Sun?",
+      "prompt": "What are the first four planets in order of distance from the Sun?",
       "options": [
         "Mercury, Venus, Earth, Mars",
-        "Mars, Venus, Earth, Mercury",
-        "Jupiter, Venus, Mars, Earth",
-        "Saturn, Pluto, Jupiter, Earth"
+        "Mercury, Earth, Venus, Mars",
+        "Venus, Mercury, Earth, Mars",
+        "Mars, Venus, Earth, Mercury"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "The Moon is taken into consideration when calculating the day of this religious celebration.",
+      "prompt": "The date of which holiday is worked out using the full Moon?",
       "options": [
         "Easter",
         "Thanksgiving",
@@ -1596,25 +1341,8 @@
       "level": "easy"
     },
     {
-      "kind": "truefalse",
-      "prompt": "The diameter of the largest crater on the moon is 1,044 miles across.",
-      "answer": false,
-      "level": "hard"
-    },
-    {
       "kind": "choice",
-      "prompt": "How fast have winds on Jupiter blown?",
-      "options": [
-        "430 Kilometers per hour(267 Miles per hour)",
-        "240 Kilometers per hour(150 Miles per hour)",
-        "470 Kilometers per hour(292 Miles per hour)",
-        "360 Kilometers per hour(223 Miles per hour)"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "This planet is slightly smaller than Earth and its closest neighbor (excluding the Moon).",
+      "prompt": "Which planet is slightly smaller than Earth and passes closest to it?",
       "options": [
         "Venus",
         "Uranus",
@@ -1625,79 +1353,57 @@
     },
     {
       "kind": "choice",
-      "prompt": "The side of the Moon that we see is this.",
+      "prompt": "Why does the Moon have almost no atmosphere?",
       "options": [
-        "The same every night",
-        "Different every night",
-        "Different every two weeks",
-        "Different every month"
+        "Its gravity is weak",
+        "It has no volcanoes",
+        "It is too cold",
+        "It gets too much sunshine"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Due to this, there is almost no atmosphere on the Moon.",
+      "prompt": "In weather lore, what is a ring around the Moon a sign of?",
       "options": [
-        "Weak gravity",
-        "Lack of oxygen",
-        "Cold temperature",
-        "Excessive sunshine"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Name the alter ego of Marvel Comics fictional character Moon Knight.",
-      "options": [
-        "Marc Spector",
-        "Victor Spector",
-        "Steve Rogers",
-        "Douglas Ramsey"
+        "Rain or snow",
+        "Bright sunshine",
+        "A long drought",
+        "A heat wave"
       ],
       "level": "medium"
     },
     {
-      "kind": "choice",
-      "prompt": "A reddish ring around the moon means this.",
-      "options": [
-        "Rain or snow",
-        "Rainbow or bright sunshine",
-        "Fog or haze",
-        "Wind or rain"
-      ],
-      "level": "hard"
-    },
-    {
       "kind": "truefalse",
-      "prompt": "Saturn is the only ringed planet in the Solar system.",
+      "prompt": "Saturn is the only planet in the Solar System with rings.",
       "answer": false,
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What is the size of Mars compared to the size of Earth.",
+      "prompt": "How does Mars compare with Earth in size?",
       "options": [
-        "Mars is smaller than Earth.",
-        "The two planets can not be compared.",
-        "They are the same size.",
-        "Mars is bigger than Earth."
+        "Mars is smaller",
+        "Mars is slightly bigger",
+        "They are the same size",
+        "Mars is twice as big"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What is referred to as the solar apex?",
+      "prompt": "What is the solar apex?",
       "options": [
-        "the direction the Sun travels through space",
-        "the highest point the Sun reaches during the day",
-        "the warmest day of the year as measured on the equator",
-        "the highest UV reading taken from the earths surface"
+        "The direction the Sun travels through space",
+        "The highest point the Sun reaches during the day",
+        "The warmest day of the year on the equator",
+        "The highest UV reading at Earth's surface"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "In April 28, 2001, this famous American multimillionaire became the first space tourist.",
+      "prompt": "Who became the first space tourist in April 2001?",
       "options": [
         "Dennis Tito",
         "Mark Shuttleworth",
@@ -1708,104 +1414,70 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "From our point of view on Earth, Mercury goes through different phases, just like our Moon.",
+      "prompt": "Seen from Earth, Mercury goes through phases just like our Moon.",
       "answer": true,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "There is proof that microbes existed on this planet.",
+      "prompt": "What are the first moons of Jupiter to be discovered known as?",
       "options": [
-        "Mars",
-        "Pluto",
-        "The Sun",
-        "Neptune"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "The first moons of Jupiter discovered belong to this group.",
-      "options": [
-        "Galilean Moons",
+        "Galilean moons",
         "Ananke group",
         "Himalia group",
-        "Carme Group"
+        "Carme group"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What is the speed of light in free space?",
+      "prompt": "About how fast does light travel through empty space?",
       "options": [
-        "186,282 miles per second (~300,000 km/s)",
-        "155,342 miles per second (~250,000 km/s)",
-        "124,274 miles per second (~200,000 km/s)",
-        "93,205 miles per second (~100,000 km/s)"
+        "186,000 miles (300,000 km) per second",
+        "155,000 miles (250,000 km) per second",
+        "124,000 miles (200,000 km) per second",
+        "93,000 miles (150,000 km) per second"
       ],
       "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "The temperature on the Moon reaches 243° F at midday on the lunar equator.",
+      "prompt": "At midday on the Moon's equator, the surface gets hotter than boiling water does on Earth.",
       "answer": true,
       "level": "medium"
     },
     {
-      "kind": "choice",
-      "prompt": "The Suns magnetic field, driven by the Solar Wind, can reach distances how far out into space?",
-      "options": [
-        "Into Interstellar space",
-        "Just past the orbit of Mercury",
-        "Just inside the orbit of Jupiter",
-        "Between Pluto and the Oort Cloud"
-      ],
-      "level": "medium"
-    },
-    {
       "kind": "truefalse",
-      "prompt": "Venus has the densest atmosphere in the solar system.",
-      "answer": false,
-      "level": "easy"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "The stars remain in the sky during the day.",
+      "prompt": "The stars are still in the sky during the day.",
       "answer": true,
       "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "Valles Marineris is a polar rift on the surface of Mars.",
+      "prompt": "The giant canyon Valles Marineris lies at one of the poles of Mars.",
       "answer": false,
       "level": "medium"
     },
     {
       "kind": "truefalse",
-      "prompt": "Jupiter is the fourth brightest object in the sky.",
-      "answer": false,
-      "level": "medium"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "Olympus Mons lies on Mars.",
+      "prompt": "The volcano Olympus Mons is on Mars.",
       "answer": true,
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "On May 5, 1961, this man became the first U.S. astronaut in space.",
+      "prompt": "Who became the first American in space in May 1961?",
       "options": [
         "Alan Shepard",
         "Buzz Aldrin",
         "Neil Armstrong",
         "John Glenn"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "This star, the second brightest star in the constellation Orion, is a red supergiant.",
+      "prompt": "Which red supergiant is the second-brightest star in the constellation Orion?",
       "options": [
         "Betelgeuse",
         "Spica",
@@ -1816,42 +1488,30 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "The surface area of the moon is 14,658,000 square miles.",
-      "answer": true,
-      "level": "hard"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "Saturn is visible without any optical aid.",
+      "prompt": "Saturn can be seen from Earth with the naked eye.",
       "answer": true,
       "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "Marine 1, launched in 1961, was the first probe to visit another planet.",
+      "prompt": "Deimos orbits closer to Mars than any other moon does.",
       "answer": false,
-      "level": "hard"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "Mars moon Deimos orbits the closest to its planet of any moon in the Solar System.",
-      "answer": false,
-      "level": "hard"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "The surface of this planet is unique, it is the only one which has water in large quantities.",
+      "prompt": "Which is the only planet known to have large amounts of liquid water on its surface?",
       "options": [
         "Earth",
         "Saturn",
-        "Pluto",
+        "Venus",
         "Mars"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Name the point where an objects orbit passes through the plane of Earths orbit.",
+      "prompt": "What is the point where an object's orbit crosses the plane of Earth's orbit called?",
       "options": [
         "Node",
         "Apogee",
@@ -1862,7 +1522,7 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "Jupiters magnetic field is the strongest in the Solar System.",
+      "prompt": "Jupiter's magnetic field is weaker than Earth's.",
       "answer": false,
       "level": "medium"
     },
@@ -1873,21 +1533,10 @@
       "level": "medium"
     },
     {
-      "kind": "choice",
-      "prompt": "Which transit of planets against the Sun obscures the most of its disk?",
-      "options": [
-        "Transit of Jupiter, viewed from Saturn",
-        "Transit of Earth, viewed from Mars",
-        "Transit of Uranus, viewed from Neptune",
-        "Transit of Saturn, viewed from Uranus"
-      ],
-      "level": "hard"
-    },
-    {
       "kind": "truefalse",
-      "prompt": "Venus was mistaken for a UFO.",
+      "prompt": "The planet Venus has been mistaken for a UFO.",
       "answer": true,
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "truefalse",
@@ -1897,52 +1546,35 @@
     },
     {
       "kind": "choice",
-      "prompt": "If I weighed 100 pounds(45.5 Kilograms) on Earth, about how much would I weigh on Mars?",
+      "prompt": "If you weigh 100 pounds on Earth, about how much would you weigh on Mars?",
       "options": [
-        "37.7 Pounds(17.1 Kilograms)",
-        "90.7 Pounds(41.2 Kilograms)",
-        "48.6 Pounds(22.1 Kilograms)",
-        "88.9 Pounds(40.4 Kilograms)"
+        "38 pounds",
+        "55 pounds",
+        "75 pounds",
+        "91 pounds"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "German astronomer Johannes Kepler showed that the planets circle the Sun in this type of path.",
+      "prompt": "Johannes Kepler showed that the planets orbit the Sun in what shape of path?",
       "options": [
         "Ellipse",
-        "Ray",
+        "Spiral",
         "Circle",
         "Hyperbola"
       ],
       "level": "easy"
     },
     {
-      "kind": "choice",
-      "prompt": "This planet is has the largest group of moons - 31, but it is best known for its ring system.",
-      "options": [
-        "Saturn",
-        "Neptune",
-        "Mars",
-        "Venus"
-      ],
-      "level": "easy"
-    },
-    {
       "kind": "truefalse",
-      "prompt": "A Solar Eclipse occurs when the Earth is between the Sun and the Moon.",
-      "answer": false,
-      "level": "easy"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "Jupiter has been called the vacuum cleaner of the Solar System.",
+      "prompt": "Jupiter has been called the \"vacuum cleaner\" of the Solar System.",
       "answer": true,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "In 2005, this famous Russian cosmonaut set a record for total time, spent in space.",
+      "prompt": "Which Russian cosmonaut set a new record for total time spent in space in 2005?",
       "options": [
         "Sergei Krikalev",
         "Anatoly Solovyev",
@@ -1953,24 +1585,24 @@
     },
     {
       "kind": "choice",
-      "prompt": "The distance between the Moon and the Earth is approximately this much.",
+      "prompt": "About how far is the Moon from Earth on average?",
       "options": [
-        "238,897 miles (384,467km)",
-        "62,000 miles (100,000km)",
-        "155,342 miles (250,000 km)",
-        "260,975 miles (420,000 km)"
+        "239,000 miles (384,000 km)",
+        "62,000 miles (100,000 km)",
+        "155,000 miles (250,000 km)",
+        "500,000 miles (805,000 km)"
       ],
       "level": "medium"
     },
     {
       "kind": "truefalse",
-      "prompt": "The planet Jupiter has less than 50 natural satellites.",
+      "prompt": "Jupiter has fewer than 50 known moons.",
       "answer": false,
       "level": "medium"
     },
     {
       "kind": "truefalse",
-      "prompt": "Jupiter is growing.",
+      "prompt": "Jupiter is slowly growing in size.",
       "answer": false,
       "level": "medium"
     },
@@ -1982,24 +1614,24 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "The moon is not round, but egg shaped.",
+      "prompt": "The Moon is slightly egg-shaped rather than perfectly round.",
       "answer": true,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which natural satellite of Saturn is characterized by its irregular shape, unexplained sponge-like appearance and chaotic rotation?",
+      "prompt": "Which moon of Saturn looks like a sponge and tumbles chaotically as it orbits?",
       "options": [
         "Hyperion",
         "Janus",
-        "Miranda",
-        "Oberon"
+        "Rhea",
+        "Dione"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "This natural satellite, named after Neptunes son from the Greek Mythology, is the largest moon of the planet Neptune.",
+      "prompt": "What is the largest moon of Neptune?",
       "options": [
         "Triton",
         "Nereid",
@@ -2010,29 +1642,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Ice caps and glaciers are the second largest water reservoirs on Earth after oceans. What percent of the planet's water do they hold?",
-      "options": [
-        "2 %",
-        "18 %",
-        "10 %",
-        "5 %"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "The earliest trees on the planet were a type of ferns and are considered to have appeared in which period of Earths geological history?",
-      "options": [
-        "Paleozoic",
-        "Cenozoic",
-        "Precambrian",
-        "Mesozoic"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Jupiter, the largest planet in the Solar system, is the ruling planet of which astrological sign?",
+      "prompt": "In astrology, Jupiter is the ruling planet of which sign?",
       "options": [
         "Sagittarius",
         "Aries",
@@ -2043,18 +1653,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "This moon, bearing the name of the ferryman of the dead in Greek mythology, is the largest satellite of Pluto.",
+      "prompt": "Which moon of Pluto is named after the ferryman of the dead in Greek mythology?",
       "options": [
         "Charon",
         "Nereid",
         "Proteus",
         "Larissa"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "The Lunar seas are actually plains of gabbro and this rock. The same rock is also a main component of the surface of Mars.",
+      "prompt": "The Moon's dark \"seas\" are plains made mostly of which volcanic rock?",
       "options": [
         "Basalt",
         "Obsidian",
@@ -2065,29 +1675,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "The water cycle is the continuous movement of water above and below the surface of the planet. What is this process also known as?",
-      "options": [
-        "Hydrologic cycle",
-        "Hydroscopic cycle",
-        "Hydrographic cycle",
-        "Hydrodynamic cycle"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "High surface tension, one of waters properties, is crucial for the survival of life on the planet, because it enables what vital process?",
-      "options": [
-        "Transport of nutrients",
-        "Dissolving of nutrients",
-        "Recycling of nutrients",
-        "Formation of nutrients"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Miranda, Ariel, Umbriel, Titania, Oberon, Caliban, and Sycorax are names of the icy moons of this planet.",
+      "prompt": "Miranda, Ariel, Umbriel, Titania and Oberon are moons of which planet?",
       "options": [
         "Uranus",
         "Jupiter",
@@ -2097,53 +1685,31 @@
       "level": "medium"
     },
     {
-      "kind": "choice",
-      "prompt": "These small bodies are considered left overs from the formation of the Solar system some 4.6 billion years ago.",
-      "options": [
-        "Asteroids",
-        "Comets",
-        "Stars",
-        "Planets"
-      ],
-      "level": "easy"
-    },
-    {
       "kind": "truefalse",
-      "prompt": "The volume of the Earths moon is the same as the volume of the Pacific and Indian Oceans combined.",
+      "prompt": "The Moon has about the same volume as the Pacific and Indian Oceans combined.",
       "answer": false,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "The period of time between maximum and minimum sunspot activity, known as the Solar Cycle is about how many years in length?",
+      "prompt": "About how long is the Sun's cycle of sunspot activity?",
       "options": [
         "11 years",
-        "51 years",
-        "101 years",
+        "50 years",
+        "100 years",
         "1 year"
       ],
       "level": "medium"
     },
     {
-      "kind": "choice",
-      "prompt": "The Sun is a main sequence star and as such generates energy by this process, joining hydrogen nuclei together into helium.",
-      "options": [
-        "nuclear fusion",
-        "nuclear spallation",
-        "isomerisation",
-        "induced gamma emission"
-      ],
-      "level": "easy"
-    },
-    {
       "kind": "truefalse",
-      "prompt": "Moonbounce is a form of wireless communication in which the moon is used as a passive satellite.",
+      "prompt": "\"Moonbounce\" is a way of communicating by bouncing radio signals off the Moon.",
       "answer": true,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What is the fifth largest moon of Jupiter, named after the nymph of Greek Mythology, who nursed young Zeus (Jupiter) with goat milk.",
+      "prompt": "Which moon of Jupiter is named after the nurse who fed the infant Zeus goat's milk?",
       "options": [
         "Amalthea",
         "Galatea",
@@ -2154,29 +1720,29 @@
     },
     {
       "kind": "choice",
-      "prompt": "How many separate rings does the planet Uranus have according to observations made with the Hubble Space Telescope in 2005?",
+      "prompt": "After discoveries by the Hubble Space Telescope in 2005, how many rings was Uranus known to have?",
       "options": [
-        "13 rings",
-        "7 rings",
-        "Uranus does not have any rings.",
-        "5 rings"
+        "13",
+        "7",
+        "5",
+        "2"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "Because of the Greenhouse Effect, Venus has the hottest surface temperature in the Solar System. What is the average temperature on Venus?",
+      "prompt": "About how hot is the surface of Venus on average?",
       "options": [
-        "460 Degrees C.",
-        "1,200 Degrees C.",
-        "135 Degrees C.",
-        "800 Degrees C."
+        "460°C (860°F)",
+        "1,200°C (2,190°F)",
+        "135°C (275°F)",
+        "800°C (1,470°F)"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "In 2001, NASA sent this unmanned spacecraft to orbit Mars in search of signs of water and volcanic activity on the surface.",
+      "prompt": "Which NASA spacecraft was launched in 2001 to orbit Mars and look for signs of water?",
       "options": [
         "Mars Odyssey",
         "Mars Exploration Rover",
@@ -2187,7 +1753,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Fill in the missing letter in this chain that has to do with the Solar System we live in: M, V, E, M, J, _, U, N.",
+      "prompt": "Which letter is missing from this Solar System sequence: M, V, E, M, J, _, U, N?",
       "options": [
         "S",
         "R",
@@ -2198,101 +1764,40 @@
     },
     {
       "kind": "choice",
-      "prompt": "All planets, comets and asteroids orbit around the Sun. What percentage of the Solar Systems mass does the Sun account for?",
+      "prompt": "About how much of the Solar System's mass is in the Sun?",
       "options": [
         "99.8%",
-        "around one-half",
         "86.2%",
-        "around 10%"
+        "50%",
+        "10%"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Which planet has been demoted from its planet status by scientists like Neil Tyson, Director of the Hayden Planetarium?",
-      "options": [
-        "Pluto",
-        "Neptune",
-        "Uranus",
-        "Mercury"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Most cultures have a solar diety, someone who represents the Sun. Who is the chief solar diety in Hinduism?",
+      "prompt": "Who is the chief Sun god in Hinduism?",
       "options": [
         "Surya",
         "Krishna",
-        "Brahman",
-        "Ishvara"
+        "Ganesha",
+        "Hanuman"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Hypergiants, the largest stars known to scientists, have a mass up to how many times that of the Sun?",
-      "options": [
-        "100",
-        "30",
-        "10",
-        "2"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "The dark spots on the moon that create the man in the moon image are actually basins filled with basalt.",
-      "answer": true,
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "A joint NASA/ESA/ASI robotic spacecraft mission to Saturn and its moons was launched in 1997. What is the spacecraft known as?",
-      "options": [
-        "Cassini–Huygens",
-        "Voyager 15",
-        "Titan IV",
-        "Ulysses"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "There have been numerous debates over whether this moon, discovered in 1978, should be considered a satellite or a separate planet.",
-      "options": [
-        "Charon",
-        "Nereid",
-        "Nix",
-        "Umbriel"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "This defect of Earths atmosphere, caused by industrial pollution, lets more radiation reach the surface of our planet.",
-      "options": [
-        "The Ozone Hole",
-        "The Greenhouse Hole",
-        "The Smoke Hole",
-        "Smog Tear"
-      ],
-      "level": "easy"
-    },
-    {
-      "kind": "choice",
-      "prompt": "According to the distance between the planets and the Sun, Jupiter is situated between which two planets in the Solar system?",
+      "prompt": "Jupiter's orbit lies between those of which two planets?",
       "options": [
         "Mars and Saturn",
         "Mercury and Venus",
         "Venus and Earth",
-        "Neptune and Pluto"
+        "Saturn and Uranus"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What was the animal featured in the insignia of the Apollo 11 mission, the first mission to land a human being on the Moon?",
+      "prompt": "Which animal appears on the Apollo 11 mission patch?",
       "options": [
         "An eagle",
         "A hawk",
@@ -2303,29 +1808,29 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which Russian astronaut became the first person to be married in space, while he was on the International Space Station?",
+      "prompt": "Which cosmonaut became the first person to marry while in space, aboard the International Space Station?",
       "options": [
         "Yuri Malenchenko",
         "Vladimir Dezhurov",
         "Yuri Gidzenko",
-        "Sergei K. Krikalev"
+        "Sergei Krikalev"
       ],
       "level": "hard"
     },
     {
       "kind": "choice",
-      "prompt": "The first directly-observed collision between two solar system bodies was between Jupiter and which comet?",
+      "prompt": "Which comet was seen crashing into Jupiter in 1994?",
       "options": [
         "Shoemaker-Levy 9",
         "Hale-Bopp",
-        "Schwassmann-Wachmann",
-        "Tuttle-Giacobini-Kresak"
+        "Hyakutake",
+        "Halley's Comet"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "This asteroid, orbiting around the sun, is sometimes called the second moon of the Earth but it is not a real satellite.",
+      "prompt": "Which asteroid is sometimes called Earth's second moon, though it actually orbits the Sun?",
       "options": [
         "Cruithne",
         "Vesta",
@@ -2336,10 +1841,10 @@
     },
     {
       "kind": "choice",
-      "prompt": "The International Space Station is a joint project of five space agencies, including NASA. Which Space Agency is not part of the project?",
+      "prompt": "Which of these space agencies is not a partner in the International Space Station?",
       "options": [
         "China National Space Administration",
-        "Russian Federal Space Agency",
+        "Roscosmos (Russia)",
         "Canadian Space Agency",
         "Japan Aerospace Exploration Agency"
       ],

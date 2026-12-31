@@ -14,6 +14,7 @@ import { Challenges, route } from './src/challenges'
 import {identity,identityRoute} from './src/identity'
 import { Accounts, routeAccounts } from './src/accounts'
 import { Recall } from './src/recall'
+import { platformOf } from './src/logo-pictures'
 import { verify } from './src/session'
 import { sqlite, sqliteTarget } from './src/sqlite'
 import { QuestionBank, setSpecialsForTesting } from './src/question-bank'
@@ -64,6 +65,12 @@ export function serve(port = Number(process.env.PORT || 3220), secret = process.
       const url = new URL(req.url)
       if (identityRoute(url.pathname)) return identity(req,db.raw,secret,accounts,config)
     if (url.pathname === AASA_PATH) return aasaResponse()
+      // QD_LEARN_PREVIEW=1 also shows the courses still being written (content/learn/drafts.json). Built on each request, so an edit shows on reload.
+      if (process.env.QD_LEARN_PREVIEW && url.pathname.startsWith('/content/learn/v1/')) {
+        const { preview } = await import('./scripts/learn')
+        const file = (await preview())[url.pathname.split('/').at(-1)!]
+        return file ? new Response(file, { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } }) : new Response('Not found', { status: 404 })
+      }
       if (url.pathname === '/lan' && ['localhost','127.0.0.1','[::1]'].includes(url.hostname)) {
         const local = Object.values(networkInterfaces()).flat().find(ip =>
           ip?.family === 'IPv4' && !ip.internal && /^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(ip.address))
@@ -98,7 +105,7 @@ export function serve(port = Number(process.env.PORT || 3220), secret = process.
         if (!access.ok) return new Response(null, {status:access.status})
         if (!devices.open(access.device)) return new Response(null, {status:429})
         const social = access.device ? { pid: await ids.seal(access.device), barred: await Friends.barred(db, access.device) } : {}
-        if (srv.upgrade(req, {data:{send: () => {}, device:access.device, country:near.country ?? undefined, limit:limiter(), ...social}, headers:subprotocol(req)})) return
+        if (srv.upgrade(req, {data:{send: () => {}, device:access.device, country:near.country ?? undefined, platform:platformOf(req), limit:limiter(), ...social}, headers:subprotocol(req)})) return
         devices.close(access.device)
         return new Response('WebSocket required',{status:426})
       }

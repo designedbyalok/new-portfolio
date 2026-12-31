@@ -9,7 +9,7 @@ struct ListPage<Rows: View>: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 6) {
-                Text(title).font(.system(size: 44, weight: .black)).tracking(-1.5).accessibilityAddTraits(.isHeader)
+                BigTitle(title)
                 if let lead { Text(lead).font(.body.weight(.semibold)).foregroundStyle(.secondary).padding(.top, -4).padding(.bottom, 6) }
                 rows
             }
@@ -17,18 +17,94 @@ struct ListPage<Rows: View>: View {
             .frame(maxWidth: 620).frame(maxWidth: .infinity, alignment: .leading)
         }
         .scrollIndicators(.hidden)
+        .smallTitle(title)
         .background(Theme.background.ignoresSafeArea())
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(.hidden, for: .navigationBar)
-        .tint(Color.primary)
     }
 }
 
+// MARK: The top of a page
+
+// The big title is part of the page. On the four tabs it sits at the very top, level with the bar's buttons (`underBar`); on pages
+// with a back button it sits just below it. Scroll, and the system blurs what passes under Apple's own bar and a small title fades in.
+// Back and the page's own buttons always stay. Nothing else is pinned.
+
+/// The large title at the top of a page.
+struct BigTitle: View {
+    let text: String
+    init(_ text: String) { self.text = text }
+
+    var body: some View {
+        Text(text).font(.system(size: 44, weight: .black)).tracking(-1.5).lineLimit(1).minimumScaleFactor(0.7)
+            .accessibilityAddTraits(.isHeader)
+    }
+}
+
+enum TopBar {
+    /// The height of the system's bar, without the clock above it.
+    static var height: CGFloat { if #available(iOS 26.0, *) { 54 } else { 44 } }
+}
+
 extension View {
-    /// For a page whose top is a strong colour: its buttons match that colour, and nothing is laid over it as you scroll.
-    @ViewBuilder func colourHeader(dark: Bool) -> some View {
-        let page = toolbarBackground(.hidden, for: .navigationBar).toolbarColorScheme(dark ? .dark : .light, for: .navigationBar)
-        if #available(iOS 26.0, *) { page.scrollEdgeEffectHidden(true, for: .top) } else { page }
+    /// For a tab: its big title starts level with the bar's buttons, as there is no back button to clear.
+    func underBar() -> some View { padding(.top, -TopBar.height - 4) }
+    /// A plain page. `shown` is false while another page covers this one.
+    func smallTitle(_ title: String, shown: Bool = true) -> some View {
+        modifier(ScrollTop(title: title, paint: nil, colour: 0, after: 40, shown: shown))
+    }
+    /// A page that opens on a strong colour. `colour` is how far down the page it runs, and `after` how far to scroll before the
+    /// big title is out of sight.
+    func colourTop(_ title: String, on paint: Paint, colour: CGFloat = .infinity, after: CGFloat = 52) -> some View {
+        modifier(ScrollTop(title: title, paint: paint, colour: colour, after: after, shown: true))
+    }
+}
+
+private struct ScrollTop: ViewModifier {
+    let title: String
+    let paint: Paint?
+    let colour: CGFloat
+    let after: CGFloat
+    let shown: Bool
+    @State private var moved = false
+    @State private var past = false
+    @State private var left = false
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    /// The page's strong colour, while it is still behind the bar.
+    private var over: Paint? { left ? nil : paint }
+    /// Named outright, as the bar can still be set for the page before.
+    private var ink: Color { over?.ink ?? (scheme == .dark ? .white : Color(hex: "#15141a")) }
+
+    func body(content: Content) -> some View {
+        edge(content
+            .onScrollGeometryChange(for: CGFloat.self) { $0.contentOffset.y + $0.contentInsets.top } action: { _, y in
+                if moved != (y > 2) { withAnimation(.easeOut(duration: 0.18)) { moved = y > 2 } }
+                if past != (y > after) { withAnimation(reduceMotion ? nil : .easeOut(duration: 0.18)) { past = y > after } }
+                if left != (y > colour) { left = y > colour }
+            })
+            .navigationTitle(title)
+            .navigationBarTitleDisplayMode(.inline)
+            // Given nothing, the bar would keep the colour's own setting after the colour has gone.
+            .toolbarColorScheme(over.map { $0.dark ? .dark : .light } ?? scheme, for: .navigationBar)
+            .toolbar {
+                if shown {
+                    ToolbarItem(placement: .principal) {
+                        Text(title).font(.system(size: 18, weight: .heavy)).tracking(-0.3).lineLimit(1).foregroundStyle(ink)
+                            // The big title already says this to VoiceOver.
+                            .opacity(past ? 1 : 0).accessibilityHidden(!past)
+                    }
+                }
+            }
+            .tint(ink)
+    }
+
+    /// Nothing is laid over the page until it scrolls.
+    @ViewBuilder private func edge(_ page: some View) -> some View {
+        if #available(iOS 26.0, *) {
+            page.scrollEdgeEffectStyle(.soft, for: .top).scrollEdgeEffectHidden(!moved, for: .top)
+        } else {
+            page.toolbarBackground(moved ? .visible : .hidden, for: .navigationBar)
+        }
     }
 }
 

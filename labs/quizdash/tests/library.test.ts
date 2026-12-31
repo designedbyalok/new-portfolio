@@ -1,3 +1,4 @@
+import {showsTopic} from '../src/logo-pictures'
 import {test,expect} from 'bun:test'
 import {dayKey} from '../public/daily.js'
 import {library,validateEntry} from '../scripts/library'
@@ -15,7 +16,7 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 
 test('all metadata matches validated server packs and excludes answers',async()=>{
-  const packs=await library()
+  const packs=(await library()).filter(p=>showsTopic('web',p.id))
   expect(packs.map(p=>p.id)).toEqual(topics)
   for(const pack of packs){
     expect(info[pack.id].count).toBe(pack.questions.length)

@@ -62,3 +62,12 @@ test('every open course has a medal in both apps, and the lists match',async()=>
     expect(web!.length).toBeGreaterThan(10000); expect(Bun.hash(web!)).toBe(Bun.hash(app!))
   }
 })
+
+test('building the medal pictures keeps the rest of the awards file',async()=>{
+  const root=import.meta.dir+'/../',code=await Bun.file(root+'public/awards.js').text(),script=await Bun.file(root+'brand/awards.mjs').text()
+  const block=/^export const tiers=\[[\s\S]*?^\]\n/m
+  // The build once replaced the whole file with the tiers, and every other award went with it.
+  expect(script).toContain(String(block))
+  expect(code.match(block)?.[0].trim()).toBe('export const tiers='+(await Bun.file(root+'brand/awards.json').text()).trim())
+  expect(code.replace(block,'')).toContain('export const feats=')
+})

@@ -1,18 +1,37 @@
 import SwiftUI
 
-private let clock = Date.now
+/// One clock for the crayon worlds, so they carry on unbroken from the splash to the welcome. It can be brought gently to
+/// rest and started again: while Home is being built nothing can move, so nothing should be moving.
+@MainActor final class WorldClock {
+    static let shared = WorldClock()
+    /// How long it takes to stop, or to get going.
+    static let ease = 0.4
+    private var base = 0.0, mark = Date.now, running = true
 
-/// Moves drawings the way crayon ones do: in small jumps, twelve a second.
+    func time(_ now: Date) -> Double {
+        let s = max(0, now.timeIntervalSince(mark)), d = Self.ease
+        if running { return base + (s < d ? s * s / (2 * d) : s - d / 2) }
+        return base + (s < d ? s - s * s / (2 * d) : d / 2)
+    }
+    func run(_ on: Bool) {
+        guard on != running else { return }
+        let now = Date.now
+        (base, mark, running) = (time(now), now, on)
+    }
+}
+
+/// Moves drawings the way crayon ones do: in small jumps, twelve a second. `smooth` moves on every frame instead, for
+/// pictures that fill the screen, where the jumps look like a stutter.
 private struct Flipbook<Content: View>: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    /// One clock, so the world carries on unbroken from the splash to the welcome.
-    private let began = clock
+    var smooth = false
     @ViewBuilder let content: (Double) -> Content
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1 / 12, paused: reduceMotion)) { context in
+        TimelineView(.animation(minimumInterval: smooth ? nil : 1 / 12, paused: reduceMotion)) { context in
             // Held at a moment when everything is in its place.
-            content(reduceMotion ? 0 : (context.date.timeIntervalSince(began) * 12).rounded(.down) / 12)
+            let t = WorldClock.shared.time(context.date)
+            content(reduceMotion ? 0 : smooth ? t : (t * 12).rounded(.down) / 12)
         }
     }
 }
@@ -33,6 +52,7 @@ private func wave(_ t: Double, _ seconds: Double, _ shift: Double = 0) -> CGFloa
 /// The place the app opens on: rings of sunrise over a fairground, and the hill Dash lives behind. Drawn in crayons/scenes/start.js.
 /// `ground` is how far down the top of that hill is.
 struct DashWorld: View {
+    static let pictures = ["sky", "star", "cloud", "balloon", "rocket", "puff", "far", "wheel", "mid", "near", "left", "right", "wing"].map { "scene-start-\($0).webp" } + ["sunny.webp"]
     /// Everything is where it belongs. Before that, the sun is a point and the hills are below the screen.
     let up: Bool
     let ground: CGFloat
@@ -48,7 +68,7 @@ struct DashWorld: View {
             // Drawn for a phone 402 wide; the stage reaches 99 past each side of it.
             let k = w < 500 ? w / 402 : max(1.25, w / 600), left = w / 2 - 300 * k, up = up || reduceMotion
             let sky = max(880 * k, 2.1 * hypot(w / 2, ground - 120 * k))
-            Flipbook { t in
+            Flipbook(smooth: true) { t in
                 ZStack {
                     Piece(name: "start-sky", width: sky)
                         .rotationEffect(.degrees(t * 7))

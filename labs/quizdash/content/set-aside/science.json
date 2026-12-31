@@ -1,0 +1,4283 @@
+[
+  {
+    "kind": "choice",
+    "prompt": "What is the exact speed of light in a vacuum, in metres per second?",
+    "options": [
+      "299,792,458 m/s",
+      "50,461 m/s",
+      "308,215,043 m/s",
+      "751,665,014,151 m/s"
+    ],
+    "level": "medium",
+    "why": "repeat",
+    "note": "same as 16629"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many degrees Fahrenheit is 100 degrees Celsius?",
+    "options": [
+      "212",
+      "326",
+      "100",
+      "451"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 16059"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the molecular formula of the active component of chili peppers(Capsaicin)?",
+    "options": [
+      "C18H27NO3",
+      "C21H23NO3",
+      "C6H4Cl2",
+      "C13H25NO4"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "molecular formula of capsaicin"
+  },
+  {
+    "kind": "choice",
+    "prompt": "At what temperature does water boil?",
+    "options": [
+      "212°F",
+      "200°F",
+      "181°F",
+      "178°F"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 16059 and 16121"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the half-life of Uranium-235?",
+    "options": [
+      "703,800,000 years",
+      "4,300,400,000 years",
+      "1,260,900,000 years",
+      "Uranium-235 is a stable isotope"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact half-life figure"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which element has the highest melting point?",
+    "options": [
+      "Carbon",
+      "Tungsten",
+      "Platinum",
+      "Osmium"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "carbon sublimes at normal pressure, tungsten is the usual answer"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What element on the periodic table has 92 electrons?",
+    "options": [
+      "Uranium",
+      "Sulfur",
+      "Hydrogen",
+      "Iron"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same fact as 16215"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Folic acid is the synthetic form of which vitamin?",
+    "options": [
+      "Vitamin B",
+      "Vitamin A",
+      "Vitamin C",
+      "Vitamin D"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same fact as 16338"
+  },
+  {
+    "kind": "choice",
+    "prompt": "All of the following human genetic haplogroup names are shared between Y-chromosome and mitochondrial DNA haplogroups EXCEPT:",
+    "options": [
+      "Haplogroup U",
+      "Haplogroup L",
+      "Haplogroup T",
+      "Haplogroup J"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "haplogroup letters"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which natural disaster claimed the most lives during the second millennium?",
+    "options": [
+      "influenza",
+      "earthquakes",
+      "tsunami",
+      "plague"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "plague and famine also claimed; influenza as top killer not supported"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Most plant groups became extinct during the Permo-Triassic extinction event.",
+    "answer": false,
+    "level": "hard",
+    "why": "wrong",
+    "note": "extent of plant loss is debated"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the most common method of child birth?",
+    "options": [
+      "Vaginal",
+      "Cesarean",
+      "Water birth",
+      "In Vitro Fertilization"
+    ],
+    "level": "easy",
+    "why": "lookup",
+    "note": "too obvious, and IVF is not a birth method"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The horse of what fictional hero is called Tornado?",
+    "options": [
+      "Zorro",
+      "Don Quixote",
+      "Don Juan",
+      "dArtagnan"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "Zorro's horse, not science"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Aristotle believed these two scientific fields had nothing in common.",
+    "options": [
+      "Mathematics and physics",
+      "Zoology and human anatomy",
+      "Geometry and arithmetic",
+      "Philosophy and psychology"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "claim about Aristotle cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This country has more Internet Service Providers than any other non-English speaking country.",
+    "options": [
+      "Czech republic",
+      "Russia",
+      "Romania",
+      "Brazil"
+    ],
+    "level": "hard",
+    "why": "dated",
+    "note": "count of internet providers changes"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This is the length of the worlds longest documented hair.",
+    "options": [
+      "18.37 feet (5.6 m)",
+      "13.77 feet (4.2 m)",
+      "23.95 feet (7.3 m)",
+      "6.56 feet (2.0 m)"
+    ],
+    "level": "hard",
+    "why": "dated",
+    "note": "hair length record changes"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Arsenic poisoning mainly disrupts this system.",
+    "options": [
+      "Digestive system",
+      "Cardiovascular system",
+      "Endocrine system",
+      "Nervous system"
+    ],
+    "level": "hard",
+    "why": "two-right",
+    "note": "arsenic harms several of these systems"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The source of the Amazon, the widest river in the world, is located in this area of Peru.",
+    "options": [
+      "Calillona",
+      "Arequipa",
+      "Lima",
+      "Juliaca"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "source of the Amazon is disputed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who created the Fujita scale in the late 1960s?",
+    "options": [
+      "Theodore Fujita",
+      "Patrick Fujita",
+      "Calvin Fujita",
+      "Alvin Fujita"
+    ],
+    "level": "easy",
+    "why": "unanswerable",
+    "note": "prompt names the answer, and the scale dates from 1971"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Vitamin A helps to restore the structure of damaged hair.",
+    "answer": true,
+    "level": "medium",
+    "why": "wrong",
+    "note": "claim about vitamin A repairing hair is unsupported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What important mineral is sea lettuce especially rich in?",
+    "options": [
+      "Iron",
+      "Magnesium",
+      "Copper",
+      "Potassium"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "sea lettuce is also rich in magnesium; cannot confirm iron alone"
+  },
+  {
+    "kind": "choice",
+    "prompt": "People with this disorder have difficulty engaging in everyday human interaction.",
+    "options": [
+      "Autism",
+      "Huntingtons Disease",
+      "Cerebral Palsy",
+      "Addisons Disease"
+    ],
+    "level": "easy",
+    "why": "sensitive",
+    "note": "demeaning way to describe autistic people"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What does TIA mean in instant messaging language?",
+    "options": [
+      "thanks in advance",
+      "thats it already",
+      "tony is awesome",
+      "typist is away"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "chat abbreviation, not science"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what Asian country did one of the two main branches of alchemy originate?",
+    "options": [
+      "China",
+      "India",
+      "Saudi Arabia",
+      "Japan"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "India also had its own alchemy tradition"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The terms smiley and emoticon refer to one and the same thing.",
+    "answer": true,
+    "level": "easy",
+    "why": "wrong",
+    "note": "smiley and emoticon are not strictly the same"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The halting problem computability theory was solved in what year?",
+    "options": [
+      "It cannot be solved for all possible cases.",
+      "1937",
+      "1956",
+      "1980"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "asks for a year but the answer is not one"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In this movie Ayla, played by Daryl Hannah, teaches her new family to count all the way to ten.",
+    "options": [
+      "The Clan of the Cave Bear",
+      "Caveman and Cavewoman",
+      "Way of the Caveman",
+      "Land of the Tribe"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "a film question"
+  },
+  {
+    "kind": "choice",
+    "prompt": "During World War I approximately how many soldiers died as a result of avalanches?",
+    "options": [
+      "60,000",
+      "25,000",
+      "10,000",
+      "40,000"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "estimates vary widely"
+  },
+  {
+    "kind": "choice",
+    "prompt": "If these birds do run for shelter during rain, the weather is going to get worse.",
+    "options": [
+      "Hens",
+      "Owls",
+      "Eagles",
+      "Pigeons"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "weather folklore about hens"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Strychnine poisoning produces some of the most terrifying and painful symptoms imaginable.",
+    "answer": true,
+    "level": "easy",
+    "why": "sensitive",
+    "note": "graphic poisoning, and an opinion"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Approximately how many different chemicals does a smoker inhale with one drag on the cigarette?",
+    "options": [
+      "over 4000",
+      "about 2000",
+      "about 200",
+      "between 500 and 1000"
+    ],
+    "level": "medium",
+    "why": "dated",
+    "note": "current estimate is over 7,000"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Grasslands cover this part of land on Earth.",
+    "options": [
+      "1/5th",
+      "1/2th",
+      "1/17th",
+      "1/10th"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "estimates run from a fifth to two fifths"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these Siemens models has a built-in camera?",
+    "options": [
+      "SF65",
+      "M56",
+      "S56",
+      "CF62"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "old phone model numbers"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The first Peaceful Nuclear Explosion (PNE) blast in the US was conducted in which year?",
+    "options": [
+      "1961",
+      "1960",
+      "1959",
+      "1965"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "year is only a database value"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the United States, which of the following doctors is likely to make the most money?",
+    "options": [
+      "Radiologist",
+      "Neurologist",
+      "General Internist",
+      "Psychiatrist"
+    ],
+    "level": "medium",
+    "why": "dated",
+    "note": "pay rankings change"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This is considered the first American sitcom with a gay character.",
+    "options": [
+      "The Corner Bar",
+      "The Nancy Walker Show",
+      "Soap",
+      "Barney Miller"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "a sitcom question"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which company demonstrated the first GPRS mobile phone with video-on-demand in March of 2002?",
+    "options": [
+      "Samsung",
+      "Sony Ericsson",
+      "Motorola",
+      "Nokia"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "obscure phone demonstration"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which game show was hit by a scandal in 1958?",
+    "options": [
+      "Twenty-One",
+      "Jeopardy",
+      "The $64,000 Challenge",
+      "The $64,000 Question"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "a game show question"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the most common reason for water waste?",
+    "options": [
+      "Showers",
+      "Washing Machines",
+      "Dish Washers",
+      "Brushing your teeth"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "claim cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Between 1997 and 2006, there were how many reported deaths from lightning?",
+    "options": [
+      "437",
+      "393",
+      "750",
+      "825"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "lightning death count, no country given"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This is the biggest number of transplanted organs in a person.",
+    "options": [
+      "4",
+      "7",
+      "2",
+      "11"
+    ],
+    "level": "hard",
+    "why": "dated",
+    "note": "transplant record that can change"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the quantity of vitamin C that a healthy adult goat produces daily?",
+    "options": [
+      "13 grams or more",
+      "0,5 grams at least",
+      "3 grams at least",
+      "About 9,5 grams"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "daily vitamin C output of a goat"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many songs do 80 gigabyte iPods hold up to?",
+    "options": [
+      "20,000",
+      "45,000",
+      "28,000",
+      "34,000"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "song capacity of an old iPod"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Arthropods were the largest animals on Earth during the Silurian period (443ma-417ma).",
+    "answer": true,
+    "level": "medium",
+    "why": "wrong",
+    "note": "cannot confirm; large cephalopods lived then too"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who was the first person to study the shape of a raindrop in 1898?",
+    "options": [
+      "Philipp Lenard",
+      "Philipp Drimsev",
+      "Allton Kertsky",
+      "Raymond Hasdroff"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "search did not support Lenard or the 1898 date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This is the microscope part in which the lens is located.",
+    "options": [
+      "Ocular or eyepiece",
+      "Objectives",
+      "Body tube",
+      "Mirror"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "eyepiece and objectives both hold lenses"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The carnation is the national flower of this European country.",
+    "options": [
+      "Spain",
+      "France",
+      "Scotland",
+      "Germany"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "national symbols, not science"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these is said to be helpful in reducing swelling from bee stings?",
+    "options": [
+      "Onion",
+      "Pumpkin",
+      "Pinto beans",
+      "Parsley"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "folk remedy; parsley is also claimed"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "It is better to work out with free weights.",
+    "answer": true,
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "opinion, better than what?"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The face of the person becomes difficult to recognize 24 hours after death.",
+    "answer": true,
+    "level": "hard",
+    "why": "wrong",
+    "note": "not generally true after 24 hours"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In an average household, on a daily basis most people forget the fan or lights on?",
+    "answer": true,
+    "level": "easy",
+    "why": "unanswerable",
+    "note": "unsupported claim about most people"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When was fibromyalgia recognized as an illness by the American Medical Association?",
+    "options": [
+      "in the 1980s",
+      "in the 1990s",
+      "in the 1960s",
+      "in the 1970s"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "decade of a recognition"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Every day this number of species of plants and animals become extinct.",
+    "options": [
+      "50 - 100",
+      "140 - 200",
+      "250 - 350",
+      "10 - 20"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "daily extinction estimates vary enormously"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "People with anxiety usually know they have anxiety.",
+    "answer": false,
+    "level": "medium",
+    "why": "wrong",
+    "note": "claim cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This food is rich in omega – 3 fatty acids, magnesium and potassium.",
+    "options": [
+      "Oatmeal",
+      "Salmon",
+      "Dark Chocolate",
+      "Berries"
+    ],
+    "level": "hard",
+    "why": "two-right",
+    "note": "salmon fits better than oatmeal"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what type of tube is blood drawn for a substance abuse test?",
+    "options": [
+      "Red",
+      "Light blue",
+      "Dark Green",
+      "Small Lavender"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "tube color varies by lab"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "People with depression usually know they are depressed.",
+    "answer": true,
+    "level": "medium",
+    "why": "wrong",
+    "note": "claim cannot be supported"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The most common fossil is the tooth.",
+    "answer": true,
+    "level": "medium",
+    "why": "wrong",
+    "note": "shells and microfossils are far more common"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the metric system, what unit is used to measure temperature?",
+    "options": [
+      "degrees Kelvin",
+      "degrees Fahrenheit",
+      "degrees Centigrade(Celsius)",
+      "degrees Rankine"
+    ],
+    "level": "medium",
+    "why": "repeat",
+    "note": "same as 16073"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which type of blood cells can be stored the longest?",
+    "options": [
+      "Erythrocytes (red blood cells)",
+      "Platelets",
+      "Blood plasma",
+      "Leukocytes (white blood cells)"
+    ],
+    "level": "hard",
+    "why": "two-right",
+    "note": "frozen plasma keeps longer; depends on storage"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Niacin, also known as vitamin B3, is required for healthy hair.",
+    "answer": true,
+    "level": "medium",
+    "why": "repeat",
+    "note": "same as 16337"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which statement is untrue?",
+    "options": [
+      "When a gorilla is angry it shows its teeth.",
+      "Mosquitoes have teeth.",
+      "The Statue of Libertys teeth are 3 feet wide.",
+      "Lemon sharks grow new teeth every two weeks."
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "angry gorillas can bare their teeth"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In Africa, a certain type of chimpanzees have been observed making snowballs.",
+    "answer": true,
+    "level": "hard",
+    "why": "wrong",
+    "note": "snowball makers are Japanese macaques"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many of the basic mathematical operations are needed to have an algebra?",
+    "options": [
+      "3",
+      "2",
+      "0",
+      "4"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "unclear what is being counted"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the derivative of y in this function related to the exponential constant e: If y=e^x?",
+    "options": [
+      "e^x",
+      "e^x +x",
+      "e^pi",
+      "e"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 16396"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The state of Oregon in entirely in the Pacific time zone.",
+    "answer": false,
+    "level": "medium",
+    "why": "off-topic",
+    "note": "US state time zones"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many people die of air pollution around the world each year?",
+    "options": [
+      "3 million",
+      "500,000",
+      "50,000",
+      "1 million"
+    ],
+    "level": "hard",
+    "why": "dated",
+    "note": "estimates are now far higher"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Right-handed people live longer than left-handed people.",
+    "answer": true,
+    "level": "medium",
+    "why": "wrong",
+    "note": "claim has been discredited"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In baseball, when a quarterback throws a pass, the ball follows what type of path?",
+    "options": [
+      "Parabola",
+      "Ray",
+      "Point",
+      "Line"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "projectile parabola, as in 16432"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Approximately how much paper does the average American use in one year?",
+    "options": [
+      "580 pounds",
+      "One ton ( 2000 pounds)",
+      "3,400 pounds",
+      "1,500 pounds"
+    ],
+    "level": "hard",
+    "why": "dated",
+    "note": "paper use per person changes yearly"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these salads has the lowest amount of carbohydrates and sugar?",
+    "options": [
+      "Burger King Fire-Grilled Chicken Caesar Salad",
+      "Wendys Chicken BLT Salad",
+      "Arbys Market Fresh Santa Fe Salad",
+      "Taco Bell Fiesta Taco Salad"
+    ],
+    "level": "hard",
+    "why": "dated",
+    "note": "old fast food menu data"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The state of Tennessee, USA has 2 Time Zones.",
+    "answer": true,
+    "level": "medium",
+    "why": "off-topic",
+    "note": "US state time zones"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In Mannheim, Germany, people began recycling this.",
+    "options": [
+      "Dead pets to make fertilizer",
+      "Coffee grinds to make jewelry",
+      "Old PCs to make radar equipment for traffic control",
+      "Old swords and knives to make I-beams"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "obscure local claim, not confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who was the first person to propose the idea of a metric system?",
+    "options": [
+      "Simon Stevin",
+      "Gabriel Mouton",
+      "Napoleon",
+      "King Louis XIV"
+    ],
+    "level": "hard",
+    "why": "two-right",
+    "note": "Mouton is often credited as well"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which part of the body is decomposed last, but before the bones?",
+    "options": [
+      "Hair",
+      "Cartilages",
+      "Nails",
+      "Gall Bladder"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "hair and nails both last"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What do we call cells with a nucleus?",
+    "options": [
+      "Eukaryotic",
+      "Mitochondrial",
+      "Golgi",
+      "Prokaryotic"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same fact as 16206"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How long does it take light to travel from the Sun to the Earth?",
+    "options": [
+      "About 8 minutes",
+      "Less than 1 minute",
+      "Just over 34 minutes",
+      "It arrives instantaneously"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 16271"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Where is Egg Island located?",
+    "options": [
+      "Bahamas",
+      "Australia",
+      "Hawaii",
+      "Mexico"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "geography"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In which time zone would you find the state of West Virginia?",
+    "options": [
+      "Eastern",
+      "Central",
+      "Pacific",
+      "Mountain"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "US state time zones"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which line contains only names of people who have or had AIDS?",
+    "options": [
+      "Magic Johnson, Isaac Asimov",
+      "Jim Morrison, Bob Marley",
+      "Tony Richardson, Kurt Cobain",
+      "Freddie Mercury, Jimi Hendrix"
+    ],
+    "level": "medium",
+    "why": "sensitive",
+    "note": "real people's illnesses"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Laws of physics are properties, common to all material systems.",
+    "answer": true,
+    "level": "easy",
+    "why": "unanswerable",
+    "note": "vague definition, not clearly true"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who is the author of the 1988 book 'The Alchemist'?",
+    "options": [
+      "Paulo Coehlo",
+      "J. K. Rowling",
+      "Umberto Eco",
+      "Terry Pratchett"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "literature"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When first announced, the RS MultiMediaCard (RS-MMC) was available in what maximum density?",
+    "options": [
+      "64mb",
+      "32mb",
+      "128mb",
+      "256mb"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "memory card launch capacity"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The first human to have an inch long tooth was a fourth grade student in Ontario, Canada.",
+    "answer": true,
+    "level": "hard",
+    "why": "wrong",
+    "note": "cannot support \"first human\" claim"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who distributed the first red ribbon as an anti-AIDS symbol?",
+    "options": [
+      "Paul Jabara",
+      "Freddie Mercury",
+      "Diana, Princess of Wales",
+      "Elton John"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "ribbon came from the Visual AIDS artists' group"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the name of the first in-flight magazine for commercial flights?",
+    "options": [
+      "Clipper",
+      "Air News",
+      "Pan American News",
+      "Traveller"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "first in-flight magazine is disputed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Nag is slang for what animal?",
+    "options": [
+      "Horse",
+      "Snake",
+      "Newt",
+      "Pony"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "slang"
+  },
+  {
+    "kind": "choice",
+    "prompt": "These compounds are emitted by plants and form gasses, which can be smelled.",
+    "options": [
+      "Aromatics",
+      "Vapors",
+      "Odors",
+      "Oils"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "vapors and odors fit too"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Schiphol Airport is the main airport of this city.",
+    "options": [
+      "Amsterdam",
+      "Brussels",
+      "Berlin",
+      "Vienna"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "airports"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In the US, all Medicare Part B participants pay a monthly premium for the service.",
+    "answer": true,
+    "level": "medium",
+    "why": "off-topic",
+    "note": "US health insurance rules"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This is how long it took the Internet to attract 50 million users.",
+    "options": [
+      "4 years",
+      "20 years",
+      "10 years",
+      "5 years"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "much repeated but unsupported statistic"
+  },
+  {
+    "kind": "choice",
+    "prompt": "You should dilute this amount of essential oil into 100ml (3.25 fl oz.) of base oil.",
+    "options": [
+      "20 - 60 drops",
+      "100 - 150 drops",
+      "50 - 70 drops",
+      "30 - 80 drops"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "overlapping dilution ranges"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What actress starred in the 1996 disaster movie Twister?",
+    "options": [
+      "Helen Hunt",
+      "Meg Ryan",
+      "Jodie Foster",
+      "Michelle Pfeiffer"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "film casting"
+  },
+  {
+    "kind": "choice",
+    "prompt": "There are different types of massage. Approximately how many?",
+    "options": [
+      "More than 150",
+      "More than 50",
+      "More than 20",
+      "More than 300"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "no agreed count of massage types"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This device is pretty useful if you have to walk a mile in the dark.",
+    "options": [
+      "Mobile LED Light",
+      "Bluetooth Car Handset",
+      "Mobile UV Money Detector",
+      "Lithium Battery"
+    ],
+    "level": "easy",
+    "why": "unanswerable",
+    "note": "trivial, no real fact asked"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What does long in the tooth mean?",
+    "options": [
+      "Old",
+      "Tedious",
+      "Wise",
+      "Boring"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "idiom"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In this fine movie Dustin Hoffman plays a mathematician who gets tired of being picked on.",
+    "options": [
+      "Straw Dogs",
+      "Sunday Father",
+      "The Point",
+      "Sphere"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "film"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "There are 12 astronomical constellations.",
+    "answer": false,
+    "level": "easy",
+    "why": "repeat",
+    "note": "number of constellations, see 16752"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What unit is used in the metric system for measuring time?",
+    "options": [
+      "the second",
+      "the Ohm",
+      "the grad",
+      "the cell phone"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 16102"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The carbonyl chemical group in substances evokes the sensation of what taste?",
+    "options": [
+      "Sweet",
+      "Sour",
+      "Chilly",
+      "Bitter"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "carbonyl group does not reliably taste sweet"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the B vitamins is also known as folic acid?",
+    "options": [
+      "Vitamin B9",
+      "Vitamin B1",
+      "Vitamin B12",
+      "Vitamin B5"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 16338"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Only three groups of land creatures get cavities - humans, pets kept by humans, and this group.",
+    "options": [
+      "Bears",
+      "Rodents",
+      "Tigers",
+      "Armadillos"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "other wild animals get cavities too"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these species has the most complex color vision known?",
+    "options": [
+      "The Mantis shrimp",
+      "The Tarantula",
+      "The Bengal tiger",
+      "The Great white shark"
+    ],
+    "level": "medium",
+    "why": "repeat",
+    "note": "same as 16504"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which sitcom aired on ABC from 1952 to 1966 after a ten-year run on radio?",
+    "options": [
+      "Ozzie and Harriet",
+      "Friends",
+      "The Simpsons",
+      "Frasier"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "sitcom"
+  },
+  {
+    "kind": "choice",
+    "prompt": "During what period does your sleep become almost impossible and interrupted.",
+    "options": [
+      "The third trimester",
+      "The second trimester",
+      "The first month of the pregnancy",
+      "The first trimester"
+    ],
+    "level": "easy",
+    "why": "unanswerable",
+    "note": "overstated claim, varies by person"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Choose the correct ordering of these medical jobs abbreviations, in increasing order of salary.",
+    "options": [
+      "MA, LPN, RN, PA, MD",
+      "MA, LPN, PA, RN, MD",
+      "MA, PA, LPN, RN, MD",
+      "LPN, MD, PA, MA, RN"
+    ],
+    "level": "medium",
+    "why": "dated",
+    "note": "salary ranking varies and changes"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Why was the letter e\" chosen to denote the important mathematical constant e?",
+    "options": [
+      "It stands for exponential.",
+      "It was arbitrarily chosen by Latin scholars.",
+      "Its the first letter of a mathematicians name.",
+      "The first 4 letters of the alphabet were already taken."
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "Euler's reason for choosing e is unknown"
+  },
+  {
+    "kind": "choice",
+    "prompt": "By 2004, how many people had been outside Earths atmosphere?",
+    "options": [
+      "About 400",
+      "About 100",
+      "About 200",
+      "About 300"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "running total at an old date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What was the most important occupation to Socrates according to Xenophons 'Symposium'?",
+    "options": [
+      "Discussing philosophy",
+      "Creating beauty",
+      "Studying sciences",
+      "Teaching children"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "philosophy, and the answer is doubtful"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these television networks came first?",
+    "options": [
+      "NBC",
+      "CBS",
+      "ABC",
+      "Fox"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "TV networks"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Leg extensions are safer for your knees than squats.",
+    "answer": false,
+    "level": "medium",
+    "why": "wrong",
+    "note": "disputed exercise advice"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The lightest baby weighed this much.",
+    "options": [
+      "9.87 ounce (280 g)",
+      "17.63 ounce (500 g)",
+      "0.70 ounce (20 g)",
+      "3.88 ounce (110 g)"
+    ],
+    "level": "medium",
+    "why": "dated",
+    "note": "record has since been broken"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What are the little green boards in the computer called?",
+    "options": [
+      "daughter cards",
+      "son boards",
+      "father cards",
+      "motherboards"
+    ],
+    "level": "hard",
+    "why": "two-right",
+    "note": "motherboards are green boards too"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year marked the first broadcast of a baseball game?",
+    "options": [
+      "1939",
+      "1949",
+      "1946",
+      "1929"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "baseball; radio broadcast was earlier"
+  },
+  {
+    "kind": "choice",
+    "prompt": "At what stage of the development of the fetus do eyelashes form?",
+    "options": [
+      "Between the 7th and 8th week",
+      "Around the 26th week",
+      "Between the 13th and 14th week",
+      "Around the 20th week"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "fetal timing, sources differ"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following happens three days after the moment of death?",
+    "options": [
+      "The body starts to swell",
+      "The body starts to shrink",
+      "The body starts to emit smell",
+      "The nails are so loose that they can be pulled off"
+    ],
+    "level": "hard",
+    "why": "two-right",
+    "note": "several of these happen by then"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When did the first grasses evolve?",
+    "options": [
+      "55 million years ago",
+      "35 million years ago",
+      "65 million years ago",
+      "200 million years ago"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "older grass fossils are now known"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who is regarded as the Father of Mathematics?",
+    "options": [
+      "Archimedes",
+      "Euclid",
+      "Ernest Rutherford",
+      "Rene Descartes"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "title given to several people"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When was the United Nations founded?",
+    "options": [
+      "1945",
+      "1947",
+      "1948",
+      "1946"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "United Nations history"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Women blink more often than men.",
+    "answer": true,
+    "level": "medium",
+    "why": "wrong",
+    "note": "studies disagree"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what type of written form did Aristotle prefer to express and defend his doctrines?",
+    "options": [
+      "Dialogue",
+      "Fable",
+      "Poetry",
+      "Monologue"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "surviving works are treatises; dialogue is Plato"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following has the most fat?",
+    "options": [
+      "American Blue Cheese",
+      "Cottage Cheese",
+      "Feta",
+      "Parmesan"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "blue cheese and Parmesan are too close"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which nation issued the first metric currency - a unit that was divided in 100 parts?",
+    "options": [
+      "The USA",
+      "Italy",
+      "France",
+      "Spain"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "Russia had a decimal ruble earlier"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The best diet is a permanent lifestyle change.",
+    "answer": true,
+    "level": "easy",
+    "why": "unanswerable",
+    "note": "an opinion, not a fact"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In chat jargon, the emoticon [8-] refers to this person.",
+    "options": [
+      "Frankenstein",
+      "Elvis",
+      "Ronald Regan",
+      "The Pope"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "obscure emoticon"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the main cause for most pandemics in history?",
+    "options": [
+      "The domestication of animals",
+      "Human negligence",
+      "Genetic experiments",
+      "The bad hygiene of the people"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "claim too broad to support"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What Greek mythological figure flew too close to the sun with his wings made of wax?",
+    "options": [
+      "Icarus",
+      "Pasiphae",
+      "Ariadne",
+      "Daedalus"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "mythology"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In which time zone(s) would you find the state of Florida?",
+    "options": [
+      "Eastern and Central",
+      "Central",
+      "Central and Mountain",
+      "Eastern"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "US geography"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which great 20th century mathematician died because he refused to eat?",
+    "options": [
+      "Kurt Godel",
+      "Robert Schatten",
+      "Paul Erdos",
+      "Paul Wittenberg"
+    ],
+    "level": "medium",
+    "why": "sensitive",
+    "note": "death by self-starvation"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The greatest age to which any man has ever lived is this.",
+    "options": [
+      "120 years",
+      "134 years",
+      "162 years",
+      "104 years"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "the 120-year claim was discredited"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Socrates believed that wrongdoing stems only from this phenomenon.",
+    "options": [
+      "Ignorance",
+      "Egoism",
+      "Frustration",
+      "Hopelessness"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "philosophy"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What continent has the highest human population density on Earth as estimated in 2007?",
+    "options": [
+      "Asia",
+      "Europe",
+      "North America",
+      "South America"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "population geography"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Women become overweight easier than men.",
+    "answer": true,
+    "level": "medium",
+    "why": "wrong",
+    "note": "unsupported generalisation"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The 2005 movie Water centered on people from this country.",
+    "options": [
+      "India",
+      "Morocco",
+      "China",
+      "Chad"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "a film"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The oldest male stripper was that old when the record was documented.",
+    "options": [
+      "65",
+      "78",
+      "101",
+      "54"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "stripper record"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "While considered to be part of the Midwest, Ohio is actually in the Eastern time zone.",
+    "answer": true,
+    "level": "easy",
+    "why": "off-topic",
+    "note": "US geography"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What does the term a positive review of systems refer to?",
+    "options": [
+      "To every symptom question, the patient says yes",
+      "The patient reviews his symptoms well",
+      "A favorable review of systems",
+      "To every symptom question, the patient says no"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "positive need not mean yes to everything"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What computational device was designed by Charles Babbage?",
+    "options": [
+      "Difference Engine",
+      "Abacus",
+      "Pascaline",
+      "Holleriths Punch Card"
+    ],
+    "level": "medium",
+    "why": "repeat",
+    "note": "Same fact as 17467 (Babbage and the Difference Engine)."
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the name of the chemical compound that stands behind vitamin C?",
+    "options": [
+      "L-ascorbic acid",
+      "L-carnitine",
+      "Citric acid",
+      "Acetylsalicylic acid"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 16962"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In the US, all Medicare Part A participants pay a premium for the service.",
+    "answer": false,
+    "level": "medium",
+    "why": "off-topic",
+    "note": "US health insurance rules"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The skin goes purple and waxy about one hour from time of death.",
+    "answer": false,
+    "level": "medium",
+    "why": "wrong",
+    "note": "timing and colour vary; not clearly false"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what century was the first form of the lighter created?",
+    "options": [
+      "16th century",
+      "2nd century",
+      "6th century",
+      "10th century"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "first true lighter is usually dated to 1823"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Lentils and beans are rich in fiber, omega-3 acids and calcium.",
+    "answer": true,
+    "level": "hard",
+    "why": "wrong",
+    "note": "lentils and most beans are low in omega-3"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the symbol for Helium?",
+    "options": [
+      "He",
+      "Hi",
+      "Hl",
+      "H"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "also in elements"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Bathing in what type of water is proven to battle depression and enhance the mood?",
+    "options": [
+      "Cold water",
+      "Hot water",
+      "Mineral water",
+      "Water with temperature close to that of the human body"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "not proven"
+  },
+  {
+    "kind": "choice",
+    "prompt": "According to the Bible, Eve was made out of which of Adams bones?",
+    "options": [
+      "Rib",
+      "Tibia",
+      "Rhombus",
+      "Clavicle"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "Bible"
+  },
+  {
+    "kind": "choice",
+    "prompt": "An overdose of what vitamin can cause diarrhea, nausea and heartburn?",
+    "options": [
+      "Vitamin B5",
+      "Vitamin A",
+      "Vitamin K",
+      "Vitamin C"
+    ],
+    "level": "hard",
+    "why": "two-right",
+    "note": "vitamin C and others do this too"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What conic section is used to describe electromagnetic waves?",
+    "options": [
+      "Parabolas",
+      "Points",
+      "Lines",
+      "Ellipses"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "waves are sinusoidal, not parabolas"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Archaeological findings suggest that true glass was first invented in this country.",
+    "options": [
+      "Egypt",
+      "Japan",
+      "China",
+      "India"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "Mesopotamia is as likely"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the US, Medicare Part B is primarily coverage for which of the following?",
+    "options": [
+      "Non-hospital services",
+      "Hospital admissions",
+      "Medications",
+      "Dialysis"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "US health insurance rules"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these architectural styles is the earliest?",
+    "options": [
+      "Greek",
+      "Gothic",
+      "Renaissance",
+      "Roman"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "architecture"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "During WWII, Einstein was paid $25 per day for his consultation on the Manhattan Project.",
+    "answer": true,
+    "level": "hard",
+    "why": "wrong",
+    "note": "the $25 a day was from the US Navy"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In 1981 people with AIDS were diagnosed with the term GRID. What did GRID mean?",
+    "options": [
+      "Gay-Related Immune Deficiency",
+      "Great Risk of Immune Disease",
+      "Grave Risk of Immune Deficiency",
+      "Grievous Ravishing Immune Disease"
+    ],
+    "level": "medium",
+    "why": "sensitive",
+    "note": "stigmatizing old name"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The Centers for Medicare and Medicaid Services (CMS) used to be known as what?",
+    "options": [
+      "The Health Care Financing Administration (HCFA)",
+      "Medicare",
+      "The Centers for Disease Control (CDC)",
+      "The Department of Health and Human Services (DHHS)"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "US government agency names"
+  },
+  {
+    "kind": "choice",
+    "prompt": "People use a kind of microbe to make this.",
+    "options": [
+      "Bread",
+      "Mineral water",
+      "Orange juice",
+      "Plastics"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "Same as 17244: bread is made with a microbe/fungus (yeast)."
+  },
+  {
+    "kind": "choice",
+    "prompt": "Vincent Price portrayed Egghead in what popular 1960s television series?",
+    "options": [
+      "Batman",
+      "Get Smart",
+      "Superman",
+      "Gilligans Island"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "TV"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these is a major problem concerning nutrition value of food, served at restaurants?",
+    "options": [
+      "Oversized meals",
+      "Foods lacking whole grains and fibers",
+      "Excess protein contents",
+      "Excess sodium contents"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "several are real problems"
+  },
+  {
+    "kind": "choice",
+    "prompt": "At what time in a womans life is she most likely to gain the most weight?",
+    "options": [
+      "During pregnancy",
+      "After the age of 60",
+      "Before her menstruation",
+      "During menopause"
+    ],
+    "level": "easy",
+    "why": "unanswerable",
+    "note": "vague"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Consider all animals that ever lived. Which animal had the longest teeth?",
+    "options": [
+      "The straight-tusked elephant",
+      "The Malaysian elephant.",
+      "The mammoth",
+      "The Asian elephant"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "a mastodon had longer tusks"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these meals would be most suitable for a low carb diet?",
+    "options": [
+      "An apple with cottage cheese",
+      "Soya sauce",
+      "A ham sandwich",
+      "Meat and potatoes"
+    ],
+    "level": "easy",
+    "why": "unanswerable",
+    "note": "unclear meals, no clear best"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The fact that stretching prevents injuries is a myth.",
+    "answer": true,
+    "level": "medium",
+    "why": "wrong",
+    "note": "evidence is mixed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What process does the edible seaweed called Wakame accelerate according to studies?",
+    "options": [
+      "Burning of fat",
+      "Healing of wounds",
+      "Cell growth",
+      "Delivery of the baby"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "weak evidence, mostly in animals"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The water bottle is the most popular type of drink container found in garbage cans.",
+    "answer": false,
+    "level": "medium",
+    "why": "dated",
+    "note": "unsupported and changes"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The traditional Japanese dish, sushi, is always made with raw fish.",
+    "answer": false,
+    "level": "easy",
+    "why": "off-topic",
+    "note": "food"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the symbol for Magnesium?",
+    "options": [
+      "Mg",
+      "M",
+      "Mn",
+      "Ma"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "also in elements"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Vitamin B10 helps to prevents early graying of the hair.",
+    "answer": true,
+    "level": "hard",
+    "why": "wrong",
+    "note": "not established"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following was the first womens advocacy show?",
+    "options": [
+      "Leave It To The Girls",
+      "The Ladies Hour",
+      "The Ladies Home Journal Hour",
+      "Girl Talk"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "TV history"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This is the largest island on Earth and one third of it is a national park.",
+    "options": [
+      "Greenland",
+      "Madagaskar",
+      "Australia",
+      "Alaska"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "the park covers well over a third"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "May 13th is the National Fibromyalgia Associations Fibromyalgia Awareness Day.",
+    "answer": false,
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What does being obese in some countries with food shortages symbolizes?",
+    "options": [
+      "Wealth",
+      "Wisdom",
+      "Divinity",
+      "Well-being"
+    ],
+    "level": "easy",
+    "why": "sensitive",
+    "note": "generalises about body weight"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Thomas Jefferson was a leading opponent of the metric system.",
+    "answer": false,
+    "level": "medium",
+    "why": "wrong",
+    "note": "Jefferson's views were mixed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This mathematician was the first to develop an algebraic method of solving any cubic equation.",
+    "options": [
+      "Nicolai Fontana Tartaglia",
+      "Evariste Galois",
+      "Girolamo Cardano",
+      "Carl Friedrich Gauss"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "del Ferro and Cardano also have claims"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the ideal body weight for a six-foot-tall man with average bone structure?",
+    "options": [
+      "178 pounds",
+      "220 pounds",
+      "200 pounds",
+      "195 pounds"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "no single ideal weight"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The first scheduled TV broadcasts, which began in 1928, originated in which US state?",
+    "options": [
+      "New Jersey",
+      "California",
+      "New York",
+      "Massachusetts"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "New York and Maryland have stronger claims"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of Santa Klaus reindeers' name means lightning?",
+    "options": [
+      "Blitzen",
+      "Dasher",
+      "Prancer",
+      "Donner"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "Christmas"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Kansas is entirely in the Central time zone.",
+    "answer": false,
+    "level": "medium",
+    "why": "off-topic",
+    "note": "US geography"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who was the teacher of Plato?",
+    "options": [
+      "Socrates",
+      "Thales",
+      "Aristotle",
+      "Archimedes"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "philosophy"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Pollution has damaged this great Chinese ancient attraction and it continues to disintegrate.",
+    "options": [
+      "The Terracotta Warriors",
+      "The Forbidden City",
+      "Tiananmen Square",
+      "The Great Wall"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "the Great Wall and others fit too"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Dark chocolate reduces blood pressure while enhancing circulation.",
+    "answer": true,
+    "level": "easy",
+    "why": "wrong",
+    "note": "effect is small and disputed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who was the first actor to attain the rank of Brigadier General in the US Air Force?",
+    "options": [
+      "James Stewart",
+      "William Bendix",
+      "Kirk Douglas",
+      "Clark Gable"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "actor"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Depression can cause brain damage.",
+    "answer": true,
+    "level": "medium",
+    "why": "wrong",
+    "note": "not settled, and sensitive"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Normal blood pressure levels are higher for older patients.",
+    "answer": false,
+    "level": "medium",
+    "why": "wrong",
+    "note": "guidance has varied"
+  },
+  {
+    "kind": "choice",
+    "prompt": "It has been proved that drinking only bottled water can have this effect on your health.",
+    "options": [
+      "Increase in dental problems",
+      "Increase in body fat",
+      "Increase in weight",
+      "Increase in heart disease"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "not proven"
+  },
+  {
+    "kind": "choice",
+    "prompt": "You should expect this, if fish jump out of the water while the weather is nice.",
+    "options": [
+      "Rain",
+      "Rainbows",
+      "Extreme heat",
+      "Lightning storm"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "folklore"
+  },
+  {
+    "kind": "choice",
+    "prompt": "About how many lightning bolts strike the Earth each second?",
+    "options": [
+      "100",
+      "1,500",
+      "1,000",
+      "3,000"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "sources range from about 40 to 100"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what year did an airplane first hit 200 miles per hour?",
+    "options": [
+      "1922",
+      "1944",
+      "1955",
+      "1933"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "200 mph was passed in 1921"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In which movie does Bud Abbott \"prove to Lou Costello that 13 x 7 = 28?",
+    "options": [
+      "In the Navy",
+      "Splinters in the Navy",
+      "Youre in the Navy",
+      "Francis in the Navy"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "film"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which airlines introduced the frequent flyer program?",
+    "options": [
+      "American Airlines",
+      "KLM",
+      "Delta Airlines",
+      "Pan American Airlines"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "airline marketing"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which was the first soap opera broadcast on an American television network?",
+    "options": [
+      "Faraway Hill",
+      "Halls of Ivy",
+      "Love of Life",
+      "Love of Ivy"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "TV"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The human brain has approximately 14 billion cells.",
+    "answer": true,
+    "level": "hard",
+    "why": "wrong",
+    "note": "about 86 billion neurons alone"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following meals is the best source of fibers?",
+    "options": [
+      "Arbys Market Fresh Ultimate BLT Wrap",
+      "Subway Chicken Bacon Ranch Wrap (with cheese)",
+      "Wendys Crispy Chicken Nuggets (5 pieces)",
+      "Taco Bell Fiesta Taco Salad"
+    ],
+    "level": "hard",
+    "why": "dated",
+    "note": "old fast food menus"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What was the occupation of TV personality Harry Volkman?",
+    "options": [
+      "TV weatherman",
+      "TV variety show host",
+      "TV news caster",
+      "TV game show host"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "local TV personality"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Immanuel Kant criticized Emanuel Swedenborg and termed him a \"spook hunter\".",
+    "answer": true,
+    "level": "hard",
+    "why": "off-topic",
+    "note": "philosophy"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the largest number mentioned in the Bible?",
+    "options": [
+      "1,000,000",
+      "30,000",
+      "400,000",
+      "100,000"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "Bible"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these products takes more than 30 years to biodegrade?",
+    "options": [
+      "Nylon fabric",
+      "Cigarette filters",
+      "Leather shoes",
+      "Paper"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "leather shoes can also take over 30 years"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Neanderthals are the ancestors of modern-day humans.",
+    "answer": false,
+    "level": "medium",
+    "why": "wrong",
+    "note": "many people have some Neanderthal ancestry"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Until what century was alchemy considered a serious science in Europe?",
+    "options": [
+      "16th century",
+      "14th century",
+      "13th century",
+      "18th century"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "taken seriously into the 17th and 18th centuries"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The eyes of males are bigger than those of females.",
+    "answer": true,
+    "level": "hard",
+    "why": "wrong",
+    "note": "tiny, disputed difference"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "It is certainly feasible to practice medicine without ever prescribing opiate medications.",
+    "answer": false,
+    "level": "medium",
+    "why": "wrong",
+    "note": "many doctors never prescribe them"
+  },
+  {
+    "kind": "choice",
+    "prompt": "According to Socrates, people should worry most about which of the following?",
+    "options": [
+      "Their souls",
+      "Their future",
+      "Nothing at all",
+      "Their health"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "philosophy"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In which time zone(s) is Lake Ontario located?",
+    "options": [
+      "Eastern",
+      "Central",
+      "Central and Mountain",
+      "Eastern and Central"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "geography"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the known top speed that a snow avalanche can reach?",
+    "options": [
+      "60 mph (95 km/h)",
+      "85 mph (135 km/h)",
+      "45 mph (72 km/h)",
+      "30 mph (48 km/h)"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "avalanches can go far faster"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This is the length of the longest fingernails.",
+    "options": [
+      "24.60 feet (7.5 m)",
+      "14.10 feet (4.3 m)",
+      "10.49 feet (3.2 m)",
+      "27.23 feet (8.3 m)"
+    ],
+    "level": "hard",
+    "why": "dated",
+    "note": "a record that changes"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Plaque and bacteria begin to accumulate approximately this long after eating.",
+    "options": [
+      "20 minutes",
+      "30 minutes",
+      "5 minutes",
+      "60 minutes"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "no fixed time can be supported"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "A teenage girl who is very thin and obsesses about losing weight may have an eating disorder.",
+    "answer": true,
+    "level": "easy",
+    "why": "sensitive",
+    "note": "eating disorders"
+  },
+  {
+    "kind": "choice",
+    "prompt": "You will need this type for memory card, if you want to expand yout Nokia 7710.",
+    "options": [
+      "MMC Card",
+      "XD Memory Card",
+      "SD Memory Card",
+      "Compact Flash Card"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "old phone specification"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Most of the land area of Tennessee is in the Eastern time zone.",
+    "answer": false,
+    "level": "medium",
+    "why": "off-topic",
+    "note": "US geography"
+  },
+  {
+    "kind": "choice",
+    "prompt": "If a woman has these pains, they almost always disappear when she becomes pregnant.",
+    "options": [
+      "Arthritic pains",
+      "Stomach aches",
+      "Neural pains",
+      "Migraine pains"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "often improve, not almost always vanish"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This is a delicacy made from certain species of fish eggs, most notably the sturgeon.",
+    "options": [
+      "Caviar",
+      "Blintz",
+      "Coffee",
+      "Baklava"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "food"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "A US citizen can qualify for both Medicare and Medicaid at the same time.",
+    "answer": true,
+    "level": "medium",
+    "why": "off-topic",
+    "note": "US health insurance rules"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What part of a ducks body is recommended for treating coughs in traditional Chinese medicine?",
+    "options": [
+      "Gizzard",
+      "Eyes",
+      "Bill",
+      "Liver"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The longest coma lasted approximately this long.",
+    "options": [
+      "37 years",
+      "2 years",
+      "11 months",
+      "24 years"
+    ],
+    "level": "hard",
+    "why": "dated",
+    "note": "a record that has since been passed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Approximately what percentage of Americas waste is paper?",
+    "options": [
+      "39 %",
+      "14 %",
+      "8 %",
+      "24 %"
+    ],
+    "level": "hard",
+    "why": "dated",
+    "note": "the share changes"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year was the Pascaline invented?",
+    "options": [
+      "1645",
+      "1601",
+      "1636",
+      "1886"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "dates from 1642 to 1645 are given"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the symbol for Neon?",
+    "options": [
+      "Ne",
+      "No",
+      "Nn",
+      "N"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "also in elements"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What was the name of the first geometry textbook which was written by the ancient Greek Euclid?",
+    "options": [
+      "The Elements",
+      "The Stoia",
+      "The Principia",
+      "The Academy"
+    ],
+    "level": "medium",
+    "why": "repeat",
+    "note": "Same fact as 17141 (Euclid wrote Elements)."
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the most common reason for getting a massage?",
+    "options": [
+      "Relaxation",
+      "Joint pain",
+      "Healing",
+      "Back pain"
+    ],
+    "level": "easy",
+    "why": "unanswerable",
+    "note": "unsupported survey claim, several options plausible"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many types of blood vessels are there?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "usually counted as three or five types, not four"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Listening to what type of music is recommended for people who suffer from mood disorders?",
+    "options": [
+      "Soft music",
+      "Loud music",
+      "Jazz",
+      "Rock and roll"
+    ],
+    "level": "easy",
+    "why": "unanswerable",
+    "note": "vague advice, no firm answer"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What are the odds that you will be killed by lightning in the USA?",
+    "options": [
+      "2,320,000 to 1",
+      "360,200,000 to1",
+      "23,200,000 to 1",
+      "506,000 to 1"
+    ],
+    "level": "hard",
+    "why": "dated",
+    "note": "odds change and figures vary by source"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these is an efficient way to save trees?",
+    "options": [
+      "Using less electricity",
+      "Using the washing machine",
+      "Using less water",
+      "Killing animals instead"
+    ],
+    "level": "easy",
+    "why": "unanswerable",
+    "note": "vague, no clear link to saving trees"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Saturns magnetic field is stronger than Earths.",
+    "answer": false,
+    "level": "medium",
+    "why": "two-right",
+    "note": "stronger overall, slightly weaker at the surface"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Fibromyalgia is a disorder of the central nervous system.",
+    "answer": true,
+    "level": "medium",
+    "why": "wrong",
+    "note": "classification is disputed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the average number of sweat glands in the skin per square inch (6.5cm²)?",
+    "options": [
+      "650",
+      "1100",
+      "3000",
+      "125"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "figure varies by source and body part"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these thermal emissions of light is the rarest in nature?",
+    "options": [
+      "Blue thermal emission",
+      "They are all equally frequent",
+      "Red thermal emission",
+      "White thermal emission"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "unclear and unsupported claim"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Of all the microbes on Earth, only about this many have been identified.",
+    "options": [
+      "5 %",
+      "1 %",
+      "2 %",
+      "10 %"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "estimates vary hugely, 5% not supported"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Men are considered to be dwarfs in stature if their height is below 130 cm.",
+    "answer": true,
+    "level": "medium",
+    "why": "sensitive",
+    "note": "about people's bodies, cut-off varies"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who was the first US President to address the nation on TV?",
+    "options": [
+      "Truman",
+      "Hoover",
+      "Eisenhower",
+      "FDR"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "presidential history, and FDR appeared on TV first"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In mathematics, what type of conic section would this equation show: x^2+y^2=9?",
+    "options": [
+      "Circle",
+      "Secant",
+      "Line",
+      "Ray"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same fact as 16467"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what century did the great Greek philosopher Socrates live?",
+    "options": [
+      "5th century BC",
+      "10th century BC",
+      "2nd century BC",
+      "8th century BC"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "ancient philosophy"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This country is the worlds largest exporter of corals.",
+    "options": [
+      "Indonesia",
+      "India",
+      "Australia",
+      "Thailand"
+    ],
+    "level": "medium",
+    "why": "dated",
+    "note": "export rankings and rules change"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Change the Roman numeral XL to a Hindu-Arabic numeral.",
+    "options": [
+      "40",
+      "70",
+      "50",
+      "60"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same fact as 19071"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the name of the Japanese dried seaweed sheets used in the preparation of sushi?",
+    "options": [
+      "Nori",
+      "Onigiri",
+      "Sashimi",
+      "Yakisoba"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "sushi cooking"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The Leibniz Calculator was invented in 1692.",
+    "answer": true,
+    "level": "hard",
+    "why": "wrong",
+    "note": "designed and built between the 1670s and 1694"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Warm weather brings high pressure systems.",
+    "answer": false,
+    "level": "medium",
+    "why": "wrong",
+    "note": "too vague to be plainly false"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This celebrity had a twin brother who died at birth.",
+    "options": [
+      "Elvis Presley",
+      "Madonna",
+      "Michael Jackson",
+      "Elton John"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "celebrity trivia"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Using the apothecary system, how many grains are in 4 drams?",
+    "options": [
+      "240",
+      "200",
+      "180",
+      "220"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "obsolete unit conversion"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the best location to exercise in order to fight depression according to studies?",
+    "options": [
+      "Outdoors",
+      "In a gym",
+      "In the bathroom",
+      "In your home"
+    ],
+    "level": "easy",
+    "why": "unanswerable",
+    "note": "unsupported \"according to studies\" claim"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Mercurys maximum elongation is 32.2 degrees.",
+    "answer": false,
+    "level": "hard",
+    "why": "lookup",
+    "note": "a bare figure to look up"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the most abundant element in Mercurys atmosphere?",
+    "options": [
+      "Oxygen",
+      "Nitrogen",
+      "Helium",
+      "Boron"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "The 42% oxygen figure is a Mariner 10 upper limit; MESSENGER saw no oxygen, and helium, a listed option, has a higher column abundance in some tables."
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the national flower of Wales?",
+    "options": [
+      "Daffodil",
+      "Daisy",
+      "Rose",
+      "Posy"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "national symbols"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The average size of a normal human eye is commonly compared to the size of this object.",
+    "options": [
+      "Golf ball",
+      "Apricot",
+      "Walnut",
+      "Cherry tomato"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "an eye is about 24 mm wide, a golf ball about 43 mm"
+  },
+  {
+    "kind": "choice",
+    "prompt": "If a person bought a 5.05 acre tract, how many square feet would be in the 5.05 acre tract?",
+    "options": [
+      "219,978",
+      "217,800",
+      "217,500",
+      "219,675"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "tedious unit arithmetic"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following comedies has been on TV the most number of years?",
+    "options": [
+      "The Simpsons",
+      "Seinfeld",
+      "Ozzie and Harriet",
+      "M*A*S*H"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "television trivia"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Announced in 2002, model 6370 was what manufacturers first CDMA2000 1X handset?",
+    "options": [
+      "Nokia",
+      "Siemens",
+      "Sony Ericsson",
+      "Motorola"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "obscure handset model number"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Bases corrode metal.",
+    "answer": false,
+    "level": "medium",
+    "why": "wrong",
+    "note": "strong bases do corrode aluminum and zinc"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which time zone encompasses the least number of the continuous 48 United States?",
+    "options": [
+      "Pacific",
+      "Eastern",
+      "Central",
+      "Mountain"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "US geography"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Doctors dont believe that growing causes pain, so growing pains do not exist.",
+    "answer": true,
+    "level": "medium",
+    "why": "wrong",
+    "note": "growing pains are a recognized condition"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Of these roof types, which one is least likely to have gables?",
+    "options": [
+      "Hipped Roof",
+      "Pitched Roof",
+      "Gambrel Roof",
+      "Cat Slide Roof"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "house roof styles"
+  },
+  {
+    "kind": "choice",
+    "prompt": "One of these things will not help you to get in touch with your neighbours PC.",
+    "options": [
+      "Cache server",
+      "Hub",
+      "Router",
+      "Network card"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "unclear question about networking"
+  },
+  {
+    "kind": "choice",
+    "prompt": "All of the following medications are contraindicated during pregnancy, EXCEPT which one?",
+    "options": [
+      "Nitrofurantoin",
+      "Tetracycline",
+      "Valproic Acid",
+      "Methotrexate"
+    ],
+    "level": "hard",
+    "why": "two-right",
+    "note": "nitrofurantoin is also avoided late in pregnancy"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following historical sites did not serve as a kind of observatory in the past?",
+    "options": [
+      "The Great Sphinx of Giza, Egypt",
+      "Abu Simbel, Egypt",
+      "Stonehenge, Great Britain",
+      "Kokino, Republic of Macedonia"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "the odd one out cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these substances and minerals is not effective in the treatment of depression?",
+    "options": [
+      "Sodium",
+      "Zinc",
+      "Magnesium",
+      "Dopamine"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "doubtful medical claims"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following is NOT needed for skin puncture?",
+    "options": [
+      "povidone-iodine pad",
+      "Lancet",
+      "Micro-collection device",
+      "Gauze pad"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "clinic procedure detail"
+  },
+  {
+    "kind": "choice",
+    "prompt": "It is the only continent that does not have land areas below sea level.",
+    "options": [
+      "Antarctica",
+      "Australia",
+      "South America",
+      "Arctica"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "Antarctica does have land below sea level"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following is not a function of the circulatory system?",
+    "options": [
+      "Excretion of unwanted substances",
+      "Stabilizing body temperature",
+      "Maintaing pH",
+      "Transport of vital substances"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "blood helps carry waste away too"
+  },
+  {
+    "kind": "choice",
+    "prompt": "If not controlled, diabetes causes all of the following EXCEPT this one.",
+    "options": [
+      "Colon cancer",
+      "Blindness",
+      "Heart attacks",
+      "Kidney failure"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "diabetes is linked to a higher colon cancer risk"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following doctors is least likely to ever be on call?",
+    "options": [
+      "Emergency Physician",
+      "General Surgeon",
+      "Anesthesiologist",
+      "Family Practitioner"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "depends on the job"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Moons shape is not quite round. What does it resemble?",
+    "options": [
+      "Egg",
+      "Kiwi",
+      "Pear",
+      "Lemon"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "described as both egg and lemon shaped"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these would not cause a muscle cramp?",
+    "options": [
+      "being overweight",
+      "dehydration",
+      "low blood sugar",
+      "extreme cold"
+    ],
+    "level": "easy",
+    "why": "wrong",
+    "note": "the odd one out cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "All of the following are common causes of elevated liver enzymes EXCEPT which one?",
+    "options": [
+      "Cholelithiasis",
+      "HMG Co-enzyme-A Reductase Inhibitors",
+      "Alcohol abuse",
+      "Fatty Liver"
+    ],
+    "level": "hard",
+    "why": "two-right",
+    "note": "gallstones can raise liver enzymes too"
+  },
+  {
+    "kind": "choice",
+    "prompt": "One of these major subtopics is not part of classical mechanics.",
+    "options": [
+      "Kinetic theory",
+      "Chaos theory",
+      "Lagrangian mechanics",
+      "Fluid dynamics"
+    ],
+    "level": "hard",
+    "why": "two-right",
+    "note": "the subfields listed overlap"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Water can be found in three main states on Earth. Which of the following is not one of them?",
+    "options": [
+      "Crystal",
+      "Ice",
+      "Liquid",
+      "Vapor"
+    ],
+    "level": "easy",
+    "why": "two-right",
+    "note": "ice is itself a crystal"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following is NOT a type of yoga?",
+    "options": [
+      "Asana yoga",
+      "Hatha yoga",
+      "Ashtanga yoga",
+      "Kundalini yoga"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "yoga styles"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When you take a shower or bath for a long time, the skin on your fingertips shrivels. This happens because your body does this.",
+    "options": [
+      "Absorbs water in the hypotonic solution",
+      "Loses water in the hypotonic solution",
+      "Loses water in the hypertonic solution",
+      "Absorbs water in the hypertonic solution"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "wrinkling is caused by nerves narrowing blood vessels"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which term refers to the cephalic disorder, characterised by absence of the celebral hemispheres?",
+    "options": [
+      "hydranencephaly",
+      "ethmocephaly",
+      "lissercephaly",
+      "anencephaly"
+    ],
+    "level": "hard",
+    "why": "two-right",
+    "note": "anencephaly also fits the description"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Fiberfill is used to make ski jackets. What can be recycled to make enough Fiberfill for one ski jacket?",
+    "options": [
+      "5 plastic soda bottles",
+      "384 pounds of newspaper",
+      "1045 styrene cups",
+      "149 pounds of composted lawn material"
+    ],
+    "level": "easy",
+    "why": "unanswerable",
+    "note": "Search found bottle counts from 5 to over 25 per jacket, and no source for five bottles per ski jacket."
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these statements about the effect of specialization and trade on the market is most accurate?",
+    "options": [
+      "It causes the consumption of more and better goods.",
+      "It causes an increase in production.",
+      "It boosts purchasing ability of the consumers.",
+      "It affects World economics as a whole."
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "several economic effects are true"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The long body of the church Hagia Irene in Istanbul (former Constantinople) is covered by two domes.",
+    "answer": true,
+    "level": "hard",
+    "why": "off-topic",
+    "note": "church architecture"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Mount Rumpke is the highest point and the biggest landfill in Ohio. Its technical name is The Rumpke Sanitary Landfill.",
+    "answer": false,
+    "level": "hard",
+    "why": "off-topic",
+    "note": "local landfill trivia"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Control of the Ganges River, sacred to some people, has been much disputed between which two nations?",
+    "options": [
+      "India and Bangladesh",
+      "India and Myanmar",
+      "India and Pakistan",
+      "India and China"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "river politics"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This term is commonly used to refer to a person who becomes overly upset or angry when confronted with an issue.",
+    "options": [
+      "defensive",
+      "repressed",
+      "caustic",
+      "sublime"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "vocabulary, loosely defined"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following is typical for the Rainforest trees and cannot be seen in trees at higher latitudes?",
+    "options": [
+      "Cauliflory",
+      "Large leaves",
+      "Fleshy fruits",
+      "Thin bark"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "cauliflory does occur at higher latitudes, as in redbuds"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The church of Hagia Irene, a Byzantine church, was converted into a mosque by Sultan Mehmed the Conquerer.",
+    "answer": false,
+    "level": "hard",
+    "why": "off-topic",
+    "note": "church history"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What prevents scientists from fulfilling one of science fiction writers dreams - to clone a dinosaur?",
+    "options": [
+      "The need for a mother from a closely related species",
+      "The lack of knowledge about their embryonal development",
+      "The difference in environmental conditions now and then",
+      "Lack of live dinosaur tissue"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "several options are real obstacles"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Elmali Kilise, a rock sanctuary built in Byzantine style, dates back to the Comnenan period and is located in which district?",
+    "options": [
+      "Cappadocia",
+      "Athens",
+      "Sicily",
+      "Istanbul"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "Byzantine church location"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The first successful experiment in which a cloned animal embryo reached an adult state, was carried out in what year?",
+    "options": [
+      "1952",
+      "1907",
+      "1973",
+      "1926"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "the 1952 frog clones are not known to have reached adulthood"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What color are the eggs in the popular Dr. Suess book with the character Sam-I-am that was published in 1960?",
+    "options": [
+      "Green",
+      "Yellow",
+      "Blue",
+      "Red"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "children's books"
+  },
+  {
+    "kind": "choice",
+    "prompt": "It is generally accepted, that economic market systems have proved to be so stable and efficient for which of these reasons?",
+    "options": [
+      "They facilitate exchange and specialization.",
+      "Everyone pays the same amount in taxes.",
+      "People cannot be self-sufficient.",
+      "Producers cannot specialize without markets."
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "opinion about economic systems"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The Byzantine church of Hagia Irene was the seat of the Bishop of Constantinople until what year?",
+    "options": [
+      "415",
+      "738",
+      "404",
+      "564"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "church history date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What caused the death of Wayne McLaren and David McLean, famous for appearing in many Marlboro television and print advertisements?",
+    "options": [
+      "Lung cancer",
+      "Car crash",
+      "Horse accident",
+      "Fire caused by a cigarette"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "deaths of advertising models"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The dome of Hagia Sophia in Istanbul (former Constantinople) is supported by how many massive piers?",
+    "options": [
+      "4",
+      "3",
+      "2",
+      "5"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "building detail"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What traditional Chinese food is believed to improve the skin and the function of the spleen, and to promote appetite?",
+    "options": [
+      "Bird nest",
+      "Sharkfin soup",
+      "Miso soup",
+      "Bamboo"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "food folklore"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What 1997 movie featured Cartesian co-ordinates (the usual type of graph paper) and factoring numbers?",
+    "options": [
+      "Cube",
+      "The Sphere",
+      "Gleaming the Cube",
+      "Proof"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "film trivia"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Orin Scivello is the name of a fictional dentist in this movie that was made into a play. Steve Martin portrayed him in the movie remake.",
+    "options": [
+      "Little Shop of Horrors",
+      "Oz",
+      "My Family",
+      "Wicked"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "film trivia"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Chop Suey, a pasta dish consisting of short noodles, was originally made and served in which country?",
+    "options": [
+      "USA",
+      "Thailand",
+      "China",
+      "Vietnam"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "food trivia"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Idaho is one of many states divided by two different time zones. Which part of the state is in the Pacific time zone?",
+    "options": [
+      "Northern",
+      "Southern",
+      "Western",
+      "Eastern"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "US geography"
+  },
+  {
+    "kind": "choice",
+    "prompt": "If I am a superficial muscle of the human body having two prominent bellies, then where am I located?",
+    "options": [
+      "Leg",
+      "Hip",
+      "Head",
+      "Arm"
+    ],
+    "level": "hard",
+    "why": "two-right",
+    "note": "muscles in several places could fit"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The average temperature around the world has climbed during the previous century due to global warming by this much.",
+    "options": [
+      "1 degree Fahrenheit",
+      "3 degrees Fahrenheit",
+      "4 degrees Fahrenheit",
+      "2 degrees Fahrenheit"
+    ],
+    "level": "medium",
+    "why": "dated",
+    "note": "warming figure has since risen"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This place, popular as the center of the Whiskey rebellion, is the worlds first nuclear powered city.",
+    "options": [
+      "Pittsburgh, Pennsylvania",
+      "San Diego, CA",
+      "Baltimore",
+      "Washington, D.C."
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "other towns had nuclear power earlier"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In this film, high school student Max Fisher, played by Jason Schwartzman, is asked to use calculus to find the area of an ellipse.",
+    "options": [
+      "Rushmore",
+      "Mr. Novak",
+      "Room 222",
+      "The High School"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "film trivia"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Osteology is an important part of physical and forensic anthropology. What does an osteologist study?",
+    "options": [
+      "bones",
+      "skulls",
+      "blood",
+      "dead bodies"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "Same fact as 16988 (osteology is the study of bones)."
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Hardees medium sized Strawberry Shake (Hand-dipped) is higher in fats and total calories than Wendys medium sized Frosty Dairy Dessert.",
+    "answer": false,
+    "level": "hard",
+    "why": "dated",
+    "note": "fast food nutrition figures"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The program components named coroutines generalize the widely known subroutines by allowing multiple return values.",
+    "answer": false,
+    "level": "hard",
+    "why": "wrong",
+    "note": "too vague to be plainly false"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Despite the fierce image movies have attributed to dinosaurs, approximately this percent of dinosaurs fed on plants and were quite peaceful.",
+    "options": [
+      "65 %",
+      "20 %",
+      "52 %",
+      "90 %"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "percentage is only an estimate"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What scientist is believed to have been the first true alchemist in Medieval Europe, as well as the most significant?",
+    "options": [
+      "Roger Bacon",
+      "Isaac Newton",
+      "Thomas Aquinas",
+      "Galileo Galilei"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "\"first true alchemist\" cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "If you are in South Central or South Western Pennsylvania and order dippy eggs, what popular way are you ordering your egg to be cooked?",
+    "options": [
+      "Over Easy",
+      "Omelette",
+      "Poached",
+      "Hard Boiled"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "regional food slang"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The White House rejected Louisiana governor Kathleen Blancos request to declare an emergency before Hurricane Katrina had struck.",
+    "answer": false,
+    "level": "medium",
+    "why": "off-topic",
+    "note": "politics"
+  },
+  {
+    "kind": "choice",
+    "prompt": "If the crow has any interruption in her note like hiccup, or a croak with a kind of swallowing, it signifies this event.",
+    "options": [
+      "Wind and rain",
+      "Wind and tornado",
+      "Fog and thunder",
+      "Rain and haze"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "obscure folklore nobody could reason out"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In the summer months, a clock located in Indianapolis, IN, USA will show a different time than a clock located in Paducah, KY.",
+    "answer": false,
+    "level": "hard",
+    "why": "off-topic",
+    "note": "US time zones"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In August 2002, this wireless company announced the availability of roaming in 35 countries. It was later bought out by Cingular Wireless.",
+    "options": [
+      "ATT Wireless",
+      "T-mobile",
+      "VoiceStream",
+      "Verizon Wireless"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "old phone company press release"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Three of the following four disorders are actually different names for the same disease. Which is the odd one?",
+    "options": [
+      "Maniac",
+      "Antisocial Personality",
+      "Psychopath",
+      "Sociopath"
+    ],
+    "level": "medium",
+    "why": "sensitive",
+    "note": "demeaning labels, and the terms are not the same"
+  },
+  {
+    "kind": "choice",
+    "prompt": "If the nurse approaches the doctor and says, Doctor, theres a code in the lobby, what is the doctor likely to do?",
+    "options": [
+      "Tell the nurse to call 911",
+      "Say thank you and resume what he was doing",
+      "Go home because the office is closed for the day",
+      "Pull out his wallet"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "depends on the situation"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Subways 12-inch Cold Cut Combo Sub on white bread is higher in calories, fats and carbohydrates then Hardees Big Roast Beef.",
+    "answer": true,
+    "level": "hard",
+    "why": "dated",
+    "note": "fast food nutrition figures"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The Four Corners states of Arizona, Utah, New Mexico and Colorado are all in the same time zone.",
+    "answer": true,
+    "level": "medium",
+    "why": "off-topic",
+    "note": "US time zones"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which casino game gives you the best chance of winning? (We assume that no cheating is involved.)",
+    "options": [
+      "Blackjack",
+      "Keno",
+      "Slot machines",
+      "Craps"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "craps and blackjack are both close, depending on play"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "One slice (139g) of Dominos Classic Hand Tossed Veggie Feast pizza has more calories than Arbys Ham Biscuit (Breakfast Sandwich).",
+    "answer": true,
+    "level": "medium",
+    "why": "dated",
+    "note": "fast food nutrition figures"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Carbon dioxide is a very common pollutant. Approximately how much carbon dioxide is produced by the average American each year?",
+    "options": [
+      "22 tons",
+      "5 tons",
+      "93 tons",
+      "1 ton"
+    ],
+    "level": "hard",
+    "why": "dated",
+    "note": "US emissions per person have fallen since"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In 1928, the International Astronomical Union divided the sky into how many official constellations?",
+    "options": [
+      "88",
+      "77",
+      "99",
+      "55"
+    ],
+    "level": "medium",
+    "why": "repeat",
+    "note": "same fact as 16752"
+  },
+  {
+    "kind": "choice",
+    "prompt": "St Marks Basilica, a prominent example of Byzantine architecture, is located in which Italian city?",
+    "options": [
+      "Venice",
+      "Milan",
+      "Rome",
+      "Florence"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "church architecture"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "It has been revealed that some debit cards issued to Hurricane Katrina evacuees were used for purchasing luxury or entertainment items.",
+    "answer": true,
+    "level": "easy",
+    "why": "off-topic",
+    "note": "news story about aid money"
+  },
+  {
+    "kind": "choice",
+    "prompt": "One of the most basic characteristics of our memory is the ability to forget, which is considered to be this type of function.",
+    "options": [
+      "Adaptive function",
+      "Developing function",
+      "Cognitive function",
+      "Protective function"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "vague, more than one option fits"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The number of total calories, carbohydrates, fats, and sodium per serving is reported to be highest in which of the following meals?",
+    "options": [
+      "Hardees Kids Meal - Slammers",
+      "Burger King WHOPPER JR.",
+      "McDonalds Cheeseburger",
+      "Wendys Jr. Hamburger"
+    ],
+    "level": "hard",
+    "why": "dated",
+    "note": "fast food nutrition figures"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What actress won the Academy Award for Best Actress for the portrayal of Loretta Castorini in the romantic comedy Moonstruck?",
+    "options": [
+      "Cher",
+      "Olympia Dukakis",
+      "Sophia Loren",
+      "Meryl Streep"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "film awards"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This non-government anti-AIDS organization was founded by Bono and Bobby Shriver in 2002 with start up capital from Bill Gates.",
+    "options": [
+      "Debt, AIDS, Trade in Africa",
+      "Live Aid",
+      "Band Aid",
+      "USA for Africa"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "celebrity charity"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the ideal body weight for a woman with average bone structure who is 5 feet 5 inches tall?",
+    "options": [
+      "125 pounds",
+      "138 pounds",
+      "115 pounds",
+      "135 pounds"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "ideal weight figure, depends on the chart used"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Lifting incredibly slowly builds incredibly big muscles. Lifting super slowly produces superlong workouts.",
+    "answer": false,
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "two claims in one, no clear truth"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The fingerprints of the baby begin forming in this week of pregnancy. The baby also starts grasping and sucking its thumb at this time.",
+    "options": [
+      "18th",
+      "21st",
+      "35th",
+      "10th"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "fingerprints start forming around week 10, which is a wrong option"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The common name of the tendo calcaneus or calcaneal tendon of the human body was derived from the name of this Greek mythological hero.",
+    "options": [
+      "Achilles",
+      "Odysseus",
+      "Hercules",
+      "Heracles"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 17596, and Hercules and Heracles are one person"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which term refers to the efficiency of an electric machine, measured in watt hours or kilowatt hours?",
+    "options": [
+      "Energy Efficiency",
+      "OHM",
+      "Frequency Efficiency",
+      "Farad"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "watt hours measure energy, not efficiency"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This architectural term, which refers to a free-standing bell-tower, comes from Italian and means a high bell tower.",
+    "options": [
+      "Campanile",
+      "Cellula",
+      "Mensole",
+      "Triforium"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "architecture term"
+  },
+  {
+    "kind": "choice",
+    "prompt": "If the optimal body habitus for hot climates is tall and slender, what is one possible condition explaining pygmies?",
+    "options": [
+      "Humidity",
+      "Ice ages",
+      "Rain",
+      "Low atmospheric preasure"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "speculative claim that cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which cooking technique is considered to be best for preserving vitamins and minerals in meat and fish, during heat processing?",
+    "options": [
+      "Roasting",
+      "Deep frying",
+      "Braising",
+      "Sauteing"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "roasting as best for nutrients cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following fast food items provides the consumer with the greatest amount of calories from fat?",
+    "options": [
+      "Dominos Garlic Sauce",
+      "Whopper Jr. With Cheese",
+      "Hardees 1/3 LB Mushroom and Swiss Thickburger",
+      "Taco Bell Nachos BellGrande"
+    ],
+    "level": "medium",
+    "why": "dated",
+    "note": "fast food menus change"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The first examples of early Byzantine architecture, found in Ravenna and Constantinople, date from the reign of which Byzantine emperor?",
+    "options": [
+      "Justinian I",
+      "Justin II",
+      "Tiberius II",
+      "Haraclius"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "Byzantine architecture"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This oil field, located south of Beaumont, Texas, and discovered by Anthony Francis Lucas, was the first major oil field in the USA.",
+    "options": [
+      "Spindletop Oil Field",
+      "Thunder Horse Field",
+      "Wilmington Oil Field",
+      "Elk Hills Field"
+    ],
+    "level": "medium",
+    "why": "repeat",
+    "note": "same fact as 15208"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This annually awarded architecture prize is usually referred to as 'The Nobel Prize for Architecture'.",
+    "options": [
+      "Pritzker Architecture Prize",
+      "Thomas Jefferson Medal",
+      "Aga Khan Award",
+      "Stirling Prize"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "architecture prize"
+  },
+  {
+    "kind": "choice",
+    "prompt": "For some reason, you are playing craps. The person rolling wants Little Joe. What is he hoping for?",
+    "options": [
+      "a 4",
+      "a 12",
+      "a 2",
+      "a 14"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "craps slang"
+  },
+  {
+    "kind": "choice",
+    "prompt": "According to Greek mythology, Zeus saved one of Asclepius students from his wrath by turning him into this flower.",
+    "options": [
+      "Peony",
+      "Rose",
+      "Forget-me-not",
+      "Dahlia"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "Greek mythology"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In 2002, which battery manufacturer announced the development of a battery, which would fully recharge in 15 minutes or less?",
+    "options": [
+      "Rayovac",
+      "Duracell",
+      "Energizer",
+      "Sony"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "2002 battery press announcement"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The family of Fyodor Vassilyev from Russia had a record number of children. His wife gave birth to this number of twin couples.",
+    "options": [
+      "16",
+      "28",
+      "9",
+      "23"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "Count of twin pairs in an unproven historical claim"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In November of 2002 Sprint PCS announced the launch of the first US camera phone. Who was the manufacturer?",
+    "options": [
+      "Sanyo",
+      "Nokia",
+      "LG",
+      "Siemens"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "2002 phone launch"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Glycolipids in cell membranes are involved in transport, enzymatic activity, intercellular joining, and cell-cell recognition.",
+    "answer": false,
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "partly true list, no plain reason to be false"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these countries has the highest infant mortality rate according to a 2006 revision of the UN World Population Prospects report?",
+    "options": [
+      "United States",
+      "Singapore",
+      "Czech Republic",
+      "Sweden"
+    ],
+    "level": "medium",
+    "why": "dated",
+    "note": "Compares 2006 infant mortality figures"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In which of these places natural pearl hunting on a large scale has survived until modern times?",
+    "options": [
+      "Australia and Bahrain",
+      "India and China",
+      "Spain",
+      "Africa and South America"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "claim cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The eyes of a baby weigh about 1/400 of its entire body mass. How much do the eyes of an adult weigh?",
+    "options": [
+      "1/4000 of the body mass",
+      "1/1000 of the body mass",
+      "1/20000 of the body mass",
+      "1/10000 of the body mass"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "eye weight as a fraction of the body"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In 2002, which phone manufacturer announced the first handset with camera for cdma2000 1x EV-DO service?",
+    "options": [
+      "LG",
+      "Motorola",
+      "Nokia",
+      "Sony Ericsson"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "2002 phone launch"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these is a movie about a mathematician who develops a formula that predicts the prices of stock markets?",
+    "options": [
+      "The Bank",
+      "The Puzzle",
+      "The Formula",
+      "The Tricks"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "obscure film question"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Statistics is useless, since you can design an experiment to statistically prove anything you want to prove.",
+    "answer": false,
+    "level": "easy",
+    "why": "unanswerable",
+    "note": "opinion about statistics"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Deserts are advancing and taking over the land. For instance, in Mali the desert is advancing at this speed.",
+    "options": [
+      "11 miles per year",
+      "37 miles per year",
+      "4 miles per year",
+      "23 miles per year"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "desert speed in Mali, unsupported figure"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In 2002, which manufacturer announced the first 3GPP compliant EDGE (Enhanced Data-Rates for GSM Evolution) handset?",
+    "options": [
+      "Nokia",
+      "Sony Ericsson",
+      "Samsung",
+      "Motorola"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "2002 phone launch"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In 1989, a Mastiff was recognized by the Guinness Book of World Records as the heaviest dog in the world. What was the weight of the dog?",
+    "options": [
+      "343 pounds",
+      "182 kilograms",
+      "173 pounds",
+      "298 pounds"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "weight of a 1989 record dog"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Einsteins father owned a company that made small magnetos, which he was later forced to sell to this, much larger corporation.",
+    "options": [
+      "Siemens",
+      "Bavarian Electrical Supplies, GmbH",
+      "Krups",
+      "BMW"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "sale to Siemens cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This is why Mycobacterium Tuberculosis, the bacteria which causes tuberculosis is called the literary microbe.",
+    "options": [
+      "Many writers caught tuberculosis",
+      "There is a lot to read about it",
+      "It is discussed in many scientific books",
+      "It is mentioned in many literary works"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "nickname cannot be supported"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Although gravity has been a subject of much research and scientific work, the actual cause of gravitational forces remains unknown.",
+    "answer": true,
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "philosophical, depends on what counts as a cause"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which art term is also used to refer to dependencies between computer applications or processes?",
+    "options": [
+      "Choreography",
+      "Screenplay",
+      "Directing",
+      "Libretto"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "vague software jargon"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This Spanish architect designed La Sagrada Familia, one of the most famous buildings in Barcelona.",
+    "options": [
+      "Antonio Gaudi",
+      "Carlo Scarpa",
+      "Mario Botta",
+      "Alvar Aalto"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "architecture"
+  },
+  {
+    "kind": "choice",
+    "prompt": "St Volodimyr Cathedral, an example of Neo-Byzantine architecture, is located in which Eastern European city?",
+    "options": [
+      "Kiev",
+      "Sofia",
+      "St Petersburg",
+      "Moscow"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "architecture"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Its the middle of July. You are in Louisville, KY, USA and you cross over the Ohio River into Jeffersonville, IN. You have effectively gone:",
+    "options": [
+      "Backwards in Time",
+      "Forward in Time",
+      "Time Stands Still",
+      "You have broken the time continuum"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "Louisville and Jeffersonville share a time zone"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Blimpie's Best 12-inch Sub on wheat is higher in total calories, carbohydrates, and fats than a McDonalds Big Mac.",
+    "answer": true,
+    "level": "hard",
+    "why": "dated",
+    "note": "fast food menus change"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Bergamot oil was discovered by this great explorer, born in Genoa, the son of a wool merchant and weaver.",
+    "options": [
+      "Christopher Columbus",
+      "Amerigo Vespucci",
+      "Fernando Magelan",
+      "Marco Polo"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "Columbus and bergamot is only a legend"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "While the number of storms in the Atlantic has increased in past years, this does not seem to be a global trend.",
+    "answer": true,
+    "level": "hard",
+    "why": "dated",
+    "note": "storm trend changes with time"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these is not among the systems of the human body that vitamins of the B group mainly benefit?",
+    "options": [
+      "Respiratory",
+      "Cardio-vascular",
+      "Immune",
+      "Digestive"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "odd one out cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When running a 32-bit operating system which amount of RAM can you not functionally upgrade your system to?",
+    "options": [
+      "4 GB",
+      "3.5 GB",
+      "1 GB",
+      "3 GB"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "4 GB can be fitted, just not fully used"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following is least likely to cause tooth decay according to The American Dental Association?",
+    "options": [
+      "simple sugars",
+      "potato chips",
+      "breadsticks",
+      "cereals"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "all of these can cause decay"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When starting a diet you have to consume at least this number of calories per day, otherwise you will lose muscle.",
+    "options": [
+      "1200",
+      "2000",
+      "1000",
+      "1500"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "depends on the person, weak health claim"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In most computer monitors which of these colors is not accomplished by simply emitting in the respective wavelength?",
+    "options": [
+      "Orange",
+      "Green",
+      "Red",
+      "Cyan"
+    ],
+    "level": "hard",
+    "why": "two-right",
+    "note": "cyan is also mixed from other colors"
+  }
+]

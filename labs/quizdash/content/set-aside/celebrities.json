@@ -1,0 +1,5497 @@
+[
+  {
+    "kind": "truefalse",
+    "prompt": "Marilyn Monroe was born on July 1, 1926.",
+    "answer": false,
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact birth date"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Tupac Shakur died due to complications from being stabbed in 1996.",
+    "answer": false,
+    "level": "easy",
+    "why": "sensitive",
+    "note": "murder of a real person"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which actress married Michael Douglas in 2000?",
+    "options": [
+      "Catherine Zeta-Jones",
+      "Ruth Jones",
+      "Pam Ferris",
+      "Sara Sugarman"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same marriage as 23495"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Michael Jackson had a pet python named 'Crusher'.",
+    "answer": true,
+    "level": "hard",
+    "why": "wrong",
+    "note": "only weak trivia pages support Crusher; his famous snake was Muscles"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is generally considered to be William Shakespeare's birth date?",
+    "options": [
+      "April 23rd, 1564",
+      "July 4th, 1409",
+      "September 29th, 1699",
+      "December 1st, 1750"
+    ],
+    "level": "easy",
+    "why": "lookup",
+    "note": "exact birth date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year did radio icon Howard Stern start a job at radio station WNBC?",
+    "options": [
+      "1982",
+      "1985",
+      "1984",
+      "1995"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "year of a job start"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When was Elvis Presley born?",
+    "options": [
+      "January 8, 1935",
+      "December 13, 1931",
+      "July 18, 1940",
+      "April 17, 1938"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "exact birth date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which school in Surrey, England did Steve Backshall attend?",
+    "options": [
+      "Collingwood College",
+      "Tomlinscote School",
+      "Kings International College",
+      "Lyndhurst School"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "which school someone attended"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Billy Herrington is from which US state?",
+    "options": [
+      "New York",
+      "Arizona",
+      "California",
+      "Georgia"
+    ],
+    "level": "hard",
+    "why": "sensitive",
+    "note": "known for adult films; also a birthplace lookup"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Gabe Newell was born in which year?",
+    "options": [
+      "1962",
+      "1970",
+      "1960",
+      "1972"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth year"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What caused Jake Lloyd who played Anakin Skywalker in The Phantom Menace to quit acting?",
+    "options": [
+      "Bullying",
+      "Criminal Record",
+      "Nomination for Worst Actor",
+      "Racism"
+    ],
+    "level": "medium",
+    "why": "sensitive",
+    "note": "bullying of a real person"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What more than 10-time Grammy Award winning pop singer was born on February 2, 1977.",
+    "options": [
+      "Shakira",
+      "Nelly Furtado",
+      "Pink",
+      "Mya"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "identified only by birth date and an award count"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This actress, who starred in the movie I Know What You Did Last Summer, was born on April 14, 1977. What is her name?",
+    "options": [
+      "Sarah Michelle Gellar",
+      "Rachael Leigh Cook",
+      "Jennifer Love Hewitt",
+      "Brandy"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "identified by birth date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which singer, born on January 28, 1977, was a member of the popular boy-band N Sync?",
+    "options": [
+      "Joey Fatone",
+      "Lance Bass",
+      "Nick Carter",
+      "Justin Timberlake"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "identified by birth date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "David Bowie plays many instruments, which of the below does he also play?",
+    "options": [
+      "Cello",
+      "French Horn",
+      "Flute",
+      "Bass"
+    ],
+    "level": "hard",
+    "why": "two-right",
+    "note": "Bowie also played bass"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the middle name of John Stamos?",
+    "options": [
+      "Phillip",
+      "Jesse",
+      "Ronald",
+      "Roy"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "middle name"
+  },
+  {
+    "kind": "choice",
+    "prompt": "John Stamos was born in Cypress, California on what date?",
+    "options": [
+      "August, 19",
+      "August, 2",
+      "July, 11",
+      "August, 12"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact birth date"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Sean Connery was placed third in the tall mans division of 1953 Mr. Universe Bodybuilding Contest.",
+    "answer": true,
+    "level": "hard",
+    "why": "wrong",
+    "note": "his placing in the contest is disputed"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Singer Sarah McLachlan has children named India Ann Sushil and Tajah Summer.",
+    "answer": true,
+    "level": "hard",
+    "why": "lookup",
+    "note": "names of a singer's children"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these is not a name comedy duo Laurel and Hardy went by, in European countries?",
+    "options": [
+      "Da Schoene und da Huebsche",
+      "Dick und Dorf",
+      "El Gordo y El Flaco",
+      "Stallio and Ollio"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "several of the listed names are garbled"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What was the cause of American actor, Oliver Hardys death on August 7, 1957?",
+    "options": [
+      "Stroke",
+      "Tuberculosis",
+      "Cancer",
+      "Heart attack"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "cause of death"
+  },
+  {
+    "kind": "choice",
+    "prompt": "There is more than one lady after Elviss attention in the move Fun In Acapulco, but only this one can be his Bosa Nova Baby.",
+    "options": [
+      "Elsa Cardenas",
+      "Ann-Margret",
+      "Joan Blackman",
+      "Ursula Andress"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "Elvis's character ends up with Ursula Andress, a listed wrong option"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the film,Wild in the Country, Elvis had to choose between three of these four leading ladies. Which actress did he pick?",
+    "options": [
+      "Tuesday Weld",
+      "Millie Perkins",
+      "Hope Lange",
+      "Laura Goodwin"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "the film's ending does not clearly pair him with Tuesday Weld"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which comedian has a child named Moxie Crimefighter?",
+    "options": [
+      "Penn Jillette",
+      "Adam Carolla",
+      "Jason Alexander",
+      "Chris Kattan"
+    ],
+    "level": "medium",
+    "why": "repeat",
+    "note": "same fact as 23817"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Justin Timberlakes very curly blond hair has earned him this funny nickname.",
+    "options": [
+      "Curly Spice",
+      "Perm",
+      "Surly-Curly",
+      "Noddle Hair"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "nickname cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Gwen Stefani has been called this nickname because of her smile and her signature platinum blond hair.",
+    "options": [
+      "Sunshine",
+      "Sunrise",
+      "Barbie",
+      "Marilyn"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "nickname cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What female singer has been called Booty because of her impressive buttocks?",
+    "options": [
+      "Janet Jackson",
+      "Shakira",
+      "Beyonce",
+      "Jennifer Lopez"
+    ],
+    "level": "hard",
+    "why": "sensitive",
+    "note": "about someone's body"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What nickname was given to actor Charlie Sheen which rhymes with his last name?",
+    "options": [
+      "Masheen",
+      "Teen",
+      "Spleen",
+      "Mean"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "nickname not supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When and where was Robert Duvall born?",
+    "options": [
+      "January 5, 1931in SanDiego, California",
+      "January 5, 1951in Dumont, Texas",
+      "January 5, 1956 in Des Moines, Iowa",
+      "January 5, 1941in Annapolis, Maryland"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "birth date and place"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Robert Duvall is known to be aligned with which political party?",
+    "options": [
+      "The Republican Party",
+      "The Green Party",
+      "The Libertarian Party",
+      "The Democratic Party"
+    ],
+    "level": "medium",
+    "why": "dated",
+    "note": "political alignment, changes with time"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Harrison Ford is an avid fan of this sport.",
+    "options": [
+      "Mixed Martial Arts",
+      "Drag Racing",
+      "Badminton",
+      "Fishing"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "claim cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When was Will Ferrell born?",
+    "options": [
+      "July 16 1967",
+      "August 5 1969",
+      "September 18 1965",
+      "October 20 1970"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How tall is actor Will Ferrell?",
+    "options": [
+      "6 3",
+      "65",
+      "60",
+      "510"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "height"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Actor Will Ferrell had surgery when he was a teen.",
+    "answer": false,
+    "level": "hard",
+    "why": "lookup",
+    "note": "private medical trivia, unsupported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the name of Jack Black and Tanya Hadens first child?",
+    "options": [
+      "Samuel",
+      "David",
+      "Jonathan",
+      "Jessica"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "name of a private child"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What body organ did Jack Black have removed?",
+    "options": [
+      "Gall Bladder",
+      "Pancreas",
+      "Spleen",
+      "A kidney"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "claim cannot be supported"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Jack Blacks wife Tanya Haden is a twin.",
+    "answer": false,
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "she is a triplet, so the false twin statement misleads"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When and where was actor Leonard Nimoy born?",
+    "options": [
+      "26 March 1931 in Boston, Massachusetts",
+      "26 March 1934 in Vancover, British Columbia, Canada",
+      "26 March 1935 in Hartford, Connnecticut",
+      "26 March 1925 in Toronto, Ottawa, Canada"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "birth date and place"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who dreamed up the haircut that Leonard Nimoys character on Star Trek, Dr. Spock wore?",
+    "options": [
+      "Nimoys father",
+      "Gene Rodenberry",
+      "William Shatner",
+      "Norman Lear"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "Nimoy's father was a barber but did not create Spock's haircut"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Leonard Nimoy was the tallest member of the regular Star Trek cast.",
+    "answer": true,
+    "level": "medium",
+    "why": "lookup",
+    "note": "height comparison"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Shavo Odadjian, famous as the bassist of System of a Down, was born in what year?",
+    "options": [
+      "1974",
+      "1972",
+      "1976",
+      "1970"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth year"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When was American actor Adam Sandler born?",
+    "options": [
+      "September 9th, 1966",
+      "September 11th, 1966",
+      "November 23,1971",
+      "October 5th, 1965"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth date"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Actor Adam Sandler had his first girlfriend in the sixth grade, but sadly, he was dumped one night during dinner.",
+    "answer": true,
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "private anecdote, unsupported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Heath Ledger suffered from this (these) ailments, which may have lead to his death.",
+    "options": [
+      "Insomnia, Anxiety, Depression",
+      "Asthma, Pulmonary Emphysema",
+      "Rickets Disease",
+      "Heart Arrhythmia, Hypertension"
+    ],
+    "level": "easy",
+    "why": "sensitive",
+    "note": "ailments linked to an overdose death"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these did Heath Ledger NOT accomplish during his lifetime.",
+    "options": [
+      "Golden Globe for Best Actor",
+      "Act in a Music Video directed by Terry Gilliam",
+      "Direct Music Videos",
+      "Junior Chess Champion"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "he did win a Golden Globe, and another option is doubtful"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many different musicians played the keyboards as members of The Grateful Dead?",
+    "options": [
+      "6",
+      "8",
+      "4",
+      "2"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "count depends on who is called a member"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Forest Whitaker suffers from a medical condition commonly referred to (but incorrectly) as lazy eye.",
+    "answer": true,
+    "level": "medium",
+    "why": "sensitive",
+    "note": "about someone's body"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following is the title of a song by Iron Maiden?",
+    "options": [
+      "Different World",
+      "Belles World",
+      "Real World",
+      "Dying World"
+    ],
+    "level": "hard",
+    "why": "repeat",
+    "note": "also in celebrities"
+  },
+  {
+    "kind": "choice",
+    "prompt": "On what date was Canadian actor Kiefer Sutherland born?",
+    "options": [
+      "December 21, 1966",
+      "October 20, 1972",
+      "March 8, 1962",
+      "May 15, 1970"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How tall is Canadian actor Kiefer Sutherland?",
+    "options": [
+      "59 (1.75 m)",
+      "62 (1.87 m)",
+      "60 (1.82 m)",
+      "57 (1.70 m)"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "height"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Kiefer Sutherland did not know his dad was an actor until the age of 18.",
+    "answer": true,
+    "level": "medium",
+    "why": "wrong",
+    "note": "he knew; he only discovered his father's best films at 18"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Actor Kiefer Sutherland is a keen tennis player.",
+    "answer": false,
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "claim cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In interviews in 1999 and 2001 actor Ben Stiller confessed he was suffering from this disorder, and in 2006 he said he was joking back then.",
+    "options": [
+      "Bipolar disorder",
+      "Heart disease",
+      "Diabetes",
+      "Alopecia"
+    ],
+    "level": "hard",
+    "why": "sensitive",
+    "note": "mental health claim he said was a joke"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Actors Macaulay Culkin (Home Alone, 1990) and Chris Pine (Princess Diaires 2: Royal Engagement, 2004) share the same birthday.",
+    "answer": true,
+    "level": "hard",
+    "why": "lookup",
+    "note": "shared birthdays"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Actress Marla Sokoloff shares a birthday with Jake Gyllenhaal.",
+    "answer": true,
+    "level": "hard",
+    "why": "lookup",
+    "note": "shared birthdays"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Christina Ricci shares her birthday with Matthew Lawrence.",
+    "answer": false,
+    "level": "hard",
+    "why": "lookup",
+    "note": "shared birthdays"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which statement concerning Burt Young is true?",
+    "options": [
+      "He was born April 30, 1940 in Queens, New York.",
+      "He was born April 30, 1950 in Philadelphia, PA.",
+      "He was born April 30, 1945 in Brooklyn, New York.",
+      "He was born April 30, 1950 in Newark, New Jersey."
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth date and place"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What was Burt Youngs name at birth?",
+    "options": [
+      "Jerry Louise",
+      "Burton Charles Youngman, Jr.",
+      "Dominick Yannetti",
+      "Guillermo Yonnetto"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "sources disagree on his birth name"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which statement about Burt Young is true?",
+    "options": [
+      "Burt played Robert Blakes brother in Baretta.",
+      "Burt played the town drunk in Gunsmoke.",
+      "Burt played William Conrads assistant in Cannon.",
+      "Burt played the driver in Hart to Hart."
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "claim cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the name of the foundation professional wrestler The Rock started in 2006?",
+    "options": [
+      "The Dwayne Johnson Rock Foundation",
+      "The Dwayne Johnson Foundation",
+      "The Rock Foundation",
+      "The Dwayne Rock Johnson Foundation"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact foundation name, near-identical options"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Most Australians live in coastal areas.",
+    "answer": true,
+    "level": "easy",
+    "why": "off-topic",
+    "note": "Australian geography"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which Australian city would you be in if you saw the Yarra River?",
+    "options": [
+      "Melbourne",
+      "Darwin",
+      "Bendigo",
+      "Adelaide"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "Australian geography"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which Australian city was wiped out by tropical cyclone Tracey in 1974?",
+    "options": [
+      "Darwin",
+      "Alice Springs",
+      "Cairns",
+      "Brisbane"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "Australian history"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which Australian state or territory would you be in if you visited Ayres Rock?",
+    "options": [
+      "Northern Territory",
+      "Queensland",
+      "Tasmania",
+      "Australian Capital Territory"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "Australian geography"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year did Australia go through a constitutional crisis?",
+    "options": [
+      "1975",
+      "1971",
+      "1979",
+      "1977"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "Australian history"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In 1983 Australia defeated America for the first time in this international sporting event.",
+    "options": [
+      "The Americas Cup",
+      "The Admirals Cup",
+      "The Davis Cup",
+      "The Egg and Spoon Race"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "sailing"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This giant Australian state takes up a third of Australias area.",
+    "options": [
+      "Western Australia",
+      "Tasmania",
+      "Victoria",
+      "New South Wales"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "Australian geography"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This English stand-up comedians trademark is cross-dressing, on and off stage.",
+    "options": [
+      "Eddie Izzard",
+      "John Moloney",
+      "Mike Yates",
+      "James Campbell"
+    ],
+    "level": "easy",
+    "why": "sensitive",
+    "note": "demeaning wording about gender expression"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which famous comedian and late night show host said My job is to be booed by the people of America; its in my contract.?",
+    "options": [
+      "Conan OBrien",
+      "Johnny Carson",
+      "Jay Leno",
+      "David Letterman"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "quote cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Where was actor/director/writer/producer Peter Riegert born?",
+    "options": [
+      "New York City, NY",
+      "Los Angeles, CA",
+      "Bethesda, MD",
+      "Chicago, IL"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birthplace of a little-known actor"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many children does Larry David have from his marriage to Laurie Lennard?",
+    "options": [
+      "2",
+      "5",
+      "1",
+      "3"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "number of children"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Prior to her debut as the head spinner, Blair starred in several commercials including this long running commercial, which advertised what?",
+    "options": [
+      "Guldens Mustard",
+      "Craftman Tools",
+      "Hostess Twinkies",
+      "Heinz Ketchup"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "claim not supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which is the official bird of Newfoundland?",
+    "options": [
+      "Atlantic Puffin",
+      "White-winged Dove",
+      "Spotted Towhee",
+      "Black-Capped Chickadee"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "Newfoundland"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The people of this tribe were the aboriginal natives of Newfoundland, Canada.",
+    "options": [
+      "Beothuk",
+      "Acadia",
+      "Eskasoni",
+      "Malpeque"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "Newfoundland"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Newfoundland entered Confederation with Canada in what year?",
+    "options": [
+      "1949",
+      "1933",
+      "1926",
+      "1951"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "Newfoundland"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "There are no bears in Newfoundland.",
+    "answer": false,
+    "level": "easy",
+    "why": "off-topic",
+    "note": "Newfoundland"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these is the name of a rum made in Newfoundland?",
+    "options": [
+      "Screech",
+      "Castillo",
+      "Scratch",
+      "Ron Llave"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "Newfoundland"
+  },
+  {
+    "kind": "choice",
+    "prompt": "During the Christmas season in Newfoundland, homes are visited by a band of masked strangers. What are they called?",
+    "options": [
+      "Mummers",
+      "Shellies",
+      "Dowdies",
+      "Villancicos"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "Newfoundland"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Newfoundland is in what time zone?",
+    "options": [
+      "Newfoundland Standard Time",
+      "Atlantic Standard Time",
+      "Eastern Standard Time",
+      "Meridian Standard Time"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "Newfoundland"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the accepted date of James Browns birth?",
+    "options": [
+      "May 3, 1933",
+      "May 9, 1929",
+      "May 12, 1937",
+      "May 6, 1943"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Why did James Brown undergo surgery in 2004?",
+    "options": [
+      "He was diagnosed with prostate cancer.",
+      "He was diagnosed with leukemia.",
+      "He was diagnosed with lung cancer.",
+      "He was diagnosed with throat cancer."
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "private medical detail"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How long did James Brown serve in prison in 1986?",
+    "options": [
+      "26 months",
+      "26 days",
+      "3 years",
+      "26 weeks"
+    ],
+    "level": "hard",
+    "why": "sensitive",
+    "note": "prison term, and the year given is wrong"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many children did Dustin Hoffman have with his first wife?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "6"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "number of children"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Dustin Hoffman was born under what sign of the Zodiac?",
+    "options": [
+      "Leo",
+      "Taurus",
+      "Capricorn",
+      "Virgo"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "star sign"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How long is the nose on the famous Pinocchio style mask, often worn by Slipknots member Chris Fehn?",
+    "options": [
+      "About 7 inches",
+      "About 20 inches",
+      "About 3 inches",
+      "About 12 inches"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "a measurement"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The sample in Slipknots song Diluted, in which a man says: I dont have time for the living, was taken from what movie?",
+    "options": [
+      "Cemetery Man",
+      "Buried Alive",
+      "Man in the Cemetery",
+      "Death on the Grave"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "sample source could not be confirmed"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The members of nu metal band Slipknot bought the rights to the barcode number 742617000027.",
+    "answer": true,
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "claim cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How long were the nails on the leather mask worn by Slipknots member Craig?",
+    "options": [
+      "6 inches",
+      "10 inches",
+      "8 inches",
+      "5 inches"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "a measurement"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year was Steve Carell born?",
+    "options": [
+      "1962",
+      "1972",
+      "1959",
+      "1960"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "birth year"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Steve Carell is a graduate of Denison University. Where is its campus located?",
+    "options": [
+      "Granville, Ohio",
+      "New York City, New York",
+      "St. Louis, Missouri",
+      "Terre Haute, Indiana"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "campus location"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What was the name of the high school newspaper that Steve Carell worked on?",
+    "options": [
+      "The Lions Roar",
+      "Daily Lion",
+      "Inside the Lions Den",
+      "Viking News"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "school newspaper name"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year did Layne Staley, the original lead singer of Alice in Chains, die?",
+    "options": [
+      "2002",
+      "1998",
+      "2003",
+      "2000"
+    ],
+    "level": "medium",
+    "why": "sensitive",
+    "note": "year of an overdose death"
+  },
+  {
+    "kind": "choice",
+    "prompt": "All Scandinavian countries have a cross on their flags. What colors are the cross and the background of the Danish flag?",
+    "options": [
+      "a white cross on red background",
+      "a blue cross on white background",
+      "a yellow cross on blue background",
+      "a large white cross on blue background"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "Denmark"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which territory is an autonomous province of Denmark?",
+    "options": [
+      "Greenland",
+      "Iceland",
+      "The Isle of Wight",
+      "Spitsbergen"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "Denmark"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which ethnic group that invaded Britain came from Denmark?",
+    "options": [
+      "Jutes",
+      "Normans",
+      "Saxons",
+      "Angles"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "Denmark"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which country does Denmark share a land border with?",
+    "options": [
+      "Germany",
+      "Poland",
+      "Sweden",
+      "Norway"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "Denmark"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following was introduced as the currency of Denmark in 1873?",
+    "options": [
+      "Krone (Crown)",
+      "Mark",
+      "Danish Pound",
+      "Euro"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "Denmark"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these indoor sports is most popular in Denmark?",
+    "options": [
+      "Handball",
+      "Volleyball",
+      "Water polo",
+      "Basketball"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "Denmark"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who is the head of the Danish state?",
+    "options": [
+      "The monarch",
+      "The prime minister",
+      "The head of the Danish national church",
+      "The president"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "Denmark"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which world ranking had Denmark at the top in 2008?",
+    "options": [
+      "The least corrupt country",
+      "The most competitive economy",
+      "The highest per capita GDP",
+      "The most peaceful country"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "Denmark"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which English king was of Danish origin?",
+    "options": [
+      "Canute the Great",
+      "Alfred the Great",
+      "William the Conqueror",
+      "Edred"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "medieval history"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these is most likely to be Danish?",
+    "options": [
+      "Niels Nielsen",
+      "Piotr Piotrowski",
+      "Olof Olofsson",
+      "John Johnson"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "Danish names"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When was Kellie Pickler born?",
+    "options": [
+      "June 28, 1986",
+      "September 22, 1986",
+      "June 28, 1985",
+      "March 18, 1984"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What are Kellie Picklers parents names?",
+    "options": [
+      "Cynthia and Clyde",
+      "Kathy and Dale",
+      "Mary and John",
+      "Mary and Dean"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "names of private people"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following does Kellie Pickler consider the major influence in her life?",
+    "options": [
+      "Grandfather",
+      "Father",
+      "Sister",
+      "Mother"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "claim cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When was actress Raquel Welch born?",
+    "options": [
+      "September 5, 1940",
+      "October 5, 1941",
+      "September 5, 1941",
+      "October 5, 1940"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth date"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Rachael Rays first job was at an ice cream shop in New York City.",
+    "answer": false,
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "first job cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which element is Taurus associated with?",
+    "options": [
+      "Earth",
+      "Air",
+      "Water",
+      "Fire"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "astrology"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which part of the body does Taurus mostly govern?",
+    "options": [
+      "throat",
+      "stomach",
+      "legs",
+      "heart"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "astrology"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Renée Zellweger was born in Kathy, Texas under this star sign.",
+    "options": [
+      "Taurus",
+      "Gemini",
+      "Aries",
+      "Cancer"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "star sign"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Marilyn Monroes first movie appearance was in this 1947 musical comedy movie.",
+    "options": [
+      "The Shocking Miss Pilgrim",
+      "You Were Meant for Me",
+      "Scudda Hoo! Scudda Hay!",
+      "Dangerous Years"
+    ],
+    "level": "hard",
+    "why": "two-right",
+    "note": "her part is disputed; Dangerous Years is usually called her first film"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Gregory Peck had many close friends. Which of the following was not one of them?",
+    "options": [
+      "Ronald Reagan",
+      "Mary Badham",
+      "Tony Danza",
+      "Michael Jackson"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "the odd one out cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which statement is untrue about Gregory Peck?",
+    "options": [
+      "He was an opponent of gun control.",
+      "He never appeared in an anti-war movie.",
+      "Like todays stars, he owned his own production company.",
+      "He was an opponent of nuclear weapons."
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "two of the statements are untrue"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Gregory Peck appeared as a hero in a Marvel comic book.",
+    "answer": true,
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "claim could not be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What was Hank Williams Jr. first wifes name?",
+    "options": [
+      "June",
+      "Sarah",
+      "Stephanie",
+      "Audrey"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "first wife is reported as Gwen Yeargain"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When was Hank Williams, Jr. born?",
+    "options": [
+      "May 26, 1949",
+      "April 26, 1949",
+      "April 3, 1950",
+      "May 3, 1950"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these is not a Hank Williams Jr. song?",
+    "options": [
+      "Jambalya",
+      "Cajan Baby",
+      "Standing in the Shadows",
+      "Thats the Kind of Life I Live"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "he recorded his father's Jambalaya too"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who was the first European explorer to visit Costa Rica?",
+    "options": [
+      "Christopher Columbus",
+      "Hernan Cortez",
+      "Francisco Pizarro",
+      "Vasco Nunez de Balboa"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "Costa Rica"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these animals cannot be found in Costa Rica?",
+    "options": [
+      "Giant Armadillo",
+      "Manatee",
+      "Jaguar",
+      "Coyote"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "Costa Rica"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In 2007, Gaston Fournier was selected to be artistic coordinator in this famous Opera House.",
+    "options": [
+      "La Scala in Milan",
+      "Royal Opera House in London",
+      "Opera Garnier in Paris",
+      "Metropolitan Opera House in New York"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "Costa Rica, obscure appointment"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In 2006, Costa Rica was the second exporter in the world of what crop?",
+    "options": [
+      "bananas",
+      "oranges",
+      "olives",
+      "apples"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "Costa Rica"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the meaning of the word from which the name Austria is derived?",
+    "options": [
+      "Eastern realm",
+      "Southern land",
+      "Land in the mountains",
+      "Little Australia"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "origin of a country's name"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Austria-Hungary was a vast empire that covered much of Central Europe. Which present day country was not part of this empire?",
+    "options": [
+      "Serbia",
+      "Bosnia and Herzegovina",
+      "Czech Republic",
+      "Slovakia"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "history of Austria-Hungary"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the movie Hold That Ghost, what animals does Camille Brewster (Joan Davis) tell Lou Costello she cannot go to bed without?",
+    "options": [
+      "Mules",
+      "Deer",
+      "Doves",
+      "Sheep"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "line of dialogue could not be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year was Lou Ferrigno born?",
+    "options": [
+      "1951",
+      "1950",
+      "1955",
+      "1954"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth year"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following shows did Lou Ferrigno not appear in?",
+    "options": [
+      "Friends",
+      "My Wife and Kids",
+      "Home Improvement",
+      "Reno 911"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "cannot confirm the odd one out"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Argentina is the second largest country in terms of area and population on the continent it is located.",
+    "answer": true,
+    "level": "medium",
+    "why": "off-topic",
+    "note": "geography; Colombia now has more people too"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The name of Argentina comes from a Latin word which means silver.",
+    "answer": true,
+    "level": "easy",
+    "why": "off-topic",
+    "note": "name of a country"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the predominant religion in Argentina?",
+    "options": [
+      "Roman Catholicism",
+      "The Church of Jesus Christ of Latter-day Saints",
+      "Islam",
+      "Protestantism"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "religion in Argentina"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the motto of Argentina?",
+    "options": [
+      "En unión y libertad",
+      "Por la Razón o la Fuerza",
+      "La unión es la fuerza!",
+      "Ordem e Progresso"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "national motto"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the national anthem of Argentina?",
+    "options": [
+      "Himno Nacional Argentino",
+      "Himno Nacional de Argentina",
+      "Hino Nacional Argentino",
+      "Hino Nacional de Argentina"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "national anthem"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the currency of Argentina?",
+    "options": [
+      "peso",
+      "colón",
+      "dollar",
+      "daler"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "currency"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who is the first president of Argentina?",
+    "options": [
+      "Bernardino Rivadavia",
+      "Manuel Dorrego",
+      "Vicente López y Planes",
+      "Justo José de Urquiza"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "president of Argentina"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Stephen Fry was born in 1957 to an English father and an Austrian-Jewish mother. Which borough of London was he born in?",
+    "options": [
+      "Camden",
+      "Richmond upon Thames",
+      "Wandsworth",
+      "Harrow"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "borough of birth"
+  },
+  {
+    "kind": "choice",
+    "prompt": "At the age of seventeen, Stephen Fry was imprisoned for 3 months for what illegal activity?",
+    "options": [
+      "Fraud",
+      "Assault",
+      "Reckless driving",
+      "Indecency"
+    ],
+    "level": "medium",
+    "why": "sensitive",
+    "note": "crime by a real person"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What does Brad Pitts tattoo written in French on his left forearm mean?",
+    "options": [
+      "Life is absurd.",
+      "The sun will rise again.",
+      "God is within me.",
+      "My heart belongs to me."
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "tattoo translation"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What flower did Cher have tattooed on her ankle?",
+    "options": [
+      "Rose",
+      "Carnation",
+      "Sunflower",
+      "Orchid"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "tattoo detail, unconfirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following did Beyonce have tattooed on her hips?",
+    "options": [
+      "An angel",
+      "Roses",
+      "A heart",
+      "A cross"
+    ],
+    "level": "hard",
+    "why": "sensitive",
+    "note": "tattoo on the body, unconfirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What animal did actor Nicolas Cage have tattooed on his back?",
+    "options": [
+      "A lizard",
+      "A horse",
+      "A tiger",
+      "A dog"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "tattoo detail"
+  },
+  {
+    "kind": "choice",
+    "prompt": "On what part of her body did actress and singer Dolly Parton get a butterfly tattoo?",
+    "options": [
+      "On her chest",
+      "On her wrist",
+      "On her shoulder",
+      "Her lower back"
+    ],
+    "level": "hard",
+    "why": "sensitive",
+    "note": "someone's body, a rumour"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What king of tattoo did Gisele Bundchen get done on the inside of her left wrist?",
+    "options": [
+      "A star",
+      "Her mothers initials",
+      "A bunny",
+      "A strawberry"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "tattoo detail"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What number did Eva Longoria have tattooed in English on the back of her neck?",
+    "options": [
+      "Nine",
+      "Eleven",
+      "Three",
+      "Seventeen"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "tattoo detail"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What cartoon character did Christina Aguilera have tattooed on her lower abdomen?",
+    "options": [
+      "Mickey Mouse",
+      "Bugs Bunny",
+      "Flounder",
+      "Winnie-the-Pooh"
+    ],
+    "level": "hard",
+    "why": "sensitive",
+    "note": "someone's body, unconfirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Jazz musician Duke Ellington attended which high school?",
+    "options": [
+      "Armstrong Manual Training School",
+      "Peebles High School",
+      "Grand Valley High School",
+      "West Union High School"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "high school attended"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When was Gary Cooper born?",
+    "options": [
+      "1901",
+      "1931",
+      "1941",
+      "1921"
+    ],
+    "level": "easy",
+    "why": "lookup",
+    "note": "birth year"
+  },
+  {
+    "kind": "choice",
+    "prompt": "From what disease did Gary Cooper die?",
+    "options": [
+      "Cancer",
+      "Heart attack",
+      "Malaria",
+      "Liver infection"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "cause of death"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In which Hall of Fame was Gary Cooper inducted?",
+    "options": [
+      "National Cowboy and Western Heritage Museum",
+      "The ASCAP Hal of Fame",
+      "The Screen Actors Guild Hall of Fame",
+      "The National Hall of Great Americans"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "hall of fame, weak options"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Gary Cooper was present when an escalator was put into a movie theater for the first time.",
+    "answer": true,
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "claim cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Gary Cooper was a man of many hobbies. Which of these was one of them?",
+    "options": [
+      "taxidermy",
+      "chess",
+      "poetry",
+      "stamp collecting"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "taxidermy hobby could not be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "By some quirk of fate, Gary Cooper was distantly related to this actress.",
+    "options": [
+      "Brooke Shields",
+      "Holly Hunter",
+      "Kyra Sedgewick",
+      "Michelle Pfeiffer"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "distant family link cannot be supported"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Actor Richard Widmark nearly lost an important part because his ears were too big.",
+    "answer": false,
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "odd claim that cannot be checked"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Ron Perlman has done s a lot of voice over work in cartoons and games. Which of the following is not one of his projects?",
+    "options": [
+      "Superman",
+      "Lord Terrence Hood",
+      "Jagger Valance",
+      "Clayface"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "odd one out among voice roles"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In 2008, Ron Perlman became the oldest actor to play a main superhero.",
+    "answer": true,
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "record claim cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Julia Roberts was the first actress to appear on the cover of this popular magazine.",
+    "options": [
+      "Vogue",
+      "Elle",
+      "Cosmopolitan",
+      "Harpers Bazaar"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "many actresses were on Vogue covers before"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When was Hilary Duff born?",
+    "options": [
+      "September 28th, 1987",
+      "October 28th, 1987",
+      "August 5th, 1986",
+      "November 29th, 1985"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact birth date"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Rivers Cuomo of the band, Weezer, has converted to Buddhism.",
+    "answer": false,
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "claim about a person's faith, unconfirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which statement is true about Will Lee?",
+    "options": [
+      "He was born in Brooklyn, New York in 1908.",
+      "He was born in Philadelphia, PA, in 1922.",
+      "He was born in Pittsburgh in 1916.",
+      "He was born in Halifax, Nova Scotia in 1919."
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth place and year"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In episode 335 of Sesame Street, Alan went on vacation. Who ran the store while he was away?",
+    "options": [
+      "Natalie",
+      "Bob and Kermit",
+      "Big Bird",
+      "Maria and Luis"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "single episode detail, unconfirmed"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Will Lee began his acting career doing Broadway musicals.",
+    "answer": false,
+    "level": "hard",
+    "why": "lookup",
+    "note": "obscure career detail, unconfirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Just like many fine American actors, Will Lee was blacklisted from 1951-1956. Who was responsible for the blacklistings?",
+    "options": [
+      "Senator Joseph McCarthy",
+      "Alan Dulles",
+      "President Eisenhower",
+      "John Foster Dulles"
+    ],
+    "level": "easy",
+    "why": "wrong",
+    "note": "entertainment blacklist was not McCarthy's Senate work"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Model Helena Christensen admitted she was addicted to this food and was even considering getting a shoulder tattoo of it.",
+    "options": [
+      "Cheese",
+      "Fish",
+      "Broccoli",
+      "Mushrooms"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "claim cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Actor and director George Clooney planned to start a career in this field when he was a student.",
+    "options": [
+      "Law",
+      "Medicine",
+      "Psychology",
+      "Computer technology"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "he studied broadcast journalism, not law"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What job did George Clooney have before he started his film career?",
+    "options": [
+      "Underwear salesman",
+      "Battery tester",
+      "Veterinary assistant",
+      "Tree planter"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "job claim cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year was Milla Jovovich born?",
+    "options": [
+      "1975",
+      "1977",
+      "1974",
+      "1973"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "birth year"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the name of Milla Jovovichs mother?",
+    "options": [
+      "Galina Jovovich",
+      "Natasha Loginova",
+      "Bogdana Jovovich",
+      "Milica Loginova"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "mother's name, usually given as Galina Loginova"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Milla Jovovich went to high school with which of the following?",
+    "options": [
+      "Christina Applegate",
+      "Angelina Jolie",
+      "Reese Witherspoon",
+      "Christina Aguilera"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "schoolmate claim cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When did Louis Prima live?",
+    "options": [
+      "1910- 1978",
+      "1909-1969",
+      "1923-1999",
+      "1914-1992"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "birth and death years"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these was not a Louis Prima song?",
+    "options": [
+      "Day In, Day Out",
+      "Robin Hood",
+      "Josephina No Leana on the Bell",
+      "Bacciagaloop (Makes Love on the Stoop.)"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "cannot confirm the odd one out"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Louis Prima was one of the top performers in Las Vegas for many years. How was his show publicized?",
+    "options": [
+      "The Wildest Show in Vegas",
+      "The Swingingest Show in Vegas",
+      "Oh Baby!",
+      "The New Orleans King and the band of Renown"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "exact billing could not be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which was not a Louis Prima number?",
+    "options": [
+      "The Mouse That Roared",
+      "Civilization (Bongo, Bongo, Bongo)",
+      "Bell Bottom Trousers",
+      "Banana Split for My Baby"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "cannot confirm the odd one out"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is Dane Cooks full name?",
+    "options": [
+      "Dane Jeffrey Cook",
+      "Dane William Cook",
+      "Dane Donald Cook",
+      "Dane Jon Cook"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "middle name"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How tall is actor Dane Cook?",
+    "options": [
+      "6 0",
+      "58",
+      "59",
+      "62"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "height"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When was actor Dane Cook born?",
+    "options": [
+      "March 18 1972",
+      "May 25 1970",
+      "October 20 1975",
+      "April 1 1973"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact birth date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Where did actress Marcia Cross deliver her twin daughters Eden and Savannah?",
+    "options": [
+      "Los Angeles",
+      "New York",
+      "Paris",
+      "London"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "place of a birth"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Actress Brittany Murphy was born in this month in 1977.",
+    "options": [
+      "November",
+      "December",
+      "April",
+      "June"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth month"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what way was Macaulay Culkin supposed to change his appearance for the role in the 1994 movie Getting Even with Dad?",
+    "options": [
+      "Cut his hair",
+      "Dye his hair dark",
+      "Get a fake tattoo",
+      "Pierce his ear"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "production story cannot be confirmed"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "At the age of 3, Terrence Howard witnessed his mother stab a man in self defense.",
+    "answer": false,
+    "level": "hard",
+    "why": "sensitive",
+    "note": "violence in a real family"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Film and stage actor Terrence Howard was born on January 17, 1969.",
+    "answer": false,
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact birth date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which statement is true about character actor Mark Margolis?",
+    "options": [
+      "He was born 20 November 1939 in Philadelphia, PA.",
+      "He was born 20 November 1945 in Toronto, Canada.",
+      "He was born 20 November 1949 in Brooklyn, New York.",
+      "He was born 20 November 1939 in Manchester, England."
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth date and place"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What insect did actress Jessica Alba get tattooed on the back of her neck?",
+    "options": [
+      "A ladybug",
+      "A bee",
+      "A grasshopper",
+      "An ant"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "tattoo detail"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What kind of tattoo did actress Susan Sarandon get on her upper back?",
+    "options": [
+      "her childrens initials",
+      "her childrens faces",
+      "her childrens birth dates",
+      "her childrens fingerprints"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "tattoo detail"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What kind of tattoo did Mariah Carey get on her lower back?",
+    "options": [
+      "A butterfly",
+      "A cloud",
+      "Roses",
+      "An angel"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "tattoo detail"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What number did Penelope Cruz get tattooed on her right ankle?",
+    "options": [
+      "883",
+      "428",
+      "74",
+      "333"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "tattoo number"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What letter did actor Kurt Russell get tattooed on his leg?",
+    "options": [
+      "G",
+      "W",
+      "R",
+      "K"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "tattoo detail, unconfirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "On what part of her body did actress Charlize Theron have a fish tattooed?",
+    "options": [
+      "Ankle",
+      "Wrist",
+      "Chest",
+      "Lower back"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "tattoo detail"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What word did actor Frankie Muniz (Malcolm in the Middle) get tattooed on his arm?",
+    "options": [
+      "Zero",
+      "Fame",
+      "Hero",
+      "Eternity"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "tattoo detail, unconfirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "A 1997 Time Magazine article claimed that Cameron Diaz had this pathological phobia.",
+    "options": [
+      "Germophobia",
+      "Chemophobia",
+      "Osmophobia",
+      "Tokophobia"
+    ],
+    "level": "medium",
+    "why": "sensitive",
+    "note": "a real person's phobia, press claim"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When was Rupert Jee born?",
+    "options": [
+      "1956",
+      "1976",
+      "1966",
+      "1986"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "birth year"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When did Rupert Jee first appear on the Letterman show?",
+    "options": [
+      "1993",
+      "1973",
+      "1983",
+      "2003"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "year of first TV appearance"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which is not one of Rupert Jees favorite activities?",
+    "options": [
+      "Tennis",
+      "Ping Pong",
+      "Web surfing",
+      "Stock market trading"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "odd one out among hobbies, unconfirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Besides in the Letterman show, Rupert Jee was in one film prior to 2008. What was the name of the film?",
+    "options": [
+      "American Stag",
+      "Comedy Centrals Punkd",
+      "Marginal Victory",
+      "At the Improv"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "obscure film credit, unconfirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How much did Rupert Jee claim he made from the Hello Deli in 2007?",
+    "options": [
+      "$225,000",
+      "$1",
+      "$0",
+      "$175,00"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "income figure"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the address of the Hello Deli?",
+    "options": [
+      "213 West 53 Street",
+      "149 West 42 Street",
+      "5140 Madison Avenue",
+      "3320 Broadway"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "street address"
+  },
+  {
+    "kind": "choice",
+    "prompt": "On which TV series did Danny Trejo NOT appear in the period 1995-2005?",
+    "options": [
+      "Law and Order",
+      "NYPD Blue",
+      "Desperate Housewives",
+      "Monk"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "cannot confirm the odd one out"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these actresses was not a student of Lee Strasberg?",
+    "options": [
+      "Kim Hunter",
+      "Kim Stanley",
+      "Anne Bancroft",
+      "Geraldine Page"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "Kim Hunter belonged to the Actors Studio"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When was Sharon Stone born?",
+    "options": [
+      "March 10, 1958",
+      "March 10, 1956",
+      "March 10, 1957",
+      "March 10, 1960"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth year"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Sharon Stones marriage to executive editor of the San Francisco Examiner Phil Bronstein was which consecutive marriage for her?",
+    "options": [
+      "Third",
+      "She never married him",
+      "Second",
+      "First"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "number of earlier marriages is disputed"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Singer Cheyenne Kimball was born in Texas.",
+    "answer": true,
+    "level": "medium",
+    "why": "lookup",
+    "note": "birthplace, unconfirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What song did Cheyenne Kimball perform in the 2006 Macys Thanksgiving Parade?",
+    "options": [
+      "Four Walls",
+      "One Original Thing",
+      "The Day Has Come",
+      "Hanging On"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "one parade performance"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What song performed by Cheyenne Kimball was included in the soundtrack of the movie Aquamarine?",
+    "options": [
+      "One Original Thing",
+      "Four Walls",
+      "The Day Has Come",
+      "Hanging On"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "obscure soundtrack credit, unconfirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What middle school did Cheyenne Kimball attend?",
+    "options": [
+      "Clark Middle School",
+      "Frankston Middle School",
+      "West Hall Middle School",
+      "Westwood Junior High School"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "middle school"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many Emmy Awards did David Carradine win?",
+    "options": [
+      "0",
+      "4",
+      "3",
+      "2"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "award count"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "David Carradine died in a hospital in Las Vegas.",
+    "answer": false,
+    "level": "medium",
+    "why": "sensitive",
+    "note": "circumstances of his death"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In how many movies did David Carradine appear between 2000 and 2009?",
+    "options": [
+      "23",
+      "5",
+      "16",
+      "2"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "count of films"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Not only did David Carradine do a lot of voice work but he also appeared in a couple of music videos by what 2 acts?",
+    "options": [
+      "Chapel of Thieves, Jonas Brothers",
+      "Jonas Brothers, Backstreet Boys",
+      "NSync, Miley Cyrus",
+      "Miley Cyrus, Hilary Duff"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "obscure music video credits"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what year was Karl Malden born?",
+    "options": [
+      "1912",
+      "1923",
+      "1950",
+      "1908"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth year"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When did Uta Hagen live?",
+    "options": [
+      "1919-2004",
+      "1922-2008",
+      "1905-1983",
+      "1934-2006"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth and death years"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these was not a place where Uta Hagen studied acting?",
+    "options": [
+      "Group Theater",
+      "Royal Academy of Dramatic Arts",
+      "Madison High School",
+      "University of Wisconsin"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "cannot confirm the odd one out"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these was not a student of Uta Hagen?",
+    "options": [
+      "Al Pacino",
+      "Charles Nelson Reilly",
+      "Matthew Broderick",
+      "Jack Lemmon"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "Pacino is listed among HB Studio students"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What signature phrase is Eddie Murphy known for using in many of his movies?",
+    "options": [
+      "How you doin?",
+      "Damn, youre pretty!",
+      "Hey, kids!",
+      "Where mah mama at?"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "catchphrase cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Eddie Murphy reportedly had a romantic relationship with this female singer and actress earlier in his career.",
+    "options": [
+      "Whitney Houston",
+      "Diana Ross",
+      "Cher",
+      "Mariah Carey"
+    ],
+    "level": "medium",
+    "why": "sensitive",
+    "note": "rumour about private lives"
+  },
+  {
+    "kind": "choice",
+    "prompt": "During the filming of which Eddie Murphy movie was the stunt double of actress Angela Bassett, Sonja Davis, killed?",
+    "options": [
+      "Vampire in Brooklyn",
+      "Best Defense",
+      "Harlem Nights",
+      "Holy Man"
+    ],
+    "level": "hard",
+    "why": "sensitive",
+    "note": "death of a stunt performer"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what year was Tom Savinis instructional video Horror Effects: Hosted by Tom Savini released?",
+    "options": [
+      "2008",
+      "1987",
+      "1994",
+      "2001"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "release year of a video"
+  },
+  {
+    "kind": "choice",
+    "prompt": "For what famous artist was Jennifer Lopez a backup dancer in the beginning of her career?",
+    "options": [
+      "Janet Jackson",
+      "Michael Jackson",
+      "Paula Abdul",
+      "MC Hammer"
+    ],
+    "level": "medium",
+    "why": "repeat",
+    "note": "same fact as 24543"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Jean-Claude Van Damme was diagnosed with this medical condition in 1998.",
+    "options": [
+      "Bipolar disorder",
+      "Hypoglycemia",
+      "Clinical depression",
+      "Hypertension"
+    ],
+    "level": "hard",
+    "why": "sensitive",
+    "note": "a real person's medical diagnosis"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The 1994 movie Reality Bites, starring Winona Ryder, was this Hollywood actors directorial debut.",
+    "options": [
+      "Ben Stiller",
+      "Danny DeVito",
+      "Sylvester Stallone",
+      "Ethan Hawke"
+    ],
+    "level": "medium",
+    "why": "repeat",
+    "note": "same fact as 24175"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following was a student of Sanford Meisner?",
+    "options": [
+      "Jon Voight",
+      "Jason Robards",
+      "Liza Minelli",
+      "Robert DeNiro"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "Meisner trained many actors, other options cannot be ruled out"
+  },
+  {
+    "kind": "choice",
+    "prompt": "From 1960- 1992, Sid Haig was in almost 350 TV episodes. In which of these TV series did Sig Haig NOT star?",
+    "options": [
+      "Dragnet",
+      "The A-Team",
+      "Get Smart",
+      "Mission: Impossible"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "odd one out cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Sid Haigs first acting job was in exploitation director Jack Hills student film The Host. On how many films did Haig and Hill collaborate?",
+    "options": [
+      "9",
+      "4",
+      "1",
+      "15"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "count of collaborations"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How was The Notorious B.I.G. killed on March 9, 1997?",
+    "options": [
+      "He was shot dead.",
+      "He was stabbed to death.",
+      "He was poisoned.",
+      "In a car crash that looked like an accident"
+    ],
+    "level": "easy",
+    "why": "sensitive",
+    "note": "murder of a real person"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What signature creation of Coco Chanel became a timeless piece of fashion?",
+    "options": [
+      "Chanel jacket",
+      "Chanel skirt",
+      "Chanel hat",
+      "Chanel bag"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "the jacket and the bag are both signature pieces"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What confession did Chris Daughtry make during the fifth season of American Idol in 2006?",
+    "options": [
+      "He said he was going bald",
+      "He confessed he was stealing stuff when he was a child",
+      "He said he was gay",
+      "He admitted he is taking drugs"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "cannot be supported, poor options"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Whom did Chris Daughtrys marry in November 2000?",
+    "options": [
+      "Deanna",
+      "Stella",
+      "Katey",
+      "Ashley"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "name of a private spouse"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the name of Chris Daughtrys adopted son, born January 2000?",
+    "options": [
+      "Griffin",
+      "Gavin",
+      "Darren",
+      "Jeff"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "name of a private child"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What nickname was given to Liza Minnelli by music and theater critic William Ruhlmann?",
+    "options": [
+      "Barbra Streisands little sister",
+      "Barbra Streisands bully",
+      "Barbra Streisands worst nightmare",
+      "Barbra Streisands lost twin sister"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "one critic's remark"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Aretha Franklin became godmother of this RB singer.",
+    "options": [
+      "Whitney Houston",
+      "Mariah Carey",
+      "Lauryn Hill",
+      "Beyonce Knowles"
+    ],
+    "level": "easy",
+    "why": "wrong",
+    "note": "Whitney Houston's godmother was Darlene Love; Aretha was an honorary aunt"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This celebrity made a public confession about her 2-in-1 combination, namely bulimia and anorexia.",
+    "options": [
+      "Jane Fonda",
+      "Naomi Campbell",
+      "Penelope Cruz",
+      "Alla Pugachova"
+    ],
+    "level": "medium",
+    "why": "sensitive",
+    "note": "eating disorder of a real person"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How old was John Travolta, when he got his first professional job in a summer stock production of the musical Bye Bye Birdie?",
+    "options": [
+      "16",
+      "18",
+      "8",
+      "11"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "age at first job"
+  },
+  {
+    "kind": "choice",
+    "prompt": "We seen her as Jane Bordeaux, Grace Needham and Mette Gauguin on the big screen.",
+    "options": [
+      "Nastassja Kinski",
+      "Katie Holmes",
+      "Catherine Kwong",
+      "Angelina Jolie"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "obscure roles, not all confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This beauty was often compared to Marilyn Monroe. Her daughter plays Olivia Benson on Law and Order SVU.",
+    "options": [
+      "Jayne Mansfield",
+      "Rita Hayworth",
+      "Mae West",
+      "Kim Novak"
+    ],
+    "level": "medium",
+    "why": "repeat",
+    "note": "same question kept elsewhere"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the name of the celebrity who starred in a hit show on Disney channel?",
+    "options": [
+      "Hilary",
+      "Ashley",
+      "Lindsay",
+      "Lizze Mcguire"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "several options starred in Disney Channel shows"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What are the names of Adam Sandlers parents?",
+    "options": [
+      "Stan and Judy",
+      "Simon and Jackie",
+      "Sam and Janet",
+      "Stuart and Julia"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "names of private parents"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who are Hilarys Parents?",
+    "options": [
+      "Bob and Susan",
+      "Bill and Susan",
+      "Bill and Sally",
+      "Bob nad Sally"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "names of private parents"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Hilary Duffs real hair color is blonde",
+    "answer": false,
+    "level": "medium",
+    "why": "sensitive",
+    "note": "a real person's appearance"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which famous actor got fired from his job as a waiter in a restaurant, after consuming 6 steaks in one night for his dinner?",
+    "options": [
+      "Dustin Hoffman",
+      "Tom Hanks",
+      "Jon Voight",
+      "Clint Eastwood"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "six-steaks story not supported by a search"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Prior to becoming a well known actress, what was one of the ways Camryn Mannheim, of The Practice earned a living?",
+    "options": [
+      "As a Babysitter",
+      "As a Meter Maid",
+      "As a Food Technician",
+      "As a Landscape Designer"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "claim not supported by a search"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This is the number of schools he attended while a teenager.",
+    "options": [
+      "15",
+      "25",
+      "20",
+      "10"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "no name given, and a number lookup"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This is Tom Cruises film with the greatest number of errors, 109.",
+    "options": [
+      "Top Gun",
+      "Vanilla Sky",
+      "Eyes Wide Shut",
+      "Mission: Impossible"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "count of film errors"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Arnold Alois Schwarzenegger was born in Thal, Austria on 30 July in the same year Carlos Santana was born. Which year?",
+    "options": [
+      "1947",
+      "1960",
+      "1957",
+      "1945"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "birth year"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When was actor Tom Hanks born?",
+    "options": [
+      "July 9, 1956",
+      "June 14, 1948",
+      "December 8, 1951",
+      "August 4, 1960"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who was Tom Hanks running partner for The Bad Haircut Party?",
+    "options": [
+      "Conan OBrien",
+      "David Letterman",
+      "Craig Ferguson",
+      "Jay Leno"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "claim cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How is actor Tom Hanks probably related to Abraham Lincoln?",
+    "options": [
+      "third cousin, four times removed",
+      "cousin, twice removed",
+      "great nephew",
+      "great great grandson"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact degree of a distant cousinship"
+  },
+  {
+    "kind": "choice",
+    "prompt": "American comedian, actor and writer, Steve Martin was born in Waco, Texas in what year?",
+    "options": [
+      "1945",
+      "1935",
+      "1947",
+      "1955"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth year"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Steve Martins film debut, in the short movie The Absent-Minded Waiter was in what year?",
+    "options": [
+      "1977",
+      "1987",
+      "1967",
+      "1980"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "year of a short film"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Steve Martin made his first appearance on The Tonight Show, hosted by Johny Carson, in what year?",
+    "options": [
+      "1972",
+      "1970",
+      "1968",
+      "1971"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "year of a TV appearance"
+  },
+  {
+    "kind": "choice",
+    "prompt": "They called her this, because her body shape bears resemblance to it.",
+    "options": [
+      "La Guitarra",
+      "The Pear",
+      "Coca Cola",
+      "La Piovra"
+    ],
+    "level": "hard",
+    "why": "sensitive",
+    "note": "about a real person's body"
+  },
+  {
+    "kind": "choice",
+    "prompt": "She started taking dancing and singing lessons at this age.",
+    "options": [
+      "5",
+      "12",
+      "2",
+      "15"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "no name given, and an age lookup"
+  },
+  {
+    "kind": "choice",
+    "prompt": "For her part in Selena Jennifer was paid this sum.",
+    "options": [
+      "$1 million",
+      "$2 million",
+      "$3 million",
+      "$4 million"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "a salary figure"
+  },
+  {
+    "kind": "choice",
+    "prompt": "She does not drink this.",
+    "options": [
+      "Alcohol",
+      "Soda pop",
+      "Coca Cola",
+      "Natural juices"
+    ],
+    "level": "medium",
+    "why": "dated",
+    "note": "personal habit that has changed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which actress was the first choice for \"Rose from the 1997 hit \"Titanic?",
+    "options": [
+      "Claire Danes",
+      "Kate Winslet",
+      "Cate Blanchett",
+      "Rose McGowan"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "first-choice claim cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which actress has had at least four songs written about her?",
+    "options": [
+      "Claire Danes",
+      "Rose McGowan",
+      "Kirsten Dunst",
+      "Rosana Arquette"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "claim cannot be supported; Rosanna Arquette also inspired songs"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This is Pariss nickname.",
+    "options": [
+      "Princess",
+      "Model",
+      "Beauty",
+      "Queen"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "nickname cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In 2001 Paris was engaged to him.",
+    "options": [
+      "Jason Shaw",
+      "Rick Salomon",
+      "Leonardo DiCaprio",
+      "Baron Nicholas"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "a past engagement, date uncertain"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Fashion critic Mr. Blackwell chose her as such.",
+    "options": [
+      "The worst-dressed celebrity",
+      "The best-dressed celebrity",
+      "The most stylish celebrity",
+      "The least stylish celebrity"
+    ],
+    "level": "easy",
+    "why": "sensitive",
+    "note": "an insult to a real person, and vague"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This is the number of parties Paris Hilton threw for her 21st birthday.",
+    "options": [
+      "5",
+      "8",
+      "3",
+      "2"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "number of birthday parties"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This actress is a good friend of Paris Hilton.",
+    "options": [
+      "Tara Reid",
+      "Tyra Banks",
+      "Jenifer Aniston",
+      "Alicia Silverstone"
+    ],
+    "level": "medium",
+    "why": "dated",
+    "note": "friendships change"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Paris wears this color contact lenses.",
+    "options": [
+      "Blue",
+      "Green",
+      "Grey",
+      "Brown"
+    ],
+    "level": "medium",
+    "why": "sensitive",
+    "note": "about a real person's appearance"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Paris has these kinds of dogs as pets.",
+    "options": [
+      "Pomeranians and Chihuahuas",
+      "Afghan Hounds and Basenjis",
+      "Chihuahuas and Chow Chows",
+      "Bearded Collies and Bulldogs"
+    ],
+    "level": "medium",
+    "why": "dated",
+    "note": "pets change"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Actor Alfredo James Pacino was born in The Bronx, New York on what date?",
+    "options": [
+      "April 25,1940",
+      "April 25,1946",
+      "April 25,1945",
+      "April 25,1950"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Al Pacino attended which Middle School in The Bronx?",
+    "options": [
+      "Hermann Ridder Junior High School",
+      "The Middle School for Performing Arts",
+      "The Arturo Tuscanini Middle School",
+      "Anton Bruckner Junior High School"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "name of a middle school"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which two famous actors were acting teachers of Al Pacino?",
+    "options": [
+      "Charles Laughton and Lee Strassberg",
+      "Uta Hagen and Lee J. Cobb",
+      "Charles Laughton and Marlon Brando",
+      "Lee Starssberg and Uta Hagen"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "his teacher Charlie Laughton was not the famous actor"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Does actor Antonio Banderas have siblings?",
+    "options": [
+      "He has a brother",
+      "He has a brother and a sister",
+      "He has two sisters",
+      "He has no siblings"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "number of siblings"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Antonio Banderas composed a song for the soundtrack of the 2003 movie Once Upon A Time In Mexico.",
+    "answer": true,
+    "level": "medium",
+    "why": "wrong",
+    "note": "soundtrack credits show no song composed by Banderas"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When was actor Antonio Banderas born?",
+    "options": [
+      "August 10, 1960",
+      "January 11, 1955",
+      "May 28, 1956",
+      "June 17, 1950"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This actress who passed away in 2009, starred on the hit television show Maude.",
+    "options": [
+      "Bea Arthur",
+      "Rue McClanahan",
+      "Adrienne Barbeau",
+      "Betty White"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same question kept elsewhere"
+  },
+  {
+    "kind": "choice",
+    "prompt": "He was born March 24th, 1930.",
+    "options": [
+      "Steve McQueen",
+      "Clint Eastwood",
+      "Paul Newman",
+      "Robert Redford"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "He was born May 31st 1930 and is actually a Jr. (Junior).",
+    "options": [
+      "Clint Eastwood",
+      "Robert Redford",
+      "Paul Newman",
+      "Steve McQueen"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "Robert Redford was also a Jr."
+  },
+  {
+    "kind": "choice",
+    "prompt": "He turned down the role of Dirty Harry, that was later given to one of the other actors on the list below.",
+    "options": [
+      "Steve McQueen",
+      "Paul Newman",
+      "Robert Redford",
+      "Clint Eastwood"
+    ],
+    "level": "hard",
+    "why": "two-right",
+    "note": "Paul Newman also turned down Dirty Harry"
+  },
+  {
+    "kind": "choice",
+    "prompt": "It was reported that he was 510 tall in all his bios, however it has been revealed that he wore lifts and was actually 57.",
+    "options": [
+      "Steve McQueen",
+      "Paul Newman",
+      "Robert Redford",
+      "Clint Eastwood"
+    ],
+    "level": "hard",
+    "why": "sensitive",
+    "note": "about a real person's height"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Jennifer Love Hewitt dated actor Wilmer Valderrama in 1999.",
+    "answer": true,
+    "level": "hard",
+    "why": "lookup",
+    "note": "dating history, year uncertain"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these great talents is also a trained Shakespearean Actor?",
+    "options": [
+      "William Peterson",
+      "John Turturro",
+      "Willem Dafoe",
+      "William Friedkin"
+    ],
+    "level": "hard",
+    "why": "two-right",
+    "note": "several of these actors have stage training"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is John Lennons date of birth?",
+    "options": [
+      "October 9th 1940",
+      "December 8th 1940",
+      "September 8th 1940",
+      "November 9th 1940"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "birth date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The TV series Bewitched, starring Elizabeth Montgomery, debuted on ABC in what year?",
+    "options": [
+      "1964",
+      "1962",
+      "1960",
+      "1966"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "debut year"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the color of Brad Pitts eyes?",
+    "options": [
+      "blue",
+      "brown",
+      "green",
+      "hazel"
+    ],
+    "level": "easy",
+    "why": "sensitive",
+    "note": "about a real person's appearance"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Actor Brad Pitt has had his ears pierced.",
+    "answer": true,
+    "level": "easy",
+    "why": "lookup",
+    "note": "trivial detail about appearance"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Hilary Duff, who gained prominence in the television show Lizzie McGuire, was born on what date?",
+    "options": [
+      "September 28, 1987",
+      "December 14, 1999",
+      "September 10, 1978",
+      "December 4, 1988"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "birth date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This country was known to the Romans as Bactria and is today an Islamic republic. Its capital is Kabul.",
+    "options": [
+      "Afghanistan",
+      "Albania",
+      "Algeria",
+      "Armenia"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "geography"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This country was known to the Romans as Numidia. Today it is the second largest country in Africa. Its capital is Algiers.",
+    "options": [
+      "Algeria",
+      "Angola",
+      "Afghanistan",
+      "Argentina"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "geography"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This country and its capital have the same name. It is located between Spain and France in the Pyrenees Mountain Range.",
+    "options": [
+      "Andorra",
+      "Angola",
+      "Armenia",
+      "Austria"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "geography"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This country, located in Africa along the Atlantic coast, has a capital, named Luanda.",
+    "options": [
+      "Angola",
+      "Armenia",
+      "Antigua and Barbuda",
+      "Andorra"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "geography"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This country is located in the Caribbean Sea and has a capital named Saint Johns.",
+    "options": [
+      "Antigua and Barbuda",
+      "Argentina",
+      "Armenia",
+      "Andorra"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "geography"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This country is located in the Caucasus Mountains in Asia and its capital is Yerevan.",
+    "options": [
+      "Armenia",
+      "Algeria",
+      "Afghanistan",
+      "Andorra"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "geography"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This country is located down under between the Pacific and Indian Oceans. Its capital is Canberra.",
+    "options": [
+      "Australia",
+      "Argentina",
+      "Armenia",
+      "Angola"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "geography"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This country is located between the Danube river and the Alps in Europe. Its capital is Vienna.",
+    "options": [
+      "Austria",
+      "Armenia",
+      "Andorra",
+      "Australia"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "geography"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This country, located in Asia along the western shore of the Caspian Sea, has a capital named Baku.",
+    "options": [
+      "Azerbaijan",
+      "Armenia",
+      "Angola",
+      "Andorra"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "geography"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The movie The Circus brought Charlie Chaplin his first honorary Oscar in what year?",
+    "options": [
+      "1929",
+      "1928",
+      "1930",
+      "1973"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "year of an award"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Limelight, the only movie in which Buster Keaton and Charlie Chaplin appear together, was shot in what year?",
+    "options": [
+      "1952",
+      "1957",
+      "1950",
+      "1951"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "release year"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The Koala bear is not actually a bear, it just resembles one.",
+    "answer": true,
+    "level": "easy",
+    "why": "off-topic",
+    "note": "animals"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This is the smallest of all Australian states.",
+    "options": [
+      "Tasmania",
+      "New South Wales",
+      "South Australia",
+      "Victoria"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "geography"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Lake Eyre, the largest lake in Australia is also the lowest point, located at approximately this depth below sea level.",
+    "options": [
+      "15 m (50 ft)",
+      "240 (787 ft)",
+      "128 (420 ft)",
+      "71 (233 ft)"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "geography"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "No part of Australia is further than 280 miles (450 kilometres) from the sea.",
+    "answer": false,
+    "level": "medium",
+    "why": "off-topic",
+    "note": "geography"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Australias national flag is one of only two in the world to feature a seven-pointed star. The other one belongs to this country.",
+    "options": [
+      "Jordan",
+      "Albania",
+      "New Zealand",
+      "Cuba"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "flags"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The Fondas are related to which former news anchor?",
+    "options": [
+      "Tom Brokaw",
+      "Peter Jennings",
+      "Walter Cronkite",
+      "Dan Rather"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "family link not supported by a search"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How old was Angelina Jolie when she started to cut herself along with her boyfriend?",
+    "options": [
+      "14",
+      "15",
+      "16",
+      "13"
+    ],
+    "level": "hard",
+    "why": "sensitive",
+    "note": "self-harm"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Where was Angelina Jolie born?",
+    "options": [
+      "Los Angeles, CA",
+      "Long Beach, CA",
+      "London",
+      "Canada"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same question kept elsewhere"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Angelina Jolie was 5 years old when her parents divorced.",
+    "answer": false,
+    "level": "hard",
+    "why": "lookup",
+    "note": "age at her parents' divorce"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Right after filming the movie Gia, Angelina Jolie quited acting for how long?",
+    "options": [
+      "6 months",
+      "7 months",
+      "8 months",
+      "2 months"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "length of a career break"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Meg Ryan was born on this date in Fairfield, Connecticut.",
+    "options": [
+      "November 19, 1961",
+      "November 18, 1961",
+      "October 19, 1961",
+      "November 19, 1962"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How old was Meg Ryan when she made her first television commercial?",
+    "options": [
+      "18",
+      "21",
+      "7",
+      "16"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "age at first commercial"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When and to what parents was actor Edward Norton born?",
+    "options": [
+      "August 18, 1969 to a teacher and a lawyer",
+      "August 18, 1979 to a banker and a history professor",
+      "August 18, 1974 to an insurance salesman and a doctor",
+      "August 18, 1964 to a doctor and a teacher"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth date and parents' jobs"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year was Vincent DOnofrio Born?",
+    "options": [
+      "1959",
+      "1962",
+      "1960",
+      "1961"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth year"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "John Ritters wife filed a $5 million wrongful death suit against the radiologist and cardiologist that diagnosed him.",
+    "answer": false,
+    "level": "hard",
+    "why": "lookup",
+    "note": "lawsuit figure about a real person's death"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Lynyrd Skynyrds three disc set, released in 1991, was simply titled Box Set.",
+    "answer": true,
+    "level": "hard",
+    "why": "wrong",
+    "note": "the 1991 box set was titled Lynyrd Skynyrd"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Comedic actor Jonathan Harshman Winters was born in Dayton, Ohio on what date?",
+    "options": [
+      "November 11,1925",
+      "November 11, 1920",
+      "November 11, 1936",
+      "November 11, 1929"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "birth date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Where did Jonathan Winters meet his wife, Eileen Schauder?",
+    "options": [
+      "at the Dayton Art Institute.",
+      "at Kenyon College.",
+      "at a bowling alley in Springfield, Ohio.",
+      "in Gambier, Ohio."
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "where a private couple met"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In a 2005 interview on XM radio this actor, host of the TV program Kids Say the Darndest Things, called Jonathan Winters The King.",
+    "options": [
+      "Bill Cosby",
+      "Steve Martin",
+      "Rodney Dangerfield",
+      "Buddy Hackett"
+    ],
+    "level": "easy",
+    "why": "unanswerable",
+    "note": "quote cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these movies did not feature comic actor Jonathan Winters?",
+    "options": [
+      "Hollywood, Hollywood 1989",
+      "Moon Over Parador 1988",
+      "The Shadow 1994",
+      "The Adventures of Rocky and Bullwinkle 2000"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "odd one out cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "She was born in April of 1942 and throughout her life, she has been a liberal political activist.",
+    "options": [
+      "Barbra Streisand",
+      "Bette Midler",
+      "Madonna",
+      "Beverly Sills"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "birth date and a vague description"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When was actor Jim Carrey born?",
+    "options": [
+      "January 17, 1962",
+      "October 2, 1965",
+      "February 21, 1970",
+      "June 15, 1960"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "exact birth date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year did Jim Carrey win his first Golden Globe?",
+    "options": [
+      "1999",
+      "2005",
+      "2000",
+      "2002"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "award year among near years"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Jim Carrey has stated that he dislikes which one of the following movies?",
+    "options": [
+      "The Computer Wore Tennis Shoes",
+      "Forrest Gump",
+      "The Village",
+      "Houseboat"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "unsupported claim about his taste"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Jim Carrey was cast as Dr. Evil in the movie Austin Powers.",
+    "answer": true,
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "disputed rumor"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In real life, William Peterson is a grandfather.",
+    "answer": true,
+    "level": "hard",
+    "why": "lookup",
+    "note": "private family detail"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what year did William Peterson make his film debut?",
+    "options": [
+      "1981",
+      "1983",
+      "1979",
+      "1985"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "debut year of a bit part"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "William Peterson wears an old football jersey in many of his movies.",
+    "answer": true,
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "claim cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what year was actress Sally Field born?",
+    "options": [
+      "1946",
+      "1947",
+      "1948",
+      "1949"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth year among consecutive years"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Sally Fields birth mother and father divorced in 1950.",
+    "answer": true,
+    "level": "hard",
+    "why": "lookup",
+    "note": "year of parents' divorce"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many times did Bob Newhart appear as a guest on The Tonight Show with Johnny Carson?",
+    "options": [
+      "87",
+      "29",
+      "18",
+      "43"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "87 is the count of times he guest-hosted"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In 1962, John Cazale starred in which short film?",
+    "options": [
+      "The American Way",
+      "The Way",
+      "The way to Success",
+      "The Conversation"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "obscure short film"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Actor John Cazale died on March 12, 1978, in New York from what disease?",
+    "options": [
+      "Bone cancer",
+      "Throat cancer",
+      "Leukemia",
+      "Lung cancer"
+    ],
+    "level": "hard",
+    "why": "two-right",
+    "note": "it was lung cancer that spread to the bone"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which statement regarding Redd Foxx is false?",
+    "options": [
+      "Redd has a star on the L.A. Walk of Fame.",
+      "The IRS seized his house and jewelry in a raid in 1989.",
+      "The original choice for Fred Sanford was Clevon Little.",
+      "Redd made a comeback in 1991."
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "false statement cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the name of the lipstick Courteney Cox designed for CARGO, a Canadian cosmetics company?",
+    "options": [
+      "Cece",
+      "Cox",
+      "Coco",
+      "Courteney"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "name of a lipstick shade"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the Dirt TV series, Courteney Cox plays the editor-in-chief of this tabloid magazine.",
+    "options": [
+      "DirtNow",
+      "Lucy",
+      "DIRT",
+      "Tabloid"
+    ],
+    "level": "hard",
+    "why": "two-right",
+    "note": "she edits Dirt, later merged as DirtNow"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Willem DaFoe shares a birthday with what other well known actor?",
+    "options": [
+      "David Spade",
+      "Chris Cooper",
+      "Robert DeNiro",
+      "Liam Neeson"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "shared birthday"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When was actress Sandra Dee born?",
+    "options": [
+      "April 23, 1942",
+      "April 23, 1943",
+      "April 25, 1942",
+      "September 20, 1942"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact birth date"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Sandra Dee was 4 years old when she entered the second grade.",
+    "answer": true,
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "claim cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When did actress Sandra Dee die?",
+    "options": [
+      "February 20, 2005",
+      "February 21, 2005",
+      "December 25, 2000",
+      "December 21, 2005"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact death date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many times did Bob Newhart appear on The Dean Martin Show?",
+    "options": [
+      "24",
+      "11",
+      "0",
+      "1"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "count of guest appearances"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the Christmas episode of Newhart, who comes to the inn the day after Christmas?",
+    "options": [
+      "The three Weismans",
+      "George and Suzanne",
+      "Marcia and Julia",
+      "Julia"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "episode detail that cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What did Michael Richards claim was the cause of his racial tirade in a comedy club in 2006?",
+    "options": [
+      "Uncontrolled rage",
+      "Personal problems",
+      "Mental problems",
+      "Racism"
+    ],
+    "level": "medium",
+    "why": "sensitive",
+    "note": "racist outburst by a real person"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "After the controversial performance in the fall of 2006, Michael Richards opened the next night at the very same location.",
+    "answer": true,
+    "level": "hard",
+    "why": "sensitive",
+    "note": "racist outburst by a real person"
+  },
+  {
+    "kind": "choice",
+    "prompt": "On what day did Richards appear on late night TV via satellite to apologize and explain the situation?",
+    "options": [
+      "November 20, 2006",
+      "Octomber 21, 2006",
+      "September 19, 2006",
+      "November 18, 2006"
+    ],
+    "level": "hard",
+    "why": "sensitive",
+    "note": "same scandal, and an exact date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "On what nighttime television program did Michael Richards apologize via satellite for the comedy club incident?",
+    "options": [
+      "Late Show with David Letterman",
+      "The Jimmy Kimmel Show",
+      "The Tonight Show",
+      "Late Night with Conan OBrien"
+    ],
+    "level": "medium",
+    "why": "sensitive",
+    "note": "same scandal"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Even though Boris Karloffs career was closely tied to Bela Lugosi, they were not friends.",
+    "answer": true,
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "their friendship is disputed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This movie is considered by the critics Boris Karloff's greatest performance.",
+    "options": [
+      "The Body Snatchers",
+      "Frankenstein",
+      "The Tower of London",
+      "The Bride of Frankenstein"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "matter of opinion"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what year did Boris Karloffs Frankenstein monster appear on postage stamps?",
+    "options": [
+      "1998",
+      "1991",
+      "1995",
+      "1975"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "the US stamps came out in 1997"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When was M. Night Shyamalans first child born?",
+    "options": [
+      "1996",
+      "1991",
+      "1999",
+      "1993"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth year of a child"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What are the names of M. Night Shyamalans parents?",
+    "options": [
+      "Nelliate and Jayalakshmi",
+      "Nick and Jamie",
+      "Harold and Carol",
+      "Manoj and Jasmine"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "parents' first names"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "There is a Bond girl actress with the letters man in her name.",
+    "answer": true,
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "letter puzzle with no clear actress"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the favorite food of actress and singer Lindsay Lohan, according to her fan site?",
+    "options": [
+      "Sushi",
+      "Cheese Pizza",
+      "Grilled Chicken",
+      "Salmon"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "favorite food from a fan site"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Andy Griffith stated that Matlock was his favorite role.",
+    "answer": true,
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "could not support the claim"
+  },
+  {
+    "kind": "choice",
+    "prompt": "James Dean was not interested in which of the following?",
+    "options": [
+      "Fencing",
+      "Painting",
+      "Bull Fighting",
+      "Race car driving"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "odd one out cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What was the name of James Deans mother?",
+    "options": [
+      "Mildred",
+      "Melinda",
+      "Mary",
+      "Margaret"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "mother's first name"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "There were rumors that James Dean was bisexual.",
+    "answer": true,
+    "level": "easy",
+    "why": "sensitive",
+    "note": "rumors about a real person's sexuality"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Between 1966 and 2006 Michael Douglas was involved in at least one movie per year.",
+    "answer": false,
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "nobody could reason out a 40-year tally"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This American comedians most famous stand-up routines include Killing Them Softly and For What Its Worth.",
+    "options": [
+      "Dave Chappelle",
+      "Mario Cantone",
+      "George Burns",
+      "Drew Carey"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 25534"
+  },
+  {
+    "kind": "choice",
+    "prompt": "On what series was Farrah Fawcetts first television guest spot?",
+    "options": [
+      "I Dream of Jeannie",
+      "Six Million Dollar Man",
+      "Bewitched",
+      "American Love"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "first guest spot cannot be confirmed"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Farrah Fawcett was of German, English, and Choctaw Native American ancestry.",
+    "answer": false,
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "ancestry accounts differ"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Robin Williams older brother died in 2007. What was the cause of his death?",
+    "options": [
+      "Complications from heart surgery",
+      "Drug overdose",
+      "Car accident",
+      "Lung Cancer"
+    ],
+    "level": "hard",
+    "why": "sensitive",
+    "note": "cause of a relative's death"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The Great Wall Marathon along the Great Wall of China is annually held in what month?",
+    "options": [
+      "May",
+      "August",
+      "March",
+      "December"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "about China"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following was not invented in China?",
+    "options": [
+      "Glass",
+      "Compass",
+      "Paper",
+      "Gunpowder"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "about China"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the name of the science that studies China, Chinese history and Chinese culture?",
+    "options": [
+      "Sinology",
+      "Chinology",
+      "Cynology",
+      "Cinelogy"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "about China"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these statements about the giant panda, native to southern and central China, is true?",
+    "options": [
+      "The giant pandas pupils are vertical slits.",
+      "The giant panda is not a bear but a large raccoon.",
+      "The giant panda hibernates.",
+      "The giant panda is also native to South America."
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "about pandas"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these variants of the Chinese language has the largest number of native speakers?",
+    "options": [
+      "Mandarin",
+      "Wu",
+      "Cantonese",
+      "Xiang"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "about Chinese languages"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who was the first foreign political leader to visit the world-famous Shaolin temple in China?",
+    "options": [
+      "Russian President Vladimir Putin",
+      "UK Prime Minister Tony Blair",
+      "South African President Nelson Mandela",
+      "U.S. President George W. Bush"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "about China"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these martial arts is not Chinese?",
+    "options": [
+      "Taekwondo",
+      "Dragon Kung Fu",
+      "Shaolin Quan",
+      "Kuen-Do"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "about martial arts"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What two colours are featured on the national flag of the Peoples Republic of China?",
+    "options": [
+      "Red and yellow",
+      "White and green",
+      "Red and white",
+      "Blue and yellow"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "about China's flag"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When was actor Orlando Bloom born?",
+    "options": [
+      "January 13, 1977",
+      "January 13, 1978",
+      "January 15, 1978",
+      "January 12, 1977"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact birth date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What sign is Orlando Bloom according to the Chinese horoscope?",
+    "options": [
+      "Dragon",
+      "Horse",
+      "Cock",
+      "Pig"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "zodiac sign"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year was Robert De Niro born?",
+    "options": [
+      "1943",
+      "1948",
+      "1940",
+      "1945"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth year among near years"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which famous entertainer said that Steve Allen was so multi-talented that he could be on every page in the yellow page phone book?",
+    "options": [
+      "Andy Williams",
+      "Dave Garroway",
+      "Johnny Carson",
+      "Jack Paar"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "could not support the quote"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these innovation was instituted by Steve Allen on the Tonight Show?",
+    "options": [
+      "He had a scientist as one of his regular visitors.",
+      "He had at least two musical guests on each show.",
+      "He had a dancing act once a week",
+      "He played jazz piano on every show."
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "cannot confirm the odd claim"
+  },
+  {
+    "kind": "choice",
+    "prompt": "According to the Guinness Book of World Records, how many songs did Steve Allen write in his life?",
+    "options": [
+      "8,500",
+      "1,750",
+      "7,500",
+      "3,000"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "song counts differ from source to source"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these songs was not written by Steve Allen?",
+    "options": [
+      "The Tonight Show Theme",
+      "Gravy Waltz",
+      "Pretend You Dont See Her",
+      "Cool Yule"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "a Steve Allen is credited with the stated answer"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What was the name of Steve Allens music company?",
+    "options": [
+      "Meadowlane Music",
+      "AM Records",
+      "Allen Music Corporation of America",
+      "Steverino Music"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "name of a publishing company"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What song by Steve Allen is played, when a football player is enshrined in the Pro Football Hall of Fame?",
+    "options": [
+      "Ten Feet Tall",
+      "Meeting of Minds",
+      "The Wake",
+      "Reflections"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "claim cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which is not one of the nicknames of Jerry Lewis?",
+    "options": [
+      "The Loud One",
+      "Pichiatelli",
+      "Le Roi du Crazy",
+      "The King of Comedy"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "nicknames cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Jerry Lewis has 5 biological children. How many of them are girls?",
+    "options": [
+      "0",
+      "2",
+      "1",
+      "4"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "number of children is disputed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "From which of these ailments has Jerry Lewis never suffered?",
+    "options": [
+      "lung cancer",
+      "diabetes",
+      "prostate cancer",
+      "pulmonary fibrosis"
+    ],
+    "level": "hard",
+    "why": "sensitive",
+    "note": "a real person's illnesses"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Jerry Lewis was pronounced clinically dead in 1982.",
+    "answer": true,
+    "level": "hard",
+    "why": "lookup",
+    "note": "medical episode and its year"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these people wasnt impersonated by Dave Chappelle on the sketch program Chappelles Show?",
+    "options": [
+      "Martin Luther King Jr.",
+      "George W. Bush",
+      "Lil Jon",
+      "Samuel L. Jackson"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "odd one out cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Name the three John Wayne movies in which Ben Johnson played a supporting character.",
+    "options": [
+      "Rio Lobo, She Wore a Yellow Ribbon, and The Undefeated",
+      "The Hellfighters, Big Jake, Chisum",
+      "Green Berets, Fort Apache, Train Robbers",
+      "Sands of Iwo Jima, Rio Grande, McClintock"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "Ben Johnson was not in Rio Lobo"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Tom Felton, who is popular for the role of Harry Potters principal rival, Draco Malfoy, was born on this date.",
+    "options": [
+      "22 September, 1987",
+      "28 September, 1987",
+      "28 September,1988",
+      "22 September, 1988"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact birth date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "At what age did Tom Felton start acting?",
+    "options": [
+      "8",
+      "9",
+      "6",
+      "7"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "age among consecutive numbers"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Tom Felton has sang with the Guildford Cathedral Choir.",
+    "answer": false,
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "accounts of his choir days differ"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Duck hunting is one of Tom Feltons favourite pastimes.",
+    "answer": false,
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "hobby claim cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which movie star beat out Frank Welker to become number one on Top 100 Stars of the 1980s list?",
+    "options": [
+      "Harrison Ford",
+      "Tom Cruise",
+      "Dan Aykroyd",
+      "Eddie Murphy"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "unnamed list that cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what year did Emmy Award-winning actress Debra Messing gave birth to her first child?",
+    "options": [
+      "2004",
+      "2001",
+      "2002",
+      "1998"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth year of a child"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When was John Wayne born?",
+    "options": [
+      "May 26, 1907",
+      "November 26, 1907",
+      "September 26, 1907",
+      "April 26, 1907"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact birth date"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Jaleel White played the youngest child on the sitcom Charlie Co.?",
+    "answer": true,
+    "level": "hard",
+    "why": "lookup",
+    "note": "small detail nobody could confirm"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which statement about Flip Wilson is untrue?",
+    "options": [
+      "Flips last album was an album of songs he performed.",
+      "Flips wives were named Peaches and Tuanchai.",
+      "Flip quit show business to take care of his kids.",
+      "Flip joined the US Air Force at the age of 16."
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "odd one out cannot be confirmed"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Naomi Judd, Ashley Judds mother mom, has stated that she doesnt like some of her daughters movies.",
+    "answer": true,
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "claim cannot be supported"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Ashley Judd is an etymologist.",
+    "answer": true,
+    "level": "hard",
+    "why": "wrong",
+    "note": "she is not an etymologist"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year was John Wayne born?",
+    "options": [
+      "1907",
+      "1909",
+      "1905",
+      "1903"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth year among near years"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In 2007, Ryan Gosling was nominated for a Golden Globe and a Screen Actors Guild Award.",
+    "answer": false,
+    "level": "hard",
+    "why": "wrong",
+    "note": "he had both nominations by the end of 2007"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Orlando Bloom has stated that his favorite food is steak.",
+    "answer": false,
+    "level": "hard",
+    "why": "lookup",
+    "note": "favorite food"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what year was Orlando Bloom born?",
+    "options": [
+      "1977",
+      "1976",
+      "1978",
+      "1979"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth year among consecutive years"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Lloyd Bridges, Beau Bridges, Jeff Bridges and Cindy Bridges all appeared on the TV show Sea Hunt.",
+    "answer": false,
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "family cameos cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what year was Lloyd Bridges first movie, Freshman Love, released?",
+    "options": [
+      "1936",
+      "1946",
+      "1926",
+      "1940"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "year of an obscure film"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What year was Chevy Chase born?",
+    "options": [
+      "1943",
+      "1945",
+      "1946",
+      "1940"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth year among near years"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When was Emmy-winning American actor William Hall Macy born?",
+    "options": [
+      "3/13/1950",
+      "3/13/1955",
+      "3/13/1953",
+      "3/13/1956"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact birth date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Of what mixed descent are Mark Sinclair Vincent, a.k.a Vin Diesel, and his twin brother Paul?",
+    "options": [
+      "Italian and black",
+      "Irish and Greek",
+      "Russian and German",
+      "South African and Chinese"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "he has said his full ancestry is unknown to him"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which statement concerning Don Cheadle is untrue?",
+    "options": [
+      "Don Cheadle plays the piano.",
+      "Don Cheadle began his career as a dancer.",
+      "Don Cheadle used to work as a stand-up comic.",
+      "Don Cheadle is an expert at Go."
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "odd one out cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which statement is untrue about Don Cheadle?",
+    "options": [
+      "He played a politician in The Golden Palace.",
+      "He was in a spinoff of TVs The Golden Girls.",
+      "He played a criminal in Rush Hour 2.",
+      "He played Sammy Davis, Jr. in a movie."
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "untrue statement cannot be confirmed; he had a bit part in Rush Hour 2"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what year was Paul Newman born?",
+    "options": [
+      "1925",
+      "1930",
+      "1910",
+      "1928"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth year"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Paul Newman appeared in 13 films with his wife Joanne Woodard, starting in 1958.",
+    "answer": false,
+    "level": "hard",
+    "why": "lookup",
+    "note": "count of joint films, disputed"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Paul Newman was an avid golfer.",
+    "answer": false,
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "cannot support that he did not golf"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what year did Mr. T get his own cartoon series?",
+    "options": [
+      "1983",
+      "1982",
+      "1985",
+      "1984"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "year of a cartoon series"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these was NOT one of Mr.Ts occupations before becoming famous?",
+    "options": [
+      "Construction Worker",
+      "Bodyguard",
+      "Gym Teacher",
+      "Bouncer"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "odd one out cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "On a BBC poll, Mr. T was voted as one of the most influential Americans in history. Where did he rank on that poll?",
+    "options": [
+      "4",
+      "10",
+      "16",
+      "25"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "open online poll, his place moved between fourth and fifth"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Mr. T was not hired as a bodyguard for which of these stars?",
+    "options": [
+      "Hugh Hefner",
+      "Steve McQueen",
+      "Muhammed Ali",
+      "Diana Ross"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "client list cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who is the Special Delivery for?",
+    "options": [
+      "Hoops McCann",
+      "Manuel Noriega",
+      "Roger Rabbit",
+      "Al Jolson"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "Steely Dan lyric with no song named"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How much do the local boys spend, just to shine the Silver Bowl?",
+    "options": [
+      ".25 (one quarter)",
+      "$1,500.00",
+      "$500.00",
+      "$10.75"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "lyric with no song named"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Where is The Caribe Cannibal heading?",
+    "options": [
+      "Off to Barbados, just for the ride",
+      "Off, on an Around the World Cruise",
+      "Off to Dry Dock in Seattle",
+      "Off to St. Thomas, for a weeks sailing"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "lyric with no song named"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who is Jack at the wheel with?",
+    "options": [
+      "His Eurasian Bride",
+      "The Captain and Tenille",
+      "Hoops McCann",
+      "The First Officer"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "lyric with no song named"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is Fridays Theme?",
+    "options": [
+      "Celluloid Bikers",
+      "Big Band Night!",
+      "Family Bowl Night!",
+      "Jazz Quintet at Sundown (Bring Lawnchairs)"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "no context given"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "I drove the Chevrolet Caprice is the correct line from the song.",
+    "answer": false,
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "song not named"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Whos in from Bogota?",
+    "options": [
+      "Jive Miguel",
+      "Jack",
+      "Hoops McCann",
+      "Manuel Noriega"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "lyric with no song named"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is Hoops McCanns daytime profession?",
+    "options": [
+      "Basketball star",
+      "Golf pro",
+      "Limousine driver",
+      "TV actor"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "lyric with no song named"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many times was Bill Murray married from 1980 to 2008?",
+    "options": [
+      "2",
+      "3",
+      "1",
+      "0"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "number of marriages in a date range"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Kirk Douglas costarred with John Wayne in War Wagon.",
+    "answer": true,
+    "level": "medium",
+    "why": "repeat",
+    "note": "same fact as 25191"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What was Jeff Bridges name at birth?",
+    "options": [
+      "Jeffrey Leon Bridges",
+      "Denard Barry Bridges",
+      "Ronald Jeffrey Bridges",
+      "Jeffrey Lloyd Bridges"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "middle name"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Llyod, Beau, Jeff and Cindy Bridges all appeared in one TV show. Which one?",
+    "options": [
+      "The Lloyd Bridges Show",
+      "Paladin",
+      "Seinfeld",
+      "Sea Hunt"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "cannot confirm all four appeared"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What did Romeo say to Juliet when he put his arms around her according to Elvis song Fever?",
+    "options": [
+      "Julie, baby, youre my flame",
+      "I was born to give you fever",
+      "Marry me, Julie",
+      "Darling, wont you say my name"
+    ],
+    "level": "medium",
+    "why": "lyrics",
+    "note": "a lyric line as the answer"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What does Elvis Presley claim is all you need in Las Vegas in his song Viva Las Vegas?",
+    "options": [
+      "A strong heart and a nerve of steel",
+      "Deep pockets to stuff with money",
+      "A pretty lady to bring the luck to you",
+      "Time to visit all the fancy places"
+    ],
+    "level": "medium",
+    "why": "lyrics",
+    "note": "a lyric line as the answer"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Actress Lindsay Wagner was born in Los Angeles, California in which year?",
+    "options": [
+      "1949",
+      "1929",
+      "1979",
+      "1959"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "birth year"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Childrens entertainer Shari Lewis was born Sonia Hurwitz in the Bronx, New York in what year?",
+    "options": [
+      "1933",
+      "1939",
+      "1938",
+      "1928"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth year"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Childrens entertainer Shari Lewis received how many Emmy Awards?",
+    "options": [
+      "12",
+      "23",
+      "4",
+      "3"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "number of Emmys"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Childrens entertainer Shari Lewis died on 2 August 1998 in which city?",
+    "options": [
+      "Los Angeles",
+      "Las Vegas",
+      "San Francisco",
+      "New York"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "place of death"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which statement is true about Don Ricles birth?",
+    "options": [
+      "He was born in 1926 in New York City, New York.",
+      "He was born in 1928 in Chicago, Illinois.",
+      "He was born in 1927on a boat coming to the USA.",
+      "He was born in 1925 in Philadelphia, Pennsylvania."
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "birth year and place"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Don Rickles has said that his role in this movie is his favorite.",
+    "options": [
+      "Toy Story",
+      "Heat",
+      "Bronco Billy",
+      "Pajama Party"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "claimed favorite role cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which one is not one of Toms sisters?",
+    "options": [
+      "Mary Lee",
+      "Cass",
+      "Leanne",
+      "Marian"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "names of Tom Cruise's sisters"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How much money did Bob Hope donate to various causes according to his CNN obituary?",
+    "options": [
+      "1 billion",
+      "1 million",
+      "500 million",
+      "0"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "donation total, not supportable"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Patrick Swayze was born August 18 1952.",
+    "answer": true,
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact birth date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Where is the Northwestern University situated?",
+    "options": [
+      "Evanston, Illinois, USA",
+      "South Bend, indiana, USA",
+      "Lafayette, Indiana, USA",
+      "Chicago, Illinois, USA"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "location of a university"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which one of these shows was not produced by Danny Thomas?",
+    "options": [
+      "That Girl",
+      "The Dick Van Dycke Show",
+      "The Real McCoys",
+      "The Bill Dana Show"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "That Girl was not one of his productions, but credits are unclear"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Danny Thomas and his three children appeared together in one episode of That Girl.",
+    "answer": true,
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "could not confirm all three children appeared"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Where was actor Morris Chestnut born?",
+    "options": [
+      "Cerritos, CA",
+      "Los Angeles, CA",
+      "San Diego, CA",
+      "New York City, NY"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birthplace"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Morris Chestnut was born on January 1, 1969.",
+    "answer": true,
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact birth date"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Morris Chestnut received the NAACP Image Award for his role in The Best Man.",
+    "answer": true,
+    "level": "hard",
+    "why": "wrong",
+    "note": "award win cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What college did actor Morris Chestnut attend?",
+    "options": [
+      "CA State University",
+      "Howard University",
+      "UCLA",
+      "Harvard University"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "college attended"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Lenny Bruce was arrested in 1951 in Miami, Florida on what charges?",
+    "options": [
+      "Imitating a priest",
+      "Not understanding the bonus system",
+      "Obscenity charges",
+      "Narcotics violations"
+    ],
+    "level": "hard",
+    "why": "sensitive",
+    "note": "criminal charge against a real person"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Lenny Bruce made a big name for himself at what famous North Beach venue?",
+    "options": [
+      "The Hungry i",
+      "The Soft Machine",
+      "The Copacabana",
+      "The Brown Derby"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "his North Beach breakthrough is usually given as Ann's 440"
+  },
+  {
+    "kind": "choice",
+    "prompt": "On which TV show did Lenny Bruce make his debut?",
+    "options": [
+      "The Steve Allen Show",
+      "The Tonight Show with Jack Paar",
+      "The Ed Sullivan Show",
+      "Playhouse 90"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "he was on Arthur Godfrey's Talent Scouts years earlier"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This star, who got her start on Entertainment Tonight, shares a birthday with a boyfriend she started dating in 2006.",
+    "options": [
+      "Vanessa Minnillo",
+      "Ashanti",
+      "Anna Chlumsky",
+      "Amerie"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "shared birthday with a boyfriend"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Matthew Gray Grubler, who plays Dr. Spencer Reid on the CBS hit show Criminal Minds (2005) shares his birthday with rapper Chingy.",
+    "answer": true,
+    "level": "hard",
+    "why": "lookup",
+    "note": "shared birthday"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This star, born in 1980, happens to be the youngest cast member of the shows Jackass and Viva La Bam.",
+    "options": [
+      "Chris Raab",
+      "Brandon DiCamillo",
+      "Ryan Dunn",
+      "Bam Margera"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "youngest cast member by birth year"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This sports star happens to have his name on the side of a Vitamin Water bottle. He is known for his speed as well as his good looks.",
+    "options": [
+      "Kasey Kahne",
+      "Jeremy Shockey",
+      "Albert Pujols",
+      "Josh Beckett"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "vague old bottle promotion"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which Red Hot Chili Peppers band member dated Irish singer Sinead OConnor, known for her shaved head?",
+    "options": [
+      "Anthony Kiedis",
+      "John Frusciante",
+      "Michael Flea Balzary",
+      "Chad Smith"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "the relationship is disputed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Football player David Beckham, known for often changing his hairstyles, confessed that he is addicted to what sensation?",
+    "options": [
+      "The pain of needles",
+      "The tingling when he shaves his beard",
+      "The feeling of somebody cutting his hair",
+      "Feeling Victorias hair between his fingers"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "claim cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Ed McMahon was married 3 times fathering how many children?",
+    "options": [
+      "5",
+      "1",
+      "0",
+      "2"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "number of children is given differently"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Ed McMahon starred in an episode of Baywatch.",
+    "answer": true,
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "guest spot cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In 2007-2008, The Jonas Brothers have appeared in all of the following television shows, except this one.",
+    "options": [
+      "The View",
+      "American Idol",
+      "Hannah Montana",
+      "The Oprah Winfrey Show"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "list of TV appearances cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which one of the Jonas Brothers plays the tambourine, guitar, and keyboards?",
+    "options": [
+      "Joe Jonas",
+      "Nick Jonas",
+      "Kenneth Jonas",
+      "Kevin Jonas"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "Nick also plays guitar and keyboards"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What was Nick Jonas first single?",
+    "options": [
+      "Dear God",
+      "Jonas Nick",
+      "Joy to the World",
+      "Nicholas"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "an earlier Christmas single may be the first"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the birth name of singer and model Rihanna?",
+    "options": [
+      "Robyn",
+      "Roberta",
+      "Rachel",
+      "Ravana"
+    ],
+    "level": "medium",
+    "why": "repeat",
+    "note": "also in music"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What name did Vanessa L. Williams choose for her first-born child, born in 1987?",
+    "options": [
+      "Melanie",
+      "Sasha",
+      "Jillian",
+      "Pamella"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "name of a child"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What family member taught Mary J. Blige how to sing when she was a child?",
+    "options": [
+      "Her father",
+      "Her mother",
+      "Her older sister",
+      "Her grandmother"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "claim about who taught her cannot be supported"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How much weight did Chris Pratt lose for his role as Star-Lord in \"Guardians of the Galaxy\"?",
+    "options": [
+      "60 lbs",
+      "30 lbs",
+      "50 lbs",
+      "70 lbs"
+    ],
+    "level": "hard",
+    "why": "sensitive",
+    "note": "someone's weight"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How tall is Tom Cruise?",
+    "options": [
+      "5′ 7″",
+      "5′ 9″",
+      "5′ 4″",
+      "5′ 5″"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "height"
+  }
+]
