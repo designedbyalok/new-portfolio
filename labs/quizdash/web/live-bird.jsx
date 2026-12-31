@@ -24,9 +24,12 @@ export function birdMood({phase,answered,right,timedOut,streak,first}) {
 }
 /** How it takes the final score. */
 export const birdEnding=diff=>diff>0?['happy','dance']:diff<0?['sad']:['wry']
+/** On a finish screen, and only there, the bird walks up to the glass once you have seen the result. A good one brings it all the way with a fist pump.
+ *  Otherwise it comes part of the way. During questions it stays where it is, so nothing covers what you are reading. */
+export const birdFinale=good=>good?{near:1,wait:1,stay:1.5,then:'pump'}:{near:.55,wait:1,stay:1.2}
 /** Your bird, reacting to the match. Shows nothing until it is ready, and `instead` if it can't load. `n` is what it wears, if not what you wear.
- *  `whole` shows it from head to shoes at any size. 'tall' leaves room to jump, 'face' comes closer, and `stay` stands still instead of staying away when motion is reduced. `onReady` is told when it first appears. `walk` strolls on the spot, and `spin` lets you turn it around. */
-export function LiveBird({n,mood,move,turn,whole,walk,spin,stay=whole==='tall',instead,onReady}) {
+ *  `whole` shows it from head to shoes at any size. 'tall' leaves room to jump, 'face' comes closer, and `stay` stands still instead of staying away when motion is reduced. `onReady` is told when it first appears. `steps` brings it up to the glass (see birdFinale); its `then` is the movement it makes there. `walk` strolls on the spot, and `spin` lets you turn it around. */
+export function LiveBird({n,mood,move,turn,whole,walk,steps,spin,stay=whole==='tall',instead,onReady}) {
   const mine=useWorn(),look=n??mine,{kind}=unpack(look)
   const box=useRef(null),wear=useRef(look),[bird,setBird]=useState(null),[lost,setLost]=useState(false)
   wear.current=look
@@ -44,13 +47,13 @@ export function LiveBird({n,mood,move,turn,whole,walk,spin,stay=whole==='tall',i
       box.current.append(b.canvas)
       if(pose){b.start();setTimeout(()=>{if(!gone)b.stop()},600);return setBird(b)}
       // Rests while scrolled out of sight.
-      watch=new IntersectionObserver(seen=>seen.at(-1).isIntersecting?b.start():b.stop())
+      watch=new IntersectionObserver(seen=>seen.at(-1).isIntersecting?b.start():b.away()||b.stop())
       watch.observe(box.current)
       b.start()
       setBird(b)
       onReady?.()
     }).catch(()=>{ if(!gone)setLost(true) })
-    return ()=>{ gone=true; watch?.disconnect(); mine?.stop(); mine?.walk(false); mine?.canvas.remove(); setBird(null) }
+    return ()=>{ gone=true; watch?.disconnect(); mine?.home(); mine?.stop(); mine?.walk(false); mine?.canvas.remove(); setBird(null) }
   },[kind])
   useEffect(()=>{
     if(!bird)return
@@ -61,8 +64,14 @@ export function LiveBird({n,mood,move,turn,whole,walk,spin,stay=whole==='tall',i
   useEffect(()=>{
     if(!bird)return
     bird.feel(mood)
-    if(move&&!still())bird.play(move)
-  },[bird,mood,move,turn])
+    if(still())return
+    if(!steps){ if(move)bird.play(move); return }
+    // At the glass it makes its own movement, if it has one. The usual one follows once it is back in place.
+    let later
+    const first=steps.then??move
+    bird.come({...steps,arrive(){ if(first)bird.play(first); if(move&&move!==first)later=setTimeout(()=>bird.play(move),steps.stay*1000+700) }})
+    return ()=>clearTimeout(later)
+  },[bird,mood,move,turn,steps&&steps.near])
   useEffect(()=>{
     if(!bird)return
     bird.canvas.dataset.whole=typeof whole==='string'?whole:whole?'yes':''

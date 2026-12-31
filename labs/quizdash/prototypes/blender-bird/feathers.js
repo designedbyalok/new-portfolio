@@ -4,7 +4,7 @@ import {bytes} from './assets.js'
 import * as THREE from 'three'
 import {read} from './fur.js'
 import {ACT} from './face.js'
-const grid = (cols, rows) => { const g = new THREE.InstancedBufferGeometry(), p = [], i = []; for (let r = 0; r <= rows; r++) for (let c = 0; c <= cols; c++) p.push(c / cols * 2 - 1, 1 - (1 - r / rows) ** 1.7, 0)   // more points near the rounded tip
+export const grid = (cols, rows) => { const g = new THREE.InstancedBufferGeometry(), p = [], i = []; for (let r = 0; r <= rows; r++) for (let c = 0; c <= cols; c++) p.push(c / cols * 2 - 1, 1 - (1 - r / rows) ** 1.7, 0)   // more points near the rounded tip
 
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const a = r * (cols + 1) + c, b = a + cols + 1; i.push(a, a + 1, b, a + 1, b + 1, b) }
   g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(p.map((_, k) => k % 3 === 2 ? 1 : 0), 3)); g.setIndex(i); return g }
@@ -18,7 +18,7 @@ const FRAG_COLOR = `float ax = abs(vF.x), line = vF.y * vF.z - ax * uBarbs, cell
   float rim = 1. - fray - notch, wide = fwidth(vF.x) + .015, quill = smoothstep(.055 + wide, .02, ax) * smoothstep(1., .75, vF.y);
   diffuseColor.a = smoothstep(rim + wide, rim - wide, ax); if (diffuseColor.a < .08) discard;
   diffuseColor.rgb = vCol * (1. + .11 * barb) * (1. - .22 * smoothstep(.45, 1., ax / max(rim, .2))) * mix(1., 1.35, quill * .6 * uFray);`
-function finish(m, u, vertex, head) { m.customProgramCacheKey = () => m.type + vertex.length   // two kinds of feather, two programs
+export function finish(m, u, vertex, head) { m.customProgramCacheKey = () => m.type + vertex.length   // two kinds of feather, two programs
   m.onBeforeCompile = s => { Object.assign(s.uniforms, u)
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n${SHAPE}\n${head}\nvarying vec3 vCol; varying vec3 vF; varying float vSeed;`).replace('#include <begin_vertex>', 'vec3 transformed = c;')
     s.vertexShader = s.vertexShader.includes('#include <beginnormal_vertex>') && !m.isMeshDepthMaterial ? s.vertexShader.replace('#include <beginnormal_vertex>', vertex) : s.vertexShader.replace('vec3 transformed = c;', vertex + '\nvec3 transformed = c;').replace('#include <beginnormal_vertex>', '')
@@ -27,7 +27,7 @@ function finish(m, u, vertex, head) { m.customProgramCacheKey = () => m.type + v
       .replace('#include <normal_fragment_begin>', 'float faceDirection = gl_FrontFacing ? 1. : -1.; vec3 normal = normalize(vNormal) * faceDirection; vec3 nonPerturbedNormal = normal;')
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
         float edge = pow(1. - abs(dot(normal, normalize(vViewPosition))), 3.); reflectedLight.directDiffuse += vCol * edge * .16 * vF.y;`) }; return m }
-const material = o => new THREE.MeshStandardMaterial({roughness: .62, side: THREE.DoubleSide, envMapIntensity: .85, alphaToCoverage: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.ZeroFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneFactor, ...o})
+export const material = o => new THREE.MeshStandardMaterial({roughness: .62, side: THREE.DoubleSide, envMapIntensity: .85, alphaToCoverage: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.ZeroFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneFactor, ...o})
 
 /** The coat: small feathers laid like roof tiles. Shares the fur's bones, wind and touch. */
 export async function coatFeathers(url, u, phone) {

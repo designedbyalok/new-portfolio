@@ -99,8 +99,8 @@ References from Mobbin: Apple Games (browse, category cards, game pages), Liven 
 - **Dynamic Island:** on iPhones with a Dynamic Island, game screens hide the status bar and use the band around the island.
   - The question timer is a glowing ring that wraps the island and empties over ten seconds, turning red for the last three.
   - Both players' avatars and scores sit on either side of the island. Rings ripple out of the island while you wait for an opponent.
-  - The island's frame comes from the device model in `Views/Island.swift`. Devices without an island keep the regular timer.
-  - Shown on the iPhone 18 Pro simulator. Other models use Apple's published 126 × 37 point island size.
+  - Apple gives no way to ask where the island is, so `Views/Island.swift` lists its place for each model, measured on a simulator of every screen size. It starts 11, 14 or 20 points down, and is narrower on the iPhone 18 Pro and Pro Max.
+  - Models not in the list, and phones without an island, keep the regular timer. The iPhone Duo is one of them until its island can be measured. `tests/island.test.ts` fails when Xcode knows a new iPhone that the list doesn't.
 - **Sign in with Apple:** in Profile. Topic XP and saved topics sync to the account, and challenges move with it. Sign Out and Delete Account are included, as the App Store requires. The App ID needs the Sign in with Apple capability, which automatic signing adds. Signing in doesn't work in a simulator without an Apple Account.
 - **Customize:** in Profile.
   - 12 mascots: two characters in six hues, with headwear, glasses, a background and a title earned by playing. Opponents see all of it. `Game/Looks.swift` reads `Resources/looks.json`, a copy of `public/looks.js` written by `scripts/looks.mjs`.

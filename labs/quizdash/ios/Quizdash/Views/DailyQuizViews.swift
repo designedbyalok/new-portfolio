@@ -57,7 +57,7 @@ struct DailyFinished: View {
         let good = (summary.correct ?? 0) * 2 >= summary.size
         ScrollView {
             VStack(spacing: 14) {
-                BirdView(look: profile.avatar, act: act, whole: "yes").frame(height: 230).accessibilityHidden(true)
+                BirdView(look: profile.avatar, act: act, whole: "yes", finale: good).frame(height: 230).zIndex(2).accessibilityHidden(true)
                 Text("\(summary.score ?? 0) points").font(.system(size: 54, weight: .black)).tracking(-1.8).minimumScaleFactor(0.6).lineLimit(1)
                     .accessibilityAddTraits(.isHeader)
                 Text("\(DailyQuiz.ordinal(summary.rank ?? 1)) of \(summary.players ?? 1) today · Next quiz in \(DailyQuiz.remaining(until: summary.ends))")

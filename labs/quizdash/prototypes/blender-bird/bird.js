@@ -6,7 +6,8 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
 import {fur} from './fur.js'
 import {Torso, Hood, String_, Plume, STEP, smooth} from './garment.js'
 import {Arm, POSE, at, mix} from './arms.js'
-import {cycle, duration as LEN, clapStops as CLAP, stride, soleProfile, dance, reveal, applause} from './choreography.js'
+import {cycle, duration as LEN, clapStops as CLAP, stride, soleProfile, dance, reveal, applause, flourish} from './choreography.js'
+import {finish, thread} from './finishes.js'
 import {Face, MOODS, ACT} from './face.js'
 import {bytes, unpack} from './assets.js'
 /** The live bird. `o.pack` is the small game file; without it the full-size files beside the page are used. `o.controls` lets you turn it, `o.clear` leaves the background see-through, `o.eyes` is where to follow the pointer, `o.changed` is called when a movement starts or ends. */
@@ -74,11 +75,11 @@ function fabric(m, scale, amount, kind) {
           vec3 nn = cross(wear(position + tA * e, normal) - worn, wear(position + tB * e, normal) - worn); objectNormal = normalize(nn) * sign(dot(nn, cross(tA, tB)) + 1e-9) * sign(dot(cross(tA, tB), normal)); }` : ''}`)
       .replace('#include <begin_vertex>', `#include <begin_vertex>
         vO = ${kind === 'hood' ? 'aRest' : 'position'}; vON = ${kind === 'hood' ? 'normalize(aRest - vec3(0., 2.2, 0.))' : 'normal'}; ${WEAR[kind] ? 'transformed = worn;' : ''}`)
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vO, vON; uniform sampler2D uG;')
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vO, vON; uniform sampler2D uG;\n' + thread)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         vec3 k = pow(abs(normalize(vON)), vec3(4.)); k /= k.x + k.y + k.z; vec3 gp = vO * ${scale.toFixed(2)};
         vec3 gx = texture2D(uG, gp.zy).xyz, gy = texture2D(uG, gp.xz).xyz, gz = texture2D(uG, gp.xy).xyz, gg = gx * k.x + gy * k.y + gz * k.z;
-        normal = normalize(normal + vec3(gg.xy - .5, 0.) * ${amount.toFixed(2)}); diffuseColor.rgb *= .90 + .20 * gg.z;`)
+        normal = normalize(normal + vec3(gg.xy - .5, 0.) * ${amount.toFixed(2)}); diffuseColor.rgb *= .86 + .27 * gg.z; ${finish[kind] || ''}`)
   }
   m.customProgramCacheKey = () => 'fabric' + kind + scale + amount
   return m
@@ -118,7 +119,9 @@ model.traverse(o => {
   if (n === 'shorts') twill(phys({color: '#45464c', roughness: .94, sheen: .25, sheenRoughness: .6, sheenColor: '#8a8d98'}))
   if (n === 'metal') phys({color: '#c9ccd2', metalness: 1, roughness: .26})
   if (n === 'thread') phys({color: '#63646b', roughness: .85})
-  if (n === 'white') fabric(phys({color: '#f6f6f3', roughness: .52, clearcoat: .15}), 2.2, .10)
+  if (n === 'white') fabric(phys({color: '#f6f6f3', roughness: .52, clearcoat: .15}), 2.2, .24, 'shoe')
+  if (n === 'sole') fabric(phys({color:'#f1f1ee',roughness:.72}),1.8,.26,'sole')
+  if (n === 'lace') fabric(phys({color:'#fff',roughness:.9,sheen:.32,sheenColor:'#fafafa'}),2.8,.76,'lace')
   if (n === 'skin') phys({color: '#0d6dbe', roughness: 1})
   if (n === 'mouth') phys({color: '#5a1019', roughness: .5, vertexColors: false})
   if (n === 'tongue') phys({color: '#f0647a', roughness: .45, clearcoat: .2, vertexColors: false})
@@ -196,7 +199,7 @@ const BODY = {
   wink: {move: u => ({hz: .15 * smooth(0, .25, u), hx: .02, lean: -.04 * smooth(0, .25, u), sq: .03 * Math.exp(-u * 5) * osc(u, 18)}), face: u => { const again = u % 3.4; return again < 1.5 ? {} : {R: {up: .58, low: -.28, raise: .6, cheek: .6}} }},
   sleepy: {move: u => { const c = u % 5, nod = smooth(.3, 3.6, c) * smooth(4.05, 3.85, c); return {hx: .05 + .36 * nod, hz: .12 * nod, pitch: .05 * nod, sq: -.02 * nod + .02 * osc(u, 1.6)} }, face: u => { const c = u % 5, wake = smooth(3.8, 3.95, c) * smooth(5, 4.4, c); return {up: -.10 - .26 * smooth(.3, 2.2, c) + .95 * wake, low: -.44 - .1 * wake, raise: -.1 + .9 * wake} }},
 }
-const WITH = {dance: 'grin', clap: 'happy', wave: 'grin', jump: 'wow', spin: 'grin'}   // the face that goes with a movement when no mood is set
+const WITH = {bow:'wry',pump:'proud',leap:'happy',dance: 'grin', clap: 'happy', wave: 'grin', jump: 'wow', spin: 'grin'}   // the face that goes with a movement when no mood is set
 function feel(m) { mood = MOODS[m] ? m : 'cool'; felt = clock; face.blinkAt = clock + (m === 'wow' ? 3 : 1.6); face.next = 0; action = null; label() }
 const EYES = new THREE.Vector3(0, 2.86, .5), want = {you: [0, 0], at: [0, 0], close: false}, head_ = new THREE.Vector2(); let pointed = -9
 function lookAt(o, p) { p.applyMatrix4(I_).sub(EYES); p.applyAxisAngle(new THREE.Vector3(0, 1, 0), 0); o[0] = Math.atan2(p.x, p.z); o[1] = Math.atan2(p.y, Math.hypot(p.x, p.z)) }
@@ -274,14 +277,20 @@ function pose(t, dt) {
   pace += (+moving - pace) * (1 - Math.exp(-dt*7))
   if (pace < .001) pace = 0
   if (a === 'spin') pace = 0
-  facing = pace*.74
+  facing = pace*(o.facing?.() ?? .74)
   if (pace) stepAt += dt/cycle
   const gait = stride(stepAt), air = a === 'jump' ? smooth(.05,.26,u)*smooth(1.2,.95,u) : 0
   const go = pace*(1-air)
   let feet = null, bob = 0
   const act = !a && !moving && BODY[mood], mu = t - felt, free = out || moving || !!(act && act.arms); if (free !== wasOut) { wasOut = free; outAt = t }
-  const idle = out ? POSE.hang : POSE.pocket, via = t - outAt < .40 ? POSE.exit : idle; let L = via, R = via, speed = 1, goal = up ? 1 : 0
+  const idle = out || wardrobe?.state.Hoodie===false ? POSE.hang : POSE.pocket, via = t - outAt < .40 ? POSE.exit : idle; let L = via, R = via, speed = 1, goal = up ? 1 : 0
   if (a) { const env = smooth(0, .3, u) * smooth(LEN[a], LEN[a] - .4, u), leave = p => [[.30, out ? p : POSE.exit], [LEN[a] - (out ? .3 : .74), p], [LEN[a] - .38, out ? idle : POSE.exit], [99, idle]]
+    if (a === 'pump' || a === 'bow' || a === 'leap') {
+      const p = flourish(a,u)
+      lean += p.lean; tw = p.twist; sq -= p.crouch; y += p.height
+      pitch += p.pitch ?? 0; hz += p.tilt; hx += p.nod; feet = p.feet
+      L = p.left; R = p.right; speed = 1.95
+    }
     if (a === 'dance') {
       const p = dance(u)
       lean += p.lean; sway = p.sway; tw = p.twist; sq -= p.crouch
@@ -384,15 +393,16 @@ function stroke(dt) {
 function size() { const w = canvas.clientWidth, h = canvas.clientHeight; if (canvas.dataset.s === w + 'x' + h) return; if (!w || !h) return; canvas.dataset.s = w + 'x' + h; if (o.frame) { const f = o.frame(w, h, canvas.dataset.whole); camera.position.set(...f.from); orbit.target.set(0, f.look, 0) } renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h < .62 ? 24 * .62 / (w / h) : 24; camera.updateProjectionMatrix() }
 // Optional second sculpt. The body, IK, clothing and all gestures stay on the same rig.
 const variant = await o.variant?.({root, meshes, face, coat, plumage, hood, strings, quills, crest, looks, see, camera, phone})
-function step(dt) { clock += dt; pose(clock, dt); physics(dt); variant?.update(dt, currentFace, action, clock - felt, want.close); stroke(dt); orbit.update(); coat.updateMatrixWorld(); coat.sync(camera, clock); coat.u.uKey.value.copy(key.position).sub(key.target.position).normalize().transformDirection(camera.matrixWorldInverse) }
+const wardrobe = o.wardrobe?.({root,B,meshes,hood,strings,pairs,coat,plumage,phone})
+function step(dt) { clock += dt; pose(clock, dt); o.perform?.({dt, clock, B, face, floor: pairs[worn].floor}); physics(dt); wardrobe?.update(dt); variant?.update(dt, currentFace, action, clock - felt, want.close); stroke(dt); orbit.update(); coat.updateMatrixWorld(); coat.sync(camera, clock); coat.u.uKey.value.copy(key.position).sub(key.target.position).normalize().transformDirection(camera.matrixWorldInverse) }
 let before = 0, frames = 0, since = 0, slow = 0, on = 0
 function loop(now) { on = requestAnimationFrame(loop); if (!canvas.clientWidth || !canvas.clientHeight) { before = since = now; frames = 0; return }   // hidden: rest
   // The first frame timestamp can predate start() while shaders compile.
-  size(); step(THREE.MathUtils.clamp((now - before) / 1000, 0, .05)); before = now; renderer.render(scene, camera)
+  size(); const due = THREE.MathUtils.clamp((now - before) / 1000, 0, .05) * (o.rate?.() ?? 1), turns = Math.ceil(due / .0501) || 1; for (let i = 0; i < turns; i++) step(due / turns); before = now; renderer.render(scene, camera)
   if (++frames && now - since > 1000) { const fps = Math.round(frames * 1000 / (now - since)); o.fps?.(fps, coat.geometry.instanceCount); frames = 0; since = now
     if (o.clear && (slow = fps < 42 ? slow + 1 : 0) === 2) { slow = 0; if (renderer.getPixelRatio() > 1) { renderer.setPixelRatio(Math.max(1, renderer.getPixelRatio() - .5)); canvas.dataset.s = '' } else coat.geometry.instanceCount = Math.min(coat.geometry.instanceCount, 6000) } } }   // a slower phone gets a softer picture, not a jerky one
 const start = () => { if (!on) { before = since = performance.now(); frames = slow = 0; on = requestAnimationFrame(loop) } }, stop = () => { cancelAnimationFrame(on); on = 0 }
 // `run` and `view` are for checks: jump ahead in time, look from anywhere.
-return {canvas, variant, start, stop, feel, play, walk(on) { if (on && !walking) walkAt=clock; walking = on }, wear, pairs, addShoes, dyeShoe, paintJob, see, looks, addGlasses: pack, meshes, face, hood, arms, camera, orbit, renderer, scene, coat, size,
+return {canvas, variant, wardrobe, start, stop, feel, play, walk(on) { if (on && !walking) walkAt=clock; walking = on }, wear, pairs, addShoes, dyeShoe, paintJob, see, looks, addGlasses: pack, meshes, face, hood, arms, camera, orbit, renderer, scene, coat, size,
   run(s) { size(); for (let i = 0; i < s * 60; i++) step(1 / 60); renderer.render(scene, camera) }, view(x, y, z, ty, d) { orbit.minDistance = .5; camera.position.set(x, y, z); orbit.target.set(0, ty, 0); orbit.update() }}
 }

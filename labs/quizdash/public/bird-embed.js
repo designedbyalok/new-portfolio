@@ -7,10 +7,13 @@ addEventListener('error',e=>tell('error: '+e.message))
 addEventListener('unhandledrejection',e=>tell('error: '+(e.reason?.message??e.reason)))
 const query = new URLSearchParams(location.search)
 let look = +query.get('n') || 0, whole = query.get('whole') ?? 'tall', bird
+// Where it stands. The whole page, except on a finish screen, whose page covers the window so the bird can step out over it.
+const box = document.body.appendChild(Object.assign(document.createElement('div'),{id:'box'}))
+window.birdBox = at => { box.style.cssText = at ? `inset:auto;left:${at.x}px;top:${at.y}px;width:${at.w}px;height:${at.h}px` : ''; if(bird) bird.canvas.dataset.s = '' }
 const {hatch} = await import('/live-bird.js')
 async function show() {
   const next = await hatch('/live-bird.qdb',unpack(look).kind)
-  if(next !== bird) { bird?.canvas.remove(); bird = next; document.body.append(bird.canvas); settle() }
+  if(next !== bird) { bird?.canvas.remove(); bird = next; box.append(bird.canvas); settle() }
   bird.dress(look)
 }
 /** Goes straight to its place in a picture of a new size, instead of gliding there. */
@@ -23,7 +26,15 @@ window.birdWalk = on => bird.walk(!!on)
 /** How much of the bird to frame: 'yes', 'tall', 'head' or 'face'. */
 window.birdFrame = how => { whole = how; bird.canvas.dataset.whole = how }
 /** Steps onto another screen, as that screen wants it. */
-window.birdTake = async want => { whole = want.whole; if(want.n !== look) await window.birdDress(want.n); settle(); bird.walk(!!want.walk); window.birdFeel(want.mood,want.move) }
+window.birdTake = async want => { clearTimeout(later); bird?.home(); window.birdBox(want.box); whole = want.whole; if(want.n !== look) await window.birdDress(want.n); settle(); bird.walk(!!want.walk); window.birdFeel(want.mood,want.move); requestAnimationFrame(()=>requestAnimationFrame(()=>tell('placed'))) }
+/** On a finish screen: walks up to the glass, all the way with a fist pump if it went well, then back to its usual movement. As birdFinale in live-bird.jsx. */
+let later
+window.birdStepUp = (good,move) => {
+  clearTimeout(later)
+  const first = good ? 'pump' : move, stay = good ? 1.5 : 1.2
+  bird.come({near:good?1:.55,wait:0,stay,arrive() { if(first) bird.play(first); if(move && move !== first) later = setTimeout(()=>bird.play(move),stay*1000+700) },done:()=>tell('home')})
+}
+window.birdBack = () => bird.back()
 /** Nobody is looking, so nothing is drawn. */
 window.birdRest = () => bird.stop()
 addEventListener('pointerdown',()=>tell('tap'))

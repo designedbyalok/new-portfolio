@@ -254,7 +254,7 @@ private struct Finished: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 14) {
-                BirdView(look: profile.avatar, act: act, whole: "yes").frame(height: 220).accessibilityHidden(true)
+                BirdView(look: profile.avatar, act: act, whole: "yes", finale: over.map { $0.mine > $0.theirs } ?? true).frame(height: 220).zIndex(2).accessibilityHidden(true)
                 Text(headline).font(.system(size: 54, weight: .black)).tracking(-1.8).minimumScaleFactor(0.6).lineLimit(1).accessibilityAddTraits(.isHeader)
                 if let detail { Text(detail).font(.system(size: 17, weight: .semibold)).multilineTextAlignment(.center).frame(maxWidth: 320) }
                 if let over, let rival = summary.rival {

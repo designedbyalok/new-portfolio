@@ -318,7 +318,7 @@ private struct LessonEnd: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 14) {
-                BirdView(look: profile.avatar, act: act, whole: "yes").frame(height: 210).accessibilityHidden(true)
+                BirdView(look: profile.avatar, act: act, whole: "yes", finale: good).frame(height: 210).zIndex(2).accessibilityHidden(true)
                 Text(headline).font(.system(size: 54, weight: .black)).tracking(-1.8).minimumScaleFactor(0.6).lineLimit(1)
                     .scaleEffect(landed || reduceMotion ? 1 : 0.4).accessibilityAddTraits(.isHeader)
                 Text(score).font(.system(size: 17, weight: .bold))

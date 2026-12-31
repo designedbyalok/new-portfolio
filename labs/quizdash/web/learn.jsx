@@ -8,7 +8,7 @@ import {PoseCut} from './pose'
 import {Symbol,Action,Close,Drawing,painted,Scenery,Footing,Theatre} from './ui'
 import {shape,topicArt} from './shapes'
 import {Options} from './topic'
-import {LiveBird} from './live-bird.jsx'
+import {LiveBird,birdFinale} from './live-bird.jsx'
 import {Confetti,Leave,Progress,QuestionStage,Segments} from './match'
 import {Empty} from './home'
 import {CourseMedal} from './awards'
@@ -280,7 +280,7 @@ function End({s,index}) {
     :next&&<Action action={'check:'+s.unit.id} className="pill primary">{kind==='check'?'Try the check again':'Take the unit check'}</Action>
   return <><Leave action="leave" label="Done"/><main className="result duelEnd lessonEnd" tabIndex="-1">
     <section className="outcome">
-      <LiveBird mood={good?'happy':'grin'} move={good?'dance':'clap'} whole/><Footing scene="summit"/>
+      <LiveBird mood={good?'happy':'grin'} move={good?'dance':'clap'} whole steps={birdFinale(good)}/><Footing scene="summit"/>
       <h1 className={good?'won':''}>{kind==='check'?passed?'Passed!':'Not yet':score===of?'Perfect!':good?'Nicely done':'Good try'}</h1>
       <p>{kind==='check'?`${score} of ${of} right${passed?'':`. You need ${PASS} to pass.`}`:kind==='review'?`${score} of ${of} right`:`${score} of ${of} right first time`}</p>
       {kind==='step'&&<div className="ideaCard"><small>The idea</small><p>{s.step.idea}</p></div>}

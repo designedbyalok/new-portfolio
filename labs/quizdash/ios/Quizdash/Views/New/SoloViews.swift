@@ -247,7 +247,7 @@ private struct SoloResult: View {
         let beaten = score > was && score > 0
         ScrollView {
             VStack(spacing: 14) {
-                BirdView(look: profile.avatar, act: act, whole: "yes").frame(height: 190).accessibilityHidden(true)
+                BirdView(look: profile.avatar, act: act, whole: "yes", finale: share >= 0.7).frame(height: 190).zIndex(2).accessibilityHidden(true)
                 Text(right == state.size ? "Perfect!" : share >= 0.7 ? "Nicely done" : share >= 0.4 ? "Good going" : "Good try")
                     .font(.system(size: 54, weight: .black)).tracking(-1.5)
                     .minimumScaleFactor(0.6).lineLimit(1)

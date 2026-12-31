@@ -2,7 +2,7 @@
 import {POSE, mix, smooth} from './arms.js'
 const {PI, sin, cos, max, abs} = Math
 export const cycle = 1.06
-export const duration = {dance:5.2, jump:1.55, spin:2.35, wave:2.9, clap:3.1, hoodUp:3.1, hoodDown:2.6}
+export const duration = {bow:1.95,pump:2,leap:1.84,dance:5.2, jump:1.55, spin:2.35, wave:2.9, clap:3.1, hoodUp:3.1, hoodDown:2.6}
 export const clapStops = [['w', .138], ['d', -.09]]
 
 export function footfall(phase) {
@@ -96,4 +96,27 @@ export function reveal(t) {
     right:mix({...POSE.hang,w:[1.12+.29*lift,1.22+.36*lift,.21]}, {...POSE.up,w:[1.14,2.31,.49],d:[.42,.96,.13]},style),
     feet:[{r:.115*lift,y:.022*lift,x:-.095*lift,yaw:-.34*lift,z:.048*style},
           {r:.24*lift,y:.125*lift,x:.19*lift,yaw:.42*lift,z:-.17*lift-.048*style}]}
+}
+
+// Three short, readable gestures. The lead hand is followed by the eyes and torso.
+export function flourish(move,t) {
+  const g = smooth(0,.35,t)*smooth(duration[move],duration[move]-.38,t)
+  const dip = (center,width) => Math.exp(-(((t-center)/width)**2))
+  const base = {left:POSE.hang,right:POSE.hang,feet:[{},{}],height:0,lean:0,twist:0,nod:0,tilt:0,crouch:0}
+  if(move==='bow'){
+    const bow = smooth(.16,.73,t)*smooth(1.62,1.03,t)
+    return {...base,left:mix(POSE.hang,{...POSE.belly,w:[.59,1.77,1.06]},g),
+      right:mix(POSE.hang,{...POSE.hang,w:[1.05,1.31,-.39]},g),pitch:.29*bow,nod:.29*bow-.09*dip(1.65,.21),crouch:.059*bow}
+  }
+  if(move==='pump'){
+    const punch=dip(.62,.18)+.81*dip(1.24,.18)
+    const fist={...POSE.cheer,w:[1.11,1.76+.73*punch,.69-.38*punch],d:[-.12,1,.25],s:.01,c:.83,t:.46}
+    return {...base,left:mix(POSE.hang,fist,g),right:mix(POSE.hang,POSE.hips,g),tilt:.14*g,lean:-.093*punch,
+      twist:.17*punch,nod:.08*g-.19*punch,crouch:.062*(dip(.34,.14)+dip(.95,.15)),feet:[{y:.084*punch,r:.1*punch},{}]}
+  }
+  const j=(t-.39)/.74,air=max(0,4*j*(1-j)),land=dip(1.22,.115)
+  return {...base,left:mix(POSE.hang,{...POSE.up,w:[1.12,2.61,.28]},air),
+    right:mix(POSE.hang,{...POSE.up,w:[1.55,1.93,.17],d:[1,.26,.10]},air),
+    feet:[{z:.51*air,r:-.77*air,y:.33*air},{z:-.32*air,r:.49*air,y:.03*air}],
+    height:.63*air,crouch:.09*(dip(.27,.13)+land),lean:-.145*air,tilt:.20*air,nod:.14*land-.07*air,twist:-.24*air}
 }

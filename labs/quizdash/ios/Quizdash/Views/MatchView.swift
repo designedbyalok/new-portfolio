@@ -167,9 +167,6 @@ struct ScorePip: View {
 /// Close on the leading side, the question timer in the center, balanced spacing on the trailing side.
 /// Close and progress in one row, exactly where the back button sits on every other screen.
 struct GameBar<Middle: View>: View {
-    /// Where the row starts under a Dynamic Island, matching the system navigation bar.
-    static var top: CGFloat { 62 }
-
     /// On for phones without an island: with the status bar hidden, nothing else holds the row off the top edge.
     var needsRoom = false
     let close: () -> Void
@@ -494,7 +491,7 @@ private struct ResultView: View {
         let mine = state.players[state.me].score, theirs = state.players[state.opponent].score
         ScrollView {
             VStack(spacing: 14) {
-                BirdView(look: profile.avatar, act: act, whole: "yes").frame(height: 230).accessibilityHidden(true)
+                BirdView(look: profile.avatar, act: act, whole: "yes", finale: mine > theirs).frame(height: 230).zIndex(2).accessibilityHidden(true)
                 Text(mine > theirs ? "You win!" : mine < theirs ? (theirs - mine <= (state.scored ? 10 : 1) ? "So close!" : "You lost") : "It’s a draw")
                     .font(.system(size: 54, weight: .black)).tracking(-1.8)
                     .minimumScaleFactor(0.6).lineLimit(1)

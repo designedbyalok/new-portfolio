@@ -1,7 +1,7 @@
 import React from 'react'
 import {correct,solution} from '../public/answers.js'
 import {Symbol,Action,IconButton,Avatar,Reach,topicLine,Scenery,Footing,sceneFor} from './ui'
-import {LiveBird,birdEnding} from './live-bird.jsx'
+import {LiveBird,birdFinale,birdEnding} from './live-bird.jsx'
 import {ordinal} from './rankings'
 import {Leave,Segments,Timer,Countdown,QuestionStage,Foot,Progress,Confetti,Pips,Scoreline} from './match'
 import {DailyTrail} from './trail'
@@ -32,7 +32,7 @@ function DailyFinished({s}) {
   const c=s.summary,good=c.correct>=c.size/2
   return <main className="result duelEnd" tabIndex="-1">
     <section className="outcome">
-      <LiveBird mood={good||s.cheer?'happy':'neutral'} move={s.cheer?'dance':good?'wave':undefined} whole/><Footing scene={sceneFor(c.correct>=c.size*.8?1:good?0:-1)}/>
+      <LiveBird mood={good||s.cheer?'happy':'neutral'} move={s.cheer?'dance':good?'wave':undefined} whole steps={birdFinale(good||s.cheer)}/><Footing scene={sceneFor(c.correct>=c.size*.8?1:good?0:-1)}/>
       <h1>{c.score} points</h1>
       <p>{ordinal(c.rank)} of {c.players} today · Next quiz in {until(c.ends)}</p>
       <ShieldNote news={s.shield}/>
@@ -70,7 +70,7 @@ function Finished({s}) {
   const [feeling,move]=s.cheer?birdEnding(1):done?birdEnding(me.score-them.score):['happy','wave']
   return <main className="result duelEnd" tabIndex="-1">
     <section className="outcome">
-      <LiveBird mood={feeling} move={move} whole/><Footing scene={sceneFor(done?me.score-them.score:me?.correct===c.size?1:0)}/>
+      <LiveBird mood={feeling} move={move} whole steps={birdFinale(won||s.cheer)}/><Footing scene={sceneFor(done?me.score-them.score:me?.correct===c.size?1:0)}/>
       <h1 className={won?'won':''}>{!done?`${me?.correct??0} of ${c.size} right`:won?'You win!':me.score<them.score?'You lost':'It’s a draw'}</h1>
       {done?<Scoreline mine={me} them={them}/>:<p>{detail}</p>}
       <WithFriend social={s.social} pid={them?.pid}/>

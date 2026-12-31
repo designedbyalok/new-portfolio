@@ -13,7 +13,7 @@ import {GoalsDone,ShieldNote} from './gift'
 import {QuestionInput} from './inputs'
 import {Won} from './awards'
 import {MetRow} from './friends'
-import {LiveBird,birdMood,birdEnding,loadBird} from './live-bird.jsx'
+import {LiveBird,birdMood,birdEnding,birdFinale,loadBird} from './live-bird.jsx'
 import {PartyLobby,PartyReady,PartyPlaying,PartyResult} from './party'
 import {SoloReady,SoloPlaying,SoloResult} from './solo'
 
@@ -244,7 +244,7 @@ function Result({game,profile,met,social,cheer,flashes={}}) {
   const close=(game.max??size)>size?10:1,[feeling,move]=cheer?birdEnding(1):birdEnding(diff)
   return <><Leave action="leave" label="Done"/><main className="result duelEnd" tabIndex="-1">
     <section className="outcome">
-      <LiveBird mood={feeling} move={move} whole/><Footing scene={sceneFor(diff)}/>
+      <LiveBird mood={feeling} move={move} whole steps={birdFinale(diff>0)}/><Footing scene={sceneFor(diff)}/>
       <h1 className={diff>0?'won':''}>{diff>0?'You win!':diff===0?'It’s a draw':diff>=-close?'So close!':'You lost'}</h1>
       <Scoreline mine={mine} them={them} name={rival(them)} flashes={flashes}/>
       {met?.id===game.id&&<MetRow met={met} social={social}/>}

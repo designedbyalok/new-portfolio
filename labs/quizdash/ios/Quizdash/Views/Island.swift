@@ -2,19 +2,35 @@ import SwiftUI
 import UIKit
 
 /// Where the Dynamic Island sits, in screen points, so game screens can draw around it.
-/// There is no public API for its frame, so it comes from the device model; devices
-/// without an island get nil and use the regular timer.
+/// There is no public API for its frame, so it comes from the device model. Anything not listed here, such as a phone
+/// without an island or one released later, gets nil and uses the regular timer: better plain than out of line.
 enum Island {
+    /// Each model's island: how far down it starts and how wide it is. Measured on a simulator of every screen size.
+    private static let places: [String: (top: CGFloat, width: CGFloat)] = [
+        "iPhone15,2": (11.33, 125.33), "iPhone15,3": (11.33, 125.33), // 14 Pro, 14 Pro Max
+        "iPhone15,4": (11.33, 125.33), "iPhone15,5": (11.33, 125.33), // 15, 15 Plus
+        "iPhone16,1": (11.33, 125.33), "iPhone16,2": (11.33, 125.33), // 15 Pro, 15 Pro Max
+        "iPhone17,3": (11.33, 125.33), "iPhone17,4": (11.33, 125.33), // 16, 16 Plus
+        "iPhone17,1": (14, 125.33), "iPhone17,2": (14, 125.33), // 16 Pro, 16 Pro Max
+        "iPhone18,3": (14, 125.33), "iPhone18,1": (14, 125.33), "iPhone18,2": (14, 125.33), // 17, 17 Pro, 17 Pro Max
+        "iPhone18,4": (20, 125.33), // Air
+        "iPhone19,2": (14, 94), "iPhone19,3": (14, 94), // 18 Pro, 18 Pro Max
+    ]
+    /// The same on every model.
+    static let height: CGFloat = 36.67
+    /// Clear space under the island before the screen's own content starts, as the system leaves.
+    static let below: CGFloat = 11.33
+
     static func frame(screenWidth: CGFloat, topInset: CGFloat) -> CGRect? {
-        guard UIDevice.current.userInterfaceIdiom == .phone, topInset >= 51 else { return nil }
-        let model = modelIdentifier
-        // iPhone 18 Pro and Pro Max (iPhone19,x): a narrower island, measured on the simulator.
-        if model.hasPrefix("iPhone19,") {
-            let width = screenWidth * 0.233
-            return CGRect(x: (screenWidth - width) / 2, y: 14, width: width, height: 36.5)
-        }
-        // iPhone 14 Pro through 17 Pro: 126 x 37.33 points, 11.33 points from the top.
-        return CGRect(x: (screenWidth - 126) / 2, y: 11.33, width: 126, height: 37.33)
+        // Display Zoom makes every point bigger, but not the island.
+        let screen = UIScreen.main, zoom = screen.nativeScale > 0 ? screen.scale / screen.nativeScale : 1
+        return frame(model: modelIdentifier, screenWidth: screenWidth, topInset: topInset, zoom: zoom)
+    }
+    static func frame(model: String, screenWidth: CGFloat, topInset: CGFloat, zoom: CGFloat = 1) -> CGRect? {
+        // Sideways, the island is not at the top.
+        guard let place = places[model], topInset > (place.top + height) * zoom else { return nil }
+        let width = place.width * zoom
+        return CGRect(x: (screenWidth - width) / 2, y: place.top * zoom, width: width, height: height * zoom)
     }
 
     private static let modelIdentifier: String = {
@@ -152,7 +168,7 @@ struct IslandBand<Leading: View, Trailing: View>: View {
                 .frame(width: max(0, width - 14 - island.maxX - gap), alignment: .leading)
                 .position(x: (island.maxX + gap + width - 14) / 2, y: island.midY)
         }
-        .frame(width: width, height: GameBar<EmptyView>.top, alignment: .topLeading)
+        .frame(width: width, height: island.maxY + Island.below, alignment: .topLeading)
     }
 }
 

@@ -112,7 +112,12 @@ const first=blank(),colours=paint(tint(first)!)
 
 // Dash's head and fur come straight from where he is made.
 await mkdir(dir+'/dash',{recursive:true})
-for(const part of ['face.glb','down.bin'])await Bun.write(dir+'/dash/'+part,Bun.file(dir+'/../prototypes/dash-orange/'+part))
+const made=dir+'/../prototypes/dash-orange/'
+// Cloudflare does not compress models, so the head is sent gzipped and dash.js opens it.
+await Bun.write(dir+'/dash/face.glb',Bun.gzipSync(await Bun.file(made+'face.glb').bytes(),{level:9}))
+await Bun.write(dir+'/dash/down.bin',Bun.file(made+'down.bin'))
+// Both bodies, from the Blender file. The game fetches only the one it needs.
+for(const who of ['Dash','Zip'])await Bun.write(dir+'/dash/'+who.toLowerCase()+'.body',Bun.gzipSync(await Bun.file(dir+'/../prototypes/duo/'+who+'.body').bytes(),{level:9}))
 // The live bird is its own file, fetched when a match is about to start.
 const bird=await Bun.build({entrypoints:[dir+'/../web/live-bird.js'],target:'browser',format:'esm',minify:true})
 if(!bird.success)throw new AggregateError(bird.logs)

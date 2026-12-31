@@ -1,5 +1,7 @@
 # Dash
 
+The preview page is now the character studio for every bird; see The studio in `../duo/README.md`. Some notes below describe the older page.
+
 This is the orange iteration of the Quizdash bird. Run `bun serve.ts` in this folder and open [the preview](http://127.0.0.1:3246/). The server listens on loopback. Drag to orbit and scroll to zoom. Animate includes the game's reaction mapping, manual facial controls and poses. Customize is a local fitting room. It shows the whole wardrobe without writing to an account or changing unlocks. Reload to reset.
 
 Dash starts in Neutral with a closed beak. Choose Face for a closer view of the gold lightning crest. Switch between Happy and Neutral to see the hinges move, or select Original smile to compare the earlier mouth. The face controls work with both styles.
