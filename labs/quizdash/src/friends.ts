@@ -3,7 +3,7 @@
 import { tidy } from '../public/looks.js'
 import type { Db, Statement } from './challenges'
 import type { Seal, Unseal } from './ids'
-import { boardName, tidyUsername } from './names'
+import { boardName, shownName, tidyUsername } from './names'
 import { dayOf, weekOf, type Place } from './rankings'
 
 export const MAX_FRIENDS = 200
@@ -56,7 +56,7 @@ export class Friends {
   }
 
   private async card(c: Card) {
-    return { pid: await this.seal(c.player), name: c.name ?? 'Player', avatar: c.avatar ?? 0, username: c.username }
+    return { pid: await this.seal(c.player), name: shownName(c.name, c.player), avatar: c.avatar ?? 0, username: c.username }
   }
 
   /** A run stands until a whole day passes without both of them. */

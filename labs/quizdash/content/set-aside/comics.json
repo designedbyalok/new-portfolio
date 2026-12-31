@@ -1,0 +1,114 @@
+[
+  {
+    "kind": "choice",
+    "prompt": "Which of these game-based comics were published in 2011 by DC Comics?",
+    "options": [
+      "Infamous",
+      "Left 4 Dead: The Sacrifice",
+      "Prototype",
+      "Kane & Lynch"
+    ],
+    "level": "hard",
+    "why": "two-right",
+    "note": "DC also published Kane & Lynch around then"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what Homestuck Update was [S] Game Over released?",
+    "options": [
+      "October 25th, 2014",
+      "April 13th, 2009",
+      "April 8th, 2012",
+      "August 28th, 2003"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact release date"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In the comic book \"Archie\", Betty is friends with Veronica because she is rich.",
+    "answer": false,
+    "level": "easy",
+    "why": "unanswerable",
+    "note": "vague claim about a motive"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is Homestuck character Gamzee's last name?",
+    "options": [
+      "Makara",
+      "Makera",
+      "Makare",
+      "Makrea"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "only tests the spelling of a name"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following rings from the DC Comics' \"Lantern Corps\" are classified as Parasitic?",
+    "options": [
+      "Indigo (Compassion)",
+      "Green (Willpower)",
+      "White (Life)",
+      "Yellow (Fear)"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "parasitic label cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "When Batman trolls the online chat rooms, what alias does he use?",
+    "options": [
+      "JonDoe297",
+      "iAmBatman",
+      "BWayne13",
+      "BW1129"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "obscure alias cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In the \"Archie\" comics, who was Jughead's first girlfriend?",
+    "options": [
+      "Joani",
+      "Ethel",
+      "Debbi",
+      "Margret"
+    ],
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "first girlfriend cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following superheros did Wonder Woman NOT have a love interest in?",
+    "options": [
+      "Green Arrow",
+      "Superman",
+      "Batman",
+      "Steve Trevor"
+    ],
+    "level": "medium",
+    "why": "unanswerable",
+    "note": "odd one out cannot be confirmed across decades of comics"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which issue of the \"Sonic the Hedgehog\" comic did Scourge the Hedgehog make his first appearance?",
+    "options": [
+      "Sonic the Hedgehog #11",
+      "Sonic Universe #32",
+      "Sonic the Hedgehog #161",
+      "Sonic the Hedgehog #47"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "issue number"
+  }
+]

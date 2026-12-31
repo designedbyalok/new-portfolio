@@ -22,7 +22,7 @@
   "questions": [
     {
       "kind": "choice",
-      "prompt": "Who wrote the Silo book trilogy the series adapts?",
+      "prompt": "Who wrote the books that \"Silo\" is based on?",
       "options": [
         "Hugh Howey",
         "Blake Crouch",
@@ -33,7 +33,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is the title of the first novel in Hugh Howey's trilogy?",
+      "prompt": "What is the title of the first book in the \"Silo\" trilogy?",
       "options": [
         "Wool",
         "Shift",
@@ -44,7 +44,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "In which year did Silo premiere on Apple TV+?",
+      "prompt": "In which year did \"Silo\" premiere on Apple TV+?",
       "options": [
         "2023",
         "2021",
@@ -55,7 +55,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Roughly how many people live inside the Silo?",
+      "prompt": "Roughly how many people live in the Silo?",
       "options": [
         "10,000",
         "1,000",
@@ -66,7 +66,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which level sector is Juliette Nichols's home department?",
+      "prompt": "In which department does Juliette Nichols work at the start?",
       "options": [
         "Mechanical",
         "Judicial",
@@ -88,7 +88,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Who plays head of Judicial security Robert Sims?",
+      "prompt": "Who plays Robert Sims, head of security for Judicial?",
       "options": [
         "Common",
         "Mahershala Ali",
@@ -99,7 +99,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Who plays Sheriff Holston Becker early in season one?",
+      "prompt": "Who plays Sheriff Holston Becker?",
       "options": [
         "David Oyelowo",
         "Chiwetel Ejiofor",
@@ -154,7 +154,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Who plays Chief Deputy Paul Billings?",
+      "prompt": "Who plays Deputy Paul Billings?",
       "options": [
         "Chinaza Uche",
         "David Oyelowo",
@@ -165,12 +165,12 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which medical condition does Paul Billings try to hide?",
+      "prompt": "Which symptom of the Syndrome does Paul Billings try to hide?",
       "options": [
         "The shakes",
         "Blindness",
-        "Asthma",
-        "Vertigo"
+        "Hair loss",
+        "Deafness"
       ],
       "level": "medium"
     },
@@ -187,7 +187,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What role is Juliette Nichols unexpectedly appointed to?",
+      "prompt": "To which job is Juliette Nichols unexpectedly appointed?",
       "options": [
         "Sheriff",
         "Mayor",
@@ -198,18 +198,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "What task are exiled residents sent outside to perform?",
+      "prompt": "What are people sent outside the Silo asked to do?",
       "options": [
-        "Cleaning the sensor",
-        "Harvesting water",
-        "Repairing solar panels",
-        "Planting seeds"
+        "Clean the sensor",
+        "Harvest water",
+        "Repair solar panels",
+        "Plant seeds"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What keeps power running deep in Mechanical?",
+      "prompt": "What machine in Mechanical keeps the Silo's power running?",
       "options": [
         "A giant generator",
         "A nuclear core",
@@ -220,7 +220,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which department oversees law and security in the Silo?",
+      "prompt": "Which powerful department enforces the Pact, the Silo's laws?",
       "options": [
         "Judicial",
         "Mechanical",
@@ -231,18 +231,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "What is forbidden to own or keep inside the Silo?",
+      "prompt": "What are forbidden objects from before the Silo called?",
       "options": [
         "Relics",
-        "Books",
-        "Tools",
-        "Watches"
+        "Echoes",
+        "Remnants",
+        "Heirlooms"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What are the three books in Hugh Howey's Silo trilogy?",
+      "prompt": "Which three books make up Hugh Howey's \"Silo\" trilogy?",
       "options": [
         "Wool, Shift, Dust",
         "Stone, Ash, Sky",
@@ -253,19 +253,13 @@
     },
     {
       "kind": "choice",
-      "prompt": "What links the Silo's 144 levels vertically?",
+      "prompt": "What connects the Silo's 144 levels?",
       "options": [
         "A central staircase",
         "An express elevator",
-        "A spiral ramp",
+        "A set of ladders",
         "A cable lift"
       ],
-      "level": "easy"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "Elevators are the main way residents travel between levels in the Silo.",
-      "answer": false,
       "level": "easy"
     },
     {

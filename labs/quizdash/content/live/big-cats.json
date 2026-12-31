@@ -22,12 +22,12 @@
   "questions": [
     {
       "kind": "choice",
-      "prompt": "Which spotted African cat has the longest legs relative to body size of any cat?",
+      "prompt": "Which spotted African cat has the longest legs of any cat relative to its body size?",
       "options": [
         "Serval",
-        "Cougar",
+        "Cheetah",
         "Leopard",
-        "Jaguar"
+        "African golden cat"
       ],
       "level": "medium"
     },
@@ -44,7 +44,7 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "The jaguar’s natural range extends as far south as Argentina.",
+      "prompt": "The jaguar's natural range extends as far south as Argentina.",
       "answer": true,
       "level": "medium"
     },
@@ -94,7 +94,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What colour are the tear-like streaks on a cheetah’s face?",
+      "prompt": "What colour are the tear-like streaks on a cheetah's face?",
       "options": [
         "Black",
         "White",
@@ -138,18 +138,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which island is home to the Sumatran tiger?",
+      "prompt": "On which Indonesian island do tigers still live in the wild?",
       "options": [
         "Sumatra",
         "Bali",
         "Borneo",
         "Java"
       ],
-      "level": "easy"
+      "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "What is the anatomical name for a cat’s whiskers?",
+      "prompt": "What is the anatomical name for a cat's whiskers?",
       "options": [
         "Vibrissae",
         "Papillae",
@@ -171,7 +171,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which breed is the official state cat of Maine?",
+      "prompt": "Which large, long-haired breed is the official cat of a New England state?",
       "options": [
         "Maine Coon",
         "Siamese",
@@ -182,18 +182,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which scientific name applies to tigers, including white tigers?",
+      "prompt": "What is the scientific name of the tiger?",
       "options": [
         "Panthera tigris",
-        "Pantha",
-        "Panthera tigis",
-        "Panthera tiger"
+        "Panthera leo",
+        "Panthera onca",
+        "Panthera pardus"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Which birdlike call is used by cheetahs?",
+      "prompt": "Which birdlike call do cheetahs make?",
       "options": [
         "Chirp",
         "Quack",
@@ -226,7 +226,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Which breed is known for its dense coat and a colour variety called British Blue?",
+      "prompt": "Which stocky, dense-coated breed is best known for its blue-grey colour?",
       "options": [
         "British Shorthair",
         "Colorpoint Shorthair",
@@ -248,12 +248,12 @@
     },
     {
       "kind": "choice",
-      "prompt": "What are cheetahs that have mutated patterning that creates blotches instead of spots called?",
+      "prompt": "What is a cheetah called when a rare mutation gives it blotches instead of spots?",
       "options": [
-        "King Cheetahs",
-        "Smudge Cheetahs",
-        "Black Cheetahs",
-        "Striped Cheetahs"
+        "King cheetah",
+        "Smudge cheetah",
+        "Black cheetah",
+        "Striped cheetah"
       ],
       "level": "medium"
     },
@@ -289,148 +289,130 @@
       "kind": "truefalse",
       "prompt": "All dogs, cats and birds are colorblind.",
       "answer": false,
-      "level": "medium"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "A cats front paws have 5 toes and their back paws have 4.",
-      "answer": true,
-      "level": "medium"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "Cheetahs have been domesticated and tamed.",
-      "answer": true,
-      "level": "medium"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "Lions are inactive about 20 hours per day.",
-      "answer": true,
-      "level": "medium"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "The gestation period of a cheetah is about 90-95 days.",
-      "answer": true,
-      "level": "medium"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "The nose pad of a cat is unique like the human fingerprint.",
-      "answer": true,
       "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "A cats memory is about half as retentive as a dogs.",
-      "answer": false,
-      "level": "medium"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "Giraffes were once thought to be a cross between a camel and a leopard.",
+      "prompt": "Most cats have five toes on each front paw and four on each back paw.",
       "answer": true,
       "level": "medium"
     },
     {
       "kind": "truefalse",
-      "prompt": "Cats are so curious because they are always looking for food.",
+      "prompt": "Cheetahs were once tamed and used by people for hunting.",
       "answer": true,
       "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "Lions can spend about 20 hours a day resting.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "A cheetah's pregnancy lasts about three months.",
+      "answer": true,
+      "level": "medium"
+    },
+    {
+      "kind": "truefalse",
+      "prompt": "The pattern on a cat's nose is unique, like a human fingerprint.",
+      "answer": true,
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "What is the breed of animal created from the crossing of a female lion and a male tiger?",
+      "prompt": "What is the offspring of a male tiger and a female lion called?",
       "options": [
         "Tigon",
-        "Tigen",
         "Liger",
-        "Liges"
+        "Leopon",
+        "Jaglion"
       ],
       "level": "medium"
     },
     {
       "kind": "truefalse",
-      "prompt": "In jaguars society only male animals hunt while females look after the cubs.",
+      "prompt": "Among jaguars, only the males hunt, while the females look after the cubs.",
       "answer": false,
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Why does a cat rub against your leg?",
+      "prompt": "What does a cat leave on you when it rubs its face against your leg?",
       "options": [
-        "To mark you by depositing his/ her scent",
-        "Because she/ he really likes you.",
-        "Because it feels good.",
-        "To show he/ she trusts you"
+        "Its scent",
+        "Loose claws",
+        "Its whiskers",
+        "A static charge"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Cats have 517 of these in their entire body.",
+      "prompt": "Which of these does a cat have roughly 500 of in its body?",
       "options": [
         "Muscles",
         "Claws",
         "Whiskers",
-        "Bones"
+        "Teeth"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "In nature adult jaguars are apex predators in the food chain. What does this mean?",
+      "prompt": "Adult jaguars are apex predators. What does that mean?",
       "options": [
-        "They are not preyed on by other predators.",
-        "They feed only on other predators.",
-        "They do not hunt on other predators.",
-        "Besides hunting they also feed on plants."
+        "No other animals prey on them",
+        "They eat only other predators",
+        "They never hunt other predators",
+        "They eat plants as well as meat"
       ],
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "This cat breed with curly hair appeared as a natural mutation in the United States.",
+      "prompt": "Which curly-haired cat breed began as a natural mutation in the United States?",
       "options": [
         "LaPerm",
-        "Selkirk Rex",
+        "Devon Rex",
         "Kurilian Bobtail",
-        "American Curl"
+        "Cornish Rex"
       ],
       "level": "hard"
     },
     {
       "kind": "truefalse",
-      "prompt": "The Sumatran tiger is the smallest of all tigers.",
+      "prompt": "The Sumatran tiger is the smallest tiger alive today.",
       "answer": true,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Why do cats seem to be attracted to the one person who doesnt like cats?",
+      "prompt": "Why might a cat walk straight up to the one guest who ignores cats?",
       "options": [
-        "Kitty sees that person as unintimidating",
-        "Kitty wants to annoy them",
-        "Kitty thinks that person has food",
-        "Kitty wants to win them over"
+        "That person seems less threatening",
+        "It wants to annoy them",
+        "It can tell they are carrying food",
+        "It mistakes them for its owner"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "Female lions hunt in a group.",
+      "prompt": "Lionesses often hunt in groups.",
       "answer": true,
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "Why do cats suddenly race through the house?",
+      "prompt": "Why do house cats suddenly race around the home?",
       "options": [
-        "They have an overflow of pent-up energy.",
-        "They feel a change in the weather.",
-        "They want to get your attention.",
-        "They feel the presence of a ghost."
+        "To release pent-up energy",
+        "To warn of a storm",
+        "To mark their territory",
+        "To cool themselves down"
       ],
       "level": "easy"
     },
@@ -442,64 +424,47 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "Cheetahs are only found in Africa.",
+      "prompt": "Wild cheetahs are found only in Africa.",
       "answer": false,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "Why does a cat bury his/ her waste?",
+      "prompt": "What is thought to be the original reason cats bury their waste?",
       "options": [
-        "To protect their trail from predators",
+        "To hide their scent from predators",
         "To show their dominance",
-        "Because they are so territorial.",
-        "Because they are very clean animals."
+        "To attract a mate",
+        "To keep their paws warm"
       ],
       "level": "medium"
     },
     {
       "kind": "truefalse",
-      "prompt": "Unlike most cats, cheetahs prefer to hunt during the day.",
+      "prompt": "Unlike most big cats, cheetahs hunt mainly during the day.",
       "answer": true,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "This cat breed originated in Russia and has a short fluffy tail.",
+      "prompt": "Which cat breed from Russia has a short, fluffy tail?",
       "options": [
         "Kurilian Bobtail",
         "Siberian",
         "Russian Blue",
         "Manx"
       ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "Why does your cat interrupt you and want petting when youre on the phone?",
-      "options": [
-        "your cat thinks you are talking to him/ her",
-        "to annoy you",
-        "to be a part of your telephone call",
-        "your cats is jealous that youre talking to someone else"
-      ],
       "level": "medium"
     },
     {
       "kind": "truefalse",
-      "prompt": "The highest recorded speed a cheetah has obtained is 80 mph (130 km/h.)",
-      "answer": false,
-      "level": "hard"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "Indoor cats tend to live longer.",
+      "prompt": "Indoor cats tend to live longer than outdoor cats.",
       "answer": true,
       "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "This hairless cat has a dog-like face and folded ears.",
+      "prompt": "Which hairless cat breed has folded ears and a dog-like face?",
       "options": [
         "Ukrainian Levkoy",
         "Sphynx",
@@ -510,7 +475,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "Unfortunately this fictional dog is constantly bullied by his buddy cat.",
+      "prompt": "Which cartoon dog is constantly pushed around by Garfield the cat?",
       "options": [
         "Odie",
         "Snoopy",
@@ -521,70 +486,36 @@
     },
     {
       "kind": "truefalse",
-      "prompt": "The lion is the largest member of the cat species.",
+      "prompt": "The lion is the largest of all the cats.",
       "answer": false,
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "The Caspian tiger is believed to have become extinct.",
+      "prompt": "The Caspian tiger is extinct.",
       "answer": true,
       "level": "medium"
     },
     {
-      "kind": "truefalse",
-      "prompt": "All tigers have stripes.",
-      "answer": false,
-      "level": "medium"
-    },
-    {
       "kind": "choice",
-      "prompt": "Which of these is not one of the most popular names for female cats in the USA?",
-      "options": [
-        "Socks",
-        "Missy",
-        "Pumpkin",
-        "Tigger"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "choice",
-      "prompt": "This very old cat breed, which occurred naturally in Turkey, has a slender body with medium length fur, usually white.",
+      "prompt": "Which slender, silky breed, often white, is named after the old name of Turkey's capital?",
       "options": [
         "Turkish Angora",
         "Ocicat",
         "Cymric",
         "Selkirk Rex"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "truefalse",
-      "prompt": "The deaths caused by rhinos in India and Nepal exceed the total number of deaths caused by leopards and tigers.",
-      "answer": true,
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "According to a survey, what percentage of American cat owners admit to blow drying their feline after giving it a bath?",
-      "options": [
-        "25%",
-        "15%",
-        "70%",
-        "5%"
-      ],
-      "level": "hard"
-    },
-    {
-      "kind": "truefalse",
-      "prompt": "Like most mammals lions can only breed with one male ensuring that the offspring belong to just one male.",
+      "prompt": "All the cubs in a lion litter must have the same father.",
       "answer": false,
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "This exotic cat breed was developed in Kenya by crossbreeding between a Serval and a domestic cat.",
+      "prompt": "Which exotic breed comes from crossing a serval with a domestic cat?",
       "options": [
         "Savannah",
         "Bengal",
@@ -595,7 +526,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "The ruler of the Mughal Empire Akbar the Great was very enamored with cheetahs and it is said he kept a stable of how many of these cats?",
+      "prompt": "How many cheetahs is the Mughal emperor Akbar the Great said to have kept at one time?",
       "options": [
         "1,000",
         "5,000",
@@ -606,7 +537,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "This cat breed, which appeared naturally in Thailand, has a slim body and short fur with point coloration.",
+      "prompt": "Which slim, short-haired breed from Thailand has a pale coat with dark points?",
       "options": [
         "Siamese",
         "Himalayan",
@@ -617,7 +548,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "This cat breed, developed by American breeder Ann Baker, is large and has blue eyes and soft fluffy coat with point coloration.",
+      "prompt": "Which large, fluffy, blue-eyed breed was developed by American breeder Ann Baker?",
       "options": [
         "Ragdoll",
         "LaPerm",
@@ -628,29 +559,18 @@
     },
     {
       "kind": "choice",
-      "prompt": "This cat breed occurred in Thailand, has very slim elongated body, short fur and very large ears.",
-      "options": [
-        "Oriental Shorthair",
-        "Selkirk Rex",
-        "Singapura",
-        "Siamese"
-      ],
-      "level": "medium"
-    },
-    {
-      "kind": "choice",
-      "prompt": "This old large cat breed occurred naturally in Europe. It has waterproof thick fluffy fur and can survive very cold weather.",
+      "prompt": "Which large breed from northern Europe has a thick, water-resistant coat made for cold winters?",
       "options": [
         "Norwegian Forest Cat",
         "Persian",
-        "Squitten",
+        "Burmese",
         "Ragamuffin"
       ],
       "level": "medium"
     },
     {
       "kind": "choice",
-      "prompt": "This cat breed occurred naturally, most probably in Egypt. It has silky short fur with special ticked coloration.",
+      "prompt": "Which breed is known for its short, silky coat with \"ticked\" hairs banded in different shades?",
       "options": [
         "Abyssinian",
         "Korat",
@@ -661,7 +581,7 @@
     },
     {
       "kind": "choice",
-      "prompt": "What cat breed, which originated in France, has thick waterproof grey fur, gold-colored eyes and large muscular body?",
+      "prompt": "Which muscular French breed has a thick blue-grey coat and gold or copper eyes?",
       "options": [
         "Chartreux",
         "Chausie",
@@ -672,23 +592,23 @@
     },
     {
       "kind": "choice",
-      "prompt": "This old breed of cat has long fur. It originated in the Middle East, and some of its representatives have a flat face.",
+      "prompt": "Which old long-haired breed, often flat-faced, is named after what is now Iran?",
       "options": [
         "Persian",
         "Siamese",
-        "Chinchilla",
+        "Turkish Van",
         "Himalayan"
       ],
-      "level": "medium"
+      "level": "easy"
     },
     {
       "kind": "choice",
-      "prompt": "This cat breed has a wild markings and is a crossbreed between an Asian Leopard Cat and a domestic cat.",
+      "prompt": "Which breed with wild-looking markings comes from crossing an Asian leopard cat with a domestic cat?",
       "options": [
         "Bengal",
         "Ocicat",
         "Savannah",
-        "California Spangled Cat"
+        "California Spangled"
       ],
       "level": "medium"
     },

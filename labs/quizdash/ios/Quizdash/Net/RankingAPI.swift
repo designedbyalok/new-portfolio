@@ -83,6 +83,10 @@ enum RankingAPI {
         }
         return try await ChallengeAPI.call("PUT", "/me", body, base: "rankings")
     }
+    /// Shows a new name on the rankings and to friends now, not after the next game.
+    static func introduce(name: String, avatar: Int) async throws {
+        let _: RankingPlace = try await ChallengeAPI.call("PUT", "/me", ["name": name, "avatar": avatar], base: "rankings")
+    }
     /// The best player on every topic that has points.
     static func leaders(scope: String, period: String) async throws -> TopicLeaders {
         try await ChallengeAPI.call("GET", "/topics?scope=\(scope)&period=\(period)", base: "rankings")

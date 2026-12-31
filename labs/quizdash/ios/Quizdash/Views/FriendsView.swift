@@ -112,7 +112,9 @@ struct PlayerSheet: View {
         }
         .task {
             guard code == nil else { return }
-            do { person = try await friends.look("pid", person.pid, full: true) } catch { problem = error.plain }
+            do { person = try await friends.look("pid", person.pid, full: true); problem = nil }
+            // A sheet that is still opening can cancel this and start it again, which is no problem to show.
+            catch { if !Task.isCancelled { problem = error.plain } }
         }
         .sheet(isPresented: $more) {
             PersonActions(person: person) { action in

@@ -50,6 +50,12 @@ test('sign in creates one account, moves guest challenges, syncs profile, delete
   expect(again.user.id).toBe(first.user.id)
   expect(again.user.name).toBe('Alok')
 
+  // An account saved without a name takes the next one it is given, and keeps it.
+  const other = { ...good, sub: 'apple-user-2' }
+  expect((await accounts.signInWithApple({ identityToken: await appleToken(other), name: 'Player' })).user.name).toBe('Player')
+  expect((await accounts.signInWithApple({ identityToken: await appleToken(other), name: 'Mina' })).user.name).toBe('Mina')
+  expect((await accounts.signInWithApple({ identityToken: await appleToken(other), name: 'Player' })).user.name).toBe('Mina')
+
   const updated = await accounts.update(session.device, { name: 'Alok K', avatar: 3, profile: { stats: { flags: { xp: 40 } } } })
   expect(updated).toMatchObject({ name: 'Alok K', avatar: 3, profile: { stats: { flags: { xp: 40 } } } })
   // A dressed Dash is kept, and an invalid one changes nothing.

@@ -5,7 +5,7 @@ import { tidy } from '../public/looks.js'
 import { countries, states, tidyPlace } from '../public/places.js'
 import type { Db, Statement } from './challenges'
 import type { Seal } from './ids'
-import { boardName } from './names'
+import { boardName, shownName } from './names'
 
 export interface Place { country: string | null, region: string | null, city: string | null }
 export interface Scored { player?: string, name: string, avatar: number, points: number, country?: string | null }
@@ -142,7 +142,7 @@ export class Rankings {
     const rows = await Promise.all(top.map(async r => ({
       rank: top.findIndex(x => x.points === r.points) + 1,
       ...(blocked.has(r.player) ? { name: 'Blocked player', avatar: 0, country: null, region: null, city: null }
-        : { name: r.name, avatar: r.avatar, country: r.country, region: r.region, city: r.city }),
+        : { name: shownName(r.name, r.player), avatar: r.avatar, country: r.country, region: r.region, city: r.city }),
       points: r.points, you: r.player === player, pid: r.player === player ? undefined : await this.seal?.(r.player)
     })))
     let you = null
@@ -191,7 +191,7 @@ export class Rankings {
     const mine = new Map((await this.db.all<{ topic: string, points: number }>('SELECT topic, points FROM scores WHERE player = ? AND period = ?', player, period)).map(r => [r.topic, r.points]))
     const blocked = await this.blockedBy(player)
     return { ...base, topics: best.map(r => ({
-      topic: r.topic, ...(blocked.has(r.player) ? { name: 'Blocked player', avatar: 0 } : { name: r.name, avatar: r.avatar }),
+      topic: r.topic, ...(blocked.has(r.player) ? { name: 'Blocked player', avatar: 0 } : { name: shownName(r.name, r.player), avatar: r.avatar }),
       points: r.points, you: r.player === player, mine: mine.get(r.topic) ?? 0
     })) }
   }

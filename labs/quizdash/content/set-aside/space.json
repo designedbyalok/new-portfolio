@@ -1,0 +1,597 @@
+[
+  {
+    "kind": "choice",
+    "prompt": "About how long does sunlight take to reach Earth?",
+    "options": [
+      "8 minutes",
+      "8 seconds",
+      "8 hours",
+      "8 days"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "also in science"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "A solar eclipse is when Earth casts a shadow on the Moon.",
+    "answer": false,
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 18709"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "There are many different theories of how the Milky Way galaxy was born.",
+    "answer": true,
+    "level": "easy",
+    "why": "unanswerable",
+    "note": "too vague to be a fact"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "There are more than 500,000 craters on the moon that can be seen from Earth.",
+    "answer": true,
+    "level": "hard",
+    "why": "wrong",
+    "note": "the number cannot be supported"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Venus has no natural satellite or moon.",
+    "answer": true,
+    "level": "medium",
+    "why": "repeat",
+    "note": "same as 18831"
+  },
+  {
+    "kind": "choice",
+    "prompt": "2007 marked what approximate number of people living on our planet?",
+    "options": [
+      "6,600,000,000",
+      "60,000,000,000",
+      "660,000,000,000",
+      "6,600,000,000,000"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "world population in 2007"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What Australian pop duo performed the 1990s hit To the Moon and Back?",
+    "options": [
+      "Savage Garden",
+      "The Seekers",
+      "Soundgarden",
+      "INXS"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "a pop song, not space"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How long does it take Saturn to complete one orbit around the Sun?",
+    "options": [
+      "just under 30 years",
+      "just over 20 years",
+      "18 years exactly",
+      "about 15 years"
+    ],
+    "level": "medium",
+    "why": "repeat",
+    "note": "same as 18757"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the diameter of planet Mercury?",
+    "options": [
+      "4,878 km / 3 031 miles",
+      "10,787 km / 6,702 miles",
+      "983 km / 610 miles",
+      "3,576 km / 2 222 miles"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "planet diameter in km"
+  },
+  {
+    "kind": "choice",
+    "prompt": "At how many approximate degrees does Venus appear from the sun?",
+    "options": [
+      "46",
+      "78",
+      "35",
+      "55"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "degrees from the Sun, badly put"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The Sun contains about what percentage of the entire solar systems mass?",
+    "options": [
+      "98%",
+      "28%",
+      "78%",
+      "58%"
+    ],
+    "level": "medium",
+    "why": "repeat",
+    "note": "same as 18906, which has the better figure"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How large can Jupiter appear in the Earths sky?",
+    "options": [
+      "50 arcseconds",
+      "35 arcseconds",
+      "55 arcseconds",
+      "40 arcseconds"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "arcseconds"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Jupiter, the fifth planet from the Sun, has atmosphere composed of what gases?",
+    "options": [
+      "Hydrogen and helium",
+      "Oxygen and hydrogen",
+      "Hydrogen and nitrogen",
+      "Oxygen and nitrogen"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 18749"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is Venus maximum elongation?",
+    "options": [
+      "47.8 Degrees",
+      "48.7 Degrees",
+      "24.5 Degrees",
+      "177.8 Degrees"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "elongation to a decimal place"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Mars takes about how many Earth days to travel once around the Sun?",
+    "options": [
+      "687",
+      "243",
+      "466",
+      "890"
+    ],
+    "level": "medium",
+    "why": "repeat",
+    "note": "same as 18764"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which planet has an apparent magnitude of -2.8 to -1.6?",
+    "options": [
+      "Jupiter",
+      "Venus",
+      "Mercury",
+      "Mars"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "apparent magnitude range"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What valley in California is referenced in Jack Londons novel The Valley of the Moon?",
+    "options": [
+      "Sonoma Valley",
+      "Death Valley",
+      "Sierra Valley",
+      "Deep Springs Valley"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "Jack London novel"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the nearest star to the Sun?",
+    "options": [
+      "Proxima Centuori",
+      "Deneb",
+      "Vega",
+      "Polaris"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 18693"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many natural satellites does Jupiter have?",
+    "options": [
+      "63",
+      "18",
+      "56",
+      "60"
+    ],
+    "level": "hard",
+    "why": "dated",
+    "note": "moon count has risen well past 63"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Paul MacCready designed the first working solar plane. What was its name?",
+    "options": [
+      "Gossamer Penguin",
+      "Solar Challenger",
+      "DaVinci Solar Wind",
+      "Solar Impulse"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "solar aircraft, and the first one is disputed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the weight of the smallest known bird egg on the planet?",
+    "options": [
+      "0,5 grams",
+      "2,5 grams",
+      "5 grams",
+      "1 gram"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "bird eggs"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How oblate is Saturn?",
+    "options": [
+      ".1",
+      ".07",
+      ".11",
+      ".08"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "oblateness decimals"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Where can an asteroid belt, a region of greatest concentration of orbiting asteroids, be found nearest to Earth?",
+    "options": [
+      "Between Mars and Jupiter",
+      "Between Jupiter and Saturn",
+      "Between Uranus and Neptune",
+      "Beyond Pluto"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 18705"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Rain forests are home to approximately what percentage of all the living animal and plant species on the planet?",
+    "options": [
+      "65%",
+      "12%",
+      "24%",
+      "80%"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "rainforest species"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which one of these scientists conducted the Gold Foil Experiment which concluded that atoms are mostly made of empty space?",
+    "options": [
+      "Ernest Rutherford",
+      "Joseph John Thomson",
+      "Archimedes",
+      "Niels Henrik David Bohr"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "atomic physics"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The diameter of the largest crater on the moon is 1,044 miles across.",
+    "answer": false,
+    "level": "hard",
+    "why": "lookup",
+    "note": "crater width in miles"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How fast have winds on Jupiter blown?",
+    "options": [
+      "430 Kilometers per hour(267 Miles per hour)",
+      "240 Kilometers per hour(150 Miles per hour)",
+      "470 Kilometers per hour(292 Miles per hour)",
+      "360 Kilometers per hour(223 Miles per hour)"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "wind speed figures"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The side of the Moon that we see is this.",
+    "options": [
+      "The same every night",
+      "Different every night",
+      "Different every two weeks",
+      "Different every month"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 18742"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Name the alter ego of Marvel Comics fictional character Moon Knight.",
+    "options": [
+      "Marc Spector",
+      "Victor Spector",
+      "Steve Rogers",
+      "Douglas Ramsey"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "Marvel Comics"
+  },
+  {
+    "kind": "choice",
+    "prompt": "There is proof that microbes existed on this planet.",
+    "options": [
+      "Mars",
+      "Pluto",
+      "The Sun",
+      "Neptune"
+    ],
+    "level": "easy",
+    "why": "wrong",
+    "note": "no proof of microbes on Mars"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The Suns magnetic field, driven by the Solar Wind, can reach distances how far out into space?",
+    "options": [
+      "Into Interstellar space",
+      "Just past the orbit of Mercury",
+      "Just inside the orbit of Jupiter",
+      "Between Pluto and the Oort Cloud"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "the field's edge lies between Pluto and the Oort Cloud"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Venus has the densest atmosphere in the solar system.",
+    "answer": false,
+    "level": "easy",
+    "why": "two-right",
+    "note": "true of rocky planets, arguable for giants"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Jupiter is the fourth brightest object in the sky.",
+    "answer": false,
+    "level": "medium",
+    "why": "two-right",
+    "note": "usually is fourth after Sun, Moon and Venus"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The surface area of the moon is 14,658,000 square miles.",
+    "answer": true,
+    "level": "hard",
+    "why": "lookup",
+    "note": "surface area figure"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Marine 1, launched in 1961, was the first probe to visit another planet.",
+    "answer": false,
+    "level": "hard",
+    "why": "repeat",
+    "note": "same fact as 18803 (Mariner 2)"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which transit of planets against the Sun obscures the most of its disk?",
+    "options": [
+      "Transit of Jupiter, viewed from Saturn",
+      "Transit of Earth, viewed from Mars",
+      "Transit of Uranus, viewed from Neptune",
+      "Transit of Saturn, viewed from Uranus"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "needs a calculation nobody would do"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This planet is has the largest group of moons - 31, but it is best known for its ring system.",
+    "options": [
+      "Saturn",
+      "Neptune",
+      "Mars",
+      "Venus"
+    ],
+    "level": "easy",
+    "why": "dated",
+    "note": "moon count of 31 is long out of date"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "A Solar Eclipse occurs when the Earth is between the Sun and the Moon.",
+    "answer": false,
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 18709"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Ice caps and glaciers are the second largest water reservoirs on Earth after oceans. What percent of the planet's water do they hold?",
+    "options": [
+      "2 %",
+      "18 %",
+      "10 %",
+      "5 %"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "Earth's water, not space"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The earliest trees on the planet were a type of ferns and are considered to have appeared in which period of Earths geological history?",
+    "options": [
+      "Paleozoic",
+      "Cenozoic",
+      "Precambrian",
+      "Mesozoic"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "early trees"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The water cycle is the continuous movement of water above and below the surface of the planet. What is this process also known as?",
+    "options": [
+      "Hydrologic cycle",
+      "Hydroscopic cycle",
+      "Hydrographic cycle",
+      "Hydrodynamic cycle"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "water cycle"
+  },
+  {
+    "kind": "choice",
+    "prompt": "High surface tension, one of waters properties, is crucial for the survival of life on the planet, because it enables what vital process?",
+    "options": [
+      "Transport of nutrients",
+      "Dissolving of nutrients",
+      "Recycling of nutrients",
+      "Formation of nutrients"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "properties of water"
+  },
+  {
+    "kind": "choice",
+    "prompt": "These small bodies are considered left overs from the formation of the Solar system some 4.6 billion years ago.",
+    "options": [
+      "Asteroids",
+      "Comets",
+      "Stars",
+      "Planets"
+    ],
+    "level": "easy",
+    "why": "two-right",
+    "note": "comets are leftovers too"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The Sun is a main sequence star and as such generates energy by this process, joining hydrogen nuclei together into helium.",
+    "options": [
+      "nuclear fusion",
+      "nuclear spallation",
+      "isomerisation",
+      "induced gamma emission"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 18700"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which planet has been demoted from its planet status by scientists like Neil Tyson, Director of the Hayden Planetarium?",
+    "options": [
+      "Pluto",
+      "Neptune",
+      "Uranus",
+      "Mercury"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 18702"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Hypergiants, the largest stars known to scientists, have a mass up to how many times that of the Sun?",
+    "options": [
+      "100",
+      "30",
+      "10",
+      "2"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "some known stars are well over 100 solar masses"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The dark spots on the moon that create the man in the moon image are actually basins filled with basalt.",
+    "answer": true,
+    "level": "medium",
+    "why": "repeat",
+    "note": "same as 18892"
+  },
+  {
+    "kind": "choice",
+    "prompt": "A joint NASA/ESA/ASI robotic spacecraft mission to Saturn and its moons was launched in 1997. What is the spacecraft known as?",
+    "options": [
+      "Cassini–Huygens",
+      "Voyager 15",
+      "Titan IV",
+      "Ulysses"
+    ],
+    "level": "medium",
+    "why": "repeat",
+    "note": "same as 18789"
+  },
+  {
+    "kind": "choice",
+    "prompt": "There have been numerous debates over whether this moon, discovered in 1978, should be considered a satellite or a separate planet.",
+    "options": [
+      "Charon",
+      "Nereid",
+      "Nix",
+      "Umbriel"
+    ],
+    "level": "medium",
+    "why": "repeat",
+    "note": "Charon again, see 18891"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This defect of Earths atmosphere, caused by industrial pollution, lets more radiation reach the surface of our planet.",
+    "options": [
+      "The Ozone Hole",
+      "The Greenhouse Hole",
+      "The Smoke Hole",
+      "Smog Tear"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "pollution and ozone"
+  }
+]

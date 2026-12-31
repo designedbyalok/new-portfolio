@@ -12,6 +12,7 @@ struct QuizdashApp: App {
     @State private var challenges = ChallengeList()
     @State private var account: AccountStore
     @State private var friends: FriendStore
+    @Environment(\.scenePhase) private var phase
     #if !APPCLIP
     @State private var learn: LearnStore
     #endif
@@ -49,6 +50,10 @@ struct QuizdashApp: App {
                 .id(router.themeVersion)
                 .task { await catalog.refresh() }
                 .task { await account.refresh() }
+                .onChange(of: phase) { was, now in
+                    if now == .background { account.flush() }
+                    if now == .active, was != .active { Task { await account.resume() } }
+                }
                 // Custom scheme links, and Universal Links delivered as URLs.
                 .onOpenURL { router.open($0, catalog: catalog, game: game) }
                 // Universal Links and App Clip invocations from Safari, Messages and QR codes.

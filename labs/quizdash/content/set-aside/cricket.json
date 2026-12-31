@@ -1,0 +1,35 @@
+[
+  {
+    "kind": "choice",
+    "prompt": "How many runs is a normal boundary worth when the ball clears the rope on the full off the bat?",
+    "options": [
+      "6",
+      "4",
+      "5",
+      "7"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same question kept elsewhere"
+  },
+  {
+    "kind": "estimate",
+    "prompt": "How many players does a cricket team have on the field?",
+    "answer": 11,
+    "min": 1,
+    "max": 30,
+    "step": 1,
+    "tolerance": 0,
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 21845"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "A Test match can last up to five days.",
+    "answer": true,
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 21850"
+  }
+]

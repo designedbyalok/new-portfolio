@@ -129,7 +129,7 @@ test('Google OAuth callback creates the same player via browser cookie and iOS e
     if(url!=='https://oauth2.googleapis.com/token')throw Error('Unexpected provider request')
     const now=Math.floor(Date.now()/1000)
     const claims={sub:'test-123',iss:'https://accounts.google.com',aud:config.GOOGLE_CLIENT_ID,
-      email:'sample@example.org',email_verified:true,name:'Test',iat:now,exp:now+600,nonce}
+      email:'sample@example.org',email_verified:true,name:'Mina Rao Kapoor',given_name:'Mina',iat:now,exp:now+600,nonce}
     const data=[{alg:'RS256',kid:key.kid},claims].map(x=>Buffer.from(JSON.stringify(x)).toString('base64url')).join('.')
     const signature=await crypto.subtle.sign('RSASSA-PKCS1-v1_5',pair.privateKey,new TextEncoder().encode(data))
     return Response.json({access_token:'test',token_type:'Bearer',expires_in:3600,id_token:data+'.'+Buffer.from(signature).toString('base64url')})
@@ -145,6 +145,8 @@ test('Google OAuth callback creates the same player via browser cookie and iOS e
     expect(web.headers.get('location')).toBe(origin+'/?auth=success')
     const synced=await request('sync',{headers:{cookie:cookies(web)}})
     expect(synced.status).toBe(200)
+    // The first name only: everyone they play sees it.
+    expect((await synced.clone().json()).name).toBe('Mina')
     const mobile=await roundTrip(true)
     const target=new URL(mobile.headers.get('location')!)
     expect(target.protocol).toBe('quizdash:')

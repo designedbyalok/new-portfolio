@@ -45,7 +45,7 @@ struct ProfilePage: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Button { FX.play(.open); naming = true } label: {
                         HStack(spacing: 10) {
-                            Text(profile.name.trimmingCharacters(in: .whitespaces).isEmpty ? "Add your name" : profile.displayName)
+                            Text(profile.unnamed ? "Add your name" : profile.displayName)
                                 .font(.system(size: 36, weight: .heavy)).tracking(-1.6).lineLimit(2).multilineTextAlignment(.leading)
                             Image(systemName: "pencil").font(.system(size: 18, weight: .bold)).foregroundStyle(.secondary)
                         }
@@ -303,11 +303,18 @@ struct NameSheet: View {
         .padding(20)
         .fittedSheet(430)
         .onAppear {
-            name = profile.name
+            name = profile.unnamed ? "" : profile.name
             #if !APPCLIP
             username = friends.list?.username ?? ""
             #endif
         }
+        #if !APPCLIP
+        .task {
+            guard friends.list == nil else { return }
+            await friends.refresh()
+            if username.isEmpty { username = friends.list?.username ?? "" }
+        }
+        #endif
     }
 
     private func field(_ label: String, _ hint: String, _ text: Binding<String>) -> some View {
@@ -330,6 +337,7 @@ struct NameSheet: View {
                 do { try await friends.rename(wanted) } catch { problem = error.plain; return }
             }
             #endif
+            _ = try? await RankingAPI.introduce(name: profile.displayName, avatar: profile.avatar)
             dismiss()
         }
     }

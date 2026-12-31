@@ -1,0 +1,41 @@
+[
+  {
+    "kind": "choice",
+    "prompt": "When did the last episode of \"Futurama\" air before returning in 2023?",
+    "options": [
+      "September 4, 2013",
+      "December 25, 2010",
+      "March 28, 1999",
+      "November 4, 2021"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact air date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which episode from The Amazing World Of Gumball won the Childrens Choice Award at the British Animation Awards in 2016?",
+    "options": [
+      "The Shell",
+      "The Limit",
+      "The Kids",
+      "The Gripes"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "which episode won a minor award"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What was Maggie Simpson's first canonical word, not including the Tracey Ullman shorts?",
+    "options": [
+      "Daddy.",
+      "Sequel?",
+      "Ja!",
+      "Rusty!"
+    ],
+    "level": "medium",
+    "why": "repeat",
+    "note": "same as 5388"
+  }
+]

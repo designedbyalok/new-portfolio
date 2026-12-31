@@ -1,0 +1,286 @@
+[
+  {
+    "kind": "choice",
+    "prompt": "How many studio albums did Metallica release from 1983 through 2016, excluding collaborations?",
+    "options": [
+      "10",
+      "7",
+      "9",
+      "12"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "album count over an odd range of years"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many Christmas albums did George Strait release in the period 1986-2006?",
+    "options": [
+      "3",
+      "5",
+      "4",
+      "2"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "count of Christmas albums"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "American rapper Paul Wall was born on March 30, 1982.",
+    "answer": false,
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which performer was charged with defiling a national monument in February 1982?",
+    "options": [
+      "Ozzy Osbourne",
+      "Rob Zombie",
+      "Tommy Lee",
+      "Axl Rose"
+    ],
+    "level": "medium",
+    "why": "sensitive",
+    "note": "arrest of a real person"
+  },
+  {
+    "kind": "choice",
+    "prompt": "At the end of the 1980s, Michael Jackson was named what?",
+    "options": [
+      "Artist of the Decade",
+      "Artist of the Year",
+      "King of Pop",
+      "Highest-selling Pop artist"
+    ],
+    "level": "medium",
+    "why": "two-right",
+    "note": "King of Pop also fits 1989; award giver not named"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What black animal was used for the title of Janet Jacksons 1989 rock song?",
+    "options": [
+      "Black cat",
+      "Black raven",
+      "Black shark",
+      "Black horse"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 371, which has the single's year"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In 1980, Madonna signed a singles contract with Sire Records according to which she was paid how much per song?",
+    "options": [
+      "USD 5000",
+      "USD 2000",
+      "USD 500",
+      "USD 3000"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "contract fee"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What kind of hideous creature does Michael Jackson turn into in his 1983 video Thriller?",
+    "options": [
+      "Zombie",
+      "Ghost",
+      "Werewolf",
+      "Vampire"
+    ],
+    "level": "easy",
+    "why": "two-right",
+    "note": "he becomes both a zombie and a werewolf-like cat"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The Grateful Dead kicked off an eight-night run on October 22th 1980 at which of these venues?",
+    "options": [
+      "Radio City Music Hall",
+      "Oakland Auditorium",
+      "Warfield Theatre",
+      "Swing Auditorium"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "concert venue on one date"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This band, formed in 1968, had many hits in Canada before finally hitting the US charts in 1982?",
+    "options": [
+      "Rush",
+      "Guess Who",
+      "April Wine",
+      "Lighthouse"
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "Rush reached the US charts well before 1982"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What huge action movie star starred as the twin brother of Danny DeVito in the 1988 comedy movie Twins?",
+    "options": [
+      "Arnold Schwarzenegger",
+      "Denzel Washington",
+      "Sylvester Stallone",
+      "Bruce Willis"
+    ],
+    "level": "easy",
+    "why": "off-topic",
+    "note": "film comedy, not music"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the highest ranking Loverboy achieved on the U. S. charts for a single in the period 1980 -2007?",
+    "options": [
+      "9",
+      "21",
+      "3",
+      "12"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "chart peak"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What song received the Grammy Award for Record of the Year in 1983?",
+    "options": [
+      "Rosanna by Toto",
+      "Ebony and Ivory by Paul McCartney and Stevie Wonder",
+      "Always on My Mind by Willie Nelson",
+      "Chariots of Fire by Vangelis"
+    ],
+    "level": "hard",
+    "why": "repeat",
+    "note": "same Grammy win as 92"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Name this American drama show that ran from 1986 to 1994.",
+    "options": [
+      "LA Law",
+      "E.R.",
+      "ST Elsewhere",
+      "CSI"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "TV drama, not music"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Baby, Come to Me was a number one hit for this singer and Patti Austin in 1983.",
+    "options": [
+      "James Ingram",
+      "Al Jarreau",
+      "Luther Vandross",
+      "George Benson"
+    ],
+    "level": "medium",
+    "why": "repeat",
+    "note": "same as 134"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Ernest Tubb died of this disease in 1982.",
+    "options": [
+      "emphysema",
+      "malaria",
+      "throat cancer",
+      "heart failure"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "Ernest Tubb died in 1984; cause of death is a lookup"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "American singer Carrie Underwood was born on March 10, 1983 in Checotah, Oklahoma.",
+    "answer": false,
+    "level": "medium",
+    "why": "lookup",
+    "note": "birth date, and not 1980s music"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Christina María Aguilera was born on December 18, 1980 in this city.",
+    "options": [
+      "New York",
+      "Houston",
+      "Los Angeles",
+      "Chicago"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "birthplace, and not 1980s music"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The first lead guitarist of the band left on 11 April 1983 and formed the thrash metal band Megadeth. What is his name?",
+    "options": [
+      "Dave Mustaine",
+      "Rob Trujillo",
+      "Cliff Burton",
+      "Kirk Hammett"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 104"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This female singer had a #1 hit with her group The Blackhearts in 1982. The name of the song was I Love Rock N Roll.",
+    "options": [
+      "Joan Jett",
+      "El DeBarge",
+      "Bonnie Tyler",
+      "Lita Ford"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 186"
+  },
+  {
+    "kind": "choice",
+    "prompt": "On My Own was a big hit song for this duo in the year 1986. Can you tell me who gave us this great song?",
+    "options": [
+      "Patti Labelle Michael McDonald",
+      "Ronald Isley Chaka Khan",
+      "Ozzy Osborne Lita Ford",
+      "Aaron Neville Linda Ronstadt"
+    ],
+    "level": "medium",
+    "why": "repeat",
+    "note": "same as 130"
+  },
+  {
+    "kind": "choice",
+    "prompt": "After nearly 5 months off for medical reasons surrounding Jerry, the Grateful Dead performed here on December 15th 1986.",
+    "options": [
+      "Oakland Coliseum",
+      "R.F.K. Stadium",
+      "Greek Theatre",
+      "Winterland"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "concert venue on one date"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Happy Birthday to You was reported in Time, January 2, 1989, to be the most popular song in the English Language.",
+    "answer": true,
+    "level": "medium",
+    "why": "lookup",
+    "note": "magazine report nobody could reason out, not confirmed"
+  }
+]

@@ -1,0 +1,127 @@
+[
+  {
+    "kind": "choice",
+    "prompt": "Who is the first female President of the Philippines?",
+    "options": [
+      "Corazon Aquino",
+      "Imelda Marcos",
+      "Luisa Pimentel",
+      "Gloria Macapagal Arroyo"
+    ],
+    "level": "medium",
+    "why": "repeat",
+    "note": "same question kept elsewhere"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What did Jean Michel Jarre, Ernest Hemingway, Mark Twain, Lord Byron, and Sir Winston Churchill all have for pets?",
+    "options": [
+      "Cats",
+      "Birds",
+      "Horses",
+      "Dogs"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "celebrity pets"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Who was the British Prime Minister on February 14th 1940?",
+    "options": [
+      "Chamberlain",
+      "Callaghan",
+      "Churchill",
+      "Canning"
+    ],
+    "level": "medium",
+    "why": "repeat",
+    "note": "same as 15899"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which British Prime Minister is considered to have saved his country during WW2?",
+    "options": [
+      "Winston Churchill",
+      "Edward Heath",
+      "Neville Chamberlain",
+      "Edward Churchill"
+    ],
+    "level": "easy",
+    "why": "repeat",
+    "note": "same as 15903"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What was the astrological sign of Indian spiritual leader Mahatma Gandhi?",
+    "options": [
+      "Libra",
+      "Taurus",
+      "Virgo",
+      "Aquarius"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "star sign"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Ariel Sharon, the 11th Prime Minister of Israel, was born in what year?",
+    "options": [
+      "1928",
+      "1916",
+      "1939",
+      "1947"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "birth year"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which best describes former Prime Minister Ariel Sharons family life?",
+    "options": [
+      "He was married twice and has three sons.",
+      "He was married twice, divorced twice and has four sons.",
+      "He was married once and has two daughters and two sons.",
+      "He was never married but has four adopted sons."
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "private family details"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What was the name of the first political party of Prime Minister Sharon?",
+    "options": [
+      "Likud",
+      "Whig",
+      "Labor",
+      "Ha Eretz"
+    ],
+    "level": "medium",
+    "why": "wrong",
+    "note": "Sharon joined the Liberal Party before Likud existed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The 6th Prime Minister of Israel, Menachem Wolfovitch Begin was born in what year?",
+    "options": [
+      "1913",
+      "1929",
+      "1932",
+      "1919"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "birth year"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In Harry Potter and the Half-Blood Prince, The Minister of Magic came only once to visit the Prime Minister.",
+    "answer": false,
+    "level": "medium",
+    "why": "off-topic",
+    "note": "a Harry Potter question"
+  }
+]

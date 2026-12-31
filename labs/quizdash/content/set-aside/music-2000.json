@@ -1,0 +1,459 @@
+[
+  {
+    "kind": "truefalse",
+    "prompt": "Singer Chris Brown won 2 BET Awards in 2006.",
+    "answer": true,
+    "level": "hard",
+    "why": "lookup",
+    "note": "award count for one night"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The shoes that Fergie wore at her wedding in 2009 were designed by Jimmy Choo.",
+    "answer": true,
+    "level": "hard",
+    "why": "lookup",
+    "note": "wedding shoe designer, not music"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What musician was charged with domestic violence against Rihanna in 2009?",
+    "options": [
+      "Chris Brown",
+      "50 Cent",
+      "Kanye West",
+      "Justin Timberlake"
+    ],
+    "level": "easy",
+    "why": "sensitive",
+    "note": "domestic violence case"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What character did Stephen Gately portray in the play The Wizard of Oz in April 2006?",
+    "options": [
+      "The Scarecrow",
+      "The Wizard of Oz",
+      "The Cowardly Lion",
+      "The Tin Woodman"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "minor stage role that cannot be confirmed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In what horror movie did Stephen Gately appear in 2008?",
+    "options": [
+      "The Devils Curse",
+      "Demon",
+      "The Portent",
+      "Three and a Half"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "obscure film role"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many albums did Prince release between 1978 and 2000?",
+    "options": [
+      "33",
+      "13",
+      "23",
+      "29"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "album count depends on what is counted"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The band Lostprophets performed at Ozzfest in 2001.",
+    "answer": false,
+    "level": "hard",
+    "why": "sensitive",
+    "note": "band tied to serious crimes; also a lookup"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In 2004, what motor vehicle company used the song Magic Carpet Ride in their ad?",
+    "options": [
+      "Chevy",
+      "Dodge",
+      "Ford",
+      "Toyota"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "which car ad used a 1968 song"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Bow Wow co-starred with Tyrese Gibson in the 2006 action drama Waist Deep.",
+    "answer": false,
+    "level": "hard",
+    "why": "off-topic",
+    "note": "film casting, not music"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What character did Willie Nelson play in the 2005 movie Dukes of Hazzard?",
+    "options": [
+      "Uncle Jessie Duke",
+      "Cooter",
+      "Roscoe P. Coletrain",
+      "Boss Hogg"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "film role, not music"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Early in 2006, Dem Franchize Boyz had a feud with what other rap group?",
+    "options": [
+      "D4L",
+      "Dem Franchize boyz",
+      "D.T.P",
+      "St Lunatics"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "obscure feud, and an option repeats the prompt"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Brandon Flowers, famous as lead singer of The Killers, got married in 2005.",
+    "answer": true,
+    "level": "medium",
+    "why": "lookup",
+    "note": "a wedding year"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the name of Timbalands first-born child, born in 2007?",
+    "options": [
+      "Reign",
+      "Faith",
+      "Aaliyah",
+      "Saleisha"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "a celebrity child's name"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which one of these artists did Bow Wow not collaborate with prior to 2007?",
+    "options": [
+      "Mario",
+      "Lil Wayne",
+      "T-pain",
+      "Chris Brown"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "cannot confirm who never collaborated"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What did Shakira claim to be her favorite part of her own body in a personal 2008 interview?",
+    "options": [
+      "Her brains",
+      "Her hands",
+      "Her eyes",
+      "Her hips"
+    ],
+    "level": "hard",
+    "why": "sensitive",
+    "note": "about someone's body"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What type of food did Shakira state she was hopelessly addicted to in a personal 2008 interview?",
+    "options": [
+      "Chocolate",
+      "Ham",
+      "Chinese food",
+      "Hot wings"
+    ],
+    "level": "medium",
+    "why": "lookup",
+    "note": "passing remark in an unnamed interview"
+  },
+  {
+    "kind": "choice",
+    "prompt": "How many years in a row did Casting Crowns win the Dove Award for Group of the Year in the period 2003-2007?",
+    "options": [
+      "3",
+      "2",
+      "1",
+      "4"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "count of award wins in a date range"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In 2004, RB artist Beyonce was nominated for Best Female Artist of the year at what awards?",
+    "options": [
+      "Billboard Awards",
+      "Comedy Central Awards",
+      "MTV Awards",
+      "Vibe Awards"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "one nomination among many award shows"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the best thing about being a celebrity according to a statement Shakira made in a 2008 interview?",
+    "options": [
+      "Having a personal assistant",
+      "Traveling",
+      "Everybody knows who you are",
+      "The free stuff you get"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "passing remark in an unnamed interview"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of the following actresses portrayed the American Presidents daughter in the 2004 movie First Daughter?",
+    "options": [
+      "Katie Holmes",
+      "Amerie",
+      "Natalie Portman",
+      "Scarlett Johansson"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "film casting, not music"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In 2007, Fergie won a Peoples Choice Award in 2007 for Best Female Video.",
+    "answer": false,
+    "level": "hard",
+    "why": "lookup",
+    "note": "obscure award claim"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What did Shakira claim to be one of her biggest fears ever in a 2008 interview?",
+    "options": [
+      "Fear that her bra will accidentally fall off onstage",
+      "Fear of loneliness",
+      "Fear of death",
+      "Fear that she would forget the lyrics onstage"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "passing remark in an unnamed interview"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Why did Siobhán Donaghys leave Sugababes in 2001?",
+    "options": [
+      "She was exhausted from the fights within the group.",
+      "She was pregnant.",
+      "She felt successful enough to start a solo career.",
+      "She wanted to pursue a fashion career."
+    ],
+    "level": "hard",
+    "why": "wrong",
+    "note": "stated reason for leaving is disputed"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In a 2008 interview, Shakira confessed that this was her worst unhealthy habit.",
+    "options": [
+      "Skipping workout",
+      "Eating junk food",
+      "Smoking",
+      "Seeing her relatives only on big holidays"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "passing remark in an unnamed interview"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which 2000 film stars Olivia Newton-John as a lesbian ex-convict?",
+    "options": [
+      "Sordid Lives",
+      "A Mom For Christmas",
+      "Tomorrow",
+      "Its My Party"
+    ],
+    "level": "hard",
+    "why": "off-topic",
+    "note": "film casting, not music"
+  },
+  {
+    "kind": "choice",
+    "prompt": "The theme music for 2001 A Space Odyssey was composed by this man.",
+    "options": [
+      "Richard Strauss",
+      "Steve Post",
+      "Claudio Monteverdi",
+      "John Williams"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "1968 film with an 1896 piece, not 2000s music"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What comedian directed and starred in the 2007 comedy movie I Think I Love My Wife?",
+    "options": [
+      "Chris Rock",
+      "Eddie Murphy",
+      "Will Smith",
+      "Chris Tucker"
+    ],
+    "level": "medium",
+    "why": "off-topic",
+    "note": "film comedy, not music"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Cyndi Lauper was inducted into the Rhode Island Music Hall of Fame in January of 2007.",
+    "answer": false,
+    "level": "hard",
+    "why": "lookup",
+    "note": "obscure hall of fame claim"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This adult film star married Evan Seinfeld of Biohazard in 2004.",
+    "options": [
+      "Tera Patrick",
+      "Jenna Jameson",
+      "Penny lane",
+      "Nina Black"
+    ],
+    "level": "hard",
+    "why": "sensitive",
+    "note": "adult film star's private life"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In 2003, Ernest Tubb was ranked in CMTs 40 Greatest Men of Country Music at this place.",
+    "options": [
+      "21",
+      "11",
+      "50",
+      "1"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "position in a TV list"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What type of men did Shakira swore she would never date in a 2008 interview?",
+    "options": [
+      "Men who have dated some of her girlfriends",
+      "Men who are aggressive",
+      "Men who don't love children",
+      "Men who cant make her laugh"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "passing remark in an unnamed interview"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "Darrell Lance Abbott (a.k.a. Dimebag), famous as lead guitarist of Pantera, died on 8 December, 2004 in Buckeye, Ohio.",
+    "answer": false,
+    "level": "hard",
+    "why": "sensitive",
+    "note": "place of a killing"
+  },
+  {
+    "kind": "choice",
+    "prompt": "In 2009 Norway set a record for most points earned at Eurovision. How many points did the Norwegian representative gather?",
+    "options": [
+      "387",
+      "227",
+      "292",
+      "280"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "exact points total, record since beaten"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "In 2007, Simone Simons nearly left Epica to join Finnish symphonic metal band Nightwish, after the departure of vocalist Tarja Turunen.",
+    "answer": false,
+    "level": "medium",
+    "why": "wrong",
+    "note": "rumour about a real person that cannot be confirmed either way"
+  },
+  {
+    "kind": "choice",
+    "prompt": "Which of these was the most terrible experience in Shakiras career according to an interview she gave in 2008?",
+    "options": [
+      "Falling onstage",
+      "Her outfit falling apart onstage",
+      "Forgetting the lyrics of her song while performing live",
+      "Being asked too personal questions in a live program"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "passing remark in an unnamed interview"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What is the name of the sculpture of Amy Winehouse displayed at the Londons Mall Galleries in an exhibit that opened in May 2008?",
+    "options": [
+      "Excess",
+      "Wine",
+      "Confession",
+      "Alien"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "title of a sculpture in one exhibition"
+  },
+  {
+    "kind": "truefalse",
+    "prompt": "The group heard here were involved in a tragic nightclub accident in 2003 that killed 100 people.",
+    "answer": true,
+    "level": "hard",
+    "why": "unanswerable",
+    "note": "needs the audio clip; also a tragedy"
+  },
+  {
+    "kind": "choice",
+    "prompt": "What are the songs written by Shakira mostly based on according to her confessions in a very personal 2008 interview?",
+    "options": [
+      "Her friends' experiences",
+      "Her own experience",
+      "Her favorite movies",
+      "Her dreams and nightmares"
+    ],
+    "level": "hard",
+    "why": "lookup",
+    "note": "passing remark in an unnamed interview"
+  },
+  {
+    "kind": "choice",
+    "prompt": "This Nirvana song, covered by Evanescence in 2004 includes the following line: hey wait I got a new complaint.",
+    "options": [
+      "Heart-Shaped Box",
+      "Silver Rain Fell",
+      "Ascension of the Spirit",
+      "Forgive Me"
+    ],
+    "level": "medium",
+    "why": "lyrics",
+    "note": "lyric as the question; the cover could not be confirmed"
+  }
+]

@@ -135,6 +135,9 @@ final class ProfileStore {
         #endif
     }
 
+    /// Nobody has said what to call them yet.
+    var unnamed: Bool { displayName == "Player" }
+
     var displayName: String {
         let trimmed = name.trimmingCharacters(in: .whitespaces)
         return trimmed.isEmpty ? "Player" : String(trimmed.prefix(18))
@@ -336,7 +339,7 @@ final class ProfileStore {
         earned.merge(dates, uniquingKeysWith: min)
         for (topic, theirs) in remote {
             let mine = stats[topic] ?? TopicStats()
-            if theirs.xp > mine.xp { stats[topic] = theirs }
+            if theirs.xp > mine.xp || theirs.xp == mine.xp && theirs.total > mine.total { stats[topic] = theirs }
         }
         saved.formUnion(remoteSaved)
         save()

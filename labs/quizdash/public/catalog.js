@@ -8,7 +8,7 @@ export const catalog = [
     "cover": "art/breaking-bad.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 254,
+    "count": 253,
     "visual": false
   },
   {
@@ -30,7 +30,7 @@ export const catalog = [
     "cover": "art/ted-lasso.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 203,
+    "count": 202,
     "visual": false
   },
   {
@@ -48,7 +48,7 @@ export const catalog = [
     "category": "World",
     "color": "#ffae79",
     "cover": "art/capitals.webp",
-    "count": 243,
+    "count": 239,
     "visual": false
   },
   {
@@ -57,7 +57,7 @@ export const catalog = [
     "category": "Politics",
     "color": "#6bc5ee",
     "cover": "art/world-politics.webp",
-    "count": 283,
+    "count": 282,
     "visual": false
   },
   {
@@ -75,7 +75,7 @@ export const catalog = [
     "category": "Music",
     "color": "#f296d4",
     "cover": "art/albums.webp",
-    "count": 227,
+    "count": 211,
     "visual": false
   },
   {
@@ -84,7 +84,7 @@ export const catalog = [
     "category": "Movies",
     "color": "#b0b6ee",
     "cover": "art/directors.webp",
-    "count": 311,
+    "count": 303,
     "visual": false
   },
   {
@@ -93,7 +93,7 @@ export const catalog = [
     "category": "Sports",
     "color": "#8acfa2",
     "cover": "art/football.webp",
-    "count": 255,
+    "count": 237,
     "visual": false
   },
   {
@@ -111,7 +111,7 @@ export const catalog = [
     "category": "Sports",
     "color": "#ef926f",
     "cover": "art/cricket.webp",
-    "count": 248,
+    "count": 245,
     "visual": false
   },
   {
@@ -123,7 +123,7 @@ export const catalog = [
     "keywords": [
       "Rivers and lakes"
     ],
-    "count": 3752,
+    "count": 2243,
     "visual": false
   },
   {
@@ -132,7 +132,7 @@ export const catalog = [
     "category": "Movies",
     "color": "#ff686f",
     "cover": "art/movies.webp",
-    "count": 2295,
+    "count": 1908,
     "visual": false
   },
   {
@@ -144,7 +144,7 @@ export const catalog = [
     "keywords": [
       "Tennis"
     ],
-    "count": 2039,
+    "count": 1743,
     "visual": false
   },
   {
@@ -156,7 +156,7 @@ export const catalog = [
     "keywords": [
       "The human body"
     ],
-    "count": 1742,
+    "count": 1385,
     "visual": false
   },
   {
@@ -165,7 +165,7 @@ export const catalog = [
     "category": "Music",
     "color": "#bb8aff",
     "cover": "art/music.webp",
-    "count": 2796,
+    "count": 2404,
     "visual": false
   },
   {
@@ -177,7 +177,7 @@ export const catalog = [
     "keywords": [
       "The world wars"
     ],
-    "count": 1262,
+    "count": 978,
     "visual": false
   },
   {
@@ -189,7 +189,7 @@ export const catalog = [
     "keywords": [
       "Board games"
     ],
-    "count": 1267,
+    "count": 1042,
     "visual": false
   },
   {
@@ -201,7 +201,7 @@ export const catalog = [
     "keywords": [
       "Ocean life"
     ],
-    "count": 998,
+    "count": 755,
     "visual": false
   },
   {
@@ -210,7 +210,7 @@ export const catalog = [
     "category": "Science",
     "color": "#f2a24f",
     "cover": "art/space.webp",
-    "count": 271,
+    "count": 221,
     "visual": false
   },
   {
@@ -219,7 +219,7 @@ export const catalog = [
     "category": "Music",
     "color": "#ac95ff",
     "cover": "art/music-1980.webp",
-    "count": 321,
+    "count": 298,
     "visual": false
   },
   {
@@ -228,7 +228,7 @@ export const catalog = [
     "category": "Music",
     "color": "#7bb8ff",
     "cover": "art/music-1990.webp",
-    "count": 309,
+    "count": 285,
     "visual": false
   },
   {
@@ -237,7 +237,7 @@ export const catalog = [
     "category": "Music",
     "color": "#cc8afa",
     "cover": "art/music-2000.webp",
-    "count": 215,
+    "count": 176,
     "visual": false
   },
   {
@@ -317,7 +317,7 @@ export const catalog = [
     "category": "Sports",
     "color": "#e69360",
     "cover": "art/gridiron.webp",
-    "count": 298,
+    "count": 288,
     "visual": false
   },
   {
@@ -434,7 +434,7 @@ export const catalog = [
     "cover": "art/anime.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 227,
+    "count": 213,
     "visual": false
   },
   {
@@ -597,7 +597,7 @@ export const catalog = [
     "category": "Sports",
     "color": "#f28496",
     "cover": "art/baseball.webp",
-    "count": 246,
+    "count": 230,
     "visual": false
   },
   {
@@ -606,7 +606,7 @@ export const catalog = [
     "category": "Sports",
     "color": "#ff9156",
     "cover": "art/basketball.webp",
-    "count": 244,
+    "count": 232,
     "visual": false
   },
   {
@@ -685,7 +685,7 @@ export const catalog = [
     "category": "Gaming",
     "color": "#56caff",
     "cover": "art/blizzard-games.webp",
-    "count": 245,
+    "count": 240,
     "visual": false
   },
   {
@@ -694,7 +694,7 @@ export const catalog = [
     "category": "Gaming",
     "color": "#c296ff",
     "cover": "art/board-games.webp",
-    "count": 231,
+    "count": 223,
     "visual": false
   },
   {
@@ -705,7 +705,7 @@ export const catalog = [
     "cover": "art/bojack-horseman.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 208,
+    "count": 207,
     "visual": false
   },
   {
@@ -715,7 +715,7 @@ export const catalog = [
     "color": "#ff8f3f",
     "cover": "art/bollywood.webp",
     "landscape": true,
-    "count": 9649,
+    "count": 9423,
     "visual": false
   },
   {
@@ -799,7 +799,7 @@ export const catalog = [
       "Star Wars films",
       "James Bond films"
     ],
-    "count": 257,
+    "count": 248,
     "visual": false
   },
   {
@@ -845,7 +845,7 @@ export const catalog = [
     "cover": "art/brooklyn-nine-nine.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 206,
+    "count": 205,
     "visual": false
   },
   {
@@ -890,7 +890,7 @@ export const catalog = [
     "category": "Lifestyle",
     "color": "#ff85a3",
     "cover": "art/cars.webp",
-    "count": 244,
+    "count": 223,
     "visual": false
   },
   {
@@ -919,7 +919,7 @@ export const catalog = [
     "cover": "art/cartoons.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 246,
+    "count": 243,
     "visual": false
   },
   {
@@ -945,7 +945,7 @@ export const catalog = [
     "category": "Science",
     "color": "#ffad48",
     "cover": "art/big-cats.webp",
-    "count": 233,
+    "count": 223,
     "visual": false
   },
   {
@@ -954,7 +954,7 @@ export const catalog = [
     "category": "Lifestyle",
     "color": "#90caff",
     "cover": "art/celebrities.webp",
-    "count": 1981,
+    "count": 1531,
     "visual": false
   },
   {
@@ -1051,7 +1051,7 @@ export const catalog = [
     "category": "Arts",
     "color": "#a5e281",
     "cover": "art/comics.webp",
-    "count": 240,
+    "count": 231,
     "visual": false
   },
   {
@@ -1077,7 +1077,7 @@ export const catalog = [
     "category": "Science",
     "color": "#70a4ff",
     "cover": "art/computer-science.webp",
-    "count": 274,
+    "count": 259,
     "visual": false
   },
   {
@@ -1524,7 +1524,7 @@ export const catalog = [
     "cover": "art/friends.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 262,
+    "count": 261,
     "visual": false
   },
   {
@@ -1761,7 +1761,7 @@ export const catalog = [
     "color": "#f6c453",
     "cover": "art/hollywood.webp",
     "landscape": true,
-    "count": 263,
+    "count": 261,
     "visual": false
   },
   {
@@ -1876,7 +1876,7 @@ export const catalog = [
     "category": "Movies",
     "color": "#ff7a59",
     "cover": "art/indian-cinema.webp",
-    "count": 5891,
+    "count": 5885,
     "visual": false
   },
   {
@@ -1946,7 +1946,7 @@ export const catalog = [
     "category": "World",
     "color": "#3cb8a9",
     "cover": "art/indian-geography.webp",
-    "count": 230,
+    "count": 203,
     "visual": false
   },
   {
@@ -2557,7 +2557,7 @@ export const catalog = [
       "Math puzzles",
       "Computers"
     ],
-    "count": 292,
+    "count": 242,
     "visual": false
   },
   {
@@ -2732,7 +2732,7 @@ export const catalog = [
     "category": "Movies",
     "color": "#ff729e",
     "cover": "art/film-cast.webp",
-    "count": 997,
+    "count": 906,
     "visual": false
   },
   {
@@ -2794,7 +2794,7 @@ export const catalog = [
     "category": "World",
     "color": "#ffa943",
     "cover": "art/mythology.webp",
-    "count": 286,
+    "count": 281,
     "visual": false
   },
   {
@@ -2863,7 +2863,7 @@ export const catalog = [
     "category": "Gaming",
     "color": "#a486ff",
     "cover": "art/nintendo.webp",
-    "count": 238,
+    "count": 205,
     "visual": false
   },
   {
@@ -3030,7 +3030,7 @@ export const catalog = [
     "cover": "art/pluribus.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 125,
+    "count": 122,
     "visual": false
   },
   {
@@ -3039,7 +3039,7 @@ export const catalog = [
     "category": "Gaming",
     "color": "#f881a6",
     "cover": "art/pokemon.webp",
-    "count": 250,
+    "count": 248,
     "visual": false
   },
   {
@@ -3087,7 +3087,7 @@ export const catalog = [
       "World leaders",
       "US presidents"
     ],
-    "count": 239,
+    "count": 238,
     "visual": false
   },
   {
@@ -3260,7 +3260,7 @@ export const catalog = [
       "Rock bands",
       "The Beatles"
     ],
-    "count": 291,
+    "count": 284,
     "visual": false
   },
   {
@@ -3269,7 +3269,7 @@ export const catalog = [
     "category": "Music",
     "color": "#ff729e",
     "cover": "art/rock.webp",
-    "count": 255,
+    "count": 250,
     "visual": false
   },
   {
@@ -3280,7 +3280,7 @@ export const catalog = [
     "cover": "art/seinfeld.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 248,
+    "count": 244,
     "visual": false
   },
   {
@@ -3291,7 +3291,7 @@ export const catalog = [
     "cover": "art/severance.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 181,
+    "count": 180,
     "visual": false
   },
   {
@@ -3391,7 +3391,7 @@ export const catalog = [
     "cover": "art/shrinking.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 147,
+    "count": 146,
     "visual": false
   },
   {
@@ -3402,7 +3402,7 @@ export const catalog = [
     "cover": "art/silo.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 175,
+    "count": 174,
     "visual": false
   },
   {
@@ -3742,7 +3742,7 @@ export const catalog = [
     "category": "Music",
     "color": "#fb84a5",
     "cover": "art/beatles.webp",
-    "count": 250,
+    "count": 244,
     "visual": false
   },
   {
@@ -3762,7 +3762,7 @@ export const catalog = [
     "category": "Science",
     "color": "#fa6f94",
     "cover": "art/human-body.webp",
-    "count": 250,
+    "count": 246,
     "visual": false
   },
   {
@@ -3773,7 +3773,7 @@ export const catalog = [
     "cover": "art/office-us.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 247,
+    "count": 246,
     "visual": false
   },
   {
@@ -3782,7 +3782,7 @@ export const catalog = [
     "category": "Sports",
     "color": "#ffa24a",
     "cover": "art/olympics.webp",
-    "count": 310,
+    "count": 294,
     "visual": false
   },
   {
@@ -3791,7 +3791,7 @@ export const catalog = [
     "category": "Movies",
     "color": "#ffbf54",
     "cover": "art/oscars.webp",
-    "count": 316,
+    "count": 296,
     "visual": false
   },
   {
@@ -3802,7 +3802,7 @@ export const catalog = [
     "cover": "art/simpsons.webp",
     "landscape": true,
     "spoilers": true,
-    "count": 284,
+    "count": 281,
     "visual": false
   },
   {
@@ -3811,7 +3811,7 @@ export const catalog = [
     "category": "World",
     "color": "#a7ce8a",
     "cover": "art/world-wars.webp",
-    "count": 262,
+    "count": 239,
     "visual": false
   },
   {
@@ -3877,7 +3877,7 @@ export const catalog = [
       "TV rewind",
       "The Simpsons"
     ],
-    "count": 4109,
+    "count": 3314,
     "visual": false
   },
   {
@@ -3904,7 +3904,7 @@ export const catalog = [
     "category": "World",
     "color": "#4bd7bf",
     "cover": "art/usa.webp",
-    "count": 426,
+    "count": 337,
     "visual": false
   },
   {
@@ -3913,7 +3913,7 @@ export const catalog = [
     "category": "Politics",
     "color": "#9ab9f5",
     "cover": "art/presidents.webp",
-    "count": 215,
+    "count": 182,
     "visual": false
   },
   {
@@ -3927,7 +3927,7 @@ export const catalog = [
       "Basketball",
       "American football"
     ],
-    "count": 256,
+    "count": 254,
     "visual": false
   },
   {
@@ -4111,7 +4111,7 @@ export const catalog = [
     "category": "Politics",
     "color": "#7edfa3",
     "cover": "art/world-leaders.webp",
-    "count": 218,
+    "count": 208,
     "visual": false
   },
   {

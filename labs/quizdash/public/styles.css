@@ -105,7 +105,8 @@ strong{font-weight:680}
 /* White, like the game. */
 :root[data-scheme=light]:has(.guide){--bg:#fff;--fg:#15141a;--muted:#5f5e68;--accent:#6a2bd9;--line:#15141a1f} :root[data-scheme=dark]:has(.guide){--accent:#b595ff}
 /* A topic's public page: its colour and picture on top, Play within reach. */
-.topicGuide{max-width:none;padding:0}
+/* Safari colours the strip behind the clock from the body's background colour, so that is the header's. The page's own colour is painted over it. */
+.topicGuide{max-width:none;padding:0;background:linear-gradient(var(--bg) 0 0) var(--bg1)}
 .topicGuide>header{background:var(--bg1);color:var(--ink);text-align:center;padding:calc(20px + var(--safe-t)) max(22px,50% - 300px) 34px}
 .topicGuide .brand{display:flex;width:max-content;margin:0 0 22px;color:inherit}
 .guideArt{width:min(190px,46vw);aspect-ratio:1;margin:0 auto 18px}
