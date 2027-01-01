@@ -58,11 +58,13 @@ const schema = article
       mainEntityOfPage: { "@type": "WebPage", "@id": canonicalURL.toString() },
       author: {
         "@type": "Person",
+        "@id": "https://designedbyalok.com/#alok",
         name: "Alok Kumar",
         url: "https://designedbyalok.com",
       },
       publisher: {
         "@type": "Person",
+        "@id": "https://designedbyalok.com/#alok",
         name: "Alok Kumar",
         url: "https://designedbyalok.com",
       },
@@ -78,7 +80,8 @@ const schema = article
       url: "https://designedbyalok.com",
       jobTitle: "Product Designer",
       description: description,
-      image: socialImageURL.toString(),
+      // A picture of Alok, not the page's share card (which changes per page).
+      image: new URL("/portrait-sketch.png", Astro.site).toString(),
       email: "mailto:designedbyalok@gmail.com",
       worksFor: { "@type": "Organization", name: "Fold Health", url: "https://fold.health" },
       alumniOf: {
@@ -115,6 +118,40 @@ const schema = article
 // WebSite entity — only on the homepage. Names the site and ties it to Alok
 // as author/publisher, which helps Google surface it for name searches.
 const isHome = canonicalURL.pathname === "/";
+
+// BreadcrumbList for pages below the top level, so search results can show
+// where a page sits (Home > Case studies > Roots Design System).
+const SECTION_NAMES: Record<string, string> = {
+  about: "About",
+  archive: "Archive",
+  blog: "Blog",
+  books: "Reading",
+  "case-studies": "Case studies",
+  films: "Cinema",
+  ideas: "Ideas",
+  projects: "Projects",
+  work: "Work",
+};
+const segments = canonicalURL.pathname.split("/").filter(Boolean);
+const breadcrumbSchema =
+  !noindex && segments.length > 1
+    ? {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: new URL("/", Astro.site).toString() },
+          ...segments.map((segment, i) => ({
+            "@type": "ListItem",
+            position: i + 2,
+            name:
+              i === segments.length - 1
+                ? (headline ?? title.split(" |")[0])
+                : (SECTION_NAMES[segment] ?? segment),
+            item: new URL(`/${segments.slice(0, i + 1).join("/")}`, Astro.site).toString(),
+          })),
+        ],
+      }
+    : null;
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
@@ -177,6 +214,9 @@ const websiteSchema = {
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     {isHome && (
       <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+    )}
+    {breadcrumbSchema && (
+      <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
     )}
     {schemas.map((s) => (
       <script type="application/ld+json" set:html={JSON.stringify(s)} />
