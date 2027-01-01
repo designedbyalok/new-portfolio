@@ -57,6 +57,7 @@ const formattedDate = post.date
   headline={post.title}
   description={post.description}
   article={true}
+  markdown={`/blog/${post.slug}.md`}
   publishDate={post.date || undefined}
   modifiedDate={post.updated || undefined}
   image={post.thumbnail || `/og/blog/${post.slug}.png`}

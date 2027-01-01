@@ -30,6 +30,7 @@ const htmlBody = work.markdownContent ? renderMarkdown(work.markdownContent) : "
   description={m.summary}
   article={true}
   image={`/og/projects/${work.slug}.png`}
+  markdown={`/projects/${work.slug}.md`}
 >
   <div class="container container-content page work-detail-page detail-page" style="align-items: flex-start; justify-content: flex-start;">
     <TopBar />

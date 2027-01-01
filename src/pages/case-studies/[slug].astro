@@ -6,6 +6,7 @@ import CaseVisualLinks from "../../components/CaseVisualLinks.astro";
 import TableOfContents from "../../components/TableOfContents.astro";
 import { getIdeas, type Idea } from "../../lib/ideas";
 import { renderMarkdown } from "../../lib/markdown";
+import { PERSON_ID, SITE, profile } from "../../lib/profile";
 
 export async function getStaticPaths() {
   const ideas = await getIdeas();
@@ -30,6 +31,18 @@ const htmlBody = idea.markdownContent ? renderMarkdown(idea.markdownContent) : "
   title={`${idea.title} case study | Alok Kumar, Product Designer`}
   description={m.tagline}
   image={`/og/case-studies/${idea.slug}.png`}
+  markdown={`/case-studies/${idea.slug}.md`}
+  schemas={[{
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: idea.title,
+    headline: `${idea.title} case study`,
+    description: m.tagline,
+    url: `${SITE}/case-studies/${idea.slug}`,
+    genre: "Product design case study",
+    creator: { "@type": "Person", "@id": PERSON_ID, name: profile.name, url: SITE },
+    ...(m.tags?.length && { keywords: m.tags.join(", ") }),
+  }]}
 >
   <div class="container container-content page detail-page" style="align-items: flex-start; justify-content: flex-start;">
     <TopBar />

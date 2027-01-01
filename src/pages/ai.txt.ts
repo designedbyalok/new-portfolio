@@ -2,6 +2,8 @@ import type { APIContext } from "astro";
 import { getAllPosts } from "../lib/cms";
 import { getWorks } from "../lib/works";
 import { getIdeas } from "../lib/ideas";
+import { aboutHim } from "../lib/agent-markdown";
+import { profile } from "../lib/profile";
 
 export const prerender = true;
 
@@ -29,7 +31,7 @@ function underline(heading: string): string {
 /**
  * /ai.txt — plain-text profile for AI agents and crawlers.
  * Facts are sourced from the content collections, the CMS, and the
- * resume/about pages of this site — nothing invented.
+ * shared profile in lib/profile.ts.
  */
 export async function GET(context: APIContext) {
   const site = context.site ?? new URL("https://designedbyalok.com");
@@ -45,25 +47,24 @@ export async function GET(context: APIContext) {
 ${abs("/")}
 
 ${underline("Biography")}
-Alok Kumar is a product designer simplifying digital healthcare, based in
-Pune, India. A 0-to-1 product designer with a background in Computer Science
-(B.E., Anna University, Chennai, 2016-2020), he integrates design and
-development to create delightful experiences, and is competent across the
-entire design process, delivering holistic, impactful solutions. He has been
-designing websites and apps for years, working with startups and small teams,
-and has been a Product Designer at Fold Health since June 2023, designing for
-Primary & Chronic Care. He is driven by a broad interest in creative fields
-like architecture, photography, branding, and digital products.
+${profile.bio.join("\n\n")}
+
+${profile.disambiguation}
 
 ${underline("Experience")}
 ${work
   .map(
     (w) =>
-      `${w.metadata.company}: ${w.metadata.role} (${w.metadata.period})\n  ${w.metadata.summary}`,
+      `${w.metadata.company}: ${w.metadata.role} (${w.metadata.period})\n  ${aboutHim(w.metadata.summary)}`,
   )
   .join("\n\n")}
 
-${underline("Projects")}
+${profile.earlierRoles.map((r) => `${r.company}: ${r.role} (${r.period})\n  ${r.summary}`).join("\n\n")}
+
+${underline("Education")}
+${profile.education.map((e) => `${e.degree}, ${e.school} (${e.period})`).join("\n")}
+
+${underline("Case studies")}
 ${projects
   .map(
     (p) => `${p.title} (${p.metadata.period})\n  ${p.metadata.tagline}`,
@@ -76,19 +77,15 @@ ${posts
   .join("\n\n")}
 
 ${underline("Skills")}
-Design & Research: Design Research, Wireframing, UI/UX Design, Interaction Design, Rapid Prototyping, Design Systems
-Software: Figma, Sketch, Adobe XD, InVision, Framer, Photoshop, Illustrator, InDesign, After Effects, Final Cut Pro, Cinema4D
-Programming: HTML, CSS, JavaScript, Node.js, Python, MySQL, Git, C++, Java
+${Object.entries(profile.skills).map(([group, list]) => `${group}: ${list.join(", ")}`).join("\n")}
 
 ${underline("Contact")}
-Email: designedbyalok@gmail.com
+Email: ${profile.email}
 Website: ${abs("/")}
-GitHub: https://github.com/designedbyalok
-Twitter/X: https://x.com/designedbyalok
-LinkedIn: https://www.linkedin.com/in/designedbyalok/
-Dribbble: https://dribbble.com/designedbyalok
+${Object.entries(profile.links).map(([name, url]) => `${name}: ${url}`).join("\n")}
 
-Canonical machine-readable map: ${abs("/llms.txt")}
+Map of the site: ${abs("/llms.txt")}
+Everything in one file: ${abs("/llms-full.txt")}
 `;
 
   return new Response(text, {

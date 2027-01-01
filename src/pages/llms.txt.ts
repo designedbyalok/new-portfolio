@@ -5,12 +5,14 @@ import { getIdeas } from "../lib/ideas";
 import { getBooks } from "../lib/books";
 import { getFilms } from "../lib/films";
 import { getArchive } from "../lib/archive";
+import { aboutHim } from "../lib/agent-markdown";
+import { profile } from "../lib/profile";
 
 export const prerender = true;
 
 /**
  * /llms.txt — machine-readable site map for LLMs, per https://llmstxt.org.
- * Everything below is generated from the content collections — nothing hardcoded.
+ * Facts about Alok come from lib/profile.ts; the lists come from the content collections.
  */
 export async function GET(context: APIContext) {
   const site = context.site ?? new URL("https://designedbyalok.com");
@@ -27,64 +29,65 @@ export async function GET(context: APIContext) {
   const posts = await getAllPosts();
 
   const lines: string[] = [
-    "# Alok Kumar | Product Designer",
+    `# ${profile.name} | ${profile.jobTitle}`,
     "",
-    "> Alok Kumar is a product designer simplifying digital healthcare, based in Pune, India. He has been a Product Designer at Fold Health since June 2023, designing for Primary & Chronic Care, including clinical workflows, an automation rule-builder, and the design system behind them. Before that he was the founding designer at Banyan Cloud (enterprise cloud security), where he built and open-sourced the Roots Design System. He has a background in Computer Science (B.E., Anna University), and integrates design and development to deliver holistic, impactful solutions.",
+    `> ${profile.short}`,
+    "",
+    ...profile.bio.flatMap((p) => [p, ""]),
+    profile.disambiguation,
+    "",
+    "Links below go to plain Markdown. Remove `.md` from an address to get the page people see.",
+    "",
+    "## Start here",
+    "",
+    `- [About ${profile.name}](${abs("/about.md")}): Experience, education, skills and contact details on one page.`,
+    `- [Everything in one file](${abs("/llms-full.txt")}): The profile plus every role, case study, project and essay in full.`,
+    `- [Résumé PDF](${abs("/Alok_Kumar_Resume.pdf")}): The résumé as a PDF.`,
+    `- Contact: ${profile.email}`,
     "",
     "## Work Experience",
     "",
     ...work.map(
       (w) =>
-        `- [${w.metadata.company}](${abs(`/work/${w.slug}`)}): ${w.metadata.summary}`,
+        `- [${w.metadata.company}](${abs(`/work/${w.slug}.md`)}): ${aboutHim(w.metadata.summary)}`,
     ),
+    ...profile.earlierRoles.map((r) => `- ${r.company} (${r.role}, ${r.period}): ${r.summary}`),
     "",
     "## Projects",
     "",
     ...sideProjects.map(
       (w) =>
-        `- [${w.metadata.company}](${abs(`/projects/${w.slug}`)}): ${w.metadata.summary}`,
+        `- [${w.metadata.company}](${abs(`/projects/${w.slug}.md`)}): ${w.metadata.summary}`,
     ),
     "",
     "## Case Studies",
     "",
     ...caseStudies.map(
-      (p) => `- [${p.title}](${abs(`/case-studies/${p.slug}`)}): ${p.metadata.tagline}`,
+      (p) => `- [${p.title}](${abs(`/case-studies/${p.slug}.md`)}): ${p.metadata.tagline}`,
     ),
     "",
     "## Blog",
     "",
     ...posts.map(
-      (post) => `- [${post.title}](${abs(`/blog/${post.slug}`)}): ${post.description}`,
+      (post) => `- [${post.title}](${abs(`/blog/${post.slug}.md`)}): ${post.description}`,
     ),
     "",
-    "## Reading",
+    "## Optional",
     "",
     `- [Books](${abs("/books")}): The bookshelf: what Alok is reading, has finished, and recommends.`,
     ...books.map(
       (b) =>
         `- [${b.title}](${abs(`/books/${b.slug}`)}): ${b.metadata.author} (${b.metadata.status}).`,
     ),
-    "",
-    "## Cinema",
-    "",
     `- [Films](${abs("/films")}): The film log: what Alok has watched and rated.`,
     ...films.map(
       (f) =>
         `- [${f.title} (${f.metadata.year})](${abs(`/films/${f.slug}`)})${f.metadata.director ? `: dir. ${f.metadata.director}` : ""}.`,
     ),
-    "",
-    "## Archive",
-    "",
     `- [Archive](${abs("/about/archive")}): Notes, quotes, mental models, and observations collected over time.`,
     ...archive.map(
       (a) => `- [${a.title}](${abs(`/about/archive/${a.slug}`)}): ${a.metadata.type}.`,
     ),
-    "",
-    "## Meta",
-    "",
-    `- [About](${abs("/about")}): Off-screen: photos, music, books, and small obsessions.`,
-    `- [Resume](${abs("/resume")}): Full resume with experience, skills, and education.`,
-    `- [Resume PDF](${abs("/Alok_Kumar_Resume.pdf")}): Downloadable PDF resume.`,
     `- [Search](${abs("/search")}): Search everything on the site.`,
     `- [RSS feed](${abs("/rss.xml")}): Subscribe to the blog.`,
   ];

@@ -7,6 +7,7 @@ import "@fontsource/ibm-plex-sans/latin-600.css";
 import "@fontsource/averia-serif-libre/latin-700-italic.css";
 import "../styles/global.css";
 import { ClientRouter } from "astro:transitions";
+import { PERSON_ID, SITE, personSchema, profile } from "../lib/profile";
 import DialKitRoot from "../components/DialKitRoot.tsx";
 import ibmPlexSansWoff2 from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url";
 import averiaItalicWoff2 from "@fontsource/averia-serif-libre/files/averia-serif-libre-latin-700-italic.woff2?url";
@@ -23,6 +24,8 @@ interface Props {
   noindex?: boolean;
   /** Extra JSON-LD blocks (e.g. Book/Movie Review rich results) */
   schemas?: Record<string, unknown>[];
+  /** Address of this page's plain Markdown version, for AI agents */
+  markdown?: string;
 }
 
 const {
@@ -36,6 +39,7 @@ const {
   modifiedDate,
   noindex = false,
   schemas = [],
+  markdown,
 } = Astro.props;
 
 // Search results cut descriptions off around 160 characters, so end on a whole word.
@@ -48,6 +52,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const socialImageURL = new URL(image, Astro.site);
 const plausibleDomain = import.meta.env.PLAUSIBLE_DOMAIN;
 
+const author = { "@type": "Person", "@id": PERSON_ID, name: profile.name, url: SITE };
+// Articles say who wrote them. Every other page carries the full Person, and the
+// homepage and About are marked as the pages about that person.
+const isProfile = ["/", "/about"].includes(canonicalURL.pathname);
 const schema = article
   ? {
       "@context": "https://schema.org",
@@ -56,64 +64,20 @@ const schema = article
       description: description,
       image: socialImageURL.toString(),
       mainEntityOfPage: { "@type": "WebPage", "@id": canonicalURL.toString() },
-      author: {
-        "@type": "Person",
-        "@id": "https://designedbyalok.com/#alok",
-        name: "Alok Kumar",
-        url: "https://designedbyalok.com",
-      },
-      publisher: {
-        "@type": "Person",
-        "@id": "https://designedbyalok.com/#alok",
-        name: "Alok Kumar",
-        url: "https://designedbyalok.com",
-      },
+      author,
+      publisher: author,
       ...(publishDate && { datePublished: publishDate }),
       ...(modifiedDate && { dateModified: modifiedDate }),
     }
-  : {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "@id": "https://designedbyalok.com/#alok",
-      name: "Alok Kumar",
-      alternateName: "Alok",
-      url: "https://designedbyalok.com",
-      jobTitle: "Product Designer",
-      description: description,
-      // A picture of Alok, not the page's share card (which changes per page).
-      image: new URL("/portrait-sketch.png", Astro.site).toString(),
-      email: "mailto:designedbyalok@gmail.com",
-      worksFor: { "@type": "Organization", name: "Fold Health", url: "https://fold.health" },
-      alumniOf: {
-        "@type": "CollegeOrUniversity",
-        name: "Anna University",
-        address: { "@type": "PostalAddress", addressLocality: "Chennai", addressCountry: "IN" },
-      },
-      homeLocation: {
-        "@type": "Place",
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Pune",
-          addressRegion: "Maharashtra",
-          addressCountry: "IN",
-        },
-      },
-      knowsAbout: [
-        "Product Design",
-        "UX Design",
-        "UI Design",
-        "Design Systems",
-        "Interaction Design",
-        "Healthcare Technology",
-      ],
-      sameAs: [
-        "https://x.com/designedbyalok",
-        "https://www.linkedin.com/in/designedbyalok/",
-        "https://github.com/designedbyalok",
-        "https://dribbble.com/designedbyalok",
-        "https://www.instagram.com/designedbyalok",
-      ],
-    };
+  : isProfile
+    ? {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        url: canonicalURL.toString(),
+        name: title,
+        mainEntity: personSchema,
+      }
+    : { "@context": "https://schema.org", ...personSchema };
 
 // WebSite entity — only on the homepage. Names the site and ties it to Alok
 // as author/publisher, which helps Google surface it for name searches.
@@ -210,6 +174,9 @@ const websiteSchema = {
       title="Alok Kumar | Blog"
       href={new URL("rss.xml", Astro.site)}
     />
+
+    {markdown && <link rel="alternate" type="text/markdown" title="This page as Markdown" href={new URL(markdown, Astro.site)} />}
+    <link rel="alternate" type="text/plain" title="About Alok Kumar, for AI agents" href={new URL("llms.txt", Astro.site)} />
 
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     {isHome && (
