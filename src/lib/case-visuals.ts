@@ -24,8 +24,8 @@ export const productScreenshots: Record<string, readonly Screenshot[]> = {
     { src: "/ideas/guesswork/thread-play.jpg", title: "Daily Thread", alt: "Guesswork's Daily Thread with themed rounds and an on-screen keyboard", width: 508, height: 1100 },
   ],
   quizdash: [
-    { src: "/ideas/quizdash/question.jpg", title: "A question in play", alt: "A Quizdash Movies question with four answers and a ten-second timer between two players", width: 508, height: 1100 },
-    { src: "/ideas/quizdash/result.jpg", title: "Match result", alt: "A Quizdash result screen showing a 5 to 0 win and the XP earned", width: 508, height: 1100 },
+    { src: "/ideas/quizdash/question.jpg", title: "A question in play", alt: "A Quizdash World Flags question with a flag, four answers, a countdown and both players' scores", width: 508, height: 1100 },
+    { src: "/ideas/quizdash/result.jpg", title: "Match result", alt: "A Quizdash result screen showing both scores and the XP earned", width: 508, height: 1100 },
   ],
 };
 

@@ -11,11 +11,11 @@ const playUrl =
   (import.meta.env.DEV ? "http://localhost:3220" : "https://quizdash.designedbyalok.com");
 
 const summary =
-  "A head-to-head trivia game. You and one opponent get the same questions at the same time, and whoever answers correctly first wins the point.";
+  "A live trivia game. You and an opponent get the same questions at the same time, and quicker right answers score more.";
 
 // For search results and link previews: says what it is in the words people search.
 const searchSummary =
-  "The story behind Quizdash, a free real-time 1v1 trivia game to play with friends. Race a live opponent, a friend or a bot across 21 topics, and earn XP. No sign-up.";
+  "The story behind Quizdash, a free live trivia game to play with friends: 274 topics, more than 118,000 questions, parties, a Daily Quiz and short courses.";
 
 // Feather icons (the same set the site uses), inlined.
 const icons: Record<string, string> = {
@@ -37,22 +37,22 @@ const icons: Record<string, string> = {
 };
 
 const pointSteps = [
-  { icon: "zap", title: "The question appears for both of you", text: "Same question, same four options, at the same moment." },
-  { icon: "clock", title: "You have ten seconds", text: "Tap an answer, or press 1 to 4 on a keyboard." },
-  { icon: "check", title: "One answer each", text: "Once you lock in, that's your answer for this question." },
-  { icon: "award", title: "The first correct answer wins the point", text: "The other player can still answer correctly and earn XP." },
-  { icon: "trending", title: "Scores count questions won", text: "Every question is worth one point, so the score is easy to read." },
+  { icon: "zap", title: "The question appears for both of you", text: "Same question, same answers, at the same moment." },
+  { icon: "clock", title: "The clock fits the question", text: "Ten seconds for a short one, and more when there is more to read." },
+  { icon: "check", title: "One answer each", text: "Once you lock in, that's your answer." },
+  { icon: "award", title: "Quicker right answers score more", text: "A right answer is worth 20 points at the start of the clock and 11 at the end. Both players can score." },
+  { icon: "trending", title: "The last question counts double", text: "So there is still something to play for at the end." },
 ];
 
 const features = [
-  { icon: "zap", title: "Quick match", text: "Seven mixed questions against a live opponent." },
-  { icon: "link", title: "Invite a friend", text: "Share a link, or a five-character room code." },
-  { icon: "hash", title: "Pick a topic", text: "Matches of 5, 7 or 10 questions on one topic." },
-  { icon: "cpu", title: "Practice with Dash", text: "A bot to play when nobody else is around." },
-  { icon: "clock", title: "Ten seconds a question", text: "The first correct answer wins the point." },
-  { icon: "image", title: "A picture quiz", text: "World flags shows a flag and asks for the country." },
-  { icon: "trending", title: "XP and levels per topic", text: "Every correct answer earns XP, and every 100 XP adds a level." },
-  { icon: "smartphone", title: "No sign-up", text: "Open the link and play. Progress stays in your browser." },
+  { icon: "zap", title: "Live matches", text: "5, 7 or 10 questions against whoever is waiting." },
+  { icon: "link", title: "Friends and parties", text: "Share a link or a code. Up to eight can play, or two against two." },
+  { icon: "repeat", title: "Challenges", text: "Play now, and a friend gets the same questions later." },
+  { icon: "user", title: "Solo", text: "Questions get harder as you get them right. You can turn the clock off." },
+  { icon: "hash", title: "Daily Quiz", text: "The same seven questions for everyone, every day." },
+  { icon: "award", title: "Rankings", text: "By topic, this week or all time, from your friends to the world." },
+  { icon: "book", title: "Learn", text: "12 short courses, from yoga to personal finance." },
+  { icon: "smartphone", title: "Play as a guest", text: "Sign in only if you want your progress on every device." },
 ];
 
 const svg = (name: string, size = 18) =>
@@ -60,7 +60,7 @@ const svg = (name: string, size = 18) =>
 ---
 
 <Layout
-  title="Quizdash: a real-time 1v1 trivia game to play with friends · Alok Kumar"
+  title="Quizdash: a live trivia game to play with friends · Alok Kumar"
   description={searchSummary}
   headline="Quizdash"
   article={true}
@@ -97,45 +97,42 @@ const svg = (name: string, size = 18) =>
     <article class="prose qd-article animate a6">
       <p class="qd-kicker">In short</p>
       <ul class="qd-intro">
-        <li><strong>What it is.</strong> A real-time trivia duel for two players, right in the browser.</li>
-        <li><strong>How it plays.</strong> Both players see the same question and have ten seconds. The first correct answer wins the point.</li>
-        <li><strong>Who you play.</strong> A live opponent, a friend you invite, or Dash, the practice bot.</li>
-        <li><strong>How to try it.</strong> Open the link and tap Play now. There's no sign-up.</li>
+        <li><strong>What it is.</strong> A live trivia game for the browser, with 274 topics and more than 118,000 questions.</li>
+        <li><strong>How it plays.</strong> Everyone sees the same question at once. Right answers score, and quick ones score more.</li>
+        <li><strong>Who you play.</strong> A live opponent, friends, a practice bot, or just yourself.</li>
+        <li><strong>How to try it.</strong> Open the link and play as a guest. Signing in is optional.</li>
       </ul>
 
       <figure class="qd-shots">
         <div class="qd-shots-track">
-          <img src="/ideas/quizdash/lobby.jpg" alt="The Quizdash lobby: a Quick match card with Play now and Invite friend, above topic cards like Breaking Bad and Game of Thrones" loading="lazy" decoding="async" width="508" height="1100" />
-          <img src="/ideas/quizdash/question.jpg" alt="A Movies question, 'What color pill reveals the truth in The Matrix?', with four numbered answers and a ten-second timer between You and Dash" loading="lazy" decoding="async" width="508" height="1100" />
-          <img src="/ideas/quizdash/result.jpg" alt="The result screen: You won, 5 to 0 against Dash, with 5 of 5 correct, +75 XP, and buttons for Rematch and Invite a friend" loading="lazy" decoding="async" width="508" height="1100" />
+          <img src="/ideas/quizdash/lobby.jpg" alt="The Quizdash home screen: Dash, an orange bird in a green hoodie, above the Daily Quiz and a Play button" loading="lazy" decoding="async" width="508" height="1100" />
+          <img src="/ideas/quizdash/question.jpg" alt="A World Flags question, 'Which country flies this flag?', with a flag, four answers, a countdown and both players' scores" loading="lazy" decoding="async" width="508" height="1100" />
+          <img src="/ideas/quizdash/result.jpg" alt="The result screen after a practice match, with both scores, the XP earned and a Play again button" loading="lazy" decoding="async" width="508" height="1100" />
         </div>
-        <figcaption>The lobby, a question in play, and the result of a practice match.</figcaption>
+        <figcaption>The home screen, a question in play, and the result of a practice match.</figcaption>
       </figure>
 
       <h2>Trivia is better as a race</h2>
       <p>
         Answering a trivia question on your own is a small yes or no. Answering it while someone else
         is looking at the same question is something else: you know the answer, but you also have to
-        be quicker than they are. That race is what I wanted to build.
+        be quick. That race is what I wanted to build.
       </p>
-      <blockquote><p>Two players, the same question, and ten seconds to be first.</p></blockquote>
+      <blockquote><p>The same question, at the same moment, and a clock.</p></blockquote>
       <p>
         QuizUp, the head-to-head trivia app that closed in 2021, got a lot of this right: short
-        challenges of seven questions, matches against friends or random players, and XP that builds
-        up separately for each topic. Quizdash borrows that shape and keeps the scoring simple. Every
-        question is worth one point, so the score is just the number of questions each player won.
-      </p>
-      <p>
-        There's no account to make. You open the link and play.
+        matches of seven questions, friends or random opponents, and XP that builds up separately for
+        each topic. Quizdash started from that shape and has grown its own way since.
       </p>
 
-      <h2>How a point works</h2>
+      <h2>How scoring works</h2>
       <p>
-        Each question has four answers. You can tap one, or use the keys 1 to 4. The server takes one
-        answer from each player, and only within the ten seconds.
+        In the first version, only the first correct answer won the point. It was easy to explain, but
+        knowing the answer and being half a second late felt the same as not knowing it. Now both
+        players score for a right answer, and speed decides how much.
       </p>
-      <figure class="qd-figure" aria-label="How a point is decided">
-        <figcaption class="qd-figure-title">How a point is decided</figcaption>
+      <figure class="qd-figure" aria-label="How a question is scored">
+        <figcaption class="qd-figure-title">How a question is scored</figcaption>
         <ol class="qd-steps">
           {pointSteps.map((s) => (
             <li>
@@ -150,54 +147,54 @@ const svg = (name: string, size = 18) =>
         </p>
       </figure>
       <div class="qd-pair">
-        <img src="/ideas/quizdash/vs.jpg" alt="The countdown before a Movies match: You versus Dash, the practice bot, with the rule 'First correct answer wins the point'" loading="lazy" decoding="async" width="508" height="1100" />
-        <img src="/ideas/quizdash/reveal.jpg" alt="The reveal on a World flags question: a wrong pick marked in red, the correct answer Iceland marked in green, and 'Opponent wins the point'" loading="lazy" decoding="async" width="508" height="1100" />
+        <img src="/ideas/quizdash/vs.jpg" alt="The countdown before a match: Zip, the practice bot, and Dash face each other in boxing gloves" loading="lazy" decoding="async" width="508" height="1100" />
+        <img src="/ideas/quizdash/reveal.jpg" alt="After a World Flags question: the right answer is marked, with each player's time and score at the top" loading="lazy" decoding="async" width="508" height="1100" />
       </div>
       <p>
-        <strong>Being right isn't always enough.</strong> If you answer correctly but your opponent got
-        there first, they take the point. Your correct answer still earns XP, so knowing the answer is
-        never wasted.
-      </p>
-      <p>
-        <strong>The reveal shows both sides.</strong> After each question you see the right answer, what
-        each of you picked, and how long each answer took.
+        <strong>Not every question is multiple choice.</strong> Some are true or false, some ask you to
+        put things in order, and some start with a picture.
       </p>
 
-      <h2>Three ways to find an opponent</h2>
+      <h2>Always someone to play</h2>
       <p>
-        <strong>Play now</strong> puts you in a queue for a quick match: seven questions across mixed
-        topics. You only meet players who picked the same topic and the same match length. If nobody
-        turns up, you can switch to Dash, and the game says clearly that Dash is a bot.
+        <strong>Play</strong> looks for a live opponent on the same topic and match length. If nobody is
+        around, you can start against a practice bot, which is always labelled as a bot and never counts
+        for rankings. Or play your side now, and the next person to come along gets your questions.
       </p>
       <p>
-        <strong>Invite friend</strong> opens a room and gives you a link and a five-character code.
-        Your friend can tap the link or type the code under Join game. The countdown starts as soon as
-        they join.
-      </p>
-      <p>
-        <strong>Pick a topic</strong> starts a focused match. Choose 5, 7 or 10 questions, then play a
-        live opponent, a friend, or Dash.
+        <strong>With friends</strong> gives you three choices: play now with a link or a room code, send a
+        challenge they can answer later, or start a party for two to eight people.
       </p>
       <div class="qd-pair">
-        <img src="/ideas/quizdash/finding.jpg" alt="Finding an opponent: looking for a live player with the same topic and match length, with 'Play a bot instead' and Cancel" loading="lazy" decoding="async" width="508" height="1100" />
-        <img src="/ideas/quizdash/invite.jpg" alt="Invite a friend: a room code, Copy link and Share buttons, and 'Waiting for your friend to join'" loading="lazy" decoding="async" width="508" height="1100" />
+        <img src="/ideas/quizdash/finding.jpg" alt="Finding a player: a mystery opponent above Dash, with 'Play a practice bot' and 'Play now, get matched later'" loading="lazy" decoding="async" width="508" height="1100" />
+        <img src="/ideas/quizdash/invite.jpg" alt="Play with Friends: Play a friend now, Send a challenge, and Start a party" loading="lazy" decoding="async" width="508" height="1100" />
       </div>
 
-      <h2>Topics, XP and levels</h2>
+      <h2>274 topics, and a place to learn</h2>
+      <p>
+        The first version had 21 quizzes and 500 questions. There are now 274 topics, from world flags,
+        cricket and Bollywood to chemistry, chess and single TV shows. India has the biggest shelf, with
+        45 topics of its own.
+      </p>
       <div class="qd-pair">
-        <img src="/ideas/quizdash/topic.jpg" alt="The World flags sheet: Level 1, Picture quiz, a choice of 5, 7 or 10 questions, and Find opponent, Invite friend and Practice with bot" loading="lazy" decoding="async" width="508" height="1100" />
-        <img src="/ideas/quizdash/progress.jpg" alt="Your progress: 75 total XP, 5 correct, 100% accuracy, and topic levels with XP toward the next level" loading="lazy" decoding="async" width="508" height="1100" />
+        <img src="/ideas/quizdash/topics.jpg" alt="The Topics screen: a search field above illustrated cards for World, Movies, Sports, Music, India, Science and TV Shows" loading="lazy" decoding="async" width="508" height="1100" />
+        <img src="/ideas/quizdash/learn.jpg" alt="The Learn screen: a yoga lesson ready to start, above subjects including Yoga, Personal Finance and Psychology" loading="lazy" decoding="async" width="508" height="1100" />
       </div>
       <p>
-        There are 21 quizzes with 500 questions between them. They cover TV shows like Breaking Bad,
-        Game of Thrones and Ted Lasso, plus movies, music, sports, cricket, football, science, space,
-        history, geography, gaming, politics, capital cities and world flags. World flags is a picture
-        quiz: it shows a flag and asks which country flies it.
+        <strong>Learn</strong> is the quieter half: 12 short courses in yoga, personal finance,
+        psychology, philosophy, artificial intelligence, logic and everyday maths.
       </p>
       <p>
-        Every correct answer earns 10 XP for its topic, and winning the point adds 5 more. Each 100 XP
-        adds a level. Your profile, topic levels and last 50 matches are saved in your browser, which is
-        what lets the game skip accounts. It also means clearing site data clears them.
+        Every right answer earns XP for its topic, and every 100 XP adds a level. Playing on days in a
+        row multiplies it. XP also unlocks things for your bird to wear.
+      </p>
+
+      <h2>Two birds and a box of crayons</h2>
+      <p>
+        The first version was dark and looked like most games. This one is bright and hand-drawn. Each
+        category has its own color, and the topic pictures look like crayon drawings. You play as
+        Dash, who is quick off the mark, or Zip, who is cool under pressure. They face off in boxing
+        gloves before a match and react while you play.
       </p>
 
       <h2>What's in it</h2>
@@ -212,12 +209,12 @@ const svg = (name: string, size = 18) =>
 
       <h2>How it's built</h2>
       <figure class="qd-figure qd-arch" aria-label="The three parts of Quizdash">
-        <figcaption class="qd-figure-title">Three parts, kept small</figcaption>
+        <figcaption class="qd-figure-title">Three parts</figcaption>
         <div class="qd-arch-row">
           <div class="qd-arch-box">
             <span class="qd-step-icon" set:html={svg("smartphone")} />
             <b>Your phone</b>
-            <span>Plain HTML, CSS and JavaScript. Your progress, topic levels and match history are stored here.</span>
+            <span>A web app built with JavaScript and React. Guests' progress is stored here.</span>
           </div>
           <div class="qd-arch-box">
             <span class="qd-step-icon" set:html={svg("server")} />
@@ -226,42 +223,35 @@ const svg = (name: string, size = 18) =>
           </div>
           <div class="qd-arch-box">
             <span class="qd-step-icon" set:html={svg("book")} />
-            <b>The question library</b>
-            <span>500 questions across 21 topics. The server shuffles the answers before it sends them.</span>
+            <b>A database</b>
+            <span>Cloudflare D1 holds the questions, accounts, friends and rankings.</span>
           </div>
         </div>
       </figure>
       <p>
-        The match clock, matchmaking, room codes, scoring and rematches live in one place on the server,
-        with tests around them, including a full duel between two WebSocket clients. Sounds are made in
-        the browser, and the game follows your device's reduced motion setting. It runs on its own
-        subdomain, separate from this site.
+        The match clock, matchmaking, room codes and scoring live in one place on the server. It picks
+        the questions, shuffles the answers and adds up the points itself, so the browser can't claim a
+        score. If your connection drops, you can get your seat back for 15 seconds while the page stays
+        open.
       </p>
       <p>
-        The server decides who answered first by when each answer arrives, so on a close finish a slower
-        connection can cost you the point. If your connection drops, you can get your seat back for 15
-        seconds while the page stays open.
+        I'm also building a native iPhone app that shares the same accounts, friends and questions.
       </p>
 
       <h2>What I'd do next</h2>
-      <p>
-        <strong>Progress only lives in one browser.</strong> That's what lets the game work without an
-        account, but a new phone starts you at zero. I'd like a way to carry progress over that doesn't
-        need a sign-up.
-      </p>
       <p>
         <strong>Live games don't survive a deploy.</strong> Rooms are kept in memory, so publishing a new
         version interrupts matches in progress.
       </p>
       <p>
-        <strong>Close finishes depend on latency.</strong> Timing answers on each player's device, and
-        checking them on the server, could make tight races fairer.
+        <strong>Close finishes depend on latency.</strong> The server times each answer when it arrives, so
+        a slow connection can cost you a few points.
       </p>
     </article>
 
     <div class="qd-cta animate a8">
       <p class="qd-cta-title">It makes more sense once you've played a round.</p>
-      <p>Challenge a friend, find a live opponent, or warm up with Dash.</p>
+      <p>Challenge a friend, find a live opponent, or warm up against the bot.</p>
       <a class="link-pill" href={playUrl} target="_blank" rel="noopener" aria-label="Play Quizdash (opens in a new tab)">
         <span class="pill-label">Play Quizdash</span> <span class="pill-icon">↗</span>
       </a>
